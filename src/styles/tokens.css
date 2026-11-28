@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   正统实体大报混排字族：
+   - 英文、数字、西文标点：Times New Roman（通过 size-adjust 视觉齐高对齐宋体）
+   - 中文字符：宋体（Songti SC / Noto Serif SC / STSong / SimSun）
+   ========================================================================== */
+@font-face {
+  font-family: "NewspaperRoman";
+  src:
+    local("Times New Roman"),
+    local("TimesNewRomanPSMT"),
+    local("Times"),
+    local("Liberation Serif");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF;
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 106%;
+}
+
+@font-face {
+  font-family: "NewspaperRoman";
+  src:
+    local("Times New Roman Bold"),
+    local("TimesNewRomanPS-BoldMT"),
+    local("Times Bold"),
+    local("Liberation Serif Bold");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF;
+  font-weight: 500 700;
+  font-style: normal;
+  size-adjust: 106%;
+}
+
+@font-face {
+  font-family: "NewspaperRoman";
+  src:
+    local("Times New Roman Italic"),
+    local("TimesNewRomanPS-ItalicMT"),
+    local("Times Italic");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF;
+  font-weight: 400;
+  font-style: italic;
+  size-adjust: 106%;
+}
+
+/* ==========================================================================
+   Claude DESIGN.md × 现代暖纸大报 Design Tokens
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Surfaces (Claude warm cream ladder — zero pure white, zero cool gray) */
+  --paper-canvas: #faf9f5;
+  --paper-soft: #f5f0e8;
+  --paper-card: #efe9de;
+  --paper-strong: #e8e0d2;
+  --paper-dark: #181715;
+  --paper-dark-elevated: #252320;
+
+  /* Ink hierarchy */
+  --ink-primary: #141413;
+  --ink-strong: #252523;
+  --ink-body: #32322f;
+  --ink-muted: #66645e;
+  --ink-soft: #858279;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+  --on-dark-soft: #a09d96;
+
+  /* Editorial Rules */
+  --rule-ink: #141413;
+  --rule-strong: #cfc7bc;
+  --rule-hairline: #e6dfd8;
+  --rule-hairline-soft: #ebe6df;
+
+  /* Signature Warm Coral Accent (used with strict restraint) */
+  --accent-coral: #cc785c;
+  --accent-coral-active: #a9583e;
+  --accent-coral-tint: rgba(204, 120, 92, 0.11);
+  --accent-teal: #5db8a6;
+  --accent-amber: #c78636;
+  --semantic-error: #c64545;
+
+  /* Unified Broadsheet Typography: Roman (Latin/Digits) + Songti (CJK) */
+  --font-editorial:
+    "NewspaperRoman", "Times New Roman", "Songti SC", "Noto Serif SC", "STSong", "SimSun", Georgia, serif;
+  --font-display: var(--font-editorial);
+  --font-serif-cn: var(--font-editorial);
+  --font-sans: var(--font-editorial);
+  --font-mono: var(--font-editorial);
+
+  /* Editorial sharp-cut radii (broadsheet bone) */
+  --radius-sheet: 0px;
+  --radius-control: 4px;
+  --radius-pill: 9999px;
+
+  /* OpenMotion curated easing curves */
+  --ease-editorial: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-smooth: cubic-bezier(0.42, 0, 0.18, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

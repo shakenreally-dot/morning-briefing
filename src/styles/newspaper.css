@@ -1,0 +1,483 @@
+/* ==========================================================================
+   Broadsheet Paper Craft, Center-Crease Book Flip & Accessibility Guardrails
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper-soft);
+  color: var(--ink-body);
+  font-family: var(--font-editorial);
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper-soft);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(250, 249, 245, 0.75), transparent 68%),
+    linear-gradient(180deg, #f3ede4 0%, #efe8dc 100%);
+  color: var(--ink-body);
+  font-family: var(--font-editorial);
+  font-size: 16.5px;
+  line-height: 1.78;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+button,
+input,
+select,
+textarea,
+kbd {
+  font-family: var(--font-editorial);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Broadsheet paper sheet with subtle fiber texture */
+.paper-sheet {
+  position: relative;
+  background-color: var(--paper-canvas);
+  box-shadow:
+    0 1px 2px rgba(20, 20, 19, 0.05),
+    0 18px 46px -22px rgba(20, 20, 19, 0.16);
+  border-inline: 1px solid var(--rule-hairline);
+}
+
+/* Subtle paper grain overlay */
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.paper-sheet > :not(.sticky-masthead) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Broadsheet classic double rules */
+.rule-double-heavy {
+  border-top: 3px solid var(--rule-ink);
+  border-bottom: 1px solid var(--rule-ink);
+  height: 6px;
+}
+
+.rule-double-light {
+  border-top: 1px solid var(--rule-ink);
+  border-bottom: 1px solid var(--rule-hairline);
+  height: 4px;
+}
+
+.rule-ink-line {
+  height: 1px;
+  background: var(--rule-ink);
+  transform-origin: left center;
+}
+
+.rule-hairline {
+  height: 1px;
+  background: var(--rule-hairline);
+  transform-origin: left center;
+}
+
+/* Unified Roman + Songti typography classes */
+.font-display {
+  font-family: var(--font-editorial);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.font-serif-headline {
+  font-family: var(--font-editorial);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.005em;
+}
+
+.font-mono-num {
+  font-family: var(--font-editorial);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Editorial lead drop cap for Front Page main story */
+.editorial-lead-copy p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-editorial);
+  font-size: 3.15rem;
+  line-height: 0.88;
+  padding-top: 0.18rem;
+  padding-right: 0.45rem;
+  padding-bottom: 0.06rem;
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* Warm newspaper photo toning */
+.news-photo-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-hairline);
+}
+
+.news-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.08) contrast(1.03) saturate(0.92);
+  transition: transform 650ms var(--ease-editorial), filter 450ms ease;
+}
+
+.news-photo-frame:hover .news-photo-img {
+  transform: scale(1.022);
+  filter: sepia(0.02) contrast(1.04) saturate(0.98);
+}
+
+/* ==========================================================================
+   True Center-Crease 3D Book / Broadsheet Seamless Page Flip Stage
+   ========================================================================== */
+.turn-stage {
+  position: relative;
+}
+
+.turn-sheet {
+  position: relative;
+  background-color: var(--paper-canvas);
+}
+
+/* Fixed viewport-aligned 3D flip overlay mounted ONLY during active page flip */
+.book-flip-overlay {
+  position: fixed;
+  z-index: 35;
+  pointer-events: none;
+  perspective: 2400px;
+  perspective-origin: 50% 42%;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Static half holding outgoing page while the opposite half peeks through underneath */
+.book-flip-static-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  z-index: 2;
+  background-color: var(--paper-canvas);
+}
+
+.book-flip-static-half--left {
+  left: 0;
+}
+
+.book-flip-static-half--right {
+  left: 50%;
+}
+
+/* Subtle soft shadow cast onto the newly revealed half beneath the lifting leaf */
+.book-flip-under-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.book-flip-under-shadow--right {
+  left: 50%;
+  background: linear-gradient(90deg, rgba(20, 20, 19, 0.28) 0%, rgba(20, 20, 19, 0.08) 38%, transparent 82%);
+}
+
+.book-flip-under-shadow--left {
+  left: 0;
+  background: linear-gradient(270deg, rgba(20, 20, 19, 0.28) 0%, rgba(20, 20, 19, 0.08) 38%, transparent 82%);
+}
+
+/* The 3D turning leaf pivoting directly along the exact center crease (50%) */
+.book-flip-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 4;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-flip-leaf--next {
+  left: 50%;
+  transform-origin: left center;
+}
+
+.book-flip-leaf--prev {
+  left: 0;
+  transform-origin: right center;
+}
+
+/* Front & back paper faces of the turning leaf */
+.book-flip-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--paper-canvas);
+}
+
+.book-flip-face--back {
+  transform: rotateY(180deg);
+}
+
+/* Full-width content mirror shifted to show exact left or right 50% slice */
+.book-flip-slice {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  background-color: var(--paper-canvas);
+}
+
+.book-flip-slice--left {
+  left: 0;
+}
+
+.book-flip-slice--right {
+  left: -100%;
+}
+
+/* Center spine crease & realistic lighting on turning leaf faces */
+.book-flip-face-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.book-flip-face-shade--front-next {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 19, 0.16) 0%,
+    rgba(20, 20, 19, 0.04) 16%,
+    rgba(255, 252, 245, 0.14) 55%,
+    rgba(20, 20, 19, 0.1) 100%
+  );
+}
+
+.book-flip-face-shade--back-next {
+  background: linear-gradient(
+    270deg,
+    rgba(20, 20, 19, 0.18) 0%,
+    rgba(20, 20, 19, 0.05) 18%,
+    rgba(255, 252, 245, 0.1) 60%,
+    rgba(20, 20, 19, 0.06) 100%
+  );
+}
+
+.book-flip-face-shade--front-prev {
+  background: linear-gradient(
+    270deg,
+    rgba(20, 20, 19, 0.16) 0%,
+    rgba(20, 20, 19, 0.04) 16%,
+    rgba(255, 252, 245, 0.14) 55%,
+    rgba(20, 20, 19, 0.1) 100%
+  );
+}
+
+.book-flip-face-shade--back-prev {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 19, 0.18) 0%,
+    rgba(20, 20, 19, 0.05) 18%,
+    rgba(255, 252, 245, 0.1) 60%,
+    rgba(20, 20, 19, 0.06) 100%
+  );
+}
+
+/* Crisp center fold crease hairline during flip */
+.book-flip-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 19, 0.14),
+    rgba(20, 20, 19, 0.28),
+    rgba(20, 20, 19, 0.08)
+  );
+}
+
+/* Tactile curled page corner buttons (bottom-right / bottom-left of sheet) */
+.page-curl-btn {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-canvas);
+  border: 1px solid var(--rule-hairline);
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    transform 280ms var(--ease-editorial);
+}
+
+.page-curl-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  transition: width 280ms var(--ease-editorial), height 280ms var(--ease-editorial), box-shadow 280ms ease;
+}
+
+.page-curl-btn--next::after {
+  right: 0;
+  background: linear-gradient(135deg, var(--paper-strong) 48%, #d8cfc1 50%, var(--paper-soft) 52%);
+  box-shadow: -3px -3px 8px rgba(20, 20, 19, 0.1);
+}
+
+.page-curl-btn--prev::after {
+  left: 0;
+  background: linear-gradient(225deg, var(--paper-strong) 48%, #d8cfc1 50%, var(--paper-soft) 52%);
+  box-shadow: 3px -3px 8px rgba(20, 20, 19, 0.1);
+}
+
+.page-curl-btn:not(:disabled):hover {
+  border-color: var(--accent-coral);
+  background: var(--paper-soft);
+}
+
+.page-curl-btn--next:not(:disabled):hover::after,
+.page-curl-btn--prev:not(:disabled):hover::after {
+  width: 34px;
+  height: 34px;
+}
+
+.page-curl-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+/* Sticky masthead top bar */
+.sticky-masthead {
+  transition:
+    transform 340ms var(--ease-smooth),
+    opacity 300ms ease;
+}
+
+/* Story focused ring for J/K keyboard navigation */
+.story-kb-focus {
+  position: relative;
+}
+
+.story-kb-focus::after {
+  content: "";
+  position: absolute;
+  inset: -6px -10px;
+  border-left: 2px solid var(--accent-coral);
+  pointer-events: none;
+}
+
+/* Read state subtle attenuation */
+.story-is-read .story-headline {
+  color: var(--ink-muted);
+}
+
+/* Timeline reveal vertical line */
+.timeline-rail {
+  position: relative;
+}
+
+.timeline-rail-line {
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--rule-strong);
+  transform-origin: top center;
+}
+
+/* Accessible focus outline */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-coral);
+  outline-offset: 3px;
+}
+
+/* Mark highlight in search */
+mark.search-hl {
+  background: rgba(204, 120, 92, 0.24);
+  color: var(--ink-primary);
+  padding: 0 2px;
+}
+
+/* Subtle ambient halo on the single active World Map marker */
+@keyframes mapHaloPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.map-active-halo {
+  animation: mapHaloPulse 2.8s ease-in-out infinite;
+}
+
+/* Brief editorial highlight when jumping from World Map to a story below */
+@keyframes mapStoryFlash {
+  0% {
+    background-color: rgba(204, 120, 92, 0.16);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.story-map-flash {
+  animation: mapStoryFlash 1.5s var(--ease-editorial) forwards;
+}
+
+/* ==========================================================================
+   OpenMotion Accessibility Safety — prefers-reduced-motion fallback
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .news-photo-img,
+  .page-curl-btn,
+  .page-curl-btn::after,
+  .sticky-masthead,
+  .map-active-halo,
+  .story-map-flash {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .book-flip-overlay {
+    display: none !important;
+  }
+}

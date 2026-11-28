@@ -1,0 +1,1400 @@
+{
+  "id": "preview-2026-11-23-2307",
+  "date": "2026-11-23",
+  "preview": true,
+  "cutoff": "2026-11-23T23:07+08:00",
+  "since": "2026-11-22T23:07+08:00",
+  "publish": "2026-11-23T23:07+08:00",
+  "issueNumber": "试刊第 001 期",
+  "storyCount": 29,
+  "events": [
+    {
+      "id": "7671aa34eeb96187",
+      "title": "英伟达董事会恢复黄仁勋的总裁、首席执行官和董事职务",
+      "topic": "AI",
+      "region": "海外",
+      "role": "公司已公告",
+      "published": "2026-11-23T22:40:02+08:00",
+      "exact_time": true,
+      "priority": 4,
+      "score": 7.0,
+      "summary": "英伟达董事会一致同意让黄仁勋重新担任总裁、首席执行官和董事。公司向美国证券交易委员会提交的 8-K 把复任决定日期记为 11 月 22 日，新闻稿在 23 日公布。接替他担任临时首席执行官的科莱特·克雷斯继续担任首席财务官，哈维·琼斯继续担任董事长。英伟达同时表示，独立董事委员会会继续完成已经启动的调查。",
+      "authority": {
+        "label": "英伟达公告",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+        "keyword": "voted unanimously to reinstate; investigation will proceed to conclusion"
+      },
+      "timeline": [
+        {
+          "date": "11 月 11 日",
+          "text": "董事会接受黄仁勋辞去三项职务，任命首席财务官克雷斯兼任临时首席执行官，并任命琼斯为董事长。"
+        },
+        {
+          "date": "11 月 22 日",
+          "text": "董事会决定恢复黄仁勋的三项职务，决定立即生效。"
+        },
+        {
+          "date": "11 月 23 日",
+          "text": "英伟达公开宣布复任安排，并确认独立董事委员会将继续调查。"
+        }
+      ],
+      "section": "B1",
+      "frontPageRank": 1,
+      "graphic": {
+        "variant": "timeline-compare",
+        "kicker": "公司治理 · 11 日复任脉络",
+        "title": "英伟达董事会关键决议与人事架构",
+        "subtitle": "依据英伟达向美国 SEC 提交的重大事件临时报告（8-K 公告）与 11 月 23 日新闻稿",
+        "stats": [
+          {
+            "label": "前次离任公告（SEC 8-K）",
+            "value": "11 月 11 日",
+            "note": "克雷斯兼任临时 CEO",
+            "highlight": false
+          },
+          {
+            "label": "复任生效公告（SEC 8-K）",
+            "value": "11 月 22 日",
+            "note": "董事会一致恢复三项职务",
+            "highlight": true
+          },
+          {
+            "label": "管理层留任",
+            "value": "CFO / 董事长",
+            "note": "克雷斯续任 CFO · 琼斯续任董事长",
+            "highlight": false
+          },
+          {
+            "label": "独立董事委员会",
+            "value": "继续调查",
+            "note": "已启动程序不受复任影响",
+            "highlight": true
+          }
+        ],
+        "footnote": "注：Form 8-K 为美股上市公司重大突发事项临时公告；核验原件见 SEC EDGAR（nvda-20261122.htm）"
+      }
+    },
+    {
+      "id": "670a362a6893a46e",
+      "title": "评论｜Anthropic 的上市决定有多少出于对行业风险的担忧？",
+      "topic": "AI",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T22:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "Anthropic 的 A 类普通股以每股 83 美元发行，11 月 19 日在纳斯达克开始交易。公司披露，IPO 总募资约 935 亿美元，其中约 916 亿美元由公司取得，其余部分对应原有股东出售的股份。公司还同步完成约 260 亿美元的私募配售。企业家 Guy Halfteck 在《世界报》的评论关注的是上市时点，认为上市让部分行业风险由公开市场投资者承担。这是作者对动机的解读。",
+      "authority": {
+        "label": "Anthropic 上市公告",
+        "url": "https://www.anthropic.com/news/ipo-close",
+        "keyword": "$83.00 per share · began trading"
+      },
+      "timeline": [
+        {
+          "date": "11 月 18 日",
+          "text": "Anthropic 披露，美国证监会宣布相关公开发行注册文件生效。"
+        },
+        {
+          "date": "11 月 19 日",
+          "text": "Anthropic A 类普通股在纳斯达克开始交易。"
+        },
+        {
+          "date": "11 月 20 日 · 公司公告",
+          "text": "Anthropic 宣布公开发行及同步私募配售完成。"
+        },
+        {
+          "date": "11 月 21 日 03:00 · 北京时间",
+          "text": "《世界报》法文版刊发 Halfteck 的评论。"
+        }
+      ],
+      "section": "B1",
+      "frontPageRank": 2,
+      "media": {
+        "kind": "photo",
+        "src": "./media/670a362a6893a46e.jpg",
+        "caption": "Anthropic 在官方上市公告中披露 A 类普通股发行与纳斯达克挂牌安排。",
+        "credit": "图源：Anthropic 官方公告",
+        "aspect": "wide"
+      },
+      "graphic": {
+        "variant": "stats",
+        "kicker": "资本市场 · Anthropic 纳斯达克挂牌",
+        "title": "IPO 募资与同步私募关键规模",
+        "subtitle": "11 月 19 日开始交易 · A 类普通股发行价每股 83 美元",
+        "stats": [
+          {
+            "label": "发行定价",
+            "value": "$83",
+            "note": "每股 A 类普通股",
+            "highlight": false
+          },
+          {
+            "label": "IPO 总募资",
+            "value": "$935 亿",
+            "note": "其中约 916 亿美元归公司",
+            "highlight": true
+          },
+          {
+            "label": "同步私募配售",
+            "value": "$260 亿",
+            "note": "公开与私募并行落定",
+            "highlight": false
+          }
+        ],
+        "footnote": "核验出处：Anthropic 官方上市公告（anthropic.com/news/ipo-close）"
+      }
+    },
+    {
+      "id": "9883c7cad18bee93",
+      "title": "欧盟理事会通过欧盟 2027 年度预算，待欧洲议会批准",
+      "topic": "财经",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-11-23T18:40+08:00",
+      "exact_time": true,
+      "priority": 3,
+      "score": 2.0,
+      "summary": "欧盟理事会通过了 2027 年度预算，承诺拨款为 1,997 亿欧元，支付拨款为 2,115 亿欧元。承诺拨款是欧盟当年可作出的法定支出承诺总额，支付拨款用于当年实际付款，也包括兑现过去年度作出的承诺。这是欧盟 2021—2027 年多年期财政框架下最后一份年度预算。截至本期截稿，理事会预计欧洲议会将在 11 月 25 日进行最终批准。",
+      "authority": {
+        "label": "理事会官方通报",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/23/eu-budget-for-2027-council-gives-final-green-light/pdf/",
+        "keyword": "seventh and final annual budget; Next steps; 25 November 2026"
+      },
+      "timeline": [
+        {
+          "date": "2021—2027 年",
+          "text": "欧盟在多年期财政框架下制定年度预算，2027 年是本轮框架的最后一年。"
+        },
+        {
+          "date": "11 月 11 日",
+          "text": "欧盟理事会与欧洲议会经谈判就 2027 年度预算达成临时协议。"
+        },
+        {
+          "date": "11 月 23 日",
+          "text": "欧盟理事会正式通过预算案，把议会批准列为下一步。"
+        },
+        {
+          "date": "11 月 25 日 · 原计划",
+          "text": "理事会预计欧洲议会届时完成批准程序。"
+        }
+      ],
+      "section": "A2",
+      "frontPageRank": 3,
+      "graphic": {
+        "variant": "bars",
+        "kicker": "财政拨款 · 欧盟 2027 年度预算",
+        "title": "支付拨款高于承诺拨款 118 亿欧元",
+        "subtitle": "2021—2027 年多年期财政框架（MFF）下最后一份年度预算",
+        "bars": [
+          {
+            "label": "承诺拨款（法定支出承诺总额）",
+            "value": 1997,
+            "display": "1,997 亿欧元",
+            "accent": false
+          },
+          {
+            "label": "支付拨款（含兑现往年承诺付款）",
+            "value": 2115,
+            "display": "2,115 亿欧元",
+            "accent": true
+          }
+        ],
+        "footnote": "核验出处：欧盟理事会官方通报 · 下一步待欧洲议会批准"
+      }
+    },
+    {
+      "id": "52cb3e9a53a7e055",
+      "title": "潘功胜会见欧洲央行、欧盟委员会及欧元集团相关负责人",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-11-23T19:45:20+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 1.0,
+      "summary": "中国人民银行行长潘功胜会见欧洲央行执行委员奇波洛内、欧盟委员会经济与金融事务总司长沃威、欧元集团工作组主席萨伦海莫。人民银行公布的议题既有中国和欧元区经济金融形势，也有货币政策、汇率以及双方如何在二十国集团框架下合作。潘功胜提出以政策沟通增进互信，通过对话协调分歧，并把双方领导人的共识落实到货币金融领域的务实合作。",
+      "authority": {
+        "label": "人民银行新闻稿",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112319381491628/index.html",
+        "keyword": "双方围绕中国和欧元区经济金融形势；中欧加强宏观经济金融政策的沟通与交流"
+      },
+      "timeline": [
+        {
+          "date": "会见前",
+          "text": "据人民银行通报，中欧领导人已就深化合作达成共识。央行将落实相关共识列为会谈背景。"
+        },
+        {
+          "date": "11 月 23 日 · 会谈",
+          "text": "中欧金融官员就经济金融形势、货币政策、汇率和二十国集团框架下的合作交换意见。"
+        },
+        {
+          "date": "11 月 23 日 · 中方表态",
+          "text": "潘功胜提出继续加强宏观经济金融政策沟通，并拓展货币金融领域合作。"
+        }
+      ],
+      "section": "A2",
+      "frontPageRank": 4,
+      "media": {
+        "kind": "photo",
+        "src": "./media/52cb3e9a53a7e055.jpg",
+        "caption": "中国人民银行行长潘功胜会见欧洲央行、欧盟委员会及欧元集团相关负责人。",
+        "credit": "图源：中国人民银行官网",
+        "aspect": "landscape"
+      }
+    },
+    {
+      "id": "75aee73c32b77c5d",
+      "title": "央行开展隔夜逆回购，一级交易商投标全额中标",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-11-23T09:20:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 1.0,
+      "summary": "人民银行以固定利率、数量招标方式开展 4,995 亿元隔夜逆回购，操作利率为 1.25%。操作表中的投标量和中标量均为 4,995 亿元，一级交易商申报的资金需求全额获得满足。此前 11 月 20 日的隔夜逆回购规模为 3,795 亿元，利率同为 1.25%。两次操作规模相差 1,200 亿元，比较的是单笔隔夜操作的总量。",
+      "authority": {
+        "label": "人民银行公告第226号操作表",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026112309000142020/index.html",
+        "keyword": "隔夜逆回购操作情况"
+      },
+      "timeline": [
+        {
+          "date": "11 月 20 日",
+          "text": "人民银行以 1.25% 的操作利率开展 3,795 亿元隔夜逆回购。"
+        },
+        {
+          "date": "11 月 23 日 · 招标",
+          "text": "人民银行维持固定操作利率，按一级交易商投标数量进行当日操作。"
+        },
+        {
+          "date": "11 月 23 日 · 公告",
+          "text": "第 226 号公告公布投标及中标结果，两项金额相同，均为 4,995 亿元。"
+        }
+      ],
+      "section": "A2",
+      "frontPageRank": 5,
+      "graphic": {
+        "variant": "bars",
+        "kicker": "货币市场 · 公开市场操作",
+        "title": "隔夜逆回购单笔投放环比增加 1,200 亿元",
+        "subtitle": "固定利率 1.25% · 数量招标 · 一级交易商全额中标",
+        "bars": [
+          {
+            "label": "11 月 20 日（前次隔夜操作）",
+            "value": 3795,
+            "display": "3,795 亿元",
+            "accent": false
+          },
+          {
+            "label": "11 月 23 日（本期隔夜操作）",
+            "value": 4995,
+            "display": "4,995 亿元",
+            "accent": true
+          }
+        ],
+        "footnote": "核验出处：中国人民银行公告第 226 号操作表"
+      }
+    },
+    {
+      "id": "8e4c16cb47e86ee0",
+      "title": "法国或调低2027年经济增长预期",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-23T22:14:02+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "法国经济与财政部长罗兰·莱斯屈尔说，2027 年预算草案采用的 1% 增长预期有下调风险，但仍坚持把财政赤字控制在国内生产总值的 5% 以内。10 月公布的草案测算，财政整顿规模约为 540 亿欧元，其中约 430 亿欧元的措施列入财政与社保预算草案。欧委会已在独立的秋季预测中把法国 2027 年增速估为 0.6%。法国政府拟于次年 1 月更新自己的预测。",
+      "authority": {
+        "label": "法国财政部预算说明",
+        "url": "https://www.economie.gouv.fr/actualites/video-presentation-du-projet-de-budget-pour-2027",
+        "keyword": "1er octobre 2026 · 54 milliards d’euros · 43 milliards"
+      },
+      "timeline": [
+        {
+          "date": "10 月 1 日",
+          "text": "法国政府公开财政和社保预算草案，以 1% 的 2027 年增长假设编制预算。"
+        },
+        {
+          "date": "11 月 17 日",
+          "text": "欧委会发布秋季经济预测，将法国 2027 年增速估为 0.6%。"
+        },
+        {
+          "date": "11 月 23 日",
+          "text": "莱斯屈尔在电台采访中表示增长假设可能下调，并重申赤字目标。"
+        },
+        {
+          "date": "2027 年 1 月 · 原计划",
+          "text": "法国政府拟公布更新后的本国预测。"
+        }
+      ],
+      "section": "A2",
+      "frontPageRank": 6,
+      "graphic": {
+        "variant": "bars",
+        "kicker": "宏观预测 · 法国 2027 财政草案",
+        "title": "增长预期分歧与 540 亿欧元财政整顿",
+        "subtitle": "法国坚持将财政赤字控制在 GDP 的 5% 以内，拟于次年 1 月更新预测",
+        "bars": [
+          {
+            "label": "法国 2027 预算草案采用增速（面临下调）",
+            "value": 1.0,
+            "display": "1.0%",
+            "accent": false
+          },
+          {
+            "label": "欧盟委员会秋季独立预测增速",
+            "value": 0.6,
+            "display": "0.6%",
+            "accent": true
+          }
+        ],
+        "stats": [
+          {
+            "label": "财政整顿测算总额",
+            "value": "540 亿欧元",
+            "highlight": true
+          },
+          {
+            "label": "列入预算草案措施",
+            "value": "430 亿欧元",
+            "highlight": false
+          },
+          {
+            "label": "赤字控制目标上限",
+            "value": "≤ 5% GDP",
+            "highlight": false
+          }
+        ],
+        "footnote": "核验出处：法国财政部 2027 预算说明 · 欧委会秋季经济预测"
+      }
+    },
+    {
+      "id": "c92af9617ca3354b",
+      "title": "欧盟敦促塔吉克斯坦撤回退出《罗马规约》的决定",
+      "topic": "政治",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-11-23T19:35+08:00",
+      "exact_time": true,
+      "priority": 1,
+      "score": 2.0,
+      "summary": "塔吉克斯坦已向联合国秘书长递交退出国际刑事法院《罗马规约》的通知。欧盟外交与安全政策高级代表代表欧盟表示遗憾，敦促塔方重新考虑。联合国保存人通知明确，退出将于 2027 年 11 月 20 日生效。欧盟同时援引第 127 条提醒，退出生效前已启动、且塔方在缔约期间负有合作义务的调查和程序，仍须按规约履行相关合作义务。",
+      "authority": {
+        "label": "欧盟外交与安全政策高级代表声明",
+        "url": "https://www.consilium.europa.eu/hr/press/press-releases/2026/11/23/tajikistan-statement-by-the-high-representative-on-behalf-of-the-european-union-on-tajikistan-s-withdrawal-from-the-rome-statute-of-the-international-criminal-court/",
+        "keyword": "声明正文，检索“reconsider this decision”“Article 127 of the Rome Statute”"
+      },
+      "timeline": [
+        {
+          "date": "11 月 20 日",
+          "text": "联合国保存人记录塔吉克斯坦提交退出通知。"
+        },
+        {
+          "date": "11 月 23 日",
+          "text": "欧盟发表声明，呼吁塔方收回决定并提醒塔方履行已经产生的义务。"
+        },
+        {
+          "date": "2027 年 11 月 20 日",
+          "text": "联合国保存人依据《罗马规约》第 127 条列明的退出生效日。"
+        }
+      ],
+      "section": "C1"
+    },
+    {
+      "id": "f4737ae62a09a045",
+      "title": "欧盟将极右翼组织 The Base 的创始人列入反恐制裁名单",
+      "topic": "政治",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-11-23T21:50+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "summary": "欧盟理事会将极右翼组织 The Base 的创始人兼领导人里纳尔多·纳扎罗纳入反恐制裁名单。措施包括冻结其在欧盟管辖范围内的资产、禁止入境，以及禁止直接或间接向其提供资金或其他经济资源。此次决定把既有的组织层面制裁延伸到创始人个人。调整后，这份反恐名单涉及 14 名个人和 23 个组织或实体。",
+      "authority": {
+        "label": "欧盟理事会通报",
+        "url": "https://www.consilium.europa.eu/pt/press/press-releases/2026/11/23/eu-sanctions-against-terrorism-council-lists-the-founder-of-the-base/",
+        "keyword": "通报正文，检索“a travel ban to the EU”“since 2024”“14 persons and 23 groups and entities”"
+      },
+      "timeline": [
+        {
+          "date": "2018 年",
+          "text": "据欧盟理事会通报，纳扎罗创立 The Base。"
+        },
+        {
+          "date": "2024 年 7 月 26 日",
+          "text": "欧盟理事会将 The Base 列入欧盟反恐名单。"
+        },
+        {
+          "date": "2026 年 11 月 23 日",
+          "text": "欧盟理事会将纳扎罗个人列名，适用旅行禁令和资产冻结等措施。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "793011f20545e24e",
+      "title": "联合调查发现，部分受制裁或涉案的俄公民持可疑文件取得罗马尼亚护照",
+      "topic": "政治",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T19:56+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "summary": "《基辅独立报》等参与联合调查的媒体查阅了 55 份身份文件存在争议的案卷，识别出 30 多份案卷中的受益人为俄罗斯公民，其中包括因涉及俄军工系统而遭乌克兰制裁者。媒体称，罗马尼亚法院另在审理 800 多起要求撤销相关身份证件的民事案件，检方也已指控至少 16 名俄公民使用伪造文件取得护照。媒体查阅的案卷、法院的民事案件和被起诉人数各有统计口径。",
+      "authority": {
+        "label": "联合调查原稿",
+        "url": "https://kyivindependent.com/investigation-how-russians-with-criminal-records-obtained-romanian-passports-by-posing-as-ukrainians/",
+        "keyword": "Key findings · court files of 55 cases"
+      },
+      "timeline": [
+        {
+          "date": "取得证件后",
+          "text": "罗马尼亚方面开始调查涉嫌使用伪造资料取得的证件，民事法院陆续收到撤销证件的案件。"
+        },
+        {
+          "date": "联合调查期间",
+          "text": "多家媒体查阅法庭案卷，逐案核对有争议的身份文件及受益人情况。"
+        },
+        {
+          "date": "11 月 23 日 · 调查刊发",
+          "text": "调查稿披露查阅范围及发现，分别说明民事撤销程序和检方提出的刑事指控。"
+        }
+      ],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/793011f20545e24e.jpg",
+        "caption": "跨国媒体联合调查追踪涉案俄公民取得罗马尼亚证件案卷。",
+        "credit": "图源：《基辅独立报》",
+        "aspect": "landscape"
+      },
+      "briefOnly": true
+    },
+    {
+      "id": "3311b77e980cdd5f",
+      "title": "欧洲理事会公布欧盟与西巴尔干峰会的会前吹风安排",
+      "topic": "政治",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-11-23T18:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "欧洲理事会公布欧盟与西巴尔干峰会的会前吹风安排，按当时议程，吹风定于 11 月 24 日，领导人峰会定于次日在布鲁塞尔举行。会议议程把入盟前景、伙伴落实改革和经济一体化放在同一框架下。西巴尔干增长计划通过改革与投资资金支持伙伴逐步进入欧盟单一市场，峰会拟评估这项计划的进展，以及还有哪些改革需要推进。",
+      "authority": {
+        "label": "欧洲理事会媒体通知",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/23/press-briefing-eu-western-balkans-summit-of-25-november-2026/",
+        "keyword": "通知正文，检索“Tuesday, 24 November 2026”"
+      },
+      "timeline": [
+        {
+          "date": "2023 年",
+          "text": "欧盟启动西巴尔干增长计划，把扩大单一市场准入、区域合作和支持改革结合起来。"
+        },
+        {
+          "date": "2025 年 12 月",
+          "text": "上一次布鲁塞尔峰会评估伙伴逐步融入欧盟单一市场的进展。"
+        },
+        {
+          "date": "2026 年 11 月 23 日",
+          "text": "欧洲理事会发布媒体通知，排定次日的会前吹风。"
+        },
+        {
+          "date": "11 月 25 日 · 峰会原定日",
+          "text": "官方议程把入盟前景、改革进度及增长计划列为拟讨论事项。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "956be08cd03bdaf5",
+      "title": "评论｜英伟达高管风波折射硅谷的明星创始人文化",
+      "topic": "AI",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T18:12+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "《世界报》专栏作者 Stéphane Lauer 借英伟达的高管风波讨论硅谷的公司治理。黄仁勋离任后得到多位科技界同行支持，作者把这些声援视为硅谷信任明星创始人个人判断的一种表现。英伟达向美国证券交易委员会提交的 8-K 确认董事会已恢复黄仁勋的职务。专栏提出的治理问题是，企业把声誉和战略高度系于一位领导者时，董事会怎样保留独立监督的空间。",
+      "authority": {
+        "label": "英伟达 8-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+        "keyword": "Item 5.02 · reinstated Jen-Hsun Huang"
+      },
+      "timeline": [
+        {
+          "date": "11 月 11 日",
+          "text": "英伟达董事会接受黄仁勋辞职，此后科技界出现公开声援。"
+        },
+        {
+          "date": "11 月 22 日",
+          "text": "据英伟达 8-K，董事会决定恢复黄仁勋的三项职务。"
+        },
+        {
+          "date": "11 月 23 日 · 评论刊发",
+          "text": "Lauer 从同行声援出发，讨论创始人声望与董事会制衡。"
+        }
+      ],
+      "section": "B1"
+    },
+    {
+      "id": "dd9fda4a1383af7f",
+      "title": "欧盟理事会通过关于最外围地区新战略的结论",
+      "topic": "政治",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-11-23T19:13+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "欧盟理事会通过了针对最外围地区的新战略结论。战略覆盖法属圭亚那、亚速尔群岛、加那利群岛等欧盟地区，重点回应交通距离远、经济依赖少数行业以及极端天气带来的挑战。欧委会提出按各地需求调整部分农业、渔业、移民和税务规则，理事会则支持审查适用于这些地区的欧盟法规，并在必要时考虑修订。后续要看具体法规审查如何落地。",
+      "authority": {
+        "label": "欧盟理事会通报",
+        "url": "https://www.consilium.europa.eu/cs/press/press-releases/2026/11/23/council-approves-conclusions-on-the-new-strategic-vision-for-the-eu-s-outermost-regions/",
+        "keyword": "通报正文，检索“French Guiana”“economic dependency on a few products”“scrutinising legislation”"
+      },
+      "timeline": [
+        {
+          "date": "2022 年",
+          "text": "欧委会发布上一轮关于最外围地区的战略文件。"
+        },
+        {
+          "date": "2026 年 9 月 10 日",
+          "text": "欧委会提交新的战略构想，并配套提出有针对性的法规调整。"
+        },
+        {
+          "date": "11 月 23 日",
+          "text": "欧盟理事会通过相关结论，回应欧委会的提案并支持继续审查相关规则。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "73647bec7d9ba015",
+      "title": "国际眼科及癌病创新药械研发合作平台在港成立",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-23T21:52:04+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "国际眼科及癌病创新药械研发合作平台在香港成立，由国际癌病防治医学会、香港对外交流友好协会和《亚太眼科医学杂志》共同创办。成立典礼上，平台启动国际多中心临床试验合作联盟，着眼于让不同地区的大学、医院和科研机构一起开展临床研究及药械合作。据新华社报道，已有来自近 20 个国家和地区的 33 所相关机构响应加入。",
+      "authority": {
+        "label": "香港特区政府成立典礼致辞",
+        "url": "https://www.info.gov.hk/gia/general/202611/23/P2026112300423.htm",
+        "keyword": "official inauguration of TRIPOD · cross-sector and cross-region collaborative network"
+      },
+      "timeline": [
+        {
+          "date": "成立筹备阶段",
+          "text": "三家发起机构组建专注于眼科及肿瘤创新药械的跨区域合作平台。"
+        },
+        {
+          "date": "11 月 23 日 · 成立典礼",
+          "text": "平台在香港正式成立，港方以跨地区临床验证需求说明设立背景。"
+        },
+        {
+          "date": "11 月 23 日 · 联盟启动",
+          "text": "平台在典礼上启动国际多中心临床试验合作联盟。新华社报道了已有机构响应的情况。"
+        }
+      ],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/73647bec7d9ba015.jpg",
+        "caption": "国际眼科及癌病创新药械研发合作平台在香港举行成立典礼。",
+        "credit": "图源：香港特区政府新闻公报",
+        "aspect": "landscape"
+      }
+    },
+    {
+      "id": "24d7f7364c15d7f4",
+      "title": "习近平新时代中国特色社会主义思想海外研究国际论坛（2026）埃塞俄比亚专题论坛在亚的斯亚贝巴举行",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-23T22:26:16+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "这场埃塞俄比亚专题论坛在亚的斯亚贝巴举行，由中国社会科学院西亚非洲研究所（中国非洲研究院）和中国非洲研究院—亚的斯亚贝巴大学中非研究中心共同承办。来自中国及非洲多国的学者围绕中国减贫经验、中非如何开展经验交流以及适合实践的路径展开讨论。与会专家提出，由中非智库加强学术协作，继续研究怎样把交流成果用于各地的发展实践。",
+      "authority": {
+        "label": "新华社报道",
+        "url": "https://www.news.cn/world/20261123/965470beb6404b26b9c943dacd8064ff/c.html",
+        "keyword": "中非减贫经验交流与实践路径"
+      },
+      "timeline": [
+        {
+          "date": "11 月 21 日 · 论坛举行",
+          "text": "中埃研究机构在亚的斯亚贝巴组织专题论坛，议题为中非减贫经验与实践路径。"
+        },
+        {
+          "date": "11 月 21 日 · 研讨",
+          "text": "与会者分享减贫经验，并提出通过更密切的智库合作推进交流成果落地。"
+        },
+        {
+          "date": "11 月 23 日",
+          "text": "新华社发稿，披露论坛议题及与会专家的提议。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "122c856fba7f257e",
+      "title": "特朗普称美国政府没有证据表明黄仁勋有不合法行为",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-23T22:40:06+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "据新华社报道，美国总统特朗普发文支持英伟达董事会恢复黄仁勋的首席执行官职务，并称美国政府认为其回归不会带来国家安全风险。他还转述美国司法部长的说法，称政府掌握的证据不足以证明黄仁勋有违法行为。英伟达另外披露，董事会作出复任决定的同时，负责此前调查的独立董事委员会将继续工作。",
+      "authority": {
+        "label": "英伟达复任 8-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+        "keyword": "Item 5.02 · On November 22 · reinstated Jen-Hsun Huang"
+      },
+      "timeline": [
+        {
+          "date": "11 月 11 日",
+          "text": "英伟达董事会接受黄仁勋辞去总裁、首席执行官和董事职务。"
+        },
+        {
+          "date": "11 月 22 日",
+          "text": "据英伟达向美国证券交易委员会提交的 8-K，董事会决定让黄仁勋恢复三项职务。"
+        },
+        {
+          "date": "11 月 23 日",
+          "text": "公司发布复任消息。新华社当日报道特朗普公开表态支持，并转述其对安全风险和违法证据的说法。"
+        }
+      ],
+      "section": "B1"
+    },
+    {
+      "id": "5d8099fda15aae41",
+      "title": "外交部：中方愿积极支持尼方开展泥石流灾后重建工作",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-23T22:53:36+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "尼泊尔北部发生大规模泥石流后，中国外交部表示愿在前期紧急援助基础上支持当地重建。郭嘉昆介绍，中方已提供现汇和五批紧急援助物资，派出二十余名隧道救援及法医鉴定专家，并持续共享气象、水文和地质资料。记者提到尼方计划开会筹措重建资金。中方回应的重点是帮助灾区恢复生产生活，以及提升尼方未来的防灾减灾能力。",
+      "authority": {
+        "label": "外交部会后答问",
+        "url": "https://www.mfa.gov.cn/fyrbt_673021/jzhsl_673025/202611/t20261123_12065449.shtml",
+        "keyword": "路透社记者会后问及"
+      },
+      "timeline": [
+        {
+          "date": "泥石流发生后",
+          "text": "中方宣布向受灾地区提供紧急援助，并开展救援合作。"
+        },
+        {
+          "date": "紧急救助阶段",
+          "text": "援助陆续包括现汇、应急物资、专业人员和灾害监测数据。"
+        },
+        {
+          "date": "11 月 23 日 · 记者会后答问",
+          "text": "围绕尼泊尔的重建筹资及预警合作，中方表态愿进一步支持灾后重建和防灾减灾。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "c53fe0d41628f410",
+      "title": "丁薛祥会见新加坡国务资政李显龙",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-23T23:01:29+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "summary": "丁薛祥在新加坡会见国务资政李显龙，提出加强沟通协调、拓展人工智能领域合作。当天上午，他和新加坡副总理颜金勇共同主持了第 22 次中新双边合作联合委员会会议，也主持了苏州工业园、天津生态城和中新（重庆）战略性互联互通示范项目的联合协调会议。新加坡外交部称，联合委员会会议公布了 29 项谅解备忘录或协议。李显龙在会见中提出，两国可继续寻找新的合作方向。",
+      "authority": {
+        "label": "新加坡外交部通报",
+        "url": "https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/22nd-joint-council-for-bilateral-cooperation-and-related-joint-steering-council-meetings-in-singapore/",
+        "keyword": "22nd Joint Council for Bilateral Cooperation · 29 Memoranda of Understanding"
+      },
+      "timeline": [
+        {
+          "date": "访问前的亚太经合组织会议期间",
+          "text": "据李显龙在会见中的回顾，黄循财赴华出席会议，并与中方领导人讨论下一阶段合作。"
+        },
+        {
+          "date": "11 月 23 日 · 机制会议前",
+          "text": "新加坡外交部说，丁薛祥与颜金勇先举行了双边会谈。"
+        },
+        {
+          "date": "11 月 23 日 · 上午",
+          "text": "双方共同主持中新双边合作机制会议，推进自贸安排、互联互通及项目合作。"
+        },
+        {
+          "date": "11 月 23 日 · 会见",
+          "text": "丁薛祥会见李显龙，提出拓展人工智能合作。"
+        }
+      ],
+      "section": "C1"
+    },
+    {
+      "id": "b232ca20ccef81ab",
+      "title": "中国外汇交易中心公布11月23日人民币汇率中间价",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-11-23T09:25:08+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 1.0,
+      "summary": "中国外汇交易中心受中国人民银行授权公布银行间外汇市场的人民币汇率中间价，作为当日银行间即期外汇交易的基准。11 月 23 日，每美元、欧元、港元分别折合 6.7120、7.3496 和 0.85630 元人民币，日元按每百单位报价，为 4.2152 元人民币。公告还列出反向报价，例如 1 元人民币兑 201.04 韩元，比较不同币种时要先核对报价方向和单位。",
+      "authority": {
+        "label": "人民银行汇率中间价公告",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026112309060870927/index.html",
+        "keyword": "1美元对人民币6.7120元"
+      },
+      "timeline": [
+        {
+          "date": "2014 年 7 月",
+          "text": "人民银行公布通知，明确授权中国外汇交易中心发布每日中间价，供银行间即期外汇市场使用。"
+        },
+        {
+          "date": "11 月 23 日 · 当日公告",
+          "text": "交易中心公布多种货币的中间价。按公告的写法，美元和欧元以一单位外币计价，日元以一百单位计价。"
+        }
+      ],
+      "section": "A2",
+      "graphic": {
+        "variant": "rates",
+        "kicker": "外汇牌价 · 银行间即期基准",
+        "title": "11 月 23 日人民币汇率中间价一览",
+        "subtitle": "中国人民银行授权中国外汇交易中心于工作日 09:15 公布",
+        "rates": [
+          {
+            "pair": "美元 / 人民币",
+            "code": "USD/CNY",
+            "rate": "6.7120",
+            "unit": "每 1 美元"
+          },
+          {
+            "pair": "欧元 / 人民币",
+            "code": "EUR/CNY",
+            "rate": "7.3496",
+            "unit": "每 1 欧元"
+          },
+          {
+            "pair": "港元 / 人民币",
+            "code": "HKD/CNY",
+            "rate": "0.85630",
+            "unit": "每 1 港元"
+          },
+          {
+            "pair": "日元 / 人民币",
+            "code": "100 JPY/CNY",
+            "rate": "4.2152",
+            "unit": "每百日元"
+          },
+          {
+            "pair": "人民币 / 韩元",
+            "code": "CNY/KRW",
+            "rate": "201.04",
+            "unit": "每 1 人民币（反向）"
+          }
+        ],
+        "footnote": "核验出处：中国人民银行汇率中间价公告"
+      }
+    },
+    {
+      "id": "b06ffe893056be0a",
+      "title": "2026年11月23日外交部发言人郭嘉昆主持例行记者会",
+      "topic": "政治",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-11-23T22:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 1.0,
+      "summary": "外交部宣布，荷兰外交大臣贝伦德森于 11 月 23 日至 25 日访华，这是他就任后首次访华，中方希望就双边关系和国际地区问题深入交流。对于刚结束的安塔利亚气候大会，发言人说会议在公正转型、减缓、适应和资金等议题上作出决定，政治决定未达成共识。记者会也谈到中国—东盟关系，发言人表示自贸区 3.0 版升级议定书即将生效。",
+      "authority": {
+        "label": "外交部记者会实录",
+        "url": "https://www.mfa.gov.cn/fyrbt_673021/jzhsl_673025/202611/t20261123_12065449.shtml",
+        "keyword": "最终未能就政治决定达成共识"
+      },
+      "timeline": [
+        {
+          "date": "2021 年 11 月 22 日",
+          "text": "中国和东盟宣布将双方关系提升为全面战略伙伴关系，此次记者会在相关五周年背景下回顾合作。"
+        },
+        {
+          "date": "2025 年 10 月 28 日",
+          "text": "中国—东盟自贸区 3.0 版升级议定书签署。"
+        },
+        {
+          "date": "2026 年 11 月 22 日",
+          "text": "按外交部通报，联合国气候大会 COP31 在土耳其安塔利亚闭幕。"
+        },
+        {
+          "date": "11 月 23 日 · 记者会",
+          "text": "外交部发布贝伦德森访华安排，答问涉及 COP31 会议成果以及中国—东盟经贸规则进展。"
+        }
+      ],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/b06ffe893056be0a.jpg",
+        "caption": "2026 年 11 月 23 日，外交部发言人郭嘉昆主持例行记者会。",
+        "credit": "图源：中华人民共和国外交部",
+        "aspect": "landscape"
+      },
+      "briefOnly": true
+    },
+    {
+      "id": "abcad04bc657db68",
+      "title": "巴西新一代左翼政治人物准备进入国会",
+      "topic": "政治",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "巴西新一届众议院将迎来一批年轻的左翼议员，其中包括在米纳斯吉拉斯州当选的劳工党人佩德罗·罗塞夫。总统选举随后进入第二轮，最高选举法院宣布卢拉以 51.79% 的有效票获得连任。《世界报》关注的是大选之后的立法：面对卢拉政府提出的削减开支方案，这批新议员希望继续推动竞选承诺兑现，财政取舍因此成为他们就任后将面对的议题。",
+      "authority": {
+        "label": "巴西众议院新当选议员名单",
+        "url": "https://www.camara.leg.br/internet/agencia/infograficos-html5/eleicoes2026/novos-deputados.html",
+        "keyword": "Pedro Rousseff · PT · MG"
+      },
+      "timeline": [
+        {
+          "date": "10 月 4 日",
+          "text": "巴西举行首轮大选并选出联邦众议员，劳工党有新面孔进入当选名单。"
+        },
+        {
+          "date": "10 月 25 日",
+          "text": "巴西举行总统选举第二轮，最高选举法院宣布卢拉获胜。"
+        },
+        {
+          "date": "11 月 23 日 · 报道刊发",
+          "text": "《世界报》关注年轻新议员如何在预算约束下推动落实竞选承诺。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "51155f8bf0340597",
+      "title": "法国酒饮集团卡斯特陷入控制权争夺",
+      "topic": "政治",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T01:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "法国酒饮集团卡斯特内部的控制权争议，已具体落到董事会席位。集团关联公司 DF Holding 公布，皮埃尔·卡斯特之女罗米·卡斯特在 BIH、BIH Angola 和 BGI 三家非洲业务上层公司被解除董事职务。公告还回溯，她在 6 月已先后失去葡萄酒业务 Castel Vins 和 Somdia 的董事席位。《世界报》则从创始人接班和资产传承的角度报道这场权力变动。",
+      "authority": {
+        "label": "DF Holding 公司公告",
+        "url": "https://www.globenewswire.com/news-release/2026/11/03/3394405/0/en/removal-of-ms-romy-castel-from-all-her-directorships-within-the-companies-heading-the-castel-afrique-division-castel-group.html",
+        "keyword": "Three Castel Group companies held their General Meetings · 26 June 2026 · 30 June 2026"
+      },
+      "timeline": [
+        {
+          "date": "6 月 26 日",
+          "text": "据 DF Holding 后来披露，罗米·卡斯特在 Castel Vins 的董事职务被解除。"
+        },
+        {
+          "date": "6 月 30 日",
+          "text": "罗米·卡斯特在 Somdia 的董事职务被解除。"
+        },
+        {
+          "date": "11 月 3 日",
+          "text": "三家涉及非洲业务的公司召开股东会，DF Holding 公告她在三家公司的董事席位变动。"
+        },
+        {
+          "date": "11 月 23 日 · 报道刊发",
+          "text": "《世界报》把多次董事席位变动放到卡斯特集团的控制权与传承问题中观察。"
+        }
+      ],
+      "section": "A2"
+    },
+    {
+      "id": "8ffbc49742f2c526",
+      "title": "回顾｜马斯克曾借科幻电影谈人工智能失控风险",
+      "topic": "AI",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T02:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "《世界报》回顾，马斯克早在 2017 年就曾发帖提到科幻片《巨人：福宾计划》的结尾。影片里的计算机脱离人类控制，成为他谈论人工智能风险的参照。多年后，马斯克创办的 xAI 将用于模型训练的超级计算机也命名为 Colossus。报道把这段早期公开表态和他后来投入大规模 AI 训练设施的经历放回同一条时间线。",
+      "authority": {
+        "label": "xAI Colossus 项目页",
+        "url": "https://x.ai/colossus",
+        "keyword": "AI training system"
+      },
+      "timeline": [
+        {
+          "date": "1970 年",
+          "text": "约瑟夫·萨金特执导的科幻电影《巨人：福宾计划》上映。"
+        },
+        {
+          "date": "2017 年 1 月 16 日",
+          "text": "马斯克发帖写到重看这部电影的结尾，后来被该报道引用。"
+        },
+        {
+          "date": "2024 年 10 月",
+          "text": "英伟达当时的新闻稿已记载 xAI 建成 Colossus，并将其用于人工智能模型训练。"
+        },
+        {
+          "date": "11 月 23 日 · 报道刊发",
+          "text": "《世界报》把马斯克谈论科幻片的早期发帖和后来建成的同名 AI 训练设施并置回顾。"
+        }
+      ],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/8ffbc49742f2c526.jpg",
+        "caption": "xAI Colossus 超算基础设施合作视觉（2024 年官方新闻稿资料图）。",
+        "credit": "图源：NVIDIA 官方新闻稿",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "9e2e006e90e6afdc",
+      "title": "观察｜英国脱欧与特朗普首次胜选之后，新自由主义走向何处？",
+      "topic": "政治",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T03:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "《世界报》作者 Youness Bousenna 把 2016 年英国脱欧公投和特朗普首次赢得美国总统选举放在一起，回顾这两个政治转折如何引出关于新自由主义的争论。文章讨论的是更长周期的经济观念变化，特别是过去长期居于主导地位的政策思路，是否随着选民对现行秩序的质疑而失去原有的影响力。",
+      "authority": {
+        "label": "英国政府脱欧公投记录",
+        "url": "https://www.gov.uk/government/topical-events/eu-referendum",
+        "keyword": "On Thursday 23 June 2016 · voted to leave"
+      },
+      "timeline": [
+        {
+          "date": "2016 年 6 月 23 日",
+          "text": "英国举行欧盟成员身份公投，选民投票决定离开欧盟。"
+        },
+        {
+          "date": "2016 年 11 月",
+          "text": "美国举行总统选举，特朗普赢得该届大选。"
+        },
+        {
+          "date": "11 月 23 日 · 文章刊发",
+          "text": "Bousenna 回顾这两件事引发的争论，追问它们是否构成经济政策观念的转折点。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "2da58d80dbaa873c",
+      "title": "伊斯坦布尔数千人游行，抗议当局接管亲反对派媒体",
+      "topic": "政治",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T06:58+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "数千人在伊斯坦布尔贝希克塔什区游行，要求保障新闻自由。此前，警方搜查了亲反对派的 Sözcü TV 及其媒体集团总部，电视台方面确认多名高管被拘，当局委派托管人接管电视台及集团旗下新闻网站。集团律师质疑搜查所依据的旧案。《欧洲新闻台》报道，此前约一个月，另一家亲反对派电视台 Halk TV 也遭警方搜查并被委派管理人。",
+      "authority": {
+        "label": "搜查及电视台回应",
+        "url": "https://www.euronews.com/2026/11/17/police-raid-turkish-pro-opposition-broadcaster-sozcu-tv-carry-out-arrests",
+        "keyword": "17 November 2026 · Search was launched · Ersan Barkın · Halk TV"
+      },
+      "timeline": [
+        {
+          "date": "11 月 17 日前约一个月",
+          "text": "土耳其警方搜查 Halk TV 并实施托管，相关报道将其视为后续事件的背景。"
+        },
+        {
+          "date": "11 月 17 日",
+          "text": "警方搜查 Sözcü TV 及其媒体集团总部，多名工作人员被拘，电视台及网站由政府委派的托管人接管。"
+        },
+        {
+          "date": "11 月 22 日",
+          "text": "数千人在贝希克塔什区游行，公开表达对媒体接管的反对。"
+        }
+      ],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2da58d80dbaa873c.jpg",
+        "caption": "伊斯坦布尔贝希克塔什区数千名抗议者游行声援遭接管的亲反对派媒体。",
+        "credit": "图源：Turkish Minute",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "e3ec4329e9df04da",
+      "title": "评论｜也门干预的历史挫败让沙特的盟友有所顾虑",
+      "topic": "政治",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T07:58+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "历史学家让-皮埃尔·菲利于在《世界报》专栏称，沙特争取土耳其、埃及和叙利亚参与对胡塞武装的行动面临困难。作者把盟友的顾虑放回外部势力在也门历次介入遇挫的背景中，也强调应理解胡塞武装自身的地方政治动机。沙特领导的联军于 2015 年介入也门冲突，联合国在 2022 年曾斡旋全国停火，这段历史为理解也门冲突中军事介入与谈判两类路径提供了背景。",
+      "authority": {
+        "label": "联合国也门问题专家组报告",
+        "url": "https://www.ohchr.org/Documents/HRBodies/HRCouncil/GEE-Yemen/A_HRC_42_CRP_1.PDF",
+        "keyword": "报告正文 · The involvement of the international coalition in March 2015"
+      },
+      "timeline": [
+        {
+          "date": "2015 年 3 月",
+          "text": "沙特领导的联军介入也门冲突。"
+        },
+        {
+          "date": "2022 年 4 月 2 日",
+          "text": "联合国斡旋的为期两个月的也门全国停火开始。"
+        },
+        {
+          "date": "2026 年 11 月 23 日 · 评论刊发",
+          "text": "菲利于结合当前沙特争取伙伴的处境，讨论胡塞武装及各方的行动动机。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "41578cc3861647e5",
+      "title": "梅拉特·基罗斯当选美国首位进入国会的 Z 世代女性",
+      "topic": "政治",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T08:25+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "梅拉特·基罗斯赢得科罗拉多州第一国会选区的联邦众议员选举。选区以丹佛为主，民主党在当地的党内初选已出现一次重要换人。基罗斯以世代更替为竞选主题，击败了自 1997 年起担任该席位的黛安娜·德盖特，之后在普选中击败共和党及无党籍候选人。她的竞选团队称，她是首位当选美国国会议员的 Z 世代女性。",
+      "authority": {
+        "label": "丹佛选务处发布的计票结果",
+        "url": "https://www.coloradosos.gov/pubs/elections/Results/ENR/files/Denver.pdf",
+        "keyword": "PDF 第 2 页 · District 1 · Melat Kiros"
+      },
+      "timeline": [
+        {
+          "date": "1997 年起",
+          "text": "黛安娜·德盖特长期担任代表丹佛等地区的联邦众议员。"
+        },
+        {
+          "date": "2026 年 6 月 30 日",
+          "text": "基罗斯在民主党初选中战胜德盖特，获得普选资格。"
+        },
+        {
+          "date": "11 月 3 日",
+          "text": "普选中，基罗斯赢得科罗拉多州第一国会选区。"
+        },
+        {
+          "date": "11 月 17 日",
+          "text": "基罗斯与其他新当选众议员到华盛顿参加办公室抽签，为次年 1 月就职作准备。"
+        },
+        {
+          "date": "11 月 23 日 · 报道刊发",
+          "text": "《世界报》回顾她在初选和普选两场竞争中走到国会门前的经历。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "ec9ae250e11d82e9",
+      "title": "丹麦最高龄者曾加入纳粹党，出版商停止接受其传记新订单",
+      "topic": "政治",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T17:11+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "据媒体对丹麦历史名册的核对，112 岁的基尔斯滕·施瓦尔贝在德国占领丹麦期间加入丹麦纳粹党。她向丹麦电视台确认曾入党，称当时听从丈夫的建议。争议由 10 月出版的传记引发，书里写到占领时期，却没有交代她当时的党内活动。丹麦媒体随后依据档案披露她还担任过地方党内职务。出版商 Gyldendal 停止接受新订单，已经进货的书店可自行处理库存。",
+      "authority": {
+        "label": "《世界报》采访报道",
+        "url": "https://www.lemonde.fr/en/international/article/2026/11/23/at-112-years-old-denmark-s-oldest-living-person-is-a-former-nazi_6787156_4.html",
+        "keyword": "Published on November 23 · first revelations · acting section leader"
+      },
+      "timeline": [
+        {
+          "date": "1941 年",
+          "text": "据丹麦《基督日报》核查，德国占领丹麦期间，施瓦尔贝加入丹麦纳粹党。"
+        },
+        {
+          "date": "2026 年 10 月 16 日",
+          "text": "传记出版后，《基督日报》率先公布党籍记录，引发对书中历史叙述的争议。"
+        },
+        {
+          "date": "11 月 16 日",
+          "text": "据《世界报》引述，丹麦调查媒体 Frihedsbrevet 从国家档案中查到她曾担任地方党内职务。"
+        },
+        {
+          "date": "11 月 19 日至 20 日",
+          "text": "出版商 Gyldendal 停止接受传记新订单，次日向 Ritzau 确认已进货的书店可自行决定如何处理库存。"
+        },
+        {
+          "date": "11 月 23 日 · 报道刊发",
+          "text": "《世界报》梳理档案发现、当事人回应及出版方决定。"
+        }
+      ],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "4d0f1e812d5ca411",
+      "title": "西班牙首相桑切斯选前提议向财富超过 1 亿欧元者征税",
+      "topic": "政治",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T20:21+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "西班牙首相佩德罗·桑切斯在竞选最后一个星期一提出，对财富超过 1 亿欧元者征税，拟把收入用于保障性住房、养老金和育儿补助。按《国家报》引述，执政的工人社会党随后估算每年可筹得 20 亿欧元。此前党纲提到的是推动全球最低巨额财富税。此次公布的是国内税收提案，具体税率和计税办法仍待公布。",
+      "authority": {
+        "label": "西班牙《国家报》及本人帖文",
+        "url": "https://elpais.com/economia/2026-11-23/sanchez-propone-un-impuesto-para-ultrarricos-con-fortunas-superiores-a-100-millones-de-euros.html",
+        "keyword": "Proponemos un impuesto a las fortunas · no tiene de momento más concreción"
+      },
+      "timeline": [
+        {
+          "date": "竞选纲领公布时",
+          "text": "西班牙工人社会党主张推动对巨额财富设立全球最低税。"
+        },
+        {
+          "date": "11 月 23 日 · 桑切斯提出方案",
+          "text": "他公布 1 亿欧元门槛，并列举住房、养老金及育儿补助等资金用途。"
+        },
+        {
+          "date": "11 月 23 日 · 党方随后回应",
+          "text": "工人社会党提出约每年 20 亿欧元的预估收入。"
+        }
+      ],
+      "section": "A2",
+      "media": {
+        "kind": "photo",
+        "src": "./media/4d0f1e812d5ca411.jpg",
+        "caption": "资料图：欧美关于对富豪群体征税议题的公众示威（西班牙《国家报》报道配图）。",
+        "credit": "图源：西班牙《国家报》",
+        "aspect": "landscape"
+      }
+    },
+    {
+      "id": "0be7905bca933ecf",
+      "title": "欧盟委员会调查可口可乐欧洲装瓶商是否限制跨境交易",
+      "topic": "财经",
+      "region": "海外",
+      "role": "导读",
+      "published": "2026-11-23T21:18+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 0.0,
+      "summary": "欧盟委员会正式调查可口可乐欧洲太平洋伙伴公司（CCEP）是否限制碳酸饮料和运动饮料的跨境批发。调查主要涉及超市等把饮料卖给消费者带离现场的客户。欧委会将核查的做法包括是否将批发折扣与限制出口挂钩，是否通过包装规格限制跨境流通，以及是否阻止部分批发客户合并多个国家的采购量一起议价。欧委会将据调查结果判断这些做法是否违反欧盟竞争规则。",
+      "authority": {
+        "label": "欧委会正式立案公告",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2530/IP_26_2530_EN.pdf",
+        "keyword": "PDF 第 1 页 · IP/26/2530 · wholesale price reductions · multi-country basis"
+      },
+      "timeline": [
+        {
+          "date": "被调查的业务阶段",
+          "text": "欧委会把关注点放在 CCEP 向部分欧洲零售渠道提供饮料的跨境批发业务。"
+        },
+        {
+          "date": "11 月 23 日 · 欧委会立案",
+          "text": "欧委会公布调查范围，列出可能妨碍商品跨境流通与跨国议价的做法。"
+        },
+        {
+          "date": "后续调查阶段",
+          "text": "欧委会将进一步核查这些做法及其对竞争的影响。"
+        }
+      ],
+      "section": "A2"
+    }
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 4,
+      "inspected": 54
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 0,
+      "inspected": 9
+    },
+    {
+      "id": "gov",
+      "name": "中国政府网",
+      "section": "Latest Releases",
+      "url": "https://english.www.gov.cn/policies/latestreleases/",
+      "status": "正常",
+      "count": 0,
+      "inspected": 13
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 1,
+      "inspected": 8
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际 · 即时新闻",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 9,
+      "inspected": 23
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0,
+      "inspected": 15
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Statistical press releases",
+      "url": "https://www.ecb.europa.eu/rss/statpress.html",
+      "status": "正常",
+      "count": 0,
+      "inspected": 15
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/rss/news/press.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": 403
+    },
+    {
+      "id": "eu",
+      "name": "欧盟理事会",
+      "section": "Press releases",
+      "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
+      "status": "正常",
+      "count": 5,
+      "inspected": 20
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0,
+      "inspected": 25
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 0,
+      "inspected": 1422
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0,
+      "inspected": 24
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "News",
+      "url": "https://deepmind.google/blog/",
+      "status": "正常",
+      "count": 0,
+      "inspected": 24
+    },
+    {
+      "id": "lemonde-world",
+      "name": "《世界报》",
+      "section": "International",
+      "url": "https://www.lemonde.fr/en/international/rss_full.xml",
+      "status": "正常",
+      "count": 12,
+      "inspected": 20
+    },
+    {
+      "id": "lemonde-economy",
+      "name": "《世界报》",
+      "section": "World Economy",
+      "url": "https://www.lemonde.fr/en/world-economy/rss_full.xml",
+      "status": "正常",
+      "count": 1,
+      "inspected": 20
+    },
+    {
+      "id": "lemonde-asia",
+      "name": "《世界报》",
+      "section": "Asia Pacific",
+      "url": "https://www.lemonde.fr/en/asia-and-pacific/rss_full.xml",
+      "status": "正常",
+      "count": 0,
+      "inspected": 20
+    },
+    {
+      "id": "lemonde-ai",
+      "name": "《世界报》",
+      "section": "Artificial Intelligence",
+      "url": "https://www.lemonde.fr/en/artificial-intelligence/rss_full.xml",
+      "status": "正常",
+      "count": 4,
+      "inspected": 20
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "section": "账号白名单",
+      "url": "https://docs.x.ai/developers/tools/x-search",
+      "status": "待配置",
+      "count": 0
+    }
+  ]
+}

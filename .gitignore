@@ -1,0 +1,12 @@
+node_modules/
+dist/
+logs/
+verify/
+.env
+.DS_Store
+*.tsbuildinfo
+__pycache__/
+*.pyc
+data/*.sqlite3-journal
+data/*.sqlite3-wal
+data/*.sqlite3-shm

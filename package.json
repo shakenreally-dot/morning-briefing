@@ -1,0 +1,35 @@
+{
+  "name": "morning-brief-broadsheet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "prepare-data": "python3 scripts/prepare_issue.py",
+    "update-boards": "python3 scripts/fetch_market_and_arena.py",
+    "collect-today": "python3 scripts/daily_pipeline.py --preview",
+    "publish-daily": "bash scripts/run_daily_edition.sh"
+  },
+  "dependencies": {
+    "animejs": "^4.0.2",
+    "d3-geo": "^3.1.2",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/d3-geo": "^3.1.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.2"
+  }
+}

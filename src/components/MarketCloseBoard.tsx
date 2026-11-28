@@ -1,0 +1,279 @@
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, CalendarOff, TrendingDown, TrendingUp } from 'lucide-react';
+import { animate } from 'animejs';
+import type { MarketKey, MarketSnapshot } from '../types/news';
+import { EASE_EDITORIAL, prefersReducedMotion } from '../utils/motion';
+
+interface MarketCloseBoardProps {
+  data: MarketSnapshot | null;
+}
+
+function formatDateCN(iso: string): string {
+  if (!iso) return '';
+  const d = new Date(`${iso}T12:00:00+08:00`);
+  if (Number.isNaN(d.valueOf())) return iso;
+  return new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    weekday: 'short',
+  }).format(d);
+}
+
+export function MarketCloseBoard({ data }: MarketCloseBoardProps) {
+  const [activeKey, setActiveKey] = useState<MarketKey>('cn');
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const active = data?.markets.find((m) => m.key === activeKey) ?? data?.markets[0];
+
+  // OpenMotion Tab Switch micro-transition (200ms gentle opacity + 10px x-settle)
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el || prefersReducedMotion()) return;
+    animate(el, {
+      opacity: [0.35, 1],
+      translateX: [10, 0],
+      duration: 240,
+      ease: EASE_EDITORIAL,
+      onComplete: () => {
+        el.style.opacity = '';
+        el.style.transform = '';
+      },
+    });
+  }, [activeKey]);
+
+  if (!data || !active) return null;
+
+  const maxAbsSector = active.sectors.length
+    ? Math.max(...active.sectors.map((s) => Math.abs(s.pct)), 1)
+    : 1;
+
+  return (
+    <section
+      aria-label="昨日股市收盘行情"
+      className="mb-8 border border-[var(--rule-ink)] bg-[var(--paper-soft)]/70"
+    >
+      {/* Top Bar: Masthead Kicker + A股 / 美股 / 港股 Toggle Buttons */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-ink)] bg-[var(--paper-canvas)] px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="font-mono-num text-[11.5px] font-semibold tracking-[0.12em] uppercase text-[var(--accent-coral)]">
+            MARKET CLOSE · 昨日收盘行情
+          </span>
+          <span className="text-[13px] font-medium text-[var(--ink-primary)]">
+            {formatDateCN(data.asOfDate)}
+          </span>
+          {active.status === 'closed' ? (
+            <span className="border border-[var(--ink-muted)] bg-[var(--paper-card)] px-2 py-0.5 text-[11.5px] font-semibold text-[var(--ink-primary)]">
+              休市
+            </span>
+          ) : (
+            <span className="text-[12px] text-[var(--ink-muted)]">{active.sessionNote}</span>
+          )}
+        </div>
+
+        {/* Market Switcher Buttons */}
+        <div
+          className="inline-flex border border-[var(--rule-ink)] bg-[var(--paper-soft)] p-0.5"
+          role="tablist"
+          aria-label="切换股市市场"
+        >
+          {data.markets.map((market) => {
+            const isSelected = market.key === active.key;
+            return (
+              <button
+                key={market.key}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveKey(market.key)}
+                className={`relative px-3.5 py-1.5 text-[13px] transition-colors ${
+                  isSelected
+                    ? 'bg-[var(--ink-primary)] font-semibold text-[var(--on-dark)]'
+                    : 'text-[var(--ink-strong)] hover:bg-[var(--paper-card)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                <span>{market.label}</span>
+                {market.status === 'closed' && (
+                  <span
+                    className={`ml-1.5 text-[11px] ${
+                      isSelected ? 'text-[var(--accent-coral)]' : 'text-[var(--ink-soft)]'
+                    }`}
+                  >
+                    休市
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Active Market Content */}
+      <div ref={panelRef} role="tabpanel" className="p-4 sm:p-5">
+        {active.status === 'closed' ? (
+          <div className="flex flex-col items-center justify-center border border-dashed border-[var(--rule-strong)] bg-[var(--paper-canvas)] px-6 py-10 text-center">
+            <CalendarOff className="h-6 w-6 text-[var(--ink-muted)]" />
+            <div className="font-serif-headline mt-2.5 text-[1.5rem] font-semibold text-[var(--ink-primary)]">
+              {active.label}昨日休市
+            </div>
+            <p className="mt-1.5 max-w-lg text-[13.5px] text-[var(--ink-muted)]">
+              {active.closedReason || `${formatDateCN(data.asOfDate)}为非交易日，暂无当日收盘数据。`}
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Row 1: 4 Major Indices Strip */}
+            <div className="grid grid-cols-2 gap-px border border-[var(--rule-hairline)] bg-[var(--rule-hairline)] lg:grid-cols-4">
+              {active.indices.map((idx) => {
+                const isUp = idx.pct >= 0;
+                const colorClass = isUp ? 'text-[#b94a38]' : 'text-[#2f7d65]';
+                return (
+                  <div
+                    key={idx.symbol}
+                    className="bg-[var(--paper-canvas)] px-3.5 py-3 sm:px-4"
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-[13px] font-semibold text-[var(--ink-strong)]">
+                        {idx.name}
+                      </span>
+                      <span className="font-mono-num text-[11px] text-[var(--ink-soft)]">
+                        {idx.symbol}
+                      </span>
+                    </div>
+                    <div className="font-display mt-1.5 text-[1.5rem] font-semibold leading-tight text-[var(--ink-primary)]">
+                      {idx.close}
+                    </div>
+                    <div
+                      className={`mt-1 flex items-center gap-1.5 text-[13px] font-semibold ${colorClass}`}
+                    >
+                      {isUp ? (
+                        <TrendingUp className="h-3.5 w-3.5 shrink-0" />
+                      ) : (
+                        <TrendingDown className="h-3.5 w-3.5 shrink-0" />
+                      )}
+                      <span>
+                        {isUp ? '+' : ''}
+                        {idx.pct.toFixed(2)}%
+                      </span>
+                      <span className="font-normal text-[12px] opacity-85">({idx.change})</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Row 2: Two-Column Detail — Left: Major Sectors | Right: Intraday / Session News */}
+            <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-0">
+              {/* Left 5 cols: Major Sector Moves */}
+              <div className="lg:col-span-5 lg:border-r lg:border-[var(--rule-hairline)] lg:pr-6">
+                <div className="mb-3 flex items-baseline justify-between border-b border-[var(--rule-hairline)] pb-1.5">
+                  <h3 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                    主要板块涨跌幅
+                  </h3>
+                  <span className="text-[11.5px] text-[var(--ink-soft)]">红涨绿跌</span>
+                </div>
+
+                <ul className="space-y-2.5">
+                  {active.sectors.map((sec) => {
+                    const isUp = sec.pct >= 0;
+                    const widthPct = Math.max(8, Math.round((Math.abs(sec.pct) / maxAbsSector) * 100));
+                    return (
+                      <li key={sec.name} className="text-[13px]">
+                        <div className="mb-1 flex items-baseline justify-between gap-2">
+                          <div className="flex min-w-0 items-baseline gap-2">
+                            <span className="truncate font-medium text-[var(--ink-strong)]">
+                              {sec.name}
+                            </span>
+                            {sec.code && (
+                              <span className="text-[11px] text-[var(--ink-soft)]">{sec.code}</span>
+                            )}
+                            {sec.leader && (
+                              <span className="truncate text-[11.5px] text-[var(--ink-soft)]">
+                                领涨：{sec.leader}
+                              </span>
+                            )}
+                          </div>
+                          <span
+                            className={`shrink-0 font-semibold ${
+                              isUp ? 'text-[#b94a38]' : 'text-[#2f7d65]'
+                            }`}
+                          >
+                            {isUp ? '+' : ''}
+                            {sec.pct.toFixed(2)}%
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full bg-[var(--paper-card)]">
+                          <div
+                            className="h-full transition-all duration-300"
+                            style={{
+                              width: `${widthPct}%`,
+                              backgroundColor: isUp ? '#b94a38' : '#2f7d65',
+                            }}
+                          />
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              {/* Right 7 cols: Session News & Market Drivers */}
+              <div className="lg:col-span-7 lg:pl-6">
+                <div className="mb-3 flex items-baseline justify-between border-b border-[var(--rule-hairline)] pb-1.5">
+                  <h3 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                    昨日盘间与收盘要闻
+                  </h3>
+                  <span className="text-[11.5px] text-[var(--ink-soft)]">
+                    {active.english} BRIEF
+                  </span>
+                </div>
+
+                {active.news.length > 0 ? (
+                  <div className="divide-y divide-[var(--rule-hairline)]">
+                    {active.news.map((item, i) => (
+                      <article key={i} className="py-3 first:pt-0 last:pb-0">
+                        <div className="mb-1 flex items-center gap-2">
+                          <span className="border border-[var(--accent-coral)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent-coral)]">
+                            {item.tag}
+                          </span>
+                          <h4 className="text-[14.5px] font-semibold leading-snug text-[var(--ink-primary)]">
+                            {item.title}
+                          </h4>
+                        </div>
+                        <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--ink-body)]">
+                          {item.summary}
+                        </p>
+                        <div className="mt-1.5 text-[12px]">
+                          <a
+                            href={item.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-0.5 font-medium text-[var(--accent-coral)] hover:underline"
+                          >
+                            <span>权威出处：{item.sourceLabel}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="py-4 text-[13.5px] text-[var(--ink-muted)]">
+                    暂无当日盘间异动摘要，可结合上方指数与板块涨幅查阅下方财经报道。
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Footer Attribution */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--rule-hairline)] pt-2.5 text-[11.5px] text-[var(--ink-soft)]">
+              <span>{active.sourceNote}</span>
+              <span>休市日将自动切换为「休市」提示 · 数据日期：{active.tradingDate}</span>
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}

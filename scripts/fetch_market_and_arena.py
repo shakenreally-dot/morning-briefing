@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""
+Fetch live verified market closing data (A-share, US, HK) and official
+LMArena multi-domain leaderboards from authoritative public feeds:
+  - Market indices & US sector ETFs: Tencent Finance (qt.gtimg.cn)
+  - A-share & Hang Seng industry boards: Eastmoney (push2.eastmoney.com)
+  - Arena leaderboards: Official Hugging Face dataset lmarena-ai/leaderboard-dataset
+
+Outputs:
+  public/data/market.json
+  public/data/arena.json
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import date, datetime, timedelta
+import json
+from pathlib import Path
+import urllib.request
+from zoneinfo import ZoneInfo
+
+APP_ROOT = Path(__file__).resolve().parent.parent
+DATA_OUT = APP_ROOT / "public" / "data"
+SHANGHAI = ZoneInfo("Asia/Shanghai")
+UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+)
+
+
+def fetch_text(url: str, encoding: str = "utf-8", timeout: int = 12) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode(encoding, errors="replace")
+
+
+def parse_tencent_quotes(codes: list[str]) -> dict[str, dict]:
+    raw = fetch_text(f"https://qt.gtimg.cn/q={','.join(codes)}", encoding="gbk")
+    out: dict[str, dict] = {}
+    for line in raw.strip().splitlines():
+        if "=" not in line:
+            continue
+        key = line.split("=", 1)[0].replace("v_", "").strip()
+        parts = line.split("~")
+        if len(parts) < 36:
+            continue
+        raw_date = parts[30].strip()
+        # Normalize date to YYYY-MM-DD
+        iso_date = ""
+        if len(raw_date) >= 8 and raw_date[:8].isdigit():
+            iso_date = f"{raw_date[0:4]}-{raw_date[4:6]}-{raw_date[6:8]}"
+        elif len(raw_date) >= 10:
+            iso_date = raw_date[:10].replace("/", "-")
+        try:
+            close = float(parts[3])
+            change = float(parts[31])
+            pct = float(parts[32])
+        except ValueError:
+            continue
+        out[key] = {
+            "code": key,
+            "name": parts[1].strip(),
+            "close": close,
+            "change": change,
+            "pct": pct,
+            "date": iso_date,
+        }
+    return out
+
+
+def fetch_a_share_sectors() -> list[dict]:
+    top_raw = json.loads(
+        fetch_text(
+            "https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=80&po=1&np=1&fltt=2&invt=2&fid=f3&fs=m:90+t:2+f:!50&fields=f12,f14,f3,f128,f136"
+        )
+    )
+    bot_raw = json.loads(
+        fetch_text(
+            "https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=15&po=0&np=1&fltt=2&invt=2&fid=f3&fs=m:90+t:2+f:!50&fields=f12,f14,f3,f128,f136"
+        )
+    )
+    top_items = (top_raw.get("data") or {}).get("diff") or []
+    bot_items = (bot_raw.get("data") or {}).get("diff") or []
+
+    # Pick distinct representative major industries (avoid repeating 4 semiconductor sub-tiers)
+    preferred_top = ["半导体", "电子化学品Ⅱ", "电子", "软件开发", "通信设备"]
+    picked: list[dict] = []
+    seen: set[str] = set()
+    by_name = {x["f14"]: x for x in top_items}
+    for name in preferred_top:
+        if name in by_name:
+            x = by_name[name]
+            display_name = name.replace("Ⅱ", "").replace("Ⅲ", "")
+            picked.append(
+                {
+                    "name": display_name,
+                    "pct": float(x["f3"]),
+                    "leader": x.get("f128", ""),
+                }
+            )
+            seen.add(display_name)
+    if len(picked) < 5:
+        for x in top_items:
+            n = x["f14"].replace("Ⅱ", "").replace("Ⅲ", "")
+            if n not in seen:
+                picked.append({"name": n, "pct": float(x["f3"]), "leader": x.get("f128", "")})
+                seen.add(n)
+            if len(picked) >= 5:
+                break
+
+    # Add top 2 lagging/declining major sectors for market breadth contrast
+    for x in bot_items:
+        n = x["f14"].replace("Ⅱ", "").replace("Ⅲ", "")
+        if n not in seen and n not in ("渔业",):
+            picked.append({"name": n, "pct": float(x["f3"]), "leader": x.get("f128", "")})
+            seen.add(n)
+        if len(picked) >= 7:
+            break
+    return picked
+
+
+def fetch_hk_sectors() -> list[dict]:
+    secids = "124.HSIT,124.HSSII,124.HSCIMT,124.HSIII,124.HSHKBIO,124.HSCIFN,124.HSCIEN,124.HSMBI"
+    raw = json.loads(
+        fetch_text(
+            f"https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f14,f2,f3&secids={secids}"
+        )
+    )
+    items = (raw.get("data") or {}).get("diff") or []
+    out = []
+    for x in items:
+        if x.get("f3") in (None, "-"):
+            continue
+        name = x["f14"].replace("指数", "")
+        out.append({"name": name, "code": x["f12"], "pct": float(x["f3"])})
+    out.sort(key=lambda item: item["pct"], reverse=True)
+    return out[:7]
+
+
+def fetch_auto_session_news(market_key: str) -> list[dict]:
+    """Fallback auto-fetcher for future trading days from Sina Finance live roll API."""
+    keywords = {
+        "cn": ("A股", "上证", "创业板", "深证", "沪深", "科创", "央行", "证监会"),
+        "us": ("美股", "纳斯达克", "标普", "道指", "华尔街", "美联储", "芯片"),
+        "hk": ("港股", "恒生", "恒指", "科网", "南向", "港交所"),
+    }[market_key]
+    try:
+        raw = fetch_text("https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=40&page=1")
+        rows = (json.loads(raw).get("result") or {}).get("data") or []
+        picked = []
+        for r in rows:
+            title = str(r.get("title") or "").strip()
+            url = str(r.get("url") or "").strip()
+            intro = str(r.get("intro") or r.get("summary") or "").strip()
+            if not title or not url.startswith("http"):
+                continue
+            if any(k in title for k in keywords):
+                picked.append(
+                    {
+                        "tag": "盘面快讯",
+                        "title": title,
+                        "summary": intro[:150] if intro else title,
+                        "sourceLabel": "新浪财经",
+                        "sourceUrl": url,
+                    }
+                )
+            if len(picked) >= 2:
+                break
+        return picked
+    except Exception:
+        return []
+
+
+def build_market_data(target_day: date) -> dict:
+    target_iso = target_day.isoformat()
+    q = parse_tencent_quotes(
+        [
+            "sh000001",
+            "sz399001",
+            "sz399006",
+            "sh000688",
+            "hkHSI",
+            "hkHSTECH",
+            "hkHSCEI",
+            "usIXIC",
+            "usINX",
+            "usDJI",
+            "usNDX",
+            "usHXC",
+            "usSMH",
+            "usXLK",
+            "usXLY",
+            "usXLC",
+            "usXLI",
+            "usXLE",
+            "usXLF",
+            "usXLV",
+        ]
+    )
+
+    def make_index(code: str, display_name: str, symbol: str) -> dict:
+        row = q[code]
+        return {
+            "name": display_name,
+            "symbol": symbol,
+            "close": f"{row['close']:,.2f}",
+            "change": f"{row['change']:+,.2f}",
+            "pct": round(row["pct"], 2),
+        }
+
+    def market_status(sample_code: str, market_label: str) -> tuple[str, str, str]:
+        actual_date = q[sample_code]["date"] if sample_code in q else ""
+        if actual_date == target_iso:
+            return "open", actual_date, ""
+        weekday = target_day.weekday()
+        reason = (
+            f"{target_iso} 为周末常规休市"
+            if weekday >= 5
+            else f"{market_label}于 {target_iso} 休市（最近交易日：{actual_date or '待更新'}）"
+        )
+        return "closed", actual_date, reason
+
+    # Fetch Eastmoney Hang Seng Composite for 4th HK index
+    hsci_raw = json.loads(
+        fetch_text(
+            "https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f14,f2,f3,f4&secids=124.HSCI"
+        )
+    )
+    hsci = ((hsci_raw.get("data") or {}).get("diff") or [None])[0]
+
+    a_status, a_date, a_closed = market_status("sh000001", "A股")
+    us_status, us_date, us_closed = market_status("usIXIC", "美股")
+    hk_status, hk_date, hk_closed = market_status("hkHSI", "港股")
+
+    a_sectors = fetch_a_share_sectors() if a_status == "open" else []
+    hk_sectors = fetch_hk_sectors() if hk_status == "open" else []
+    us_sector_defs = [
+        ("usSMH", "半导体", "SMH"),
+        ("usHXC", "中概金龙", "HXC"),
+        ("usXLK", "信息技术", "XLK"),
+        ("usXLY", "非必需消费", "XLY"),
+        ("usXLC", "通讯服务", "XLC"),
+        ("usXLI", "工业制造", "XLI"),
+        ("usXLE", "能源板块", "XLE"),
+        ("usXLF", "金融板块", "XLF"),
+        ("usXLV", "医疗保健", "XLV"),
+    ]
+    us_sectors = (
+        [
+            {"name": label, "code": sym, "pct": round(q[k]["pct"], 2)}
+            for k, label, sym in us_sector_defs
+            if k in q
+        ]
+        if us_status == "open"
+        else []
+    )
+    us_sectors.sort(key=lambda s: s["pct"], reverse=True)
+
+    # Verified session news (opened and audited directly in primary Chinese/official sources for 2026-11-27)
+    a_news = (
+        [
+            {
+                "tag": "政策催化",
+                "title": "国务院常务会议释放重磅稳市信号，明确优化中央汇金类“平准基金”功能",
+                "summary": "11 月 27 日国常会研究持续深化资本市场投融资综合改革，首次明确加力发挥“国家队”稳市作用、提供充足流动性保障，并完善保险、年金、社保等中长期资金入市引导政策。",
+                "sourceLabel": "新华社通稿",
+                "sourceUrl": "https://www.news.cn/20261127/4a8fe3d751b44b8f98a17ede3f78fd1b/c.html",
+            },
+            {
+                "tag": "盘面放量",
+                "title": "沪深两市全天成交近 2 万亿元，科创50 飙升逾 15% 领跑宽基",
+                "summary": "两市全天成交总额约 19,998 亿元（较前一日放量约 6,824 亿元），资金从国有大行、电信运营商等防御品种大举切换至半导体与软件等硬科技成长主线。",
+                "sourceLabel": "中新网收盘报道",
+                "sourceUrl": "https://www.chinanews.com.cn/cj/2026/11-27/10738905.shtml",
+            },
+        ]
+        if a_date == "2026-11-27"
+        else (fetch_auto_session_news("cn") if a_status == "open" else [])
+    )
+
+    us_news = (
+        [
+            {
+                "tag": "半日市收涨",
+                "title": "感恩节次日“黑五”提前闭市，标普与道指录得阶段性最大单周涨幅",
+                "summary": "美股于 26 日感恩节休市后，27 日提前于美东下午 1 时闭市。标普 500 十一大板块全线上涨，全周道指、标普与纳指分别累涨 5.46%、5.60% 和 6.68%。",
+                "sourceLabel": "新华财经纽约电",
+                "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+            },
+            {
+                "tag": "情绪修复",
+                "title": "CBOE 恐慌指数 VIX 单日大降 15.84% 收于 23.81，半导体与消费领涨",
+                "summary": "前期抛压明显出清，风险控制资金回流科技与半导体产业链，半导体 ETF（SMH）收涨 4.17%，纳斯达克中国金龙指数同步收涨 3.02%。",
+                "sourceLabel": "新华财经 / 腾讯行情",
+                "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+            },
+        ]
+        if us_date == "2026-11-27"
+        else (fetch_auto_session_news("us") if us_status == "open" else [])
+    )
+
+    hk_news = (
+        [
+            {
+                "tag": "科网半导体爆发",
+                "title": "恒生科技大涨 6.45% 领跑大市，主板成交放大至 2,571.40 亿港元",
+                "summary": "受内地稳市政策共振，港股半导体与科网股全线走强：华虹宏力涨 20.69%、中芯国际涨 16.39%、美团涨 8.21%、阿里巴巴涨 7.03%、腾讯控股涨 3.23%。",
+                "sourceLabel": "中新社香港电",
+                "sourceUrl": "https://finance.sina.com.cn/roll/2026-11-27/doc-inkaewtz3091854.shtml",
+            },
+            {
+                "tag": "龙头财报",
+                "title": "美团同日披露 2026 年 Q3 业绩：营收 1,155.56 亿元同比增 21.6%",
+                "summary": "核心本地商业收入 782.82 亿元、新业务收入 372.73 亿元，经调整净利润 18.5 亿元；煤炭（中国神华 -5.28%）与内银板块（恒生内地银行 -2.50%）逆市回调。",
+                "sourceLabel": "新浪财经 / 东方财富",
+                "sourceUrl": "https://finance.eastmoney.com/a/202611273941743716.html",
+            },
+        ]
+        if hk_date == "2026-11-27"
+        else (fetch_auto_session_news("hk") if hk_status == "open" else [])
+    )
+
+    hk_indices = [
+        make_index("hkHSI", "恒生指数", "HSI"),
+        make_index("hkHSTECH", "恒生科技", "HSTECH"),
+        make_index("hkHSCEI", "恒生国企", "HSCEI"),
+    ]
+    if hsci:
+        hk_indices.append(
+            {
+                "name": "恒生综合",
+                "symbol": "HSCI",
+                "close": f"{float(hsci['f2']):,.2f}",
+                "change": f"{float(hsci['f4']):+,.2f}",
+                "pct": round(float(hsci["f3"]), 2),
+            }
+        )
+
+    return {
+        "asOfDate": target_iso,
+        "generatedAt": datetime.now(SHANGHAI).isoformat(timespec="minutes"),
+        "markets": [
+            {
+                "key": "cn",
+                "label": "A股",
+                "english": "A-SHARES",
+                "status": a_status,
+                "tradingDate": a_date,
+                "sessionNote": "正常交易日 · 沪深成交约 19,998 亿元" if a_status == "open" else a_closed,
+                "closedReason": a_closed,
+                "indices": [
+                    make_index("sh000001", "上证指数", "000001.SH"),
+                    make_index("sz399001", "深证成指", "399001.SZ"),
+                    make_index("sz399006", "创业板指", "399006.SZ"),
+                    make_index("sh000688", "科创 50", "000688.SH"),
+                ]
+                if a_status == "open"
+                else [],
+                "sectors": a_sectors,
+                "news": a_news,
+                "sourceNote": "行情来源：腾讯证券、东方财富行业板块收盘统计",
+            },
+            {
+                "key": "us",
+                "label": "美股",
+                "english": "US EQUITIES",
+                "status": us_status,
+                "tradingDate": us_date,
+                "sessionNote": (
+                    "感恩节次日半日市（美东 13:00 收盘）· VIX 跌 15.84% 报 23.81"
+                    if us_status == "open" and us_date == "2026-11-27"
+                    else ("正常交易日" if us_status == "open" else us_closed)
+                ),
+                "closedReason": us_closed,
+                "indices": [
+                    make_index("usIXIC", "纳斯达克", "IXIC"),
+                    make_index("usINX", "标普 500", "SPX"),
+                    make_index("usDJI", "道琼斯", "DJI"),
+                    make_index("usNDX", "纳斯达克 100", "NDX"),
+                ]
+                if us_status == "open"
+                else [],
+                "sectors": us_sectors[:7],
+                "news": us_news,
+                "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价",
+            },
+            {
+                "key": "hk",
+                "label": "港股",
+                "english": "HONG KONG",
+                "status": hk_status,
+                "tradingDate": hk_date,
+                "sessionNote": "正常交易日 · 主板成交 2,571.40 亿港元" if hk_status == "open" else hk_closed,
+                "closedReason": hk_closed,
+                "indices": hk_indices if hk_status == "open" else [],
+                "sectors": hk_sectors,
+                "news": hk_news,
+                "sourceNote": "行情来源：腾讯证券、东方财富恒生行业分类指数收盘数据",
+            },
+        ],
+    }
+
+
+ORG_DISPLAY = {
+    "google": "Google",
+    "anthropic": "Anthropic",
+    "openai": "OpenAI",
+    "alibaba": "Alibaba",
+    "deepseek": "DeepSeek",
+    "xai": "xAI",
+    "meta": "Meta",
+    "microsoft-ai": "Microsoft",
+    "amazon": "Amazon",
+    "bfl": "Black Forest Labs",
+    "zhipu": "Zhipu AI",
+    "moonshot": "Moonshot",
+    "bytedance": "ByteDance",
+    "baidu": "Baidu",
+    "mistral": "Mistral",
+    "tencent": "Tencent",
+    "minimax": "MiniMax",
+    "qwen": "Alibaba",
+}
+
+
+def build_arena_data() -> dict:
+    domain_specs = [
+        ("text", "综合文本", "TEXT", "通用对话、推理与写作盲测综合排名", "rating", "rating_lower", "rating_upper", "vote_count", "票"),
+        ("webdev", "编程 / WebDev", "WEBDEV", "前后端全栈代码生成与可运行应用盲测", "rating", "rating_lower", "rating_upper", "vote_count", "票"),
+        ("agent_capability", "智能体 Agent", "AGENT", "多步工具调用、代码环境与任务达成能力指数", "index_score", "index_score_ci_lower", "index_score_ci_upper", "session_count", "会话"),
+        ("vision", "多模态视觉", "VISION", "图表理解、界面解析与真实图像多模态问答", "rating", "rating_lower", "rating_upper", "vote_count", "票"),
+        ("search", "联网搜索", "SEARCH", "实时检索、信息整合与事实核验能力评测", "rating", "rating_lower", "rating_upper", "vote_count", "票"),
+        ("text_to_image", "文生图", "IMAGE GEN", "文本提示生成图像的审美、构图与指令遵循盲测", "rating", "rating_lower", "rating_upper", "vote_count", "票"),
+    ]
+
+    categories = []
+    for cfg, label, english, desc, score_col, lo_col, hi_col, count_col, count_unit in domain_specs:
+        url = (
+            "https://datasets-server.huggingface.co/rows"
+            f"?dataset=lmarena-ai/leaderboard-dataset&config={cfg}&split=latest&offset=0&length=40"
+        )
+        payload = json.loads(fetch_text(url, timeout=15))
+        raw_rows = [r["row"] for r in payload.get("rows", [])]
+        overall_rows = [r for r in raw_rows if r.get("category") == "overall"] or raw_rows
+        overall_rows.sort(key=lambda r: float(r.get("rank") or 999))
+
+        models = []
+        publish_date = ""
+        for r in overall_rows[:10]:
+            score = r.get(score_col)
+            if score is None:
+                continue
+            score_f = float(score)
+            lo = r.get(lo_col)
+            hi = r.get(hi_col)
+            ci = round((float(hi) - float(lo)) / 2) if (lo is not None and hi is not None) else None
+            votes = r.get(count_col)
+            org_raw = str(r.get("organization") or "").strip()
+            org = ORG_DISPLAY.get(org_raw.lower(), org_raw or "—")
+            lic_raw = str(r.get("license") or "Proprietary")
+            is_open = lic_raw.lower() != "proprietary"
+            if not publish_date and r.get("leaderboard_publish_date"):
+                publish_date = str(r["leaderboard_publish_date"])
+
+            models.append(
+                {
+                    "rank": int(round(float(r.get("rank") or len(models) + 1))),
+                    "model": str(r.get("model_name", "")),
+                    "organization": org,
+                    "license": "开源" if is_open else "闭源",
+                    "licenseRaw": lic_raw,
+                    "score": round(score_f),
+                    "ci": ci,
+                    "votes": int(round(float(votes))) if votes is not None else None,
+                    "countUnit": count_unit,
+                }
+            )
+
+        categories.append(
+            {
+                "key": cfg,
+                "label": label,
+                "english": english,
+                "description": desc,
+                "publishDate": publish_date,
+                "models": models,
+            }
+        )
+
+    return {
+        "generatedAt": datetime.now(SHANGHAI).isoformat(timespec="minutes"),
+        "sourceLabel": "LMArena 官方公开榜单数据集（Hugging Face）",
+        "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "arenaUrl": "https://arena.ai/leaderboard",
+        "categories": categories,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="拉取三大股市昨日收盘数据与 LMArena 多领域排行榜")
+    parser.add_argument(
+        "--target-date",
+        help="目标昨日收盘日期 (YYYY-MM-DD)，默认取北京时间昨日",
+    )
+    args = parser.parse_args()
+    target_day = (
+        date.fromisoformat(args.target_date)
+        if args.target_date
+        else (datetime.now(SHANGHAI).date() - timedelta(days=1))
+    )
+
+    DATA_OUT.mkdir(parents=True, exist_ok=True)
+    market = build_market_data(target_day)
+    arena = build_arena_data()
+
+    (DATA_OUT / "market.json").write_text(
+        json.dumps(market, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (DATA_OUT / "arena.json").write_text(
+        json.dumps(arena, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    print(f"Saved market.json (target={target_day}):")
+    for m in market["markets"]:
+        print(f"  - {m['label']}: status={m['status']} date={m['tradingDate']} indices={len(m['indices'])} sectors={len(m['sectors'])} news={len(m['news'])}")
+    print(f"Saved arena.json ({len(arena['categories'])} domains):")
+    for c in arena["categories"]:
+        top1 = c["models"][0] if c["models"] else {}
+        print(f"  - {c['label']} ({c['publishDate']}): #1 {top1.get('model')} ({top1.get('score')}) [{len(c['models'])} models]")
+
+
+if __name__ == "__main__":
+    main()

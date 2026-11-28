@@ -1,0 +1,1079 @@
+{
+  "id": "2026-11-28",
+  "date": "2026-11-28",
+  "preview": true,
+  "cutoff": "2026-11-28T16:36+08:00",
+  "since": "2026-11-27T04:36+08:00",
+  "publish": "2026-11-28T16:36+08:00",
+  "issueNumber": "第 002 期",
+  "storyCount": 23,
+  "events": [
+    {
+      "id": "0f544bb0e52f2177",
+      "title": "前10月全国规模以上工业企业利润同比增长16.0%",
+      "topic": "财经",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-11-27T09:30+08:00",
+      "exact_time": true,
+      "priority": 6,
+      "score": 9.0,
+      "importance": 5,
+      "summary": "国家统计局11月27日公布，1—10月份全国规模以上工业企业实现利润总额67373.6亿元，同比增长16.0%（按可比口径）。国有控股企业利润增长13.0%，股份制企业增长21.4%，外商及港澳台投资企业仅增0.2%，私营企业增长11.4%。采矿业利润增长38.8%，制造业增长17.5%，电力、热力、燃气及水生产和供应业下降14.8%。行业中，计算机、通信和其他电子设备制造业增长1.0倍，汽车制造业下降26.0%，非金属矿物制品业下降46.7%。",
+      "authority": {
+        "label": "国家统计局",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html",
+        "keyword": "2026年1—10月份全国规模以上工业企业利润增长16.0%"
+      },
+      "timeline": [],
+      "section": "A2",
+      "graphic": {
+        "variant": "stats",
+        "kicker": "财经 · 关键数据摘录",
+        "title": "前10月全国规模以上工业企业利润同比增长16.0%",
+        "stats": [
+          {
+            "label": "规模以上工业企业利润总额",
+            "value": "67373.6亿元",
+            "note": "1—10月累计，按可比口径",
+            "highlight": true
+          },
+          {
+            "label": "利润同比增速",
+            "value": "16.0%",
+            "note": "1—10月，按可比口径计算",
+            "highlight": true
+          },
+          {
+            "label": "采矿业利润增速",
+            "value": "38.8%",
+            "note": "1—10月，利润总额9936.1亿元",
+            "highlight": false
+          }
+        ],
+        "footnote": "数据核验出处：国家统计局"
+      },
+      "frontPageRank": 1
+    },
+    {
+      "id": "f1742e9a2104b9fc",
+      "title": "央行发布金融稳定报告：2025年GDP增5%",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-11-27T00:00+08:00",
+      "exact_time": false,
+      "priority": 5,
+      "score": 9.0,
+      "importance": 5,
+      "summary": "中国人民银行发布《中国金融稳定报告（2026）》。报告称，2025年我国GDP达140.19万亿元，同比增长5%，就业总体稳定，国际收支基本平衡，外汇储备规模超过3.3万亿美元。金融系统加强逆周期调节，2025年降低存款准备金率0.5个百分点，向市场提供长期流动性约1万亿元，并下调政策利率和结构性货币政策工具利率。报告还披露，融资平台数量和经营性金融债务规模较2023年初大幅下降，高风险中小银行数量较峰值明显压降，金融稳定法及中国人民银行法立法修法进程加快。",
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/index.html",
+        "keyword": "中国人民银行发布《中国金融稳定报告（2026）》"
+      },
+      "timeline": [],
+      "section": "A2",
+      "graphic": {
+        "variant": "stats",
+        "kicker": "金融 · 关键数据摘录",
+        "title": "央行发布金融稳定报告：2025年GDP增5%",
+        "stats": [
+          {
+            "label": "GDP",
+            "value": "140.19万亿元",
+            "note": "2025年",
+            "highlight": true
+          },
+          {
+            "label": "GDP同比",
+            "value": "5%",
+            "note": "2025年",
+            "highlight": true
+          },
+          {
+            "label": "外汇储备",
+            "value": "超3.3万亿美元",
+            "note": "2025年",
+            "highlight": false
+          }
+        ],
+        "footnote": "数据核验出处：中国人民银行"
+      },
+      "frontPageRank": 2
+    },
+    {
+      "id": "c6cd0aa4c8564eeb",
+      "title": "沙特调整2030愿景开支，由不惜成本转向合理成本",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T15:25+08:00",
+      "exact_time": true,
+      "priority": 4,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "沙特经济大臣费萨尔·易卜拉欣周五称，该国经济多元化战略已从“不惜一切代价投入”转向“合理成本下投入”。此前沙特经济大幅收缩，已缩减或砍掉多个旗舰项目：重新评估NEOM新经济区与“线城”成本前景、停止向LIV高尔夫巡回赛注资、叫停利雅得一座超高层摩天大楼。易卜拉欣还称，面对胡塞武装对民用及能源设施的持续袭击，沙特将不惜一切代价实现地区长期可持续稳定。沙特近期宣布对跨国企业利润征收15%最低有效税率。",
+      "authority": {
+        "label": "新浪财经报道",
+        "url": "https://finance.sina.com.cn/world/2026-11-28/doc-inkahrca7274873.shtml",
+        "keyword": "沙特在经济与安全压力下调整“2030愿景”开支"
+      },
+      "timeline": [
+        {
+          "date": "2016年",
+          "text": "沙特推出旨在降低石油收入依赖的“2030愿景”计划"
+        },
+        {
+          "date": "2026年1月",
+          "text": "沙特宣布推迟原定在NEOM板块特罗耶纳举办的2029年亚洲冬季运动会"
+        }
+      ],
+      "section": "A2",
+      "frontPageRank": 3
+    },
+    {
+      "id": "53689786f16ca58c",
+      "title": "花旗350亿美元记账失误引发高层调整",
+      "topic": "金融",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T09:44+08:00",
+      "exact_time": true,
+      "priority": 3,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "《华尔街日报》报道，花旗集团因一桩涉及350亿美元的记账失误，正在引发高层人事震荡。多名驻伦敦高管将离职，一名高级风险官员负责监督该行交易中枢的清理工作。报道称，相关调整发生在这家银行位于伦敦的交易枢纽。原文未披露涉事高管姓名及差错具体成因。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/finance/banking/citigroups-35-billion-bookkeeping-snafu-sparks-shake-up-in-upper-ranks-71d8afe9?mod=rss_markets_main",
+        "keyword": "Citigroup’s $35 Billion Bookkeeping Snafu Sparks Shake-Up in Upper Ranks"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 4,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-28_53689786f16ca58c.jpg",
+        "caption": "花旗350亿美元记账失误引发高层调整",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "002e316aa6db4b5f",
+      "title": "高盛：预计沪深300明年涨10%，上调港股至高配",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-11-27T23:40+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "高盛发布针对中国权益市场的配置观点，预计沪深300指数明年将上涨10%，并将港股评级上调至高配。该判断直接指向A股与港股宏观策略，显示其对中国股市未来一年表现持偏多态度。原文摘录仅提供上述指数预测和评级调整，未披露估值、盈利、政策等具体依据，也未涉及具体行业与个股配置细节，信息以标题和摘要为主。",
+      "authority": {
+        "label": "手机新浪网援引高盛观点",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWFF0bl9TcTNZdHRtUG5IMkNoWndVSFZkZUtZVUYyUWRlNVFDWW9wRDdfM2tvVmNQWnVnZVE2aW5VcXNfOHo2WHdPcTgxVC01bGhmaXM2UGttSS1VcnVhWWVZdW9wbm4tRVEzTWhGQTRYekZCUjZrdnVyVGFwbVYtSjM5WQ?oc=5",
+        "keyword": "高盛预计沪深300明年上涨10%，将港股上调至高配 - 手机新浪网"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "高盛",
+        "targetEconomy": "国内市场",
+        "sourceType": "媒体援引",
+        "stance": "偏多"
+      },
+      "frontPageRank": 5
+    },
+    {
+      "id": "ff3bbb18e70f7d9d",
+      "title": "摩根大通：看多A股沪深300明年有望站上4800点",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-11-27T19:53+08:00",
+      "exact_time": true,
+      "priority": 1,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "摩根大通发布看多A股观点，预计沪深300指数明年有望站上4800点。该判断属于其对中国A股宏观策略的明确点位预测，情绪偏多；原文摘录未披露盈利、估值、流动性或政策假设等具体依据，亦未提及其他指数或经济数据预测。",
+      "authority": {
+        "label": "新浪财经援引摩根大通观点",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SbFlzZVNGTjlwQ25meFEwRTdmM3ByS3MycUtYaS1pV0x2VFMwVU1sYVF3dW9vT3FMVGdkYW1ERGs3SWp2N2tVMEdDWE02YUtHVnEzNm1INXJoMi1jVk4tbl9SN3BPS1Z0WU9XWXhudFRjUFNreUQ2Qg?oc=5",
+        "keyword": "摩根大通看多A股：沪深300指数明年有望站上4800点 - 新浪财经"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "摩根大通",
+        "targetEconomy": "国内市场",
+        "sourceType": "媒体援引",
+        "stance": "偏多"
+      },
+      "frontPageRank": 6
+    },
+    {
+      "id": "db943bfa6a74156d",
+      "title": "伊朗对同一批船舶实施二次打击 威慑霍尔木兹海峡航运",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T13:00+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 8.0,
+      "importance": 5,
+      "summary": "金融时报报道称，伊朗正对同一批船舶实施“二次打击”，以威慑途经霍尔木兹海峡的航运。原文摘录显示，过去两个月内，至少六艘船只成为此类“二次打击”的受害者。报道未在摘录中披露袭击的具体时间、地点、船籍、伤亡或损失细节，但这一重复打击做法直接指向霍尔木兹海峡的航运安全。",
+      "authority": {
+        "label": "金融时报 FT",
+        "url": "https://www.ft.com/content/f9c4da80-cc2c-4b0b-b083-b7acd0337790?syn-25a6b1a6=1",
+        "keyword": "Iran hitting same ships twice to deter traffic from Strait of Hormuz"
+      },
+      "timeline": [],
+      "section": "C1",
+      "location": {
+        "name": "霍尔木兹海峡",
+        "country": "伊朗",
+        "theater": "asia-me",
+        "lat": 26.57,
+        "lon": 56.25,
+        "isoNumeric": "364"
+      }
+    },
+    {
+      "id": "95b25148a8830090",
+      "title": "央行修订大额存单管理办法，个人认购起点降至10万元",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-11-27T00:00+08:00",
+      "exact_time": false,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "中国人民银行11月27日就《大额存单管理办法》答记者问，明确该办法由2015年《大额存单管理暂行办法》全面修订而来。央行有关部门负责人表示，大额存单市场规模持续扩大，已成为金融机构流动性管理和居民、企业财富管理的重要渠道，此次系统修订旨在巩固市场发展成果、拓宽商业银行长期稳定的负债来源、丰富居民和企业投资选择，并进一步规范和完善大额存单转让市场运行机制。办法将个人和机构投资者认购起点金额分别下调至10万元和500万元。央行称，下调门槛有利于扩大产品覆盖面、拓宽居民和企业财产性收入渠道，并为二级转让市场提供更充裕的交易基础，同时强调不会放松风险管理，将同步完善转让机制和浮息大额存单定价基准等配套安排。",
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112715482536082/index.html",
+        "keyword": "中国人民银行有关部门负责人就 《大额存单管理办法》答记者问"
+      },
+      "timeline": [
+        {
+          "date": "2015年",
+          "text": "《大额存单管理暂行办法》出台（中国人民银行公告〔2015〕第13号）"
+        },
+        {
+          "date": "2016年",
+          "text": "央行发布公告，将个人认购起点金额由30万元调整为20万元"
+        },
+        {
+          "date": "2026-11-27",
+          "text": "央行就全面修订后的《大额存单管理办法》答记者问"
+        }
+      ],
+      "section": "A2",
+      "graphic": {
+        "variant": "stats",
+        "kicker": "金融 · 关键数据摘录",
+        "title": "央行修订大额存单管理办法，个人认购起点降至10万元",
+        "stats": [
+          {
+            "label": "个人认购起点金额",
+            "value": "10万元",
+            "note": "本次由原20万元下调",
+            "highlight": true
+          },
+          {
+            "label": "机构认购起点金额",
+            "value": "500万元",
+            "note": "本次下调后水平",
+            "highlight": true
+          }
+        ],
+        "footnote": "数据核验出处：中国人民银行"
+      }
+    },
+    {
+      "id": "52093f454fd05226",
+      "title": "欧央行：瑞典将加入T2，DLT平台资产可作抵押品",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-11-27T22:00+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "欧洲央行理事会公布除利率决议外的决定：2026年11月25日，欧洲央行宣布与瑞典央行达成瑞典加入欧元体系实时全额结算系统T2的协议，拉加德与瑞典央行行长出席T2货币参与协议签署。11月19日，理事会批准将欧盟DLT试点机制许可平台发行、可通过T2S触及的可交易资产，在满足特定要求后作为欧元体系信贷操作合格抵押品，决定自2027年6月生效。该举措延续2026年1月27日相关公告，属探索扩大DLT资产合格性的路线图。",
+      "authority": {
+        "label": "欧洲央行官方公告",
+        "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+        "keyword": "Decisions taken by the Governing Council of the ECB (in addition to decisions se"
+      },
+      "timeline": [
+        {
+          "date": "2026-01-27",
+          "text": "欧洲央行宣布接受使用DLT在中央证券存管机构发行的可交易资产作为抵押品"
+        },
+        {
+          "date": "2026-11-19",
+          "text": "欧央行理事会批准DLT平台资产作为合格抵押品，2027年6月生效"
+        },
+        {
+          "date": "2026-11-25",
+          "text": "欧央行宣布与瑞典央行达成瑞典加入T2协议并举行签署仪式"
+        },
+        {
+          "date": "2027-06",
+          "text": "DLT平台资产作为欧元体系抵押品的决定生效"
+        }
+      ],
+      "section": "A2"
+    },
+    {
+      "id": "0fca98cb2231729b",
+      "title": "西南证券：美国核心PCE超预期推升加息押注",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-11-27T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "西南证券宏观周报聚焦海外：美国10月核心PCE同比上涨3.3%，创近一年新高，褐皮书警示企业成本压力难消，研报据此认为美联储12月加息预期进一步强化。报告同时提示，USTR公布“产能过剩”301调查结果，拟对华加征最高20%关税并保留提至40%备选方案，虽处提议阶段，但将显著增加双边贸易政策不确定性，短期或扰动企业订单与供应链布局。",
+      "authority": {
+        "label": "西南证券宏观研报（东方财富）",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkYSI8f4vpCGwkxschhOHd3s%3D",
+        "keyword": "西南证券：宏观周报：新一代通信网建设方案落地，美国核心PCE超预期推升加息押注"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "西南证券",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "谨慎"
+      },
+      "graphic": {
+        "variant": "stats",
+        "kicker": "西南证券 · 研报关键预测",
+        "title": "西南证券：美国核心PCE超预期推升加息押注",
+        "stats": [
+          {
+            "label": "美国10月核心PCE同比",
+            "value": "3.3%",
+            "note": "创近一年新高",
+            "highlight": true
+          },
+          {
+            "label": "拟对华加征关税",
+            "value": "最高20%",
+            "note": "301调查提议，保留提至40%备选",
+            "highlight": false
+          }
+        ],
+        "footnote": "出处：西南证券宏观研报（东方财富）"
+      }
+    },
+    {
+      "id": "7f53f98db98d936d",
+      "title": "光银国际资本：美国新关税对内地潜在冲击较低",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-11-27T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "光银国际资本指出，美国贸易代表署11月25日公布对14个贸易伙伴加征301条款关税，因不与7月政策叠加，税率上限由10%-12.5%提高至15%-20%（谈判后），中国内地上限20%；仍需公众征询及听证，是否实施待明年1月公布。彭博数据显示，截至9月美国平均实际有效关税率6.49%，低于8月6.87%；对内地19.87%，低于8月22.77%。报告认为对内地潜在冲击相对较低：程序未定、中美贸易休战至2027年1月、现行301对内地征12.5%，若明年1月实施或面临7.5个百分点提升，计及豁免总体实际有效关税应不超过25%。",
+      "authority": {
+        "label": "光银国际资本宏观研报（东方财富）",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkfDdzGVjP9HdK9VIVPwh26c%3D",
+        "keyword": "光银国际资本：经济触角：美国新关税潜在冲击相对较低"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "光银国际资本",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "中性"
+      },
+      "graphic": {
+        "variant": "stats",
+        "kicker": "光银国际资本 · 研报关键预测",
+        "title": "光银国际资本：美国新关税对内地潜在冲击较低",
+        "stats": [
+          {
+            "label": "关税上限",
+            "value": "15%-20%",
+            "note": "14个贸易伙伴（谈判后）",
+            "highlight": true
+          },
+          {
+            "label": "中国内地关税上限",
+            "value": "20%",
+            "note": "新一轮301关税",
+            "highlight": true
+          },
+          {
+            "label": "对内地潜在提升",
+            "value": "7.5个百分点",
+            "note": "假设明年1月实施，现行12.5%基础上",
+            "highlight": true
+          }
+        ],
+        "footnote": "出处：光银国际资本宏观研报（东方财富）"
+      }
+    },
+    {
+      "id": "0f889ad86b232033",
+      "title": "科威特莱茵金属设施遭袭致两名意大利人死亡 伊朗否认",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-27T05:17+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "意大利外交部称，两名意大利技术人员在科威特一处莱茵金属设施遭袭事件中死亡，二人受雇于德国军工企业莱茵金属。意大利和科威特当局指认袭击由伊朗发动；伊朗外长阿拉格齐否认责任，称事件“可疑”，并表示德黑兰将与科威特、意大利合作查明原因。科威特国防部早前称，检测并拦截来自伊朗的无人机，坠落弹片致四人受伤，包括两名意大利人、一名科威特人和一名巴基斯坦人。近期美伊交火与谈判僵局引发对冲突升级的担忧。",
+      "authority": {
+        "label": "BBC News（中东）",
+        "url": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o?at_medium=RSS&at_campaign=rss",
+        "keyword": "Two Italians killed in strike in Kuwait, as Iran denies responsibility"
+      },
+      "timeline": [],
+      "section": "C1"
+    },
+    {
+      "id": "da1e6fed24ce0ae9",
+      "title": "胡塞武装加强对沙特袭击 利雅得安全形象受考验",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-27T14:04+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "BBC中东报道称，也门胡塞武装近期加强对沙特城市的无人机和导弹袭击，利雅得市场和餐馆仍营业，居民表示相信政府能保护安全。胡塞武装称对10月3日利雅得以南一处石油设施袭击负责。自7月也门非正式停火破裂、战斗升级后，该组织加大袭击，并称这是对沙特在也门空袭及封锁港口和机场的报复。一名从萨那逃至利雅得的也门男子在街头卖袜子，妻儿仍留在萨那。",
+      "authority": {
+        "label": "BBC News 中东报道",
+        "url": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss",
+        "keyword": "Inside Saudi Arabia, Houthi attacks test kingdom's image of security"
+      },
+      "timeline": [
+        {
+          "date": "7月",
+          "text": "也门非正式停火破裂，战斗升级"
+        },
+        {
+          "date": "10月3日",
+          "text": "胡塞武装称对利雅得以南一处石油设施袭击负责"
+        }
+      ],
+      "section": "C1",
+      "location": {
+        "name": "利雅得",
+        "country": "沙特阿拉伯",
+        "theater": "asia-me",
+        "lat": 24.71,
+        "lon": 46.68,
+        "isoNumeric": "682"
+      }
+    },
+    {
+      "id": "d5f73ba4b22ba402",
+      "title": "特朗普称三季度GDP上修系错误 要求立即调查",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-27T23:52+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "CNBC报道，美国总统特朗普周四将最新第三季度GDP数据的大幅上修称为“创纪录的错误”，并表示此事应“立即调查”。公开摘录显示，特朗普是在该数据被大幅向上修正后作出上述表态，但未说明其所指错误的具体内容，也未提供证据。原文未给出修订后的具体增速数值、修订前后差值、统计机构回应或调查是否启动。",
+      "authority": {
+        "label": "CNBC报道",
+        "url": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html",
+        "keyword": "Trump demands probe into 'record setting error' after third-quarter GDP data get"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-28_d5f73ba4b22ba402.jpg",
+        "caption": "特朗普称三季度GDP上修系错误 要求立即调查",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "86e750eb90d47890",
+      "title": "星链传输限制制约乌克兰无人机作战节奏",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T11:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "《华尔街日报》报道，星链（Starlink）的传输限制正在影响乌克兰的无人机作战：无人机飞行速度过快时，卫星连接可能中断；飞行速度过慢，则更容易被对方拦截。报道称，这一速度上的两难使乌方操控手只能在极窄的区间内飞行，作战因此受到牵制，用报道的话说就是「踩着刹车打仗」。原文未披露具体的限速数值、涉及机型及限制方。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/world/how-starlink-limits-force-ukraine-to-fight-with-the-brakes-on-3fd1d605?mod=rss_worldnews",
+        "keyword": "How Starlink Limits Force Ukraine to Fight With the Brakes On"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-28_86e750eb90d47890.jpg",
+        "caption": "星链传输限制制约乌克兰无人机作战节奏",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      },
+      "briefOnly": true
+    },
+    {
+      "id": "54746027e75f57d3",
+      "title": "华泰期货：美国10月PCE强化加息预期",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-11-27T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 7.0,
+      "importance": 3,
+      "summary": "华泰期货宏观日报称，美国10月PCE继续强化加息，12月加息概率为101.3%，较昨日回落4.1个百分点。报告跟踪美元流动性、货币流动性、商品比价、债券利差、股票市场、经济预期与金融条件等高频指标：美元指数103.7，较昨日降0.1点；美元SOFR/FFR利差20日均值-7.7BP；美债期限利差20日均值30.8BP，较昨日降0.3BP；美股同比7.4%，较昨日升1.7个百分点；经济意外指数20日均值60.2。整体显示美国加息预期仍处高位，金融条件指数20日均值为-1.5。",
+      "authority": {
+        "label": "华泰期货宏观日报（研报原文）",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkdRPnTrJbS0dtG61hpI609g%3D",
+        "keyword": "华泰期货：宏观日报：美国10月PCE继续强化加息"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "华泰期货",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "中性"
+      },
+      "graphic": {
+        "variant": "stats",
+        "kicker": "华泰期货 · 研报关键预测",
+        "title": "华泰期货：美国10月PCE强化加息预期",
+        "stats": [
+          {
+            "label": "12月加息概率",
+            "value": "101.3%",
+            "note": "较昨日-4.1个百分点",
+            "highlight": true
+          },
+          {
+            "label": "美元指数",
+            "value": "103.7",
+            "note": "较昨日-0.1点",
+            "highlight": false
+          },
+          {
+            "label": "美债期限利差20日均值",
+            "value": "30.8BP",
+            "note": "较昨日-0.3BP",
+            "highlight": false
+          }
+        ],
+        "footnote": "出处：华泰期货宏观日报（研报原文）"
+      }
+    },
+    {
+      "id": "c2bd7953104652e4",
+      "title": "Hugging Face 在 Trainium3 上跑通 LTX-2.5 视频生成",
+      "topic": "AI",
+      "region": "海外",
+      "role": "行业动态",
+      "published": "2026-11-27T08:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "Hugging Face 官方博客披露，借助与 AWS 的合作，团队获得一台 trn3.48xlarge（64 个 NeuronCores）Trainium3 机器一个月的使用权，大部分时间用于测试并适配 Hugging Face 模型。在剩余五天里，团队用 Lightricks 的 LTX-2.5（可同时生成视频与声音）做视频生成实验，目标是验证在 Trainium3 上通过 diffusers 按脚本生成短片的可行性并考察性能。结果显示，模型加载完成后，在半台机器上生成一段带声音的 10 秒、2048×1024 视频耗时 22 至 23 秒；作者称这一成绩与 LTX 在线 API 宣称的 10 秒 1080p 片段 23.7 秒相当，并快约 1 秒。",
+      "authority": {
+        "label": "Hugging Face 官方博客",
+        "url": "https://huggingface.co/blog/video-trainium3",
+        "keyword": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-28_c2bd7953104652e4.jpg",
+        "caption": "Hugging Face 在 Trainium3 上跑通 LTX-2.5 视频生成",
+        "credit": "图源：Hugging Face",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "0352b0cbf8cc18c3",
+      "title": "欧盟领导人未能打破1.7万亿美元预算僵局",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-27T22:12+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "欧盟领导人就欧盟预算问题举行的磋商未能取得突破，预算僵局仍在延续。据CNBC报道，该预算规模为1.7万亿美元，相关谈判计划于12月恢复，而一个关键截止日期正在临近。报道称，随着期限逼近，政治压力上升。当前磋商仍未打破僵局，后续谈判将在12月展开。原文未说明具体分歧点，也未给出关键截止日期的具体日期。",
+      "authority": {
+        "label": "CNBC报道",
+        "url": "https://www.cnbc.com/2026/11/27/eu-budget-2028-2034-deadlock.html",
+        "keyword": "EU leaders fail to break $1.7 trillion budget deadlock as political pressure mou"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-28_0352b0cbf8cc18c3.jpg",
+        "caption": "欧盟领导人未能打破1.7万亿美元预算僵局",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "cbbae6846f066bf7",
+      "title": "AI购物代理发展遇阻 亚马逊等零售商成障碍",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T00:43+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "OpenAI、Meta、谷歌和Instinct推出的AI购物代理，正尝试帮助用户完成购物。但CNBC报道称，这类代理在亚马逊及其他零售商处遇到路障，亚马逊和越来越多网站可能抑制其增长。报道将亚马逊等零售平台视为AI购物代理扩张的潜在制约因素，但未披露具体受阻案例、涉及商家数量或时间表。该报道聚焦AI购物代理当前发展势头与零售平台态度之间的张力。",
+      "authority": {
+        "label": "CNBC报道",
+        "url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html",
+        "keyword": "AI shopping agents are having a moment, but Amazon and a growing number of sites"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-28_cbbae6846f066bf7.jpg",
+        "caption": "AI购物代理发展遇阻 亚马逊等零售商成障碍",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "97001944f8c409aa",
+      "title": "特朗普干预英伟达对美股形成代价",
+      "topic": "金融",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T02:26+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "金融时报报道，特朗普对英伟达的干预正让美国股市付出代价。文章摘录称，政治干预此前已在一定程度上削弱美元和美国国债的吸引力，如今这一影响开始冲击股票市场。报道将相关政治介入视为美元、美债和美股承压的因素，但未在摘录中披露具体干预措施、市场跌幅或政策时间表。该文刊于美国政治与政策栏目，讨论政治力量介入企业事务对金融市场的外溢影响。",
+      "authority": {
+        "label": "金融时报 FT",
+        "url": "https://www.ft.com/content/3318a827-bf20-4826-947d-9327381c3c10?syn-25a6b1a6=1",
+        "keyword": "Trump’s Nvidia intervention has a cost for US stocks"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "ef59eb2e545dbfd8",
+      "title": "美国家庭股市敞口升至历史高位 跌市中资金仍持续流入股基",
+      "topic": "金融",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T10:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "《华尔街日报》 markets 版面报道，美国民众对股票市场的敞口已达到前所未有的水平。报道称，即便在市场出现令人眩晕的下跌行情期间，流入美国股票基金的投资热潮仍在延续，家庭资产与股市的绑定程度进一步加深。原文未披露具体持仓比例、资金流入规模或统计区间等数据。该趋势意味着美国居民财富对股价波动的敏感度上升，市场回调对消费与家庭资产负债表的传导效应相应放大。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/finance/stocks/us-stock-market-wealth-0caf5bac?mod=rss_markets_main",
+        "keyword": "Americans Are More Exposed to the Stock Market Than Ever Before"
+      },
+      "timeline": [],
+      "section": "A2",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-28_ef59eb2e545dbfd8.jpg",
+        "caption": "美国家庭股市敞口升至历史高位 跌市中资金仍持续流入股基",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "368f88068cda58d3",
+      "title": "比亚迪余万安：充电站属公共基础设施 闪充不设品牌壁垒",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-11-28T15:27+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "11月26日，比亚迪闪充副总经理余万安在2026新汽车年会上表示，充电站属于公共基础设施，不是单个车企私有资源；闪充站面向所有新能源品牌开放，不设品牌壁垒。目前357万闪充用户中，其他品牌新能源车主占比近40%。比亚迪已投建闪充枪31014把，覆盖345座城市、超2000个高速公路服务区。截至2026年10月底，全国公共充电设施（枪）528.3万个，同比增长16.5%；2026年9月公共充电桩功率利用率仅6.51%。",
+      "authority": {
+        "label": "21世纪经济报道",
+        "url": "https://finance.sina.com.cn/roll/2026-11-28/doc-inkahrch4869920.shtml",
+        "keyword": "比亚迪余万安：充电站属于公共基础设施，不是单个车企的私有资源"
+      },
+      "timeline": [
+        {
+          "date": "2026-11-26",
+          "text": "余万安在2026新汽车年会上发表充电站公共基础设施表态"
+        },
+        {
+          "date": "2006",
+          "text": "王传福提出太阳能、储能、电动车三大绿色梦想"
+        },
+        {
+          "date": "2026-10",
+          "text": "国家能源局数据：全国公共充电设施（枪）528.3万个，同比增长16.5%"
+        },
+        {
+          "date": "2026-09",
+          "text": "中国充电联盟数据：全国公共充电桩功率利用率6.51%"
+        }
+      ],
+      "section": "A2"
+    },
+    {
+      "id": "e6187a9182802015",
+      "title": "美媒称美军本月在英国空军基地拦截无人机",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T15:40+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "据CNBC转引《金融时报》报道，该报援引知情人士称，美军本月在英国一处空军基地部署反无人机技术，用于拦截来袭的无人机系统。报道称美方使用了反无人机装备应对上述无人飞行器。原文未披露该基地的具体位置、涉事无人机的数量与来源，也未说明拦截结果及是否有人员或设施受损。相关说法目前仅来自《金融时报》单一信源的转述。",
+      "authority": {
+        "label": "金融时报 FT（经CNBC转引）",
+        "url": "https://www.cnbc.com/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports.html",
+        "keyword": "U.S. military repelled drones at UK airbase this month, FT reports"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-28_e6187a9182802015.jpg",
+        "caption": "美媒称美军本月在英国空军基地拦截无人机",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 4
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 4
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2
+    }
+  ]
+}

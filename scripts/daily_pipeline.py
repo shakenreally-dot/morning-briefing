@@ -1,0 +1,1454 @@
+#!/usr/bin/env python3
+"""
+Phase-2 Automated Daily Broadsheet Editorial Pipeline.
+
+End-to-end daily publishing workflow:
+  1. Multi-source parallel ingestion (24 authoritative Finance / AI / World feeds,
+     with compliant SEC User-Agent, Sina Finance API, RSS, HTML, Changelog).
+  2. Strict section quotas favoring Finance/Economy (A2) & AI Company/Model Releases (B1)
+     while capping World Politics (C1 <= 6 stories, long-tail collapsed in briefs rail).
+  3. OpenAI-compatible LLM editorial desk:
+     - Cross-lingual clustering, deduplication & single-authority source selection
+     - Grounded Chinese headline + 140-220 char objective summary (zero hallucination)
+     - Chronological timeline extraction for lead stories
+     - Optional structured key-stat graphic extraction when verified numbers exist
+  4. Localized press photo download + watermark/QR/icon filter + size optimization.
+  5. Incremental static archive publication (`public/data/issues.json` +
+     `public/data/issues/<issue_id>.json`) + SQLite dedup store (`data/archive.sqlite3`).
+"""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, time, timedelta, timezone
+from difflib import SequenceMatcher
+from email.utils import parsedate_to_datetime
+from hashlib import sha256
+from html import unescape
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import time as pytime
+import urllib.error
+from urllib.parse import quote, urljoin, urlsplit
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
+
+APP_ROOT = Path(__file__).resolve().parent.parent
+CONFIG_PATH = APP_ROOT / "config" / "sources.json"
+DATA_DIR = APP_ROOT / "data"
+PUBLIC_DATA = APP_ROOT / "public" / "data"
+ISSUES_DIR = PUBLIC_DATA / "issues"
+MEDIA_DIR = APP_ROOT / "public" / "media"
+
+SHANGHAI = ZoneInfo("Asia/Shanghai")
+CUTOFF_CLOCK = time(9, 45)
+PUBLISH_CLOCK = time(10, 0)
+
+# Compliant SEC EDGAR User-Agent (fixes 403) & standard browser UA
+SEC_UA = os.getenv(
+    "SEC_USER_AGENT",
+    "MorningBriefingEditorial/1.0 (contact: editorial@morning-briefing.local)",
+)
+WEB_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+)
+
+BAD_IMG_TOKENS = (
+    "ewm.png",
+    "zxcode_",
+    "logo",
+    "icon",
+    "qr",
+    "banner",
+    "share",
+    "foot",
+    "header",
+    "dh_r",
+    "opengraph-image",
+    "social-image",
+    "fallback",
+    "default",
+    "avatar",
+    "sprite",
+    "1x1",
+    "placeholder",
+    "wechat",
+    "weixin",
+    "beian",
+)
+
+DATE_TEXT = re.compile(r"(?<!\d)(20\d\d)[/\-年]?(\d\d)[/\-月]?(\d\d)(?!\d)")
+LOCAL_CLOCK = re.compile(r"\s*日?\s*(\d{2}):(\d{2})(?::(\d{2}))?")
+URL_DATE = re.compile(r"(?:/t?|news)(20\d\d)(\d\d)(\d\d)(?=[_/\d])")
+
+AI_KEYWORDS = re.compile(
+    r"\b(?:ai|llm|gpt|claude|gemini|deepseek|qwen|openai|anthropic|nvidia|xai|grok|agent|reasoning|model|open-weight|gpu|chip|semiconductor|hugging\s*face|multimodal)\b"
+    r"|人工智能|大模型|算力|芯片|英伟达|半导体|模型发布|智能体|开源模型|具身智能",
+    re.I,
+)
+FINANCE_KEYWORDS = re.compile(
+    r"\b(?:fed|ecb|sec|rate|inflation|tariff|stock|market|treasury|bond|ipo|earnings|gdp|bank|central\s*bank|nasdaq|s&p|dow|yield|antitrust|merger|fiscal|budget|recession)\b"
+    r"|央行|利率|美联储|欧央行|证监会|股市|A股|港股|美股|降息|通胀|关税|汇率|国债|财报|上市|IPO|预算|财政|金融|经济",
+    re.I,
+)
+
+
+def clean(text: str | None) -> str:
+    return " ".join(unescape(str(text or "")).split())
+
+
+def normalize_editorial_terms(text: str) -> str:
+    """Prevent confusing bureaucratic/statistical shorthand in broadsheet headlines and stat cards."""
+    if not text:
+        return text
+    replacements = [
+        ("全国规上工业企业", "全国规模以上工业企业"),
+        ("全国规上工业", "全国规模以上工业"),
+        ("规上工业企业", "规模以上工业企业"),
+        ("规上工业", "规模以上工业"),
+    ]
+    out = text
+    for old, new in replacements:
+        out = out.replace(old, new)
+    return out
+
+
+def load_dotenv() -> None:
+    env_file = APP_ROOT / ".env"
+    if not env_file.exists():
+        return
+    for raw in env_file.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+class PageMarkup(HTMLParser):
+    def __init__(self, html: str) -> None:
+        super().__init__()
+        self.links: list[tuple[str, str]] = []
+        self.meta: dict[str, str] = {}
+        self.headings: list[tuple[str, str | None, str]] = []
+        self.paragraphs: list[str] = []
+        self.images: list[str] = []
+        self._anchor: tuple[str, str | None, list[str]] | None = None
+        self._heading: tuple[str, str | None, list[str]] | None = None
+        self._in_p = False
+        self._p_buf: list[str] = []
+        self._skip_depth = 0
+        self.feed(html)
+
+    def handle_starttag(self, tag: str, attrs_list: list[tuple[str, str | None]]) -> None:
+        if tag in ("script", "style", "noscript", "nav", "footer"):
+            self._skip_depth += 1
+            return
+        attrs = dict(attrs_list)
+        if tag == "a" and attrs.get("href"):
+            self._anchor = (attrs["href"] or "", attrs.get("title"), [])
+        elif tag in ("h1", "h2", "h3", "h4"):
+            self._heading = (tag, attrs.get("id"), [])
+        elif tag == "meta" and attrs.get("content"):
+            name = (attrs.get("property") or attrs.get("name") or attrs.get("itemprop") or "").lower()
+            if name and name not in self.meta:
+                self.meta[name] = attrs["content"] or ""
+        elif tag == "time" and attrs.get("datetime"):
+            self.meta.setdefault("time", attrs["datetime"] or "")
+        elif tag == "p" and self._skip_depth == 0:
+            self._in_p = True
+            self._p_buf = []
+        elif tag == "img" and self._skip_depth == 0:
+            src = attrs.get("src") or attrs.get("data-src") or ""
+            if src:
+                self.images.append(src)
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth > 0:
+            return
+        if self._anchor:
+            self._anchor[2].append(data)
+        if self._heading:
+            self._heading[2].append(data)
+        if self._in_p:
+            self._p_buf.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ("script", "style", "noscript", "nav", "footer"):
+            self._skip_depth = max(0, self._skip_depth - 1)
+            return
+        if tag == "a" and self._anchor:
+            href, title, parts = self._anchor
+            self.links.append((href, clean(title or " ".join(parts))))
+            self._anchor = None
+        elif self._heading and tag == self._heading[0]:
+            lvl, ident, parts = self._heading
+            self.headings.append((lvl, ident, clean(" ".join(parts))))
+            self._heading = None
+        elif tag == "p" and self._in_p:
+            text = clean(" ".join(self._p_buf))
+            if len(text) >= 24:
+                self.paragraphs.append(text)
+            self._in_p = False
+            self._p_buf = []
+
+
+def http_get(url: str, *, ua_mode: str = "web", timeout: int = 10, max_bytes: int = 4_000_000) -> str:
+    ua = SEC_UA if ua_mode == "sec" else WEB_UA
+    req = Request(
+        url,
+        headers={
+            "User-Agent": ua,
+            "Accept": "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.8",
+            "Accept-Language": "zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7",
+        },
+    )
+    with urlopen(req, timeout=timeout) as resp:
+        raw = resp.read(max_bytes)
+        charset = resp.headers.get_content_charset() or "utf-8"
+        return raw.decode(charset, errors="replace")
+
+
+def parse_datetime(value: str | None, default_zone=SHANGHAI) -> tuple[datetime | None, bool]:
+    val = clean(value)
+    if not val:
+        return None, False
+    stamp = None
+    try:
+        stamp = datetime.fromisoformat(val.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            stamp = parsedate_to_datetime(val)
+        except (TypeError, ValueError):
+            for fmt in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+                try:
+                    stamp = datetime.strptime(val, fmt)
+                    break
+                except ValueError:
+                    continue
+            if stamp is None:
+                m = DATE_TEXT.search(val)
+                if not m:
+                    return None, False
+                parts = [int(p) for p in m.groups()]
+                clk = LOCAL_CLOCK.match(val, m.end())
+                if clk:
+                    parts.extend(int(p or 0) for p in clk.groups())
+                try:
+                    stamp = datetime(*parts)
+                except ValueError:
+                    return None, False
+    precision = bool(re.search(r"\d{1,2}:\d{2}", val))
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=default_zone or SHANGHAI)
+    return stamp.astimezone(SHANGHAI), precision
+
+
+def link_date(url: str) -> str:
+    m = URL_DATE.search(url) or DATE_TEXT.search(url)
+    return "-".join(m.groups()) if m else ""
+
+
+US_ECONOMY_RE = re.compile(
+    r"美国|美联储|美债|PCE|非农|加息|降息|关税|美元|鲍威尔|联储|美股|北美|海外宏观|全球经济|美国通胀",
+    re.I,
+)
+US_BANK_CN_RE = re.compile(
+    r"高盛|摩根士丹利|大摩|摩根大通|小摩|美银|美国银行|花旗|贝莱德|Goldman|Morgan Stanley|JPMorgan|J\.P\. Morgan|Bank of America|BofA|Citigroup|Citi|BlackRock",
+    re.I,
+)
+CN_MACRO_RE = re.compile(
+    r"中国|人民币|沪深|港股|A股|央行|降准|刺激|消费|出口|通胀|通缩|China|Chinese|PBOC|yuan|renminbi",
+    re.I,
+)
+ROUTINE_NOISE_RE = re.compile(
+    r"\b(?:media\s+advisory|forward\s+look|holiday\s+book\s+list|cartoonists|thanksgiving\s+food)\b",
+    re.I,
+)
+
+
+def infer_topic(title: str, snippet: str, default_topic: str) -> str:
+    if default_topic == "研报":
+        return "研报"
+    if default_topic == "AI":
+        return "AI"
+    if default_topic == "政治":
+        return "政治"
+    if AI_KEYWORDS.search(title):
+        return "AI"
+    if default_topic in ("金融", "财经"):
+        return default_topic
+    if FINANCE_KEYWORDS.search(title):
+        return "财经"
+    return default_topic
+
+
+def good_image_url(u: str) -> bool:
+    if not u or not u.startswith("http"):
+        return False
+    low = u.lower()
+    if any(b in low for b in BAD_IMG_TOKENS):
+        return False
+    if low.endswith(".svg") or ".svg?" in low:
+        return False
+    return True
+
+
+def strip_html_tags(raw_html: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", raw_html or "")
+    return clean(text)
+
+
+def read_rss_source(source: dict, raw: str) -> list[dict]:
+    root = ET.fromstring(raw)
+    out = []
+    for item in root.iter():
+        if item.tag.split("}")[-1] not in ("item", "entry"):
+            continue
+        vals: dict[str, str] = {}
+        link = ""
+        image_url = ""
+        for node in item:
+            tag = node.tag.split("}")[-1].lower()
+            if tag == "link" and node.get("href"):
+                link = link or node.get("href", "")
+            elif tag in ("content", "thumbnail") and node.get("url"):
+                cand = node.get("url", "")
+                if good_image_url(cand) and not image_url:
+                    image_url = cand
+            elif tag == "enclosure" and (node.get("type") or "").startswith("image/"):
+                cand = node.get("url", "")
+                if good_image_url(cand) and not image_url:
+                    image_url = cand
+            if node.text and tag not in vals:
+                vals[tag] = node.text
+
+        title = clean(vals.get("title"))
+        url = clean(vals.get("link") or link)
+        desc = strip_html_tags(vals.get("description") or vals.get("summary") or vals.get("encoded") or "")[:900]
+        raw_dt = vals.get("pubdate") or vals.get("published") or vals.get("date") or vals.get("updated")
+        stamp, exact = parse_datetime(raw_dt, timezone.utc)
+        if len(title) < 5 or not stamp or not url.startswith("http"):
+            continue
+        if ROUTINE_NOISE_RE.search(title):
+            continue
+
+        rss_publisher = clean(vals.get("source"))
+        research_kind = source.get("researchKind")
+        # Quick pre-filter for Google News research queries to avoid obvious off-topic noise
+        if research_kind == "us_on_cn" and not (US_BANK_CN_RE.search(title + " " + desc) and CN_MACRO_RE.search(title + " " + desc)):
+            continue
+        if research_kind == "cn_on_us" and not US_ECONOMY_RE.search(title + " " + desc):
+            continue
+
+        row = {
+            "title": title,
+            "url": url,
+            "source": rss_publisher or source["name"],
+            "source_id": source["id"],
+            "section_name": source["section"],
+            "role": source.get("role", "报道"),
+            "topic": infer_topic(title, desc, source["topic"]),
+            "region": source["region"],
+            "published": stamp.isoformat(timespec="minutes"),
+            "exact_time": exact,
+            "weight": int(source.get("weight", 2)),
+            "snippet": desc,
+            "image_url": image_url,
+        }
+        if research_kind:
+            row["research_kind"] = research_kind
+        out.append(row)
+    return out
+
+
+def read_eastmoney_report(source: dict, earliest: datetime, cutoff: datetime) -> list[dict]:
+    """Fetch same-day Chinese brokerage macro research reports analyzing the US economy from Eastmoney."""
+    begin_str = earliest.date().isoformat()
+    end_str = cutoff.date().isoformat()
+    qtype = int(source.get("qType", 3))
+    api_url = (
+        f"{source['url']}?cb=&pageSize=50&beginTime={begin_str}&endTime={end_str}"
+        f"&pageNo=1&fields=&qType={qtype}"
+    )
+    raw = http_get(api_url, timeout=10)
+    data = json.loads(raw)
+    rows = data.get("data") or []
+    out = []
+    for r in rows:
+        title = clean(r.get("title"))
+        org = clean(r.get("orgSName"))
+        researcher = clean(r.get("researcher"))
+        encode_url = clean(r.get("encodeUrl"))
+        pub_raw = clean(r.get("publishDate"))
+        if not title or not org or not encode_url:
+            continue
+        if not US_ECONOMY_RE.search(title):
+            continue
+        stamp, _ = parse_datetime(pub_raw, SHANGHAI)
+        if not stamp:
+            continue
+        detail_url = f"https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl={quote(encode_url, safe='')}"
+        snippet = f"发布机构：{org}" + (f"（研究员：{researcher}）" if researcher else "") + f"；研报标题：{title}。"
+        out.append(
+            {
+                "title": f"{org}：{title}",
+                "url": detail_url,
+                "source": org,
+                "source_id": source["id"],
+                "section_name": source["section"],
+                "role": "一手研报",
+                "topic": "研报",
+                "region": "国内",
+                "published": stamp.isoformat(timespec="minutes"),
+                "exact_time": False,
+                "weight": int(source.get("weight", 5)),
+                "snippet": snippet,
+                "image_url": "",
+                "research_kind": source.get("researchKind", "cn_on_us"),
+                "institution": org,
+            }
+        )
+    return out
+
+
+def read_sina_api(source: dict, raw: str) -> list[dict]:
+    d = json.loads(raw)
+    rows = (d.get("result") or {}).get("data") or []
+    out = []
+    for r in rows:
+        title = clean(r.get("title"))
+        url = clean(r.get("url"))
+        intro = clean(r.get("intro") or r.get("summary") or "")
+        ctime = r.get("ctime")
+        if not title or not url.startswith("http") or not ctime:
+            continue
+        try:
+            stamp = datetime.fromtimestamp(int(ctime), tz=SHANGHAI)
+        except (TypeError, ValueError):
+            continue
+        img = ""
+        if isinstance(r.get("img"), dict) and r["img"].get("u"):
+            cand = str(r["img"]["u"])
+            if cand.startswith("//"):
+                cand = "https:" + cand
+            if good_image_url(cand):
+                img = cand
+        # Prefer genuine finance/AI/tech headlines on Sina Finance
+        topic = infer_topic(title, intro, "财经")
+        region = "海外" if re.search(r"美股|纳斯达克|标普|美联储|华尔街|英伟达|谷歌|马斯克|沙特|欧洲|欧盟|日本|OpenAI|Anthropic", title, re.I) else "国内"
+        out.append(
+            {
+                "title": title,
+                "url": url,
+                "source": source["name"],
+                "source_id": source["id"],
+                "section_name": source["section"],
+                "role": source.get("role", "报道"),
+                "topic": topic,
+                "region": region,
+                "published": stamp.isoformat(timespec="minutes"),
+                "exact_time": True,
+                "weight": int(source.get("weight", 2)),
+                "snippet": intro[:800],
+                "image_url": img,
+            }
+        )
+    return out
+
+
+def read_changelog_source(source: dict, raw: str) -> list[dict]:
+    doc = PageMarkup(raw)
+    stamp = None
+    anchor = None
+    out = []
+    for level, ident, title in doc.headings:
+        if level == "h2" and ident and ident.startswith("时间-"):
+            stamp, _ = parse_datetime(title)
+            anchor = ident
+        elif level == "h3" and stamp and anchor:
+            out.append(
+                {
+                    "title": title,
+                    "url": f"{source['url']}#{ident or anchor}",
+                    "source": source["name"],
+                    "source_id": source["id"],
+                    "section_name": source["section"],
+                    "role": source.get("role", "公司公告"),
+                    "topic": "AI",
+                    "region": source["region"],
+                    "published": stamp.isoformat(timespec="minutes"),
+                    "exact_time": False,
+                    "weight": int(source.get("weight", 5)),
+                    "snippet": title,
+                    "image_url": "",
+                }
+            )
+    return out
+
+
+def read_html_source(source: dict, raw: str, earliest: datetime) -> tuple[list[dict], int]:
+    doc = PageMarkup(raw)
+    pattern = re.compile(source["pattern"])
+    exclude = re.compile(source.get("exclude", r"(?!)"))
+    base_host = urlsplit(source["url"]).hostname
+    allowed_hosts = {base_host, *source.get("hosts", [])}
+
+    candidates: dict[str, str] = {}
+    matched = 0
+    for href, title in doc.links:
+        url = urljoin(source["url"], href).split("#", 1)[0]
+        loc = urlsplit(url)
+        if loc.hostname not in allowed_hosts:
+            continue
+        if not pattern.search(loc.path) or exclude.search(loc.path):
+            continue
+        if url in candidates or len(title) < 4:
+            continue
+        matched += 1
+        ld = link_date(url)
+        if ld:
+            st, _ = parse_datetime(ld)
+            if st and st.date() < (earliest.date() - timedelta(days=1)):
+                continue
+        candidates[url] = title
+
+    def enrich(entry: tuple[str, str]) -> dict | None:
+        url, title = entry
+        snippet = ""
+        img = ""
+        raw_stamp = None
+        art_title = None
+        try:
+            html = http_get(url, ua_mode=source.get("userAgent", "web"), timeout=6, max_bytes=350_000)
+            pdoc = PageMarkup(html)
+            meta = pdoc.meta
+            for k in ("article:published_time", "datepublished", "pubdate", "publishdate", "date", "time"):
+                if meta.get(k):
+                    raw_stamp = meta[k]
+                    break
+            art_title = clean(meta.get("og:title")) or next((t for lvl, _, t in pdoc.headings if lvl == "h1" and len(t) > 5), None)
+            og_img = urljoin(url, meta.get("og:image", "")) if meta.get("og:image") else ""
+            if good_image_url(og_img):
+                img = og_img
+            else:
+                for im in pdoc.images:
+                    full_im = urljoin(url, im)
+                    if good_image_url(full_im):
+                        img = full_im
+                        break
+            snippet = " ".join(pdoc.paragraphs[:4])[:900]
+        except Exception:
+            pass
+        stamp, exact = parse_datetime(raw_stamp or link_date(url), SHANGHAI if source["region"] == "国内" else timezone.utc)
+        final_title = art_title or title
+        if not stamp or len(final_title) < 4:
+            return None
+        return {
+            "title": final_title,
+            "url": url,
+            "source": source["name"],
+            "source_id": source["id"],
+            "section_name": source["section"],
+            "role": source.get("role", "报道"),
+            "topic": infer_topic(final_title, snippet, source["topic"]),
+            "region": source["region"],
+            "published": stamp.isoformat(timespec="minutes"),
+            "exact_time": exact,
+            "weight": int(source.get("weight", 2)),
+            "snippet": snippet,
+            "image_url": img,
+        }
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = [r for r in pool.map(enrich, list(candidates.items())[:8]) if r]
+    return results, matched
+
+
+def in_window(item: dict, earliest: datetime, cutoff: datetime) -> bool:
+    stamp = datetime.fromisoformat(item["published"])
+    if item["exact_time"]:
+        return earliest <= stamp <= cutoff
+    return earliest.date() <= stamp.date() <= cutoff.date()
+
+
+def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[list[dict], dict]:
+    state = {k: source[k] for k in ("id", "name", "section", "url")}
+    try:
+        kind = source["kind"]
+        if kind == "eastmoney_report":
+            rows = read_eastmoney_report(source, earliest, cutoff)
+            inspected = len(rows)
+        else:
+            raw = http_get(source["url"], ua_mode=source.get("userAgent", "web"), timeout=10)
+            if kind == "rss":
+                rows = read_rss_source(source, raw)
+                inspected = len(rows)
+            elif kind == "sina_api":
+                rows = read_sina_api(source, raw)
+                inspected = len(rows)
+            elif kind == "changelog":
+                rows = read_changelog_source(source, raw)
+                inspected = len(rows)
+            else:
+                rows, inspected = read_html_source(source, raw, earliest)
+
+        items = [r for r in rows if in_window(r, earliest, cutoff)]
+        cap = int(source.get("maxPerIssue", 3))
+        items.sort(key=lambda r: r["published"], reverse=True)
+        items = items[:cap]
+        status = "正常" if (inspected > 0 or kind in ("rss", "sina_api", "eastmoney_report")) else "栏目待核对"
+        return items, state | {"status": status, "count": len(items)}
+    except Exception as err:
+        reason = getattr(err, "code", None) or type(err).__name__
+        return [], state | {"status": "采集失败", "count": 0, "reason": str(reason)}
+
+
+def fetch_article_detail(item: dict) -> dict:
+    """Enrich RSS/API/Eastmoney item with fuller body text and og:image when available."""
+    if len(item.get("snippet", "")) >= 420 and item.get("image_url"):
+        return item
+    # Skip Google News redirect pages (often JS-gated); keep RSS title + description intact
+    if "news.google.com/rss/articles/" in item.get("url", ""):
+        return item
+    try:
+        html = http_get(item["url"], timeout=7, max_bytes=350_000)
+        doc = PageMarkup(html)
+        if not item.get("image_url") and item.get("topic") != "研报":
+            for key in ("og:image", "twitter:image"):
+                cand = urljoin(item["url"], doc.meta.get(key, "")) if doc.meta.get(key) else ""
+                if good_image_url(cand):
+                    item["image_url"] = cand
+                    break
+        # Eastmoney macro report pages embed the full report text inside div.ctx-content / <p>
+        body_text = " ".join(doc.paragraphs[:8])[:1600]
+        if len(body_text) > len(item.get("snippet", "")):
+            item["snippet"] = (item.get("snippet", "") + " " + body_text).strip()[:1800]
+    except Exception:
+        pass
+    return item
+
+
+def detect_llm_config() -> tuple[str, str, str] | None:
+    """Resolve OpenAI-compatible LLM endpoint without hardcoding any credentials."""
+    base_url = os.getenv("LLM_BASE_URL", "").strip()
+    api_key = os.getenv("LLM_API_KEY", "").strip()
+    model = os.getenv("LLM_MODEL", "").strip()
+
+    if base_url and api_key:
+        if "openrouter.ai" in base_url and not model:
+            model = "baidu/ernie-5.5-flash-preview:free,nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/free"
+        return base_url.rstrip("/"), api_key, model or "deepseek-v4.1-flash"
+
+    if os.getenv("OPENROUTER_API_KEY"):
+        return (
+            "https://openrouter.ai/api/v1",
+            os.getenv("OPENROUTER_API_KEY", "").strip(),
+            model or "baidu/ernie-5.5-flash-preview:free,nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/free",
+        )
+
+    # Auto-detect local OpenCode Go shim on macOS (127.0.0.1:8787)
+    opencode_key = os.getenv("OPENCODE_GO_API_KEY", "").strip()
+    if opencode_key:
+        try:
+            with urlopen("http://127.0.0.1:8787/v1/models", timeout=2) as r:
+                if r.status == 200:
+                    return "http://127.0.0.1:8787/v1", opencode_key, model or "deepseek-v4.1-flash"
+        except Exception:
+            pass
+
+    if os.getenv("OPENAI_API_KEY"):
+        return (
+            os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
+            os.getenv("OPENAI_API_KEY", ""),
+            model or "gpt-4.1-mini",
+        )
+    if os.getenv("DEEPSEEK_API_KEY"):
+        return "https://api.deepseek.com/v1", os.getenv("DEEPSEEK_API_KEY", ""), model or "deepseek-chat"
+    return None
+
+
+def _extract_json_object(raw_text: str) -> dict | None:
+    text = (raw_text or "").strip()
+    m = re.search(r"```json\s*(.*?)\s*```", text, re.S | re.I)
+    if m:
+        text = m.group(1).strip()
+    start = text.find("{")
+    end = text.rfind("}")
+    if start >= 0 and end > start:
+        return json.loads(text[start : end + 1])
+    return None
+
+
+def call_llm_json(cfg: tuple[str, str, str], system_prompt: str, user_prompt: str, timeout: int = 65) -> dict | None:
+    """Call OpenAI-compatible chat endpoint with 429 retry/backoff and comma-separated model fallback."""
+    base_url, api_key, model_spec = cfg
+    models = [m.strip() for m in model_spec.split(",") if m.strip()]
+    if "openrouter.ai" in base_url and "openrouter/free" not in models:
+        models.append("openrouter/free")
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "User-Agent": "MorningBriefing/1.0",
+    }
+    if "openrouter.ai" in base_url:
+        headers["HTTP-Referer"] = "https://github.com/morning-brief-broadsheet"
+        headers["X-Title"] = "Morning Brief Broadsheet"
+
+    for model_name in models:
+        payload = {
+            "model": model_name,
+            "temperature": 0.2,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        for attempt in range(3):
+            req = Request(
+                f"{base_url}/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers,
+            )
+            try:
+                with urlopen(req, timeout=timeout) as resp:
+                    data = json.loads(resp.read().decode("utf-8", errors="replace"))
+                content = data["choices"][0]["message"]["content"]
+                parsed = _extract_json_object(content)
+                if parsed is not None:
+                    return parsed
+                break
+            except urllib.error.HTTPError as err:
+                if err.code == 429:
+                    retry_after = err.headers.get("Retry-After")
+                    wait_s = float(retry_after) if (retry_after and retry_after.isdigit()) else 4.0 * (2**attempt)
+                    wait_s = min(wait_s, 20.0)
+                    print(f"  [LLM 429] {model_name} rate-limited, retrying in {wait_s:.1f}s...")
+                    pytime.sleep(wait_s)
+                    continue
+                if err.code in (400, 404, 502, 503):
+                    print(f"  [LLM fallback] {model_name} HTTP {err.code}, trying next fallback model...")
+                    break
+                print(f"  [LLM warn] {model_name} HTTPError {err.code}")
+                break
+            except Exception as err:
+                print(f"  [LLM warn] {model_name} {type(err).__name__}: {err}")
+                if attempt == 0:
+                    pytime.sleep(2.0)
+                    continue
+                break
+    return None
+
+
+def deduplicate_and_quota(items: list[dict], prior_urls: set[str]) -> list[dict]:
+    """Deduplicate similar headlines and prepare candidate pools per section.
+    Final section counts are governed strictly by post-LLM quality threshold (no padding)."""
+    seen_urls: set[str] = set()
+    kept: list[dict] = []
+
+    def rank_key(it: dict) -> tuple:
+        if it["topic"] == "研报":
+            rk = 2 if it.get("research_kind") in ("cn_on_us", "us_on_cn") else 1
+            return (3, rk, it["weight"], it["published"])
+        topic_pref = 2 if it["topic"] in ("AI", "金融", "财经") else 1
+        return (topic_pref, 0, it["weight"], it["published"])
+
+    for item in sorted(items, key=rank_key, reverse=True):
+        if item["url"] in seen_urls or item["url"] in prior_urls:
+            continue
+        norm_a = re.sub(r"\W+", "", item["title"].lower())
+        dup = False
+        for prior in kept:
+            norm_b = re.sub(r"\W+", "", prior["title"].lower())
+            if min(len(norm_a), len(norm_b)) >= 10 and SequenceMatcher(None, norm_a, norm_b).ratio() > 0.72:
+                dup = True
+                break
+        if dup:
+            continue
+        seen_urls.add(item["url"])
+        kept.append(item)
+
+    a2 = [x for x in kept if x["topic"] in ("金融", "财经")][:14]
+    a3_cn_us = [x for x in kept if x["topic"] == "研报" and x.get("research_kind") == "cn_on_us"][:6]
+    a3_us_cn = [x for x in kept if x["topic"] == "研报" and x.get("research_kind") == "us_on_cn"][:6]
+    a3_morning = [x for x in kept if x["topic"] == "研报" and x.get("research_kind") == "cn_morning"][:4]
+    b1 = [x for x in kept if x["topic"] == "AI"][:12]
+    c1 = [x for x in kept if x["topic"] == "政治"][:14]
+    return a2 + a3_cn_us + a3_us_cn + a3_morning + b1 + c1
+
+
+def _build_base_story(item: dict, is_lead: bool) -> dict:
+    eid = sha256(item["url"].encode()).hexdigest()[:16]
+    is_research = item["topic"] == "研报"
+    section = (
+        "A3"
+        if is_research
+        else "A2"
+        if item["topic"] in ("金融", "财经")
+        else "B1"
+        if item["topic"] == "AI"
+        else "C1"
+    )
+    base_story: dict = {
+        "id": eid,
+        "title": item["title"],
+        "topic": item["topic"],
+        "region": item["region"],
+        "role": item["role"],
+        "published": item["published"],
+        "exact_time": item["exact_time"],
+        "priority": 2 if is_lead else 0,
+        "score": float(item["weight"]),
+        "importance": 3,
+        "summary": item.get("snippet") or item["title"],
+        "authority": {
+            "label": f"{item['source']} · {item['section_name']}",
+            "url": item["url"],
+            "keyword": item["title"][:80],
+        },
+        "timeline": [],
+        "section": section,
+    }
+    if is_research:
+        rk = item.get("research_kind", "cn_on_us")
+        base_story["researchMeta"] = {
+            "kind": rk,
+            "institution": item.get("institution") or item["source"],
+            "targetEconomy": "美国经济" if rk == "cn_on_us" else "中国经济" if rk == "us_on_cn" else "国内市场",
+            "sourceType": "一手研报" if item["source_id"] == "eastmoney-macro-us" else "机构晨报" if rk == "cn_morning" else "媒体援引",
+        }
+    return base_story
+
+
+def _apply_news_llm_result(base_story: dict, res: dict, is_lead: bool) -> dict | None:
+    try:
+        imp = max(1, min(5, int(res.get("importance", 3))))
+    except (TypeError, ValueError):
+        imp = 3
+    if imp < 3:
+        return None
+
+    title_cn = normalize_editorial_terms(clean(res.get("title")))
+    summary_cn = normalize_editorial_terms(clean(res.get("summary")))
+    if title_cn:
+        base_story["title"] = title_cn
+    if summary_cn and len(summary_cn) >= 35:
+        base_story["summary"] = summary_cn
+    if res.get("topic") in ("金融", "财经", "AI", "政治"):
+        base_story["topic"] = res["topic"]
+        base_story["section"] = (
+            "A2" if res["topic"] in ("金融", "财经") else "B1" if res["topic"] == "AI" else "C1"
+        )
+    if res.get("region") in ("国内", "海外"):
+        base_story["region"] = res["region"]
+    if clean(res.get("authority_label")):
+        base_story["authority"]["label"] = clean(res["authority_label"])
+    base_story["importance"] = imp
+    base_story["score"] = float(imp * 2 + (1 if base_story["role"] in ("机构发布", "公司公告") and imp >= 4 else 0))
+
+    tl = res.get("timeline")
+    if isinstance(tl, list):
+        valid_tl = [
+            {"date": clean(t.get("date")), "text": normalize_editorial_terms(clean(t.get("text")))}
+            for t in tl
+            if isinstance(t, dict) and clean(t.get("date")) and clean(t.get("text"))
+        ]
+        if len(valid_tl) >= 2:
+            base_story["timeline"] = valid_tl[:4]
+
+    stats = res.get("stats")
+    if is_lead and isinstance(stats, list):
+        valid_stats = [
+            {
+                "label": normalize_editorial_terms(clean(s.get("label"))),
+                "value": clean(s.get("value")),
+                "note": normalize_editorial_terms(clean(s.get("note"))),
+                "highlight": bool(s.get("highlight", False)),
+            }
+            for s in stats
+            if isinstance(s, dict) and clean(s.get("label")) and clean(s.get("value"))
+        ]
+        if len(valid_stats) >= 2:
+            base_story["graphic"] = {
+                "variant": "stats",
+                "kicker": f"{base_story['topic']} · 关键数据摘录",
+                "title": base_story["title"][:28],
+                "stats": valid_stats[:3],
+                "footnote": f"数据核验出处：{base_story['authority']['label']}",
+            }
+
+    loc = res.get("location")
+    if isinstance(loc, dict) and base_story["section"] == "C1":
+        loc_name = clean(loc.get("name"))
+        loc_country = clean(loc.get("country"))
+        try:
+            lat = float(loc.get("lat"))
+            lon = float(loc.get("lon"))
+        except (TypeError, ValueError):
+            lat, lon = None, None
+        if loc_name and loc_country and lat is not None and lon is not None and -90 <= lat <= 90 and -180 <= lon <= 180:
+            iso_raw = re.sub(r"\D", "", str(loc.get("isoNumeric") or ""))
+            iso_num = iso_raw.zfill(3) if 1 <= len(iso_raw) <= 3 else None
+            theater = (
+                "europe"
+                if (-15 <= lon <= 45 and 34 <= lat <= 72)
+                else "asia-me"
+                if (lon > 32)
+                else "americas-africa"
+            )
+            loc_obj = {
+                "name": loc_name[:20],
+                "country": loc_country[:20],
+                "theater": theater,
+                "lat": round(lat, 2),
+                "lon": round(lon, 2),
+            }
+            if iso_num:
+                loc_obj["isoNumeric"] = iso_num
+            base_story["location"] = loc_obj
+    return base_story
+
+
+def _apply_research_llm_result(base_story: dict, rk: str, res: dict) -> dict | None:
+    if res.get("is_valid_research") is False:
+        return None
+    try:
+        imp = max(1, min(5, int(res.get("importance", 3))))
+    except (TypeError, ValueError):
+        imp = 3
+    if imp < 3:
+        return None
+
+    title_cn = normalize_editorial_terms(clean(res.get("title")))
+    summary_cn = normalize_editorial_terms(clean(res.get("summary")))
+    if title_cn:
+        base_story["title"] = title_cn
+    if summary_cn and len(summary_cn) >= 35:
+        base_story["summary"] = summary_cn
+    if clean(res.get("authority_label")):
+        base_story["authority"]["label"] = clean(res["authority_label"])
+    base_story["importance"] = imp
+    base_story["score"] = float(imp * 2 + (1 if rk in ("cn_on_us", "us_on_cn") else 0))
+    inst = clean(res.get("institution")) or base_story["researchMeta"]["institution"]
+    target_ec = clean(res.get("target_economy")) or base_story["researchMeta"]["targetEconomy"]
+    stance = clean(res.get("stance"))
+    base_story["researchMeta"]["institution"] = inst[:24]
+    base_story["researchMeta"]["targetEconomy"] = target_ec[:12]
+    if stance in ("偏多", "中性", "谨慎"):
+        base_story["researchMeta"]["stance"] = stance
+
+    stats = res.get("stats")
+    if isinstance(stats, list):
+        valid_stats = [
+            {
+                "label": normalize_editorial_terms(clean(s.get("label"))),
+                "value": clean(s.get("value")),
+                "note": normalize_editorial_terms(clean(s.get("note"))),
+                "highlight": bool(s.get("highlight", False)),
+            }
+            for s in stats
+            if isinstance(s, dict) and clean(s.get("label")) and clean(s.get("value"))
+        ]
+        if len(valid_stats) >= 2:
+            base_story["graphic"] = {
+                "variant": "stats",
+                "kicker": f"{inst} · 研报关键预测",
+                "title": base_story["title"][:28],
+                "stats": valid_stats[:3],
+                "footnote": f"出处：{base_story['authority']['label']}",
+            }
+    return base_story
+
+
+def enrich_story_with_llm(cfg: tuple[str, str, str] | None, item: dict, is_lead: bool) -> dict | None:
+    """Single-story LLM editorial enrichment + quality gate (also serves as fallback for batch mode)."""
+    base_story = _build_base_story(item, is_lead)
+    if not cfg:
+        return base_story
+
+    if item["topic"] == "研报":
+        rk = item.get("research_kind", "cn_on_us")
+        kind_rule = (
+            "本条属于【中资投行/券商看美国经济】栏目：必须确实是中国内地或中资机构发布的研报/观点，且核心分析对象包含美国经济、美联储利率/PCE/通胀/就业、美债或美国关税政策。若只是纯 A 股个股推荐或与美国经济无关，必须设 is_valid_research=false。"
+            if rk == "cn_on_us"
+            else "本条属于【美资投行看中国经济】栏目：必须确实是高盛、摩根士丹利、摩根大通、美银、花旗或贝莱德等华尔街/美资机构发布的观点，且核心分析对象必须是中国经济、中国GDP、中国央行政策、人民币汇率、中国消费/出口或A股/港股宏观策略。若该美资投行评论的是美国经济、日本央行、黄金或与中国经济无关的话题，必须设 is_valid_research=false。"
+            if rk == "us_on_cn"
+            else "本条属于【国内机构晨报精华】栏目：必须确实是国内券商/机构当日晨会或晨报观点，具备清晰的宏观或行业判断；若只是单条行情快讯或无观点广告，设 is_valid_research=false。"
+        )
+        sys_prompt = (
+            "你是严肃中文财经大报《晨间简报·A3 研报与晨报》的值班主笔。严格基于提供的原始标题与正文摘录提炼研报核心观点，"
+            "绝不编造任何未在原文中出现的预测数字、机构名称或逻辑。只输出合法 JSON，不要额外说明。"
+        )
+        user_prompt = (
+            f"请审核并提炼以下研报/晨报稿件。\n"
+            f"审核硬规则：{kind_rule}\n"
+            f"来源：{item['source']}（{item['section_name']}）\n"
+            f"发布时间：{item['published']}\n"
+            f"原标题：{item['title']}\n"
+            f"原文摘录：{item.get('snippet') or '（无正文摘录，请严格基于标题忠实提炼，不编造）'}\n\n"
+            "返回 JSON 结构：\n"
+            "{\n"
+            '  "is_valid_research": true 或 false,\n'
+            '  "title": "凝练的大报研报标题（格式如：西南证券：美国核心PCE超预期推升加息押注，不超过34字，不含感叹号）",\n'
+            '  "institution": "明确发表观点的核心机构简称（如 中金公司 / 西南证券 / 高盛 / 摩根士丹利 / 财联社·券商晨会）",\n'
+            '  "target_economy": "美国经济" 或 "中国经济" 或 "国内市场",\n'
+            '  "stance": "偏多" 或 "中性" 或 "谨慎",\n'
+            '  "summary": "140-220字客观提炼该研报的核心论点、关键预测数字与主要逻辑依据，杜绝空话套话",\n'
+            '  "authority_label": "精炼出处（一手研报写如：西南证券宏观研报（东方财富）；媒体援引写如：新浪财经援引高盛研报 / 财联社电报）",\n'
+            '  "importance": 1到5整数（5=头部大行重大宏观转向/核心GDP或汇率预测调整；4=清晰的宏观数据点评或重要晨报主线；3=有明确观点的常规研报或晨报；1-2=观点模糊、偏题或低价值水稿）,\n'
+            '  "stats": [{"label": "指标名", "value": "精确预测/数据值", "note": "极简口径", "highlight": true/false}]\n'
+            "}"
+        )
+        res = call_llm_json(cfg, sys_prompt, user_prompt)
+        return _apply_research_llm_result(base_story, rk, res) if res else base_story
+
+    sys_prompt = (
+        "你是严肃中文财经、科技与国际时政大报《晨间简报》的值班编辑。严格基于提供的原始新闻标题与正文摘录撰写，"
+        "绝对禁止编造任何未在原文中出现的数字、日期、人名或因果推论。坚持宁缺毋滥，低价值水稿必须诚实打 1-2 分。"
+        "标题与数据卡片严禁使用易被误读为错别字的生僻缩略语（如严禁把「规模以上」简写为「规上」），官方公报须保留规范全称。只输出合法 JSON。"
+    )
+    user_prompt = (
+        f"请将以下一手英文或中文新闻改写为《晨间简报》正式中文稿件，并严格评估其新闻价值（importance）。\n"
+        f"信源：{item['source']}（{item['section_name']}）\n"
+        f"发布时间：{item['published']}\n"
+        f"原标题：{item['title']}\n"
+        f"原文摘录：{item.get('snippet') or '（无正文摘录，请严格基于标题忠实客观翻译并简述）'}\n\n"
+        "【C1 国际与时政特别选稿口径】：\n"
+        "- 重点报道「美国时政（白宫、国会、关税/贸易、出口管制、两党博弈）」与「地缘冲突（中东/霍尔木兹海峡/红海、俄乌、印太、半岛及能源航道安全）」，重要事件给 4-5 分。\n"
+        "- 凡核心涉及英伟达、AI芯片出口管制、大模型算力集群或头部AI公司监管动态的稿件，topic 优先归类为「AI」（入 B1 人工智能与科技版）而非财经或政治。\n"
+        "- 欧洲、非洲及其他对全球经济影响较小的国家或地区，常规地方内政、会议预告、社会文化花絮，以及与国际格局无关的国内文娱/视听监管通告一律打 1-2 分予以淘汰；但若发生具有全球经济/能源/安全溢出效应的热点或重大突发（如重大军事冲突、政变、法德英重大选举震荡、欧央行/欧盟重大关税制裁），依然打 4-5 分保留！\n\n"
+        "返回 JSON 结构：\n"
+        "{\n"
+        '  "title": "凝练、客观、新闻大报风格的中文标题（不超过34字，不含感叹号或标题党）",\n'
+        '  "topic": "金融" 或 "财经" 或 "AI" 或 "政治",\n'
+        '  "region": "国内" 或 "海外",\n'
+        '  "summary": "130-210字客观精编中文正文，只陈述原文确认的事实、关键数字与进展，不加评论腔",\n'
+        '  "authority_label": "最精炼权威的一手出处名，如 OpenAI 官方公告 / SEC 公告 / 金融时报 FT / 华尔街日报 / CNBC 报道 / 新华社报道",\n'
+        '  "importance": 1到5的整数（5=重磅：央行重大政策/利率决议、前沿AI大模型或旗舰芯片发布、美国重大关税/科技管制/白宫国会博弈、中东或俄乌等重大地缘军事冲突、具全球溢出效应的欧非重大突发；4=重要；3=关注；1-2=淘汰）,\n'
+        '  "timeline": [{"date": "日期节点", "text": "仅当原文明确给出2个以上时间节点时填写，否则返回空数组[]"}],\n'
+        '  "stats": [{"label": "指标名", "value": "精确短值", "note": "极简口径说明", "highlight": true/false}],\n'
+        '  "location": {"name": "具体城市/海峡/地点中文名", "country": "国家或欧盟等组织中文名", "isoNumeric": "3位ISO数字代码", "lat": 纬度数字, "lon": 经度数字}\n'
+        "}"
+    )
+    res = call_llm_json(cfg, sys_prompt, user_prompt)
+    return _apply_news_llm_result(base_story, res, is_lead) if res else base_story
+
+
+def enrich_batch_with_llm(
+    cfg: tuple[str, str, str],
+    batch: list[tuple[dict, bool]],
+    is_research_batch: bool,
+) -> list[dict | None]:
+    """Process 4-5 stories in ONE LLM request so free-tier quotas (50 RPD / 20 RPM) never bottleneck."""
+    entries_txt = []
+    for idx, (item, _) in enumerate(batch):
+        rk = item.get("research_kind", "")
+        entries_txt.append(
+            f"[ID={idx}] 栏目类型={rk or item['topic']} | 信源={item['source']}（{item['section_name']}）"
+            f" | 时间={item['published']}\n原标题：{item['title']}\n摘录：{(item.get('snippet') or '无正文摘录')[:650]}"
+        )
+    joined = "\n\n---\n\n".join(entries_txt)
+
+    if is_research_batch:
+        sys_prompt = (
+            "你是严肃中文财经大报《晨间简报·A3 研报与晨报》的值班主笔。严格基于原文批处理提炼研报观点，"
+            "绝不编造数字、机构或结论，严禁把「规模以上」简写为「规上」。只输出合法 JSON。"
+        )
+        user_prompt = (
+            "请逐条审核以下研报/晨报候选项（保留各自 ID），按规则返回 JSON：\n"
+            "- cn_on_us：必须是中国机构分析美国经济/美联储/美债/美国关税，否则 is_valid_research=false；\n"
+            "- us_on_cn：必须是高盛/大摩/摩根大通/美银/花旗/贝莱德等美资机构分析中国经济/GDP/央行/人民币/A股/港股，若评美欧日黄金则 is_valid_research=false；\n"
+            "- cn_morning：必须是国内券商当日晨会/晨报实质观点。\n\n"
+            f"{joined}\n\n"
+            "严格返回 JSON：\n"
+            '{"items":[{"id":0,"is_valid_research":true,"title":"机构名：核心观点(<=34字)",'
+            '"institution":"机构简称","target_economy":"美国经济/中国经济/国内市场",'
+            '"stance":"偏多/中性/谨慎","summary":"140-210字核心论点与数据依据",'
+            '"authority_label":"出处","importance":4,"stats":[]}]}'
+        )
+    else:
+        sys_prompt = (
+            "你是严肃中文财经、科技与国际时政大报《晨间简报》值班编辑。严格基于原文批量改写并分级，"
+            "绝不编造未出现的数据/人名，严禁使用生僻缩写（如把「规模以上」写成「规上」）。只输出合法 JSON。"
+        )
+        user_prompt = (
+            "请逐条审核并改写以下新闻候选项（保留各自 ID）：\n"
+            "- topic 取「金融/财经/AI/政治」，核心涉及英伟达/AI芯片管制优先归「AI」；\n"
+            "- C1 聚焦美国时政与地缘冲突；欧非一般内政、会议预告、国内广电文旅或游戏消费水稿打 1-2 分淘汰，具全球经济/能源/安全溢出效应的欧非重大突发给 4-5 分；\n"
+            "- importance: 5=重磅, 4=重要, 3=关注, 1-2=淘汰。\n\n"
+            f"{joined}\n\n"
+            "严格返回 JSON：\n"
+            '{"items":[{"id":0,"title":"中文标题(<=34字)","topic":"财经","region":"海外",'
+            '"summary":"130-200字客观正文","authority_label":"权威出处","importance":4,'
+            '"timeline":[],"stats":[],"location":null}]}'
+        )
+
+    res = call_llm_json(cfg, sys_prompt, user_prompt, timeout=90)
+    by_id: dict[int, dict] = {}
+    if res and isinstance(res.get("items"), list):
+        for row in res["items"]:
+            if isinstance(row, dict) and "id" in row:
+                try:
+                    by_id[int(row["id"])] = row
+                except (TypeError, ValueError):
+                    pass
+
+    out: list[dict | None] = []
+    for idx, (item, is_lead) in enumerate(batch):
+        row = by_id.get(idx)
+        if row is None:
+            out.append(enrich_story_with_llm(cfg, item, is_lead))
+            continue
+        base_story = _build_base_story(item, is_lead)
+        if is_research_batch:
+            out.append(_apply_research_llm_result(base_story, item.get("research_kind", "cn_on_us"), row))
+        else:
+            out.append(_apply_news_llm_result(base_story, row, is_lead))
+    return out
+
+
+def download_and_optimize_photo(issue_date: str, story_id: str, url: str, caption: str, credit: str) -> dict | None:
+    if not good_image_url(url):
+        return None
+    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+    ext = ".png" if ".png" in url.lower().split("?")[0] else ".jpg"
+    filename = f"{issue_date}_{story_id}{ext}"
+    dest = MEDIA_DIR / filename
+    try:
+        req = Request(url, headers={"User-Agent": WEB_UA, "Accept": "image/*,*/*;q=0.8"})
+        with urlopen(req, timeout=10) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            if "image" not in ctype:
+                return None
+            raw = resp.read(12_000_000)
+        if len(raw) < 16_000:
+            return None
+        dest.write_bytes(raw)
+        # Validate and resize oversized images on macOS via sips (silently skipped on Linux CI)
+        try:
+            out = subprocess.check_output(
+                ["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(dest)],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            )
+            w = int(re.search(r"pixelWidth:\s*(\d+)", out).group(1))
+            h = int(re.search(r"pixelHeight:\s*(\d+)", out).group(1))
+            if w < 420 or h < 220 or (w / max(h, 1)) > 3.2 or (h / max(w, 1)) > 1.8:
+                dest.unlink(missing_ok=True)
+                return None
+            if dest.stat().st_size > 400_000 or w > 1400:
+                subprocess.run(
+                    ["sips", "-Z", "1400", "-s", "format", "jpeg", "-s", "formatOptions", "84", str(dest)],
+                    check=False,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+        except Exception:
+            pass
+        return {
+            "kind": "photo",
+            "src": f"./media/{filename}",
+            "caption": caption,
+            "credit": f"图源：{credit}",
+            "aspect": "wide",
+        }
+    except Exception:
+        dest.unlink(missing_ok=True)
+        return None
+
+
+def init_db() -> sqlite3.Connection:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DATA_DIR / "archive.sqlite3")
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS issues (
+            id TEXT PRIMARY KEY,
+            issue_date TEXT NOT NULL,
+            data TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS seen_urls (
+            url TEXT PRIMARY KEY,
+            issue_id TEXT NOT NULL,
+            title TEXT NOT NULL
+        );
+        """
+    )
+    return conn
+
+
+def run_pipeline(preview: bool, window_hours: int, skip_llm: bool) -> None:
+    load_dotenv()
+    now = datetime.now(SHANGHAI)
+    if preview:
+        cutoff = now
+        earliest = now - timedelta(hours=window_hours)
+        issue_id = now.strftime("%Y-%m-%d")
+    else:
+        cutoff = datetime.combine(now.date(), CUTOFF_CLOCK, SHANGHAI)
+        if now < cutoff:
+            cutoff -= timedelta(days=1)
+        earliest = cutoff - timedelta(hours=window_hours)
+        issue_id = cutoff.date().isoformat()
+
+    sources = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    print(f"[1/5] Fetching {len(sources)} authoritative sources ({earliest.isoformat()} -> {cutoff.isoformat()})...")
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        fetched = list(pool.map(lambda s: fetch_source(s, earliest, cutoff), sources))
+
+    statuses = [st for _, st in fetched]
+    raw_items = [it for rows, _ in fetched for it in rows]
+    healthy = sum(1 for s in statuses if s["status"] == "正常")
+    print(f"      Sources healthy: {healthy}/{len(statuses)} | Raw items in window: {len(raw_items)}")
+
+    conn = init_db()
+    prior_urls = {
+        row[0]
+        for row in conn.execute("SELECT url FROM seen_urls WHERE issue_id != ?", (issue_id,))
+    }
+
+    selected = deduplicate_and_quota(raw_items, prior_urls)
+    if not selected:
+        conn.close()
+        raise SystemExit("No new stories found in current window; preserving existing archive.")
+
+    print(f"[2/5] Fetching article details & images for {len(selected)} shortlisted stories...")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        selected = list(pool.map(fetch_article_detail, selected))
+
+    llm_cfg = None if skip_llm else detect_llm_config()
+    if llm_cfg:
+        print(f"[3/5] Running LLM editorial desk ({llm_cfg[2]} via {llm_cfg[0]})...")
+    else:
+        print("[3/5] No LLM credentials configured; using grounded raw/fallback copy.")
+
+    # Mark top finance/AI items as lead candidates for richer stat extraction
+    lead_urls = {
+        it["url"]
+        for it in sorted(
+            [x for x in selected if x["topic"] in ("AI", "金融", "财经")],
+            key=lambda x: (x["weight"], x["published"]),
+            reverse=True,
+        )[:6]
+    }
+
+    is_free_tier = bool(
+        llm_cfg and ("openrouter.ai" in llm_cfg[0] or ":free" in llm_cfg[2] or "openrouter/free" in llm_cfg[2])
+    )
+    batch_size = int(os.getenv("LLM_BATCH_SIZE", "5" if is_free_tier else "1"))
+    rpm_delay = float(os.getenv("LLM_RPM_DELAY", "3.2" if is_free_tier else "0"))
+
+    if not llm_cfg:
+        enriched = [_build_base_story(it, it["url"] in lead_urls) for it in selected]
+    elif batch_size > 1:
+        research_pairs = [(it, it["url"] in lead_urls) for it in selected if it["topic"] == "研报"]
+        news_pairs = [(it, it["url"] in lead_urls) for it in selected if it["topic"] != "研报"]
+        batches = [
+            (research_pairs[i : i + batch_size], True)
+            for i in range(0, len(research_pairs), batch_size)
+        ] + [
+            (news_pairs[i : i + batch_size], False)
+            for i in range(0, len(news_pairs), batch_size)
+        ]
+        print(f"      Free-tier batch mode active: {len(selected)} candidates -> {len(batches)} API requests (delay={rpm_delay}s)")
+        enriched = []
+        for idx, (chunk, is_res_chunk) in enumerate(batches):
+            if idx > 0 and rpm_delay > 0:
+                pytime.sleep(rpm_delay)
+            enriched.extend(enrich_batch_with_llm(llm_cfg, chunk, is_res_chunk))
+    else:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            enriched = list(
+                pool.map(lambda it: enrich_story_with_llm(llm_cfg, it, it["url"] in lead_urls), selected)
+            )
+    stories = [s for s in enriched if s is not None]
+    print(f"      Passed quality gate (importance >= 3): {len(stories)}/{len(selected)} stories")
+
+    # Dynamic quality-first section assembly (upper caps ONLY, zero padding!)
+    a2_stories = sorted(
+        [s for s in stories if s["section"] == "A2"],
+        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        reverse=True,
+    )[:10]
+
+    # A3: prioritize cross-perspective macro research (cn_on_us / us_on_cn), dedup same institution+target, cap domestic morning briefs <= 3
+    a3_all = [s for s in stories if s["section"] == "A3"]
+    a3_reports_raw = sorted(
+        [s for s in a3_all if (s.get("researchMeta") or {}).get("kind") in ("cn_on_us", "us_on_cn")],
+        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        reverse=True,
+    )
+    a3_reports: list[dict] = []
+    seen_inst_key: set[tuple[str, str]] = set()
+    for st in a3_reports_raw:
+        rm = st.get("researchMeta") or {}
+        ik = (rm.get("kind", ""), rm.get("institution", ""))
+        if ik[1] and ik in seen_inst_key:
+            continue
+        seen_inst_key.add(ik)
+        a3_reports.append(st)
+        if len(a3_reports) >= 6:
+            break
+    a3_morning = sorted(
+        [s for s in a3_all if (s.get("researchMeta") or {}).get("kind") == "cn_morning"],
+        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        reverse=True,
+    )[:3]
+    a3_stories = a3_reports + a3_morning
+
+    b1_stories = sorted(
+        [s for s in stories if s["section"] == "B1"],
+        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        reverse=True,
+    )[:8]
+
+    c1_stories = sorted(
+        [s for s in stories if s["section"] == "C1"],
+        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        reverse=True,
+    )[:8]
+
+    stories = a2_stories + a3_stories + b1_stories + c1_stories
+    if not stories:
+        conn.close()
+        raise SystemExit("No stories passed quality threshold in current window; preserving existing archive.")
+
+    # Assign Front Page (A1): strictly high-value stories (importance >= 4), up to 6 — NEVER pad with low-value items
+    front_candidates = [
+        s
+        for s in (b1_stories + a2_stories + c1_stories + a3_reports)
+        if s.get("importance", 3) >= 4
+    ]
+    front_candidates.sort(
+        key=lambda s: (
+            s.get("importance", 3),
+            1 if s["section"] in ("B1", "A2") else 0,
+            s["score"],
+            s["published"],
+        ),
+        reverse=True,
+    )
+    # Interleave top high-importance stories cleanly (at most 2 from C1 on Front Page, finance/AI first)
+    front_pool: list[dict] = []
+    c1_on_front = 0
+    for s in front_candidates:
+        if s["section"] == "C1":
+            if c1_on_front >= 2:
+                continue
+            c1_on_front += 1
+        front_pool.append(s)
+        if len(front_pool) >= 6:
+            break
+    # Fallback only if literally zero items reached importance 4 on a super-quiet weekend
+    if not front_pool:
+        front_pool = sorted(stories, key=lambda s: (s["score"], s["published"]), reverse=True)[:3]
+
+    for rank, st in enumerate(front_pool[:6], 1):
+        st["frontPageRank"] = rank
+        st["priority"] = max(st["priority"], 7 - rank)
+
+    # Collapse C1 beyond top 4 into compact World Briefs rail (fits expanded 8-story cap)
+    for idx, st in enumerate(c1_stories):
+        if idx >= 4:
+            st["briefOnly"] = True
+
+    # Download localized press photos for up to 8 high-priority stories
+    print("[4/5] Downloading & verifying localized press photography...")
+    url_to_item = {it["url"]: it for it in selected}
+    photo_count = 0
+    for st in sorted(stories, key=lambda s: (s.get("frontPageRank", 99), -s["score"])):
+        if photo_count >= 8:
+            break
+        raw_it = url_to_item.get(st["authority"]["url"])
+        img_url = raw_it.get("image_url", "") if raw_it else ""
+        if img_url:
+            media = download_and_optimize_photo(
+                issue_id, st["id"], img_url, st["title"], raw_it["source"]
+            )
+            if media:
+                st["media"] = media
+                photo_count += 1
+    print(f"      Localized photos saved: {photo_count}")
+
+    # Sort stories neatly
+    stories.sort(
+        key=lambda s: (
+            0 if "frontPageRank" in s else 1,
+            s.get("frontPageRank", 99),
+            -s["priority"],
+            -s["score"],
+            s["published"],
+        )
+    )
+
+    # Build issue payload & merge into public/data/issues.json archive
+    PUBLIC_DATA.mkdir(parents=True, exist_ok=True)
+    ISSUES_DIR.mkdir(parents=True, exist_ok=True)
+
+    index_path = PUBLIC_DATA / "issues.json"
+    existing_index = (
+        json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else []
+    )
+    issue_num = len({x["id"] for x in existing_index} | {issue_id})
+    issue_payload = {
+        "id": issue_id,
+        "date": cutoff.date().isoformat(),
+        "preview": preview,
+        "cutoff": cutoff.isoformat(timespec="minutes"),
+        "since": earliest.isoformat(timespec="minutes"),
+        "publish": (
+            cutoff if preview else datetime.combine(cutoff.date(), PUBLISH_CLOCK, SHANGHAI)
+        ).isoformat(timespec="minutes"),
+        "issueNumber": f"第 {issue_num:03d} 期",
+        "storyCount": len(stories),
+        "events": stories,
+        "sources": statuses,
+    }
+
+    (ISSUES_DIR / f"{issue_id}.json").write_text(
+        json.dumps(issue_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    meta_entry = {
+        k: issue_payload[k]
+        for k in ("id", "date", "preview", "cutoff", "since", "publish", "issueNumber", "storyCount")
+    }
+    merged = [x for x in existing_index if x.get("id") != issue_id]
+    merged.append(meta_entry)
+    merged.sort(key=lambda x: (x["date"], not x.get("preview", False), x["cutoff"]), reverse=True)
+    index_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Persist in SQLite archive for cross-issue dedup
+    with conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO issues VALUES (?, ?, ?, ?)",
+            (issue_id, issue_payload["date"], json.dumps(issue_payload, ensure_ascii=False), now.isoformat()),
+        )
+        for st in stories:
+            conn.execute(
+                "INSERT OR IGNORE INTO seen_urls VALUES (?, ?, ?)",
+                (st["authority"]["url"], issue_id, st["title"]),
+            )
+    conn.close()
+
+    by_sec = {code: sum(1 for s in stories if s["section"] == code) for code in ("A2", "A3", "B1", "C1")}
+    print(f"[5/5] Published issue {issue_id} ({len(stories)} stories) | Sections={by_sec} | Photos={photo_count} | Archive total={len(merged)} issues")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="《晨间简报》第二阶段自动采编与静态出刊流水线")
+    ap.add_argument("--preview", action="store_true", help="按当前时刻滚动窗口采编（试跑/即时出刊）")
+    ap.add_argument("--window-hours", type=int, default=36, help="采编回溯小时数（默认 36h 覆盖跨时区发布）")
+    ap.add_argument("--skip-llm", action="store_true", help="跳过 LLM 改写，仅保留原始摘录")
+    args = ap.parse_args()
+    run_pipeline(preview=args.preview, window_hours=args.window_hours, skip_llm=args.skip_llm)

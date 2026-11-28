@@ -1,0 +1,80 @@
+name: Daily Morning Brief Broadsheet
+
+on:
+  schedule:
+    # 01:45 UTC == 09:45 Asia/Shanghai (publishes cleanly before 10:00 daily even when Mac is off)
+    - cron: '45 1 * * *'
+  workflow_dispatch:
+    inputs:
+      window_hours:
+        description: 'Lookback window in hours'
+        required: false
+        default: '36'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish-edition:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Refresh A-Share / US / HK closes & LMArena leaderboards
+        run: python3 scripts/fetch_market_and_arena.py || echo "Board refresh partial warning; keeping cached board data."
+
+      - name: Run 35-source ingestion & LLM editorial desk (A2/A3/B1/C1)
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          python3 scripts/daily_pipeline.py --window-hours "${{ github.event.inputs.window_hours || '36' }}"
+
+      - name: Build static broadsheet site
+        run: npm run build
+
+      - name: Commit updated archive back to repository
+        run: |
+          git config user.name "morning-brief-bot"
+          git config user.email "bot@morning-briefing.local"
+          git add public/data public/media data/archive.sqlite3
+          if ! git diff --cached --quiet; then
+            git commit -m "edition: daily publish $(TZ=Asia/Shanghai date '+%Y-%m-%d')"
+            git push
+          fi
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
