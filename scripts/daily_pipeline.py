@@ -51,10 +51,9 @@ CUTOFF_CLOCK = time(9, 45)
 PUBLISH_CLOCK = time(10, 0)
 
 # Compliant SEC EDGAR User-Agent (fixes 403) & standard browser UA
-SEC_UA = os.getenv(
-    "SEC_USER_AGENT",
-    "MorningBriefingEditorial/1.0 (contact: editorial@morning-briefing.local)",
-)
+SEC_UA = (
+    os.getenv("SEC_USER_AGENT") or ""
+).strip() or "MorningBriefingEditorial/1.0 (contact: editorial@morning-briefing.local)"
 WEB_UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -1245,8 +1244,8 @@ def run_pipeline(preview: bool, window_hours: int, skip_llm: bool) -> None:
     is_free_tier = bool(
         llm_cfg and ("openrouter.ai" in llm_cfg[0] or ":free" in llm_cfg[2] or "openrouter/free" in llm_cfg[2])
     )
-    batch_size = int(os.getenv("LLM_BATCH_SIZE", "5" if is_free_tier else "1"))
-    rpm_delay = float(os.getenv("LLM_RPM_DELAY", "3.2" if is_free_tier else "0"))
+    batch_size = int((os.getenv("LLM_BATCH_SIZE") or "").strip() or ("5" if is_free_tier else "1"))
+    rpm_delay = float((os.getenv("LLM_RPM_DELAY") or "").strip() or ("3.2" if is_free_tier else "0"))
 
     if not llm_cfg:
         enriched = [_build_base_story(it, it["url"] in lead_urls) for it in selected]
