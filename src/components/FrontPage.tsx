@@ -1,6 +1,9 @@
+import { useMemo } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import type { SectionCode, Story } from '../types/news';
 import { extractLeadSentence, getSectionStories } from '../utils/edition';
+import { buildBalancedBroadsheet, estimateStoryHeight } from '../utils/layout';
+import { BalancedBroadsheetSection } from './BalancedBroadsheetSection';
 import { ImportanceBadge } from './ImportanceBadge';
 import { StoryArticle } from './StoryArticle';
 
@@ -35,14 +38,42 @@ export function FrontPage({
 }: FrontPageProps) {
   const frontStories = getSectionStories(allEvents, 'A1');
   const leadHero = frontStories[0];
-  const secondaryPair = frontStories.slice(1, 3); // Anthropic IPO + EU 2027 Budget
-  const lowerTrio = frontStories.slice(3, 6); // PBC-ECB + Overnight Repo + France 2027
 
   // Curated highlights for right-hand "Today's Edition Guide" & compact World Wire
   const a2Stories = getSectionStories(allEvents, 'A2');
   const a3Stories = getSectionStories(allEvents, 'A3');
   const b1Stories = getSectionStories(allEvents, 'B1');
   const c1Featured = getSectionStories(allEvents, 'C1').filter((s) => !s.briefOnly);
+
+  /**
+   * Adaptive Tier 1 Left Fold Symmetry:
+   * Right 4-col Edition Guide + World Wire averages ~620px in height.
+   * When Lead Hero (#1) lacks a photo/graphic (e.g. text-only institutional notice ~260px),
+   * pull the second A1 story (#2) directly beneath #1 inside the 8-col Hero column so Left & Right
+   * settle at balanced heights with zero blank void; all remaining stories then flow into the
+   * adaptive height-balanced broadsheet stream below.
+   */
+  const { heroCompanion, remainingStories } = useMemo(() => {
+    if (!leadHero) return { heroCompanion: null, remainingStories: [] as Story[] };
+    const leadEstH = estimateStoryHeight(leadHero);
+    const hasVisualLead = Boolean(leadHero.media || leadHero.graphic);
+    const canStackCompanion = !hasVisualLead && leadEstH < 430 && frontStories.length >= 3;
+    if (canStackCompanion) {
+      return {
+        heroCompanion: frontStories[1],
+        remainingStories: frontStories.slice(2),
+      };
+    }
+    return {
+      heroCompanion: null,
+      remainingStories: frontStories.slice(1),
+    };
+  }, [frontStories, leadHero]);
+
+  const balancedLower = useMemo(
+    () => buildBalancedBroadsheet(remainingStories),
+    [remainingStories],
+  );
 
   if (!leadHero) return null;
 
@@ -67,10 +98,10 @@ export function FrontPage({
       </div>
 
       {/* ================================================================
-          TIER 1 (Above-the-fold, zero-delay): 8-col Lead Hero + 4-col Index Rail
+          TIER 1 (Above-the-fold): Height-Aware 8-col Hero Fold + 4-col Index Rail
          ================================================================ */}
       <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-0">
-        {/* Left 8 columns: Front Page Lead Story */}
+        {/* Left 8 columns: Front Page Lead Story (+ auto companion when Lead has no visual block) */}
         <div className="lg:col-span-8 lg:border-r lg:border-[var(--rule-hairline)] lg:pr-8">
           <div className="mb-2 inline-flex items-center gap-2 font-mono-num text-[11px] font-medium tracking-[0.12em] uppercase text-[var(--accent-coral)]">
             <span className="inline-block h-[6px] w-[6px] bg-[var(--accent-coral)]" />
@@ -80,6 +111,7 @@ export function FrontPage({
             story={leadHero}
             variant="hero"
             aboveFold
+            defaultTimelineOpen={!heroCompanion && leadHero.timeline.length > 0 && !leadHero.media && !leadHero.graphic}
             isRead={readIds.has(leadHero.id)}
             isSaved={savedIds.has(leadHero.id)}
             isSkipped={skippedIds.has(leadHero.id)}
@@ -90,6 +122,30 @@ export function FrontPage({
             onToggleSkip={onToggleSkip}
             onMarkRead={onMarkRead}
           />
+
+          {heroCompanion && (
+            <div className="mt-6 border-t border-[var(--rule-ink)] pt-6">
+              <div className="mb-2 font-mono-num text-[10.5px] font-medium tracking-[0.12em] uppercase text-[var(--ink-soft)]">
+                头版并重 · CO-LEAD DISPATCH
+              </div>
+              <StoryArticle
+                story={heroCompanion}
+                variant="feature"
+                aboveFold
+                horizontalMedia={Boolean(heroCompanion.media)}
+                defaultTimelineOpen={heroCompanion.timeline.length > 0 && !heroCompanion.media && !heroCompanion.graphic}
+                isRead={readIds.has(heroCompanion.id)}
+                isSaved={savedIds.has(heroCompanion.id)}
+                isSkipped={skippedIds.has(heroCompanion.id)}
+                isKeyboardFocused={focusedStoryId === heroCompanion.id}
+                forceTimelineOpen={forceTimelineMap[heroCompanion.id]}
+                onToggleRead={onToggleRead}
+                onToggleSave={onToggleSave}
+                onToggleSkip={onToggleSkip}
+                onMarkRead={onMarkRead}
+              />
+            </div>
+          )}
         </div>
 
         {/* Right 4 columns: Broadsheet "Inside This Issue" Guide + Compact World Wire */}
@@ -200,7 +256,7 @@ export function FrontPage({
             </div>
           </div>
 
-          {/* Compressed World Politics Wire (keeps politics unobtrusive on Front Page) */}
+          {/* Compressed World Politics Wire */}
           <div className="border-t-2 border-[var(--rule-ink)] pt-3.5">
             <div className="mb-2.5 flex items-baseline justify-between">
               <h3 className="font-serif-headline text-[0.95rem] font-semibold text-[var(--ink-primary)]">
@@ -241,49 +297,13 @@ export function FrontPage({
       </section>
 
       {/* ================================================================
-          TIER 2: Two-Column Core Features (Anthropic IPO + EU 2027 Budget)
+          TIER 2+: Unified Dynamic Height-Balanced Lower Front Page
          ================================================================ */}
-      {secondaryPair.length > 0 && (
-        <section className="border-t-2 border-[var(--rule-ink)] pt-7">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-0">
-            {secondaryPair.map((story, idx) => (
-              <div
-                key={story.id}
-                className={
-                  idx === 0
-                    ? 'md:border-r md:border-[var(--rule-hairline)] md:pr-8'
-                    : 'md:pl-8'
-                }
-              >
-                <StoryArticle
-                  story={story}
-                  variant="feature"
-                  revealDelay={idx * 90}
-                  preferGraphicOverPhoto
-                  isRead={readIds.has(story.id)}
-                  isSaved={savedIds.has(story.id)}
-                  isSkipped={skippedIds.has(story.id)}
-                  isKeyboardFocused={focusedStoryId === story.id}
-                  forceTimelineOpen={forceTimelineMap[story.id]}
-                  onToggleRead={onToggleRead}
-                  onToggleSave={onToggleSave}
-                  onToggleSkip={onToggleSkip}
-                  onMarkRead={onMarkRead}
-                />
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* ================================================================
-          TIER 3: Three-Column Broadsheet Lower Fold (Finance & Macro Trio)
-         ================================================================ */}
-      {lowerTrio.length > 0 && (
-        <section className="border-t border-[var(--rule-ink)] pt-7">
-          <div className="mb-4 flex items-baseline justify-between">
+      {remainingStories.length > 0 && (
+        <div className="space-y-7 border-t-2 border-[var(--rule-ink)] pt-7">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-mono-num text-[11px] font-medium tracking-[0.12em] uppercase text-[var(--ink-muted)]">
-              金融与宏观纵览 · MONETARY &amp; FISCAL WATCH
+              头版重点报道 · KEY DISPATCHES
             </span>
             <button
               type="button"
@@ -294,50 +314,21 @@ export function FrontPage({
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div
-            className={`grid grid-cols-1 gap-8 lg:gap-0 ${
-              lowerTrio.length === 1
-                ? 'lg:grid-cols-1'
-                : lowerTrio.length === 2
-                  ? 'lg:grid-cols-2'
-                  : 'lg:grid-cols-3'
-            }`}
-          >
-            {lowerTrio.map((story, idx) => (
-              <div
-                key={story.id}
-                className={
-                  lowerTrio.length === 1
-                    ? ''
-                    : lowerTrio.length === 2
-                      ? idx === 0
-                        ? 'lg:border-r lg:border-[var(--rule-hairline)] lg:pr-8'
-                        : 'lg:pl-8'
-                      : idx === 0
-                        ? 'lg:border-r lg:border-[var(--rule-hairline)] lg:pr-7'
-                        : idx === 1
-                          ? 'lg:border-r lg:border-[var(--rule-hairline)] lg:px-7'
-                          : 'lg:pl-7'
-                }
-              >
-                <StoryArticle
-                  story={story}
-                  variant="compact"
-                  revealDelay={idx * 90}
-                  isRead={readIds.has(story.id)}
-                  isSaved={savedIds.has(story.id)}
-                  isSkipped={skippedIds.has(story.id)}
-                  isKeyboardFocused={focusedStoryId === story.id}
-                  forceTimelineOpen={forceTimelineMap[story.id]}
-                  onToggleRead={onToggleRead}
-                  onToggleSave={onToggleSave}
-                  onToggleSkip={onToggleSkip}
-                  onMarkRead={onMarkRead}
-                />
-              </div>
-            ))}
-          </div>
-        </section>
+
+          <BalancedBroadsheetSection
+            plan={balancedLower}
+            aboveFoldTop={false}
+            readIds={readIds}
+            savedIds={savedIds}
+            skippedIds={skippedIds}
+            focusedStoryId={focusedStoryId}
+            forceTimelineMap={forceTimelineMap}
+            onToggleRead={onToggleRead}
+            onToggleSave={onToggleSave}
+            onToggleSkip={onToggleSkip}
+            onMarkRead={onMarkRead}
+          />
+        </div>
       )}
     </div>
   );
