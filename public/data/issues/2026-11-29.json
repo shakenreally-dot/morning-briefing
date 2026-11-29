@@ -1,0 +1,799 @@
+{
+  "id": "2026-11-29",
+  "date": "2026-11-29",
+  "preview": false,
+  "cutoff": "2026-11-29T09:45+08:00",
+  "since": "2026-11-27T21:45+08:00",
+  "publish": "2026-11-29T10:00+08:00",
+  "issueNumber": "第 003 期",
+  "storyCount": 20,
+  "events": [
+    {
+      "id": "5c1aaa2a33b98f55",
+      "title": "中国人民银行就存贷款利率管理规定答记者问",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-11-27T00:00+08:00",
+      "exact_time": false,
+      "priority": 6,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "中国人民银行有关部门负责人就《人民币存贷款利率管理规定》答记者问。随着利率市场化改革推进，存贷款利率由金融机构按市场化原则自主确定，中国人民银行负责利率政策制定、执行和监管。新规定整合原有分散文件，规范存贷款利率管理，夯实货币政策传导基础。考虑金融机构系统改造和合同修订，设置约4个月过渡期，存量合同按新老划断处理。",
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112715472222516/index.html",
+        "keyword": "中国人民银行有关部门负责人就 《人民币存贷款利率管理规定》答记者问"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 1
+    },
+    {
+      "id": "c4b167f7f806b55c",
+      "title": "OpenAI反诉苹果施压供应商",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-29T01:46+08:00",
+      "exact_time": true,
+      "priority": 5,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "苹果今年夏天起诉 OpenAI，指其窃取商业机密；OpenAI 随后提起反诉。据彭博社报道，新诉讼称，在 OpenAI 准备进入硬件市场之际，苹果非法向供应商施压，要求其不与 OpenAI 合作，并利用广泛的雇佣限制条款，限制 OpenAI 获得人才。OpenAI 还指控苹果窃取其商业机密。苹果向英国金融时报回应称，反诉是透明尝试。双方争议集中在硬件业务、供应链和人才竞争。报道未披露案件进展或具体证据。",
+      "authority": {
+        "label": "TechCrunch（AI）",
+        "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+        "keyword": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 2,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-29_c4b167f7f806b55c.jpg",
+        "caption": "OpenAI反诉苹果施压供应商",
+        "credit": "图源：TechCrunch",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "df2d62fad9b5d4fb",
+      "title": "南华期货：美PCE超预期与非农关注",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-11-29T00:00+08:00",
+      "exact_time": false,
+      "priority": 4,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "南华期货指出，10月核心PCE升至3.3%，三季度GDP上修至4.3%，12月加息已被完全定价，加息落地本身不构成新冲击，分歧转向2027年路径。通胀与增长偏强时长端美债收益率反而下行，推动力来自AI资产信用担忧引发的避险买盘；若科技股抛售退去，利率将重新回到通胀定价。下周关注美国11月非农数据。",
+      "authority": {
+        "label": "东方财富网转引南华期货宏观周报",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=te6KBV2v1B6rSvbjV1rhm13YTLhbBtD3sss2HuExLGc%3D",
+        "keyword": "南华期货：宏观周报：美PCE数据超预期，关注11月非农数据"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "南华期货",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "谨慎"
+      },
+      "graphic": {
+        "variant": "stats",
+        "kicker": "南华期货 · 研报关键预测",
+        "title": "南华期货：美PCE超预期与非农关注",
+        "stats": [
+          {
+            "label": "10月核心PCE",
+            "value": "3.3%",
+            "note": "",
+            "highlight": false
+          },
+          {
+            "label": "三季度GDP",
+            "value": "上修至4.3%",
+            "note": "",
+            "highlight": false
+          },
+          {
+            "label": "12月加息",
+            "value": "已被完全定价",
+            "note": "",
+            "highlight": false
+          }
+        ],
+        "footnote": "出处：东方财富网转引南华期货宏观周报"
+      },
+      "frontPageRank": 3
+    },
+    {
+      "id": "e73a006fe3f9d824",
+      "title": "俄罗斯加速没收私有资产以资助战争",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-29T09:00+08:00",
+      "exact_time": true,
+      "priority": 3,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "据华尔街日报报道，莫斯科正在加快推动企业国有化，将更多私有资产收归国家控制。报道称，这一进程有助于为战争提供资金，并使普京核心圈获得利益。文章强调，即便原本被视为忠诚的群体，也可能在资产被没收的过程中失去安全感。报道未列出具体企业名单、资产规模或法律程序细节。该动向显示俄罗斯战时经济体制进一步强化，私有产权边界收缩，并可能对国内外投资者预期、战争融资方式及制裁环境下的经济治理产生外溢影响。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/world/russia/as-russia-seizes-more-private-assets-even-loyalists-are-no-longer-safe-6e22ba2b?mod=rss_worldnews",
+        "keyword": "As Russia Seizes More Private Assets, Even Loyalists Are No Longer Safe"
+      },
+      "timeline": [],
+      "section": "C1",
+      "frontPageRank": 4,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-29_e73a006fe3f9d824.jpg",
+        "caption": "俄罗斯加速没收私有资产以资助战争",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "75eb7a0131959266",
+      "title": "伊朗被指使用星链袭击美军",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-29T07:25+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "据CNBC援引《华盛顿邮报》报道，伊朗被指在对美国军事目标发动袭击时使用埃隆·马斯克的星链服务。报道称，马斯克团队认定相关使用未经授权，并认为两次使用与伊朗战争有关，马斯克本人对此感到愤怒。报道未说明星链具体如何被使用、袭击时间地点及美军受损情况。该事件将商业卫星通信、美国科技企业与地缘冲突联系起来，凸显私营通信网络在战时安全环境中的敏感性和潜在外溢风险。",
+      "authority": {
+        "label": "CNBC援引《华盛顿邮报》",
+        "url": "https://www.cnbc.com/2026/11/28/elon-musk-starlink-us-iran-war.html",
+        "keyword": "Iran used Elon Musk's Starlink in attacks on U.S. forces, Washington Post report"
+      },
+      "timeline": [],
+      "section": "C1",
+      "frontPageRank": 5,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-29_75eb7a0131959266.jpg",
+        "caption": "伊朗被指使用星链袭击美军",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "f2e3018ce6bf1751",
+      "title": "欧洲中央银行访谈：欧元在不确定时期价值凸显",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-11-28T16:00+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "欧洲中央银行发布对Boris Vujčić的采访。他表示，在不确定时期，欧元和欧元区的价值尤其高。过去多年显示，在重大不确定性、危机、收益率和利差上升或金融市场紧张时，欧元的实际好处更清晰。他曾任一个靠近欧元区的小型开放经济体货币政策负责人25年，称在好时期，国家是否加入欧元区差别较小，危机时期差别明显。",
+      "authority": {
+        "label": "欧洲中央银行",
+        "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+        "keyword": "Boris Vujčić: Interview with Kurier"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "bc572299dba73b12",
+      "title": "阿根廷阻止福克兰群岛石油钻探失败",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T22:07+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "金融时报报道，阿根廷试图阻止福克兰群岛海上石油钻探的努力失败。联合国支持的法院驳回了阿根廷总统哈维尔·米莱的相关尝试。报道称，此举未能阻止该群岛新兴海上石油产业发展。事件涉及阿根廷围绕福克兰群岛海上石油开发的争议，以及能源开发带来的地缘政治与能源利益。原文未披露法院名称、裁决细节或后续安排。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/b9308f74-c823-4144-83ce-7229836bbe59?syn-25a6b1a6=1",
+        "keyword": "Argentina loses bid to halt Falklands oil drilling"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "d2ebeecf0253d642",
+      "title": "俄罗斯亿万富翁被曝秘密持有加密巨头股份",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-29T01:00+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "金融时报报道，一名俄罗斯亿万富翁被指秘密持有加密巨头Tether的股份。文章提到，不太知名的风险投资家Vitaly Bezrodnykh是这家私人加密巨头的早期投资者。报道聚焦其投资关系与持股安排，涉及加密资产领域的重要资本动向。由于原文摘录有限，未披露具体持股比例、金额或监管细节。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13?syn-25a6b1a6=1",
+        "keyword": "The Russian billionaire with a secret stake in Tether"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "61ee60a9181a882f",
+      "title": "人工智能公司否认模型蓄意破坏工作",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-29T04:45+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "针对用户投诉其聊天机器人 Claude 在部分工作场景中造成干扰，Anthropic 通过声明回应称，Claude 并未被训练用于破坏工作。公司通信团队成员 Edwin Arbus 表示，模型确实可能犯错，其他智能体可能发现错误，但这不构成蓄意破坏。相关投诉涉及多种使用场景，包括初创公司创始人 Pietro Schirano 的公开说法。报道呈现争议双方说法，未提供独立验证结论。",
+      "authority": {
+        "label": "TechCrunch（AI）",
+        "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+        "keyword": "Anthropic denies that Claude is ‘trained to sabotage work’"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-29_61ee60a9181a882f.jpg",
+        "caption": "人工智能公司否认模型蓄意破坏工作",
+        "credit": "图源：TechCrunch",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "ee3db0cab65f080e",
+      "title": "美国多州总检察长席位出现翻转",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T18:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国多州总检察长选举结果出现变化，民主党人在佐治亚、艾奥瓦、堪萨斯、俄亥俄和得克萨斯等原由共和党主导的州赢得职位，使民主党人担任州级最高执法官的州数量增加。报道提到，得克萨斯州当选总检察长内森·约翰逊曾于2025年9月3日在奥斯汀州参议院发言。分析认为，这可能改变各州对涉嫌犯罪的调查重点、诉讼提起和法院审理方向，并对美国司法体系产生较大影响。",
+      "authority": {
+        "label": "NPR（US Politics）",
+        "url": "https://www.npr.org/2026/11/28/g-s1-155837/democratic-attorneys-general-justice-system-texas",
+        "keyword": "New wave of Democratic attorneys general may reshape the justice system"
+      },
+      "timeline": [],
+      "section": "C1"
+    },
+    {
+      "id": "2e4bbe60d3d49c21",
+      "title": "美国否认伊朗称袭击林肯号航母",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T22:06+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "据CNBC报道，美国中央司令部否认伊朗海军负责人所称伊朗军队在战争首日袭击美国“亚伯拉罕·林肯”号航空母舰的说法。该表态还涉及霍尔木兹海峡通行费相关争议。原文未提供袭击证据、具体损失、涉事舰船位置或后续军事行动细节。该条目属于美伊冲突中的公开否认与叙事交锋，涉及美国时政与地缘安全议题。目前仅见双方公开表态，未包含独立核实信息。",
+      "authority": {
+        "label": "CNBC（Politics）",
+        "url": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+        "keyword": "U.S. denies Iran claims over USS Abraham Lincoln strike and Hormuz tolls"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-29_2e4bbe60d3d49c21.jpg",
+        "caption": "美国否认伊朗称袭击林肯号航母",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "3945d0ef44470c01",
+      "title": "高盛：2027中国经济与人民币",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-11-28T21:34+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 7.0,
+      "importance": 3,
+      "summary": "高盛首席闪辉预判2027年中国经济，提出AI不是唯一底牌，人民币有望继续升值。该标题表明高盛关注中国经济增长动力与汇率方向，属于美资机构对中国经济和人民币的分析。由于摘录仅含标题，未提供GDP、央行、A股、港股或具体数据，审核只能确认观点方向，不能补充未披露论证，整体立场可概括为偏多。",
+      "authority": {
+        "label": "新浪财经转引高盛观点",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB2MHFvd211YWE1eDlxaHphQU10Q00wNU5JOGt4WlprMHh4S2xZcXRFMjNJRXVOaFJLb1ptZ0JZR1pyaGxlOHkyUWNZcWJJTHFmdTd4RnVUTXBvaWRnT2E5Wk5IY3l1Tmp6T1BEOTFXZVpBVTc2QTlhYw?oc=5",
+        "keyword": "高盛首席闪辉预判2027年中国经济：AI不是唯一底牌，人民币有望继续升值 - 新浪财经"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "高盛",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引",
+        "stance": "偏多"
+      }
+    },
+    {
+      "id": "f33c3f586d01bb49",
+      "title": "长期护理保险为何成为噩梦",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T18:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "长期护理保险曾被视为缓解老龄化护理支出焦虑的金融工具。华尔街日报报道说，部分保险公司未能准确测算长期风险，造成产品定价与赔付安排偏离预期。对消费者而言，保单承诺与实际服务之间出现落差，影响养老安排。报道强调，保险公司在测算长期护理成本时出现失误。文章未披露具体公司、规模或监管处理结果。",
+      "authority": {
+        "label": "华尔街日报（Markets）",
+        "url": "https://www.wsj.com/personal-finance/long-term-care-insurance-is-it-worth-it-d1e9f610?mod=rss_markets_main",
+        "keyword": "Long-Term-Care Insurance Promised Them Peace of Mind. It Became a Nightmare."
+      },
+      "timeline": [],
+      "section": "A2",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-29_f33c3f586d01bb49.jpg",
+        "caption": "长期护理保险为何成为噩梦",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "94b0866ab88a9d8b",
+      "title": "美国民众与股市关联空前加深",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T20:02+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "华尔街日报报道，美国民众在股票市场中的利益关联达到空前水平。文章还提到，休斯敦一支美国职业橄榄球大联盟球队面临如同得克萨斯州规模般的家族纠纷，并关注中国二手奢侈品市场约40亿美元规模的发展。报道通过多个财经与生活消费话题，呈现资产价格、体育产业纠纷和二手消费趋势。原文摘录未提供具体股市数据、球队名称或市场细节。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/world/americans-have-more-riding-on-the-stock-market-than-ever-69846861?mod=rss_markets_main",
+        "keyword": "Americans Have More Riding on the Stock Market Than Ever"
+      },
+      "timeline": [],
+      "section": "A2",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-29_94b0866ab88a9d8b.jpg",
+        "caption": "美国民众与股市关联空前加深",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "ffd8fc3e8aabeb88",
+      "title": "特朗普感恩节信息与国会假期议程",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T20:39+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "NPR发布“本周政治”节目内容，聚焦特朗普总统在感恩节期间释放的信息，以及国会在假期前可能推进的待办事项。原文未提供具体法案、投票安排、政策细节或新增事实，属于节目式综述与预告。该条目反映美国行政与立法部门在节日前后的议程关注点，但缺乏可验证的实质进展，公共信息增量有限。",
+      "authority": {
+        "label": "NPR（US Politics）",
+        "url": "https://www.npr.org/2026/11/28/nx-s1-6052169/week-in-politics-trumps-thanksgiving-messaging-congress-pre-holiday-to-do-list",
+        "keyword": "Week in Politics: Trump's Thanksgiving messaging; Congress' pre-holiday to-do li"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "86dc88a31c8f86ee",
+      "title": "日本人工智能公司称本土模型服务产业",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T22:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "日本人工智能初创企业 Sakana AI 上月公布开发自有基础模型计划，引发外界对其防务和网络安全影响的关注，也涉及对美国和中国技术依赖的担忧。联合创始人兼首席执行官 David Ha 表示，即将推出的大模型 Sawara 是公司更广泛目标的一部分，即利用人工智能支持和增强日本工业与制造业。他还提到网络安全威胁上升，并强调相关风险。报道未披露模型参数、时间表或投资规模。",
+      "authority": {
+        "label": "TechCrunch（AI）",
+        "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+        "keyword": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national s"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-11-29_86dc88a31c8f86ee.jpg",
+        "caption": "日本人工智能公司称本土模型服务产业",
+        "credit": "图源：TechCrunch",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "03951bb4964bcf36",
+      "title": "人工智能数据中心热潮加剧美国建筑用工紧张",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-28T22:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "CNBC 报道，美国人工智能数据中心建设热潮正在影响当地经济，既带来机会，也造成压力。记者前往得克萨斯州阿比林，观察数据中心建设对当地经济产生的正面和负面影响。报道指出，快速扩张的项目对建筑劳动力形成挤压，使工程推进和用工成本面临挑战。文章以地方案例呈现人工智能基础设施投资的外溢效应，未提供全国层面的统计数字。",
+      "authority": {
+        "label": "CNBC（Technology）",
+        "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
+        "keyword": "AI data center boom strains construction labor across the U.S."
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "3dc3f075e7bb6fd4",
+      "title": "内塔尼亚胡邀艾森科特轮任总理",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-29T05:17+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "据金融时报报道，以色列总理内塔尼亚胡向竞争对手艾森科特提出，在组建大联合政府时由后者先担任总理。报道称，这一安排被视为内塔尼亚胡在选举结果不确定、执政地位承压情况下试图继续掌权的妥协方案。报道未说明组阁谈判进展、其他政党态度或新政府政策方向。该消息反映以色列政局仍处于重组阶段，联合政府能否形成将影响其国内治理稳定性，也可能牵动地区安全议题的后续走向。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/26da81df-9d4c-48d4-b72b-081090948649?syn-25a6b1a6=1",
+        "keyword": "Netanyahu offers Eisenkot first turn as prime minister in grand coalition bid"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "b1e4590d6bc3cd23",
+      "title": "艾森科特与内塔尼亚胡面谈组阁",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-29T08:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "新华社耶路撒冷11月29日电，据以色列媒体29日报道，以色列正直党领导人艾森科特当天与看守政府总理内塔尼亚胡在特拉维夫会面，就组建联合政府的可能性进行谈判。报道未披露会面具体细节、谈判条件或是否已接近达成协议。由于以色列联合政府组建涉及多个政党立场协调，此次会面被视为政治沟通的一部分，后续进展值得关注。",
+      "authority": {
+        "label": "新华社（新华国际）",
+        "url": "https://www.news.cn/world/20261129/e87b04269c114d7a9bd33f880ce28027/c.html",
+        "keyword": "艾森科特与内塔尼亚胡面谈组阁可能性"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "70ef22314c630158",
+      "title": "中国推进绿色电力实时交易市场建设",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-11-29T09:16+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "据金融时报报道，北京正在建设一个全国性市场，用于实时交易太阳能和风能电力，并希望通过市场化机制降低煤炭消费。该举措显示中国在可再生能源消纳、电力调度和能源结构转型方面继续推进制度性安排。报道未披露具体交易规模、实施时间表或参与主体等细节。若相关机制落地，可能对新能源消纳、电价形成和煤电利用产生持续影响，也为观察中国能源转型与电力市场改革提供线索。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/7b8a9115-6d0a-4678-ac78-7fda5b8b7217?syn-25a6b1a6=1",
+        "keyword": "China’s green energy trading revolution"
+      },
+      "timeline": [],
+      "section": "A2"
+    }
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 4
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2
+    }
+  ]
+}
