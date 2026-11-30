@@ -2,8 +2,11 @@ name: Daily Morning Brief Broadsheet
 
 on:
   schedule:
-    # 01:45 UTC == 09:45 Asia/Shanghai (publishes cleanly before 10:00 daily even when Mac is off)
-    - cron: '45 1 * * *'
+    # Off-peak staggered BJT morning slots so even if GitHub cron delays 1-3h,
+    # today's edition still publishes before 10:00 BJT (subsequent slots auto-skip if already done):
+    - cron: '17 22 * * *'   # 06:17 Asia/Shanghai
+    - cron: '43 23 * * *'   # 07:43 Asia/Shanghai
+    - cron: '19 1 * * *'    # 09:19 Asia/Shanghai
   workflow_dispatch:
     inputs:
       window_hours:
@@ -30,24 +33,40 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if today's edition already published (scheduled retry guard)
+        id: guard
+        run: |
+          TODAY=$(TZ=Asia/Shanghai date '+%Y-%m-%d')
+          if [ "${{ github.event_name }}" = "schedule" ] && python3 -c "import json,sys; ids={x.get('id') for x in json.load(open('public/data/issues.json'))}; sys.exit(0 if '${TODAY}' in ids else 1)"; then
+            echo "Edition ${TODAY} already published; skipping redundant backup cron."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python 3.12
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Set up Node.js 22
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Install frontend dependencies
+        if: steps.guard.outputs.should_run == 'true'
         run: npm ci
 
       - name: Refresh A-Share / US / HK closes & LMArena leaderboards
+        if: steps.guard.outputs.should_run == 'true'
         run: python3 scripts/fetch_market_and_arena.py || echo "Board refresh partial warning; keeping cached board data."
 
       - name: Run 35-source ingestion & LLM editorial desk (A2/A3/B1/C1)
+        if: steps.guard.outputs.should_run == 'true'
         env:
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -55,12 +74,18 @@ jobs:
           LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
-          python3 scripts/daily_pipeline.py --window-hours "${{ github.event.inputs.window_hours || '36' }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 scripts/daily_pipeline.py --cutoff-now --window-hours "${{ github.event.inputs.window_hours || '36' }}"
+          else
+            python3 scripts/daily_pipeline.py --window-hours "${{ github.event.inputs.window_hours || '36' }}"
+          fi
 
       - name: Build static broadsheet site
+        if: steps.guard.outputs.should_run == 'true'
         run: npm run build
 
       - name: Commit updated archive back to repository
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           git config user.name "morning-brief-bot"
           git config user.email "bot@morning-briefing.local"
@@ -71,10 +96,12 @@ jobs:
           fi
 
       - name: Upload GitHub Pages artifact
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
       - name: Deploy to GitHub Pages
+        if: steps.guard.outputs.should_run == 'true'
         id: deployment
         uses: actions/deploy-pages@v4

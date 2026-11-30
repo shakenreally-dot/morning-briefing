@@ -88,20 +88,62 @@ export function App() {
   }, []);
 
   const loadIssueById = useCallback(async (id: string) => {
-    const res = await fetch(`./data/issues/${encodeURIComponent(id)}.json`);
+    const bust = Date.now();
+    const res = await fetch(`./data/issues/${encodeURIComponent(id)}.json?v=${bust}`, {
+      cache: 'no-store',
+    });
     if (!res.ok) throw new Error('无法读取本期报刊数据');
     const data: IssueData = await res.json();
     setIssue(data);
   }, []);
 
+  const refreshEdition = useCallback(
+    async (manual = false) => {
+      try {
+        const bust = Date.now();
+        const [issuesRes, marketRes, arenaRes] = await Promise.all([
+          fetch(`./data/issues.json?v=${bust}`, { cache: 'no-store' }),
+          fetch(`./data/market.json?v=${bust}`, { cache: 'no-store' }).catch(() => null),
+          fetch(`./data/arena.json?v=${bust}`, { cache: 'no-store' }).catch(() => null),
+        ]);
+        if (!issuesRes.ok) throw new Error('无法读取报刊目录索引');
+        const list: IssueMeta[] = await issuesRes.json();
+        const mkt: MarketSnapshot | null =
+          marketRes && marketRes.ok ? await marketRes.json() : null;
+        const arn: ArenaSnapshot | null =
+          arenaRes && arenaRes.ok ? await arenaRes.json() : null;
+
+        setIssues(list);
+        if (mkt) setMarketData(mkt);
+        if (arn) setArenaData(arn);
+
+        const latest = list[0];
+        if (latest) {
+          const isNewer = !issue || latest.id !== issue.id || latest.cutoff !== issue.cutoff;
+          if (isNewer) {
+            await loadIssueById(latest.id);
+            showToast(`已更新至 ${latest.date} ${latest.issueNumber}`);
+          } else if (manual) {
+            showToast(`当前已是最新一期（${latest.date}）`);
+          }
+        }
+      } catch (err) {
+        if (manual) showToast('检查更新失败，请稍后重试');
+        else throw err;
+      }
+    },
+    [issue, loadIssueById, showToast],
+  );
+
   useEffect(() => {
     let alive = true;
     (async () => {
       try {
+        const bust = Date.now();
         const [issuesRes, marketRes, arenaRes] = await Promise.all([
-          fetch('./data/issues.json'),
-          fetch('./data/market.json').catch(() => null),
-          fetch('./data/arena.json').catch(() => null),
+          fetch(`./data/issues.json?v=${bust}`, { cache: 'no-store' }),
+          fetch(`./data/market.json?v=${bust}`, { cache: 'no-store' }).catch(() => null),
+          fetch(`./data/arena.json?v=${bust}`, { cache: 'no-store' }).catch(() => null),
         ]);
         if (!issuesRes.ok) throw new Error('无法读取报刊目录索引');
         const list: IssueMeta[] = await issuesRes.json();
@@ -126,6 +168,19 @@ export function App() {
       alive = false;
     };
   }, [loadIssueById]);
+
+  // Auto-check for new cloud edition when user returns to iPhone Safari / home-screen PWA
+  useEffect(() => {
+    let lastChecked = Date.now();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastChecked > 120_000) {
+        lastChecked = Date.now();
+        void refreshEdition(false);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [refreshEdition]);
 
   const markRead = useCallback((story: Story) => {
     setReadIds((prev) => {
@@ -432,6 +487,7 @@ export function App() {
           onSelectSection={(sec) => void turnSection(sec)}
           onSelectView={(v) => void handleSelectView(v)}
           onOpenSearch={() => setSearchOpen(true)}
+          onRefresh={() => void refreshEdition(true)}
         />
 
         <SectionTabs

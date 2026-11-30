@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Archive, Bookmark, Search } from 'lucide-react';
+import { Archive, Bookmark, RefreshCw, Search } from 'lucide-react';
 import type { IssueData, SectionCode } from '../types/news';
 import { SECTIONS, formatCoverageWindow, formatMastheadDate } from '../utils/edition';
 
@@ -12,6 +12,7 @@ interface MastheadProps {
   onSelectSection: (section: SectionCode) => void;
   onSelectView: (view: 'paper' | 'saved' | 'archive') => void;
   onOpenSearch: () => void;
+  onRefresh: () => void;
 }
 
 export function Masthead({
@@ -23,6 +24,7 @@ export function Masthead({
   onSelectSection,
   onSelectView,
   onOpenSearch,
+  onRefresh,
 }: MastheadProps) {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -190,6 +192,17 @@ export function Masthead({
             >
               <Archive className="h-3.5 w-3.5" />
               <span>往期</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onRefresh}
+              title="检查并拉取线上最新一期"
+              aria-label="刷新最新一期"
+              className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--rule-hairline)] px-2 py-1 text-[12px] text-[var(--ink-strong)] transition-colors hover:border-[var(--accent-coral)] hover:text-[var(--accent-coral)]"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">刷新</span>
             </button>
           </div>
         </div>

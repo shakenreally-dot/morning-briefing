@@ -47,7 +47,7 @@ ISSUES_DIR = PUBLIC_DATA / "issues"
 MEDIA_DIR = APP_ROOT / "public" / "media"
 
 SHANGHAI = ZoneInfo("Asia/Shanghai")
-CUTOFF_CLOCK = time(9, 45)
+CUTOFF_CLOCK = time(6, 0)
 PUBLISH_CLOCK = time(10, 0)
 
 # Compliant SEC EDGAR User-Agent (fixes 403) & standard browser UA
@@ -1185,10 +1185,10 @@ def init_db() -> sqlite3.Connection:
     return conn
 
 
-def run_pipeline(preview: bool, window_hours: int, skip_llm: bool) -> None:
+def run_pipeline(preview: bool, window_hours: int, skip_llm: bool, cutoff_now: bool = False) -> None:
     load_dotenv()
     now = datetime.now(SHANGHAI)
-    if preview:
+    if preview or cutoff_now:
         cutoff = now
         earliest = now - timedelta(hours=window_hours)
         issue_id = now.strftime("%Y-%m-%d")
@@ -1446,8 +1446,9 @@ def run_pipeline(preview: bool, window_hours: int, skip_llm: bool) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="《晨间简报》第二阶段自动采编与静态出刊流水线")
-    ap.add_argument("--preview", action="store_true", help="按当前时刻滚动窗口采编（试跑/即时出刊）")
+    ap.add_argument("--preview", action="store_true", help="按当前时刻滚动窗口采编（试跑/即时出刊，标记为试刊预览）")
+    ap.add_argument("--cutoff-now", action="store_true", help="按当前时刻作为正式截稿时间（用于手动云端触发当期正式出刊）")
     ap.add_argument("--window-hours", type=int, default=36, help="采编回溯小时数（默认 36h 覆盖跨时区发布）")
     ap.add_argument("--skip-llm", action="store_true", help="跳过 LLM 改写，仅保留原始摘录")
     args = ap.parse_args()
-    run_pipeline(preview=args.preview, window_hours=args.window_hours, skip_llm=args.skip_llm)
+    run_pipeline(preview=args.preview, window_hours=args.window_hours, skip_llm=args.skip_llm, cutoff_now=args.cutoff_now)
