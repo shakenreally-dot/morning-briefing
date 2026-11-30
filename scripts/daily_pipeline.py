@@ -119,6 +119,62 @@ def normalize_editorial_terms(text: str) -> str:
     return out
 
 
+AI_META_SENTENCE_RE = re.compile(
+    r"(?:原文未(?:提供|披露|给出|提及|说明|列出|包含)"
+    r"|原文摘录(?:有限|未提供|仅含|仅保留)"
+    r"|报道(?:未披露|未提供|未给出|未说明|未列出|没有提供)"
+    r"|文章未(?:披露|提供|给出|说明|列出)"
+    r"|摘录(?:未提供|仅含标题|仅保留|有限)"
+    r"|由于(?:原文)?摘录有限"
+    r"|需要说明的是，本条摘录"
+    r"|本文只提炼可验证"
+    r"|审核只能确认"
+    r"|不作臆测|不扩展未披露|不补充未披露"
+    r"|未提供独立验证结论|未包含独立核实信息"
+    r"|因此列为关注级|暂未显示直接外溢影响|公共信息增量有限"
+    r"|该消息涉及|该报道涉及|该报道由科技媒体发布|该报道聚焦|该条目属于|该事件属于|该内容属于|该议题属于"
+    r"|该公告为中国人民银行公开市场业务信息披露)"
+)
+
+AI_COMMENTARY_START_RE = re.compile(
+    r"^(?:该动向显示|该举措显示|该消息(?:主要)?反映|该条目反映|该表述强调|整体看，该消息"
+    r"|对[A-Z\u4e00-\u9fff]+投资者而言|后续(?:进展|局势|立法|政策)?(?:需|仍需|值得)|相关(?:港口|听证|政策)[^，。]{0,20}(?:值得|仍需|仍待)"
+    r"|事件涉及|报道通过多个|报道呈现争议双方|双方争议集中在|目前仅见双方公开表态|科技股表现成为当日市场焦点)"
+)
+
+AI_COMMENTARY_TAIL_RE = re.compile(
+    r"(?:值得(?:持续)?(?:关注|跟踪)|仍待观察|仍需观察|仍需确认|后续需观察|产生外溢影响|潜在外溢风险|外溢效应|提供线索|参考信号|整体立场可概括为[^。]+|整体表述偏[^。]+)[。！？]?$"
+)
+
+SOURCE_ATTRIBUTION_RE = re.compile(
+    r"(?:报道称|报道指出|报道说|文章认为|文章称|指出|表示|认为|预计|声明称|分析称|透露|援引|强调|称，)"
+)
+
+
+def sanitize_news_summary(text: str) -> str:
+    """Strip AI meta-disclaimers, internal scoring leaks, and self-added commentary tails."""
+    cleaned = normalize_editorial_terms(clean(text))
+    if not cleaned:
+        return cleaned
+    sentences = [s.strip() for s in re.split(r"(?<=[。！？])", cleaned) if s.strip()]
+    if len(sentences) <= 1:
+        return cleaned
+
+    kept: list[str] = []
+    for sent in sentences:
+        if AI_META_SENTENCE_RE.search(sent):
+            continue
+        if AI_COMMENTARY_START_RE.search(sent) and not SOURCE_ATTRIBUTION_RE.search(sent):
+            continue
+        if AI_COMMENTARY_TAIL_RE.search(sent) and not SOURCE_ATTRIBUTION_RE.search(sent):
+            continue
+        kept.append(sent)
+
+    if not kept:
+        return cleaned
+    return "".join(kept)
+
+
 def load_dotenv() -> None:
     env_file = APP_ROOT / ".env"
     if not env_file.exists():
@@ -131,6 +187,15 @@ def load_dotenv() -> None:
         os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
+BOILERPLATE_P_RE = re.compile(
+    r"(?:all rights reserved|cookie policy|privacy policy|sign up for|subscribe to|got a confidential news tip"
+    r"|watch live|download the app|copyright ©|copyright \d{4}|terms of service|skip navigation"
+    r"|accuracy and availability of transcripts|npr does not offer or accept money|by submitting your email"
+    r"|24小时滚动播报最新的财经资讯|新浪简介\s*\||东方财富网发布此信息的目的在于传播更多信息|本报告基于本公司认为可靠)",
+    re.I,
+)
+
+
 class PageMarkup(HTMLParser):
     def __init__(self, html: str) -> None:
         super().__init__()
@@ -138,11 +203,17 @@ class PageMarkup(HTMLParser):
         self.meta: dict[str, str] = {}
         self.headings: list[tuple[str, str | None, str]] = []
         self.paragraphs: list[str] = []
+        self.tables: list[str] = []
         self.images: list[str] = []
         self._anchor: tuple[str, str | None, list[str]] | None = None
         self._heading: tuple[str, str | None, list[str]] | None = None
         self._in_p = False
         self._p_buf: list[str] = []
+        self._table_depth = 0
+        self._in_cell = False
+        self._cell_buf: list[str] = []
+        self._row_cells: list[str] = []
+        self._table_rows: list[str] = []
         self._skip_depth = 0
         self.feed(html)
 
@@ -164,6 +235,15 @@ class PageMarkup(HTMLParser):
         elif tag == "p" and self._skip_depth == 0:
             self._in_p = True
             self._p_buf = []
+        elif tag == "table" and self._skip_depth == 0:
+            if self._table_depth == 0:
+                self._table_rows = []
+            self._table_depth += 1
+        elif tag == "tr" and self._table_depth > 0 and self._skip_depth == 0:
+            self._row_cells = []
+        elif tag in ("td", "th") and self._table_depth > 0 and self._skip_depth == 0:
+            self._in_cell = True
+            self._cell_buf = []
         elif tag == "img" and self._skip_depth == 0:
             src = attrs.get("src") or attrs.get("data-src") or ""
             if src:
@@ -178,6 +258,8 @@ class PageMarkup(HTMLParser):
             self._heading[2].append(data)
         if self._in_p:
             self._p_buf.append(data)
+        if self._in_cell:
+            self._cell_buf.append(data)
 
     def handle_endtag(self, tag: str) -> None:
         if tag in ("script", "style", "noscript", "nav", "footer"):
@@ -193,10 +275,29 @@ class PageMarkup(HTMLParser):
             self._heading = None
         elif tag == "p" and self._in_p:
             text = clean(" ".join(self._p_buf))
-            if len(text) >= 24:
+            if len(text) >= 24 and not BOILERPLATE_P_RE.search(text):
                 self.paragraphs.append(text)
             self._in_p = False
             self._p_buf = []
+        elif tag in ("td", "th") and self._in_cell:
+            cell = clean(" ".join(self._cell_buf))
+            if cell:
+                self._row_cells.append(cell)
+            self._in_cell = False
+            self._cell_buf = []
+        elif tag == "tr" and self._table_depth > 0:
+            if len(self._row_cells) >= 2:
+                row_txt = " | ".join(self._row_cells[:8])
+                if "字号" not in row_txt and "文章来源" not in row_txt:
+                    self._table_rows.append(row_txt)
+            self._row_cells = []
+        elif tag == "table" and self._table_depth > 0:
+            self._table_depth -= 1
+            if self._table_depth == 0 and self._table_rows:
+                tbl_txt = " ; ".join(self._table_rows[:10])
+                if 16 <= len(tbl_txt) <= 1000 and re.search(r"\d", tbl_txt):
+                    self.tables.append(tbl_txt)
+                self._table_rows = []
 
 
 def http_get(url: str, *, ua_mode: str = "web", timeout: int = 10, max_bytes: int = 4_000_000) -> str:
@@ -526,7 +627,7 @@ def read_html_source(source: dict, raw: str, earliest: datetime) -> tuple[list[d
         raw_stamp = None
         art_title = None
         try:
-            html = http_get(url, ua_mode=source.get("userAgent", "web"), timeout=6, max_bytes=350_000)
+            html = http_get(url, ua_mode=source.get("userAgent", "web"), timeout=8, max_bytes=1_200_000)
             pdoc = PageMarkup(html)
             meta = pdoc.meta
             for k in ("article:published_time", "datepublished", "pubdate", "publishdate", "date", "time"):
@@ -543,7 +644,10 @@ def read_html_source(source: dict, raw: str, earliest: datetime) -> tuple[list[d
                     if good_image_url(full_im):
                         img = full_im
                         break
-            snippet = " ".join(pdoc.paragraphs[:4])[:900]
+            parts = list(pdoc.paragraphs[:10])
+            if pdoc.tables:
+                parts.append("【附表】" + " || ".join(pdoc.tables[:2]))
+            snippet = " ".join(parts)[:1800]
         except Exception:
             pass
         stamp, exact = parse_datetime(raw_stamp or link_date(url), SHANGHAI if source["region"] == "国内" else timezone.utc)
@@ -611,14 +715,14 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
 
 
 def fetch_article_detail(item: dict) -> dict:
-    """Enrich RSS/API/Eastmoney item with fuller body text and og:image when available."""
-    if len(item.get("snippet", "")) >= 420 and item.get("image_url"):
+    """Enrich RSS/API/Eastmoney item with fuller body text, data tables, and og:image when available."""
+    if len(item.get("snippet", "")) >= 900 and item.get("image_url"):
         return item
     # Skip Google News redirect pages (often JS-gated); keep RSS title + description intact
     if "news.google.com/rss/articles/" in item.get("url", ""):
         return item
     try:
-        html = http_get(item["url"], timeout=7, max_bytes=350_000)
+        html = http_get(item["url"], timeout=9, max_bytes=1_800_000)
         doc = PageMarkup(html)
         if not item.get("image_url") and item.get("topic") != "研报":
             for key in ("og:image", "twitter:image"):
@@ -626,10 +730,12 @@ def fetch_article_detail(item: dict) -> dict:
                 if good_image_url(cand):
                     item["image_url"] = cand
                     break
-        # Eastmoney macro report pages embed the full report text inside div.ctx-content / <p>
-        body_text = " ".join(doc.paragraphs[:8])[:1600]
+        parts = list(doc.paragraphs[:12])
+        if doc.tables:
+            parts.append("【附表】" + " || ".join(doc.tables[:2]))
+        body_text = " ".join(parts)[:2200]
         if len(body_text) > len(item.get("snippet", "")):
-            item["snippet"] = (item.get("snippet", "") + " " + body_text).strip()[:1800]
+            item["snippet"] = (item.get("snippet", "") + " " + body_text).strip()[:2400]
     except Exception:
         pass
     return item
@@ -836,10 +942,10 @@ def _apply_news_llm_result(base_story: dict, res: dict, is_lead: bool) -> dict |
         return None
 
     title_cn = normalize_editorial_terms(clean(res.get("title")))
-    summary_cn = normalize_editorial_terms(clean(res.get("summary")))
+    summary_cn = sanitize_news_summary(res.get("summary"))
     if title_cn:
         base_story["title"] = title_cn
-    if summary_cn and len(summary_cn) >= 35:
+    if summary_cn and len(summary_cn) >= 20:
         base_story["summary"] = summary_cn
     if res.get("topic") in ("金融", "财经", "AI", "政治"):
         base_story["topic"] = res["topic"]
@@ -927,10 +1033,10 @@ def _apply_research_llm_result(base_story: dict, rk: str, res: dict) -> dict | N
         return None
 
     title_cn = normalize_editorial_terms(clean(res.get("title")))
-    summary_cn = normalize_editorial_terms(clean(res.get("summary")))
+    summary_cn = sanitize_news_summary(res.get("summary"))
     if title_cn:
         base_story["title"] = title_cn
-    if summary_cn and len(summary_cn) >= 35:
+    if summary_cn and len(summary_cn) >= 20:
         base_story["summary"] = summary_cn
     if clean(res.get("authority_label")):
         base_story["authority"]["label"] = clean(res["authority_label"])
@@ -983,8 +1089,9 @@ def enrich_story_with_llm(cfg: tuple[str, str, str] | None, item: dict, is_lead:
             else "本条属于【国内机构晨报精华】栏目：必须确实是国内券商/机构当日晨会或晨报观点，具备清晰的宏观或行业判断；若只是单条行情快讯或无观点广告，设 is_valid_research=false。"
         )
         sys_prompt = (
-            "你是严肃中文财经大报《晨间简报·A3 研报与晨报》的值班主笔。严格基于提供的原始标题与正文摘录提炼研报核心观点，"
-            "绝不编造任何未在原文中出现的预测数字、机构名称或逻辑。只输出合法 JSON，不要额外说明。"
+            "你是严肃中文财经大报《晨间简报·A3 研报与晨报》的值班主笔。严格基于提供的原始标题与正文摘录客观总结研报或晨报的主要内容与机构观点，"
+            "绝不编造任何未在原文中出现的预测数字、机构名称或逻辑，也绝不加入 AI 自己的判断、评价、展望或“原文未提供/摘录有限/不作臆测/参考信号/整体立场可概括为”等审稿废话。"
+            "有多少原文信息就如实总结多少，写完即止，严禁凑字数。只输出合法 JSON，不要额外说明。"
         )
         user_prompt = (
             f"请审核并提炼以下研报/晨报稿件。\n"
@@ -992,7 +1099,11 @@ def enrich_story_with_llm(cfg: tuple[str, str, str] | None, item: dict, is_lead:
             f"来源：{item['source']}（{item['section_name']}）\n"
             f"发布时间：{item['published']}\n"
             f"原标题：{item['title']}\n"
-            f"原文摘录：{item.get('snippet') or '（无正文摘录，请严格基于标题忠实提炼，不编造）'}\n\n"
+            f"原文摘录：{(item.get('snippet') or '（无正文摘录，仅基于标题如实转述核心观点）')[:2200]}\n\n"
+            "【写作铁律】：\n"
+            "- summary 只能客观摘要原文所载机构观点、预测数字与论据，严禁 AI 自行补充判断、外溢推论或“后续关注/参考信号”等评论。\n"
+            "- 严禁写“原文未提供/未披露/摘录仅含标题/审核只能确认/不作臆测”等免责废话；原文未提之处直接省略。\n"
+            "- 字数不设死下限：详文写 90-200 字，仅短摘录或标题写 35-90 字即可，严禁为凑字数注水。\n\n"
             "返回 JSON 结构：\n"
             "{\n"
             '  "is_valid_research": true 或 false,\n'
@@ -1000,7 +1111,7 @@ def enrich_story_with_llm(cfg: tuple[str, str, str] | None, item: dict, is_lead:
             '  "institution": "明确发表观点的核心机构简称（如 中金公司 / 西南证券 / 高盛 / 摩根士丹利 / 财联社·券商晨会）",\n'
             '  "target_economy": "美国经济" 或 "中国经济" 或 "国内市场",\n'
             '  "stance": "偏多" 或 "中性" 或 "谨慎",\n'
-            '  "summary": "140-220字客观提炼该研报的核心论点、关键预测数字与主要逻辑依据，杜绝空话套话",\n'
+            '  "summary": "紧扣原文客观摘要该机构核心观点、关键预测数字与主要依据（有详文90-200字，短摘录35-90字，绝不加AI点评或写原文未披露）",\n'
             '  "authority_label": "精炼出处（一手研报写如：西南证券宏观研报（东方财富）；媒体援引写如：新浪财经援引高盛研报 / 财联社电报）",\n'
             '  "importance": 1到5整数（5=头部大行重大宏观转向/核心GDP或汇率预测调整；4=清晰的宏观数据点评或重要晨报主线；3=有明确观点的常规研报或晨报；1-2=观点模糊、偏题或低价值水稿）,\n'
             '  "stats": [{"label": "指标名", "value": "精确预测/数据值", "note": "极简口径", "highlight": true/false}]\n'
@@ -1010,17 +1121,25 @@ def enrich_story_with_llm(cfg: tuple[str, str, str] | None, item: dict, is_lead:
         return _apply_research_llm_result(base_story, rk, res) if res else base_story
 
     sys_prompt = (
-        "你是严肃中文财经、科技与国际时政大报《晨间简报》的值班编辑。严格基于提供的原始新闻标题与正文摘录撰写，"
-        "绝对禁止编造任何未在原文中出现的数字、日期、人名或因果推论。坚持宁缺毋滥，低价值水稿必须诚实打 1-2 分。"
+        "你是严肃中文新闻网站《晨间简报》的新闻摘要编辑。你的唯一职责是忠实、客观地总结原文报道的主要事实与内容，"
+        "绝对禁止编造未在原文中出现的数字、日期、人名或因果关系，更绝对禁止添加任何 AI 自己的判断、分析、外溢评估、前景展望或价值评论。"
+        "严禁输出“原文未提供/未披露/未说明/缺乏具体数据”“该消息涉及……”“凸显……”“值得关注/后续需观察”“因此列为关注级”等凑字数或审稿腔废话。"
+        "有多少真实报道内容就写多少字，写完即止，宁短勿水。"
         "标题与数据卡片严禁使用易被误读为错别字的生僻缩略语（如严禁把「规模以上」简写为「规上」），官方公报须保留规范全称。只输出合法 JSON。"
     )
     user_prompt = (
-        f"请将以下一手英文或中文新闻改写为《晨间简报》正式中文稿件，并严格评估其新闻价值（importance）。\n"
+        f"请将以下一手英文或中文新闻改写为《晨间简报》客观新闻摘要，并严格评估其新闻价值（importance）。\n"
         f"信源：{item['source']}（{item['section_name']}）\n"
         f"发布时间：{item['published']}\n"
         f"原标题：{item['title']}\n"
-        f"原文摘录：{item.get('snippet') or '（无正文摘录，请严格基于标题忠实客观翻译并简述）'}\n\n"
-        "【C1 国际与时政特别选稿口径】：\n"
+        f"原文内容：{(item.get('snippet') or '（无正文摘录，仅基于标题忠实转述事实）')[:2200]}\n\n"
+        "【新闻摘要铁律（必须严格遵守）】：\n"
+        "1. 只总结新闻报道本身陈述的主要事实、经过、数据与原文明确引述的当事方/机构说法；所有分析性或预测性表述只有在原文明确出现时才可转述，且必须标明原文主语（如“报道称”“某官员表示”）。\n"
+        "2. 严禁添加 AI 自己的判断、解读、意义拔高、外溢推论或总结词（禁用“凸显了”“反映了”“显示出”“可能产生外溢影响”“值得持续关注”“后续需观察”“该消息涉及…与…”等）。\n"
+        "3. 严禁写“原文未提供/未披露/未提及/未说明/未给出量化评估/缺乏细节”等任何说明原文缺失内容的句子——没写就略过。\n"
+        "4. 严禁把内部选稿打分口径写进正文（禁用“因此列为关注级”“暂未显示直接外溢影响”“公共信息增量有限”等）。\n"
+        "5. 篇幅按原文实际信息量决定：有完整正文写 90-200 字，若仅有一两句短摘录则写 35-95 字即可，说完报道内容立刻结束，严禁注水凑字数。\n\n"
+        "【C1 国际与时政特别选稿口径（仅用于 importance 打分，严禁写入正文）】：\n"
         "- 重点报道「美国时政（白宫、国会、关税/贸易、出口管制、两党博弈）」与「地缘冲突（中东/霍尔木兹海峡/红海、俄乌、印太、半岛及能源航道安全）」，重要事件给 4-5 分。\n"
         "- 凡核心涉及英伟达、AI芯片出口管制、大模型算力集群或头部AI公司监管动态的稿件，topic 优先归类为「AI」（入 B1 人工智能与科技版）而非财经或政治。\n"
         "- 欧洲、非洲及其他对全球经济影响较小的国家或地区，常规地方内政、会议预告、社会文化花絮，以及与国际格局无关的国内文娱/视听监管通告一律打 1-2 分予以淘汰；但若发生具有全球经济/能源/安全溢出效应的热点或重大突发（如重大军事冲突、政变、法德英重大选举震荡、欧央行/欧盟重大关税制裁），依然打 4-5 分保留！\n\n"
@@ -1029,7 +1148,7 @@ def enrich_story_with_llm(cfg: tuple[str, str, str] | None, item: dict, is_lead:
         '  "title": "凝练、客观、新闻大报风格的中文标题（不超过34字，不含感叹号或标题党）",\n'
         '  "topic": "金融" 或 "财经" 或 "AI" 或 "政治",\n'
         '  "region": "国内" 或 "海外",\n'
-        '  "summary": "130-210字客观精编中文正文，只陈述原文确认的事实、关键数字与进展，不加评论腔",\n'
+        '  "summary": "纯事实中文新闻摘要（仅概括原文主要报道内容，有详文90-200字、短摘录35-95字；严禁加AI主观判断、严禁写原文未提供/未披露、严禁写后续需观察或标签总结）",\n'
         '  "authority_label": "最精炼权威的一手出处名，如 OpenAI 官方公告 / SEC 公告 / 金融时报 FT / 华尔街日报 / CNBC 报道 / 新华社报道",\n'
         '  "importance": 1到5的整数（5=重磅：央行重大政策/利率决议、前沿AI大模型或旗舰芯片发布、美国重大关税/科技管制/白宫国会博弈、中东或俄乌等重大地缘军事冲突、具全球溢出效应的欧非重大突发；4=重要；3=关注；1-2=淘汰）,\n'
         '  "timeline": [{"date": "日期节点", "text": "仅当原文明确给出2个以上时间节点时填写，否则返回空数组[]"}],\n'
@@ -1052,41 +1171,46 @@ def enrich_batch_with_llm(
         rk = item.get("research_kind", "")
         entries_txt.append(
             f"[ID={idx}] 栏目类型={rk or item['topic']} | 信源={item['source']}（{item['section_name']}）"
-            f" | 时间={item['published']}\n原标题：{item['title']}\n摘录：{(item.get('snippet') or '无正文摘录')[:650]}"
+            f" | 时间={item['published']}\n原标题：{item['title']}\n原文：{(item.get('snippet') or '无正文摘录')[:1800]}"
         )
     joined = "\n\n---\n\n".join(entries_txt)
 
     if is_research_batch:
         sys_prompt = (
-            "你是严肃中文财经大报《晨间简报·A3 研报与晨报》的值班主笔。严格基于原文批处理提炼研报观点，"
-            "绝不编造数字、机构或结论，严禁把「规模以上」简写为「规上」。只输出合法 JSON。"
+            "你是严肃中文财经大报《晨间简报·A3 研报与晨报》的值班主笔。严格基于原文批量客观摘要机构研报/晨报内容，"
+            "绝不编造数字或结论，绝不加入 AI 自己的判断、评价或“原文未提供/摘录仅含标题/审核只能确认/不作臆测/参考信号”等废话。"
+            "有多少内容写多少字，宁短勿注水，严禁把「规模以上」简写为「规上」。只输出合法 JSON。"
         )
         user_prompt = (
-            "请逐条审核以下研报/晨报候选项（保留各自 ID），按规则返回 JSON：\n"
+            "请逐条审核并客观摘要以下研报/晨报候选项（保留各自 ID）：\n"
             "- cn_on_us：必须是中国机构分析美国经济/美联储/美债/美国关税，否则 is_valid_research=false；\n"
             "- us_on_cn：必须是高盛/大摩/摩根大通/美银/花旗/贝莱德等美资机构分析中国经济/GDP/央行/人民币/A股/港股，若评美欧日黄金则 is_valid_research=false；\n"
-            "- cn_morning：必须是国内券商当日晨会/晨报实质观点。\n\n"
+            "- cn_morning：必须是国内券商当日晨会/晨报实质观点。\n"
+            "- 【摘要铁律】：只忠实概括原文载明的机构观点、数字与依据；禁止加AI评论、禁止写“原文未提供/未披露/摘录仅含标题/不作臆测/整体偏中性”，详文90-200字、短摘录35-90字即可，写完即止。\n\n"
             f"{joined}\n\n"
             "严格返回 JSON：\n"
             '{"items":[{"id":0,"is_valid_research":true,"title":"机构名：核心观点(<=34字)",'
             '"institution":"机构简称","target_economy":"美国经济/中国经济/国内市场",'
-            '"stance":"偏多/中性/谨慎","summary":"140-210字核心论点与数据依据",'
+            '"stance":"偏多/中性/谨慎","summary":"客观摘要机构观点与依据(有详文90-200字，短摘录35-90字，严禁AI点评或写原文未披露)",'
             '"authority_label":"出处","importance":4,"stats":[]}]}'
         )
     else:
         sys_prompt = (
-            "你是严肃中文财经、科技与国际时政大报《晨间简报》值班编辑。严格基于原文批量改写并分级，"
-            "绝不编造未出现的数据/人名，严禁使用生僻缩写（如把「规模以上」写成「规上」）。只输出合法 JSON。"
+            "你是严肃中文新闻网站《晨间简报》新闻摘要编辑。严格基于原文批量总结每条新闻的主要报道内容与事实，"
+            "绝对禁止编造未出现的数据/人名，绝对禁止加入 AI 自己的判断、意义拔高、外溢评估、展望或审稿评语。"
+            "严禁出现“原文未提供/未披露/未说明”“该消息涉及……”“凸显/反映……”“值得关注/后续需观察”“因此列为关注级”等凑字数废话。"
+            "有多少原文内容写多少字，宁短勿水，严禁把「规模以上」写成「规上」。只输出合法 JSON。"
         )
         user_prompt = (
-            "请逐条审核并改写以下新闻候选项（保留各自 ID）：\n"
+            "请逐条审核并客观摘要以下新闻候选项（保留各自 ID）：\n"
             "- topic 取「金融/财经/AI/政治」，核心涉及英伟达/AI芯片管制优先归「AI」；\n"
-            "- C1 聚焦美国时政与地缘冲突；欧非一般内政、会议预告、国内广电文旅或游戏消费水稿打 1-2 分淘汰，具全球经济/能源/安全溢出效应的欧非重大突发给 4-5 分；\n"
-            "- importance: 5=重磅, 4=重要, 3=关注, 1-2=淘汰。\n\n"
+            "- C1 评分口径（仅用于 importance 打分，严禁写入正文）：聚焦美国时政与地缘冲突；欧非一般内政、会议预告、国内广电文旅或游戏消费水稿打 1-2 分淘汰，具全球经济/能源/安全溢出效应的欧非重大突发给 4-5 分；\n"
+            "- importance: 5=重磅, 4=重要, 3=关注, 1-2=淘汰；\n"
+            "- 【正文铁律】：summary 只能客观陈述原文报道的事实、经过、数据与原文明确引述的说法；严禁 AI 自行加判断、解读影响或展望；严禁写“原文未提供/未披露/未说明/缺乏具体数据”；严禁写“该消息涉及…/该事件属于…/值得关注/后续需观察/因此列为关注级”；详文写 90-200 字，仅一两句短摘录写 35-95 字即可，说完事实立刻结束。\n\n"
             f"{joined}\n\n"
             "严格返回 JSON：\n"
             '{"items":[{"id":0,"title":"中文标题(<=34字)","topic":"财经","region":"海外",'
-            '"summary":"130-200字客观正文","authority_label":"权威出处","importance":4,'
+            '"summary":"客观新闻内容摘要(详文90-200字、短摘录35-95字，只写原文报道事实，严禁AI判断与原文未披露废话)","authority_label":"权威出处","importance":4,'
             '"timeline":[],"stats":[],"location":null}]}'
         )
 
