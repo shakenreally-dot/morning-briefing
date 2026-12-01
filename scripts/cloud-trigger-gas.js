@@ -49,7 +49,7 @@ function triggerMorningBriefing() {
   const runsResp = UrlFetchApp.fetch(runsUrl, { method: 'get', headers, muteHttpExceptions: true });
   if (runsResp.getResponseCode() === 200) {
     const runs = JSON.parse(runsResp.getContentText()).workflow_runs || [];
-    if (runs.some((r) => ['in_progress', 'queued', 'waiting'].includes(r.status))) {
+    if (runs.some((r) => ['in_progress', 'queued', 'waiting', 'pending'].includes(r.status))) {
       Logger.log('[skip] workflow already running');
       return;
     }

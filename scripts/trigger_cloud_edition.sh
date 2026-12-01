@@ -37,7 +37,7 @@ RUNS_JSON="$(curl -sSfL --max-time 15 \
   -H "Accept: application/vnd.github+json" \
   "https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=3")"
 
-if printf '%s' "$RUNS_JSON" | python3 -c "import json,sys; runs=json.load(sys.stdin).get('workflow_runs',[]); sys.exit(0 if any(r.get('status') in ('in_progress','queued','waiting') for r in runs) else 1)" 2>/dev/null; then
+if printf '%s' "$RUNS_JSON" | python3 -c "import json,sys; runs=json.load(sys.stdin).get('workflow_runs',[]); sys.exit(0 if any(r.get('status') in ('in_progress','queued','waiting','pending') for r in runs) else 1)" 2>/dev/null; then
   echo "[$NOW_STAMP] [skip] workflow already running"
   exit 0
 fi
