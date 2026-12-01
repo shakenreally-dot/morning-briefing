@@ -3,16 +3,20 @@ name: Daily Morning Brief Broadsheet
 on:
   schedule:
     # Off-peak staggered BJT morning slots so even if GitHub cron delays 1-3h,
-    # today's edition still publishes before 10:00 BJT (subsequent slots auto-skip if already done):
-    - cron: '17 22 * * *'   # 06:17 Asia/Shanghai
-    - cron: '43 23 * * *'   # 07:43 Asia/Shanghai
-    - cron: '19 1 * * *'    # 09:19 Asia/Shanghai
+    # today's edition still publishes in the morning (subsequent slots auto-skip if already done):
+    - cron: '17 23 * * *'   # 07:17 Asia/Shanghai
+    - cron: '37 0 * * *'    # 08:37 Asia/Shanghai
+    - cron: '23 1 * * *'    # 09:23 Asia/Shanghai
   workflow_dispatch:
     inputs:
       window_hours:
         description: 'Lookback window in hours'
         required: false
         default: '36'
+      skip_if_published:
+        description: 'Skip if today edition already exists'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -33,12 +37,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check if today's edition already published (scheduled retry guard)
+      - name: Check if today's edition already published (scheduled/guard skip)
         id: guard
         run: |
           TODAY=$(TZ=Asia/Shanghai date '+%Y-%m-%d')
-          if [ "${{ github.event_name }}" = "schedule" ] && python3 -c "import json,sys; ids={x.get('id') for x in json.load(open('public/data/issues.json'))}; sys.exit(0 if '${TODAY}' in ids else 1)"; then
-            echo "Edition ${TODAY} already published; skipping redundant backup cron."
+          SHOULD_CHECK="false"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.skip_if_published }}" = "true" ]; then
+            SHOULD_CHECK="true"
+          fi
+          if [ "$SHOULD_CHECK" = "true" ] && python3 -c "import json,sys; ids={x.get('id') for x in json.load(open('public/data/issues.json'))}; sys.exit(0 if '${TODAY}' in ids else 1)"; then
+            echo "Edition ${TODAY} already published; skipping redundant run."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
           else
             echo "should_run=true" >> "$GITHUB_OUTPUT"
@@ -74,11 +82,7 @@ jobs:
           LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python3 scripts/daily_pipeline.py --cutoff-now --window-hours "${{ github.event.inputs.window_hours || '36' }}"
-          else
-            python3 scripts/daily_pipeline.py --window-hours "${{ github.event.inputs.window_hours || '36' }}"
-          fi
+          python3 scripts/daily_pipeline.py --cutoff-now --window-hours "${{ github.event.inputs.window_hours || '36' }}"
 
       - name: Build static broadsheet site
         if: steps.guard.outputs.should_run == 'true'
