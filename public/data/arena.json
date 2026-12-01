@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T10:13+08:00",
+  "generatedAt": "2026-12-01T14:49+08:00",
   "sourceLabel": "LMArena 官方公开榜单数据集（Hugging Face）",
   "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "arenaUrl": "https://arena.ai/leaderboard",
@@ -604,7 +604,7 @@
       "label": "文生图",
       "english": "IMAGE GEN",
       "description": "文本提示生成图像的审美、构图与指令遵循盲测",
-      "publishDate": "2026-11-20",
+      "publishDate": "2026-11-29",
       "models": [
         {
           "rank": 1,
@@ -612,9 +612,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1429,
+          "score": 1430,
           "ci": 5,
-          "votes": 73040,
+          "votes": 83564,
           "countUnit": "票"
         },
         {
@@ -623,9 +623,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1412,
-          "ci": 9,
-          "votes": 7168,
+          "score": 1414,
+          "ci": 7,
+          "votes": 17768,
           "countUnit": "票"
         },
         {
@@ -634,31 +634,31 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1400,
-          "ci": 5,
-          "votes": 72202,
+          "score": 1397,
+          "ci": 4,
+          "votes": 82475,
           "countUnit": "票"
         },
         {
           "rank": 4,
-          "model": "MAI-Image-2.7",
-          "organization": "Microsoft",
-          "license": "闭源",
-          "licenseRaw": "Proprietary",
-          "score": 1385,
-          "ci": 10,
-          "votes": 4485,
-          "countUnit": "票"
-        },
-        {
-          "rank": 5,
           "model": "GPT-Image-2 (Medium)",
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
           "score": 1382,
           "ci": 4,
-          "votes": 112925,
+          "votes": 117586,
+          "countUnit": "票"
+        },
+        {
+          "rank": 5,
+          "model": "MAI-Image-2.7",
+          "organization": "Microsoft",
+          "license": "闭源",
+          "licenseRaw": "Proprietary",
+          "score": 1378,
+          "ci": 8,
+          "votes": 8358,
           "countUnit": "票"
         },
         {
@@ -667,9 +667,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1376,
-          "ci": 9,
-          "votes": 7042,
+          "score": 1377,
+          "ci": 7,
+          "votes": 17485,
           "countUnit": "票"
         },
         {
@@ -680,7 +680,7 @@
           "licenseRaw": "Proprietary",
           "score": 1329,
           "ci": 5,
-          "votes": 43475,
+          "votes": 43560,
           "countUnit": "票"
         },
         {
@@ -691,7 +691,7 @@
           "licenseRaw": "Proprietary",
           "score": 1318,
           "ci": 7,
-          "votes": 9877,
+          "votes": 9912,
           "countUnit": "票"
         },
         {
@@ -702,7 +702,7 @@
           "licenseRaw": "Proprietary",
           "score": 1305,
           "ci": 5,
-          "votes": 45471,
+          "votes": 56387,
           "countUnit": "票"
         },
         {
@@ -713,7 +713,7 @@
           "licenseRaw": "Proprietary",
           "score": 1302,
           "ci": 8,
-          "votes": 7896,
+          "votes": 7906,
           "countUnit": "票"
         }
       ]

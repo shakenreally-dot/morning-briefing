@@ -1,15 +1,15 @@
 {
-  "asOfDate": "2026-11-29",
-  "generatedAt": "2026-11-30T10:13+08:00",
+  "asOfDate": "2026-11-30",
+  "generatedAt": "2026-12-01T14:49+08:00",
   "markets": [
     {
       "key": "cn",
       "label": "A股",
       "english": "A-SHARES",
       "status": "closed",
-      "tradingDate": "2026-11-30",
-      "sessionNote": "2026-11-29 为周末常规休市",
-      "closedReason": "2026-11-29 为周末常规休市",
+      "tradingDate": "2026-12-01",
+      "sessionNote": "A股于 2026-11-30 休市（最近交易日：2026-12-01）",
+      "closedReason": "A股于 2026-11-30 休市（最近交易日：2026-12-01）",
       "indices": [],
       "sectors": [],
       "news": [],
@@ -19,28 +19,78 @@
       "key": "us",
       "label": "美股",
       "english": "US EQUITIES",
-      "status": "closed",
-      "tradingDate": "2026-11-27",
-      "sessionNote": "2026-11-29 为周末常规休市",
-      "closedReason": "2026-11-29 为周末常规休市",
-      "indices": [],
-      "sectors": [],
-      "news": [
+      "status": "open",
+      "tradingDate": "2026-11-30",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "indices": [
         {
-          "tag": "半日市收涨",
-          "title": "感恩节次日“黑五”提前闭市，标普与道指录得阶段性最大单周涨幅",
-          "summary": "美股于 26 日感恩节休市后，27 日提前于美东下午 1 时闭市。标普 500 十一大板块全线上涨，全周道指、标普与纳指分别累涨 5.46%、5.60% 和 6.68%。",
-          "sourceLabel": "新华财经纽约电",
-          "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml"
+          "name": "纳斯达克",
+          "symbol": "IXIC",
+          "close": "24,479.21",
+          "change": "+349.71",
+          "pct": 1.45
         },
         {
-          "tag": "情绪修复",
-          "title": "CBOE 恐慌指数 VIX 单日大降 15.84% 收于 23.81，半导体与消费领涨",
-          "summary": "前期抛压明显出清，风险控制资金回流科技与半导体产业链，半导体 ETF（SMH）收涨 4.17%，纳斯达克中国金龙指数同步收涨 3.02%。",
-          "sourceLabel": "新华财经 / 腾讯行情",
-          "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml"
+          "name": "标普 500",
+          "symbol": "SPX",
+          "close": "7,344.73",
+          "change": "+47.24",
+          "pct": 0.65
+        },
+        {
+          "name": "道琼斯",
+          "symbol": "DJI",
+          "close": "50,823.73",
+          "change": "+48.79",
+          "pct": 0.1
+        },
+        {
+          "name": "纳斯达克 100",
+          "symbol": "NDX",
+          "close": "27,065.43",
+          "change": "+339.04",
+          "pct": 1.27
         }
       ],
+      "sectors": [
+        {
+          "name": "半导体",
+          "code": "SMH",
+          "pct": 2.08
+        },
+        {
+          "name": "通讯服务",
+          "code": "XLC",
+          "pct": 1.66
+        },
+        {
+          "name": "信息技术",
+          "code": "XLK",
+          "pct": 1.06
+        },
+        {
+          "name": "能源板块",
+          "code": "XLE",
+          "pct": 0.89
+        },
+        {
+          "name": "工业制造",
+          "code": "XLI",
+          "pct": 0.84
+        },
+        {
+          "name": "非必需消费",
+          "code": "XLY",
+          "pct": 0.27
+        },
+        {
+          "name": "医疗保健",
+          "code": "XLV",
+          "pct": -0.49
+        }
+      ],
+      "news": [],
       "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价"
     },
     {
@@ -48,9 +98,9 @@
       "label": "港股",
       "english": "HONG KONG",
       "status": "closed",
-      "tradingDate": "2026-11-30",
-      "sessionNote": "2026-11-29 为周末常规休市",
-      "closedReason": "2026-11-29 为周末常规休市",
+      "tradingDate": "2026-12-01",
+      "sessionNote": "港股于 2026-11-30 休市（最近交易日：2026-12-01）",
+      "closedReason": "港股于 2026-11-30 休市（最近交易日：2026-12-01）",
       "indices": [],
       "sectors": [],
       "news": [],
