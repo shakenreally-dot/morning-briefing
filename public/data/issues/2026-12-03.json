@@ -1,0 +1,886 @@
+{
+  "id": "2026-12-03",
+  "date": "2026-12-03",
+  "preview": false,
+  "cutoff": "2026-12-03T02:14+08:00",
+  "since": "2026-12-01T14:14+08:00",
+  "publish": "2026-12-03T10:00+08:00",
+  "issueNumber": "第 006 期",
+  "storyCount": 25,
+  "events": [
+    {
+      "id": "f537cc4c186ca155",
+      "title": "美商务部长卢特尼克将就英伟达芯片出口接受参院闭门采访",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T02:06+08:00",
+      "exact_time": true,
+      "priority": 6,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "美国商务部长卢特尼克将于 12 月 17 日在参议院银行委员会接受宣誓闭门录音采访，就英伟达芯片出口监管及潜在对华转移作证。卢特尼克拒绝 12 月 10 日公开听证；委员会强调监督职责，卢特尼克表示将澄清调查工作。参议员沃伦批评非公开形式。卢特尼克因处理新加坡公司 Megaspeed 受审查，该公司涉及黄仁勋及先进 AI 芯片疑似对华转移。财长贝森特称四机构支持将 Megaspeed 列入黑名单，决定权在商务部。",
+      "authority": {
+        "label": "CNBC（Technology）",
+        "url": "https://www.cnbc.com/2026/12/02/howard-lutnick-nvidia-china-senate-banking.html",
+        "keyword": "Lutnick will sit for ‘transcribed interview’ about Nvidia before Senate banking "
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 1,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-03_f537cc4c186ca155.jpg",
+        "caption": "美商务部长卢特尼克将就英伟达芯片出口接受参院闭门采访",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "9caae98738520234",
+      "title": "英伟达法律顾问蒂特接受国会质询 黄仁勋承认芯片对华转移",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T01:59+08:00",
+      "exact_time": true,
+      "priority": 5,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "英伟达总法律顾问蒂特在国会山接受众议院外交委员会和中国特别委员会质询。前一日黄仁勋接受近 12 小时闭门采访，首次承认芯片对华转移，并多次将责任推给蒂特。外交委主席马斯特称蒂特为决策者。此次听证拉开长达数月的国会调查序幕；民主党即将控制众参两院，誓言传唤黄仁勋、其他英伟达高管及特朗普政府官员，立法者正推动更严格立法。",
+      "authority": {
+        "label": "CNBC（Technology）",
+        "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-tim-teter-congress.html",
+        "keyword": "Nvidia counsel Teter sits for Capitol Hill grilling as lawmakers probe Huang spy"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 2,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-03_9caae98738520234.jpg",
+        "caption": "英伟达法律顾问蒂特接受国会质询 黄仁勋承认芯片对华转移",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "9a079e9d07cc25e0",
+      "title": "英伟达股价跌 CEO承认芯片被走私入华",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-02T22:32+08:00",
+      "exact_time": true,
+      "priority": 4,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "据《金融时报》报道，英伟达CEO黄仁勋在华盛顿国会听证会上承认，部分英伟达芯片被走私进入中国。消息公布后，美国科技股下跌，英伟达股价走低。黄仁勋的证词引发市场对美国芯片出口管制执行力度的担忧。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/07011a99-7278-44a2-b62c-3daa4a31d410?syn-25a6b1a6=1",
+        "keyword": "US tech stocks fall after Huang’s testimony in Washington"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 3
+    },
+    {
+      "id": "01a5c416ba7047a4",
+      "title": "拉恩：欧元区通胀预计明年初见顶",
+      "topic": "财经",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-03T00:00+08:00",
+      "exact_time": true,
+      "priority": 3,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "Philip R. Lane接受Die Zeit采访时表示，欧元区通胀接近4%，是目标两倍，主要受能源价格推动，10月能源价格同比上涨21%。他说若地缘形势改善，油气价格预计回落，明年是过渡期，间接和第二轮效应将显现，非能源通胀上升。他预计一年内通胀处于2%中段，2028年进一步向2%目标靠拢，峰值应在明年初。他称本次为中等规模能源价格冲击，若伊朗冲突阻碍中东油气出口，需保留不确定性。",
+      "authority": {
+        "label": "欧洲央行",
+        "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+        "keyword": "Philip R. Lane: Interview with Die Zeit"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 4
+    },
+    {
+      "id": "208b3a1dea49e9e6",
+      "title": "英伟达发布物理AI开放模型与安全芯片 称美超级智能基建投资超6000亿",
+      "topic": "AI",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-02T09:19+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "英伟达副总裁Rev Lebaredian在GTC华盛顿大会宣布：发布人形机器人和导航开放模型、安全认证机器人芯片、与Agile Robots合作的研究型人形机器人；过去一年美国超级智能基础设施投资超6000亿美元，占2025年GDP增长25%，带动550万就业；三大工厂协同建设，包括半导体晶圆厂（部分先进芯片在亚利桑那生产）、组件厂和组装厂。",
+      "authority": {
+        "label": "NVIDIA（Newsroom）",
+        "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+        "keyword": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 5,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-03_208b3a1dea49e9e6.jpg",
+        "caption": "英伟达发布物理AI开放模型与安全芯片 称美超级智能基建投资超6000亿",
+        "credit": "图源：NVIDIA",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "6091ae2f61cd4fdb",
+      "title": "黄仁勋被指承认英伟达芯片流入中国",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T01:48+08:00",
+      "exact_time": true,
+      "priority": 1,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国众议院外交事务委员会和对华问题特别委员会成员称，英伟达首席执行官黄仁勋周二在闭门听证中承认部分芯片被转移至中国。会前声明称英伟达遵守出口管制法律，未向任何认为或可能转移芯片至中国的客户出售受限芯片。议员指责其未认真对待国家安全。黄仁勋接受超过11小时质询，问题涉及与Megaspeed高管Alice Huang关系、芯片走私及特朗普政府。英伟达未置评。",
+      "authority": {
+        "label": "CNBC（Technology）",
+        "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
+        "keyword": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers sa"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 6,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-03_6091ae2f61cd4fdb.jpg",
+        "caption": "黄仁勋被指承认英伟达芯片流入中国",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "d00714936ccc8be0",
+      "title": "西南证券：关注美股半导体盈利上修",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-01T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "西南证券称，全球股市普遍反弹，科技成长较强，标普500、纳斯达克、道琼斯分别涨3.94%、4.28%、4.23%。10年期美债收益率较上周末下降7BP至4.85%，中美长端利差倒挂收窄。戴尔2027财年第三季度AI服务器新增订单602亿美元，约为当季该业务收入2.7倍；后续观察美股半导体盈利预期能否上修。",
+      "authority": {
+        "label": "西南证券海外周报",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+        "keyword": "西南证券：海外周报：全球股市反弹，关注美股半导体盈利预期能否上修"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "西南证券",
+        "targetEconomy": "美国经济/美债",
+        "sourceType": "一手研报",
+        "stance": "中性"
+      }
+    },
+    {
+      "id": "934913dd067835a8",
+      "title": "高盛：外资配置中国重回必选项",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-12-02T04:53+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "高盛中国范翔接受专访称，AI发展仍在早期，外资配置中国重回必选项。",
+      "authority": {
+        "label": "手机新浪网",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaER5YzRVcjBCYkdvVjN6VHgtTUEwdTFRUnJ6TS0zWHlteXhaWDZyNWZXZTZUNXlEeXd5WVBLMHVjT0Q3Q0FxZVlDcERyZ3hnbGZlSmpXVlh0cktfVDREaDJ6X09CaGNwMFh0LVNTalBvNlpvMlJwT3FKd1dFWUxjbTd3?oc=5",
+        "keyword": "专访高盛中国范翔：AI发展仍在早期，外资配置中国重回必选项 - 手机新浪网"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "高盛",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引",
+        "stance": "偏多"
+      }
+    },
+    {
+      "id": "0028670bfb028052",
+      "title": "以色列极端分子纵火两处巴勒斯坦教堂",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-02T03:05+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "以色列极端分子在遭占领的约旦河西岸纵火袭击两处巴勒斯坦教堂，其中一座受损严重，目击者称墙上被喷涂希伯来文涂鸦，包括“复仇”和“宗教战争”。以方安全部队表示正在调查。美国驻以色列大使迈克·赫卡比称袭击是“以色列恐怖分子”所为并“可恶”。以色列看守政府总理本雅明·内塔尼亚胡和主要竞争对手加迪·艾森科特均谴责袭击，其中一处目标是西岸唯一的纯基督徒村庄。",
+      "authority": {
+        "label": "BBC News（Middle East）",
+        "url": "https://www.bbc.co.uk/news/videos/cx62pljm88y2o?at_medium=RSS&at_campaign=rss",
+        "keyword": "Inside a West Bank church set on fire by Israeli extremists"
+      },
+      "timeline": [],
+      "section": "C1"
+    },
+    {
+      "id": "b8d851a5154ba779",
+      "title": "券商晨会：A股底部特征显现",
+      "topic": "研报",
+      "region": "国内",
+      "role": "国内晨报",
+      "published": "2026-12-02T08:43+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "国内券商当日晨会提出，A股底部特征显现，轨道算力提速，聚焦商业航天主线。",
+      "authority": {
+        "label": "金融界",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5oeE5oQnZ1SlNELVZNa3JHbkxhTHQzdTl2a2hrZVR0TVBoaWh6U0VLS2dvQWxySlpHQzVnc3ZfVFI5VWJtMDNROGZuYXpiTzI3alNZMUxzVnd6bU4wbnZ0VVRrRnBvREl0dko3MGJsWWYwN1VF?oc=5",
+        "keyword": "券商晨会精华 | A股底部特征显现 轨道算力提速 聚焦商业航天主线 - 金融界"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_morning",
+        "institution": "国内券商",
+        "targetEconomy": "国内市场",
+        "sourceType": "机构晨报",
+        "stance": "偏多"
+      }
+    },
+    {
+      "id": "e75ae5fab56db5a2",
+      "title": "英伟达总法律顾问在国会山就芯片走私被质询",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-02T19:17+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "英伟达总法律顾问蒂姆·蒂特在国会山面临质询，问题围绕黄仁勋相关事务，以及英伟达客户涉嫌走私芯片。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/3b61c0c4-b3b6-4826-bbbb-1874c034e900?syn-25a6b1a6=1",
+        "keyword": "Tim Teter: Nvidia’s Washington ‘fixer’ under fire on Capitol Hill"
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "f0a6a9f9eb49a9fb",
+      "title": "小鹏预测人形机器人1-2年进家庭",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-02T21:22+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "小鹏汽车联合总裁顾宏地向CNBC表示，人形机器人在商业场景成功部署后，可能再过1至2年进入家庭。小鹏发布通用人形机器人Iron，计划1月量产，一季度在门店培训为店员，二季度开售，年内交付。机器人业务首轮融资9亿美元，估值63亿美元。小鹏股价今年跌超55%，中国人形机器人行业面临融资监管收紧。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/26/china-ev-xpeng-humanoid-robots-household-chores.html",
+        "keyword": "Robots could be doing household chores in just 1-2 years, Chinese EV firm says"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-03_f0a6a9f9eb49a9fb.jpg",
+        "caption": "小鹏预测人形机器人1-2年进家庭",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "7e95694e01373d6d",
+      "title": "欧盟在阿拉伯海登上疑似俄罗斯影子舰队油轮",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-02T21:50+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "欧盟海军部队在阿拉伯海登上一艘名为Soufia 1的无旗油轮，称这是欧盟在该地区首次针对俄罗斯“影子舰队”的同类行动。该船此前被英国、美国和欧盟等制裁。BBC Verify分析显示，其自2021年1月以来运输近300万桶伊朗原油和220万桶俄罗斯原油，主要运往中国港口，并长期与伊朗存在关联。欧盟称将从制裁、登船和剥夺船旗等方面收紧对影子舰队监管。",
+      "authority": {
+        "label": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/ckvg2j1ze5xzo?at_medium=RSS&at_campaign=rss",
+        "keyword": "EU force boards suspected Russian 'shadow fleet' ship in Arabian Sea"
+      },
+      "timeline": [],
+      "section": "C1"
+    },
+    {
+      "id": "f171c9b3b361ab4d",
+      "title": "黄仁勋闭门作证承认芯片流入中国",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T00:55+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "英伟达首席执行官黄仁勋周二在众议院闭门作证近12小时，承认部分芯片曾被转移至中国，此前他在2025年宣誓作证时称没有证据。委员会追问后，他未确认此前说法，转而提到出口合规程序。主席Brian Mast批评其频繁以不记得或不知道回应。黄仁勋还作证JD Vance曾向董事会施压恢复其CEO职务。英伟达总法律顾问Tim Teter将于周三接受质询。",
+      "authority": {
+        "label": "TechCrunch（AI）",
+        "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+        "keyword": "Nvidia CEO Jensen Huang’s hearing in a word: Yikes"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-03_f171c9b3b361ab4d.jpg",
+        "caption": "黄仁勋闭门作证承认芯片流入中国",
+        "credit": "图源：TechCrunch",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "09b600d6dd73aedd",
+      "title": "北约分歧下鲁比奥支持波兰拦截俄导弹无人机",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T01:02+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "报道提及北约在应对俄罗斯混合攻击问题上存在分歧。美国国务卿鲁比奥支持波兰提出的在俄罗斯导弹或无人机抵达北约领土前、于乌克兰上空实施拦截的提议。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/world/europe/nato-split-on-countering-russian-hybrid-attacks-as-war-creeps-toward-its-borders-bbc1f1dc?mod=rss_worldnews",
+        "keyword": "NATO Split on Countering Russian Hybrid Attacks as War Creeps Toward Its Borders"
+      },
+      "timeline": [],
+      "section": "C1"
+    },
+    {
+      "id": "af21313ae18d3442",
+      "title": "福特因一氧化碳风险召回近80万辆SUV",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T01:38+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "福特在美国召回近80万辆Bronco Sport和Escape SUV，涉及部分2021至2024款Bronco Sport及2020至2022款Escape 1.5升发动机车型。向美国国家公路交通安全管理局提交的文件称，催化转化器可能出现裂纹，导致一氧化碳进入车厢；美国监管机构称该缺陷可能与今年两起死亡有关。福特计划在美国召回逾70.4万辆，海外召回9.4万辆，包括加拿大约8.3万辆，并估计约18%车辆存在缺陷。",
+      "authority": {
+        "label": "半岛电视台（Global & Conflict）",
+        "url": "https://www.aljazeera.com/news/2026/12/2/us-carmaker-ford-recalls-nearly-800000-suvs-over-carbon-monoxide-risk?traffic_source=rss",
+        "keyword": "US carmaker Ford recalls nearly 800,000 SUVs over carbon monoxide risk"
+      },
+      "timeline": [],
+      "section": "A2",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-03_af21313ae18d3442.jpg",
+        "caption": "福特因一氧化碳风险召回近80万辆SUV",
+        "credit": "图源：半岛电视台",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "dd6cf77770228d42",
+      "title": "参议院通过扩大爱泼斯坦文件公开法案",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T02:01+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国参议院周三以一致同意通过扩大版《爱泼斯坦透明法案》，送交特朗普考虑签署。众议院周二以419比4通过。法案允许国会议员、州总检察长、地方检察官和爱泼斯坦幸存者就司法部扣押或删改相关文件起诉司法部。司法部在首版法案通过后公布约300万页文件，但仍扣留约300万页。白宫未直接回答特朗普是否签署，发言人Lauren Bis称特朗普为受害者做得最多。幸存者团体World Without Exploitation首席执行官Lauren Hersh发表声明。",
+      "authority": {
+        "label": "CNBC（Politics）",
+        "url": "https://www.cnbc.com/2026/12/02/senate-epstein-files-bill-trump.html",
+        "keyword": "Senate unanimously passes expanded Epstein Transparency Act, sends it to Trump"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-03_dd6cf77770228d42.jpg",
+        "caption": "参议院通过扩大爱泼斯坦文件公开法案",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "c722f58ce4e678ed",
+      "title": "央行开展7060亿元隔夜逆回购",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-02T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "2026年12月2日，中国人民银行以固定利率、数量招标方式开展7060亿元隔夜逆回购操作，全额满足一级交易商需求，操作利率为1.25%。",
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120208495997722/index.html",
+        "keyword": "公开市场业务交易公告 [2026]第234号"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "417d850b7ce15755",
+      "title": "SEC指控摩根士丹利实体违规",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-02T05:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "美国证券交易委员会宣布，已与摩根士丹利旗下三家注册证券互换交易商达成和解，指控其违反证券互换报告规定。",
+      "authority": {
+        "label": "美国证券交易委员会",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+        "keyword": "SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violation"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "8250113e36f469b2",
+      "title": "券商晨会：关注交易型资金回补",
+      "topic": "研报",
+      "region": "国内",
+      "role": "国内晨报",
+      "published": "2026-12-02T09:54+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "国内券商当日晨会提出，关注交易型资金回补。",
+      "authority": {
+        "label": "中金在线",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9XZ0htVk9Ec21GRldfeTB4dFRJT3JGMzhTejRtRlNnNXJNU250dkFYcmRSYVZkS0xYTXJXV005Z21iQXhtd2xNOHI1NVdsa2hyNi1RM3NKdG5mMXNTZEg5R2p3cVVPMHhFZmc?oc=5",
+        "keyword": "券商晨会精华：关注交易型资金回补 - 中金在线"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_morning",
+        "institution": "国内券商",
+        "targetEconomy": "国内市场",
+        "sourceType": "机构晨报",
+        "stance": "中性"
+      }
+    },
+    {
+      "id": "a51b84e0f6cef119",
+      "title": "英国富时100指数五年跑赢美股指数",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T01:06+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "英国富时100指数因高股息收益率和科技股权重较低，在过去五年跑赢标普500和纳斯达克100。",
+      "authority": {
+        "label": "金融时报（Markets）",
+        "url": "https://www.ft.com/content/70376dd9-66f5-4c85-8886-b872e396bbe0?syn-25a6b1a6=1",
+        "keyword": "Lack of AI stocks helps London’s FTSE 100 outpace Wall Street"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "8b8076f20ed9f649",
+      "title": "Boris Vujčić谈宏观审慎政策",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-03T01:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "Boris Vujčić在法兰克福表示，金融稳定风险上升，脆弱性更明显。他说欧元区银行比十年前更安全、更盈利、更有韧性，这得益于更强审慎要求和2014年单一监管机制。当前银行监管简化讨论中，仍需关注宏观审慎政策；2008年危机说明仅确保单个银行安全不足以控制系统性风险。他将回顾十余年宏观审慎政策经验，包括资本类和借款人措施。",
+      "authority": {
+        "label": "欧洲央行",
+        "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+        "keyword": "Boris Vujčić: Effective macroprudential policy in an uncertain world"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "02623e9f71a51775",
+      "title": "多家头部对冲基金11月逆市上涨 AI交易平仓致市场震荡",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T01:35+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "Millennium Management 11月收益0.9%，年迄今6.6%；Schonfeld Partners基金11月上涨1%，年迄今5.2%，Fundamental Equity基金11月上涨2.3%，年迄今8.6%；城堡Citadel Equities基金11月上涨3%，Wellington基金上涨0.1%，Tactical Trading基金上涨2.3%，年迄今29.9%；Coatue Management 11月上涨5.1%；LMR Partners多策略基金11月上涨0.6%，年迄今5.7%；Dymon Asia Capital 11月下跌近1%，年迄今4%；Quantedge Capital 11月下跌9.4%，年迄今45%。",
+      "authority": {
+        "label": "新浪财经（财经要闻）",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkaunsw9248996.shtml",
+        "keyword": "城堡和Millennium等对冲基金11月逆市上涨 AI交易平仓引发市场震荡"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "d7f19bd552014eb7",
+      "title": "英国罗斯班克油田决定预计延至明年",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T01:38+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "金融时报报道，英国对罗斯班克油田项目的决定预计推迟至明年；该项目争议较大，被视为经济增长与应对气候变化优先事项冲突的象征。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/b1176c05-7d7e-482b-96a1-809f729b7611?syn-25a6b1a6=1",
+        "keyword": "UK decision on Rosebank oilfield unlikely until next year"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "47a8b42dbd8e11b3",
+      "title": "半岛台讨论以色列定居者袭教堂问题",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T01:41+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "三处巴勒斯坦基督徒礼拜场所本周在遭占领的约旦河西岸被纵火和破坏。半岛电视台节目讨论定居者暴力引发谴责、部分以色列政治人物发声，并邀请牧师、律师和和平活动人士参与。",
+      "authority": {
+        "label": "半岛电视台（Global & Conflict）",
+        "url": "https://www.aljazeera.com/video/inside-story/2026/12/2/will-condemnation-of-israeli-settler-attacks-change-anything-2?traffic_source=rss",
+        "keyword": "Will condemnation of Israeli settler attacks change anything?"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2
+    }
+  ]
+}
