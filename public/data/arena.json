@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T02:14+08:00",
+  "generatedAt": "2026-12-04T06:07+08:00",
   "sourceLabel": "LMArena 官方公开榜单数据集（Hugging Face）",
   "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "arenaUrl": "https://arena.ai/leaderboard",
@@ -128,28 +128,28 @@
       "label": "编程 / WebDev",
       "english": "WEBDEV",
       "description": "前后端全栈代码生成与可运行应用盲测",
-      "publishDate": "2026-11-23",
+      "publishDate": "2026-12-02",
       "models": [
         {
           "rank": 1,
-          "model": "Claude Fable 5.2 (xHigh)",
-          "organization": "Anthropic",
-          "license": "闭源",
-          "licenseRaw": "Proprietary",
-          "score": 1822,
-          "ci": 15,
-          "votes": 2159,
-          "countUnit": "票"
-        },
-        {
-          "rank": 2,
           "model": "Claude Opus 5.5 (Max)",
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1820,
-          "ci": 11,
-          "votes": 5121,
+          "score": 1817,
+          "ci": 10,
+          "votes": 5627,
+          "countUnit": "票"
+        },
+        {
+          "rank": 2,
+          "model": "Claude Fable 5.2 (xHigh)",
+          "organization": "Anthropic",
+          "license": "闭源",
+          "licenseRaw": "Proprietary",
+          "score": 1816,
+          "ci": 14,
+          "votes": 2669,
           "countUnit": "票"
         },
         {
@@ -158,53 +158,53 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1773,
+          "score": 1771,
           "ci": 9,
-          "votes": 6973,
+          "votes": 7590,
           "countUnit": "票"
         },
         {
           "rank": 4,
-          "model": "Gemini 4 Carbon (High)",
-          "organization": "Google",
-          "license": "闭源",
-          "licenseRaw": "Proprietary",
-          "score": 1769,
-          "ci": 15,
-          "votes": 2091,
-          "countUnit": "票"
-        },
-        {
-          "rank": 5,
-          "model": "Gemini 4 Neon (xHigh)",
-          "organization": "Google",
-          "license": "闭源",
-          "licenseRaw": "Proprietary",
-          "score": 1765,
-          "ci": 14,
-          "votes": 2308,
-          "countUnit": "票"
-        },
-        {
-          "rank": 6,
-          "model": "GPT-6 Astra (Max)",
-          "organization": "OpenAI",
-          "license": "闭源",
-          "licenseRaw": "Proprietary",
-          "score": 1764,
-          "ci": 8,
-          "votes": 9541,
-          "countUnit": "票"
-        },
-        {
-          "rank": 7,
           "model": "GPT-6.2 Astra (Max)",
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1761,
-          "ci": 14,
-          "votes": 2170,
+          "score": 1770,
+          "ci": 13,
+          "votes": 2993,
+          "countUnit": "票"
+        },
+        {
+          "rank": 5,
+          "model": "GPT-6 Astra (Max)",
+          "organization": "OpenAI",
+          "license": "闭源",
+          "licenseRaw": "Proprietary",
+          "score": 1763,
+          "ci": 8,
+          "votes": 10161,
+          "countUnit": "票"
+        },
+        {
+          "rank": 6,
+          "model": "Gemini 4 Carbon (High)",
+          "organization": "Google",
+          "license": "闭源",
+          "licenseRaw": "Proprietary",
+          "score": 1760,
+          "ci": 12,
+          "votes": 3499,
+          "countUnit": "票"
+        },
+        {
+          "rank": 7,
+          "model": "Gemini 4 Neon (xHigh)",
+          "organization": "Google",
+          "license": "闭源",
+          "licenseRaw": "Proprietary",
+          "score": 1757,
+          "ci": 11,
+          "votes": 3619,
           "countUnit": "票"
         },
         {
@@ -213,9 +213,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1755,
-          "ci": 14,
-          "votes": 2336,
+          "score": 1751,
+          "ci": 12,
+          "votes": 3162,
           "countUnit": "票"
         },
         {
@@ -224,9 +224,9 @@
           "organization": "Alibaba",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1752,
-          "ci": 16,
-          "votes": 1794,
+          "score": 1750,
+          "ci": 15,
+          "votes": 1946,
           "countUnit": "票"
         },
         {
@@ -235,9 +235,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1745,
+          "score": 1747,
           "ci": 9,
-          "votes": 6737,
+          "votes": 7281,
           "countUnit": "票"
         }
       ]
@@ -247,7 +247,7 @@
       "label": "智能体 Agent",
       "english": "AGENT",
       "description": "多步工具调用、代码环境与任务达成能力指数",
-      "publishDate": "2026-11-22",
+      "publishDate": "2026-12-02",
       "models": [
         {
           "rank": 1,
@@ -255,9 +255,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1449,
-          "ci": 39,
-          "votes": 9012,
+          "score": 1433,
+          "ci": 37,
+          "votes": 9116,
           "countUnit": "会话"
         },
         {
@@ -266,20 +266,20 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1342,
-          "ci": 27,
-          "votes": 9709,
+          "score": 1350,
+          "ci": 28,
+          "votes": 9930,
           "countUnit": "会话"
         },
         {
           "rank": 3,
-          "model": "Gemini 4 Neon (High)",
+          "model": "Gemini 4 Neon (xHigh)",
           "organization": "Google",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1331,
-          "ci": 32,
-          "votes": 4236,
+          "score": 1313,
+          "ci": 20,
+          "votes": 9727,
           "countUnit": "会话"
         },
         {
@@ -288,31 +288,31 @@
           "organization": "Google",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1304,
-          "ci": 9,
-          "votes": 44936,
+          "score": 1306,
+          "ci": 10,
+          "votes": 50225,
           "countUnit": "会话"
         },
         {
           "rank": 5,
-          "model": "Claude Sonnet 5.5 (Max)",
-          "organization": "Anthropic",
-          "license": "闭源",
-          "licenseRaw": "Proprietary",
-          "score": 1292,
-          "ci": 37,
-          "votes": 6067,
-          "countUnit": "会话"
-        },
-        {
-          "rank": 6,
           "model": "GPT-6 Astra (Max)",
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
+          "score": 1287,
+          "ci": 27,
+          "votes": 11723,
+          "countUnit": "会话"
+        },
+        {
+          "rank": 6,
+          "model": "Claude Sonnet 5.5 (Max)",
+          "organization": "Anthropic",
+          "license": "闭源",
+          "licenseRaw": "Proprietary",
           "score": 1284,
-          "ci": 26,
-          "votes": 11574,
+          "ci": 37,
+          "votes": 6163,
           "countUnit": "会话"
         },
         {
@@ -321,42 +321,42 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1275,
-          "ci": 14,
-          "votes": 18541,
+          "score": 1278,
+          "ci": 15,
+          "votes": 18677,
           "countUnit": "会话"
         },
         {
           "rank": 8,
-          "model": "GPT-6.2 Astra (Max)",
-          "organization": "OpenAI",
-          "license": "闭源",
-          "licenseRaw": "Proprietary",
-          "score": 1275,
-          "ci": 37,
-          "votes": 6211,
-          "countUnit": "会话"
-        },
-        {
-          "rank": 9,
-          "model": "Gemini 4 Hydrogen (High)",
-          "organization": "Google",
-          "license": "闭源",
-          "licenseRaw": "Proprietary",
-          "score": 1272,
-          "ci": 23,
-          "votes": 6683,
-          "countUnit": "会话"
-        },
-        {
-          "rank": 10,
           "model": "Claude Fable 5.1 (Max)",
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1265,
-          "ci": 27,
-          "votes": 11554,
+          "score": 1274,
+          "ci": 29,
+          "votes": 11613,
+          "countUnit": "会话"
+        },
+        {
+          "rank": 9,
+          "model": "Gemini 4 Hydrogen (xHigh)",
+          "organization": "Google",
+          "license": "闭源",
+          "licenseRaw": "Proprietary",
+          "score": 1263,
+          "ci": 18,
+          "votes": 12088,
+          "countUnit": "会话"
+        },
+        {
+          "rank": 10,
+          "model": "GPT-6.2 Astra (Max)",
+          "organization": "OpenAI",
+          "license": "闭源",
+          "licenseRaw": "Proprietary",
+          "score": 1248,
+          "ci": 32,
+          "votes": 7913,
           "countUnit": "会话"
         }
       ]

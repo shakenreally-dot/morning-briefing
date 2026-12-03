@@ -1,0 +1,915 @@
+{
+  "id": "2026-12-04",
+  "date": "2026-12-04",
+  "preview": false,
+  "cutoff": "2026-12-04T06:07+08:00",
+  "since": "2026-12-02T18:07+08:00",
+  "publish": "2026-12-04T10:00+08:00",
+  "issueNumber": "第 008 期",
+  "storyCount": 27,
+  "events": [
+    {
+      "id": "e02f1b7abf3d92cb",
+      "title": "黄仁勋参议院听证会遭两党激烈质询",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T06:06+08:00",
+      "exact_time": true,
+      "priority": 6,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "CNBC报道称，英伟达CEO黄仁勋出席美国参议院银行委员会听证会，三小时接受两党议员激烈质询。共和党人多次要求其以是或否作答；参议员Tim Scott打断其开场陈述，称向中国出售先进芯片是“巨大错误”；参议员Katie Britt称其问题源于“傲慢”。特朗普在Truth Social发文赞扬黄仁勋并反击民主党。黄仁勋还承认婚内出轨，涉及英伟达一名高管和Megaspeed高管Alice Huang。",
+      "authority": {
+        "label": "CNBC（Technology）",
+        "url": "https://www.cnbc.com/2026/12/03/jensen-huang-senate-testimony-takeaways.html",
+        "keyword": "‘You sold out your country’: Six takeaways from the Nvidia CEO’s Senate hearing"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 1,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-04_e02f1b7abf3d92cb.jpg",
+        "caption": "黄仁勋参议院听证会遭两党激烈质询",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "c27e2e92c90b8d93",
+      "title": "伊朗威胁报复地区能源设施",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T03:37+08:00",
+      "exact_time": true,
+      "priority": 5,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "伊朗武装部队负责人阿里·阿卜杜拉希说，如果伊朗能源设施遭袭击，中东所有能源基础设施都将被摧毁，包括石油终端；他称无需关闭霍尔木兹海峡。近期胡塞武装袭击沙特机场和油气设施；伊朗与美军围绕霍尔木兹海峡冲突升至夏季以来最高强度。11月下半月至少15艘商船在海峡遭袭，美军平均每天拦截约12架伊朗无人机。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/03/iran-war-trump-hormuz-oil-.html",
+        "keyword": "Iran threatens to retaliate regionwide if its energy sites are hit"
+      },
+      "timeline": [],
+      "section": "C1",
+      "frontPageRank": 2,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-04_c27e2e92c90b8d93.jpg",
+        "caption": "伊朗威胁报复地区能源设施",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "7b65c76202369a6a",
+      "title": "美股标普基本持平科技股与半导体反弹",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T06:00+08:00",
+      "exact_time": true,
+      "priority": 4,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "标普500指数周四收盘上涨0.1%至7405.98点，纳斯达克100指数上涨0.9%，触及11月中旬以来最高；道指下跌0.2%。英伟达股价下跌0.8%，较10月初高点累计下跌37%；费城半导体指数上涨3.9%，莱迪思半导体股价上涨18%。比特币触及两年低点，此前Anthropic、苹果等企业支持美国政府因AI相关威胁呼吁改革加密技术；加密相关股票下挫。美国11月服务业扩张速度为九个月来最快，上周首次申领失业救济人数降至1960年代以来最低。",
+      "authority": {
+        "label": "新浪财经（财经要闻）",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml",
+        "keyword": "美国股市：标普500指数基本持平 科技股反弹"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 3
+    },
+    {
+      "id": "2518cfcb8c23c4e0",
+      "title": "美国国债收盘下跌风险偏好回暖",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-04T05:51+08:00",
+      "exact_time": true,
+      "priority": 3,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国国债周四涨势在午后消退，股市反弹提振风险偏好。下午3点后，国债收益率各期限最多上升1个基点，10年期收益率约5.075%，此前避险最强时一度降至5%；短端收益率收盘基本持平，2年期与10年期利差扩大1个基点。标普500基本持平，纳指小幅上涨。比特币触及两年低点，黄仁勋重返国会作证令英伟达及股市震荡。WTI原油期货下跌约3%。",
+      "authority": {
+        "label": "新浪财经（财经要闻）",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhps9922813.shtml",
+        "keyword": "美国债市：国债逆转涨势收盘下跌 股市反弹提振了风险偏好"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 4
+    },
+    {
+      "id": "a2172da45cf64e95",
+      "title": "比特币因数字安全警告跌至两年低点",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T05:46+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国政府就数字安全发出紧急警告后，比特币周四一度暴跌14%至50800美元下方，创2月暴跌以来最大跌幅，以太币一度下跌11%。美国情报官员与苹果、微软、OpenAI、Anthropic呼吁升级网络安全防御，美国国家安全局敦促采用抗量子密码技术。12小时内超27.7亿美元看涨押注被平仓，Strategy跌15%，Circle跌9.5%，Coinbase跌10%。美国官员表示AI近期进展未构成即期广泛威胁。",
+      "authority": {
+        "label": "新浪财经",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpu9731929.shtml",
+        "keyword": "比特币暴跌至两年低点 市场担忧AI和量子计算威胁加密资产安全"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 5,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-04_a2172da45cf64e95.png",
+        "caption": "比特币因数字安全警告跌至两年低点",
+        "credit": "图源：新浪财经",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "2a29e29c4862ae6c",
+      "title": "黄仁勋听证会就AI芯片走私与安全被质询",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T05:25+08:00",
+      "exact_time": true,
+      "priority": 1,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "英伟达首席执行官在参议院听证会上被质询AI芯片走私与国家安全问题，听证会涉及他与一名被怀疑为中国间谍的女性之间的关系。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/e0407c02-32b8-4974-9b20-6172fe6587a3?syn-25a6b1a6=1",
+        "keyword": "Huang hammered by senators over AI chip smuggling and national security"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 6
+    },
+    {
+      "id": "3536a8cadcdfd28c",
+      "title": "英伟达介绍量子纠错与自主校准进展",
+      "topic": "AI",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-04T01:43+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "在NVIDIA GTC Washington, D.C.，量子产品总监Sam Stanwyck说加速计算有助于缩小当前量子处理器与可解决科学难题机器的差距。他宣布NVIDIA Groq 3 LPX系统承担量子纠错，Atom Computing提供自主校准，Infleqtion计划将量子处理器带到NVIDIA Accelerated Quantum Research Center。他说AI将参与量子计算机设计、开发和硬件构建，当前错误率约为每1000次操作一次。",
+      "authority": {
+        "label": "NVIDIA",
+        "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+        "keyword": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Break"
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "75e5dd0c4a7c72c1",
+      "title": "Gemini API预览会话中修改指令工具",
+      "topic": "AI",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-04T02:00+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "开发者可在Gemini API的Interactions API预览中，于对话中途更新系统指令或工具，并保持提示缓存有效。",
+      "authority": {
+        "label": "Google AI",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+        "keyword": "Introducing mid-conversation instructions in the Gemini API"
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "0b6313efb14d27ab",
+      "title": "花旗：偏好核电、风电及上游燃气股",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-12-03T15:48+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "花旗对中国公用事业的偏好指向核电、风电及上游燃气股，并提及煤价高企与太阳能需求疲弱。",
+      "authority": {
+        "label": "中金在线",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE54eHFpUndpbzVnVEhFQmVuSUt4aGpQNUZtVjdjc3duRWdTUmZWamV2VDJOOGswZWJVVlljZnA5ZmRObHFqc201ZXlXRE9HNDFJb2pyVnJwMGZuNzVpQWc2emlrU1NKcFB0ZGpYN2MxWQ?oc=5",
+        "keyword": "花旗：中国公用事业偏好核电、风电及上游燃气股煤价高企、太阳能需求疲弱_市场分析 - 中金在线"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "花旗",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引",
+        "stance": "偏多"
+      }
+    },
+    {
+      "id": "826ef9426116b1d1",
+      "title": "加沙强降雨致洪水，数千家庭流离失所",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-03T22:52+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "加沙地带因强降雨和强风再次遭遇洪水，一名5岁巴勒斯坦男孩Samir al-Najjar在汗尤尼斯附近被雨水注满的农业池塘溺亡。加沙冬季紧急委员会称，67个营地及其他地点被淹，超过4900个家庭流离失所。纳赛尔医院内科急诊部因帐篷被淹暂停服务。人道组织呼吁更多冬季物资进入加沙。加沙210万人口中多数仍流离失所，65%居住在帐篷或临时住所。",
+      "authority": {
+        "label": "BBC News（Middle East）",
+        "url": "https://www.bbc.co.uk/news/articles/ckx28y0zd5ero?at_medium=RSS&at_campaign=rss",
+        "keyword": "Boy drowns and thousands displaced in Gaza as heavy rain causes more flooding"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "e371d90fc56ed95e",
+      "title": "叙海军高官在沙特演习中身亡",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T03:10+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "叙利亚和沙特方面称，包括叙利亚海军少将穆罕默德·绍德在内的4名叙利亚军官在沙特一处海军基地联合训练中身亡。叙利亚国防部长称他们在执行任务时死亡；叙官员告诉路透社，他们死于也门胡塞武装打击，胡塞称袭击两处沙特基地。叙国防部称，11月初叙沙签署防务合作协议后，叙方人员参与培训，周四上午海军营地发生军事项目意外错误，造成多名军官死亡、他人受伤。",
+      "authority": {
+        "label": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss",
+        "keyword": "Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attac"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "43d5839fde28dec6",
+      "title": "黄仁勋就英伟达芯片走私问题作证",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T03:17+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "英伟达CEO黄仁勋在参议院银行、住房和城市事务委员会听证会上首次公开承认，英伟达先进AI芯片曾被走私到中国，他此前长期否认。两党议员就芯片如何进入中国、国家安全风险以及他与英伟达客户高管Alice Huang的关系展开近三小时质询。美国官员称Alice Huang与中国间谍机构有接触，其所在公司正因涉嫌向中国走私芯片接受调查。",
+      "authority": {
+        "label": "NPR",
+        "url": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony",
+        "keyword": "What we learned from Nvidia CEO Jensen Huang's Senate testimony"
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "e6df5e6c477acd58",
+      "title": "黄仁勋国会作证未能说服参议员",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T03:50+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "英伟达首席执行官黄仁勋在超过三小时的作证中，未能说服参议员相信该公司已认真对待国家安全。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/politics/policy/the-six-key-takeaways-from-jensen-huangs-capitol-hill-grilling-7a01c1a4?mod=rss_worldnews",
+        "keyword": "The Six Key Takeaways From Jensen Huang’s Capitol Hill Grilling"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-04_e6df5e6c477acd58.jpg",
+        "caption": "黄仁勋国会作证未能说服参议员",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "6c88cc0705e85188",
+      "title": "黄仁勋国会作证称英伟达未向转移客户售芯",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T03:52+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "英伟达首席执行官黄仁勋在参议院银行委员会听证会上表示，如果客户转售芯片，英伟达无法可靠追踪。他说，英伟达未向任何其相信会转移或可能转移芯片至中国的客户出售受限芯片，并称不认为向Megaspeed出售的芯片被转移至中国。参议员伊丽莎白·沃伦提到，Megaspeed据报道购买46亿美元英伟达芯片，2025年被列入不售名单；黄仁勋此前称没有转移证据，并表示已研究所有GPU部署并逐一计数。",
+      "authority": {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
+        "keyword": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-04_6c88cc0705e85188.png",
+        "caption": "黄仁勋国会作证称英伟达未向转移客户售芯",
+        "credit": "图源：TechCrunch",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "d9d24f305d3579a8",
+      "title": "金价涨近3%比特币因加密安全警告下挫",
+      "topic": "金融",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T04:04+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "周四，黄金期货上涨近3%至每盎司3785美元，比特币下跌13%，接近2024年以来最低水平。微软、Anthropic和Cloudflare呼吁机构采用抗量子加密标准。官员称当前AI进展未构成即时广泛威胁，专家称尚未展示针对比特币加密的实际攻击。Jeff Weniger称黄金走势几乎归因量子和比特币；William Osnato称系统性交易者正将资产从比特币转向黄金。",
+      "authority": {
+        "label": "CNBC（Markets）",
+        "url": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
+        "keyword": "Gold jumps almost 3% as bitcoin slides on latest encryption panic"
+      },
+      "timeline": [],
+      "section": "A2",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-04_d9d24f305d3579a8.jpg",
+        "caption": "金价涨近3%比特币因加密安全警告下挫",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "845428efb4907e59",
+      "title": "鲁比奥告诉北约官员俄方对乌和平不认真",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T04:58+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国国务卿鲁比奥告诉北约官员，俄罗斯对乌克兰和平并不认真；这一评估与特朗普特使史蒂夫·维特科夫和贾里德·库什纳的立场形成对比。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/world/rubio-told-nato-officials-russia-isnt-serious-about-peace-in-ukraine-8d4afd14?mod=rss_worldnews",
+        "keyword": "Rubio Told NATO Officials Russia Isn’t Serious About Peace in Ukraine"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-04_845428efb4907e59.jpg",
+        "caption": "鲁比奥告诉北约官员俄方对乌和平不认真",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "92d8d18dab6c27bb",
+      "title": "加沙医院燃料短缺威胁透析患者",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T05:12+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "加沙医院因燃料短缺难以维持发电机运转，透析、新生儿保温箱和重症监护等必要服务受到威胁。加沙卫生部12月2日表示，对加沙卫生设施的燃料运输已停止，原因是世卫组织通知没有资金继续提供供应。加沙城希法医院患者Rodaina Krayra自2018年起每周三次接受透析，她说若治疗中断，许多生命将失去。自2023年10月战争开始以来，燃料和医疗用品短缺反复减少其透析次数与时长。",
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/news/2026/12/3/gaza-hospitals-face-fuel-crisis-as-patients-lives-hang-in-the-balance?traffic_source=rss",
+        "keyword": "Gaza hospitals face fuel crisis as patients’ lives hang in the balance"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-04_92d8d18dab6c27bb.jpg",
+        "caption": "加沙医院燃料短缺威胁透析患者",
+        "credit": "图源：半岛电视台",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "f43581ba71d5cd4c",
+      "title": "最高法院驳回缅因家长疫苗宗教豁免请求",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T05:55+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国最高法院周四驳回缅因州家长James Childs以宗教原因请求儿子豁免州强制疫苗。阿利托和戈萨奇大法官表示会支持该请求。Childs自今年8月起无法让儿子入读公立学校，原定升入特纳Tripp Middle School八年级，现自费远程学习。法院维持州可要求疫苗入学。缅因州2019年取消学校和医疗场所宗教豁免，次年公投71%支持。Childs称州权不得超越宗教权利，并称其他儿童可获医疗豁免。",
+      "authority": {
+        "label": "NPR（US Politics）",
+        "url": "https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs",
+        "keyword": "Supreme Court rules against parent challenging state vaccine laws on religious g"
+      },
+      "timeline": [],
+      "section": "C1"
+    },
+    {
+      "id": "203db4c1392083ae",
+      "title": "中金/中信/华泰：美联储准备加息并计划注资",
+      "topic": "研报",
+      "region": "国内",
+      "role": "研报观点",
+      "published": "2026-12-03T21:19+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 7.0,
+      "importance": 3,
+      "summary": "中金/中信/华泰栏目围绕美联储一边准备加息、一边计划注资展开，讨论黄金和美元会怎么走。",
+      "authority": {
+        "label": "黄金网（中金/中信/华泰看美国）",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zZXBtS1ZheXVRaTJkMmFDdWhha2dBVnhvS1VzdVVpNm4tbW1pSk14TUlhdkNYUElFMkhpRHFEYWYzcVMyeEdhVVBhM3hFbzUwUWFqVjl2OUdTT3NodzV5X2pyUVNydllQ?oc=5",
+        "keyword": "美联储“左右开弓”：一边准备加息，一边计划注资，黄金和美元会怎么走？_金市直播 - 黄金网"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "中金/中信/华泰",
+        "targetEconomy": "美国经济",
+        "sourceType": "媒体援引",
+        "stance": "中性"
+      }
+    },
+    {
+      "id": "85e47cd61dacc1c7",
+      "title": "SEC发布投资顾问代理投票指引",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-03T02:15+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "美国证券交易委员会发布关于投资顾问在《1940年投资顾问法》下代理投票责任的补充指引，并提醒投资顾问相关责任。",
+      "authority": {
+        "label": "SEC新闻稿",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers",
+        "keyword": "SEC Publishes Guidance Regarding Proxy Voting Responsibilities for Investment Ad"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "bd12d14daf2854f1",
+      "title": "法英称引发克宫威胁的通话记录系伪造",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T02:41+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "法国和英国官员表示，一份据称导致克里姆林宫发出威胁的通话文字记录是伪造的；两国官员还称相关通话没有发生。",
+      "authority": {
+        "label": "华尔街日报（World News）",
+        "url": "https://www.wsj.com/world/russia/moscow-threatens-the-west-over-a-call-the-u-k-and-france-say-didnt-happen-2fdfb24c?mod=rss_worldnews",
+        "keyword": "Moscow Threatens the West Over a Call the U.K. and France Say Didn’t Happen"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "242574acc4961a74",
+      "title": "英国石油拨备60亿美元处理深水地平线索赔",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T03:01+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "英国石油公司拨备60亿美元，用于未决的深水地平线事故索赔。该公司寻求了结这场造成死亡、被视为行业最严重环境灾难之一的事故。",
+      "authority": {
+        "label": "金融时报 FT（Markets）",
+        "url": "https://www.ft.com/content/6d63978d-d57e-4a5b-b154-3ffd97f4dc40?syn-25a6b1a6=1",
+        "keyword": "BP earmarks $6bn for outstanding Deepwater Horizon claims"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "8428008858747980",
+      "title": "CFTC拟立规约束预测市场激励与营销",
+      "topic": "金融",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T03:08+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "美国商品期货交易委员会周四宣布拟议规则，保护预测市场零售交易者，涉及激励计划和受监管交易所营销实践，并开放公众评论。委员会主席Michael Selig称，零售参与增加，规则需保护参与者并避免不必要合规成本。提案称，受监管实体营销可能误导公众，现行规则不足。提案还将使受监管实体对第三方代其广告负责，禁止重大虚假内容营销及‘交易衍生品适合所有人’表述。",
+      "authority": {
+        "label": "CNBC（Markets）",
+        "url": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html",
+        "keyword": "Regulator wants to rein in prediction markets' incentive programs, marketing pra"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "d2473b0fef1d2773",
+      "title": "GPU租赁价格稳定 AI算力需求未见明显降温",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T03:59+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "GPU租赁价格保持稳定，投资者以其观察AI计算需求。SemiAnalysis、SiliconData和Ornn的现货价格总体平稳。英伟达与Megaspeed关联报道及先进芯片销售新限制公布后，英伟达空头估计中国相关数据中心收入占比最高20%，投行研究人员预计新规明年可能使销售额减少至多660亿美元。Ornn的Charlie Sheiner称，远程访问禁令后按需市场一度小幅下降；SiliconData的Steve Hou称，数周内未见需求受影响证据。",
+      "authority": {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+        "keyword": "The most important indicator in AI hasn’t turned red yet"
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "0d0a96041641b203",
+      "title": "机器人公司CEO解雇联合创始人",
+      "topic": "金融",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T05:45+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "Foundation CEO Sankaet Pathak解雇联合创始人Mike LeBlanc，双方因公司提供给Pathak的460万美元贷款发生纠纷。LeBlanc曾要求Pathak偿还贷款，该贷款2025年用于购买加州索萨利托房产。Pathak于11月25日解雇LeBlanc，并终止洛杉矶办公室四名员工，称整合旧金山总部。LeBlanc在洛杉矶高等法院提起不当解雇诉讼，称Pathak向投资者虚假陈述贷款。联合创始人Arjun Sethi也已离开，其Tribe Capital是主要投资方。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
+        "keyword": "Robot startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "a2b10d50ba1453f8",
+      "title": "Strategy股价大跌 比特币低于公司购买价",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T05:48+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "由Michael Saylor创立的Strategy股价最后下跌15%。比特币下跌12%至52124.24美元，低于该公司平均购买价30%以上。Strategy通过债务、优先股和普通股发行买入比特币。Strive跌20%，Coinbase跌9%，Robinhood跌3%，Circle跌9.5%，Bullish跌13%。美国国家安全局和科技巨头敦促升级安全基础设施。StoneX分析师Mark Palmer称，市场误读文件，将加密升级周期误认为灭绝事件。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html",
+        "keyword": "Michael Saylor’s Strategy plummets as security scare sends bitcoin far below com"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "f891ecc082348097",
+      "title": "加密威胁再度冲击比特币",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-04T05:55+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "《华尔街日报》报道称，一条关于加密技术威胁的新警告再度打击比特币；该资产此前已在交易者中失去吸引力。",
+      "authority": {
+        "label": "华尔街日报（Markets）",
+        "url": "https://www.wsj.com/finance/currencies/ai-is-threatening-to-swallow-the-crypto-trade-b7b83c8e?mod=rss_markets_main",
+        "keyword": "AI Is Threatening to Swallow the Crypto Trade"
+      },
+      "timeline": [],
+      "section": "A2"
+    }
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 4
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "4"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2
+    }
+  ]
+}
