@@ -1315,13 +1315,15 @@ def run_pipeline(preview: bool, window_hours: int, skip_llm: bool, cutoff_now: b
     if preview or cutoff_now:
         cutoff = now
         earliest = now - timedelta(hours=window_hours)
-        issue_id = now.strftime("%Y-%m-%d")
+        issue_date = (now - timedelta(days=1)).date() if (cutoff_now and not preview and now.time() < CUTOFF_CLOCK) else now.date()
+        issue_id = issue_date.isoformat()
     else:
         cutoff = datetime.combine(now.date(), CUTOFF_CLOCK, SHANGHAI)
         if now < cutoff:
             cutoff -= timedelta(days=1)
         earliest = cutoff - timedelta(hours=window_hours)
-        issue_id = cutoff.date().isoformat()
+        issue_date = cutoff.date()
+        issue_id = issue_date.isoformat()
 
     sources = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     print(f"[1/5] Fetching {len(sources)} authoritative sources ({earliest.isoformat()} -> {cutoff.isoformat()})...")
@@ -1525,12 +1527,12 @@ def run_pipeline(preview: bool, window_hours: int, skip_llm: bool, cutoff_now: b
     issue_num = len({x["id"] for x in existing_index} | {issue_id})
     issue_payload = {
         "id": issue_id,
-        "date": cutoff.date().isoformat(),
+        "date": issue_date.isoformat(),
         "preview": preview,
         "cutoff": cutoff.isoformat(timespec="minutes"),
         "since": earliest.isoformat(timespec="minutes"),
         "publish": (
-            cutoff if preview else datetime.combine(cutoff.date(), PUBLISH_CLOCK, SHANGHAI)
+            cutoff if preview else datetime.combine(issue_date, PUBLISH_CLOCK, SHANGHAI)
         ).isoformat(timespec="minutes"),
         "issueNumber": f"第 {issue_num:03d} 期",
         "storyCount": len(stories),

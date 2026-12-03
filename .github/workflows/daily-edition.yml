@@ -40,13 +40,18 @@ jobs:
       - name: Check if today's edition already published (scheduled/guard skip)
         id: guard
         run: |
-          TODAY=$(TZ=Asia/Shanghai date '+%Y-%m-%d')
+          HOUR_BJT=$(TZ=Asia/Shanghai date '+%H')
+          if [ "$((10#$HOUR_BJT))" -lt 6 ]; then
+            TARGET_DATE=$(TZ=Asia/Shanghai date -d 'yesterday' '+%Y-%m-%d')
+          else
+            TARGET_DATE=$(TZ=Asia/Shanghai date '+%Y-%m-%d')
+          fi
           SHOULD_CHECK="false"
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.skip_if_published }}" = "true" ]; then
             SHOULD_CHECK="true"
           fi
-          if [ "$SHOULD_CHECK" = "true" ] && python3 -c "import json,sys; ids={x.get('id') for x in json.load(open('public/data/issues.json'))}; sys.exit(0 if '${TODAY}' in ids else 1)"; then
-            echo "Edition ${TODAY} already published; skipping redundant run."
+          if [ "$SHOULD_CHECK" = "true" ] && python3 -c "import json,sys; ids={x.get('id') for x in json.load(open('public/data/issues.json'))}; sys.exit(0 if '${TARGET_DATE}' in ids else 1)"; then
+            echo "Edition ${TARGET_DATE} already published; skipping redundant run."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
           else
             echo "should_run=true" >> "$GITHUB_OUTPUT"

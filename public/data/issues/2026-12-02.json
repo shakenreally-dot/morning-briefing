@@ -1,10 +1,10 @@
 {
-  "id": "2026-12-03",
-  "date": "2026-12-03",
+  "id": "2026-12-02",
+  "date": "2026-12-02",
   "preview": false,
   "cutoff": "2026-12-03T02:14+08:00",
   "since": "2026-12-01T14:14+08:00",
-  "publish": "2026-12-03T10:00+08:00",
+  "publish": "2026-12-02T10:00+08:00",
   "issueNumber": "第 006 期",
   "storyCount": 25,
   "events": [
@@ -30,7 +30,7 @@
       "frontPageRank": 1,
       "media": {
         "kind": "photo",
-        "src": "./media/2026-12-03_f537cc4c186ca155.jpg",
+        "src": "./media/2026-12-02_f537cc4c186ca155.jpg",
         "caption": "美商务部长卢特尼克将就英伟达芯片出口接受参院闭门采访",
         "credit": "图源：CNBC",
         "aspect": "wide"
@@ -58,7 +58,7 @@
       "frontPageRank": 2,
       "media": {
         "kind": "photo",
-        "src": "./media/2026-12-03_9caae98738520234.jpg",
+        "src": "./media/2026-12-02_9caae98738520234.jpg",
         "caption": "英伟达法律顾问蒂特接受国会质询 黄仁勋承认芯片对华转移",
         "credit": "图源：CNBC",
         "aspect": "wide"
@@ -128,7 +128,7 @@
       "frontPageRank": 5,
       "media": {
         "kind": "photo",
-        "src": "./media/2026-12-03_208b3a1dea49e9e6.jpg",
+        "src": "./media/2026-12-02_208b3a1dea49e9e6.jpg",
         "caption": "英伟达发布物理AI开放模型与安全芯片 称美超级智能基建投资超6000亿",
         "credit": "图源：NVIDIA",
         "aspect": "wide"
@@ -156,7 +156,7 @@
       "frontPageRank": 6,
       "media": {
         "kind": "photo",
-        "src": "./media/2026-12-03_6091ae2f61cd4fdb.jpg",
+        "src": "./media/2026-12-02_6091ae2f61cd4fdb.jpg",
         "caption": "黄仁勋被指承认英伟达芯片流入中国",
         "credit": "图源：CNBC",
         "aspect": "wide"
@@ -304,7 +304,7 @@
       "section": "B1",
       "media": {
         "kind": "photo",
-        "src": "./media/2026-12-03_f0a6a9f9eb49a9fb.jpg",
+        "src": "./media/2026-12-02_f0a6a9f9eb49a9fb.jpg",
         "caption": "小鹏预测人形机器人1-2年进家庭",
         "credit": "图源：CNBC",
         "aspect": "wide"
@@ -351,7 +351,7 @@
       "section": "B1",
       "media": {
         "kind": "photo",
-        "src": "./media/2026-12-03_f171c9b3b361ab4d.jpg",
+        "src": "./media/2026-12-02_f171c9b3b361ab4d.jpg",
         "caption": "黄仁勋闭门作证承认芯片流入中国",
         "credit": "图源：TechCrunch",
         "aspect": "wide"
@@ -398,7 +398,7 @@
       "section": "A2",
       "media": {
         "kind": "photo",
-        "src": "./media/2026-12-03_af21313ae18d3442.jpg",
+        "src": "./media/2026-12-02_af21313ae18d3442.jpg",
         "caption": "福特因一氧化碳风险召回近80万辆SUV",
         "credit": "图源：半岛电视台",
         "aspect": "wide"
@@ -425,7 +425,7 @@
       "section": "C1",
       "media": {
         "kind": "photo",
-        "src": "./media/2026-12-03_dd6cf77770228d42.jpg",
+        "src": "./media/2026-12-02_dd6cf77770228d42.jpg",
         "caption": "参议院通过扩大爱泼斯坦文件公开法案",
         "credit": "图源：CNBC",
         "aspect": "wide"

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Install or uninstall a macOS LaunchAgent that checks whether today's
-# Morning Briefing edition is live on GitHub Pages and dispatches the
-# cloud GitHub Actions workflow when missing (09:10, 09:45, 10:30 + RunAtLoad).
+# Install or uninstall a macOS LaunchAgent that checks every 30 minutes
+# (and on login/boot via RunAtLoad) whether today's Morning Briefing is live
+# on GitHub Pages, dispatching the cloud workflow whenever missing after 08:00 BJT.
 
 LABEL="com.shaken.morning-briefing-cloud-dispatch"
 PLIST="$HOME/Library/LaunchAgents/${LABEL}.plist"
@@ -36,27 +36,8 @@ cat > "$PLIST" <<EOF
   </array>
   <key>WorkingDirectory</key>
   <string>${ROOT_DIR}</string>
-  <key>StartCalendarInterval</key>
-  <array>
-    <dict>
-      <key>Hour</key>
-      <integer>9</integer>
-      <key>Minute</key>
-      <integer>10</integer>
-    </dict>
-    <dict>
-      <key>Hour</key>
-      <integer>9</integer>
-      <key>Minute</key>
-      <integer>45</integer>
-    </dict>
-    <dict>
-      <key>Hour</key>
-      <integer>10</integer>
-      <key>Minute</key>
-      <integer>30</integer>
-    </dict>
-  </array>
+  <key>StartInterval</key>
+  <integer>1800</integer>
   <key>RunAtLoad</key>
   <true/>
   <key>StandardOutPath</key>
@@ -72,6 +53,6 @@ if ! launchctl bootstrap "gui/${UID_NUM}" "$PLIST" 2>/dev/null; then
   launchctl load "$PLIST"
 fi
 
-echo "Installed cloud-dispatch LaunchAgent: $PLIST"
+echo "Installed cloud-dispatch LaunchAgent (every 30m + RunAtLoad): $PLIST"
 echo "Test manually anytime: bash \"$SCRIPT\""
 echo "Uninstall anytime:     bash \"$ROOT_DIR/scripts/install_cloud_trigger_launchd.sh\" --uninstall"
