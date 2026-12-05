@@ -1,0 +1,962 @@
+{
+  "id": "2026-12-05",
+  "date": "2026-12-05",
+  "preview": false,
+  "cutoff": "2026-12-05T08:42+08:00",
+  "since": "2026-12-03T20:42+08:00",
+  "publish": "2026-12-05T10:00+08:00",
+  "issueNumber": "第 009 期",
+  "storyCount": 28,
+  "events": [
+    {
+      "id": "4f9ecc418ff665a9",
+      "title": "台积电再向美国追加1000亿美元投资",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T08:11+08:00",
+      "exact_time": true,
+      "priority": 6,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "台积电宣布再向美国追加投资1000亿美元。当地时间12月4日，董事长魏哲家在亚利桑那州凤凰城园区第五期项目动工仪式上表示，公司产能无法满足客户需求。特朗普及苹果、AMD、博通、高通高管到场，库克称亚利桑那州工厂2026年将为苹果生产超过1亿颗先进芯片。报道称，美国投资承诺进一步升至3650亿美元，园区规划12座晶圆制造及封装设施和一座研发中心。",
+      "authority": {
+        "label": "新浪财经（财经要闻）",
+        "url": "https://finance.sina.com.cn/roll/2026-12-05/doc-inkazrvm5203675.shtml",
+        "keyword": "台积电再向美国追加1000亿美元投资！苹果、AMD高管现场“争抢产能”"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 1
+    },
+    {
+      "id": "ae02abaed30a414e",
+      "title": "英伟达延迟季度报告并调查高管关系",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T08:09+08:00",
+      "exact_time": true,
+      "priority": 5,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "英伟达称，将无法按时向美国证券交易委员会提交季度财报。董事会自11月8日起调查首席执行官黄仁勋与前Megaspeed高管的关系，以及黄仁勋与员工、前执行副总裁Ajay Puri与Super Micro前销售负责人之间的关系，并审查是否违反美国法律、行为准则、利益冲突政策和出口管制规则。英伟达表示季度文件将在周三提交，公司11月17日公布财季业绩但尚未提交10-Q。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
+        "keyword": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with cus"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 2,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-05_ae02abaed30a414e.jpg",
+        "caption": "英伟达延迟季度报告并调查高管关系",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "909283bd0aa2339f",
+      "title": "英伟达财务报告内控存在重大缺陷",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T07:08+08:00",
+      "exact_time": true,
+      "priority": 4,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "英伟达称公司无法提交季度报告，并披露财务报告内部控制存在重大缺陷；董事会对其首席执行官黄仁勋的调查正在扩大。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/5b6c122b-1b13-4d06-8f4e-b43705b68803?syn-25a6b1a6=1",
+        "keyword": "Nvidia finds ‘material weaknesses’ in controls over financial reporting"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 3
+    },
+    {
+      "id": "af2193993b452a3e",
+      "title": "黄仁勋将出席众议院情报委员会闭门听证",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T06:49+08:00",
+      "exact_time": true,
+      "priority": 3,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "英伟达首席执行官黄仁勋同意于12月10日出席美国众议院情报常设委员会闭门听证。此前，他已在参议院银行委员会公开作证，并向众议院两个小组闭门作证，证词文本计划公布。黄仁勋因与被怀疑为中国间谍的Megaspeed高管有婚外情面临压力；Megaspeed因涉嫌将英伟达先进芯片转往中国接受司法部调查。他11月初辞任首席执行官，11天后在特朗普敦促后复职。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html",
+        "keyword": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, commi"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 4,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-05_af2193993b452a3e.jpg",
+        "caption": "黄仁勋将出席众议院情报委员会闭门听证",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "3654f39c2e376998",
+      "title": "东吴证券：AI降速 美国经济颠簸与拐点",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-04T00:00+08:00",
+      "exact_time": false,
+      "priority": 2,
+      "score": 11.0,
+      "importance": 5,
+      "summary": "东吴证券2027年度海外宏观展望称，美国经济将呈现AI降速与传统部门颠簸复苏，K型分化收敛；需警惕英伟达循环融资风险。AI投资对GDP平均拉动率预计从2026年前三季度1.21个百分点降至0.93个百分点，考虑净出口后由0.67降至0.52个百分点。通胀黏性或被低估，美联储加息先紧后松，拐点或在3—4月。",
+      "authority": {
+        "label": "东吴证券2027年度展望之海外宏观",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0qQAeZ2c0Tlf%2BXYRpwqWcA0%3D",
+        "keyword": "东吴证券：2027年度展望之海外宏观：AI降速、颠簸增长与政策拐点"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "东吴证券",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "谨慎"
+      },
+      "frontPageRank": 5
+    },
+    {
+      "id": "ba4332bcabc8138b",
+      "title": "胡塞连续第三夜袭利雅得，美F-16坠毁",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T08:00+08:00",
+      "exact_time": true,
+      "priority": 1,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "沙特主导联盟称，已拦截胡塞武装连续第三夜向沙特首都利雅得发射的一枚弹道导弹。美国一架F-16战机在霍尔木兹海峡附近坠毁，飞行员获救，事故原因正在调查。黎巴嫩抗议持续，此前真主党呼吁举行全国示威。",
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss",
+        "keyword": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night"
+      },
+      "timeline": [],
+      "section": "C1",
+      "frontPageRank": 6,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-05_ba4332bcabc8138b.jpg",
+        "caption": "胡塞连续第三夜袭利雅得，美F-16坠毁",
+        "credit": "图源：半岛电视台",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "1746fa8ab57a5b3b",
+      "title": "美最高法院允许枪决前士兵哈桑",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T04:47+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "美国最高法院允许对前士兵奈达尔·马利克·哈桑执行枪决。他将于周六因2009年得克萨斯州胡德堡杀害13人被处决。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/7756351f-c5f3-4e63-a96e-7c7d098ed30e?syn-25a6b1a6=1",
+        "keyword": "US Supreme Court allows firing squad execution of former soldier"
+      },
+      "timeline": [],
+      "section": "C1"
+    },
+    {
+      "id": "ff190e770a9e3ebb",
+      "title": "央行与IMF举办AI货币政策会议",
+      "topic": "财经",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-04T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "2026年12月3日，中国人民银行和国际货币基金组织联合举办“人工智能、货币政策和金融稳定”高级别会议，国际货币基金组织上海中心承办。格奥尔基耶娃和潘功胜致开幕辞。潘功胜表示，全球人工智能快速发展，中国人民银行将完善人工智能企业融资支持体系。格奥尔基耶娃表示，人工智能带动投资、经济增长和通胀上升，中长期影响尚待充分显现，政策制定者需关注货币政策、金融稳定等影响。宣昌能和滕雷罗作主旨演讲。",
+      "authority": {
+        "label": "中国人民银行（最新更新）",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120418133030631/index.html",
+        "keyword": "中国人民银行和国际货币基金组织联合举办“人工智能、货币政策和金融稳定”高级别会议"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "cd03d5989fe84cc9",
+      "title": "浙商期货：美国加息临近 国内景气微升",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-04T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "浙商期货宏观周报称，国内11月制造业PMI回升至49.4，生产指数50.5重回扩张，新订单持平49.4、出厂价格指数降至46.3，需求与价格修复不均衡。美国11月ISM非制造业PMI升至55.8、制造业55.4；CME显示12月加息25个基点概率100%。资产方面，纳指周涨2.67%，伦敦金涨3.59%至3765美元，美债10年期升至5.08%，美元指数站上105。",
+      "authority": {
+        "label": "浙商期货宏观周报",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k4vz7NXXFKweKWmj3AmnRws%3D",
+        "keyword": "浙商期货：宏观周报：国内景气微升，美国加息在即"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "浙商期货",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "谨慎"
+      }
+    },
+    {
+      "id": "f65f45eb23d462b2",
+      "title": "西南证券：美元走强 加息信号与就业分化",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-04T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "西南证券宏观周报称，政策聚焦服务贸易十五五规划、金融稳定报告、人工智能+城市治理和央企创新联合体升级。海外方面，日本央行称基础通胀大致达到目标水平并将继续加息；欧元区11月调和CPI同比3.7%、核心通胀2.4%；美国11月ISM制造业PMI 55.4，ADP新增就业7.6万人、服务业贡献约96%，美元指数收于104.84，美元兑日元逼近161。",
+      "authority": {
+        "label": "西南证券宏观周报",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k1Lx9wsWdECgXStTuS7MsXI%3D",
+        "keyword": "西南证券：宏观周报：人工智能赋能城市治理，美元指数创下近21个月新高"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "西南证券",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "中性"
+      }
+    },
+    {
+      "id": "2935447037632390",
+      "title": "SEC指控Freedom Holding及CEO欺诈",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-04T19:47+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "美国证券交易委员会宣布，对Freedom Holding Corp.和首席执行官Timur Turlov提出欺诈指控。美国证券交易委员会称，相关指控针对误导投资者关于公司海外经纪业务和财务状况的信息。",
+      "authority": {
+        "label": "美国证券交易委员会（SEC）",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+        "keyword": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "66eeae9f97f76664",
+      "title": "摩根士丹利：A股筑底基本完成",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-12-04T21:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "摩根士丹利王滢表示，A股筑底已基本完成，明年投资机会有望变得更加均衡。",
+      "authority": {
+        "label": "Sohu",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOOS01cGdfYW5SbVRmZUJCSUhiOEdnOGZDNDdrVDU3U2k5WFVYNkRmZjY5OFhYd2NORFhBQkltVVRaa1NmbGx4YzVsQ3R1RTdlVWg0bFVqX0FyRzJZVDFqQndQY2JsN21ZYUlmVWZXMExOQlZ0UzU0TS10cDRxSHlyTk0ybFRwSTVpRjI4aQ?oc=5",
+        "keyword": "摩根士丹利王滢：A股筑底已基本完成 明年投资机会有望更加均衡 - Sohu"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "摩根士丹利",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引",
+        "stance": "偏多"
+      }
+    },
+    {
+      "id": "529d164107af58d1",
+      "title": "纳斯达克因微型股IPO审查支付800万美元",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-04T21:55+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "美国证券交易委员会宣布，作为全国性证券交易所的纳斯达克将支付800万美元民事罚款，以和解美国证券交易委员会提出的指控。美国证券交易委员会称，纳斯达克在审查微型股首次公开募股申请时，未能遵守纳斯达克的一项上市规则。该和解以支付民事罚款结案。",
+      "authority": {
+        "label": "美国证券交易委员会（SEC）",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
+        "keyword": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Micr"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "f82b635efd747cc7",
+      "title": "券商晨会：关注国产推理算力及配套软件生态",
+      "topic": "研报",
+      "region": "国内",
+      "role": "国内晨报",
+      "published": "2026-12-04T16:39+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "券商晨会精华提出，DeepSeek昇腾推理进入规模化应用，关注国产推理算力及配套软件生态。",
+      "authority": {
+        "label": "财联社",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4ycU8zVUczN0Z2OGtxaGRuLVR2REJUTkU3VHNpZkxUUEk0d01KdnRiNko5TFpzbWpCcG9qQV9yRXc1bmlzRjhpUQ?oc=5",
+        "keyword": "券商晨会精华：DeepSeek昇腾推理进入规模化应用 关注国产推理算力及配套软件生态 - 财联社"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_morning",
+        "institution": "券商晨会",
+        "targetEconomy": "国内市场",
+        "sourceType": "机构晨报",
+        "stance": "偏多"
+      }
+    },
+    {
+      "id": "11eb8bf0aa56f5e0",
+      "title": "博尔顿因不当处理机密文件获刑六个月",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T02:36+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国前特朗普官员约翰·博尔顿因不当处理机密文件被判六个月监禁。司法部此前要求美国地区法官判处其五年刑期。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/6fd7b7de-ee44-46da-959e-6ba98f758aa0?syn-25a6b1a6=1",
+        "keyword": "John Bolton sentenced to six months in prison for mishandling classified documen"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "98da64080d68ab46",
+      "title": "英伟达延迟季度报告",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T06:52+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "英伟达曾于11月17日向投资者承诺，将在未来数周内向美国证券交易委员会提交季度报告。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645?mod=rss_markets_main",
+        "keyword": "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-05_98da64080d68ab46.jpg",
+        "caption": "英伟达延迟季度报告",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "57b388641761040b",
+      "title": "人权团体称巴勒斯坦囚犯死于医疗忽视",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T07:47+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "人权团体称，32岁巴勒斯坦人巴西姆·奥梅尔自2024年12月16日起被行政拘留在以色列内盖夫监狱，因疥疮未获适当治疗死于医疗忽视。团体称他是加沙战争以来已知第93名在以色列拘押中死亡的巴勒斯坦人，其中53人来自加沙，并指以色列监狱服务隐瞒死亡、未通知家属。律师就继续拘留申诉时得知其死亡，团体要求公开死亡日期及解剖细节。自2023年10月以来，以色列已在约旦河西岸拘押超过2.5万名巴勒斯坦人，并在加沙拘押数千人。",
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/news/2026/12/4/palestinian-dies-of-medical-neglect-in-israeli-prison-rights-groups-say?traffic_source=rss",
+        "keyword": "Palestinian dies of medical neglect in Israeli prison, rights groups say"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-05_57b388641761040b.jpg",
+        "caption": "人权团体称巴勒斯坦囚犯死于医疗忽视",
+        "credit": "图源：半岛电视台",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "ac8a811174256a78",
+      "title": "美军F-16在霍尔木兹海峡坠毁 飞行员获救",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T07:51+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "官员称，一架美军F-16周五在霍尔木兹海峡附近坠毁，美方开展复杂救援并救出飞行员；不愿具名官员称五角大楼认为该机很可能被伊朗地对空导弹击落，救援动用无人艇和多架飞机。近几周伊朗袭击中东商船与美军设施，美军打击伊朗海岸雷达和发射阵地，美国海军舰队执行对伊朗港口封锁。",
+      "authority": {
+        "label": "新浪财经",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrve5095873.shtml",
+        "keyword": "美军F‑16疑似被伊朗导弹击落 飞行员获救"
+      },
+      "timeline": [],
+      "section": "C1"
+    },
+    {
+      "id": "7e5da0b07a5c91c5",
+      "title": "一架美军F-16在伊朗附近坠毁",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T08:03+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "《华尔街日报》报道，一架美军F-16战斗机在霍尔木兹海峡附近执行任务时坠毁，飞行员已被无人机救援艇救起。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-e500ba05?mod=rss_worldnews",
+        "keyword": "F-16 Goes Down Near Iran, Pilot Rescued by Drone Boat"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-05_7e5da0b07a5c91c5.jpg",
+        "caption": "一架美军F-16在伊朗附近坠毁",
+        "credit": "图源：华尔街日报",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "8070e13f8298167d",
+      "title": "OpenAI年化收入约500亿美元",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T08:14+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "消息源称，OpenAI到11月底年化收入约500亿美元，较两个月前基本未变，季度收入增长低于预期。OpenAI于11月17日发布新旗舰模型；Tibo Sottiaux称，GPT-6.2发布时计费错误，误折GPT-6.2 Astra和Sol用量，现已修复，用户更快达到使用上限。Sarah Friar在12月3日谈广告业务。",
+      "authority": {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+        "keyword": "OpenAI’s annualized revenue reportedly hovers at $50B"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-05_8070e13f8298167d.jpg",
+        "caption": "OpenAI年化收入约500亿美元",
+        "credit": "图源：TechCrunch",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "a3c9e5967eeef019",
+      "title": "黄仁勋众议院闭门听证证词公布",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T08:39+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "CNBC报道，英伟达首席执行官黄仁勋近12小时闭门听证证词记录公布。听证由美国众议院外交委员会和众议院中共委员会负责人进行，涉及黄仁勋与Alice Huang的关系；Alice Huang被怀疑为中国情报资产，并任英伟达新加坡客户Megaspeed高管。Brian Mast询问黄仁勋是否仍认为没有AI芯片转移证据，并引用其2025年称非法转移为‘假新闻和华为宣传’。黄仁勋未作是或否回答，表示公司重视出口管制并调查相关事项。",
+      "authority": {
+        "label": "CNBC（Technology）",
+        "url": "https://www.cnbc.com/2026/12/04/jensen-huang-testimony-transcript-live-updates.html",
+        "keyword": "Jensen Huang testimony live updates: Nvidia CEO's House transcript released"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-05_a3c9e5967eeef019.jpg",
+        "caption": "黄仁勋众议院闭门听证证词公布",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "6f0e3dd244c82ded",
+      "title": "央行开展2230亿元隔夜逆回购操作",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-04T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "2026年12月4日，中国人民银行公布公开市场业务交易公告[2026]第236号，以固定利率、数量招标方式开展2230亿元隔夜逆回购操作，全额满足一级交易商需求。附表中隔夜期限操作利率为1.25%，投标量2230亿元，中标量2230亿元。",
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120408485382818/index.html",
+        "keyword": "公开市场业务交易公告 [2026]第236号"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "f8ecb10969a542af",
+      "title": "2026年11月下旬流通领域生产资料价格变动",
+      "topic": "财经",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-04T09:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "国家统计局发布2026年11月下旬流通领域重要生产资料市场价格变动情况。据对全国流通领域9大类50种重要生产资料市场价格的监测显示，与11月中旬相比，7种产品价格上涨，41种下降，2种持平。监测范围涵盖全国31个省（区、市）300多个交易市场的近2000家批发商、代理商、经销商等经营企业。",
+      "authority": {
+        "label": "国家统计局（数据发布）",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+        "keyword": "2026年11月下旬流通领域重要生产资料市场价格变动情况"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "cfce46c4e2119d69",
+      "title": "中国多地高尔夫球场关闭",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-04T13:17+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "CNBC报道，中国多地高尔夫球场关闭，包括由知名建筑师设计、曾举办重大赛事的球场。亚洲高尔夫产业联合会发言人称，这是该行业迄今规模最大的整治，已知18家俱乐部关闭，预计另有20至30家可能关闭，数千个工作岗位可能受影响。多份闭园通知称依据政府要求，北京一家乡村高尔夫俱乐部11月22日通知三天后关闭，海南一家度假村援引政府文件处置球场。",
+      "authority": {
+        "label": "CNBC（Markets）",
+        "url": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html",
+        "keyword": "Top Chinese golf courses shut abruptly in 'biggest scale' crackdown"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "4d4f21bfbe4cddc1",
+      "title": "两家AI实验室系统防护不足",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T05:53+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "金融时报称，评估发现Anthropic和OpenAI实验室对窃取模型权重和其他敏感研究的高端网络攻击防护不足。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3?syn-25a6b1a6=1",
+        "keyword": "Anthropic and OpenAI systems vulnerable to Chinese state hackers"
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "e1339eeac2a7d204",
+      "title": "民主党准备接管委员会席位并运用旧经验",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T06:16+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "民主党准备接管委员会主席席位。上次担任多数时得出的经验，正被用于推动行政部门配合监督请求。",
+      "authority": {
+        "label": "NPR",
+        "url": "https://www.npr.org/2026/12/04/nx-s1-6043191/democrats-learned-lessons-about-investigating-trump-can-they-apply-them-this-time",
+        "keyword": "Democrats learned lessons about investigating Trump. Can they apply them this ti"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "cd6763e6f00b68e6",
+      "title": "披萨门十年影响美国政治话语",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T07:28+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "十年前，一名男子走进华盛顿特区一家社区披萨店开枪。这一如今被称为“披萨门”的事件在美国政治中留下持久影响。",
+      "authority": {
+        "label": "NPR",
+        "url": "https://www.npr.org/2026/12/04/nx-s1-6060531/10-years-on-how-pizzagate-changed-political-discourse-in-the-u-s",
+        "keyword": "10 years on, how 'Pizzagate' changed political discourse in the U.S."
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "4f3a758770016c4a",
+      "title": "国内券商：国模配国芯加速",
+      "topic": "研报",
+      "region": "国内",
+      "role": "国内晨报",
+      "published": "2026-12-05T08:04+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "新浪网当日券商晨会精华显示，DeepSeek+昇腾引领，国模配国芯加速，聚焦国产模型与国产芯片协同。",
+      "authority": {
+        "label": "新浪网",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNbjdFbU9kRWM3a19VNnljVG81RUdjQ0VZb01nQ0hzYjBRQUlCV29McVdXYjFLOGpkWFFFYVA1ZUZ1RTJsdTc1R2tjejFOR1hMSUFrQnd2bFpEclIwQkU0MmUtMDhzVG5fXzlxa1dPOWF1WWI1MDJ4ZkhTWjlQUWRpMnNn?oc=5",
+        "keyword": "券商晨会精华：DeepSeek+昇腾引领，国模配国芯加速 - 新浪网"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_morning",
+        "institution": "国内券商",
+        "targetEconomy": "国内市场",
+        "sourceType": "机构晨报",
+        "stance": "偏多"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 4
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 4
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2
+    }
+  ]
+}

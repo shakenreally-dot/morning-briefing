@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T06:07+08:00",
+  "generatedAt": "2026-12-05T08:42+08:00",
   "sourceLabel": "LMArena 官方公开榜单数据集（Hugging Face）",
   "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "arenaUrl": "https://arena.ai/leaderboard",
@@ -247,7 +247,7 @@
       "label": "智能体 Agent",
       "english": "AGENT",
       "description": "多步工具调用、代码环境与任务达成能力指数",
-      "publishDate": "2026-12-02",
+      "publishDate": "2026-12-03",
       "models": [
         {
           "rank": 1,
@@ -255,9 +255,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1433,
+          "score": 1435,
           "ci": 37,
-          "votes": 9116,
+          "votes": 9136,
           "countUnit": "会话"
         },
         {
@@ -266,9 +266,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1350,
+          "score": 1351,
           "ci": 28,
-          "votes": 9930,
+          "votes": 9966,
           "countUnit": "会话"
         },
         {
@@ -279,7 +279,7 @@
           "licenseRaw": "Proprietary",
           "score": 1313,
           "ci": 20,
-          "votes": 9727,
+          "votes": 9721,
           "countUnit": "会话"
         },
         {
@@ -288,9 +288,9 @@
           "organization": "Google",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1306,
+          "score": 1305,
           "ci": 10,
-          "votes": 50225,
+          "votes": 50204,
           "countUnit": "会话"
         },
         {
@@ -299,9 +299,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1287,
+          "score": 1283,
           "ci": 27,
-          "votes": 11723,
+          "votes": 11744,
           "countUnit": "会话"
         },
         {
@@ -310,9 +310,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1284,
-          "ci": 37,
-          "votes": 6163,
+          "score": 1281,
+          "ci": 38,
+          "votes": 6171,
           "countUnit": "会话"
         },
         {
@@ -321,9 +321,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1278,
+          "score": 1277,
           "ci": 15,
-          "votes": 18677,
+          "votes": 18693,
           "countUnit": "会话"
         },
         {
@@ -332,9 +332,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1274,
-          "ci": 29,
-          "votes": 11613,
+          "score": 1272,
+          "ci": 28,
+          "votes": 11628,
           "countUnit": "会话"
         },
         {
@@ -345,7 +345,7 @@
           "licenseRaw": "Proprietary",
           "score": 1263,
           "ci": 18,
-          "votes": 12088,
+          "votes": 12079,
           "countUnit": "会话"
         },
         {
@@ -354,9 +354,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1248,
+          "score": 1244,
           "ci": 32,
-          "votes": 7913,
+          "votes": 7930,
           "countUnit": "会话"
         }
       ]
