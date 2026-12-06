@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T08:42+08:00",
+  "generatedAt": "2026-12-06T08:42+08:00",
   "sourceLabel": "LMArena 官方公开榜单数据集（Hugging Face）",
   "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "arenaUrl": "https://arena.ai/leaderboard",
@@ -128,7 +128,7 @@
       "label": "编程 / WebDev",
       "english": "WEBDEV",
       "description": "前后端全栈代码生成与可运行应用盲测",
-      "publishDate": "2026-12-02",
+      "publishDate": "2026-12-04",
       "models": [
         {
           "rank": 1,
@@ -136,9 +136,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1817,
+          "score": 1818,
           "ci": 10,
-          "votes": 5627,
+          "votes": 5737,
           "countUnit": "票"
         },
         {
@@ -147,9 +147,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1816,
+          "score": 1818,
           "ci": 14,
-          "votes": 2669,
+          "votes": 2712,
           "countUnit": "票"
         },
         {
@@ -158,9 +158,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1771,
+          "score": 1772,
           "ci": 9,
-          "votes": 7590,
+          "votes": 7715,
           "countUnit": "票"
         },
         {
@@ -169,9 +169,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1770,
-          "ci": 13,
-          "votes": 2993,
+          "score": 1771,
+          "ci": 12,
+          "votes": 3167,
           "countUnit": "票"
         },
         {
@@ -182,7 +182,7 @@
           "licenseRaw": "Proprietary",
           "score": 1763,
           "ci": 8,
-          "votes": 10161,
+          "votes": 10294,
           "countUnit": "票"
         },
         {
@@ -191,9 +191,9 @@
           "organization": "Google",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1760,
-          "ci": 12,
-          "votes": 3499,
+          "score": 1759,
+          "ci": 11,
+          "votes": 3931,
           "countUnit": "票"
         },
         {
@@ -202,9 +202,9 @@
           "organization": "Google",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1757,
+          "score": 1759,
           "ci": 11,
-          "votes": 3619,
+          "votes": 3678,
           "countUnit": "票"
         },
         {
@@ -213,9 +213,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1751,
+          "score": 1752,
           "ci": 12,
-          "votes": 3162,
+          "votes": 3230,
           "countUnit": "票"
         },
         {
@@ -224,9 +224,9 @@
           "organization": "Alibaba",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1750,
+          "score": 1749,
           "ci": 15,
-          "votes": 1946,
+          "votes": 2002,
           "countUnit": "票"
         },
         {
@@ -237,7 +237,7 @@
           "licenseRaw": "Proprietary",
           "score": 1747,
           "ci": 9,
-          "votes": 7281,
+          "votes": 7341,
           "countUnit": "票"
         }
       ]
@@ -247,7 +247,7 @@
       "label": "智能体 Agent",
       "english": "AGENT",
       "description": "多步工具调用、代码环境与任务达成能力指数",
-      "publishDate": "2026-12-03",
+      "publishDate": "2026-12-04",
       "models": [
         {
           "rank": 1,
@@ -257,7 +257,7 @@
           "licenseRaw": "Proprietary",
           "score": 1435,
           "ci": 37,
-          "votes": 9136,
+          "votes": 9146,
           "countUnit": "会话"
         },
         {
@@ -266,9 +266,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1351,
-          "ci": 28,
-          "votes": 9966,
+          "score": 1348,
+          "ci": 27,
+          "votes": 9976,
           "countUnit": "会话"
         },
         {
@@ -277,9 +277,9 @@
           "organization": "Google",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1313,
+          "score": 1314,
           "ci": 20,
-          "votes": 9721,
+          "votes": 9712,
           "countUnit": "会话"
         },
         {
@@ -290,7 +290,7 @@
           "licenseRaw": "Proprietary",
           "score": 1305,
           "ci": 10,
-          "votes": 50204,
+          "votes": 50167,
           "countUnit": "会话"
         },
         {
@@ -299,9 +299,9 @@
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1283,
+          "score": 1282,
           "ci": 27,
-          "votes": 11744,
+          "votes": 11757,
           "countUnit": "会话"
         },
         {
@@ -311,8 +311,8 @@
           "license": "闭源",
           "licenseRaw": "Proprietary",
           "score": 1281,
-          "ci": 38,
-          "votes": 6171,
+          "ci": 39,
+          "votes": 6177,
           "countUnit": "会话"
         },
         {
@@ -321,9 +321,9 @@
           "organization": "Anthropic",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1277,
+          "score": 1276,
           "ci": 15,
-          "votes": 18693,
+          "votes": 18692,
           "countUnit": "会话"
         },
         {
@@ -334,7 +334,7 @@
           "licenseRaw": "Proprietary",
           "score": 1272,
           "ci": 28,
-          "votes": 11628,
+          "votes": 11627,
           "countUnit": "会话"
         },
         {
@@ -343,20 +343,20 @@
           "organization": "Google",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1263,
+          "score": 1262,
           "ci": 18,
-          "votes": 12079,
+          "votes": 12077,
           "countUnit": "会话"
         },
         {
           "rank": 10,
-          "model": "GPT-6.2 Astra (Max)",
+          "model": "GPT-6.1 Sol (Max)",
           "organization": "OpenAI",
           "license": "闭源",
           "licenseRaw": "Proprietary",
-          "score": 1244,
-          "ci": 32,
-          "votes": 7930,
+          "score": 1238,
+          "ci": 16,
+          "votes": 24752,
           "countUnit": "会话"
         }
       ]
