@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-03",
+  "articles": {
+    "b4f1e4aac77259e6": {
+      "guide": "CNBC把中国卫星企业的模型训练、伊朗购买卫星和美国制裁连成一条报道线。要判断英伟达的责任，仍需分辨芯片的采购日期与后来发生的用途变化。",
+      "guideSources": [
+        {
+          "name": "CNBC｜原报道视频",
+          "url": "https://www.youtube.com/watch?v=sSh_LQb1CrA",
+          "locator": "documents reviewed by CNBC"
+        },
+        {
+          "name": "美国《联邦公报》｜列名条目",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-30/pdf/FR-2026-10-30.pdf#page=153",
+          "locator": "CHANGGUANG SATELLITE"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "CNBC 12月3日报道，根据它查阅的文件，长光卫星训练相关人工智能模型时使用了英伟达芯片。这家中国企业之后把一颗卫星卖给伊朗。该媒体称伊朗将其用于与针对美军基地的行动相关的情报活动。报道的来源及行动关联应与正式制裁文本分别核对。",
+          "sources": [
+            {
+              "name": "CNBC｜原报道视频",
+              "url": "https://www.youtube.com/watch?v=sSh_LQb1CrA",
+              "locator": "later purchased by Iran"
+            }
+          ]
+        },
+        {
+          "text": "Tom’s Hardware 进一步指出，卫星企业研究人员公开发表过使用英伟达 A800 芯片训练遥感模型的论文。论文为企业采用这类芯片提供了一条可查线索，仍无法单凭它确认硬件采购日期、交易方和后续用途。",
+          "sources": [
+            {
+              "name": "Tom’s Hardware｜研究论文与报道关系",
+              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/chinese-satellite-firm-used-16-nvidia-a800-gpus-to-train-military-spotting-ai-before-selling-a-satellite-to-iran-tehran-used-it-to-target-u-s-bases-in-saudi-arabia-and-jordan",
+              "locator": "research paper published on arXiv"
+            }
+          ]
+        },
+        {
+          "text": "美国《联邦公报》列出了长光卫星及美方对它的制裁依据。这个官方记录能确认美方政策动作，不能单独证明英伟达曾参与卫星销售，或在知晓最终买家的情况下向其销售芯片。",
+          "sources": [
+            {
+              "name": "美国《联邦公报》｜第68592刊页",
+              "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-30/pdf/FR-2026-10-30.pdf#page=153",
+              "locator": "CHANGGUANG SATELLITE"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.youtube.com/watch?v=sSh_LQb1CrA",
+      "method": "editor-reviewed"
+    },
+    "0570db0b3beb70ac": {
+      "guide": "Genesis 把算力、模型与国家实验室数据投入具体科研项目。英伟达的年度回顾包含合作承诺和工程目标，二者要与已有实验结果分开读。",
+      "guideSources": [
+        {
+          "name": "英伟达｜Genesis首年对谈记录",
+          "url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
+          "locator": "first year"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国能源部科学副部长达里奥·吉尔在华盛顿 GTC 与英伟达高管伊恩·巴克回顾 Genesis 计划首年进度。英伟达会议报道写道，能源部从5,000多份提案中启动了数百项项目。包括英伟达在内的70家伙伴承诺提供价值25亿美元的算力、模型访问等资源。",
+          "sources": [
+            {
+              "name": "英伟达｜项目与资源规模",
+              "url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
+              "locator": "5,000 proposals"
+            }
+          ]
+        },
+        {
+          "text": "吉尔说国家实验室会重视开放模型，并结合专业知识与实验室数据做适配。巴克称英伟达参与了超过170个第一阶段项目和第二阶段全部14项挑战。这些数字来自项目参与方的回顾，说明覆盖范围，不等同于每个项目都已经出具成果。",
+          "sources": [
+            {
+              "name": "英伟达｜开放模型与项目参与数",
+              "url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
+              "locator": "phase two grand challenges"
+            }
+          ]
+        },
+        {
+          "text": "其中一个例子是为 SPARC 聚变装置建设数字孪生。参与方希望先模拟装置，再辅助日后实验，项目目标指向2028年演示能量增益。报道只给出研发安排及目标时间，没有给出 SPARC 已实现能量增益的实测结果。",
+          "sources": [
+            {
+              "name": "英伟达｜SPARC数字孪生",
+              "url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
+              "locator": "aims to demonstrate energy gain by 2028"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
+      "method": "editor-reviewed"
+    },
+    "887d01119ec3f0bb": {
+      "guide": "潘功胜提出，AI扩张可能先拉动投资与物价，再通过效率改善影响供给。央行同时关心融资结构，因为相关风险可能跨境传导。",
+      "guideSources": [
+        {
+          "name": "中国支付清算协会｜潘功胜完整致辞",
+          "url": "https://www.pcac.org.cn/pcac/xyjj/jgdt/2026120316320093439/index.html",
+          "locator": "需求和供给的影响可能存在时差"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "在人民银行与国际货币基金组织有关人工智能、货币政策和金融稳定的会议上，人民银行行长潘功胜把AI对通胀的影响分成不同时间尺度。建设投入可能先抬高短期需求，生产率改善对供给的作用则更可能在中长期体现。",
+          "sources": [
+            {
+              "name": "中国支付清算协会｜致辞第二部分",
+              "url": "https://www.pcac.org.cn/pcac/xyjj/jgdt/2026120316320093439/index.html",
+              "locator": "短期内可能拉动投资、推升通胀"
+            }
+          ]
+        },
+        {
+          "text": "金融稳定方面，他提到有些国家的AI投资较依赖高风险融资，也有大型科技公司向产业链中较小企业放出资金。全球业务和资本市场相互连接，估值或融资条件改变时，冲击有可能通过市场传到别的经济体。",
+          "sources": [
+            {
+              "name": "中国支付清算协会｜致辞融资风险部分",
+              "url": "https://www.pcac.org.cn/pcac/xyjj/jgdt/2026120316320093439/index.html",
+              "locator": "风险可能通过金融市场跨境外溢"
+            }
+          ]
+        },
+        {
+          "text": "谈到国内情况，他将市场规模、应用场景和电力条件列作产业发展基础，并称主要模型企业较多依靠股权融资，复杂债务安排相对较少。这里从风险结构出发评估产业，与宣布收紧或放松货币政策是不同事项。",
+          "sources": [
+            {
+              "name": "中国支付清算协会｜致辞关于国内条件",
+              "url": "https://www.pcac.org.cn/pcac/xyjj/jgdt/2026120316320093439/index.html",
+              "locator": "较多依靠股权融资"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.pcac.org.cn/pcac/xyjj/jgdt/2026120316320093439/index.html",
+      "method": "editor-reviewed"
+    },
+    "8a42104fdb3c5541": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html"
+    },
+    "2eced36c60b7eea2": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkawrrz0172474.shtml"
+    },
+    "09701ace8aaefdd3": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkawrsa9982119.shtml"
+    },
+    "080608ca63cd00d8": {
+      "guide": "东方金诚的判断是美国核心通胀回升，实际消费近乎持平，主要依据之一是威廉姆斯认为通胀仍未达标，未来仍需采取行动。",
+      "guideSources": [
+        {
+          "name": "东方金诚研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0o09LpN24RC0mt%2B6c5lXToE%3D",
+          "locator": "核心PCE为2023年11月以来最高"
+        },
+        {
+          "name": "东方金诚研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0o09LpN24RC0mt%2B6c5lXToE%3D",
+          "locator": "不排除连续加息可能"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "东方金诚周报指出，美国核心通胀走高，实际个人消费支出却近乎停滞，货币政策缩紧仍是风险。",
+          "sources": [
+            {
+              "name": "东方金诚研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0o09LpN24RC0mt%2B6c5lXToE%3D",
+              "locator": "核心PCE为2023年11月以来最高"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "威廉姆斯认为通胀仍未达标，未来仍需采取行动。",
+          "sources": [
+            {
+              "name": "东方金诚研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0o09LpN24RC0mt%2B6c5lXToE%3D",
+              "locator": "不排除连续加息可能"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "该周美国国债长端收益率小幅上行。",
+          "sources": [
+            {
+              "name": "东方金诚研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0o09LpN24RC0mt%2B6c5lXToE%3D",
+              "locator": "美债收益率上行2bp"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0o09LpN24RC0mt%2B6c5lXToE%3D",
+      "evidenceType": "一手研报",
+      "method": "verified-research"
+    },
+    "aa60c17bea408513": {
+      "guide": "高盛的判断是低估值与低仓位支持港股中后期表现，主要依据之一是他将判断与市场估值和投资者仓位偏低联系起来。",
+      "guideSources": [
+        {
+          "name": "每日经济新闻",
+          "url": "https://www.nbd.com.cn/articles/2026-12-02/4665826.html",
+          "locator": "看好明年港股中后期表现"
+        },
+        {
+          "name": "每日经济新闻",
+          "url": "https://www.nbd.com.cn/articles/2026-12-02/4665826.html",
+          "locator": "大市估值及投资者仓位均较低"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "高盛首席中国股票策略师刘劲津预计，港股在2027年或先低后高，较看好中后期表现。",
+          "sources": [
+            {
+              "name": "每日经济新闻",
+              "url": "https://www.nbd.com.cn/articles/2026-12-02/4665826.html",
+              "locator": "看好明年港股中后期表现"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "他将判断与市场估值和投资者仓位偏低联系起来。",
+          "sources": [
+            {
+              "name": "每日经济新闻",
+              "url": "https://www.nbd.com.cn/articles/2026-12-02/4665826.html",
+              "locator": "大市估值及投资者仓位均较低"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "高盛同样将预期中的美联储加息尾声作为该判断的时间条件。",
+          "sources": [
+            {
+              "name": "每日经济新闻",
+              "url": "https://www.nbd.com.cn/articles/2026-12-02/4665826.html",
+              "locator": "于3月完成最后一次加息"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.nbd.com.cn/articles/2026-12-02/4665826.html",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    },
+    "98225834297b63c0": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+    },
+    "0f767a15d84d4cb0": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/cb35c556-53fa-435b-84d5-47ec585088a0?syn-25a6b1a6=1"
+    },
+    "187752789f78de29": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells"
+    },
+    "dfb11165ec10af31": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet?traffic_source=rss"
+    },
+    "3f7b441e336c12a8": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html"
+    },
+    "3add270c2ab09aba": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html"
+    },
+    "9d740275a52e0e01": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/3/eighty-uk-mps-sign-motion-demanding-govt-urgently-act-to-get-aid-into-gaza?traffic_source=rss"
+    },
+    "26cb1087de268f99": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/4773cec0-58ed-45bf-b656-30a035578ff1?syn-25a6b1a6=1"
+    },
+    "89d00e1c5afdc294": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/bitcoin-vs-ai-inside-the-high-stakes-competition-for-capital.html"
+    },
+    "a75c51c21e34a6e0": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/049e215d-8e78-48dd-80e4-b99c46525a50?syn-25a6b1a6=1"
+    },
+    "e7b5089f466e3084": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cxr5g723j55ro?at_medium=RSS&at_campaign=rss"
+    },
+    "149a40fd8cb095d4": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/finance/banking/senate-committee-heaps-pressure-on-ubs-over-nazi-accounts-e3815616?mod=rss_markets_main"
+    },
+    "00e5c8b1b132f735": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/0d5550fd-5215-46ca-9919-bd34e180c5c9?syn-25a6b1a6=1"
+    },
+    "ebb9b93d3435cfaa": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/business/deals/capital-power-agrees-to-9-8-billion-takeover-by-apollo-cpp-investments-f8e59a02?mod=rss_markets_main"
+    },
+    "7fad00b5eed90b54": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/7a7b7097-f413-4f35-9a29-b0aaf9d6e015?syn-25a6b1a6=1"
+    },
+    "6db01c35b8a09ad0": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-03/doc-inkawrsa9980870.shtml"
+    },
+    "250a59170c3a0121": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/middle-east/hezbollah-protests-spark-violence-in-standoff-with-lebanon-2076d54d?mod=rss_worldnews"
+    }
+  }
+}

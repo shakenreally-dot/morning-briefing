@@ -1,0 +1,421 @@
+{
+  "date": "2026-12-04",
+  "articles": {
+    "6c88cc0705e85188": {
+      "guide": "与本周早些时候众议院闭门追问相比，这次新增的是参议院公开证词。黄仁勋把监管难题放在整机转售链条上，议员则追问公司能否识别最终用户。",
+      "guideSources": [
+        {
+          "name": "美国参议院银行委员会听证",
+          "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+          "locator": "Oversight of U.S. Export Controls"
+        },
+        {
+          "name": "听证记录转录",
+          "url": "https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026",
+          "locator": "sources of leakages"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国参议院银行委员会12月3日举行公开听证，证人是英伟达首席执行官黄仁勋。质询聚焦美国出口管制的执行。黄仁勋承认相信有人把搭载英伟达芯片的计算机走私到中国，并表示企业即使声称其直接销售合规，也有必要和政府一起查最终流向。",
+          "sources": [
+            {
+              "name": "美国参议院银行委员会听证",
+              "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+              "locator": "Jensen Huang"
+            },
+            {
+              "name": "听证转录约38分30秒",
+              "url": "https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026",
+              "locator": "computers are being smuggled"
+            }
+          ]
+        },
+        {
+          "text": "黄仁勋解释，英伟达把芯片卖给整机企业，整机企业组装后再卖给数据中心或云服务商。芯片因此可能经过几道转手才抵达最终用户。他在后段质询还提出，要跟踪更下游的分销，需要芯片位置核验技术和政府掌握的信息。技术提议本身尚不能证明具体货物的去向。",
+          "sources": [
+            {
+              "name": "听证记录转录约38分、132分",
+              "url": "https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026",
+              "locator": "many layers down"
+            },
+            {
+              "name": "TechCrunch｜公开听证报道",
+              "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
+              "locator": "supply chain"
+            }
+          ]
+        },
+        {
+          "text": "参议员科尔特斯·马斯托直接问过公司是否遵守美国管制。黄仁勋答称一直遵守。同一场听证中既有企业的合规主张，也有议员的质疑。两者合在一起说明争议在哪里，依然不构成独立调查结论。",
+          "sources": [
+            {
+              "name": "听证记录转录约100分36秒",
+              "url": "https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026",
+              "locator": "fully at all times"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+      "method": "editor-reviewed"
+    },
+    "c27e2e92c90b8d93": {
+      "guide": "伊朗军方发出的说法带有明确条件，即伊朗自身能源设施如果遇袭，才会报复。它和实际发生的攻击、海峡运输变化是不同证据。",
+      "guideSources": [
+        {
+          "name": "路透社｜伊朗军方表述",
+          "url": "https://economictimes.indiatimes.com/news/defence/iran-threatens-to-destroy-regional-energy-infrastructure-if-its-own-facilities-are-attacked/articleshow/136398286.cms",
+          "locator": "if Iranian power plants"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "路透社说，伊朗武装部队总参谋长阿里·阿卜杜拉希警告，假如伊朗发电、供气或炼油设施遭到攻击，美方及地区其他经济体可能面对伊朗针对区域能源设施的报复。这是伊朗军方负责人提出的条件性威胁，报道并未宣布威胁已经付诸行动。",
+          "sources": [
+            {
+              "name": "路透社｜条件性报复声明",
+              "url": "https://economictimes.indiatimes.com/news/defence/iran-threatens-to-destroy-regional-energy-infrastructure-if-its-own-facilities-are-attacked/articleshow/136398286.cms",
+              "locator": "Ali Abdollahi"
+            }
+          ]
+        },
+        {
+          "text": "该表态出现前，伊朗议长也公开谈到海湾能源运输可能受冲突波及。《时代》分别记录了议长与军方负责人表态，两人的警告来自不同场合。阿卜杜拉希还以假设语气描述海峡通航，因此不能把引语读作已下令关闭海峡。",
+          "sources": [
+            {
+              "name": "《时代》｜伊朗政界与军方表态",
+              "url": "https://time.com/article/2026/12/03/iran-us-strait-hormuz-fighting-war-blockade-trump/",
+              "locator": "Parliament Speaker Mohammad Bagher Ghalibaf"
+            }
+          ]
+        },
+        {
+          "text": "《时代》报道，美方官员同时强调对伊朗施加经济压力，并认为不需要恢复大规模军事行动。双方对局势的公开说法应分别归属。要判断最终对地区供给的影响，仍须看设施是否遇袭和航运能否继续。",
+          "sources": [
+            {
+              "name": "《时代》｜美方表述",
+              "url": "https://time.com/article/2026/12/03/iran-us-strait-hormuz-fighting-war-blockade-trump/",
+              "locator": "economic pressure"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://economictimes.indiatimes.com/news/defence/iran-threatens-to-destroy-regional-energy-infrastructure-if-its-own-facilities-are-attacked/articleshow/136398286.cms",
+      "method": "editor-reviewed"
+    },
+    "7b65c76202369a6a": {
+      "guide": "标普500近乎持平，道指下跌，半导体指数却明显上涨。看这期收盘，应区分宽基指数、科技权重和个股走势。",
+      "guideSources": [
+        {
+          "name": "美联社｜周四收盘统计",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+          "locator": "7,405.98"
+        },
+        {
+          "name": "彭博社｜新浪财经刊载",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml",
+          "locator": "费城半导体指数"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "12月3日美股收盘，标普500报7,405.98点，小涨约0.1%，道琼斯工业平均指数则下跌约0.2%。纳斯达克综合指数上涨约0.3%。三项指数虽然在同一时点收盘，成分股不同，方向并不一致。",
+          "sources": [
+            {
+              "name": "美联社｜美国主要指数日结",
+              "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+              "locator": "The Nasdaq composite"
+            }
+          ]
+        },
+        {
+          "text": "彭博的市场报道用另一项指数观察科技行业。纳斯达克100指数上涨0.9%，费城半导体指数上涨3.9%。莱迪思半导体上涨约18%，英伟达却收跌。行业指数的上涨因此不能用来推断每家主要芯片公司的表现。",
+          "sources": [
+            {
+              "name": "彭博社｜新浪财经刊载",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml",
+              "locator": "莱迪思半导体"
+            }
+          ]
+        },
+        {
+          "text": "美联社还记录，原油价格走低，国债收益率日内波动，比特币退回到约两年前的水平。这说明风险资产当日并未同向。对收盘的核对以各市场自己的观测结果为准，不能用同一条行业消息解释所有价格变化。",
+          "sources": [
+            {
+              "name": "美联社｜跨资产当日变化",
+              "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+              "locator": "Treasury yields swung"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+      "method": "editor-reviewed"
+    },
+    "2518cfcb8c23c4e0": {
+      "guide": "12月3日美国短端国债收益率变化不大，10年期官方平价收益率上移至5.08%。看日内走势时要把期货价格与财政部的日度收益率区分开。",
+      "guideSources": [
+        {
+          "name": "美国财政部｜2026年每日国债平价收益率",
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve",
+          "locator": "12/03/2026"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国财政部的日度收益率记录显示，12月3日2年期平价收益率为4.86%，10年期为5.08%。这些是按固定期限编制的市场收益率，不是某一次国债拍卖的中标价格。",
+          "sources": [
+            {
+              "name": "美国财政部｜12月3日数据及编制说明",
+              "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve",
+              "locator": "CMT yield values"
+            }
+          ]
+        },
+        {
+          "text": "交易时段内价格上下波动。美联社记录国债收益率日内震荡，芝商所的市场回顾称10年期收益率先触及约5.10%后回落，仍较前一日上升约1个基点。短端变化较小，说明不同期限并没有同步移动。",
+          "sources": [
+            {
+              "name": "芝商所｜12月3日美债期货市场回顾",
+              "url": "https://www.youtube.com/watch?v=0ml5A8PWNRQ",
+              "locator": "rose one basis point to 5.08%"
+            },
+            {
+              "name": "美联社｜周四市场日结",
+              "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+              "locator": "Treasury yields swung"
+            }
+          ]
+        },
+        {
+          "text": "芝商所称10年期国债期货当日继续走低，分析把本周变动与就业数据及交易员对较紧政策的预期联系在一起。该解释属于行情分析。实际收益率和未来美联储决定仍应从不同来源核对。",
+          "sources": [
+            {
+              "name": "芝商所｜期货表现与政策预期",
+              "url": "https://www.youtube.com/watch?v=0ml5A8PWNRQ",
+              "locator": "tighter policy stance"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve",
+      "method": "editor-reviewed"
+    },
+    "a2172da45cf64e95": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpu9731929.shtml"
+    },
+    "2a29e29c4862ae6c": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/e0407c02-32b8-4974-9b20-6172fe6587a3?syn-25a6b1a6=1"
+    },
+    "3536a8cadcdfd28c": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/"
+    },
+    "75e5dd0c4a7c72c1": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+    },
+    "0b6313efb14d27ab": {
+      "guide": "花旗的判断是公用事业偏好核电、风电和上游燃气，主要依据之一是花旗预计冬季供暖季煤价仍高，对燃煤电厂的燃料成本保持谨慎。",
+      "guideSources": [
+        {
+          "name": "新浪财经转载花旗研报报道",
+          "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+          "locator": "偏好核电、风电及上游燃气股"
+        },
+        {
+          "name": "新浪财经转载花旗研报报道",
+          "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+          "locator": "单位燃料成本上升"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "花旗偏好中国公用事业板块中的核电、风电和上游燃气股。",
+          "sources": [
+            {
+              "name": "新浪财经转载花旗研报报道",
+              "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+              "locator": "偏好核电、风电及上游燃气股"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "花旗预计冬季供暖季煤价仍高，对燃煤电厂的燃料成本保持谨慎。",
+          "sources": [
+            {
+              "name": "新浪财经转载花旗研报报道",
+              "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+              "locator": "单位燃料成本上升"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "光伏下游需求偏弱，燃气需求亦回落。",
+          "sources": [
+            {
+              "name": "新浪财经转载花旗研报报道",
+              "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+              "locator": "下游需求疲弱"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    },
+    "826ef9426116b1d1": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckx28y0zd5ero?at_medium=RSS&at_campaign=rss"
+    },
+    "e371d90fc56ed95e": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss"
+    },
+    "e6df5e6c477acd58": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/politics/policy/the-six-key-takeaways-from-jensen-huangs-capitol-hill-grilling-7a01c1a4?mod=rss_worldnews"
+    },
+    "d9d24f305d3579a8": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html"
+    },
+    "845428efb4907e59": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/rubio-told-nato-officials-russia-isnt-serious-about-peace-in-ukraine-8d4afd14?mod=rss_worldnews"
+    },
+    "92d8d18dab6c27bb": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/3/gaza-hospitals-face-fuel-crisis-as-patients-lives-hang-in-the-balance?traffic_source=rss"
+    },
+    "f43581ba71d5cd4c": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs"
+    },
+    "85e47cd61dacc1c7": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers"
+    },
+    "bd12d14daf2854f1": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/russia/moscow-threatens-the-west-over-a-call-the-u-k-and-france-say-didnt-happen-2fdfb24c?mod=rss_worldnews"
+    },
+    "242574acc4961a74": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/6d63978d-d57e-4a5b-b154-3ffd97f4dc40?syn-25a6b1a6=1"
+    },
+    "8428008858747980": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html"
+    },
+    "d2473b0fef1d2773": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/"
+    },
+    "0d0a96041641b203": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html"
+    },
+    "a2b10d50ba1453f8": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html"
+    },
+    "f891ecc082348097": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/finance/currencies/ai-is-threatening-to-swallow-the-crypto-trade-b7b83c8e?mod=rss_markets_main"
+    }
+  }
+}
