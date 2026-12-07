@@ -19,6 +19,7 @@ End-to-end daily publishing workflow:
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -26,6 +27,7 @@ from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
 import json
+from math import isfinite
 import os
 from pathlib import Path
 import re
@@ -811,23 +813,92 @@ def _extract_json_object(raw_text: str) -> dict | None:
     return None
 
 
-def call_llm_json(cfg: tuple[str, str, str], system_prompt: str, user_prompt: str, timeout: int = 65) -> dict | None:
-    """Call OpenAI-compatible chat endpoint with 429 retry/backoff and comma-separated model fallback."""
+LLM_RETRY_WAIT_BUDGET = 12.0
+_LLM_MISSING_MODELS: set[tuple[str, str, str]] = set()
+_LLM_FREE_RESET_AT: dict[tuple[str, str], float] = {}
+
+
+def _llm_retry_after(headers, *, openrouter: bool) -> float | None:
+    retry_after = (headers.get("Retry-After") or "").strip()
+    if re.fullmatch(r"\d+(?:\.\d+)?", retry_after):
+        seconds = float(retry_after)
+        return seconds if isfinite(seconds) else None
+    if retry_after:
+        try:
+            when = parsedate_to_datetime(retry_after)
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            return max(0.0, when.timestamp() - pytime.time())
+        except (ValueError, OverflowError):
+            pass
+
+    reset = (headers.get("X-RateLimit-Reset") or "").strip()
+    if reset.isdecimal() and len(reset) <= 16:
+        timestamp = int(reset)
+        # OpenRouter reports a Unix epoch in milliseconds. Some compatible APIs use seconds.
+        if openrouter or timestamp > 10_000_000_000:
+            timestamp /= 1000
+        return max(0.0, timestamp - pytime.time())
+    return None
+
+
+def _openrouter_rate_limit(error) -> str:
+    try:
+        payload = json.loads(error.read(16_000))
+    except (OSError, ValueError, TypeError):
+        return ""
+    detail = payload.get("error") if isinstance(payload, dict) else None
+    metadata = detail.get("metadata") if isinstance(detail, dict) else None
+    value = metadata.get("limit_source") if isinstance(metadata, dict) else None
+    if isinstance(value, str):
+        return value
+    message = detail.get("message", "") if isinstance(detail, dict) else ""
+    if isinstance(message, str) and "free-models-per-day" in message.casefold():
+        return "openrouter_free_tier_daily"
+    return ""
+
+
+def call_llm_json(
+    cfg: tuple[str, str, str],
+    system_prompt: str,
+    user_prompt: str,
+    timeout: int = 65,
+    *,
+    on_unavailable: Callable[[int | None, float | None], None] | None = None,
+) -> dict | None:
+    """Call the configured editorial API, respecting provider limits before trying model fallbacks."""
     base_url, api_key, model_spec = cfg
-    models = [m.strip() for m in model_spec.split(",") if m.strip()]
-    if "openrouter.ai" in base_url and "openrouter/free" not in models:
+    endpoint = urlsplit(base_url).hostname or ""
+    openrouter = endpoint == "openrouter.ai" or endpoint.endswith(".openrouter.ai")
+    models = list(dict.fromkeys(m.strip() for m in model_spec.split(",") if m.strip()))
+    if openrouter and "openrouter/free" not in models:
         models.append("openrouter/free")
 
     headers = {
-        "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
         "User-Agent": "MorningBriefing/1.0",
     }
-    if "openrouter.ai" in base_url:
+    if openrouter:
         headers["HTTP-Referer"] = "https://github.com/morning-brief-broadsheet"
         headers["X-Title"] = "Morning Brief Broadsheet"
 
-    for model_name in models:
+    account = (base_url, sha256(api_key.encode()).hexdigest())
+    wait_budget = LLM_RETRY_WAIT_BUDGET
+    last_status = None
+    retry_times = []
+    rate_limited = False
+    for index, model_name in enumerate(models):
+        key = (*account, model_name)
+        if key in _LLM_MISSING_MODELS:
+            last_status = 404
+            continue
+        free = openrouter and (model_name.endswith(":free") or model_name == "openrouter/free")
+        cooling = _LLM_FREE_RESET_AT.get(account, 0) - pytime.monotonic()
+        if free and cooling > 0:
+            rate_limited = True
+            retry_times.append(cooling)
+            continue
+
         payload = {
             "model": model_name,
             "temperature": 0.2,
@@ -836,39 +907,62 @@ def call_llm_json(cfg: tuple[str, str, str], system_prompt: str, user_prompt: st
                 {"role": "user", "content": user_prompt},
             ],
         }
-        for attempt in range(3):
-            req = Request(
+        for attempt in range(2):
+            request = Request(
                 f"{base_url}/chat/completions",
                 data=json.dumps(payload).encode("utf-8"),
                 headers=headers,
             )
+            request.add_unredirected_header("Authorization", f"Bearer {api_key}")
             try:
-                with urlopen(req, timeout=timeout) as resp:
-                    data = json.loads(resp.read().decode("utf-8", errors="replace"))
-                content = data["choices"][0]["message"]["content"]
-                parsed = _extract_json_object(content)
-                if parsed is not None:
+                with urlopen(request, timeout=timeout) as response:
+                    data = json.loads(response.read().decode("utf-8", errors="replace"))
+                parsed = _extract_json_object(data["choices"][0]["message"]["content"])
+                if isinstance(parsed, dict):
                     return parsed
                 break
-            except urllib.error.HTTPError as err:
-                if err.code == 429:
-                    retry_after = err.headers.get("Retry-After")
-                    wait_s = float(retry_after) if (retry_after and retry_after.isdigit()) else 4.0 * (2**attempt)
-                    wait_s = min(wait_s, 20.0)
-                    print(f"  [LLM 429] {model_name} rate-limited, retrying in {wait_s:.1f}s...")
-                    pytime.sleep(wait_s)
-                    continue
-                if err.code in (400, 404, 502, 503):
-                    print(f"  [LLM fallback] {model_name} HTTP {err.code}, trying next fallback model...")
+            except urllib.error.HTTPError as error:
+                last_status = error.code
+                print(f"  [LLM HTTP {error.code}] 结构化请求未完成。")
+                if error.code != 429:
+                    if error.code == 404:
+                        _LLM_MISSING_MODELS.add(key)
                     break
-                print(f"  [LLM warn] {model_name} HTTPError {err.code}")
-                break
-            except Exception as err:
-                print(f"  [LLM warn] {model_name} {type(err).__name__}: {err}")
-                if attempt == 0:
-                    pytime.sleep(2.0)
-                    continue
-                break
+
+                rate_limited = True
+                retry_after = _llm_retry_after(error.headers, openrouter=openrouter)
+                scope = _openrouter_rate_limit(error) if free else ""
+                if scope == "openrouter_free_tier_daily" and retry_after is None:
+                    retry_after = 86400 - (pytime.time() % 86400)
+                elif scope == "openrouter_free_tier_per_minute" and retry_after is None:
+                    retry_after = 60.0
+
+                account_limit = scope in {"openrouter_free_tier_daily", "openrouter_free_tier_per_minute"}
+                if account_limit and retry_after is not None:
+                    _LLM_FREE_RESET_AT[account] = pytime.monotonic() + retry_after
+
+                # Try another configured route promptly for an upstream throttle without a reset time.
+                wait = retry_after if retry_after is not None else 4.0
+                try_fallback = (
+                    scope == "upstream_provider_shared_pool" and retry_after is None and index + 1 < len(models)
+                )
+                if attempt or wait > wait_budget or try_fallback:
+                    if retry_after is not None:
+                        retry_times.append(retry_after)
+                    break
+                pytime.sleep(wait)
+                wait_budget -= wait
+            except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as error:
+                print(f"  [LLM {type(error).__name__}] 结构化请求未完成。")
+                if attempt or wait_budget < 2:
+                    break
+                pytime.sleep(2.0)
+                wait_budget -= 2.0
+        if last_status == 401:
+            break
+
+    if on_unavailable is not None:
+        on_unavailable(429 if rate_limited else last_status, min(retry_times, default=None))
     return None
 
 

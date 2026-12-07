@@ -1,4 +1,4 @@
-name: Verify editorial provider fallback
+name: Verify editorial retry and AIHOT cold path
 on:
   push:
     branches:
@@ -6,21 +6,35 @@ on:
 permissions:
   contents: read
 jobs:
-  instrumented-replay:
+  verify-recovery:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 4
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Probe configured editorial model and free fallbacks
+      - name: Check provider retry and route state
         env:
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: python3 scripts/diagnose_reading_provider.py
+        run: |
+          python3 -m unittest discover -s scripts -p test_llm_provider.py
+          python3 scripts/verify_reading_recovery.py
+      - name: Check AIHOT from an empty cloud cache
+        if: always()
+        run: |
+          test ! -e /tmp/workbench-fresh.json
+          python3 scripts/check_publication.py features --require-live --cache /tmp/workbench-fresh.json
+          python3 - <<'PY'
+          from collections import Counter
+          import json
+          from pathlib import Path
+          payload = json.loads(Path('public/data/workbench/features.json').read_text())
+          print('AIHOT_COLD', json.dumps({'status': payload['aihotStatus'],
+              'origins': dict(Counter(event['origin'] for event in payload['events']))}))
+          PY

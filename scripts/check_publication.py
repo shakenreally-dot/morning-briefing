@@ -15,11 +15,13 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from daily_pipeline import CUTOFF_CLOCK, SHANGHAI
+from workbench_features import AihotCache, atomic_json, build
 
 ARCHIVE = Path("public/data")
 PAGES = "https://shakenreally-dot.github.io/morning-briefing"
 METADATA = ("id", "date", "preview", "cutoff", "since", "publish", "issueNumber", "storyCount")
 RECENT_ISSUES = 7
+FEATURES_PATH = "workbench/features.json"
 
 
 class PublicationError(Exception):
@@ -78,6 +80,97 @@ def load_archive() -> dict:
     return index
 
 
+class PublicationFeatureCache(AihotCache):
+    """Use cached representations only when the upstream still validates them."""
+    def __init__(self, path: Path):
+        super().__init__(path)
+        if not isinstance(self.entries, dict):
+            self.state["entries"] = self.entries = {}
+        self.attempted = set()
+        if not isinstance(self.state.get("pauseUntil", 0), (int, float)):
+            self.state.pop("pauseUntil", None)
+        self.entries = self.state["entries"] = {
+            route: item for route, item in self.entries.items()
+            if isinstance(item, dict)
+            and isinstance(item.get("checkAfter", 0), (int, float))
+            and isinstance(item.get("verified", 0), (int, float))
+            and isinstance(item.get("failures", 0), int)
+        }
+
+    def fetch(self, route: str, *, detail: bool = False):
+        self.attempted.add(route)
+        return super().fetch(route, detail=detail)
+
+    def incomplete(self) -> bool:
+        return bool(
+            self.unavailable
+            or any(self.entries.get(route, {}).get("failures") for route in self.attempted)
+            or any("资源已限制" in message for message in self.messages)
+        )
+
+
+def refresh_workbench_features(cache_path: Path, require_live: bool) -> None:
+    cache = PublicationFeatureCache(cache_path)
+    try:
+        payload = build(ARCHIVE, cache)
+    except (TypeError, KeyError, ValueError, OSError) as error:
+        print(f"AIHOT 供应数据暂不可用：{type(error).__name__}", flush=True)
+        payload = None
+    try:
+        cache.save()
+    except (OSError, ValueError) as error:
+        print(f"::warning title=精选缓存未保存::{error}", flush=True)
+    for message in sorted(set(cache.messages)):
+        print(message, flush=True)
+
+    if payload is None or cache.incomplete():
+        if require_live:
+            raise PublicationError("未能从 AIHOT 实时核对精选")
+        payload = build(ARCHIVE, None)
+        payload["aihotStatus"] = "unavailable"
+        print("::warning title=精选暂用本站事件::AIHOT 未能完成本轮核验。", flush=True)
+        write_report("AIHOT 暂不可用，本轮精选显示本站报道。")
+    else:
+        payload["aihotStatus"] = "available"
+        write_report("AIHOT 已通过本轮公开信源核验。")
+
+    atomic_json(ARCHIVE / FEATURES_PATH, payload)
+
+
+def verify_workbench_archive() -> None:
+    index = index_by_id((ARCHIVE / "issues.json").read_bytes())
+    latest = next((key for key, edition in index.items() if not edition["preview"]), None)
+    if not latest:
+        raise PublicationError("工作台没有正式刊期")
+    workbench = ARCHIVE / "workbench"
+    features = json.loads((ARCHIVE / FEATURES_PATH).read_bytes())
+    if not isinstance(features, dict):
+        raise PublicationError("精选文件格式无效")
+    events = features.get("events")
+    status = features.get("aihotStatus")
+    if (not isinstance(events, list)
+            or any(not isinstance(entry, dict) or not entry.get("id") for entry in events)
+            or len({entry["id"] for entry in events}) != len(events)
+            or (status is None and not events)
+            or (status is not None and status not in {"available", "unavailable"})
+            or (status == "unavailable" and any(entry.get("origin") == "aihot" for entry in events))):
+        raise PublicationError("精选列表或 AIHOT 核验状态无效")
+    brokers = json.loads((workbench / "brokers" / f"{latest}.json").read_bytes())
+    rows = brokers.get("brokers") or []
+    expected = {"中信证券", "中金公司", "中信建投", "华泰证券", "国泰海通"}
+    if (brokers.get("date") != latest or len(rows) != len(expected)
+            or {row.get("name") for row in rows} != expected):
+        raise PublicationError("当日晨会五家券商或刊期不完整")
+    reading = json.loads((workbench / "reading" / f"{latest}.json").read_bytes())
+    edition_path = ARCHIVE / "editorial" / f"{latest}.json"
+    edition = json.loads((edition_path if edition_path.exists() else ARCHIVE / issue_path(latest)).read_bytes())
+    articles = reading.get("articles") or {}
+    if (reading.get("date") != latest
+            or any(story["id"] not in articles and story.get("eventId") not in articles
+                   for story in edition["events"])):
+        raise PublicationError("当期条目缺少对应导读")
+
+
 def fetch(site: str, path: str) -> bytes | None:
     request = Request(
         f"{site.rstrip('/')}/{path}?publication_check={time.time_ns()}",
@@ -122,7 +215,7 @@ def verify_public_issues(site: str, local: dict, remote: dict, target: str) -> l
             return issue_id
         if online != (ARCHIVE / issue_path(issue_id)).read_bytes():
             return issue_id
-        for folder in ("editorial", "updates"):
+        for folder in ("editorial", "updates", "workbench/brokers", "workbench/reading"):
             relative = f"{folder}/{issue_id}.json"
             path = ARCHIVE / relative
             if path.is_file() and fetch(site, f"data/{relative}") != path.read_bytes():
@@ -146,7 +239,10 @@ def decide(site: str, local: dict, target: str) -> tuple[str, str]:
     pending = verify_public_issues(site, local, remote, target)
     if pending:
         return "deploy", f"仓库已入刊，需补发：{', '.join(pending)}"
-    return "live", "公开目录和近期正文已验证"
+    features = ARCHIVE / FEATURES_PATH
+    if features.is_file() and fetch(site, f"data/{FEATURES_PATH}") != features.read_bytes():
+        return "deploy", "仓库已入刊，精选事件待补发"
+    return "live", "公开目录、近期正文和精选已验证"
 
 
 def verify_site(site: str, target: str, revision: str) -> str:
@@ -158,8 +254,11 @@ def verify_site(site: str, target: str, revision: str) -> str:
     if marker is None or marker.decode().strip() != revision:
         raise PublicationError("公开站点尚未返回本次部署版本")
     page = fetch(site, "")
-    if page is None or "<title>晨间简报" not in page.decode():
+    if page is None or "<title>Shaken Workbench" not in page.decode():
         raise PublicationError("公开首页无法读取")
+    features = ARCHIVE / FEATURES_PATH
+    if fetch(site, f"data/{FEATURES_PATH}") != features.read_bytes():
+        raise PublicationError("精选事件与本次构建数据不一致")
     remote = fetch_index(site)
     if list(remote) != list(local):
         raise PublicationError("公开目录与本次部署目录不同")
@@ -235,6 +334,10 @@ def main() -> None:
     planner.add_argument("--target-date", default="")
     planner.add_argument("--site", default=PAGES)
     commands.add_parser("archive")
+    commands.add_parser("workbench")
+    features = commands.add_parser("features", help="Compile the featured feed for publication")
+    features.add_argument("--cache", type=Path, default=Path("logs/workbench-aihot-cache.json"))
+    features.add_argument("--require-live", action="store_true")
     updates = commands.add_parser("updates", help="Check recent intraday files against the public site")
     updates.add_argument("--target", required=True, type=date.fromisoformat)
     updates.add_argument("--site", default=PAGES)
@@ -249,13 +352,19 @@ def main() -> None:
             plan(args)
         elif args.command == "archive":
             load_archive()
+        elif args.command == "workbench":
+            verify_workbench_archive()
+        elif args.command == "features":
+            refresh_workbench_features(args.cache, args.require_live)
         elif args.command == "updates":
+            paths = [FEATURES_PATH]
             for offset in (0, 1, 2):
                 day = args.target - timedelta(days=offset)
-                relative = f"updates/{day.isoformat()}.json"
+                paths.extend(f"{folder}/{day.isoformat()}.json" for folder in ("updates", "workbench/reading", "workbench/brokers"))
+            for relative in paths:
                 local = ARCHIVE / relative
                 if local.is_file() and retry(lambda: fetch(args.site, f"data/{relative}"), (0, 5, 15)) != local.read_bytes():
-                    write_report(f"{day} 的日间动态待同步")
+                    write_report(f"{relative} 待同步")
                     if path := os.getenv("GITHUB_OUTPUT"):
                         with open(path, "a", encoding="utf-8") as output:
                             print("publish=true", file=output)
