@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-07",
+  "updatedAt": "2026-12-07T11:29+08:00",
+  "events": [
+    {
+      "id": "2d1dec20350ec0d5",
+      "title": "美国称在阿曼湾使一艘试图突破伊朗封锁的商船失去动力",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T10:47+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 5,
+      "summary": "美国中央司令部周日称，安哥拉籍Fogas号离开伊朗港口并多次无视美军指令，在阿曼湾被美军使失去动力，无船员受伤。美方还称自7月以来已改道166艘商船、使7艘失去动力；海湾斡旋方仍在设法恢复停滞和谈。",
+      "authority": {
+        "label": "CNBC · Politics",
+        "url": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html",
+        "keyword": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall"
+      },
+      "timeline": [],
+      "section": "C1",
+      "eventId": "2d1dec20350ec0d5",
+      "sources": [
+        {
+          "label": "CNBC · Politics",
+          "url": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html",
+          "publishedAt": "2026-12-07T10:47+08:00",
+          "angle": "美国称在阿曼湾使一艘试图突破伊朗封锁的商船失去动力"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-07",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "78b1e45069e3920d",
+      "title": "艾森科特称组建紧急政府 将向以色列议会提交信任投票",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T09:14+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "半岛电视台称，艾森科特在午夜截止前宣布已组建紧急政府，获46名议员支持，并将在本周向以色列议会提交信任投票。其联盟仍少于组阁所需的61席，联合妥拉犹太教7名议员态度未定。",
+      "authority": {
+        "label": "半岛电视台 · Global & Conflict",
+        "url": "https://www.aljazeera.com/news/2026/12/7/israeli-opposition-leader-eisenkot-forms-a-government-whats-next?traffic_source=rss",
+        "keyword": "Israeli opposition leader Eisenkot forms a government. What’s next?"
+      },
+      "timeline": [],
+      "section": "C1",
+      "eventId": "78b1e45069e3920d",
+      "sources": [
+        {
+          "label": "半岛电视台 · Global & Conflict",
+          "url": "https://www.aljazeera.com/news/2026/12/7/israeli-opposition-leader-eisenkot-forms-a-government-whats-next?traffic_source=rss",
+          "publishedAt": "2026-12-07T09:14+08:00",
+          "angle": "艾森科特称组建紧急政府 将向以色列议会提交信任投票"
+        }
+      ],
+      "relatedEvents": [
+        {
+          "id": "a8072121301235e0",
+          "title": "艾森科特称已组建可推翻内塔尼亚胡的政府",
+          "date": "2026-12-07"
+        }
+      ],
+      "issueDate": "2026-12-07",
+      "updateKind": "development"
+    }
+  ],
+  "sourceAdditions": {
+    "a8072121301235e0": [
+      {
+        "label": "半岛电视台 · Global & Conflict",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/eisenkot-wants-to-be-different-from-netanyahu?traffic_source=rss",
+        "keyword": "Eisenkot wants to be different from Netanyahu",
+        "publishedAt": "2026-12-07T09:24+08:00"
+      }
+    ],
+    "f87de6d6dfffbc98": [
+      {
+        "label": "新浪财经 · 财经要闻",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-07/doc-inkchqqw3417776.shtml",
+        "keyword": "美股迈入23小时交易新时代！美股实时行情APP有哪些？财报哪个APP最快？",
+        "publishedAt": "2026-12-07T10:55+08:00"
+      },
+      {
+        "label": "金融时报 FT · Markets",
+        "url": "https://www.ft.com/content/091cb611-555f-4ff0-b295-cfec7b645651?syn-25a6b1a6=1",
+        "keyword": "Wall Street begins 23-hour trading",
+        "publishedAt": "2026-12-07T11:09+08:00"
+      }
+    ]
+  }
+}

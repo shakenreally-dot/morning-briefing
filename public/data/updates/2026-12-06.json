@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-06",
+  "updatedAt": "2026-12-07T11:29+08:00",
+  "events": [],
+  "sourceAdditions": {
+    "57eb6c8d3f4f95b4": [
+      {
+        "label": "华尔街日报 · Markets",
+        "url": "https://www.wsj.com/finance/commodities-futures/gold-falls-as-investors-assess-outlook-for-u-s-monetary-policy-63f5b66b?mod=rss_markets_main",
+        "keyword": "Gold Falls as Investors Assess Outlook for U.S. Monetary Policy",
+        "publishedAt": "2026-12-07T09:39+08:00"
+      }
+    ],
+    "11facb2e8c01c823": [
+      {
+        "label": "金融时报 FT · US Politics & Policy",
+        "url": "https://www.ft.com/content/c84a5ee8-6498-4ff3-a26e-ea8bad804928?syn-25a6b1a6=1",
+        "keyword": "‘Salute and move out’: Mike Waltz steps into the fray as Trump’s flak catcher",
+        "publishedAt": "2026-12-07T09:40+08:00"
+      }
+    ]
+  }
+}
