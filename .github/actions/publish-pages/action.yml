@@ -1,0 +1,95 @@
+name: Publish and verify Morning Briefing
+description: Publish the archive to GitHub Pages and verify publicly served data
+inputs:
+  target:
+    description: Target edition ID, if this run is responsible for one
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Set up Node.js 22
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: npm
+
+    - name: Build and validate the static archive
+      id: build
+      shell: bash
+      run: |
+        python3 scripts/check_publication.py archive
+        npm ci
+        npm run build
+        revision="$(git rev-parse HEAD)"
+        printf '%s\n' "$revision" > dist/deploy-version.txt
+        printf 'revision=%s\n' "$revision" >> "$GITHUB_OUTPUT"
+
+    - name: Upload GitHub Pages artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: ./dist
+
+    - name: Deploy to GitHub Pages
+      id: deploy_first
+      uses: actions/deploy-pages@v4
+      continue-on-error: true
+
+    - name: Verify the first deployment
+      id: verify_first
+      if: steps.deploy_first.outcome == 'success'
+      shell: bash
+      continue-on-error: true
+      env:
+        TARGET: ${{ inputs.target }}
+        REVISION: ${{ steps.build.outputs.revision }}
+      run: python3 scripts/check_publication.py verify --target "$TARGET" --revision "$REVISION"
+
+    - name: Wait before retrying
+      if: steps.verify_first.outcome != 'success'
+      shell: bash
+      run: |
+        echo "::warning::Pages could not be verified; retrying in 20 seconds."
+        sleep 20
+
+    - name: Retry GitHub Pages deployment
+      id: deploy_second
+      if: steps.verify_first.outcome != 'success'
+      uses: actions/deploy-pages@v4
+      continue-on-error: true
+
+    - name: Verify the second deployment
+      id: verify_second
+      if: steps.deploy_second.outcome == 'success'
+      shell: bash
+      continue-on-error: true
+      env:
+        TARGET: ${{ inputs.target }}
+        REVISION: ${{ steps.build.outputs.revision }}
+      run: python3 scripts/check_publication.py verify --target "$TARGET" --revision "$REVISION"
+
+    - name: Wait before the final attempt
+      if: steps.verify_first.outcome != 'success' && steps.verify_second.outcome != 'success'
+      shell: bash
+      run: |
+        echo "::warning::Pages still could not be verified; retrying in 60 seconds."
+        sleep 60
+
+    - name: Make the final GitHub Pages deployment attempt
+      if: steps.verify_first.outcome != 'success' && steps.verify_second.outcome != 'success'
+      uses: actions/deploy-pages@v4
+      continue-on-error: true
+
+    - name: Require verification from the public site
+      if: steps.verify_first.outcome != 'success' && steps.verify_second.outcome != 'success'
+      shell: bash
+      env:
+        TARGET: ${{ inputs.target }}
+        REVISION: ${{ steps.build.outputs.revision }}
+      run: python3 scripts/check_publication.py verify --target "$TARGET" --revision "$REVISION"

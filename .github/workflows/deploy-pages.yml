@@ -12,35 +12,28 @@ permissions:
 
 concurrency:
   group: pages
+  queue: max
   cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://shakenreally-dot.github.io/morning-briefing/
     steps:
-      - name: Checkout repository
+      - name: Checkout current main
         uses: actions/checkout@v4
-
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          ref: main
 
-      - name: Install frontend dependencies
-        run: npm ci
+      - name: Publish archive and verify public pages
+        uses: ./.github/actions/publish-pages
 
-      - name: Build static broadsheet site
-        run: npm run build
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Report deployment failure
+        if: failure()
+        run: |
+          echo "- 静态发布失败。后续云端调度将核对仓库刊期并尝试补发。" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=晨间简报静态发布失败::请查看本次运行日志与刊期核验摘要。"

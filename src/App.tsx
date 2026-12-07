@@ -19,6 +19,38 @@ import { ArchiveView, ColophonFooter, SavedView } from './components/ArchiveDraw
 const STORAGE_READ = 'morning-broadsheet-read-v1';
 const STORAGE_SAVED = 'morning-broadsheet-saved-v1';
 const STORAGE_SKIPPED = 'morning-broadsheet-skipped-v1';
+const EDITION_CHECK_MS = 120_000;
+
+async function readEditionIndex(): Promise<IssueMeta[]> {
+  const response = await fetch(`./data/issues.json?v=${Date.now()}`, { cache: 'no-store' });
+  if (!response.ok) throw new Error('无法读取报刊目录索引');
+  const list: IssueMeta[] = await response.json();
+  if (!Array.isArray(list) || !list[0]?.id || !list[0]?.cutoff) {
+    throw new Error('报刊目录索引为空或格式有误');
+  }
+  return list;
+}
+
+async function readEditionBody(id: string): Promise<IssueData> {
+  const response = await fetch(`./data/issues/${encodeURIComponent(id)}.json?v=${Date.now()}`, {
+    cache: 'no-store',
+  });
+  if (!response.ok) throw new Error('无法读取本期报刊数据');
+  const data: IssueData = await response.json();
+  if (data.id !== id || !Array.isArray(data.events) || data.events.length !== data.storyCount) {
+    throw new Error('本期报刊数据不完整');
+  }
+  return data;
+}
+
+async function readBoard<T>(name: 'market' | 'arena'): Promise<T | null> {
+  try {
+    const response = await fetch(`./data/${name}.json?v=${Date.now()}`, { cache: 'no-store' });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
+}
 
 function loadSet(key: string): Set<string> {
   try {
@@ -59,6 +91,7 @@ function scrollToSectionFirstRow(): void {
 export function App() {
   const [issues, setIssues] = useState<IssueMeta[]>([]);
   const [issue, setIssue] = useState<IssueData | null>(null);
+  const [newIssue, setNewIssue] = useState<IssueData | null>(null);
   const [marketData, setMarketData] = useState<MarketSnapshot | null>(null);
   const [arenaData, setArenaData] = useState<ArenaSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
@@ -80,6 +113,9 @@ export function App() {
   const sheetRef = useRef<HTMLDivElement>(null);
   const isTurningRef = useRef(false);
   const toastTimerRef = useRef<number | null>(null);
+  const latestKnownIssue = useRef<IssueMeta | null>(null);
+  const editionCheckRunning = useRef(false);
+  const lastEditionCheck = useRef(Date.now());
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -87,77 +123,57 @@ export function App() {
     toastTimerRef.current = window.setTimeout(() => setToast(null), 1800);
   }, []);
 
-  const loadIssueById = useCallback(async (id: string) => {
-    const bust = Date.now();
-    const res = await fetch(`./data/issues/${encodeURIComponent(id)}.json?v=${bust}`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) throw new Error('无法读取本期报刊数据');
-    const data: IssueData = await res.json();
-    setIssue(data);
+  const loadBoards = useCallback(async () => {
+    const [market, arena] = await Promise.all([
+      readBoard<MarketSnapshot>('market'),
+      readBoard<ArenaSnapshot>('arena'),
+    ]);
+    if (market) setMarketData(market);
+    if (arena) setArenaData(arena);
   }, []);
 
-  const refreshEdition = useCallback(
-    async (manual = false) => {
-      try {
-        const bust = Date.now();
-        const [issuesRes, marketRes, arenaRes] = await Promise.all([
-          fetch(`./data/issues.json?v=${bust}`, { cache: 'no-store' }),
-          fetch(`./data/market.json?v=${bust}`, { cache: 'no-store' }).catch(() => null),
-          fetch(`./data/arena.json?v=${bust}`, { cache: 'no-store' }).catch(() => null),
-        ]);
-        if (!issuesRes.ok) throw new Error('无法读取报刊目录索引');
-        const list: IssueMeta[] = await issuesRes.json();
-        const mkt: MarketSnapshot | null =
-          marketRes && marketRes.ok ? await marketRes.json() : null;
-        const arn: ArenaSnapshot | null =
-          arenaRes && arenaRes.ok ? await arenaRes.json() : null;
-
-        setIssues(list);
-        if (mkt) setMarketData(mkt);
-        if (arn) setArenaData(arn);
-
-        const latest = list[0];
-        if (latest) {
-          const isNewer = !issue || latest.id !== issue.id || latest.cutoff !== issue.cutoff;
-          if (isNewer) {
-            await loadIssueById(latest.id);
-            showToast(`已更新至 ${latest.date} ${latest.issueNumber}`);
-          } else if (manual) {
-            showToast(`当前已是最新一期（${latest.date}）`);
-          }
-        }
-      } catch (err) {
-        if (manual) showToast('检查更新失败，请稍后重试');
-        else throw err;
+  const checkForEdition = useCallback(async (manual = false) => {
+    if (editionCheckRunning.current) return;
+    editionCheckRunning.current = true;
+    lastEditionCheck.current = Date.now();
+    try {
+      const list = await readEditionIndex();
+      const latest = list[0];
+      const known = latestKnownIssue.current;
+      if (known && (latest.date < known.date || (latest.date === known.date && latest.cutoff < known.cutoff))) {
+        throw new Error('公开目录仍在更新');
       }
-    },
-    [issue, loadIssueById, showToast],
-  );
+
+      if (latest.id !== known?.id || latest.cutoff !== known.cutoff) {
+        const fresh = await readEditionBody(latest.id);
+        if (fresh.cutoff !== latest.cutoff || fresh.storyCount !== latest.storyCount) {
+          throw new Error('报刊目录与正文尚未同步');
+        }
+        latestKnownIssue.current = latest;
+        setNewIssue(fresh);
+      } else if (manual) {
+        showToast(`最新一期为 ${latest.date} ${latest.issueNumber}`);
+      }
+      setIssues(list);
+    } catch {
+      if (manual) showToast('检查更新失败，请稍后重试');
+    } finally {
+      editionCheckRunning.current = false;
+    }
+  }, [showToast]);
 
   useEffect(() => {
     let alive = true;
     (async () => {
       try {
-        const bust = Date.now();
-        const [issuesRes, marketRes, arenaRes] = await Promise.all([
-          fetch(`./data/issues.json?v=${bust}`, { cache: 'no-store' }),
-          fetch(`./data/market.json?v=${bust}`, { cache: 'no-store' }).catch(() => null),
-          fetch(`./data/arena.json?v=${bust}`, { cache: 'no-store' }).catch(() => null),
-        ]);
-        if (!issuesRes.ok) throw new Error('无法读取报刊目录索引');
-        const list: IssueMeta[] = await issuesRes.json();
-        const mkt: MarketSnapshot | null =
-          marketRes && marketRes.ok ? await marketRes.json() : null;
-        const arn: ArenaSnapshot | null =
-          arenaRes && arenaRes.ok ? await arenaRes.json() : null;
+        const list = await readEditionIndex();
+        const latest = list[0];
+        const body = await readEditionBody(latest.id);
         if (!alive) return;
+        latestKnownIssue.current = latest;
         setIssues(list);
-        setMarketData(mkt);
-        setArenaData(arn);
-        if (list.length > 0) {
-          await loadIssueById(list[0].id);
-        }
+        setIssue(body);
+        void loadBoards();
       } catch (err) {
         if (alive) setError(err instanceof Error ? err.message : '加载报刊失败');
       } finally {
@@ -167,20 +183,25 @@ export function App() {
     return () => {
       alive = false;
     };
-  }, [loadIssueById]);
+  }, [loadBoards]);
 
-  // Auto-check for new cloud edition when user returns to iPhone Safari / home-screen PWA
   useEffect(() => {
-    let lastChecked = Date.now();
-    const onVisible = () => {
-      if (document.visibilityState === 'visible' && Date.now() - lastChecked > 120_000) {
-        lastChecked = Date.now();
-        void refreshEdition(false);
+    if (loading || error) return;
+    const checkIfVisible = () => {
+      if (document.visibilityState === 'visible' && navigator.onLine &&
+          Date.now() - lastEditionCheck.current >= EDITION_CHECK_MS) {
+        void checkForEdition();
       }
     };
-    document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
-  }, [refreshEdition]);
+    const timer = window.setInterval(checkIfVisible, EDITION_CHECK_MS);
+    document.addEventListener('visibilitychange', checkIfVisible);
+    window.addEventListener('online', checkIfVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', checkIfVisible);
+      window.removeEventListener('online', checkIfVisible);
+    };
+  }, [checkForEdition, error, loading]);
 
   const markRead = useCallback((story: Story) => {
     setReadIds((prev) => {
@@ -306,27 +327,35 @@ export function App() {
   );
 
   const handleSelectIssue = useCallback(
-    async (id: string) => {
+    async (id: string, readyIssue?: IssueData) => {
       if (isTurningRef.current) return;
       isTurningRef.current = true;
+      try {
+        const selected = readyIssue ?? await readEditionBody(id);
+        const outgoingSnap = sheetRef.current ? captureSheetSnapshot(sheetRef.current) : null;
 
-      const outgoingSnap = sheetRef.current ? captureSheetSnapshot(sheetRef.current) : null;
-      await loadIssueById(id);
+        flushSync(() => {
+          setIssue(selected);
+          setActiveView('paper');
+          setActiveSection('A1');
+          setFocusedStoryId(null);
+          setNewIssue((pending) =>
+            pending?.id === selected.id && pending.cutoff === selected.cutoff ? null : pending);
+        });
 
-      flushSync(() => {
-        setActiveView('paper');
-        setActiveSection('A1');
-      });
+        scrollToSectionFirstRow();
 
-      scrollToSectionFirstRow();
-
-      if (outgoingSnap && sheetRef.current) {
-        await runCenterCreaseBookFlip(outgoingSnap, sheetRef.current, 'next');
+        if (readyIssue) void loadBoards();
+        if (outgoingSnap && sheetRef.current) {
+          await runCenterCreaseBookFlip(outgoingSnap, sheetRef.current, 'next');
+        }
+      } catch {
+        showToast('无法打开本期报刊，请稍后重试');
+      } finally {
+        isTurningRef.current = false;
       }
-
-      isTurningRef.current = false;
     },
-    [loadIssueById],
+    [loadBoards, showToast],
   );
 
   const visibleStories = useMemo(() => {
@@ -487,8 +516,21 @@ export function App() {
           onSelectSection={(sec) => void turnSection(sec)}
           onSelectView={(v) => void handleSelectView(v)}
           onOpenSearch={() => setSearchOpen(true)}
-          onRefresh={() => void refreshEdition(true)}
+          onRefresh={() => void checkForEdition(true)}
         />
+
+        {newIssue && (
+          <aside className="flex flex-wrap items-center justify-between gap-2 border-y border-[var(--rule-hairline)] bg-[var(--paper-canvas)] px-4 py-2.5 text-sm text-[var(--ink-primary)]">
+            <span role="status">新一期已发布 · {newIssue.date} {newIssue.issueNumber}</span>
+            <button
+              type="button"
+              onClick={() => void handleSelectIssue(newIssue.id, newIssue)}
+              className="border-b border-[var(--accent-coral)] font-semibold text-[var(--ink-primary)]"
+            >
+              阅读新一期
+            </button>
+          </aside>
+        )}
 
         <SectionTabs
           events={issue.events}

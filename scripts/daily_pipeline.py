@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
@@ -1309,21 +1309,29 @@ def init_db() -> sqlite3.Connection:
     return conn
 
 
-def run_pipeline(preview: bool, window_hours: int, skip_llm: bool, cutoff_now: bool = False) -> None:
+def run_pipeline(
+    preview: bool,
+    window_hours: int,
+    skip_llm: bool,
+    cutoff_now: bool = False,
+    explicit_date: date | None = None,
+    explicit_cutoff: datetime | None = None,
+) -> None:
     load_dotenv()
     now = datetime.now(SHANGHAI)
-    if preview or cutoff_now:
+    if explicit_date is not None and explicit_cutoff is not None:
+        issue_date = explicit_date
+        cutoff = explicit_cutoff.astimezone(SHANGHAI)
+    elif preview or cutoff_now:
         cutoff = now
-        earliest = now - timedelta(hours=window_hours)
         issue_date = (now - timedelta(days=1)).date() if (cutoff_now and not preview and now.time() < CUTOFF_CLOCK) else now.date()
-        issue_id = issue_date.isoformat()
     else:
         cutoff = datetime.combine(now.date(), CUTOFF_CLOCK, SHANGHAI)
         if now < cutoff:
             cutoff -= timedelta(days=1)
-        earliest = cutoff - timedelta(hours=window_hours)
         issue_date = cutoff.date()
-        issue_id = issue_date.isoformat()
+    earliest = cutoff - timedelta(hours=window_hours)
+    issue_id = issue_date.isoformat()
 
     sources = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     print(f"[1/5] Fetching {len(sources)} authoritative sources ({earliest.isoformat()} -> {cutoff.isoformat()})...")
@@ -1576,5 +1584,20 @@ if __name__ == "__main__":
     ap.add_argument("--cutoff-now", action="store_true", help="按当前时刻作为正式截稿时间（用于手动云端触发当期正式出刊）")
     ap.add_argument("--window-hours", type=int, default=36, help="采编回溯小时数（默认 36h 覆盖跨时区发布）")
     ap.add_argument("--skip-llm", action="store_true", help="跳过 LLM 改写，仅保留原始摘录")
+    ap.add_argument("--issue-date", type=date.fromisoformat, help="云端工作流已确定的刊期日期")
+    ap.add_argument("--cutoff-at", type=datetime.fromisoformat, help="云端工作流已确定的截稿时间（ISO 8601，含时区）")
     args = ap.parse_args()
-    run_pipeline(preview=args.preview, window_hours=args.window_hours, skip_llm=args.skip_llm, cutoff_now=args.cutoff_now)
+    if bool(args.issue_date) != bool(args.cutoff_at):
+        ap.error("--issue-date 与 --cutoff-at 须一起使用")
+    if args.cutoff_at and (args.cutoff_at.tzinfo is None or args.preview or args.cutoff_now):
+        ap.error("固定截稿须包含时区，并用于正式刊期")
+    if args.issue_date and (ISSUES_DIR / f"{args.issue_date.isoformat()}.json").exists():
+        ap.error("该正式刊期已入库，请部署现有正文")
+    run_pipeline(
+        preview=args.preview,
+        window_hours=args.window_hours,
+        skip_llm=args.skip_llm,
+        cutoff_now=args.cutoff_now,
+        explicit_date=args.issue_date,
+        explicit_cutoff=args.cutoff_at,
+    )
