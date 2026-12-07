@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-02",
+  "updatedAt": "2026-12-07T14:01:33+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "judgment": "中信证券认为，A股资金面、信用交易和交易情绪已呈现多项底部特征。",
+      "reason": "股票型ETF持续获净申购，两融担保比例从低点回升，融资资金已从偿还转为净买入。",
+      "publishedAt": "2026-12-02T08:43+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1532055.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | A股底部特征显现 轨道算力提速 聚焦商业航天主线",
+      "sourceSection": "ETF|A股市场多重底部特征呈现",
+      "judgmentLocator": "交易情绪多重底部特征",
+      "reasonLocator": "融资资金已由偿还转为净买入",
+      "storyId": "b8d851a5154ba779",
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "judgment": "中信建投判断，政策支持渐趋明朗、市场情绪从低位回升，12月市场有望进入修复。",
+      "reason": "稳市资金发力后，市场对外部利空趋于钝化，政策提振近期带动成交与情绪改善。",
+      "publishedAt": "2026-12-02T08:42+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2550249",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：关注交易型资金回补",
+      "sourceSection": "政策底确立，情绪底部回升",
+      "judgmentLocator": "预计12月A股将演绎反弹修复行情",
+      "reasonLocator": "全球市场对利空逐步钝化",
+      "wechatAccount": "中信建投证券研究",
+      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+    },
+    {
+      "name": "华泰证券",
+      "status": "verified",
+      "judgment": "华泰证券认为，交易型资金的回流能否持续，是判断反弹空间的关键。",
+      "reason": "宽基ETF有较强买盘，但主动增配仍不明显。若融资由单日回补转为持续净买入，反弹判断才可更积极。",
+      "publishedAt": "2026-12-02T08:42+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2550249",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：关注交易型资金回补",
+      "sourceSection": "关注交易型资金回补",
+      "judgmentLocator": "交易型资金的参与度或为市场上涨空间的关键变量",
+      "reasonLocator": "融资能从单日回补转为连续净买入",
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "verified",
+      "judgment": "国泰海通判断，资本市场入口改革将更重视对优质科技企业的精准支持。",
+      "reason": "相关会议提出并行加强逆周期调节与改革攻坚，后续审核特别强调研发实质及业绩真实性。",
+      "publishedAt": "2026-12-02T08:43+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1532055.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | A股底部特征显现 轨道算力提速 聚焦商业航天主线",
+      "sourceSection": "国常会强调坚持逆周期调节，沪深已过会待招股排队企业15家",
+      "judgmentLocator": "精准支持优质科技企业上市",
+      "reasonLocator": "入口端审核将更强调研发实质与业绩真实性",
+      "wechatAccount": "国泰海通证券研究",
+      "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
+    }
+  ]
+}

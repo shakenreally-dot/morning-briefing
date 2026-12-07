@@ -1,0 +1,363 @@
+{
+  "date": "2026-12-01",
+  "articles": {
+    "9620196298da103e": {
+      "guide": "英伟达宣布扩大出口合规，把部分海外客户需要做的设备核验写进公司要求。企业安排与政府出口许可、独立调查各有不同。",
+      "guideSources": [
+        {
+          "name": "英伟达新闻稿｜出口合规项目",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+          "locator": "Expanded National Security"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "英伟达11月30日公布扩大出口管制合规计划。公告称，新安排将加强客户、合作伙伴、销售、运营与财务等环节的协作，为公司在全球销售和部署设备增加内部监督。",
+          "sources": [
+            {
+              "name": "英伟达新闻稿｜调整覆盖的部门",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+              "locator": "customer, partner and sales"
+            }
+          ]
+        },
+        {
+          "text": "较具体的变化是，公司拟要求部分位于美国之外的新型云服务商使用 Fleet Intelligence。英伟达表示，该服务用于帮助核对设备身份与位置，以便配合美国商务部工业与安全局的审查。这是英伟达公布的客户合规政策，其实际效果需要在执行中检验。",
+          "sources": [
+            {
+              "name": "英伟达新闻稿｜Fleet Intelligence",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+              "locator": "for BIS audits"
+            }
+          ]
+        },
+        {
+          "text": "英伟达还在公告中支持美国及盟国客户优先取得先进芯片，并将哪些芯片和数量可以出口的界线归给国会和政府。企业能改变客户审查和合同要求，但政府是否发放许可证、是否认定违规，仍有独立程序。",
+          "sources": [
+            {
+              "name": "英伟达新闻稿｜政策与企业安排",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+              "locator": "Supporting America First-and-Best Supply"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+      "method": "editor-reviewed"
+    },
+    "d497ecac12dfe2a8": {
+      "guide": "中国从12月29日起对部分腿式机器人及相关物项实施出口许可。新闻标题里的“人形机器人”要按实际清单逐项理解，不能概括为所有双足整机均受限。",
+      "guideSources": [
+        {
+          "name": "国务院新闻办公室英文网｜新华社通报",
+          "url": "https://english.scio.gov.cn/m/pressroom/2026-12/01/content_118795767.html",
+          "locator": "certain legged robot-related items"
+        },
+        {
+          "name": "美联社｜成品适用范围",
+          "url": "https://apnews.com/article/5c50feae62b29f1343907cf921716242",
+          "locator": "two-legged humanoid robots"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "商务部和海关总署发布联合公告，对部分腿式机器人相关物项实施出口管制，自12月29日起施行。新华社在国务院新闻办公室英文网的报道强调管制对象是部分相关物项，出口者需按照适用许可办理。",
+          "sources": [
+            {
+              "name": "国务院新闻办公室英文网｜实施日期与适用对象",
+              "url": "https://english.scio.gov.cn/m/pressroom/2026-12/01/content_118795767.html",
+              "locator": "starting Dec. 29"
+            }
+          ]
+        },
+        {
+          "text": "美联社依据公告区分高性能腿式机器人、相关核心部件及特定软件技术。报道认为，不能通过组装形成公告所列控制设备的常规双足整机通常不落在同一硬件范围内。对具体设备仍应以公告的物项和说明为准。",
+          "sources": [
+            {
+              "name": "美联社｜许可制度及双足整机范围",
+              "url": "https://apnews.com/article/5c50feae62b29f1343907cf921716242",
+              "locator": "broadly exempted"
+            }
+          ]
+        },
+        {
+          "text": "这是出口许可制度，不代表所有机器人产品停止出口。零件、软件和技术是否落在各自的管制条目内，也不能只根据整机外形判断。报道所说的安全考虑解释政策目的，和某个具体订单最终能否获批是不同问题。",
+          "sources": [
+            {
+              "name": "美联社｜许可性质",
+              "url": "https://apnews.com/article/5c50feae62b29f1343907cf921716242",
+              "locator": "licensing requirements"
+            },
+            {
+              "name": "国务院新闻办公室英文网｜公告目的",
+              "url": "https://english.scio.gov.cn/m/pressroom/2026-12/01/content_118795767.html",
+              "locator": "safeguard national security"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://english.scio.gov.cn/m/pressroom/2026-12/01/content_118795767.html",
+      "method": "editor-reviewed"
+    },
+    "e6ec41e637f05a6a": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhe7466814.shtml"
+    },
+    "fbe8e194d7bcd01f": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html"
+    },
+    "54a6b1ee0a681794": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout"
+    },
+    "ed36a6f663ddfbb0": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+    },
+    "df9fbe60e1cdef42": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiKVII3B711C48X79G%2FQ2pdQ%3D"
+    },
+    "13b68473457dc28c": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiOSDnolTpP9LW0L%2F107QODI%3D"
+    },
+    "f081d433047ff892": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiBBpbyBCBfI%2FJqmaIZlBGv8%3D"
+    },
+    "1e2109c3d143b297": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwZGBRnG2o6S2Mpj3nyFC3NE%3D"
+    },
+    "5e6a02e4b69a55fd": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9Sak5xTlVGU3hSWHFwNm11NDAyNGRkN1dTUVRRZkFieUJmZ1p0VXFWZFU3YTZMUGdzcUlxWTBXc2NEYjUwblBYSkhGNFV1Vkx5aU1ySWtxT0xEdF9CTGFvdw?oc=5"
+    },
+    "922375c46aa5bbc2": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQ05Md0t6OHp6WUlEMy03NG5DSG9tcGFiQXE2X1ctdDVlVmM4OU95aWRWalpweXhyNFlsUmM2WUdEZ0t4bnBKaWdKLWxTcEJzMFVFcGhjS0tYYXpyZlYxXzNKU2ZGd2hTakxObU1LaGpkWi1NUV9aU2RaYlROaW5vTkNCNGlQYkhwZ0xwQ3JvZkJXd0FWa1g5YnNSR0lSU3VFNUZn?oc=5"
+    },
+    "707f68e8f347778e": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss"
+    },
+    "15e9e032e5f1f741": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/30/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan.html"
+    },
+    "ca234d8849a76fc5": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html"
+    },
+    "84bc9e6ccfbb4854": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/iran-trump-war-hormuz-oil-.html"
+    },
+    "dbf548a3adf117ea": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/400d40d1-96b3-442f-ba86-6247f678110e?syn-25a6b1a6=1"
+    },
+    "a63cc6fb22da43a5": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/xpeng-turing-ai-chip-sales.html"
+    },
+    "99361e2c0ec8e40d": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/1/us-military-says-six-killed-in-strike-on-alleged-drug-boat-in-caribbean-sea?traffic_source=rss"
+    },
+    "7543df63fdbb91f9": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/finance/modest-long-duration-in-u-s-treasurys-favored-5cd4c6c3?mod=rss_markets_main"
+    },
+    "790e145099f5be9c": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9729363.shtml"
+    },
+    "63f199beebc7d16d": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/268385eb-c630-4a93-a2d5-c91d2f35ad55?syn-25a6b1a6=1"
+    },
+    "888c997f6f5aa111": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html"
+    },
+    "2d75190cedf9b85e": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026120109225145409/index.html"
+    },
+    "8529b0a62c11a4bb": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120108501543972/index.html"
+    },
+    "10d2162787d225eb": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+    },
+    "7662882ce29c868d": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/152cfafc-4f9e-4641-936b-a39d26db8a64?syn-25a6b1a6=1"
+    },
+    "2565b0f6e859f331": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FYUpRN1NWazhKRnZZVTdEWV85amdFYXJyMEpZMHgzcVlrZXQzbnZkOWVISGVibE1md0k4eGxlVE1pRHZlTGU5N21VUzRoUzJkU0lvSDVFQlNiRkxGSEJqYkN2MXpwUkFiU19faTdkS2U?oc=5"
+    },
+    "158199aefec4ed63": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81UUtDNEx3VUtIVFJKNFRQODFzZ2lFVE9jaVBSV2tRUjB6LTZqbWRHSVhQdjdydXMtZXNXNUVSelpRZkhfTUlydHlMYzhYS1o0ODM0UThjMVpWZFRYNElJVnlWWjJlQkw3V1E?oc=5"
+    },
+    "50a96176cbdfac6b": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/finance/stocks/nikkei-rises-0-1-led-by-tech-stocks-e4e46cac?mod=rss_markets_main"
+    },
+    "4becf2472c73e5c2": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1"
+    },
+    "24f202441b683de5": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/finance/stocks/asian-stocks-mixed-as-call-for-ai-development-slowdown-cools-tech-rally-ae693806?mod=rss_markets_main"
+    },
+    "99d0c4deec6712d6": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&at_campaign=rss"
+    },
+    "da68ae45be6f9351": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9724885.shtml"
+    }
+  }
+}

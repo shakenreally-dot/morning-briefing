@@ -1,10 +1,10 @@
 import { animate, cubicBezier, stagger } from 'animejs';
 
 /**
- * OpenMotion Curated Motion Engine for the Broadsheet Newspaper
- * - True Center-Crease 3D Book Flip (seamless 0deg -> ±180deg, zero pause, zero blank frame)
- * - GPU-composited transforms & opacity only
- * - Full prefers-reduced-motion degradation
+ * OpenMotion Curated Motion Engine for Shaken Workbench & Morning Briefing
+ * - True Center-Crease 3D Book Flip (seamless 0deg -> ±180deg, lower section sheet only)
+ * - GPU-composited transform & opacity only (no per-frame box-shadow repaint)
+ * - Clean interruption cancellation & full prefers-reduced-motion degradation
  */
 
 export const EASE_SMOOTH = cubicBezier(0.42, 0, 0.18, 1);
@@ -25,31 +25,59 @@ export interface BookFlipSnapshot {
   contentOffsetY: number;
 }
 
+let activeFlipCleanup: (() => void) | null = null;
+
+export function cancelActiveBookFlip(): void {
+  if (activeFlipCleanup) {
+    activeFlipCleanup();
+    activeFlipCleanup = null;
+  }
+}
+
+function getStickyHeaderBottom(): number {
+  const stickyBar = document.querySelector<HTMLElement>('.sticky-masthead');
+  if (!stickyBar || window.innerWidth < 768) return 0;
+  const style = getComputedStyle(stickyBar);
+  if (style.opacity === '0' || style.visibility === 'hidden' || style.display === 'none') {
+    return 0;
+  }
+  return Math.max(0, Math.round(stickyBar.getBoundingClientRect().bottom));
+}
+
+function sanitizeClone(sourceEl: HTMLElement, width: number, minHeight: number): HTMLElement {
+  const clone = sourceEl.cloneNode(true) as HTMLElement;
+  clone.removeAttribute('id');
+  clone.querySelectorAll<HTMLElement>('[id]').forEach((node) => node.removeAttribute('id'));
+  clone.style.width = `${width}px`;
+  clone.style.minHeight = `${minHeight}px`;
+  clone.style.margin = '0';
+  clone.style.pointerEvents = 'none';
+  clone.style.contain = 'layout style';
+  return clone;
+}
+
 /**
- * Capture an exact visual DOM snapshot of the outgoing broadsheet page
- * aligned to the current viewport so the flip begins with zero visual jump.
+ * Capture an exact visual DOM snapshot of ONLY the outgoing lower section sheet,
+ * aligned to the current viewport without forcing scroll back to page top.
  */
 export function captureSheetSnapshot(sheetEl: HTMLElement): BookFlipSnapshot | null {
   if (prefersReducedMotion()) return null;
 
   const rect = sheetEl.getBoundingClientRect();
-  const stickyBar = document.querySelector<HTMLElement>('.sticky-masthead');
-  const stickyBottom =
-    stickyBar && window.innerWidth >= 768 && getComputedStyle(stickyBar).opacity !== '0'
-      ? Math.max(0, Math.round(stickyBar.getBoundingClientRect().bottom))
-      : 0;
+  if (rect.width < 120 || rect.height < 80) return null;
 
+  const stickyBottom = getStickyHeaderBottom();
   const top = Math.max(stickyBottom, Math.round(rect.top));
-  const height = Math.max(240, window.innerHeight - top);
-  // If reader is near the top of the issue, align outgoing snapshot cleanly at row 0
-  const contentOffsetY = rect.top >= stickyBottom ? 0 : rect.top - top;
+  const availableHeight = window.innerHeight - top;
+  // Skip flip overlay if the sheet sits almost entirely below the fold
+  if (availableHeight < 110) return null;
 
-  const clone = sheetEl.cloneNode(true) as HTMLElement;
-  clone.removeAttribute('id');
-  clone.style.width = `${rect.width}px`;
-  clone.style.minHeight = `${height}px`;
-  clone.style.margin = '0';
-  clone.style.pointerEvents = 'none';
+  const visibleSheetHeight = Math.max(0, Math.round(rect.bottom) - top);
+  if (visibleSheetHeight < 80) return null;
+
+  const height = Math.max(140, Math.min(availableHeight, visibleSheetHeight));
+  const contentOffsetY = Math.round(rect.top - top);
+  const clone = sanitizeClone(sheetEl, rect.width, height);
 
   return {
     clone,
@@ -63,48 +91,41 @@ export function captureSheetSnapshot(sheetEl: HTMLElement): BookFlipSnapshot | n
 
 /**
  * Seamless single-pass Center-Crease Book Flip (0deg -> -180deg for next, 0deg -> +180deg for prev).
- *
- * Underneath, the incoming React sheet is ALREADY mounted and positioned at the target section's
- * first row. On top, this overlay mounts:
- *   1. Static half of the outgoing page (left for Next, right for Prev)
- *   2. Under-leaf cast shadow fading across the newly revealed incoming half
- *   3. A double-sided 3D turning leaf hinged on the exact center crease (50%):
- *      - Front face: outgoing page's flipping half
- *      - Back face:  incoming page's opposite half
- * As the leaf sweeps smoothly across 180deg with zero mid-flip pause, the new page is revealed
- * seamlessly and takes over cleanly the instant the leaf lands.
+ * Only overlays the lower section paper sheet; masthead, lead headline, Top 3, and 3-card switcher
+ * remain crisp and completely stationary above, and scroll position is preserved.
  */
 export function runCenterCreaseBookFlip(
   outgoing: BookFlipSnapshot,
   incomingSheetEl: HTMLElement,
   direction: 'next' | 'prev',
 ): Promise<void> {
+  cancelActiveBookFlip();
   if (prefersReducedMotion()) return Promise.resolve();
 
   const inRect = incomingSheetEl.getBoundingClientRect();
-  const stickyBottom = window.innerWidth >= 768 && window.scrollY > 180 ? 48 : 0;
+  if (inRect.width < 120) return Promise.resolve();
 
+  const stickyBottom = getStickyHeaderBottom();
   const top = Math.max(stickyBottom, Math.round(inRect.top));
-  const height = Math.max(280, window.innerHeight - top);
-  const inOffsetY = inRect.top - top;
+  const availableHeight = window.innerHeight - top;
+  if (availableHeight < 110) return Promise.resolve();
 
-  // Clone incoming page cleanly for the back face of the turning leaf
-  const incomingClone = incomingSheetEl.cloneNode(true) as HTMLElement;
-  incomingClone.removeAttribute('id');
-  incomingClone.style.width = `${inRect.width}px`;
-  incomingClone.style.minHeight = `${height}px`;
-  incomingClone.style.margin = '0';
-  incomingClone.style.pointerEvents = 'none';
+  const incomingVisibleHeight = Math.max(0, Math.round(inRect.bottom) - top);
+  const height = Math.max(
+    140,
+    Math.min(availableHeight, Math.max(outgoing.height, incomingVisibleHeight)),
+  );
+  const inOffsetY = Math.round(inRect.top - top);
 
-  // Ensure any reveal targets in the clone are fully crisp during the flip
+  const incomingClone = sanitizeClone(incomingSheetEl, inRect.width, height);
   incomingClone.querySelectorAll<HTMLElement>('article').forEach((el) => {
     el.style.opacity = '1';
     el.style.transform = 'none';
   });
 
-  // Build overlay root pinned over the exact visible broadsheet region
   const overlay = document.createElement('div');
   overlay.className = 'book-flip-overlay';
+  overlay.setAttribute('aria-hidden', 'true');
   overlay.style.left = `${inRect.left}px`;
   overlay.style.top = `${top}px`;
   overlay.style.width = `${inRect.width}px`;
@@ -112,7 +133,7 @@ export function runCenterCreaseBookFlip(
 
   const isNext = direction === 'next';
 
-  // 1. Static half (holds outgoing opposite side until the turning leaf lands on top of it)
+  // 1. Static half (holds outgoing opposite side until the turning leaf lands on top)
   const staticHalf = document.createElement('div');
   staticHalf.className = `book-flip-static-half ${
     isNext ? 'book-flip-static-half--left' : 'book-flip-static-half--right'
@@ -138,6 +159,12 @@ export function runCenterCreaseBookFlip(
   // 4. Double-sided 3D turning leaf pivoting at 50% center fold
   const leaf = document.createElement('div');
   leaf.className = `book-flip-leaf ${isNext ? 'book-flip-leaf--next' : 'book-flip-leaf--prev'}`;
+
+  // Pre-rendered GPU-composited edge shadow (animates opacity only — zero box-shadow repaint)
+  const edgeShadow = document.createElement('div');
+  edgeShadow.className = `book-flip-leaf-edge ${
+    isNext ? 'book-flip-leaf-edge--next' : 'book-flip-leaf-edge--prev'
+  }`;
 
   // Front face: outgoing flipping half
   const frontFace = document.createElement('div');
@@ -169,40 +196,54 @@ export function runCenterCreaseBookFlip(
   }`;
   backFace.append(backSlice, backShade);
 
-  leaf.append(frontFace, backFace);
+  leaf.append(frontFace, backFace, edgeShadow);
   overlay.append(staticHalf, underShadow, crease, leaf);
   document.body.appendChild(overlay);
 
-  const duration = 740;
+  const duration = 600;
   const targetDeg = isNext ? -180 : 180;
 
   return new Promise((resolve) => {
     const state = { progress: 0 };
+    let settled = false;
 
-    animate(state, {
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      overlay.remove();
+      if (activeFlipCleanup === cleanup) activeFlipCleanup = null;
+      resolve();
+    };
+
+    const anim = animate(state, {
       progress: [0, 1],
       duration,
       ease: EASE_SMOOTH,
       onUpdate: () => {
         const p = state.progress;
         const deg = targetDeg * p;
-        const arch = Math.sin(p * Math.PI); // 0 -> 1 at 90deg -> 0
+        const arch = Math.sin(p * Math.PI);
 
-        leaf.style.transform = `rotateY(${deg.toFixed(3)}deg)`;
-        leaf.style.boxShadow = arch > 0.04
-          ? `${(isNext ? -1 : 1) * Math.round(arch * 22)}px 0 ${Math.round(arch * 38)}px rgba(20, 20, 19, ${(arch * 0.22).toFixed(3)})`
-          : 'none';
-        // Front page deepens shade as it lifts toward 90deg; back page brightens as it lays flat
-        frontShade.style.opacity = String(Math.min(1, p * 1.45));
-        backShade.style.opacity = String(Math.max(0, (1 - p) * 1.35));
-        underShadow.style.opacity = String((arch * 0.96).toFixed(3));
-        crease.style.opacity = String((0.38 + arch * 0.62).toFixed(3));
+        leaf.style.transform = `rotateY(${deg.toFixed(2)}deg)`;
+        edgeShadow.style.opacity = arch > 0.03 ? (arch * 0.85).toFixed(3) : '0';
+        frontShade.style.opacity = Math.min(1, p * 1.4).toFixed(3);
+        backShade.style.opacity = Math.max(0, (1 - p) * 1.3).toFixed(3);
+        underShadow.style.opacity = (arch * 0.92).toFixed(3);
+        crease.style.opacity = (0.35 + arch * 0.65).toFixed(3);
       },
-      onComplete: () => {
-        overlay.remove();
-        resolve();
-      },
+      onComplete: finish,
     });
+
+    const cleanup = () => {
+      try {
+        anim.pause();
+      } catch {
+        // Ignore if already finished
+      }
+      finish();
+    };
+
+    activeFlipCleanup = cleanup;
   });
 }
 

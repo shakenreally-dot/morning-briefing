@@ -15,11 +15,13 @@ html {
   font-variant-numeric: lining-nums tabular-nums;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: clip;
   background-color: var(--paper-soft);
   background-image:
     radial-gradient(circle at 50% 0%, rgba(250, 249, 245, 0.75), transparent 68%),
@@ -322,6 +324,27 @@ kbd {
     rgba(20, 20, 19, 0.28),
     rgba(20, 20, 19, 0.08)
   );
+}
+
+/* Pre-rendered GPU-composited edge shadow on turning leaf (opacity animated only) */
+.book-flip-leaf-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.book-flip-leaf-edge--next {
+  right: -20px;
+  background: linear-gradient(90deg, rgba(20, 20, 19, 0.18), transparent);
+}
+
+.book-flip-leaf-edge--prev {
+  left: -20px;
+  background: linear-gradient(270deg, rgba(20, 20, 19, 0.18), transparent);
 }
 
 /* Tactile curled page corner buttons (bottom-right / bottom-left of sheet) */

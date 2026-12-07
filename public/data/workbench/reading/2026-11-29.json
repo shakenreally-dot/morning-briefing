@@ -1,0 +1,251 @@
+{
+  "date": "2026-11-29",
+  "articles": {
+    "5c1aaa2a33b98f55": {
+      "guide": "人民银行修订的是存贷款利率及计结息的管理规则。新规2027年3月21日施行，过渡期按旧规则，存量合同按新老划断。",
+      "guideSources": [
+        {
+          "name": "新华财经｜人民银行答记者问全文",
+          "url": "https://www.cnfin.com/hb-lb/detail/20261127/4501461_1.html",
+          "locator": "存量的存、贷款合同"
+        },
+        {
+          "name": "上海金融管理部门｜人民银行令2026年第5号",
+          "url": "https://jrj.sh.gov.cn/ZXYW178/20261130/7904add2df274653a50fabceebd97ead.html",
+          "locator": "自2027年3月21日起施行"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "中国人民银行11月27日公开修订后的《人民币存贷款利率管理规定》。有关部门答记者问说，此次以原有人民币利率管理规定为基础，整合其他文件有关计结息的要求。发布的文件是一套管理制度，没有宣布对存贷款市场利率作统一调整。",
+          "sources": [
+            {
+              "name": "新华财经｜转载人民银行答记者问",
+              "url": "https://www.cnfin.com/hb-lb/detail/20261127/4501461_1.html",
+              "locator": "进一步规范存贷款利率管理"
+            }
+          ]
+        },
+        {
+          "text": "新规在过渡期结束后施行，金融机构需要为系统及合同文本调整留出时间。对于已经签订的存贷款合同，答记者问将其列入新老划断安排。借款人或存款人应按合同对应的适用规则理解变化，不能将新规发布日期视为一律生效。",
+          "sources": [
+            {
+              "name": "新华财经｜过渡期及合同安排",
+              "url": "https://www.cnfin.com/hb-lb/detail/20261127/4501461_1.html",
+              "locator": "新老划断原则"
+            },
+            {
+              "name": "上海金融管理部门｜施行条款",
+              "url": "https://jrj.sh.gov.cn/ZXYW178/20261130/7904add2df274653a50fabceebd97ead.html",
+              "locator": "2027年3月21日"
+            }
+          ]
+        },
+        {
+          "text": "处罚息的安排有一项实务改动。人民银行不再统一给出罚息利率区间，具体罚息水平、计息方式和宽限期由金融机构与客户根据规定及合同协商。决定一个具体账户如何计息，应先核对它适用的合同及监管要求。",
+          "sources": [
+            {
+              "name": "新华财经｜处罚息答问",
+              "url": "https://www.cnfin.com/hb-lb/detail/20261127/4501461_1.html",
+              "locator": "罚息利率、计息方式和宽限期"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.cnfin.com/hb-lb/detail/20261127/4501461_1.html",
+      "method": "editor-reviewed"
+    },
+    "c4b167f7f806b55c": {
+      "guide": "OpenAI在苹果提起商业秘密诉讼之后提出反诉，把争议扩大到硬件供应商和工程师流动。司法程序尚未就双方指控作出事实认定。",
+      "guideSources": [
+        {
+          "name": "TechCrunch｜反诉与苹果回应",
+          "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+          "locator": "countersuit of its own"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "苹果先在夏季提起诉讼，指控OpenAI方面不当取得苹果商业秘密。TechCrunch 转述彭博报道说，OpenAI在反诉中把双方矛盾置于它准备进入硬件行业的背景下，指控苹果对希望与OpenAI合作的供应商施压。",
+          "sources": [
+            {
+              "name": "TechCrunch｜转述彭博关于供应商的报道",
+              "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+              "locator": "prepared to enter the hardware market"
+            }
+          ]
+        },
+        {
+          "text": "反诉还指责苹果使用广泛的雇佣限制来缩小OpenAI招揽工程师的空间，并指控苹果取得OpenAI的商业秘密。这些是原被告提出的新主张，与苹果原诉中的商业秘密指控各有自己的证据要求。",
+          "sources": [
+            {
+              "name": "TechCrunch｜反诉的雇员及商秘主张",
+              "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+              "locator": "employment restraints"
+            }
+          ]
+        },
+        {
+          "text": "苹果对《金融时报》回应称，反诉意在转移原案焦点，并表示法院已要求OpenAI停止使用苹果的保密信息。OpenAI此前否认自己对其他公司的商业秘密感兴趣。双方陈述给出了争议焦点，尚不能替代法院对供应商施压及商业秘密主张的判断。",
+          "sources": [
+            {
+              "name": "TechCrunch｜转述双方回应",
+              "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+              "locator": "told the Financial Times"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+      "method": "editor-reviewed"
+    },
+    "df2d62fad9b5d4fb": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=te6KBV2v1B6rSvbjV1rhm13YTLhbBtD3sss2HuExLGc%3D"
+    },
+    "e73a006fe3f9d824": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/russia/as-russia-seizes-more-private-assets-even-loyalists-are-no-longer-safe-6e22ba2b?mod=rss_worldnews"
+    },
+    "75eb7a0131959266": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/28/elon-musk-starlink-us-iran-war.html"
+    },
+    "f2e3018ce6bf1751": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html"
+    },
+    "bc572299dba73b12": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/b9308f74-c823-4144-83ce-7229836bbe59?syn-25a6b1a6=1"
+    },
+    "d2ebeecf0253d642": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13?syn-25a6b1a6=1"
+    },
+    "61ee60a9181a882f": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
+    },
+    "ee3db0cab65f080e": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.npr.org/2026/11/28/g-s1-155837/democratic-attorneys-general-justice-system-texas"
+    },
+    "2e4bbe60d3d49c21": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html"
+    },
+    "3945d0ef44470c01": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB2MHFvd211YWE1eDlxaHphQU10Q00wNU5JOGt4WlprMHh4S2xZcXRFMjNJRXVOaFJLb1ptZ0JZR1pyaGxlOHkyUWNZcWJJTHFmdTd4RnVUTXBvaWRnT2E5Wk5IY3l1Tmp6T1BEOTFXZVpBVTc2QTlhYw?oc=5"
+    },
+    "f33c3f586d01bb49": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/personal-finance/long-term-care-insurance-is-it-worth-it-d1e9f610?mod=rss_markets_main"
+    },
+    "94b0866ab88a9d8b": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/americans-have-more-riding-on-the-stock-market-than-ever-69846861?mod=rss_markets_main"
+    },
+    "ffd8fc3e8aabeb88": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.npr.org/2026/11/28/nx-s1-6052169/week-in-politics-trumps-thanksgiving-messaging-congress-pre-holiday-to-do-list"
+    },
+    "86dc88a31c8f86ee": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/"
+    },
+    "03951bb4964bcf36": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html"
+    },
+    "3dc3f075e7bb6fd4": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/26da81df-9d4c-48d4-b72b-081090948649?syn-25a6b1a6=1"
+    },
+    "b1e4590d6bc3cd23": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.news.cn/world/20261129/e87b04269c114d7a9bd33f880ce28027/c.html"
+    },
+    "70ef22314c630158": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/7b8a9115-6d0a-4678-ac78-7fda5b8b7217?syn-25a6b1a6=1"
+    }
+  }
+}

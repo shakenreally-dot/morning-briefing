@@ -5,6 +5,10 @@ inputs:
     description: Target edition ID, if this run is responsible for one
     required: false
     default: ''
+  features-prepared:
+    description: Reuse the rolling feed already compiled in this job
+    required: false
+    default: 'false'
 
 runs:
   using: composite
@@ -13,6 +17,10 @@ runs:
       uses: actions/setup-python@v5
       with:
         python-version: '3.12'
+
+    - name: Prepare the Workbench only if this checkout lacks a published feed
+      if: inputs.features-prepared != 'true' && hashFiles('public/data/workbench/features.json') == ''
+      uses: ./.github/actions/workbench-features
 
     - name: Set up Node.js 22
       uses: actions/setup-node@v4
@@ -25,6 +33,7 @@ runs:
       shell: bash
       run: |
         python3 scripts/check_publication.py archive
+        python3 scripts/check_publication.py workbench
         python3 scripts/editorial_archive.py --check
         python3 -m unittest discover -s scripts -p 'test_*.py'
         npm ci

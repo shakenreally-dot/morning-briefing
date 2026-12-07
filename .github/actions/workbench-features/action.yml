@@ -1,0 +1,24 @@
+name: Compile current Workbench features
+description: Validate the rolling event feed with a private conditional HTTP cache
+runs:
+  using: composite
+  steps:
+    - name: Restore upstream HTTP observations
+      uses: actions/cache/restore@v4
+      continue-on-error: true
+      with:
+        path: logs/workbench-aihot-cache.json
+        key: workbench-aihot-v2-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: workbench-aihot-v2-
+
+    - name: Build the current event dossiers
+      shell: bash
+      run: python3 scripts/check_publication.py features
+
+    - name: Save upstream cache and retry windows
+      if: always() && hashFiles('logs/workbench-aihot-cache.json') != ''
+      uses: actions/cache/save@v4
+      continue-on-error: true
+      with:
+        path: logs/workbench-aihot-cache.json
+        key: workbench-aihot-v2-${{ github.run_id }}-${{ github.run_attempt }}

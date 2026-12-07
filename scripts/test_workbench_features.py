@@ -1,0 +1,232 @@
+"""Replay published editions and test the AIHOT refresh and withdrawal contract."""
+
+from datetime import date, datetime, timedelta, timezone
+from email.message import Message
+from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
+import gzip
+import json
+import unittest
+from unittest.mock import patch
+
+from workbench_features import (
+    AIHOT, DATA, HOT, ITEMS, AihotCache, aihot_features, atomic_json, build, editorial_features,
+    stable_json, _sentence_parts,
+)
+
+NOW = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)
+STORY = "/api/v1/stories/event-a"
+DATE = "2026-12-07T03:00:00Z"
+
+
+def item(identifier, title, host="source.example"):
+    return {
+        "id": identifier, "title": title, "selected": True, "reason": "核对了发布的正式决定。",
+        "category": "industry", "summary": title + "的背景和报道证据。",
+        "publishedAt": DATE, "source": {"name": host, "firstParty": True},
+        "links": {"aihot": f"{AIHOT}/items/{identifier}", "original": f"https://{host}/{identifier}"},
+    }
+
+
+def detail(identifier="event-a", reports=None):
+    return {
+        "story": {
+            "publicId": identifier, "status": "active", "title": "多家机构发布明确的新政策",
+            "digest": "AIHOT 自有综述。\n\n这篇合稿给出相关决定和实施阶段。",
+            "digestUpdatedAt": DATE, "latestAt": DATE,
+            "reports": reports if reports is not None else [
+                item("item-a", "首次公开", "issuer.example"),
+                item("item-c", "进一步披露", "news.example"),
+            ],
+            "links": {"aihot": f"{AIHOT}/story/{identifier}"},
+            "storyline": [],
+            "related": [{"publicId": "event-b", "title": "关联事件",
+                         "links": {"aihot": f"{AIHOT}/story/event-b"}}],
+        },
+    }
+
+
+def new_items():
+    return {"items": [item("item-a", "授权精选"), item("item-solo", "只有一篇的候选")]}
+
+
+def hot_rows():
+    return {"items": [{"id": "item-a", "storyPublicId": "event-a", "rank": 1}]}
+
+
+class Response(BytesIO):
+    def __init__(self, payload, etag, cached_for):
+        super().__init__(gzip.compress(json.dumps(payload).encode("utf-8")))
+        self.headers = Message()
+        self.headers["Content-Encoding"] = "gzip"
+        self.headers["Cache-Control"] = f"public, max-age={cached_for}, s-maxage={cached_for}"
+        self.headers["ETag"] = etag
+
+
+class Transport:
+    def __init__(self, **kwargs):
+        self.values = kwargs
+        self.calls = []
+
+    def __call__(self, req, timeout):
+        self.calls.append(req)
+        route = req.full_url.removeprefix(AIHOT)
+        source = self.values[route]
+        if isinstance(source, int):
+            headers = Message()
+            headers["Cache-Control"] = "public, max-age=60"
+            if source == 429:
+                headers["Retry-After"] = "180"
+            raise HTTPError(req.full_url, source, "test", headers, None)
+        return Response(source, "W/\"reviewed\"", 60)
+
+
+class AihotRefreshTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = Path(self.temp.name) / "private" / "aihot-cache.json"
+
+    def cache(self, transport, seconds=0):
+        return AihotCache(self.path, now=NOW + timedelta(seconds=seconds), opener=transport)
+
+    def test_gzip_sources_canonical_and_conditional_requests(self):
+        first = Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()})
+        cache = self.cache(first)
+        features = aihot_features(cache)
+        self.assertTrue(cache.save())
+        self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(len(features), 1)
+        lead = features[0]
+        self.assertEqual(lead["sourceUrl"], AIHOT + "/story/event-a")
+        self.assertEqual("aihot", lead["origin"])
+        self.assertEqual(2, len(lead["timeline"]))
+        self.assertEqual("AIHOT", lead["attribution"]["name"])
+        self.assertEqual(f"{AIHOT}/story/event-b", lead["related"][0]["url"])
+        self.assertTrue(all(req.get_header("Accept-encoding") == "gzip" for req in first.calls))
+
+        within_ttl = Transport()
+        cached = self.cache(within_ttl, 20)
+        self.assertEqual(features, aihot_features(cached))
+        self.assertEqual([], within_ttl.calls)
+        revalidation = Transport(**{ITEMS: 304, HOT: 304, STORY: 304})
+        check = self.cache(revalidation, 70)
+        self.assertEqual(features, aihot_features(check))
+        self.assertEqual([], list(check.unavailable))
+        self.assertTrue(all(req.get_header("If-none-match") == 'W/"reviewed"' for req in revalidation.calls))
+
+    def test_explicit_story_removal_and_empty_selection_are_real_changes(self):
+        first = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()}))
+        self.assertEqual(len(aihot_features(first)), 1)
+        first.save()
+        deletion = self.cache(Transport(**{ITEMS: 304, HOT: 304, STORY: 404}), 70)
+        self.assertEqual(aihot_features(deletion), [])
+        self.assertFalse(deletion.unavailable)
+        deletion.save()
+        empty_transport = Transport(**{ITEMS: {"items": []}})
+        self.assertEqual(aihot_features(self.cache(empty_transport, 150)), [])
+        self.assertEqual(len(empty_transport.calls), 1)
+
+    def test_temporary_outage_reuses_facts_and_honors_retry_after(self):
+        original = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()}))
+        snapshot = build(DATA, original)
+        original.save()
+        throttled_transport = Transport(**{ITEMS: 429})
+        throttled = self.cache(throttled_transport, 75)
+        self.assertEqual(stable_json(snapshot), stable_json(build(DATA, throttled)))
+        self.assertFalse(throttled.unavailable)
+        self.assertEqual(1, len(throttled_transport.calls))
+        throttled.save()
+        during_wait = Transport()
+        self.assertEqual(stable_json(snapshot), stable_json(build(DATA, self.cache(during_wait, 200))))
+        self.assertEqual([], during_wait.calls)
+
+        # A separate cold start has no temporary copy whose facts can be revalidated.
+        self.path.unlink()
+        broken = self.cache(Transport(**{ITEMS: 503}), 500)
+        self.assertEqual(aihot_features(broken), [])
+        self.assertEqual(broken.unavailable, {ITEMS})
+
+    def test_merged_story_identity_and_news_detail_gate(self):
+        rows = {"items": [
+            {"id": "item-a", "storyPublicId": "event-a", "rank": 1},
+            {"id": "item-b", "storyPublicId": "event-b", "rank": 2},
+        ]}
+        listed = {"items": [item("item-a", "较早报道"), item("item-b", "合并跟稿")]}
+        redirected = Transport(**{ITEMS: listed, HOT: rows, STORY: detail("event-b")})
+        result = aihot_features(self.cache(redirected))
+        self.assertEqual([row["id"] for row in result], ["aihot-event-b"])
+        self.assertEqual(len(redirected.calls), 3)
+
+        single = detail(reports=[item("item-a", "没有第二视角")])
+        limited = Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: single})
+        self.assertEqual(aihot_features(self.cache(limited)), [])
+
+
+class PublishedHistoryTest(unittest.TestCase):
+    def test_multi_day_replay_preserves_distinct_material_stages(self):
+        cutoff = date(2026, 12, 7)
+        snapshot = {day: (DATA / f"editorial/{day}.json").read_bytes() for day in ("2026-12-05", "2026-12-06", "2026-12-07")}
+        fortnight = editorial_features(DATA, cutoff)
+        f16 = next(event for event in fortnight if "F-16" in event["title"])
+        self.assertEqual(3, len(f16["timeline"]))
+        self.assertIn("飞行员", f16["overview"])
+        self.assertIn("调查", f16["overview"])
+        self.assertIn("误击", f16["overview"])
+        self.assertIn("初步判断", f16["title"])
+        self.assertIn("仍在调查", f16["timeline"][-1]["summary"])
+        self.assertIn("初步评估", f16["reason"])
+        self.assertEqual(f16["overview"].count("坠毁"), 1)
+        references = [row["canonical"] for row in f16["timeline"]]
+        self.assertEqual([ref["date"] for ref in references], ["2026-12-05", "2026-12-06", "2026-12-07"])
+        self.assertEqual(3, len({ref["id"] for ref in references}))
+        self.assertEqual(f16["canonical"]["id"], "fe3b55afdcf8addb")
+        self.assertTrue(all(row["sources"] for row in f16["timeline"]))
+
+        earlier = next(event for event in editorial_features(DATA, date(2026, 12, 6)) if "F-16" in event["title"])
+        self.assertEqual(f16["id"], earlier["id"])
+        self.assertEqual(len(earlier["timeline"]), 2)
+        self.assertNotIn("fe3b55afdcf8addb", [ref["id"] for ref in earlier["related"]])
+        self.assertEqual(snapshot, {day: (DATA / f"editorial/{day}.json").read_bytes() for day in snapshot})
+
+    def test_local_details_include_distinct_supported_reader_information(self):
+        events = editorial_features(DATA, date(2026, 12, 7))
+        trading = next(event for event in events if "23/5" in event["title"])
+        self.assertIn("03:55", trading["reason"])
+        self.assertIn("04:00", trading["reason"])
+        self.assertIn("20:00 至 21:00", trading["reason"])
+        self.assertTrue(any("nasdaq.com/docs/" in row["url"] for row in trading["sources"]))
+        self.assertTrue(any("nyse.com/publicdocs/" in row["url"] for row in trading["sources"]))
+        self.assertGreater(len(trading["overview"].split("\n\n")), 1)
+        retirement = next(event for event in events if "舒默" in event["title"])
+        self.assertIn("纽约州", retirement["reason"])
+        self.assertIn("领导层交接", retirement["reason"])
+        for event in events:
+            self.assertNotIn("多份出处记录", event["reason"])
+            self.assertNotIn("已被无…", str(event))
+
+    def test_fallback_drops_incomplete_and_duplicate_clauses(self):
+        text = "委员会已正式批准了相关报告。媒体报道，委员会已正式批准了相关报告。后续文件已被无…"
+        self.assertEqual(_sentence_parts(text), ["委员会已正式批准了相关报告。"])
+
+    def test_unified_sort_uses_impact_and_progress_with_idempotent_output(self):
+        weak = {
+            "id": "fixture-ai", "title": "AIHOT 小工具介绍", "origin": "aihot",
+            "category": "科技", "updatedAt": "2026-12-07T05:00:00Z", "timeline": [],
+        }
+        with patch("workbench_features.aihot_features", return_value=[weak]):
+            result = build(DATA, object(), date(2026, 12, 7))
+            self.assertEqual(result["events"][0]["origin"], "briefing")
+            self.assertEqual(result["updatedAt"], weak["updatedAt"])
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "nested" / "features.json"
+            self.assertTrue(atomic_json(path, result))
+            blob = path.read_bytes()
+            self.assertFalse(atomic_json(path, result))
+            self.assertEqual(path.read_bytes(), blob)
+
+
+if __name__ == "__main__":
+    unittest.main()

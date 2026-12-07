@@ -1,0 +1,1119 @@
+{
+  "date": "2026-12-07",
+  "articles": {
+    "a3442e871461726f": {
+      "guide": "以方宣布一名哈马斯军事指挥官死亡，医院则报告同一袭击中的伤亡。两方面分别说明袭击目标和现场后果。",
+      "guideSources": [
+        {
+          "name": "美联社｜加沙空袭报道",
+          "url": "https://apnews.com/article/israel-hamas-gaza-militants-ceasefire-sobaih-47441d4acef979e171e5b765d8ea0e25",
+          "locator": "Shifa Hospital officials"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "以色列总理内塔尼亚胡和国防部长卡茨12月6日通报，以军在加沙城夜间空袭中打死哈马斯军事部门负责人纳菲兹·萨比赫。BBC 报道，以军称萨比赫在前任穆罕默德·奥德死亡后接任，报道引用的身份来自以军。",
+          "sources": [
+            {
+              "name": "美联社｜以方通报与现场报道",
+              "url": "https://apnews.com/article/israel-hamas-gaza-militants-ceasefire-sobaih-47441d4acef979e171e5b765d8ea0e25",
+              "locator": "Nafiz Sobaih"
+            },
+            {
+              "name": "BBC报道存取页｜以军声明",
+              "url": "https://www.arietiform.com/application/nph-tsq.cgi/su/20/https/www.bbc.co.uk/news/articles/cmkgk17zkgqeo",
+              "locator": "Mohammed Odeh"
+            }
+          ]
+        },
+        {
+          "text": "袭击击中加沙城一处公寓楼。美联社援引希法医院报告说，现场共有6人死亡、8人受伤。这个伤亡计数覆盖袭击现场，不能按以方公布的攻击目标去判断每名遇难者的身份。",
+          "sources": [
+            {
+              "name": "美联社｜希法医院伤亡报告",
+              "url": "https://apnews.com/article/israel-hamas-gaza-militants-ceasefire-sobaih-47441d4acef979e171e5b765d8ea0e25",
+              "locator": "six people were killed and eight wounded"
+            }
+          ]
+        },
+        {
+          "text": "美联社以哈马斯前领导人叶海亚·辛瓦尔于2024年10月身亡为起点，将萨比赫计为其后第三位在以军袭击中死亡的军事部门负责人。这个时间范围只用于交代哈马斯军事领导层的更换，不能据此判断其当前指挥能力。",
+          "sources": [
+            {
+              "name": "美联社｜哈马斯军事负责人更替背景",
+              "url": "https://apnews.com/article/israel-hamas-gaza-militants-ceasefire-sobaih-47441d4acef979e171e5b765d8ea0e25",
+              "locator": "third leader of Hamas"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://apnews.com/article/israel-hamas-gaza-militants-ceasefire-sobaih-47441d4acef979e171e5b765d8ea0e25",
+      "method": "editor-reviewed"
+    },
+    "5a04c1dedaceb89b": {
+      "guide": "把三条线分开看。司法部长谈的是英伟达及黄仁勋的刑事证据，司法部仍在追查下游转运，国会则要求公开公司内部调查材料。",
+      "guideSources": [
+        {
+          "name": "NBC《Meet the Press》完整采访",
+          "url": "https://www.youtube.com/watch?v=bJ31Kufpykw",
+          "locator": "run their course"
+        },
+        {
+          "name": "美国参议员致英伟达董事会信",
+          "url": "https://www.reed.senate.gov/imo/media/doc/12226lettertonvidiarewatchtellreport.pdf#page=1",
+          "locator": "Wachtell Report"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美东时间12月6日，美国司法部长托德·布兰奇接受 NBC 采访说，他看过听证后，未见英伟达或黄仁勋触犯刑事法律的证据。在 CBS 的采访中，被问及美国是否已经认定公司违反出口管制时，他也说尚未作出这一认定。这是司法部长对当时证据的表述，并非一项结案决定。",
+          "sources": [
+            {
+              "name": "TechCrunch｜NBC采访转述",
+              "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+              "locator": "based on watching the hearing"
+            },
+            {
+              "name": "CBS《Face the Nation》原始访谈",
+              "url": "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/",
+              "locator": "Has the U.S. concluded"
+            }
+          ]
+        },
+        {
+          "text": "司法部追查的另一条线索是，部分客户怎样取得带有受限芯片的服务器，再将设备运入中国。布兰奇说相关调查有多项，并称美方已经起诉17人。这些起诉针对被指参与转运的人，与是否能证明英伟达本身违法是不同的问题。",
+          "sources": [
+            {
+              "name": "CBS《Face the Nation》原始访谈",
+              "url": "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/",
+              "locator": "charges against 17 individuals"
+            },
+            {
+              "name": "TechCrunch｜司法部长谈下游",
+              "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+              "locator": "getting these servers to China"
+            }
+          ]
+        },
+        {
+          "text": "议员关心的范围比刑事调查更宽。黄仁勋12月3日在参议院银行委员会的公开听证中称，他相信搭载英伟达芯片的整机被走私入华，并把问题指向芯片离开公司后的多层供应链。参议员另函要求董事会交付外部律所的调查报告，公布适当删节版，并安排负责律师公开作证。",
+          "sources": [
+            {
+              "name": "美国参议院银行委员会听证",
+              "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+              "locator": "OPEN SESSION"
+            },
+            {
+              "name": "听证记录转录｜黄仁勋发言",
+              "url": "https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026",
+              "locator": "sources of leakages"
+            },
+            {
+              "name": "美国参议员致英伟达董事会信（PDF 第1页）",
+              "url": "https://www.reed.senate.gov/imo/media/doc/12226lettertonvidiarewatchtellreport.pdf#page=1",
+              "locator": "Transmit a copy"
+            }
+          ]
+        },
+        {
+          "text": "布兰奇也谈到英伟达自己的合规审查。CBS 主持人提及，英伟达在审视高管关系及可能违反出口规则的问题时延迟提交季度报告；布兰奇肯定公司有合规架构，但说美国政府和公司当时都还没有就是否违规下结论。",
+          "sources": [
+            {
+              "name": "CBS《Face the Nation》原始访谈",
+              "url": "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/",
+              "locator": "quarterly report"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.youtube.com/watch?v=bJ31Kufpykw",
+      "method": "editor-reviewed"
+    },
+    "f87de6d6dfffbc98": {
+      "guide": "延长的是特定交易平台的可交易时段。读懂这次调整，需要分开看哪些证券能交易、哪些平台延时，以及夜盘的交易条件。",
+      "guideSources": [
+        {
+          "name": "纳斯达克｜23/5交易说明",
+          "url": "https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading",
+          "locator": "global investors"
+        },
+        {
+          "name": "NYSE Arca 监管备忘录第1页",
+          "url": "https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_%28Arca_Equities%29_%2811.10.2026%29.pdf#page=1",
+          "locator": "Extended Hours Trading"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "纳斯达克与纽约证券交易所集团旗下全电子平台 NYSE Arca 按新安排于美东时间12月6日晚9点开启隔夜夜盘，相当于北京时间12月7日上午10点。交易日新增夜盘至次日凌晨4点的时段，再与既有早盘、常规盘和盘后时段衔接，工作周内每天留出一小时停盘。",
+          "sources": [
+            {
+              "name": "纳斯达克｜隔夜开盘时间",
+              "url": "https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading",
+              "locator": "9pm ET"
+            },
+            {
+              "name": "NYSE Arca 监管备忘录第2页",
+              "url": "https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_%28Arca_Equities%29_%2811.10.2026%29.pdf#page=2",
+              "locator": "Trading Sessions"
+            },
+            {
+              "name": "美联社｜夜盘安排",
+              "url": "https://apnews.com/article/overnight-exchanges-trading-stocks-e14dabab1d0cca96a6e87156ead44110",
+              "locator": "an hour for maintenance"
+            }
+          ]
+        },
+        {
+          "text": "新制度不等于纽约证券交易所主板延时。NYSE Arca 的监管备忘录称，符合美国全国市场系统规则的上市股票、存托凭证及交易所交易产品均可进入该平台的延长时段。同时，纽交所主板维持原交易时段。证券在哪里挂牌，与它能在哪个场所交易，是两个判断。",
+          "sources": [
+            {
+              "name": "NYSE Arca 监管备忘录第1页",
+              "url": "https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_%28Arca_Equities%29_%2811.10.2026%29.pdf#page=1",
+              "locator": "NMS securities"
+            }
+          ]
+        },
+        {
+          "text": "夜盘成交还有独立条件。NYSE Arca 要求订单注明可参加的时段，夜盘及早盘不接受部分订单类型。美联社引述市场人士提醒，过去隔夜成交量较低，流动性不足时买卖价差可能更大。交易时长增加，不能直接推导出夜盘成交条件与日间相同。",
+          "sources": [
+            {
+              "name": "NYSE Arca 监管备忘录第2页",
+              "url": "https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_%28Arca_Equities%29_%2811.10.2026%29.pdf#page=2",
+              "locator": "Session Designations and Order Types"
+            },
+            {
+              "name": "美联社｜夜盘成交条件",
+              "url": "https://apnews.com/article/overnight-exchanges-trading-stocks-e14dabab1d0cca96a6e87156ead44110",
+              "locator": "wider spreads"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading",
+      "method": "editor-reviewed"
+    },
+    "a9edd545413eed5e": {
+      "guide": "美国能源项目审批改革已经签署，天然气管道行业预计申报增加。法规落实和企业把预期转成实际投资，仍是两个需要分别跟踪的阶段。",
+      "guideSources": [
+        {
+          "name": "标普全球｜管道运营商表态",
+          "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/120226-white-house-official-executives-describe-an-opening-for-more-faster-gas-projects",
+          "locator": "more applications"
+        },
+        {
+          "name": "美联社｜审批改革签署",
+          "url": "https://apnews.com/article/e36c563b6bb8bdb4d8a090db4729a2bc",
+          "locator": "signed"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国总统特朗普于12月3日签署两党联邦许可改革法。推动者希望缩短大型能源和基础设施项目进入施工前的等待时间。美联社报道，政府将新增投资列作对法案的预期，环境保护方面则有议员表达反对。",
+          "sources": [
+            {
+              "name": "美联社｜法案与分歧",
+              "url": "https://apnews.com/article/e36c563b6bb8bdb4d8a090db4729a2bc",
+              "locator": "major rollback of environmental protections"
+            }
+          ]
+        },
+        {
+          "text": "管道运营商关心的不只是审批速度。Boardwalk Pipelines 首席执行官斯科特·哈勒姆在北美天然气论坛说，既往有项目已获认证却在法院被撤销，企业因此更在意批件能否维持。他预期行业将向联邦能源监管委员会提交更多输气和储气申请。",
+          "sources": [
+            {
+              "name": "标普全球｜哈勒姆访谈",
+              "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/120226-white-house-official-executives-describe-an-opening-for-more-faster-gas-projects",
+              "locator": "given government approval"
+            }
+          ]
+        },
+        {
+          "text": "联邦能源监管委员林赛·西表示，落实新法律将成为监管机构2027年的重要工作。标普全球报道，该机构此前还就常规管道业务的简化审批费用上限征求意见。申报增加是行业判断，实际管道投建仍需跟踪审批及企业投资决定。",
+          "sources": [
+            {
+              "name": "标普全球｜监管议程及规则现状",
+              "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/120426-permitting-bill-to-dominate-2027-ferc-agenda-add-clarity-to-streamlining-effort",
+              "locator": "blanket certificate program"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/120226-white-house-official-executives-describe-an-opening-for-more-faster-gas-projects",
+      "method": "editor-reviewed"
+    },
+    "7584026c236ad119": {
+      "guide": "两家实验室把各自系统迁移到抗量子密码标准的时间提前到2027年上半年，关键系统更早。联合声明区分了已发现的弱点与当下的实际可用风险。",
+      "guideSources": [
+        {
+          "name": "OpenAI与Anthropic联合声明",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "locator": "first half of 2027"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "OpenAI 与 Anthropic 12月5日发表联合声明说，在分别测试未公开发布的 AI 模型期间，研究人员发现了部分现用密码机制的弱点。实验室表示这些发现尚不构成立即的公众威胁，并支持美国政府加快转向后量子密码标准的指导意见。",
+          "sources": [
+            {
+              "name": "OpenAI与Anthropic联合声明",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+              "locator": "aren’t an immediate threat"
+            }
+          ]
+        },
+        {
+          "text": "两家公司的新承诺针对自有系统。正式迁移的目标由原先的数年后提前到2027年上半年，关键系统更早。它们还表示会加强对商用和内部模型的防护。这些都是两家实验室宣布的安排，并非所有互联网服务的统一时间表。",
+          "sources": [
+            {
+              "name": "OpenAI与Anthropic联合声明",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+              "locator": "with critical systems finishing migration earlier"
+            }
+          ]
+        },
+        {
+          "text": "英国国家网络安全中心先前评估了 Anthropic 一项涉及后量子密码的理论研究。该机构认为，将研究中的理论结果转化为现实中的攻击所需资源远超现实计算能力。这个判断有助于区分模型辅助发现理论问题与现实系统已可被破解，也说明为什么监管机构仍主张提前安排迁移。",
+          "sources": [
+            {
+              "name": "英国国家网络安全中心｜声明PDF第1页",
+              "url": "https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_0.pdf#page=1",
+              "locator": "far beyond the capabilities"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "method": "editor-reviewed"
+    },
+    "2a85c7e34ed3dd7f": {
+      "guide": "Anything 将分阶段停掉应用编辑、托管和项目保留。三个节点关系到现有用户能否继续维护项目、保持服务在线和取回数据。",
+      "guideSources": [
+        {
+          "name": "TechCrunch｜转引Anything客户通知",
+          "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+          "locator": "export or migrate their projects"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "旧金山软件初创公司 Anything 通知客户将停办 AI 应用构建服务。TechCrunch 获得的通知按编辑、运行与留存划分停运时间。12月11日起编辑器拟停止接受项目更新或新项目，而已发布应用的托管将延续到次年1月4日。",
+          "sources": [
+            {
+              "name": "TechCrunch｜停运节点",
+              "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+              "locator": "December 11"
+            }
+          ]
+        },
+        {
+          "text": "平台把现有项目的导出或迁移期限留到3月4日。公司称届时未迁移的代码、数据库与相关资产会被删除。对依赖 Anything 托管的项目来说，服务器停止运行比最终数据清理更早发生，导出权限延续也不会延长站点托管。",
+          "sources": [
+            {
+              "name": "TechCrunch｜数据迁移截止",
+              "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+              "locator": "March 4"
+            }
+          ]
+        },
+        {
+          "text": "关停发生在获得新融资约一年之后。TechCrunch 报道，Anything 在2025年的一轮融资中筹得约1,100万美元，当轮估值约1亿美元。停办原因尚未公开，媒体也未从创始团队或受访投资方取得回应，因此融资史只能作为背景。",
+          "sources": [
+            {
+              "name": "TechCrunch｜融资与未披露原因",
+              "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+              "locator": "did not respond to emailed requests"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+      "method": "editor-reviewed"
+    },
+    "cb41caa7f528251f": {
+      "guide": "比特币开发者准备在2027年1月底前拿出抗量子签名草案。草案、网络是否采纳和目前是否已有成功攻击，是三个不同问题。",
+      "guideSources": [
+        {
+          "name": "Bitcoin Optech 第434期",
+          "url": "https://bitcoinops.org/en/newsletters/2026/12/04/",
+          "locator": "Joint statement on post-quantum signature prioritization"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "Bitcoin Optech 汇总的开发通信显示，Pieter Wuille 等九名开发者将抗量子签名列为优先事项，目标是在2027年1月底前形成提案。这个时间点是草案目标，开发者的联署没有把规则直接写入正在运行的比特币网络。",
+          "sources": [
+            {
+              "name": "Bitcoin Optech｜开发者联署",
+              "url": "https://bitcoinops.org/en/newsletters/2026/12/04/",
+              "locator": "end of January 2027"
+            }
+          ]
+        },
+        {
+          "text": "联署设想让未来交易可以采用一种新的签名方式，同时保留提案评审和社区决定是否采用的流程。开发通信中还存在旧交易如何迁移等不同方案。讨论一个替换路径和认定现有资产已经受影响，是不同层面的判断。",
+          "sources": [
+            {
+              "name": "Bitcoin Optech｜签名与迁移并行讨论",
+              "url": "https://bitcoinops.org/en/newsletters/2026/12/04/",
+              "locator": "Post-quantum recovery framework"
+            },
+            {
+              "name": "CoinDesk｜联署和提案范围",
+              "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027",
+              "locator": "at least one new output type"
+            }
+          ]
+        },
+        {
+          "text": "CoinDesk 报道，市场曾在 AI 密码研究引发担忧时大幅下跌，但当时报出的消息没有提供比特币资产已受即时量子攻击的证据。这个背景解释开发者为何要推进防御准备，不能用市场价格变化代替对安全事件的核实。",
+          "sources": [
+            {
+              "name": "CoinDesk｜市场反应与证据边界",
+              "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027",
+              "locator": "no evidence or suggestion"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://bitcoinops.org/en/newsletters/2026/12/04/",
+      "method": "editor-reviewed"
+    },
+    "3db1dc159837cf9f": {
+      "guide": "摩根士丹利王滢的判断是A股短期或震荡，长期相对看好，主要依据之一是她认为当前估值并未低至历史极端位置，但流动性有望逐步改善。",
+      "guideSources": [
+        {
+          "name": "新浪证券｜雪球嘉年华演讲报道",
+          "url": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcerxu4072635.shtml",
+          "locator": "走出更可持续的向上曲线"
+        },
+        {
+          "name": "新浪证券｜雪球嘉年华演讲报道",
+          "url": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcerxu4072635.shtml",
+          "locator": "未来12个月流动性将会是逐渐改善"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "摩根士丹利王滢以七因子评估中国股市，预计短期仍偏震荡，之后才可能走出较持续的上涨。",
+          "sources": [
+            {
+              "name": "新浪证券｜雪球嘉年华演讲报道",
+              "url": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcerxu4072635.shtml",
+              "locator": "走出更可持续的向上曲线"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "她认为当前估值并未低至历史极端位置，但流动性有望逐步改善。",
+          "sources": [
+            {
+              "name": "新浪证券｜雪球嘉年华演讲报道",
+              "url": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcerxu4072635.shtml",
+              "locator": "未来12个月流动性将会是逐渐改善"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "她长期相对看好A股，依据是前沿科技和国产技术替代更集中。",
+          "sources": [
+            {
+              "name": "新浪证券｜雪球嘉年华演讲报道",
+              "url": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcerxu4072635.shtml",
+              "locator": "这条主线更多布局在A股"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcerxu4072635.shtml",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    },
+    "30cfbab2cba04f02": {
+      "guide": "国泰君安期货的判断是紧缩定价渐趋充分，增长风险仍在，主要依据之一是美国非农超预期收缩、就业收入趋势趋缓，资金向传统避险资产迁移。",
+      "guideSources": [
+        {
+          "name": "国泰君安期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+          "locator": "对增长的担心可能会延续"
+        },
+        {
+          "name": "国泰君安期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+          "locator": "美国11月非农数据超预期收缩"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "国泰君安期货认为，市场对加息的预期逐渐计价充分，但对增长的担忧可能延续。",
+          "sources": [
+            {
+              "name": "国泰君安期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+              "locator": "对增长的担心可能会延续"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "美国非农超预期收缩、就业收入趋势趋缓，资金向传统避险资产迁移。",
+          "sources": [
+            {
+              "name": "国泰君安期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+              "locator": "美国11月非农数据超预期收缩"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "该机构提到能源供给、流动性紧缩和AI资本开支持续性的中长期风险。",
+          "sources": [
+            {
+              "name": "国泰君安期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+              "locator": "AI产业资本开支可持续性"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+      "evidenceType": "一手研报",
+      "method": "verified-research"
+    },
+    "03355681cf7d735d": {
+      "guide": "浙商期货的判断是美国非农转负，失业率回落源于参与率，主要依据之一是新增就业低于市场预期，近两个月的数据合计下修。",
+      "guideSources": [
+        {
+          "name": "浙商期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+          "locator": "劳动参与率下降而非就业扩张"
+        },
+        {
+          "name": "浙商期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+          "locator": "合计下修7.8万人"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "浙商期货指出，美国新增非农转负，失业率回落主要来自劳动参与率下降。",
+          "sources": [
+            {
+              "name": "浙商期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+              "locator": "劳动参与率下降而非就业扩张"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "新增就业低于市场预期，近两个月的数据合计下修。",
+          "sources": [
+            {
+              "name": "浙商期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+              "locator": "合计下修7.8万人"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "时薪增速显示工资压力缓和，市场缩减进一步加息的押注。",
+          "sources": [
+            {
+              "name": "浙商期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+              "locator": "削减的是对2027年进一步加息的押注"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+      "evidenceType": "一手研报",
+      "method": "verified-research"
+    },
+    "c3e913e33ead5708": {
+      "guide": "南华期货的判断是美国就业转弱可能缩短后续加息路径，主要依据之一是新增就业转负、前值下修、薪资放缓共同指向降温。",
+      "guideSources": [
+        {
+          "name": "南华期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+          "locator": "就业大幅走弱决定这段加息路径能走多长"
+        },
+        {
+          "name": "南华期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+          "locator": "前两个月合计下修，叠加薪资放缓"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "南华期货认为，通胀仍支持当期加息，但就业转弱可能缩短后续紧缩路径。",
+          "sources": [
+            {
+              "name": "南华期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+              "locator": "就业大幅走弱决定这段加息路径能走多长"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "新增就业转负、前值下修、薪资放缓共同指向降温。",
+          "sources": [
+            {
+              "name": "南华期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+              "locator": "前两个月合计下修，叠加薪资放缓"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "该机构将失业率下降主要归因于劳动供给收缩。",
+          "sources": [
+            {
+              "name": "南华期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+              "locator": "失业率下行主要来自劳动供给收缩"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+      "evidenceType": "一手研报",
+      "method": "verified-research"
+    },
+    "7aeeb0eee5bed5e3": {
+      "guide": "中信证券认为10年期美债收益率较难突破前高，财政与债务上限更能解释后续波动。若上限上调后赤字融资与财政部补库同时展开，长端利率上行压力会加大。",
+      "guideSources": [
+        {
+          "name": "智通财经｜王秋佳转述中信证券",
+          "url": "https://www.zhitongcaijing.com/content/detail/1533928.html",
+          "locator": "债务上限将是驱动2027年美债利率走势的主要因素"
+        },
+        {
+          "name": "智通财经｜王秋佳转述中信证券",
+          "url": "https://www.zhitongcaijing.com/content/detail/1533928.html",
+          "locator": "赤字融资与TGA补库叠加"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "中信证券的基准情景是，近期加息预期已较充分进入价格，10年期美债收益率较难突破前高，合理中枢约4.95%至5.25%。这是机构在基准情景下给出的区间，没有作为观测值使用。",
+          "sources": [
+            {
+              "name": "智通财经｜中信证券基准判断",
+              "url": "https://www.zhitongcaijing.com/content/detail/1533928.html",
+              "locator": "10Y合理中枢约4.95%-5.25%"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "理由之一在债务触顶前后。研报认为，净发债趋缓，同时财政部动用其在美联储的一般账户余额，会向市场释放一部分流动性。因此，即使联储短期加息，长债也需要结合供给来看。",
+          "sources": [
+            {
+              "name": "智通财经｜债务上限触顶场景",
+              "url": "https://www.zhitongcaijing.com/content/detail/1533928.html",
+              "locator": "触限前后净发债放缓"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "上限问题解决后，机构认为供给压力可能换方向。赤字融资恢复，财政部还要把一般账户补回，两项资金需求叠加可能推升长端收益率。补库高峰过后，若增长和通胀同时放缓并强化降息预期，才有条件出现更持续的回落。",
+          "sources": [
+            {
+              "name": "智通财经｜供给变化及高峰后情景",
+              "url": "https://www.zhitongcaijing.com/content/detail/1533928.html",
+              "locator": "赤字融资与TGA补库叠加"
+            },
+            {
+              "name": "智通财经｜回落条件",
+              "url": "https://www.zhitongcaijing.com/content/detail/1533928.html",
+              "locator": "增长与通胀同步降温"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1533928.html",
+      "method": "editor-reviewed",
+      "evidenceType": "媒体转述"
+    },
+    "c06af998a93de69a": {
+      "guide": "舒默计划做完本届任期，2028年不再竞选。他离开后，纽约州参议院席位和参议院民主党领袖职务将分别产生继任者。",
+      "guideSources": [
+        {
+          "name": "NBC News｜舒默发布会全程",
+          "url": "https://www.youtube.com/watch?v=7RcsrfFZKaM",
+          "locator": "will retire and not seek re-election"
+        },
+        {
+          "name": "美联社｜两个政治位置",
+          "url": "https://apnews.com/article/4c278b5c35b94bc4aa6da82a6e9b6201",
+          "locator": "two political contests"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "纽约州联邦参议员查克·舒默12月6日在记者会上宣布，现有任期结束后不再参加2028年改选。民主党在中期选举后取得参议院多数，他计划按原定安排在次年1月担任多数党领袖，继续履行余下两年的职责。",
+          "sources": [
+            {
+              "name": "NBC News｜个人宣布",
+              "url": "https://www.youtube.com/watch?v=7RcsrfFZKaM",
+              "locator": "Senate majority leader-designate"
+            },
+            {
+              "name": "美联社｜计划留任至任期末",
+              "url": "https://apnews.com/article/4c278b5c35b94bc4aa6da82a6e9b6201",
+              "locator": "2028"
+            }
+          ]
+        },
+        {
+          "text": "他的决定引出两场不同的竞争。纽约州选民将选出下一名联邦参议员，参议院民主党议员则另行决定党团领导人。外界热议众议员奥卡西奥-科尔特斯可能竞逐纽约州席位，但此时能直接核实的是她公开肯定舒默的服务。",
+          "sources": [
+            {
+              "name": "美联社｜席位与党团领导分开竞争",
+              "url": "https://apnews.com/article/4c278b5c35b94bc4aa6da82a6e9b6201",
+              "locator": "Alexandria Ocasio-Cortez"
+            }
+          ]
+        },
+        {
+          "text": "舒默此前曾在党内领导权争议中受到提前公布去留的压力。CBS 报道，他当时说还在处理2027年的议程，没有确认是否参选。这次纽约记者会给出了明确的卸任安排，并非提前辞去手中的参议员席位。",
+          "sources": [
+            {
+              "name": "CBS｜党内背景与去留时间",
+              "url": "https://www.cbsnews.com/news/chuck-schumer-retiring-2028-senate-democrats/",
+              "locator": "focused on 2027"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.youtube.com/watch?v=7RcsrfFZKaM",
+      "method": "editor-reviewed"
+    },
+    "fe3b55afdcf8addb": {
+      "guide": "同一架战机有三个公开阶段，先确认飞行员获救，再排查友军误击，随后美军确认是另一架美机错误瞄准。事故调查仍在进行。",
+      "guideSources": [
+        {
+          "name": "美联社｜美国中央司令部最新通报",
+          "url": "https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c",
+          "locator": "incorrect targeting"
+        },
+        {
+          "name": "半岛电视台｜较早的搜救通报",
+          "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape",
+          "locator": "exact cause"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国中央司令部周日通报，一架在霍尔木兹海峡附近执行任务的 F-16 周五坠毁，直接原因是另一架美国军用飞机错误瞄准。美联社援引一位美方官员确认战机遭美军火力击中。美军仍在调查事故，飞行员已经获救，状态良好。",
+          "sources": [
+            {
+              "name": "美联社｜美国中央司令部最新通报",
+              "url": "https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c",
+              "locator": "a full investigation"
+            }
+          ]
+        },
+        {
+          "text": "在周日通报之前，美方最初公开的是飞行员紧急弹射及获救。特朗普当时说还不能判断飞机是被击中还是发生故障。此后美国媒体援引熟悉初步审查的人士说，友军误击是重点调查方向。周日声明把这一方向提升为美国军方公开确认的原因。",
+          "sources": [
+            {
+              "name": "半岛电视台｜早期救援报道",
+              "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape",
+              "locator": "technical problem"
+            },
+            {
+              "name": "半岛电视台｜较早调查阶段",
+              "url": "https://www.aljazeera.com/news/2026/12/6/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire",
+              "locator": "initial US review"
+            },
+            {
+              "name": "美联社｜最新通报",
+              "url": "https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c",
+              "locator": "another American aircraft"
+            }
+          ]
+        },
+        {
+          "text": "伊朗官方在美方公布这一归因之前也曾指向友军误击，该说法当时缺少公开证据。美联社报道，美国海军在2024年12月也有过一艘巡洋舰误击美方舰载机的事故。前例只提供背景，不能解读为两起事故的失误原因相同。",
+          "sources": [
+            {
+              "name": "半岛电视台｜伊朗说法",
+              "url": "https://www.aljazeera.com/news/2026/12/6/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire",
+              "locator": "not produced evidence"
+            },
+            {
+              "name": "美联社｜历史事故背景",
+              "url": "https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c",
+              "locator": "USS Gettysburg"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://apnews.com/article/iran-hormuz-f16-friendly-fire-e422e4a81b3ca927623fa991d94f8b6c",
+      "method": "editor-reviewed"
+    },
+    "4ab49c675c2a6110": {
+      "guide": "中信证券的判断是流动性受限，主动降低组合波动，主要依据之一是稳健资金风险偏好受损，权益市场的短期增量主要来自既有融资盘回补。",
+      "guideSources": [
+        {
+          "name": "财联社",
+          "url": "https://www.cls.cn/detail/2554257",
+          "locator": "聚焦低波动的杠铃中段质量型组合作为打底配置"
+        },
+        {
+          "name": "财联社",
+          "url": "https://www.cls.cn/detail/2554257",
+          "locator": "短期权益市场增量主要来自存量融资盘回补"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "财联社转述中信证券晨会判断，内外流动性约束下，组合宜主动降波并侧重低波动的质量类底仓。",
+          "sources": [
+            {
+              "name": "财联社",
+              "url": "https://www.cls.cn/detail/2554257",
+              "locator": "聚焦低波动的杠铃中段质量型组合作为打底配置"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "稳健资金风险偏好受损，权益市场的短期增量主要来自既有融资盘回补。",
+          "sources": [
+            {
+              "name": "财联社",
+              "url": "https://www.cls.cn/detail/2554257",
+              "locator": "短期权益市场增量主要来自存量融资盘回补"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "海外加密资产波动及利率变化进一步增加流动性不确定性。",
+          "sources": [
+            {
+              "name": "财联社",
+              "url": "https://www.cls.cn/detail/2554257",
+              "locator": "加密货币巨震正放大边际流动性担忧"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.cls.cn/detail/2554257",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    },
+    "2176762a16de0d7d": {
+      "guide": "看2027年利率不能把机构预期与美联储决策混为一谈。12月会议及其经济预测有望更新官员的条件判断，券商对明年是否加息仍有分歧。",
+      "guideSources": [
+        {
+          "name": "美联储｜上次经济预测资料",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
+          "locator": "individual assumptions"
+        },
+        {
+          "name": "路透社｜券商预期调查",
+          "url": "https://www.investing.com/news/economy-news/factboxwall-st-brokerages-expect-fed-to-raise-rates-in-2027-as-inflation-persists-5064006",
+          "locator": "at least one 25-basis-point rate hike"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "路透社在议息前梳理了券商的2027年利率预测。该调查把通胀仍然偏高列为许多机构预期继续加息的理由，并提示华尔街并未形成完全一致的路径。各家机构的预判不是联邦公开市场委员会已经作出的未来决定。",
+          "sources": [
+            {
+              "name": "路透社｜券商预期调查",
+              "url": "https://www.investing.com/news/economy-news/factboxwall-st-brokerages-expect-fed-to-raise-rates-in-2027-as-inflation-persists-5064006",
+              "locator": "as inflation remains above"
+            }
+          ]
+        },
+        {
+          "text": "分歧在幅度和时点上都能看到。路透社的表格列出，美国银行预计1月和3月各加息一次，年末利率区间4.50%至4.75%。汇丰在同一张表中预计全年不加息，年末区间4.00%至4.25%。这两个数字是不同机构的情景，不能合并成联储承诺。",
+          "sources": [
+            {
+              "name": "路透社｜表格BofA Global Research与HSBC两行",
+              "url": "https://www.investing.com/news/economy-news/factboxwall-st-brokerages-expect-fed-to-raise-rates-in-2027-as-inflation-persists-5064006",
+              "locator": "BofA Global Research"
+            }
+          ]
+        },
+        {
+          "text": "用来对照的是美联储公布的9月经济预测表。预测由各位与会官员按各自认为适当的政策路径提交，其中的中位数是统计结果。12月经济预测若修订，与实际会议决议一样值得分别核对，尤其要看未来利率假设是否随通胀、就业和产出预期一起变化。",
+          "sources": [
+            {
+              "name": "美联储｜9月预测表说明和表一",
+              "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
+              "locator": "projected appropriate monetary policy"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
+      "method": "editor-reviewed"
+    },
+    "489711d06238ee05": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.ft.com/content/fc3f06dc-8c0b-472b-af3a-88be949a088c",
+      "limitation": "已确认《金融时报》评论的题名。正文受访问限制，尚无法核对作者谈及哪些盟友、政策条款与论据。",
+      "method": "editor-reviewed",
+      "inputHash": "e1c01af4be5da4fabd18"
+    },
+    "a8072121301235e0": {
+      "guide": "艾森科特已向总统报告组阁进展。接下来要看支持名单能否转化为议会信任票，表决此时尚未举行。",
+      "guideSources": [
+        {
+          "name": "美联社｜组阁通报及议会步骤",
+          "url": "https://apnews.com/article/israel-eisenkot-netanyahu-elections-government-knesset-7b8a0feab90305813016c9265ea93165",
+          "locator": "The Knesset"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "以色列反对派领导人加迪·艾森科特称，他已向总统伊萨克·赫尔佐格通报组成政府的计划。上次大选后，内塔尼亚胡阵营和反对派都没掌握议会多数。赫尔佐格将第一轮组阁机会交给艾森科特，他在期限届满前给总统打了电话。",
+          "sources": [
+            {
+              "name": "美联社｜总统通报",
+              "url": "https://apnews.com/article/israel-eisenkot-netanyahu-elections-government-knesset-7b8a0feab90305813016c9265ea93165",
+              "locator": "informed President Isaac Herzog"
+            }
+          ]
+        },
+        {
+          "text": "半岛电视台报道，艾森科特集结的四党组合拟以少数派政府方式起步，仍计划继续拉拢支持者。美联社指出，艾森科特的表述显示他可能争取阿拉伯政党在政府之外提供支持。参加内阁与在表决中支持属于两种安排。",
+          "sources": [
+            {
+              "name": "半岛电视台｜联盟构成",
+              "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/israel-coalition-live-eisenkot-reaches-agreement-to-form-new-government",
+              "locator": "four-party bloc"
+            },
+            {
+              "name": "美联社｜对外围支持的解读",
+              "url": "https://apnews.com/article/israel-eisenkot-netanyahu-elections-government-knesset-7b8a0feab90305813016c9265ea93165",
+              "locator": "outside support"
+            }
+          ]
+        },
+        {
+          "text": "议会须在通知后七天内就是否批准新政府投票。若获批准，才进入宣誓和权力交接。如果组阁失败，美联社报道，内塔尼亚胡仍可能获得下一轮组阁机会。因此这一则更新的实质是总统收到组阁通知，政府交接仍取决于此后的议会程序。",
+          "sources": [
+            {
+              "name": "美联社｜信任投票程序",
+              "url": "https://apnews.com/article/israel-eisenkot-netanyahu-elections-government-knesset-7b8a0feab90305813016c9265ea93165",
+              "locator": "within seven days"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://apnews.com/article/israel-eisenkot-netanyahu-elections-government-knesset-7b8a0feab90305813016c9265ea93165",
+      "method": "editor-reviewed"
+    },
+    "b48f69a0d6ceb783": {
+      "guide": "多哈论坛上确有新的区域合作接触。北欧、波罗的海国家与海合会首次举行外长会议，但欧盟代表仍将深化合作定位为对既有美方伙伴关系的补充。",
+      "guideSources": [
+        {
+          "name": "爱沙尼亚外交部｜多哈首次外长会议",
+          "url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-chairs-first-nordic-baltic-and-gulf-states-foreign-ministers-meeting",
+          "locator": "first-ever meeting"
+        },
+        {
+          "name": "Euronews｜欧盟代表访谈",
+          "url": "https://www.euronews.com/2026/12/06/eu-sees-a-new-era-in-europe-gulf-relations-and-turkey-calls-for-regional-security-self-rel",
+          "locator": "complement"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "爱沙尼亚外交部说，12月5日多哈论坛期间，北欧与波罗的海国家同海湾合作委员会举行了首次联合外长会议。与会方讨论霍尔木兹海峡等航道安全和关键基础设施，爱方将海湾局势同欧洲能源供应联系起来。新交流机制的成立与签署共同防务协议不同。",
+          "sources": [
+            {
+              "name": "爱沙尼亚外交部｜会议议题",
+              "url": "https://www.vm.ee/en/news/foreign-minister-tsahkna-chairs-first-nordic-baltic-and-gulf-states-foreign-ministers-meeting",
+              "locator": "safeguarding freedom of navigation"
+            }
+          ]
+        },
+        {
+          "text": "卡塔尔首相兼外交大臣在第二日论坛发言说，霍尔木兹海峡变化反映本地区面临的挑战，卡塔尔将继续推进外交斡旋并与欧洲、亚洲等地区伙伴合作。伊朗外长在论坛另提出海湾新的集体安全安排。这些提议来自不同参与者，论坛没有因此形成一个可以替代现有安全安排的共同方案。",
+          "sources": [
+            {
+              "name": "卡塔尔外交部｜首相兼外相讲话",
+              "url": "https://mofa.gov.qa/en/qatar/latest-articles/latest-news/details/2026/12/06/doha-forum-2026..-prime-minister-and-minister-of-foreign-affairs--qatar-continues-endeavors-to-enhance-security--stability-in-region",
+              "locator": "Strait of Hormuz"
+            },
+            {
+              "name": "半岛电视台｜伊朗外长完整访谈",
+              "url": "https://www.youtube.com/watch?v=FXZDaDqFQkc",
+              "locator": "collective security arrangements"
+            }
+          ]
+        },
+        {
+          "text": "欧盟海湾事务特别代表路易吉·迪马约接受 Euronews 采访时，把欧盟与海湾深化合作定位为补充美国的既有伙伴关系。要判断安全格局是否真的重组，可以进一步看外交会议是否产生持续机制，再看有关安全政策是否实际执行。",
+          "sources": [
+            {
+              "name": "Euronews｜欧盟海湾事务特别代表",
+              "url": "https://www.euronews.com/2026/12/06/eu-sees-a-new-era-in-europe-gulf-relations-and-turkey-calls-for-regional-security-self-rel",
+              "locator": "existing partnerships with the United States"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.vm.ee/en/news/foreign-minister-tsahkna-chairs-first-nordic-baltic-and-gulf-states-foreign-ministers-meeting",
+      "method": "editor-reviewed"
+    },
+    "e31a61d2ddbbfaea": {
+      "guide": "这次交易涉及安克创新增持和员工持股平台减资。除对价外，合同也为标的盈利显著下降约定了返款条件。",
+      "guideSources": [
+        {
+          "name": "中金公司核查意见（第5页）",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225710181.PDF#page=5",
+          "locator": "退回相应的转让价款"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "安克创新董事会审议通过一项少数股权收购。公司拟以自有资金115,315,274.52元收购员工持股平台海翼远致所持海翼智新2.0477%的股权，完成后安克创新持股将升至89.3104%。公告披露的是拟实施的收购，付款仍和工商变更登记挂钩。",
+          "sources": [
+            {
+              "name": "安克创新公告2026-092（第2页）",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225710180.PDF#page=2",
+              "locator": "115,315,274.52 元"
+            },
+            {
+              "name": "中金公司核查意见（第5页）",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225710181.PDF#page=5",
+              "locator": "10个工作日内"
+            }
+          ]
+        },
+        {
+          "text": "平台将在股权出售后同步安排减资。安克创新公告称，公司董事祝芳浩是海翼远致的有限合伙人，减资安排可能改变其出资比例，公司据此按关联交易审议，他在董事会上回避表决。公告同时列明，该事项在董事会权限内。",
+          "sources": [
+            {
+              "name": "安克创新公告2026-092（第2页）",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225710180.PDF#page=2",
+              "locator": "回避表决"
+            }
+          ]
+        },
+        {
+          "text": "转让价格参考收益法估值。核查意见披露，若海翼智新2026至2028年度的平均扣非净利润较2025年度的经审计扣非净利润下滑达到合同所列30%门槛，相关减资合伙人应按合同公式现金返还对应价款。该条款覆盖的是三年平均盈利下滑，不能用任一年的未审计利润判断。",
+          "sources": [
+            {
+              "name": "中金公司核查意见（第5页）",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225710181.PDF#page=5",
+              "locator": "未来三年年平均扣非净利润"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225710181.PDF#page=5",
+      "method": "editor-reviewed"
+    },
+    "2d1dec20350ec0d5": {
+      "guide": "这次公告涉及一艘商船。船舶受到何种影响及人员状况来自美军自己的说法，需要与海峡附近的其他军事消息分开读。",
+      "guideSources": [
+        {
+          "name": "美联社｜转述美国中央司令部",
+          "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+          "locator": "disabled a commercial tanker"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国中央司令部称，美军在阿曼湾使一艘试图突破美方对伊朗港口封锁的商船失去动力。美联社转述该司令部通报，船名是 M/T Fogas，悬挂安哥拉旗。船的状态和美军判断的航行性质都来自美方通报。",
+          "sources": [
+            {
+              "name": "美联社｜转述美方行动通报",
+              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+              "locator": "M/T Fogas"
+            }
+          ]
+        },
+        {
+          "text": "美军说，未收到船员受伤的报告，所公布的行动结果是船舶失去动力。公开报道未独立确认船员情况，也未把船舶描述为沉没。这些差异关系到如何理解事发程度。",
+          "sources": [
+            {
+              "name": "美联社｜人员状态和船舶状况",
+              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+              "locator": "no reported injuries"
+            }
+          ]
+        },
+        {
+          "text": "该消息发生在美国与伊朗围绕霍尔木兹海峡及邻近水域持续对峙之际。同日报道中另有针对海峡航运的地区外交表态。它们提供背景，不能自动证明商船的具体航程，也不能视为与这艘船直接相关的新行动。",
+          "sources": [
+            {
+              "name": "美联社｜地区背景",
+              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+              "locator": "crucial waterway for the energy trade"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+      "method": "editor-reviewed"
+    }
+  }
+}

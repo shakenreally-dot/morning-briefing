@@ -76,6 +76,7 @@
   /* Signature Warm Coral Accent (used with strict restraint) */
   --accent-coral: #cc785c;
   --accent-coral-active: #a9583e;
+  --accent-coral-deep: #9c4a30;
   --accent-coral-tint: rgba(204, 120, 92, 0.11);
   --accent-teal: #5db8a6;
   --accent-amber: #c78636;
@@ -84,6 +85,8 @@
   /* Unified Broadsheet Typography: Roman (Latin/Digits) + Songti (CJK) */
   --font-editorial:
     "NewspaperRoman", "Times New Roman", "Songti SC", "Noto Serif SC", "STSong", "SimSun", Georgia, serif;
+  --font-ui:
+    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-display: var(--font-editorial);
   --font-serif-cn: var(--font-editorial);
   --font-sans: var(--font-editorial);

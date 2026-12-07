@@ -1,0 +1,757 @@
+{
+  "date": "2026-12-04",
+  "articles": {
+    "6c88cc0705e85188": {
+      "guide": "与本周早些时候众议院闭门追问相比，这次新增的是参议院公开证词。黄仁勋把监管难题放在整机转售链条上，议员则追问公司能否识别最终用户。",
+      "guideSources": [
+        {
+          "name": "美国参议院银行委员会听证",
+          "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+          "locator": "Oversight of U.S. Export Controls"
+        },
+        {
+          "name": "听证记录转录",
+          "url": "https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026",
+          "locator": "sources of leakages"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国参议院银行委员会12月3日举行公开听证，证人是英伟达首席执行官黄仁勋。质询聚焦美国出口管制的执行。黄仁勋承认相信有人把搭载英伟达芯片的计算机走私到中国，并表示企业即使声称其直接销售合规，也有必要和政府一起查最终流向。",
+          "sources": [
+            {
+              "name": "美国参议院银行委员会听证",
+              "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+              "locator": "Jensen Huang"
+            },
+            {
+              "name": "听证转录约38分30秒",
+              "url": "https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026",
+              "locator": "computers are being smuggled"
+            }
+          ]
+        },
+        {
+          "text": "黄仁勋解释，英伟达把芯片卖给整机企业，整机企业组装后再卖给数据中心或云服务商。芯片因此可能经过几道转手才抵达最终用户。他在后段质询还提出，要跟踪更下游的分销，需要芯片位置核验技术和政府掌握的信息。技术提议本身尚不能证明具体货物的去向。",
+          "sources": [
+            {
+              "name": "听证记录转录约38分、132分",
+              "url": "https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026",
+              "locator": "many layers down"
+            },
+            {
+              "name": "TechCrunch｜公开听证报道",
+              "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
+              "locator": "supply chain"
+            }
+          ]
+        },
+        {
+          "text": "参议员科尔特斯·马斯托直接问过公司是否遵守美国管制。黄仁勋答称一直遵守。同一场听证中既有企业的合规主张，也有议员的质疑。两者合在一起说明争议在哪里，依然不构成独立调查结论。",
+          "sources": [
+            {
+              "name": "听证记录转录约100分36秒",
+              "url": "https://longscribe.com/transcripts/jensen-huang-senate-banking-hearing-export-controls-december-3-2026",
+              "locator": "fully at all times"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+      "method": "editor-reviewed"
+    },
+    "c27e2e92c90b8d93": {
+      "guide": "伊朗军方发出的说法带有明确条件，即伊朗自身能源设施如果遇袭，才会报复。它和实际发生的攻击、海峡运输变化是不同证据。",
+      "guideSources": [
+        {
+          "name": "路透社｜伊朗军方表述",
+          "url": "https://economictimes.indiatimes.com/news/defence/iran-threatens-to-destroy-regional-energy-infrastructure-if-its-own-facilities-are-attacked/articleshow/136398286.cms",
+          "locator": "if Iranian power plants"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "路透社说，伊朗武装部队总参谋长阿里·阿卜杜拉希警告，假如伊朗发电、供气或炼油设施遭到攻击，美方及地区其他经济体可能面对伊朗针对区域能源设施的报复。这是伊朗军方负责人提出的条件性威胁，报道并未宣布威胁已经付诸行动。",
+          "sources": [
+            {
+              "name": "路透社｜条件性报复声明",
+              "url": "https://economictimes.indiatimes.com/news/defence/iran-threatens-to-destroy-regional-energy-infrastructure-if-its-own-facilities-are-attacked/articleshow/136398286.cms",
+              "locator": "Ali Abdollahi"
+            }
+          ]
+        },
+        {
+          "text": "该表态出现前，伊朗议长也公开谈到海湾能源运输可能受冲突波及。《时代》分别记录了议长与军方负责人表态，两人的警告来自不同场合。阿卜杜拉希还以假设语气描述海峡通航，因此不能把引语读作已下令关闭海峡。",
+          "sources": [
+            {
+              "name": "《时代》｜伊朗政界与军方表态",
+              "url": "https://time.com/article/2026/12/03/iran-us-strait-hormuz-fighting-war-blockade-trump/",
+              "locator": "Parliament Speaker Mohammad Bagher Ghalibaf"
+            }
+          ]
+        },
+        {
+          "text": "《时代》报道，美方官员同时强调对伊朗施加经济压力，并认为不需要恢复大规模军事行动。双方对局势的公开说法应分别归属。要判断最终对地区供给的影响，仍须看设施是否遇袭和航运能否继续。",
+          "sources": [
+            {
+              "name": "《时代》｜美方表述",
+              "url": "https://time.com/article/2026/12/03/iran-us-strait-hormuz-fighting-war-blockade-trump/",
+              "locator": "economic pressure"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://economictimes.indiatimes.com/news/defence/iran-threatens-to-destroy-regional-energy-infrastructure-if-its-own-facilities-are-attacked/articleshow/136398286.cms",
+      "method": "editor-reviewed"
+    },
+    "7b65c76202369a6a": {
+      "guide": "标普500近乎持平，道指下跌，半导体指数却明显上涨。看这期收盘，应区分宽基指数、科技权重和个股走势。",
+      "guideSources": [
+        {
+          "name": "美联社｜周四收盘统计",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+          "locator": "7,405.98"
+        },
+        {
+          "name": "彭博社｜新浪财经刊载",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml",
+          "locator": "费城半导体指数"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "12月3日美股收盘，标普500报7,405.98点，小涨约0.1%，道琼斯工业平均指数则下跌约0.2%。纳斯达克综合指数上涨约0.3%。三项指数虽然在同一时点收盘，成分股不同，方向并不一致。",
+          "sources": [
+            {
+              "name": "美联社｜美国主要指数日结",
+              "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+              "locator": "The Nasdaq composite"
+            }
+          ]
+        },
+        {
+          "text": "彭博的市场报道用另一项指数观察科技行业。纳斯达克100指数上涨0.9%，费城半导体指数上涨3.9%。莱迪思半导体上涨约18%，英伟达却收跌。行业指数的上涨因此不能用来推断每家主要芯片公司的表现。",
+          "sources": [
+            {
+              "name": "彭博社｜新浪财经刊载",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml",
+              "locator": "莱迪思半导体"
+            }
+          ]
+        },
+        {
+          "text": "美联社还记录，原油价格走低，国债收益率日内波动，比特币退回到约两年前的水平。这说明风险资产当日并未同向。对收盘的核对以各市场自己的观测结果为准，不能用同一条行业消息解释所有价格变化。",
+          "sources": [
+            {
+              "name": "美联社｜跨资产当日变化",
+              "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+              "locator": "Treasury yields swung"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+      "method": "editor-reviewed"
+    },
+    "2518cfcb8c23c4e0": {
+      "guide": "12月3日美国短端国债收益率变化不大，10年期官方平价收益率上移至5.08%。看日内走势时要把期货价格与财政部的日度收益率区分开。",
+      "guideSources": [
+        {
+          "name": "美国财政部｜2026年每日国债平价收益率",
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve",
+          "locator": "12/03/2026"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国财政部的日度收益率记录显示，12月3日2年期平价收益率为4.86%，10年期为5.08%。这些是按固定期限编制的市场收益率，不是某一次国债拍卖的中标价格。",
+          "sources": [
+            {
+              "name": "美国财政部｜12月3日数据及编制说明",
+              "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve",
+              "locator": "CMT yield values"
+            }
+          ]
+        },
+        {
+          "text": "交易时段内价格上下波动。美联社记录国债收益率日内震荡，芝商所的市场回顾称10年期收益率先触及约5.10%后回落，仍较前一日上升约1个基点。短端变化较小，说明不同期限并没有同步移动。",
+          "sources": [
+            {
+              "name": "芝商所｜12月3日美债期货市场回顾",
+              "url": "https://www.youtube.com/watch?v=0ml5A8PWNRQ",
+              "locator": "rose one basis point to 5.08%"
+            },
+            {
+              "name": "美联社｜周四市场日结",
+              "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+              "locator": "Treasury yields swung"
+            }
+          ]
+        },
+        {
+          "text": "芝商所称10年期国债期货当日继续走低，分析把本周变动与就业数据及交易员对较紧政策的预期联系在一起。该解释属于行情分析。实际收益率和未来美联储决定仍应从不同来源核对。",
+          "sources": [
+            {
+              "name": "芝商所｜期货表现与政策预期",
+              "url": "https://www.youtube.com/watch?v=0ml5A8PWNRQ",
+              "locator": "tighter policy stance"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve",
+      "method": "editor-reviewed"
+    },
+    "a2172da45cf64e95": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpu9731929.shtml"
+    },
+    "2a29e29c4862ae6c": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/e0407c02-32b8-4974-9b20-6172fe6587a3?syn-25a6b1a6=1"
+    },
+    "3536a8cadcdfd28c": {
+      "guide": "英伟达的量子计算发布涉及纠错解码、设备校准和带噪声仿真。三个例子分别测的是经典侧吞吐、设备运行和模拟规模，应用进度也各不相同。",
+      "guideSources": [
+        {
+          "name": "英伟达 GTC｜纠错解码章节",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+          "locator": "Accelerating Error Correction"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "量子纠错把信息分布到多枚物理量子比特，以构造更可靠的逻辑量子比特。经典计算设备负责读取测量结果并判断应怎样纠错。英伟达公布，同一块 Blackwell GPU 在 Gross 码对比测试中采用更新后的 CUDA-Q QEC 软件，解码吞吐量为所比较方案的六倍。这个倍数衡量的是该基准的解码吞吐量。",
+          "sources": [
+            {
+              "name": "英伟达 GTC｜纠错原理",
+              "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+              "locator": "Making Qubits Reliable"
+            },
+            {
+              "name": "英伟达 GTC｜基准测试口径",
+              "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+              "locator": "6x the decoding throughput"
+            }
+          ]
+        },
+        {
+          "text": "合作演示各自处理了不同问题。Quantinuum 通过 NVQLink 接入 GPU，在 Helios 处理器上演示实时解码，英伟达称演示提高了逻辑保真度。Atom Computing 则用 Ising 校准模型为中性原子硬件构建代理，演示设备状态漂移后如何自动诊断和恢复校准。",
+          "sources": [
+            {
+              "name": "英伟达 GTC｜实时解码实验",
+              "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+              "locator": "Helios quantum processor"
+            },
+            {
+              "name": "英伟达 GTC｜校准演示",
+              "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+              "locator": "Atom Computing"
+            }
+          ]
+        },
+        {
+          "text": "英伟达还与于利希超级计算中心合作，在 JUPITER 经典超算上模拟 104 个有噪声的量子比特，用来评估制备容错计算所需特殊量子态的技术。演讲把带噪仿真定位在实物制造前评估方案，实际硬件能否获得相应的资源节约仍需检验。",
+          "sources": [
+            {
+              "name": "英伟达 GTC｜仿真章节",
+              "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+              "locator": "simulated 104 qubits"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+      "method": "editor-reviewed"
+    },
+    "75e5dd0c4a7c72c1": {
+      "guide": "谷歌把会话中临时下达的系统指令放到当前轮，前面已经缓存的历史因此可以继续利用。首批开放范围是 Gemini 4 的 Interactions API 公测。",
+      "guideSources": [
+        {
+          "name": "Google 产品公告｜支持范围",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "locator": "all Gemini 4 models"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "谷歌于 12 月 3 日开放中途更新系统指令的预览。此前如果直接改写会话开头的系统指令或工具定义，缓存会失效。通过普通用户消息下达临时规则虽可保留缓存，指令优先级却和顶层规则不同。新接口提供了专门的系统步骤，保留已有会话缓存，并以系统指令的优先级处理当轮变更。",
+          "sources": [
+            {
+              "name": "Google 产品公告｜原有做法及优先级",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+              "locator": "two workarounds"
+            }
+          ]
+        },
+        {
+          "text": "应用可用上一轮互动编号接续会话，在当轮用户输入前插入一个 system_input 步骤，会话开头的顶层指令可保持原样。新的系统步骤留在可查询的会话记录里，持续影响后续轮次。同一事项出现冲突时，谷歌称模型优先采用较新的系统指令。",
+          "sources": [
+            {
+              "name": "Google 产品公告｜步骤顺序与效力",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+              "locator": "previous_interaction_id"
+            },
+            {
+              "name": "Google 产品公告｜会话记录",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+              "locator": "audit and debug"
+            }
+          ]
+        },
+        {
+          "text": "工具变更可以和文字指令放在同一系统步骤。预览目前覆盖函数工具的增删，MCP 服务工具仍在该功能的支持范围之外。系统步骤中的新增文本按标准输入费率计价，前面的历史仍符合缓存费率条件。",
+          "sources": [
+            {
+              "name": "Google 产品公告｜函数工具范围",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+              "locator": "added_tools"
+            },
+            {
+              "name": "Google 产品公告｜计费",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+              "locator": "standard input token rates"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "method": "editor-reviewed"
+    },
+    "0b6313efb14d27ab": {
+      "guide": "花旗的判断是公用事业偏好核电、风电和上游燃气，主要依据之一是花旗预计冬季供暖季煤价仍高，对燃煤电厂的燃料成本保持谨慎。",
+      "guideSources": [
+        {
+          "name": "新浪财经转载花旗研报报道",
+          "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+          "locator": "偏好核电、风电及上游燃气股"
+        },
+        {
+          "name": "新浪财经转载花旗研报报道",
+          "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+          "locator": "单位燃料成本上升"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "花旗偏好中国公用事业板块中的核电、风电和上游燃气股。",
+          "sources": [
+            {
+              "name": "新浪财经转载花旗研报报道",
+              "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+              "locator": "偏好核电、风电及上游燃气股"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "花旗预计冬季供暖季煤价仍高，对燃煤电厂的燃料成本保持谨慎。",
+          "sources": [
+            {
+              "name": "新浪财经转载花旗研报报道",
+              "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+              "locator": "单位燃料成本上升"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "光伏下游需求偏弱，燃气需求亦回落。",
+          "sources": [
+            {
+              "name": "新浪财经转载花旗研报报道",
+              "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+              "locator": "下游需求疲弱"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    },
+    "826ef9426116b1d1": {
+      "guide": "12 月初第二场冬季风暴淹入加沙营地，医院也有科室停运。联合国的入冬前评估提供了两个背景数字，已送达家庭的安置援助覆盖多少，境外又还有多少帐篷待进入。",
+      "guideSources": [
+        {
+          "name": "半岛电视台｜营地及医院进水",
+          "url": "https://www.aljazeera.com/news-analysis/2026/12/3/tragedy-rains-flood-tents-hospitals-in-gaza-amid-israeli-aid-curbs",
+          "locator": "Nasser Hospital"
+        },
+        {
+          "name": "联合国人道协调厅｜冬季安置章节",
+          "url": "https://www.ochaopt.org/content/humanitarian-situation-report-3-december-2026",
+          "locator": "167,300 tents in the pipeline"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "12 月 2 日起，大雨和强风使一些流离失所者营地再次积水。半岛电视台在加沙城走访发现，有居民的帐篷进水后险些倒塌，有家庭用水桶舀出混有污水的积水。美国广播公司向家属核对，一名五岁男孩当天在南部汗尤尼斯的积水中溺亡。",
+          "sources": [
+            {
+              "name": "半岛电视台｜加沙城营地",
+              "url": "https://www.aljazeera.com/news-analysis/2026/12/3/tragedy-rains-flood-tents-hospitals-in-gaza-amid-israeli-aid-curbs",
+              "locator": "Atti Siam"
+            },
+            {
+              "name": "美国广播公司｜汗尤尼斯遇难者",
+              "url": "https://abcnews.com/International/flooding-gaza-leaves-5-year-boy-dead-thousands/story?id=138647727",
+              "locator": "drowning in floodwater"
+            }
+          ]
+        },
+        {
+          "text": "积水同时波及医疗设施。半岛电视台报道，汗尤尼斯纳赛尔医院因进水暂停了急诊和放射科服务。该台还采访到，排污和排水基础设施受损令营地更易受污水混入洪水影响。无国界医生在风暴前的简报已记录帐篷潮湿、保暖不足对居民健康造成的压力。",
+          "sources": [
+            {
+              "name": "半岛电视台｜医院与排水",
+              "url": "https://www.aljazeera.com/news-analysis/2026/12/3/tragedy-rains-flood-tents-hospitals-in-gaza-amid-israeli-aid-curbs",
+              "locator": "radiology services"
+            },
+            {
+              "name": "无国界医生｜冬季简报",
+              "url": "https://www.msf.org/israeli-aid-obstruction-exposes-people-illness-gaza-enters-another-harsh-winter",
+              "locator": "damp, wet conditions"
+            }
+          ]
+        },
+        {
+          "text": "联合国人道协调厅 12 月 3 日披露，截至 11 月 25 日，实际送达家庭的援助只覆盖冬季最低安置需求金额的约一成。截至 11 月 29 日，另有约 16.73 万顶帐篷还在加沙境外的供货环节。人道协调厅指出，耐用庇护所也依赖建材和设备准入，才能少靠应急帐篷反复替换。",
+          "sources": [
+            {
+              "name": "联合国人道协调厅｜冬季安置章节",
+              "url": "https://www.ochaopt.org/content/humanitarian-situation-report-3-december-2026",
+              "locator": "167,300 tents in the pipeline"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.aljazeera.com/news-analysis/2026/12/3/tragedy-rains-flood-tents-hospitals-in-gaza-amid-israeli-aid-curbs",
+      "method": "editor-reviewed"
+    },
+    "e371d90fc56ed95e": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss"
+    },
+    "e6df5e6c477acd58": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/politics/policy/the-six-key-takeaways-from-jensen-huangs-capitol-hill-grilling-7a01c1a4?mod=rss_worldnews"
+    },
+    "d9d24f305d3579a8": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html"
+    },
+    "845428efb4907e59": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/rubio-told-nato-officials-russia-isnt-serious-about-peace-in-ukraine-8d4afd14?mod=rss_worldnews"
+    },
+    "92d8d18dab6c27bb": {
+      "guide": "卫生协调机制确认中断的是 40 家医疗设施的世卫组织资助燃油配给。医院随后削减手术、供氧等服务，发电机维护物资还存在另一重短缺。",
+      "guideSources": [
+        {
+          "name": "世卫组织全球卫生协调机制｜12 月 3 日通报",
+          "url": "https://healthcluster.who.int/newsroom/news/item/03-12-2026-gaza-without-power-lifesaving-care-cannot-continue",
+          "locator": "40 health facilities"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "12 月 2 日，因资金短缺，向加沙 40 家医疗设施提供的世卫组织资助燃油配给停止。卫生协调机制次日估算，要维持这部分燃油供应，每月需要约 170 万美元。该机制把重症监护、新生儿护理、透析、急诊手术和制氧列为燃料储备耗尽前最需要保住的服务。",
+          "sources": [
+            {
+              "name": "世卫组织全球卫生协调机制｜供油缺口及影响",
+              "url": "https://healthcluster.who.int/newsroom/news/item/03-12-2026-gaza-without-power-lifesaving-care-cannot-continue",
+              "locator": "US$1.7 million per month"
+            }
+          ]
+        },
+        {
+          "text": "半岛电视台援引加沙卫生部门的应急方案称，手术室服务能力和制氧产量计划各削减一半，预约手术暂停，急诊及救命手术保留，影像设备也受到限用。卫生部门当时估计，这些节约措施能让最低限度服务多维持约五至六天。",
+          "sources": [
+            {
+              "name": "半岛电视台｜卫生部门应急方案",
+              "url": "https://www.aljazeera.com/news/2026/12/3/gaza-hospitals-face-fuel-crisis-as-patients-lives-hang-in-the-balance",
+              "locator": "five to six days"
+            },
+            {
+              "name": "半岛电视台｜手术与制氧缩减",
+              "url": "https://www.aljazeera.com/news/2026/12/3/gaza-hospitals-face-fuel-crisis-as-patients-lives-hang-in-the-balance",
+              "locator": "halving oxygen production"
+            }
+          ]
+        },
+        {
+          "text": "应急材料还单列了机油和备件不足。卫生协调机制报告，在它检查的 47 台卫生部门发电机中，20 台已超过建议的换油周期。这个问题也影响燃油资助覆盖范围之外的设备和医疗运输，意味着到货的燃料仍需要能够持续运转的设施才能转化为实际供电。",
+          "sources": [
+            {
+              "name": "卫生协调机制应急简报｜文件第 3 页，机油与发电机",
+              "url": "https://healthcluster.who.int/docs/librariesprovider16/meeting-reports/opt-health-cluster-fuel-engineoil-031226.pdf#page=3",
+              "locator": "20 of 47"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://healthcluster.who.int/newsroom/news/item/03-12-2026-gaza-without-power-lifesaving-care-cannot-continue",
+      "method": "editor-reviewed"
+    },
+    "f43581ba71d5cd4c": {
+      "guide": "美国最高法院这次处理的是诉讼期间是否给予临时救济。命令拒绝暂缓适用缅因州入学接种规定，并记录两名大法官愿意对其中一名申请人准予请求。",
+      "guideSources": [
+        {
+          "name": "美国最高法院｜26A701 命令第 1 页",
+          "url": "https://www.supremecourt.gov/orders/courtorders/120326zr_bqm1.pdf#page=1",
+          "locator": "ORDER IN PENDING CASE"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "12 月 3 日，美国最高法院在 26A701 号案驳回临时禁令申请。申请先提交给负责该巡回区的杰克逊大法官，随后交由全院处理。命令记录，阿利托和戈萨奇愿意就家长詹姆斯·蔡尔兹的请求准予该申请。",
+          "sources": [
+            {
+              "name": "美国最高法院｜临时禁令申请裁定",
+              "url": "https://www.supremecourt.gov/orders/courtorders/120326zr_bqm1.pdf#page=1",
+              "locator": "Justice Alito and Justice Gorsuch"
+            }
+          ]
+        },
+        {
+          "text": "缅因州联邦地区法院的案情摘要记载，这场争议起于一名学生入读七年级时新增的两项接种要求，分别针对破伤风、白喉和百日咳，以及脑膜炎球菌。学校起初接受家庭将为孩子接种的书面保证，按州法的 90 天宽限期允许学生入学。家庭后来因此提起诉讼，依据美国宪法第一修正案质疑州法。",
+          "sources": [
+            {
+              "name": "缅因州联邦地区法院｜命令原第 4 页，案卷 PDF 第 10 页",
+              "url": "https://www.supremecourt.gov/DocketPDF/26/26A701/432597/20261112184034727_Appendix_to_Emergency_Application.pdf#page=10",
+              "locator": "ninety-day grace period"
+            },
+            {
+              "name": "缅因州联邦地区法院｜命令原第 5 页，案卷 PDF 第 11 页",
+              "url": "https://www.supremecourt.gov/DocketPDF/26/26A701/432597/20261112184034727_Appendix_to_Emergency_Application.pdf#page=11",
+              "locator": "First Amendment claims"
+            }
+          ]
+        },
+        {
+          "text": "从程序看，申请于 11 月 12 日提交，州方于 11 月 30 日作出回应，下级巡回法院案号为 26-2035。12 月 3 日的简短命令只决定紧急救济申请，本案所提州法违宪主张并未由这份命令作出实体裁决。",
+          "sources": [
+            {
+              "name": "美国最高法院｜申请、答复及下级法院案号",
+              "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a701.html",
+              "locator": "Case Numbers"
+            },
+            {
+              "name": "美国最高法院｜命令的裁定范围",
+              "url": "https://www.supremecourt.gov/orders/courtorders/120326zr_bqm1.pdf#page=1",
+              "locator": "application for writ of injunction"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.supremecourt.gov/orders/courtorders/120326zr_bqm1.pdf#page=1",
+      "method": "editor-reviewed"
+    },
+    "85e47cd61dacc1c7": {
+      "guide": "美国证交会的补充指引把代投授权拆成几个选择。顾问和客户可约定不代投、始终弃权，或选择按其他股东比例和转达基金持有人偏好等安排。",
+      "guideSources": [
+        {
+          "name": "美国证交会｜公告 2026-120",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers",
+          "locator": "pass-through voting"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国证交会于 12 月 2 日发布 IA-7041。它明确投资顾问可以和客户约定是否接受代理投票授权。针对采用被动策略的客户，文件列举的选择包括不接受任何事项的投票授权，仅接受弃权权限，或把权限限定在特定企业事项、事项类别或期间。",
+          "sources": [
+            {
+              "name": "美国证交会｜补充指引问题 1",
+              "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-04/html/2026-24680.htm",
+              "locator": "given period of time"
+            },
+            {
+              "name": "美国证交会｜指引发布公告",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers",
+              "locator": "supplementary guidance"
+            }
+          ]
+        },
+        {
+          "text": "镜像投票以其他股东已经投出的赞成、反对和弃权比例分配基金的票。穿透式投票则收集基金持有人选择的指引或偏好，再按安排反映到基金所持证券的投票中。文件也允许采用混合方式，例如只在指定企业议题上由顾问投票。",
+          "sources": [
+            {
+              "name": "美国证交会｜IA-7041 第 6 页，镜像及穿透投票",
+              "url": "https://www.sec.gov/files/rules/other/2026/ia-7041.pdf#page=6",
+              "locator": "Mirror Voting"
+            },
+            {
+              "name": "美国证交会｜IA-7041 第 7 页，混合授权",
+              "url": "https://www.sec.gov/files/rules/other/2026/ia-7041.pdf#page=7",
+              "locator": "Hybrid Voting Arrangements"
+            }
+          ]
+        },
+        {
+          "text": "这份文件仍要求顾问充分、公平地披露投票安排的范围，并取得客户知情同意。顾问一旦接受指定事项的投票授权，在该范围内作出投票判断仍须履行信义义务及相关投票规则。",
+          "sources": [
+            {
+              "name": "《联邦公报》｜客户同意",
+              "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-04/html/2026-24680.htm",
+              "locator": "scope of the voting arrangement"
+            },
+            {
+              "name": "《联邦公报》｜投票判断责任",
+              "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-04/html/2026-24680.htm",
+              "locator": "voting determinations with respect to such matters"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers",
+      "method": "editor-reviewed"
+    },
+    "bd12d14daf2854f1": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/russia/moscow-threatens-the-west-over-a-call-the-u-k-and-france-say-didnt-happen-2fdfb24c?mod=rss_worldnews"
+    },
+    "242574acc4961a74": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/6d63978d-d57e-4a5b-b154-3ffd97f4dc40?syn-25a6b1a6=1"
+    },
+    "8428008858747980": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html"
+    },
+    "d2473b0fef1d2773": {
+      "guide": "TechCrunch 并列了三家 B200 出租价格指标。同一型号的价格水平也各不相同，关键在于哪些交易进入指标、合同承诺有多长。",
+      "guideSources": [
+        {
+          "name": "TechCrunch｜算力租价数据",
+          "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+          "locator": "Platts US GPU compute price index"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "按 TechCrunch 12 月 3 日引用的数据，Ornn 的 B200 小时租价从三个月前的 6.38 美元升至 8.92 美元，SemiAnalysis 同期从 5.52 美元升至 6.62 美元。刚推出的标普 Platts 美国 GPU 算力指数报价为每小时 8.24 美元。报道中两个有三个月对照的序列方向一致，短租价格水平和涨幅各异。",
+          "sources": [
+            {
+              "name": "TechCrunch｜三家机构报价",
+              "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+              "locator": "8.92"
+            }
+          ]
+        },
+        {
+          "text": "这些指数数据大多来自专门出租算力的新兴云商。大型综合云商较常使用长期合同，因此不能从这一段短租市场直接推算全部成交。Silicon Data 在方法说明中也明确将其小时租价指数建立在非超大规模云商的协议上，再把协议条件调整到共同口径。",
+          "sources": [
+            {
+              "name": "TechCrunch｜样本覆盖",
+              "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+              "locator": "fragmented compute market"
+            },
+            {
+              "name": "Silicon Data｜租价指数定义",
+              "url": "https://www.silicondata.com/blog/gpu-rents-outrun-forward-curve-h100-b200",
+              "locator": "basis-adjusted"
+            }
+          ]
+        },
+        {
+          "text": "期限本身会改变同一指数中的价格。Silicon Data 的 11 月 29 日读数里，B200 即期租价为每小时 7.21 美元，锁定 12 个月的小时价为 6.72 美元，锁定 24 个月为 5.99 美元。后两项代表客户承诺一段租期的报价，比较价格时需要同时看合同期限。",
+          "sources": [
+            {
+              "name": "Silicon Data｜B200 各期限报价",
+              "url": "https://www.silicondata.com/blog/gpu-rents-outrun-forward-curve-h100-b200",
+              "locator": "B200 24-month term vs spot"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+      "method": "editor-reviewed"
+    },
+    "0d0a96041641b203": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html"
+    },
+    "a2b10d50ba1453f8": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html"
+    },
+    "f891ecc082348097": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/finance/currencies/ai-is-threatening-to-swallow-the-crypto-trade-b7b83c8e?mod=rss_markets_main"
+    }
+  }
+}

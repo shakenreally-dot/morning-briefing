@@ -1,4 +1,37 @@
-import type { SectionCode, SectionDefinition, Story } from '../types/news';
+import type {
+  BriefingSection,
+  BriefingSectionDefinition,
+  SectionCode,
+  SectionDefinition,
+  Story,
+} from '../types/news';
+
+export const BRIEFING_SECTIONS: BriefingSectionDefinition[] = [
+  {
+    key: 'finance',
+    code: 'A',
+    name: '金融与财经',
+    english: 'FINANCE & RESEARCH',
+    tagline: '宏观金融、三地收盘行情、交叉投行研报与今日券商晨会',
+    sourceSections: ['A2', 'A3'],
+  },
+  {
+    key: 'ai',
+    code: 'B',
+    name: '人工智能与科技',
+    english: 'AI & TECHNOLOGY',
+    tagline: '模型发布、产业监管、算力生态与 Arena 多领域盲测榜',
+    sourceSections: ['B1'],
+  },
+  {
+    key: 'world',
+    code: 'C',
+    name: '国际与时政',
+    english: 'WORLD & POLITICS',
+    tagline: '全球地缘动态、重点地区标注地图与要闻进展',
+    sourceSections: ['C1'],
+  },
+];
 
 export const SECTIONS: SectionDefinition[] = [
   {
@@ -118,4 +151,129 @@ export function extractLeadSentence(text: string): string {
     return text.slice(0, idx + 1);
   }
   return text.length > 78 ? `${text.slice(0, 76)}…` : text;
+}
+
+export function formatFlexibleTime(value?: string): string {
+  if (!value) return '';
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    const stamp = new Date(`${trimmed}T12:00:00+08:00`);
+    return Number.isNaN(stamp.valueOf()) ? trimmed : calendarFormatter.format(stamp);
+  }
+  const stamp = new Date(trimmed);
+  if (Number.isNaN(stamp.valueOf())) return trimmed;
+  return publishedFormatter.format(stamp);
+}
+
+export function mapStoryToBriefingSection(story: Story): BriefingSection {
+  if (story.section === 'A2' || story.section === 'A3') return 'finance';
+  if (story.section === 'B1') return 'ai';
+  if (story.section === 'C1') return 'world';
+  if (story.topic === 'AI') return 'ai';
+  if (story.topic === '政治') return 'world';
+  return 'finance';
+}
+
+export function getBriefingSectionMeta(key: BriefingSection): BriefingSectionDefinition {
+  return BRIEFING_SECTIONS.find((item) => item.key === key) ?? BRIEFING_SECTIONS[0];
+}
+
+export function getBriefingSectionStories(events: Story[], key: BriefingSection): Story[] {
+  return events.filter((story) => mapStoryToBriefingSection(story) === key);
+}
+
+export function getAdjacentBriefingSection(
+  current: BriefingSection,
+  delta: -1 | 1,
+): BriefingSectionDefinition | null {
+  const idx = BRIEFING_SECTIONS.findIndex((item) => item.key === current);
+  const nextIdx = idx + delta;
+  if (nextIdx < 0 || nextIdx >= BRIEFING_SECTIONS.length) return null;
+  return BRIEFING_SECTIONS[nextIdx];
+}
+
+function storyRankScore(story: Story, index: number): [number, number, number, number, number] {
+  const frontRank = typeof story.frontPageRank === 'number' ? story.frontPageRank : 999;
+  const importance = typeof story.importance === 'number' ? story.importance : 0;
+  const priority = typeof story.priority === 'number' ? story.priority : 0;
+  const score = typeof story.score === 'number' ? story.score : 0;
+  return [frontRank, -importance, -priority, -score, index];
+}
+
+function compareRankTuple(
+  a: [number, number, number, number, number],
+  b: [number, number, number, number, number],
+): number {
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return 0;
+}
+
+function storyIdentityKey(story: Story): string {
+  return story.eventId || story.id;
+}
+
+/**
+ * Daily Briefing reading-order selector:
+ * 1. Lead headline: #1 front-page lead (or highest editorial priority).
+ * 2. Cross-section Top 3: pick 3 non-repeating stories excluding Lead,
+ *    preferring 1 top story from each of the 3 unified sections (Finance, AI, World)
+ *    before filling any empty slot from remaining highest-ranked stories.
+ */
+export function selectDailyLeadAndTop3(events: Story[]): {
+  lead: Story | null;
+  top3: Story[];
+} {
+  if (!events.length) return { lead: null, top3: [] };
+
+  const ranked = events
+    .map((story, index) => ({ story, rank: storyRankScore(story, index) }))
+    .sort((a, b) => compareRankTuple(a.rank, b.rank));
+
+  const lead = ranked[0].story;
+  const usedKeys = new Set<string>([storyIdentityKey(lead), lead.id]);
+
+  const remaining = ranked.filter(({ story }) => {
+    const key = storyIdentityKey(story);
+    if (usedKeys.has(key) || usedKeys.has(story.id)) return false;
+    return true;
+  });
+
+  const picked: Array<{ story: Story; rank: [number, number, number, number, number] }> = [];
+  const sectionOrder: BriefingSection[] = ['finance', 'ai', 'world'];
+
+  // First pass: pick top editorial candidate from each of the 3 unified sections
+  for (const sec of sectionOrder) {
+    const candidate = remaining.find(({ story }) => {
+      const key = storyIdentityKey(story);
+      return (
+        !usedKeys.has(key) &&
+        !usedKeys.has(story.id) &&
+        mapStoryToBriefingSection(story) === sec
+      );
+    });
+    if (candidate) {
+      picked.push(candidate);
+      usedKeys.add(storyIdentityKey(candidate.story));
+      usedKeys.add(candidate.story.id);
+    }
+  }
+
+  // Second pass: if fewer than 3 (e.g., an issue lacks stories in one section), fill cleanly
+  for (const candidate of remaining) {
+    if (picked.length >= 3) break;
+    const key = storyIdentityKey(candidate.story);
+    if (usedKeys.has(key) || usedKeys.has(candidate.story.id)) continue;
+    picked.push(candidate);
+    usedKeys.add(key);
+    usedKeys.add(candidate.story.id);
+  }
+
+  picked.sort((a, b) => compareRankTuple(a.rank, b.rank));
+  return {
+    lead,
+    top3: picked.slice(0, 3).map((item) => item.story),
+  };
 }

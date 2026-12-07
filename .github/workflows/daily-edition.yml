@@ -80,23 +80,56 @@ jobs:
           python3 scripts/daily_pipeline.py --issue-date "$TARGET_DATE" --cutoff-at "$EDITORIAL_CUTOFF" --window-hours "$WINDOW_HOURS"
           python3 scripts/check_publication.py archive
 
-      - name: Commit the completed edition to main
-        if: steps.plan.outputs.state == 'collect'
+      - name: Prepare this edition's Workbench reading and broker reports
         env:
           TARGET_DATE: ${{ steps.plan.outputs.target }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: |
-          git config user.name "morning-brief-bot"
-          git config user.email "bot@morning-briefing.local"
-          git add public/data public/media data/archive.sqlite3
-          git commit -m "edition: daily publish $TARGET_DATE"
-          git push origin HEAD:main
-          printf -- '- 已入仓：%s · `%s`\n' "$TARGET_DATE" "$(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/daily_reading.py --date "$TARGET_DATE"
+          if ! python3 scripts/broker_mornings.py --date "$TARGET_DATE"; then
+            echo "::warning::Broker sources could not be refreshed; retaining verified reports and pending slots."
+            python3 scripts/broker_mornings.py --date "$TARGET_DATE" --offline
+          fi
+
+      - name: Refresh current Workbench features
+        uses: ./.github/actions/workbench-features
+
+      - name: Commit the edition and Workbench changes
+        id: sync
+        env:
+          TARGET_DATE: ${{ steps.plan.outputs.target }}
+          EDITION_STATE: ${{ steps.plan.outputs.state }}
+        run: |
+          if ! git check-ignore -q -- public/data/workbench/features.json; then
+            echo '::error::Generated AIHOT content must stay outside the Git archive.'
+            exit 1
+          fi
+          git add -- public/data public/media data/archive.sqlite3
+          if ! git diff --cached --quiet; then
+            git config user.name "morning-brief-bot"
+            git config user.email "bot@morning-briefing.local"
+            if test "$EDITION_STATE" = collect; then
+              git commit -m "edition: daily publish $TARGET_DATE"
+            else
+              git commit -m "news: refresh Workbench $TARGET_DATE"
+            fi
+            git push origin HEAD:main
+            printf -- '- 已入仓：%s · `%s`\n' "$TARGET_DATE" "$(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          elif test "$EDITION_STATE" = deploy; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/check_publication.py updates --target "$TARGET_DATE"
+          fi
 
       - name: Publish archive and verify public pages
-        if: steps.plan.outputs.state == 'collect' || steps.plan.outputs.state == 'deploy'
+        if: steps.sync.outputs.publish == 'true'
         uses: ./.github/actions/publish-pages
         with:
           target: ${{ steps.plan.outputs.target }}
+          features-prepared: 'true'
 
       - name: Report publication failure
         if: failure()

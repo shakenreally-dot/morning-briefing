@@ -1,0 +1,310 @@
+{
+  "date": "2026-11-28",
+  "articles": {
+    "52093f454fd05226": {
+      "guide": "欧洲央行同月推进了两件市场基础设施事项。瑞典加入T2针对清算结算，分布式账本资产新规针对央行融资可用的抵押品。",
+      "guideSources": [
+        {
+          "name": "欧洲央行｜11月理事会决定",
+          "url": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+          "locator": "Agreement for Sweden to join T2"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "欧洲央行11月25日宣布，与瑞典中央银行签署T2货币参与协议。T2是欧洲央行体系的实时全额结算系统，协议让瑞典能够接入该设施。这里的参与协议针对支付结算基础设施，不等同于瑞典加入欧元区。",
+          "sources": [
+            {
+              "name": "欧洲央行｜瑞典参与协议公告",
+              "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
+              "locator": "real-time gross settlement"
+            }
+          ]
+        },
+        {
+          "text": "理事会另在11月19日批准一项有关抵押品的决定。根据欧盟试点制度获许可的分布式账本平台所发行的部分可交易资产，在可通过T2S接入且符合欧洲央行体系条件时，可用于央行信用操作抵押。欧洲央行将生效时间安排在2027年6月。",
+          "sources": [
+            {
+              "name": "欧洲央行｜合格抵押品公告",
+              "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261123~76b6f57b74.en.html",
+              "locator": "June 2027"
+            },
+            {
+              "name": "欧洲央行｜11月理事会决定",
+              "url": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+              "locator": "reachable via TARGET2-Securities"
+            }
+          ]
+        },
+        {
+          "text": "欧洲央行把抵押品决定归入分阶段路标。先接受满足现有结算接入条件的资产，再探索能否涵盖完全在分布式账本网络上发行和结算的证券。这意味着资产使用了新技术，并不能单独证明它已经具备抵押资格。",
+          "sources": [
+            {
+              "name": "欧洲央行｜抵押品决定及后续路线",
+              "url": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+              "locator": "entirely on DLT networks"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+      "method": "editor-reviewed"
+    },
+    "0f544bb0e52f2177": {
+      "guide": "规模以上工业企业利润前十个月同比增长16%，电子行业贡献较大。总利润走高的同时，公用事业口径下的利润仍然同比下降。",
+      "guideSources": [
+        {
+          "name": "国家统计局｜工业企业利润解读",
+          "url": "https://www.stats.gov.cn/sj/sjjd/202611/t20261127_1965950.html",
+          "locator": "电子行业对利润增长支撑作用明显"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "国家统计局发布的数据按可比口径计算，2026年1至10月规模以上工业企业利润总额67,373.6亿元，同比增长16.0%。其中10月单月增速为20.1%。月度和累计读数的期间不一样，比较变化时应分开。",
+          "sources": [
+            {
+              "name": "国家统计局｜利润发布和附注二",
+              "url": "https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261127_1965949.html",
+              "locator": "10月份，规模以上工业企业利润同比增长20.1%"
+            }
+          ]
+        },
+        {
+          "text": "行业利润出现分化。国家统计局解读称，前十个月电子行业利润翻倍，对规模以上工业利润增速贡献9.7个百分点。同期采矿业和制造业利润同比上升，电力、热力、燃气及水生产供应业则同比下降14.8%。",
+          "sources": [
+            {
+              "name": "国家统计局｜行业和贡献拆分",
+              "url": "https://www.stats.gov.cn/sj/sjjd/202611/t20261127_1965950.html",
+              "locator": "拉动全部规模以上工业企业利润增长9.7个百分点"
+            }
+          ]
+        },
+        {
+          "text": "盈利与营运资金也不是同一口径。累计每百元营业收入所含成本同比减少0.42元，营业收入利润率抬升0.45个百分点。然而10月末应收账款平均回收期达到72.2天，同比延长1.4天。利润改善并不能单独说明回款也更快。",
+          "sources": [
+            {
+              "name": "国家统计局｜成本、回收期与利润率",
+              "url": "https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261127_1965949.html",
+              "locator": "应收账款平均回收期为72.2天"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.stats.gov.cn/sj/sjjd/202611/t20261127_1965950.html",
+      "method": "editor-reviewed"
+    },
+    "f1742e9a2104b9fc": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/index.html"
+    },
+    "53689786f16ca58c": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/finance/banking/citigroups-35-billion-bookkeeping-snafu-sparks-shake-up-in-upper-ranks-71d8afe9?mod=rss_markets_main"
+    },
+    "793e364067c52cf6": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/europe/s-p-revises-outlook-on-french-credit-rating-to-negative-from-stable-eab7384f?mod=rss_worldnews"
+    },
+    "a2c7a0e2d782b16a": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/opinion/nvidia-chips-u-s-export-controls-china-jensen-huang-c457c915?mod=rss_worldnews"
+    },
+    "0fca98cb2231729b": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkYSI8f4vpCGwkxschhOHd3s%3D"
+    },
+    "7f53f98db98d936d": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkfDdzGVjP9HdK9VIVPwh26c%3D"
+    },
+    "54746027e75f57d3": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkdRPnTrJbS0dtG61hpI609g%3D"
+    },
+    "ff3bbb18e70f7d9d": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SbFlzZVNGTjlwQ25meFEwRTdmM3ByS3MycUtYaS1pV0x2VFMwVU1sYVF3dW9vT3FMVGdkYW1ERGs3SWp2N2tVMEdDWE02YUtHVnEzNm1INXJoMi1jVk4tbl9SN3BPS1Z0WU9XWXhudFRjUFNreUQ2Qg?oc=5"
+    },
+    "002e316aa6db4b5f": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWFF0bl9TcTNZdHRtUG5IMkNoWndVSFZkZUtZVUYyUWRlNVFDWW9wRDdfM2tvVmNQWnVnZVE2aW5VcXNfOHo2WHdPcTgxVC01bGhmaXM2UGttSS1VcnVhWWVZdW9wbm4tRVEzTWhGQTRYekZCUjZrdnVyVGFwbVYtSjM5WQ?oc=5"
+    },
+    "a6c850aafe1b5eb3": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/17a849f1-7e64-4f56-b756-ccf12662ebff?syn-25a6b1a6=1"
+    },
+    "979e22972f743c14": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/"
+    },
+    "0f889ad86b232033": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o?at_medium=RSS&at_campaign=rss"
+    },
+    "da1e6fed24ce0ae9": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss"
+    },
+    "0352b0cbf8cc18c3": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/27/eu-budget-2028-2034-deadlock.html"
+    },
+    "d5f73ba4b22ba402": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html"
+    },
+    "97001944f8c409aa": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/3318a827-bf20-4826-947d-9327381c3c10?syn-25a6b1a6=1"
+    },
+    "58a5e641d971db9d": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/opinion/vladimir-putin-grandmaster-of-stalemate-ddd1c304?mod=rss_worldnews"
+    },
+    "1a1c384e05daba65": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html"
+    },
+    "79a298acf9520c42": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html"
+    },
+    "cbbae6846f066bf7": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html"
+    },
+    "fb1df87992db7f28": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/27/spacex-shares-musk-donations.html"
+    },
+    "00fdd07b37e8ca6d": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/b80e6259-dca8-4da3-962d-402106a3cd81?syn-25a6b1a6=1"
+    },
+    "cb3d9ebf7366cd42": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/finance/stocks/stocks-poised-to-end-week-strong-as-investors-take-break-from-ai-jitters-ce6b2846?mod=rss_markets_main"
+    },
+    "5044dca411c617a2": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/1953fdc7-b061-4a0c-86c5-5ffd00ebcec4?syn-25a6b1a6=1"
+    },
+    "7ae69505aa5b8927": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/f83dd2dc-f51e-4151-9139-cf1918eb9d0a?syn-25a6b1a6=1"
+    },
+    "9eae768b9532caeb": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/11/28/thousands-of-puerto-ricans-join-day-of-national-outrage-protest?traffic_source=rss"
+    }
+  }
+}

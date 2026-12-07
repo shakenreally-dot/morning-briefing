@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import type { SectionCode, Story } from '../types/news';
+import type { SectionCode, Story, WorkbenchFeatureEvent } from '../types/news';
+import { getBriefingSectionMeta, mapStoryToBriefingSection } from '../utils/edition';
 import { ImportanceBadge } from './ImportanceBadge';
 
 interface SearchModalProps {
   open: boolean;
   events: Story[];
+  features?: WorkbenchFeatureEvent[];
   onClose: () => void;
   onSelectResult: (section: SectionCode, storyId: string) => void;
+  onSelectFeature?: (featureId: string) => void;
 }
 
 function highlightText(text: string, query: string) {
@@ -28,8 +31,10 @@ function highlightText(text: string, query: string) {
 export function SearchModal({
   open,
   events,
+  features = [],
   onClose,
   onSelectResult,
+  onSelectFeature,
 }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -45,13 +50,43 @@ export function SearchModal({
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+      }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
   }, [open, onClose]);
 
-  const results = useMemo(() => {
+  const featureResults = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return features.slice(0, 3);
+    return features.filter((ev) => {
+      const overviewStr =
+        typeof ev.overview === 'string'
+          ? ev.overview
+          : ev.overview
+            ? [ev.overview.background, ev.overview.recent, ev.overview.current, ev.overview.summary]
+                .filter(Boolean)
+                .join(' ')
+            : '';
+      const hay = [
+        ev.title,
+        ev.category ?? '',
+        ev.summary ?? '',
+        ev.reason ?? '',
+        overviewStr,
+        ...(ev.sources ?? []).map((s) => s.name || s.label || ''),
+        ...(ev.timeline ?? []).map((t) => `${t.title ?? ''} ${t.summary ?? ''} ${t.text ?? ''}`),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [features, query]);
+
+  const storyResults = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return events.slice(0, 6);
     return events.filter((s) => {
@@ -75,9 +110,11 @@ export function SearchModal({
 
   if (!open) return null;
 
+  const totalHits = featureResults.length + storyResults.length;
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--paper-dark)]/45 px-4 pt-16 backdrop-blur-[2px] sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--paper-dark)]/45 px-4 pt-14 backdrop-blur-[2px] sm:pt-20"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -94,14 +131,14 @@ export function SearchModal({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="检索本期标题、正文、机构或时间线（如：英伟达、欧盟预算、逆回购、Anthropic）"
+            placeholder="检索精选议题或当期日报标题、正文、机构与时间线"
             className="w-full bg-transparent text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-soft)] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="shrink-0 whitespace-nowrap rounded-[4px] px-1.5 py-0.5 text-[12px] text-[var(--ink-soft)] hover:bg-[var(--paper-soft)] hover:text-[var(--ink-primary)]"
+              className="font-ui shrink-0 whitespace-nowrap rounded-[4px] px-1.5 py-0.5 text-[12px] text-[var(--ink-soft)] hover:bg-[var(--paper-soft)] hover:text-[var(--ink-primary)]"
             >
               清空
             </button>
@@ -116,58 +153,96 @@ export function SearchModal({
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto divide-y divide-[var(--rule-hairline-soft)] px-4 py-2">
-          <div className="py-1.5 font-mono-num text-[11px] text-[var(--ink-soft)]">
+        <div className="max-h-[60vh] divide-y divide-[var(--rule-hairline-soft)] overflow-y-auto px-4 py-2">
+          <div className="font-ui py-1.5 text-[11px] text-[var(--ink-soft)]">
             {query.trim()
-              ? `共命中 ${results.length} 条报道`
-              : '热门要闻快捷入口 · 输入关键词即可全文检索'}
+              ? `共命中 ${totalHits} 条结果`
+              : '热门精选与日报快捷入口 · 输入关键词即可全文检索'}
           </div>
 
-          {results.length === 0 ? (
+          {totalHits === 0 ? (
             <div className="py-10 text-center text-[14px] text-[var(--ink-muted)]">
-              未检索到包含「{query}」的报道。
+              未检索到包含「{query}」的内容。
             </div>
           ) : (
-            results.map((story) => {
-              const targetSection: SectionCode =
-                typeof story.frontPageRank === 'number' ? 'A1' : story.section;
-              return (
-                <button
-                  key={story.id}
-                  type="button"
-                  onClick={() => {
-                    onSelectResult(targetSection, story.id);
-                    onClose();
-                  }}
-                  className="group flex w-full items-start justify-between gap-4 py-3 text-left transition-colors hover:bg-[var(--paper-soft)]/70"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2 font-mono-num text-[11px]">
-                      <ImportanceBadge story={story} size="sm" />
-                      <span className="bg-[var(--paper-card)] px-1.5 py-0.5 font-medium text-[var(--accent-coral)]">
-                        {story.section}
-                      </span>
-                      <span className="text-[var(--ink-muted)]">
-                        {story.researchMeta
-                          ? `${story.researchMeta.institution} · ${story.researchMeta.targetEconomy}`
-                          : `${story.topic} · ${story.region}`}
-                      </span>
+            <>
+              {onSelectFeature &&
+                featureResults.map((ev) => (
+                  <button
+                    key={`feature-${ev.id}`}
+                    type="button"
+                    onClick={() => {
+                      onSelectFeature(ev.id);
+                      onClose();
+                    }}
+                    className="group flex w-full items-start justify-between gap-4 py-3 text-left transition-colors hover:bg-[var(--paper-soft)]/70"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="font-ui flex flex-wrap items-center gap-2 text-[11px]">
+                        <span className="bg-[var(--ink-primary)] px-1.5 py-0.5 font-medium text-[var(--on-dark)]">
+                          精选
+                        </span>
+                        {ev.category && (
+                          <span className="text-[var(--accent-coral-deep)]">{ev.category}</span>
+                        )}
+                      </div>
+                      <div className="font-serif-headline mt-1 text-[15px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-coral-deep)]">
+                        {highlightText(ev.title, query)}
+                      </div>
+                      {(ev.reason || ev.summary) && (
+                        <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+                          {highlightText(ev.reason || ev.summary || '', query)}
+                        </p>
+                      )}
                     </div>
-                    <div className="font-serif-headline mt-1 text-[15px] font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-coral)]">
-                      {highlightText(story.title, query)}
+                    <ArrowRight className="mt-5 h-4 w-4 shrink-0 text-[var(--ink-soft)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-coral)]" />
+                  </button>
+                ))}
+
+              {storyResults.map((story) => {
+                const targetSection: SectionCode =
+                  typeof story.frontPageRank === 'number' ? 'A1' : story.section;
+                const unifiedName = getBriefingSectionMeta(
+                  mapStoryToBriefingSection(story),
+                ).name;
+                return (
+                  <button
+                    key={story.id}
+                    type="button"
+                    onClick={() => {
+                      onSelectResult(targetSection, story.id);
+                      onClose();
+                    }}
+                    className="group flex w-full items-start justify-between gap-4 py-3 text-left transition-colors hover:bg-[var(--paper-soft)]/70"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="font-ui flex flex-wrap items-center gap-2 text-[11px]">
+                        <ImportanceBadge story={story} size="sm" />
+                        <span className="bg-[var(--paper-card)] px-1.5 py-0.5 font-medium text-[var(--accent-coral-deep)]">
+                          日报 · {unifiedName}
+                        </span>
+                        <span className="text-[var(--ink-muted)]">
+                          {story.researchMeta
+                            ? `${story.researchMeta.institution} · ${story.researchMeta.targetEconomy}`
+                            : `${story.topic} · ${story.region}`}
+                        </span>
+                      </div>
+                      <div className="font-serif-headline mt-1 text-[15px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-coral-deep)]">
+                        {highlightText(story.title, query)}
+                      </div>
+                      <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+                        {highlightText(story.summary, query)}
+                      </p>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
-                      {highlightText(story.summary, query)}
-                    </p>
-                  </div>
-                  <ArrowRight className="mt-6 h-4 w-4 shrink-0 text-[var(--ink-soft)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-coral)]" />
-                </button>
-              );
-            })
+                    <ArrowRight className="mt-6 h-4 w-4 shrink-0 text-[var(--ink-soft)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-coral)]" />
+                  </button>
+                );
+              })}
+            </>
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--rule-hairline)] bg-[var(--paper-soft)] px-4 py-2 font-mono-num text-[11px] text-[var(--ink-soft)]">
+        <div className="font-ui flex items-center justify-between border-t border-[var(--rule-hairline)] bg-[var(--paper-soft)] px-4 py-2 text-[11px] text-[var(--ink-soft)]">
           <span>快捷呼出：按 / 键</span>
           <span>按 ESC 关闭</span>
         </div>

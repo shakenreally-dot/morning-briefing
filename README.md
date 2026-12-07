@@ -1,13 +1,14 @@
-# 晨间简报 · 现代暖纸大报（完整自动化版）
+# Shaken Workbench
 
-集「现代暖纸大报阅读体验」与「每日全自动采编、LLM 编稿、股市收盘与 Arena 榜单更新、静态云端发布」于一体的个人新闻出版系统。
+[工作台首页](https://shakenreally-dot.github.io/morning-briefing/)展示持续更新的跨领域精选事件。左侧导航进入《晨间简报》，从右上日历选期，阅读当天的头条、今日看点和分版报道。
 
 ## 核心架构
 
 - **前端（Vite + React + TypeScript + Tailwind CSS + Anime.js）**：
   - 融合 `claude` 暖奶油纸底（`#faf9f5`）、陶土强调（`#cc785c`）、深炭报底（`#181715`）与实体大报双线、垂直栏线与中缝 3D 书本无缝翻页；
   - 英数统一罗马体（`Times New Roman` + `size-adjust: 106%` 齐高），中文统一宋体；
-  - 头版保留报头与主稿，金融财经、投行研报、AI 科技与国际时政采用紧凑列表。详情可分享、收藏和追踪不同来源。收盘行情、Arena 排行和国际地图可在栏目内阅读。
+  - 日报保留居中报头、头条与三个纸面栏目。金融与财经合并研报，单列五家券商当日晨会。科技与国际版保留 Arena 排行和国际地图。文章详情提供导读、可核实的站内报道和来源。
+  - `npm run refresh-features` 从本站档案与 AIHOT 公开接口刷新工作台精选。AIHOT 的滚动内容随 Pages 构建发布，Git 仅保存采编程序及本站档案。
   - 内置已读标记与今日进度、键盘翻报（`←/→`、`J/K`、`T`、`S`、`R`、`/`、`?`）、站内全文检索与往期多期归档。
 - **自动采编与出版管线（`scripts/`）**：
   - `config/sources.json`：24 个实测可用的金融财经、AI 官方发布（OpenAI / Anthropic / Google AI / DeepMind / NVIDIA / DeepSeek / Qwen / Hugging Face 等，含已修复 403 的 SEC 官方 RSS）与精选国际信源；

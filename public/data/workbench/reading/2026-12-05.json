@@ -1,0 +1,647 @@
+{
+  "date": "2026-12-05",
+  "articles": {
+    "4f9ecc418ff665a9": {
+      "guide": "第五座晶圆厂已在亚利桑那州开工。稿后核对，台积电仍将当地投资列为2650亿美元，现场提到的1000亿美元早已包含在内。",
+      "guideSources": [
+        {
+          "name": "台积电｜动工公告",
+          "url": "https://pr.tsmc.com/english/news/3358",
+          "locator": "fifth advanced semiconductor fab"
+        },
+        {
+          "name": "路透社｜公司稿后澄清",
+          "url": "https://www.investing.com/news/stock-market-news/tsmc-says-it-has-not-increased-investment-in-arizona-factory-5068464",
+          "locator": "remains US$265 billion"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "台积电12月4日在菲尼克斯为其亚利桑那州第五座先进晶圆厂破土，并为扩建的南园区揭幕。公司官网公告确认了该工程节点。公告描述两处园区共同承接后续先进制程及先进封装，没有公布新的投资总额。",
+          "sources": [
+            {
+              "name": "台积电｜亚利桑那州工程节点",
+              "url": "https://pr.tsmc.com/english/news/3358",
+              "locator": "official dedication"
+            }
+          ]
+        },
+        {
+          "text": "现场发布有两种金额口径。魏哲家在仪式上提到1000亿美元，特朗普据此称总投资将达3650亿美元。台积电随后回复路透社，1000亿美元已在7月披露，亚利桑那州的官方投资总额仍为2650亿美元。白宫受询后仍坚持3650亿美元口径。",
+          "sources": [
+            {
+              "name": "路透社｜台积电与白宫各自说法",
+              "url": "https://www.investing.com/news/stock-market-news/tsmc-says-it-has-not-increased-investment-in-arizona-factory-5068464",
+              "locator": "company said in an email to Reuters"
+            }
+          ]
+        },
+        {
+          "text": "台积电7月16日的财报会纪要第5页可以回查这笔1000亿美元首次对外披露的语境。12月的新增事实是第五座厂动工，不能把既有投资计划在工地现场重述，当成公司又增加一笔同样金额的投资。",
+          "sources": [
+            {
+              "name": "台积电｜7月财报会纪要PDF第5页",
+              "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-07/57b65edbfe6e480e74abe202be983ecbde79e934/TSMC%202Q26%20Transcript.pdf#page=5",
+              "locator": "additional USD100 billion investment"
+            },
+            {
+              "name": "台积电｜第五座厂动工公告",
+              "url": "https://pr.tsmc.com/english/news/3358",
+              "locator": "breaking ground"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://pr.tsmc.com/english/news/3358",
+      "method": "editor-reviewed"
+    },
+    "ae02abaed30a414e": {
+      "guide": "英伟达通知SEC季度报告延期，第一次把几项内控缺陷具体写进监管文件。公司说明过去的报表没有因此错报，同时撤回若干先前关于控制有效性的结论。",
+      "guideSources": [
+        {
+          "name": "SEC EDGAR｜英伟达 NT 10-Q 文件",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+          "locator": "material weaknesses"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "英伟达12月4日向美国证交会提交 Form 12b-25，称截至10月25日的季度报告无法按原期限提交。公司表示董事会独立成员正在监督外部律师的调查，事项包括高管关系是否违反内部规则或美国法律，以及是否违反出口管制。公司计划在延展期内提交10-Q。",
+          "sources": [
+            {
+              "name": "SEC EDGAR｜Form 12b-25第三部分",
+              "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+              "locator": "PART III - NARRATIVE"
+            }
+          ]
+        },
+        {
+          "text": "公司还披露，管理层未按内部制度报告可能出现利益冲突的关系，部分举报结果也未被及时上报给合适人员，财务披露团队未必能及时收到相关信息。英伟达把这些列为财务报告内控重大缺陷。",
+          "sources": [
+            {
+              "name": "SEC EDGAR｜财务报告内控缺陷",
+              "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+              "locator": "Speak Up Hotline"
+            }
+          ]
+        },
+        {
+          "text": "英伟达称，重新评估后不应再依赖某些控制有效性结论及审计机构对此的意见，但已发布的历史合并报表没有因这些缺陷出现错报。公司还在复查部分受控产品在台湾的交付。延期、修正控制结论和调查结果是三件事。",
+          "sources": [
+            {
+              "name": "SEC EDGAR｜既有财报与后续复核",
+              "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+              "locator": "did not result in a misstatement"
+            },
+            {
+              "name": "SEC EDGAR｜需继续进行的复核",
+              "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+              "locator": "Additional Reviews"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+      "method": "editor-reviewed"
+    },
+    "af2193993b452a3e": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html"
+    },
+    "3654f39c2e376998": {
+      "guide": "东吴证券的判断是美国AI投资放慢，传统部门复苏颠簸，主要依据之一是该机构测算AI投资对美国增长的平均拉动将回落。",
+      "guideSources": [
+        {
+          "name": "东吴证券2027年度展望之海外宏观研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0qQAeZ2c0Tlf%2BXYRpwqWcA0%3D",
+          "locator": "K型分化的程度有所收敛"
+        },
+        {
+          "name": "东吴证券2027年度展望之海外宏观研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0qQAeZ2c0Tlf%2BXYRpwqWcA0%3D",
+          "locator": "AI投资对美国GDP的平均拉动率"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "东吴证券预计，美国经济中AI部门增速放缓，传统部门恢复不均，经济的两极分化料收窄。",
+          "sources": [
+            {
+              "name": "东吴证券2027年度展望之海外宏观研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0qQAeZ2c0Tlf%2BXYRpwqWcA0%3D",
+              "locator": "K型分化的程度有所收敛"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "该机构测算AI投资对美国增长的平均拉动将回落。",
+          "sources": [
+            {
+              "name": "东吴证券2027年度展望之海外宏观研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0qQAeZ2c0Tlf%2BXYRpwqWcA0%3D",
+              "locator": "AI投资对美国GDP的平均拉动率"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "消费仍有支撑，地产与传统制造业更取决于货币政策转向及金融条件放松。",
+          "sources": [
+            {
+              "name": "东吴证券2027年度展望之海外宏观研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0qQAeZ2c0Tlf%2BXYRpwqWcA0%3D",
+              "locator": "更取决于货币政策的转向与金融条件的宽松"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0qQAeZ2c0Tlf%2BXYRpwqWcA0%3D",
+      "evidenceType": "一手研报",
+      "method": "verified-research"
+    },
+    "ba4332bcabc8138b": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss"
+    },
+    "1746fa8ab57a5b3b": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/7756351f-c5f3-4e63-a96e-7c7d098ed30e?syn-25a6b1a6=1"
+    },
+    "ff190e770a9e3ebb": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120418133030631/index.html"
+    },
+    "cd03d5989fe84cc9": {
+      "guide": "浙商期货的判断是美国加息临近，国内景气略回升，主要依据之一是美国制造业与服务业调查指标保持扩张。",
+      "guideSources": [
+        {
+          "name": "浙商期货宏观周报研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k4vz7NXXFKweKWmj3AmnRws%3D",
+          "locator": "需求与价格的修复仍不均衡"
+        },
+        {
+          "name": "浙商期货宏观周报研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k4vz7NXXFKweKWmj3AmnRws%3D",
+          "locator": "制造业55.4保持扩张"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "浙商期货称，美国加息预期升温，中国制造业景气温和回升，需求端修复仍不均衡。",
+          "sources": [
+            {
+              "name": "浙商期货宏观周报研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k4vz7NXXFKweKWmj3AmnRws%3D",
+              "locator": "需求与价格的修复仍不均衡"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "美国制造业与服务业调查指标保持扩张。",
+          "sources": [
+            {
+              "name": "浙商期货宏观周报研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k4vz7NXXFKweKWmj3AmnRws%3D",
+              "locator": "制造业55.4保持扩张"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "国内生产指数回到扩张区间，新订单持平，出厂价格走弱。",
+          "sources": [
+            {
+              "name": "浙商期货宏观周报研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k4vz7NXXFKweKWmj3AmnRws%3D",
+              "locator": "新订单持平49.4"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k4vz7NXXFKweKWmj3AmnRws%3D",
+      "evidenceType": "一手研报",
+      "method": "verified-research"
+    },
+    "f65f45eb23d462b2": {
+      "guide": "西南证券的判断是美国就业仍有韧性，行业分化，主要依据之一是美国新增就业主要来自服务业，制造业就业人数下降。",
+      "guideSources": [
+        {
+          "name": "西南证券宏观周报研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k1Lx9wsWdECgXStTuS7MsXI%3D",
+          "locator": "反映经济韧性与就业结构分化并存"
+        },
+        {
+          "name": "西南证券宏观周报研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k1Lx9wsWdECgXStTuS7MsXI%3D",
+          "locator": "制造业就业人数则有所减少"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "西南证券认为，美国就业总体显示韧性，但行业之间贡献分化。",
+          "sources": [
+            {
+              "name": "西南证券宏观周报研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k1Lx9wsWdECgXStTuS7MsXI%3D",
+              "locator": "反映经济韧性与就业结构分化并存"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "美国新增就业主要来自服务业，制造业就业人数下降。",
+          "sources": [
+            {
+              "name": "西南证券宏观周报研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k1Lx9wsWdECgXStTuS7MsXI%3D",
+              "locator": "制造业就业人数则有所减少"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "美国制造业调查指数略回落，新订单与就业分项都改善。",
+          "sources": [
+            {
+              "name": "西南证券宏观周报研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k1Lx9wsWdECgXStTuS7MsXI%3D",
+              "locator": "新订单与就业指数均有所改善"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k1Lx9wsWdECgXStTuS7MsXI%3D",
+      "evidenceType": "一手研报",
+      "method": "verified-research"
+    },
+    "2935447037632390": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud"
+    },
+    "66eeae9f97f76664": {
+      "guide": "摩根士丹利王滢的判断是A股筑底基本完成，主要依据之一是她将判断放在国常会进一步加力稳市的政策背景下。",
+      "guideSources": [
+        {
+          "name": "华夏时报｜新浪财经转载",
+          "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+          "locator": "底部已经筑好"
+        },
+        {
+          "name": "华夏时报｜新浪财经转载",
+          "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+          "locator": "对股市支撑力度进一步提升"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "摩根士丹利王滢认为，A股本轮筑底基本完成，之后市场表现更可能是震荡上行。",
+          "sources": [
+            {
+              "name": "华夏时报｜新浪财经转载",
+              "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+              "locator": "底部已经筑好"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "她将判断放在国常会进一步加力稳市的政策背景下。",
+          "sources": [
+            {
+              "name": "华夏时报｜新浪财经转载",
+              "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+              "locator": "对股市支撑力度进一步提升"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "她指出，新兴产业在沪深300中的权重上升，增强其结构性吸引力。",
+          "sources": [
+            {
+              "name": "华夏时报｜新浪财经转载",
+              "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+              "locator": "新兴产业占比已经接近50%"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    },
+    "529d164107af58d1": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications"
+    },
+    "f82b635efd747cc7": {
+      "guide": "华泰证券的判断是国产算力进入头部模型推理部署，主要依据之一是其依据是昇腾芯片已承接DeepSeek实际大规模推理流量。",
+      "guideSources": [
+        {
+          "name": "财联社",
+          "url": "https://www.cls.cn/detail/2551355",
+          "locator": "关注国产推理算力及配套软件生态"
+        },
+        {
+          "name": "财联社",
+          "url": "https://www.cls.cn/detail/2551355",
+          "locator": "规模化真实推理流量"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "华泰证券认为，国产推理算力及配套软件生态值得关注。",
+          "sources": [
+            {
+              "name": "财联社",
+              "url": "https://www.cls.cn/detail/2551355",
+              "locator": "关注国产推理算力及配套软件生态"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "其依据是昇腾芯片已承接DeepSeek实际大规模推理流量。",
+          "sources": [
+            {
+              "name": "财联社",
+              "url": "https://www.cls.cn/detail/2551355",
+              "locator": "规模化真实推理流量"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.cls.cn/detail/2551355",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    },
+    "11eb8bf0aa56f5e0": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/6fd7b7de-ee44-46da-959e-6ba98f758aa0?syn-25a6b1a6=1"
+    },
+    "57b388641761040b": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/4/palestinian-dies-of-medical-neglect-in-israeli-prison-rights-groups-say?traffic_source=rss"
+    },
+    "ac8a811174256a78": {
+      "guide": "早期可以确认两件事，一架美军战机坠毁，飞行员已经获救。坠毁原因仍是另一个问题。",
+      "guideSources": [
+        {
+          "name": "半岛电视台｜早期坠机报道",
+          "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape",
+          "locator": "pilot has been rescued"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "一架美军 F-16 周五在霍尔木兹海峡附近执行任务时坠毁。美国中央司令部随后通报，飞行员在阿曼附近海域紧急弹射离机，获救后情况良好。先行通报确认了人员状况，没有给出事故原因。",
+          "sources": [
+            {
+              "name": "半岛电视台｜援引美国中央司令部通报",
+              "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape",
+              "locator": "emergency ejection near the coast of Oman"
+            }
+          ]
+        },
+        {
+          "text": "特朗普向记者说，当时还不能判断飞机是遭击中还是出现技术问题。这与中央司令部继续调查原因的说法一致。报道中关于可能原因的说法，应与已经确认的坠机及救援信息分别理解。",
+          "sources": [
+            {
+              "name": "半岛电视台｜特朗普答记者问及中央司令部声明",
+              "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape",
+              "locator": "exact cause of the incident"
+            }
+          ]
+        },
+        {
+          "text": "多家媒体转述的搜索和救援资料将最初从海上接人的环节与之后的转运区分开。半岛电视台援引 CNN 称，一艘无人艇先接到落水飞行员，之后由美军作战搜救队接手。该细节来自媒体援引知情人士，早期官方通报只确认飞行员已获救。",
+          "sources": [
+            {
+              "name": "半岛电视台｜转述CNN搜救报道",
+              "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape",
+              "locator": "made the initial pickup"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape",
+      "method": "editor-reviewed"
+    },
+    "8070e13f8298167d": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+    },
+    "a3c9e5967eeef019": {
+      "guide": "这期新增的材料是众院公布的逐字记录。现在可以把周二闭门问了什么，与周四参议院公开听证说了什么分开核对。",
+      "guideSources": [
+        {
+          "name": "美国众议院外交事务委员会｜公布记录",
+          "url": "https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-jensen-huang-transcribed-interview-0",
+          "locator": "Complete Transcript"
+        },
+        {
+          "name": "CBS｜闭门证词内容",
+          "url": "https://www.cbsnews.com/news/jensen-huang-transcript-release/",
+          "locator": "released the transcript"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国众议院相关委员会在当地时间周五公开了黄仁勋本周早些时候闭门受询的完整记录。参加问询的有众院外交事务委员会与对华特别委员会的两党负责人。记录公开属于文档发布，问询早在周二已经进行。",
+          "sources": [
+            {
+              "name": "美国众议院外交事务委员会｜公布记录",
+              "url": "https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-jensen-huang-transcribed-interview-0",
+              "locator": "Transcribed Interview"
+            },
+            {
+              "name": "CBS｜闭门证词内容",
+              "url": "https://www.cbsnews.com/news/jensen-huang-transcript-release/",
+              "locator": "about 12 hours"
+            }
+          ]
+        },
+        {
+          "text": "从记录公开后可检索的问答看，议员要求黄仁勋分别解释芯片是否通过客户转运、公司能否掌握终端流向，以及他的个人关系是否影响公司决策。CBS 指出，他为公司辩护，也承认自己犯过错，对涉及具体企业及相关情报的多个问题表示不清楚或不记得。",
+          "sources": [
+            {
+              "name": "CBS｜闭门证词内容",
+              "url": "https://www.cbsnews.com/news/jensen-huang-transcript-release/",
+              "locator": "Megaspeed and chip smuggling allegations"
+            }
+          ]
+        },
+        {
+          "text": "在这份记录公布前，黄仁勋另于周四到参议院银行委员会接受公开质询。这两份材料回答的场合与时间不同。检索闭门问答应从众院发布材料进入，核对公开听证则应看参议院归档。",
+          "sources": [
+            {
+              "name": "美国众议院外交事务委员会｜发稿",
+              "url": "https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-jensen-huang-transcribed-interview-0",
+              "locator": "Complete Transcript"
+            },
+            {
+              "name": "美国参议院银行委员会｜听证归档",
+              "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+              "locator": "OPEN SESSION"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-jensen-huang-transcribed-interview-0",
+      "method": "editor-reviewed"
+    },
+    "6f0e3dd244c82ded": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120408485382818/index.html"
+    },
+    "f8ecb10969a542af": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html"
+    },
+    "cfce46c4e2119d69": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html"
+    },
+    "4d4f21bfbe4cddc1": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3?syn-25a6b1a6=1"
+    },
+    "e1339eeac2a7d204": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.npr.org/2026/12/04/nx-s1-6043191/democrats-learned-lessons-about-investigating-trump-can-they-apply-them-this-time"
+    },
+    "cd6763e6f00b68e6": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.npr.org/2026/12/04/nx-s1-6060531/10-years-on-how-pizzagate-changed-political-discourse-in-the-u-s"
+    },
+    "4f3a758770016c4a": {
+      "guide": "中信证券的判断是国产模型与芯片有望加快相互适配，主要依据之一是DeepSeek在昇腾平台实现了生产级推理，国产芯片进入主流模型推理生态。",
+      "guideSources": [
+        {
+          "name": "财联社｜东方财富转载",
+          "url": "https://finance.eastmoney.com/a/202612043947137559.html",
+          "locator": "由单向适配走向相互促进"
+        },
+        {
+          "name": "财联社｜东方财富转载",
+          "url": "https://finance.eastmoney.com/a/202612043947137559.html",
+          "locator": "进入主流大模型推理生态"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "中信证券判断，国产模型与国产芯片将从单向适配向相互促进发展。",
+          "sources": [
+            {
+              "name": "财联社｜东方财富转载",
+              "url": "https://finance.eastmoney.com/a/202612043947137559.html",
+              "locator": "由单向适配走向相互促进"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "DeepSeek在昇腾平台实现了生产级推理，国产芯片进入主流模型推理生态。",
+          "sources": [
+            {
+              "name": "财联社｜东方财富转载",
+              "url": "https://finance.eastmoney.com/a/202612043947137559.html",
+              "locator": "进入主流大模型推理生态"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.eastmoney.com/a/202612043947137559.html",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    }
+  }
+}

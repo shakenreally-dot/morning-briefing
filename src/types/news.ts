@@ -1,6 +1,7 @@
 export type Topic = '金融' | '财经' | '研报' | 'AI' | '政治';
 export type Region = '国内' | '海外';
 export type SectionCode = 'A1' | 'A2' | 'A3' | 'B1' | 'C1';
+export type BriefingSection = 'finance' | 'ai' | 'world';
 export type ImportanceTier = 3 | 2 | 1;
 
 export interface ResearchMeta {
@@ -254,3 +255,194 @@ export interface ArenaSnapshot {
   categories: ArenaCategoryBoard[];
 }
 
+/* ==========================================================================
+   Shaken Workbench: Cross-Domain Features, Broker Briefings & Reading Details
+   ========================================================================== */
+export interface BriefingSectionDefinition {
+  key: BriefingSection;
+  code: string;
+  name: string;
+  english: string;
+  tagline: string;
+  sourceSections: SectionCode[];
+}
+
+export interface WorkbenchSource {
+  name?: string;
+  label?: string;
+  url?: string;
+  publishedAt?: string;
+  angle?: string;
+  locator?: string;
+}
+
+export interface WorkbenchTimelineMedia {
+  kind?: 'photo' | 'image';
+  src?: string;
+  url?: string;
+  caption?: string;
+  credit?: string;
+}
+
+export interface WorkbenchCanonicalRef {
+  id: string;
+  date: string;
+  kind?: string;
+}
+
+export interface WorkbenchTimelineItem {
+  at?: string;
+  date?: string;
+  title?: string;
+  summary?: string;
+  text?: string;
+  sources?: WorkbenchSource[];
+  sourceUrl?: string;
+  canonical?: WorkbenchCanonicalRef;
+  media?: WorkbenchTimelineMedia;
+}
+
+export interface WorkbenchRelatedItem {
+  id?: string;
+  title?: string;
+  url?: string;
+  reason?: string;
+  date?: string;
+  canonical?: WorkbenchCanonicalRef;
+}
+
+export interface WorkbenchStructuredOverview {
+  background?: string;
+  recent?: string;
+  current?: string;
+  summary?: string;
+}
+
+export interface WorkbenchFeatureEvent {
+  id: string;
+  title: string;
+  category?: string;
+  upstreamCategory?: string;
+  summary?: string;
+  reason?: string;
+  updatedAt?: string;
+  sources?: WorkbenchSource[];
+  timeline?: WorkbenchTimelineItem[];
+  related?: WorkbenchRelatedItem[];
+  origin?: 'aihot' | 'briefing' | string;
+  attribution?: { name?: string; url?: string };
+  canonical?: WorkbenchCanonicalRef;
+  overview?: string | WorkbenchStructuredOverview;
+  background?: string;
+  recent?: string;
+  sourceUrl?: string;
+  url?: string;
+  canonicalUrl?: string;
+  media?: StoryMedia;
+  hotRank?: number;
+  reportCount?: number;
+  attention?: number;
+  heat?: number;
+  score?: number;
+  priority?: number;
+  rank?: number;
+  featured?: boolean;
+  aliases?: string[];
+}
+
+export interface WorkbenchFeaturesData {
+  updatedAt?: string;
+  aihotStatus?: 'available' | 'unavailable';
+  events: WorkbenchFeatureEvent[];
+}
+
+export const FIXED_BROKER_NAMES = [
+  '中信证券',
+  '中金公司',
+  '中信建投',
+  '华泰证券',
+  '国泰海通',
+] as const;
+
+export type FixedBrokerName = (typeof FIXED_BROKER_NAMES)[number];
+
+export interface BrokerTopicItem {
+  title?: string;
+  topic?: string;
+  judgment?: string;
+  summary?: string;
+  reason?: string;
+  sourceUrl?: string;
+  sourceName?: string;
+}
+
+export interface BrokerBriefItem {
+  name: string;
+  status: 'verified' | 'pending';
+  judgment?: string;
+  reason?: string;
+  reasons?: string[];
+  publishedAt?: string;
+  sourceName?: string;
+  sourceUrl?: string;
+  sourceType?: string;
+  storyId?: string;
+  stance?: string;
+  theme?: string;
+  meetingTitle?: string;
+  sourceSection?: string;
+  judgmentLocator?: string;
+  reasonLocator?: string;
+  crosscheckUrl?: string;
+  wechatAccount?: string;
+  accountEntryUrl?: string;
+  pendingReason?: string;
+  topics?: Array<string | BrokerTopicItem>;
+  extraTopics?: Array<string | BrokerTopicItem>;
+  supplementaryTopics?: Array<string | BrokerTopicItem>;
+  themes?: Array<string | BrokerTopicItem>;
+}
+
+export interface BrokerBriefsData {
+  date: string;
+  updatedAt?: string;
+  brokers: BrokerBriefItem[];
+}
+
+export interface ReadingSourceRef {
+  name?: string;
+  label?: string;
+  url?: string;
+  publishedAt?: string;
+  locator?: string;
+}
+
+export interface ReadingParagraph {
+  text: string;
+  sources?: ReadingSourceRef[];
+}
+
+export type ReadingBodyType = 'synthesis' | 'licensed' | 'limited';
+
+export interface ReadingArticle {
+  guide?: string | string[];
+  guideSources?: ReadingSourceRef[];
+  bodyType?: ReadingBodyType;
+  paragraphs?: Array<ReadingParagraph | string>;
+  byline?: string;
+  sourceUrl?: string;
+  sourceName?: string;
+  licenseNote?: string;
+  limitation?: string;
+  limitationNote?: string;
+  notice?: string;
+  evidenceType?: string;
+  method?: string;
+  updatedAt?: string;
+}
+
+export interface ReadingEditionData {
+  date: string;
+  updatedAt?: string;
+  articles: Record<string, ReadingArticle>;
+}

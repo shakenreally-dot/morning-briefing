@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-04",
+  "updatedAt": "2026-12-07T14:01:33+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "judgment": "中信证券判断，国产大模型和国产芯片有望从单向适配转向相互促进。",
+      "reason": "DeepSeek与昇腾已有生产级推理落地，国产芯片进入主流模型推理生态。",
+      "publishedAt": "2026-12-04T07:35+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2552589",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：DeepSeek+昇腾引领，国模配国芯加速",
+      "sourceSection": "DeepSeek+昇腾引领，国模配国芯加速",
+      "judgmentLocator": "由单向适配走向相互促进",
+      "reasonLocator": "进入主流大模型推理生态",
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "verified",
+      "judgment": "中金公司认为，出海、并购和IP价值有望与AI共同重塑传媒行业。",
+      "reason": "游戏出海和部分公司较稳定的盈利与现金流，为行业提供支撑；AI的行业应用也在推进。",
+      "publishedAt": "2026-12-04T07:35+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2552589",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：DeepSeek+昇腾引领，国模配国芯加速",
+      "sourceSection": "AI重构内容范式，出海、并购与IP价值共振",
+      "judgmentLocator": "AI重构内容范式，出海、并购与IP价值共振",
+      "reasonLocator": "游戏板块凭借稳固的基本盘与出海增长潜力",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "中信建投证券研究",
+      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+    },
+    {
+      "name": "华泰证券",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "verified",
+      "judgment": "国泰海通判断，若同业活期自律利率下调，部分非银资金可能阶段性分流，银行息差可能改善。",
+      "reason": "活期同业负债具备隔夜流动性属性。报价若与隔夜政策利率衔接，可进一步理顺利率传导。",
+      "publishedAt": "2026-12-04T08:38+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1533267.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | 政策底明确 A股有望震荡修复 聚焦AI材料主线",
+      "sourceSection": "同业活期利率若下调，对银行影响如何",
+      "judgmentLocator": "短期非银存款或有阶段性分流",
+      "reasonLocator": "同业活期本身具备隔夜流动性属性",
+      "wechatAccount": "国泰海通证券研究",
+      "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
+    }
+  ]
+}

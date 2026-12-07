@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Compass, Globe2, MapPin } from 'lucide-react';
+import { ArrowUpRight, Compass, Globe2, MapPin } from 'lucide-react';
 import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
@@ -736,8 +736,8 @@ export function WorldPoliticsMap({
                       onClick={() => onJumpToStory(story)}
                       className="inline-flex items-center gap-1 border border-[var(--rule-ink)] bg-[var(--paper-soft)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-coral)] hover:text-[var(--accent-coral)]"
                     >
-                      <span>定位至下方正文</span>
-                      <ArrowDown className="h-3 w-3" />
+                      <span>阅读报道详情</span>
+                      <ArrowUpRight className="h-3 w-3" />
                     </button>
 
                     <a

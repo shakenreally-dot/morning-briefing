@@ -14,6 +14,27 @@ python3 scripts/fetch_market_and_arena.py
 # 2. Run automated 24-source ingestion + LLM Chinese editorial desk + localized photos
 python3 scripts/daily_pipeline.py "$@"
 
+edition_date="$(python3 - "$@" <<'PY'
+import argparse
+import json
+import sys
+
+parser = argparse.ArgumentParser(add_help=False)
+parser.add_argument("--preview", action="store_true")
+parser.add_argument("--issue-date")
+options, _ = parser.parse_known_args(sys.argv[1:])
+if not options.preview:
+    with open("public/data/issues.json", encoding="utf-8") as stream:
+        latest = next(item for item in json.load(stream) if not item["preview"])
+    print(options.issue_date or latest["date"])
+PY
+)"
+if [ -n "$edition_date" ]; then
+  python3 scripts/daily_reading.py --date "$edition_date"
+  python3 scripts/broker_mornings.py --date "$edition_date"
+fi
+npm run refresh-features
+
 # 3. Build static broadsheet bundle to dist/
 npm run build
 

@@ -10,3 +10,4 @@ __pycache__/
 data/*.sqlite3-journal
 data/*.sqlite3-wal
 data/*.sqlite3-shm
+public/data/workbench/features.json

@@ -1,4 +1,34 @@
 {
+  "2026-12-05": [
+    {
+      "reports": ["4f9ecc418ff665a9"],
+      "title": "台积电亚利桑那州第五座晶圆厂动工，公司澄清投资仍为2650亿美元",
+      "summary": "台积电在亚利桑那州为第五座先进晶圆厂举行开工仪式。特朗普现场称投资总额将达3650亿美元，台积电随后对路透社澄清，现场提到的1000亿美元已在7月公开，包含在既有2650亿美元总额内。台积电官网确认第五座厂施工与园区扩建，未公布新的投资总额。",
+      "authority": {
+        "label": "路透社｜台积电澄清",
+        "url": "https://www.investing.com/news/stock-market-news/tsmc-says-it-has-not-increased-investment-in-arizona-factory-5068464",
+        "keyword": "TSMC’s official investment in Arizona remains US$265 billion"
+      },
+      "sources": [
+        {
+          "label": "路透社｜台积电澄清",
+          "url": "https://www.investing.com/news/stock-market-news/tsmc-says-it-has-not-increased-investment-in-arizona-factory-5068464",
+          "publishedAt": "2026-12-05T09:46+08:00",
+          "angle": "稿后澄清：公司确认1000亿美元包含在既有2650亿美元总额中"
+        },
+        {
+          "label": "台积电｜7月财报电话会纪要",
+          "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-07/57b65edbfe6e480e74abe202be983ecbde79e934/TSMC%202Q26%20Transcript.pdf#page=5",
+          "angle": "魏哲家7月已披露在亚利桑那州投入这笔资金"
+        },
+        {
+          "label": "台积电｜第五座晶圆厂动工公告",
+          "url": "https://pr.tsmc.com/english/news/3358",
+          "angle": "确认工程节点及园区范围"
+        }
+      ]
+    }
+  ],
   "2026-12-07": [
     {
       "reports": ["5a04c1dedaceb89b", "92c26ec4304d4f95"],

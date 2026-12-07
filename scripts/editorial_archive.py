@@ -6,7 +6,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
-from event_editor import edit_events
+from event_editor import edit_events, story_sources
 
 DATA = Path(__file__).resolve().parents[1] / "public/data"
 
@@ -75,6 +75,12 @@ def rebuild(data=DATA):
             if match is None:
                 raise ValueError(f"{key} 已核对的来源未归在同一事件：{sorted(contributors)}")
             match.update(title=correction["title"], summary=correction["summary"])
+            if correction.get("authority"):
+                match["authority"] = correction["authority"]
+            if correction.get("sources"):
+                match["sources"] = story_sources({
+                    **match, "sources": [*correction["sources"], *match.get("sources", [])],
+                })
         edition.update(storyCount=len(edited), events=edited)
         check_edition(edition)
         path = directory / (key + ".json")

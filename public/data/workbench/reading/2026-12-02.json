@@ -1,0 +1,771 @@
+{
+  "date": "2026-12-02",
+  "articles": {
+    "f537cc4c186ca155": {
+      "guide": "围绕英伟达出口的国会监督也涉及商务部。卢特尼克最初 接受闭门访问，随后报道显示他同意公开出席，两个版本对应不同节点。",
+      "guideSources": [
+        {
+          "name": "CBS｜最初的闭门安排",
+          "url": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/",
+          "locator": "closed-door hearing"
+        },
+        {
+          "name": "《华盛顿邮报》｜公开安排更新",
+          "url": "https://www.washingtonpost.com/politics/2026/12/02/lutnick-will-testify-senators-private-hearing-dec-17/",
+          "locator": "public meeting"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "参议院银行委员会最初安排美国商务部长霍华德·卢特尼克12月10日公开出席。CBS 随后援引委员会发言人说，他改在12月17日接受录音并制作文字记录的访问，当时按闭门形式安排。",
+          "sources": [
+            {
+              "name": "CBS｜参议院委员会发言人",
+              "url": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/",
+              "locator": "transcribed interview"
+            }
+          ]
+        },
+        {
+          "text": "委员会所查的是敏感技术出口执法。委员会主席蒂姆·斯科特要求商务部保存与英伟达和新加坡云服务商 Megaspeed 有关的材料。英伟达高管此前分别接受众院询问，但商务部长的出席关系到监管机构处理相关线索的过程。",
+          "sources": [
+            {
+              "name": "CBS｜保存材料与调查背景",
+              "url": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/",
+              "locator": "retain all documents"
+            }
+          ]
+        },
+        {
+          "text": "稿后核对。《华盛顿邮报》12月3日刊出卢特尼克转为同意公开出席的更新，并写明他此前选择闭门形式。该报道更新了出席方式。这些材料到目前为止描述的是听证安排，不能写成他已经接受这场参议院质询。",
+          "sources": [
+            {
+              "name": "《华盛顿邮报》｜由闭门改公开",
+              "url": "https://www.washingtonpost.com/politics/2026/12/02/lutnick-will-testify-senators-private-hearing-dec-17/",
+              "locator": "after previously opting for a private hearing"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/",
+      "method": "editor-reviewed"
+    },
+    "9caae98738520234": {
+      "guide": "接连两天被询问的是不同证人。周二先由黄仁勋答问，周三众议院再询问英伟达总法律顾问蒂姆·蒂特。",
+      "guideSources": [
+        {
+          "name": "CBS｜蒂特的众院质询",
+          "url": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/",
+          "locator": "Tim Teter"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "英伟达总法律顾问蒂姆·蒂特周三到美国众议院接受询问。CBS 确认负责问询的是前一天听取黄仁勋答复的两个同样的委员会，即众院外交事务委员会和对华特别委员会。两场质询不是同一份证词。",
+          "sources": [
+            {
+              "name": "CBS｜同一委员会先后传讯",
+              "url": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/",
+              "locator": "same two House committees"
+            }
+          ]
+        },
+        {
+          "text": "两委员会关注英伟达客户涉嫌规避美国出口限制，以及管理层对芯片流向的了解。公开报道没有把蒂特的每项回答逐字披露。能核对的是他已出席，不能将黄仁勋被转述的回答归给蒂特。",
+          "sources": [
+            {
+              "name": "CNBC报道存取页｜总法律顾问出席",
+              "url": "https://www.dejavu.org/cgi-bin/get.cgi?url=https%3A%2F%2Fwww.cnbc.com%2F2026%2F12%2F02%2Fjensen-huang-nvidia-tim-teter-congress.html&ver=95",
+              "locator": "Tim Teter"
+            }
+          ]
+        },
+        {
+          "text": "这一轮属于国会监督。司法部长布兰奇当时另表示，司法部正调查涉嫌非法销售芯片的事件，英伟达未被列为这些调查的目标。司法部的说法和众院邀请企业高管到场可以同时成立，各有独立范围。",
+          "sources": [
+            {
+              "name": "CNBC报道存取页｜美国司法部长说法",
+              "url": "https://www.dejavu.org/cgi-bin/get.cgi?url=https%3A%2F%2Fwww.cnbc.com%2F2026%2F12%2F02%2Fjensen-huang-nvidia-tim-teter-congress.html&ver=95",
+              "locator": "Nvidia is not the target"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/",
+      "method": "editor-reviewed"
+    },
+    "6091ae2f61cd4fdb": {
+      "guide": "这期报道能确认的是众院问了什么、黄仁勋说了什么。芯片是否经过第三方流入中国，以及英伟达对流向了解多少，仍属于不同的待查问题。",
+      "guideSources": [
+        {
+          "name": "TechCrunch｜众院闭门质询报道",
+          "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+          "locator": "behind closed doors"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国众议院议员周二就英伟达芯片出口问题闭门询问黄仁勋，将近12小时的问询还涉及他与前供应链企业高管的关系以及复任首席执行官的经过。当时外界主要通过受访议员的说法了解质询，不能把事后转述当作逐字证词。",
+          "sources": [
+            {
+              "name": "TechCrunch｜众院闭门质询报道",
+              "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+              "locator": "nearly 12 hours"
+            }
+          ]
+        },
+        {
+          "text": "据 TechCrunch 转述，黄仁勋在问询中表示，他相信英伟达芯片已进入中国，但他否认公司知晓具体的走私活动。前者指产品可能出现的实际流向，后者涉及公司对渠道环节的掌握，这两项说法需要用不同的证据检验。",
+          "sources": [
+            {
+              "name": "TechCrunch｜众院闭门质询报道",
+              "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+              "locator": "chip diversion to China"
+            }
+          ]
+        },
+        {
+          "text": "众院调查议题还包括英伟达合规机制和公司治理。有关人员被指涉情报活动，报道将其列作国会提问与怀疑，未给出足以坐实身份或公司责任的材料。这个阶段最重要的新事实是国会已对公司负责人进行询问。",
+          "sources": [
+            {
+              "name": "TechCrunch｜众院闭门质询报道",
+              "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+              "locator": "facing questions"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+      "method": "editor-reviewed"
+    },
+    "01a5c416ba7047a4": {
+      "guide": "拉恩判断欧元区通胀可能在2027年初见顶。油气回落有利于整体通胀，而能源涨价向商品和服务传导有时滞，非能源价格仍可能上行。",
+      "guideSources": [
+        {
+          "name": "欧洲央行｜拉恩接受《时代周报》访谈",
+          "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+          "locator": "inflation peaks in early 2027"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "欧洲央行12月2日刊出执行委员会委员菲利普·拉恩的采访。拉恩说，能源价格是当时通胀的主要推手，10月能源价格较一年前高21%。若地缘局势缓和，油气价格预计回落，整体通胀在2027年初见顶。",
+          "sources": [
+            {
+              "name": "欧洲央行｜访谈首两问",
+              "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+              "locator": "driving force behind inflation"
+            }
+          ]
+        },
+        {
+          "text": "拉恩用两个不同速度的变化解释2027年。能源价格改善可能先带动总体读数下降，前期投入成本冲击却还会逐步传到食品、商品和服务。他预计一年后的综合通胀大约处于2%至3%的中间，2028年会进一步向2%目标靠近。",
+          "sources": [
+            {
+              "name": "欧洲央行｜价格传导与预期",
+              "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+              "locator": "indirect and second-round effects"
+            }
+          ]
+        },
+        {
+          "text": "拉恩判断短期按常规幅度加息是审慎选项，幅度为25个基点，但理事会仍要看到会议前新数据。他还指出，中东油气出口若再次受阻，价格会受到向上压力。因此，访谈同时给出通胀路径、风险条件和有条件的政策倾向。",
+          "sources": [
+            {
+              "name": "欧洲央行｜对利率选择和地缘风险的回应",
+              "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+              "locator": "actual decision will depend on the data"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+      "method": "editor-reviewed"
+    },
+    "208b3a1dea49e9e6": {
+      "guide": "英伟达在华盛顿把训练、仿真和机器人端运行放在一套架构下。看发布要分开读动作模型、导航模型和芯片认证，也要把宏观投资数字归回公司的陈述。",
+      "guideSources": [
+        {
+          "name": "英伟达｜物理 AI 技术栈",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+          "locator": "three kinds of computers"
+        },
+        {
+          "name": "英伟达｜开放模型与认证",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+          "locator": "after five demonstrations"
+        },
+        {
+          "name": "英伟达｜投资表述",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+          "locator": "GDP growth in 2025"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "英伟达物理 AI 仿真副总裁 Rev Lebaredian 在 GTC 华盛顿活动中介绍了一套贯通机器人开发流程的工具。按公司的分工，一类计算机负责模型训练，一类用于部署前的虚拟环境仿真，另一类放进机器人，在现场运行推理。英伟达列出的开放组件包括 Isaac、Omniverse、GR00T 和 Cosmos。",
+          "sources": [
+            {
+              "name": "英伟达｜物理 AI 技术栈",
+              "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+              "locator": "three kinds of computers"
+            }
+          ]
+        },
+        {
+          "text": "同场亮相的 GR00T 2 面向机器人任务，Alpamayo 2 Edge 则面向机器人与车辆导航。英伟达称，GR00T 2 在演示过五次后，对其所列的一项任务达到 95% 成功率。该数字对应一项任务。公司另称 IGX Thor 通过 TÜV Rheinland 安全认证，与 Agile Robots 合作的研究平台计划于 2027 年初推出。",
+          "sources": [
+            {
+              "name": "英伟达｜开放模型与认证",
+              "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+              "locator": "after five demonstrations"
+            }
+          ]
+        },
+        {
+          "text": "大会稿将过去一年美国超级智能基础设施投资写为超过 6,000 亿美元，并把相关建设与就业、经济增长联系起来。这些数字来自英伟达发布稿。公司所描述的建设范围包括晶圆制造、系统装配及帮助工厂运转的自动化环节，口径大于当天公布的几个机器人产品。",
+          "sources": [
+            {
+              "name": "英伟达｜投资表述",
+              "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+              "locator": "GDP growth in 2025"
+            },
+            {
+              "name": "英伟达｜制造环节",
+              "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+              "locator": "A New Wave of US Manufacturing"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+      "method": "editor-reviewed"
+    },
+    "d00714936ccc8be0": {
+      "guide": "西南证券认为服务器需求尚有韧性，订单兑现受客户机房供电和机柜交付制约。配套的网络与存储设备是否一同售出，还会影响单柜毛利。",
+      "guideSources": [
+        {
+          "name": "西南证券周报｜东方财富刊载",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+          "locator": "交付进度和配套采购影响产业链盈利"
+        },
+        {
+          "name": "西南证券周报｜东方财富刊载",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+          "locator": "供电和机柜交付进度"
+        },
+        {
+          "name": "西南证券周报｜东方财富刊载",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+          "locator": "网络和存储设备的配套销售"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "西南证券的判断是，AI服务器订单充足只能说明需求在手。服务器厂商能何时把订单转为收入、每个机柜能留下多少毛利，还取决于交付和配套销售。",
+          "sources": [
+            {
+              "name": "西南证券周报｜核心判断",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+              "locator": "交付进度和配套采购影响产业链盈利"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "收入确认先看交付。报告将客户机房具备供电条件与整柜交付进度列为两个影响因素。跟踪备货或下单数据时，还要核对同一批机器能否按计划装进客户机房。",
+          "sources": [
+            {
+              "name": "西南证券周报｜收入兑现",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+              "locator": "供电和机柜交付进度"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "毛利要看交付内容。报告同时关注网络和存储设备是不是随服务器配套采购。即使交付数量相同，配套设备销售的差异也会改变单柜毛利，这与订单量变化是不同的问题。",
+          "sources": [
+            {
+              "name": "西南证券周报｜单柜毛利",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+              "locator": "网络和存储设备的配套销售"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+      "method": "editor-reviewed",
+      "evidenceType": "一手研报"
+    },
+    "934913dd067835a8": {
+      "guide": "高盛范翔的判断是中国新动能仍有望吸引外资，主要依据之一是先进制造、硬科技、新能源等新动能正对经济形成实际拉动。",
+      "guideSources": [
+        {
+          "name": "第一财经专访",
+          "url": "https://www.yicai.com/news/103462455.html",
+          "locator": "未来外资回流中国还有空间"
+        },
+        {
+          "name": "第一财经专访",
+          "url": "https://www.yicai.com/news/103462455.html",
+          "locator": "新动能，正对经济带来实际拉动"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "高盛中国主管范翔认为，外资回流中国仍有空间，中国市场对全球投资者的AI配置具有重要性。",
+          "sources": [
+            {
+              "name": "第一财经专访",
+              "url": "https://www.yicai.com/news/103462455.html",
+              "locator": "未来外资回流中国还有空间"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "先进制造、硬科技、新能源等新动能正对经济形成实际拉动。",
+          "sources": [
+            {
+              "name": "第一财经专访",
+              "url": "https://www.yicai.com/news/103462455.html",
+              "locator": "新动能，正对经济带来实际拉动"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "中美各有AI体系，中国资产兼具技术配置和分散风险的价值。",
+          "sources": [
+            {
+              "name": "第一财经专访",
+              "url": "https://www.yicai.com/news/103462455.html",
+              "locator": "从技术先进性与风险分散看"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.yicai.com/news/103462455.html",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    },
+    "0028670bfb028052": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.bbc.co.uk/news/videos/cx62pljm88y2o?at_medium=RSS&at_campaign=rss"
+    },
+    "b8d851a5154ba779": {
+      "guide": "中信证券的判断是A股现多项底部特征，主要依据之一是股票型ETF持续净申购，回购增加，净增减持资金由流出转为流入。",
+      "guideSources": [
+        {
+          "name": "智通财经｜新浪财经转载",
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-02/doc-inkasyrs9651295.shtml",
+          "locator": "交易情绪多重底部特征"
+        },
+        {
+          "name": "智通财经｜新浪财经转载",
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-02/doc-inkasyrs9651295.shtml",
+          "locator": "ETF资金持续净流入形成底部支撑"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "中信证券认为，A股资金面、信用交易和交易情绪出现底部特征。",
+          "sources": [
+            {
+              "name": "智通财经｜新浪财经转载",
+              "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-02/doc-inkasyrs9651295.shtml",
+              "locator": "交易情绪多重底部特征"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "股票型ETF持续净申购，回购增加，净增减持资金由流出转为流入。",
+          "sources": [
+            {
+              "name": "智通财经｜新浪财经转载",
+              "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-02/doc-inkasyrs9651295.shtml",
+              "locator": "ETF资金持续净流入形成底部支撑"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "两融担保比例从阶段低点回升，融资资金转为净买入。",
+          "sources": [
+            {
+              "name": "智通财经｜新浪财经转载",
+              "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-02/doc-inkasyrs9651295.shtml",
+              "locator": "融资资金已由偿还转为净买入"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-02/doc-inkasyrs9651295.shtml",
+      "evidenceType": "媒体转述",
+      "method": "verified-research"
+    },
+    "f0a6a9f9eb49a9fb": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/11/26/china-ev-xpeng-humanoid-robots-household-chores.html"
+    },
+    "7e95694e01373d6d": {
+      "guide": "这是欧盟海军行动在阿拉伯海首次执行船旗核验。公告记录了船只是否具有国籍的检查结果，制裁名单和后续处置还各有法律依据。",
+      "guideSources": [
+        {
+          "name": "欧盟海军行动公告｜登临起因",
+          "url": "https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces",
+          "locator": "verify the flag state"
+        },
+        {
+          "name": "欧盟海军行动公告｜检查结果",
+          "url": "https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces",
+          "locator": "confirmed that the vessel is flagless"
+        },
+        {
+          "name": "欧盟海军行动公告｜法律依据",
+          "url": "https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces",
+          "locator": "Depending on the findings"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "欧盟海军“阿塔兰塔”行动公告称，12 月 1 日，所属力量登临商用油轮 Soufia 1，核查其是否有权悬挂所称船旗。公告称，该船已被列入欧盟制裁船只名单，也被怀疑与俄罗斯影子船队有关。登临依据则是对船舶国籍存在合理怀疑。",
+          "sources": [
+            {
+              "name": "欧盟海军行动公告｜登临起因",
+              "url": "https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces",
+              "locator": "verify the flag state"
+            },
+            {
+              "name": "欧盟海军行动公告｜船号与名单",
+              "url": "https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces",
+              "locator": "EU vessels sanctioned list"
+            }
+          ]
+        },
+        {
+          "text": "欧盟海军说，检查时船长配合，船上载有 24 名船员，油轮处于压载状态。查阅证件并作进一步核实后，该行动认定船只没有船旗。公告同时称，行动未造成人员伤亡或船体损坏。",
+          "sources": [
+            {
+              "name": "欧盟海军行动公告｜检查结果",
+              "url": "https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces",
+              "locator": "confirmed that the vessel is flagless"
+            },
+            {
+              "name": "欧盟海军行动公告｜船上状态",
+              "url": "https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces",
+              "locator": "24 crewmembers"
+            }
+          ]
+        },
+        {
+          "text": "该行动把《联合国海洋法公约》第 110 条列为核查船旗的依据。公告称，进一步行动须看核查结果和适用法律，可能包括向目的港通报或在有法律依据时实施相关制裁。公约原文将“合理怀疑船只没有国籍”列为公海登临事由之一，并允许在检查证件后仍有疑问时进一步核查。",
+          "sources": [
+            {
+              "name": "欧盟海军行动公告｜法律依据",
+              "url": "https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces",
+              "locator": "Depending on the findings"
+            },
+            {
+              "name": "《联合国海洋法公约》｜第 110 条",
+              "url": "https://eur-lex.europa.eu/eli/convention/1998/392/oj/eng",
+              "locator": "the ship is without nationality"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://eunavfor.eu/news/flag-verification-boarding-conducted-operation-atalanta-forces",
+      "method": "editor-reviewed"
+    },
+    "09b600d6dd73aedd": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/europe/nato-split-on-countering-russian-hybrid-attacks-as-war-creeps-toward-its-borders-bbc1f1dc?mod=rss_worldnews"
+    },
+    "af21313ae18d3442": {
+      "guide": "接近 80 万辆是全球召回口径，美国监管文件确认的本土范围是 704,152 辆。确认函还区分了风险告知和永久修复两步。",
+      "guideSources": [
+        {
+          "name": "美国公路交通安全管理局｜召回确认函第 1 页",
+          "url": "https://static.nhtsa.gov/odi/rcl/2026/RCAK-26V782-7834.pdf#page=1",
+          "locator": "704,152"
+        },
+        {
+          "name": "美国公路交通安全管理局｜召回确认函第 2 页",
+          "url": "https://static.nhtsa.gov/odi/rcl/2026/RCAK-26V782-7834.pdf#page=2",
+          "locator": "anticipated in August 2027"
+        },
+        {
+          "name": "半岛电视台｜全球范围",
+          "url": "https://www.aljazeera.com/news/2026/12/2/us-carmaker-ford-recalls-nearly-800000-suvs-over-carbon-monoxide-risk",
+          "locator": "94,000 vehicles overseas"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国公路交通安全管理局召回编号 26V782 涉及部分装有 1.5 升发动机的 2020–2022 年款 Escape 和 2021–2024 年款 Bronco Sport。美国潜在涉及 704,152 辆。半岛电视台另报道，福特还计划召回约 9.4 万辆海外车辆，两项合计接近 80 万辆。",
+          "sources": [
+            {
+              "name": "美国公路交通安全管理局｜召回确认函第 1 页",
+              "url": "https://static.nhtsa.gov/odi/rcl/2026/RCAK-26V782-7834.pdf#page=1",
+              "locator": "704,152"
+            },
+            {
+              "name": "半岛电视台｜全球范围",
+              "url": "https://www.aljazeera.com/news/2026/12/2/us-carmaker-ford-recalls-nearly-800000-suvs-over-carbon-monoxide-risk",
+              "locator": "94,000 vehicles overseas"
+            }
+          ]
+        },
+        {
+          "text": "监管确认函描述的故障发生在催化转化器。部件可能出现裂纹，令含一氧化碳的尾气进入乘员舱，怠速时尤其值得留意。半岛电视台援引披露文件梳理，福特此前调查过车内异味和排气噪音，后续在一辆相关车型汽车中发现两人死亡后重新启动调查。",
+          "sources": [
+            {
+              "name": "美国公路交通安全管理局｜缺陷描述",
+              "url": "https://static.nhtsa.gov/odi/rcl/2026/RCAK-26V782-7834.pdf#page=1",
+              "locator": "especially when the vehicle sits idling"
+            },
+            {
+              "name": "半岛电视台｜调查进程",
+              "url": "https://www.aljazeera.com/news/2026/12/2/us-carmaker-ford-recalls-nearly-800000-suvs-over-carbon-monoxide-risk",
+              "locator": "The investigation was reopened"
+            }
+          ]
+        },
+        {
+          "text": "确认函发出时，永久修复方案仍在开发。福特预计从 12 月 11 日寄发阶段性风险告知，当时预计 2027 年 8 月才有修复方案。美国监管文件还给出福特召回识别码 26S84，并记载 12 月 2 日起可用车架号查询。",
+          "sources": [
+            {
+              "name": "美国公路交通安全管理局｜召回确认函第 2 页",
+              "url": "https://static.nhtsa.gov/odi/rcl/2026/RCAK-26V782-7834.pdf#page=2",
+              "locator": "anticipated in August 2027"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCAK-26V782-7834.pdf#page=1",
+      "method": "editor-reviewed"
+    },
+    "dd6cf77770228d42": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/2026/12/02/senate-epstein-files-bill-trump.html"
+    },
+    "c722f58ce4e678ed": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120208495997722/index.html"
+    },
+    "417d850b7ce15755": {
+      "guide": "证交会处分的是三家注册证券互换交易商的报告制度。公告说明了缺失的两类控制，也解释了为何作出谴责而未处民事罚款。",
+      "guideSources": [
+        {
+          "name": "美国证交会｜公告 2026-119",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+          "locator": "No civil penalty imposed"
+        },
+        {
+          "name": "美国证交会｜交易报告要求",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+          "locator": "price and notional amounts"
+        },
+        {
+          "name": "美国证交会｜处分",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+          "locator": "cease-and-desist order"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国证交会于 12 月 1 日宣布和解。涉及的三家注册交易商是 Morgan Stanley Capital Services、Morgan Stanley & Co. International 和 Morgan Stanley Europe。案件适用证券型互换交易报告规则 Regulation SBSR。",
+          "sources": [
+            {
+              "name": "美国证交会｜三家实体与规则",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+              "locator": "registered security-based swap"
+            }
+          ]
+        },
+        {
+          "text": "按监管文件，2021 年 11 月至 2024 年 6 月期间，这些实体没有建立、维持和执行足以保障合规的报告程序。证交会点出的控制包括向互换数据存储机构准确填报价格和名义金额，以及发现错误后及时更正。数据机构按规定公开部分交易信息，并向监管部门提供监督所用数据。",
+          "sources": [
+            {
+              "name": "美国证交会｜交易报告要求",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+              "locator": "price and notional amounts"
+            },
+            {
+              "name": "美国证交会｜数据存储机构职责",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+              "locator": "publicly disseminate"
+            }
+          ]
+        },
+        {
+          "text": "三家实体未承认监管结论，但接受停止违规命令和谴责。证交会说，考虑其配合调查、主动发现并报告额外问题和实施整改，最终没有处以民事罚款。",
+          "sources": [
+            {
+              "name": "美国证交会｜公告 2026-119",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+              "locator": "No civil penalty imposed"
+            },
+            {
+              "name": "美国证交会｜处分",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+              "locator": "cease-and-desist order"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+      "method": "editor-reviewed"
+    },
+    "a51b84e0f6cef119": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/70376dd9-66f5-4c85-8886-b872e396bbe0?syn-25a6b1a6=1"
+    },
+    "8b8076f20ed9f649": {
+      "guide": "欧洲央行讲话把银行资本缓冲、住房借款人约束和对非银行中介的监管放在同一个框架。最直接的政策分歧是，金融周期走弱后，哪些条件才值得释放银行缓冲。",
+      "guideSources": [
+        {
+          "name": "欧洲央行｜资本缓冲释放",
+          "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+          "locator": "does not automatically call"
+        },
+        {
+          "name": "欧洲央行｜借款人措施",
+          "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+          "locator": "collateral-based and income-based metrics"
+        },
+        {
+          "name": "欧洲央行｜结语",
+          "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+          "locator": "non-bank financial intermediaries"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "Boris Vujčić 在欧洲央行发布的讲话中表示，金融周期下行本身不必然要求释放资本缓冲。若银行仍有盈利、并未受资本要求限制，系统性风险却依旧存在，他主张先保留缓冲。讲话把人工智能相关资产突然重估、财政脆弱性和地缘不确定性列为当下仍需留意的风险。",
+          "sources": [
+            {
+              "name": "欧洲央行｜资本缓冲释放",
+              "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+              "locator": "does not automatically call"
+            },
+            {
+              "name": "欧洲央行｜当前风险",
+              "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+              "locator": "sudden repricing of AI-related assets"
+            }
+          ]
+        },
+        {
+          "text": "住房信贷方面，讲话介绍各国如何结合基于抵押品和收入的量化限制，并以豁免额度或按借款群体设不同上限调整约束。讲话还说明，欧洲央行并不直接负责这一类措施，关注的是它们如何和银行资本约束相互作用。",
+          "sources": [
+            {
+              "name": "欧洲央行｜借款人措施",
+              "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+              "locator": "collateral-based and income-based metrics"
+            },
+            {
+              "name": "欧洲央行｜职责边界",
+              "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+              "locator": "does not have direct responsibility"
+            }
+          ]
+        },
+        {
+          "text": "展望以后，讲话提出把及早建立可释放资本缓冲的原则纳入立法，并建立较完整的非银行金融中介宏观审慎框架。他给出的理由是银行与非银行联系日益紧密，某一部门的冲击可能通过这些联系被放大。",
+          "sources": [
+            {
+              "name": "欧洲央行｜结语",
+              "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+              "locator": "non-bank financial intermediaries"
+            },
+            {
+              "name": "欧洲央行｜跨部门联系",
+              "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+              "locator": "interconnectedness between banks and non-banks"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+      "method": "editor-reviewed"
+    },
+    "02623e9f71a51775": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkaunsw9248996.shtml"
+    },
+    "d7f19bd552014eb7": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/b1176c05-7d7e-482b-96a1-809f729b7611?syn-25a6b1a6=1"
+    },
+    "47a8b42dbd8e11b3": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.aljazeera.com/video/inside-story/2026/12/2/will-condemnation-of-israeli-settler-attacks-change-anything-2?traffic_source=rss"
+    }
+  }
+}

@@ -1,40 +1,104 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Bookmark, Globe, LineChart, RotateCw, Trophy } from 'lucide-react';
-import type { ArenaSnapshot, EditionUpdates, IssueMeta, MarketSnapshot, RelatedEvent, SectionCode, Story } from './types/news';
-import { getAdjacentSection, getSectionStories, SECTIONS } from './utils/edition';
 import {
-  editionHref, findMorningRedirect, findStory, hasStoryMark, loadMarks, mapStoryMark, readBoard, readEdition, readEditionIndex, readRoute,
-  readUpdates, saveMarks, shanghaiDate, storyHref, type EditionBundle,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { ArrowUpRight, RotateCw } from 'lucide-react';
+import type {
+  ArenaSnapshot,
+  BriefingSection,
+  BrokerBriefsData,
+  EditionUpdates,
+  IssueMeta,
+  MarketSnapshot,
+  ReadingEditionData,
+  RelatedEvent,
+  Story,
+  WorkbenchFeatureEvent,
+  WorkbenchFeaturesData,
+} from './types/news';
+import {
+  getAdjacentBriefingSection,
+  mapStoryToBriefingSection,
+} from './utils/edition';
+import {
+  cancelActiveBookFlip,
+  captureSheetSnapshot,
+  runCenterCreaseBookFlip,
+  type BookFlipSnapshot,
+} from './utils/motion';
+import {
+  archiveHref,
+  editionHref,
+  featureHref,
+  findFeatureEvent,
+  findMorningRedirect,
+  findReadingArticle,
+  findStory,
+  hasFeatureMark,
+  hasStoryMark,
+  homeHref,
+  loadMarks,
+  mapFeatureMark,
+  mapStoryMark,
+  readBoard,
+  readBrokerBriefs,
+  readEdition,
+  readEditionIndex,
+  readEditionReading,
+  readRoute,
+  readUpdates,
+  readWorkbenchFeatures,
+  savedHref,
+  saveMarks,
+  shanghaiDate,
+  storyHref,
+  type EditionBundle,
+  type ReadingRoute,
 } from './utils/reading';
 import { ArchiveView } from './components/ArchiveDrawer';
-import { SearchModal } from './components/SearchModal';
+import { BriefingMasthead } from './components/BriefingMasthead';
+import { DailyBriefingPaper } from './components/DailyBriefingPaper';
+import { FeatureDetail } from './components/FeatureDetail';
+import { FloatingRailNav, type WorkbenchNavKey } from './components/FloatingRailNav';
 import {
-  DailyUpdates, editionCoverage, fallbackSources, MorningHero, ReadingMasthead, ScanList, StoryDetail,
-  type ReadingView, type StoryItem,
+  editionCoverage,
+  fallbackSources,
+  StoryDetail,
+  type StoryItem,
 } from './components/ReadingPaper';
-
-const Market = lazy(() => import('./components/MarketCloseBoard').then((module) => ({ default: module.MarketCloseBoard })));
-const Arena = lazy(() => import('./components/ArenaLeaderboardBoard').then((module) => ({ default: module.ArenaLeaderboardBoard })));
-const WorldMap = lazy(() => import('./components/WorldPoliticsMap').then((module) => ({ default: module.WorldPoliticsMap })));
+import { SavedCollectionView } from './components/SavedCollectionView';
+import { SearchModal } from './components/SearchModal';
+import { WorkbenchHome } from './components/WorkbenchHome';
 
 const READ_STORAGE = 'morning-broadsheet-read-v1';
 const SAVED_STORAGE = 'morning-broadsheet-saved-v1';
+const SAVED_FEATURES_STORAGE = 'workbench-saved-features-v1';
 const SKIPPED_STORAGE = 'morning-broadsheet-skipped-v1';
 const CHECK_INTERVAL = 120_000;
-const TOPICS = SECTIONS.filter((item) => item.code !== 'A1');
 
 interface ListPosition {
-  view: ReadingView;
-  section: SectionCode;
+  routeKind: ReadingRoute['kind'];
+  edition?: string;
+  briefingSection?: BriefingSection;
   top: number;
   href: string;
+}
+
+interface PendingFlip {
+  snapshot: BookFlipSnapshot;
+  direction: 'next' | 'prev';
+  targetSection: BriefingSection;
 }
 
 function currentUrl(hash: string) {
   const url = new URL(window.location.href);
   url.searchParams.delete('story');
   url.searchParams.delete('issue');
-  url.hash = hash;
+  url.hash = hash === '#' ? '' : hash;
   return url;
 }
 
@@ -45,56 +109,121 @@ function setStoryMark(key: string, values: Set<string>, story: Story, value: boo
   return next;
 }
 
+function setFeatureMark(
+  key: string,
+  values: Set<string>,
+  event: WorkbenchFeatureEvent,
+  value: boolean,
+) {
+  if (hasFeatureMark(values, event) === value) return values;
+  const next = mapFeatureMark(values, event, value);
+  saveMarks(key, next);
+  return next;
+}
+
 function sameEvent(first: Story, second: Story) {
   return Boolean((first.eventId && first.eventId === second.eventId) || first.id === second.id);
 }
 
 export function App() {
-  const [route, setRoute] = useState(readRoute);
-  const [section, setSection] = useState<SectionCode>('A1');
-  const [view, setView] = useState<ReadingView>('paper');
+  const [route, setRoute] = useState<ReadingRoute>(readRoute);
+  const [briefingSection, setBriefingSection] = useState<BriefingSection>('finance');
+
+  // Workbench Featured state
+  const [featuresData, setFeaturesData] = useState<WorkbenchFeaturesData | null>(null);
+  const [featuresLoading, setFeaturesLoading] = useState(true);
+
+  // Daily Briefing state
   const [index, setIndex] = useState<IssueMeta[]>([]);
   const [homeId, setHomeId] = useState<string>();
   const [bundles, setBundles] = useState<Record<string, EditionBundle>>({});
   const [updates, setUpdates] = useState<Record<string, EditionUpdates>>({});
   const [checkedUpdates, setCheckedUpdates] = useState<Set<string>>(new Set());
+  const [brokersByDate, setBrokersByDate] = useState<Record<string, BrokerBriefsData | null>>({});
+  const [readingByDate, setReadingByDate] = useState<Record<string, ReadingEditionData | null>>({});
   const [error, setError] = useState<{ edition?: string; text: string }>();
   const [newIssue, setNewIssue] = useState<IssueMeta>();
   const [legacyMissing, setLegacyMissing] = useState('');
   const [market, setMarket] = useState<MarketSnapshot | null>(null);
   const [arena, setArena] = useState<ArenaSnapshot | null>(null);
+
+  // Shared UI & marks state
   const [searchOpen, setSearchOpen] = useState(false);
   const [shortcutOpen, setShortcutOpen] = useState(false);
   const [toast, setToast] = useState<string>();
   const [readIds, setReadIds] = useState(() => loadMarks(READ_STORAGE));
   const [savedIds, setSavedIds] = useState(() => loadMarks(SAVED_STORAGE));
+  const [savedFeatureIds, setSavedFeatureIds] = useState(() => loadMarks(SAVED_FEATURES_STORAGE));
   const [skippedIds, setSkippedIds] = useState(() => loadMarks(SKIPPED_STORAGE));
   const [savedHistory, setSavedHistory] = useState<StoryItem[]>([]);
 
-  const restore = useRef<ListPosition | null>(null);
-  const previousPage = useRef('');
+  // Refs for scroll restoration, center-crease lower-sheet flip, and timers
+  const restoreRef = useRef<ListPosition | null>(null);
+  const previousPageRef = useRef('');
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const pendingFlipRef = useRef<PendingFlip | null>(null);
   const toastTimeout = useRef<number | null>(null);
   const latestKnown = useRef<IssueMeta | null>(null);
   const refreshing = useRef(false);
   const lastCheck = useRef(Date.now());
+  const lastViewedEditionRef = useRef<string | undefined>(undefined);
 
-  const editionId = route.edition ?? homeId;
+  const editionId =
+    route.edition ??
+    (route.kind === 'archive' ? lastViewedEditionRef.current : undefined) ??
+    homeId;
+  useEffect(() => {
+    if (route.edition) lastViewedEditionRef.current = route.edition;
+  }, [route.edition]);
+
   const bundle = editionId ? bundles[editionId] : undefined;
   const issue = bundle?.issue;
   const issueUpdates = editionId ? updates[editionId] ?? null : null;
   const today = shanghaiDate();
   const latestId = index[0]?.id;
-  const dailyUpdates = issue?.date === today && issue.id === latestId ? issueUpdates : null;
-  const isDetail = route.kind !== 'edition';
-  const morningStory = route.kind === 'story' && route.id
-    ? findStory(issue?.events ?? [], route.id) ?? findStory(bundle?.raw.events ?? [], route.id)
-    : undefined;
-  const redirect = route.kind === 'update' && route.id ? findMorningRedirect(issueUpdates, route.id) : undefined;
-  const hourlyStory = !morningStory && !redirect && route.id ? findStory(issueUpdates?.events ?? [], route.id) : undefined;
+  const isTodayLatest = Boolean(issue && issue.date === today && issue.id === latestId);
+
+  const isBriefingDetail = route.kind === 'story' || route.kind === 'update';
+  const isBriefingArea =
+    route.kind === 'edition' ||
+    route.kind === 'archive' ||
+    route.kind === 'story' ||
+    route.kind === 'update';
+
+  const morningStory =
+    route.kind === 'story' && route.id
+      ? findStory(issue?.events ?? [], route.id) ?? findStory(bundle?.raw.events ?? [], route.id)
+      : undefined;
+  const redirect =
+    route.kind === 'update' && route.id
+      ? findMorningRedirect(issueUpdates, route.id)
+      : undefined;
+  const hourlyStory =
+    !morningStory && !redirect && route.id && isBriefingDetail
+      ? findStory(issueUpdates?.events ?? [], route.id)
+      : undefined;
   const activeStory = morningStory ?? hourlyStory;
   const feedsReady = editionId ? checkedUpdates.has(editionId) : false;
-  const legacyPending = route.kind === 'story' && !route.edition && route.id && !activeStory && legacyMissing !== route.id;
-  const readyDetail = !!activeStory || (!!bundle && !redirect && !legacyPending && feedsReady);
+  const legacyPending =
+    route.kind === 'story' &&
+    !route.edition &&
+    route.id &&
+    !activeStory &&
+    legacyMissing !== route.id;
+  const readyDetail =
+    !!activeStory || (!!bundle && !redirect && !legacyPending && feedsReady);
+
+  const activeFeature =
+    route.kind === 'feature' && route.id
+      ? findFeatureEvent(featuresData?.events ?? [], route.id)
+      : undefined;
+
+  const activeNavKey: WorkbenchNavKey =
+    route.kind === 'saved'
+      ? 'saved'
+      : isBriefingArea
+        ? 'briefing'
+        : 'featured';
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -102,27 +231,61 @@ export function App() {
     toastTimeout.current = window.setTimeout(() => setToast(undefined), 2300);
   }, []);
 
-  useEffect(() => () => {
-    if (toastTimeout.current !== null) window.clearTimeout(toastTimeout.current);
-  }, []);
+  useEffect(
+    () => () => {
+      cancelActiveBookFlip();
+      if (toastTimeout.current !== null) window.clearTimeout(toastTimeout.current);
+    },
+    [],
+  );
 
-  const navigate = useCallback((href: string, method: 'push' | 'replace', state: object | null = null) => {
-    const url = currentUrl(href);
-    if (method === 'replace') window.history.replaceState(state, '', url);
-    else window.history.pushState(state, '', url);
-    setRoute(readRoute());
-  }, []);
+  // Dynamic document title reflecting current workbench surface
+  useEffect(() => {
+    if (route.kind === 'home') {
+      document.title = 'Shaken Workbench · 跨领域精选';
+    } else if (route.kind === 'feature') {
+      document.title = activeFeature
+        ? `${activeFeature.title} · Shaken Workbench`
+        : '精选详情 · Shaken Workbench';
+    } else if (route.kind === 'saved') {
+      document.title = '我的收藏 · Shaken Workbench';
+    } else if (isBriefingDetail && activeStory) {
+      document.title = `${activeStory.title} · 晨间简报`;
+    } else if (route.kind === 'archive') {
+      document.title = '往期报刊 · 晨间简报';
+    } else if (issue) {
+      document.title = `晨间简报 · ${issue.date} ${issue.issueNumber}`;
+    } else {
+      document.title = '晨间简报 · Shaken Workbench';
+    }
+  }, [activeFeature, activeStory, isBriefingDetail, issue, route.kind]);
 
+  const navigate = useCallback(
+    (href: string, method: 'push' | 'replace', state: object | null = null) => {
+      cancelActiveBookFlip();
+      const url = currentUrl(href);
+      if (method === 'replace') window.history.replaceState(state, '', url);
+      else window.history.pushState(state, '', url);
+      setRoute(readRoute());
+    },
+    [],
+  );
+
+  // History & hash synchronization with exact list-position restoration
   useEffect(() => {
     const oldMode = window.history.scrollRestoration;
     window.history.scrollRestoration = 'manual';
     const onNavigation = () => {
+      cancelActiveBookFlip();
       const next = readRoute();
-      const position = next.kind === 'edition' ? window.history.state?.morningList as ListPosition | undefined : undefined;
-      restore.current = position ?? null;
-      if (next.kind === 'edition') {
-        setView(position?.view ?? 'paper');
-        setSection(position?.section ?? 'A1');
+      const isListRoute =
+        next.kind === 'home' || next.kind === 'edition' || next.kind === 'saved';
+      const position = isListRoute
+        ? (window.history.state?.workbenchList as ListPosition | undefined)
+        : undefined;
+      restoreRef.current = position ?? null;
+      if (next.kind === 'edition' && position?.briefingSection) {
+        setBriefingSection(position.briefingSection);
       }
       setRoute(next);
     };
@@ -135,53 +298,113 @@ export function App() {
     };
   }, []);
 
+  // Center-crease 3D flip for ONLY the lower section paper sheet — zero scroll-to-top
   useLayoutEffect(() => {
-    if (!bundle || (isDetail && !readyDetail)) return;
-    const page = [route.kind, editionId, route.id, view, section].join('/');
-    if (previousPage.current === page) return;
-    previousPage.current = page;
-    if (isDetail) {
+    const pending = pendingFlipRef.current;
+    if (!pending || pending.targetSection !== briefingSection) return;
+    pendingFlipRef.current = null;
+    const sheetEl = sheetRef.current;
+    if (!sheetEl) return;
+    void runCenterCreaseBookFlip(pending.snapshot, sheetEl, pending.direction);
+  }, [briefingSection]);
+
+  // Page-level scroll & focus management (deliberately excludes briefingSection so flips stay in place!)
+  useLayoutEffect(() => {
+    if (route.kind === 'edition' && !bundle) return;
+    if (isBriefingDetail && !readyDetail) return;
+    if (route.kind === 'feature' && featuresLoading && !activeFeature) return;
+
+    const pageKey = [route.kind, editionId ?? '', route.id ?? ''].join('/');
+    if (previousPageRef.current === pageKey) return;
+    previousPageRef.current = pageKey;
+
+    if (isBriefingDetail) {
       window.scrollTo(0, 0);
       document.getElementById('reading-story-heading')?.focus({ preventScroll: true });
       return;
     }
-    const position = restore.current;
-    restore.current = null;
-    window.scrollTo(0, position?.top ?? 0);
-    if (position) {
-      const link = [...document.querySelectorAll<HTMLAnchorElement>('main a[href]')].find((item) =>
-        item.getAttribute('href') === position.href && item.getBoundingClientRect().height > 0);
-      link?.focus({ preventScroll: true });
-    }
-  }, [bundle, editionId, isDetail, readyDetail, route, section, view]);
 
+    if (route.kind === 'feature') {
+      window.scrollTo(0, 0);
+      document.getElementById('feature-detail-heading')?.focus({ preventScroll: true });
+      return;
+    }
+
+    const position = restoreRef.current;
+    restoreRef.current = null;
+    if (position && position.routeKind === route.kind) {
+      window.scrollTo(0, position.top);
+      const link = [...document.querySelectorAll<HTMLAnchorElement>('main a[href]')].find(
+        (item) =>
+          item.getAttribute('href') === position.href &&
+          item.getBoundingClientRect().height > 0,
+      );
+      link?.focus({ preventScroll: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [
+    activeFeature,
+    bundle,
+    editionId,
+    featuresLoading,
+    isBriefingDetail,
+    readyDetail,
+    route.id,
+    route.kind,
+  ]);
+
+  // Initial parallel async loads: Workbench Features + Daily Briefing Index + Boards
   useEffect(() => {
     const controller = new AbortController();
-    void readEditionIndex(controller.signal).then((list) => {
-      if (controller.signal.aborted) return;
-      latestKnown.current = list[0];
-      setIndex(list);
-      setHomeId(list[0].id);
-    }).catch((err: Error) => {
-      if (!controller.signal.aborted) setError({ text: err.message });
+
+    void readWorkbenchFeatures(controller.signal)
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setFeaturesData(data);
+        setFeaturesLoading(false);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFeaturesLoading(false);
+      });
+
+    void readEditionIndex(controller.signal)
+      .then((list) => {
+        if (controller.signal.aborted) return;
+        latestKnown.current = list[0];
+        setIndex(list);
+        setHomeId(list[0].id);
+      })
+      .catch((err: Error) => {
+        if (!controller.signal.aborted) setError({ text: err.message });
+      });
+
+    void readBoard<MarketSnapshot>('market').then((data) => {
+      if (!controller.signal.aborted) setMarket(data);
     });
-    void readBoard<MarketSnapshot>('market').then(setMarket);
-    void readBoard<ArenaSnapshot>('arena').then(setArena);
+    void readBoard<ArenaSnapshot>('arena').then((data) => {
+      if (!controller.signal.aborted) setArena(data);
+    });
+
     return () => controller.abort();
   }, []);
 
+  // Load current Daily Briefing edition bundle
   useEffect(() => {
     if (!editionId || bundle) return;
     const controller = new AbortController();
-    void readEdition(editionId, controller.signal).then((selected) => {
-      if (controller.signal.aborted) return;
-      setBundles((previous) => ({ ...previous, [editionId]: selected }));
-    }).catch((err: Error) => {
-      if (!controller.signal.aborted) setError({ edition: editionId, text: err.message });
-    });
+    void readEdition(editionId, controller.signal)
+      .then((selected) => {
+        if (controller.signal.aborted) return;
+        setBundles((previous) => ({ ...previous, [editionId]: selected }));
+      })
+      .catch((err: Error) => {
+        if (!controller.signal.aborted) setError({ edition: editionId, text: err.message });
+      });
     return () => controller.abort();
   }, [editionId, bundle]);
 
+  // Load intraday updates for current edition
   useEffect(() => {
     if (!editionId) return;
     const controller = new AbortController();
@@ -193,6 +416,42 @@ export function App() {
     return () => controller.abort();
   }, [editionId]);
 
+  // Load Broker Morning Briefings & Reading Full-Text data per edition date (async, missing-safe)
+  const issueDate = issue?.date;
+  useEffect(() => {
+    if (!issueDate) return;
+    const controller = new AbortController();
+
+    if (!(issueDate in brokersByDate)) {
+      void readBrokerBriefs(issueDate, controller.signal)
+        .then((data) => {
+          if (controller.signal.aborted) return;
+          setBrokersByDate((prev) => ({ ...prev, [issueDate]: data }));
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) {
+            setBrokersByDate((prev) => ({ ...prev, [issueDate]: null }));
+          }
+        });
+    }
+
+    if (!(issueDate in readingByDate)) {
+      void readEditionReading(issueDate, controller.signal)
+        .then((data) => {
+          if (controller.signal.aborted) return;
+          setReadingByDate((prev) => ({ ...prev, [issueDate]: data }));
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) {
+            setReadingByDate((prev) => ({ ...prev, [issueDate]: null }));
+          }
+        });
+    }
+
+    return () => controller.abort();
+  }, [brokersByDate, issueDate, readingByDate]);
+
+  // Redirect promoted intraday updates or hourly stories to canonical URL
   useEffect(() => {
     if (redirect) {
       navigate(storyHref(redirect.date, redirect), 'replace', window.history.state);
@@ -201,6 +460,7 @@ export function App() {
     }
   }, [editionId, hourlyStory, navigate, redirect, route.kind]);
 
+  // Legacy edition-less #story/<id> resolution across back issues
   useEffect(() => {
     if (!legacyPending || !feedsReady || !route.id || !bundle || !index.length) return;
     const controller = new AbortController();
@@ -214,7 +474,8 @@ export function App() {
         ]);
         if (controller.signal.aborted) return;
         if (!found) continue;
-        const morning = findStory(found.issue.events, storyId) ?? findStory(found.raw.events, storyId);
+        const morning =
+          findStory(found.issue.events, storyId) ?? findStory(found.raw.events, storyId);
         const story = morning ?? findStory(hourly?.events ?? [], storyId);
         if (story) {
           setBundles((previous) => ({ ...previous, [candidate.id]: found }));
@@ -228,42 +489,76 @@ export function App() {
     return () => controller.abort();
   }, [bundle, editionId, feedsReady, index, legacyPending, navigate, route.id]);
 
-  const refresh = useCallback(async (manual = false) => {
-    if (refreshing.current) return;
-    refreshing.current = true;
-    lastCheck.current = Date.now();
-    try {
-      const nextIndex = await readEditionIndex();
-      const latest = nextIndex[0];
-      const known = latestKnown.current;
-      if (known && (latest.date < known.date || (latest.date === known.date && latest.cutoff < known.cutoff))) {
-        throw new Error('公开目录仍在更新');
+  // Manual & periodic refresh across Workbench Features, Daily Briefing, Brokers & Reading
+  const refresh = useCallback(
+    async (manual = false) => {
+      if (refreshing.current) return;
+      refreshing.current = true;
+      lastCheck.current = Date.now();
+      try {
+        const featuresPromise = readWorkbenchFeatures().then((f) => {
+          if (f) setFeaturesData(f);
+          setFeaturesLoading(false);
+        });
+
+        const nextIndex = await readEditionIndex();
+        const latest = nextIndex[0];
+        const known = latestKnown.current;
+        if (
+          known &&
+          (latest.date < known.date ||
+            (latest.date === known.date && latest.cutoff < known.cutoff))
+        ) {
+          throw new Error('公开目录仍在更新');
+        }
+        const [next, hourly, brokerSnap, readingSnap] = await Promise.all([
+          readEdition(latest.id),
+          readUpdates(latest.id),
+          readBrokerBriefs(latest.date),
+          readEditionReading(latest.date),
+        ]);
+        if (next.raw.cutoff !== latest.cutoff || next.raw.storyCount !== latest.storyCount) {
+          throw new Error('报刊目录与正文尚未同步');
+        }
+        if (hourly) setUpdates((previous) => ({ ...previous, [latest.id]: hourly }));
+        setCheckedUpdates((previous) => new Set(previous).add(latest.id));
+        setBundles((previous) => ({ ...previous, [latest.id]: next }));
+        setBrokersByDate((previous) => ({ ...previous, [latest.date]: brokerSnap }));
+        setReadingByDate((previous) => ({ ...previous, [latest.date]: readingSnap }));
+        setIndex(nextIndex);
+        latestKnown.current = latest;
+        if (latest.id !== known?.id) setNewIssue(latest);
+        await featuresPromise;
+
+        if (manual) {
+          showToast(
+            latest.id !== known?.id
+              ? '新一期已发布'
+              : '已检查最新精选、日报与出刊后进展',
+          );
+          void readBoard<MarketSnapshot>('market').then((snap) => {
+            if (snap) setMarket(snap);
+          });
+          void readBoard<ArenaSnapshot>('arena').then((snap) => {
+            if (snap) setArena(snap);
+          });
+        }
+      } catch {
+        if (manual) showToast('检查更新失败，请稍后重试');
+      } finally {
+        refreshing.current = false;
       }
-      const [next, hourly] = await Promise.all([readEdition(latest.id), readUpdates(latest.id)]);
-      if (next.raw.cutoff !== latest.cutoff || next.raw.storyCount !== latest.storyCount) {
-        throw new Error('报刊目录与正文尚未同步');
-      }
-      if (hourly) setUpdates((previous) => ({ ...previous, [latest.id]: hourly }));
-      setCheckedUpdates((previous) => new Set(previous).add(latest.id));
-      setBundles((previous) => ({ ...previous, [latest.id]: next }));
-      setIndex(nextIndex);
-      latestKnown.current = latest;
-      if (latest.id !== known?.id) setNewIssue(latest);
-      if (manual) {
-        showToast(latest.id !== known?.id ? '新一期已发布' : '已检查最新一期和出刊后进展');
-        void readBoard<MarketSnapshot>('market').then((snapshot) => { if (snapshot) setMarket(snapshot); });
-        void readBoard<ArenaSnapshot>('arena').then((snapshot) => { if (snapshot) setArena(snapshot); });
-      }
-    } catch {
-      if (manual) showToast('检查更新失败，请稍后重试');
-    } finally {
-      refreshing.current = false;
-    }
-  }, [showToast]);
+    },
+    [showToast],
+  );
 
   useEffect(() => {
     const checkWhenVisible = () => {
-      if (document.visibilityState === 'visible' && navigator.onLine && Date.now() - lastCheck.current >= CHECK_INTERVAL) {
+      if (
+        document.visibilityState === 'visible' &&
+        navigator.onLine &&
+        Date.now() - lastCheck.current >= CHECK_INTERVAL
+      ) {
         void refresh();
       }
     };
@@ -277,6 +572,7 @@ export function App() {
     };
   }, [refresh]);
 
+  // Mark Daily Briefing story read on view
   useEffect(() => {
     if (!activeStory) return;
     setReadIds((current) => setStoryMark(READ_STORAGE, current, activeStory, true));
@@ -285,74 +581,123 @@ export function App() {
   const toggleRead = (story: Story) => {
     setReadIds((current) => setStoryMark(READ_STORAGE, current, story, !hasStoryMark(current, story)));
   };
-  const toggleSave = (story: Story) => {
+
+  const toggleSaveStory = (story: Story) => {
     const on = !hasStoryMark(savedIds, story);
     setSavedIds((current) => setStoryMark(SAVED_STORAGE, current, story, on));
     showToast(on ? '已加入收藏' : '已移出收藏');
   };
+
+  const toggleSaveFeature = (event: WorkbenchFeatureEvent) => {
+    const on = !hasFeatureMark(savedFeatureIds, event);
+    setSavedFeatureIds((current) => setFeatureMark(SAVED_FEATURES_STORAGE, current, event, on));
+    showToast(on ? '已加入收藏' : '已移出收藏');
+  };
+
   const toggleSkip = (story: Story) => {
     const on = !hasStoryMark(skippedIds, story);
     setSkippedIds((current) => setStoryMark(SKIPPED_STORAGE, current, story, on));
     showToast(on ? '已标记少看此类' : '已取消少看此类');
   };
 
-  const openDetail = (href: string) => {
-    const fromReading = route.kind !== 'edition';
-    if (!fromReading) {
-      const position: ListPosition = { view, section, top: window.scrollY, href };
-      window.history.replaceState({ ...window.history.state, morningList: position }, '');
+  // Turn ONLY the lower section paper sheet with center-crease 3D book flip (NO scrollTo top!)
+  const handleTurnSection = useCallback(
+    (target: BriefingSection, direction: 'next' | 'prev') => {
+      if (target === briefingSection) return;
+      const sheetEl = sheetRef.current;
+      if (sheetEl) {
+        const snapshot = captureSheetSnapshot(sheetEl);
+        if (snapshot) {
+          pendingFlipRef.current = { snapshot, direction, targetSection: target };
+        }
+      }
+      setBriefingSection(target);
+    },
+    [briefingSection],
+  );
+
+  // Navigation helpers preserving exact scroll position for "同一篇读完返回原位"
+  const pushDetailWithReturn = (href: string, detailFlag: 'workbenchFeature' | 'morningDetail') => {
+    const fromDetail = isBriefingDetail || route.kind === 'feature';
+    if (!fromDetail) {
+      const position: ListPosition = {
+        routeKind: route.kind,
+        edition: editionId,
+        briefingSection,
+        top: window.scrollY,
+        href,
+      };
+      window.history.replaceState({ ...window.history.state, workbenchList: position }, '');
     }
-    navigate(href, fromReading ? 'replace' : 'push', {
-      morningDetail: fromReading ? Boolean(window.history.state?.morningDetail) : true,
+    navigate(href, fromDetail ? 'replace' : 'push', {
+      [detailFlag]: fromDetail ? Boolean(window.history.state?.[detailFlag]) : true,
     });
     setSearchOpen(false);
   };
 
-  const openStory = (story: Story, id: string, update = false) => {
-    openDetail(storyHref(id, story, update));
+  const openFeatureDetail = (featureId: string) => {
+    pushDetailWithReturn(featureHref(featureId), 'workbenchFeature');
+  };
+
+  const openStoryDetail = (story: Story, id: string, update = false) => {
+    pushDetailWithReturn(storyHref(id, story, update), 'morningDetail');
+  };
+
+  const openCanonicalStory = (date: string, id: string, isUpdate = false) => {
+    pushDetailWithReturn(
+      (isUpdate ? '#update/' : '#story/') +
+        encodeURIComponent(date) +
+        '/' +
+        encodeURIComponent(id),
+      'morningDetail',
+    );
   };
 
   const openRelated = (item: RelatedEvent) => {
-    openDetail('#story/' + encodeURIComponent(item.date) + '/' + encodeURIComponent(item.id));
+    openCanonicalStory(item.date, item.id);
   };
 
-  const backToList = () => {
+  const backFromFeature = () => {
+    if (window.history.state?.workbenchFeature) {
+      window.history.back();
+      return;
+    }
+    navigate(homeHref(), 'replace');
+  };
+
+  const backFromStory = () => {
     if (window.history.state?.morningDetail) {
       window.history.back();
       return;
     }
-    setView('paper');
-    setSection(route.kind === 'update' ? 'A1' : activeStory?.section && activeStory.section !== 'A1' ? activeStory.section : 'A1');
+    if (activeStory) {
+      setBriefingSection(mapStoryToBriefingSection(activeStory));
+    }
     navigate(editionHref(editionId), 'replace');
   };
 
-  const switchSection = (next: SectionCode) => {
-    restore.current = null;
-    setSection(next);
-    setView('paper');
-    if (isDetail) navigate(editionHref(editionId), 'replace');
-    window.scrollTo(0, 0);
-  };
-
-  const switchView = (next: ReadingView) => {
-    restore.current = null;
-    setView(next);
-    if (isDetail) navigate(editionHref(editionId), 'replace');
-    window.scrollTo(0, 0);
+  const handleRailSelect = (target: WorkbenchNavKey) => {
+    restoreRef.current = null;
+    if (target === 'featured') {
+      navigate(homeHref(), 'push');
+    } else if (target === 'briefing') {
+      navigate(editionHref(lastViewedEditionRef.current), 'push');
+    } else {
+      navigate(savedHref(), 'push');
+    }
   };
 
   const selectEdition = (id: string) => {
-    restore.current = null;
+    restoreRef.current = null;
     if (id === newIssue?.id) {
       setHomeId(id);
       setNewIssue(undefined);
     }
-    setSection('A1');
-    setView('paper');
     navigate(editionHref(id), 'push');
   };
 
-  const knownSaved = useMemo(() => {
+  // Resolve saved stories across editions (for unified Saved view)
+  const knownSavedStories = useMemo(() => {
     const found: StoryItem[] = [];
     const seen = new Set<string>();
     const add = (item: StoryItem) => {
@@ -364,16 +709,31 @@ export function App() {
     };
     for (const row of index) {
       for (const story of bundles[row.id]?.issue.events ?? []) add({ story, edition: row.id });
-      for (const story of updates[row.id]?.events ?? []) add({ story, edition: row.id, update: true });
+      for (const story of updates[row.id]?.events ?? [])
+        add({ story, edition: row.id, update: true });
     }
     for (const item of savedHistory) add(item);
     return found;
   }, [bundles, index, savedHistory, savedIds, updates]);
 
+  const savedFeatures = useMemo(
+    () => (featuresData?.events ?? []).filter((ev) => hasFeatureMark(savedFeatureIds, ev)),
+    [featuresData, savedFeatureIds],
+  );
+
   useEffect(() => {
-    if (view !== 'saved' || !savedIds.size || !index.length || knownSaved.length >= savedIds.size) return;
+    if (
+      route.kind !== 'saved' ||
+      !savedIds.size ||
+      !index.length ||
+      knownSavedStories.length >= savedIds.size
+    ) {
+      return;
+    }
     const controller = new AbortController();
-    const resolved = new Set(knownSaved.flatMap(({ story }) => [story.id, ...(story.aliases ?? [])]));
+    const resolved = new Set(
+      knownSavedStories.flatMap(({ story }) => [story.id, ...(story.aliases ?? [])]),
+    );
     void (async () => {
       const found: StoryItem[] = [];
       for (const entry of index) {
@@ -396,148 +756,402 @@ export function App() {
       if (found.length) setSavedHistory((previous) => [...previous, ...found]);
     })();
     return () => controller.abort();
-  }, [index, savedIds, view]);
+  }, [bundles, index, knownSavedStories, route.kind, savedIds, updates]);
 
-  const visibleStories = issue ? (section === 'A1' ? issue.events : getSectionStories(issue.events, section)) : [];
-
+  // Global keyboard shortcuts (arrows flip lower sheet on Briefing, J/K, S, R, T, /, ?, Escape)
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
-      if (target?.matches('input, textarea, select, [contenteditable="true"]') || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (
+        target?.matches('input, textarea, select, [contenteditable="true"]') ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
       if (event.key === '/') {
         event.preventDefault();
         setSearchOpen(true);
       } else if (event.key === '?') {
         setShortcutOpen((open) => !open);
-      } else if (!searchOpen && event.key === 'Escape' && isDetail) {
-        backToList();
-      } else if (!searchOpen && !isDetail && view === 'paper' && /^(ArrowLeft|ArrowRight)$/.test(event.key)) {
-        const next = getAdjacentSection(section, event.key === 'ArrowLeft' ? -1 : 1);
-        if (next) switchSection(next.code);
-      } else if (!searchOpen && !isDetail && view === 'paper' && /^[jk]$/i.test(event.key) && visibleStories.length) {
-        event.preventDefault();
-        const currentId = target?.closest('.reading-row')?.id.replace(/^story-/, '');
-        const current = visibleStories.findIndex((story) => story.id === currentId);
-        const next = Math.max(0, Math.min(visibleStories.length - 1, current + (event.key.toLowerCase() === 'j' ? 1 : -1)));
-        document.getElementById('story-' + visibleStories[next].id)?.querySelector('a')?.focus();
+      } else if (!searchOpen && event.key === 'Escape') {
+        if (isBriefingDetail) backFromStory();
+        else if (route.kind === 'feature') backFromFeature();
+      } else if (
+        !searchOpen &&
+        route.kind === 'edition' &&
+        (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+      ) {
+        const delta = event.key === 'ArrowLeft' ? -1 : 1;
+        const adjacent = getAdjacentBriefingSection(briefingSection, delta);
+        if (adjacent) {
+          event.preventDefault();
+          handleTurnSection(adjacent.key, delta === 1 ? 'next' : 'prev');
+        }
+      } else if (
+        !searchOpen &&
+        route.kind === 'edition' &&
+        /^[jk]$/i.test(event.key)
+      ) {
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[role="tabpanel"] .reading-row a:first-of-type'))
+          .filter(link => link.getClientRects().length > 0);
+        if (links.length) {
+          event.preventDefault();
+          const current = links.indexOf(document.activeElement as HTMLAnchorElement);
+          const delta = event.key.toLowerCase() === 'j' ? 1 : -1;
+          links[Math.max(0, Math.min(links.length - 1, current + delta))].focus();
+        }
+      } else if (!searchOpen && route.kind === 'feature' && activeFeature) {
+        if (event.key.toLowerCase() === 's') toggleSaveFeature(activeFeature);
+        if (event.key.toLowerCase() === 't') {
+          document.getElementById('feature-timeline')?.scrollIntoView();
+        }
       } else if (!searchOpen && (activeStory || target?.closest('.reading-row'))) {
         const id = target?.closest('.reading-row')?.id.replace(/^(story|update)-/, '');
-        const story = activeStory ?? visibleStories.find((item) => item.id === id) ?? issueUpdates?.events.find((item) => item.id === id);
-        if (event.key.toLowerCase() === 't' && activeStory) document.getElementById('story-timeline')?.scrollIntoView();
-        if (story && event.key.toLowerCase() === 's') toggleSave(story);
+        const story =
+          activeStory ??
+          issue?.events.find((item) => item.id === id) ??
+          issueUpdates?.events.find((item) => item.id === id);
+        if (event.key.toLowerCase() === 't' && activeStory) {
+          document.getElementById('story-timeline')?.scrollIntoView();
+        }
+        if (story && event.key.toLowerCase() === 's') toggleSaveStory(story);
         if (story && event.key.toLowerCase() === 'r') toggleRead(story);
       }
     };
+
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
   });
 
-  const copyAddress = async () => {
-    if (!activeStory || !editionId) return;
-    const url = currentUrl(storyHref(editionId, activeStory, !!hourlyStory));
+  const copyShareUrl = async (hash: string) => {
+    const url = currentUrl(hash);
     try {
       await navigator.clipboard.writeText(url.href);
       showToast('链接已复制');
     } catch {
-      showToast('可从地址栏复制这条报道的链接');
+      showToast('可从地址栏复制此页链接');
     }
   };
 
-  const screenError = error && (!error.edition || error.edition === editionId);
-  if (screenError && !issue) {
-    return <main className="reading-status"><h1>晨间简报暂不可用</h1><p>{error.text}</p><button type="button" onClick={() => window.location.reload()}><RotateCw size={16} />重新加载</button>{route.edition && <a href="#">返回最新一期</a>}</main>;
-  }
-  if (!issue) return <main className="reading-status" role="status"><h1>晨间简报</h1><p>正在载入报刊…</p></main>;
-
-  const toItems = (stories: Story[]) => stories.map((story) => ({ story, edition: issue.id }));
   const getSources = (item: StoryItem) => fallbackSources(item, updates[item.edition] ?? null);
-  const selectedItem = activeStory ? { story: activeStory, edition: issue.id, update: !!hourlyStory } : null;
-  const linkToMorning = selectedItem?.update ? issue.events.find((story) => sameEvent(story, selectedItem.story)) : null;
-  const related = [
-    ...(linkToMorning ? [{ id: linkToMorning.id, title: linkToMorning.title, date: issue.id }] : []),
-    ...(activeStory?.relatedEvents ?? []),
-  ].filter((value, i, entries) => entries.findIndex((entry) => entry.id === value.id && entry.date === value.date) === i);
-  const progress: StoryItem[] = selectedItem && !selectedItem.update
-    ? (issueUpdates?.events ?? []).filter((story) => sameEvent(story, selectedItem.story)).map((story) => ({ story, edition: issue.id, update: true }))
-    : [];
-  const readCount = issue.events.filter((story) => hasStoryMark(readIds, story)).length;
+  const totalSavedCount = savedIds.size + savedFeatureIds.size;
 
-  return (
-    <div className="reading-paper">
-      <a className="reading-skip" href="#main" onClick={(event) => {
+  const skipLink = (
+    <a
+      className="reading-skip"
+      href="#main"
+      onClick={(event) => {
         event.preventDefault();
         document.getElementById('main')?.focus();
-      }}>跳转到正文</a>
-      <ReadingMasthead issue={issue} section={section} view={view} readCount={readCount} savedCount={savedIds.size} onSection={switchSection} onView={switchView} onSearch={() => setSearchOpen(true)} onRefresh={() => void refresh(true)} />
-      {newIssue && newIssue.id !== issue.id && (
-        <div className="reading-new-edition" role="status"><span>{newIssue.date} {newIssue.issueNumber} 已发布</span><button type="button" onClick={() => selectEdition(newIssue.id)}>阅读新一期 <ArrowUpRight size={16} /></button></div>
-      )}
+      }}
+    >
+      跳转到正文
+    </a>
+  );
 
-      <main id="main" className="reading-content" tabIndex={-1}>
-        {isDetail ? (
-          selectedItem ? (
-            <StoryDetail item={selectedItem} sources={getSources(selectedItem)} read={hasStoryMark(readIds, selectedItem.story)} saved={hasStoryMark(savedIds, selectedItem.story)} skipped={hasStoryMark(skippedIds, selectedItem.story)} related={related} progress={progress} onBack={backToList} onSave={() => toggleSave(selectedItem.story)} onRead={() => toggleRead(selectedItem.story)} onSkip={() => toggleSkip(selectedItem.story)} onCopy={() => void copyAddress()} onRelated={openRelated} onOpen={openStory} />
-          ) : (
-            <section className="reading-status"><h1>{readyDetail ? '未找到这条报道' : '正在载入报道…'}</h1>{readyDetail && <button type="button" onClick={backToList}>返回列表</button>}</section>
-          )
-        ) : view === 'archive' ? (
-          <ArchiveView issues={index} currentIssueId={issue.id} onSelectIssue={selectEdition} onBackToPaper={() => switchView('paper')} />
-        ) : view === 'saved' ? (
-          <section className="reading-single">
-            <div className="reading-section-heading"><h1>剪报收藏</h1><Bookmark size={20} /></div>
-            {knownSaved.length ? <ScanList items={knownSaved} readIds={readIds} skippedIds={skippedIds} getSources={getSources} onOpen={openStory} /> : <p className="reading-empty">{savedIds.size ? '正在查看收藏所在的刊期…' : '阅读报道时点击「收藏」，即可在这里回看。'}</p>}
-          </section>
-        ) : section === 'A1' ? (
-          <>
-            {dailyUpdates && <DailyUpdates updates={dailyUpdates} readIds={readIds} onOpen={openStory} />}
-            <MorningHero issue={issue} updates={issueUpdates} readIds={readIds} onOpen={openStory} />
-            <div className="reading-board-nav" aria-label="数据看板">
-              {market && <button type="button" onClick={() => switchSection('A2')}><LineChart size={17} />市场行情 <ArrowUpRight size={14} /></button>}
-              {arena && <button type="button" onClick={() => switchSection('B1')}><Trophy size={17} />Arena 榜单 <ArrowUpRight size={14} /></button>}
-              <button type="button" onClick={() => switchSection('C1')}><Globe size={17} />国际时政地图 <ArrowUpRight size={14} /></button>
-            </div>
-            <div className="reading-category-grid">
-              {TOPICS.map((topic) => {
-                const items = toItems(getSectionStories(issue.events, topic.code));
-                return (
-                  <section className="reading-category" key={topic.code}>
-                    <div className="reading-category-heading">
-                      <h2>{topic.name}</h2>
-                      <button type="button" aria-label={`查看${topic.name}版面`} onClick={() => switchSection(topic.code)}>{items.length} 条 <ArrowUpRight size={17} /></button>
-                    </div>
-                    {items.length ? <ScanList items={items} readIds={readIds} skippedIds={skippedIds} getSources={getSources} onOpen={openStory} /> : <p className="reading-empty">本期暂无报道。</p>}
-                  </section>
-                );
-              })}
-            </div>
-          </>
-        ) : (
-          <section className="reading-single">
-            <div className="reading-section-heading"><h1>{TOPICS.find((item) => item.code === section)?.name}</h1><span>{visibleStories.length} 条</span></div>
-            <Suspense fallback={<p className="reading-empty" role="status">正在载入看板…</p>}>
-              {section === 'A2' && market && <Market data={market} />}
-              {section === 'B1' && arena && <Arena data={arena} />}
-              {section === 'C1' && <WorldMap stories={visibleStories} readIds={readIds} onJumpToStory={(story) => openStory(story, issue.id)} />}
-            </Suspense>
-            {visibleStories.length ? <ScanList items={toItems(visibleStories)} readIds={readIds} skippedIds={skippedIds} getSources={getSources} onOpen={openStory} /> : <p className="reading-empty">本期暂无报道。</p>}
-          </section>
-        )}
-      </main>
+  const sharedOverlays = (
+    <>
+      <FloatingRailNav
+        active={activeNavKey}
+        savedCount={totalSavedCount}
+        currentEditionId={lastViewedEditionRef.current}
+        onSelect={handleRailSelect}
+      />
 
-      <footer className="reading-footer">
-        <span>{editionCoverage(issue)}</span>
-        <button type="button" onClick={() => setShortcutOpen((open) => !open)} aria-expanded={shortcutOpen}>键盘快捷键</button>
-        {shortcutOpen && <p className="reading-shortcuts">← / → 切换版面 · J / K 选择报道 · S 收藏 · R 已读 · T 查看进展 · / 搜索</p>}
-      </footer>
-
-      <SearchModal open={searchOpen} events={[...issue.events, ...(issueUpdates?.events ?? [])]} onClose={() => setSearchOpen(false)}
+      <SearchModal
+        open={searchOpen}
+        events={[...(issue?.events ?? []), ...(issueUpdates?.events ?? [])]}
+        features={featuresData?.events ?? []}
+        onClose={() => setSearchOpen(false)}
+        onSelectFeature={(id) => openFeatureDetail(id)}
         onSelectResult={(_, id) => {
+          if (!issue) return;
           const found = findStory(issue.events, id);
           const update = found ? undefined : findStory(issueUpdates?.events ?? [], id);
-          if (found) openStory(found, issue.id);
-          if (update) openStory(update, issue.id, true);
-        }} />
-      {toast && <div className="reading-toast" role="status">{toast}</div>}
-    </div>
+          if (found) openStoryDetail(found, issue.id);
+          if (update) openStoryDetail(update, issue.id, true);
+        }}
+      />
+
+      {toast && (
+        <div className="reading-toast font-ui" role="status">
+          {toast}
+        </div>
+      )}
+    </>
+  );
+
+  // =========================================================================
+  // VIEW 1: Shaken Workbench Home (Default No-Hash Curated Home)
+  // =========================================================================
+  if (route.kind === 'home') {
+    return (
+      <>
+        {skipLink}
+        {sharedOverlays}
+        <WorkbenchHome
+          data={featuresData}
+          loading={featuresLoading}
+          savedFeatureIds={savedFeatureIds}
+          onOpenFeature={(ev) => openFeatureDetail(ev.id)}
+          onOpenBriefing={() => navigate(editionHref(lastViewedEditionRef.current), 'push')}
+          onOpenSearch={() => setSearchOpen(true)}
+          onRefresh={() => void refresh(true)}
+        />
+      </>
+    );
+  }
+
+  // =========================================================================
+  // VIEW 2: Independent Shareable Featured Detail (#feature/<id>)
+  // =========================================================================
+  if (route.kind === 'feature') {
+    return (
+      <>
+        {skipLink}
+        {sharedOverlays}
+        {activeFeature ? (
+          <FeatureDetail
+            event={activeFeature}
+            allEvents={featuresData?.events ?? []}
+            saved={hasFeatureMark(savedFeatureIds, activeFeature)}
+            onBack={backFromFeature}
+            onHome={() => navigate(homeHref(), 'push')}
+            onToggleSave={() => toggleSaveFeature(activeFeature)}
+            onCopyLink={() => void copyShareUrl(featureHref(activeFeature.id))}
+            onOpenFeature={(id) => openFeatureDetail(id)}
+            onOpenCanonicalStory={openCanonicalStory}
+          />
+        ) : (
+          <div className="wb-shell">
+            <main id="main" className="reading-status" tabIndex={-1}>
+              <h1>{featuresLoading ? '正在载入精选专题…' : '未找到该条精选'}</h1>
+              {!featuresLoading && (
+                <button type="button" onClick={() => navigate(homeHref(), 'replace')}>
+                  返回 Shaken Workbench 首页
+                </button>
+              )}
+            </main>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  // =========================================================================
+  // VIEW 3: Unified Saved Collection (#saved)
+  // =========================================================================
+  if (route.kind === 'saved') {
+    return (
+      <>
+        {skipLink}
+        {sharedOverlays}
+        <SavedCollectionView
+          savedFeatures={savedFeatures}
+          savedStories={knownSavedStories}
+          pendingStoryCount={Math.max(0, savedIds.size - knownSavedStories.length)}
+          readIds={readIds}
+          skippedIds={skippedIds}
+          getSources={getSources}
+          onOpenFeature={(ev) => openFeatureDetail(ev.id)}
+          onOpenStory={openStoryDetail}
+          onGoHome={() => navigate(homeHref(), 'push')}
+          onGoBriefing={() => navigate(editionHref(lastViewedEditionRef.current), 'push')}
+        />
+      </>
+    );
+  }
+
+  // =========================================================================
+  // VIEW 4: Daily Briefing Area (Classic Warm-Paper Broadsheet「晨间简报」)
+  // =========================================================================
+  const screenError = error && (!error.edition || error.edition === editionId);
+  if (screenError && !issue) {
+    return (
+      <>
+        {skipLink}
+        {sharedOverlays}
+        <div className="paper-sheet mx-auto min-h-screen w-full max-w-[1260px]">
+          <main id="main" className="reading-status" tabIndex={-1}>
+            <h1>晨间简报暂不可用</h1>
+            <p>{error.text}</p>
+            <button type="button" onClick={() => window.location.reload()}>
+              <RotateCw size={16} />
+              重新加载
+            </button>
+            {route.edition && (
+              <a
+                href={editionHref()}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(editionHref(), 'replace');
+                }}
+              >
+                返回最新一期
+              </a>
+            )}
+          </main>
+        </div>
+      </>
+    );
+  }
+
+  if (!issue) {
+    return (
+      <>
+        {skipLink}
+        {sharedOverlays}
+        <div className="paper-sheet mx-auto min-h-screen w-full max-w-[1260px]">
+          <main id="main" className="reading-status" role="status" tabIndex={-1}>
+            <h1>晨间简报</h1>
+            <p>正在载入报刊…</p>
+          </main>
+        </div>
+      </>
+    );
+  }
+
+  const selectedItem = activeStory
+    ? { story: activeStory, edition: issue.id, update: !!hourlyStory }
+    : null;
+  const linkToMorning = selectedItem?.update
+    ? issue.events.find((story) => sameEvent(story, selectedItem.story))
+    : null;
+  const related = [
+    ...(linkToMorning
+      ? [{ id: linkToMorning.id, title: linkToMorning.title, date: issue.id }]
+      : []),
+    ...(activeStory?.relatedEvents ?? []),
+  ].filter(
+    (value, i, entries) =>
+      entries.findIndex((entry) => entry.id === value.id && entry.date === value.date) === i,
+  );
+  const progress: StoryItem[] =
+    selectedItem && !selectedItem.update
+      ? (issueUpdates?.events ?? [])
+          .filter((story) => sameEvent(story, selectedItem.story))
+          .map((story) => ({ story, edition: issue.id, update: true }))
+      : [];
+  const readCount = issue.events.filter((story) => hasStoryMark(readIds, story)).length;
+
+  const currentBrokers = brokersByDate[issue.date] ?? null;
+  const currentReading = readingByDate[issue.date] ?? null;
+  const activeReadingArticle = findReadingArticle(currentReading, activeStory);
+
+  return (
+    <>
+      {skipLink}
+      {sharedOverlays}
+
+      <div className="paper-sheet mx-auto min-h-screen w-full max-w-[1260px]">
+        <BriefingMasthead
+          issue={issue}
+          issues={index}
+          activeView={route.kind === 'archive' ? 'archive' : 'paper'}
+          readCount={readCount}
+          savedCount={totalSavedCount}
+          onSelectIssue={selectEdition}
+          onOpenArchive={() => navigate(archiveHref(), 'push')}
+          onOpenSaved={() => navigate(savedHref(), 'push')}
+          onBackToPaper={() => {
+            if (route.kind !== 'edition') {
+              navigate(editionHref(issue.id), 'push');
+            }
+          }}
+          onOpenSearch={() => setSearchOpen(true)}
+          onRefresh={() => void refresh(true)}
+        />
+
+        {newIssue && newIssue.id !== issue.id && (
+          <div className="reading-new-edition px-4 sm:px-8 lg:px-11" role="status">
+            <span>
+              {newIssue.date} {newIssue.issueNumber} 已发布
+            </span>
+            <button type="button" onClick={() => selectEdition(newIssue.id)}>
+              阅读新一期 <ArrowUpRight size={16} />
+            </button>
+          </div>
+        )}
+
+        <main id="main" tabIndex={-1} className="min-w-0">
+          {isBriefingDetail ? (
+            selectedItem ? (
+              <StoryDetail
+                item={selectedItem}
+                sources={getSources(selectedItem)}
+                readingArticle={activeReadingArticle}
+                read={hasStoryMark(readIds, selectedItem.story)}
+                saved={hasStoryMark(savedIds, selectedItem.story)}
+                skipped={hasStoryMark(skippedIds, selectedItem.story)}
+                related={related}
+                progress={progress}
+                onBack={backFromStory}
+                onSave={() => toggleSaveStory(selectedItem.story)}
+                onRead={() => toggleRead(selectedItem.story)}
+                onSkip={() => toggleSkip(selectedItem.story)}
+                onCopy={() =>
+                  void copyShareUrl(storyHref(issue.id, selectedItem.story, !!hourlyStory))
+                }
+                onRelated={openRelated}
+                onOpen={openStoryDetail}
+              />
+            ) : (
+              <section className="reading-status">
+                <h1>{readyDetail ? '未找到这条报道' : '正在载入报道…'}</h1>
+                {readyDetail && (
+                  <button type="button" onClick={backFromStory}>
+                    返回日报
+                  </button>
+                )}
+              </section>
+            )
+          ) : route.kind === 'archive' ? (
+            <div className="px-4 py-7 sm:px-8 lg:px-11">
+              <ArchiveView
+                issues={index}
+                currentIssueId={issue.id}
+                onSelectIssue={selectEdition}
+                onBackToPaper={() => navigate(editionHref(issue.id), 'push')}
+              />
+            </div>
+          ) : (
+            <DailyBriefingPaper
+              issue={issue}
+              issueUpdates={issueUpdates}
+              isTodayLatest={isTodayLatest}
+              activeSection={briefingSection}
+              sheetRef={sheetRef}
+              market={market}
+              arena={arena}
+              brokerData={currentBrokers}
+              readIds={readIds}
+              skippedIds={skippedIds}
+              getSources={getSources}
+              onTurnSection={handleTurnSection}
+              onOpenStory={openStoryDetail}
+            />
+          )}
+        </main>
+
+        <footer className="reading-footer px-4 sm:px-8 lg:px-11">
+          <span>{editionCoverage(issue)}</span>
+          <button
+            type="button"
+            onClick={() => setShortcutOpen((open) => !open)}
+            aria-expanded={shortcutOpen}
+          >
+            键盘快捷键
+          </button>
+          {shortcutOpen && (
+            <p className="reading-shortcuts">
+              ← / → 翻动栏目页 · J / K 选择报道 · S 收藏 · R 已读 · T 查看进展 · / 检索 · ESC 返回
+            </p>
+          )}
+        </footer>
+      </div>
+    </>
   );
 }

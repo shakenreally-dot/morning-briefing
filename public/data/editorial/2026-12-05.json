@@ -10,7 +10,7 @@
   "events": [
     {
       "id": "4f9ecc418ff665a9",
-      "title": "台积电再向美国追加1000亿美元投资",
+      "title": "台积电亚利桑那州第五座晶圆厂动工，公司澄清投资仍为2650亿美元",
       "topic": "AI",
       "region": "海外",
       "role": "报道",
@@ -19,11 +19,11 @@
       "priority": 6,
       "score": 10.0,
       "importance": 5,
-      "summary": "台积电宣布再向美国追加投资1000亿美元。当地时间12月4日，董事长魏哲家在亚利桑那州凤凰城园区第五期项目动工仪式上表示，公司产能无法满足客户需求。特朗普及苹果、AMD、博通、高通高管到场，库克称亚利桑那州工厂2026年将为苹果生产超过1亿颗先进芯片。报道称，美国投资承诺进一步升至3650亿美元，园区规划12座晶圆制造及封装设施和一座研发中心。",
+      "summary": "台积电在亚利桑那州为第五座先进晶圆厂举行开工仪式。特朗普现场称投资总额将达3650亿美元，台积电随后对路透社澄清，现场提到的1000亿美元已在7月公开，包含在既有2650亿美元总额内。台积电官网确认第五座厂施工与园区扩建，未公布新的投资总额。",
       "authority": {
-        "label": "新浪财经（财经要闻）",
-        "url": "https://finance.sina.com.cn/roll/2026-12-05/doc-inkazrvm5203675.shtml",
-        "keyword": "台积电再向美国追加1000亿美元投资！苹果、AMD高管现场“争抢产能”"
+        "label": "路透社｜台积电澄清",
+        "url": "https://www.investing.com/news/stock-market-news/tsmc-says-it-has-not-increased-investment-in-arizona-factory-5068464",
+        "keyword": "TSMC’s official investment in Arizona remains US$265 billion"
       },
       "timeline": [],
       "section": "B1",
@@ -31,6 +31,22 @@
       "issueDate": "2026-12-05",
       "eventId": "4f9ecc418ff665a9",
       "sources": [
+        {
+          "label": "路透社｜台积电澄清",
+          "url": "https://www.investing.com/news/stock-market-news/tsmc-says-it-has-not-increased-investment-in-arizona-factory-5068464",
+          "publishedAt": "2026-12-05T09:46+08:00",
+          "angle": "稿后澄清：公司确认1000亿美元包含在既有2650亿美元总额中"
+        },
+        {
+          "label": "台积电｜7月财报电话会纪要",
+          "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-07/57b65edbfe6e480e74abe202be983ecbde79e934/TSMC%202Q26%20Transcript.pdf#page=5",
+          "angle": "魏哲家7月已披露在亚利桑那州投入这笔资金"
+        },
+        {
+          "label": "台积电｜第五座晶圆厂动工公告",
+          "url": "https://pr.tsmc.com/english/news/3358",
+          "angle": "确认工程节点及园区范围"
+        },
         {
           "label": "新浪财经（财经要闻）",
           "url": "https://finance.sina.com.cn/roll/2026-12-05/doc-inkazrvm5203675.shtml",

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-03",
+  "updatedAt": "2026-12-07T14:01:33+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "judgment": "中信证券认为，轻工行业应关注新需求带来的机会和存量企业的分化。",
+      "reason": "政策引导下的供给优化以及木浆、石油等原料价格可能下行，有助于部分企业改善盈利。",
+      "publishedAt": "2026-12-03T07:31+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2551355",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：DeepSeek昇腾推理进入规模化应用 关注国产推理算力及配套软件生态",
+      "sourceSection": "轻工行业投资应寻找新景气方向",
+      "judgmentLocator": "轻工行业投资应寻找新景气方向",
+      "reasonLocator": "关注原料价格潜在下行",
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "judgment": "中信建投认为，半导体设备行业景气仍在延续，应关注国内设备和零部件厂商出海进程。",
+      "reason": "行业组织预期设备销售持续增长，主要晶圆代工企业上调资本开支，部分进口设备供应商业绩也好于预期。",
+      "publishedAt": "2026-12-03T07:31+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2551355",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：DeepSeek昇腾推理进入规模化应用 关注国产推理算力及配套软件生态",
+      "sourceSection": "半导体设备全球景气周期持续确认，关注出海进程",
+      "judgmentLocator": "半导体设备全球景气周期持续确认",
+      "reasonLocator": "台积电上修26年资本开支",
+      "wechatAccount": "中信建投证券研究",
+      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+    },
+    {
+      "name": "华泰证券",
+      "status": "verified",
+      "judgment": "华泰证券认为，国产算力已在头部模型推理场景取得生产部署验证，配套软件优化仍值得关注。",
+      "reason": "昇腾已承接DeepSeek的实际推理流量，框架开源披露线上运行和性能数据，可用于评估部署效率。",
+      "publishedAt": "2026-12-03T07:31+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2551355",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：DeepSeek昇腾推理进入规模化应用 关注国产推理算力及配套软件生态",
+      "sourceSection": "DeepSeek昇腾推理进入规模化应用 关注国产推理算力及配套软件生态",
+      "judgmentLocator": "国产算力在头部模型上的生产部署获得公开验证",
+      "reasonLocator": "披露昇腾950DT线上运行数据及性能曲线",
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "verified",
+      "judgment": "国泰海通认为，欧洲天然气价格可能继续高位运行。",
+      "reason": "欧盟天然气库存处于近年同期低位，进入冬季后可动用的供给缓冲偏弱。",
+      "publishedAt": "2026-12-03T08:52+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1532691.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | 天然气钾肥价格走强 光芯片缺口扩大 聚焦资源涨价主线",
+      "sourceSection": "欧洲低库存支撑天然气价格高位运行",
+      "judgmentLocator": "欧洲低库存支撑天然气价格高位运行",
+      "reasonLocator": "冬季供应缓冲明显偏弱",
+      "wechatAccount": "国泰海通证券研究",
+      "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
+    }
+  ]
+}
