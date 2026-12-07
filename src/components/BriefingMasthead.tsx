@@ -208,7 +208,7 @@ export function BriefingMasthead({
               <strong className="font-semibold text-[var(--ink-primary)]">
                 {issue.storyCount}
               </strong>{' '}
-              条要闻 · 支持 ← / → 切版
+              条要闻 · ← / → 翻阅刊期
             </div>
           </div>
 

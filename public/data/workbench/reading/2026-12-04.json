@@ -752,6 +752,54 @@
       "byline": "晨间简报编辑部",
       "limitation": "本站尚未完成这条报道的独立正文编订。",
       "sourceUrl": "https://www.wsj.com/finance/currencies/ai-is-threatening-to-swallow-the-crypto-trade-b7b83c8e?mod=rss_markets_main"
+    },
+    "64470470e3396d0f": {
+      "guide": "这次发布先落到 MiniMax 自家的编码工具里。官方日志和当晚报道分别给出了型号定位与首个入口。",
+      "guideSources": [
+        {
+          "name": "MiniMax 官方模型发布日志",
+          "url": "https://platform.minimax.io/docs/release-notes/models#:~:text=MiniMax%20M4",
+          "locator": "Dec. 3, 2026 · New Open-Weight Flagship"
+        },
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/0/103/6619.htm",
+          "locator": "首发上线 MiniMax Code"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "12 月 3 日，MiniMax 在官方模型日志中把 M4 列为旗舰模型，发布说明提到它在算力约束下扩展模型能力。",
+          "sources": [
+            {
+              "name": "MiniMax 官方模型发布日志",
+              "url": "https://platform.minimax.io/docs/release-notes/models#:~:text=MiniMax%20M4",
+              "locator": "Dec. 3, 2026 · New Open-Weight Flagship"
+            }
+          ]
+        },
+        {
+          "text": "IT 之家当晚报道，MiniMax Code 首先接入 M4。官方发布日志只记日期，晨报按可核实的当晚报道时间归刊。",
+          "sources": [
+            {
+              "name": "IT之家",
+              "url": "https://www.ithome.com/0/103/6619.htm",
+              "locator": "首发上线 MiniMax Code"
+            },
+            {
+              "name": "IT之家",
+              "url": "https://www.ithome.com/0/103/6619.htm",
+              "locator": "2026/12/3 21:43:02"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://platform.minimax.io/docs/release-notes/models#:~:text=MiniMax%20M4",
+      "sourceName": "MiniMax · 官方模型发布日志",
+      "method": "editor-reviewed",
+      "inputHash": "af68b542d90590ccb6c1"
     }
   }
 }

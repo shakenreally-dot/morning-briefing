@@ -15,9 +15,12 @@ from __future__ import annotations
 import argparse
 from datetime import date, datetime, timedelta
 import json
+from math import isfinite
 from pathlib import Path
 import urllib.request
 from zoneinfo import ZoneInfo
+
+from market_archive import CLOSE
 
 APP_ROOT = Path(__file__).resolve().parent.parent
 DATA_OUT = APP_ROOT / "public" / "data"
@@ -52,10 +55,13 @@ def parse_tencent_quotes(codes: list[str]) -> dict[str, dict]:
         elif len(raw_date) >= 10:
             iso_date = raw_date[:10].replace("/", "-")
         try:
+            iso_date = date.fromisoformat(iso_date).isoformat()
             close = float(parts[3])
             change = float(parts[31])
             pct = float(parts[32])
         except ValueError:
+            continue
+        if close <= 0 or not all(isfinite(value) for value in (close, change, pct)):
             continue
         out[key] = {
             "code": key,
@@ -68,19 +74,29 @@ def parse_tencent_quotes(codes: list[str]) -> dict[str, dict]:
     return out
 
 
-def fetch_a_share_sectors() -> list[dict]:
-    top_raw = json.loads(
-        fetch_text(
-            "https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=80&po=1&np=1&fltt=2&invt=2&fid=f3&fs=m:90+t:2+f:!50&fields=f12,f14,f3,f128,f136"
-        )
-    )
-    bot_raw = json.loads(
-        fetch_text(
-            "https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=15&po=0&np=1&fltt=2&invt=2&fid=f3&fs=m:90+t:2+f:!50&fields=f12,f14,f3,f128,f136"
-        )
-    )
-    top_items = (top_raw.get("data") or {}).get("diff") or []
-    bot_items = (bot_raw.get("data") or {}).get("diff") or []
+def eastmoney_session_rows(url: str, target: date, market: str) -> list[dict]:
+    """The feed's per-row f124 quote timestamp determines its trading day."""
+    try:
+        raw = json.loads(fetch_text(url))
+    except (OSError, ValueError):
+        return []
+    zone_name, close_time = CLOSE[market]
+    zone = ZoneInfo(zone_name)
+    result = []
+    for item in (raw.get("data") or {}).get("diff") or []:
+        try:
+            quoted = datetime.fromtimestamp(int(item["f124"]), zone)
+            if quoted.date() == target and quoted.time() >= close_time and isfinite(float(item["f3"])):
+                result.append(item)
+        except (KeyError, TypeError, ValueError, OverflowError, OSError):
+            continue
+    return result
+
+
+def fetch_a_share_sectors(target: date) -> list[dict]:
+    endpoint = "https://push2.eastmoney.com/api/qt/clist/get?pn=1&np=1&fltt=2&invt=2&fid=f3&fs=m:90+t:2+f:!50&fields=f12,f14,f3,f124,f128"
+    top_items = eastmoney_session_rows(endpoint + "&pz=80&po=1", target, "cn")
+    bot_items = eastmoney_session_rows(endpoint + "&pz=15&po=0", target, "cn")
 
     # Pick distinct representative major industries (avoid repeating 4 semiconductor sub-tiers)
     preferred_top = ["半导体", "电子化学品Ⅱ", "电子", "软件开发", "通信设备"]
@@ -119,36 +135,39 @@ def fetch_a_share_sectors() -> list[dict]:
     return picked
 
 
-def fetch_hk_sectors() -> list[dict]:
+def fetch_hk_sectors(target: date) -> list[dict]:
     secids = "124.HSIT,124.HSSII,124.HSCIMT,124.HSIII,124.HSHKBIO,124.HSCIFN,124.HSCIEN,124.HSMBI"
-    raw = json.loads(
-        fetch_text(
-            f"https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f14,f2,f3&secids={secids}"
-        )
+    items = eastmoney_session_rows(
+        f"https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f14,f3,f124&secids={secids}",
+        target, "hk",
     )
-    items = (raw.get("data") or {}).get("diff") or []
     out = []
     for x in items:
-        if x.get("f3") in (None, "-"):
-            continue
         name = x["f14"].replace("指数", "")
         out.append({"name": name, "code": x["f12"], "pct": float(x["f3"])})
     out.sort(key=lambda item: item["pct"], reverse=True)
     return out[:7]
 
 
-def fetch_auto_session_news(market_key: str) -> list[dict]:
-    """Fallback auto-fetcher for future trading days from Sina Finance live roll API."""
+def fetch_auto_session_news(market_key: str, target: date) -> list[dict]:
+    """Collect reports published on the market's local trading date."""
     keywords = {
-        "cn": ("A股", "上证", "创业板", "深证", "沪深", "科创", "央行", "证监会"),
-        "us": ("美股", "纳斯达克", "标普", "道指", "华尔街", "美联储", "芯片"),
+        "cn": ("A股", "上证", "创业板", "深证", "沪深", "科创"),
+        "us": ("美股", "纳斯达克", "标普", "道指", "华尔街"),
         "hk": ("港股", "恒生", "恒指", "科网", "南向", "港交所"),
     }[market_key]
+    zone = ZoneInfo(CLOSE[market_key][0])
     try:
         raw = fetch_text("https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=40&page=1")
         rows = (json.loads(raw).get("result") or {}).get("data") or []
         picked = []
         for r in rows:
+            try:
+                reported = datetime.fromtimestamp(int(r["ctime"]), zone)
+            except (KeyError, TypeError, ValueError, OverflowError, OSError):
+                continue
+            if reported.date() != target:
+                continue
             title = str(r.get("title") or "").strip()
             url = str(r.get("url") or "").strip()
             intro = str(r.get("intro") or r.get("summary") or "").strip()
@@ -162,6 +181,7 @@ def fetch_auto_session_news(market_key: str) -> list[dict]:
                         "summary": intro[:150] if intro else title,
                         "sourceLabel": "新浪财经",
                         "sourceUrl": url,
+                        "publishedAt": reported.isoformat(timespec="minutes"),
                     }
                 )
             if len(picked) >= 2:
@@ -173,6 +193,7 @@ def fetch_auto_session_news(market_key: str) -> list[dict]:
 
 def build_market_data(target_day: date) -> dict:
     target_iso = target_day.isoformat()
+    collected_at = datetime.now(SHANGHAI)
     q = parse_tencent_quotes(
         [
             "sh000001",
@@ -198,42 +219,54 @@ def build_market_data(target_day: date) -> dict:
         ]
     )
 
-    def make_index(code: str, display_name: str, symbol: str) -> dict:
-        row = q[code]
+    def make_index(row: dict, display_name: str, symbol: str) -> dict:
         return {
             "name": display_name,
             "symbol": symbol,
             "close": f"{row['close']:,.2f}",
             "change": f"{row['change']:+,.2f}",
             "pct": round(row["pct"], 2),
+            "tradingDate": target_iso,
         }
 
-    def market_status(sample_code: str, market_label: str) -> tuple[str, str, str]:
-        actual_date = q[sample_code]["date"] if sample_code in q else ""
-        if actual_date == target_iso:
-            return "open", actual_date, ""
-        weekday = target_day.weekday()
-        reason = (
-            f"{target_iso} 为周末常规休市"
-            if weekday >= 5
-            else f"{market_label}于 {target_iso} 休市（最近交易日：{actual_date or '待更新'}）"
+    def market_status(key: str, sample_codes: list[str]) -> tuple[str, str, str]:
+        days = [q[code]["date"] for code in sample_codes if code in q]
+        zone, close_time = CLOSE[key]
+        market_closed = datetime.combine(target_day, close_time, ZoneInfo(zone)) <= collected_at
+        if target_iso in days and market_closed:
+            return "open", target_iso, ""
+        if target_day.weekday() >= 5:
+            previous = max((day for day in days if day < target_iso), default="")
+            if previous:
+                return "closed", previous, f"{target_iso} 为周末常规休市"
+        return "missing", "", ""
+
+    index_specs = {
+        "cn": [("sh000001", "上证指数", "000001.SH"), ("sz399001", "深证成指", "399001.SZ"),
+               ("sz399006", "创业板指", "399006.SZ"), ("sh000688", "科创 50", "000688.SH")],
+        "us": [("usIXIC", "纳斯达克", "IXIC"), ("usINX", "标普 500", "SPX"),
+               ("usDJI", "道琼斯", "DJI"), ("usNDX", "纳斯达克 100", "NDX")],
+        "hk": [("hkHSI", "恒生指数", "HSI"), ("hkHSTECH", "恒生科技", "HSTECH"),
+               ("hkHSCEI", "恒生国企", "HSCEI"), ("eastmoneyHSCI", "恒生综合", "HSCI")],
+    }
+    a_status, a_date, a_closed = market_status("cn", [code for code, _, _ in index_specs["cn"]])
+    us_status, us_date, us_closed = market_status("us", [code for code, _, _ in index_specs["us"]])
+    hk_status, hk_date, hk_closed = market_status("hk", [code for code, _, _ in index_specs["hk"]])
+    if hk_status == "open":
+        hsci = eastmoney_session_rows(
+            "https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f2,f3,f4,f124&secids=124.HSCI",
+            target_day, "hk",
         )
-        return "closed", actual_date, reason
+        if hsci:
+            try:
+                close, pct, change = (float(hsci[0][field]) for field in ("f2", "f3", "f4"))
+                if close > 0 and all(isfinite(value) for value in (close, pct, change)):
+                    q["eastmoneyHSCI"] = dict(close=close, pct=pct, change=change, date=target_iso)
+            except (KeyError, TypeError, ValueError):
+                pass
 
-    # Fetch Eastmoney Hang Seng Composite for 4th HK index
-    hsci_raw = json.loads(
-        fetch_text(
-            "https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f14,f2,f3,f4&secids=124.HSCI"
-        )
-    )
-    hsci = ((hsci_raw.get("data") or {}).get("diff") or [None])[0]
-
-    a_status, a_date, a_closed = market_status("sh000001", "A股")
-    us_status, us_date, us_closed = market_status("usIXIC", "美股")
-    hk_status, hk_date, hk_closed = market_status("hkHSI", "港股")
-
-    a_sectors = fetch_a_share_sectors() if a_status == "open" else []
-    hk_sectors = fetch_hk_sectors() if hk_status == "open" else []
+    a_sectors = fetch_a_share_sectors(target_day) if a_status == "open" else []
+    hk_sectors = fetch_hk_sectors(target_day) if hk_status == "open" else []
     us_sector_defs = [
         ("usSMH", "半导体", "SMH"),
         ("usHXC", "中概金龙", "HXC"),
@@ -249,7 +282,7 @@ def build_market_data(target_day: date) -> dict:
         [
             {"name": label, "code": sym, "pct": round(q[k]["pct"], 2)}
             for k, label, sym in us_sector_defs
-            if k in q
+            if q.get(k, {}).get("date") == target_iso
         ]
         if us_status == "open"
         else []
@@ -274,8 +307,8 @@ def build_market_data(target_day: date) -> dict:
                 "sourceUrl": "https://www.chinanews.com.cn/cj/2026/11-27/10738905.shtml",
             },
         ]
-        if a_date == "2026-11-27"
-        else (fetch_auto_session_news("cn") if a_status == "open" else [])
+        if a_status == "open" and target_iso == "2026-11-27"
+        else (fetch_auto_session_news("cn", target_day) if a_status == "open" else [])
     )
 
     us_news = (
@@ -295,8 +328,8 @@ def build_market_data(target_day: date) -> dict:
                 "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
             },
         ]
-        if us_date == "2026-11-27"
-        else (fetch_auto_session_news("us") if us_status == "open" else [])
+        if us_status == "open" and target_iso == "2026-11-27"
+        else (fetch_auto_session_news("us", target_day) if us_status == "open" else [])
     )
 
     hk_news = (
@@ -316,88 +349,64 @@ def build_market_data(target_day: date) -> dict:
                 "sourceUrl": "https://finance.eastmoney.com/a/202611273941743716.html",
             },
         ]
-        if hk_date == "2026-11-27"
-        else (fetch_auto_session_news("hk") if hk_status == "open" else [])
+        if hk_status == "open" and target_iso == "2026-11-27"
+        else (fetch_auto_session_news("hk", target_day) if hk_status == "open" else [])
     )
 
-    hk_indices = [
-        make_index("hkHSI", "恒生指数", "HSI"),
-        make_index("hkHSTECH", "恒生科技", "HSTECH"),
-        make_index("hkHSCEI", "恒生国企", "HSCEI"),
+    markets = [
+        {
+            "key": "cn",
+            "label": "A股",
+            "english": "A-SHARES",
+            "status": a_status,
+            "tradingDate": a_date,
+            "sessionNote": "正常交易日" if a_status == "open" else a_closed,
+            "closedReason": a_closed,
+            "sectors": a_sectors,
+            "news": a_news,
+            "sourceNote": "行情来源：腾讯证券、东方财富行业板块收盘统计",
+        },
+        {
+            "key": "us",
+            "label": "美股",
+            "english": "US EQUITIES",
+            "status": us_status,
+            "tradingDate": us_date,
+            "sessionNote": (
+                "感恩节次日半日市（美东 13:00 收盘）· VIX 跌 15.84% 报 23.81"
+                if us_status == "open" and us_date == "2026-11-27"
+                else ("正常交易日" if us_status == "open" else us_closed)
+            ),
+            "closedReason": us_closed,
+            "sectors": us_sectors[:7],
+            "news": us_news,
+            "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价",
+        },
+        {
+            "key": "hk",
+            "label": "港股",
+            "english": "HONG KONG",
+            "status": hk_status,
+            "tradingDate": hk_date,
+            "sessionNote": "正常交易日" if hk_status == "open" else hk_closed,
+            "closedReason": hk_closed,
+            "sectors": hk_sectors,
+            "news": hk_news,
+            "sourceNote": "行情来源：腾讯证券、东方财富恒生行业分类指数收盘数据",
+        },
     ]
-    if hsci:
-        hk_indices.append(
-            {
-                "name": "恒生综合",
-                "symbol": "HSCI",
-                "close": f"{float(hsci['f2']):,.2f}",
-                "change": f"{float(hsci['f4']):+,.2f}",
-                "pct": round(float(hsci["f3"]), 2),
-            }
-        )
-
+    for market in markets:
+        specs = index_specs[market["key"]]
+        market["indices"] = [make_index(q[code], name, symbol) for code, name, symbol in specs
+                             if market["status"] == "open" and q.get(code, {}).get("date") == target_iso]
+        if market["status"] == "open":
+            found = {quote["symbol"] for quote in market["indices"]}
+            market["missingIndices"] = [name for _, name, symbol in specs if symbol not in found]
     return {
         "asOfDate": target_iso,
-        "generatedAt": datetime.now(SHANGHAI).isoformat(timespec="minutes"),
-        "markets": [
-            {
-                "key": "cn",
-                "label": "A股",
-                "english": "A-SHARES",
-                "status": a_status,
-                "tradingDate": a_date,
-                "sessionNote": "正常交易日 · 沪深成交约 19,998 亿元" if a_status == "open" else a_closed,
-                "closedReason": a_closed,
-                "indices": [
-                    make_index("sh000001", "上证指数", "000001.SH"),
-                    make_index("sz399001", "深证成指", "399001.SZ"),
-                    make_index("sz399006", "创业板指", "399006.SZ"),
-                    make_index("sh000688", "科创 50", "000688.SH"),
-                ]
-                if a_status == "open"
-                else [],
-                "sectors": a_sectors,
-                "news": a_news,
-                "sourceNote": "行情来源：腾讯证券、东方财富行业板块收盘统计",
-            },
-            {
-                "key": "us",
-                "label": "美股",
-                "english": "US EQUITIES",
-                "status": us_status,
-                "tradingDate": us_date,
-                "sessionNote": (
-                    "感恩节次日半日市（美东 13:00 收盘）· VIX 跌 15.84% 报 23.81"
-                    if us_status == "open" and us_date == "2026-11-27"
-                    else ("正常交易日" if us_status == "open" else us_closed)
-                ),
-                "closedReason": us_closed,
-                "indices": [
-                    make_index("usIXIC", "纳斯达克", "IXIC"),
-                    make_index("usINX", "标普 500", "SPX"),
-                    make_index("usDJI", "道琼斯", "DJI"),
-                    make_index("usNDX", "纳斯达克 100", "NDX"),
-                ]
-                if us_status == "open"
-                else [],
-                "sectors": us_sectors[:7],
-                "news": us_news,
-                "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价",
-            },
-            {
-                "key": "hk",
-                "label": "港股",
-                "english": "HONG KONG",
-                "status": hk_status,
-                "tradingDate": hk_date,
-                "sessionNote": "正常交易日 · 主板成交 2,571.40 亿港元" if hk_status == "open" else hk_closed,
-                "closedReason": hk_closed,
-                "indices": hk_indices if hk_status == "open" else [],
-                "sectors": hk_sectors,
-                "news": hk_news,
-                "sourceNote": "行情来源：腾讯证券、东方财富恒生行业分类指数收盘数据",
-            },
-        ],
+        "generatedAt": collected_at.isoformat(timespec="minutes"),
+        "markets": [market for market in markets if market["status"] != "missing"],
+        "missingMarkets": [market["key"] for market in markets if market["status"] == "missing"],
     }
 
 

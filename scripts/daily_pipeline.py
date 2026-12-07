@@ -40,7 +40,10 @@ import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
 from event_editor import edit_events, read_issue_history, read_recent_updates, story_sources
+from market_archive import bind_current_market
 from news_photos import primary_photos
+from news_desk import CORPORATE, LAUNCH, MODEL, confirm_release_times, dated_background, impact_key, judgment, publisher
+from news_sources import discovery, kimi_news, listed_filings, model_notes, original_publish_time, sec_filings
 from research_editor import EVIDENCE_PROMPT, KIND_RULES, OUTPUT_EXAMPLE, apply_research_result, attach_evidence, publisher_index
 
 APP_ROOT = Path(__file__).resolve().parent.parent
@@ -384,6 +387,8 @@ def infer_topic(title: str, snippet: str, default_topic: str) -> str:
         return "AI"
     if default_topic == "政治":
         return "政治"
+    if default_topic in ("金融", "财经") and CORPORATE.search(title):
+        return default_topic
     if AI_KEYWORDS.search(title):
         return "AI"
     if default_topic in ("金融", "财经"):
@@ -638,11 +643,14 @@ def read_html_source(source: dict, raw: str, earliest: datetime) -> tuple[list[d
         snippet = ""
         img = ""
         raw_stamp = None
+        checked_time = (None, False)
         art_title = None
         try:
             html = http_get(url, ua_mode=source.get("userAgent", "web"), timeout=8, max_bytes=1_200_000)
             pdoc = PageMarkup(html)
             meta = pdoc.meta
+            if source.get("topic") == "AI":
+                checked_time = original_publish_time(pdoc, html, source["region"], parse_datetime, url)
             for k in ("article:published_time", "datepublished", "pubdate", "publishdate", "date", "time"):
                 if meta.get(k):
                     raw_stamp = meta[k]
@@ -664,6 +672,12 @@ def read_html_source(source: dict, raw: str, earliest: datetime) -> tuple[list[d
         except Exception:
             pass
         stamp, exact = parse_datetime(raw_stamp or link_date(url), SHANGHAI if source["region"] == "国内" else timezone.utc)
+        if source.get("topic") == "AI":
+            if checked_time[0]:
+                stamp, exact = checked_time
+            elif stamp:
+                # A generic <time> could mark an update. It can supply a calendar lead only.
+                exact = False
         final_title = art_title or title
         if not stamp or len(final_title) < 4:
             return None
@@ -676,7 +690,7 @@ def read_html_source(source: dict, raw: str, earliest: datetime) -> tuple[list[d
             "role": source.get("role", "报道"),
             "topic": infer_topic(final_title, snippet, source["topic"]),
             "region": source["region"],
-            "published": stamp.isoformat(timespec="minutes"),
+            "published": stamp.isoformat(),
             "exact_time": exact,
             "weight": int(source.get("weight", 2)),
             "snippet": snippet,
@@ -699,12 +713,27 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
     state = {k: source[k] for k in ("id", "name", "section", "url")}
     try:
         kind = source["kind"]
-        if kind == "eastmoney_report":
+        if kind == "aihot_originals":
+            from workbench_features import AihotCache
+            cache = AihotCache(APP_ROOT / "logs" / "desk-discovery-cache.json")
+            try:
+                rows = discovery(source, earliest, cutoff, cache, http_get, PageMarkup, parse_datetime)
+            finally:
+                cache.save()
+            inspected = len(rows)
+        elif kind == "eastmoney_report":
             rows = read_eastmoney_report(source, earliest, cutoff)
             inspected = len(rows)
         else:
             raw = http_get(source["url"], ua_mode=source.get("userAgent", "web"), timeout=10)
-            if kind == "rss":
+            if kind == "kimi_news":
+                rows = kimi_news(source, raw, earliest, cutoff, http_get, PageMarkup, parse_datetime)
+                inspected = len(rows)
+            elif kind in ("model_notes", "sec_filings", "listed_filings"):
+                parser = {"model_notes": model_notes, "sec_filings": sec_filings, "listed_filings": listed_filings}[kind]
+                rows = parser(source, raw, parse_datetime)
+                inspected = len(rows)
+            elif kind == "rss":
                 rows = read_rss_source(source, raw)
                 inspected = len(rows)
             elif kind == "sina_api":
@@ -716,12 +745,29 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
             else:
                 rows, inspected = read_html_source(source, raw, earliest)
 
+        if source.get("focus") == "models":
+            rows = [r for r in rows if MODEL.search(r["title"])]
         items = [r for r in rows if in_window(r, earliest, cutoff)]
+        window_count = len(items)
+        for item in items:
+            item["newsJudgment"] = judgment(item)
+        # Verify publication metadata before applying a source cap or deferring a day-only item.
+        pending = [item for item in items if item["topic"] == "AI" and (
+            (not item.get("exact_time") and item["published"][:10] == cutoff.date().isoformat())
+            or (publisher(item["url"]) and MODEL.search(item["title"]) and LAUNCH.search(item["title"])
+                and item["newsJudgment"]["kind"] == "model-release" and kind in ("rss", "html")))]
+        if pending:
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                list(pool.map(fetch_article_detail, pending))
+        outside = [r for r in items if not in_window(r, earliest, cutoff)]
+        items = [r for r in items if in_window(r, earliest, cutoff)]
         cap = int(source.get("maxPerIssue", 3))
-        items.sort(key=lambda r: r["published"], reverse=True)
-        items = items[:cap]
-        status = "正常" if (inspected > 0 or kind in ("rss", "sina_api", "eastmoney_report")) else "栏目待核对"
-        return items, state | {"status": status, "count": len(items)}
+        items.sort(key=lambda r: (r["newsJudgment"]["required"], r["newsJudgment"]["impact"], r["published"]), reverse=True)
+        discarded = items[cap:]
+        items = items[:cap] + [r for r in discarded if r["newsJudgment"]["required"]]
+        rejected = [{"url": r["url"], "stage": "original-time-outside-window"} for r in outside][:8] + [{"url": r["url"], "stage": "source-cap"} for r in discarded if not r["newsJudgment"]["required"]][:8]
+        status = "正常" if (inspected > 0 or kind in ("rss", "sina_api", "eastmoney_report", "aihot_originals", "sec_filings", "listed_filings", "kimi_news")) else "栏目待核对"
+        return items, state | {"status": status, "count": len(items), "sampleDropped": rejected, "inspected": inspected, "inWindow": window_count}
     except Exception as err:
         reason = getattr(err, "code", None) or type(err).__name__
         return [], state | {"status": "采集失败", "count": 0, "reason": str(reason)}
@@ -729,6 +775,9 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
 
 def fetch_article_detail(item: dict) -> dict:
     """Read full article text and keep research evidence separate from discovery snippets."""
+    if item.get("_originalRead") or (item.get("source_id") == "deepseek" and urlsplit(item["url"]).fragment) or (item.get("source_id") == "minimax-models"
+            and urlsplit(item["url"]).path.rstrip("/") == "/docs/release-notes/models"):
+        return item
     if item["topic"] == "研报":
         return item if item.get("evidence") else attach_evidence(item, PageMarkup)
     # Skip Google News redirect pages (often JS-gated); keep RSS title + description intact
@@ -737,17 +786,21 @@ def fetch_article_detail(item: dict) -> dict:
     try:
         html = http_get(item["url"], timeout=9, max_bytes=1_800_000)
         doc = PageMarkup(html)
+        item["_originalRead"] = True
         if not item.get("exact_time"):
-            for key in ("article:published_time", "og:published_time", "datepublished", "publishdate", "pubdate"):
-                if doc.meta.get(key):
-                    item["publisher_timestamp"] = doc.meta[key]
-                    break
-        cover, figures = primary_photos(html, item["url"], item["title"], item["source"])
+            stamp, exact = original_publish_time(doc, html, item["region"], parse_datetime, item["url"])
+            if exact:
+                item["published"] = stamp.isoformat()
+                item["publisher_timestamp"] = item["published"]
+                item["exact_time"] = True
+        cover, figures = primary_photos(html, item["url"], item["title"], item["source"], published=item["published"])
         if cover:
             item["media"] = cover
         if figures:
             item["photos"] = figures
         parts = list(doc.paragraphs[:12])
+        if item["topic"] == "政治":
+            item["backgroundNodes"] = dated_background(parts, item["published"], item["url"])
         if doc.tables:
             parts.append("【附表】" + " || ".join(doc.tables[:2]))
         body_text = " ".join(parts)[:2200]
@@ -755,6 +808,8 @@ def fetch_article_detail(item: dict) -> dict:
             item["snippet"] = (item.get("snippet", "") + " " + body_text).strip()[:2400]
     except Exception:
         pass
+    if item.get("topic") != "研报":
+        item["newsJudgment"] = judgment(item)
     return item
 
 
@@ -973,7 +1028,8 @@ def deduplicate_and_quota(items: list[dict], prior_urls: set[str]) -> list[dict]
             original = getattr(it.get("evidence"), "kind", "") == "一手研报"
             return (3, rk, original, it["weight"], it["published"])
         topic_pref = 2 if it["topic"] in ("AI", "金融", "财经") else 1
-        return (topic_pref, 0, False, it["weight"], it["published"])
+        note = it.get("newsJudgment") or judgment(it)
+        return (topic_pref, note["impact"], note["required"], it["weight"], it["published"])
 
     for item in sorted(items, key=rank_key, reverse=True):
         if item["url"] in seen_urls or item["url"] in prior_urls:
@@ -985,7 +1041,8 @@ def deduplicate_and_quota(items: list[dict], prior_urls: set[str]) -> list[dict]
     a3_cn_us = [x for x in kept if x["topic"] == "研报" and x.get("research_kind") == "cn_on_us"][:6]
     a3_us_cn = [x for x in kept if x["topic"] == "研报" and x.get("research_kind") == "us_on_cn"][:6]
     a3_morning = [x for x in kept if x["topic"] == "研报" and x.get("research_kind") == "cn_morning"][:4]
-    b1 = [x for x in kept if x["topic"] == "AI"][:12]
+    ai = [x for x in kept if x["topic"] == "AI"]
+    b1 = ai[:12] + [x for x in ai[12:] if (x.get("newsJudgment") or judgment(x))["required"]]
     c1 = [x for x in kept if x["topic"] == "政治"][:14]
     return a2 + a3_cn_us + a3_us_cn + a3_morning + b1 + c1
 
@@ -1022,6 +1079,23 @@ def _build_base_story(item: dict, is_lead: bool) -> dict:
         "timeline": [],
         "section": section,
     }
+    base_story["newsJudgment"] = dict(item.get("newsJudgment") or judgment(item))
+    if item.get("backgroundNodes"):
+        from news_desk import report_node
+        base_story["evidenceTimeline"] = [*item["backgroundNodes"], report_node(base_story)]
+    if item.get("timestampSource"):
+        base_story["sources"] = [item["timestampSource"]]
+    if item.get("sourceLocator"):
+        base_story["authority"]["keyword"] = item["sourceLocator"]
+    if base_story["newsJudgment"]["required"]:
+        base_story["importance"] = 4
+        name = MODEL.search(item["title"])
+        if name and not re.search(r"[\u3400-\u9fff]", item["title"]):
+            base_story["title"] = f"{item['source']} 发布旗舰模型 {name[0]}"
+            base_story["summary"] = f"{item['source']} 在官方发布中确认推出 {name[0]}，并列为旗舰模型。"
+    if item.get("source_id") == "aihot-originals" and not base_story["newsJudgment"]["required"]:
+        # Re-publish only a short factual reference from the independently verified publisher.
+        base_story["summary"] = base_story["summary"][:300]
     if item.get("media"):
         base_story["media"] = item["media"]
     if item.get("photos"):
@@ -1042,6 +1116,9 @@ def _apply_news_llm_result(base_story: dict, res: dict, is_lead: bool) -> dict |
         imp = max(1, min(5, int(res.get("importance", 3))))
     except (TypeError, ValueError):
         imp = 3
+    decision = base_story.get("newsJudgment") or {}
+    if decision.get("required"):
+        imp = max(4, imp)
     if imp < 3:
         return None
 
@@ -1051,7 +1128,7 @@ def _apply_news_llm_result(base_story: dict, res: dict, is_lead: bool) -> dict |
         base_story["title"] = title_cn
     if summary_cn and len(summary_cn) >= 20:
         base_story["summary"] = summary_cn
-    if res.get("topic") in ("金融", "财经", "AI", "政治"):
+    if not decision.get("required") and res.get("topic") in ("金融", "财经", "AI", "政治"):
         base_story["topic"] = res["topic"]
         base_story["section"] = (
             "A2" if res["topic"] in ("金融", "财经") else "B1" if res["topic"] == "AI" else "C1"
@@ -1070,7 +1147,7 @@ def _apply_news_llm_result(base_story: dict, res: dict, is_lead: bool) -> dict |
             for t in tl
             if isinstance(t, dict) and clean(t.get("date")) and clean(t.get("text"))
         ]
-        if len(valid_tl) >= 2:
+        if len(valid_tl) >= 2 and base_story["section"] != "C1":
             base_story["timeline"] = valid_tl[:4]
 
     stats = res.get("stats")
@@ -1254,6 +1331,31 @@ def enrich_batch_with_llm(
     return out
 
 
+def selection_audit(raw, prior_urls, shortlisted, published, enriched, merged_urls):
+    """One compact URL-level decision per in-window candidate. No article bodies or provider payloads."""
+    selected_urls = {r["url"] for r in shortlisted}
+    passed = {r["authority"]["url"] for r in enriched if r}
+    accepted = {ref["url"] for s in published for ref in story_sources(s)}
+    result = []
+    for item in raw:
+        url = item["url"]
+        if url in accepted:
+            stage = "published"
+        elif url in prior_urls:
+            stage = "prior-url"
+        elif url not in selected_urls:
+            stage = "evidence-or-shortlist"
+        elif url not in passed:
+            stage = "editorial-review"
+        elif url not in merged_urls:
+            stage = "event-edit-or-history"
+        else:
+            stage = "section-cap"
+        result.append({"source": item["source_id"], "url": url, "stage": stage,
+                       "kind": (item.get("newsJudgment") or judgment(item))["kind"]})
+    return result
+
+
 def init_db() -> sqlite3.Connection:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DATA_DIR / "archive.sqlite3")
@@ -1307,6 +1409,7 @@ def run_pipeline(
 
     statuses = [st for _, st in fetched]
     raw_items = [it for rows, _ in fetched for it in rows]
+    raw_items, deferred = confirm_release_times(raw_items, cutoff)
     healthy = sum(1 for s in statuses if s["status"] == "正常")
     print(f"      Sources healthy: {healthy}/{len(statuses)} | Raw items in window: {len(raw_items)}")
 
@@ -1405,13 +1508,14 @@ def run_pipeline(
         stories, read_issue_history(ISSUES_DIR, issue_id), issue_date=issue_id,
         suppress_history=True, semantic_editor=semantic_editor,
     )
+    merged_urls = {ref["url"] for s in stories for ref in story_sources(s)}
     available_ids = {story["id"] for story in stories}
     print(f"      Event desk: {candidate_count} articles -> {len(stories)} distinct stories")
 
     # Dynamic quality-first section assembly (upper caps ONLY, zero padding!)
     a2_stories = sorted(
         [s for s in stories if s["section"] == "A2"],
-        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        key=impact_key,
         reverse=True,
     )[:10]
 
@@ -1440,15 +1544,16 @@ def run_pipeline(
     )[:3]
     a3_stories = a3_reports + a3_morning
 
-    b1_stories = sorted(
+    ranked_ai = sorted(
         [s for s in stories if s["section"] == "B1"],
-        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        key=impact_key,
         reverse=True,
-    )[:8]
+    )
+    b1_stories = ranked_ai[:8] + [s for s in ranked_ai[8:] if s.get("newsJudgment", {}).get("required")]
 
     c1_stories = sorted(
         [s for s in stories if s["section"] == "C1"],
-        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        key=impact_key,
         reverse=True,
     )[:8]
 
@@ -1463,35 +1568,8 @@ def run_pipeline(
         conn.close()
         raise SystemExit("No stories passed quality threshold in current window; preserving existing archive.")
 
-    # Assign Front Page (A1): strictly high-value stories (importance >= 4), up to 6 — NEVER pad with low-value items
-    front_candidates = [
-        s
-        for s in (b1_stories + a2_stories + c1_stories + a3_reports)
-        if s.get("importance", 3) >= 4
-    ]
-    front_candidates.sort(
-        key=lambda s: (
-            s.get("importance", 3),
-            1 if s["section"] in ("B1", "A2") else 0,
-            s["score"],
-            s["published"],
-        ),
-        reverse=True,
-    )
-    # Interleave top high-importance stories cleanly (at most 2 from C1 on Front Page, finance/AI first)
-    front_pool: list[dict] = []
-    c1_on_front = 0
-    for s in front_candidates:
-        if s["section"] == "C1":
-            if c1_on_front >= 2:
-                continue
-            c1_on_front += 1
-        front_pool.append(s)
-        if len(front_pool) >= 6:
-            break
-    # Fallback only if literally zero items reached importance 4 on a super-quiet weekend
-    if not front_pool:
-        front_pool = sorted(stories, key=lambda s: (s["score"], s["published"]), reverse=True)[:3]
+    mixed = sorted(b1_stories + a2_stories + c1_stories, key=impact_key, reverse=True)
+    front_pool = [s for s in mixed if impact_key(s)[0] >= 4][:6] or mixed[:3]
 
     for rank, st in enumerate(front_pool[:6], 1):
         st["frontPageRank"] = rank
@@ -1536,11 +1614,17 @@ def run_pipeline(
         "storyCount": len(stories),
         "events": stories,
         "sources": statuses,
+        "selectionAudit": selection_audit(raw_items, prior_urls, selected, stories, enriched, merged_urls) + [
+            {"source": r["source_id"], "url": r["url"], "stage": "cutoff-time-unverified"} for r in deferred
+        ],
     }
 
     (ISSUES_DIR / f"{issue_id}.json").write_text(
         json.dumps(issue_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+
+    if not preview:
+        bind_current_market(PUBLIC_DATA, issue_payload)
 
     meta_entry = {
         k: issue_payload[k]

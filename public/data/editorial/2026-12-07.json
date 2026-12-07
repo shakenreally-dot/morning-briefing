@@ -6,7 +6,7 @@
   "since": "2026-12-05T20:42+08:00",
   "publish": "2026-12-07T10:00+08:00",
   "issueNumber": "第 011 期",
-  "storyCount": 20,
+  "storyCount": 21,
   "events": [
     {
       "id": "a3442e871461726f",
@@ -38,7 +38,30 @@
           "angle": "以军称击杀哈马斯军事首领"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2023-10-07",
+          "text": "加沙的巴勒斯坦武装团体袭击以色列，造成人员伤亡并劫持人质。以军宣布进入战争警戒状态并打击加沙目标。",
+          "url": "https://www.ochaopt.org/content/escalation-gaza-strip-and-israel-flash-update-1",
+          "locator": "SITUATION OVERVIEW · a state of war alert",
+          "kind": "background"
+        },
+        {
+          "date": "2025-01-19",
+          "text": "经埃及、卡塔尔和美国斡旋，以色列与巴勒斯坦武装团体达成的停火在加沙生效，联合国及其他援助组织随后扩大了物资运送。",
+          "url": "https://www.ochaopt.org/content/humanitarian-situation-update-257-gaza-strip",
+          "locator": "A ceasefire came into effect in Gaza at 11:15 on 19 January 2025",
+          "kind": "background"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "当日公开报道：以军称击杀哈马斯军事首领",
+          "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
+          "locator": "Hamas military chief killed in overnight Gaza strike",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "5a04c1dedaceb89b",
@@ -65,7 +88,14 @@
         "src": "./media/2026-12-07_5a04c1dedaceb89b.jpg",
         "caption": "司法部长称无证据英伟达犯罪",
         "credit": "图源：TechCrunch",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-07",
       "eventId": "92c26ec4304d4f95",
@@ -129,7 +159,14 @@
         "src": "./media/2026-12-07_f87de6d6dfffbc98.jpg",
         "caption": "美股交易所启动23/5交易",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-07",
       "eventId": "f87de6d6dfffbc98",
@@ -200,7 +237,14 @@
         "src": "./media/2026-12-07_7584026c236ad119.jpg",
         "caption": "OpenAI与Anthropic加速密码迁移",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-07",
       "eventId": "7584026c236ad119",
@@ -568,7 +612,14 @@
         "src": "./media/2026-12-07_c06af998a93de69a.jpg",
         "caption": "舒默宣布2028年不再寻求连任",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-07",
       "eventId": "c06af998a93de69a",
@@ -589,6 +640,15 @@
       "relatedEvents": [],
       "aliases": [
         "db344cb0456842e2"
+      ],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-07",
+          "text": "当日公开报道：舒默宣布 2028 年不再竞选连任美国参议员",
+          "url": "https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html",
+          "locator": "Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending lon",
+          "kind": "development"
+        }
       ]
     },
     {
@@ -615,7 +675,14 @@
         "src": "./media/2026-12-07_fe3b55afdcf8addb.jpg",
         "caption": "美军称F-16因错误瞄准在中东坠毁",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-07",
       "eventId": "fe3b55afdcf8addb",
@@ -659,6 +726,36 @@
       "aliases": [
         "c31cd27e5329f7bc",
         "ce9fc054cfaa89bb"
+      ],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：美军F-16在霍尔木兹海峡坠毁 飞行员获救",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrve5095873.shtml",
+          "locator": "美军F‑16疑似被伊朗导弹击落 飞行员获救",
+          "kind": "background"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：特朗普确认霍尔木兹海峡附近F-16坠落",
+          "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+          "locator": "US pilot rescued after F-16 fighter jet downed near Iran",
+          "kind": "background"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "当日公开报道：美国调查F-16在伊朗附近被友军击落",
+          "url": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94?mod=rss_worldnews",
+          "locator": "U.S. Investigating Whether Friendly Fire Brought Down F-16 Near Iran",
+          "kind": "background"
+        },
+        {
+          "date": "2026-12-07",
+          "text": "当日公开报道：美军确认一架 F-16 在霍尔木兹海峡附近遭另一架美军飞机误击",
+          "url": "https://www.cnbc.com/2026/12/06/us-military-f-16-middle-east-friendly-fire.html",
+          "locator": "U.S. F-16 went down in the Middle East after ‘incorrect targeting’ by another Am",
+          "kind": "development"
+        }
       ]
     },
     {
@@ -805,7 +902,16 @@
           "angle": "艾森科特称已组建可推翻内塔尼亚胡的政府"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-07",
+          "text": "当日公开报道：艾森科特称已组建可推翻内塔尼亚胡的政府",
+          "url": "https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6",
+          "locator": "Eisenkot says he has succeeded in forming an Israeli government to topple Netany",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "b48f69a0d6ceb783",
@@ -837,7 +943,16 @@
           "angle": "中东在战火中寻求新安全架构"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-07",
+          "text": "当日公开报道：中东在战火中寻求新安全架构",
+          "url": "https://www.wsj.com/world/middle-east/a-wartime-middle-east-is-learning-the-limits-of-american-power-f9f4feb5?mod=rss_worldnews",
+          "locator": "A Wartime Middle East Is Learning the Limits of American Power",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "e31a61d2ddbbfaea",
@@ -863,7 +978,14 @@
         "src": "./media/2026-12-07_e31a61d2ddbbfaea.jpg",
         "caption": "安克创新1.15亿元收购海翼智新约2.05%股权",
         "credit": "图源：新浪财经",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-07",
       "eventId": "e31a61d2ddbbfaea",
@@ -876,6 +998,82 @@
         }
       ],
       "relatedEvents": []
+    },
+    {
+      "id": "cc56ede7380a001a",
+      "title": "MiniMax M4 伙伴日披露研发调整，闫俊杰解释公司为何重组团队",
+      "topic": "AI",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-06T15:26+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "在 12 月 6 日的伙伴日，MiniMax CEO 闫俊杰回顾了 M3 到 M4 的研发调整。据澎湃新闻现场报道，他表示公司重整了团队、技术和基础设施，让各部门共同参与模型研发。他还介绍了 M4 的强化学习阶段，并披露了下一版的算力投入计划。",
+      "authority": {
+        "label": "澎湃新闻 · 伙伴日现场报道",
+        "url": "https://www.thepaper.cn/newsDetail_forward_34640090",
+        "keyword": "12月6日，在MiniMax2026伙伴日上"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "model-disclosure",
+        "impact": 3,
+        "reason": "厂商就同一模型披露研发或产品进展。",
+        "required": false,
+        "series": "minimaxm4"
+      },
+      "sources": [
+        {
+          "label": "澎湃新闻 · 伙伴日现场报道",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34640090",
+          "publishedAt": "2026-12-06T15:26+08:00",
+          "angle": "MiniMax M4 伙伴日披露研发调整，闫俊杰解释公司为何重组团队"
+        }
+      ],
+      "replay": {
+        "label": "历史补编",
+        "asOf": "2026-12-07"
+      },
+      "issueDate": "2026-12-07",
+      "eventId": "cc56ede7380a001a",
+      "relatedEvents": [
+        {
+          "id": "b48e79ea5894210c",
+          "title": "Artificial Analysis 评测 MiniMax M4，智能指数为 47 分",
+          "date": "2026-12-05"
+        },
+        {
+          "id": "64470470e3396d0f",
+          "title": "MiniMax M4 正式发布，旗舰模型首先上线 MiniMax Code",
+          "date": "2026-12-04"
+        }
+      ],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-03",
+          "text": "当日公开报道：MiniMax M4 正式发布，旗舰模型首先上线 MiniMax Code",
+          "url": "https://platform.minimax.io/docs/release-notes/models#:~:text=MiniMax%20M4",
+          "locator": "Dec. 3, 2026 · MiniMax M4",
+          "kind": "background"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：Artificial Analysis 评测 MiniMax M4，智能指数为 47 分",
+          "url": "https://artificialanalysis.ai/models/minimax-m4",
+          "locator": "Artificial Analysis Intelligence Index",
+          "kind": "background"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "当日公开报道：MiniMax M4 伙伴日披露研发调整，闫俊杰解释公司为何重组团队",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34640090",
+          "locator": "12月6日，在MiniMax2026伙伴日上",
+          "kind": "development"
+        }
+      ]
     }
   ],
   "sources": [

@@ -14,6 +14,7 @@ import { ScanList, type OpenStory, type StoryItem } from './ReadingPaper';
 
 interface SavedCollectionViewProps {
   savedFeatures: WorkbenchFeatureEvent[];
+  archivedLinks: { id: string; label: string; href: string }[];
   savedStories: StoryItem[];
   pendingStoryCount: number;
   readIds: Set<string>;
@@ -33,6 +34,7 @@ function followLink(e: MouseEvent<HTMLAnchorElement>, action: () => void) {
 
 export function SavedCollectionView({
   savedFeatures,
+  archivedLinks,
   savedStories,
   pendingStoryCount,
   readIds,
@@ -43,7 +45,7 @@ export function SavedCollectionView({
   onGoHome,
   onGoBriefing,
 }: SavedCollectionViewProps) {
-  const totalCount = savedFeatures.length + savedStories.length;
+  const totalCount = savedFeatures.length + savedStories.length + archivedLinks.length;
 
   return (
     <div className="wb-shell">
@@ -124,7 +126,7 @@ export function SavedCollectionView({
           </section>
         ) : (
           <div className="space-y-9">
-            {savedFeatures.length > 0 && (
+            {(savedFeatures.length > 0 || archivedLinks.length > 0) && (
               <section aria-labelledby="saved-features-heading">
                 <div className="mb-2 flex items-baseline justify-between border-b border-[var(--rule-ink)] pb-2">
                   <h2
@@ -134,7 +136,7 @@ export function SavedCollectionView({
                     精选收藏
                   </h2>
                   <span className="font-ui text-[11.5px] text-[var(--ink-muted)]">
-                    {savedFeatures.length} 项
+                    {savedFeatures.length + archivedLinks.length} 项
                   </span>
                 </div>
                 <ul className="divide-y divide-[var(--rule-hairline)]">
@@ -166,6 +168,14 @@ export function SavedCollectionView({
                       </li>
                     );
                   })}
+                  {archivedLinks.map(({ id, label, href }) => (
+                    <li key={id} className="py-3">
+                      <a href={href} className="font-ui text-[13px] text-[var(--accent-coral-deep)] hover:underline"
+                        onClick={href.startsWith('#') ? (event) => followLink(event, () => onOpenFeature({ id, title: label })) : undefined}>
+                        {label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </section>
             )}

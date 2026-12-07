@@ -1,49 +1,41 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent } from 'react';
+import { useMemo, useState, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Check, CircleDot } from 'lucide-react';
 import type {
-  BriefingSection,
   BrokerBriefsData,
   EditionUpdates,
   IssueData,
-  MarketSnapshot,
-  Region,
+  IssueMeta,
   Story,
   StorySource,
 } from '../types/news';
 import {
-  BRIEFING_SECTIONS,
   extractLeadSentence,
   formatStoryTime,
   getBriefingSectionMeta,
-  getBriefingSectionStories,
   mapStoryToBriefingSection,
   selectDailyLeadAndTop3,
+  sortDailyStories,
 } from '../utils/edition';
 import { countMedia, hasStoryMark, storyHref } from '../utils/reading';
 import { NewspaperColumns } from './NewspaperColumns';
-import { BrokerMorningPanel, resolveBrokerLedger } from './BrokerMorningPanel';
+import { resolveBrokerLedger } from './BrokerMorningPanel';
 import { ImportanceBadge } from './ImportanceBadge';
-import { MarketCloseBoard } from './MarketCloseBoard';
 import { PageTurner } from './PageTurner';
 import { type OpenStory, type StoryItem } from './ReadingPaper';
-import { SafeStoryPhoto } from './SafeStoryPhoto';
-
-const loadWorldPoliticsMap = () =>
-  import('./WorldPoliticsMap').then((m) => ({ default: m.WorldPoliticsMap }));
-const WorldPoliticsMap = lazy(loadWorldPoliticsMap);
+import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 
 interface DailyBriefingPaperProps {
   issue: IssueData;
   issueUpdates: EditionUpdates | null;
   isTodayLatest: boolean;
-  activeSection: BriefingSection;
   sheetRef: React.RefObject<HTMLDivElement | null>;
-  market: MarketSnapshot | null;
+  previousEdition?: IssueMeta;
+  nextEdition?: IssueMeta;
   brokerData: BrokerBriefsData | null;
   readIds: Set<string>;
   skippedIds: Set<string>;
   getSources: (item: StoryItem) => StorySource[];
-  onTurnSection: (target: BriefingSection, direction: 'next' | 'prev') => void;
+  onTurnEdition: (edition: IssueMeta, direction: 'next' | 'prev') => void;
   onOpenStory: OpenStory;
 }
 
@@ -70,6 +62,7 @@ function StoryRowMeta({
   const timeText = formatStoryTime(story.published, story.exact_time).replace('北京时间 ', '');
   return (
     <div className="font-ui mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-[var(--ink-muted)]">
+      <span>{getBriefingSectionMeta(mapStoryToBriefingSection(story)).name}</span>
       <ImportanceBadge story={story} size="sm" />
       {story.researchMeta && (
         <span className="font-medium text-[var(--accent-coral-deep)]">
@@ -119,12 +112,13 @@ function BriefingStoryGrid({
         const href = storyHref(editionId, story);
         const seen = hasStoryMark(readIds, story);
         const muted = hasStoryMark(skippedIds, story);
-        const preview = story.research?.judgment || story.summary;
+        const preview = story.summary;
+        const photo = selectEditorialPhoto(story.media, 'feed');
         return (
           <li key={story.id} id={`story-${story.id}`} className="reading-row">
             <article className={`press-cell ${seen ? 'is-read' : ''} ${muted ? 'is-muted' : ''}`}>
-              {story.media && <SafeStoryPhoto photo={story.media} alt={story.media.caption || story.title} />}
-              <h4><a href={href} onClick={(e) => followLink(e, () => onOpenStory(story, editionId))}>{story.title}</a></h4>
+              {photo && <SafeStoryPhoto photo={photo} alt={photo.caption || story.title} className={photo.editorialValue?.placement === 'large' ? '' : 'max-w-sm'} />}
+              <h3><a href={href} onClick={(e) => followLink(e, () => onOpenStory(story, editionId))}>{story.title}</a></h3>
               {preview && preview !== story.title && <p className="press-abstract">{preview}</p>}
               <StoryRowMeta story={story} read={seen} sourceCount={countMedia(getSources({ story, edition: editionId }))} />
             </article>
@@ -139,85 +133,41 @@ export function DailyBriefingPaper({
   issue,
   issueUpdates,
   isTodayLatest,
-  activeSection,
   sheetRef,
-  market,
+  previousEdition,
+  nextEdition,
   brokerData,
   readIds,
   skippedIds,
   getSources,
-  onTurnSection,
+  onTurnEdition,
   onOpenStory,
 }: DailyBriefingPaperProps) {
-  const [regionFilter, setRegionFilter] = useState<'' | Region>('');
-  const [leadPhotoAvailable, setLeadPhotoAvailable] = useState(true);
-
-  // Reset region filter cleanly when switching issue or section
-  useEffect(() => {
-    setRegionFilter('');
-  }, [activeSection, issue.id]);
-
-  // Quietly warm WorldPoliticsMap chunk so center-crease 3D flip captures rendered map on first turn
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      void loadWorldPoliticsMap();
-    }, 450);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const { rows: brokerRows, excludedStoryIds } = useMemo(
+  const [failedLeadPhoto, setFailedLeadPhoto] = useState<string>();
+  const { excludedStoryIds } = useMemo(
     () => resolveBrokerLedger(issue.date, issue.events, brokerData),
     [issue.date, issue.events, brokerData],
   );
-  const { lead, top3, sectionStories } = useMemo(() => {
-    const archiveStories = issue.events.filter((story) => !excludedStoryIds.has(story.id));
-    const front = selectDailyLeadAndTop3(archiveStories);
+  const { lead, top3, stories } = useMemo(() => {
+    const newsroom = issue.events.filter((story) => !excludedStoryIds.has(story.id) && story.section !== 'A3');
+    const front = selectDailyLeadAndTop3(newsroom);
     const featured = new Set([...(front.lead ? storyKeys(front.lead) : []), ...front.top3.flatMap(storyKeys)]);
     return {
       ...front,
-      sectionStories: archiveStories.filter(
+      stories: sortDailyStories(newsroom.filter(
         (story) => !storyKeys(story).some((key) => featured.has(key)),
-      ),
+      )),
     };
   }, [issue.events, excludedStoryIds]);
 
-  const sectionCounts = useMemo(() => {
-    const counts: Record<BriefingSection, { total: number; read: number }> = {
-      finance: { total: 0, read: 0 },
-      ai: { total: 0, read: 0 },
-      world: { total: 0, read: 0 },
-    };
-    for (const sec of BRIEFING_SECTIONS) {
-      const stories = getBriefingSectionStories(sectionStories, sec.key);
-      counts[sec.key] = {
-        total: stories.length,
-        read: stories.filter((s) => hasStoryMark(readIds, s)).length,
-      };
-    }
-    return counts;
-  }, [sectionStories, readIds]);
-
-  const activeMeta = getBriefingSectionMeta(activeSection);
-  const activeSectionStories = getBriefingSectionStories(sectionStories, activeSection);
-  const filteredStories = regionFilter
-    ? activeSectionStories.filter((story) => story.region === regionFilter)
-    : activeSectionStories;
-  const marketStories = filteredStories.filter((story) => story.section !== 'A3');
-  const researchStories = filteredStories.filter((story) => story.section === 'A3');
-
-  const handleCardClick = (target: BriefingSection) => {
-    if (target === activeSection) return;
-    const currentIdx = BRIEFING_SECTIONS.findIndex((s) => s.key === activeSection);
-    const targetIdx = BRIEFING_SECTIONS.findIndex((s) => s.key === target);
-    onTurnSection(target, targetIdx > currentIdx ? 'next' : 'prev');
-  };
-
+  const leadPhoto = selectEditorialPhoto(lead?.media, 'lead');
+  const leadPhotoAvailable = Boolean(leadPhoto && leadPhoto.src !== failedLeadPhoto);
   const leadItem: StoryItem | null = lead ? { story: lead, edition: issue.id } : null;
   const leadSourcesCount = leadItem ? countMedia(getSources(leadItem)) : 0;
   const leadSectionName = lead ? getBriefingSectionMeta(mapStoryToBriefingSection(lead)).name : '';
 
   return (
-    <div>
+    <div ref={sheetRef}>
       {/* ====================================================================
           TOP READING ORDER (Stationary above the flipping lower sheet)
           1. Full-Width Lead Headline
@@ -233,7 +183,7 @@ export function DailyBriefingPaper({
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
               <div
                 className={
-                  lead.media?.src && leadPhotoAvailable
+                  leadPhotoAvailable
                     ? 'min-w-0 lg:col-span-7'
                     : 'min-w-0 lg:col-span-12'
                 }
@@ -293,14 +243,14 @@ export function DailyBriefingPaper({
                 </div>
               </div>
 
-              {lead.media?.src && (
+              {leadPhoto && leadPhotoAvailable && (
                 <div className={leadPhotoAvailable ? 'min-w-0 lg:col-span-5' : 'hidden'}>
                   <SafeStoryPhoto
-                    photo={lead.media}
-                    alt={lead.media.caption || lead.title}
+                    photo={leadPhoto}
+                    alt={leadPhoto.caption || lead.title}
                     priority
                     aspectClassName="aspect-[16/10]"
-                    onAvailabilityChange={setLeadPhotoAvailable}
+                    onAvailabilityChange={(available) => { if (!available) setFailedLeadPhoto(leadPhoto.src); }}
                   />
                 </div>
               )}
@@ -310,10 +260,10 @@ export function DailyBriefingPaper({
 
         {/* 2. Cross-Section Deduplicated Top 3 */}
         {top3.length > 0 && (
-          <section aria-label="跨版精选 Top 3" className="pt-6">
+          <section aria-label="三条要闻" className="pt-6">
             <div className="mb-3.5 flex items-baseline justify-between gap-2">
               <span className="font-ui text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--ink-muted)]">
-                CROSS-SECTION TOP 3 · 跨版要闻
+                三条要闻
               </span>
             </div>
 
@@ -322,6 +272,7 @@ export function DailyBriefingPaper({
                 const secMeta = getBriefingSectionMeta(mapStoryToBriefingSection(story));
                 const seen = hasStoryMark(readIds, story);
                 const srcCount = countMedia(getSources({ story, edition: issue.id }));
+                const photo = selectEditorialPhoto(story.media, 'feed');
                 const borderClass =
                   idx === 0
                     ? 'md:border-r md:border-[var(--rule-hairline)] md:pr-6'
@@ -341,8 +292,8 @@ export function DailyBriefingPaper({
                       <ImportanceBadge story={story} size="sm" />
                     </div>
 
-                    {story.media && (
-                      <SafeStoryPhoto photo={story.media} alt={story.media.caption || story.title} className="mt-2.5" />
+                    {photo && (
+                      <SafeStoryPhoto photo={photo} alt={photo.caption || story.title} className="mt-2.5" />
                     )}
                     <h3 className="font-serif-headline mt-2 text-[1.12rem] font-semibold leading-[1.36] break-words">
                       <a
@@ -380,220 +331,21 @@ export function DailyBriefingPaper({
 
       </div>
 
-      {/* ====================================================================
-          4. THREE HORIZONTAL PAPER SECTION SWITCH CARDS
-          「金融与财经、人工智能与科技、国际与时政」
-         ==================================================================== */}
-      <div id="briefing-section-cards" className="px-4 sm:px-8 lg:px-11">
-        <div
-          className="briefing-cards-bar"
-          role="tablist"
-          aria-label="日报三大栏目纸页切换"
-        >
-          {BRIEFING_SECTIONS.map((sec) => {
-            const isSelected = activeSection === sec.key;
-            const stat = sectionCounts[sec.key];
-            return (
-              <button
-                key={sec.key}
-                id={`briefing-tab-${sec.key}`}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-controls={`briefing-panel-${sec.key}`}
-                onClick={() => handleCardClick(sec.key)}
-                className="briefing-paper-card"
-              >
-                <div className="font-ui flex items-baseline justify-between gap-1 text-[10.5px] sm:text-[11px]">
-                  <span
-                    className={`font-semibold tracking-[0.08em] ${
-                      isSelected ? 'text-[var(--accent-coral-deep)]' : 'text-[var(--ink-soft)]'
-                    }`}
-                  >
-                    {sec.code} 版
-                  </span>
-                  <span className="text-[var(--ink-soft)]">
-                    {stat.read}/{stat.total}
-                  </span>
-                </div>
-
-                <div
-                  className={`font-serif-headline mt-1 text-[13px] font-semibold leading-snug sm:text-[16px] lg:text-[17.5px] ${
-                    isSelected ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-strong)]'
-                  }`}
-                >
-                  {sec.name}
-                </div>
-
-                <div className="font-ui mt-1 hidden text-[11px] leading-snug text-[var(--ink-muted)] md:line-clamp-1">
-                  {sec.key === 'finance' ? '宏观金融、三地收盘行情、研报与券商晨会' : sec.tagline}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* ====================================================================
-          5. LOWER FLIPPING SECTION PAPER SHEET (Center-Crease 3D Flip ONLY Here)
-         ==================================================================== */}
       <PageTurner
-        activeSection={activeSection}
-        showPageCorners
-        sheetRef={sheetRef}
-        onTurnSection={onTurnSection}
+        previousEdition={previousEdition}
+        nextEdition={nextEdition}
+        onTurnEdition={onTurnEdition}
       >
-        {/* Sheet Banner + Region Filter */}
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--rule-ink)] pb-3.5">
-          <div className="min-w-0">
-            <div className="font-ui flex items-center gap-2 text-[11px]">
-              <span className="bg-[var(--ink-primary)] px-2 py-0.5 font-semibold text-[var(--on-dark)]">
-                {activeMeta.code} 版
-              </span>
-              <span className="tracking-[0.14em] uppercase text-[var(--ink-muted)]">
-                {activeMeta.english}
-              </span>
-            </div>
-            <h2 className="font-serif-headline mt-1.5 text-[1.6rem] font-semibold leading-tight text-[var(--ink-primary)] sm:text-[1.95rem]">
-              {activeMeta.name}
-            </h2>
-          </div>
-
-          <div
-            className="font-ui inline-flex border border-[var(--rule-hairline)] bg-[var(--paper-soft)] p-0.5 text-[12px]"
-            role="group"
-            aria-label="按地区筛选本栏报道"
-          >
-            {(['', '国内', '海外'] as const).map((r) => {
-              const label = r === '' ? `全部 (${activeSectionStories.length})` : r;
-              const active = regionFilter === r;
-              return (
-                <button
-                  key={r || 'all'}
-                  type="button"
-                  onClick={() => setRegionFilter(r)}
-                  aria-pressed={active}
-                  className={`px-2.5 py-1 transition-colors ${
-                    active
-                      ? 'bg-[var(--paper-canvas)] font-semibold text-[var(--ink-primary)] shadow-xs'
-                      : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Section-Specific Boards */}
-        <Suspense
-          fallback={
-            <p className="font-ui py-4 text-[13px] text-[var(--ink-muted)]" role="status">
-              正在载入看板…
-            </p>
-          }
-        >
-          {activeSection === 'finance' && market && <MarketCloseBoard data={market} />}
-          {activeSection === 'world' && (
-            <WorldPoliticsMap
-              stories={filteredStories}
-              readIds={readIds}
-              onJumpToStory={(story) => onOpenStory(story, issue.id)}
-            />
-          )}
-        </Suspense>
-
-        {/* Section Content Streams */}
-        {activeSection === 'finance' ? (
-          <div className="space-y-9">
-            <BrokerMorningPanel
-              editionId={issue.id}
-              date={issue.date}
-              rows={brokerRows}
-              issueStories={issue.events}
-              onOpenStory={(story, ed) => onOpenStory(story, ed)}
-            />
-
-            {/* Market & Macro Stories (Original A2) */}
-            <section aria-labelledby="finance-market-heading">
-              <div className="mb-2 flex items-baseline justify-between gap-2">
-                <h3
-                  id="finance-market-heading"
-                  className="font-serif-headline text-[1.18rem] font-semibold text-[var(--ink-primary)]"
-                >
-                  市场与宏观报道
-                </h3>
-                <span className="font-ui text-[11.5px] text-[var(--ink-muted)]">
-                  {marketStories.length} 条
-                </span>
-              </div>
-
-              {marketStories.length > 0 ? (
-                <BriefingStoryGrid
-                  stories={marketStories}
-                  editionId={issue.id}
-                  readIds={readIds}
-                  skippedIds={skippedIds}
-                  getSources={getSources}
-                  onOpenStory={onOpenStory}
-                />
-              ) : (
-                <p className="font-ui border-t border-[var(--rule-hairline)] py-4 text-[13.5px] text-[var(--ink-muted)]">
-                  当前筛选下暂无市场与宏观报道。
-                </p>
-              )}
-            </section>
-
-            {/* Cross-Perspective Research Articles (Original A3, strictly deduplicated against Broker Morning Panel) */}
-            <section aria-labelledby="finance-research-heading">
-              <div className="mb-2 flex items-baseline justify-between gap-2">
-                <div>
-                  <h3
-                    id="finance-research-heading"
-                    className="font-serif-headline text-[1.18rem] font-semibold text-[var(--ink-primary)]"
-                  >
-                    投行研报与机构观点
-                  </h3>
-                </div>
-                <span className="font-ui text-[11.5px] text-[var(--ink-muted)]">
-                  {researchStories.length} 篇
-                </span>
-              </div>
-
-              {researchStories.length > 0 ? (
-                <BriefingStoryGrid
-                  stories={researchStories}
-                  editionId={issue.id}
-                  readIds={readIds}
-                  skippedIds={skippedIds}
-                  getSources={getSources}
-                  onOpenStory={onOpenStory}
-                />
-              ) : (
-                <p className="font-ui border-t border-[var(--rule-hairline)] py-4 text-[13.5px] text-[var(--ink-muted)]">
-                  当前筛选下暂无研报或机构观点。
-                </p>
-              )}
-            </section>
-
-
-          </div>
-        ) : filteredStories.length > 0 ? (
+        <h2 className="press-feed-heading font-serif-headline border-t border-[var(--rule-ink)] pt-4">本期报道</h2>
+        {stories.length > 0 && (
           <BriefingStoryGrid
-            stories={filteredStories}
+            stories={stories}
             editionId={issue.id}
             readIds={readIds}
             skippedIds={skippedIds}
             getSources={getSources}
             onOpenStory={onOpenStory}
           />
-        ) : (
-          <div className="font-ui border border-[var(--rule-hairline)] bg-[var(--paper-soft)]/70 p-8 text-center text-[13.5px] text-[var(--ink-muted)]">
-            {regionFilter
-              ? `本栏「${regionFilter}」筛选下暂无报道，请切换查看全部。`
-              : '本期该栏目暂无报道。'}
-          </div>
         )}
       </PageTurner>
       <div className="px-4 pb-6 sm:px-8 lg:px-11">

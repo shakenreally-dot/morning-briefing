@@ -6,7 +6,7 @@
   "since": "2026-12-03T20:42+08:00",
   "publish": "2026-12-05T10:00+08:00",
   "issueNumber": "第 009 期",
-  "storyCount": 25,
+  "storyCount": 26,
   "events": [
     {
       "id": "4f9ecc418ff665a9",
@@ -81,7 +81,14 @@
         "src": "./media/2026-12-05_ae02abaed30a414e.jpg",
         "caption": "英伟达延迟季度报告并调查高管关系",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-05",
       "eventId": "98da64080d68ab46",
@@ -136,7 +143,14 @@
         "src": "./media/2026-12-05_af2193993b452a3e.jpg",
         "caption": "黄仁勋将出席众议院情报委员会闭门听证",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-05",
       "eventId": "af2193993b452a3e",
@@ -243,7 +257,14 @@
         "src": "./media/2026-12-05_ba4332bcabc8138b.jpg",
         "caption": "胡塞连续第三夜袭利雅得，美F-16坠毁",
         "credit": "图源：半岛电视台",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-05",
       "eventId": "ba4332bcabc8138b",
@@ -255,7 +276,16 @@
           "angle": "胡塞连续第三夜袭利雅得"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：胡塞连续第三夜袭利雅得",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss",
+          "locator": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "1746fa8ab57a5b3b",
@@ -286,7 +316,16 @@
           "angle": "美最高法院允许枪决前士兵哈桑"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：美最高法院允许枪决前士兵哈桑",
+          "url": "https://www.ft.com/content/7756351f-c5f3-4e63-a96e-7c7d098ed30e?syn-25a6b1a6=1",
+          "locator": "US Supreme Court allows firing squad execution of former soldier",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "ff190e770a9e3ebb",
@@ -614,7 +653,16 @@
           "angle": "博尔顿因不当处理机密文件获刑六个月"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：博尔顿因不当处理机密文件获刑六个月",
+          "url": "https://www.ft.com/content/6fd7b7de-ee44-46da-959e-6ba98f758aa0?syn-25a6b1a6=1",
+          "locator": "John Bolton sentenced to six months in prison for mishandling classified documen",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "57b388641761040b",
@@ -641,7 +689,14 @@
         "src": "./media/2026-12-05_57b388641761040b.jpg",
         "caption": "人权团体称巴勒斯坦囚犯死于医疗忽视",
         "credit": "图源：半岛电视台",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-05",
       "eventId": "57b388641761040b",
@@ -653,7 +708,16 @@
           "angle": "人权团体称巴勒斯坦囚犯死于医疗忽视"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：人权团体称巴勒斯坦囚犯死于医疗忽视",
+          "url": "https://www.aljazeera.com/news/2026/12/4/palestinian-dies-of-medical-neglect-in-israeli-prison-rights-groups-say?traffic_source=rss",
+          "locator": "Palestinian dies of medical neglect in Israeli prison, rights groups say",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "ac8a811174256a78",
@@ -699,6 +763,15 @@
       "relatedEvents": [],
       "aliases": [
         "7e5da0b07a5c91c5"
+      ],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：美军F-16在霍尔木兹海峡坠毁 飞行员获救",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrve5095873.shtml",
+          "locator": "美军F‑16疑似被伊朗导弹击落 飞行员获救",
+          "kind": "development"
+        }
       ]
     },
     {
@@ -725,7 +798,14 @@
         "src": "./media/2026-12-05_8070e13f8298167d.jpg",
         "caption": "OpenAI年化收入约500亿美元",
         "credit": "图源：TechCrunch",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-05",
       "eventId": "8070e13f8298167d",
@@ -763,7 +843,14 @@
         "src": "./media/2026-12-05_a3c9e5967eeef019.jpg",
         "caption": "黄仁勋众议院闭门听证证词公布",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-05",
       "eventId": "a3c9e5967eeef019",
@@ -947,7 +1034,16 @@
           "angle": "民主党准备接管委员会席位并运用旧经验"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：民主党准备接管委员会席位并运用旧经验",
+          "url": "https://www.npr.org/2026/12/04/nx-s1-6043191/democrats-learned-lessons-about-investigating-trump-can-they-apply-them-this-time",
+          "locator": "Democrats learned lessons about investigating Trump. Can they apply them this ti",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "cd6763e6f00b68e6",
@@ -979,7 +1075,16 @@
           "angle": "披萨门十年影响美国政治话语"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：披萨门十年影响美国政治话语",
+          "url": "https://www.npr.org/2026/12/04/nx-s1-6060531/10-years-on-how-pizzagate-changed-political-discourse-in-the-u-s",
+          "locator": "10 years on, how 'Pizzagate' changed political discourse in the U.S.",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "4f3a758770016c4a",
@@ -1030,6 +1135,76 @@
         }
       ],
       "relatedEvents": []
+    },
+    {
+      "id": "b48e79ea5894210c",
+      "title": "Artificial Analysis 评测 MiniMax M4，智能指数为 47 分",
+      "topic": "AI",
+      "region": "海外",
+      "role": "独立评测",
+      "published": "2026-12-05T04:27+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "Artificial Analysis 公布了 MiniMax M4 的独立评测。该模型在其 Intelligence Index 上得 47 分，完成每个指数任务的平均费用为 1.74 美元。这一数值采用该机构的测试口径。",
+      "authority": {
+        "label": "Artificial Analysis · 独立评测",
+        "url": "https://artificialanalysis.ai/models/minimax-m4",
+        "keyword": "Artificial Analysis Intelligence Index"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "model-evaluation",
+        "impact": 4,
+        "reason": "评测来源给出可核对的指标或结果。",
+        "required": false,
+        "series": "minimaxm4"
+      },
+      "sources": [
+        {
+          "label": "Artificial Analysis · 评测原页",
+          "url": "https://artificialanalysis.ai/models/minimax-m4",
+          "publishedAt": "2026-12-05T04:27+08:00",
+          "angle": "Cost per Intelligence Index task"
+        },
+        {
+          "label": "Artificial Analysis · 结果发布",
+          "url": "https://x.com/ArtificialAnlys/status/2128949346867843393",
+          "publishedAt": "2026-12-05T04:27+08:00",
+          "angle": "Artificial Analysis Intelligence Index"
+        }
+      ],
+      "replay": {
+        "label": "历史补编",
+        "asOf": "2026-12-07"
+      },
+      "issueDate": "2026-12-05",
+      "eventId": "b48e79ea5894210c",
+      "relatedEvents": [
+        {
+          "id": "64470470e3396d0f",
+          "title": "MiniMax M4 正式发布，旗舰模型首先上线 MiniMax Code",
+          "date": "2026-12-04"
+        }
+      ],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-03",
+          "text": "当日公开报道：MiniMax M4 正式发布，旗舰模型首先上线 MiniMax Code",
+          "url": "https://platform.minimax.io/docs/release-notes/models#:~:text=MiniMax%20M4",
+          "locator": "Dec. 3, 2026 · MiniMax M4",
+          "kind": "background"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：Artificial Analysis 评测 MiniMax M4，智能指数为 47 分",
+          "url": "https://artificialanalysis.ai/models/minimax-m4",
+          "locator": "Artificial Analysis Intelligence Index",
+          "kind": "development"
+        }
+      ]
     }
   ],
   "sources": [

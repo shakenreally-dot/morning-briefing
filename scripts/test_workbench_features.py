@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from workbench_features import (
-    AIHOT, DATA, HOT, ITEMS, AihotCache, aihot_features, atomic_json, build, editorial_features,
+    AIHOT, DATA, HOT, ITEMS, AihotCache, aihot_articles, aihot_features, atomic_json, build, editorial_features,
     stable_json, _sentence_parts,
 )
 
@@ -129,6 +129,17 @@ class AihotRefreshTest(unittest.TestCase):
         self.assertEqual(aihot_features(self.cache(empty_transport, 150)), [])
         self.assertEqual(len(empty_transport.calls), 1)
 
+    def test_selected_article_keeps_original_provenance_and_avoids_duplicate_event_reports(self):
+        cache = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()}))
+        articles = aihot_articles(cache, aihot_features(cache))
+        self.assertEqual([article["id"] for article in articles], ["aihot-item-item-solo"])
+        article = articles[0]
+        self.assertEqual(article["format"], "article")
+        self.assertEqual(article["publishedAt"], DATE)
+        self.assertEqual(article["attribution"]["url"], AIHOT + "/items/item-solo")
+        self.assertEqual(article["sources"][0]["url"], "https://source.example/item-solo")
+        self.assertNotIn("heat", article)
+
     def test_temporary_outage_reuses_facts_and_honors_retry_after(self):
         original = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()}))
         snapshot = build(DATA, original)
@@ -241,7 +252,7 @@ class PublishedHistoryTest(unittest.TestCase):
                 {"id": "briefing-report", "section": "B1", "title": title, "media": photo,
                  "authority": {"url": original}},
             ]})
-            with patch("workbench_features.aihot_features", return_value=features):
+            with patch("workbench_features.aihot_features", return_value=features), patch("workbench_features.aihot_articles", return_value=[]):
                 with patch("workbench_features.urlopen", side_effect=AssertionError("unexpected network")):
                     result = {event["id"]: event for event in build(data, object())["events"]}
         self.assertEqual(result["aihot-match"]["media"], photo)
@@ -252,6 +263,36 @@ class PublishedHistoryTest(unittest.TestCase):
     def test_fallback_drops_incomplete_and_duplicate_clauses(self):
         text = "委员会已正式批准了相关报告。媒体报道，委员会已正式批准了相关报告。后续文件已被无…"
         self.assertEqual(_sentence_parts(text), ["委员会已正式批准了相关报告。"])
+
+    def test_as_of_does_not_reuse_later_source_additions_or_evidence_angles(self):
+        from workbench_features import load_editorial
+
+        day = "2026-12-02"
+        original = "https://issuer.example/decision"
+        same_day = "https://same.example/report"
+        future = "https://future.example/next-day"
+        with TemporaryDirectory() as temp:
+            data = Path(temp)
+            atomic_json(data / "issues.json", [{"date": day}])
+            atomic_json(data / f"issues/{day}.json", {"events": [{
+                "id": "decision", "title": "央行公布利率决议", "section": "A2",
+                "published": "2026-12-02T08:00+08:00", "summary": "央行公布了本次利率决议。",
+                "authority": {"label": "官方发布", "url": original},
+                "evidenceTimeline": [{"date": "2026-12-04", "text": "后续情况", "url": future}],
+            }]})
+            atomic_json(data / f"updates/{day}.json", {"sourceAdditions": {"decision": [
+                {"label": "当日追加", "url": same_day, "publishedAt": "2026-12-02T15:59:59Z", "angle": "当日核实"},
+                {"label": "晚到稿件", "url": future, "publishedAt": "2026-12-02T16:00:00Z", "angle": "后续转折"},
+                {"label": "另日才找到", "url": "https://late.example/old", "publishedAt": day,
+                 "addedAt": "2026-12-04T00:01+08:00", "angle": "后来补入"},
+                {"label": "回填角度", "url": original, "angle": "原稿的新角度"},
+                {"label": "无从定位日期", "url": "https://undated.example/report"},
+            ]}})
+            story, refs = next(load_editorial(data, date.fromisoformat(day)))
+            self.assertEqual([row["url"] for row in refs], [original, same_day])
+            self.assertEqual(refs[0]["angle"], "央行公布利率决议")
+            self.assertEqual(refs[1]["angle"], "当日核实")
+            self.assertEqual(story["evidenceTimeline"], [])
 
     def test_unified_sort_uses_impact_and_progress_with_idempotent_output(self):
         weak = {

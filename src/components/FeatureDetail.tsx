@@ -1,5 +1,5 @@
 import { Fragment, type MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Link2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Link2, List } from 'lucide-react';
 import type {
   WorkbenchCanonicalRef,
   WorkbenchFeatureEvent,
@@ -15,7 +15,8 @@ import {
   safeLink,
   storyHref,
 } from '../utils/reading';
-import { photosByParagraph, SafeStoryPhoto } from './SafeStoryPhoto';
+import { EvidenceTimeline } from './EvidenceTimeline';
+import { photosByParagraph, SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 
 interface FeatureDetailProps {
   event: WorkbenchFeatureEvent;
@@ -87,15 +88,16 @@ export function FeatureDetail({
   onOpenFeature,
   onOpenCanonicalStory,
 }: FeatureDetailProps) {
+  const article = event.format === 'article';
   const sections = overviewSections(event);
   const inlinePhotos = photosByParagraph(sections.flatMap((section) => section.paragraphs), event.photos);
   let paragraphOffset = 0;
   const isAihot = event.origin?.toLowerCase() === 'aihot' ||
     event.attribution?.name?.toUpperCase() === 'AIHOT';
-  const originLabel = isAihot ? 'AIHOT 综述' : event.origin === 'briefing' ? '晨间简报采编' : event.attribution?.name;
+  const originLabel = isAihot ? (article ? 'AIHOT 精选' : 'AIHOT 综述') : event.origin === 'briefing' ? '晨间简报采编' : event.attribution?.name;
   const externalCandidates = [event.sourceUrl, event.attribution?.url, event.canonicalUrl, event.url];
   const originalUrl = isAihot
-    ? externalCandidates.map((url) => aihotUrl(url, true)).find(Boolean)
+    ? externalCandidates.map((url) => aihotUrl(url, !article)).find(Boolean)
     : externalCandidates.map(safeLink).find(Boolean);
   const canonical = validBriefing(event.canonical) ? event.canonical : undefined;
   const timeline = event.timeline ?? [];
@@ -103,7 +105,18 @@ export function FeatureDetail({
     (row) => (row.media?.src || row.media?.url) === event.media?.src,
   );
   const sources = collectFeatureSources(event).filter((source) => !isAihot || !aihotUrl(source.url));
-  const updatedLabel = formatFlexibleTime(event.updatedAt);
+  const updatedLabel = formatFlexibleTime(event.exactTime === false ? event.updatedAt?.slice(0, 10) : event.updatedAt);
+  const publishedLabel = formatFlexibleTime(event.publishedAt);
+  const mainPhoto = selectEditorialPhoto(event.media, 'detail');
+  const timelineHeading = event.evidenceTimeline?.length ? 'feature-evidence-heading' : 'feature-timeline-heading';
+  const hasTimeline = Boolean(timeline.length || event.evidenceTimeline?.length);
+  const reason = event.reason?.trim();
+  const hasReason = reason && reason !== event.summary && reason !== event.title && reason !== 'AIHOT 精选事件';
+  const jump = (id: string) => {
+    const heading = document.getElementById(id);
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start' });
+  };
 
   const related = (event.related ?? []).flatMap((item) => {
     const title = item.title?.trim();
@@ -130,8 +143,8 @@ export function FeatureDetail({
   const relatedLinks = [...new Map(related.map((item) => [item.href, item])).values()];
 
   return (
-    <div className="wb-shell">
-      <header className="wb-masthead">
+    <div className="wb-shell wb-feature-detail">
+      <header className="wb-masthead wb-detail-topbar">
         <div className="wb-masthead-row wb-top-safe-left">
           <button
             type="button"
@@ -186,7 +199,10 @@ export function FeatureDetail({
           </h1>
           <div className="wb-meta-line mt-3">
             {originLabel && <span className="font-semibold text-[var(--ink-strong)]">{originLabel}</span>}
-            {updatedLabel && <time dateTime={event.updatedAt}>更新于北京时间 {updatedLabel}</time>}
+            {updatedLabel && <time dateTime={event.updatedAt}>{article ? '发布' : '更新'} {updatedLabel}</time>}
+            {!article && publishedLabel && <time dateTime={event.publishedAt}>首报 {publishedLabel}</time>}
+            {!article && typeof event.reportCount === 'number' && <span>{event.reportCount} 篇报道</span>}
+            {!article && typeof event.sourceCount === 'number' && <span>{event.sourceCount} 个来源</span>}
             {originalUrl && (
               <a
                 href={originalUrl}
@@ -194,7 +210,7 @@ export function FeatureDetail({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-medium text-[var(--accent-coral-deep)] hover:underline"
               >
-                {isAihot ? '阅读 AIHOT 原文' : '阅读原文'}
+                {isAihot ? (article ? 'AIHOT 条目' : '打开 AIHOT 专题') : '阅读原文'}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
@@ -209,22 +225,29 @@ export function FeatureDetail({
               </a>
             )}
           </div>
+          {!article && hasTimeline && (
+            <nav className="wb-feature-jump" aria-label="专题阅读位置">
+              <button type="button" onClick={() => jump('feature-overview-heading')}>概览</button>
+              <button type="button" onClick={() => jump(timelineHeading)}>时间线</button>
+              {sources.length > 0 && <button type="button" onClick={() => jump('feature-sources-heading')}>报道来源</button>}
+            </nav>
+          )}
         </header>
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-10">
           <article className="min-w-0 space-y-8" aria-labelledby="feature-detail-heading">
-            {event.media?.src && !coverInTimeline && (
+            {mainPhoto && !coverInTimeline && (
               <SafeStoryPhoto
-                photo={event.media}
-                className={event.media.aspect === 'portrait' ? 'max-w-xs' : ''}
+                photo={mainPhoto}
+                className={mainPhoto.aspect === 'portrait' || mainPhoto.editorialValue?.placement !== 'large' ? 'max-w-sm' : ''}
                 priority
               />
             )}
 
             {sections.length > 0 && (
               <section aria-labelledby="feature-overview-heading">
-                <h2 id="feature-overview-heading" className="font-serif-headline mb-3 border-b border-[var(--rule-ink)] pb-2 text-[1.25rem] font-semibold text-[var(--ink-primary)]">
-                  事件综述
+                <h2 id="feature-overview-heading" tabIndex={-1} className="font-serif-headline mb-3 border-b border-[var(--rule-ink)] pb-2 text-[1.25rem] font-semibold text-[var(--ink-primary)]">
+                  {article ? '报道摘要' : '事件综述'}
                 </h2>
                 {sections.map((section) => {
                   const start = paragraphOffset;
@@ -236,7 +259,7 @@ export function FeatureDetail({
                         <Fragment key={index}>
                           <p>{paragraph}</p>
                           {inlinePhotos.get(start + index)?.map((photo) => (
-                            <SafeStoryPhoto key={photo.src} photo={photo} className="my-4" />
+                            <SafeStoryPhoto key={photo.src} photo={photo} className={photo.editorialValue?.placement === 'large' ? 'my-4' : 'my-4 max-w-sm'} />
                           ))}
                         </Fragment>
                       ))}
@@ -246,10 +269,19 @@ export function FeatureDetail({
               </section>
             )}
 
+            {article && hasReason && (
+              <section className="reading-guide-card" aria-labelledby="feature-reason-heading">
+                <h2 id="feature-reason-heading">推荐理由</h2>
+                <p>{reason}</p>
+              </section>
+            )}
+
+            <EvidenceTimeline entries={event.evidenceTimeline} id="feature-evidence" />
+
             {timeline.length > 0 && (
               <section id="feature-timeline" aria-labelledby="feature-timeline-heading">
-                <h2 id="feature-timeline-heading" className="font-serif-headline mb-4 border-b border-[var(--rule-ink)] pb-2 text-[1.25rem] font-semibold text-[var(--ink-primary)]">
-                  事件时间线
+                <h2 id="feature-timeline-heading" tabIndex={-1} className="font-serif-headline mb-4 border-b border-[var(--rule-ink)] pb-2 text-[1.25rem] font-semibold text-[var(--ink-primary)]">
+                  {isAihot || event.evidenceTimeline?.length ? '报道时间线' : '事件时间线'}
                 </h2>
                 <div className="timeline-rail">
                   <span className="timeline-rail-line" aria-hidden="true" />
@@ -259,7 +291,8 @@ export function FeatureDetail({
                       const timeLabel = formatFlexibleTime(timestamp);
                       const entrySources = dedupeWorkbenchSources(entry.sources);
                       const sourceUrl = safeLink(entry.sourceUrl);
-                      const mediaSrc = entry.media?.src || entry.media?.url;
+                      const candidate = { ...entry.media, src: entry.media?.src || entry.media?.url };
+                      const media = selectEditorialPhoto(candidate, 'detail');
                       const entryCanonical = validBriefing(entry.canonical) ? entry.canonical : undefined;
                       const showSourceUrl = sourceUrl && !entrySources.some((source) => source.url === sourceUrl);
 
@@ -277,10 +310,10 @@ export function FeatureDetail({
                           {paragraphs(entry.summary?.trim() || entry.text).map((paragraph, paragraphIndex) => (
                             <p key={paragraphIndex} className="mt-1.5 text-[15px] leading-relaxed text-[var(--ink-body)]">{paragraph}</p>
                           ))}
-                          {mediaSrc && (
+                          {media && (
                             <SafeStoryPhoto
-                              photo={{ ...entry.media, src: mediaSrc }}
-                              className="mt-3"
+                              photo={media}
+                              className={media.editorialValue?.placement === 'large' ? 'mt-3' : 'mt-3 max-w-sm'}
                             />
                           )}
                           {(entrySources.length > 0 || showSourceUrl || entryCanonical) && (
@@ -349,7 +382,7 @@ export function FeatureDetail({
 
           {sources.length > 0 && (
             <aside className="min-w-0 border-t border-[var(--rule-ink)] pt-2" aria-labelledby="feature-sources-heading">
-              <h2 id="feature-sources-heading" className="font-serif-headline pb-1 text-[1.15rem] font-semibold text-[var(--ink-primary)]">
+              <h2 id="feature-sources-heading" tabIndex={-1} className="font-serif-headline pb-1 text-[1.15rem] font-semibold text-[var(--ink-primary)]">
                 报道来源
               </h2>
               <ul className="divide-y divide-[var(--rule-hairline)]">
@@ -377,6 +410,13 @@ export function FeatureDetail({
           )}
         </div>
       </main>
+      <nav className="wb-mobile-reader-tools" aria-label="精选阅读工具">
+        <button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" />返回</button>
+        <button type="button" onClick={onToggleSave} aria-pressed={saved}><Bookmark size={17} aria-hidden="true" />{saved ? '已收藏' : '收藏'}</button>
+        {hasTimeline && <button type="button" onClick={() => jump(timelineHeading)}><List size={17} aria-hidden="true" />时间线</button>}
+        <button type="button" onClick={onCopyLink}><Link2 size={17} aria-hidden="true" />分享链接</button>
+        {originalUrl && <a href={originalUrl} target="_blank" rel="noreferrer"><ArrowUpRight size={17} aria-hidden="true" />AIHOT</a>}
+      </nav>
     </div>
   );
 }

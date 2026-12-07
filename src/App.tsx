@@ -8,7 +8,6 @@ import {
 } from 'react';
 import { ArrowUpRight, RotateCw } from 'lucide-react';
 import type {
-  BriefingSection,
   BrokerBriefsData,
   EditionUpdates,
   IssueMeta,
@@ -20,18 +19,16 @@ import type {
   WorkbenchFeaturesData,
 } from './types/news';
 import {
-  getAdjacentBriefingSection,
-  mapStoryToBriefingSection,
-} from './utils/edition';
-import {
   cancelActiveBookFlip,
   captureSheetSnapshot,
   runCenterCreaseBookFlip,
   type BookFlipSnapshot,
 } from './utils/motion';
 import {
+  aihotFeaturedOriginal,
   archiveHref,
   editionHref,
+  featuredReadingHref,
   featureHref,
   findFeatureEvent,
   findMorningRedirect,
@@ -39,16 +36,20 @@ import {
   findStory,
   hasFeatureMark,
   hasStoryMark,
+  historicalFeaturedStoryId,
   homeHref,
   loadMarks,
   mapFeatureMark,
   mapStoryMark,
+  marketHref,
   modelsHref,
   readBoard,
   readBrokerBriefs,
   readEdition,
   readEditionIndex,
+  readEditionMarket,
   readEditionReading,
+  readHistoricalFeature,
   readRoute,
   readUpdates,
   readWorkbenchFeatures,
@@ -70,10 +71,11 @@ import {
   StoryDetail,
   type StoryItem,
 } from './components/ReadingPaper';
+import { MarketEdition } from './components/MarketEdition';
 import { ModelsPage } from './components/ModelsPage';
 import { SavedCollectionView } from './components/SavedCollectionView';
 import { SearchModal } from './components/SearchModal';
-import { WorkbenchHome } from './components/WorkbenchHome';
+import { WorkbenchHome, type FeaturedFilters } from './components/WorkbenchHome';
 
 const READ_STORAGE = 'morning-broadsheet-read-v1';
 const SAVED_STORAGE = 'morning-broadsheet-saved-v1';
@@ -84,7 +86,6 @@ const CHECK_INTERVAL = 120_000;
 interface ListPosition {
   routeKind: ReadingRoute['kind'];
   edition?: string;
-  briefingSection?: BriefingSection;
   top: number;
   href: string;
 }
@@ -92,7 +93,7 @@ interface ListPosition {
 interface PendingFlip {
   snapshot: BookFlipSnapshot;
   direction: 'next' | 'prev';
-  targetSection: BriefingSection;
+  targetEdition: string;
 }
 
 function currentUrl(hash: string) {
@@ -128,11 +129,12 @@ function sameEvent(first: Story, second: Story) {
 
 export function App() {
   const [route, setRoute] = useState<ReadingRoute>(readRoute);
-  const [briefingSection, setBriefingSection] = useState<BriefingSection>('finance');
+  const [featuredFilters, setFeaturedFilters] = useState<FeaturedFilters>({ category: '', query: '', collapsedDays: [] });
 
   // Workbench Featured state
   const [featuresData, setFeaturesData] = useState<WorkbenchFeaturesData | null>(null);
   const [featuresLoading, setFeaturesLoading] = useState(true);
+  const [archivedFeatures, setArchivedFeatures] = useState<Record<string, WorkbenchFeatureEvent | null>>({});
 
   // Daily Briefing state
   const [index, setIndex] = useState<IssueMeta[]>([]);
@@ -146,6 +148,7 @@ export function App() {
   const [newIssue, setNewIssue] = useState<IssueMeta>();
   const [legacyMissing, setLegacyMissing] = useState('');
   const [market, setMarket] = useState<MarketSnapshot | null>(null);
+  const [marketsByDate, setMarketsByDate] = useState<Record<string, MarketSnapshot | null>>({});
 
   // Shared UI & marks state
   const [searchOpen, setSearchOpen] = useState(false);
@@ -178,6 +181,9 @@ export function App() {
 
   const bundle = editionId ? bundles[editionId] : undefined;
   const issue = bundle?.issue;
+  const editionIndex = index.findIndex((item) => item.id === editionId);
+  const previousEdition = editionIndex >= 0 ? index[editionIndex + 1] : undefined;
+  const nextEdition = editionIndex > 0 ? index[editionIndex - 1] : undefined;
   const issueUpdates = editionId ? updates[editionId] ?? null : null;
   const today = shanghaiDate();
   const latestId = index[0]?.id;
@@ -213,15 +219,31 @@ export function App() {
   const readyDetail =
     !!activeStory || (!!bundle && !redirect && !legacyPending && feedsReady);
 
-  const activeFeature =
-    route.kind === 'feature' && route.id
-      ? findFeatureEvent(featuresData?.events ?? [], route.id)
-      : undefined;
+  const featureId = route.kind === 'feature' ? route.id : undefined;
+  const recentFeature = featureId ? findFeatureEvent(featuresData?.events ?? [], featureId) : undefined;
+  const activeFeature = featureId ? recentFeature ?? archivedFeatures[featureId] : undefined;
+  const historicalFeaturePending = Boolean(featureId && !recentFeature && historicalFeaturedStoryId(featureId) &&
+    !(featureId in archivedFeatures) && (!error || index.length));
+
+  useEffect(() => {
+    if (!featureId || featuresLoading || !historicalFeaturePending || !index.length) return;
+    const controller = new AbortController();
+    void readHistoricalFeature(featureId, index, controller.signal)
+      .then((feature) => {
+        if (!controller.signal.aborted) setArchivedFeatures((prior) => ({ ...prior, [featureId]: feature ?? null }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setArchivedFeatures((prior) => ({ ...prior, [featureId]: null }));
+      });
+    return () => controller.abort();
+  }, [featureId, featuresLoading, historicalFeaturePending, index]);
 
   const activeNavKey: WorkbenchNavKey =
-    route.kind === 'models' || route.kind === 'saved'
+    route.kind === 'models' || route.kind === 'saved' || route.kind === 'market'
       ? route.kind
-      : isBriefingArea
+      : activeStory?.section === 'A3'
+        ? 'market'
+        : isBriefingArea
         ? 'briefing'
         : 'featured';
 
@@ -247,6 +269,8 @@ export function App() {
       document.title = activeFeature
         ? `${activeFeature.title} · Shaken Workbench`
         : '精选详情 · Shaken Workbench';
+    } else if (route.kind === 'market') {
+      document.title = issue ? `股市 · ${issue.date} · Shaken Workbench` : '股市 · Shaken Workbench';
     } else if (route.kind === 'models') {
       document.title = '模型榜 · Shaken Workbench';
     } else if (route.kind === 'saved') {
@@ -265,6 +289,7 @@ export function App() {
   const navigate = useCallback(
     (href: string, method: 'push' | 'replace', state: object | null = null) => {
       cancelActiveBookFlip();
+      pendingFlipRef.current = null;
       const url = currentUrl(href);
       if (method === 'replace') window.history.replaceState(state, '', url);
       else window.history.pushState(state, '', url);
@@ -279,16 +304,14 @@ export function App() {
     window.history.scrollRestoration = 'manual';
     const onNavigation = () => {
       cancelActiveBookFlip();
+      pendingFlipRef.current = null;
       const next = readRoute();
       const isListRoute =
-        next.kind === 'home' || next.kind === 'edition' || next.kind === 'saved';
+        next.kind === 'home' || next.kind === 'edition' || next.kind === 'saved' || next.kind === 'market';
       const position = isListRoute
         ? (window.history.state?.workbenchList as ListPosition | undefined)
         : undefined;
       restoreRef.current = position ?? null;
-      if (next.kind === 'edition' && position?.briefingSection) {
-        setBriefingSection(position.briefingSection);
-      }
       setRoute(next);
     };
     window.addEventListener('popstate', onNavigation);
@@ -300,67 +323,41 @@ export function App() {
     };
   }, []);
 
-  // Center-crease 3D flip for ONLY the lower section paper sheet — zero scroll-to-top
   useLayoutEffect(() => {
-    const pending = pendingFlipRef.current;
-    if (!pending || pending.targetSection !== briefingSection) return;
-    pendingFlipRef.current = null;
-    const sheetEl = sheetRef.current;
-    if (!sheetEl) return;
-    void runCenterCreaseBookFlip(pending.snapshot, sheetEl, pending.direction);
-  }, [briefingSection]);
-
-  // Page-level scroll & focus management (deliberately excludes briefingSection so flips stay in place!)
-  useLayoutEffect(() => {
-    if (route.kind === 'edition' && !bundle) return;
+    if ((route.kind === 'edition' || route.kind === 'market') && !bundle) return;
     if (isBriefingDetail && !readyDetail) return;
-    if (route.kind === 'feature' && featuresLoading && !activeFeature) return;
+    if (route.kind === 'home' && featuresLoading) return;
+    if (route.kind === 'feature' && (featuresLoading || historicalFeaturePending) && !activeFeature) return;
 
-    const pageKey = route.kind === 'models' ? 'models' : [route.kind, editionId ?? '', route.id ?? ''].join('/');
+    const pageKey = route.kind === 'home' || route.kind === 'saved' || route.kind === 'models'
+      ? route.kind : [route.kind, route.kind === 'feature' ? '' : editionId ?? '', route.id ?? ''].join('/');
     if (previousPageRef.current === pageKey) return;
     previousPageRef.current = pageKey;
-
-    if (isBriefingDetail) {
-      window.scrollTo(0, 0);
-      document.getElementById('reading-story-heading')?.focus({ preventScroll: true });
-      return;
-    }
-
-    if (route.kind === 'feature') {
-      window.scrollTo(0, 0);
-      document.getElementById('feature-detail-heading')?.focus({ preventScroll: true });
-      return;
-    }
-
-    if (route.kind === 'models') {
-      window.scrollTo(0, 0);
-      document.getElementById('models-heading')?.focus({ preventScroll: true });
-      return;
-    }
 
     const position = restoreRef.current;
     restoreRef.current = null;
     if (position && position.routeKind === route.kind) {
       window.scrollTo(0, position.top);
-      const link = [...document.querySelectorAll<HTMLAnchorElement>('main a[href]')].find(
-        (item) =>
-          item.getAttribute('href') === position.href &&
-          item.getBoundingClientRect().height > 0,
-      );
-      link?.focus({ preventScroll: true });
-    } else {
-      window.scrollTo(0, 0);
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('main a[href]')];
+      const link = links.find((item) => item.getAttribute('href') === position.href &&
+        item.tabIndex >= 0 && item.getClientRects().length > 0);
+      (link ?? document.getElementById('main'))?.focus({ preventScroll: true });
+      return;
     }
-  }, [
-    activeFeature,
-    bundle,
-    editionId,
-    featuresLoading,
-    isBriefingDetail,
-    readyDetail,
-    route.id,
-    route.kind,
-  ]);
+
+    window.scrollTo(0, 0);
+    const headingId = isBriefingDetail ? 'reading-story-heading'
+      : route.kind === 'feature' ? 'feature-detail-heading'
+        : route.kind === 'models' ? 'models-heading'
+          : route.kind === 'market' ? 'market-edition-heading' : '';
+    if (headingId) document.getElementById(headingId)?.focus({ preventScroll: true });
+
+    const pending = pendingFlipRef.current;
+    if (pending && route.kind === 'edition' && pending.targetEdition === editionId) {
+      pendingFlipRef.current = null;
+      if (sheetRef.current) void runCenterCreaseBookFlip(pending.snapshot, sheetRef.current, pending.direction);
+    }
+  }, [activeFeature, bundle, editionId, featuresLoading, historicalFeaturePending, isBriefingDetail, readyDetail, route.id, route.kind]);
 
   // Initial parallel async loads: Workbench Features + Daily Briefing Index + Boards
   useEffect(() => {
@@ -423,6 +420,19 @@ export function App() {
 
   // Load Broker Morning Briefings & Reading Full-Text data per edition date (async, missing-safe)
   const issueDate = issue?.date;
+  useEffect(() => {
+    if (route.kind !== 'market' || !issueDate || issueDate in marketsByDate) return;
+    const controller = new AbortController();
+    void readEditionMarket(issueDate, controller.signal)
+      .then((snapshot) => {
+        if (!controller.signal.aborted) setMarketsByDate((previous) => ({ ...previous, [issueDate]: snapshot }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setMarketsByDate((previous) => ({ ...previous, [issueDate]: null }));
+      });
+    return () => controller.abort();
+  }, [issueDate, marketsByDate, route.kind]);
+
   useEffect(() => {
     if (!issueDate) return;
     const controller = new AbortController();
@@ -602,47 +612,32 @@ export function App() {
     showToast(on ? '已标记少看此类' : '已取消少看此类');
   };
 
-  // Turn ONLY the lower section paper sheet with center-crease 3D book flip (NO scrollTo top!)
-  const handleTurnSection = useCallback(
-    (target: BriefingSection, direction: 'next' | 'prev') => {
-      if (target === briefingSection) return;
-      const sheetEl = sheetRef.current;
-      if (sheetEl) {
-        const snapshot = captureSheetSnapshot(sheetEl);
-        if (snapshot) {
-          pendingFlipRef.current = { snapshot, direction, targetSection: target };
-        }
-      }
-      setBriefingSection(target);
-    },
-    [briefingSection],
-  );
+  function turnEdition(target: IssueMeta, direction: 'next' | 'prev') {
+    const snapshot = sheetRef.current && captureSheetSnapshot(sheetRef.current);
+    navigate(editionHref(target.id), 'push');
+    if (snapshot) pendingFlipRef.current = { snapshot, direction, targetEdition: target.id };
+  }
 
-  // Navigation helpers preserving exact scroll position for "同一篇读完返回原位"
-  const pushDetailWithReturn = (href: string, detailFlag: 'workbenchFeature' | 'morningDetail') => {
+  const pushDetailWithReturn = (href: string) => {
     const fromDetail = isBriefingDetail || route.kind === 'feature';
     if (!fromDetail) {
-      const position: ListPosition = {
-        routeKind: route.kind,
-        edition: editionId,
-        briefingSection,
-        top: window.scrollY,
-        href,
-      };
+      const position: ListPosition = { routeKind: route.kind, edition: editionId, top: window.scrollY, href };
       window.history.replaceState({ ...window.history.state, workbenchList: position }, '');
     }
     navigate(href, fromDetail ? 'replace' : 'push', {
-      [detailFlag]: fromDetail ? Boolean(window.history.state?.[detailFlag]) : true,
+      workbenchDetail: fromDetail
+        ? Boolean(window.history.state?.workbenchDetail || window.history.state?.workbenchFeature || window.history.state?.morningDetail)
+        : true,
     });
     setSearchOpen(false);
   };
 
   const openFeatureDetail = (featureId: string) => {
-    pushDetailWithReturn(featureHref(featureId), 'workbenchFeature');
+    pushDetailWithReturn(featureHref(featureId));
   };
 
   const openStoryDetail = (story: Story, id: string, update = false) => {
-    pushDetailWithReturn(storyHref(id, story, update), 'morningDetail');
+    pushDetailWithReturn(storyHref(id, story, update));
   };
 
   const openCanonicalStory = (date: string, id: string, isUpdate = false) => {
@@ -651,7 +646,6 @@ export function App() {
         encodeURIComponent(date) +
         '/' +
         encodeURIComponent(id),
-      'morningDetail',
     );
   };
 
@@ -660,7 +654,7 @@ export function App() {
   };
 
   const backFromFeature = () => {
-    if (window.history.state?.workbenchFeature) {
+    if (window.history.state?.workbenchDetail || window.history.state?.workbenchFeature) {
       window.history.back();
       return;
     }
@@ -668,14 +662,11 @@ export function App() {
   };
 
   const backFromStory = () => {
-    if (window.history.state?.morningDetail) {
+    if (window.history.state?.workbenchDetail || window.history.state?.morningDetail) {
       window.history.back();
       return;
     }
-    if (activeStory) {
-      setBriefingSection(mapStoryToBriefingSection(activeStory));
-    }
-    navigate(editionHref(editionId), 'replace');
+    navigate(activeStory?.section === 'A3' ? marketHref(editionId) : editionHref(editionId), 'replace');
   };
 
   const backFromModels = () => {
@@ -692,6 +683,8 @@ export function App() {
       navigate(homeHref(), 'push');
     } else if (target === 'briefing') {
       navigate(editionHref(lastViewedEditionRef.current), 'push');
+    } else if (target === 'market') {
+      if (route.kind !== 'market') navigate(marketHref(lastViewedEditionRef.current), 'push');
     } else if (target === 'models') {
       if (route.kind !== 'models') {
         navigate(modelsHref(), 'push', { workbenchModels: true });
@@ -730,10 +723,18 @@ export function App() {
     return found;
   }, [bundles, index, savedHistory, savedIds, updates]);
 
-  const savedFeatures = useMemo(
-    () => (featuresData?.events ?? []).filter((ev) => hasFeatureMark(savedFeatureIds, ev)),
-    [featuresData, savedFeatureIds],
-  );
+  const savedFeatures = useMemo(() => {
+    const recent = (featuresData?.events ?? []).filter((ev) => hasFeatureMark(savedFeatureIds, ev));
+    const archived = Object.values(archivedFeatures).filter((event): event is WorkbenchFeatureEvent =>
+      Boolean(event && hasFeatureMark(savedFeatureIds, event) && !recent.some(({ id }) => event.id === id)),
+    );
+    return [...recent, ...archived];
+  }, [archivedFeatures, featuresData, savedFeatureIds]);
+  const savedHistoricalLinks = [...savedFeatureIds].filter((id) => !findFeatureEvent(savedFeatures, id)).flatMap((id) => {
+    const original = aihotFeaturedOriginal(id);
+    if (original) return [{ id, label: '在 AIHOT 查看已收藏条目', href: original }];
+    return historicalFeaturedStoryId(id) ? [{ id, label: '查看已收藏的本站专题', href: featureHref(id) }] : [];
+  });
 
   useEffect(() => {
     if (
@@ -785,7 +786,7 @@ export function App() {
         return;
       }
 
-      if (event.key === '/') {
+      if (event.key === '/' && route.kind !== 'home') {
         event.preventDefault();
         setSearchOpen(true);
       } else if (event.key === '?') {
@@ -800,17 +801,17 @@ export function App() {
         (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
       ) {
         const delta = event.key === 'ArrowLeft' ? -1 : 1;
-        const adjacent = getAdjacentBriefingSection(briefingSection, delta);
-        if (adjacent) {
+        const adjacent = delta === 1 ? nextEdition : previousEdition;
+        if (adjacent && !target?.closest('a, button, [role=dialog]')) {
           event.preventDefault();
-          handleTurnSection(adjacent.key, delta === 1 ? 'next' : 'prev');
+          turnEdition(adjacent, delta === 1 ? 'next' : 'prev');
         }
       } else if (
         !searchOpen &&
         route.kind === 'edition' &&
         /^[jk]$/i.test(event.key)
       ) {
-        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[role="tabpanel"] .reading-row a[href^="#story/"]'))
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('main .turn-sheet .reading-row a[href^="#story/"]'))
           .filter(link => link.getClientRects().length > 0);
         if (links.length) {
           event.preventDefault();
@@ -821,7 +822,7 @@ export function App() {
       } else if (!searchOpen && route.kind === 'feature' && activeFeature) {
         if (event.key.toLowerCase() === 's') toggleSaveFeature(activeFeature);
         if (event.key.toLowerCase() === 't') {
-          document.getElementById('feature-timeline')?.scrollIntoView();
+          (document.getElementById('feature-evidence') ?? document.getElementById('feature-timeline'))?.scrollIntoView();
         }
       } else if (!searchOpen && (activeStory || target?.closest('.reading-row'))) {
         const id = target?.closest('.reading-row')?.id.replace(/^(story|update)-/, '');
@@ -830,7 +831,7 @@ export function App() {
           issue?.events.find((item) => item.id === id) ??
           issueUpdates?.events.find((item) => item.id === id);
         if (event.key.toLowerCase() === 't' && activeStory) {
-          document.getElementById('story-timeline')?.scrollIntoView();
+          (document.getElementById('story-evidence') ?? document.getElementById('story-timeline'))?.scrollIntoView();
         }
         if (story && event.key.toLowerCase() === 's') toggleSaveStory(story);
         if (story && event.key.toLowerCase() === 'r') toggleRead(story);
@@ -873,6 +874,7 @@ export function App() {
         active={activeNavKey}
         savedCount={totalSavedCount}
         currentEditionId={lastViewedEditionRef.current}
+        reading={isBriefingDetail || route.kind === 'feature'}
         onSelect={handleRailSelect}
       />
 
@@ -910,10 +912,11 @@ export function App() {
         <WorkbenchHome
           data={featuresData}
           loading={featuresLoading}
+          filters={featuredFilters}
+          onFilterChange={setFeaturedFilters}
           savedFeatureIds={savedFeatureIds}
-          onOpenFeature={(ev) => openFeatureDetail(ev.id)}
+          onOpenFeature={(ev) => pushDetailWithReturn(featuredReadingHref(ev))}
           onOpenBriefing={() => navigate(editionHref(lastViewedEditionRef.current), 'push')}
-          onOpenSearch={() => setSearchOpen(true)}
           onRefresh={() => void refresh(true)}
         />
       </>
@@ -931,7 +934,7 @@ export function App() {
         {activeFeature ? (
           <FeatureDetail
             event={activeFeature}
-            allEvents={featuresData?.events ?? []}
+            allEvents={[...(featuresData?.events ?? []), ...Object.values(archivedFeatures).filter((event) => event !== null)]}
             saved={hasFeatureMark(savedFeatureIds, activeFeature)}
             onBack={backFromFeature}
             onHome={() => navigate(homeHref(), 'push')}
@@ -943,11 +946,12 @@ export function App() {
         ) : (
           <div className="wb-shell">
             <main id="main" className="reading-status" tabIndex={-1}>
-              <h1>{featuresLoading ? '正在载入精选专题…' : '未找到该条精选'}</h1>
-              {!featuresLoading && (
-                <button type="button" onClick={() => navigate(homeHref(), 'replace')}>
-                  返回 Shaken Workbench 首页
-                </button>
+              <h1>{featuresLoading || historicalFeaturePending ? '正在载入精选…' : '未找到该条精选'}</h1>
+              {!featuresLoading && !historicalFeaturePending && (
+                <div className="flex flex-wrap justify-center gap-3">
+                  <button type="button" onClick={backFromFeature}>返回精选</button>
+                  {aihotFeaturedOriginal(route.id) && <a href={aihotFeaturedOriginal(route.id)}>在 AIHOT 查看</a>}
+                </div>
               )}
             </main>
           </div>
@@ -977,6 +981,7 @@ export function App() {
         {sharedOverlays}
         <SavedCollectionView
           savedFeatures={savedFeatures}
+          archivedLinks={savedHistoricalLinks}
           savedStories={knownSavedStories}
           pendingStoryCount={Math.max(0, savedIds.size - knownSavedStories.length)}
           readIds={readIds}
@@ -1036,6 +1041,31 @@ export function App() {
             <p>正在载入报刊…</p>
           </main>
         </div>
+      </>
+    );
+  }
+
+  if (route.kind === 'market') {
+    const generated = new Date(market?.generatedAt || '');
+    const previousDay = shanghaiDate(new Date(Date.parse(`${issue.date}T00:00:00+08:00`) - 86_400_000));
+    const currentSnapshot = market && issue.id === latestId &&
+      !Number.isNaN(generated.valueOf()) && shanghaiDate(generated) === issue.date && market.asOfDate === previousDay
+      ? market : null;
+    const issueMarket = marketsByDate[issue.date] ?? currentSnapshot;
+    return (
+      <>
+        {skipLink}
+        {sharedOverlays}
+        <MarketEdition
+          issue={issue}
+          market={issueMarket}
+          marketLoading={!issueMarket && !(issue.date in marketsByDate)}
+          brokerData={brokersByDate[issue.date] ?? null}
+          previousEdition={previousEdition}
+          nextEdition={nextEdition}
+          onOpenStory={openStoryDetail}
+          onSelectEdition={(id) => navigate(marketHref(id), 'push')}
+        />
       </>
     );
   }
@@ -1148,14 +1178,14 @@ export function App() {
               issue={issue}
               issueUpdates={issueUpdates}
               isTodayLatest={isTodayLatest}
-              activeSection={briefingSection}
+              previousEdition={previousEdition}
+              nextEdition={nextEdition}
               sheetRef={sheetRef}
-              market={market}
               brokerData={currentBrokers}
               readIds={readIds}
               skippedIds={skippedIds}
               getSources={getSources}
-              onTurnSection={handleTurnSection}
+              onTurnEdition={turnEdition}
               onOpenStory={openStoryDetail}
             />
           )}
@@ -1172,7 +1202,7 @@ export function App() {
           </button>
           {shortcutOpen && (
             <p className="reading-shortcuts">
-              ← / → 翻动栏目页 · J / K 选择报道 · S 收藏 · R 已读 · T 查看进展 · / 检索 · ESC 返回
+              ← / → 翻阅刊期 · J / K 选择报道 · S 收藏 · R 已读 · T 查看进展 · / 检索 · ESC 返回
             </p>
           )}
         </footer>

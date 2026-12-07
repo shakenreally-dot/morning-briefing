@@ -8,6 +8,7 @@ import {
   Check,
   CircleDot,
   Link2,
+  List,
   RefreshCw,
   Search,
 } from 'lucide-react';
@@ -43,7 +44,8 @@ import {
 } from '../utils/reading';
 import { DataGraphicCard } from './DataGraphicCard';
 import { ImportanceBadge } from './ImportanceBadge';
-import { photosByParagraph, SafeStoryPhoto } from './SafeStoryPhoto';
+import { EvidenceTimeline } from './EvidenceTimeline';
+import { photosByParagraph, SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 
 export type ReadingView = 'paper' | 'saved' | 'archive';
 export type OpenStory = (story: Story, edition: string, update?: boolean) => void;
@@ -471,6 +473,7 @@ export function StoryDetail({
   onOpen: OpenStory;
 }) {
   const { story } = item;
+  const mainPhoto = selectEditorialPhoto(story.media, 'detail');
   const research = story.research;
   const researchMeta = story.researchMeta;
   const evidenceUrl = safeLink(research?.evidenceUrl);
@@ -507,10 +510,10 @@ export function StoryDetail({
 
   return (
     <div className="reading-detail px-4 py-6 sm:px-8 sm:py-8 lg:px-11">
-      <div className="reading-detail-tools">
+      <div className="reading-detail-tools wb-story-desktop-tools">
         <button type="button" className="reading-return" onClick={onBack}>
           <ArrowLeft size={17} />
-          返回日报
+          返回
         </button>
         <div className="reading-detail-actions">
           <button
@@ -538,6 +541,7 @@ export function StoryDetail({
           <span>{unifiedSectionName}</span>
           {story.section === 'A3' && <span>研报与观点</span>}
           {update && <span>{update}</span>}
+          {story.replay && <span>{story.replay.label}</span>}
           <ImportanceBadge story={story} size="sm" />
         </div>
         <h1 id="reading-story-heading" tabIndex={-1}>
@@ -548,11 +552,11 @@ export function StoryDetail({
 
       <div className="reading-detail-grid">
         <article className="reading-detail-prose" aria-labelledby="reading-story-heading">
-          {story.media && (
+          {mainPhoto && (
             <SafeStoryPhoto
-              photo={story.media}
+              photo={mainPhoto}
               priority
-              className={story.media.aspect === 'portrait' ? 'mb-6 max-w-xs' : 'mb-6'}
+              className={mainPhoto.aspect === 'portrait' || mainPhoto.editorialValue?.placement !== 'large' ? 'mb-6 max-w-sm' : 'mb-6'}
             />
           )}
 
@@ -687,7 +691,7 @@ export function StoryDetail({
                       <SafeStoryPhoto
                         key={photo.src}
                         photo={photo}
-                        className={photo.aspect === 'portrait' ? 'my-5 max-w-xs' : 'my-5'}
+                        className={photo.aspect === 'portrait' || photo.editorialValue?.placement !== 'large' ? 'my-5 max-w-sm' : 'my-5'}
                       />
                     ))}
                     </Fragment>
@@ -774,7 +778,9 @@ export function StoryDetail({
 
           {story.graphic && <DataGraphicCard graphic={story.graphic} />}
 
-          {story.timeline?.length > 0 && (
+          <EvidenceTimeline entries={story.evidenceTimeline} id="story-evidence" />
+
+          {!story.evidenceTimeline?.length && story.timeline?.length > 0 && (
             <section
               className="reading-timeline"
               id="story-timeline"
@@ -869,6 +875,17 @@ export function StoryDetail({
           )}
         </aside>
       </div>
+      <nav className="wb-mobile-reader-tools" aria-label="日报阅读工具">
+        <button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" />返回</button>
+        <button type="button" onClick={onSave} aria-pressed={saved}><Bookmark size={17} aria-hidden="true" />{saved ? '已收藏' : '收藏'}</button>
+        {(story.evidenceTimeline?.length || story.timeline?.length) ? (
+          <button type="button" onClick={() => {
+            (document.getElementById('story-evidence') ?? document.getElementById('story-timeline'))?.scrollIntoView({ block: 'start' });
+          }}><List size={17} aria-hidden="true" />时间线</button>
+        ) : null}
+        <button type="button" onClick={onCopy}><Link2 size={17} aria-hidden="true" />分享链接</button>
+        {primaryOriginalUrl && <a href={primaryOriginalUrl} target="_blank" rel="noreferrer"><ArrowUpRight size={17} aria-hidden="true" />原文</a>}
+      </nav>
     </div>
   );
 }

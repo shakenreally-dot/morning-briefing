@@ -48,6 +48,30 @@ export interface RelatedEvent {
   date: string;
 }
 
+export interface EditorialImageValue {
+  relevance: number;
+  information: number;
+  quality: number;
+  placement: 'large' | 'small' | 'omit';
+  reason: string;
+}
+
+export interface EvidenceTimelineEntry {
+  date: string;
+  text: string;
+  url: string;
+  locator: string;
+  kind: 'background' | 'development';
+}
+
+export interface NewsJudgment {
+  kind: string;
+  impact: number;
+  reason: string;
+  required: boolean;
+  series?: string;
+}
+
 export interface StoryMedia {
   kind: 'photo';
   src: string;
@@ -64,6 +88,7 @@ export interface StoryMedia {
   afterSource?: string;
   preview?: boolean;
   aspect?: 'landscape' | 'wide' | 'portrait';
+  editorialValue?: EditorialImageValue;
 }
 
 export interface StatItem {
@@ -133,6 +158,9 @@ export interface Story {
   relatedEvents?: RelatedEvent[];
   updateKind?: 'development' | 'breaking';
   timeline: TimelineEntry[];
+  evidenceTimeline?: EvidenceTimelineEntry[];
+  newsJudgment?: NewsJudgment;
+  replay?: { label: string; asOf: string };
   media?: StoryMedia;
   photos?: StoryMedia[];
   graphic?: DataGraphic;
@@ -197,6 +225,7 @@ export interface MarketIndexQuote {
   close: string;
   change: string;
   pct: number;
+  tradingDate?: string;
 }
 
 export interface MarketSectorMove {
@@ -221,8 +250,10 @@ export interface MarketTabData {
   status: 'open' | 'closed';
   tradingDate: string;
   sessionNote: string;
+  sessionNoteSource?: { label: string; url: string; locator: string };
   closedReason?: string;
   indices: MarketIndexQuote[];
+  missingIndices?: string[];
   sectors: MarketSectorMove[];
   news: MarketSessionNews[];
   sourceNote: string;
@@ -231,6 +262,9 @@ export interface MarketTabData {
 export interface MarketSnapshot {
   asOfDate: string;
   generatedAt: string;
+  editionDate?: string;
+  archivedFrom?: string;
+  missingMarkets?: MarketKey[];
   markets: MarketTabData[];
 }
 
@@ -301,6 +335,7 @@ export interface WorkbenchTimelineMedia {
   rightsLocator?: string;
   rightsNotice?: string;
   preview?: boolean;
+  editorialValue?: EditorialImageValue;
 }
 
 export interface WorkbenchCanonicalRef {
@@ -340,6 +375,9 @@ export interface WorkbenchStructuredOverview {
 export interface WorkbenchFeatureEvent {
   id: string;
   title: string;
+  format?: 'article' | 'event';
+  publishedAt?: string;
+  exactTime?: boolean;
   category?: string;
   upstreamCategory?: string;
   summary?: string;
@@ -347,6 +385,7 @@ export interface WorkbenchFeatureEvent {
   updatedAt?: string;
   sources?: WorkbenchSource[];
   timeline?: WorkbenchTimelineItem[];
+  evidenceTimeline?: EvidenceTimelineEntry[];
   related?: WorkbenchRelatedItem[];
   origin?: 'aihot' | 'briefing' | string;
   attribution?: { name?: string; url?: string };
@@ -361,6 +400,7 @@ export interface WorkbenchFeatureEvent {
   photos?: StoryMedia[];
   hotRank?: number;
   reportCount?: number;
+  sourceCount?: number;
   attention?: number;
   heat?: number;
   score?: number;

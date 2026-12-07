@@ -13,6 +13,7 @@ from daily_pipeline import (
     detect_llm_config, fetch_article_detail, fetch_source, load_dotenv, parse_datetime,
 )
 from event_editor import match_story, merge_stories
+from news_desk import confirm_release_times, evidence_timeline, judgment
 
 
 def read_json(path, default=None):
@@ -65,6 +66,8 @@ def integrate(feed, morning, story, relation, previous, major):
         entry["relatedEvents"] = [{
             "id": previous["id"], "title": previous["title"], "date": previous.get("issueDate") or feed["date"],
         }]
+    if entry.get("section") == "C1" or (entry.get("newsJudgment") or {}).get("series"):
+        entry["evidenceTimeline"] = evidence_timeline(entry, [previous] if previous else [])
     if entry["id"] not in {s["id"] for s in current + morning}:
         current.append(entry)
 
@@ -393,7 +396,11 @@ def collect(first, end, seen):
                 by_url.setdefault(item["url"], item)
     with ThreadPoolExecutor(max_workers=8) as pool:
         detailed = list(pool.map(fetch_article_detail, by_url.values()))
-    return sorted((s for s in detailed if in_intraday_window(s, first, end)), key=lambda s: s["published"])
+    confirmed, _ = confirm_release_times(detailed, end)
+    # Article metadata can also establish precise time for an otherwise undated discovery card.
+    unresolved = [s for s in detailed if not s.get("exact_time") and s.get("publisher_timestamp")]
+    valid = {s["url"]: s for s in [*unresolved, *confirmed] if in_intraday_window(s, first, end)}
+    return sorted(valid.values(), key=lambda s: s["published"])
 
 
 def scan(now, cache_path):
@@ -431,8 +438,23 @@ def scan(now, cache_path):
     known_urls.update(ref["url"] for sheet in feeds.values() for refs in sheet["sourceAdditions"].values() for ref in refs)
     candidates = collect(cutoff, end, known_urls | checked)
     config = detect_llm_config()
-    if candidates and not config:
+    reviewed = []
+    for item in candidates:
+        # A named, already verified flagship can be carried verbatim during a model outage.
+        decision = item.get("newsJudgment") or judgment(item)
+        if not decision["required"]:
+            reviewed.append(item)
+            continue
+        known = prior + morning + feed["events"]
+        story = _build_base_story(item, False)
+        match = match_story(story, known, issue_date=day)
+        previous = match["match"]
+        target = feeds.get(previous.get("issueDate"), feed) if previous and match["relation"] == "same" else feed
+        integrate(target, morning, story, match["relation"], previous, major=True)
+        checked.add(item["url"])
+    if reviewed and not config and len(reviewed) == len(candidates):
         raise RuntimeError("日间采编需要已配置的云端模型；本次保持上次已发布的数据")
+    candidates = reviewed if config else []
     for start in range(0, len(candidates), 6):
         batch = candidates[start:start + 6]
         known = prior + morning + feed["events"]

@@ -33,7 +33,14 @@
         "src": "./media/2026-12-06_c0540c3350da959c.jpg",
         "caption": "美军在胡德堡处决哈桑",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-06",
       "eventId": "c0540c3350da959c",
@@ -45,7 +52,16 @@
           "angle": "美军在胡德堡处决哈桑"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-06",
+          "text": "当日公开报道：美军在胡德堡处决哈桑",
+          "url": "https://www.cnbc.com/2026/12/05/nidal-hasan-executed-firing-squad-fort-hood.html",
+          "locator": "Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he kil",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "d76e23e08d1ea4ea",
@@ -77,7 +93,16 @@
           "angle": "胡德堡枪击案凶手哈桑被处决"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-06",
+          "text": "当日公开报道：胡德堡枪击案凶手哈桑被处决",
+          "url": "https://www.ft.com/content/fe164c14-9148-4130-9ea6-9719554296f6?syn-25a6b1a6=1",
+          "locator": "US military executes Fort Hood murderer by firing squad",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "4f74d0be62886077",
@@ -104,7 +129,14 @@
         "src": "./media/2026-12-06_4f74d0be62886077.png",
         "caption": "OpenAI与Anthropic密码学联合声明",
         "credit": "图源：OpenAI",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-06",
       "eventId": "4f74d0be62886077",
@@ -175,7 +207,14 @@
         "src": "./media/2026-12-06_3cacafcaa22029df.jpg",
         "caption": "美国11月非农减少6000人",
         "credit": "图源：新浪财经",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-06",
       "eventId": "3cacafcaa22029df",
@@ -214,7 +253,14 @@
         "src": "./media/2026-12-06_32d29664e1972e50.jpg",
         "caption": "OpenAI与Anthropic发布密码学联合声明",
         "credit": "图源：新浪财经",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-06",
       "eventId": "32d29664e1972e50",
@@ -385,7 +431,14 @@
         "src": "./media/2026-12-06_618277911a3028ea.jpg",
         "caption": "国会听证后黄仁勋去留押注升温",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-06",
       "eventId": "618277911a3028ea",
@@ -451,6 +504,15 @@
           "title": "美国调查F-16在伊朗附近被友军击落",
           "date": "2026-12-06"
         }
+      ],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：特朗普确认霍尔木兹海峡附近F-16坠落",
+          "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+          "locator": "US pilot rescued after F-16 fighter jet downed near Iran",
+          "kind": "development"
+        }
       ]
     },
     {
@@ -483,7 +545,16 @@
           "angle": "沙特称拦截胡塞武装射向利雅得导弹"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：沙特称拦截胡塞武装射向利雅得导弹",
+          "url": "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html",
+          "locator": "Saudi Arabia says it destroyed ballistic missile launched by Iran-backed Houthis",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "11facb2e8c01c823",
@@ -515,7 +586,16 @@
           "angle": "特朗普提名沃尔兹任白宫新闻秘书"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：特朗普提名沃尔兹任白宫新闻秘书",
+          "url": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html",
+          "locator": "Trump names Michael Waltz as White House press secretary",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "8a78a9e47e35bbab",
@@ -541,7 +621,14 @@
         "src": "./media/2026-12-06_8a78a9e47e35bbab.jpg",
         "caption": "比特币跌破41000美元 AI加密破解担忧加剧",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-06",
       "eventId": "8a78a9e47e35bbab",
@@ -579,7 +666,14 @@
         "src": "./media/2026-12-06_d713d88d2fef15b8.png",
         "caption": "黄仁勋国会证词多次称不记得",
         "credit": "图源：TechCrunch",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-06",
       "eventId": "a3c9e5967eeef019",
@@ -629,7 +723,16 @@
           "angle": "特朗普签署联邦许可改革法"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-06",
+          "text": "当日公开报道：特朗普签署联邦许可改革法",
+          "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+          "locator": "Trump just signed a law to speed up energy projects. What it means for consumers",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "99857b68a09f1840",
@@ -666,6 +769,22 @@
           "title": "特朗普确认霍尔木兹海峡附近F-16坠落",
           "date": "2026-12-06"
         }
+      ],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-05",
+          "text": "当日公开报道：特朗普确认霍尔木兹海峡附近F-16坠落",
+          "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+          "locator": "US pilot rescued after F-16 fighter jet downed near Iran",
+          "kind": "background"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "当日公开报道：美国调查F-16在伊朗附近被友军击落",
+          "url": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94?mod=rss_worldnews",
+          "locator": "U.S. Investigating Whether Friendly Fire Brought Down F-16 Near Iran",
+          "kind": "development"
+        }
       ]
     },
     {
@@ -692,7 +811,14 @@
         "src": "./media/2026-12-06_0a377c9a0bfac996.jpg",
         "caption": "革命卫队称五艘油轮起火，真主党抗议",
         "credit": "图源：半岛电视台",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-06",
       "eventId": "0a377c9a0bfac996",
@@ -704,7 +830,16 @@
           "angle": "革命卫队称五艘油轮起火，真主党抗议"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-06",
+          "text": "当日公开报道：革命卫队称五艘油轮起火，真主党抗议",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+          "locator": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "edf03e29f609d031",

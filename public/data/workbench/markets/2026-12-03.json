@@ -1,0 +1,185 @@
+{
+  "asOfDate": "2026-12-02",
+  "generatedAt": "2026-12-03T02:14+08:00",
+  "markets": [
+    {
+      "key": "cn",
+      "label": "A股",
+      "english": "A-SHARES",
+      "status": "open",
+      "tradingDate": "2026-12-02",
+      "sessionNote": "沪深成交约 1.82 万亿元",
+      "closedReason": "",
+      "indices": [
+        {
+          "name": "上证指数",
+          "symbol": "000001.SH",
+          "close": "3,667.76",
+          "change": "+14.54",
+          "pct": 0.4
+        },
+        {
+          "name": "深证成指",
+          "symbol": "399001.SZ",
+          "close": "11,062.43",
+          "change": "+60.97",
+          "pct": 0.55
+        },
+        {
+          "name": "创业板指",
+          "symbol": "399006.SZ",
+          "close": "2,484.30",
+          "change": "+15.21",
+          "pct": 0.62
+        },
+        {
+          "name": "科创 50",
+          "symbol": "000688.SH",
+          "close": "1,397.74",
+          "change": "+26.06",
+          "pct": 1.9
+        }
+      ],
+      "sectors": [
+        {
+          "name": "半导体",
+          "pct": 2.95,
+          "leader": "燧原科技-U"
+        },
+        {
+          "name": "电子",
+          "pct": 2.61,
+          "leader": "东尼电子"
+        },
+        {
+          "name": "软件开发",
+          "pct": 4.03,
+          "leader": "直真科技"
+        },
+        {
+          "name": "通信设备",
+          "pct": 3.4,
+          "leader": "大唐电信"
+        },
+        {
+          "name": "横向通用软件",
+          "pct": 5.79,
+          "leader": "山石网科"
+        },
+        {
+          "name": "钨",
+          "pct": -4.39,
+          "leader": "中钨高新"
+        },
+        {
+          "name": "钴",
+          "pct": -3.76,
+          "leader": "腾远钴业"
+        }
+      ],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券、东方财富行业板块收盘统计",
+      "sessionNoteSource": {
+        "label": "中新经纬",
+        "url": "https://finance.sina.com.cn/roll/2026-12-02/doc-inkatrph9335145.shtml",
+        "locator": "沪深两市成交额合计1.82万亿元"
+      }
+    },
+    {
+      "key": "hk",
+      "label": "港股",
+      "english": "HONG KONG",
+      "status": "open",
+      "tradingDate": "2026-12-02",
+      "sessionNote": "主板成交 1,915.16 亿港元",
+      "closedReason": "",
+      "indices": [
+        {
+          "name": "恒生指数",
+          "symbol": "HSI",
+          "close": "22,663.35",
+          "change": "-137.54",
+          "pct": -0.6
+        },
+        {
+          "name": "恒生科技",
+          "symbol": "HSTECH",
+          "close": "3,540.35",
+          "change": "-46.72",
+          "pct": -1.3
+        },
+        {
+          "name": "恒生国企",
+          "symbol": "HSCEI",
+          "close": "7,605.91",
+          "change": "-70.68",
+          "pct": -0.92
+        },
+        {
+          "name": "恒生综合",
+          "symbol": "HSCI",
+          "close": "3,252.20",
+          "change": "-18.79",
+          "pct": -0.57
+        }
+      ],
+      "sectors": [
+        {
+          "name": "恒生半导体产业",
+          "code": "HSSII",
+          "pct": 1.19
+        },
+        {
+          "name": "恒生资讯科技业",
+          "code": "HSIT",
+          "pct": 1.17
+        },
+        {
+          "name": "恒生生物科技",
+          "code": "HSHKBIO",
+          "pct": 0.56
+        },
+        {
+          "name": "恒生金融业",
+          "code": "HSCIFN",
+          "pct": -0.17
+        },
+        {
+          "name": "恒生中国内地银行",
+          "code": "HSMBI",
+          "pct": -0.39
+        },
+        {
+          "name": "恒生能源业",
+          "code": "HSCIEN",
+          "pct": -0.56
+        },
+        {
+          "name": "恒生互联网科技业",
+          "code": "HSIII",
+          "pct": -1.2
+        }
+      ],
+      "news": [
+        {
+          "tag": "盘面快讯",
+          "title": "港股通12月2日成交活跃股名单",
+          "summary": "12月2日恒生指数下跌0.60%，南向资金全天合计成交金额为801.12亿港元，其中，买入成交438.07亿港元，卖出成交363.05亿港元，合计净买入金额75.02亿港元。",
+          "sourceLabel": "新浪财经",
+          "sourceUrl": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-02/doc-inkauhkx2496712.shtml"
+        }
+      ],
+      "sourceNote": "行情来源：腾讯证券、东方财富恒生行业分类指数收盘数据",
+      "sessionNoteSource": {
+        "label": "新华社",
+        "url": "https://www.cs.com.cn/gppd/ggzx/2026/12/02/detail_2026120210056208.html",
+        "locator": "全日主板成交1915.16亿港元"
+      }
+    }
+  ],
+  "editionDate": "2026-12-03",
+  "archivedFrom": "https://github.com/shakenreally-dot/morning-briefing/blob/45d73d9865861d3c2134710d075d4c82389cbe76/public/data/market.json",
+  "missingMarkets": [
+    "us"
+  ]
+}

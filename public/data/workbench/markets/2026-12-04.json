@@ -1,0 +1,276 @@
+{
+  "asOfDate": "2026-12-03",
+  "generatedAt": "2026-12-04T06:07+08:00",
+  "markets": [
+    {
+      "key": "cn",
+      "label": "A股",
+      "english": "A-SHARES",
+      "status": "open",
+      "tradingDate": "2026-12-03",
+      "sessionNote": "沪深成交约 1.63 万亿元",
+      "closedReason": "",
+      "indices": [
+        {
+          "name": "上证指数",
+          "symbol": "000001.SH",
+          "close": "3,664.02",
+          "change": "-3.74",
+          "pct": -0.1
+        },
+        {
+          "name": "深证成指",
+          "symbol": "399001.SZ",
+          "close": "11,035.20",
+          "change": "-27.23",
+          "pct": -0.25
+        },
+        {
+          "name": "创业板指",
+          "symbol": "399006.SZ",
+          "close": "2,464.51",
+          "change": "-19.79",
+          "pct": -0.8
+        },
+        {
+          "name": "科创 50",
+          "symbol": "000688.SH",
+          "close": "1,383.20",
+          "change": "-14.54",
+          "pct": -1.04
+        }
+      ],
+      "sectors": [
+        {
+          "name": "电子化学品",
+          "pct": 2.49,
+          "leader": "华特气体"
+        },
+        {
+          "name": "软件开发",
+          "pct": 2.97,
+          "leader": "格尔软件"
+        },
+        {
+          "name": "民爆制品",
+          "pct": 8.86,
+          "leader": "保利联合"
+        },
+        {
+          "name": "氟化工",
+          "pct": 6.68,
+          "leader": "昊华科技"
+        },
+        {
+          "name": "其他化学原料",
+          "pct": 5.06,
+          "leader": "迪尔化工"
+        },
+        {
+          "name": "视频媒体",
+          "pct": -11.21,
+          "leader": "芒果超媒"
+        },
+        {
+          "name": "其他数字媒体",
+          "pct": -6.49,
+          "leader": "凡拓数创"
+        }
+      ],
+      "news": [
+        {
+          "tag": "盘面快讯",
+          "title": "11月A股新增开户201.28万户",
+          "summary": "2026.12.03本文字数：2844，阅读时长大约4分钟作者 |第一财经黄思瑜11月A股新开户数环比回升，终结了今年下半年以来新开户数量持续下降的态势。",
+          "sourceLabel": "新浪财经",
+          "sourceUrl": "https://finance.sina.com.cn/wm/2026-12-03/doc-inkawrrv2123733.shtml"
+        }
+      ],
+      "sourceNote": "行情来源：腾讯证券、东方财富行业板块收盘统计",
+      "sessionNoteSource": {
+        "label": "新华财经",
+        "url": "https://www.cnfin.com/gs-lb/detail/20261203/4503917_1.html",
+        "locator": "沪深两市成交额1.63万亿"
+      }
+    },
+    {
+      "key": "us",
+      "label": "美股",
+      "english": "US EQUITIES",
+      "status": "open",
+      "tradingDate": "2026-12-03",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "indices": [
+        {
+          "name": "纳斯达克",
+          "symbol": "IXIC",
+          "close": "24,773.02",
+          "change": "+84.01",
+          "pct": 0.34
+        },
+        {
+          "name": "标普 500",
+          "symbol": "SPX",
+          "close": "7,405.98",
+          "change": "+4.72",
+          "pct": 0.06
+        },
+        {
+          "name": "道琼斯",
+          "symbol": "DJI",
+          "close": "51,156.87",
+          "change": "-100.45",
+          "pct": -0.2
+        },
+        {
+          "name": "纳斯达克 100",
+          "symbol": "NDX",
+          "close": "27,610.99",
+          "change": "+243.43",
+          "pct": 0.89
+        }
+      ],
+      "sectors": [
+        {
+          "name": "半导体",
+          "code": "SMH",
+          "pct": 3.02
+        },
+        {
+          "name": "信息技术",
+          "code": "XLK",
+          "pct": 1.84
+        },
+        {
+          "name": "工业制造",
+          "code": "XLI",
+          "pct": 0.83
+        },
+        {
+          "name": "非必需消费",
+          "code": "XLY",
+          "pct": -0.49
+        },
+        {
+          "name": "医疗保健",
+          "code": "XLV",
+          "pct": -0.72
+        },
+        {
+          "name": "金融板块",
+          "code": "XLF",
+          "pct": -1.07
+        },
+        {
+          "name": "中概金龙",
+          "code": "HXC",
+          "pct": -1.2
+        }
+      ],
+      "news": [
+        {
+          "tag": "盘面快讯",
+          "title": "美国股市：标普500指数基本持平 科技股反弹",
+          "summary": "标普500指数周四企稳，以科技股为主的纳斯达克100指数上涨。 标普500指数收盘基本持平；纳斯达克100指数上涨0.9%，触及11月中旬以来最高水平。",
+          "sourceLabel": "新浪财经",
+          "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml"
+        },
+        {
+          "tag": "盘面快讯",
+          "title": "12月4日美股成交额前20：英伟达小幅收跌 网安股派拓网络收涨14.17%",
+          "summary": "第1名英伟达收跌0.76%，成交389.6亿美元。 英伟达CEO黄仁勋正面临美国国会质询。 第2名美光收涨5.78%，成交256.82亿美元。 高盛将美光评级上调至“买入”。",
+          "sourceLabel": "新浪财经",
+          "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpp1887559.shtml"
+        }
+      ],
+      "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价"
+    },
+    {
+      "key": "hk",
+      "label": "港股",
+      "english": "HONG KONG",
+      "status": "open",
+      "tradingDate": "2026-12-03",
+      "sessionNote": "主板成交 1,742.48 亿港元",
+      "closedReason": "",
+      "indices": [
+        {
+          "name": "恒生指数",
+          "symbol": "HSI",
+          "close": "22,536.62",
+          "change": "-126.73",
+          "pct": -0.56
+        },
+        {
+          "name": "恒生科技",
+          "symbol": "HSTECH",
+          "close": "3,517.81",
+          "change": "-22.54",
+          "pct": -0.64
+        },
+        {
+          "name": "恒生国企",
+          "symbol": "HSCEI",
+          "close": "7,532.38",
+          "change": "-73.53",
+          "pct": -0.97
+        },
+        {
+          "name": "恒生综合",
+          "symbol": "HSCI",
+          "close": "3,241.07",
+          "change": "-11.13",
+          "pct": -0.34
+        }
+      ],
+      "sectors": [
+        {
+          "name": "恒生生物科技",
+          "code": "HSHKBIO",
+          "pct": 1.74
+        },
+        {
+          "name": "恒生原材料业",
+          "code": "HSCIMT",
+          "pct": 1.16
+        },
+        {
+          "name": "恒生能源业",
+          "code": "HSCIEN",
+          "pct": 0.47
+        },
+        {
+          "name": "恒生半导体产业",
+          "code": "HSSII",
+          "pct": 0.0
+        },
+        {
+          "name": "恒生资讯科技业",
+          "code": "HSIT",
+          "pct": -0.13
+        },
+        {
+          "name": "恒生金融业",
+          "code": "HSCIFN",
+          "pct": -0.43
+        },
+        {
+          "name": "恒生互联网科技业",
+          "code": "HSIII",
+          "pct": -0.67
+        }
+      ],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券、东方财富恒生行业分类指数收盘数据",
+      "sessionNoteSource": {
+        "label": "新华社",
+        "url": "https://news.ifeng.com/c/8yYgZ4LIXTr",
+        "locator": "全日主板成交1742.48亿港元"
+      }
+    }
+  ],
+  "editionDate": "2026-12-04",
+  "archivedFrom": "https://github.com/shakenreally-dot/morning-briefing/blob/1d42ec4a4b27a0a97c45b5774373b8a14a7ad359/public/data/market.json",
+  "missingMarkets": []
+}

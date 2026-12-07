@@ -1114,6 +1114,54 @@
       "byline": "晨间简报编辑部",
       "sourceUrl": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
       "method": "editor-reviewed"
+    },
+    "cc56ede7380a001a": {
+      "guide": "MiniMax 在伙伴日谈到两项调整。各部门共同参与模型研发，同时把更多研发时间投入强化学习。",
+      "guideSources": [
+        {
+          "name": "澎湃新闻 · 伙伴日现场报道",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34640090",
+          "locator": "对组织、技术和基础设施进行针对性重构"
+        },
+        {
+          "name": "澎湃新闻 · 伙伴日现场报道",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34640090",
+          "locator": "把时间用在强化学习系统上"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "澎湃新闻报道，闫俊杰把 M3 低于预期的原因归结为大模型研发集中在单个部门。此后，MiniMax 调整了团队分工、技术和基础设施，让公司各部门围绕共同的研发目标工作。",
+          "sources": [
+            {
+              "name": "澎湃新闻 · 伙伴日现场报道",
+              "url": "https://www.thepaper.cn/newsDetail_forward_34640090",
+              "locator": "对组织、技术和基础设施进行针对性重构"
+            }
+          ]
+        },
+        {
+          "text": "闫俊杰称，M4 的预训练提前完成，后续时间用于强化学习系统。他还披露了下一版提高相关算力投入的计划。",
+          "sources": [
+            {
+              "name": "澎湃新闻 · 伙伴日现场报道",
+              "url": "https://www.thepaper.cn/newsDetail_forward_34640090",
+              "locator": "把时间用在强化学习系统上"
+            },
+            {
+              "name": "澎湃新闻 · 伙伴日现场报道",
+              "url": "https://www.thepaper.cn/newsDetail_forward_34640090",
+              "locator": "下一版计划进一步推进到50%"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.thepaper.cn/newsDetail_forward_34640090",
+      "sourceName": "澎湃新闻 · 伙伴日现场报道",
+      "method": "editor-reviewed",
+      "inputHash": "23c74607f1f4dc0a014e"
     }
   }
 }

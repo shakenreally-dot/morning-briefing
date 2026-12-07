@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from event_editor import edit_events, story_sources
+from news_desk import evidence_timeline, report_node
+from news_photos import assess_archived_images
 
 DATA = Path(__file__).resolve().parents[1] / "public/data"
 
@@ -34,9 +36,25 @@ def check_edition(edition):
             raise ValueError(f"{story['id']} 出处不完整")
 
 
-def rebuild(data=DATA):
+def replay_additions(edition, history, replay):
+    from daily_pipeline import _build_base_story, deduplicate_and_quota, in_window
+    since, cutoff = (datetime.fromisoformat(edition[key]) for key in ("since", "cutoff"))
+    candidates = [row for row in replay["entries"] if in_window(row, since, cutoff)]
+    prior_urls = {ref["url"] for story in [*history, *edition["events"]] for ref in [story["authority"], *story_sources(story)]}
+    result = []
+    for row in deduplicate_and_quota(candidates, prior_urls):
+        story = _build_base_story(row, False)
+        story["sources"] = row.get("references", [])
+        story["replay"] = {"label": "历史补编", "asOf": replay["reviewedAt"]}
+        result.append(story)
+    return result
+
+
+def rebuild(data=DATA, from_date=None):
     verified = load(data / "research-editions.json")
     copy_edits = load(data.parent.parent / "data/editorial-copy.json")
+    replay_path = data.parent.parent / "data/verified-news-replay.json"
+    replay = load(replay_path) if replay_path.exists() else {"entries": []}
     directory = data / "editorial"
     directory.mkdir(exist_ok=True)
     history = []
@@ -45,6 +63,10 @@ def rebuild(data=DATA):
             continue
         key = meta["id"]
         edition = load(data / "issues" / (key + ".json"))
+        if from_date and key < from_date:
+            old = directory / (key + ".json")
+            history.extend({**s, "issueDate": edition["date"]} for s in (load(old) if old.exists() else edition)["events"])
+            continue
         since = (date.fromisoformat(edition["date"]) - timedelta(days=14)).isoformat()
         history = [s for s in history if s["issueDate"] >= since]
         if key not in verified and any(s["section"] == "A3" and not s.get("research") for s in edition["events"]):
@@ -67,6 +89,7 @@ def rebuild(data=DATA):
                     story.pop(legacy, None)
                 story["timeline"] = []
             stories.append(story)
+        stories.extend(replay_additions(edition, history, replay))
         edited = edit_events(stories, history, issue_date=edition["date"], suppress_history=False)
         # Apply a reviewed headline/summary only after grouping independently selected the reports.
         for correction in copy_edits.get(key, []):
@@ -81,6 +104,13 @@ def rebuild(data=DATA):
                 match["sources"] = story_sources({
                     **match, "sources": [*correction["sources"], *match.get("sources", [])],
                 })
+        # Bind each trace to the final reviewed headline and locator.
+        for story in edited:
+            assess_archived_images(story)
+            if story.get("evidenceTimeline"):
+                story["evidenceTimeline"] = [n for n in story["evidenceTimeline"] if n["kind"] == "background"]
+                story["evidenceTimeline"].append(report_node(story))
+                story["evidenceTimeline"] = evidence_timeline(story, [*history, *edited])
         edition.update(storyCount=len(edited), events=edited)
         check_edition(edition)
         path = directory / (key + ".json")
@@ -92,8 +122,10 @@ def rebuild(data=DATA):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    if parser.parse_args().check:
+    parser.add_argument("--from-date", help="只重建这一日起的编订版，沿用先前历史。")
+    args = parser.parse_args()
+    if args.check:
         for path in sorted((DATA / "editorial").glob("*.json")):
             check_edition(load(path))
     else:
-        rebuild()
+        rebuild(from_date=args.from_date)

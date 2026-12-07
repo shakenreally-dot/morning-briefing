@@ -15,6 +15,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from daily_pipeline import CUTOFF_CLOCK, SHANGHAI
+from market_archive import CLOSE
 from workbench_ai_panels import CATEGORIES as AI_CATEGORIES, COMPANIES as AI_COMPANIES, COMPANIES_PATH, LEADERBOARD_PATH
 from workbench_features import AihotCache, atomic_json, build
 
@@ -24,6 +25,7 @@ METADATA = ("id", "date", "preview", "cutoff", "since", "publish", "issueNumber"
 RECENT_ISSUES = 7
 FEATURES_PATH = "workbench/features.json"
 ROLLING_PATHS = (FEATURES_PATH, LEADERBOARD_PATH, COMPANIES_PATH)
+MARKET_ARCHIVE = "workbench/markets"
 
 
 class PublicationError(Exception):
@@ -201,6 +203,35 @@ def verify_workbench_archive() -> None:
             or any(story["id"] not in articles and story.get("eventId") not in articles
                    for story in edition["events"])):
         raise PublicationError("当期条目缺少对应导读")
+    for edition_id, meta in index.items():
+        market_path = ARCHIVE / MARKET_ARCHIVE / f"{edition_id}.json"
+        if not meta["preview"] and market_path.is_file():
+            verify_market_snapshot(market_path, meta["date"])
+
+
+def verify_market_snapshot(path: Path, edition_date: str) -> None:
+    snapshot = json.loads(path.read_bytes())
+    target = date.fromisoformat(edition_date) - timedelta(days=1)
+    if (not isinstance(snapshot, dict) or snapshot.get("editionDate", edition_date) != edition_date
+            or snapshot.get("asOfDate") != target.isoformat() or not isinstance(snapshot.get("markets"), list)):
+        raise PublicationError(f"{path.name} 行情归档刊期或交易日期不符")
+    keys = set()
+    for market in snapshot["markets"]:
+        if not isinstance(market, dict):
+            raise PublicationError(f"{path.name} 行情分项格式无效")
+        key, status = market.get("key"), market.get("status")
+        quotes = market.get("indices")
+        try:
+            trading_day = date.fromisoformat(market["tradingDate"])
+        except (KeyError, TypeError, ValueError) as error:
+            raise PublicationError(f"{path.name} 行情缺少可核对的交易日期") from error
+        if (key not in CLOSE or key in keys or not isinstance(quotes, list)
+                or status not in ("open", "closed") or trading_day > target
+                or (status == "open" and (trading_day != target or not quotes))
+                or any(not isinstance(quote, dict) or quote.get("tradingDate", market["tradingDate"]) != market["tradingDate"]
+                       for quote in quotes)):
+            raise PublicationError(f"{path.name} 行情归档与市场交易日不符")
+        keys.add(key)
 
 
 def fetch(site: str, path: str) -> bytes | None:
@@ -247,7 +278,7 @@ def verify_public_issues(site: str, local: dict, remote: dict, target: str) -> l
             return issue_id
         if online != (ARCHIVE / issue_path(issue_id)).read_bytes():
             return issue_id
-        for folder in ("editorial", "updates", "workbench/brokers", "workbench/reading"):
+        for folder in ("editorial", "updates", "workbench/brokers", "workbench/reading", MARKET_ARCHIVE):
             relative = f"{folder}/{issue_id}.json"
             path = ARCHIVE / relative
             if path.is_file() and fetch(site, f"data/{relative}") != path.read_bytes():
@@ -394,7 +425,9 @@ def main() -> None:
             paths = list(ROLLING_PATHS)
             for offset in (0, 1, 2):
                 day = args.target - timedelta(days=offset)
-                paths.extend(f"{folder}/{day.isoformat()}.json" for folder in ("updates", "workbench/reading", "workbench/brokers"))
+                paths.extend(f"{folder}/{day.isoformat()}.json" for folder in (
+                    "updates", "workbench/reading", "workbench/brokers", MARKET_ARCHIVE,
+                ))
             for relative in paths:
                 local = ARCHIVE / relative
                 if local.is_file() and retry(lambda: fetch(args.site, f"data/{relative}"), (0, 5, 15)) != local.read_bytes():

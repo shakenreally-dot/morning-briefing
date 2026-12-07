@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 import gzip
@@ -37,6 +37,7 @@ STALE_SECONDS = 6 * 60 * 60
 MAX_AI_FEATURES = 5
 RECENT_EDITIONS = 7
 MAX_EDITORIAL_AGE = timedelta(days=3)
+BEIJING = timezone(timedelta(hours=8))
 TIMELINE_REPORTS = 10
 CATEGORIES = {"A2": "财经", "C1": "时政"}
 TECHNICAL_SUBJECT = re.compile(r"\bAI\b|人工智能|大模型|模型公司|英伟达|黄仁勋|抗量子|芯片|算力|比特币|数字货币", re.I)
@@ -45,7 +46,6 @@ MATERIAL_TITLE = re.compile(r"启动|开启|实施|生效|开通|表决|通过|�
 WIDE_IMPACT = re.compile(r"全国|全球|全行业|全市场|联合声明|标准|监管|交易所|纳斯达克|纽交所|议会|央行|利率|海峡|应急|安全|重大|行业限制|军方|美军")
 CONCRETE_CHANGE = re.compile(r"启动|开启|生效|表决|通过|裁定|签署|公布结果|确认|初步判断|初步评估|达成|取消|暂停|叫停|退出|披露")
 SENTENCES = re.compile(r"[^。！？]+[。！？]")
-DETAIL_FACT = re.compile(r"\d|维护|延长|中止|保留|影响|尚待|继续|扩大|下调|上调|缩短|调整|调查|席位|改期")
 TRACKING = frozenset({"fbclid", "gclid", "mod", "traffic_source", "at_medium", "at_campaign", "ref"})
 
 
@@ -193,6 +193,8 @@ def references(rows) -> list[dict]:
         entry = {"name": name, "url": url}
         if plain(row.get("angle")):
             entry["angle"] = plain(row["angle"])
+        if plain(row.get("locator") or row.get("keyword")):
+            entry["locator"] = plain(row.get("locator") or row.get("keyword"))
         if moment(row.get("publishedAt")):
             entry["publishedAt"] = stamp(moment(row["publishedAt"]))
         result.setdefault(url_key(url), entry)
@@ -364,8 +366,8 @@ def _feature_from_story(story: dict, selected: dict, rank: int | None):
     ):
         return None
     relevant = [timeline[0], *timeline[-(TIMELINE_REPORTS - 1):]] if len(timeline) > TIMELINE_REPORTS else timeline
-    reason = plain(selected.get("reason"))
-    summary = plain(selected.get("summary")) or plain(story.get("latest")) or title
+    summary = plain(selected.get("summary")) or plain(story.get("latest"))
+    original_reason = plain(selected.get("reason"))
     when = max(filter(None, (moment(story.get("latestAt")), moment(story.get("digestUpdatedAt")), moment(timeline[-1]["at"]))))
     related = {}
     for other in maps(story.get("storyline")) + maps(story.get("related")):
@@ -376,9 +378,9 @@ def _feature_from_story(story: dict, selected: dict, rank: int | None):
                 "reason": "AIHOT 同一故事线" if other in maps(story.get("storyline")) else "AIHOT 相关事件",
             })
     return {
-        "id": f"aihot-{public_id}", "title": title, "category": "科技",
+        "id": f"aihot-{public_id}", "title": title, "category": "科技", "format": "event",
         "origin": "aihot", "updatedAt": stamp(when), "sourceUrl": canonical,
-        "summary": summary, "reason": reason or "AIHOT 精选事件",
+        "publishedAt": timeline[0]["at"], "summary": summary, "reason": original_reason,
         "sources": references([
             {"name": "AIHOT", "url": canonical},
             *[ref for entry in reversed(relevant) for ref in entry["sources"] if ref["name"] != "AIHOT"],
@@ -386,10 +388,46 @@ def _feature_from_story(story: dict, selected: dict, rank: int | None):
         "timeline": relevant, "related": list(related.values())[:6],
         "attribution": {"name": "AIHOT", "url": canonical},
         "reportCount": story.get("reportCount", len(timeline)),
+        "sourceCount": len({entry["sources"][0]["name"] for entry in timeline if entry["sources"][0]["name"] != "AIHOT"}),
         "upstreamCategory": selected.get("category"),
         **({"hotRank": rank} if isinstance(rank, int) else {}),
         "overview": digest.strip(),
     }
+
+
+def aihot_articles(cache: AihotCache, events: list[dict]) -> list[dict]:
+    payload = cache.fetch(ITEMS) or {}
+    covered = {
+        url_key(source["url"])
+        for event in events
+        for report in maps(event.get("timeline"))
+        for source in maps(report.get("sources"))
+        if hyperlink(source.get("url"))
+    }
+    output = {}
+    for row in maps(payload.get("items")):
+        if row.get("selected") is not True:
+            continue
+        at, title, summary = moment(row.get("publishedAt")), plain(row.get("title")), plain(row.get("summary"))
+        third_party = references([{
+            "name": (row.get("source") or {}).get("name"),
+            "url": (row.get("links") or {}).get("original"),
+        }])
+        url = _aihot_url(row)
+        path = urlsplit(url).path
+        match = re.fullmatch(r"/items/([A-Za-z0-9_-]{1,80})/?", path)
+        if not (at and title and summary and match and third_party):
+            continue
+        if url_key(url) in covered or url_key(third_party[0]["url"]) in covered:
+            continue
+        key = match[1]
+        output.setdefault(key, {
+            "id": f"aihot-item-{key}", "format": "article", "origin": "aihot", "category": "科技",
+            "publishedAt": stamp(at), "updatedAt": stamp(at), "title": title, "summary": summary,
+            "upstreamCategory": row.get("category"), "reason": plain(row.get("reason")),
+            "sources": third_party, "sourceUrl": url, "attribution": {"name": "AIHOT", "url": url},
+        })
+    return list(output.values())
 
 
 def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES) -> list[dict]:
@@ -470,7 +508,23 @@ def recent_edition_dates(data: Path, as_of: date | None = None) -> list[str]:
     ))[-RECENT_EDITIONS:]
 
 
+def _reference_time(value: object) -> datetime | None:
+    result = moment(value)
+    if result or not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return result
+    try:
+        return datetime.combine(date.fromisoformat(value), time.min, BEIJING)
+    except ValueError:
+        return None
+
+
+def _known_by(ref: dict, cutoff: datetime, *, require_date: bool = False) -> bool:
+    times = [when for field in ("publishedAt", "addedAt", "discoveredAt") if (when := _reference_time(ref.get(field)))]
+    return (bool(times) or not require_date) and all(when < cutoff for when in times)
+
+
 def load_editorial(data: Path, as_of: date | None = None):
+    cutoff = datetime.combine(as_of + timedelta(days=1), time.min, BEIJING) if as_of else None
     for day in recent_edition_dates(data, as_of):
         issue = read_json(data / "editorial" / f"{day}.json") or read_json(data / "issues" / f"{day}.json", {})
         updates = read_json(data / "updates" / f"{day}.json", {})
@@ -478,9 +532,23 @@ def load_editorial(data: Path, as_of: date | None = None):
         for story in maps(issue.get("events")) + maps(updates.get("events")):
             if story.get("section") not in CATEGORIES or TECHNICAL_SUBJECT.search(plain(story.get("title"))):
                 continue
-            if not plain(story.get("id")) or not plain(story.get("summary")) or not moment(story.get("published")):
+            published = moment(story.get("published"))
+            if not plain(story.get("id")) or not plain(story.get("summary")) or not published:
                 continue
-            sources = references([*story_sources(story), *maps(extra.get(story["id"]))])
+            original = story_sources(story)
+            additions = maps(extra.get(story["id"]))
+            if cutoff:
+                if published >= cutoff:
+                    continue
+                original = [row for row in original if _known_by(row, cutoff)]
+                # An undated addition cannot contribute its angle retroactively. A matching
+                # original URL already keeps the source and the angle known by that edition.
+                additions = [row for row in additions if _known_by(row, cutoff, require_date=True)]
+                cutoff_day = as_of.isoformat()
+                story = {**story,
+                         "relatedEvents": [row for row in maps(story.get("relatedEvents")) if "" < plain(row.get("date")) <= cutoff_day],
+                         "evidenceTimeline": [row for row in maps(story.get("evidenceTimeline")) if "" < plain(row.get("date")) <= cutoff_day]}
+            sources = references([*original, *additions])
             if sources:
                 yield dict(story, issueDate=day), sources
 
@@ -537,14 +605,6 @@ def _unique_facts(sentences):
         if not any(_same_fact(candidate, previous) for previous in found):
             found.append(candidate)
     return found
-
-
-def _selection_reason(latest: Stage, latest_facts: list[str]) -> str:
-    if latest.review and latest.review.reason:
-        return latest.review.reason
-    additional = [fact for fact in latest_facts[1:] if not _same_fact(fact, latest.title)]
-    concrete = [fact for fact in additional if DETAIL_FACT.search(fact) and len(fact) <= 125]
-    return next(iter(concrete or additional or latest_facts), "")
 
 
 def _local_overview(stages: list[Stage]) -> str:
@@ -637,8 +697,9 @@ def editorial_features(data: Path, as_of: date | None = None) -> list[dict]:
         item = {
             "id": f"briefing-{initial.story['id']}", "title": recent.title,
             "category": CATEGORIES[section], "origin": "briefing",
+            "format": "event", "publishedAt": stamp(initial.when), "exactTime": recent.story.get("exact_time", False),
             "summary": summary, "overview": overview,
-            "reason": _selection_reason(recent, first_facts),
+            "reason": recent.review.reason if recent.review else "",
             "updatedAt": stamp(recent.when), "canonical": recent.canonical,
             "sources": references([row for stage in reversed(visible) for row in stage.reader_sources()]),
             "timeline": [{
@@ -651,11 +712,41 @@ def editorial_features(data: Path, as_of: date | None = None) -> list[dict]:
                 "reason": "本站前序报道", "canonical": stage.canonical,
             } for stage in reversed(visible[:-1])],
         }
+        if isinstance(recent.story.get("evidenceTimeline"), list):
+            item["evidenceTimeline"] = recent.story["evidenceTimeline"]
+        if isinstance(recent.story.get("photos"), list):
+            item["photos"] = recent.story["photos"]
         if recent.story.get("media"):
             item["media"] = {**recent.story["media"],
                              "sourceUrl": recent.story["media"].get("sourceUrl") or recent.story["authority"]["url"]}
         selected.append(item)
     return selected
+
+
+def editorial_articles(data: Path, as_of: date | None, features: list[dict]) -> list[dict]:
+    covered = {entry["canonical"]["id"] for event in features for entry in event["timeline"]}
+    collected = sorted(load_editorial(data, as_of), key=lambda row: moment(row[0]["published"]), reverse=True)
+    output, seen, per_day = [], set(covered), {}
+    for story, sources in collected:
+        day = story["issueDate"]
+        identity = {story["id"], story.get("eventId"), *(story.get("aliases") or ())} - {None}
+        if story["section"] != "A2" or per_day.get(day, 0) >= 4 or identity & seen:
+            continue
+        if _number((story.get("newsJudgment") or {}).get("impact", story.get("importance"))) < 3:
+            continue
+        stage = Stage(story, sources)
+        entry = {
+            "id": f"briefing-article-{story['id']}", "format": "article", "origin": "briefing", "category": "财经",
+            "title": stage.title, "summary": story["summary"], "publishedAt": stamp(stage.when),
+            "exactTime": story.get("exact_time", False), "updatedAt": stamp(stage.when),
+            "canonical": stage.canonical, "sources": stage.reader_sources(),
+        }
+        if story.get("media"):
+            entry["media"] = story["media"]
+        output.append(entry)
+        seen.update(identity)
+        per_day[day] = per_day.get(day, 0) + 1
+    return output
 
 
 def attach_local_aihot_photos(events: list[dict], data: Path, as_of: date | None) -> None:
@@ -693,7 +784,11 @@ def build(data: Path, cache: AihotCache | None, as_of: date | None = None) -> di
         progress = 1 if event.get("canonical") and len(event["timeline"]) >= 2 else 0
         return (reach + change + progress, event["updatedAt"], -(event.get("hotRank") or 999), event["id"])
 
+    articles = editorial_articles(data, as_of, news)
+    if cache is not None and as_of is None:
+        articles.extend(aihot_articles(cache, tech))
     events = sorted([*news, *tech], key=rank, reverse=True)
+    events.extend(sorted(articles, key=lambda event: event["publishedAt"], reverse=True))
     updated = max((event["updatedAt"] for event in events), default="")
     return {"updatedAt": updated, "events": events}
 

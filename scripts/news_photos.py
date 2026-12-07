@@ -23,7 +23,7 @@ ASSET = re.compile(r"\./media/news/[a-z0-9-]+\.(?:jpg|png|webp)")
 TARGET = re.compile(r"[A-Za-z0-9_-]{1,140}")
 NON_PHOTO = re.compile(
     r"logo|favicon|watermark|tracking|pixel\.|placeholder|default[-_ ]?(?:image|og)|social[-_ ]?(?:share|card)"
-    r"|site[-_ ]?branding|advert|sponsor|stock\s+photo|图标|广告|占位|示意图|插画|infographic|illustration"
+    r"|site[-_ ]?branding|advert|sponsor|stock\s+photo|图标|广告|占位|插画|illustration"
     r"|satire|parody|saturday night live|恶搞|扮演|剧照",
     re.I,
 )
@@ -139,7 +139,7 @@ def small_photo(attrs: dict, source: str) -> str:
             if url and 480 <= width <= 1280:
                 options.append((width, url))
     if options:
-        return min(options)[1]
+        return min(options, key=lambda option: abs(option[0] - 960))[1]
     return publisher_photo_url(attrs.get("data-src") or attrs.get("src") or "", source)
 
 
@@ -155,7 +155,88 @@ def reuse_label(url: str) -> str:
     return ""
 
 
-def primary_photos(markup: str, source: str, title: str, publisher: str) -> tuple[dict | None, list[dict]]:
+ARCHIVE_LABEL = re.compile(r"资料图|资料照|历史照片|官方肖像|档案照|file (?:photo|image)|archiv(?:e|al) (?:photo|image)|official portrait", re.I)
+SOCIAL_REPOST = re.compile(r"shared (?:a |the |this )?(?:photo|image|picture)|(?:circulat(?:ing|ed)|shared|posted|found) on social media|social media (?:post|image)|网传|网络流传|社交(?:平台|媒体).{0,8}(?:转发|流传)|来源不明", re.I)
+YEAR = re.compile(r"(?<![0-9])(?:19|20)[0-9]{2}(?![0-9])")
+PLACE = re.compile(r"\b(?:in|near|outside|from|at) (?:the )?([A-Z][a-zÀ-ž-]+(?: [A-Z][a-zÀ-ž-]+){0,2})\b")
+CN_PLACE = re.compile(r"(?:在|于)([\u4e00-\u9fff]{2,10}?)(?:举行|举办|召开|开幕|会面|签署|摄于|拍摄)")
+MONTH_DAY = re.compile(r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b", re.I)
+MONTHS = {name: i+1 for i,name in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+
+
+def calendar_parts(text):
+    days = {(MONTHS[m.group(1)[:3].lower()], int(m.group(2))) for m in MONTH_DAY.finditer(text)}
+    days.update((int(m),int(d)) for m,d in re.findall(r"(?:\d{4}[-/年])(\d{1,2})[-/月](\d{1,2})",text))
+    return set(YEAR.findall(text)), days
+
+
+def venue_names(text):
+    english = {m.group(1).casefold() for m in PLACE.finditer(text)}
+    # Calendar words following "in" are dates, not venues.
+    return {p for p in english if p[:3] not in MONTHS} | set(CN_PLACE.findall(text))
+
+
+def context_conflict(title, description, published):
+    years, days = calendar_parts(title)
+    photo_years, photo_days = calendar_parts(description)
+    today = bool(re.search(r"today|this morning|今日|今天|今晨",title,re.I))
+    if not years and published:
+        years = set(YEAR.findall(str(published)[:4]))
+    if today and published and not days:
+        _, days = calendar_parts(str(published)[:10])
+    if ((years and photo_years and years.isdisjoint(photo_years)) or
+            (days and photo_days and days.isdisjoint(photo_days)) or
+            (today and photo_years and not years)):
+        return "图片日期与当前报道不一致，或无法核实为同一天。"
+    venues, depicted = venue_names(title), venue_names(description)
+    if venues and depicted and venues.isdisjoint(depicted):
+        return "图片所示地点与报道地点不一致。"
+    return ""
+
+
+def image_evaluation(photo: dict, title: str, *, width=0, height=0, reviewed=False, published=None, context="") -> dict:
+    caption = clean_text(photo.get("caption") or "")
+    description = caption + " " + (photo.get("alt") or "")
+    if not (linked(photo.get("sourceUrl") or "") and photo.get("credit") and photo.get("sourceLocator") and
+            (photo.get("preview") or (linked(photo.get("rightsUrl") or "") and photo.get("rightsLabel")))):
+        return {"relevance": 0, "information": 0, "quality": 0, "placement":"omit", "reason":"缺少图片出处或使用依据。"}
+    visual_context = context or description
+    if SOCIAL_REPOST.search(visual_context):
+        return {"relevance":0, "information":0, "quality":0, "placement":"omit", "reason":"转发图缺少可核实的原始拍摄场景。"}
+    explicit_archive = bool(ARCHIVE_LABEL.search(visual_context))
+    archive_supported = explicit_archive and (reviewed or bool(YEAR.search(visual_context)))
+    conflict = context_conflict(title, visual_context, published)
+    historical_subject = bool(re.search(r"headquarters|机构总部|总部|official portrait|官方肖像",visual_context,re.I))
+    if conflict and not (archive_supported and (reviewed or historical_subject)):
+        return {"relevance":0, "information":0, "quality":0, "placement":"omit", "reason":conflict}
+    matches = topical_terms(title) & topical_terms(description)
+    relevance = 2 if reviewed or len(matches) >= 2 else int(bool(matches))
+    archive = explicit_archive or bool(re.search(r"总部|portrait|headquarters",visual_context,re.I))
+    informative = bool(re.search(r"图表|同比|营收|利润|走势|发布会|现场|财报|人群|会场|升空|起飞|奠基|动土|演示|chart|revenue|profit|launch|conference|shows|during|passengers|terminal",description,re.I))
+    information = 1 if archive else (2 if informative else int(bool(caption)))
+    try:
+        width, height = int(width or 0), int(height or 0)
+    except (TypeError, ValueError):
+        width, height = 0, 0
+    quality = 0 if (0 < width < 240 or 0 < height < 130) else 2 if width >= 800 else 1
+    placement = "omit" if not (relevance and information and quality) else "large" if relevance == 2 and information == 2 and quality == 2 else "small"
+    reason = "资料图用于说明机构、人物或历史地点，拍摄信息见原图说明。" if archive else "图片与报道对象匹配，可补充现场或数据信息。"
+    if placement == "omit":
+        reason = "主题、说明或尺寸不足以支持刊用。"
+    return {"relevance":relevance, "information":information, "quality":quality, "placement":placement, "reason":reason}
+
+
+def assess_archived_images(story):
+    """Apply the same gate to stored images. Old captions that simply repeat an article title cannot prove a scene."""
+    images = [photo for photo in [story.get("media"), *(story.get("photos") or [])] if photo]
+    for photo in images:
+        original = photo.get("editorialValue") or {}
+        # An earlier quality assessment may establish that the original met the large-image size threshold.
+        width = photo.get("width") or (800 if original.get("quality") == 2 else 0)
+        photo["editorialValue"] = image_evaluation(photo, story["title"], published=story.get("published"), width=width)
+
+
+def primary_photos(markup: str, source: str, title: str, publisher: str, *, published=None) -> tuple[dict | None, list[dict]]:
     """Choose expressly published article previews and scoped reusable figures."""
     parsed = PublicationPhotos(markup)
     meta = parsed.meta
@@ -164,6 +245,8 @@ def primary_photos(markup: str, source: str, title: str, publisher: str) -> tupl
     article_terms = topical_terms(social_title)
     preview = None
     licensed = []
+    dimensions = {}
+    descriptions = {}
     for figure in parsed.figures:
         caption = short_caption(" ".join(figure["caption"]))
         if not caption or NON_PHOTO.search(caption):
@@ -175,6 +258,8 @@ def primary_photos(markup: str, source: str, title: str, publisher: str) -> tupl
             direct = publisher_photo_url(attrs.get("data-src") or attrs.get("src") or "", source)
             matches_preview = bool(og_src and image_key(og_src) in {image_key(src), image_key(direct)})
             description = short_caption(attrs.get("alt") or caption)
+            dimensions[src] = (attrs.get("width"), attrs.get("height"))
+            descriptions[src] = " ".join([*figure["caption"], attrs.get("alt") or ""])
             if not src or NON_PHOTO.search(description) or (not rights and (not matches_preview or preview)):
                 continue
             if rights:
@@ -209,8 +294,18 @@ def primary_photos(markup: str, source: str, title: str, publisher: str) -> tupl
             and len(topical_terms(alt) & article_terms) >= 2):
         preview = {"kind": "photo", "src": og_src, "caption": alt, "alt": alt, "credit": publisher,
                    "sourceUrl": source, "sourceLocator": "og:image:alt · " + alt[:150], "preview": True}
-    cover = licensed[0] if licensed else preview
-    figures = [photo for photo in licensed if photo["src"] != cover["src"] and photo.get("afterSource")] if cover else []
+    candidates = [*licensed, *([preview] if preview else [])]
+    for photo in candidates:
+        width, height = dimensions.get(photo["src"], (meta.get("og:image:width"),meta.get("og:image:height")))
+        evidence = descriptions.get(photo["src"]) or " ".join([photo["caption"], photo["alt"], meta.get("og:image:alt","")])
+        photo["editorialValue"] = image_evaluation(photo, title or social_title, width=width, height=height,
+            published=published or meta.get("article:published_time"), context=evidence)
+    candidates = [p for p in candidates if p["editorialValue"]["placement"] != "omit"]
+    def rank(photo):
+        value = photo["editorialValue"]
+        return (value["relevance"], value["information"], value["quality"], bool(photo.get("rightsUrl")))
+    cover = max(candidates, key=rank) if candidates else None
+    figures = [p for p in candidates if cover and p["src"] != cover["src"] and p.get("afterSource") and p.get("rightsUrl")]
     return cover, figures[:2]
 
 

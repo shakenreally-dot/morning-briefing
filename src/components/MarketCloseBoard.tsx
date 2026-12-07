@@ -3,6 +3,7 @@ import { ArrowUpRight, CalendarOff, TrendingDown, TrendingUp } from 'lucide-reac
 import { animate } from 'animejs';
 import type { MarketKey, MarketSnapshot } from '../types/news';
 import { EASE_EDITORIAL, prefersReducedMotion } from '../utils/motion';
+import { safeLink } from '../utils/reading';
 
 interface MarketCloseBoardProps {
   data: MarketSnapshot | null;
@@ -45,6 +46,11 @@ export function MarketCloseBoard({ data }: MarketCloseBoardProps) {
 
   if (!data || !active) return null;
 
+  const sessionSource = safeLink(active.sessionNoteSource?.url);
+  const legacyTurnover = /沪深成交约 19,998 亿元|主板成交 2,571\.40 亿港元/u;
+  const sessionNote = active.tradingDate !== '2026-11-27' && legacyTurnover.test(active.sessionNote) && !sessionSource
+    ? '正常交易日' : active.sessionNote;
+
   const maxAbsSector = active.sectors.length
     ? Math.max(...active.sectors.map((s) => Math.abs(s.pct)), 1)
     : 1;
@@ -68,7 +74,13 @@ export function MarketCloseBoard({ data }: MarketCloseBoardProps) {
               休市
             </span>
           ) : (
-            <span className="text-[12px] text-[var(--ink-muted)]">{active.sessionNote}</span>
+            <span className="text-[12px] text-[var(--ink-muted)]">
+              {sessionNote}
+              {sessionSource && (
+                <a className="ml-2 underline underline-offset-2" href={sessionSource} target="_blank"
+                  rel="noreferrer" title={active.sessionNoteSource?.locator}>{active.sessionNoteSource?.label}</a>
+              )}
+            </span>
           )}
         </div>
 
@@ -117,6 +129,11 @@ export function MarketCloseBoard({ data }: MarketCloseBoardProps) {
             <div className="font-serif-headline mt-2.5 text-[1.5rem] font-semibold text-[var(--ink-primary)]">
               {active.label}昨日休市
             </div>
+            {Boolean(active.missingIndices?.length) && (
+              <p className="mt-2 text-[12px] text-[var(--ink-muted)]">
+                {active.missingIndices?.join('、')}缺少该交易日可核实的收盘数据。
+              </p>
+            )}
             <p className="mt-1.5 max-w-lg text-[13.5px] text-[var(--ink-muted)]">
               {active.closedReason || `${formatDateCN(data.asOfDate)}为非交易日，暂无当日收盘数据。`}
             </p>
@@ -173,6 +190,10 @@ export function MarketCloseBoard({ data }: MarketCloseBoardProps) {
                   </h3>
                   <span className="text-[11.5px] text-[var(--ink-soft)]">红涨绿跌</span>
                 </div>
+
+                {!active.sectors.length && (
+                  <p className="py-2 text-[13.5px] text-[var(--ink-muted)]">缺少该交易日可核实的板块行情。</p>
+                )}
 
                 <ul className="space-y-2.5">
                   {active.sectors.map((sec) => {

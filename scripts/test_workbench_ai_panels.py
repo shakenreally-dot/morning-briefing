@@ -58,6 +58,26 @@ def company_page(*, include_inline=False):
     return (content + "".join(items) + "</main>").encode()
 
 
+def historical_company_page():
+    def event(slot, when, title, url):
+        return f'<li><a style="grid-column:{slot} / span 2" href="{url}"><span><span>' + (
+            f'<span class="hidden sm:inline">{when}</span></span><span>模型</span></span>'
+            f'<span class="line-clamp-2">{title}</span></a></li>'
+        )
+    history = (
+        '<div aria-label="大事记时间轴"><ol>'
+        '<li style="grid-row:1;grid-column:2">2023</li>'
+        '<li style="grid-row:1;grid-column:5">2026</li>'
+        + event(3, "2023年4月", "首款模型发布", "https://example.com/first")
+        + event(6, "10月3日", "旧版发布", "/story/older-model")
+        + event(7, "12月7日", "样本模型发布 release-a", "/story/current-model")
+        + event(8, "2月30日", "无效日期节点", "/story/invalid-date")
+        + event(9, "12月30日", "晚于构建日的节点", "/story/future")
+        + '</ol></div>'
+    )
+    return company_page().replace(b"</main>", history.encode() + b"</main>")
+
+
 class PanelsTest(unittest.TestCase):
     def test_preserves_publisher_order_top_30_and_update_time(self):
         data = board_snapshot(ranking())
@@ -109,6 +129,22 @@ class PanelsTest(unittest.TestCase):
         self.assertEqual((companies["status"], len(companies["companies"])), ("partial", len(COMPANIES)))
         company = next(row for row in companies["companies"] if row["id"] == "qwen")
         self.assertEqual([row["url"] for row in company["updates"]], [AIHOT + "/items/release-a"])
+
+    def test_company_timeline_preserves_historical_precision_and_prefers_topic_milestones(self):
+        class Stub:
+            @staticmethod
+            def fetch(route, *, accept, decode):
+                return decode(historical_company_page()) if route == "/topics/qwen" else None
+
+        _, panel = compile_panels(Stub(), now=NOW)
+        company = next(row for row in panel["companies"] if row["id"] == "qwen")
+        self.assertEqual(
+            [(row["date"], row["url"]) for row in company["timeline"]],
+            [("2026-12-07", AIHOT + "/story/current-model"), ("2026-10-03", AIHOT + "/story/older-model"),
+             ("2023-04", "https://example.com/first")],
+        )
+        self.assertEqual(company["timeline"][-1]["sourceName"], "example.com")
+        self.assertEqual(company["updates"][0]["url"], AIHOT + "/items/release-a")
 
     def test_inline_benchmark_uses_canonical_headline_and_credits_original_publisher(self):
         headline = "独立评测对比两款旗舰模型"
@@ -187,6 +223,7 @@ class PanelsTest(unittest.TestCase):
         self.assertEqual(companies["status"], "unavailable")
         self.assertEqual([row["id"] for row in board["categories"]], [row[0] for row in CATEGORIES])
         self.assertTrue(all(not row["updates"] for row in companies["companies"]))
+        self.assertTrue(all(not row["timeline"] for row in companies["companies"]))
 
 
 if __name__ == "__main__":

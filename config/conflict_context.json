@@ -1,0 +1,24 @@
+[
+  {
+    "topic": "加沙战争",
+    "headline": "加沙|哈马斯|Gaza|Hamas",
+    "context": "加沙|Gaza",
+    "actors": "以军|以色列|哈马斯|Israel|Hamas",
+    "nodes": [
+      {
+        "date": "2023-10-07",
+        "availableFrom": "2023-10-08",
+        "text": "加沙的巴勒斯坦武装团体袭击以色列，造成人员伤亡并劫持人质。以军宣布进入战争警戒状态并打击加沙目标。",
+        "url": "https://www.ochaopt.org/content/escalation-gaza-strip-and-israel-flash-update-1",
+        "locator": "SITUATION OVERVIEW · a state of war alert"
+      },
+      {
+        "date": "2025-01-19",
+        "availableFrom": "2025-01-23",
+        "text": "经埃及、卡塔尔和美国斡旋，以色列与巴勒斯坦武装团体达成的停火在加沙生效，联合国及其他援助组织随后扩大了物资运送。",
+        "url": "https://www.ochaopt.org/content/humanitarian-situation-update-257-gaza-strip",
+        "locator": "A ceasefire came into effect in Gaza at 11:15 on 19 January 2025"
+      }
+    ]
+  }
+]

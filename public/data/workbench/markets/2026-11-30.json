@@ -1,0 +1,40 @@
+{
+  "asOfDate": "2026-11-29",
+  "generatedAt": "2026-11-30T10:13+08:00",
+  "markets": [
+    {
+      "key": "us",
+      "label": "美股",
+      "english": "US EQUITIES",
+      "status": "closed",
+      "tradingDate": "2026-11-27",
+      "sessionNote": "2026-11-29 为周末常规休市",
+      "closedReason": "2026-11-29 为周末常规休市",
+      "indices": [],
+      "sectors": [],
+      "news": [
+        {
+          "tag": "半日市收涨",
+          "title": "感恩节次日“黑五”提前闭市，标普与道指录得阶段性最大单周涨幅",
+          "summary": "美股于 26 日感恩节休市后，27 日提前于美东下午 1 时闭市。标普 500 十一大板块全线上涨，全周道指、标普与纳指分别累涨 5.46%、5.60% 和 6.68%。",
+          "sourceLabel": "新华财经纽约电",
+          "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml"
+        },
+        {
+          "tag": "情绪修复",
+          "title": "CBOE 恐慌指数 VIX 单日大降 15.84% 收于 23.81，半导体与消费领涨",
+          "summary": "前期抛压明显出清，风险控制资金回流科技与半导体产业链，半导体 ETF（SMH）收涨 4.17%，纳斯达克中国金龙指数同步收涨 3.02%。",
+          "sourceLabel": "新华财经 / 腾讯行情",
+          "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml"
+        }
+      ],
+      "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价"
+    }
+  ],
+  "editionDate": "2026-11-30",
+  "archivedFrom": "https://github.com/shakenreally-dot/morning-briefing/blob/5fd3cbd671a39bba337787565db3190b7b12d181/public/data/market.json",
+  "missingMarkets": [
+    "cn",
+    "hk"
+  ]
+}

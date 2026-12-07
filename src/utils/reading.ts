@@ -3,6 +3,7 @@ import type {
   EditionUpdates,
   IssueData,
   IssueMeta,
+  MarketSnapshot,
   ReadingArticle,
   ReadingEditionData,
   Story,
@@ -15,7 +16,7 @@ import type {
 } from '../types/news';
 
 export interface ReadingRoute {
-  kind: 'home' | 'feature' | 'edition' | 'story' | 'update' | 'saved' | 'archive' | 'models';
+  kind: 'home' | 'feature' | 'edition' | 'story' | 'update' | 'saved' | 'archive' | 'models' | 'market';
   edition?: string;
   id?: string;
 }
@@ -54,6 +55,10 @@ export function readRoute(): ReadingRoute {
       }
 
       if (kind === 'models' && segments.length === 1) return { kind: 'models' };
+
+      if (kind === 'market' && !second && (!first || validId.test(first))) {
+        return { kind: 'market', edition: first };
+      }
 
       if ((kind === 'story' || kind === 'update') && first && validId.test(first)) {
         if (second && validId.test(second)) return { kind, edition: first, id: second };
@@ -103,8 +108,31 @@ export function featureHref(id: string): string {
   return '#feature/' + encodeURIComponent(id);
 }
 
+export function featuredReadingHref(event: WorkbenchFeatureEvent): string {
+  const ref = event.canonical;
+  return event.origin === 'briefing' && event.format === 'article' && ref &&
+    /^\d{4}-\d{2}-\d{2}$/.test(ref.date) && validId.test(ref.id)
+    ? storyHref(ref.date, ref, ref.kind === 'update')
+    : featureHref(event.id);
+}
+
+export function aihotFeaturedOriginal(id?: string): string | undefined {
+  const article = /^aihot-item-([A-Za-z0-9_-]{1,80})$/.exec(id ?? '');
+  if (article) return `https://aihot.news/items/${article[1]}`;
+  const event = /^aihot-([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$/i.exec(id ?? '');
+  return event ? `https://aihot.news/story/${event[1]}` : undefined;
+}
+
+export function historicalFeaturedStoryId(id?: string): string | undefined {
+  return /^briefing-(?:article-)?([A-Za-z0-9_-]{1,100})$/.exec(id ?? '')?.[1];
+}
+
 export function modelsHref(): string {
   return '#models';
+}
+
+export function marketHref(edition?: string): string {
+  return edition ? '#market/' + encodeURIComponent(edition) : '#market';
 }
 
 export function savedHref(): string {
@@ -289,11 +317,11 @@ export function countMedia(sources: Array<{ url: string }>): number {
   return domains.size;
 }
 
-export function shanghaiDate(): string {
+export function shanghaiDate(date = new Date()): string {
   return new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Shanghai',
     dateStyle: 'short',
-  }).format(new Date());
+  }).format(date);
 }
 
 export async function readJson<T>(path: string, signal?: AbortSignal): Promise<T | null> {
@@ -423,8 +451,92 @@ export async function readUpdates(date: string, signal?: AbortSignal): Promise<E
   }
 }
 
+export async function readHistoricalFeature(
+  featureId: string,
+  editions: IssueMeta[],
+  signal: AbortSignal,
+): Promise<WorkbenchFeatureEvent | undefined> {
+  const storyId = historicalFeaturedStoryId(featureId);
+  if (!storyId) return undefined;
+
+  type ArchivedStory = { story: Story; date: string; kind: 'story' | 'update' };
+  const matches = (row: ArchivedStory, id: string) =>
+    row.story.id === id || row.story.eventId === id || row.story.aliases?.includes(id);
+  const collected: ArchivedStory[] = [];
+  let found = false;
+  for (let offset = 0; offset < editions.length && !found; offset += 4) {
+    const batch = await Promise.all(editions.slice(offset, offset + 4).map(async ({ id }) => {
+      const [bundle, updates] = await Promise.all([readEdition(id, signal).catch(() => null), readUpdates(id, signal)]);
+      const edited = (bundle?.issue.events ?? []).map((story): ArchivedStory => ({ story, date: id, kind: 'story' }));
+      const raw = (bundle?.raw.events ?? []).flatMap((story): ArchivedStory[] =>
+        findStory(bundle?.issue.events ?? [], story.id) ? [] : [{ story, date: id, kind: 'story' }],
+      );
+      const updatesRows = (updates?.events ?? []).map((story): ArchivedStory => ({ story, date: id, kind: 'update' }));
+      return [...edited, ...raw, ...updatesRows];
+    }));
+    if (signal.aborted) return undefined;
+    collected.push(...batch.flat());
+    found = collected.some((row) => matches(row, storyId));
+  }
+
+  const seed = collected.find((row) => row.story.id === storyId) ?? collected.find((row) => matches(row, storyId));
+  if (!seed) return undefined;
+
+  const linked = new Set([seed]);
+  if (!featureId.startsWith('briefing-article-')) {
+    for (const row of collected) {
+      if (row.story.section !== seed.story.section) continue;
+      const comparableId = seed.story.eventId || seed.story.id;
+      const connected = matches(row, storyId) || matches(row, comparableId) ||
+        row.story.relatedEvents?.some((event) => event.date === seed.date && matches(seed, event.id)) ||
+        seed.story.relatedEvents?.some((event) => event.date === row.date && matches(row, event.id));
+      if (connected) linked.add(row);
+    }
+  }
+  const chronological = [...linked].sort((a, b) => Date.parse(a.story.published) - Date.parse(b.story.published));
+  const latest = chronological.at(-1) ?? seed;
+  const references = (story: Story) => {
+    const original = { name: story.authority?.label, url: story.authority?.url, publishedAt: story.published };
+    return dedupeWorkbenchSources([original, ...(story.sources ?? [])]);
+  };
+  const canonical = (row: ArchivedStory) => ({ date: row.date, id: row.story.id, kind: row.kind });
+  const evidence = chronological.flatMap(({ story }) => story.evidenceTimeline ?? []);
+  const timeline = chronological.map((row) => ({
+    at: row.story.exact_time ? row.story.published : shanghaiDate(new Date(row.story.published)),
+    title: row.story.title,
+    summary: row.story.summary,
+    sources: references(row.story),
+    canonical: canonical(row),
+    media: row.story.media,
+  }));
+  return {
+    id: featureId,
+    origin: 'briefing',
+    format: timeline.length > 1 || evidence.length > 1 ? 'event' : 'article',
+    title: latest.story.title,
+    category: latest.story.section === 'C1' ? '时政' : latest.story.section === 'B1' ? '科技' : '财经',
+    summary: latest.story.summary,
+    publishedAt: chronological[0].story.published,
+    updatedAt: latest.story.published,
+    exactTime: latest.story.exact_time,
+    canonical: canonical(latest),
+    sources: dedupeWorkbenchSources(timeline.flatMap((entry) => entry.sources)),
+    timeline: timeline.length > 1 ? timeline : [],
+    evidenceTimeline: [...new Map(evidence.map((entry) => [`${entry.date}\n${entry.url}\n${entry.locator}`, entry])).values()]
+      .sort((a, b) => a.date.localeCompare(b.date)),
+    media: latest.story.media,
+    photos: latest.story.photos,
+  };
+}
+
 export async function readBoard<T>(name: 'market' | 'arena'): Promise<T | null> {
   return readJson<T>(name + '.json').catch(() => null);
+}
+
+export async function readEditionMarket(date: string, signal?: AbortSignal): Promise<MarketSnapshot | null> {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const snapshot = await readJson<MarketSnapshot>(`workbench/markets/${date}.json`, signal);
+  return snapshot?.editionDate === date && Array.isArray(snapshot.markets) ? snapshot : null;
 }
 
 export async function readWorkbenchFeatures(

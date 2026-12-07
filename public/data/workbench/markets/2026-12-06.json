@@ -1,0 +1,48 @@
+{
+  "asOfDate": "2026-12-05",
+  "generatedAt": "2026-12-06T08:42+08:00",
+  "markets": [
+    {
+      "key": "cn",
+      "label": "A股",
+      "english": "A-SHARES",
+      "status": "closed",
+      "tradingDate": "2026-12-04",
+      "sessionNote": "2026-12-05 为周末常规休市",
+      "closedReason": "2026-12-05 为周末常规休市",
+      "indices": [],
+      "sectors": [],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券、东方财富行业板块收盘统计"
+    },
+    {
+      "key": "us",
+      "label": "美股",
+      "english": "US EQUITIES",
+      "status": "closed",
+      "tradingDate": "2026-12-04",
+      "sessionNote": "2026-12-05 为周末常规休市",
+      "closedReason": "2026-12-05 为周末常规休市",
+      "indices": [],
+      "sectors": [],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价"
+    },
+    {
+      "key": "hk",
+      "label": "港股",
+      "english": "HONG KONG",
+      "status": "closed",
+      "tradingDate": "2026-12-04",
+      "sessionNote": "2026-12-05 为周末常规休市",
+      "closedReason": "2026-12-05 为周末常规休市",
+      "indices": [],
+      "sectors": [],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券、东方财富恒生行业分类指数收盘数据"
+    }
+  ],
+  "editionDate": "2026-12-06",
+  "archivedFrom": "https://github.com/shakenreally-dot/morning-briefing/blob/d50af47bb85a12d1acdfb3370119de0a7df1d194/public/data/market.json",
+  "missingMarkets": []
+}

@@ -1,0 +1,90 @@
+{
+  "asOfDate": "2026-11-30",
+  "generatedAt": "2026-12-01T14:49+08:00",
+  "markets": [
+    {
+      "key": "us",
+      "label": "美股",
+      "english": "US EQUITIES",
+      "status": "open",
+      "tradingDate": "2026-11-30",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "indices": [
+        {
+          "name": "纳斯达克",
+          "symbol": "IXIC",
+          "close": "24,479.21",
+          "change": "+349.71",
+          "pct": 1.45
+        },
+        {
+          "name": "标普 500",
+          "symbol": "SPX",
+          "close": "7,344.73",
+          "change": "+47.24",
+          "pct": 0.65
+        },
+        {
+          "name": "道琼斯",
+          "symbol": "DJI",
+          "close": "50,823.73",
+          "change": "+48.79",
+          "pct": 0.1
+        },
+        {
+          "name": "纳斯达克 100",
+          "symbol": "NDX",
+          "close": "27,065.43",
+          "change": "+339.04",
+          "pct": 1.27
+        }
+      ],
+      "sectors": [
+        {
+          "name": "半导体",
+          "code": "SMH",
+          "pct": 2.08
+        },
+        {
+          "name": "通讯服务",
+          "code": "XLC",
+          "pct": 1.66
+        },
+        {
+          "name": "信息技术",
+          "code": "XLK",
+          "pct": 1.06
+        },
+        {
+          "name": "能源板块",
+          "code": "XLE",
+          "pct": 0.89
+        },
+        {
+          "name": "工业制造",
+          "code": "XLI",
+          "pct": 0.84
+        },
+        {
+          "name": "非必需消费",
+          "code": "XLY",
+          "pct": 0.27
+        },
+        {
+          "name": "医疗保健",
+          "code": "XLV",
+          "pct": -0.49
+        }
+      ],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价"
+    }
+  ],
+  "editionDate": "2026-12-01",
+  "archivedFrom": "https://github.com/shakenreally-dot/morning-briefing/blob/f38d665add5f002089626e6bb730e41f93ae224d/public/data/market.json",
+  "missingMarkets": [
+    "cn",
+    "hk"
+  ]
+}

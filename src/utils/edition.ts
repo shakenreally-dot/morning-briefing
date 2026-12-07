@@ -201,6 +201,17 @@ function storyRankScore(story: Story, index: number): [number, number, number, n
   return [frontRank, -importance, -priority, -score, index];
 }
 
+export function sortDailyStories(stories: Story[]): Story[] {
+  return [...stories].sort((first, second) => {
+    const a = first.newsJudgment;
+    const b = second.newsJudgment;
+    return (b?.impact ?? second.importance ?? 0) - (a?.impact ?? first.importance ?? 0) ||
+      Number(first.section === 'C1') - Number(second.section === 'C1') ||
+      (second.priority ?? 0) - (first.priority ?? 0) ||
+      second.published.localeCompare(first.published);
+  });
+}
+
 function compareRankTuple(
   a: [number, number, number, number, number],
   b: [number, number, number, number, number],

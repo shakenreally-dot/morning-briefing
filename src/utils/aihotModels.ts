@@ -64,7 +64,14 @@ export interface CompanyUpdate {
   publishedAt: string;
   url: string;
   sourceName: string;
-  summary?: string;
+}
+
+export interface CompanyMilestone {
+  title: string;
+  date: string;
+  url: string;
+  sourceName: string;
+  category?: string;
 }
 
 export interface ModelCompany {
@@ -74,6 +81,8 @@ export interface ModelCompany {
   sourceUrl?: string;
   status: 'available' | 'unavailable';
   updates: CompanyUpdate[];
+  timeline: CompanyMilestone[];
+  updatedAt?: string;
   stats?: { recentCount: number; windowDays: number };
 }
 
@@ -204,7 +213,20 @@ function getCompanyUpdate(value: unknown): CompanyUpdate[] {
   const sourceName = str(fields.sourceName);
   const publishedAt = date(fields.publishedAt);
   if (!title || !url || !sourceName || !publishedAt) return [];
-  return [{ title, url, sourceName, publishedAt, summary: str(fields.summary) }];
+  return [{ title, url, sourceName, publishedAt }];
+}
+
+function getMilestone(value: unknown): CompanyMilestone[] {
+  const fields = record(value);
+  const title = str(fields.title);
+  const url = safeLink(str(fields.url));
+  const sourceName = str(fields.sourceName);
+  const stamp = str(fields.date);
+  if (!title || !url || !sourceName || !stamp || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(stamp)) return [];
+  const fullDate = stamp.length === 4 ? `${stamp}-01-01` : stamp.length === 7 ? `${stamp}-01` : stamp;
+  const parsed = new Date(fullDate);
+  if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== fullDate) return [];
+  return [{ title, url, sourceName, date: stamp, category: str(fields.category) }];
 }
 
 function getCompany(value: unknown): ModelCompany[] {
@@ -222,6 +244,9 @@ function getCompany(value: unknown): ModelCompany[] {
     : [];
   return [{
     id, name, updates,
+    timeline: verified ? list(fields.timeline).flatMap(getMilestone)
+      .sort((first, second) => second.date.localeCompare(first.date)) : [],
+    updatedAt: date(fields.updatedAt),
     region: fields.region,
     sourceUrl: safeLink(str(fields.sourceUrl)),
     status: verified ? 'available' : 'unavailable',

@@ -1,0 +1,58 @@
+{
+  "reviewedAt": "2026-12-07",
+  "entries": [
+    {
+      "title": "MiniMax M4 正式发布，旗舰模型首先上线 MiniMax Code",
+      "url": "https://platform.minimax.io/docs/release-notes/models#:~:text=MiniMax%20M4",
+      "source": "MiniMax",
+      "source_id": "minimax-models",
+      "section_name": "官方模型发布日志",
+      "sourceLocator": "Dec. 3, 2026 · MiniMax M4",
+      "role": "公司公告",
+      "topic": "AI",
+      "region": "国内",
+      "published": "2026-12-03T21:43+08:00",
+      "exact_time": true,
+      "weight": 5,
+      "snippet": "MiniMax 在 12 月 3 日的官方发布记录中列出旗舰模型 M4。当天 21:43，IT 之家已报道该模型首先上线 MiniMax Code。这里按最早核到的报道时间归刊，厂商日志仅标日期。",
+      "references": [
+        {"label": "MiniMax 官方发布日志", "url": "https://platform.minimax.io/docs/release-notes/models", "angle": "Dec. 3, 2026 · New Open-Weight Flagship"},
+        {"label": "IT之家 · 当晚报道", "url": "https://www.ithome.com/0/103/6619.htm", "publishedAt": "2026-12-03T21:43+08:00", "angle": "并首发上线 MiniMax Code"}
+      ]
+    },
+    {
+      "title": "Artificial Analysis 评测 MiniMax M4，智能指数为 47 分",
+      "url": "https://artificialanalysis.ai/models/minimax-m4",
+      "source": "Artificial Analysis",
+      "source_id": "aihot-originals",
+      "section_name": "独立评测",
+      "sourceLocator": "Artificial Analysis Intelligence Index",
+      "role": "独立评测",
+      "topic": "AI",
+      "region": "海外",
+      "published": "2026-12-05T04:27+08:00",
+      "exact_time": true,
+      "weight": 5,
+      "snippet": "Artificial Analysis 公布了 MiniMax M4 的独立评测。该模型在其 Intelligence Index 上得 47 分，完成每个指数任务的平均费用为 1.74 美元。这一数值采用该机构的测试口径。",
+      "references": [
+        {"label": "Artificial Analysis · 评测原页", "url": "https://artificialanalysis.ai/models/minimax-m4", "angle": "Cost per Intelligence Index task"},
+        {"label": "Artificial Analysis · 结果发布", "url": "https://x.com/ArtificialAnlys/status/2128949346867843393", "publishedAt": "2026-12-05T04:27+08:00", "angle": "Artificial Analysis Intelligence Index"}
+      ]
+    },
+    {
+      "title": "MiniMax M4 伙伴日披露研发调整，闫俊杰解释公司为何重组团队",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34640090",
+      "source": "澎湃新闻",
+      "source_id": "verified-public-report",
+      "section_name": "伙伴日现场报道",
+      "sourceLocator": "12月6日，在MiniMax2026伙伴日上",
+      "role": "报道",
+      "topic": "AI",
+      "region": "国内",
+      "published": "2026-12-06T15:26+08:00",
+      "exact_time": true,
+      "weight": 4,
+      "snippet": "在 12 月 6 日的伙伴日，MiniMax CEO 闫俊杰回顾了 M3 到 M4 的研发调整。据澎湃新闻现场报道，他表示公司重整了团队、技术和基础设施，让各部门共同参与模型研发。他还介绍了 M4 的强化学习阶段，并披露了下一版的算力投入计划。"
+    }
+  ]
+}

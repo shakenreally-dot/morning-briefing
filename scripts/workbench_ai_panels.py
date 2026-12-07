@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import unescape
 import json
 from math import isfinite
@@ -67,6 +67,9 @@ USD = re.compile(r"\$\s*(" + FULL_NUMBER + r")")
 CNY = re.compile(r"[¥￥]\s*(" + FULL_NUMBER + r")")
 TOPIC_ARTICLE = re.compile(r'<article\b[^>]*\bdata-item-id="[^"]+"[^>]*>(.*?)</article>', re.DOTALL)
 TOPIC_CATEGORIES = {"ai-models", "ai-products", "industry", "paper"}
+TOPIC_TIMELINE = re.compile(r'<div\b[^>]*\baria-label="大事记时间轴"[^>]*>(.*?)</ol>', re.DOTALL)
+TOPIC_YEAR_MARK = re.compile(r'<li\b[^>]*grid-column:(\d+)"[^>]*>\s*(\d{4})\s*</li>')
+TOPIC_EVENT_DATE = re.compile(r"(?:(\d{4})年)?(?:(\d{1,2})月)?(?:(\d{1,2})日)?")
 
 
 class PanelCache(AihotCache):
@@ -74,10 +77,10 @@ class PanelCache(AihotCache):
 
     def __init__(self, path: Path, **kwargs):
         super().__init__(path, **kwargs)
-        if self.state.get("topicVersion") != 2:
+        if self.state.get("topicVersion") != 3:
             self.entries = {route: payload for route, payload in self.entries.items()
                             if not route.startswith("/topics/")}
-            self.state.update(entries=self.entries, topicVersion=2)
+            self.state.update(entries=self.entries, topicVersion=3)
 
     def _fallback(self, route: str, record: dict):
         if self.now < record.get("checkAfter", 0) and not record.get("failures"):
@@ -234,6 +237,80 @@ def item_headline(raw: bytes) -> dict:
     return {"title": title, "url": url}
 
 
+def timeline_date(value: str, marker_year: int | None) -> str:
+    match = TOPIC_EVENT_DATE.fullmatch(value)
+    if not match or not any(match.groups()):
+        return ""
+    explicit_year, month, day = match.groups()
+    year = int(explicit_year) if explicit_year else marker_year
+    if year is None or (day and not month):
+        return ""
+    try:
+        stamp_date = date(year, int(month or 1), int(day or 1)).isoformat()
+    except ValueError:
+        return ""
+    return stamp_date if day else stamp_date[:7] if month else stamp_date[:4]
+
+
+def topic_milestones(document: str) -> list[dict]:
+    region = TOPIC_TIMELINE.search(document)
+    if not region:
+        return []
+    timeline = region[1]
+    year_markers = sorted((int(column), int(year)) for column, year in TOPIC_YEAR_MARK.findall(timeline))
+    events = []
+    for attrs, body in re.findall(r"<a\b([^>]*)>(.*?)</a>", timeline, re.DOTALL):
+        href = re.search(r'\bhref="([^"]+)"', attrs)
+        column = re.search(r"grid-column:(\d+)", attrs)
+        time = re.search(r'class="hidden sm:inline">([^<]+)</span>\s*</span>\s*<span\b[^>]*>([^<]+)</span>', body)
+        label = re.search(r'<span\b[^>]*class="[^"]*\bline-clamp-2\b[^"]*"[^>]*>(.*)$', body, re.DOTALL)
+        if not all((href, column, time, label)):
+            continue
+        year = next((year for position, year in reversed(year_markers) if position <= int(column[1])), None)
+        when = timeline_date(html_text(time[1]), year)
+        title_attr = re.search(r'\btitle="([^"]+)"', attrs)
+        title = html_text(title_attr[1] if title_attr else label[1]).removesuffix("（站外原文）").strip()
+        url = urljoin(AIHOT, unescape(href[1]))
+        parsed = urlsplit(url)
+        if not (when and title and parsed.scheme == "https" and parsed.hostname and not parsed.username):
+            continue
+        events.append({"title": title, "date": when, "url": url, "category": html_text(time[2]),
+                       "sourceName": "AIHOT 大事记" if parsed.hostname == "aihot.news" else
+                       parsed.hostname.removeprefix("www.")})
+    return events
+
+
+def event_identity(title: str) -> str:
+    return re.sub(r"[\W_]+", "", title.casefold())
+
+
+def company_timeline(milestones: list[dict], updates: list[dict], latest_day: str) -> list[dict]:
+    events = []
+    identities = set()
+    headline_dates = {}
+    for row in milestones:
+        identity = (row["date"], row["url"])
+        normalized = event_identity(row["title"])
+        labels = headline_dates.setdefault(row["date"], set())
+        if row["date"] <= latest_day and normalized and normalized not in labels and identity not in identities:
+            events.append(row)
+            labels.add(normalized)
+            identities.add(identity)
+    for row in updates:
+        published = moment(row["publishedAt"])
+        when = published.astimezone(SHANGHAI).date().isoformat()
+        normalized = event_identity(row["title"])
+        identity = (when, row["url"])
+        labels = headline_dates.setdefault(when, set())
+        if when > latest_day or not normalized or normalized in labels or identity in identities:
+            continue
+        events.append({"title": row["title"], "date": when, "url": row["url"], "sourceName": row["sourceName"],
+                       "category": "专题动态"})
+        labels.add(normalized)
+        identities.add(identity)
+    return sorted(events, key=lambda event: event["date"], reverse=True)
+
+
 def topic_snapshot(raw: bytes) -> dict:
     document = raw.decode("utf-8")
     collection = structured_page(document, "CollectionPage")
@@ -256,12 +333,12 @@ def topic_snapshot(raw: bytes) -> dict:
         elif link := re.search(r'<p\b[^>]*>\s*<a\b[^>]*href="(/items/[\w-]+)"', article):
             # Inline cards link a body excerpt rather than printing an article headline.
             inline.setdefault(link[1], {**fields, "url": AIHOT + link[1]})
-    newest = sorted(updates.values(), key=lambda row: row["publishedAt"], reverse=True)[:COMPANY_UPDATE_LIMIT]
-    output = {"updates": newest}
+    newest = sorted(updates.values(), key=lambda row: row["publishedAt"], reverse=True)
+    output = {"updates": newest, "milestones": topic_milestones(document)}
     if inline:
         candidate = max((row for path, row in inline.items() if path not in updates),
                         key=lambda row: row["publishedAt"], default=None)
-        if candidate and (len(newest) < COMPANY_UPDATE_LIMIT or candidate["publishedAt"] >= newest[-1]["publishedAt"]):
+        if candidate:
             output["inlineUpdate"] = candidate
     if when := moment(collection.get("dateModified")):
         output["updatedAt"] = stamp(when)
@@ -300,7 +377,9 @@ def compile_panels(cache: PanelCache | None, *, now: datetime | None = None) -> 
     resources += [(f"/topics/{slug}", "text/html", topic_snapshot) for slug, _, _ in COMPANIES]
     received = {}
     headlines = {}
-    edge = (now or datetime.now(timezone.utc)) - timedelta(days=COMPANY_WINDOW_DAYS)
+    current = now or datetime.now(timezone.utc)
+    edge = current - timedelta(days=COMPANY_WINDOW_DAYS)
+    latest_day = current.astimezone(SHANGHAI).date().isoformat()
     if cache is not None:
         with ThreadPoolExecutor(max_workers=4) as pool:
             received = dict(pool.map(read, resources))
@@ -351,7 +430,7 @@ def compile_panels(cache: PanelCache | None, *, now: datetime | None = None) -> 
         topic = received.get(route)
         company = {"id": slug, "name": name, "region": region, "sourceUrl": AIHOT + route}
         if topic is None:
-            companies.append({**company, "status": "unavailable", "updates": []})
+            companies.append({**company, "status": "unavailable", "updates": [], "timeline": []})
             continue
         updates = [row for row in topic["updates"] if moment(row["publishedAt"]) >= edge]
         if candidate := topic.get("inlineUpdate"):
@@ -360,7 +439,9 @@ def compile_panels(cache: PanelCache | None, *, now: datetime | None = None) -> 
                 updates.append({**candidate, "title": detail["title"]})
         updates.sort(key=lambda row: row["publishedAt"], reverse=True)
         metadata = {field: topic[field] for field in ("stats", "updatedAt") if field in topic}
-        companies.append({**company, **metadata, "status": "available", "updates": updates[:COMPANY_UPDATE_LIMIT]})
+        timeline = company_timeline(topic.get("milestones", []), updates, latest_day)
+        companies.append({**company, **metadata, "status": "available",
+                          "updates": updates[:COMPANY_UPDATE_LIMIT], "timeline": timeline})
     board = {"source": {"name": "AIHOT", "url": AIHOT + BOARD, "methodUrl": AIHOT + RULES,
                         "sourcesUrl": AIHOT + BENCHMARK_SOURCES, "priceUrl": AIHOT + PRICE_ROUTE},
              "status": group_status(categories), **latest_update(categories), "categories": categories}

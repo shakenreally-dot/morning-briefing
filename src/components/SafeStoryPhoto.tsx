@@ -51,6 +51,22 @@ function photoPhrase(value: string) {
   return value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 }
 
+export function selectEditorialPhoto<T extends Partial<Pick<StoryMedia, 'src' | 'caption' | 'credit' | 'sourceUrl' | 'rightsUrl' | 'rightsLabel' | 'preview' | 'aspect' | 'editorialValue'>>>(
+  photo: T | undefined,
+  surface: 'lead' | 'feed' | 'detail',
+): T | undefined {
+  if (!photo?.src || !photo.caption || !photo.credit || !safeLink(photo.sourceUrl)) return undefined;
+  const licensed = Boolean(photo.rightsLabel && safeLink(photo.rightsUrl));
+  if (!licensed && !photo.preview) return undefined;
+  const value = photo.editorialValue;
+  if (value) {
+    if (value.placement === 'omit' || (surface === 'lead' && value.placement !== 'large')) return undefined;
+    return photo;
+  }
+  if (surface === 'lead' && (!licensed || photo.aspect === 'portrait' || /资料照|资料图|示意图|示意照/u.test(photo.caption))) return undefined;
+  return photo;
+}
+
 export function photosByParagraph(
   paragraphs: string[],
   photos: StoryMedia[] = [],
@@ -59,6 +75,7 @@ export function photosByParagraph(
   const byParagraph = new Map<number, StoryMedia[]>();
   const used = new Set<string>();
   for (const photo of photos) {
+    if (!selectEditorialPhoto(photo, 'detail')) continue;
     const match = photo.afterText;
     if (used.has(photo.src)) continue;
     let index = match ? paragraphs.findIndex((paragraph) => paragraph.includes(match)) : -1;

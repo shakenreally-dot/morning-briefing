@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from news_desk import evidence_timeline, finalize_impact, model_relation
+
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -105,7 +107,7 @@ def _canonical_url(url: str) -> str:
         for key, value in parse_qsl(parts.query, keep_blank_values=True)
         if key.lower() not in TRACKING and not key.lower().startswith(("utm_", "syn-"))
     ]
-    return urlunsplit(("https", parts.netloc.lower().removeprefix("www."), parts.path.rstrip("/"), urlencode(sorted(query)), ""))
+    return urlunsplit(("https", parts.netloc.lower().removeprefix("www."), parts.path.rstrip("/"), urlencode(sorted(query)), parts.fragment if parts.fragment.startswith(":~:text=") else ""))
 
 
 def story_sources(story: dict) -> list[dict]:
@@ -518,7 +520,14 @@ def _semantic_plan(
 
 
 def _decision(story: dict, prior: dict, a: _Profile, b: _Profile, plan: _EditorialPlan) -> tuple[str, str, float]:
+    model = model_relation(story, prior)
+    if model:
+        return model
     fallback = _match_pair(story, prior, a, b)
+    mandatory = (story.get("newsJudgment") or {}).get("required") or (prior.get("newsJudgment") or {}).get("required")
+    if mandatory and fallback[2] < 100:
+        # Keep a verified launch unless the same model/launch or exact article is established.
+        return "independent", "已核实的旗舰首发缺少同一发布的证据。", 0
     if fallback[2] == 100 or a.family == "research" or b.family == "research":
         return fallback
     ids = frozenset((_story_id(story), _story_id(prior)))
@@ -705,6 +714,9 @@ def merge_stories(stories: Iterable[dict], *, issue_date: str | None = None) -> 
         set(aliases) | {primary_id},
     )
     output = dict(main)
+    judgments = [item["newsJudgment"] for item in group if item.get("newsJudgment")]
+    if judgments:
+        output["newsJudgment"] = max(judgments, key=lambda j: (j["required"], j["impact"]))
     output.pop("_articleEvidence", None)
     output["id"] = primary_id
     output["eventId"] = _text(anchor.get("eventId")) or _story_id(anchor)
@@ -845,6 +857,10 @@ def edit_events(
         ranked_links.sort(key=lambda row: (row[0], row[1]), reverse=True)
         links.extend(row[2] for row in ranked_links[:3])
         story["relatedEvents"] = _unique_links(links, set(story.get("aliases") or ()) | {story["id"]})
+    for story in visible:
+        finalize_impact(story)
+        if story.get("section") == "C1" or (story.get("newsJudgment") or {}).get("series"):
+            story["evidenceTimeline"] = evidence_timeline(story, [*archive, *visible])
     return visible
 
 

@@ -6,7 +6,7 @@
   "since": "2026-12-02T18:07+08:00",
   "publish": "2026-12-04T10:00+08:00",
   "issueNumber": "第 008 期",
-  "storyCount": 24,
+  "storyCount": 25,
   "events": [
     {
       "id": "6c88cc0705e85188",
@@ -32,7 +32,14 @@
         "src": "./media/2026-12-04_6c88cc0705e85188.png",
         "caption": "黄仁勋国会作证称英伟达未向转移客户售芯",
         "credit": "图源：TechCrunch",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-04",
       "eventId": "8a42104fdb3c5541",
@@ -104,7 +111,14 @@
         "src": "./media/2026-12-04_c27e2e92c90b8d93.jpg",
         "caption": "伊朗威胁报复地区能源设施",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-04",
       "eventId": "c27e2e92c90b8d93",
@@ -116,7 +130,16 @@
           "angle": "伊朗威胁报复地区能源设施"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-04",
+          "text": "当日公开报道：伊朗威胁报复地区能源设施",
+          "url": "https://www.cnbc.com/2026/12/03/iran-war-trump-hormuz-oil-.html",
+          "locator": "Iran threatens to retaliate regionwide if its energy sites are hit",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "7b65c76202369a6a",
@@ -207,7 +230,14 @@
         "src": "./media/2026-12-04_a2172da45cf64e95.png",
         "caption": "比特币因数字安全警告跌至两年低点",
         "credit": "图源：新浪财经",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-04",
       "eventId": "a2172da45cf64e95",
@@ -412,7 +442,16 @@
           "angle": "加沙强降雨致洪水，数千家庭流离失所"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-03",
+          "text": "当日公开报道：加沙强降雨致洪水，数千家庭流离失所",
+          "url": "https://www.bbc.co.uk/news/articles/ckx28y0zd5ero?at_medium=RSS&at_campaign=rss",
+          "locator": "Boy drowns and thousands displaced in Gaza as heavy rain causes more flooding",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "e371d90fc56ed95e",
@@ -444,7 +483,16 @@
           "angle": "叙海军高官在沙特演习中身亡"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-04",
+          "text": "当日公开报道：叙海军高官在沙特演习中身亡",
+          "url": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss",
+          "locator": "Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attac",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "e6df5e6c477acd58",
@@ -470,7 +518,14 @@
         "src": "./media/2026-12-04_e6df5e6c477acd58.jpg",
         "caption": "黄仁勋国会作证未能说服参议员",
         "credit": "图源：华尔街日报",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-04",
       "eventId": "e6df5e6c477acd58",
@@ -524,7 +579,14 @@
         "src": "./media/2026-12-04_d9d24f305d3579a8.jpg",
         "caption": "金价涨近3%比特币因加密安全警告下挫",
         "credit": "图源：CNBC",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-04",
       "eventId": "d9d24f305d3579a8",
@@ -562,7 +624,14 @@
         "src": "./media/2026-12-04_845428efb4907e59.jpg",
         "caption": "鲁比奥告诉北约官员俄方对乌和平不认真",
         "credit": "图源：华尔街日报",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-04",
       "eventId": "845428efb4907e59",
@@ -574,7 +643,16 @@
           "angle": "鲁比奥告诉北约官员俄方对乌和平不认真"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-04",
+          "text": "当日公开报道：鲁比奥告诉北约官员俄方对乌和平不认真",
+          "url": "https://www.wsj.com/world/rubio-told-nato-officials-russia-isnt-serious-about-peace-in-ukraine-8d4afd14?mod=rss_worldnews",
+          "locator": "Rubio Told NATO Officials Russia Isn’t Serious About Peace in Ukraine",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "92d8d18dab6c27bb",
@@ -600,7 +678,14 @@
         "src": "./media/2026-12-04_92d8d18dab6c27bb.jpg",
         "caption": "加沙医院燃料短缺威胁透析患者",
         "credit": "图源：半岛电视台",
-        "aspect": "wide"
+        "aspect": "wide",
+        "editorialValue": {
+          "relevance": 0,
+          "information": 0,
+          "quality": 0,
+          "placement": "omit",
+          "reason": "缺少图片出处或使用依据。"
+        }
       },
       "issueDate": "2026-12-04",
       "eventId": "92d8d18dab6c27bb",
@@ -612,7 +697,16 @@
           "angle": "加沙医院燃料短缺威胁透析患者"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-04",
+          "text": "当日公开报道：加沙医院燃料短缺威胁透析患者",
+          "url": "https://www.aljazeera.com/news/2026/12/3/gaza-hospitals-face-fuel-crisis-as-patients-lives-hang-in-the-balance?traffic_source=rss",
+          "locator": "Gaza hospitals face fuel crisis as patients’ lives hang in the balance",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "f43581ba71d5cd4c",
@@ -643,7 +737,16 @@
           "angle": "最高法院驳回缅因家长疫苗宗教豁免请求"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-04",
+          "text": "当日公开报道：最高法院驳回缅因家长疫苗宗教豁免请求",
+          "url": "https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs",
+          "locator": "Supreme Court rules against parent challenging state vaccine laws on religious g",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "85e47cd61dacc1c7",
@@ -706,7 +809,16 @@
           "angle": "法英称引发克宫威胁的通话记录系伪造"
         }
       ],
-      "relatedEvents": []
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-04",
+          "text": "当日公开报道：法英称引发克宫威胁的通话记录系伪造",
+          "url": "https://www.wsj.com/world/russia/moscow-threatens-the-west-over-a-call-the-u-k-and-france-say-didnt-happen-2fdfb24c?mod=rss_worldnews",
+          "locator": "Moscow Threatens the West Over a Call the U.K. and France Say Didn’t Happen",
+          "kind": "development"
+        }
+      ]
     },
     {
       "id": "242574acc4961a74",
@@ -893,6 +1005,68 @@
         }
       ],
       "relatedEvents": []
+    },
+    {
+      "id": "64470470e3396d0f",
+      "title": "MiniMax M4 正式发布，旗舰模型首先上线 MiniMax Code",
+      "topic": "AI",
+      "region": "国内",
+      "role": "公司公告",
+      "published": "2026-12-03T21:43+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 4,
+      "summary": "MiniMax 在 12 月 3 日的官方发布记录中列出旗舰模型 M4。当天 21:43，IT 之家已报道该模型首先上线 MiniMax Code。这里按最早核到的报道时间归刊，厂商日志仅标日期。",
+      "authority": {
+        "label": "MiniMax · 官方模型发布日志",
+        "url": "https://platform.minimax.io/docs/release-notes/models#:~:text=MiniMax%20M4",
+        "keyword": "Dec. 3, 2026 · MiniMax M4"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "flagship-release",
+        "impact": 4,
+        "reason": "厂商原文确认具体型号发布并说明旗舰定位。",
+        "required": true,
+        "series": "minimaxm4"
+      },
+      "sources": [
+        {
+          "label": "MiniMax 官方发布日志",
+          "url": "https://platform.minimax.io/docs/release-notes/models",
+          "angle": "Dec. 3, 2026 · New Open-Weight Flagship"
+        },
+        {
+          "label": "IT之家 · 当晚报道",
+          "url": "https://www.ithome.com/0/103/6619.htm",
+          "publishedAt": "2026-12-03T21:43+08:00",
+          "angle": "并首发上线 MiniMax Code"
+        },
+        {
+          "label": "MiniMax · 官方模型发布日志",
+          "url": "https://platform.minimax.io/docs/release-notes/models#:~:text=MiniMax%20M4",
+          "publishedAt": "2026-12-03T21:43+08:00",
+          "angle": "MiniMax M4 正式发布，旗舰模型首先上线 MiniMax Code"
+        }
+      ],
+      "replay": {
+        "label": "历史补编",
+        "asOf": "2026-12-07"
+      },
+      "issueDate": "2026-12-04",
+      "eventId": "64470470e3396d0f",
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-03",
+          "text": "当日公开报道：MiniMax M4 正式发布，旗舰模型首先上线 MiniMax Code",
+          "url": "https://platform.minimax.io/docs/release-notes/models#:~:text=MiniMax%20M4",
+          "locator": "Dec. 3, 2026 · MiniMax M4",
+          "kind": "development"
+        }
+      ]
     }
   ],
   "sources": [

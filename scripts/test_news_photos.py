@@ -64,3 +64,22 @@ class NewsPhotoTest(TestCase):
         self.assertEqual(len(figures), 1)
         self.assertTrue(figures[0]["src"].endswith("open-gate.jpg"))
         self.assertIn("second boarding gate", figures[0]["afterSource"])
+
+    def test_newsroom_preview_checks_scene_and_allows_labeled_archival_buildings(self):
+        title = "Gaza ceasefire conference opened in Doha today"
+        def preview(alt, headline=title):
+            markup = f"""
+            <meta property="og:type" content="article"><meta property="og:title" content="{headline}">
+            <meta property="og:image" content="/photographs/meeting.jpg"><meta property="og:image:alt" content="{alt}">
+            <meta property="og:image:width" content="1200"><meta property="og:image:height" content="800">
+            <meta property="article:published_time" content="2026-12-07T07:00:00+08:00">"""
+            return primary_photos(markup, ARTICLE, headline, "Newsroom")[0]
+        for unrelated in ("Gaza ceasefire conference in 2009","Gaza ceasefire conference held in Berlin",
+                          "Gaza ceasefire conference shared a photo on social media"):
+            with self.subTest(unrelated=unrelated):
+                self.assertIsNone(preview(unrelated))
+        self.assertEqual(preview("Gaza ceasefire conference held in Doha")["editorialValue"]["placement"], "large")
+        building = preview("European Central Bank headquarters in Frankfurt, file photo from 2019.",
+                           "European Central Bank announced its rate decision today")
+        self.assertEqual(building["editorialValue"]["placement"], "small")
+        self.assertIn("2019",building["caption"])

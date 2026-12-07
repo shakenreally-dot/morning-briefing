@@ -1,11 +1,10 @@
-import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { ArrowLeft, ArrowUpRight, RefreshCw, Search } from 'lucide-react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { ArrowLeft, ArrowUpRight, Clock3, RefreshCw, Search, X } from 'lucide-react';
 import {
   AIHOT_LEADERBOARD,
   MODEL_CATEGORIES,
   readModelCompanies,
   readModelLeaderboard,
-  type CompanyUpdate,
   type ModelCategory,
   type ModelCompany,
   type RankedModel,
@@ -24,10 +23,47 @@ const priceColumns = [
   { key: 'input', label: '输入价格', compact: '输入' },
   { key: 'output', label: '输出价格', compact: '输出' },
 ] as const;
-const regions = [
-  { id: 'CN', label: '中国' },
-  { id: 'US', label: '美国' },
-] as const;
+const companyMarks: Record<string, string> = {
+  openai: 'openai.svg',
+  anthropic: 'anthropic.svg',
+  google: 'google-color.svg',
+  meta: 'meta-color.svg',
+  microsoft: 'microsoft-color.svg',
+  nvidia: 'nvidia-color.svg',
+  xai: 'xai.svg',
+  qwen: 'qwen-color.svg',
+  deepseek: 'deepseek-color.svg',
+  kimi: 'moonshot.svg',
+  minimax: 'minimax-color.svg',
+  zhipu: 'zhipu-color.svg',
+  'hugging-face': 'huggingface-color.svg',
+  cursor: 'cursor.svg',
+  openrouter: 'openrouter-color.svg',
+};
+const providerMarks: Record<string, string> = {
+  alibaba: companyMarks.qwen,
+  amazon: 'nova-color.svg',
+  anthropic: 'claude-color.svg',
+  deepseek: companyMarks.deepseek,
+  google: 'gemini-color.svg',
+  meta: companyMarks.meta,
+  microsoft: companyMarks.microsoft,
+  minimax: companyMarks.minimax,
+  'moonshot ai': 'kimi-color.svg',
+  nvidia: companyMarks.nvidia,
+  openai: companyMarks.openai,
+  tencent: 'tencent-color.svg',
+  'thinking machines lab': 'thinking-machines.png',
+  xiaomi: 'xiaomimimo.svg',
+  'z.ai': 'zai.svg',
+  xai: 'grok.svg',
+};
+const brandDirectory = './media/model-brands/';
+
+function BrandMark({ asset }: { asset?: string }) {
+  if (!asset) return null;
+  return <span className="models-brand-mark" aria-hidden="true"><img src={brandDirectory + asset} alt="" /></span>;
+}
 
 type FeedResult<T> = {
   data?: T | null;
@@ -110,7 +146,7 @@ function RankingTable({
               <small>每百万 Token</small>
             </th>
           ))}
-          <th scope="col" className="models-score">AIHOT 评分</th>
+          <th scope="col" className="models-score">评分</th>
         </tr>
       </thead>
       <tbody>
@@ -125,8 +161,13 @@ function RankingTable({
             <tr key={`${model.rank}-${model.model}`}>
               <td className="models-number">{model.rank}</td>
               <th scope="row">
-                {model.modelUrl ? <OutLink href={model.modelUrl}>{model.model}</OutLink> : model.model}
-                {model.provider && <small className="models-muted">{model.provider}</small>}
+                <div className="models-name">
+                  <BrandMark asset={/^hunyuan/i.test(model.model) ? 'hunyuan-color.svg' : providerMarks[model.provider.toLowerCase()]} />
+                  <div>
+                    {model.modelUrl ? <OutLink href={model.modelUrl}>{model.model}</OutLink> : model.model}
+                    {model.provider && <small className="models-muted">{model.provider}</small>}
+                  </div>
+                </div>
                 <div className="models-compact-fields">
                   {model.releaseDate && <time dateTime={model.releaseDate}>上线 {model.releaseDate.slice(0, 10)}</time>}
                   <ModelCoverage coverage={model.coverage} />
@@ -258,40 +299,130 @@ function CategoryPanel({
   );
 }
 
-function UpdateItem({ update, showSummary = false }: { update: CompanyUpdate; showSummary?: boolean }) {
-  return (
-    <div className="models-update">
-      <OutLink href={update.url} className="models-update-title">{update.title}</OutLink>
-      {showSummary && update.summary && update.summary !== update.title && <p>{update.summary}</p>}
-      <div className="models-meta">
-        <span>{update.sourceName}</span>
-        <time dateTime={update.publishedAt}>{formatFlexibleTime(update.publishedAt)}</time>
-      </div>
-    </div>
-  );
-}
-
 function CompanyCard({ company }: { company: ModelCompany }) {
-  const [latest, ...earlier] = company.updates;
+  const [open, setOpen] = useState<'hover' | 'focus' | 'explicit'>();
+  const [placement, setPlacement] = useState({ above: false, alignEnd: false });
+  const card = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const headingId = `company-heading-${company.id}`;
+  const panelId = `company-timeline-${company.id}`;
+
+  function show(reason: 'hover' | 'focus' | 'explicit') {
+    if (!company.timeline.length) return;
+    const bounds = card.current?.getBoundingClientRect();
+    if (bounds) {
+      setPlacement({
+        above: window.innerHeight - bounds.bottom < 345 && bounds.top > 300,
+        alignEnd: window.innerWidth - bounds.left < 340,
+      });
+    }
+    setOpen(reason);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (event.target instanceof Node && card.current?.contains(event.target)) return;
+      setOpen(undefined);
+    }
+    function escape(event: globalThis.KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (panel.current?.contains(document.activeElement)) trigger.current?.focus();
+      setOpen(undefined);
+    }
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+
   return (
-    <article className="models-company-card">
-      <h4>{company.sourceUrl ? <OutLink href={company.sourceUrl}>{company.name}</OutLink> : company.name}</h4>
-      {latest ? (
-        <>
-          <UpdateItem update={latest} showSummary />
-          {earlier.length > 0 && (
-            <details className="models-company-more">
-              <summary>更多动态（{earlier.length}）</summary>
-              {earlier.map((update) => <UpdateItem key={update.url} update={update} />)}
-            </details>
-          )}
-        </>
-      ) : (
-        <p className="models-muted">
-          {company.status === 'available' ? '暂无入选动态。' : '暂无已核验动态。'}
-        </p>
+    <article
+      ref={card}
+      className="models-company-card"
+      aria-labelledby={headingId}
+      data-timeline-open={open ? 'true' : undefined}
+      onPointerEnter={(event) => {
+        if (!open && event.pointerType === 'mouse' && matchMedia('(hover: hover)').matches) show('hover');
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse' && open !== 'focus' && !panel.current?.contains(document.activeElement)) {
+          setOpen(undefined);
+        }
+      }}
+      onFocus={(event) => {
+        if (event.target === trigger.current && event.target.matches(':focus-visible') && !open) show('focus');
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget) &&
+            (open === 'focus' || !event.currentTarget.matches(':hover'))) setOpen(undefined);
+      }}
+    >
+      <div className="models-company-heading">
+        <h3 id={headingId}>
+          <BrandMark asset={companyMarks[company.id]} />
+          {company.sourceUrl ? <OutLink href={company.sourceUrl}>{company.name}</OutLink> : company.name}
+        </h3>
+        {company.timeline.length > 0 && (
+          <button
+            type="button"
+            ref={trigger}
+            className="models-timeline-trigger"
+            aria-label={`${company.name}发展时间线`}
+            aria-expanded={Boolean(open)}
+            aria-controls={panelId}
+            onClick={() => open === 'explicit' ? setOpen(undefined) : show('explicit')}
+          >
+            <Clock3 size={16} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      {company.updates.length ? (
+        <ul className="models-company-previews">
+          {company.updates.slice(0, 2).map((update) => (
+            <li key={update.url}>
+              <a href={update.url} title={update.title} target="_blank" rel="noopener noreferrer">{update.title}</a>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="models-company-empty">暂无已核验的近期动态</p>}
+      {(company.updatedAt || company.stats) && (
+        <div className="models-company-total">
+          {company.sourceUrl && <a href={company.sourceUrl} target="_blank" rel="noopener noreferrer">AIHOT</a>}
+          {company.updatedAt && <time dateTime={company.updatedAt} title="专题更新时间（北京时间）">{formatFlexibleTime(company.updatedAt)}</time>}
+          {company.stats && <span>近 {company.stats.windowDays} 天 {company.stats.recentCount} 条</span>}
+        </div>
       )}
-      {company.stats && <p className="models-meta models-company-total">专题近 {company.stats.windowDays} 天 {company.stats.recentCount} 条</p>}
+      <div className="models-timeline-flyout" data-above={placement.above} data-align-end={placement.alignEnd} hidden={!open}>
+        <div ref={panel} className="models-timeline" id={panelId} role="region" aria-label={`${company.name}发展时间线`}>
+          <div className="models-timeline-heading">
+            <p>{company.name} · 发展时间线</p>
+            <button type="button" aria-label="关闭时间线" onClick={() => {
+              trigger.current?.focus();
+              setOpen(undefined);
+            }}><X size={16} aria-hidden="true" /></button>
+          </div>
+          {open && (
+            <ol className="models-timeline-list">
+              {company.timeline.map((event) => (
+                <li key={`${event.date}-${event.url}`}>
+                  <div className="models-timeline-meta">
+                    <time dateTime={event.date}>{event.date}</time>
+                    {event.category && <span>{event.category}</span>}
+                  </div>
+                  <OutLink className="models-update-title" href={event.url}>{event.title}</OutLink>
+                  <small className="models-muted">{event.sourceName}</small>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </div>
     </article>
   );
 }
@@ -345,6 +476,7 @@ export function ModelsPage({ onBack }: ModelsPageProps) {
                 <OutLink href={source.url}>榜单数据源 AIHOT</OutLink>
                 <UpdatedAt value={leaderboard?.updatedAt} />
               </div>
+              <p className="models-method-note">评分采用 AIHOT 的第三方实测口径。50 分为参照模型平均水平，分差不足 3 分时换一组评测可能换位。</p>
             </div>
             <div className="models-source-links">
               <OutLink href={source.sourcesUrl}>评测来源</OutLink>
@@ -408,18 +540,11 @@ export function ModelsPage({ onBack }: ModelsPageProps) {
           {companies === null && <p className="models-status" role="status">公司动态暂无法载入。</p>}
           {companies?.status === 'partial' && <p className="models-status">部分公司暂无可核验动态。</p>}
           {companies?.status === 'unavailable' && <p className="models-status">暂未取得可核验的公司动态。</p>}
-          {companies && regions.map(({ id, label }) => {
-            const region = companies.companies.filter((company) => company.region === id);
-            if (!region.length) return null;
-            return (
-              <section key={id} className="models-company-region" aria-labelledby={`models-region-${id}`}>
-                <h3 id={`models-region-${id}`}>{label}</h3>
-                <div className="models-company-grid">
-                  {region.map((company) => <CompanyCard key={company.id} company={company} />)}
-                </div>
-              </section>
-            );
-          })}
+          {companies && (
+            <div className="models-company-grid">
+              {companies.companies.map((company) => <CompanyCard key={company.id} company={company} />)}
+            </div>
+          )}
         </section>
       </main>
     </div>

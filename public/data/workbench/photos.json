@@ -14,6 +14,7 @@
       "rightsLocator": "PUBLIC DOMAIN · Non-Commercial Use Authorized",
       "rightsNotice": "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
       "aspect": "landscape",
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 2, "placement": "small", "reason": "资料图用于说明机构、人物或历史地点。"},
       "placements": [
         {"target": "briefing-ac8a811174256a78", "placement": "cover"},
         {"target": "ac8a811174256a78", "placement": "cover"},
@@ -34,6 +35,7 @@
       "rightsLocator": "PUBLIC DOMAIN · Non-Commercial Use Authorized",
       "rightsNotice": "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
       "aspect": "landscape",
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 2, "placement": "small", "reason": "资料图用于说明机构、人物或历史地点。"},
       "placements": [
         {"target": "fe3b55afdcf8addb", "placement": "body", "match": "2024年12月"}
       ]
@@ -51,6 +53,7 @@
       "rightsLabel": "NASA 编辑用途",
       "rightsLocator": "News outlets, schools, and text-book authors",
       "aspect": "landscape",
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 2, "placement": "small", "reason": "资料图用于说明机构、人物或历史地点。"},
       "placements": [
         {"target": "briefing-ac8a811174256a78", "placement": "timeline", "match": "ac8a811174256a78"},
         {"target": "e6ec41e637f05a6a", "placement": "cover"},
@@ -72,6 +75,7 @@
       "rightsLabel": "CC BY 2.0",
       "rightsLocator": "Wikimedia 文件页 Licensing · Attribution 2.0 Generic",
       "aspect": "landscape",
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 2, "placement": "small", "reason": "资料图用于说明机构、人物或历史地点。"},
       "placements": [
         {"target": "cb3d9ebf7366cd42", "placement": "cover"},
         {"target": "f87de6d6dfffbc98", "placement": "cover"},
@@ -91,6 +95,7 @@
       "rightsLabel": "美国政府公有领域图片",
       "rightsLocator": "This United States Congress image is in the public domain",
       "aspect": "portrait",
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 2, "placement": "small", "reason": "资料图用于说明机构、人物或历史地点。"},
       "placements": [
         {"target": "c06af998a93de69a", "placement": "cover"},
         {"target": "briefing-c06af998a93de69a", "placement": "cover"}
@@ -109,6 +114,7 @@
       "rightsLabel": "美国政府公有领域图片",
       "rightsLocator": "Copyright Status and Citation",
       "aspect": "portrait",
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 1, "placement": "small", "reason": "资料图用于说明机构、人物或历史地点。"},
       "placements": [
         {"target": "5a04c1dedaceb89b", "placement": "cover"}
       ]
@@ -126,6 +132,7 @@
       "rightsLabel": "CC BY 4.0",
       "rightsLocator": "Wikimedia 文件页 Licensing · Attribution 4.0 International",
       "aspect": "portrait",
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 2, "placement": "small", "reason": "资料图用于说明机构、人物或历史地点。"},
       "placements": [
         {"target": "aihot-e111ede8-ce2f-4f96-b649-2c280406507e", "placement": "cover"},
         {"target": "5a04c1dedaceb89b", "placement": "body", "match": "黄仁勋12月3日"},
@@ -148,6 +155,7 @@
       "rightsLabel": "美国白宫图片使用政策",
       "rightsLocator": "government-produced materials appearing on this site",
       "aspect": "landscape",
+      "editorialValue": {"relevance": 2, "information": 2, "quality": 2, "placement": "large", "reason": "图片与报道对象匹配，可补充现场或数据信息。"},
       "placements": [
         {"target": "4f9ecc418ff665a9", "placement": "cover"}
       ]
@@ -165,6 +173,7 @@
       "rightsLabel": "美国政府公有领域图片",
       "rightsLocator": "Title 17, Chapter 1, Section 105",
       "aspect": "portrait",
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 2, "placement": "small", "reason": "资料图用于说明机构、人物或历史地点。"},
       "placements": [
         {"target": "f537cc4c186ca155", "placement": "cover"}
       ]
@@ -182,6 +191,7 @@
       "rightsLabel": "CC BY 4.0",
       "rightsLocator": "Wikimedia 文件页 Licensing · copyright holder · Attribution 4.0 International",
       "aspect": "portrait",
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 1, "placement": "small", "reason": "资料图用于说明机构、人物或历史地点。"},
       "placements": [
         {"target": "52093f454fd05226", "placement": "cover"}
       ]

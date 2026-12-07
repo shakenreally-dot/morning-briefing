@@ -642,6 +642,54 @@
       "sourceUrl": "https://finance.eastmoney.com/a/202612043947137559.html",
       "evidenceType": "媒体转述",
       "method": "verified-research"
+    },
+    "b48e79ea5894210c": {
+      "guide": "这份独立测试同时给出了能力得分和完成一道评测任务的平均费用，可以对照同一套基准看表现和成本。",
+      "guideSources": [
+        {
+          "name": "Artificial Analysis · MiniMax-M4 评测",
+          "url": "https://artificialanalysis.ai/models/minimax-m4",
+          "locator": "scores 47 on the Artificial Analysis Intelligence Index"
+        },
+        {
+          "name": "Artificial Analysis · MiniMax-M4 评测",
+          "url": "https://artificialanalysis.ai/models/minimax-m4",
+          "locator": "Weighted average cost per Intelligence Index task"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "Artificial Analysis 在 MiniMax M4 的模型页给出的智能指数为 47 分。该指数是该机构汇总多个评测项目后得到的结果。",
+          "sources": [
+            {
+              "name": "Artificial Analysis · MiniMax-M4 评测",
+              "url": "https://artificialanalysis.ai/models/minimax-m4",
+              "locator": "scores 47 on the Artificial Analysis Intelligence Index"
+            }
+          ]
+        },
+        {
+          "text": "评测页面列出的平均费用为每道指数任务 1.74 美元。机构以各类 Token 价格折算每项评测的费用，再按其在指数中的权重汇总。",
+          "sources": [
+            {
+              "name": "Artificial Analysis · MiniMax-M4 评测",
+              "url": "https://artificialanalysis.ai/models/minimax-m4",
+              "locator": "it costs $1.74 per task"
+            },
+            {
+              "name": "Artificial Analysis · MiniMax-M4 评测",
+              "url": "https://artificialanalysis.ai/models/minimax-m4",
+              "locator": "Weighted average cost per Intelligence Index task"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://artificialanalysis.ai/models/minimax-m4",
+      "sourceName": "Artificial Analysis · 独立评测",
+      "method": "editor-reviewed",
+      "inputHash": "0bfb801b6ca6bc22d51f"
     }
   }
 }
