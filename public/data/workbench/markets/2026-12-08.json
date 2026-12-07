@@ -1,0 +1,275 @@
+{
+  "asOfDate": "2026-12-07",
+  "generatedAt": "2026-12-08T07:23+08:00",
+  "markets": [
+    {
+      "key": "cn",
+      "label": "A股",
+      "english": "A-SHARES",
+      "status": "open",
+      "tradingDate": "2026-12-07",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "sectors": [
+        {
+          "name": "人力资源服务",
+          "pct": 6.58,
+          "leader": "科锐国际"
+        },
+        {
+          "name": "白酒",
+          "pct": 4.22,
+          "leader": "金徽酒"
+        },
+        {
+          "name": "医美服务",
+          "pct": 4.09,
+          "leader": "朗姿股份"
+        },
+        {
+          "name": "餐饮",
+          "pct": 3.79,
+          "leader": "西安饮食"
+        },
+        {
+          "name": "冰洗",
+          "pct": 3.44,
+          "leader": "长虹美菱"
+        },
+        {
+          "name": "教育运营及其他",
+          "pct": -8.51,
+          "leader": "ST豆神"
+        },
+        {
+          "name": "视频媒体",
+          "pct": -7.36,
+          "leader": "芒果超媒"
+        }
+      ],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券、东方财富行业板块收盘统计",
+      "indices": [
+        {
+          "name": "上证指数",
+          "symbol": "000001.SH",
+          "close": "3,600.62",
+          "change": "-18.07",
+          "pct": -0.5,
+          "tradingDate": "2026-12-07"
+        },
+        {
+          "name": "深证成指",
+          "symbol": "399001.SZ",
+          "close": "10,599.24",
+          "change": "-101.82",
+          "pct": -0.95,
+          "tradingDate": "2026-12-07"
+        },
+        {
+          "name": "创业板指",
+          "symbol": "399006.SZ",
+          "close": "2,301.07",
+          "change": "-53.02",
+          "pct": -2.25,
+          "tradingDate": "2026-12-07"
+        },
+        {
+          "name": "科创 50",
+          "symbol": "000688.SH",
+          "close": "1,328.37",
+          "change": "-32.71",
+          "pct": -2.4,
+          "tradingDate": "2026-12-07"
+        }
+      ],
+      "missingIndices": []
+    },
+    {
+      "key": "us",
+      "label": "美股",
+      "english": "US EQUITIES",
+      "status": "open",
+      "tradingDate": "2026-12-07",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "sectors": [
+        {
+          "name": "通讯服务",
+          "code": "XLC",
+          "pct": 1.74
+        },
+        {
+          "name": "中概金龙",
+          "code": "HXC",
+          "pct": 1.15
+        },
+        {
+          "name": "医疗保健",
+          "code": "XLV",
+          "pct": -0.02
+        },
+        {
+          "name": "金融板块",
+          "code": "XLF",
+          "pct": -0.35
+        },
+        {
+          "name": "能源板块",
+          "code": "XLE",
+          "pct": -0.67
+        },
+        {
+          "name": "非必需消费",
+          "code": "XLY",
+          "pct": -2.18
+        },
+        {
+          "name": "工业制造",
+          "code": "XLI",
+          "pct": -2.19
+        }
+      ],
+      "news": [
+        {
+          "tag": "盘面快讯",
+          "title": "12月8日隔夜要闻：美股收低 油价下跌 特斯拉英伟达重挫 欧洲央行确定新行长 美银预计联储将连续加息三次",
+          "summary": "市场 12月8日收盘：美股三大股指收低 道指跌300点 纳指跌1% 英伟达和特斯拉遭抛售 12月8日美股成交额前20：特斯拉暴跌10% 与SpaceX合并案谈崩 12月8日热门中概股多数上涨 ...",
+          "sourceLabel": "新浪财经",
+          "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6761391.shtml",
+          "publishedAt": "2026-12-07T17:30-05:00"
+        },
+        {
+          "tag": "盘面快讯",
+          "title": "12月8日美股成交额前20：特斯拉暴跌10% 与SpaceX合并案谈崩",
+          "summary": "周一美股成交额第1名英伟达跌5.72%，成交426.49亿。 一名英伟达投资者起诉该公司董事会，称他们在有消息披露黄仁勋事件后仍恢复其首席执行官职务，违反了董事职责。",
+          "sourceLabel": "新浪财经",
+          "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+          "publishedAt": "2026-12-07T17:00-05:00"
+        }
+      ],
+      "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价",
+      "indices": [
+        {
+          "name": "纳斯达克",
+          "symbol": "IXIC",
+          "close": "23,826.04",
+          "change": "-360.74",
+          "pct": -1.49,
+          "tradingDate": "2026-12-07"
+        },
+        {
+          "name": "标普 500",
+          "symbol": "SPX",
+          "close": "7,222.54",
+          "change": "-74.53",
+          "pct": -1.02,
+          "tradingDate": "2026-12-07"
+        },
+        {
+          "name": "道琼斯",
+          "symbol": "DJI",
+          "close": "50,420.61",
+          "change": "-340.18",
+          "pct": -0.67,
+          "tradingDate": "2026-12-07"
+        },
+        {
+          "name": "纳斯达克 100",
+          "symbol": "NDX",
+          "close": "26,454.18",
+          "change": "-441.21",
+          "pct": -1.64,
+          "tradingDate": "2026-12-07"
+        }
+      ],
+      "missingIndices": []
+    },
+    {
+      "key": "hk",
+      "label": "港股",
+      "english": "HONG KONG",
+      "status": "open",
+      "tradingDate": "2026-12-07",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "sectors": [
+        {
+          "name": "恒生原材料业",
+          "code": "HSCIMT",
+          "pct": 2.87
+        },
+        {
+          "name": "恒生能源业",
+          "code": "HSCIEN",
+          "pct": 1.25
+        },
+        {
+          "name": "恒生互联网科技业",
+          "code": "HSIII",
+          "pct": 1.2
+        },
+        {
+          "name": "恒生生物科技",
+          "code": "HSHKBIO",
+          "pct": 0.44
+        },
+        {
+          "name": "恒生资讯科技业",
+          "code": "HSIT",
+          "pct": -0.18
+        },
+        {
+          "name": "恒生半导体产业",
+          "code": "HSSII",
+          "pct": -0.37
+        },
+        {
+          "name": "恒生金融业",
+          "code": "HSCIFN",
+          "pct": -0.9
+        }
+      ],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券、东方财富恒生行业分类指数收盘数据",
+      "indices": [
+        {
+          "name": "恒生指数",
+          "symbol": "HSI",
+          "close": "22,351.86",
+          "change": "+79.34",
+          "pct": 0.36,
+          "tradingDate": "2026-12-07"
+        },
+        {
+          "name": "恒生科技",
+          "symbol": "HSTECH",
+          "close": "3,502.17",
+          "change": "+33.03",
+          "pct": 0.95,
+          "tradingDate": "2026-12-07"
+        },
+        {
+          "name": "恒生国企",
+          "symbol": "HSCEI",
+          "close": "7,495.19",
+          "change": "+36.07",
+          "pct": 0.48,
+          "tradingDate": "2026-12-07"
+        },
+        {
+          "name": "恒生综合",
+          "symbol": "HSCI",
+          "close": "3,202.25",
+          "change": "+14.20",
+          "pct": 0.45,
+          "tradingDate": "2026-12-07"
+        }
+      ],
+      "missingIndices": []
+    }
+  ],
+  "missingMarkets": [],
+  "editionDate": "2026-12-08",
+  "archivedFrom": "本期出刊时的收盘行情采集文件（market.json）"
+}
