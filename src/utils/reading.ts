@@ -42,8 +42,15 @@ export function editionHref(edition?: string): string {
   return edition ? '#issue/' + encodeURIComponent(edition) : '#';
 }
 
-export function storyHref(edition: string, story: Story, update = false): string {
+export function storyHref(edition: string, story: Pick<Story, 'id'>, update = false): string {
   return (update ? '#update/' : '#story/') + encodeURIComponent(edition) + '/' + encodeURIComponent(story.id);
+}
+
+export function findMorningRedirect(updates: EditionUpdates | null, id: string) {
+  const target = updates?.redirects?.[id];
+  if (typeof target?.id !== 'string' || typeof target.date !== 'string'
+    || !validId.test(target.id) || !/^\d{4}-\d{2}-\d{2}$/.test(target.date)) return undefined;
+  return updates?.events.some((story) => story.id === id) ? undefined : target;
 }
 
 export function hasStoryMark(values: Set<string>, story: Story): boolean {

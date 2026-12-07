@@ -132,7 +132,7 @@ export function ArchiveView({
                     {formatMastheadDate(item.date)}
                   </div>
                   <div className="font-mono-num mt-0.5 text-[12px] text-[var(--ink-muted)]">
-                    {item.issueNumber} · 收录 {item.storyCount} 条核验要闻
+                    {item.issueNumber} · 原刊收录 {item.storyCount} 条
                   </div>
                 </div>
               </div>
@@ -247,7 +247,7 @@ export function ColophonFooter({ issue, onJumpSection }: ColophonFooterProps) {
             晨间简报
           </div>
           <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--on-dark-soft)]">
-            个人现代暖纸大报 · 金融财经与人工智能优先编排 · 每条稿件附单条最高权威溯源。
+            财经、研报、人工智能与国际时政。打开事件可查看报道出处与后续进展。
           </p>
         </div>
 

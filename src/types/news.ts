@@ -164,6 +164,7 @@ export interface EditionUpdates {
   updatedAt: string;
   events: Story[];
   sourceAdditions?: Record<string, StorySource[]>;
+  redirects?: Record<string, { id: string; date: string }>;
 }
 
 export interface SectionDefinition {

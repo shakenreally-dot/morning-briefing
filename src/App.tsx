@@ -3,7 +3,7 @@ import { ArrowUpRight, Bookmark, Globe, LineChart, RotateCw, Trophy } from 'luci
 import type { ArenaSnapshot, EditionUpdates, IssueMeta, MarketSnapshot, RelatedEvent, SectionCode, Story } from './types/news';
 import { getAdjacentSection, getSectionStories, SECTIONS } from './utils/edition';
 import {
-  editionHref, findStory, hasStoryMark, loadMarks, mapStoryMark, readBoard, readEdition, readEditionIndex, readRoute,
+  editionHref, findMorningRedirect, findStory, hasStoryMark, loadMarks, mapStoryMark, readBoard, readEdition, readEditionIndex, readRoute,
   readUpdates, saveMarks, shanghaiDate, storyHref, type EditionBundle,
 } from './utils/reading';
 import { ArchiveView } from './components/ArchiveDrawer';
@@ -89,11 +89,12 @@ export function App() {
   const morningStory = route.kind === 'story' && route.id
     ? findStory(issue?.events ?? [], route.id) ?? findStory(bundle?.raw.events ?? [], route.id)
     : undefined;
-  const hourlyStory = !morningStory && route.id ? findStory(issueUpdates?.events ?? [], route.id) : undefined;
+  const redirect = route.kind === 'update' && route.id ? findMorningRedirect(issueUpdates, route.id) : undefined;
+  const hourlyStory = !morningStory && !redirect && route.id ? findStory(issueUpdates?.events ?? [], route.id) : undefined;
   const activeStory = morningStory ?? hourlyStory;
   const feedsReady = editionId ? checkedUpdates.has(editionId) : false;
   const legacyPending = route.kind === 'story' && !route.edition && route.id && !activeStory && legacyMissing !== route.id;
-  const readyDetail = !!activeStory || (!!bundle && !legacyPending && feedsReady);
+  const readyDetail = !!activeStory || (!!bundle && !redirect && !legacyPending && feedsReady);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -193,10 +194,12 @@ export function App() {
   }, [editionId]);
 
   useEffect(() => {
-    if (route.kind === 'story' && hourlyStory && editionId) {
+    if (redirect) {
+      navigate(storyHref(redirect.date, redirect), 'replace', window.history.state);
+    } else if (route.kind === 'story' && hourlyStory && editionId) {
       navigate(storyHref(editionId, hourlyStory, true), 'replace', window.history.state);
     }
-  }, [editionId, hourlyStory, navigate, route.kind]);
+  }, [editionId, hourlyStory, navigate, redirect, route.kind]);
 
   useEffect(() => {
     if (!legacyPending || !feedsReady || !route.id || !bundle || !index.length) return;

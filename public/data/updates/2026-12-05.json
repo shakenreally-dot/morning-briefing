@@ -1,15 +1,6 @@
 {
   "date": "2026-12-05",
-  "updatedAt": "2026-12-07T11:29+08:00",
+  "updatedAt": "2026-12-07T11:35+08:00",
   "events": [],
-  "sourceAdditions": {
-    "f82b635efd747cc7": [
-      {
-        "label": "新浪财经 · 财经要闻",
-        "url": "https://finance.sina.com.cn/money/fund/etf/2026-12-07/doc-inkchqrp7048888.shtml",
-        "keyword": "“国模国芯”适配加速， MINIMAX连续狂飙！港股通信息技术ETF 华宝（159131）标的指数再发力",
-        "publishedAt": "2026-12-07T10:59+08:00"
-      }
-    ]
-  }
+  "sourceAdditions": {}
 }
