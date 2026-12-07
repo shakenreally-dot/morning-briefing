@@ -8,7 +8,6 @@ import {
 } from 'react';
 import { ArrowUpRight, RotateCw } from 'lucide-react';
 import type {
-  ArenaSnapshot,
   BriefingSection,
   BrokerBriefsData,
   EditionUpdates,
@@ -44,6 +43,7 @@ import {
   loadMarks,
   mapFeatureMark,
   mapStoryMark,
+  modelsHref,
   readBoard,
   readBrokerBriefs,
   readEdition,
@@ -70,6 +70,7 @@ import {
   StoryDetail,
   type StoryItem,
 } from './components/ReadingPaper';
+import { ModelsPage } from './components/ModelsPage';
 import { SavedCollectionView } from './components/SavedCollectionView';
 import { SearchModal } from './components/SearchModal';
 import { WorkbenchHome } from './components/WorkbenchHome';
@@ -145,7 +146,6 @@ export function App() {
   const [newIssue, setNewIssue] = useState<IssueMeta>();
   const [legacyMissing, setLegacyMissing] = useState('');
   const [market, setMarket] = useState<MarketSnapshot | null>(null);
-  const [arena, setArena] = useState<ArenaSnapshot | null>(null);
 
   // Shared UI & marks state
   const [searchOpen, setSearchOpen] = useState(false);
@@ -219,8 +219,8 @@ export function App() {
       : undefined;
 
   const activeNavKey: WorkbenchNavKey =
-    route.kind === 'saved'
-      ? 'saved'
+    route.kind === 'models' || route.kind === 'saved'
+      ? route.kind
       : isBriefingArea
         ? 'briefing'
         : 'featured';
@@ -247,6 +247,8 @@ export function App() {
       document.title = activeFeature
         ? `${activeFeature.title} · Shaken Workbench`
         : '精选详情 · Shaken Workbench';
+    } else if (route.kind === 'models') {
+      document.title = '模型榜 · Shaken Workbench';
     } else if (route.kind === 'saved') {
       document.title = '我的收藏 · Shaken Workbench';
     } else if (isBriefingDetail && activeStory) {
@@ -314,7 +316,7 @@ export function App() {
     if (isBriefingDetail && !readyDetail) return;
     if (route.kind === 'feature' && featuresLoading && !activeFeature) return;
 
-    const pageKey = [route.kind, editionId ?? '', route.id ?? ''].join('/');
+    const pageKey = route.kind === 'models' ? 'models' : [route.kind, editionId ?? '', route.id ?? ''].join('/');
     if (previousPageRef.current === pageKey) return;
     previousPageRef.current = pageKey;
 
@@ -327,6 +329,12 @@ export function App() {
     if (route.kind === 'feature') {
       window.scrollTo(0, 0);
       document.getElementById('feature-detail-heading')?.focus({ preventScroll: true });
+      return;
+    }
+
+    if (route.kind === 'models') {
+      window.scrollTo(0, 0);
+      document.getElementById('models-heading')?.focus({ preventScroll: true });
       return;
     }
 
@@ -381,9 +389,6 @@ export function App() {
 
     void readBoard<MarketSnapshot>('market').then((data) => {
       if (!controller.signal.aborted) setMarket(data);
-    });
-    void readBoard<ArenaSnapshot>('arena').then((data) => {
-      if (!controller.signal.aborted) setArena(data);
     });
 
     return () => controller.abort();
@@ -539,9 +544,6 @@ export function App() {
           void readBoard<MarketSnapshot>('market').then((snap) => {
             if (snap) setMarket(snap);
           });
-          void readBoard<ArenaSnapshot>('arena').then((snap) => {
-            if (snap) setArena(snap);
-          });
         }
       } catch {
         if (manual) showToast('检查更新失败，请稍后重试');
@@ -676,12 +678,24 @@ export function App() {
     navigate(editionHref(editionId), 'replace');
   };
 
+  const backFromModels = () => {
+    if (window.history.state?.workbenchModels) {
+      window.history.back();
+    } else {
+      navigate(homeHref(), 'replace');
+    }
+  };
+
   const handleRailSelect = (target: WorkbenchNavKey) => {
     restoreRef.current = null;
     if (target === 'featured') {
       navigate(homeHref(), 'push');
     } else if (target === 'briefing') {
       navigate(editionHref(lastViewedEditionRef.current), 'push');
+    } else if (target === 'models') {
+      if (route.kind !== 'models') {
+        navigate(modelsHref(), 'push', { workbenchModels: true });
+      }
     } else {
       navigate(savedHref(), 'push');
     }
@@ -779,6 +793,7 @@ export function App() {
       } else if (!searchOpen && event.key === 'Escape') {
         if (isBriefingDetail) backFromStory();
         else if (route.kind === 'feature') backFromFeature();
+        else if (route.kind === 'models') backFromModels();
       } else if (
         !searchOpen &&
         route.kind === 'edition' &&
@@ -795,7 +810,7 @@ export function App() {
         route.kind === 'edition' &&
         /^[jk]$/i.test(event.key)
       ) {
-        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[role="tabpanel"] .reading-row a:first-of-type'))
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[role="tabpanel"] .reading-row a[href^="#story/"]'))
           .filter(link => link.getClientRects().length > 0);
         if (links.length) {
           event.preventDefault();
@@ -942,8 +957,19 @@ export function App() {
   }
 
   // =========================================================================
-  // VIEW 3: Unified Saved Collection (#saved)
+  // Model rankings and company updates (#models)
   // =========================================================================
+  if (route.kind === 'models') {
+    return (
+      <>
+        {skipLink}
+        {sharedOverlays}
+        <ModelsPage onBack={backFromModels} />
+      </>
+    );
+  }
+
+  // Unified saved collection (#saved)
   if (route.kind === 'saved') {
     return (
       <>
@@ -1125,7 +1151,6 @@ export function App() {
               activeSection={briefingSection}
               sheetRef={sheetRef}
               market={market}
-              arena={arena}
               brokerData={currentBrokers}
               readIds={readIds}
               skippedIds={skippedIds}

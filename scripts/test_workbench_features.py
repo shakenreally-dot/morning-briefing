@@ -207,6 +207,48 @@ class PublishedHistoryTest(unittest.TestCase):
             self.assertNotIn("多份出处记录", event["reason"])
             self.assertNotIn("已被无…", str(event))
 
+    def test_feature_carries_newly_published_story_photo_and_timeline_source(self):
+        from workbench_features import load_editorial
+
+        records = list(load_editorial(DATA, date(2026, 12, 7)))
+        unlisted = next(story for story, _ in records if story["id"] == "fe3b55afdcf8addb")
+        photo = {"kind": "photo", "src": "https://publisher.example/image.jpg", "preview": True,
+                 "caption": "Photo from the article", "credit": "Publisher", "sourceUrl": "https://publisher.example/news"}
+        unlisted["media"] = photo
+        with patch("workbench_features.load_editorial", return_value=records):
+            event = next(row for row in editorial_features(DATA, date(2026, 12, 7)) if row["canonical"]["id"] == unlisted["id"])
+        self.assertEqual(event["media"], photo)
+        self.assertEqual(event["timeline"][-1]["media"], photo)
+
+    def test_aihot_inherits_existing_photo_only_for_the_same_canonical_article_url(self):
+        original = "https://publisher.example/news/ferry?id=12"
+        other = "https://publisher.example/news/ferry?id=13"
+        photo = {"kind": "photo", "src": "./media/today.jpg", "caption": "渡轮停靠在码头",
+                 "credit": "刊发媒体", "sourceUrl": original}
+        title = "渡轮码头开始试运营"
+        matching = {"title": title, "sources": [{"url": original + "&utm_source=aihot"}]}
+        unrelated = {"title": title, "sources": [{"url": other}]}
+        features = [
+            {"id": "aihot-match", "title": title, "updatedAt": "2026-12-07T08:00:00Z",
+             "timeline": [matching, unrelated.copy()]},
+            {"id": "aihot-unmatched", "title": title, "updatedAt": "2026-12-07T08:00:00Z",
+             "timeline": [unrelated.copy()]},
+        ]
+        with TemporaryDirectory() as temp:
+            data = Path(temp)
+            atomic_json(data / "issues.json", [{"date": "2026-12-07"}])
+            atomic_json(data / "issues/2026-12-07.json", {"events": [
+                {"id": "briefing-report", "section": "B1", "title": title, "media": photo,
+                 "authority": {"url": original}},
+            ]})
+            with patch("workbench_features.aihot_features", return_value=features):
+                with patch("workbench_features.urlopen", side_effect=AssertionError("unexpected network")):
+                    result = {event["id"]: event for event in build(data, object())["events"]}
+        self.assertEqual(result["aihot-match"]["media"], photo)
+        self.assertEqual(result["aihot-match"]["timeline"][0]["media"], photo)
+        self.assertNotIn("media", result["aihot-match"]["timeline"][1])
+        self.assertNotIn("media", result["aihot-unmatched"])
+
     def test_fallback_drops_incomplete_and_duplicate_clauses(self):
         text = "委员会已正式批准了相关报告。媒体报道，委员会已正式批准了相关报告。后续文件已被无…"
         self.assertEqual(_sentence_parts(text), ["委员会已正式批准了相关报告。"])

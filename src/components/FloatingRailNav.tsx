@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent, type MouseEvent } from 'react';
-import { Bookmark, LayoutGrid, Newspaper, type LucideIcon } from 'lucide-react';
-import { editionHref, homeHref, savedHref } from '../utils/reading';
+import { BarChart3, Bookmark, LayoutGrid, Newspaper, type LucideIcon } from 'lucide-react';
+import { editionHref, homeHref, modelsHref, savedHref } from '../utils/reading';
 import { BrandMark } from './BrandMark';
 
-export type WorkbenchNavKey = 'featured' | 'briefing' | 'saved';
+export type WorkbenchNavKey = 'featured' | 'briefing' | 'models' | 'saved';
 
 interface FloatingRailNavProps {
   active: WorkbenchNavKey;
@@ -114,6 +114,7 @@ export function FloatingRailNav({
   const navItems: Array<{ key: WorkbenchNavKey; label: string; icon: LucideIcon; href: string; count?: number }> = [
     { key: 'featured', label: '精选', icon: LayoutGrid, href: homeHref() },
     { key: 'briefing', label: '日报', icon: Newspaper, href: editionHref(currentEditionId) },
+    { key: 'models', label: '模型榜', icon: BarChart3, href: modelsHref() },
     {
       key: 'saved',
       label: '收藏',

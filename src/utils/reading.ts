@@ -6,14 +6,16 @@ import type {
   ReadingArticle,
   ReadingEditionData,
   Story,
+  StoryMedia,
   StorySource,
   WorkbenchFeatureEvent,
   WorkbenchFeaturesData,
   WorkbenchSource,
+  WorkbenchTimelineMedia,
 } from '../types/news';
 
 export interface ReadingRoute {
-  kind: 'home' | 'feature' | 'edition' | 'story' | 'update' | 'saved' | 'archive';
+  kind: 'home' | 'feature' | 'edition' | 'story' | 'update' | 'saved' | 'archive' | 'models';
   edition?: string;
   id?: string;
 }
@@ -50,6 +52,8 @@ export function readRoute(): ReadingRoute {
       if (kind === 'archive' && !first) {
         return { kind: 'archive' };
       }
+
+      if (kind === 'models' && segments.length === 1) return { kind: 'models' };
 
       if ((kind === 'story' || kind === 'update') && first && validId.test(first)) {
         if (second && validId.test(second)) return { kind, edition: first, id: second };
@@ -97,6 +101,10 @@ export function homeHref(): string {
 
 export function featureHref(id: string): string {
   return '#feature/' + encodeURIComponent(id);
+}
+
+export function modelsHref(): string {
+  return '#models';
 }
 
 export function savedHref(): string {
@@ -288,7 +296,7 @@ export function shanghaiDate(): string {
   }).format(new Date());
 }
 
-async function readJson<T>(path: string, signal?: AbortSignal): Promise<T | null> {
+export async function readJson<T>(path: string, signal?: AbortSignal): Promise<T | null> {
   try {
     const response = await fetch('./data/' + path + '?v=' + Date.now(), {
       cache: 'no-store',
@@ -325,23 +333,91 @@ function validIssue(value: IssueData | null, id: string): value is IssueData {
   );
 }
 
+interface PhotoPlacement {
+  target: string;
+  placement: 'cover' | 'body' | 'timeline';
+  match?: string;
+}
+
+interface NewsPhoto extends StoryMedia {
+  placements: PhotoPlacement[];
+}
+
+async function readNewsPhotos(signal?: AbortSignal): Promise<NewsPhoto[]> {
+  const catalog = await readJson<{ photos: NewsPhoto[] }>('workbench/photos.json', signal);
+  return Array.isArray(catalog?.photos) ? catalog.photos.filter((photo) =>
+    photo.kind === 'photo' && /^\.\/media\/news\/[-\w]+\.(?:jpg|png|webp)$/.test(photo.src) &&
+    photo.credit && safeLink(photo.sourceUrl) && photo.rightsLabel && safeLink(photo.rightsUrl) &&
+    Array.isArray(photo.placements),
+  ) : [];
+}
+
+function attachNewsPhotos<T extends Story | WorkbenchFeatureEvent>(entry: T, catalog: NewsPhoto[]): T {
+  const ids = new Set([entry.id, ...(entry.aliases ?? [])]);
+  const matches = catalog.flatMap(({ placements, ...photo }) =>
+    placements.filter(({ target }) => ids.has(target)).map((placement) => ({ photo, placement })),
+  );
+  const curatedCover = matches.find(({ placement }) => placement.placement === 'cover')?.photo;
+  const media = curatedCover ?? (entry.media && {
+    ...entry.media,
+    sourceUrl: entry.media.sourceUrl ?? ('authority' in entry ? entry.authority.url : entry.sourceUrl),
+  });
+  const photos = matches.flatMap(({ photo, placement }) =>
+    placement.placement === 'body' && placement.match && photo.src !== media?.src
+      ? [{ ...photo, afterText: placement.match }]
+      : [],
+  );
+  const shown = new Set([media?.src, ...photos.map(({ src }) => src)]);
+  return { ...entry, media, photos: [...photos, ...(entry.photos ?? []).filter(({ src }) => !shown.has(src))] };
+}
+
+function attachFeaturePhotos(entry: WorkbenchFeatureEvent, catalog: NewsPhoto[]): WorkbenchFeatureEvent {
+  const enriched = attachNewsPhotos(entry, catalog);
+  const coverInTimeline = enriched.origin === 'aihot' && entry.timeline?.some(
+    (row) => (row.media?.src || row.media?.url) === enriched.media?.src && Boolean(enriched.media?.src),
+  );
+  const shown = new Set((enriched.photos ?? []).map(({ src }) => src));
+  if (enriched.media?.src && !coverInTimeline) shown.add(enriched.media.src);
+  return {
+    ...enriched,
+    timeline: entry.timeline?.map((row) => {
+      const photo = catalog.find((candidate) => !shown.has(candidate.src) &&
+        candidate.placements.some(({ target, placement, match }) =>
+          target === entry.id && placement === 'timeline' && match &&
+          [row.canonical?.id, row.title, row.text, row.summary].some((value) => value?.includes(match)),
+        ));
+      const fallbackSrc = row.media?.src || row.media?.url;
+      const media: WorkbenchTimelineMedia | undefined =
+        photo ?? (fallbackSrc && !shown.has(fallbackSrc) ? row.media : undefined);
+      const src = media?.src || media?.url;
+      if (src) shown.add(src);
+      return { ...row, media };
+    }),
+  };
+}
+
 export async function readEdition(id: string, signal?: AbortSignal): Promise<EditionBundle> {
   const filename = encodeURIComponent(id) + '.json';
-  const [raw, editorial] = await Promise.all([
+  const [raw, editorial, photos] = await Promise.all([
     readJson<IssueData>('issues/' + filename, signal),
     readJson<IssueData>('editorial/' + filename, signal).catch(() => null),
+    readNewsPhotos(signal),
   ]);
   if (!validIssue(raw, id)) throw new Error('本期正文暂时无法读取');
-  if (!validIssue(editorial, id) || editorial.cutoff !== raw.cutoff || editorial.issueNumber !== raw.issueNumber) {
-    return { issue: raw, raw };
-  }
-  return { issue: editorial, raw };
+  const issue = validIssue(editorial, id) && editorial.cutoff === raw.cutoff && editorial.issueNumber === raw.issueNumber
+    ? editorial : raw;
+  return { issue: { ...issue, events: issue.events.map((story) => attachNewsPhotos(story, photos)) }, raw };
 }
 
 export async function readUpdates(date: string, signal?: AbortSignal): Promise<EditionUpdates | null> {
   try {
-    const data = await readJson<EditionUpdates>('updates/' + encodeURIComponent(date) + '.json', signal);
-    return data?.date === date && Array.isArray(data.events) ? data : null;
+    const [data, photos] = await Promise.all([
+      readJson<EditionUpdates>('updates/' + encodeURIComponent(date) + '.json', signal),
+      readNewsPhotos(signal),
+    ]);
+    return data?.date === date && Array.isArray(data.events)
+      ? { ...data, events: data.events.map((story) => attachNewsPhotos(story, photos)) }
+      : null;
   } catch {
     return null;
   }
@@ -354,7 +430,10 @@ export async function readBoard<T>(name: 'market' | 'arena'): Promise<T | null> 
 export async function readWorkbenchFeatures(
   signal?: AbortSignal,
 ): Promise<WorkbenchFeaturesData | null> {
-  const data = await readJson<WorkbenchFeaturesData>('workbench/features.json', signal);
+  const [data, photos] = await Promise.all([
+    readJson<WorkbenchFeaturesData>('workbench/features.json', signal),
+    readNewsPhotos(signal),
+  ]);
   if (!data || !Array.isArray(data.events)) return null;
   return {
     aihotStatus: data.aihotStatus === 'available' || data.aihotStatus === 'unavailable' ? data.aihotStatus : undefined,
@@ -362,7 +441,7 @@ export async function readWorkbenchFeatures(
     events: data.events.filter(
       (ev): ev is WorkbenchFeatureEvent =>
         Boolean(ev) && typeof ev.id === 'string' && typeof ev.title === 'string',
-    ),
+    ).map((event) => attachFeaturePhotos(event, photos)),
   };
 }
 

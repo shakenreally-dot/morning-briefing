@@ -502,6 +502,7 @@ def main() -> None:
         "--target-date",
         help="目标昨日收盘日期 (YYYY-MM-DD)，默认取北京时间昨日",
     )
+    parser.add_argument("--market-only", action="store_true", help="只更新收盘行情，不请求历史 Arena 榜单")
     args = parser.parse_args()
     target_day = (
         date.fromisoformat(args.target_date)
@@ -511,18 +512,22 @@ def main() -> None:
 
     DATA_OUT.mkdir(parents=True, exist_ok=True)
     market = build_market_data(target_day)
-    arena = build_arena_data()
+    arena = None if args.market_only else build_arena_data()
 
     (DATA_OUT / "market.json").write_text(
         json.dumps(market, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    (DATA_OUT / "arena.json").write_text(
-        json.dumps(arena, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    if arena is not None:
+        (DATA_OUT / "arena.json").write_text(
+            json.dumps(arena, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
 
     print(f"Saved market.json (target={target_day}):")
     for m in market["markets"]:
         print(f"  - {m['label']}: status={m['status']} date={m['tradingDate']} indices={len(m['indices'])} sectors={len(m['sectors'])} news={len(m['news'])}")
+    if arena is None:
+        return
+
     print(f"Saved arena.json ({len(arena['categories'])} domains):")
     for c in arena["categories"]:
         top1 = c["models"][0] if c["models"] else {}

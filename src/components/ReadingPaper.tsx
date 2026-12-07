@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import { Fragment, type MouseEvent, type ReactNode } from 'react';
 import {
   Archive,
   ArrowLeft,
@@ -43,7 +43,7 @@ import {
 } from '../utils/reading';
 import { DataGraphicCard } from './DataGraphicCard';
 import { ImportanceBadge } from './ImportanceBadge';
-import { SafeStoryPhoto } from './SafeStoryPhoto';
+import { photosByParagraph, SafeStoryPhoto } from './SafeStoryPhoto';
 
 export type ReadingView = 'paper' | 'saved' | 'archive';
 export type OpenStory = (story: Story, edition: string, update?: boolean) => void;
@@ -485,6 +485,11 @@ export function StoryDetail({
   const guideParagraphs = normalizeGuideParagraphs(readingArticle?.guide);
   const guideSources = dedupeWorkbenchSources(readingArticle?.guideSources);
   const readingParagraphs = normalizeReadingParagraphs(readingArticle?.paragraphs);
+  const inlinePhotos = photosByParagraph(
+    readingParagraphs.map(({ text }) => text),
+    story.photos,
+    readingParagraphs.map(({ sources }) => sources),
+  );
   const hasJudgmentParagraph = readingParagraphs.some(({ role }) => role === 'judgment');
   const hasReasonParagraphs = readingParagraphs.some(({ role }) => role === 'reason');
   const consolidatedSources = mergeArticleSources(sources, readingArticle);
@@ -545,13 +550,9 @@ export function StoryDetail({
         <article className="reading-detail-prose" aria-labelledby="reading-story-heading">
           {story.media && (
             <SafeStoryPhoto
-              src={story.media.src}
-              alt={story.media.caption}
-              caption={story.media.caption}
-              credit={story.media.credit}
+              photo={story.media}
               priority
-              className="mb-6"
-              aspectClassName="aspect-[16/9]"
+              className={story.media.aspect === 'portrait' ? 'mb-6 max-w-xs' : 'mb-6'}
             />
           )}
 
@@ -655,7 +656,8 @@ export function StoryDetail({
               {readingParagraphs.length > 0 && (
                 <div className="reading-prose">
                   {readingParagraphs.map((para, idx) => (
-                    <p key={idx} className="reading-para-block">
+                    <Fragment key={idx}>
+                    <p className="reading-para-block">
                       {para.role && para.role !== readingParagraphs[idx - 1]?.role && (
                         <strong className="mr-2">
                           {para.role === 'judgment' ? '机构判断' : '判断理由'}
@@ -681,6 +683,14 @@ export function StoryDetail({
                         </span>
                       )}
                     </p>
+                    {inlinePhotos.get(idx)?.map((photo) => (
+                      <SafeStoryPhoto
+                        key={photo.src}
+                        photo={photo}
+                        className={photo.aspect === 'portrait' ? 'my-5 max-w-xs' : 'my-5'}
+                      />
+                    ))}
+                    </Fragment>
                   ))}
                 </div>
               )}

@@ -61,9 +61,9 @@ jobs:
           created_at="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
           python3 scripts/check_publication.py plan --created-at "$created_at" --target-date "$TARGET_DATE"
 
-      - name: Refresh A-Share / US / HK closes & LMArena leaderboards
+      - name: Refresh A-Share / US / HK closes
         if: steps.plan.outputs.state == 'collect'
-        run: python3 scripts/fetch_market_and_arena.py || echo "::warning::Board refresh incomplete; retaining available data."
+        run: python3 scripts/fetch_market_and_arena.py --market-only || echo "::warning::Market refresh incomplete; retaining available data."
 
       - name: Collect and edit only the missing edition
         if: steps.plan.outputs.state == 'collect'
@@ -102,10 +102,12 @@ jobs:
           TARGET_DATE: ${{ steps.plan.outputs.target }}
           EDITION_STATE: ${{ steps.plan.outputs.state }}
         run: |
-          if ! git check-ignore -q -- public/data/workbench/features.json; then
-            echo '::error::Generated AIHOT content must stay outside the Git archive.'
-            exit 1
-          fi
+          for file in features leaderboard companies; do
+            if ! git check-ignore -q -- "public/data/workbench/$file.json"; then
+              echo '::error::Generated AIHOT content must stay outside the Git archive.'
+              exit 1
+            fi
+          done
           git add -- public/data public/media data/archive.sqlite3
           if ! git diff --cached --quiet; then
             git config user.name "morning-brief-bot"

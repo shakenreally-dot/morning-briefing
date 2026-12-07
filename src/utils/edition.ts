@@ -20,7 +20,7 @@ export const BRIEFING_SECTIONS: BriefingSectionDefinition[] = [
     code: 'B',
     name: '人工智能与科技',
     english: 'AI & TECHNOLOGY',
-    tagline: '模型发布、产业监管、算力生态与 Arena 多领域盲测榜',
+    tagline: '模型发布、产业监管与算力生态',
     sourceSections: ['B1'],
   },
   {
@@ -56,7 +56,7 @@ export const SECTIONS: SectionDefinition[] = [
     code: 'B1',
     name: '人工智能与科技',
     english: 'AI & TECHNOLOGY',
-    tagline: '追踪各大 AI 公司模型发布与公司动态，顶部附 Arena 多领域实时盲测排行',
+    tagline: '追踪模型发布、技术进展与产业动态',
   },
   {
     code: 'C1',

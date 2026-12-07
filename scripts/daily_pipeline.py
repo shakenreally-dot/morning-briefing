@@ -12,7 +12,7 @@ End-to-end daily publishing workflow:
      - Grounded Chinese headline + 140-220 char objective summary (zero hallucination)
      - Chronological timeline extraction for lead stories
      - Optional structured key-stat graphic extraction when verified numbers exist
-  4. Localized press photo download + watermark/QR/icon filter + size optimization.
+  4. Pick photos from the publisher article and archive the editorial results.
   5. Incremental static archive publication (`public/data/issues.json` +
      `public/data/issues/<issue_id>.json`) + SQLite dedup store (`data/archive.sqlite3`).
 """
@@ -32,7 +32,6 @@ import os
 from pathlib import Path
 import re
 import sqlite3
-import subprocess
 import time as pytime
 import urllib.error
 from urllib.parse import quote, urljoin, urlsplit
@@ -41,6 +40,7 @@ import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
 from event_editor import edit_events, read_issue_history, read_recent_updates, story_sources
+from news_photos import primary_photos
 from research_editor import EVIDENCE_PROMPT, KIND_RULES, OUTPUT_EXAMPLE, apply_research_result, attach_evidence, publisher_index
 
 APP_ROOT = Path(__file__).resolve().parent.parent
@@ -48,7 +48,6 @@ CONFIG_PATH = APP_ROOT / "config" / "sources.json"
 DATA_DIR = APP_ROOT / "data"
 PUBLIC_DATA = APP_ROOT / "public" / "data"
 ISSUES_DIR = PUBLIC_DATA / "issues"
-MEDIA_DIR = APP_ROOT / "public" / "media"
 
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 CUTOFF_CLOCK = time(6, 0)
@@ -732,8 +731,6 @@ def fetch_article_detail(item: dict) -> dict:
     """Read full article text and keep research evidence separate from discovery snippets."""
     if item["topic"] == "研报":
         return item if item.get("evidence") else attach_evidence(item, PageMarkup)
-    if item.get("exact_time") and len(item.get("snippet", "")) >= 900 and item.get("image_url"):
-        return item
     # Skip Google News redirect pages (often JS-gated); keep RSS title + description intact
     if "news.google.com/rss/articles/" in item.get("url", ""):
         return item
@@ -745,12 +742,11 @@ def fetch_article_detail(item: dict) -> dict:
                 if doc.meta.get(key):
                     item["publisher_timestamp"] = doc.meta[key]
                     break
-        if not item.get("image_url") and item.get("topic") != "研报":
-            for key in ("og:image", "twitter:image"):
-                cand = urljoin(item["url"], doc.meta.get(key, "")) if doc.meta.get(key) else ""
-                if good_image_url(cand):
-                    item["image_url"] = cand
-                    break
+        cover, figures = primary_photos(html, item["url"], item["title"], item["source"])
+        if cover:
+            item["media"] = cover
+        if figures:
+            item["photos"] = figures
         parts = list(doc.paragraphs[:12])
         if doc.tables:
             parts.append("【附表】" + " || ".join(doc.tables[:2]))
@@ -1026,6 +1022,10 @@ def _build_base_story(item: dict, is_lead: bool) -> dict:
         "timeline": [],
         "section": section,
     }
+    if item.get("media"):
+        base_story["media"] = item["media"]
+    if item.get("photos"):
+        base_story["photos"] = item["photos"]
     if is_research:
         rk = item.get("research_kind", "cn_on_us")
         base_story["researchMeta"] = {
@@ -1252,56 +1252,6 @@ def enrich_batch_with_llm(
         else:
             out.append(_apply_news_llm_result(base_story, row, is_lead))
     return out
-
-
-def download_and_optimize_photo(issue_date: str, story_id: str, url: str, caption: str, credit: str) -> dict | None:
-    if not good_image_url(url):
-        return None
-    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-    ext = ".png" if ".png" in url.lower().split("?")[0] else ".jpg"
-    filename = f"{issue_date}_{story_id}{ext}"
-    dest = MEDIA_DIR / filename
-    try:
-        req = Request(url, headers={"User-Agent": WEB_UA, "Accept": "image/*,*/*;q=0.8"})
-        with urlopen(req, timeout=10) as resp:
-            ctype = (resp.headers.get("Content-Type") or "").lower()
-            if "image" not in ctype:
-                return None
-            raw = resp.read(12_000_000)
-        if len(raw) < 16_000:
-            return None
-        dest.write_bytes(raw)
-        # Validate and resize oversized images on macOS via sips (silently skipped on Linux CI)
-        try:
-            out = subprocess.check_output(
-                ["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(dest)],
-                text=True,
-                stderr=subprocess.DEVNULL,
-            )
-            w = int(re.search(r"pixelWidth:\s*(\d+)", out).group(1))
-            h = int(re.search(r"pixelHeight:\s*(\d+)", out).group(1))
-            if w < 420 or h < 220 or (w / max(h, 1)) > 3.2 or (h / max(w, 1)) > 1.8:
-                dest.unlink(missing_ok=True)
-                return None
-            if dest.stat().st_size > 400_000 or w > 1400:
-                subprocess.run(
-                    ["sips", "-Z", "1400", "-s", "format", "jpeg", "-s", "formatOptions", "84", str(dest)],
-                    check=False,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                )
-        except Exception:
-            pass
-        return {
-            "kind": "photo",
-            "src": f"./media/{filename}",
-            "caption": caption,
-            "credit": f"图源：{credit}",
-            "aspect": "wide",
-        }
-    except Exception:
-        dest.unlink(missing_ok=True)
-        return None
 
 
 def init_db() -> sqlite3.Connection:
@@ -1552,25 +1502,8 @@ def run_pipeline(
         if idx >= 4:
             st["briefOnly"] = True
 
-    # Download localized press photos for up to 8 high-priority stories
-    print("[4/5] Downloading & verifying localized press photography...")
-    url_to_item = {it["url"]: it for it in selected}
-    photo_count = 0
-    for st in sorted(stories, key=lambda s: (s.get("frontPageRank", 99), -s["score"])):
-        if photo_count >= 8:
-            break
-        raw_it = url_to_item.get(st["authority"]["url"])
-        img_url = raw_it.get("image_url", "") if raw_it else ""
-        if img_url:
-            media = download_and_optimize_photo(
-                issue_id, st["id"], img_url, st["title"], raw_it["source"]
-            )
-            if media:
-                st["media"] = media
-                photo_count += 1
-    print(f"      Localized photos saved: {photo_count}")
-
     # Sort stories neatly
+    print("[4/5] Preparing the edition archive...")
     stories.sort(
         key=lambda s: (
             0 if "frontPageRank" in s else 1,
@@ -1632,7 +1565,7 @@ def run_pipeline(
     conn.close()
 
     by_sec = {code: sum(1 for s in stories if s["section"] == code) for code in ("A2", "A3", "B1", "C1")}
-    print(f"[5/5] Published issue {issue_id} ({len(stories)} stories) | Sections={by_sec} | Photos={photo_count} | Archive total={len(merged)} issues")
+    print(f"[5/5] Published issue {issue_id} ({len(stories)} stories) | Sections={by_sec} | Archive total={len(merged)} issues")
 
 
 if __name__ == "__main__":

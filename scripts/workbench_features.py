@@ -242,11 +242,11 @@ class AihotCache:
             interval = re.search(r"(?:^|[, ])max-age=(\d+)", cache_control)
         return max(60, int(interval[1])) if interval else 60
 
-    def fetch(self, route: str, *, detail: bool = False):
+    def fetch(self, route: str, *, detail: bool = False, accept: str = "application/json", decode=None):
         old = self.entries.get(route, {})
         if self.now < max(old.get("checkAfter", 0), self.state.get("pauseUntil", 0)):
             return self._fallback(route, old)
-        headers = {"Accept": "application/json", "Accept-Encoding": "gzip", "User-Agent": AIHOT_AGENT}
+        headers = {"Accept": accept, "Accept-Encoding": "gzip", "User-Agent": AIHOT_AGENT}
         if old.get("etag"):
             headers["If-None-Match"] = old["etag"]
         request = Request(AIHOT + route, headers=headers)
@@ -260,10 +260,13 @@ class AihotCache:
                         raw = inflated.read(MAX_RESPONSE + 1)
                 if len(raw) > MAX_RESPONSE:
                     raise ValueError("uncompressed response exceeds limit")
-                value = json.loads(raw)
-                wanted = "story" if detail else "items"
-                if not isinstance(value, dict) or not isinstance(value.get(wanted), dict if detail else list):
-                    raise ValueError("unexpected AIHOT response")
+                if decode is None:
+                    value = json.loads(raw)
+                    wanted = "story" if detail else "items"
+                    if not isinstance(value, dict) or not isinstance(value.get(wanted), dict if detail else list):
+                        raise ValueError("unexpected AIHOT response")
+                else:
+                    value = decode(raw)
                 control = response.headers.get("Cache-Control", "")
                 if "no-store" in control.lower():
                     self.entries.pop(route, None)
@@ -277,17 +280,21 @@ class AihotCache:
         except HTTPError as error:
             code = error.code
             if code == 304 and old.get("payload"):
-                old.update(verified=self.now, failures=0, checkAfter=self.now + self._interval(error.headers.get("Cache-Control", "")))
+                control = error.headers.get("Cache-Control", "")
+                if "no-store" in control.lower():
+                    self.entries.pop(route, None)
+                else:
+                    old.update(verified=self.now, failures=0, checkAfter=self.now + self._interval(control))
                 return old["payload"]
-            if detail and code in (404, 410):
+            if (detail or decode is not None) and code in (404, 410):
                 self.entries[route] = {"gone": True, "verified": self.now, "checkAfter": self.now + 60}
-                self.messages.append(f"AIHOT 事件已下架或合并不可用（{code}）")
+                self.messages.append(f"AIHOT 资源已下架或不可用（{code}）")
                 return None
             if code in (429, 503, 566, 567):
                 backoff = self._retry_age(error.headers.get("Retry-After", ""))
                 if code in (566, 567):
                     backoff = max(3600, backoff)
-                self.state["pauseUntil"] = self.now + backoff
+                self.state["pauseUntil"] = max(self.state.get("pauseUntil", 0), self.now + backoff)
             elif code in (401, 403, 451):
                 self.entries.pop(route, None)
                 self.messages.append(f"AIHOT 资源已限制（{code}）")
@@ -455,13 +462,16 @@ class Stage:
         ])
 
 
-def load_editorial(data: Path, as_of: date | None = None):
+def recent_edition_dates(data: Path, as_of: date | None = None) -> list[str]:
     index = maps(read_json(data / "issues.json", []))
-    entries = sorted((
+    return sorted((
         row["date"] for row in index if not row.get("preview") and isinstance(row.get("date"), str)
         and (as_of is None or row["date"] <= as_of.isoformat())
     ))[-RECENT_EDITIONS:]
-    for day in entries:
+
+
+def load_editorial(data: Path, as_of: date | None = None):
+    for day in recent_edition_dates(data, as_of):
         issue = read_json(data / "editorial" / f"{day}.json") or read_json(data / "issues" / f"{day}.json", {})
         updates = read_json(data / "updates" / f"{day}.json", {})
         extra = updates.get("sourceAdditions") or {}
@@ -634,19 +644,47 @@ def editorial_features(data: Path, as_of: date | None = None) -> list[dict]:
             "timeline": [{
                 "at": stamp(stage.when), "title": stage.title, "summary": "".join(stage.paragraphs),
                 "sources": stage.reader_sources(), "canonical": stage.canonical,
+                **({"media": stage.story["media"]} if stage.story.get("media") else {}),
             } for stage in visible],
             "related": [{
                 "id": stage.story["id"], "title": stage.title, "url": _canonical_url(stage.canonical),
                 "reason": "本站前序报道", "canonical": stage.canonical,
             } for stage in reversed(visible[:-1])],
         }
+        if recent.story.get("media"):
+            item["media"] = {**recent.story["media"],
+                             "sourceUrl": recent.story["media"].get("sourceUrl") or recent.story["authority"]["url"]}
         selected.append(item)
     return selected
+
+
+def attach_local_aihot_photos(events: list[dict], data: Path, as_of: date | None) -> None:
+    photos = {}
+    for day in recent_edition_dates(data, as_of):
+        for folder in ("issues", "editorial", "updates"):
+            for story in maps(read_json(data / folder / f"{day}.json", {}).get("events")):
+                media = story.get("media")
+                if not isinstance(media, dict) or not media.get("src"):
+                    continue
+                source = hyperlink(media.get("sourceUrl") or (story.get("authority") or {}).get("url"))
+                if source:
+                    photos[url_key(source)] = {**media, "sourceUrl": source}
+    for event in events:
+        for row in reversed(maps(event.get("timeline"))):
+            for source in maps(row.get("sources")):
+                url = hyperlink(source.get("url"))
+                photo = photos.get(url_key(url)) if url else None
+                if photo:
+                    row.setdefault("media", photo)
+                    event.setdefault("media", row["media"])
+                    break
 
 
 def build(data: Path, cache: AihotCache | None, as_of: date | None = None) -> dict:
     news = editorial_features(data, as_of)
     tech = aihot_features(cache) if cache is not None else []
+    if tech:
+        attach_local_aihot_photos(tech, data, as_of)
 
     def rank(event: dict):
         title = event["title"]

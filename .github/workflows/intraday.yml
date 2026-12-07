@@ -110,10 +110,12 @@ jobs:
           if test -f "public/data/issues/$ISSUE_DATE.json"; then
             echo "target=$ISSUE_DATE" >> "$GITHUB_OUTPUT"
           fi
-          if ! git check-ignore -q -- public/data/workbench/features.json; then
-            echo '::error::Generated AIHOT content must stay outside the Git archive.'
-            exit 1
-          fi
+          for file in features leaderboard companies; do
+            if ! git check-ignore -q -- "public/data/workbench/$file.json"; then
+              echo '::error::Generated AIHOT content must stay outside the Git archive.'
+              exit 1
+            fi
+          done
           git add -- public/data
           if ! git diff --cached --quiet; then
             git config user.name morning-brief-bot

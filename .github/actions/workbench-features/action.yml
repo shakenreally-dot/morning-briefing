@@ -1,5 +1,5 @@
 name: Compile current Workbench features
-description: Validate the rolling event feed with a private conditional HTTP cache
+description: Validate rolling events, model rankings, and company updates
 runs:
   using: composite
   steps:
@@ -7,18 +7,36 @@ runs:
       uses: actions/cache/restore@v4
       continue-on-error: true
       with:
-        path: logs/workbench-aihot-cache.json
-        key: workbench-aihot-v2-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: workbench-aihot-v2-
+        path: |
+          logs/workbench-aihot-cache.json
+          logs/workbench-ai-panels-cache.json
+        key: workbench-aihot-v3-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          workbench-aihot-v3-
+          workbench-aihot-v2-
 
     - name: Build the current event dossiers
       shell: bash
       run: python3 scripts/check_publication.py features
 
+    - name: Verify licensed news photo records
+      shell: bash
+      run: python3 scripts/news_photos.py --check
+
+    - name: Build model rankings and company updates
+      shell: bash
+      run: |
+        if ! python3 scripts/workbench_ai_panels.py; then
+          echo '::warning::AIHOT 模型榜和公司动态暂不可用，正文继续发布。'
+          python3 scripts/workbench_ai_panels.py --offline
+        fi
+
     - name: Save upstream cache and retry windows
-      if: always() && hashFiles('logs/workbench-aihot-cache.json') != ''
+      if: always() && hashFiles('logs/workbench-aihot-cache.json', 'logs/workbench-ai-panels-cache.json') != ''
       uses: actions/cache/save@v4
       continue-on-error: true
       with:
-        path: logs/workbench-aihot-cache.json
-        key: workbench-aihot-v2-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          logs/workbench-aihot-cache.json
+          logs/workbench-ai-panels-cache.json
+        key: workbench-aihot-v3-${{ github.run_id }}-${{ github.run_attempt }}

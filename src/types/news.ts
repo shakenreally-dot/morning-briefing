@@ -53,6 +53,16 @@ export interface StoryMedia {
   src: string;
   caption: string;
   credit: string;
+  alt?: string;
+  sourceUrl?: string;
+  sourceLocator?: string;
+  rightsUrl?: string;
+  rightsLabel?: string;
+  rightsLocator?: string;
+  rightsNotice?: string;
+  afterText?: string;
+  afterSource?: string;
+  preview?: boolean;
   aspect?: 'landscape' | 'wide' | 'portrait';
 }
 
@@ -124,6 +134,7 @@ export interface Story {
   updateKind?: 'development' | 'breaking';
   timeline: TimelineEntry[];
   media?: StoryMedia;
+  photos?: StoryMedia[];
   graphic?: DataGraphic;
   location?: StoryLocation;
   researchMeta?: ResearchMeta;
@@ -282,6 +293,14 @@ export interface WorkbenchTimelineMedia {
   url?: string;
   caption?: string;
   credit?: string;
+  alt?: string;
+  sourceUrl?: string;
+  sourceLocator?: string;
+  rightsUrl?: string;
+  rightsLabel?: string;
+  rightsLocator?: string;
+  rightsNotice?: string;
+  preview?: boolean;
 }
 
 export interface WorkbenchCanonicalRef {
@@ -339,6 +358,7 @@ export interface WorkbenchFeatureEvent {
   url?: string;
   canonicalUrl?: string;
   media?: StoryMedia;
+  photos?: StoryMedia[];
   hotRank?: number;
   reportCount?: number;
   attention?: number;

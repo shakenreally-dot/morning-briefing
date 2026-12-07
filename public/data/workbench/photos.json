@@ -1,0 +1,190 @@
+{
+  "photos": [
+    {
+      "kind": "photo",
+      "src": "./media/news/afcent-f16-lucero-10131171.webp",
+      "imageUrl": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2612/10131171/1000w_q95.jpg",
+      "caption": "美军中央司令部辖区内一架 F-16 起飞。DVIDS 在坠机前一天发布这幅资料图。",
+      "alt": "一架飞行中的美军 F-16",
+      "credit": "Leighton Lucero／美国空军／DVIDS",
+      "sourceUrl": "https://www.dvidshub.net/image/10131171/f-16-fighting-falcon-aircraft-conduct-takeoffs-centcom-aor",
+      "sourceLocator": "Photo ID: 10131171 · Date Posted: 12.03.2026",
+      "rightsUrl": "https://www.dvidshub.net/about/copyright",
+      "rightsLabel": "美国政府公有领域图片",
+      "rightsLocator": "PUBLIC DOMAIN · Non-Commercial Use Authorized",
+      "rightsNotice": "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+      "aspect": "landscape",
+      "placements": [
+        {"target": "briefing-ac8a811174256a78", "placement": "cover"},
+        {"target": "ac8a811174256a78", "placement": "cover"},
+        {"target": "fe3b55afdcf8addb", "placement": "cover"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/uss-gettysburg-lofton-7809681.webp",
+      "imageUrl": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2305/7809681/1000w_q95.jpg",
+      "caption": "「葛底斯堡」号巡洋舰于 2023 年离开诺福克海军基地。它后来涉及报道提到的 2024 年误击事件。",
+      "alt": "美国海军葛底斯堡号巡洋舰航行资料照",
+      "credit": "Danielle Lofton／美国海军／DVIDS",
+      "sourceUrl": "https://www.dvidshub.net/image/7809681/uss-gettysburg-cg-64-underway",
+      "sourceLocator": "Photo ID: 7809681 · gets underway from Naval Station Norfolk",
+      "rightsUrl": "https://www.dvidshub.net/about/copyright",
+      "rightsLabel": "美国政府公有领域图片",
+      "rightsLocator": "PUBLIC DOMAIN · Non-Commercial Use Authorized",
+      "rightsNotice": "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+      "aspect": "landscape",
+      "placements": [
+        {"target": "fe3b55afdcf8addb", "placement": "body", "match": "2024年12月"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/iss-persian-gulf-92132.jpg",
+      "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/152000/152531/iss069e092132_lrg.jpg?fit=clip&w=1400",
+      "caption": "国际空间站于 2023 年拍摄的波斯湾及霍尔木兹海峡。地理资料图。",
+      "alt": "从国际空间站俯瞰波斯湾与霍尔木兹海峡",
+      "credit": "国际空间站第 69 考察组／NASA",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/eight-countries-one-photo-152531/",
+      "sourceLocator": "Astronaut photograph ISS069-E-92132 · September 26, 2023",
+      "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "rightsLabel": "NASA 编辑用途",
+      "rightsLocator": "News outlets, schools, and text-book authors",
+      "aspect": "landscape",
+      "placements": [
+        {"target": "briefing-ac8a811174256a78", "placement": "timeline", "match": "ac8a811174256a78"},
+        {"target": "e6ec41e637f05a6a", "placement": "cover"},
+        {"target": "ac8a811174256a78", "placement": "body", "match": "阿曼附近海域"},
+        {"target": "99857b68a09f1840", "placement": "body", "match": "阿曼沿海"},
+        {"target": "2d1dec20350ec0d5", "placement": "body", "match": "霍尔木兹海峡及邻近水域"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/nasdaq-marketsite-ajay-suresh.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Nasdaq_MarketSite_%2851494550508%29.jpg/1280px-Nasdaq_MarketSite_%2851494550508%29.jpg",
+      "caption": "纳斯达克在纽约时报广场的 MarketSite，摄于 2021 年。资料图，页面按版面裁切显示。",
+      "alt": "时报广场上纳斯达克 MarketSite 的显示屏",
+      "credit": "ajay_suresh，《Nasdaq MarketSite》／Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasdaq_MarketSite_(51494550508).jpg",
+      "sourceLocator": "Nasdaq MarketSite · 19 September 2021",
+      "rightsUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "rightsLabel": "CC BY 2.0",
+      "rightsLocator": "Wikimedia 文件页 Licensing · Attribution 2.0 Generic",
+      "aspect": "landscape",
+      "placements": [
+        {"target": "cb3d9ebf7366cd42", "placement": "cover"},
+        {"target": "f87de6d6dfffbc98", "placement": "cover"},
+        {"target": "briefing-f87de6d6dfffbc98", "placement": "cover"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/chuck-schumer-jeff-mcevoy.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chuck_Schumer_official_photo.jpg/960px-Chuck_Schumer_official_photo.jpg",
+      "caption": "美国联邦参议员查克·舒默的 2017 年官方肖像。",
+      "alt": "查克·舒默官方肖像",
+      "credit": "Jeff McEvoy／美国参议院摄影室",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chuck_Schumer_official_photo.jpg",
+      "sourceLocator": "Chuck Schumer official portrait, 2017 · Jeff McEvoy",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Chuck_Schumer_official_photo.jpg#Licensing",
+      "rightsLabel": "美国政府公有领域图片",
+      "rightsLocator": "This United States Congress image is in the public domain",
+      "aspect": "portrait",
+      "placements": [
+        {"target": "c06af998a93de69a", "placement": "cover"},
+        {"target": "briefing-c06af998a93de69a", "placement": "cover"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/todd-blanche-justice-department.jpg",
+      "imageUrl": "https://www.justice.gov/sites/default/files/styles/staff_profile_portrait_300h/public/2026-08/270810%20OAG%20AG%20Todd%20Blanche%20Official%20Portrait-08-RMB_0310.jpg?itok=F2_uV7HX",
+      "caption": "美国司法部长托德·布兰奇的司法部官方肖像。",
+      "alt": "托德·布兰奇的司法部官方照片",
+      "credit": "美国司法部",
+      "sourceUrl": "https://www.justice.gov/ag/staff-profile/meet-attorney-general",
+      "sourceLocator": "Official Photo of Attorney General Todd Blanche",
+      "rightsUrl": "https://www.justice.gov/legalpolicies",
+      "rightsLabel": "美国政府公有领域图片",
+      "rightsLocator": "Copyright Status and Citation",
+      "aspect": "portrait",
+      "placements": [
+        {"target": "5a04c1dedaceb89b", "placement": "cover"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/jensen-huang-anders-eidesvik.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Jensen_Huang_at_the_%E2%80%9CU.S._Leadership_in_AI%E2%80%9D_discussion%2C_Stanford_University%2C_2026.jpg/960px-Jensen_Huang_at_the_%E2%80%9CU.S._Leadership_in_AI%E2%80%9D_discussion%2C_Stanford_University%2C_2026.jpg",
+      "caption": "黄仁勋于 2026 年 4 月在斯坦福大学参加人工智能讨论。资料图，页面按版面裁切显示。",
+      "alt": "黄仁勋在斯坦福大学的人工智能讨论会上发言",
+      "credit": "Anders Eidesvik／Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_at_the_%E2%80%9CU.S._Leadership_in_AI%E2%80%9D_discussion,_Stanford_University,_2026.jpg",
+      "sourceLocator": "Stanford Graduate School of Business · April 9, 2026 · Anders Eidesvik",
+      "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "rightsLabel": "CC BY 4.0",
+      "rightsLocator": "Wikimedia 文件页 Licensing · Attribution 4.0 International",
+      "aspect": "portrait",
+      "placements": [
+        {"target": "aihot-e111ede8-ce2f-4f96-b649-2c280406507e", "placement": "cover"},
+        {"target": "5a04c1dedaceb89b", "placement": "body", "match": "黄仁勋12月3日"},
+        {"target": "8a42104fdb3c5541", "placement": "cover"},
+        {"target": "6c88cc0705e85188", "placement": "cover"},
+        {"target": "a3c9e5967eeef019", "placement": "cover"},
+        {"target": "618277911a3028ea", "placement": "cover"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/tsmc-phoenix-groundbreaking.webp",
+      "imageUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/12/TSMC.jpg?w=1200",
+      "caption": "台积电亚利桑那州第五座先进晶圆厂在菲尼克斯动土，2026 年 12 月 4 日。",
+      "alt": "台积电亚利桑那州扩建项目动土仪式",
+      "credit": "美国白宫",
+      "sourceUrl": "https://www.whitehouse.gov/releases/2026/12/president-trump-delivers-historic-investment-in-american-technological-dominance-227b/",
+      "sourceLocator": "broke ground on TSMC Arizona’s massive expansion project · TSMC.jpg",
+      "rightsUrl": "https://www.whitehouse.gov/copyright/",
+      "rightsLabel": "美国白宫图片使用政策",
+      "rightsLocator": "government-produced materials appearing on this site",
+      "aspect": "landscape",
+      "placements": [
+        {"target": "4f9ecc418ff665a9", "placement": "cover"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/howard-lutnick-daniel-torok.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Howard_Lutnick_2025.jpg",
+      "caption": "美国商务部长霍华德·卢特尼克的 2025 年官方肖像。",
+      "alt": "霍华德·卢特尼克官方肖像",
+      "credit": "Daniel Torok／美国政府官方摄影",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Howard_Lutnick_2025.jpg",
+      "sourceLocator": "Official portrait of Secretary of Commerce, Howard Lutnick · Daniel Torok",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Howard_Lutnick_2025.jpg#Licensing",
+      "rightsLabel": "美国政府公有领域图片",
+      "rightsLocator": "Title 17, Chapter 1, Section 105",
+      "aspect": "portrait",
+      "placements": [
+        {"target": "f537cc4c186ca155", "placement": "cover"}
+      ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/european-central-bank-acediscovery.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/European_Central_Bank_building%2C_Frankfurt.jpg/500px-European_Central_Bank_building%2C_Frankfurt.jpg",
+      "caption": "法兰克福欧洲央行总部，摄于 2019 年。资料图。",
+      "alt": "德国法兰克福的欧洲央行总部大楼",
+      "credit": "acediscovery，《European Central Bank building, Frankfurt》／Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_Central_Bank_building,_Frankfurt.jpg",
+      "sourceLocator": "European Central Bank building, Frankfurt am Main, July 2019",
+      "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "rightsLabel": "CC BY 4.0",
+      "rightsLocator": "Wikimedia 文件页 Licensing · copyright holder · Attribution 4.0 International",
+      "aspect": "portrait",
+      "placements": [
+        {"target": "52093f454fd05226", "placement": "cover"}
+      ]
+    }
+  ]
+}

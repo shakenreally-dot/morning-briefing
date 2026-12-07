@@ -1,5 +1,7 @@
 import { useState, type MouseEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Bookmark, RefreshCw, Search } from 'lucide-react';
+import { ArrowRight, Bookmark, RefreshCw, Search } from 'lucide-react';
+import { NewspaperColumns } from './NewspaperColumns';
+import { SafeStoryPhoto } from './SafeStoryPhoto';
 import type { WorkbenchFeatureEvent, WorkbenchFeaturesData } from '../types/news';
 import { formatFlexibleTime } from '../utils/edition';
 import {
@@ -92,6 +94,10 @@ export function WorkbenchHome({
     ? events.filter((event) => event.category?.trim() === activeCategory)
     : events;
 
+  const firstPhoto = filteredEvents.find((event) => event.media?.src);
+  const frontPage = firstPhoto && filteredEvents.indexOf(firstPhoto) > 1
+    ? [filteredEvents[0], firstPhoto, ...filteredEvents.slice(1).filter((event) => event !== firstPhoto)]
+    : filteredEvents;
   const updatedLabel = formatFlexibleTime(data?.updatedAt);
   const aihotUnavailable = data?.aihotStatus === 'unavailable';
 
@@ -197,56 +203,38 @@ export function WorkbenchHome({
           </section>
         ) : (
           <section aria-labelledby="workbench-feed-heading">
-            <h2
-              id="workbench-feed-heading"
-              className="font-ui border-b border-[var(--rule-ink)] pb-2 text-[13px] font-semibold text-[var(--ink-strong)]"
-            >
-              跨领域精选
-            </h2>
-            <ul className="divide-y divide-[var(--rule-hairline)]">
-              {filteredEvents.map((event, index) => {
-                const latestFact = event.summary?.split(/(?<=[。！？])/u, 1)[0]?.trim();
-                const reason = usefulReason(event.reason, event.title, latestFact);
-
+            <h2 id="workbench-feed-heading" className="font-serif-headline press-feed-heading">跨领域精选</h2>
+            <NewspaperColumns>
+              {frontPage.map((event, index) => {
+                const reason = usefulReason(event.reason, event.title, event.summary);
+                const href = featureHref(event.id);
+                const open = (e: MouseEvent<HTMLAnchorElement>) => followLink(e, () => onOpenFeature(event));
                 return (
-                  <li key={event.id} className="min-w-0">
-                    <a
-                      href={featureHref(event.id)}
-                      onClick={(e) => followLink(e, () => onOpenFeature(event))}
-                      className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 py-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,28%)_auto] sm:gap-x-6"
-                    >
-                      <div className="min-w-0">
-                        {event.category && <span className="wb-kicker-label">{event.category}</span>}
-                        <h3 className={
-                          'font-serif-headline mt-0.5 font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-coral-deep)] ' +
-                          (index === 0 ? 'text-[1.3rem] sm:text-[1.6rem]' : 'text-[1.12rem] sm:text-[1.3rem]')
-                        }>
-                          {event.title}
-                        </h3>
-                        {latestFact && latestFact !== event.title && (
-                          <p className="mt-1 line-clamp-2 text-[14px] leading-relaxed text-[var(--ink-body)]">
-                            {latestFact}
-                          </p>
-                        )}
-                        {reason && (
-                          <p className="font-ui mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
-                            <span className="mr-1.5 font-medium text-[var(--ink-strong)]">为何值得看</span>
-                            {reason}
-                          </p>
-                        )}
-                      </div>
-                      <div className="col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">
-                        <FeatureMeta event={event} saved={hasFeatureMark(savedFeatureIds, event)} />
-                      </div>
-                      <ArrowUpRight
-                        className="col-start-2 row-start-1 h-4 w-4 text-[var(--accent-coral)] transition-transform sm:col-start-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </a>
+                  <li key={event.id}>
+                    <article className="press-cell">
+                      {event.category && <span className="press-kicker">{event.category}</span>}
+                      <h3 className={index === 0 ? 'press-title-lead' : ''}>
+                        <a href={href} onClick={open}>{event.title}</a>
+                      </h3>
+                      {event.media && (
+                        <SafeStoryPhoto
+                          photo={event.media}
+                          priority={index < 2}
+                          articleLink={{ href, label: `阅读：${event.title}`, onClick: open }}
+                        />
+                      )}
+                      {event.summary && event.summary !== event.title && <p className="press-abstract">{event.summary}</p>}
+                      {reason && (
+                        <p className="font-ui mb-2.5 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+                          <span className="mr-1.5 font-medium text-[var(--ink-strong)]">为何值得看</span>{reason}
+                        </p>
+                      )}
+                      <FeatureMeta event={event} saved={hasFeatureMark(savedFeatureIds, event)} />
+                    </article>
                   </li>
                 );
               })}
-            </ul>
+            </NewspaperColumns>
           </section>
         )}
       </main>

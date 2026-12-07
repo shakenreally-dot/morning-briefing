@@ -19,7 +19,10 @@ runs:
         python-version: '3.12'
 
     - name: Prepare the Workbench only if this checkout lacks a published feed
-      if: inputs.features-prepared != 'true' && hashFiles('public/data/workbench/features.json') == ''
+      if: >-
+        (inputs.features-prepared != 'true' && hashFiles('public/data/workbench/features.json') == '')
+        || hashFiles('public/data/workbench/leaderboard.json') == ''
+        || hashFiles('public/data/workbench/companies.json') == ''
       uses: ./.github/actions/workbench-features
 
     - name: Set up Node.js 22

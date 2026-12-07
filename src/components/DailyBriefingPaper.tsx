@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Check, CircleDot } from 'lucide-react';
 import type {
-  ArenaSnapshot,
   BriefingSection,
   BrokerBriefsData,
   EditionUpdates,
@@ -21,7 +20,7 @@ import {
   selectDailyLeadAndTop3,
 } from '../utils/edition';
 import { countMedia, hasStoryMark, storyHref } from '../utils/reading';
-import { ArenaLeaderboardBoard } from './ArenaLeaderboardBoard';
+import { NewspaperColumns } from './NewspaperColumns';
 import { BrokerMorningPanel, resolveBrokerLedger } from './BrokerMorningPanel';
 import { ImportanceBadge } from './ImportanceBadge';
 import { MarketCloseBoard } from './MarketCloseBoard';
@@ -40,7 +39,6 @@ interface DailyBriefingPaperProps {
   activeSection: BriefingSection;
   sheetRef: React.RefObject<HTMLDivElement | null>;
   market: MarketSnapshot | null;
-  arena: ArenaSnapshot | null;
   brokerData: BrokerBriefsData | null;
   readIds: Set<string>;
   skippedIds: Set<string>;
@@ -100,14 +98,13 @@ function StoryRowMeta({
   );
 }
 
-function BriefingStoryList({
+function BriefingStoryGrid({
   stories,
   editionId,
   readIds,
   skippedIds,
   getSources,
   onOpenStory,
-  showExcerpt = true,
 }: {
   stories: Story[];
   editionId: string;
@@ -115,52 +112,26 @@ function BriefingStoryList({
   skippedIds: Set<string>;
   getSources: (item: StoryItem) => StorySource[];
   onOpenStory: OpenStory;
-  showExcerpt?: boolean;
 }) {
   return (
-    <ul className="divide-y divide-[var(--rule-hairline)] border-t border-[var(--rule-hairline)]">
+    <NewspaperColumns>
       {stories.map((story) => {
-        const item: StoryItem = { story, edition: editionId };
+        const href = storyHref(editionId, story);
         const seen = hasStoryMark(readIds, story);
         const muted = hasStoryMark(skippedIds, story);
-        const sourceCount = countMedia(getSources(item));
-        const previewText = story.research?.judgment || extractLeadSentence(story.summary);
-
+        const preview = story.research?.judgment || story.summary;
         return (
-          <li
-            key={story.id}
-            id={`story-${story.id}`}
-            className={`reading-row min-w-0 ${muted ? 'is-muted' : ''}`}
-          >
-            <a
-              href={storyHref(editionId, story)}
-              onClick={(e) => followLink(e, () => onOpenStory(story, editionId))}
-              className="group flex items-start justify-between gap-4 py-4 transition-colors hover:bg-[var(--paper-soft)]/55 sm:px-2"
-            >
-              <div className="min-w-0 flex-1">
-                <span
-                  className={`font-serif-headline block text-[1.06rem] font-semibold leading-[1.38] transition-colors group-hover:text-[var(--accent-coral-deep)] sm:text-[1.12rem] break-words ${
-                    seen ? 'text-[var(--ink-muted)]' : 'text-[var(--ink-primary)]'
-                  }`}
-                >
-                  {story.title}
-                </span>
-                {showExcerpt && previewText && (
-                  <p className="mt-1 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
-                    {previewText}
-                  </p>
-                )}
-                <StoryRowMeta story={story} read={seen} sourceCount={sourceCount} />
-              </div>
-              <ArrowUpRight
-                className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-coral)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
+          <li key={story.id} id={`story-${story.id}`} className="reading-row">
+            <article className={`press-cell ${seen ? 'is-read' : ''} ${muted ? 'is-muted' : ''}`}>
+              {story.media && <SafeStoryPhoto photo={story.media} alt={story.media.caption || story.title} />}
+              <h4><a href={href} onClick={(e) => followLink(e, () => onOpenStory(story, editionId))}>{story.title}</a></h4>
+              {preview && preview !== story.title && <p className="press-abstract">{preview}</p>}
+              <StoryRowMeta story={story} read={seen} sourceCount={countMedia(getSources({ story, edition: editionId }))} />
+            </article>
           </li>
         );
       })}
-    </ul>
+    </NewspaperColumns>
   );
 }
 
@@ -171,7 +142,6 @@ export function DailyBriefingPaper({
   activeSection,
   sheetRef,
   market,
-  arena,
   brokerData,
   readIds,
   skippedIds,
@@ -252,7 +222,6 @@ export function DailyBriefingPaper({
           TOP READING ORDER (Stationary above the flipping lower sheet)
           1. Full-Width Lead Headline
           2. Cross-Section Non-Repeating Top 3
-          3. Intraday Updates Wire (never occupies the Lead Headline)
          ==================================================================== */}
       <div className="px-4 pt-6 pb-6 sm:px-8 sm:pt-7 lg:px-11">
         {/* 1. Full-Width Current Edition Lead Headline */}
@@ -327,10 +296,8 @@ export function DailyBriefingPaper({
               {lead.media?.src && (
                 <div className={leadPhotoAvailable ? 'min-w-0 lg:col-span-5' : 'hidden'}>
                   <SafeStoryPhoto
-                    src={lead.media.src}
+                    photo={lead.media}
                     alt={lead.media.caption || lead.title}
-                    caption={lead.media.caption}
-                    credit={lead.media.credit}
                     priority
                     aspectClassName="aspect-[16/10]"
                     onAvailabilityChange={setLeadPhotoAvailable}
@@ -374,6 +341,9 @@ export function DailyBriefingPaper({
                       <ImportanceBadge story={story} size="sm" />
                     </div>
 
+                    {story.media && (
+                      <SafeStoryPhoto photo={story.media} alt={story.media.caption || story.title} className="mt-2.5" />
+                    )}
                     <h3 className="font-serif-headline mt-2 text-[1.12rem] font-semibold leading-[1.36] break-words">
                       <a
                         href={storyHref(issue.id, story)}
@@ -407,67 +377,7 @@ export function DailyBriefingPaper({
           </section>
         )}
 
-        {/* 3. Intraday Updates Wire (appropriately below Lead & Top 3 — never takes Lead Headline) */}
-        {issueUpdates && issueUpdates.events.length > 0 && (
-          <section
-            aria-labelledby="briefing-updates-heading"
-            className="mt-6 border-t-2 border-[var(--accent-coral)] bg-[#f6efe6] px-4 py-3 sm:px-5"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
-              <h3
-                id="briefing-updates-heading"
-                className="font-serif-headline inline-flex items-center gap-2 text-[1rem] font-semibold text-[var(--ink-primary)]"
-              >
-                <CircleDot className="h-4 w-4 text-[var(--accent-coral-deep)]" />
-                <span>{isTodayLatest ? '出刊后新进展 · 日间更新' : '当日出刊后进展'}</span>
-              </h3>
-              <time
-                dateTime={issueUpdates.updatedAt}
-                className="font-ui text-[11px] text-[var(--ink-muted)]"
-              >
-                更新于 {formatStoryTime(issueUpdates.updatedAt, true).replace('北京时间 ', '')}
-              </time>
-            </div>
 
-            <ul className="divide-y divide-[var(--rule-hairline)] border-t border-[var(--rule-hairline)]">
-              {issueUpdates.events.map((story) => {
-                const seen = hasStoryMark(readIds, story);
-                return (
-                  <li key={story.id} id={`update-${story.id}`} className="reading-row min-w-0">
-                    <a
-                      href={storyHref(issueUpdates.date, story, true)}
-                      onClick={(e) =>
-                        followLink(e, () => onOpenStory(story, issueUpdates.date, true))
-                      }
-                      className="group flex items-baseline justify-between gap-3 py-2.5"
-                    >
-                      <div className="min-w-0">
-                        <span className="font-ui mr-2 text-[11px] font-bold text-[var(--accent-coral-deep)]">
-                          {story.updateKind === 'breaking' ? '突发' : '进展'}
-                        </span>
-                        <span
-                          className={`font-serif-headline text-[15px] font-semibold transition-colors group-hover:text-[var(--accent-coral-deep)] ${
-                            seen ? 'text-[var(--ink-muted)]' : 'text-[var(--ink-primary)]'
-                          }`}
-                        >
-                          {story.title}
-                        </span>
-                        <span className="font-ui ml-2.5 text-[11px] text-[var(--ink-muted)]">
-                          {story.authority?.label} ·{' '}
-                          {formatStoryTime(story.published, story.exact_time).replace(
-                            '北京时间 ',
-                            '',
-                          )}
-                        </span>
-                      </div>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--accent-coral)]" />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
       </div>
 
       {/* ====================================================================
@@ -585,7 +495,6 @@ export function DailyBriefingPaper({
           }
         >
           {activeSection === 'finance' && market && <MarketCloseBoard data={market} />}
-          {activeSection === 'ai' && arena && <ArenaLeaderboardBoard data={arena} />}
           {activeSection === 'world' && (
             <WorldPoliticsMap
               stories={filteredStories}
@@ -598,6 +507,14 @@ export function DailyBriefingPaper({
         {/* Section Content Streams */}
         {activeSection === 'finance' ? (
           <div className="space-y-9">
+            <BrokerMorningPanel
+              editionId={issue.id}
+              date={issue.date}
+              rows={brokerRows}
+              issueStories={issue.events}
+              onOpenStory={(story, ed) => onOpenStory(story, ed)}
+            />
+
             {/* Market & Macro Stories (Original A2) */}
             <section aria-labelledby="finance-market-heading">
               <div className="mb-2 flex items-baseline justify-between gap-2">
@@ -613,7 +530,7 @@ export function DailyBriefingPaper({
               </div>
 
               {marketStories.length > 0 ? (
-                <BriefingStoryList
+                <BriefingStoryGrid
                   stories={marketStories}
                   editionId={issue.id}
                   readIds={readIds}
@@ -645,7 +562,7 @@ export function DailyBriefingPaper({
               </div>
 
               {researchStories.length > 0 ? (
-                <BriefingStoryList
+                <BriefingStoryGrid
                   stories={researchStories}
                   editionId={issue.id}
                   readIds={readIds}
@@ -660,17 +577,10 @@ export function DailyBriefingPaper({
               )}
             </section>
 
-            {/* Full-Width Today's Broker Morning Meetings Panel (Lower Content Area) */}
-            <BrokerMorningPanel
-              editionId={issue.id}
-              date={issue.date}
-              rows={brokerRows}
-              issueStories={issue.events}
-              onOpenStory={(story, ed) => onOpenStory(story, ed)}
-            />
+
           </div>
         ) : filteredStories.length > 0 ? (
-          <BriefingStoryList
+          <BriefingStoryGrid
             stories={filteredStories}
             editionId={issue.id}
             readIds={readIds}
@@ -686,6 +596,68 @@ export function DailyBriefingPaper({
           </div>
         )}
       </PageTurner>
+      <div className="px-4 pb-6 sm:px-8 lg:px-11">
+        {issueUpdates && issueUpdates.events.length > 0 && (
+          <section
+            aria-labelledby="briefing-updates-heading"
+            className="mt-6 border-t-2 border-[var(--accent-coral)] bg-[#f6efe6] px-4 py-3 sm:px-5"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
+              <h3
+                id="briefing-updates-heading"
+                className="font-serif-headline inline-flex items-center gap-2 text-[1rem] font-semibold text-[var(--ink-primary)]"
+              >
+                <CircleDot className="h-4 w-4 text-[var(--accent-coral-deep)]" />
+                <span>{isTodayLatest ? '出刊后新进展 · 日间更新' : '当日出刊后进展'}</span>
+              </h3>
+              <time
+                dateTime={issueUpdates.updatedAt}
+                className="font-ui text-[11px] text-[var(--ink-muted)]"
+              >
+                更新于 {formatStoryTime(issueUpdates.updatedAt, true).replace('北京时间 ', '')}
+              </time>
+            </div>
+
+            <ul className="divide-y divide-[var(--rule-hairline)] border-t border-[var(--rule-hairline)]">
+              {issueUpdates.events.map((story) => {
+                const seen = hasStoryMark(readIds, story);
+                return (
+                  <li key={story.id} id={`update-${story.id}`} className="reading-row min-w-0">
+                    <a
+                      href={storyHref(issueUpdates.date, story, true)}
+                      onClick={(e) =>
+                        followLink(e, () => onOpenStory(story, issueUpdates.date, true))
+                      }
+                      className="group flex items-baseline justify-between gap-3 py-2.5"
+                    >
+                      <div className="min-w-0">
+                        <span className="font-ui mr-2 text-[11px] font-bold text-[var(--accent-coral-deep)]">
+                          {story.updateKind === 'breaking' ? '突发' : '进展'}
+                        </span>
+                        <span
+                          className={`font-serif-headline text-[15px] font-semibold transition-colors group-hover:text-[var(--accent-coral-deep)] ${
+                            seen ? 'text-[var(--ink-muted)]' : 'text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          {story.title}
+                        </span>
+                        <span className="font-ui ml-2.5 text-[11px] text-[var(--ink-muted)]">
+                          {story.authority?.label} ·{' '}
+                          {formatStoryTime(story.published, story.exact_time).replace(
+                            '北京时间 ',
+                            '',
+                          )}
+                        </span>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--accent-coral)]" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

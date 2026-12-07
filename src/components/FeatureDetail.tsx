@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import { Fragment, type MouseEvent } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Link2 } from 'lucide-react';
 import type {
   WorkbenchCanonicalRef,
@@ -15,7 +15,7 @@ import {
   safeLink,
   storyHref,
 } from '../utils/reading';
-import { SafeStoryPhoto } from './SafeStoryPhoto';
+import { photosByParagraph, SafeStoryPhoto } from './SafeStoryPhoto';
 
 interface FeatureDetailProps {
   event: WorkbenchFeatureEvent;
@@ -88,6 +88,8 @@ export function FeatureDetail({
   onOpenCanonicalStory,
 }: FeatureDetailProps) {
   const sections = overviewSections(event);
+  const inlinePhotos = photosByParagraph(sections.flatMap((section) => section.paragraphs), event.photos);
+  let paragraphOffset = 0;
   const isAihot = event.origin?.toLowerCase() === 'aihot' ||
     event.attribution?.name?.toUpperCase() === 'AIHOT';
   const originLabel = isAihot ? 'AIHOT 综述' : event.origin === 'briefing' ? '晨间简报采编' : event.attribution?.name;
@@ -97,6 +99,9 @@ export function FeatureDetail({
     : externalCandidates.map(safeLink).find(Boolean);
   const canonical = validBriefing(event.canonical) ? event.canonical : undefined;
   const timeline = event.timeline ?? [];
+  const coverInTimeline = isAihot && event.media?.src && timeline.some(
+    (row) => (row.media?.src || row.media?.url) === event.media?.src,
+  );
   const sources = collectFeatureSources(event).filter((source) => !isAihot || !aihotUrl(source.url));
   const updatedLabel = formatFlexibleTime(event.updatedAt);
 
@@ -208,12 +213,10 @@ export function FeatureDetail({
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-10">
           <article className="min-w-0 space-y-8" aria-labelledby="feature-detail-heading">
-            {event.media?.src && (
+            {event.media?.src && !coverInTimeline && (
               <SafeStoryPhoto
-                src={event.media.src}
-                alt={event.media.caption || event.title}
-                caption={event.media.caption}
-                credit={event.media.credit}
+                photo={event.media}
+                className={event.media.aspect === 'portrait' ? 'max-w-xs' : ''}
                 priority
               />
             )}
@@ -223,12 +226,23 @@ export function FeatureDetail({
                 <h2 id="feature-overview-heading" className="font-serif-headline mb-3 border-b border-[var(--rule-ink)] pb-2 text-[1.25rem] font-semibold text-[var(--ink-primary)]">
                   事件综述
                 </h2>
-                {sections.map((section) => (
-                  <div key={section.title} className="reading-prose">
-                    {section.title && <h3>{section.title}</h3>}
-                    {section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-                  </div>
-                ))}
+                {sections.map((section) => {
+                  const start = paragraphOffset;
+                  paragraphOffset += section.paragraphs.length;
+                  return (
+                    <div key={section.title} className="reading-prose">
+                      {section.title && <h3>{section.title}</h3>}
+                      {section.paragraphs.map((paragraph, index) => (
+                        <Fragment key={index}>
+                          <p>{paragraph}</p>
+                          {inlinePhotos.get(start + index)?.map((photo) => (
+                            <SafeStoryPhoto key={photo.src} photo={photo} className="my-4" />
+                          ))}
+                        </Fragment>
+                      ))}
+                    </div>
+                  );
+                })}
               </section>
             )}
 
@@ -265,10 +279,7 @@ export function FeatureDetail({
                           ))}
                           {mediaSrc && (
                             <SafeStoryPhoto
-                              src={mediaSrc}
-                              alt={entry.media?.caption || entry.title}
-                              caption={entry.media?.caption}
-                              credit={entry.media?.credit}
+                              photo={{ ...entry.media, src: mediaSrc }}
                               className="mt-3"
                             />
                           )}

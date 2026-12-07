@@ -8,8 +8,8 @@ cd "$ROOT_DIR"
 mkdir -p logs
 echo "=== [$(date '+%Y-%m-%d %H:%M:%S %z')] Starting Daily Edition Build ==="
 
-# 1. Refresh A-share / US / HK yesterday closes (with holiday/weekend detection) & LMArena leaderboards
-python3 scripts/fetch_market_and_arena.py
+# 1. Refresh A-share / US / HK yesterday closes (with holiday/weekend detection)
+python3 scripts/fetch_market_and_arena.py --market-only
 
 # 2. Run automated 24-source ingestion + LLM Chinese editorial desk + localized photos
 python3 scripts/daily_pipeline.py "$@"

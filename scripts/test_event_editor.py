@@ -188,7 +188,6 @@ class SemanticEditorialTest(unittest.TestCase):
                 patch.object(daily_pipeline, "detect_llm_config", return_value=("https://local.invalid", "test", "fixture")),
                 patch.object(daily_pipeline, "call_llm_json", side_effect=lambda config, system, prompt, **kwargs: self.editorial_reply(system, prompt)),
                 patch.object(daily_pipeline, "enrich_story_with_llm", side_effect=enrich),
-                patch.object(daily_pipeline, "download_and_optimize_photo"),
                 patch.dict("os.environ", {"LLM_BATCH_SIZE": "1", "LLM_RPM_DELAY": "0"}),
             ):
                 daily_pipeline.run_pipeline(False, 24, False, explicit_date=cutoff.date(), explicit_cutoff=cutoff)
