@@ -6,6 +6,11 @@ on:
     - cron: '19 23,0-13 * * *'
     - cron: '0 14 * * *'
   workflow_dispatch:
+    inputs:
+      audit_only:
+        description: 'Replay the editorial decisions with the configured model, without publishing'
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -19,8 +24,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' && inputs.audit_only
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify live source judgments without changing publications
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python3 scripts/test_intraday_review.py --live-model
   update:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.audit_only
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment:
