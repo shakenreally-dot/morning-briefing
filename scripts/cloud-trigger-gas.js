@@ -130,3 +130,33 @@ function mbFetchJson(url, headers = { 'Cache-Control': 'no-cache' }) {
     return { status: 0, body: null };
   }
 }
+
+// The separate hourly time-driven trigger uses the same existing script permissions.
+function triggerIntradayBriefing() {
+  const now = new Date();
+  const hour = Number(Utilities.formatDate(now, MB_TIME_ZONE, 'HH'));
+  if (hour < 7 || hour > 22) return;
+  const token = PropertiesService.getScriptProperties().getProperty('GH_TOKEN');
+  if (!token) throw new Error('Missing Script Property GH_TOKEN');
+  const endpoint = 'https://api.github.com/repos/' + MB_OWNER + '/' + MB_REPO
+    + '/actions/workflows/intraday.yml';
+  const headers = {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'};
+  const result = mbFetchJson(endpoint + '/runs?branch=main&per_page=5', headers);
+  if (result.status !== 200 || !Array.isArray(result.body?.workflow_runs)) {
+    throw new Error('Cannot verify newsroom runs (HTTP ' + result.status + ')');
+  }
+  const previous = result.body.workflow_runs;
+  if (previous.some(run => MB_ACTIVE_RUNS.includes(run.status)
+    || ((run.conclusion === 'success') && now.getTime() - Date.parse(run.created_at) < 45 * 60 * 1000
+      && (hour < 22 || Number(Utilities.formatDate(new Date(run.created_at), MB_TIME_ZONE, 'HH')) === 22)))) {
+    Logger.log('[skip] newsroom already checked or checking');
+    return;
+  }
+  const response = UrlFetchApp.fetch(endpoint + '/dispatches', {
+    method: 'post', contentType: 'application/json', headers,
+    payload: JSON.stringify({ref: 'main'}), muteHttpExceptions: true,
+  });
+  const code = response.getResponseCode();
+  if (code !== 204 && code !== 200) throw new Error('Newsroom dispatch failed (HTTP ' + code + ')');
+  Logger.log('[ok] requested cloud newsroom check');
+}

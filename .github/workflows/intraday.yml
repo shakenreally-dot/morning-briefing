@@ -1,0 +1,92 @@
+name: Hourly newsroom updates
+
+on:
+  schedule:
+    # Asia/Shanghai 07:19–21:19 each hour, plus the final 22:00 check.
+    - cron: '19 23,0-13 * * *'
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: https://shakenreally-dot.github.io/morning-briefing/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Identify the Beijing edition and cutoff for this check
+        id: clock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          day=$(TZ=Asia/Shanghai date -d "$created" +%F)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "created=$created" >> "$GITHUB_OUTPUT"
+      - name: Restore reviewed URLs for this edition
+        uses: actions/cache@v4
+        with:
+          path: logs/intraday-seen.json
+          key: intraday-v1-${{ steps.clock.outputs.day }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: intraday-v1-${{ steps.clock.outputs.day }}-
+      - name: Check sources and edit material developments
+        id: scan
+        continue-on-error: true
+        env:
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          RUN_CREATED: ${{ steps.clock.outputs.created }}
+        run: python3 scripts/intraday.py --as-of "$RUN_CREATED"
+      - name: Recover the committed feed if this scan failed
+        if: steps.scan.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Save changes and check whether the public feed needs publishing
+        id: sync
+        env:
+          ISSUE_DATE: ${{ steps.clock.outputs.day }}
+        run: |
+          if ! test -f "public/data/issues/$ISSUE_DATE.json"; then exit 0; fi
+          if ! test -d public/data/updates; then exit 0; fi
+          git add public/data/updates/
+          if ! git diff --cached --quiet; then
+            git config user.name morning-brief-bot
+            git config user.email bot@morning-briefing.local
+            git commit -m "news: intraday updates $ISSUE_DATE"
+            git push origin HEAD:main
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/check_publication.py updates --target "$ISSUE_DATE"
+          fi
+      - name: Deploy and verify the public site
+        if: steps.sync.outputs.publish == 'true'
+        uses: ./.github/actions/publish-pages
+        with:
+          target: ${{ steps.clock.outputs.day }}
+      - name: Surface incomplete collection after publication recovery
+        if: steps.scan.outcome == 'failure'
+        run: |
+          echo "::error::本次日间采编未完成。已核对仓库里的已编动态，下次巡查会重试采集。"
+          exit 1

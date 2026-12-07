@@ -8,7 +8,7 @@ End-to-end daily publishing workflow:
   2. Strict section quotas favoring Finance/Economy (A2) & AI Company/Model Releases (B1)
      while capping World Politics (C1 <= 6 stories, long-tail collapsed in briefs rail).
   3. OpenAI-compatible LLM editorial desk:
-     - Cross-lingual clustering, deduplication & single-authority source selection
+     - Cross-source event grouping, attribution and progress links
      - Grounded Chinese headline + 140-220 char objective summary (zero hallucination)
      - Chronological timeline extraction for lead stories
      - Optional structured key-stat graphic extraction when verified numbers exist
@@ -21,7 +21,6 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time, timedelta, timezone
-from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html import unescape
@@ -38,6 +37,9 @@ from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
+
+from event_editor import edit_events, read_issue_history, read_recent_updates, story_sources
+from research_editor import EVIDENCE_PROMPT, KIND_RULES, OUTPUT_EXAMPLE, apply_research_result, attach_evidence, publisher_index
 
 APP_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = APP_ROOT / "config" / "sources.json"
@@ -543,6 +545,15 @@ def read_sina_api(source: dict, raw: str) -> list[dict]:
                 img = cand
         # Prefer genuine finance/AI/tech headlines on Sina Finance
         topic = infer_topic(title, intro, "财经")
+        research_kind = None
+        if re.search(r"券商晨会|晨报精华|晨会纪要", title):
+            research_kind = "cn_morning"
+        elif US_BANK_CN_RE.search(title) and CN_MACRO_RE.search(title) and re.search(
+            r"研报|展望|策略|认为|看好|预计|预测|上调|下调|报告|专访", title
+        ):
+            research_kind = "us_on_cn"
+        elif re.search(r"^(?:中金公司|中信证券|华泰证券|国泰海通|广发证券|东吴证券|浙商期货|南华期货)[：:]", title) and US_ECONOMY_RE.search(title):
+            research_kind = "cn_on_us"
         region = "海外" if re.search(r"美股|纳斯达克|标普|美联储|华尔街|英伟达|谷歌|马斯克|沙特|欧洲|欧盟|日本|OpenAI|Anthropic", title, re.I) else "国内"
         out.append(
             {
@@ -552,7 +563,8 @@ def read_sina_api(source: dict, raw: str) -> list[dict]:
                 "source_id": source["id"],
                 "section_name": source["section"],
                 "role": source.get("role", "报道"),
-                "topic": topic,
+                "topic": "研报" if research_kind else topic,
+                **({"research_kind": research_kind} if research_kind else {}),
                 "region": region,
                 "published": stamp.isoformat(timespec="minutes"),
                 "exact_time": True,
@@ -715,8 +727,10 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
 
 
 def fetch_article_detail(item: dict) -> dict:
-    """Enrich RSS/API/Eastmoney item with fuller body text, data tables, and og:image when available."""
-    if len(item.get("snippet", "")) >= 900 and item.get("image_url"):
+    """Read full article text and keep research evidence separate from discovery snippets."""
+    if item["topic"] == "研报":
+        return item if item.get("evidence") else attach_evidence(item, PageMarkup)
+    if item.get("exact_time") and len(item.get("snippet", "")) >= 900 and item.get("image_url"):
         return item
     # Skip Google News redirect pages (often JS-gated); keep RSS title + description intact
     if "news.google.com/rss/articles/" in item.get("url", ""):
@@ -724,6 +738,11 @@ def fetch_article_detail(item: dict) -> dict:
     try:
         html = http_get(item["url"], timeout=9, max_bytes=1_800_000)
         doc = PageMarkup(html)
+        if not item.get("exact_time"):
+            for key in ("article:published_time", "og:published_time", "datepublished", "publishdate", "pubdate"):
+                if doc.meta.get(key):
+                    item["publisher_timestamp"] = doc.meta[key]
+                    break
         if not item.get("image_url") and item.get("topic") != "研报":
             for key in ("og:image", "twitter:image"):
                 cand = urljoin(item["url"], doc.meta.get(key, "")) if doc.meta.get(key) else ""
@@ -854,29 +873,20 @@ def call_llm_json(cfg: tuple[str, str, str], system_prompt: str, user_prompt: st
 
 
 def deduplicate_and_quota(items: list[dict], prior_urls: set[str]) -> list[dict]:
-    """Deduplicate similar headlines and prepare candidate pools per section.
-    Final section counts are governed strictly by post-LLM quality threshold (no padding)."""
+    """Deduplicate URLs and prepare section pools for cross-source event editing."""
     seen_urls: set[str] = set()
     kept: list[dict] = []
 
     def rank_key(it: dict) -> tuple:
         if it["topic"] == "研报":
             rk = 2 if it.get("research_kind") in ("cn_on_us", "us_on_cn") else 1
-            return (3, rk, it["weight"], it["published"])
+            original = getattr(it.get("evidence"), "kind", "") == "一手研报"
+            return (3, rk, original, it["weight"], it["published"])
         topic_pref = 2 if it["topic"] in ("AI", "金融", "财经") else 1
-        return (topic_pref, 0, it["weight"], it["published"])
+        return (topic_pref, 0, False, it["weight"], it["published"])
 
     for item in sorted(items, key=rank_key, reverse=True):
         if item["url"] in seen_urls or item["url"] in prior_urls:
-            continue
-        norm_a = re.sub(r"\W+", "", item["title"].lower())
-        dup = False
-        for prior in kept:
-            norm_b = re.sub(r"\W+", "", prior["title"].lower())
-            if min(len(norm_a), len(norm_b)) >= 10 and SequenceMatcher(None, norm_a, norm_b).ratio() > 0.72:
-                dup = True
-                break
-        if dup:
             continue
         seen_urls.add(item["url"])
         kept.append(item)
@@ -1022,103 +1032,21 @@ def _apply_news_llm_result(base_story: dict, res: dict, is_lead: bool) -> dict |
     return base_story
 
 
-def _apply_research_llm_result(base_story: dict, rk: str, res: dict) -> dict | None:
-    if res.get("is_valid_research") is False:
-        return None
-    try:
-        imp = max(1, min(5, int(res.get("importance", 3))))
-    except (TypeError, ValueError):
-        imp = 3
-    if imp < 3:
-        return None
-
-    title_cn = normalize_editorial_terms(clean(res.get("title")))
-    summary_cn = sanitize_news_summary(res.get("summary"))
-    if title_cn:
-        base_story["title"] = title_cn
-    if summary_cn and len(summary_cn) >= 20:
-        base_story["summary"] = summary_cn
-    if clean(res.get("authority_label")):
-        base_story["authority"]["label"] = clean(res["authority_label"])
-    base_story["importance"] = imp
-    base_story["score"] = float(imp * 2 + (1 if rk in ("cn_on_us", "us_on_cn") else 0))
-    inst = clean(res.get("institution")) or base_story["researchMeta"]["institution"]
-    target_ec = clean(res.get("target_economy")) or base_story["researchMeta"]["targetEconomy"]
-    stance = clean(res.get("stance"))
-    base_story["researchMeta"]["institution"] = inst[:24]
-    base_story["researchMeta"]["targetEconomy"] = target_ec[:12]
-    if stance in ("偏多", "中性", "谨慎"):
-        base_story["researchMeta"]["stance"] = stance
-
-    stats = res.get("stats")
-    if isinstance(stats, list):
-        valid_stats = [
-            {
-                "label": normalize_editorial_terms(clean(s.get("label"))),
-                "value": clean(s.get("value")),
-                "note": normalize_editorial_terms(clean(s.get("note"))),
-                "highlight": bool(s.get("highlight", False)),
-            }
-            for s in stats
-            if isinstance(s, dict) and clean(s.get("label")) and clean(s.get("value"))
-        ]
-        if len(valid_stats) >= 2:
-            base_story["graphic"] = {
-                "variant": "stats",
-                "kicker": f"{inst} · 研报关键预测",
-                "title": base_story["title"][:28],
-                "stats": valid_stats[:3],
-                "footnote": f"出处：{base_story['authority']['label']}",
-            }
-    return base_story
-
-
 def enrich_story_with_llm(cfg: tuple[str, str, str] | None, item: dict, is_lead: bool) -> dict | None:
     """Single-story LLM editorial enrichment + quality gate (also serves as fallback for batch mode)."""
     base_story = _build_base_story(item, is_lead)
+    if item["topic"] == "研报":
+        if not cfg or not (evidence := item.get("evidence")):
+            return None
+        kind = item["research_kind"]
+        prompt = (
+            f"分栏要求：{KIND_RULES[kind]}\n来源：{evidence.label}\n原标题：{item['title']}\n"
+            f"正文：\n{evidence.text}\n\n只返回 JSON，格式：{OUTPUT_EXAMPLE}"
+        )
+        result = call_llm_json(cfg, EVIDENCE_PROMPT, prompt)
+        return apply_research_result(base_story, result, evidence) if result else None
     if not cfg:
         return base_story
-
-    if item["topic"] == "研报":
-        rk = item.get("research_kind", "cn_on_us")
-        kind_rule = (
-            "本条属于【中资投行/券商看美国经济】栏目：必须确实是中国内地或中资机构发布的研报/观点，且核心分析对象包含美国经济、美联储利率/PCE/通胀/就业、美债或美国关税政策。若只是纯 A 股个股推荐或与美国经济无关，必须设 is_valid_research=false。"
-            if rk == "cn_on_us"
-            else "本条属于【美资投行看中国经济】栏目：必须确实是高盛、摩根士丹利、摩根大通、美银、花旗或贝莱德等华尔街/美资机构发布的观点，且核心分析对象必须是中国经济、中国GDP、中国央行政策、人民币汇率、中国消费/出口或A股/港股宏观策略。若该美资投行评论的是美国经济、日本央行、黄金或与中国经济无关的话题，必须设 is_valid_research=false。"
-            if rk == "us_on_cn"
-            else "本条属于【国内机构晨报精华】栏目：必须确实是国内券商/机构当日晨会或晨报观点，具备清晰的宏观或行业判断；若只是单条行情快讯或无观点广告，设 is_valid_research=false。"
-        )
-        sys_prompt = (
-            "你是严肃中文财经大报《晨间简报·A3 研报与晨报》的值班主笔。严格基于提供的原始标题与正文摘录客观总结研报或晨报的主要内容与机构观点，"
-            "绝不编造任何未在原文中出现的预测数字、机构名称或逻辑，也绝不加入 AI 自己的判断、评价、展望或“原文未提供/摘录有限/不作臆测/参考信号/整体立场可概括为”等审稿废话。"
-            "有多少原文信息就如实总结多少，写完即止，严禁凑字数。只输出合法 JSON，不要额外说明。"
-        )
-        user_prompt = (
-            f"请审核并提炼以下研报/晨报稿件。\n"
-            f"审核硬规则：{kind_rule}\n"
-            f"来源：{item['source']}（{item['section_name']}）\n"
-            f"发布时间：{item['published']}\n"
-            f"原标题：{item['title']}\n"
-            f"原文摘录：{(item.get('snippet') or '（无正文摘录，仅基于标题如实转述核心观点）')[:2200]}\n\n"
-            "【写作铁律】：\n"
-            "- summary 只能客观摘要原文所载机构观点、预测数字与论据，严禁 AI 自行补充判断、外溢推论或“后续关注/参考信号”等评论。\n"
-            "- 严禁写“原文未提供/未披露/摘录仅含标题/审核只能确认/不作臆测”等免责废话；原文未提之处直接省略。\n"
-            "- 字数不设死下限：详文写 90-200 字，仅短摘录或标题写 35-90 字即可，严禁为凑字数注水。\n\n"
-            "返回 JSON 结构：\n"
-            "{\n"
-            '  "is_valid_research": true 或 false,\n'
-            '  "title": "凝练的大报研报标题（格式如：西南证券：美国核心PCE超预期推升加息押注，不超过34字，不含感叹号）",\n'
-            '  "institution": "明确发表观点的核心机构简称（如 中金公司 / 西南证券 / 高盛 / 摩根士丹利 / 财联社·券商晨会）",\n'
-            '  "target_economy": "美国经济" 或 "中国经济" 或 "国内市场",\n'
-            '  "stance": "偏多" 或 "中性" 或 "谨慎",\n'
-            '  "summary": "紧扣原文客观摘要该机构核心观点、关键预测数字与主要依据（有详文90-200字，短摘录35-90字，绝不加AI点评或写原文未披露）",\n'
-            '  "authority_label": "精炼出处（一手研报写如：西南证券宏观研报（东方财富）；媒体援引写如：新浪财经援引高盛研报 / 财联社电报）",\n'
-            '  "importance": 1到5整数（5=头部大行重大宏观转向/核心GDP或汇率预测调整；4=清晰的宏观数据点评或重要晨报主线；3=有明确观点的常规研报或晨报；1-2=观点模糊、偏题或低价值水稿）,\n'
-            '  "stats": [{"label": "指标名", "value": "精确预测/数据值", "note": "极简口径", "highlight": true/false}]\n'
-            "}"
-        )
-        res = call_llm_json(cfg, sys_prompt, user_prompt)
-        return _apply_research_llm_result(base_story, rk, res) if res else base_story
 
     sys_prompt = (
         "你是严肃中文新闻网站《晨间简报》的新闻摘要编辑。你的唯一职责是忠实、客观地总结原文报道的主要事实与内容，"
@@ -1168,31 +1096,24 @@ def enrich_batch_with_llm(
     """Process 4-5 stories in ONE LLM request so free-tier quotas (50 RPD / 20 RPM) never bottleneck."""
     entries_txt = []
     for idx, (item, _) in enumerate(batch):
+        if is_research_batch and not item.get("evidence"):
+            continue
         rk = item.get("research_kind", "")
         entries_txt.append(
             f"[ID={idx}] 栏目类型={rk or item['topic']} | 信源={item['source']}（{item['section_name']}）"
-            f" | 时间={item['published']}\n原标题：{item['title']}\n原文：{(item.get('snippet') or '无正文摘录')[:1800]}"
+            f" | 时间={item['published']}\n原标题：{item['title']}\n原文：{(item.get('snippet') or '无正文摘录')[:3000 if is_research_batch else 1800]}"
         )
+    if not entries_txt:
+        return [None] * len(batch)
     joined = "\n\n---\n\n".join(entries_txt)
 
     if is_research_batch:
-        sys_prompt = (
-            "你是严肃中文财经大报《晨间简报·A3 研报与晨报》的值班主笔。严格基于原文批量客观摘要机构研报/晨报内容，"
-            "绝不编造数字或结论，绝不加入 AI 自己的判断、评价或“原文未提供/摘录仅含标题/审核只能确认/不作臆测/参考信号”等废话。"
-            "有多少内容写多少字，宁短勿注水，严禁把「规模以上」简写为「规上」。只输出合法 JSON。"
-        )
+        sys_prompt = EVIDENCE_PROMPT
+        class_rules = "\n".join(f"{kind}：{rule}" for kind, rule in KIND_RULES.items())
         user_prompt = (
-            "请逐条审核并客观摘要以下研报/晨报候选项（保留各自 ID）：\n"
-            "- cn_on_us：必须是中国机构分析美国经济/美联储/美债/美国关税，否则 is_valid_research=false；\n"
-            "- us_on_cn：必须是高盛/大摩/摩根大通/美银/花旗/贝莱德等美资机构分析中国经济/GDP/央行/人民币/A股/港股，若评美欧日黄金则 is_valid_research=false；\n"
-            "- cn_morning：必须是国内券商当日晨会/晨报实质观点。\n"
-            "- 【摘要铁律】：只忠实概括原文载明的机构观点、数字与依据；禁止加AI评论、禁止写“原文未提供/未披露/摘录仅含标题/不作臆测/整体偏中性”，详文90-200字、短摘录35-90字即可，写完即止。\n\n"
-            f"{joined}\n\n"
-            "严格返回 JSON：\n"
-            '{"items":[{"id":0,"is_valid_research":true,"title":"机构名：核心观点(<=34字)",'
-            '"institution":"机构简称","target_economy":"美国经济/中国经济/国内市场",'
-            '"stance":"偏多/中性/谨慎","summary":"客观摘要机构观点与依据(有详文90-200字，短摘录35-90字，严禁AI点评或写原文未披露)",'
-            '"authority_label":"出处","importance":4,"stats":[]}]}'
+            f"逐条审查并保留各自 ID。分栏要求：\n{class_rules}\n\n{joined}\n\n"
+            '只返回 {"items": [...]}，每个对象含原 ID 及以下字段：'
+            + OUTPUT_EXAMPLE
         )
     else:
         sys_prompt = (
@@ -1232,7 +1153,8 @@ def enrich_batch_with_llm(
             continue
         base_story = _build_base_story(item, is_lead)
         if is_research_batch:
-            out.append(_apply_research_llm_result(base_story, item.get("research_kind", "cn_on_us"), row))
+            evidence = item.get("evidence")
+            out.append(apply_research_result(base_story, row, evidence) if evidence else None)
         else:
             out.append(_apply_news_llm_result(base_story, row, is_lead))
     return out
@@ -1350,8 +1272,19 @@ def run_pipeline(
         for row in conn.execute("SELECT url FROM seen_urls WHERE issue_id != ?", (issue_id,))
     }
 
-    selected = deduplicate_and_quota(raw_items, prior_urls)
-    if not selected:
+    research_candidates = [item for item in raw_items if item["topic"] == "研报"]
+    index = publisher_index(PageMarkup) if any(urlsplit(item["url"]).hostname == "news.google.com" for item in research_candidates) else {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        research_with_body = list(pool.map(lambda item: attach_evidence(item, PageMarkup, index), research_candidates))
+    for item in research_with_body:
+        if not item.get("evidence"):
+            print(f"      [A3 skip: no readable publisher body] {item['title']}")
+    eligible = [item for item in raw_items if item["topic"] != "研报"] + [
+        item for item in research_with_body if item.get("evidence")
+    ]
+    selected = deduplicate_and_quota(eligible, prior_urls)
+    yesterday_updates = read_recent_updates(PUBLIC_DATA / "updates", issue_id, earliest, cutoff)
+    if not selected and not yesterday_updates:
         conn.close()
         raise SystemExit("No new stories found in current window; preserving existing archive.")
 
@@ -1382,7 +1315,7 @@ def run_pipeline(
     rpm_delay = float((os.getenv("LLM_RPM_DELAY") or "").strip() or ("3.2" if is_free_tier else "0"))
 
     if not llm_cfg:
-        enriched = [_build_base_story(it, it["url"] in lead_urls) for it in selected]
+        enriched = [_build_base_story(it, it["url"] in lead_urls) for it in selected if it["topic"] != "研报"]
     elif batch_size > 1:
         research_pairs = [(it, it["url"] in lead_urls) for it in selected if it["topic"] == "研报"]
         news_pairs = [(it, it["url"] in lead_urls) for it in selected if it["topic"] != "研报"]
@@ -1407,6 +1340,30 @@ def run_pipeline(
     stories = [s for s in enriched if s is not None]
     print(f"      Passed quality gate (importance >= 3): {len(stories)}/{len(selected)} stories")
 
+    # Run the event desk before section caps. Accepted stories retain every source.
+    raw_by_url = {item["url"]: item for item in selected}
+    accepted_ids = {story["id"] for story in stories}
+    stories.extend(
+        story for story in yesterday_updates if story["id"] not in accepted_ids
+    )
+    for story in stories:
+        article = raw_by_url.get(story["authority"]["url"])
+        if article and story["section"] != "A3":
+            story["_articleEvidence"] = {"headline": article["title"], "excerpt": article.get("snippet", "")}
+    semantic_editor = None
+    if llm_cfg:
+        def semantic_editor(system: str, prompt: str) -> dict | None:
+            if rpm_delay > 0:
+                pytime.sleep(rpm_delay)
+            return call_llm_json(llm_cfg, system, prompt, timeout=105)
+    candidate_count = len(stories)
+    stories = edit_events(
+        stories, read_issue_history(ISSUES_DIR, issue_id), issue_date=issue_id,
+        suppress_history=True, semantic_editor=semantic_editor,
+    )
+    available_ids = {story["id"] for story in stories}
+    print(f"      Event desk: {candidate_count} articles -> {len(stories)} distinct stories")
+
     # Dynamic quality-first section assembly (upper caps ONLY, zero padding!)
     a2_stories = sorted(
         [s for s in stories if s["section"] == "A2"],
@@ -1418,7 +1375,7 @@ def run_pipeline(
     a3_all = [s for s in stories if s["section"] == "A3"]
     a3_reports_raw = sorted(
         [s for s in a3_all if (s.get("researchMeta") or {}).get("kind") in ("cn_on_us", "us_on_cn")],
-        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        key=lambda s: (s.get("research", {}).get("evidenceType") == "一手研报", s.get("importance", 3), s["score"], s["published"]),
         reverse=True,
     )
     a3_reports: list[dict] = []
@@ -1434,7 +1391,7 @@ def run_pipeline(
             break
     a3_morning = sorted(
         [s for s in a3_all if (s.get("researchMeta") or {}).get("kind") == "cn_morning"],
-        key=lambda s: (s.get("importance", 3), s["score"], s["published"]),
+        key=lambda s: (s.get("research", {}).get("evidenceType") == "一手研报", s.get("importance", 3), s["score"], s["published"]),
         reverse=True,
     )[:3]
     a3_stories = a3_reports + a3_morning
@@ -1452,6 +1409,12 @@ def run_pipeline(
     )[:8]
 
     stories = a2_stories + a3_stories + b1_stories + c1_stories
+    published_ids = {story["id"] for story in stories}
+    for story in stories:
+        story["relatedEvents"] = [
+            link for link in story.get("relatedEvents", ())
+            if link["id"] not in available_ids or link["id"] in published_ids
+        ]
     if not stories:
         conn.close()
         raise SystemExit("No stories passed quality threshold in current window; preserving existing archive.")
@@ -1568,9 +1531,9 @@ def run_pipeline(
             (issue_id, issue_payload["date"], json.dumps(issue_payload, ensure_ascii=False), now.isoformat()),
         )
         for st in stories:
-            conn.execute(
+            conn.executemany(
                 "INSERT OR IGNORE INTO seen_urls VALUES (?, ?, ?)",
-                (st["authority"]["url"], issue_id, st["title"]),
+                [(source["url"], issue_id, st["title"]) for source in story_sources(st)],
             )
     conn.close()
 

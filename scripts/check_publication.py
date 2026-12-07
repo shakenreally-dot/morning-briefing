@@ -120,7 +120,14 @@ def verify_public_issues(site: str, local: dict, remote: dict, target: str) -> l
             verify_body(online, remote[issue_id])
         except PublicationError:
             return issue_id
-        return None if online == (ARCHIVE / issue_path(issue_id)).read_bytes() else issue_id
+        if online != (ARCHIVE / issue_path(issue_id)).read_bytes():
+            return issue_id
+        for folder in ("editorial", "updates"):
+            relative = f"{folder}/{issue_id}.json"
+            path = ARCHIVE / relative
+            if path.is_file() and fetch(site, f"data/{relative}") != path.read_bytes():
+                return f"{issue_id}/{folder}"
+        return None
 
     matched = [issue_id for issue_id in recent if issue_id not in pending]
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -228,6 +235,9 @@ def main() -> None:
     planner.add_argument("--target-date", default="")
     planner.add_argument("--site", default=PAGES)
     commands.add_parser("archive")
+    updates = commands.add_parser("updates", help="Check recent intraday files against the public site")
+    updates.add_argument("--target", required=True, type=date.fromisoformat)
+    updates.add_argument("--site", default=PAGES)
     verifier = commands.add_parser("verify")
     verifier.add_argument("--target", default="")
     verifier.add_argument("--revision", required=True)
@@ -239,6 +249,17 @@ def main() -> None:
             plan(args)
         elif args.command == "archive":
             load_archive()
+        elif args.command == "updates":
+            for offset in (0, 1, 2):
+                day = args.target - timedelta(days=offset)
+                relative = f"updates/{day.isoformat()}.json"
+                local = ARCHIVE / relative
+                if local.is_file() and retry(lambda: fetch(args.site, f"data/{relative}"), (0, 5, 15)) != local.read_bytes():
+                    write_report(f"{day} 的日间动态待同步")
+                    if path := os.getenv("GITHUB_OUTPUT"):
+                        with open(path, "a", encoding="utf-8") as output:
+                            print("publish=true", file=output)
+                    break
         else:
             result = retry(lambda: verify_site(args.site, args.target, args.revision), (0, 10, 25, 45))
             write_report(f"公开验收通过 · {result} · {args.site}/")

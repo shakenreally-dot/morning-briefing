@@ -12,6 +12,17 @@ export interface ResearchMeta {
   sourceType: '一手研报' | '媒体援引' | '机构晨报';
 }
 
+export interface ResearchReading {
+  judgment?: string;
+  reasons?: string[];
+  evidenceType?: string;
+  evidenceUrl?: string;
+  evidenceLocator?: string;
+  judgmentLocators?: string[];
+  reasonLocators?: string[];
+  corroboratingSources?: StorySource[];
+}
+
 export interface AuthoritySource {
   label: string;
   url: string;
@@ -21,6 +32,19 @@ export interface AuthoritySource {
 export interface TimelineEntry {
   date: string;
   text: string;
+}
+
+export interface StorySource {
+  label: string;
+  url: string;
+  publishedAt?: string;
+  angle?: string;
+}
+
+export interface RelatedEvent {
+  id: string;
+  title: string;
+  date: string;
 }
 
 export interface StoryMedia {
@@ -92,11 +116,17 @@ export interface Story {
   summary: string;
   leadNote?: string;
   authority: AuthoritySource;
+  sources?: StorySource[];
+  eventId?: string;
+  aliases?: string[];
+  relatedEvents?: RelatedEvent[];
+  updateKind?: 'development' | 'breaking';
   timeline: TimelineEntry[];
   media?: StoryMedia;
   graphic?: DataGraphic;
   location?: StoryLocation;
   researchMeta?: ResearchMeta;
+  research?: ResearchReading;
   /** Editorial curation tags */
   section: SectionCode;
   frontPageRank?: number; // 1 = Lead hero, 2-5 = A1 supporting stories
@@ -127,6 +157,13 @@ export interface IssueMeta {
 export interface IssueData extends IssueMeta {
   events: Story[];
   sources: SourceStatus[];
+}
+
+export interface EditionUpdates {
+  date: string;
+  updatedAt: string;
+  events: Story[];
+  sourceAdditions?: Record<string, StorySource[]>;
 }
 
 export interface SectionDefinition {

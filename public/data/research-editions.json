@@ -1,0 +1,563 @@
+{
+  "2026-12-02": {
+    "verified": {
+      "d00714936ccc8be0": {
+        "title": "西南证券：AI服务器交付进度影响盈利兑现",
+        "summary": "西南证券认为，AI服务器订单虽充足，交付和配套采购将影响产业链的盈利兑现。整机厂何时确认收入取决于客户机房供电和机柜交付进度。单柜毛利还取决于网络和存储设备的配套销售。",
+        "authority": {
+          "label": "西南证券海外周报研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+          "keyword": "交付进度和配套采购影响产业链盈利"
+        },
+        "research": {
+          "judgment": "西南证券认为，AI服务器订单虽充足，交付和配套采购将影响产业链的盈利兑现。",
+          "reasons": [
+            "整机厂何时确认收入取决于客户机房供电和机柜交付进度。",
+            "单柜毛利还取决于网络和存储设备的配套销售。"
+          ],
+          "evidenceType": "一手研报",
+          "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwfSf3CAklxPnyT8Mc8dQS80%3D",
+          "evidenceLocator": "交付进度和配套采购影响产业链盈利",
+          "reasonLocators": [
+            "供电和机柜交付进度",
+            "网络和存储设备的配套销售"
+          ]
+        }
+      },
+      "934913dd067835a8": {
+        "title": "高盛范翔：中国新动能仍有望吸引外资",
+        "summary": "高盛中国主管范翔认为，外资回流中国仍有空间，中国市场对全球投资者的AI配置具有重要性。先进制造、硬科技、新能源等新动能正对经济形成实际拉动。中美各有AI体系，中国资产兼具技术配置和分散风险的价值。",
+        "authority": {
+          "label": "第一财经专访",
+          "url": "https://www.yicai.com/news/103462455.html",
+          "keyword": "未来外资回流中国还有空间"
+        },
+        "research": {
+          "judgment": "高盛中国主管范翔认为，外资回流中国仍有空间，中国市场对全球投资者的AI配置具有重要性。",
+          "reasons": [
+            "先进制造、硬科技、新能源等新动能正对经济形成实际拉动。",
+            "中美各有AI体系，中国资产兼具技术配置和分散风险的价值。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://www.yicai.com/news/103462455.html",
+          "evidenceLocator": "未来外资回流中国还有空间",
+          "reasonLocators": [
+            "新动能，正对经济带来实际拉动",
+            "从技术先进性与风险分散看"
+          ]
+        }
+      },
+      "b8d851a5154ba779": {
+        "title": "中信证券：A股现多项底部特征",
+        "summary": "中信证券认为，A股资金面、信用交易和交易情绪出现底部特征。股票型ETF持续净申购，回购增加，净增减持资金由流出转为流入。两融担保比例从阶段低点回升，融资资金转为净买入。",
+        "authority": {
+          "label": "智通财经｜新浪财经转载",
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-02/doc-inkasyrs9651295.shtml",
+          "keyword": "交易情绪多重底部特征"
+        },
+        "research": {
+          "judgment": "中信证券认为，A股资金面、信用交易和交易情绪出现底部特征。",
+          "reasons": [
+            "股票型ETF持续净申购，回购增加，净增减持资金由流出转为流入。",
+            "两融担保比例从阶段低点回升，融资资金转为净买入。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-02/doc-inkasyrs9651295.shtml",
+          "evidenceLocator": "交易情绪多重底部特征",
+          "reasonLocators": [
+            "ETF资金持续净流入形成底部支撑",
+            "融资资金已由偿还转为净买入"
+          ]
+        },
+        "researchMeta": {
+          "kind": "cn_morning",
+          "institution": "中信证券",
+          "targetEconomy": "国内市场",
+          "sourceType": "媒体援引",
+          "stance": "偏多"
+        }
+      }
+    },
+    "unavailable": {
+      "8250113e36f469b2": "已核到对应财联社晨会正文。同一期已选市场资金与风险偏好同主题晨报，编订版保留一条以免重复。"
+    }
+  },
+  "2026-12-03": {
+    "verified": {
+      "080608ca63cd00d8": {
+        "title": "东方金诚：美国核心通胀回升，实际消费近乎持平",
+        "summary": "东方金诚周报指出，美国核心通胀走高，实际个人消费支出却近乎停滞，货币政策缩紧仍是风险。威廉姆斯认为通胀仍未达标，未来仍需采取行动。该周美国国债长端收益率小幅上行。",
+        "authority": {
+          "label": "东方金诚研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0o09LpN24RC0mt%2B6c5lXToE%3D",
+          "keyword": "核心PCE为2023年11月以来最高"
+        },
+        "research": {
+          "judgment": "东方金诚周报指出，美国核心通胀走高，实际个人消费支出却近乎停滞，货币政策缩紧仍是风险。",
+          "reasons": [
+            "威廉姆斯认为通胀仍未达标，未来仍需采取行动。",
+            "该周美国国债长端收益率小幅上行。"
+          ],
+          "evidenceType": "一手研报",
+          "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0o09LpN24RC0mt%2B6c5lXToE%3D",
+          "evidenceLocator": "核心PCE为2023年11月以来最高",
+          "reasonLocators": [
+            "不排除连续加息可能",
+            "美债收益率上行2bp"
+          ]
+        }
+      },
+      "aa60c17bea408513": {
+        "title": "高盛：低估值与低仓位支持港股中后期表现",
+        "summary": "高盛首席中国股票策略师刘劲津预计，港股在2027年或先低后高，较看好中后期表现。他将判断与市场估值和投资者仓位偏低联系起来。高盛同样将预期中的美联储加息尾声作为该判断的时间条件。",
+        "authority": {
+          "label": "每日经济新闻",
+          "url": "https://www.nbd.com.cn/articles/2026-12-02/4665826.html",
+          "keyword": "看好明年港股中后期表现"
+        },
+        "research": {
+          "judgment": "高盛首席中国股票策略师刘劲津预计，港股在2027年或先低后高，较看好中后期表现。",
+          "reasons": [
+            "他将判断与市场估值和投资者仓位偏低联系起来。",
+            "高盛同样将预期中的美联储加息尾声作为该判断的时间条件。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://www.nbd.com.cn/articles/2026-12-02/4665826.html",
+          "evidenceLocator": "看好明年港股中后期表现",
+          "reasonLocators": [
+            "大市估值及投资者仓位均较低",
+            "于3月完成最后一次加息"
+          ]
+        }
+      }
+    },
+    "unavailable": {
+      "13846c0dae39548d": "聚合链接中的多机构共同观点尚未核到同一期的完整报道及各机构独立依据。",
+      "3ec0249da0eccd03": "已有标题指向个别股份涨停的行情，尚未核到可定位的机构宏观或整体市场依据。"
+    }
+  },
+  "2026-12-04": {
+    "verified": {
+      "0b6313efb14d27ab": {
+        "title": "花旗：公用事业偏好核电、风电和上游燃气",
+        "summary": "花旗偏好中国公用事业板块中的核电、风电和上游燃气股。花旗预计冬季供暖季煤价仍高，对燃煤电厂的燃料成本保持谨慎。光伏下游需求偏弱，燃气需求亦回落。",
+        "authority": {
+          "label": "新浪财经转载花旗研报报道",
+          "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+          "keyword": "偏好核电、风电及上游燃气股"
+        },
+        "research": {
+          "judgment": "花旗偏好中国公用事业板块中的核电、风电和上游燃气股。",
+          "reasons": [
+            "花旗预计冬季供暖季煤价仍高，对燃煤电厂的燃料成本保持谨慎。",
+            "光伏下游需求偏弱，燃气需求亦回落。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-03/doc-inkavuna6346583.shtml",
+          "evidenceLocator": "偏好核电、风电及上游燃气股",
+          "reasonLocators": [
+            "单位燃料成本上升",
+            "下游需求疲弱"
+          ]
+        }
+      }
+    },
+    "unavailable": {
+      "203db4c1392083ae": "存档标题属于市场报道口径，未核到能直接归为中金、中信或华泰的原文判断及其依据。"
+    }
+  },
+  "2026-12-05": {
+    "verified": {
+      "3654f39c2e376998": {
+        "title": "东吴证券：美国AI投资放慢，传统部门复苏颠簸",
+        "summary": "东吴证券预计，美国经济中AI部门增速放缓，传统部门恢复不均，经济的两极分化料收窄。该机构测算AI投资对美国增长的平均拉动将回落。消费仍有支撑，地产与传统制造业更取决于货币政策转向及金融条件放松。",
+        "authority": {
+          "label": "东吴证券2027年度展望之海外宏观研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0qQAeZ2c0Tlf%2BXYRpwqWcA0%3D",
+          "keyword": "K型分化的程度有所收敛"
+        },
+        "research": {
+          "judgment": "东吴证券预计，美国经济中AI部门增速放缓，传统部门恢复不均，经济的两极分化料收窄。",
+          "reasons": [
+            "该机构测算AI投资对美国增长的平均拉动将回落。",
+            "消费仍有支撑，地产与传统制造业更取决于货币政策转向及金融条件放松。"
+          ],
+          "evidenceType": "一手研报",
+          "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=lnBCGWSPueQW5ySvZd2A0qQAeZ2c0Tlf%2BXYRpwqWcA0%3D",
+          "evidenceLocator": "K型分化的程度有所收敛",
+          "reasonLocators": [
+            "AI投资对美国GDP的平均拉动率",
+            "更取决于货币政策的转向与金融条件的宽松"
+          ]
+        }
+      },
+      "cd03d5989fe84cc9": {
+        "title": "浙商期货：美国加息临近，国内景气略回升",
+        "summary": "浙商期货称，美国加息预期升温，中国制造业景气温和回升，需求端修复仍不均衡。美国制造业与服务业调查指标保持扩张。国内生产指数回到扩张区间，新订单持平，出厂价格走弱。",
+        "authority": {
+          "label": "浙商期货宏观周报研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k4vz7NXXFKweKWmj3AmnRws%3D",
+          "keyword": "需求与价格的修复仍不均衡"
+        },
+        "research": {
+          "judgment": "浙商期货称，美国加息预期升温，中国制造业景气温和回升，需求端修复仍不均衡。",
+          "reasons": [
+            "美国制造业与服务业调查指标保持扩张。",
+            "国内生产指数回到扩张区间，新订单持平，出厂价格走弱。"
+          ],
+          "evidenceType": "一手研报",
+          "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k4vz7NXXFKweKWmj3AmnRws%3D",
+          "evidenceLocator": "需求与价格的修复仍不均衡",
+          "reasonLocators": [
+            "制造业55.4保持扩张",
+            "新订单持平49.4"
+          ]
+        }
+      },
+      "f65f45eb23d462b2": {
+        "title": "西南证券：美国就业仍有韧性，行业分化",
+        "summary": "西南证券认为，美国就业总体显示韧性，但行业之间贡献分化。美国新增就业主要来自服务业，制造业就业人数下降。美国制造业调查指数略回落，新订单与就业分项都改善。",
+        "authority": {
+          "label": "西南证券宏观周报研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k1Lx9wsWdECgXStTuS7MsXI%3D",
+          "keyword": "反映经济韧性与就业结构分化并存"
+        },
+        "research": {
+          "judgment": "西南证券认为，美国就业总体显示韧性，但行业之间贡献分化。",
+          "reasons": [
+            "美国新增就业主要来自服务业，制造业就业人数下降。",
+            "美国制造业调查指数略回落，新订单与就业分项都改善。"
+          ],
+          "evidenceType": "一手研报",
+          "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=TuCPxL0nk3otaiaZZ7k8k1Lx9wsWdECgXStTuS7MsXI%3D",
+          "evidenceLocator": "反映经济韧性与就业结构分化并存",
+          "reasonLocators": [
+            "制造业就业人数则有所减少",
+            "新订单与就业指数均有所改善"
+          ]
+        }
+      },
+      "66eeae9f97f76664": {
+        "title": "摩根士丹利王滢：A股筑底基本完成",
+        "summary": "摩根士丹利王滢认为，A股本轮筑底基本完成，之后市场表现更可能是震荡上行。她将判断放在国常会进一步加力稳市的政策背景下。她指出，新兴产业在沪深300中的权重上升，增强其结构性吸引力。",
+        "authority": {
+          "label": "华夏时报｜新浪财经转载",
+          "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+          "keyword": "底部已经筑好"
+        },
+        "research": {
+          "judgment": "摩根士丹利王滢认为，A股本轮筑底基本完成，之后市场表现更可能是震荡上行。",
+          "reasons": [
+            "她将判断放在国常会进一步加力稳市的政策背景下。",
+            "她指出，新兴产业在沪深300中的权重上升，增强其结构性吸引力。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+          "evidenceLocator": "底部已经筑好",
+          "reasonLocators": [
+            "对股市支撑力度进一步提升",
+            "新兴产业占比已经接近50%"
+          ]
+        }
+      },
+      "f82b635efd747cc7": {
+        "title": "华泰证券：国产算力进入头部模型推理部署",
+        "summary": "华泰证券认为，国产推理算力及配套软件生态值得关注。其依据是昇腾芯片已承接DeepSeek实际大规模推理流量。",
+        "authority": {
+          "label": "财联社",
+          "url": "https://www.cls.cn/detail/2551355",
+          "keyword": "关注国产推理算力及配套软件生态"
+        },
+        "research": {
+          "judgment": "华泰证券认为，国产推理算力及配套软件生态值得关注。",
+          "reasons": [
+            "其依据是昇腾芯片已承接DeepSeek实际大规模推理流量。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://www.cls.cn/detail/2551355",
+          "evidenceLocator": "关注国产推理算力及配套软件生态",
+          "reasonLocators": [
+            "规模化真实推理流量"
+          ]
+        },
+        "researchMeta": {
+          "kind": "cn_morning",
+          "institution": "华泰证券",
+          "targetEconomy": "国内市场",
+          "sourceType": "媒体援引",
+          "stance": "偏多"
+        }
+      },
+      "4f3a758770016c4a": {
+        "title": "中信证券：国产模型与芯片有望加快相互适配",
+        "summary": "中信证券判断，国产模型与国产芯片将从单向适配向相互促进发展。DeepSeek在昇腾平台实现了生产级推理，国产芯片进入主流模型推理生态。",
+        "authority": {
+          "label": "财联社｜东方财富转载",
+          "url": "https://finance.eastmoney.com/a/202612043947137559.html",
+          "keyword": "由单向适配走向相互促进"
+        },
+        "research": {
+          "judgment": "中信证券判断，国产模型与国产芯片将从单向适配向相互促进发展。",
+          "reasons": [
+            "DeepSeek在昇腾平台实现了生产级推理，国产芯片进入主流模型推理生态。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://finance.eastmoney.com/a/202612043947137559.html",
+          "evidenceLocator": "由单向适配走向相互促进",
+          "reasonLocators": [
+            "进入主流大模型推理生态"
+          ]
+        },
+        "researchMeta": {
+          "kind": "cn_morning",
+          "institution": "中信证券",
+          "targetEconomy": "国内市场",
+          "sourceType": "媒体援引",
+          "stance": "偏多"
+        }
+      }
+    },
+    "unavailable": {}
+  },
+  "2026-12-06": {
+    "verified": {
+      "df390f04f847ef9b": {
+        "title": "东吴证券：美国非农单月转负尚不足改写就业判断",
+        "summary": "东吴证券认为，美国单月新增非农就业转负主要反映数据波动，就业仍有韧性。过去数月新增就业数据强弱交替，且前值调整削弱单月读数参考价值。细分行业就业扩散指标仍处在扩张区间。",
+        "authority": {
+          "label": "东吴证券研报研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=OGKX6f%2BFOe3uciaALW6i6%2FvgzkrM8Rfx20KHde20KhU%3D",
+          "keyword": "更多是近期单月数据波动放大的延续"
+        },
+        "research": {
+          "judgment": "东吴证券认为，美国单月新增非农就业转负主要反映数据波动，就业仍有韧性。",
+          "reasons": [
+            "过去数月新增就业数据强弱交替，且前值调整削弱单月读数参考价值。",
+            "细分行业就业扩散指标仍处在扩张区间。"
+          ],
+          "evidenceType": "一手研报",
+          "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=OGKX6f%2BFOe3uciaALW6i6%2FvgzkrM8Rfx20KHde20KhU%3D",
+          "evidenceLocator": "更多是近期单月数据波动放大的延续",
+          "reasonLocators": [
+            "进一步弱化了单月非农读数的参考价值",
+            "劳务市场仍然延续扩张趋势"
+          ]
+        }
+      },
+      "d0948c0f14d72e41": {
+        "title": "摩根士丹利王滢：人民币走强利于增配中国资产",
+        "summary": "摩根士丹利王滢认为，未来数年人民币升值有利于中国股票，并相对看好A股。国际投资者多以美元计价，人民币升值可增加以美元计的投资回报。她认为A股更快体现经济结构与新兴产业的变化。",
+        "authority": {
+          "label": "华夏时报｜新浪财经转载",
+          "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+          "keyword": "人民币还会继续升值"
+        },
+        "research": {
+          "judgment": "摩根士丹利王滢认为，未来数年人民币升值有利于中国股票，并相对看好A股。",
+          "reasons": [
+            "国际投资者多以美元计价，人民币升值可增加以美元计的投资回报。",
+            "她认为A股更快体现经济结构与新兴产业的变化。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+          "evidenceLocator": "人民币还会继续升值",
+          "reasonLocators": [
+            "总体资产收益率还有一个汇率的加成",
+            "对整个经济结构转型体现得更为实时和迅速"
+          ]
+        }
+      },
+      "edf03e29f609d031": {
+        "title": "摩根大通证券陆芳：深港通反映长期双向配置需求",
+        "summary": "摩根大通证券陆芳认为，深港通体现全球和国内市场的双向配置需求。她将持续运行与双方配置需求、国内市场体量和新经济产业发展相联系。深港通扩大规模、丰富产品后，也让境外投资者更容易接触深圳科技产业。",
+        "authority": {
+          "label": "证券时报·人民财讯",
+          "url": "https://www.stcn.com/article/detail/4368185.html",
+          "keyword": "双向配置需求"
+        },
+        "research": {
+          "judgment": "摩根大通证券陆芳认为，深港通体现全球和国内市场的双向配置需求。",
+          "reasons": [
+            "她将持续运行与双方配置需求、国内市场体量和新经济产业发展相联系。",
+            "深港通扩大规模、丰富产品后，也让境外投资者更容易接触深圳科技产业。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://www.stcn.com/article/detail/4368185.html",
+          "evidenceLocator": "双向配置需求",
+          "reasonLocators": [
+            "超大规模经济体量与新经济产业红利",
+            "它将深圳的“硬科技”底色"
+          ]
+        }
+      }
+    },
+    "unavailable": {
+      "9293ca542a287513": "找到的同题正文谈的是2026年8月美国CPI和9月政策，无法作为12月当期新观点。",
+      "65cd894b7507d13b": "已核到财联社同题正文，内容在12月5日刊已出现，12月6日编订版不重复收录。"
+    }
+  },
+  "2026-12-07": {
+    "verified": {
+      "3db1dc159837cf9f": {
+        "title": "摩根士丹利王滢：A股短期或震荡，长期相对看好",
+        "summary": "摩根士丹利王滢以七因子评估中国股市，预计短期仍偏震荡，之后才可能走出较持续的上涨。她认为当前估值并未低至历史极端位置，但流动性有望逐步改善。她长期相对看好A股，依据是前沿科技和国产技术替代更集中。",
+        "authority": {
+          "label": "新浪证券｜雪球嘉年华演讲报道",
+          "url": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcerxu4072635.shtml",
+          "keyword": "走出更可持续的向上曲线"
+        },
+        "research": {
+          "judgment": "摩根士丹利王滢以七因子评估中国股市，预计短期仍偏震荡，之后才可能走出较持续的上涨。",
+          "reasons": [
+            "她认为当前估值并未低至历史极端位置，但流动性有望逐步改善。",
+            "她长期相对看好A股，依据是前沿科技和国产技术替代更集中。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcerxu4072635.shtml",
+          "evidenceLocator": "走出更可持续的向上曲线",
+          "reasonLocators": [
+            "未来12个月流动性将会是逐渐改善",
+            "这条主线更多布局在A股"
+          ]
+        }
+      },
+      "30cfbab2cba04f02": {
+        "title": "国泰君安期货：紧缩定价渐趋充分，增长风险仍在",
+        "summary": "国泰君安期货认为，市场对加息的预期逐渐计价充分，但对增长的担忧可能延续。美国非农超预期收缩、就业收入趋势趋缓，资金向传统避险资产迁移。该机构提到能源供给、流动性紧缩和AI资本开支持续性的中长期风险。",
+        "authority": {
+          "label": "国泰君安期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+          "keyword": "对增长的担心可能会延续"
+        },
+        "research": {
+          "judgment": "国泰君安期货认为，市场对加息的预期逐渐计价充分，但对增长的担忧可能延续。",
+          "reasons": [
+            "美国非农超预期收缩、就业收入趋势趋缓，资金向传统避险资产迁移。",
+            "该机构提到能源供给、流动性紧缩和AI资本开支持续性的中长期风险。"
+          ],
+          "evidenceType": "一手研报",
+          "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+          "evidenceLocator": "对增长的担心可能会延续",
+          "reasonLocators": [
+            "美国11月非农数据超预期收缩",
+            "AI产业资本开支可持续性"
+          ]
+        }
+      },
+      "03355681cf7d735d": {
+        "title": "浙商期货：美国非农转负，失业率回落源于参与率",
+        "summary": "浙商期货指出，美国新增非农转负，失业率回落主要来自劳动参与率下降。新增就业低于市场预期，近两个月的数据合计下修。时薪增速显示工资压力缓和，市场缩减进一步加息的押注。",
+        "authority": {
+          "label": "浙商期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+          "keyword": "劳动参与率下降而非就业扩张"
+        },
+        "research": {
+          "judgment": "浙商期货指出，美国新增非农转负，失业率回落主要来自劳动参与率下降。",
+          "reasons": [
+            "新增就业低于市场预期，近两个月的数据合计下修。",
+            "时薪增速显示工资压力缓和，市场缩减进一步加息的押注。"
+          ],
+          "evidenceType": "一手研报",
+          "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+          "evidenceLocator": "劳动参与率下降而非就业扩张",
+          "reasonLocators": [
+            "合计下修7.8万人",
+            "削减的是对2027年进一步加息的押注"
+          ]
+        }
+      },
+      "c3e913e33ead5708": {
+        "title": "南华期货：美国就业转弱可能缩短后续加息路径",
+        "summary": "南华期货认为，通胀仍支持当期加息，但就业转弱可能缩短后续紧缩路径。新增就业转负、前值下修、薪资放缓共同指向降温。该机构将失业率下降主要归因于劳动供给收缩。",
+        "authority": {
+          "label": "南华期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+          "keyword": "就业大幅走弱决定这段加息路径能走多长"
+        },
+        "research": {
+          "judgment": "南华期货认为，通胀仍支持当期加息，但就业转弱可能缩短后续紧缩路径。",
+          "reasons": [
+            "新增就业转负、前值下修、薪资放缓共同指向降温。",
+            "该机构将失业率下降主要归因于劳动供给收缩。"
+          ],
+          "evidenceType": "一手研报",
+          "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+          "evidenceLocator": "就业大幅走弱决定这段加息路径能走多长",
+          "reasonLocators": [
+            "前两个月合计下修，叠加薪资放缓",
+            "失业率下行主要来自劳动供给收缩"
+          ]
+        }
+      },
+      "7aeeb0eee5bed5e3": {
+        "title": "中信证券：财政与债务上限主导2027年美债",
+        "summary": "中信证券认为，市场已大体计价近期加息。基准情景下，10年期美债收益率较难突破前高，合理中枢约为4.95%至5.25%；财政与债务上限将主导后续走势。债务触顶前后净发债趋缓，财政部一般账户（TGA）消耗可释放流动性。债务上限解决后，赤字融资与TGA补库叠加，中长期国债供给增加可能推升长端利率。补库高峰过去后，若增长与通胀同步降温、市场强化降息预期，长端利率可能持续回落。",
+        "authority": {
+          "label": "智通财经｜王秋佳",
+          "url": "https://www.zhitongcaijing.com/content/detail/1533928.html",
+          "keyword": "基准情景下10Y较难突破前高"
+        },
+        "research": {
+          "judgment": "中信证券认为，市场已大体计价近期加息。基准情景下，10年期美债收益率较难突破前高，合理中枢约为4.95%至5.25%；财政与债务上限将主导后续走势。",
+          "reasons": [
+            "债务触顶前后净发债趋缓，财政部一般账户（TGA）消耗可释放流动性。",
+            "债务上限解决后，赤字融资与TGA补库叠加，中长期国债供给增加可能推升长端利率。",
+            "补库高峰过去后，若增长与通胀同步降温、市场强化降息预期，长端利率可能持续回落。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://www.zhitongcaijing.com/content/detail/1533928.html",
+          "evidenceLocator": "基准情景下10Y较难突破前高",
+          "reasonLocators": [
+            "触限前后净发债放缓",
+            "赤字融资与TGA补库叠加",
+            "增长与通胀同步降温"
+          ],
+          "corroboratingSources": [
+            {
+              "label": "证券之星转载同一智通财经稿",
+              "url": "https://4g.stockstar.com/detail/IG2026120600008296"
+            }
+          ],
+          "judgmentLocators": [
+            "10Y合理中枢约4.95%-5.25%",
+            "债务上限将是驱动2027年美债利率走势的主要因素"
+          ]
+        }
+      },
+      "4ab49c675c2a6110": {
+        "title": "中信证券：流动性受限，主动降低组合波动",
+        "summary": "财联社转述中信证券晨会判断，内外流动性约束下，组合宜主动降波并侧重低波动的质量类底仓。稳健资金风险偏好受损，权益市场的短期增量主要来自既有融资盘回补。海外加密资产波动及利率变化进一步增加流动性不确定性。",
+        "authority": {
+          "label": "财联社",
+          "url": "https://www.cls.cn/detail/2554257",
+          "keyword": "聚焦低波动的杠铃中段质量型组合作为打底配置"
+        },
+        "research": {
+          "judgment": "财联社转述中信证券晨会判断，内外流动性约束下，组合宜主动降波并侧重低波动的质量类底仓。",
+          "reasons": [
+            "稳健资金风险偏好受损，权益市场的短期增量主要来自既有融资盘回补。",
+            "海外加密资产波动及利率变化进一步增加流动性不确定性。"
+          ],
+          "evidenceType": "媒体转述",
+          "evidenceUrl": "https://www.cls.cn/detail/2554257",
+          "evidenceLocator": "聚焦低波动的杠铃中段质量型组合作为打底配置",
+          "reasonLocators": [
+            "短期权益市场增量主要来自存量融资盘回补",
+            "加密货币巨震正放大边际流动性担忧"
+          ]
+        },
+        "researchMeta": {
+          "kind": "cn_morning",
+          "institution": "中信证券",
+          "targetEconomy": "国内市场",
+          "sourceType": "媒体援引",
+          "stance": "谨慎"
+        }
+      }
+    },
+    "unavailable": {
+      "4540ae00e6df6f17": "公开报道确有大摩观点，但只涉及单只港交所证券的评级。随文IPO数据来自交易所月报，不能提炼成大摩宏观判断。"
+    }
+  }
+}

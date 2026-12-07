@@ -7,12 +7,14 @@
 - **前端（Vite + React + TypeScript + Tailwind CSS + Anime.js）**：
   - 融合 `claude` 暖奶油纸底（`#faf9f5`）、陶土强调（`#cc785c`）、深炭报底（`#181715`）与实体大报双线、垂直栏线与中缝 3D 书本无缝翻页；
   - 英数统一罗马体（`Times New Roman` + `size-adjust: 106%` 齐高），中文统一宋体；
-  - 四大版面按你的阅读权重编排：`A1 头版要闻` → `A2 金融与财经`（顶附 **A股/美股/港股昨日收盘与休市识别看板**）→ `B1 人工智能与科技`（顶附 **Arena 六大领域盲测排行**）→ `C1 国际与时政`（长尾自动收束至双栏简讯栏）；
+  - 头版保留报头与主稿，金融财经、投行研报、AI 科技与国际时政采用紧凑列表。详情可分享、收藏和追踪不同来源。收盘行情、Arena 排行和国际地图可在栏目内阅读。
   - 内置已读标记与今日进度、键盘翻报（`←/→`、`J/K`、`T`、`S`、`R`、`/`、`?`）、站内全文检索与往期多期归档。
 - **自动采编与出版管线（`scripts/`）**：
   - `config/sources.json`：24 个实测可用的金融财经、AI 官方发布（OpenAI / Anthropic / Google AI / DeepMind / NVIDIA / DeepSeek / Qwen / Hugging Face 等，含已修复 403 的 SEC 官方 RSS）与精选国际信源；
   - `scripts/fetch_market_and_arena.py`：直连腾讯证券、东方财富与 Hugging Face 官方 `lmarena-ai/leaderboard-dataset`，自动检测休市日并更新三地收盘与 6 领域 Arena 榜单；
-  - `scripts/daily_pipeline.py`：并行抓取 → 跨期 URL 去重与配额控制（金融/AI 优先、政治 `≤ 6` 条）→ OpenAI-compatible LLM 并发精编中文标题/导语/时间线/关键数据卡 → 实拍图本地化防污压缩 → 增量归档至 `public/data/issues.json`。
+  - `scripts/daily_pipeline.py` 采集后按事件合并报道，保留各家出处与后续进展，再按栏目选稿。A3 要求有可追溯的机构判断和理由，并标注原研报或媒体转述。
+  - `scripts/intraday.py` 从晨报截稿时刻巡查至北京时间 22:00。转载只增补出处，实质进展及重大新事件写入 `public/data/updates/`。当天的期号和晨报定稿保持稳定。
+  - `public/data/editorial/` 存放经回放的旧刊阅读版，原刊保存在 `public/data/issues/`。复查旧刊使用 `python3 scripts/verify_research_editions.py --online` 和 `python3 -m unittest discover -s scripts`。
 
 ## 常用命令
 
@@ -46,4 +48,4 @@ bash scripts/install_launchd.sh --uninstall
 1. 在本项目目录执行 `git init && git add . && git commit -m "init"` 并推送到你的 GitHub 仓库；
 2. 在仓库 `Settings → Pages` 中将 Source 设为 **GitHub Actions**；
 3. 在 `Settings → Secrets and variables → Actions` 添加 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`（如 DeepSeek / OpenAI / OpenRouter 等任意 OpenAI-compatible 接口）；
-4. 内置工作流 [.github/workflows/daily-edition.yml](.github/workflows/daily-edition.yml) 将于每天 **北京时间 09:45（UTC 01:45）** 自动采编、构建并发布到你的专属网址，也支持随时在 Actions 页点击「Run workflow」手动出刊。
+4. [晨报工作流](.github/workflows/daily-edition.yml) 多次核验当日定稿与公开正文，缺刊时采编，仓库已有刊期时可补部署。[日间工作流](.github/workflows/intraday.yml) 按小时检查，最后一轮截止北京时间 22:00。有变动时才发布。两条工作流共用 Pages 发布队列。

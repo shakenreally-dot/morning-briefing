@@ -61,8 +61,11 @@ export function SearchModal({
         s.topic,
         s.region,
         s.researchMeta?.institution ?? '',
-        s.authority.label,
-        ...s.timeline.map((t) => `${t.date} ${t.text}`),
+        s.research?.judgment ?? '',
+        ...(s.research?.reasons ?? []),
+        s.authority?.label ?? '',
+        ...(s.sources ?? []).map((source) => source.label),
+        ...(s.timeline ?? []).map((t) => `${t.date} ${t.text}`),
       ]
         .join(' ')
         .toLowerCase();
@@ -116,7 +119,7 @@ export function SearchModal({
         <div className="max-h-[60vh] overflow-y-auto divide-y divide-[var(--rule-hairline-soft)] px-4 py-2">
           <div className="py-1.5 font-mono-num text-[11px] text-[var(--ink-soft)]">
             {query.trim()
-              ? `共命中 ${results.length} 条报道 · 点击直达所在版面`
+              ? `共命中 ${results.length} 条报道`
               : '热门要闻快捷入口 · 输入关键词即可全文检索'}
           </div>
 

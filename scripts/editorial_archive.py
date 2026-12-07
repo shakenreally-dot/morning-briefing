@@ -1,0 +1,93 @@
+"""Rebuild reading editions from immutable published issues and verified research."""
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import date, timedelta
+from pathlib import Path
+
+from event_editor import edit_events
+
+DATA = Path(__file__).resolve().parents[1] / "public/data"
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_edition(edition):
+    events = edition["events"]
+    ids = {s["id"] for s in events}
+    if len(ids) != len(events) or len(events) != edition["storyCount"]:
+        raise ValueError(f"{edition['id']} 编订版条目或计数不一致")
+    for story in events:
+        if not story.get("title") or not story.get("summary"):
+            raise ValueError(f"{story['id']} 缺少标题或正文")
+        if story["section"] == "A3":
+            research = story.get("research") or {}
+            if (not research.get("judgment") or not research.get("reasons")
+                    or research.get("evidenceType") not in {"一手研报", "媒体转述"}
+                    or not research.get("evidenceUrl", "").startswith(("https://", "http://"))):
+                raise ValueError(f"{story['id']} 缺少可核验的研报判断、论据或出处")
+        refs = story.get("sources") or [story["authority"]]
+        if not all(ref.get("label") and ref.get("url", "").startswith(("https://", "http://")) for ref in refs):
+            raise ValueError(f"{story['id']} 出处不完整")
+
+
+def rebuild(data=DATA):
+    verified = load(data / "research-editions.json")
+    copy_edits = load(data.parent.parent / "data/editorial-copy.json")
+    directory = data / "editorial"
+    directory.mkdir(exist_ok=True)
+    history = []
+    for meta in reversed(load(data / "issues.json")):
+        if meta.get("preview"):
+            continue
+        key = meta["id"]
+        edition = load(data / "issues" / (key + ".json"))
+        since = (date.fromisoformat(edition["date"]) - timedelta(days=14)).isoformat()
+        history = [s for s in history if s["issueDate"] >= since]
+        if key not in verified and any(s["section"] == "A3" and not s.get("research") for s in edition["events"]):
+            # Legacy issues outside the review remain readable in their original form.
+            history.extend({**s, "issueDate": edition["date"]} for s in edition["events"])
+            continue
+        stories = []
+        approved = verified.get(key, {}).get("verified", {})
+        for story in edition["events"]:
+            if story["section"] == "A3" and not story.get("research"):
+                if story["id"] not in approved:
+                    continue
+                story = {**story, **approved[story["id"]]}
+                research_meta = dict(story.get("researchMeta") or {})
+                if "researchMeta" not in approved[story["id"]]:
+                    research_meta.pop("stance", None)
+                research_meta["sourceType"] = "一手研报" if story["research"]["evidenceType"] == "一手研报" else "媒体援引"
+                story["researchMeta"] = research_meta
+                for legacy in ("graphic", "timeline", "leadNote"):
+                    story.pop(legacy, None)
+                story["timeline"] = []
+            stories.append(story)
+        edited = edit_events(stories, history, issue_date=edition["date"], suppress_history=False)
+        # Apply a reviewed headline/summary only after grouping independently selected the reports.
+        for correction in copy_edits.get(key, []):
+            contributors = set(correction["reports"])
+            match = next((s for s in edited if contributors <= {s["id"], *s.get("aliases", [])}), None)
+            if match is None:
+                raise ValueError(f"{key} 已核对的来源未归在同一事件：{sorted(contributors)}")
+            match.update(title=correction["title"], summary=correction["summary"])
+        edition.update(storyCount=len(edited), events=edited)
+        check_edition(edition)
+        path = directory / (key + ".json")
+        path.write_text(json.dumps(edition, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        history.extend({**s, "issueDate": edition["date"]} for s in edited)
+        print(f"{key}：原刊 {meta['storyCount']} 条，编订后 {len(edited)} 条")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    if parser.parse_args().check:
+        for path in sorted((DATA / "editorial").glob("*.json")):
+            check_edition(load(path))
+    else:
+        rebuild()

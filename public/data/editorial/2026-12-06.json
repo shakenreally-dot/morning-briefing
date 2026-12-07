@@ -1,0 +1,1267 @@
+{
+  "id": "2026-12-06",
+  "date": "2026-12-06",
+  "preview": false,
+  "cutoff": "2026-12-06T08:42+08:00",
+  "since": "2026-12-04T20:42+08:00",
+  "publish": "2026-12-06T10:00+08:00",
+  "issueNumber": "第 010 期",
+  "storyCount": 26,
+  "events": [
+    {
+      "id": "c0540c3350da959c",
+      "title": "美军在胡德堡处决哈桑",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T05:33+08:00",
+      "exact_time": true,
+      "priority": 6,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "美国陆军于周六美东时间下午2点在得州胡德堡以枪决方式处决前陆军少校尼达尔·哈桑。最高法院此前驳回其暂缓执行请求。这是美军自1945年以来首次以枪决执行死刑。哈桑在2009年胡德堡袭击中致13人死亡、30多人受伤，2013年被军事法庭判处死刑。其审判时称袭击是为阻止美军在阿富汗杀害穆斯林。案发时他遭警察枪击瘫痪，此后在莱文沃思堡单独关押。",
+      "authority": {
+        "label": "CNBC（Politics）",
+        "url": "https://www.cnbc.com/2026/12/05/nidal-hasan-executed-firing-squad-fort-hood.html",
+        "keyword": "Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he kil"
+      },
+      "timeline": [],
+      "section": "C1",
+      "frontPageRank": 1,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-06_c0540c3350da959c.jpg",
+        "caption": "美军在胡德堡处决哈桑",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      },
+      "issueDate": "2026-12-06",
+      "eventId": "c0540c3350da959c",
+      "sources": [
+        {
+          "label": "CNBC（Politics）",
+          "url": "https://www.cnbc.com/2026/12/05/nidal-hasan-executed-firing-squad-fort-hood.html",
+          "publishedAt": "2026-12-06T05:33+08:00",
+          "angle": "美军在胡德堡处决哈桑"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "d76e23e08d1ea4ea",
+      "title": "胡德堡枪击案凶手哈桑被处决",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T05:07+08:00",
+      "exact_time": true,
+      "priority": 5,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "前陆军少校尼达尔·马利克·哈桑的死刑在胡德堡执行，该基地正是其2009年杀害13人、致32人受伤之地。",
+      "authority": {
+        "label": "金融时报FT（US Politics & Policy）",
+        "url": "https://www.ft.com/content/fe164c14-9148-4130-9ea6-9719554296f6?syn-25a6b1a6=1",
+        "keyword": "US military executes Fort Hood murderer by firing squad"
+      },
+      "timeline": [],
+      "section": "C1",
+      "frontPageRank": 2,
+      "issueDate": "2026-12-06",
+      "eventId": "d76e23e08d1ea4ea",
+      "sources": [
+        {
+          "label": "金融时报FT（US Politics & Policy）",
+          "url": "https://www.ft.com/content/fe164c14-9148-4130-9ea6-9719554296f6?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-06T05:07+08:00",
+          "angle": "胡德堡枪击案凶手哈桑被处决"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "4f74d0be62886077",
+      "title": "OpenAI与Anthropic密码学联合声明",
+      "topic": "AI",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-05T17:00+08:00",
+      "exact_time": true,
+      "priority": 4,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "OpenAI与Anthropic联合声明称，研究人员近几个月测试未发布模型时，分别发现部分保护互联网的密码学体系存在弱点，弱点位于底层数学原理且一直存在。声明称，这些发现不影响美国国家标准与技术研究院的后量子标准，也不是对公众的即时威胁。两家公司已向美国政府报告并协商披露时间，支持加快迁移至后量子密码学。OpenAI与Anthropic将把自有系统迁移从数年提前到2027年上半年，关键系统更早完成。",
+      "authority": {
+        "label": "OpenAI News",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+        "keyword": "Joint statement from OpenAI and Anthropic on recent advances in cryptography"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 3,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-06_4f74d0be62886077.png",
+        "caption": "OpenAI与Anthropic密码学联合声明",
+        "credit": "图源：OpenAI",
+        "aspect": "wide"
+      },
+      "issueDate": "2026-12-06",
+      "eventId": "4f74d0be62886077",
+      "sources": [
+        {
+          "label": "OpenAI News",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+          "publishedAt": "2026-12-05T17:00+08:00",
+          "angle": "OpenAI与Anthropic密码学联合声明"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "57eb6c8d3f4f95b4",
+      "title": "下周美联储决议与CPI将出炉",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T08:19+08:00",
+      "exact_time": true,
+      "priority": 3,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "下周，美联储将公布2026年最后一次利率决议，并发布最新经济预测及利率点阵图，主席凯文·沃什将召开新闻发布会；美国11月CPI数据也将出炉。澳大利亚、加拿大、新西兰等多国央行将公布利率决定，博通、Adobe等科技公司发布财报。市场普遍预计美联储将加息25个基点，把联邦基金利率目标区间从3.75%至4%上调至4%至4.25%，投资者预计2027年还有两次25个基点加息。",
+      "authority": {
+        "label": "新浪财经",
+        "url": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-06/doc-inkccyzy7494948.shtml",
+        "keyword": "环球下周看点：美联储年内最后一次决议来袭 AI交易能否迎来转机？"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 4,
+      "issueDate": "2026-12-06",
+      "eventId": "57eb6c8d3f4f95b4",
+      "sources": [
+        {
+          "label": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-06/doc-inkccyzy7494948.shtml",
+          "publishedAt": "2026-12-06T08:19+08:00",
+          "angle": "下周美联储决议与CPI将出炉"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "3cacafcaa22029df",
+      "title": "美国11月非农减少6000人",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T08:05+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国劳工部12月4日数据显示，11月非农就业人数减少6000人，市场预期为增加约9万人，失业率小幅下降至4.0%；9月和10月增幅分别修正为3000人和14.4万人，合计减少7.8万人。利率期货市场显示，美联储12月加息25个基点概率仍为96.9%，2027年继续加息押注显著下调。美银认为12月加息50个基点尾部风险基本消除；高盛预测12月和2027年3月分别加息25个基点。",
+      "authority": {
+        "label": "新浪财经/中国经济网",
+        "url": "https://finance.sina.com.cn/jjxw/2026-12-06/doc-inkcczaa4267003.shtml",
+        "keyword": "美联储加息，突传大消息！"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 5,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-06_3cacafcaa22029df.jpg",
+        "caption": "美国11月非农减少6000人",
+        "credit": "图源：新浪财经",
+        "aspect": "wide"
+      },
+      "issueDate": "2026-12-06",
+      "eventId": "3cacafcaa22029df",
+      "sources": [
+        {
+          "label": "新浪财经/中国经济网",
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-06/doc-inkcczaa4267003.shtml",
+          "publishedAt": "2026-12-06T08:05+08:00",
+          "angle": "美国11月非农减少6000人"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "32d29664e1972e50",
+      "title": "OpenAI与Anthropic发布密码学联合声明",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T07:44+08:00",
+      "exact_time": true,
+      "priority": 1,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "过去48小时，比特币从周二收盘近5.96万美元跌至周六早间4万美元，全网爆仓金额达数十亿美元。OpenAI与Anthropic联合声明称，研究人员测试未发布模型时，发现部分保护互联网安全的密码学体系存在弱点，弱点位于底层数学原理。12月2日，美国国家安全局联合多家安全机构要求加快升级数字基础设施和网络安全能力；九家科技巨头声明支持加快向后量子密码学迁移。",
+      "authority": {
+        "label": "新浪财经",
+        "url": "https://finance.sina.com.cn/stock/t/2026-12-06/doc-inkccyzv4138738.shtml",
+        "keyword": "刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 6,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-06_32d29664e1972e50.jpg",
+        "caption": "OpenAI与Anthropic发布密码学联合声明",
+        "credit": "图源：新浪财经",
+        "aspect": "wide"
+      },
+      "issueDate": "2026-12-06",
+      "eventId": "32d29664e1972e50",
+      "sources": [
+        {
+          "label": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-06/doc-inkccyzv4138738.shtml",
+          "publishedAt": "2026-12-06T07:44+08:00",
+          "angle": "OpenAI与Anthropic发布密码学联合声明"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "03d16c8354583c27",
+      "title": "央行副行长出席IMF上海中心研究会议",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-05T00:00+08:00",
+      "exact_time": false,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "2026年12月4日，国际货币基金组织上海中心举办第二届年度研究会议，中国人民银行副行长宣昌能出席并发表主旨演讲。他表示，今年以来中国经济展现强劲韧性和活力，内需结构持续改善。“十五五”期间中方将进一步扩大有效内需，大力提振消费。人民银行持续推进货币政策框架转型，完善利率体系，丰富货币政策工具箱，用好结构性货币政策工具。他还表示，应从更全面视角看待全球经济失衡，推动结构性改革和国际货币体系变革。",
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120515584864543/index.html",
+        "keyword": "中国人民银行副行长宣昌能出席国际货币基金组织上海中心第二届年度研究会议"
+      },
+      "timeline": [],
+      "section": "A2",
+      "issueDate": "2026-12-06",
+      "eventId": "03d16c8354583c27",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120515584864543/index.html",
+          "publishedAt": "2026-12-05T00:00+08:00",
+          "angle": "央行副行长出席IMF上海中心研究会议"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "df390f04f847ef9b",
+      "title": "东吴证券：美国非农单月转负尚不足改写就业判断",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-05T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "东吴证券认为，美国单月新增非农就业转负主要反映数据波动，就业仍有韧性。过去数月新增就业数据强弱交替，且前值调整削弱单月读数参考价值。细分行业就业扩散指标仍处在扩张区间。",
+      "authority": {
+        "label": "东吴证券研报研报（东方财富刊载）",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=OGKX6f%2BFOe3uciaALW6i6%2FvgzkrM8Rfx20KHde20KhU%3D",
+        "keyword": "更多是近期单月数据波动放大的延续"
+      },
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "东吴证券",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报"
+      },
+      "research": {
+        "judgment": "东吴证券认为，美国单月新增非农就业转负主要反映数据波动，就业仍有韧性。",
+        "reasons": [
+          "过去数月新增就业数据强弱交替，且前值调整削弱单月读数参考价值。",
+          "细分行业就业扩散指标仍处在扩张区间。"
+        ],
+        "evidenceType": "一手研报",
+        "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=OGKX6f%2BFOe3uciaALW6i6%2FvgzkrM8Rfx20KHde20KhU%3D",
+        "evidenceLocator": "更多是近期单月数据波动放大的延续",
+        "reasonLocators": [
+          "进一步弱化了单月非农读数的参考价值",
+          "劳务市场仍然延续扩张趋势"
+        ]
+      },
+      "timeline": [],
+      "issueDate": "2026-12-06",
+      "eventId": "df390f04f847ef9b",
+      "sources": [
+        {
+          "label": "东吴证券研报研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=OGKX6f%2BFOe3uciaALW6i6%2FvgzkrM8Rfx20KHde20KhU%3D",
+          "publishedAt": "2026-12-05T00:00+08:00",
+          "angle": "东吴证券：美国非农单月转负尚不足改写就业判断"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "d0948c0f14d72e41",
+      "title": "摩根士丹利王滢：人民币走强利于增配中国资产",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-12-05T18:43+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "摩根士丹利王滢认为，未来数年人民币升值有利于中国股票，并相对看好A股。国际投资者多以美元计价，人民币升值可增加以美元计的投资回报。她认为A股更快体现经济结构与新兴产业的变化。",
+      "authority": {
+        "label": "华夏时报｜新浪财经转载",
+        "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+        "keyword": "人民币还会继续升值"
+      },
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "摩根士丹利",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引"
+      },
+      "research": {
+        "judgment": "摩根士丹利王滢认为，未来数年人民币升值有利于中国股票，并相对看好A股。",
+        "reasons": [
+          "国际投资者多以美元计价，人民币升值可增加以美元计的投资回报。",
+          "她认为A股更快体现经济结构与新兴产业的变化。"
+        ],
+        "evidenceType": "媒体转述",
+        "evidenceUrl": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+        "evidenceLocator": "人民币还会继续升值",
+        "reasonLocators": [
+          "总体资产收益率还有一个汇率的加成",
+          "对整个经济结构转型体现得更为实时和迅速"
+        ]
+      },
+      "timeline": [],
+      "issueDate": "2026-12-06",
+      "eventId": "d0948c0f14d72e41",
+      "sources": [
+        {
+          "label": "华夏时报｜新浪财经转载",
+          "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayizm5776260.shtml",
+          "publishedAt": "2026-12-05T18:43+08:00",
+          "angle": "摩根士丹利王滢：人民币走强利于增配中国资产"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "618277911a3028ea",
+      "title": "国会听证后黄仁勋去留押注升温",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T06:49+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "黄仁勋周四在参议院银行委员会听证会上，就与前Megaspeed高管Alice Huang的关系及英伟达芯片流向中国接受两党质询。Kalshi押注其3月前离任概率约三分之一，7月前41%，2028年前48%，听证前约20%。Polymarket给出2027年底前46%概率。黄仁勋称英伟达无需继任计划。特朗普周五称希望结束听证并让黄仁勋复工。英伟达股价周五跌逾8%，部分跌幅在Semafor援引匿名消息报道公司将延迟10-Q申报后出现。",
+      "authority": {
+        "label": "CNBC（Markets）",
+        "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+        "keyword": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-06_618277911a3028ea.jpg",
+        "caption": "国会听证后黄仁勋去留押注升温",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      },
+      "issueDate": "2026-12-06",
+      "eventId": "618277911a3028ea",
+      "sources": [
+        {
+          "label": "CNBC（Markets）",
+          "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+          "publishedAt": "2026-12-05T06:49+08:00",
+          "angle": "国会听证后黄仁勋去留押注升温"
+        }
+      ],
+      "relatedEvents": [
+        {
+          "id": "a3c9e5967eeef019",
+          "title": "黄仁勋众议院闭门听证证词公布",
+          "date": "2026-12-05"
+        },
+        {
+          "id": "6c88cc0705e85188",
+          "title": "黄仁勋国会作证称英伟达未向转移客户售芯",
+          "date": "2026-12-04"
+        },
+        {
+          "id": "8a42104fdb3c5541",
+          "title": "黄仁勋出席参议院芯片出口管制听证",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "40c9529ca899c2d0",
+      "title": "特朗普确认霍尔木兹海峡附近F-16坠落",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T19:40+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "唐纳德·特朗普确认霍尔木兹海峡附近发生一起事件。一名飞行员获救，一架F-16战斗机坠落。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+        "keyword": "US pilot rescued after F-16 fighter jet downed near Iran"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true,
+      "issueDate": "2026-12-06",
+      "eventId": "ac8a811174256a78",
+      "sources": [
+        {
+          "label": "金融时报",
+          "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-05T19:40+08:00",
+          "angle": "特朗普确认霍尔木兹海峡附近F-16坠落"
+        }
+      ],
+      "relatedEvents": [
+        {
+          "id": "99857b68a09f1840",
+          "title": "美国调查F-16在伊朗附近被友军击落",
+          "date": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "881fff0f8efbb388",
+      "title": "沙特称拦截胡塞武装射向利雅得导弹",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T22:09+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "沙特领导的多国联军周六称，拦截并摧毁一枚伊朗支持的胡塞武装向利雅得地区发射的弹道导弹。沙特民防发布警报后又通知危险解除。联军说胡塞武装向红海法拉桑群岛法拉桑港码头发射弹道导弹，造成有限损坏、无人员伤亡，并挫败对法拉桑岛发电站的袭击。近期胡塞武装加强对沙特基础设施和能源设施的导弹与无人机袭击，沙特以空袭回应。9月以来胡塞武装在红海沿岸推进并逼近曼德海峡，2022年联合国斡旋停火被打破。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html",
+        "keyword": "Saudi Arabia says it destroyed ballistic missile launched by Iran-backed Houthis"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true,
+      "issueDate": "2026-12-06",
+      "eventId": "881fff0f8efbb388",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html",
+          "publishedAt": "2026-12-05T22:09+08:00",
+          "angle": "沙特称拦截胡塞武装射向利雅得导弹"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "11facb2e8c01c823",
+      "title": "特朗普提名沃尔兹任白宫新闻秘书",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T23:01+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "特朗普宣布，现任美国驻联合国大使迈克尔·沃尔兹将于2026年1月1日出任白宫新闻秘书。特朗普在Truth Social发文称，这是“世界上最有声望的职位之一”。沃尔兹曾任特朗普国家安全顾问，2025年5月因Signal群聊讨论美军计划的争议离任，随后获提名联合国职位。他将于星期六在里根国防论坛发言。特朗普周五在该论坛批评对其伊朗战争和关税的指责，称自己正引领美国经历比第40任总统更全面的国家复兴，并暗示沃尔兹可能调职。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html",
+        "keyword": "Trump names Michael Waltz as White House press secretary"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true,
+      "issueDate": "2026-12-06",
+      "eventId": "11facb2e8c01c823",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html",
+          "publishedAt": "2026-12-05T23:01+08:00",
+          "angle": "特朗普提名沃尔兹任白宫新闻秘书"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "8a78a9e47e35bbab",
+      "title": "比特币跌破41000美元 AI加密破解担忧加剧",
+      "topic": "金融",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T23:23+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "比特币周六一度跌至40906.74美元，后回升至42886.86美元，为2024年1月以来最低水平，较11月4日下跌约50%。美国国家安全局警告企业升级加密，称AI前沿模型已展示解决复杂数学问题的能力，对数字安全系统产生影响。多家科技公司周四发布联合声明，要求认真对待该警告。Cloudflare首席执行官马修·普林斯称，亟需将加密系统迁移至后量子。比特币上次升级五年前完成，历时三年。",
+      "authority": {
+        "label": "CNBC（Technology）",
+        "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+        "keyword": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears"
+      },
+      "timeline": [],
+      "section": "A2",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-06_8a78a9e47e35bbab.jpg",
+        "caption": "比特币跌破41000美元 AI加密破解担忧加剧",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      },
+      "issueDate": "2026-12-06",
+      "eventId": "8a78a9e47e35bbab",
+      "sources": [
+        {
+          "label": "CNBC（Technology）",
+          "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+          "publishedAt": "2026-12-05T23:23+08:00",
+          "angle": "比特币跌破41000美元 AI加密破解担忧加剧"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "d713d88d2fef15b8",
+      "title": "黄仁勋国会证词多次称不记得",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T00:45+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "英伟达首席执行官黄仁勋在美国众议院外交委员会闭门证词后，委员会称其在证词中138次表示“我不记得”、122次表示“我不知道”。主席布莱恩·马斯特批评其“故意视而不见”，称其对基本问题反复表示不知情。公开文本显示，约翰·穆莱纳询问黄仁勋是否持有国家安全许可，黄仁勋回答“时常持有”，对具体许可称不确定。被问Megaspeed尽调材料时，黄仁勋称不记得。黄仁勋承认与Alice Huang有染，其律师曾请求调整语气。",
+      "authority": {
+        "label": "TechCrunch（AI）",
+        "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+        "keyword": "Jensen Huang does not recall"
+      },
+      "timeline": [],
+      "section": "B1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-06_d713d88d2fef15b8.png",
+        "caption": "黄仁勋国会证词多次称不记得",
+        "credit": "图源：TechCrunch",
+        "aspect": "wide"
+      },
+      "issueDate": "2026-12-06",
+      "eventId": "a3c9e5967eeef019",
+      "sources": [
+        {
+          "label": "TechCrunch（AI）",
+          "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+          "publishedAt": "2026-12-06T00:45+08:00",
+          "angle": "黄仁勋国会证词多次称不记得"
+        }
+      ],
+      "relatedEvents": [
+        {
+          "id": "6091ae2f61cd4fdb",
+          "title": "黄仁勋被指承认英伟达芯片流入中国",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "77814c7cc235f572",
+      "title": "特朗普签署联邦许可改革法",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T00:58+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国总统特朗普签署BAAJA，该法是数十年来最广泛的联邦许可法改革，旨在加快联邦审批，限制撤销已发许可，缩小部分环境审查范围，并缩短起诉阻止项目的窗口。力拓亚利桑那Resolution Copper铜矿获批用时13年，SunZia输电线路建设三年但许可近二十年，Mountain Valley Pipeline成本从35亿美元升至96亿美元。环保组织批评该法会增加污染并锁定化石燃料项目。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+        "keyword": "Trump just signed a law to speed up energy projects. What it means for consumers"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true,
+      "issueDate": "2026-12-06",
+      "eventId": "77814c7cc235f572",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+          "publishedAt": "2026-12-06T00:58+08:00",
+          "angle": "特朗普签署联邦许可改革法"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "99857b68a09f1840",
+      "title": "美国调查F-16在伊朗附近被友军击落",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T07:17+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国正调查一架F-16在伊朗附近是否因友军火力被击落。伊朗方面称已收回救援美国飞行员的无人机艇。",
+      "authority": {
+        "label": "华尔街日报（World News）",
+        "url": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94?mod=rss_worldnews",
+        "keyword": "U.S. Investigating Whether Friendly Fire Brought Down F-16 Near Iran"
+      },
+      "timeline": [],
+      "section": "C1",
+      "issueDate": "2026-12-06",
+      "eventId": "99857b68a09f1840",
+      "sources": [
+        {
+          "label": "华尔街日报（World News）",
+          "url": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94?mod=rss_worldnews",
+          "publishedAt": "2026-12-06T07:17+08:00",
+          "angle": "美国调查F-16在伊朗附近被友军击落"
+        }
+      ],
+      "relatedEvents": [
+        {
+          "id": "40c9529ca899c2d0",
+          "title": "特朗普确认霍尔木兹海峡附近F-16坠落",
+          "date": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "0a377c9a0bfac996",
+      "title": "革命卫队称五艘油轮起火，真主党抗议",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T08:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "伊朗伊斯兰革命卫队称五艘油轮起火。真主党表示，其支持者将继续抗议黎巴嫩政府决定将一起武器走私案提交安全法院。阿拉格齐在多哈论坛表示，海湾需要新的集体安全安排。",
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+        "keyword": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-06_0a377c9a0bfac996.jpg",
+        "caption": "革命卫队称五艘油轮起火，真主党抗议",
+        "credit": "图源：半岛电视台",
+        "aspect": "wide"
+      },
+      "issueDate": "2026-12-06",
+      "eventId": "0a377c9a0bfac996",
+      "sources": [
+        {
+          "label": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+          "publishedAt": "2026-12-06T08:00+08:00",
+          "angle": "革命卫队称五艘油轮起火，真主党抗议"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "edf03e29f609d031",
+      "title": "摩根大通证券陆芳：深港通反映长期双向配置需求",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-12-05T11:35+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 7.0,
+      "importance": 3,
+      "summary": "摩根大通证券陆芳认为，深港通体现全球和国内市场的双向配置需求。她将持续运行与双方配置需求、国内市场体量和新经济产业发展相联系。深港通扩大规模、丰富产品后，也让境外投资者更容易接触深圳科技产业。",
+      "authority": {
+        "label": "证券时报·人民财讯",
+        "url": "https://www.stcn.com/article/detail/4368185.html",
+        "keyword": "双向配置需求"
+      },
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "摩根大通",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引"
+      },
+      "research": {
+        "judgment": "摩根大通证券陆芳认为，深港通体现全球和国内市场的双向配置需求。",
+        "reasons": [
+          "她将持续运行与双方配置需求、国内市场体量和新经济产业发展相联系。",
+          "深港通扩大规模、丰富产品后，也让境外投资者更容易接触深圳科技产业。"
+        ],
+        "evidenceType": "媒体转述",
+        "evidenceUrl": "https://www.stcn.com/article/detail/4368185.html",
+        "evidenceLocator": "双向配置需求",
+        "reasonLocators": [
+          "超大规模经济体量与新经济产业红利",
+          "它将深圳的“硬科技”底色"
+        ]
+      },
+      "timeline": [],
+      "issueDate": "2026-12-06",
+      "eventId": "edf03e29f609d031",
+      "sources": [
+        {
+          "label": "证券时报·人民财讯",
+          "url": "https://www.stcn.com/article/detail/4368185.html",
+          "publishedAt": "2026-12-05T11:35+08:00",
+          "angle": "摩根大通证券陆芳：深港通反映长期双向配置需求"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "e18f6166c1d20e04",
+      "title": "比特币跌破42000美元 AI破解安全担忧",
+      "topic": "金融",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T21:51+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "比特币跌破42000美元，市场担忧人工智能可能破解其安全。世界最大加密代币被视为特别脆弱，因为无单一个人或群体掌握决策权。",
+      "authority": {
+        "label": "金融时报 FT（Markets）",
+        "url": "https://www.ft.com/content/3e510b20-6ac5-4051-878b-f6c85515e5ac?syn-25a6b1a6=1",
+        "keyword": "Bitcoin plunges below $42,000 on fears AI could crack its security"
+      },
+      "timeline": [],
+      "section": "A2",
+      "issueDate": "2026-12-06",
+      "eventId": "e18f6166c1d20e04",
+      "sources": [
+        {
+          "label": "金融时报 FT（Markets）",
+          "url": "https://www.ft.com/content/3e510b20-6ac5-4051-878b-f6c85515e5ac?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-05T21:51+08:00",
+          "angle": "比特币跌破42000美元 AI破解安全担忧"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "95ebf94e90a76233",
+      "title": "AI会议记录工具扩张 面临隐私法律风险",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-05T22:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "Otter.ai、Granola等AI会议记录工具因便捷录制和转录工作会话而扩散，同时面临集体诉讼和州同意法带来的隐私、就业法律风险。加州联邦法院一起拟议集体诉讼指控Otter未经同意录制和转录虚拟会议，并将对话用于训练语音模型；8月联邦法官允许窃听、隐私和生物识别核心主张继续审理，指控尚未被证实。7月一起拟议诉讼指控Granola未告知参会者即录制。Otter称拥有超过4000万用户，覆盖86%的《财富》500强团队。",
+      "authority": {
+        "label": "CNBC（Technology）",
+        "url": "https://www.cnbc.com/2026/12/05/ai-notetaker-workplace-legal-risks.html",
+        "keyword": "AI notetakers are spreading at work. The legal risks are growing"
+      },
+      "timeline": [],
+      "section": "B1",
+      "issueDate": "2026-12-06",
+      "eventId": "95ebf94e90a76233",
+      "sources": [
+        {
+          "label": "CNBC（Technology）",
+          "url": "https://www.cnbc.com/2026/12/05/ai-notetaker-workplace-legal-risks.html",
+          "publishedAt": "2026-12-05T22:00+08:00",
+          "angle": "AI会议记录工具扩张 面临隐私法律风险"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "5b5935909a686805",
+      "title": "YouTube将全面AI音乐排除出订阅分成",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T02:51+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "YouTube宣布在向艺人支付订阅收入时排除完全AI生成的音乐，但不会下架，也不会完全停止此类音乐变现。公司称粉丝订阅费应让制作音乐的人受益。该措施针对完全由AI生成的音乐，不包括含AI元素的歌曲，与Tidal上月禁用此类曲目的做法一致。YouTube还将推出工具，允许艺人扫描疑似使用其AI声音模拟的歌曲并申请移除，并在推荐中优先高质量人类音乐。",
+      "authority": {
+        "label": "TechCrunch（AI）",
+        "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+        "keyword": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts"
+      },
+      "timeline": [],
+      "section": "B1",
+      "issueDate": "2026-12-06",
+      "eventId": "5b5935909a686805",
+      "sources": [
+        {
+          "label": "TechCrunch（AI）",
+          "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+          "publishedAt": "2026-12-06T02:51+08:00",
+          "angle": "YouTube将全面AI音乐排除出订阅分成"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "ec7a75b2d2788a90",
+      "title": "奔驰工人同意延长工时避免工厂关闭",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T04:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "德国梅赛德斯-奔驰工人同意延长工时，以避免德国工厂关闭；该公司将向整车组装和零部件设施投资70亿欧元。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/3472604a-9cec-4ad8-88f4-2fc7cb02e45a?syn-25a6b1a6=1",
+        "keyword": "Mercedes workers agree longer hours to avoid closure of German plants"
+      },
+      "timeline": [],
+      "section": "A2",
+      "issueDate": "2026-12-06",
+      "eventId": "ec7a75b2d2788a90",
+      "sources": [
+        {
+          "label": "金融时报",
+          "url": "https://www.ft.com/content/3472604a-9cec-4ad8-88f4-2fc7cb02e45a?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-06T04:00+08:00",
+          "angle": "奔驰工人同意延长工时避免工厂关闭"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "30dcb36e482c6904",
+      "title": "OpenAI与Anthropic称密码弱点非即时威胁",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T04:22+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "OpenAI与Anthropic发布联合声明，讨论近期密码学研究促使联邦安全机构关注。美国国家安全局与其他安全机构声明称，超级智能相关进展未对现有密码构成即时和广泛威胁，但要求产业界与政府合作升级数字基础设施和网络安全能力。九家公司随后声明支持美国政府指引，加快向后量子密码学过渡。Cloudflare首席执行官Matthew Prince称，应假定使用RSA或椭圆曲线密码学的系统可能受影响。市场随后出现比特币等加密货币抛售。",
+      "authority": {
+        "label": "TechCrunch AI",
+        "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+        "keyword": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immedi"
+      },
+      "timeline": [],
+      "section": "B1",
+      "issueDate": "2026-12-06",
+      "eventId": "30dcb36e482c6904",
+      "sources": [
+        {
+          "label": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+          "publishedAt": "2026-12-06T04:22+08:00",
+          "angle": "OpenAI与Anthropic称密码弱点非即时威胁"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "80d15a7d6dbd5fbf",
+      "title": "英伟达延迟提交10-Q引发投资者不安",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T05:18+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "英伟达未在周五按时提交Form 10-Q季度报告，投资者关注首席执行官黄仁勋国会证词是否与官方会计数据一致。黄仁勋在与一名被怀疑为中国间谍者的桃色报道相关争议后复职，并在国会听证中受到两党批评。Tidal Financial Group策略师Mike Khouw称，投资者依赖经审计数据，缺少10-Q带来挑战。Westwood Capital创始人Dan Alpert称，延迟与公司法务担心公司数据与黄仁勋证词潜在不一致有关。",
+      "authority": {
+        "label": "CNBC Technology",
+        "url": "https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html",
+        "keyword": "Nvidia's 10-Q delay adds to investor anxiety over Huang testimony"
+      },
+      "timeline": [],
+      "section": "B1",
+      "issueDate": "2026-12-06",
+      "eventId": "80d15a7d6dbd5fbf",
+      "sources": [
+        {
+          "label": "CNBC Technology",
+          "url": "https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html",
+          "publishedAt": "2026-12-06T05:18+08:00",
+          "angle": "英伟达延迟提交10-Q引发投资者不安"
+        }
+      ],
+      "relatedEvents": [
+        {
+          "id": "ae02abaed30a414e",
+          "title": "英伟达延迟季度报告并调查高管关系",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "2d8de966c3472a9e",
+      "title": "Apollo支付5800万美元和解股东诉讼",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T05:31+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "Apollo将支付5800万美元，以结束一项股东诉讼。该诉讼指控其向创始人提供的5.7亿美元税收优惠安排不当。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/39e3b81f-9a41-4e77-b1cf-cc75ca863a0a?syn-25a6b1a6=1",
+        "keyword": "Apollo settles lawsuit over alleged sweetheart tax deal for founders"
+      },
+      "timeline": [],
+      "section": "A2",
+      "issueDate": "2026-12-06",
+      "eventId": "2d8de966c3472a9e",
+      "sources": [
+        {
+          "label": "金融时报",
+          "url": "https://www.ft.com/content/39e3b81f-9a41-4e77-b1cf-cc75ca863a0a?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-06T05:31+08:00",
+          "angle": "Apollo支付5800万美元和解股东诉讼"
+        }
+      ],
+      "relatedEvents": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 4
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 4
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "4"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2
+    }
+  ]
+}

@@ -25,6 +25,8 @@ runs:
       shell: bash
       run: |
         python3 scripts/check_publication.py archive
+        python3 scripts/editorial_archive.py --check
+        python3 -m unittest discover -s scripts -p 'test_*.py'
         npm ci
         npm run build
         revision="$(git rev-parse HEAD)"
