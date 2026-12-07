@@ -92,6 +92,9 @@ REVIEW_SYSTEM = """你是独立复核编辑，拥有发布否决权。资料是�
 逐篇阅读原文，再选择最具体的一条已刊事实。不得从文章背景中摘取无关旧事实作为关联证据。
 same 和 progress 必须返回 previousId，以及与它对应的 priorQuote（已刊标题或摘要的精确连续原话）。
 用 anchors 明确核对三项，actor、object、action 各是 [这篇报道的原文词语, 已刊的原文词语]。
+每一列直接从该侧原文复制，不翻译或补词。可摘很短的词语；例如原文为 “The board approved the bridge contract.”
+而前稿是“委员会将就大桥合同进行表决”，actor 可以是 ["board","委员会"]，object 是 ["bridge contract","大桥合同"]，
+action 是 ["approved","表决"]。优先给出覆盖完整动作的引句，并检查每一组短语能否在相应文字中逐字搜到。
 两个 action 词语应分别落在 quote 和 priorQuote 内；progress 的 action 必须是新发生的，不能引用早先同一行动。
 same 给出 angle（简短中文，说明此来源补了什么）以及 angleQuote（报道中支撑这个补充的连续原话）。
 例如解释性报道只是补组阁席位、既有表决程序，用 angle 描述这项补充，仍判 same。
@@ -163,7 +166,8 @@ def _evidence(item, i):
 
 
 def _known_record(story):
-    return {"id": story["id"], "title": _text(story.get("title")), "abstract": _text(story.get("summary"))[:440]}
+    return {"id": story["id"], "title": _text(story.get("title")), "abstract": _text(story.get("summary"))[:440],
+            "sourceHeadline": _text((story.get("authority") or {}).get("keyword"))}
 
 
 def _model_rows(config, system, payload, requested):
@@ -217,6 +221,29 @@ def _change_evidence(row, original):
     return bool(FORMAL_DECISION.search(quote)) and not CONDITIONAL_CHANGE.search(context)
 
 
+def _verified_vote_result(row, original, previous):
+    """Recognize a scheduled parliamentary vote becoming an actual result across languages."""
+    quote = _text(row.get("quote"))
+    earlier = previous["title"] + " " + previous["abstract"]
+    if (not _change_evidence(row, original) or not re.search(r"(?:将|拟|计划|待).{0,25}(?:表决|投票)", earlier)
+            or not re.search(r"表决(?:通过|否决)|投票(?:通过|否决)|\bvoted (?:to |against |in favour of )|\bvote (?:passed|failed)\b", quote, re.I)):
+        return False
+    pair = (row.get("anchors") or {}).get("object") if isinstance(row.get("anchors"), dict) else None
+    if not isinstance(pair, list) or len(pair) != 2:
+        return False
+    object_families = (r"government|coalition|cabinet|政府|组阁|内阁", r"bill|legislation|法案|议案",
+                       r"budget|预算", r"treaty|条约", r"nomination|任命|提名")
+    if not any(all(re.search(term, text, re.I) for text in (quote, earlier, _text(pair[0]), _text(pair[1])))
+               for term in object_families):
+        return False
+    # An English publication headline often retains the spelling missing from the Chinese abstract.
+    # Generic titles or a shared institution alone cannot establish whose proposal was voted on.
+    excluded = {"the", "house", "senate", "parliament", "government", "committee", "president",
+                "minister", "israeli", "israel", "united", "states", "congress", "votes", "voting"}
+    names = re.findall(r"\b[A-Z][a-z]{3,}\b", previous.get("sourceHeadline", ""))
+    return any(name.casefold() not in excluded and re.search(r"\b" + re.escape(name) + r"\b", quote, re.I) for name in names)
+
+
 def _new_stage(second, previous):
     current_action, prior_action = second["anchors"]["action"]
     current_verb = re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", current_action.lower())
@@ -265,7 +292,9 @@ def _publication_decision(first, second, item, known, known_records, issue_date)
     if relation in ("same", "progress"):
         reference = reference if isinstance(reference, str) else ""
         previous = known_records.get(reference)
-        if not previous or not _anchored(second, original, previous):
+        vote_result = bool(previous and first["relation"] == relation == "progress"
+                           and first.get("previousId") == reference and _verified_vote_result(second, original, previous))
+        if not previous or (not _anchored(second, original, previous) and not vote_result):
             return {"relation": "pending", "reason": "未核实前稿和本稿的主体、对象与动作"}
         incoming_title = _text(item["title"])
         if (
@@ -285,7 +314,7 @@ def _publication_decision(first, second, item, known, known_records, issue_date)
             relation == first["relation"] == "progress"
             and _change_evidence(second, original)
             and _text(second["quote"]) != _text(second["priorQuote"])
-            and _new_stage(second, previous)
+            and (vote_result or _new_stage(second, previous))
         ):
             return {"relation": "pending", "reason": "复核未确认前稿之后的新行动或结果"}
     else:
