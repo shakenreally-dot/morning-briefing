@@ -242,11 +242,11 @@ class AihotCache:
             interval = re.search(r"(?:^|[, ])max-age=(\d+)", cache_control)
         return max(60, int(interval[1])) if interval else 60
 
-    def fetch(self, route: str, *, detail: bool = False):
+    def fetch(self, route: str, *, detail: bool = False, accept: str = "application/json", decode=None):
         old = self.entries.get(route, {})
         if self.now < max(old.get("checkAfter", 0), self.state.get("pauseUntil", 0)):
             return self._fallback(route, old)
-        headers = {"Accept": "application/json", "Accept-Encoding": "gzip", "User-Agent": AIHOT_AGENT}
+        headers = {"Accept": accept, "Accept-Encoding": "gzip", "User-Agent": AIHOT_AGENT}
         if old.get("etag"):
             headers["If-None-Match"] = old["etag"]
         request = Request(AIHOT + route, headers=headers)
@@ -260,10 +260,13 @@ class AihotCache:
                         raw = inflated.read(MAX_RESPONSE + 1)
                 if len(raw) > MAX_RESPONSE:
                     raise ValueError("uncompressed response exceeds limit")
-                value = json.loads(raw)
-                wanted = "story" if detail else "items"
-                if not isinstance(value, dict) or not isinstance(value.get(wanted), dict if detail else list):
-                    raise ValueError("unexpected AIHOT response")
+                if decode is None:
+                    value = json.loads(raw)
+                    wanted = "story" if detail else "items"
+                    if not isinstance(value, dict) or not isinstance(value.get(wanted), dict if detail else list):
+                        raise ValueError("unexpected AIHOT response")
+                else:
+                    value = decode(raw)
                 control = response.headers.get("Cache-Control", "")
                 if "no-store" in control.lower():
                     self.entries.pop(route, None)
@@ -277,17 +280,21 @@ class AihotCache:
         except HTTPError as error:
             code = error.code
             if code == 304 and old.get("payload"):
-                old.update(verified=self.now, failures=0, checkAfter=self.now + self._interval(error.headers.get("Cache-Control", "")))
+                control = error.headers.get("Cache-Control", "")
+                if "no-store" in control.lower():
+                    self.entries.pop(route, None)
+                else:
+                    old.update(verified=self.now, failures=0, checkAfter=self.now + self._interval(control))
                 return old["payload"]
-            if detail and code in (404, 410):
+            if (detail or decode is not None) and code in (404, 410):
                 self.entries[route] = {"gone": True, "verified": self.now, "checkAfter": self.now + 60}
-                self.messages.append(f"AIHOT 事件已下架或合并不可用（{code}）")
+                self.messages.append(f"AIHOT 资源已下架或不可用（{code}）")
                 return None
             if code in (429, 503, 566, 567):
                 backoff = self._retry_age(error.headers.get("Retry-After", ""))
                 if code in (566, 567):
                     backoff = max(3600, backoff)
-                self.state["pauseUntil"] = self.now + backoff
+                self.state["pauseUntil"] = max(self.state.get("pauseUntil", 0), self.now + backoff)
             elif code in (401, 403, 451):
                 self.entries.pop(route, None)
                 self.messages.append(f"AIHOT 资源已限制（{code}）")

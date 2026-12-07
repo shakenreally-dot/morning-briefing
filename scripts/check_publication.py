@@ -15,6 +15,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from daily_pipeline import CUTOFF_CLOCK, SHANGHAI
+from workbench_ai_panels import CATEGORIES as AI_CATEGORIES, COMPANIES as AI_COMPANIES, COMPANIES_PATH, LEADERBOARD_PATH
 from workbench_features import AihotCache, atomic_json, build
 
 ARCHIVE = Path("public/data")
@@ -22,6 +23,7 @@ PAGES = "https://shakenreally-dot.github.io/morning-briefing"
 METADATA = ("id", "date", "preview", "cutoff", "since", "publish", "issueNumber", "storyCount")
 RECENT_ISSUES = 7
 FEATURES_PATH = "workbench/features.json"
+ROLLING_PATHS = (FEATURES_PATH, LEADERBOARD_PATH, COMPANIES_PATH)
 
 
 class PublicationError(Exception):
@@ -137,6 +139,35 @@ def refresh_workbench_features(cache_path: Path, require_live: bool) -> None:
     atomic_json(ARCHIVE / FEATURES_PATH, payload)
 
 
+def verify_ai_panels() -> None:
+    for relative, key, row_key, expected in (
+        (LEADERBOARD_PATH, "categories", "rows", [row[0] for row in AI_CATEGORIES]),
+        (COMPANIES_PATH, "companies", "updates", [row[0] for row in AI_COMPANIES]),
+    ):
+        path = ARCHIVE / relative
+        if not path.is_file():
+            continue
+        data = json.loads(path.read_bytes())
+        entries = data.get(key)
+        if not isinstance(entries, list) or [entry.get("id") for entry in entries] != expected:
+            raise PublicationError(f"{relative} 章节缺失或顺序异常")
+        ready = 0
+        for entry in entries:
+            rows = entry.get(row_key)
+            status = entry.get("status")
+            if not isinstance(rows, list) or status not in {"available", "unavailable"} or (status == "unavailable" and rows):
+                raise PublicationError(f"{relative} 分项状态与内容不符")
+            ready += status == "available"
+            if row_key == "rows":
+                ranks = [row.get("rank") for row in rows]
+                if (entry.get("shownCount") != len(rows) or any(not isinstance(rank, int) for rank in ranks)
+                        or ranks != sorted(set(ranks)) or (ranks and ranks[0] != 1)):
+                    raise PublicationError(f"{relative} 名次或收录数无效")
+        status = "available" if ready == len(entries) else "partial" if ready else "unavailable"
+        if data.get("status") != status:
+            raise PublicationError(f"{relative} 汇总状态与分项不符")
+
+
 def verify_workbench_archive() -> None:
     index = index_by_id((ARCHIVE / "issues.json").read_bytes())
     latest = next((key for key, edition in index.items() if not edition["preview"]), None)
@@ -155,6 +186,7 @@ def verify_workbench_archive() -> None:
             or (status is not None and status not in {"available", "unavailable"})
             or (status == "unavailable" and any(entry.get("origin") == "aihot" for entry in events))):
         raise PublicationError("精选列表或 AIHOT 核验状态无效")
+    verify_ai_panels()
     brokers = json.loads((workbench / "brokers" / f"{latest}.json").read_bytes())
     rows = brokers.get("brokers") or []
     expected = {"中信证券", "中金公司", "中信建投", "华泰证券", "国泰海通"}
@@ -239,10 +271,11 @@ def decide(site: str, local: dict, target: str) -> tuple[str, str]:
     pending = verify_public_issues(site, local, remote, target)
     if pending:
         return "deploy", f"仓库已入刊，需补发：{', '.join(pending)}"
-    features = ARCHIVE / FEATURES_PATH
-    if features.is_file() and fetch(site, f"data/{FEATURES_PATH}") != features.read_bytes():
-        return "deploy", "仓库已入刊，精选事件待补发"
-    return "live", "公开目录、近期正文和精选已验证"
+    for relative in ROLLING_PATHS:
+        path = ARCHIVE / relative
+        if path.is_file() and fetch(site, f"data/{relative}") != path.read_bytes():
+            return "deploy", f"仓库已入刊，{relative} 待补发"
+    return "live", "公开目录、近期正文和已构建工作台数据已验证"
 
 
 def verify_site(site: str, target: str, revision: str) -> str:
@@ -256,9 +289,10 @@ def verify_site(site: str, target: str, revision: str) -> str:
     page = fetch(site, "")
     if page is None or "<title>Shaken Workbench" not in page.decode():
         raise PublicationError("公开首页无法读取")
-    features = ARCHIVE / FEATURES_PATH
-    if fetch(site, f"data/{FEATURES_PATH}") != features.read_bytes():
-        raise PublicationError("精选事件与本次构建数据不一致")
+    for relative in ROLLING_PATHS:
+        path = ARCHIVE / relative
+        if (relative == FEATURES_PATH or path.is_file()) and fetch(site, f"data/{relative}") != path.read_bytes():
+            raise PublicationError(f"{relative} 与本次构建数据不一致")
     remote = fetch_index(site)
     if list(remote) != list(local):
         raise PublicationError("公开目录与本次部署目录不同")
@@ -357,7 +391,7 @@ def main() -> None:
         elif args.command == "features":
             refresh_workbench_features(args.cache, args.require_live)
         elif args.command == "updates":
-            paths = [FEATURES_PATH]
+            paths = list(ROLLING_PATHS)
             for offset in (0, 1, 2):
                 day = args.target - timedelta(days=offset)
                 paths.extend(f"{folder}/{day.isoformat()}.json" for folder in ("updates", "workbench/reading", "workbench/brokers"))
