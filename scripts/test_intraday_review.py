@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from daily_pipeline import PUBLIC_DATA, detect_llm_config, load_dotenv
+from daily_pipeline import PUBLIC_DATA, call_llm_json, detect_llm_config, load_dotenv
 from intraday import _change_evidence, edit_batch, scan
 
 
@@ -227,12 +227,24 @@ def review_with_live_model():
     config = detect_llm_config()
     if not config:
         raise SystemExit("缺少现有 LLM 配置，无法运行只读实际复判")
-    decisions = edit_batch(config, review_articles(), known_events(), issue_date=DAY)
+    responses = []
+    def record_public_fixture_response(*args, **kwargs):
+        response = call_llm_json(*args, **kwargs)
+        responses.append((response or {}).get("items", []))
+        return response
+    with patch("intraday.call_llm_json", side_effect=record_public_fixture_response):
+        decisions = edit_batch(config, review_articles(), known_events(), issue_date=DAY)
     names = ("真实组阁跟稿", "真实隔夜金价背景", "合成实际投票")
     for index, name in enumerate(names):
         print(name, json.dumps(decisions[index], ensure_ascii=False))
     actual = [decisions[i]["relation"] for i in range(len(names))]
     if actual != ["same", "skip", "progress"]:
+        for i, expected in enumerate(("same", "skip", "progress")):
+            if actual[i] != expected:
+                for phase, rows in enumerate(responses, 1):
+                    for row in rows:
+                        if row.get("i") == i:
+                            print(f"公开回放样本 i={i} phase={phase}", json.dumps(row, ensure_ascii=False))
         raise SystemExit("实际复判未达到预期发布口径")
     if decisions[0]["previousId"] != EISENKOT_ID or decisions[2]["previousId"] != EISENKOT_ID:
         raise SystemExit("实际复判关联的晨报事件有误")
