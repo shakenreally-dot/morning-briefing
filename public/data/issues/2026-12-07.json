@@ -1,0 +1,910 @@
+{
+  "id": "2026-12-07",
+  "date": "2026-12-07",
+  "preview": false,
+  "cutoff": "2026-12-07T08:42+08:00",
+  "since": "2026-12-05T20:42+08:00",
+  "publish": "2026-12-07T10:00+08:00",
+  "issueNumber": "第 011 期",
+  "storyCount": 25,
+  "events": [
+    {
+      "id": "a3442e871461726f",
+      "title": "以军称击杀哈马斯军事首领",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T20:17+08:00",
+      "exact_time": true,
+      "priority": 6,
+      "score": 10.0,
+      "importance": 5,
+      "summary": "以色列国防军称，在加沙城一次夜间空袭中打死哈马斯军事派别负责人纳菲兹·萨比赫。以军表示，行动使用了精确弹药和空中监视，并采取措施减少平民伤害。加沙哈马斯卫生部门称，袭击造成6人死亡、12人受伤；报道称死者包括儿童。萨比赫是2023年10月加沙战争开始以来领导哈马斯军事派别的第五位指挥官。哈马斯发言人在Telegram确认其死亡。内塔尼亚胡和卡茨称，任何哈马斯领导人都不会被豁免。",
+      "authority": {
+        "label": "BBC News（Middle East）",
+        "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
+        "keyword": "Hamas military chief killed in overnight Gaza strike"
+      },
+      "timeline": [],
+      "section": "C1",
+      "frontPageRank": 1
+    },
+    {
+      "id": "5a04c1dedaceb89b",
+      "title": "司法部长称无证据英伟达犯罪",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T04:29+08:00",
+      "exact_time": true,
+      "priority": 5,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国司法部长托德·布兰奇在周日多档节目中表示，未发现英伟达违反美国刑法的证据，并称其至今仍是良好企业公民。他说司法部正在开展多项调查，关注相关公司如何将含英伟达芯片的服务器运至中国，若发现英伟达相关人员犯罪将被起诉。此前黄仁勋在众议院和参议院作证，众议院委员会主席批评其国家安全角色，参议员沃伦暗示其向国会撒谎并应被起诉。",
+      "authority": {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+        "keyword": "Attorney General Todd Blanche doesn’t think Nvidia committed any crimes"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 2,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-07_5a04c1dedaceb89b.jpg",
+        "caption": "司法部长称无证据英伟达犯罪",
+        "credit": "图源：TechCrunch",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "92c26ec4304d4f95",
+      "title": "英伟达出口调查仍在继续",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T04:23+08:00",
+      "exact_time": true,
+      "priority": 4,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国司法部长托德·布兰奇表示，英伟达及其联合创始人兼首席执行官黄仁勋目前未违反美国法律，但针对英伟达出口做法的调查仍在继续。联邦执法机构正在调查是否有人将含有英伟达芯片的受限服务器转运至中国。布兰奇称，若发现英伟达任何人犯罪将被起诉。英伟达周一宣布设立首席合规官，并于周五披露正在重新评估台湾地区受控产品出货合规性。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html",
+        "keyword": "No evidence Huang, Nvidia committed a crime but investigation continues, Attorne"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 3,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-07_92c26ec4304d4f95.jpg",
+        "caption": "英伟达出口调查仍在继续",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "f87de6d6dfffbc98",
+      "title": "美股交易所启动23/5交易",
+      "topic": "金融",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T22:19+08:00",
+      "exact_time": true,
+      "priority": 3,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "纳斯达克和纽约证券交易所Arca于美国东部时间周日晚9点开始23/5交易，新增每晚9点至次日凌晨4点的隔夜交易时段，每天晚8点至9点暂停维护。此举延长原有上午9点30分至下午4点交易时段之外的窗口，面临24小时加密市场和代币化证券带来的流动性竞争。摩根士丹利分析师迈克尔·西普里斯称，消费者越来越期待按需访问，美国股票市场正在追赶。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html",
+        "keyword": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 4,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-07_f87de6d6dfffbc98.jpg",
+        "caption": "美股交易所启动23/5交易",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "a9edd545413eed5e",
+      "title": "美国天然气巨头称改革或引发管道建设潮",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T19:00+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "金融时报报道，EQT首席执行官表示，改革可能引发美国管道建设热潮，以满足需求上升；他称特朗普阻止海上风电的决定是美国里程碑式许可协议的催化剂。",
+      "authority": {
+        "label": "金融时报 FT（Markets）",
+        "url": "https://www.ft.com/content/88880f3c-bff9-4041-a023-b68a0431502b?syn-25a6b1a6=1",
+        "keyword": "US gas giant says reforms could spark pipeline blitz to meet rising demand"
+      },
+      "timeline": [],
+      "section": "A2",
+      "frontPageRank": 5
+    },
+    {
+      "id": "7584026c236ad119",
+      "title": "OpenAI与Anthropic加速密码迁移",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T18:24+08:00",
+      "exact_time": true,
+      "priority": 1,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "OpenAI和Anthropic表示，研究人员在测试未发布人工智能模型时分别发现部分保护互联网的密码学弱点，两家公司正加速将自有系统迁移至先进密码标准，关键系统更早完成。声明称相关弱点不构成对公众的即时威胁，两家公司已向美国政府报告并与其合作。此前美国国家安全局警告企业升级数字系统，以应对人工智能带来的密码系统风险，亚马逊、苹果、谷歌、微软等多家公司发布联合声明支持相关指导。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+        "keyword": "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography at"
+      },
+      "timeline": [],
+      "section": "B1",
+      "frontPageRank": 6,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-07_7584026c236ad119.jpg",
+        "caption": "OpenAI与Anthropic加速密码迁移",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "2a85c7e34ed3dd7f",
+      "title": "Anything将关闭AI应用构建服务",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T05:42+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "Anything通过邮件和网站通知用户，将关闭其AI应用构建器。其应用编辑器将于12月11日停用，托管服务于2027年1月4日停止，应用将下线。用户须在3月4日前导出或迁移项目，否则代码、数据库和其他资产将被永久删除。Anything建议用户迁移至Replit，也可导出为ZIP并转移域名。该公司由Dhruv Amin和Marcus Lowe创立，去年以1亿美元估值融资1100万美元。",
+      "authority": {
+        "label": "TechCrunch（AI）",
+        "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+        "keyword": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching"
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "cb41caa7f528251f",
+      "title": "比特币支持者加紧强化AI攻击防护",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T08:00+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "AI突破引发紧急行动，比特币和其他依赖类似技术的数字货币正被加强防护，以防AI驱动攻击。",
+      "authority": {
+        "label": "华尔街日报（Markets）",
+        "url": "https://www.wsj.com/finance/currencies/bitcoins-backers-race-to-shore-up-defenses-amid-fears-of-ai-powered-attack-43086f9f?mod=rss_markets_main",
+        "keyword": "Bitcoin’s Backers Race to Shore Up Defenses Amid Fears of AI-Powered Attack"
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "3db1dc159837cf9f",
+      "title": "摩根士丹利：七因子看2027A股",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-12-06T22:49+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "摩根士丹利王滢使用七因子框架研判，认为2027年A股市场处于承前启后阶段。",
+      "authority": {
+        "label": "新浪网",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1BQjN1MVZvdngwdzY4VlM1MUJfa21MZXM4SDlJSlNZbjNHTENaR0YxRkN1VVFnZDNYTkdway1maDhlQjVjVno5bDZubW9IMmxqU1BsQUtrVXdiYUhHbmRPSWdHRkRVMjkwMFNnd2VxMVpEdw?oc=5",
+        "keyword": "摩根士丹利王滢用七因子研判，2027年A股承前启后 - 新浪网"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "摩根士丹利",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引",
+        "stance": "中性"
+      }
+    },
+    {
+      "id": "30cfbab2cba04f02",
+      "title": "国泰君安期货：海外宏观与大类资产周度",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-07T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "国泰君安期货指出，中东地缘与能源供给、宏观流动性收紧、AI资本开支与商业化兑现构成中长期风险。OpenAI11月ARR约500亿美元、低于季度目标近20%，打断反弹；美国11月非农超预期收缩、收入趋势回落，避险资金转向贵金属。策略偏向避险观望，黄金短线配置，10-2年美债利差或反弹至30bp，权益谨慎。",
+      "authority": {
+        "label": "国泰君安期货",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+        "keyword": "国泰君安期货：君研海外：海外宏观及大类资产周度报告"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "国泰君安期货",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "谨慎"
+      }
+    },
+    {
+      "id": "03355681cf7d735d",
+      "title": "浙商期货：11月新增就业转负",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-07T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "浙商期货指出，11月美国新增非农减少0.6万人，低于预期增加9万人，为7月以来首度转负；9、10月合计下修7.8万人。失业率降至4.0%，但源于劳动参与率下降而非就业扩张。医疗保健和制造业增加，运输仓储减少；时薪环比0.2%、同比3.0%，工资压力缓和。数据公布后交易员仍完全计入下周加息25个基点，削减2027年进一步加息押注。",
+      "authority": {
+        "label": "浙商期货",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+        "keyword": "浙商期货：非农：11月新增就业转负，失业率却降至4.0%"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "浙商期货",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "中性"
+      }
+    },
+    {
+      "id": "c3e913e33ead5708",
+      "title": "南华期货：非农转负，明年加息路径下调",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-07T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "南华期货表示，11月美国就业意外转负，前两个月合计下修，薪资放缓，降温方向确立但速度待确认；失业率下行来自劳动供给收缩，低失业率含金量不足。通胀决定12月加息必要，就业走弱决定加息路径长度。长端美债收益率站上5%，避险轮动推向黄金；海外AI链监管争议压制科技股。美债承压，中债受宽松资金面支撑，能化震荡偏空，黄金短期偏强。",
+      "authority": {
+        "label": "南华期货",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+        "keyword": "南华期货：宏观周报：非农数据意外转负，明年加息路径下调"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "南华期货",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报",
+        "stance": "谨慎"
+      }
+    },
+    {
+      "id": "4540ae00e6df6f17",
+      "title": "大摩：维持港交所增持评级",
+      "topic": "研报",
+      "region": "海外",
+      "role": "研报观点",
+      "published": "2026-12-07T07:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "大摩维持港交所增持评级；港股首11个月IPO募资总额同比上升57%，该信息列于港交所早参。",
+      "authority": {
+        "label": "每日经济新闻",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8zTkF3dmNNVnd4ZkNuTUhQRGtHTjhuTFVMbTRsNlJTaUgzRWMwc0JqVVgzdDRwTGxwMXJabVhlampwd0swZi1hYTFWaUN6WDBhUDA3aXprMFdhMDVmZmwtS0dmaFUxQQ?oc=5",
+        "keyword": "大摩维持港交所“增持”评级；港股首11个月IPO募资总额同比上升57%｜港交所早参 - https://www.mrjjxw.com/"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "大摩",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引",
+        "stance": "偏多"
+      }
+    },
+    {
+      "id": "7aeeb0eee5bed5e3",
+      "title": "中信证券：加息在即，2027美债利率如何演绎",
+      "topic": "研报",
+      "region": "国内",
+      "role": "研报观点",
+      "published": "2026-12-07T08:10+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 9.0,
+      "importance": 4,
+      "summary": "中信证券发布市场分析，围绕加息在即的背景，分析2027年美债利率如何演绎。",
+      "authority": {
+        "label": "中金在线",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9YWndLVmpJRUYwbjlFUGlyaDF3Q1FmblNXdXFhRFZkSkl0d1EtMTZEU1hEdUp3QXlraVV0Z2xxTG5aZ2Rsc3NEd2VQa0NRVFhzNXMxR3p0Q21zTlBWZmlQaGRTR2hxY1M1RUF6TjRvRQ?oc=5",
+        "keyword": "中信证券：加息在即，2027年美债利率如何演绎？_市场分析 - 中金在线"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "中信证券",
+        "targetEconomy": "美国经济",
+        "sourceType": "媒体援引",
+        "stance": "中性"
+      }
+    },
+    {
+      "id": "c06af998a93de69a",
+      "title": "舒默宣布2028年不再寻求连任",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T01:21+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "参议院民主党领袖查克·舒默1998年首次当选联邦参议员，现年76岁，担任该党领袖近十年。他告诉《纽约时报》是时候交棒，并称2028年是改变时机。他刚被同僚选为多数党领袖，民主党在中期选举后取得56席多数。其退休将引发纽约州开放初选，可能吸引众议员奥卡西奥-科尔特斯等人参与。",
+      "authority": {
+        "label": "CNBC（Politics）",
+        "url": "https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html",
+        "keyword": "Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending lon"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true,
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-07_c06af998a93de69a.jpg",
+        "caption": "舒默宣布2028年不再寻求连任",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "fe3b55afdcf8addb",
+      "title": "美军称F-16因错误瞄准在中东坠毁",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T05:12+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国军方表示，一架F-16战机周五在中东因另一架美国飞机错误瞄准而坠毁，飞行员紧急弹射，状况良好。美国中央司令部称，事发前伊朗伊斯兰革命卫队多次向霍尔木兹海峡附近商船和美军发动无人机与导弹威胁。五角大楼发言人肖恩·帕内尔称，五角大楼不再使用“友军误击”，将以“错误瞄准”描述友军打击。",
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/06/us-military-f-16-middle-east-friendly-fire.html",
+        "keyword": "U.S. F-16 went down in the Middle East after ‘incorrect targeting’ by another Am"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-07_fe3b55afdcf8addb.jpg",
+        "caption": "美军称F-16因错误瞄准在中东坠毁",
+        "credit": "图源：CNBC",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "c31cd27e5329f7bc",
+      "title": "美军F-16战机被美国飞机误击坠毁",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T05:28+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美国一架F-16战机被美军另一架飞机误击坠毁，军方称飞行员状况良好。该事件发生在霍尔木兹海峡上空。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/f5070568-0569-49c6-b226-f4d19dd751e6?syn-25a6b1a6=1",
+        "keyword": "Crashed US F-16 was mistakenly shot down by American aircraft"
+      },
+      "timeline": [],
+      "section": "C1"
+    },
+    {
+      "id": "ce9fc054cfaa89bb",
+      "title": "美军称霍尔木兹附近F-16被另一美军机误击",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T08:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "美军称，一架在霍尔木兹附近被击落的F-16战机，是被另一架美军飞机因“错误瞄准”击落。卡塔尔首相表示，结束对巴勒斯坦人的暴力是优先事项。",
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft?traffic_source=rss",
+        "keyword": "Iran war live: US says F-16 downed near Hormuz hit by another US aircraft"
+      },
+      "timeline": [],
+      "section": "C1",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-07_ce9fc054cfaa89bb.jpg",
+        "caption": "美军称霍尔木兹附近F-16被另一美军机误击",
+        "credit": "图源：半岛电视台",
+        "aspect": "wide"
+      }
+    },
+    {
+      "id": "4ab49c675c2a6110",
+      "title": "券商晨会：主动降波聚焦底仓",
+      "topic": "研报",
+      "region": "国内",
+      "role": "国内晨报",
+      "published": "2026-12-07T08:17+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "券商晨会精华提出，市场操作宜主动降低波动，聚焦质量底仓，呈现当日晨会观点。",
+      "authority": {
+        "label": "中金在线",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBEbXE3Vy1JbjR6Z2JSUXE2X2dFSDlXTVQtUnFOOWN6WXZVNy0zR0NBUVZVbjVwdnNxV1lWNW1OV0tFQjdrN1NWMnU3dzNNaXlDV28yTnNHLUQ4UTRIblBtTjNkR2VDOHkxbDZyVW1BZktpV2M?oc=5",
+        "keyword": "券商晨会精华：主动降波，聚焦质量底仓_市场测评_市场 - 中金在线"
+      },
+      "timeline": [],
+      "section": "A3",
+      "researchMeta": {
+        "kind": "cn_morning",
+        "institution": "券商晨会",
+        "targetEconomy": "国内市场",
+        "sourceType": "机构晨报",
+        "stance": "谨慎"
+      }
+    },
+    {
+      "id": "2176762a16de0d7d",
+      "title": "美联储2027年利率路径前瞻",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-06T20:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "金融时报《市场问题》栏目发布本周前瞻，询问美联储是否会就2027年利率路径给出线索。",
+      "authority": {
+        "label": "金融时报 FT（Markets）",
+        "url": "https://www.ft.com/content/f5c76d49-0f4e-43fa-95c0-b2f60ec00ebd?syn-25a6b1a6=1",
+        "keyword": "Will the Fed drop any hints about the path of interest rates in 2027?"
+      },
+      "timeline": [],
+      "section": "A2"
+    },
+    {
+      "id": "489711d06238ee05",
+      "title": "芯片管制不应转向盟友",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "文章称，推动更多出口限制可能导致新的跨大西洋裂痕，除非欧洲集体行动保护ASML。",
+      "authority": {
+        "label": "金融时报（FT）",
+        "url": "https://www.ft.com/content/fc3f06dc-8c0b-472b-af3a-88be949a088c",
+        "keyword": "America must not turn its chip controls on allies"
+      },
+      "timeline": [],
+      "section": "B1"
+    },
+    {
+      "id": "a8072121301235e0",
+      "title": "艾森科特称已组建可推翻内塔尼亚胡的政府",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T05:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "前以色列军方总参谋长艾森科特表示，他已成功组建一个推翻内塔尼亚胡的以色列政府，该计划将提交以色列议会投票表决。",
+      "authority": {
+        "label": "金融时报",
+        "url": "https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6",
+        "keyword": "Eisenkot says he has succeeded in forming an Israeli government to topple Netany"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "db344cb0456842e2",
+      "title": "舒默宣布2028年卸任",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T06:49+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "民主党候任参议院领袖查克·舒默说，他将在2028年卸任，此前已有半个世纪公共事务经历。",
+      "authority": {
+        "label": "NPR",
+        "url": "https://www.npr.org/2026/12/06/nx-s1-6067262/senator-schumer-announces-plans-to-retire",
+        "keyword": "Senator Schumer announces plans to retire"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "b48f69a0d6ceb783",
+      "title": "中东在战火中寻求新安全架构",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T08:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "中东地区在冲突持续、看不到结束前景的情况下，正在华盛顿之外建立新的安全架构。",
+      "authority": {
+        "label": "华尔街日报",
+        "url": "https://www.wsj.com/world/middle-east/a-wartime-middle-east-is-learning-the-limits-of-american-power-f9f4feb5?mod=rss_worldnews",
+        "keyword": "A Wartime Middle East Is Learning the Limits of American Power"
+      },
+      "timeline": [],
+      "section": "C1",
+      "briefOnly": true
+    },
+    {
+      "id": "e31a61d2ddbbfaea",
+      "title": "安克创新1.15亿元收购海翼智新约2.05%股权",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-07T08:41+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "安克创新公告，2026年12月4日与海翼远致及减资合伙人订立股权转让协议，海翼远致出售海翼智新约2.05%股权，代价1.15亿元。完成后公司持股由约87.26%升至约89.31%，海翼智新仍为非全资附属公司，财务业绩继续并入集团综合财务报表。海翼远致将进行合伙权益调整及减资，减资合伙人相应减少出资额及合伙权益。海翼智新主要从事电子产品销售、软件开发、研发及设计服务。",
+      "authority": {
+        "label": "新浪财经（财经要闻）",
+        "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-07/doc-inkchkht3421750.shtml",
+        "keyword": "安克创新拟1.15亿元收购海翼智新约2.05%股权 持股增至约89.31%"
+      },
+      "timeline": [],
+      "section": "A2",
+      "media": {
+        "kind": "photo",
+        "src": "./media/2026-12-07_e31a61d2ddbbfaea.jpg",
+        "caption": "安克创新1.15亿元收购海翼智新约2.05%股权",
+        "credit": "图源：新浪财经",
+        "aspect": "wide"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 4
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "4"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 1
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 0
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2
+    }
+  ]
+}
