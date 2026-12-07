@@ -1069,52 +1069,6 @@
       "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225710181.PDF#page=5",
       "method": "editor-reviewed"
     },
-    "2d1dec20350ec0d5": {
-      "guide": "这次公告涉及一艘商船。船舶受到何种影响及人员状况来自美军自己的说法，需要与海峡附近的其他军事消息分开读。",
-      "guideSources": [
-        {
-          "name": "美联社｜转述美国中央司令部",
-          "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
-          "locator": "disabled a commercial tanker"
-        }
-      ],
-      "bodyType": "synthesis",
-      "paragraphs": [
-        {
-          "text": "美国中央司令部称，美军在阿曼湾使一艘试图突破美方对伊朗港口封锁的商船失去动力。美联社转述该司令部通报，船名是 M/T Fogas，悬挂安哥拉旗。船的状态和美军判断的航行性质都来自美方通报。",
-          "sources": [
-            {
-              "name": "美联社｜转述美方行动通报",
-              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
-              "locator": "M/T Fogas"
-            }
-          ]
-        },
-        {
-          "text": "美军说，未收到船员受伤的报告，所公布的行动结果是船舶失去动力。公开报道未独立确认船员情况，也未把船舶描述为沉没。这些差异关系到如何理解事发程度。",
-          "sources": [
-            {
-              "name": "美联社｜人员状态和船舶状况",
-              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
-              "locator": "no reported injuries"
-            }
-          ]
-        },
-        {
-          "text": "该消息发生在美国与伊朗围绕霍尔木兹海峡及邻近水域持续对峙之际。同日报道中另有针对海峡航运的地区外交表态。它们提供背景，不能自动证明商船的具体航程，也不能视为与这艘船直接相关的新行动。",
-          "sources": [
-            {
-              "name": "美联社｜地区背景",
-              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
-              "locator": "crucial waterway for the energy trade"
-            }
-          ]
-        }
-      ],
-      "byline": "晨间简报编辑部",
-      "sourceUrl": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
-      "method": "editor-reviewed"
-    },
     "cc56ede7380a001a": {
       "guide": "MiniMax 在伙伴日谈到两项调整。各部门共同参与模型研发，同时把更多研发时间投入强化学习。",
       "guideSources": [
@@ -1162,6 +1116,52 @@
       "sourceName": "澎湃新闻 · 伙伴日现场报道",
       "method": "editor-reviewed",
       "inputHash": "23c74607f1f4dc0a014e"
+    },
+    "2d1dec20350ec0d5": {
+      "guide": "这次公告涉及一艘商船。船舶受到何种影响及人员状况来自美军自己的说法，需要与海峡附近的其他军事消息分开读。",
+      "guideSources": [
+        {
+          "name": "美联社｜转述美国中央司令部",
+          "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+          "locator": "disabled a commercial tanker"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国中央司令部称，美军在阿曼湾使一艘试图突破美方对伊朗港口封锁的商船失去动力。美联社转述该司令部通报，船名是 M/T Fogas，悬挂安哥拉旗。船的状态和美军判断的航行性质都来自美方通报。",
+          "sources": [
+            {
+              "name": "美联社｜转述美方行动通报",
+              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+              "locator": "M/T Fogas"
+            }
+          ]
+        },
+        {
+          "text": "美军说，未收到船员受伤的报告，所公布的行动结果是船舶失去动力。公开报道未独立确认船员情况，也未把船舶描述为沉没。这些差异关系到如何理解事发程度。",
+          "sources": [
+            {
+              "name": "美联社｜人员状态和船舶状况",
+              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+              "locator": "no reported injuries"
+            }
+          ]
+        },
+        {
+          "text": "该消息发生在美国与伊朗围绕霍尔木兹海峡及邻近水域持续对峙之际。同日报道中另有针对海峡航运的地区外交表态。它们提供背景，不能自动证明商船的具体航程，也不能视为与这艘船直接相关的新行动。",
+          "sources": [
+            {
+              "name": "美联社｜地区背景",
+              "url": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+              "locator": "crucial waterway for the energy trade"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://apnews.com/article/a6899749279cb2e7559f0537c5798c50",
+      "method": "editor-reviewed"
     }
   }
 }
