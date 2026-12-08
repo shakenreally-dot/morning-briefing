@@ -1,4 +1,4 @@
-import { Fragment, useState, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ArrowUpRight, ChevronDown, ChevronRight, ChevronUp } from 'lucide-react';
 import type {
   AihotBlock,
@@ -146,6 +146,58 @@ function renderHeadingTag(
   if (clamped === 4) return <h4 key={key} id={id}>{content}</h4>;
   if (clamped === 5) return <h5 key={key} id={id}>{content}</h5>;
   return <h6 key={key} id={id}>{content}</h6>;
+}
+
+function CodeBlock({ code }: { code: string }) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const timerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    if (timerRef.current !== undefined) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = undefined;
+    }
+    let ok = true;
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API unavailable');
+      }
+      await navigator.clipboard.writeText(code);
+    } catch {
+      ok = false;
+    }
+    setStatus(ok ? 'copied' : 'error');
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = undefined;
+      setStatus('idle');
+    }, ok ? 1500 : 2400);
+  };
+
+  return (
+    <div className="code-block">
+      <div className="code-block-head">
+        <span>代码</span>
+        <button
+          type="button"
+          className="code-block-copy"
+          aria-label="复制代码"
+          data-status={status === 'idle' ? undefined : status}
+          onClick={() => void handleCopy()}
+        >
+          {status === 'copied' ? '已复制' : status === 'error' ? '请手动复制' : '复制'}
+        </button>
+      </div>
+      <pre>
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
 }
 
 export function OrderedBodyBlocks({
@@ -373,11 +425,7 @@ export function OrderedBodyBlocks({
 
         if (kind === 'code') {
           if (!block.text) return null;
-          return (
-            <pre key={key}>
-              <code>{block.text}</code>
-            </pre>
-          );
+          return <CodeBlock key={key} code={block.text} />;
         }
 
         if (kind === 'separator') {
@@ -396,6 +444,32 @@ function partPlainText(part: AihotPublicationPart): string {
     .map((n) => n.text ?? '')
     .join('')
     .trim();
+}
+
+function isExactDateTime(value: string | undefined): value is string {
+  if (!value) return false;
+  const trimmed = value.trim();
+  if (!trimmed || /^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return false;
+  return (trimmed.includes('T') || /\d{2}:\d{2}/.test(trimmed)) && Number.isFinite(Date.parse(trimmed));
+}
+
+function formatTimeAgoZh(iso: string): string | null {
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return null;
+  const diffMs = Date.now() - ts;
+  if (diffMs < 0) return null;
+  const diffSec = Math.floor(diffMs / 1000);
+  if (diffSec < 60) return '刚刚';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin} 分钟前`;
+  const diffHour = Math.floor(diffMin / 60);
+  if (diffHour < 24) return `${diffHour} 小时前`;
+  const diffDay = Math.floor(diffHour / 24);
+  if (diffDay < 30) return `${diffDay} 天前`;
+  const diffMonth = Math.floor(diffDay / 30);
+  if (diffMonth < 12) return `${diffMonth} 个月前`;
+  const diffYear = Math.floor(diffDay / 365);
+  return `${diffYear} 年前`;
 }
 
 function isVerdictPart(part: AihotPublicationPart): { selected?: boolean; score?: string } | null {
@@ -584,6 +658,15 @@ export function AihotPageReader({
     }
   }
 
+  const hasRelativePart = metaParts.some((part) =>
+    /(?:刚刚|(?:秒|分钟|小时|天|周|个月|年)前)/.test(partPlainText(part)),
+  );
+  const relativeTime =
+    !hasRelativePart && isExactDateTime(page.publishedAt)
+      ? formatTimeAgoZh(page.publishedAt)
+      : null;
+  const firstTimeIdx = metaParts.findIndex((part) => part.kind === 'time');
+
   const sections = Array.isArray(page.sections) ? page.sections : [];
   const reasonSection = sections.find((s) => s.kind === 'reason');
   const topicsSection = sections.find((s) => s.kind === 'topics');
@@ -620,9 +703,12 @@ export function AihotPageReader({
                 if (!content) return null;
                 if (part.kind === 'time') {
                   return (
-                    <time key={idx} dateTime={page.publishedAt} className="aihot-pub-time">
-                      {content}
-                    </time>
+                    <Fragment key={idx}>
+                      <time dateTime={page.publishedAt} className="aihot-pub-time">
+                        {content}
+                      </time>
+                      {idx === firstTimeIdx && relativeTime && <span>· {relativeTime}</span>}
+                    </Fragment>
                   );
                 }
                 return (

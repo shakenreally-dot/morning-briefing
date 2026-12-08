@@ -169,6 +169,8 @@ class AihotRefreshTest(unittest.TestCase):
         self.assertEqual(features, aihot_features(check))
         self.assertEqual([], list(check.unavailable))
         self.assertTrue(all(req.get_header("If-none-match") == 'W/"reviewed"' for req in revalidation.calls))
+        self.assertEqual(check.entries[STORY_PAGE]["contentObserved"], NOW.timestamp())
+        self.assertEqual(check.entries[STORY_PAGE]["verified"], check.now)
 
     def test_explicit_story_removal_and_empty_selection_are_real_changes(self):
         first = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail(),
@@ -217,6 +219,50 @@ class AihotRefreshTest(unittest.TestCase):
             restore_aihot_readers(browser_check, subsequent, current)
         self.assertNotIn("storyDetail", subsequent["events"][0])
         self.assertTrue(subsequent["events"][0]["readerWithdrawn"])
+
+    def test_reader_fallback_promotes_newer_related_dates_without_refresh_churn(self):
+        from workbench_features import restore_aihot_readers
+
+        route = "/items/item-a"
+        cache = self.cache(Transport())
+        cache.entries[route] = {
+            "payload": {"detailUrl": AIHOT + route}, "failures": 1,
+            "verified": cache.now, "contentObserved": cache.now - 600,
+        }
+        card = {"id": "aihot-item-item-a", "sourceUrl": AIHOT + route, "readerSourceVersion": "same",
+                "origin": "aihot", "format": "article"}
+
+        def reader(age, when):
+            return {
+                **card, "detailUrl": AIHOT + route, "readingKind": "aihot-guide",
+                "aihotPage": {"publicationParts": [{"kind": "span", "inline": [{"text": age}]}],
+                              "sections": [{"kind": "related-reports", "heading": "另外 1 家也报道了",
+                                            "reports": [{"id": "item-b", "timelineAt": when}]}]},
+            }
+
+        prior = reader("· 6 小时前", None) | {"readerObservedAt": cache.now - 500}
+        current = reader("· 6 小时前", None)
+        seeded = reader("· 7 小时前", DATE) | {"verifiedAt": cache.now - 120}
+        seed_path = self.path.parent / "seed.json.gz"
+        seed_path.parent.mkdir()
+        seed_path.write_bytes(gzip.compress(stable_json({"verifiedAt": cache.now,
+                                                        "events": {card["id"]: seeded}})))
+        with patch("workbench_features.READER_SEED", seed_path):
+            restore_aihot_readers(cache, {"events": [current]}, {"events": [prior]})
+            self.assertEqual(current["aihotPage"]["sections"][0]["reports"][0]["timelineAt"], DATE)
+            self.assertEqual(current["readerObservedAt"], seeded["verifiedAt"])
+
+            # A new live read with the same report data and a different relative age
+            # must leave the published reader and its content timestamp byte-identical.
+            age_only = reader("· 8 小时前", DATE)
+            cache.fresh_reads.add(route)
+            restore_aihot_readers(cache, {"events": [age_only]}, {"events": [current]})
+            self.assertEqual(age_only, current)
+
+            fresh = reader("· 8 小时前", "2026-12-07T04:00:00Z")
+            restore_aihot_readers(cache, {"events": [fresh]}, {"events": [current]})
+            self.assertEqual(fresh["aihotPage"]["sections"][0]["reports"][0]["timelineAt"], "2026-12-07T04:00:00Z")
+            self.assertEqual(fresh["readerObservedAt"], cache.now)
 
     def test_selected_article_keeps_original_provenance_even_when_it_belongs_to_a_hot_topic(self):
         cache = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()}))
@@ -382,7 +428,8 @@ class AihotRefreshTest(unittest.TestCase):
         from aihot_feed import published_detail
 
         html = (f'<script type="application/ld+json">{{"@type":"NewsArticle","url":"{AIHOT}/items/fixture"}}</script>'
-                '<article><div><span>发布者</span><time datetime="2026-12-08">12月8日</time></div><h1>原题</h1>'
+                '<article><div><span>发布者</span><time datetime="2026-12-08">12月8日</time>'
+                '<span>· 6 小时前</span><span>6 小时前的推荐理由</span></div><h1>原题</h1>'
                 '<p>原文副标题</p><section><div>AI 导读</div><p>前<em>斜体<a href="/topics/fixture">链接</a></em>后</p><p>第二段</p></section>'
                 '<section><div>推荐理由</div><p>原推荐</p></section><section><span>正文</span><div class="prose">'
                 '<h3 id="key">小标题</h3><ol start="4"><li>外层<strong>强调</strong><ul><li>内层</li></ul>末尾</li></ol>'
@@ -392,6 +439,9 @@ class AihotRefreshTest(unittest.TestCase):
         data = published_detail(html.encode())
         page = data["aihotPage"]
         self.assertEqual((page["title"], page["byline"], page["publicationText"]), ("原题", "发布者", "12月8日"))
+        self.assertEqual(page["publishedAt"], "2026-12-08")
+        self.assertEqual([(part["kind"], part["inline"][0]["text"]) for part in page["publicationParts"]],
+                         [("span", "发布者"), ("time", "12月8日"), ("span", "6 小时前的推荐理由")])
         self.assertEqual([section["kind"] for section in page["sections"]], ["subtitle", "guide", "reason", "body", "source"])
         lead = page["sections"][1]["blocks"]
         self.assertEqual([block["text"] for block in lead], ["前斜体链接后", "第二段"])
@@ -455,7 +505,11 @@ class FeaturePublicationTest(unittest.TestCase):
 
         with TemporaryDirectory() as scratch:
             folder = Path(scratch)
-            full = {"id": "article-a", "overview": "可搜索的正文", "aihotPage": {"sections": [{"kind": "guide"}]}}
+            absolute = {"kind": "time", "inline": [{"text": "2026-12-07 11:00"}]}
+            relative = {"kind": "span", "inline": [{"text": "· 6 小时前"}]}
+            full = {"id": "article-a", "overview": "可搜索的正文", "aihotPage": {
+                "sections": [{"kind": "guide"}], "publicationParts": [absolute, relative],
+            }}
             short = {"id": "article-b", "title": "只在卡片显示"}
             snapshot = {"events": [full, short], "updatedAt": DATE}
             atomic_json(folder / "features.json", snapshot)
@@ -463,7 +517,10 @@ class FeaturePublicationTest(unittest.TestCase):
             index = json.loads((folder / "feature-cards.json").read_bytes())
             self.assertEqual(index["events"], [{"id": "article-a", "overview": "可搜索的正文", "hasReaderFile": True}, short])
             reader = folder / "feature-details/article-a.json"
-            self.assertEqual(json.loads(reader.read_bytes()), full)
+            self.assertEqual(json.loads(reader.read_bytes()), {**full, "aihotPage": {
+                **full["aihotPage"], "publicationParts": [absolute],
+            }})
+            self.assertEqual(json.loads((folder / "features.json").read_bytes()), snapshot)
             atomic_json(folder / "features.json", {"events": [short]})
             publish_readers(folder)
             self.assertFalse(reader.exists())

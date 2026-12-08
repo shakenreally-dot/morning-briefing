@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import re
 
+from aihot_feed import stable_publication_metadata
 from workbench_features import DATA, atomic_json
 
 READER_FIELDS = {"aihotPage", "storyDetail", "bodyBlocks", "paragraphs", "guideLinks",
@@ -27,7 +28,7 @@ def publish_readers(folder: Path) -> None:
         card = {key: value for key, value in event.items() if key not in READER_FIELDS}
         card["hasReaderFile"] = True
         filename = event_id + ".json"
-        atomic_json(reader_dir / filename, event)
+        atomic_json(reader_dir / filename, stable_publication_metadata(event))
         published_files.add(filename)
         cards.append(card)
     atomic_json(folder / "feature-cards.json", {**snapshot, "events": cards})

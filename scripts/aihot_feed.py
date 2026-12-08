@@ -419,6 +419,35 @@ def attach_group_reports(detail, lookup):
     return {**detail, "aihotPage": {**page, "sections": sections}}
 
 
+def stable_publication_metadata(detail: dict) -> dict:
+    """Keep the absolute publication metadata without the capture-time age label."""
+    page = detail.get("aihotPage")
+    parts = page.get("publicationParts") if isinstance(page, dict) else None
+    if not isinstance(parts, list):
+        return detail
+
+    def relative_span(part):
+        if not isinstance(part, dict) or part.get("kind") != "span":
+            return False
+        inline = part.get("inline")
+        if inline:
+            if not all(isinstance(run, dict) and set(run) == {"text"} and isinstance(run["text"], str)
+                       for run in inline):
+                return False
+            text = "".join(run["text"] for run in inline)
+        else:
+            text = part.get("text", "")
+        return isinstance(text, str) and re.fullmatch(
+            r"(?:·\s*)?(?:刚刚|\d+\s*(?:秒|分钟|小时|天|周|月|年)前)",
+            text.strip(),
+        )
+
+    stable_parts = [part for part in parts if not relative_span(part)]
+    if len(stable_parts) == len(parts):
+        return detail
+    return {**detail, "aihotPage": {**page, "publicationParts": stable_parts}}
+
+
 def published_detail(raw: bytes) -> dict:
     """Read the AIHOT detail page's marked editor panels and visible publisher body."""
     document = raw.decode("utf-8")
@@ -557,7 +586,7 @@ def published_detail(raw: bytes) -> dict:
                               if node.tag == "a" and node.text().strip() == "原文"), "")
             if from_page == canonical + "/original":
                 result["upstreamOriginalUrl"] = from_page
-    return result
+    return stable_publication_metadata(result)
 
 
 def attributed_details(detail, original_name="") -> dict:
@@ -581,7 +610,7 @@ def attributed_details(detail, original_name="") -> dict:
             data["upstreamOriginalUrl"] = canonical
     else:
         data.update(readingKind="aihot-guide", byline="AIHOT")
-    return data
+    return stable_publication_metadata(data)
 
 
 def detail_block_text(block: dict) -> str:

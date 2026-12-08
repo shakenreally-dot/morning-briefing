@@ -26,7 +26,7 @@ from urllib.request import Request, urlopen
 
 from aihot_feed import (
     ITEM_DETAIL_VERSION, aihot_item_path, attach_group_reports, attributed_details, current_item_schema,
-    detail_block_text, group_reports, homepage_marks, published_detail,
+    detail_block_text, group_reports, homepage_marks, published_detail, stable_publication_metadata,
 )
 from aihot_route_data import published_route_data
 from event_editor import match_story, story_sources
@@ -221,6 +221,7 @@ class AihotCache:
         self.entries = self.state.setdefault("entries", {})
         self.messages = []
         self.unavailable: set[str] = set()
+        self.fresh_reads: set[str] = set()
 
     def _saved(self, record: dict):
         if record.get("gone"):
@@ -278,6 +279,7 @@ class AihotCache:
                         raise ValueError("unexpected AIHOT response")
                 else:
                     value = decode(raw)
+                self.fresh_reads.add(route)
                 control = response.headers.get("Cache-Control", "")
                 if "no-store" in control.lower():
                     self.entries.pop(route, None)
@@ -285,7 +287,7 @@ class AihotCache:
                     self.entries[route] = {
                         "payload": value, "etag": response.headers.get("ETag", ""),
                         "verified": self.now, "checkAfter": self.now + self._interval(control),
-                        "failures": 0,
+                        "contentObserved": self.now, "failures": 0,
                     }
                 return value
         except HTTPError as error:
@@ -547,6 +549,8 @@ def add_story_readers(cache, features) -> None:
                                    decode=lambda raw: _published_story(raw, public_id))
         if story_detail is not None:
             feature["storyDetail"] = story_detail
+            if route in cache.fresh_reads and route in cache.entries:
+                cache.entries[route]["readerSourceVersion"] = feature["readerSourceVersion"]
 
 
 def add_homepage_context(cache, tech, articles):
@@ -586,11 +590,14 @@ def add_homepage_context(cache, tech, articles):
             article["readingKind"] = "aihot-unavailable"
             continue
         apply_aihot_item_detail(article, detail)
+        route = aihot_item_path(article.get("sourceUrl"))
+        if route in cache.fresh_reads and route in cache.entries:
+            cache.entries[route]["readerSourceVersion"] = article.get("readerSourceVersion")
     cache.state["timelineAnchors"] = anchors
 
 
 def apply_aihot_item_detail(article: dict, detail: dict) -> None:
-    article.update(detail)
+    article.update(stable_publication_metadata(detail))
     if article.get("bodyBlocks"):
         article["overview"] = "\n\n".join(detail_block_text(block) for block in article["bodyBlocks"]
                                            if block["kind"] != "image")
@@ -632,6 +639,7 @@ def _withdraw_reader(event: dict, route: str) -> None:
             event.pop(key, None)
         event["readingKind"] = "aihot-unavailable"
     event["readerWithdrawn"] = True
+    event.pop("readerObservedAt", None)
 
 
 def discard_revoked_readers(cache, snapshot: dict) -> bool:
@@ -645,40 +653,76 @@ def discard_revoked_readers(cache, snapshot: dict) -> bool:
     return changed
 
 
+def _reader_content(candidate: dict, route: str) -> dict:
+    if route.startswith("/story/"):
+        return {"storyDetail": candidate["storyDetail"]} if candidate.get("storyDetail") else {}
+    if candidate.get("aihotPage") and candidate.get("detailUrl") == AIHOT + route:
+        return {key: candidate[key] for key in AIHOT_ITEM_READER_FIELDS if key in candidate}
+    return {}
+
+
+def _replace_reader(event: dict, route: str, content: dict) -> None:
+    if route.startswith("/story/"):
+        event.pop("storyDetail", None)
+        event.update(content)
+    else:
+        for key in AIHOT_ITEM_READER_FIELDS | {"overview", "media"}:
+            event.pop(key, None)
+        if content:
+            apply_aihot_item_detail(event, content)
+        else:
+            event["readingKind"] = "aihot-unavailable"
+
+
 def restore_aihot_readers(cache, snapshot: dict, previous: dict) -> None:
-    """Retain a verified reader on a transient failure of the unchanged upstream entry."""
+    """Keep a live reader or the newest observed reader of the current upstream entry."""
     earlier = {event.get("id"): event for event in maps(previous.get("events"))}
     seed = None
     discard_revoked_readers(cache, snapshot)
     for event in maps(snapshot.get("events")):
         route, revision = _reader_route(event), event.get("readerSourceVersion")
-        if (not route or not revision or event.get("readerWithdrawn")
-                or event.get("aihotPage") or event.get("storyDetail")):
+        if not route or not revision or event.get("readerWithdrawn"):
             continue
         record = cache.entries.get(route, {})
-        if not record.get("failures") and (record.get("payload") or not cache.now < cache.state.get("pauseUntil", 0)):
-            continue
         prior = earlier.get(event["id"])
-        if prior and prior.get("readerWithdrawn"):
+        fresh = route in cache.fresh_reads
+        current = _reader_content(event, route)
+        valid_prior = prior and (prior.get("sourceUrl"), prior.get("readerSourceVersion")) == (event.get("sourceUrl"), revision)
+        published = _reader_content(prior, route) if valid_prior else {}
+        if not fresh and prior and prior.get("readerWithdrawn"):
             _withdraw_reader(event, route)
             continue
-        if seed is None:
-            seed = {}
-            if READER_SEED.is_file():
-                with gzip.open(READER_SEED, "rt", encoding="utf-8") as source:
-                    observed = json.load(source)
-                if 0 <= cache.now - observed["verifiedAt"] <= STALE_SECONDS:
-                    seed = {name: candidate for name, candidate in observed["events"].items()
-                            if 0 <= cache.now - candidate.get("verifiedAt", 0) <= STALE_SECONDS}
-        for candidate in (prior, seed.get(event["id"])):
-            if not candidate or (candidate.get("sourceUrl"), candidate.get("readerSourceVersion")) != (event.get("sourceUrl"), revision):
+        if fresh:
+            chosen, observed_at = current, cache.now
+        else:
+            if record.get("payload") and not record.get("failures") and not current:
+                # A confirmed page that supplies no reader must not be filled from an older copy.
                 continue
-            if route.startswith("/story/") and not event.get("storyDetail") and candidate.get("storyDetail"):
-                event["storyDetail"] = candidate["storyDetail"]
-                break
-            if not event.get("aihotPage") and candidate.get("aihotPage") and candidate.get("detailUrl") == AIHOT + route:
-                apply_aihot_item_detail(event, {key: candidate[key] for key in AIHOT_ITEM_READER_FIELDS if key in candidate})
-                break
+            if seed is None:
+                seed = {}
+                if READER_SEED.is_file():
+                    with gzip.open(READER_SEED, "rt", encoding="utf-8") as source:
+                        observed = json.load(source)
+                    if 0 <= cache.now - observed["verifiedAt"] <= STALE_SECONDS:
+                        seed = {name: candidate for name, candidate in observed["events"].items()
+                                if 0 <= cache.now - candidate.get("verifiedAt", 0) <= STALE_SECONDS}
+            candidate = seed.get(event["id"]) or {}
+            bootstrapped = (_reader_content(candidate, route)
+                            if (candidate.get("sourceUrl"), candidate.get("readerSourceVersion")) == (event.get("sourceUrl"), revision)
+                            else {})
+            cached = current if record.get("readerSourceVersion", revision) == revision else {}
+            choices = [(published, (prior or {}).get("readerObservedAt", 0)),
+                       (bootstrapped, candidate.get("verifiedAt", 0)),
+                       (cached, record.get("contentObserved", 0))]
+            chosen, observed_at = max(((content, at) for content, at in choices if content),
+                                      key=lambda option: option[1], default=({}, 0))
+        chosen = stable_publication_metadata(chosen)
+        if chosen == stable_publication_metadata(published):
+            observed_at = (prior or {}).get("readerObservedAt", 0)
+        if chosen != current:
+            _replace_reader(event, route, chosen)
+        if chosen and observed_at:
+            event["readerObservedAt"] = observed_at
 
 
 def read_published_item(cache, url, original_name="") -> dict:

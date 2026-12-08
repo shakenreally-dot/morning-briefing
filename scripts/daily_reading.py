@@ -22,7 +22,7 @@ from tempfile import NamedTemporaryFile
 from unicodedata import normalize
 from urllib.parse import urlparse
 
-from aihot_feed import AIHOT, aihot_item_path, detail_block_text
+from aihot_feed import AIHOT, aihot_item_path, detail_block_text, stable_publication_metadata
 from daily_pipeline import SHANGHAI, PageMarkup, call_llm_json, detect_llm_config, http_get, load_dotenv
 
 PUBLIC_DATA = Path(__file__).resolve().parents[1] / "public" / "data"
@@ -223,6 +223,7 @@ def aihot_story_link(story, index, previous=None) -> tuple[str, str]:
 def aihot_reading(detail: dict) -> dict | None:
     if not detail:
         return None
+    detail = stable_publication_metadata(detail)
     blocks = detail.get("bodyBlocks") or []
     original = detail.get("originalUrl") or detail["detailUrl"]
     guide_sources = detail.get("guideSources") or []
