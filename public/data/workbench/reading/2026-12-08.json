@@ -28835,6 +28835,24 @@
       ],
       "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
       "paragraphs": []
+    },
+    "a3835fa6b1cf80b5": {
+      "method": "editor-reviewed",
+      "byline": "晨间简报编辑部 · 原报道：Al Jazeera Staff and Reuters",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "澳大利亚联邦警察12月8日在悉尼拘捕并起诉一名澳大利亚男子。警方指称，他曾为中国国家安全部搜集在澳人士的信息，其中包括一名支持香港民主运动的澳大利亚居民。此案由澳大利亚反外国干预工作组调查。",
+      "guideSources": [
+        {
+          "name": "澳大利亚联邦警察",
+          "url": "https://www.afp.gov.au/news-centre/media-release/man-accused-collecting-information-china-charged-foreign-interference",
+          "locator": "公告首段；The AFP arrested the man in Sydney CBD today"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/8/australian-police-arrest-citizen-accused-of-spying-for-china?traffic_source=rss",
+      "sourceName": "半岛电视台",
+      "paragraphs": [],
+      "inputHash": "3833a18c60a27bc9b8ab"
     }
   }
 }
