@@ -1117,6 +1117,62 @@
       "evidenceType": "一手研报",
       "method": "verified-research"
     },
+    "eda531872d1441f9": {
+      "guide": "海关总署12月8日公布了11月的货物贸易数据。中国从国外买进的货物和卖到国外的货物都比去年同期多，卖出的总金额仍然更高。",
+      "guideSources": [
+        {
+          "name": "联合早报",
+          "url": "https://www.zaobao.com.sg/news/china/story20261208-10121222",
+          "locator": "11月出口增幅"
+        },
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/china-trade-data-surplus-november-a857088a5a5533e859197b230ee71812",
+          "locator": "The trade surplus for November"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "先看出口。按美元计算，11月的出口额比去年11月高30.2%。10月的同比增幅是35.2%，所以说出口继续增长，但增长速度比上个月慢了一些。同一时期，进口额同比增长41.8%。",
+          "sources": [
+            {
+              "name": "联合早报",
+              "url": "https://www.zaobao.com.sg/news/china/story20261208-10121222",
+              "locator": "11月出口增幅"
+            }
+          ]
+        },
+        {
+          "text": "再看顺差。一个月卖往国外的货物金额减去从国外买入的金额，就是当月的货物贸易顺差。11月的这个差额约为1175亿美元。把1至11月加在一起，累计约1.16万亿美元，已经接近去年全年的纪录。全年是否超过去年，还要等12月数据。",
+          "sources": [
+            {
+              "name": "美联社",
+              "url": "https://apnews.com/article/china-trade-data-surplus-november-a857088a5a5533e859197b230ee71812",
+              "locator": "The trade surplus for November"
+            },
+            {
+              "name": "美联社",
+              "url": "https://apnews.com/article/china-trade-data-surplus-november-a857088a5a5533e859197b230ee71812",
+              "locator": "last year’s record trade surplus"
+            }
+          ]
+        },
+        {
+          "text": "这组数字也解释了为什么贸易伙伴关注中国出口。美联社报道，半导体和电动车等产品的海外需求支撑了中国经济，欧盟等贸易伙伴则担心双方买卖差距扩大。后续可以观察海外需求和贸易政策是否改变。",
+          "sources": [
+            {
+              "name": "美联社",
+              "url": "https://apnews.com/article/china-trade-data-surplus-november-a857088a5a5533e859197b230ee71812",
+              "locator": "Exports buoyed by high-tech goods"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews",
+      "method": "editor-reviewed"
+    },
     "f8213c73989e8b51": {
       "guide": "12月7日的中央政治局会议讨论2027年经济工作，将完善资本市场稳市机制写入部署。报道同时引述了经济学家对这项表述的解释。",
       "guideSources": [

@@ -1,7 +1,66 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T12:10:25+08:00",
+  "updatedAt": "2026-12-08T12:17+08:00",
   "events": [
+    {
+      "id": "eda531872d1441f9",
+      "title": "中国11月出口同比增长30.2%，前11个月贸易顺差达1.16万亿美元",
+      "topic": "金融与财经",
+      "region": "中国",
+      "role": "报道",
+      "published": "2026-12-08T12:13+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 5,
+      "summary": "按美元计算，11月中国出口比去年同期增长30.2%，进口增长41.8%。前11个月的贸易顺差已接近去年全年。",
+      "authority": {
+        "label": "华尔街日报 · World News",
+        "url": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews",
+        "keyword": "China’s Export Machine Roared On in November"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "eventId": "eda531872d1441f9",
+      "sources": [
+        {
+          "label": "华尔街日报 · World News",
+          "url": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews",
+          "publishedAt": "2026-12-08T12:13+08:00",
+          "angle": "China’s Export Machine Roared On in November"
+        },
+        {
+          "label": "联合早报",
+          "url": "https://www.zaobao.com.sg/news/china/story20261208-10121222",
+          "publishedAt": "2026-12-08T11:28+08:00",
+          "angle": "海关数据的美元口径及与上月比较"
+        },
+        {
+          "label": "美联社",
+          "url": "https://apnews.com/article/china-trade-data-surplus-november-a857088a5a5533e859197b230ee71812",
+          "angle": "高科技货物的出口和贸易伙伴的反应"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "breaking",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "海关总署公布11月进出口数据，多家媒体报道出口增幅及年内累计顺差。",
+          "url": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews",
+          "locator": "China’s Export Machine Roared On in November",
+          "kind": "development"
+        }
+      ],
+      "addedAt": "2026-12-08T12:17+08:00"
+    },
     {
       "id": "f8213c73989e8b51",
       "title": "中共中央政治局会议首将“稳市机制”写入年度经济部署",
@@ -944,6 +1003,14 @@
         "keyword": "Suno 发布 AI 音乐与人类创作变现原则，将推出 Liner Notes 和 human-authored 徽章",
         "publishedAt": "2026-12-08T01:18:00+08:00",
         "addedAt": "2026-12-08T12:10:25+08:00"
+      }
+    ],
+    "b4f79ff3399cb79c": [
+      {
+        "label": "新浪财经 · 财经要闻",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkcktpu6211607.shtml",
+        "publishedAt": "2026-12-08T11:43+08:00",
+        "angle": "不到一周之内，两家机构对 美光 科技给出了方向相反的动作：伯恩斯坦把评级从“优于大盘”下调至“与大盘持平”，目标价定在 760 美元；三天前， 高盛 把评级从“中性”上调至“买入”，目标价 1，100 美元。"
       }
     ]
   }
