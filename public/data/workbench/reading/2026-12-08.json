@@ -1889,6 +1889,80 @@
       "byline": "晨间简报编辑部",
       "sourceUrl": "https://www.anthropic.com/research/social-science-rct",
       "method": "editor-reviewed"
+    },
+    "market-close-us-0": {
+      "guide": "这期隔夜综述同时记录了股票、商品和汇率。美国三大股指收跌，英伟达和特斯拉承压；报道还提到油价和铜价回落。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6761391.shtml",
+          "locator": "美股三大股指收低"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "个股方面，特斯拉与SpaceX终止合并谈判，特斯拉股价大幅下跌。英伟达方面，综述另列出股东就董事会决定提起诉讼的消息。两家公司面对的是不同的事件。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6761391.shtml",
+              "locator": "特斯拉暴跌10% 与SpaceX合并案谈崩"
+            }
+          ]
+        },
+        {
+          "text": "汇率方面，市场在等待美联储利率决议和美国通胀数据。美国银行预计美联储还会连续加息，另一家机构Ebury却预计本轮加息接近结束。两项预测的分歧有助于理解为何交易员仍在等新数据。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6761391.shtml",
+              "locator": "Ebury预计美联储12月加息将是本轮最后一次"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6761391.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "2cb1aa341a2b0b3deef1"
+    },
+    "market-close-us-1": {
+      "guide": "这是一份按成交金额排列的个股收盘报道。英伟达位列第一，特斯拉位列第三；两家公司的股价当天都下跌了。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+          "locator": "美股成交额第3名"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "特斯拉下跌10.36%。特斯拉和SpaceX向美国证券交易委员会提交文件称，各自特别委员会无法就价格、估值等合并条款达成一致，谈判已终止。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+              "locator": "未能达成一致，其中包括价格、估值等事项"
+            }
+          ]
+        },
+        {
+          "text": "英伟达下跌5.72%。报道提到，有股东就公司董事会恢复首席执行官职务的决定提起诉讼。诉讼表达的是股东的指控，报道并未给出法院就这项争议作出的裁决。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+              "locator": "一名英伟达投资者起诉该公司董事会"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "a0a1c0cb38c03518be72"
     }
   }
 }

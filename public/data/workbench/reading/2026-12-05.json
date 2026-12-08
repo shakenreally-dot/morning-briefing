@@ -1094,6 +1094,80 @@
       "sourceName": "Artificial Analysis · 独立评测",
       "method": "editor-reviewed",
       "inputHash": "0bfb801b6ca6bc22d51f"
+    },
+    "market-close-us-0": {
+      "guide": "这期隔夜综述记录了美国股市普跌，科技股的跌势尤其突出。市场同时在消化英伟达财务披露推迟和新的就业数据。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrux4815003.shtml",
+          "locator": "英伟达推迟提交10-Q季度报告"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "英伟达披露内部控制存在重大缺陷，并推迟提交季度报告。对投资者来说，这意味着本来可以用来判断公司经营状况的一份定期文件要更晚才能看到。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrux4815003.shtml",
+              "locator": "称内控存在重大缺陷"
+            }
+          ]
+        },
+        {
+          "text": "宏观市场关注点则是就业数据如何改变利率预期。综述列举了经济学家的不同判断，也记录了黄金上涨。把股价波动归结为其中单一一条消息，超出了这份综述的证据。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrux4815003.shtml",
+              "locator": "就业数据疲软"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrux4815003.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "b425cde47bd1a1d778f3"
+    },
+    "market-close-us-1": {
+      "guide": "特斯拉股东大会结束投票后，马斯克用了一个多小时谈未来业务。他认为，公司的主要收入来源将逐步从卖车转向人形机器人与自动驾驶出行。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/roll/2026-12-05/doc-inkazrux4818442.shtml",
+          "locator": "自动驾驶出行和机器人"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "他在会上给出一幅未来收入构成的设想，人形机器人约占80%，自动驾驶出租车约占15%。这些比例描述他期待的业务结构，投资者尚不能把它们当作当期财报里的收入占比。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/roll/2026-12-05/doc-inkazrux4818442.shtml",
+              "locator": "人形 机器人 业务收入占比将达到80%"
+            }
+          ]
+        },
+        {
+          "text": "报道举了工厂层面的变化，原有车型的总装线已改作机器人产线。规模生产仍面临新的零部件供应与制造难度，最终产量和销售情况都要靠后续进展验证。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/roll/2026-12-05/doc-inkazrux4818442.shtml",
+              "locator": "改为了人形机器人产线"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/roll/2026-12-05/doc-inkazrux4818442.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "6d3faac5d98b97a3901c"
     }
   }
 }

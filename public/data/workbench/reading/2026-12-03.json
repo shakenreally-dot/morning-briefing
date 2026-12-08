@@ -1097,6 +1097,43 @@
           ]
         }
       ]
+    },
+    "market-close-hk-0": {
+      "guide": "12月2日恒生指数收低，内地投资者通过港股通买进港股的金额却超过了卖出金额。两组数据观察的是不同事情。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-02/doc-inkauhkx2496712.shtml",
+          "locator": "合计净买入金额75.02亿港元"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "港股通让内地投资者通过沪、深两条渠道交易符合条件的港股。当日两条渠道合计买入438.07亿港元、卖出363.05亿港元，相减得到净买入75.02亿港元。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-02/doc-inkauhkx2496712.shtml",
+              "locator": "买入成交438.07亿港元"
+            }
+          ]
+        },
+        {
+          "text": "活跃名单按成交额排序，买和卖都算。智谱以42.58亿港元居首，后面是长飞光纤光缆和中芯国际。单凭这个名次看不出哪只股票净流入最多。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-02/doc-inkauhkx2496712.shtml",
+              "locator": "合计成交额42.58亿港元"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-02/doc-inkauhkx2496712.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "1b69d81c52bc0c63f270"
     }
   }
 }

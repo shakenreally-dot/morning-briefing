@@ -1150,6 +1150,117 @@
       "sourceName": "MiniMax · 官方模型发布日志",
       "method": "editor-reviewed",
       "inputHash": "af68b542d90590ccb6c1"
+    },
+    "market-close-cn-0": {
+      "guide": "连续四个月回落后，11月新开A股账户数回升到201.28万户。开户是可以入市的第一步，开户统计本身量不出实际买进多少股票。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/wm/2026-12-03/doc-inkawrrv2123733.shtml",
+          "locator": "A股新增开户201.28万户"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "第一财经援引上交所数据称，10月新增150.06万户，11月环比增加34.13%。新增账户中绝大多数来自个人投资者，约为199.68万户。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/wm/2026-12-03/doc-inkawrrv2123733.shtml",
+              "locator": "环比增加34.13%"
+            }
+          ]
+        },
+        {
+          "text": "机构新开账户也升至当年单月高位。受访分析师杨超提醒，判断这轮回暖能否持续，还要结合开户后的交易活跃度和资金流入来观察。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/wm/2026-12-03/doc-inkawrrv2123733.shtml",
+              "locator": "跟踪开户之后的交易活跃度"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/wm/2026-12-03/doc-inkawrrv2123733.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "399fa91d2422019dc219"
+    },
+    "market-close-us-0": {
+      "guide": "美国股市这天出现分化。代表较广泛大公司的标普500指数几乎没有变化，科技股占比较高的纳斯达克100指数却上涨了0.9%。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml",
+          "locator": "纳斯达克100指数上涨0.9%"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "半导体板块反弹尤为明显，费城半导体指数涨了3.9%。英伟达当日仍然下跌，说明行业指数上涨也可以和个别大公司的股价走低同时发生。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml",
+              "locator": "费城半导体指数上涨3.9%"
+            }
+          ]
+        },
+        {
+          "text": "报道还列出了交易员接下来关注的时点。周五的美国非农就业报告会提供新的就业情况，投资者希望据此判断美联储下一步如何调整利率。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml",
+              "locator": "投资者注意力转向周五公布的非农就业数据"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpq8675634.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "10e9c001fd382b8fb542"
+    },
+    "market-close-us-1": {
+      "guide": "美国股票当天的成交额榜里，英伟达第一、美光第二。成交额是买卖成交的总金额，排在前面可以是因为买卖双方都很活跃。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpp1887559.shtml",
+          "locator": "第1名英伟达收跌0.76%"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "英伟达当日成交389.6亿美元，股价小幅下跌0.76%。美光的情形不同，股价上涨5.78%，成交256.82亿美元。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpp1887559.shtml",
+              "locator": "成交256.82亿美元"
+            }
+          ]
+        },
+        {
+          "text": "有关美光，报道给出了两条背景。高盛上调了股票评级，美光管理层则预计人工智能需求可能让存储芯片供应持续紧张。后者是公司对未来供需的判断。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpp1887559.shtml",
+              "locator": "存储芯片供应持续紧张"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpp1887559.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "ee8909ec70802d1c4bc8"
     }
   }
 }

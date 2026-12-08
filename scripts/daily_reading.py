@@ -325,6 +325,19 @@ def load_updates(public: Path, day: str) -> list[dict]:
     return feed.get("events", []) if feed.get("date") == day else []
 
 
+def market_close_stories(public: Path, day: str):
+    snapshot = read_json(public / "workbench/markets" / f"{day}.json", {}) or {}
+    for market in snapshot.get("markets", []):
+        for index, item in enumerate(market.get("news", [])):
+            url = item.get("sourceUrl")
+            if not good_url(url) or not item.get("title"):
+                continue
+            yield {"id": f'market-close-{market["key"]}-{index}', "section": "A2", "title": item["title"],
+                   "summary": item.get("summary", ""), "published": item.get("publishedAt") or market.get("tradingDate"),
+                   "authority": {"label": item.get("sourceLabel") or market["label"], "url": url,
+                                 "keyword": item["title"]}}
+
+
 def source_pack(public: Path, day: str, story: dict) -> list[dict]:
     current = [{**ref, "scope": "current"} for ref in collect_refs(story)[:3]]
     prior = []
@@ -629,10 +642,16 @@ def build(day: str, public: Path = PUBLIC_DATA, config=None, *, refresh: bool = 
     morning_ids = {item["id"] for item in edition["events"]}
     for item in load_updates(public, day):
         by_id.setdefault(item["id"], item)
+    for item in market_close_stories(public, day):
+        by_id[item["id"]] = item
     articles = {}
     pending = []
     for sid, story in by_id.items():
         old = existing.get(sid) or existing.get(story.get("eventId"))
+        if sid.startswith("market-close-") and old and (old.get("sourceUrl") != story["authority"]["url"]
+                or old.get("inputHash") not in {None, version(story)}):
+            existing.pop(sid, None)
+            old = None
         waiting = old and old.get("readStatus") == "pending-model"
         featured = curated_reading(story, curated)
         if featured and not (old and old.get("method") == "editor-reviewed" and old["bodyType"] != "limited"):

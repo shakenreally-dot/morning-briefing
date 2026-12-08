@@ -794,6 +794,80 @@
           ]
         }
       ]
+    },
+    "market-close-us-0": {
+      "guide": "感恩节后的半天交易里，美国股市三大指数一同走高。看这一天的走势，要把单日反弹和整周累计涨幅分开。",
+      "guideSources": [
+        {
+          "name": "新华财经纽约电",
+          "url": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+          "locator": "下午1时闭市"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "纽约股市11月26日因感恩节休市，27日提早到当地下午一点收市。交易时间短、假日成交清淡，三大指数当天先高开，盘中回落后又走高。",
+          "sources": [
+            {
+              "name": "新华财经纽约电",
+              "url": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+              "locator": "交易清淡"
+            }
+          ]
+        },
+        {
+          "text": "收盘时标普500的十一个板块全部上涨。把整个星期合起来计算，道指、标普500和纳指分别上涨5.46%、5.6%和6.68%；这几个数字包含了当天之前的涨幅。",
+          "sources": [
+            {
+              "name": "新华财经纽约电",
+              "url": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+              "locator": "分别累计上涨5.46%"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "ec66899d9605b7166c1e"
+    },
+    "market-close-us-1": {
+      "guide": "投资者给接下来美股波动所标的价格，在感恩节后的交易日明显下降。市场常用 VIX 指数观察这种变化。",
+      "guideSources": [
+        {
+          "name": "新华财经 / 腾讯行情",
+          "url": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+          "locator": "收于23.81"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "11月27日，VIX 比上个交易日下降15.84%，收于23.81。它衡量市场对波动的预期，所以这组数字和股票指数本身的涨跌幅是两回事。",
+          "sources": [
+            {
+              "name": "新华财经 / 腾讯行情",
+              "url": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+              "locator": "大幅回落15.84%"
+            }
+          ]
+        },
+        {
+          "text": "当天股票普遍上涨。瑞银策略师福勒认为，假日交易量小，有限的买盘也可能明显推高价格。他还指出，波动下降时，一些按风险控制仓位的资金可能增加持股。这是他对当日走势的解释。",
+          "sources": [
+            {
+              "name": "新华财经 / 腾讯行情",
+              "url": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+              "locator": "风险控制资金就会开始买入"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-11-28/doc-inkafyfi0678887.shtml",
+      "method": "editor-reviewed",
+      "inputHash": "8307a4e35e95a7239481"
     }
   }
 }

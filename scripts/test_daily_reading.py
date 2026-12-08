@@ -73,6 +73,23 @@ class DailyReadingTests(unittest.TestCase):
         reading.write_json(self.public / "updates" / (DAY + ".json"),
                            {"date": DAY, "events": stories})
 
+    def test_market_close_slot_retains_only_the_same_source_article(self):
+        self.save_issue([story()])
+        path = self.public / "workbench/markets" / (DAY + ".json")
+        path.parent.mkdir(parents=True)
+        news = {"title": "收盘报道", "summary": "当日收盘情况", "sourceUrl": SOURCE, "sourceLabel": "原报道"}
+        snapshot = {"markets": [{"key": "us", "label": "美股", "tradingDate": DAY, "news": [news]}]}
+        reading.write_json(path, snapshot)
+        sid = "market-close-us-0"
+        authored = {**prepared(), "sourceUrl": SOURCE}
+        reading.write_json(self.path, {"date": DAY, "articles": {sid: authored}})
+        self.assertEqual(reading.build(DAY, self.public)["articles"][sid], authored)
+        news["sourceUrl"] += "-new"
+        reading.write_json(path, snapshot)
+        replaced = reading.build(DAY, self.public)["articles"][sid]
+        self.assertEqual(replaced["sourceUrl"], news["sourceUrl"])
+        self.assertNotIn(authored["guide"], replaced["guide"])
+
     def test_without_config_does_not_fetch_or_copy_old_summary(self):
         original = story(summary="这是旧卡片摘要。")
         self.save_issue([original])
