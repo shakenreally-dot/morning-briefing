@@ -113,11 +113,49 @@ jobs:
             git config user.name morning-brief-bot
             git config user.email bot@morning-briefing.local
             git commit -m "news: intraday updates $ISSUE_DATE"
-            git push origin HEAD:main
+            # Keep the original newsroom commit recoverable even if a concurrent
+            # editor changes the same file or the subsequent push fails.
+            recovery_dir="$RUNNER_TEMP/intraday-recovery"
+            mkdir -p "$recovery_dir"
+            git format-patch --binary --full-index -1 HEAD --stdout > "$recovery_dir/newsroom.patch"
+            git rev-parse HEAD HEAD^ > "$recovery_dir/commit-and-base.txt"
+            echo "recovery_dir=$recovery_dir" >> "$GITHUB_OUTPUT"
+            pushed=false
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              previous_remote=$(git rev-parse refs/remotes/origin/main)
+              git fetch origin main
+              if [[ "$(git rev-parse refs/remotes/origin/main)" == "$previous_remote" ]]; then
+                echo '::error::推送失败且远端未前进；本轮原始提交补丁将保存为恢复工件。'
+                exit 1
+              fi
+              if ! git rebase origin/main; then
+                git rebase --abort
+                echo '::error::云端编辑与本轮采编发生冲突；已停止发布，将保存原始提交补丁供恢复，未强推。'
+                exit 1
+              fi
+              python3 scripts/check_publication.py archive
+              python3 scripts/editorial_archive.py --check
+            done
+            if [[ "$pushed" != true ]]; then
+              echo '::error::远端持续更新，三次安全推送均未成功；本轮原始提交补丁将保存为恢复工件。'
+              exit 1
+            fi
             echo "publish=true" >> "$GITHUB_OUTPUT"
           else
             python3 scripts/check_publication.py updates --target "$ISSUE_DATE"
           fi
+      - name: Preserve the unpublished newsroom commit for recovery
+        if: always() && steps.sync.outcome == 'failure' && steps.sync.outputs.recovery_dir != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: intraday-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.sync.outputs.recovery_dir }}
+          retention-days: 7
+          if-no-files-found: error
       - name: Deploy and verify the public site
         if: steps.sync.outputs.publish == 'true'
         uses: ./.github/actions/publish-pages
