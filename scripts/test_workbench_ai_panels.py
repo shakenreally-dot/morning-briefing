@@ -10,7 +10,7 @@ import unittest
 
 from workbench_ai_panels import (
     AIHOT, CATEGORIES, COMPANIES, PRICE_ROUTE, PanelCache, board_snapshot, compile_panels,
-    coverage_snapshot, item_headline, original_price, topic_snapshot,
+    coverage_snapshot, item_detail, original_price, topic_snapshot,
 )
 
 NOW = datetime(2026, 12, 7, 6, tzinfo=timezone.utc)
@@ -175,8 +175,157 @@ class PanelsTest(unittest.TestCase):
         self.assertEqual(calls, ["/items/inline"])
 
     def test_titleless_detail_does_not_promote_its_body_to_headline(self):
-        detail = item_headline("<main><p>独立评测贴的正文没有标题。</p></main>".encode())
+        detail = item_detail("<main><p>独立评测贴的正文没有标题。</p></main>".encode())
         self.assertEqual(detail, {"title": "", "url": ""})
+
+    def test_company_short_reads_only_fetch_visible_items_without_featured_matches(self):
+        fetched = []
+        checked = '<script type="application/ld+json">' + json.dumps({
+            "@type": "NewsArticle", "url": AIHOT + "/items/release-a",
+            "headline": "公开标题", "description": "第三方正文的描述",
+            "isBasedOn": "https://example.com/report",
+        }) + """</script>
+        <section><div>AI 导读</div><p>编订的<a href="/topics/qwen">第一段</a>。</p><p>第二段。</p></section>
+        <section><div>推荐理由</div><p>选题依据。</p></section>
+        <section><span>正文 · 原文</span><div><p>第三方全文。</p></div></section>"""
+        page = company_page().replace(
+            b"</main>", company_article("featured", "2026-12-07T04:14:00Z").encode()
+            + company_article("source-only", "2026-12-07T04:11:00Z").encode()
+            + company_article("fourth-card", "2026-12-07T03:40:00Z").encode() + b"</main>",
+        )
+
+        class Stub:
+            @staticmethod
+            def fetch(route, *, accept, decode):
+                if route in ("/topics/kimi", "/topics/qwen"):
+                    return decode(page)
+                if route.startswith("/items/"):
+                    fetched.append(route)
+                    if route == "/items/release-a":
+                        return decode(checked.encode())
+                return None
+
+        _, panel = compile_panels(Stub(), now=NOW, features=[
+            {"id": "aihot-item-featured", "attribution": {"url": AIHOT + "/items/featured/?from=featured"}},
+        ])
+        self.assertCountEqual(fetched, ["/items/release-a", "/items/source-only"])
+        linked = {row["id"]: row for row in panel["linkedArticles"]}
+        self.assertEqual(set(linked), {"company-item-release-a", "company-item-source-only"})
+        article = linked["company-item-release-a"]
+        self.assertEqual(article["summary"], "编订的第一段。")
+        self.assertEqual(article["overview"], "编订的第一段。\n\n第二段。")
+        self.assertEqual(article["reason"], "选题依据。")
+        self.assertEqual(article["attribution"], {"name": "AIHOT", "url": AIHOT + "/items/release-a"})
+        self.assertEqual(article["sources"][1], {"name": "原发布者", "url": "https://example.com/report"})
+        self.assertNotIn("第三方", json.dumps(article, ensure_ascii=False))
+        self.assertEqual(linked["company-item-source-only"]["sources"][0]["url"], AIHOT + "/items/source-only")
+
+    def test_detail_ignores_unlabeled_text_and_keeps_the_original_link(self):
+        checked = '<script type="application/ld+json">' + json.dumps({
+            "@type": "NewsArticle", "url": AIHOT + "/items/release-a",
+            "headline": "公开标题", "description": "潜在的原文预览",
+            "isBasedOn": "https://example.com/report",
+        }) + """</script>
+        <section><div>AI 导读</div><p>旧结构</p><div><p>第三方正文</p></div></section>
+        <section><span>正文 · 原文</span>
+          <section><div>AI 导读</div><p>第三方正文中的同名标题。</p></section>
+        </section>"""
+        self.assertEqual(item_detail(checked.encode()), {
+            "title": "公开标题", "url": AIHOT + "/items/release-a", "originalUrl": "https://example.com/report",
+        })
+        with self.assertRaises(ValueError):
+            item_detail(b"<script>challenge()</script>")
+
+    def test_official_daily_fills_only_exact_unavailable_company_item(self):
+        page = company_page().replace(b"2026-12-07T03:44:00Z", b"2026-12-06T23:44:00Z")
+        report = {"report": {"date": "2026-12-07", "sections": [{"items": [{
+            "title": "样本模型发布 release-a", "summary": "同名其他稿件。",
+            "links": {"aihot": AIHOT + "/items/other"},
+        }, {
+            "title": "准确识别稿件", "summary": "AIHOT 日报摘要。",
+            "links": {"aihot": AIHOT + "/items/release-a", "original": "https://example.com/news"},
+            "source": {"name": "原平台"},
+        }]}]}}
+
+        class Stub:
+            @staticmethod
+            def fetch(route, *, accept, decode):
+                if route == "/topics/qwen":
+                    return decode(page)
+                if route == "/api/v1/dailies/2026-12-07":
+                    return decode(json.dumps(report).encode())
+                return None
+
+        _, panel = compile_panels(Stub(), now=NOW)
+        article, = panel["linkedArticles"]
+        self.assertEqual(article["overview"], "AIHOT 日报摘要。")
+        self.assertEqual([ref["url"] for ref in article["sources"]], [
+            AIHOT + "/items/release-a", AIHOT + "/daily/2026-12-07", "https://example.com/news",
+        ])
+
+    def test_company_editorial_review_is_used_only_for_matching_headline_and_url(self):
+        calls = []
+
+        class Stub:
+            @staticmethod
+            def fetch(route, *, accept, decode):
+                if route == "/topics/qwen":
+                    return decode(company_page())
+                if route == "/items/release-a":
+                    calls.append(route)
+                return None
+
+        edit = {
+            "companyItemUrl": AIHOT + "/items/release-a", "title": "样本模型发布 release-a",
+            "paragraphs": ["经核实的第一段。", "经核实的第二段。"],
+            "sources": [{"name": "原始证据", "url": "https://example.com/news", "locator": "原文定位"}],
+        }
+        _, matched = compile_panels(Stub(), now=NOW, reviewed={"release-a": edit})
+        article, = matched["linkedArticles"]
+        self.assertEqual(article["overview"], "经核实的第一段。\n\n经核实的第二段。")
+        self.assertEqual(article["sources"][1], edit["sources"][0])
+        self.assertEqual(calls, [])
+        _, changed = compile_panels(Stub(), now=NOW, reviewed={"release-a": {**edit, "title": "旧标题"}})
+        self.assertNotIn("summary", changed["linkedArticles"][0])
+        self.assertEqual(calls, ["/items/release-a"])
+
+    def test_transient_company_failure_preserves_recent_articles_and_withdrawal_removes_content(self):
+        class Response(BytesIO):
+            headers = {"Cache-Control": "max-age=60"}
+
+        route = "/items/release-a"
+        canonical = AIHOT + route
+        detail = '<script type="application/ld+json">' + json.dumps({
+            "@type": "NewsArticle", "url": canonical, "headline": "公开标题",
+        }) + '</script><section><div>AI 导读</div><p>已核验的摘要。</p></section>'
+
+        def initial(req, *, timeout):
+            if req.full_url == canonical:
+                return Response(detail.encode())
+            if req.full_url == AIHOT + "/topics/qwen":
+                return Response(company_page())
+            raise HTTPError(req.full_url, 404, "fixture", Message(), None)
+
+        def unavailable(req, *, timeout):
+            raise HTTPError(req.full_url, 503, "fixture", Message(), None)
+
+        def withdrawn(req, *, timeout):
+            raise HTTPError(req.full_url, 410, "fixture", Message(), None)
+
+        with TemporaryDirectory() as temp:
+            file = Path(temp) / "cache.json"
+            first = PanelCache(file, now=NOW, opener=initial)
+            _, panel = compile_panels(first, now=NOW)
+            first.save()
+            later = NOW + timedelta(minutes=2)
+            second = PanelCache(file, now=later, opener=unavailable)
+            _, fallback = compile_panels(second, now=later)
+            self.assertEqual(fallback["linkedArticles"], panel["linkedArticles"])
+            # Missing licensed content cannot be recreated from stored data
+            # after the item itself responds with a withdrawal.
+            third = PanelCache(file, now=later, opener=withdrawn)
+            self.assertIsNone(third.fetch(route, accept="text/html", decode=item_detail))
+            self.assertTrue(third.entries[route]["gone"])
 
     def test_withdrawn_inline_entry_does_not_replace_valid_older_title(self):
         class Stub:

@@ -2,7 +2,8 @@
 
 The leaderboard and price Markdown routes are documented in AIHOT's llms.txt.
 Coverage and open-weight links are visible on its public leaderboard HTML.
-Company feeds are read from public topic pages. Only card facts are kept.
+Company feeds are read from public topic pages. Short reads use AIHOT's labeled
+editorial fields on article pages and link back to their underlying sources.
 """
 from __future__ import annotations
 
@@ -17,7 +18,9 @@ import re
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
-from workbench_features import AIHOT, AihotCache, DATA, ROOT, atomic_json, moment, plain, stamp
+from workbench_features import (
+    AIHOT, AihotCache, DATA, ROOT, atomic_json, hyperlink, maps, moment, plain, read_json, references, stamp,
+)
 
 CACHE = ROOT / "logs" / "workbench-ai-panels-cache.json"
 BOARD = "/leaderboard"
@@ -26,6 +29,8 @@ RULES = "/leaderboard/rules"
 BENCHMARK_SOURCES = "/leaderboard/sources"
 LEADERBOARD_PATH = "workbench/leaderboard.json"
 COMPANIES_PATH = "workbench/companies.json"
+FEATURES_PATH = "workbench/features.json"
+DAILY_API = "/api/v1/dailies/"
 SCOREBOARD_LIMIT = 30
 COMPANY_UPDATE_LIMIT = 3
 COMPANY_WINDOW_DAYS = 30
@@ -66,6 +71,13 @@ FULL_NUMBER = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
 USD = re.compile(r"\$\s*(" + FULL_NUMBER + r")")
 CNY = re.compile(r"[¥￥]\s*(" + FULL_NUMBER + r")")
 TOPIC_ARTICLE = re.compile(r'<article\b[^>]*\bdata-item-id="[^"]+"[^>]*>(.*?)</article>', re.DOTALL)
+ITEM_PATH = re.compile(r"/items/([A-Za-z0-9_-]{1,80})/?")
+ITEM_SECTION = re.compile(
+    r"<section\b[^>]*>\s*<div\b[^>]*>\s*(AI 导读|推荐理由)\s*</div>\s*"
+    r"((?:\s*<p\b[^>]*>(?:(?!</p>|</section>).)*</p>)+)\s*</section>",
+    re.DOTALL,
+)
+ITEM_BODY = re.compile(r"<span\b[^>]*>\s*正文(?:\s*·\s*[^<]+)?\s*</span>")
 TOPIC_CATEGORIES = {"ai-models", "ai-products", "industry", "paper"}
 TOPIC_TIMELINE = re.compile(r'<div\b[^>]*\baria-label="大事记时间轴"[^>]*>(.*?)</ol>', re.DOTALL)
 TOPIC_YEAR_MARK = re.compile(r'<li\b[^>]*grid-column:(\d+)"[^>]*>\s*(\d{4})\s*</li>')
@@ -73,7 +85,7 @@ TOPIC_EVENT_DATE = re.compile(r"(?:(\d{4})年)?(?:(\d{1,2})月)?(?:(\d{1,2})日)
 
 
 class PanelCache(AihotCache):
-    """A failed fetch cannot keep a stale or withdrawn card in public output."""
+    """Reuse recent company observations through short upstream outages."""
 
     def __init__(self, path: Path, **kwargs):
         super().__init__(path, **kwargs)
@@ -81,8 +93,22 @@ class PanelCache(AihotCache):
             self.entries = {route: payload for route, payload in self.entries.items()
                             if not route.startswith("/topics/")}
             self.state.update(entries=self.entries, topicVersion=3)
+        if self.state.get("itemVersion") != 2:
+            for route, record in list(self.entries.items()):
+                if not ITEM_PATH.fullmatch(route) or record.get("gone"):
+                    continue
+                if not (record.get("payload") or {}).get("url"):
+                    del self.entries[route]
+                    continue
+                # Refresh the old headline-only representation on the next
+                # request, retaining its verified title as a transient fallback.
+                record.pop("etag", None)
+                record["checkAfter"] = 0
+            self.state["itemVersion"] = 2
 
     def _fallback(self, route: str, record: dict):
+        if route.startswith(("/topics/", "/items/", DAILY_API)):
+            return super()._fallback(route, record)
         if self.now < record.get("checkAfter", 0) and not record.get("failures"):
             return self._saved(record)
         return None
@@ -226,15 +252,112 @@ def structured_page(document: str, schema: str) -> dict:
     return {}
 
 
-def item_headline(raw: bytes) -> dict:
-    article = structured_page(raw.decode("utf-8"), "NewsArticle")
+def item_path(value: object) -> str:
+    if not (url := hyperlink(value)):
+        return ""
+    parts = urlsplit(url)
+    if parts.scheme == "https" and parts.netloc in ("aihot.news", "www.aihot.news") and ITEM_PATH.fullmatch(parts.path):
+        return parts.path.rstrip("/")
+    return ""
+
+
+def item_detail(raw: bytes) -> dict:
+    document = raw.decode("utf-8")
+    article = structured_page(document, "NewsArticle")
     if not article:
+        if not re.search(r"<main\b", document):
+            raise ValueError("AIHOT returned no public item page")
         # Some public short posts have a detail page but no independent headline.
         return {"title": "", "url": ""}
-    title, url = plain(article.get("headline")), plain(article.get("url"))
-    if not title or not re.fullmatch(r"https://aihot\.news/items/[\w-]+", url):
+    title, path = plain(article.get("headline")), item_path(article.get("url"))
+    if not title or not path:
         raise ValueError("AIHOT item headline or canonical link unavailable")
-    return {"title": title, "url": url}
+    result = {"title": title, "url": AIHOT + path}
+    # Only the explicitly labeled editorial sections are licensed. NewsArticle
+    # descriptions and the surrounding body can fall back to a publisher excerpt.
+    body = ITEM_BODY.search(document)
+    editorial = document[:body.start()] if body else document
+    for label, markup in ITEM_SECTION.findall(editorial):
+        paragraphs = [plain(unescape(MARKUP.sub("", body)))
+                      for body in re.findall(r"<p\b[^>]*>(.*?)</p>", markup, re.DOTALL)]
+        if text := "\n\n".join(paragraph for paragraph in paragraphs if paragraph):
+            result.setdefault("overview" if label == "AI 导读" else "reason", text)
+    if original := hyperlink(article.get("isBasedOn")):
+        result["originalUrl"] = original
+    return result
+
+
+def daily_editorial(raw: bytes) -> dict:
+    payload = json.loads(raw)
+    report = payload.get("report") if isinstance(payload, dict) else None
+    if not isinstance(report, dict) or not (report_date := plain(report.get("date"))):
+        raise ValueError("AIHOT daily report missing")
+    report_date = date.fromisoformat(report_date).isoformat()
+    if not isinstance(report.get("sections"), list):
+        raise ValueError("AIHOT daily sections missing")
+    items = {}
+    for section in maps(report["sections"]):
+        for row in maps(section.get("items")):
+            links = row.get("links")
+            if not isinstance(links, dict):
+                continue
+            if not (path := item_path(links.get("aihot"))) or not (summary := plain(row.get("summary"))):
+                continue
+            source = row.get("source")
+            items[path] = {
+                "url": AIHOT + path, "overview": summary,
+                "originalUrl": hyperlink(links.get("original")),
+                "originalName": plain(source.get("name")) if isinstance(source, dict) else "",
+                "dailyUrl": AIHOT + "/daily/" + report_date,
+            }
+    return items
+
+
+def featured_item_paths(features: list[dict]) -> set[str]:
+    return {
+        path for event in features
+        for url in (event.get("sourceUrl"), event.get("url"), event.get("canonicalUrl"),
+                    (event.get("attribution") or {}).get("url"))
+        if (path := item_path(url))
+    }
+
+
+def company_short_read(row: dict, detail: dict) -> dict:
+    url = row["url"]
+    path = item_path(url)
+    original = detail.get("originalUrl")
+    overview, reason = detail.get("overview"), detail.get("reason")
+    sources = [{"name": "AIHOT", "url": url, "locator": row["title"]}]
+    if daily := detail.get("dailyUrl"):
+        sources.append({"name": "AIHOT 日报", "url": daily, "locator": row["title"]})
+    if original and original != url:
+        sources.append({
+            "name": detail.get("originalName") or row.get("publisherName") or urlsplit(original).hostname,
+            "url": original,
+        })
+    sources = references([*sources, *maps(detail.get("reviewedSources"))])
+    return {
+        "id": f"company-item-{path.split('/')[-1]}", "title": row["title"],
+        "format": "article", "origin": "aihot", "category": "公司动态",
+        "publishedAt": row["publishedAt"], "updatedAt": row["publishedAt"],
+        "sourceUrl": url, "attribution": {"name": "AIHOT", "url": url}, "sources": sources,
+        **({"summary": overview.split("\n", 1)[0]} if overview else {}),
+        **({"reason": reason} if reason else {}),
+        **({"overview": overview or "暂无可在本站展示的摘要，详见 AIHOT 条目。"}
+           if overview or not reason else {}),
+    }
+
+
+def reviewed_company_item(row: dict, edit: dict) -> dict:
+    url = row["url"]
+    if edit.get("companyItemUrl") != url or edit.get("title") != row["title"]:
+        return {}
+    paragraphs = edit.get("paragraphs")
+    sources = references(maps(edit.get("sources")))
+    if not isinstance(paragraphs, list) or not sources:
+        return {}
+    overview = "\n\n".join(text for paragraph in paragraphs if (text := plain(paragraph)))
+    return {"url": url, "overview": overview, "reviewedSources": sources} if overview else {}
 
 
 def timeline_date(value: str, marker_year: int | None) -> str:
@@ -366,7 +489,10 @@ def latest_update(entries: list[dict]) -> dict:
     return {"updatedAt": max(times)} if times else {}
 
 
-def compile_panels(cache: PanelCache | None, *, now: datetime | None = None) -> tuple[dict, dict]:
+def compile_panels(
+    cache: PanelCache | None, *, now: datetime | None = None, features: list[dict] | None = None,
+    reviewed: dict | None = None,
+) -> tuple[dict, dict]:
     def read(resource):
         route, content_type, parser = resource
         return route, cache.fetch(route, accept=content_type, decode=parser)
@@ -376,9 +502,10 @@ def compile_panels(cache: PanelCache | None, *, now: datetime | None = None) -> 
     resources += [(route, "text/html", coverage_snapshot) for _, _, route in CATEGORIES]
     resources += [(f"/topics/{slug}", "text/html", topic_snapshot) for slug, _, _ in COMPANIES]
     received = {}
-    headlines = {}
+    item_details = {}
     current = now or datetime.now(timezone.utc)
     edge = current - timedelta(days=COMPANY_WINDOW_DAYS)
+    utc_day = current.astimezone(timezone.utc).date()
     latest_day = current.astimezone(SHANGHAI).date().isoformat()
     if cache is not None:
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -390,8 +517,8 @@ def compile_panels(cache: PanelCache | None, *, now: datetime | None = None) -> 
                 if (row := (received.get(f"/topics/{slug}") or {}).get("inlineUpdate"))
                 and moment(row["publishedAt"]) >= edge
             }
-            details = [(path, "text/html", item_headline) for path in sorted(detail_paths)]
-            headlines = dict(pool.map(read, details))
+            details = [(path, "text/html", item_detail) for path in sorted(detail_paths)]
+            item_details = dict(pool.map(read, details))
 
     categories = []
     prices = received.get(PRICE_ROUTE + ".md") or {}
@@ -434,7 +561,7 @@ def compile_panels(cache: PanelCache | None, *, now: datetime | None = None) -> 
             continue
         updates = [row for row in topic["updates"] if moment(row["publishedAt"]) >= edge]
         if candidate := topic.get("inlineUpdate"):
-            detail = headlines.get(urlsplit(candidate["url"]).path)
+            detail = item_details.get(urlsplit(candidate["url"]).path)
             if detail and detail["url"] == candidate["url"]:
                 updates.append({**candidate, "title": detail["title"]})
         updates.sort(key=lambda row: row["publishedAt"], reverse=True)
@@ -447,6 +574,45 @@ def compile_panels(cache: PanelCache | None, *, now: datetime | None = None) -> 
              "status": group_status(categories), **latest_update(categories), "categories": categories}
     news = {"source": {"name": "AIHOT", "url": AIHOT + "/topics", "timeBasis": "topic_timeline"},
             "status": group_status(companies), **latest_update(companies), "companies": companies}
+    if cache is not None:
+        covered = featured_item_paths(features or [])
+        updates = {}
+        for company in companies:
+            for row in company["updates"]:
+                if (path := item_path(row["url"])) and path not in covered:
+                    updates.setdefault(path, row)
+        for path, row in updates.items():
+            edit = (reviewed or {}).get(path.split("/")[-1])
+            if isinstance(edit, dict) and (review := reviewed_company_item(row, edit)):
+                item_details[path] = {**(item_details.get(path) or {}), **review}
+        missing = [(path, "text/html", item_detail) for path in sorted(updates.keys() - item_details.keys())]
+        if missing:
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                item_details.update(pool.map(read, missing))
+        # The daily digest covers the prior UTC day (08:00 to 08:00 in
+        # Shanghai). Check only dates of unresolved visible rows.
+        daily_routes = {
+            DAILY_API + (moment(row["publishedAt"]).date() + timedelta(days=1)).isoformat()
+            for path, row in updates.items()
+            if not (item_details.get(path) or {}).get("overview")
+            and moment(row["publishedAt"]).date() < utc_day
+        }
+        daily_details = {}
+        if daily_routes:
+            daily_resources = [(route, "application/json", daily_editorial) for route in sorted(daily_routes)]
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                daily_details = dict(pool.map(read, daily_resources))
+        daily_items = {path: item for day in daily_details.values() if day for path, item in day.items()}
+        linked = []
+        for path, row in updates.items():
+            detail = item_details.get(path) or {}
+            if detail.get("url") != row["url"]:
+                detail = {}
+            if not detail.get("overview") and (daily_item := daily_items.get(path)):
+                detail = {**detail, **daily_item}
+            linked.append(company_short_read(row, detail))
+        if linked:
+            news["linkedArticles"] = linked
     return board, news
 
 
@@ -458,7 +624,10 @@ def main():
     parser.add_argument("--require-live", action="store_true")
     args = parser.parse_args()
     cache = None if args.offline else PanelCache(args.cache)
-    board, companies = compile_panels(cache)
+    featured = read_json(args.output / FEATURES_PATH, {})
+    features = maps(featured.get("events")) if isinstance(featured, dict) else []
+    reviewed = read_json(ROOT / "data" / "aihot-reading.json", {})
+    board, companies = compile_panels(cache, features=features, reviewed=reviewed if isinstance(reviewed, dict) else {})
     if cache is not None:
         for note in sorted(set(cache.messages)):
             print(note)

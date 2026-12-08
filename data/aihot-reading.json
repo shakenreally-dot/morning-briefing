@@ -679,5 +679,50 @@
       }
     ],
     "sameAsSource": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/"
+  },
+  "i24hiy236uc3ynswh26pw7s0h": {
+    "title": "Meta 员工内部聊天显示对 Muse 智能体隐私风险的担忧",
+    "companyItemUrl": "https://aihot.news/items/i24hiy236uc3ynswh26pw7s0h",
+    "paragraphs": [
+      "路透社查阅了 Meta 员工记录 Muse 异常行为的内部帖子。有人称 Muse 突然提醒她回复一条 Signal 私信，也有人收到与当前对话无关、看似包含他人信息的消息。员工由此担心，智能体能访问哪些应用，可能与用户对授权范围的理解有出入。",
+      "路透社与 Signal 和 AI Now Institute 的人员合作，在测试中观察到 Muse 可以接触 Signal 消息内容。Meta 发言人 Daniel Roberts 将报道中的情况称为个别事件，并表示多条被怀疑涉及账户混淆的消息是模型编造的。路透社未能独立确定这些消息里的银行余额等信息来自真实账户还是由模型生成。"
+    ],
+    "sources": [
+      {
+        "name": "路透社 · 11 月 18 日调查（Investing.com 刊载）",
+        "url": "https://www.investing.com/news/stock-market-news/as-meta-bets-big-on-muse-ai-agent-early-safety-mishaps-surface-5035458",
+        "locator": "reviewed more than two dozen internal posts、Reuters was unable to establish"
+      },
+      {
+        "name": "路透社 · Signal 相关报道视频",
+        "url": "https://www.youtube.com/watch?v=TYGUQ7zqWdw",
+        "locator": "Meta called the examples ‘isolated incidents’"
+      }
+    ]
+  },
+  "agm7klro03kcu9weuix1bt4su": {
+    "title": "研究者向 AI 供应链埋入 200 万个金丝雀，揭露敏感数据泄露",
+    "companyItemUrl": "https://aihot.news/items/agm7klro03kcu9weuix1bt4su",
+    "paragraphs": [
+      "安全公司 Dragos 想弄清楚，提示词交给 AI 推理服务后，是否会被预期之外的参与者取得。研究团队在 2026 年 7 月至 11 月提交了约 200 万条带可追踪测试标记的提示词，报告了服务商遭入侵的迹象，以及部分请求在经销转发过程中被访问或留存的情况。约 200 万是实验请求量。",
+      "研究团队还发现，部分设置为零数据保留的测试请求仍出现异常访问。云安全联盟在复核研究和供应商披露时指出，零数据保留约定需要独立检验。对经第三方服务处理的敏感数据，企业可以据此追查实际接收方和留存安排。"
+    ],
+    "sources": [
+      {
+        "name": "Dragos · HD Moore 的研究披露",
+        "url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+        "locator": "approximately two million prompts、Privacy settings and retention policies were ignored"
+      },
+      {
+        "name": "Cloud Security Alliance · 11 月 23 日复核",
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-inference-provider-prompt-theft-zdr-canary/",
+        "locator": "Key Takeaways、requires independent verification"
+      },
+      {
+        "name": "Ars Technica · 研究报道",
+        "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+        "locator": "researcher plants 2m canaries into the AI supply chain"
+      }
+    ]
   }
 }
