@@ -2077,7 +2077,7 @@
       "evidenceType": "一手研报",
       "bodyType": "brief",
       "readingKind": "记者导读",
-      "guide": "铜冠金源期货研报认为，美国服务业需求与就业出现分化。服务业新订单升至近五年高点，同时就业分项回到收缩区间，11月非农就业岗位也意外减少。",
+      "guide": "铜冠金源期货的判断是美国服务业订单走强，就业却在降温，主要依据之一是服务业的新订单升至近五年高点，就业指标却重新落到收缩区间，接单增加还没有带来同步扩招。",
       "guideSources": [
         {
           "name": "铜冠金源期货研报（东方财富刊载）",
@@ -2088,15 +2088,61 @@
           "name": "铜冠金源期货研报（东方财富刊载）",
           "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
           "locator": "服务业新订单创近五年新高，但就业分项重回收缩"
-        },
-        {
-          "name": "铜冠金源期货研报（东方财富刊载）",
-          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
-          "locator": "11月非农就业意外减少0.6万人，前两个月合计下修7.8万人"
         }
       ],
       "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
       "paragraphs": []
+    },
+    "b1f7f3bd6f85452e": {
+      "method": "editor-reviewed",
+      "byline": "国际航空运输协会（IATA）",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "国际航空运输协会12月8日发布最新行业展望，预计全球航空公司净利润将从2026年的216亿美元降至2027年的139亿美元，净利润率从1.8%降至1.1%。协会把利润承压归因于航空燃油和融资成本上升，以及旅客购买力减弱。",
+      "guideSources": [
+        {
+          "name": "国际航空运输协会",
+          "url": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+          "locator": "新闻稿第56号，展望摘要及开篇指标"
+        },
+        {
+          "name": "路透社｜Olivia Le Poidevin、Joanna Plucinska",
+          "url": "https://www.reuters.com/business/aerospace-defense/global-airline-profits-tumble-soaring-jet-fuel-costs-iata-says-2026-12-08/",
+          "locator": "12月8日独立报道，开篇载明两年净利润预测"
+        }
+      ],
+      "sourceUrl": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+      "sourceName": "国际航空运输协会",
+      "paragraphs": [],
+      "inputHash": "9faa6dbad1fbb5df9ed0"
+    },
+    "aafb1a9689864183": {
+      "method": "editor-reviewed",
+      "byline": "欧盟委员会竞争总司、通信网络、内容和技术总司",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "欧盟委员会12月8日依据《数字市场法》，首次在云计算领域指定守门人，认定亚马逊旗下 AWS 和微软旗下 Azure 适用相关监管义务。两家公司有六个月达到合规要求。这项决定确认了欧委会6月就两项服务作出的初步认定。",
+      "guideSources": [
+        {
+          "name": "欧盟委员会",
+          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+          "locator": "公告首段及 Next steps for AWS and Azure"
+        },
+        {
+          "name": "路透社｜Foo Yun Chee",
+          "url": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
+          "locator": "12月8日布鲁塞尔电，首段报道正式指定"
+        },
+        {
+          "name": "华尔街日报｜Edith Hancock",
+          "url": "https://www.wsj.com/tech/microsoft-amazon-get-tighter-eu-scrutiny-over-cloud-software-1c1b9449",
+          "locator": "12月8日独立报道，正文开头说明正式指定"
+        }
+      ],
+      "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+      "sourceName": "欧盟委员会",
+      "paragraphs": [],
+      "inputHash": "24171bb777e3942ab5ce"
     },
     "eda531872d1441f9": {
       "method": "editor-reviewed",
@@ -2140,6 +2186,24 @@
       "method": "editor-reviewed",
       "inputHash": "9a6716fa32790f3616fa",
       "readingKind": "记者导读"
+    },
+    "a3835fa6b1cf80b5": {
+      "method": "editor-reviewed",
+      "byline": "晨间简报编辑部 · 原报道：Al Jazeera Staff and Reuters",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "澳大利亚联邦警察12月8日在悉尼拘捕并起诉一名澳大利亚男子。警方指称，他曾为中国国家安全部搜集在澳人士的信息，其中包括一名支持香港民主运动的澳大利亚居民。此案由澳大利亚反外国干预工作组调查。",
+      "guideSources": [
+        {
+          "name": "澳大利亚联邦警察",
+          "url": "https://www.afp.gov.au/news-centre/media-release/man-accused-collecting-information-china-charged-foreign-interference",
+          "locator": "公告首段；The AFP arrested the man in Sydney CBD today"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/8/australian-police-arrest-citizen-accused-of-spying-for-china?traffic_source=rss",
+      "sourceName": "半岛电视台",
+      "paragraphs": [],
+      "inputHash": "3833a18c60a27bc9b8ab"
     },
     "f8213c73989e8b51": {
       "method": "editor-reviewed",
@@ -3942,6 +4006,12 @@
             ]
           },
           {
+            "kind": "related-reports",
+            "heading": "2 篇报道",
+            "fallbackUrl": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+            "factId": "fmaZmeXrx-HU"
+          },
+          {
             "kind": "body",
             "heading": "正文 · AI 翻译",
             "blocks": [
@@ -4335,18 +4405,8 @@
           {
             "kind": "related-reports",
             "heading": "另外 1 家也报道了",
-            "reports": [
-              {
-                "id": "v3xtz9h7qlwdcy3e00hhrr9q9",
-                "title": "蚂蚁 inclusionAI 发布原生多模态 MoE 模型 Ling-3.2-flash，560B 总参数 25B 激活",
-                "sourceName": "蚂蚁 inclusionAI：HuggingFace 新模型",
-                "url": "https://aihot.news/items/v3xtz9h7qlwdcy3e00hhrr9q9",
-                "originalUrl": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
-                "timelineAt": "2026-12-07T16:59:03.884Z"
-              }
-            ],
-            "factId": "fTLKogktSoWE",
-            "fallbackUrl": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p"
+            "fallbackUrl": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+            "factId": "fTLKogktSoWE"
           },
           {
             "kind": "body",
@@ -4466,7 +4526,7 @@
                 "url": "https://aihot.news/story/b7024071-4a7b-41c1-b807-bf9267d33cb7"
               },
               {
-                "text": "蚂蚁开源Ling-3.2-flash多模态模型，获vLLM首日支持",
+                "text": "蚂蚁开源 Ling-3.2-flash，vLLM、SGLang 首日支持",
                 "url": "https://aihot.news/story/b7024071-4a7b-41c1-b807-bf9267d33cb7"
               }
             ]
@@ -4552,7 +4612,7 @@
       "translationByline": "AIHOT · AI 翻译",
       "upstreamOriginalUrl": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p/original",
       "relatedStory": {
-        "title": "蚂蚁开源Ling-3.2-flash多模态模型，获vLLM首日支持",
+        "title": "蚂蚁开源 Ling-3.2-flash，vLLM、SGLang 首日支持",
         "url": "https://aihot.news/story/b7024071-4a7b-41c1-b807-bf9267d33cb7"
       },
       "guideSources": [
@@ -8622,6 +8682,422 @@
       ],
       "inputHash": "11a0766dd767aaf17a4d"
     },
+    "06ca675f2d8ce122": {
+      "detailUrl": "https://aihot.news/items/exp4qrc72ifc6w7ugzvi5gdud",
+      "originalUrl": "https://mp.weixin.qq.com/s/d-JfICK7SPuEhXt7XyaciQ",
+      "sourceName": "公众号：千问APP",
+      "aihotPage": {
+        "title": "千问创作首发上线阿里视频生成大模型 HappyWan",
+        "titleInline": [
+          {
+            "text": "千问创作首发上线阿里视频生成大模型 HappyWan"
+          }
+        ],
+        "publishedAt": "2026-12-07T16:55:16.000Z",
+        "publicationText": "2026-12-08 00:55",
+        "byline": "公众号：千问APP",
+        "source": {
+          "name": "公众号：千问APP",
+          "url": "https://mp.weixin.qq.com/s/d-JfICK7SPuEhXt7XyaciQ"
+        },
+        "sections": [
+          {
+            "kind": "subtitle",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "来千问创作，尝鲜HappyWan！",
+                "inline": [
+                  {
+                    "text": "来千问创作，尝鲜HappyWan！"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "千问创作12月8日首发上线阿里新一代视频生成大模型 HappyWan，即将在千问创作 PC 端和千问 APP 开启首次生成免会员。单次生成时长从最长30秒升级到45秒，支持2-45秒自定义和智能时长；单次最多支持70个参考输入，包括50张图片、10个视频、10个音频；还支持报时间戳对指定片段精准修改，如换人物、改动作、换台词。",
+                "inline": [
+                  {
+                    "text": "千问创作12月8日首发上线"
+                  },
+                  {
+                    "tag": "a",
+                    "children": [
+                      {
+                        "text": "阿里"
+                      }
+                    ],
+                    "url": "https://aihot.news/topics/qwen"
+                  },
+                  {
+                    "text": "新一代视频生成大模型 HappyWan，即将在千问创作 PC 端和千问 APP 开启首次生成免会员。单次生成时长从最长30秒升级到45秒，支持2-45秒自定义和智能时长；单次最多支持70个参考输入，包括50张图片、10个视频、10个音频；还支持报时间戳对指定片段精准修改，如换人物、改动作、换台词。"
+                  }
+                ],
+                "links": [
+                  {
+                    "text": "阿里",
+                    "url": "https://aihot.news/topics/qwen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "related-reports",
+            "heading": "另外 2 家也报道了",
+            "fallbackUrl": "https://aihot.news/items/exp4qrc72ifc6w7ugzvi5gdud",
+            "factId": "fwRtJ4T0l5tQ"
+          },
+          {
+            "kind": "source",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "来源：公众号：千问APP · mp.weixin.qq.com",
+                "inline": [
+                  {
+                    "text": "来源："
+                  },
+                  {
+                    "tag": "a",
+                    "children": [
+                      {
+                        "text": "公众号：千问APP"
+                      }
+                    ],
+                    "url": "https://mp.weixin.qq.com/s/d-JfICK7SPuEhXt7XyaciQ"
+                  },
+                  {
+                    "text": " · "
+                  },
+                  {
+                    "text": "mp.weixin.qq.com"
+                  }
+                ],
+                "links": [
+                  {
+                    "text": "公众号：千问APP",
+                    "url": "https://mp.weixin.qq.com/s/d-JfICK7SPuEhXt7XyaciQ"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "topics",
+            "links": [
+              {
+                "text": "收录于 12月8日 AI 日报",
+                "url": "https://aihot.news/daily/2026-12-08"
+              },
+              {
+                "text": "千问 Qwen",
+                "url": "https://aihot.news/topics/qwen"
+              },
+              {
+                "text": "AI 视频",
+                "url": "https://aihot.news/topics/video"
+              },
+              {
+                "text": "产品更新",
+                "url": "https://aihot.news/topics/product-updates"
+              }
+            ]
+          },
+          {
+            "kind": "related-story",
+            "heading": "所属事件",
+            "links": [
+              {
+                "text": "查看完整事件",
+                "url": "https://aihot.news/story/7e51a462-98ec-4a76-b897-73e6d59aeef1"
+              },
+              {
+                "text": "阿里 HappyWan 上线多平台，fal 推 Prime 版并限时免费",
+                "url": "https://aihot.news/story/7e51a462-98ec-4a76-b897-73e6d59aeef1"
+              }
+            ]
+          }
+        ],
+        "publicationParts": [
+          {
+            "kind": "span",
+            "inline": [
+              {
+                "text": "公众号：千问APP"
+              }
+            ]
+          },
+          {
+            "kind": "span",
+            "inline": [
+              {
+                "text": "·"
+              }
+            ]
+          },
+          {
+            "kind": "time",
+            "inline": [
+              {
+                "text": "2026-12-08 00:55"
+              }
+            ]
+          },
+          {
+            "kind": "span",
+            "inline": [
+              {
+                "text": "AI 评分"
+              },
+              {
+                "text": "61"
+              }
+            ]
+          }
+        ]
+      },
+      "guide": "千问创作12月8日首发上线阿里新一代视频生成大模型 HappyWan，即将在千问创作 PC 端和千问 APP 开启首次生成免会员。单次生成时长从最长30秒升级到45秒，支持2-45秒自定义和智能时长；单次最多支持70个参考输入，包括50张图片、10个视频、10个音频；还支持报时间戳对指定片段精准修改，如换人物、改动作、换台词。",
+      "guideLinks": [
+        {
+          "text": "阿里",
+          "url": "https://aihot.news/topics/qwen"
+        }
+      ],
+      "relatedStory": {
+        "title": "阿里 HappyWan 上线多平台，fal 推 Prime 版并限时免费",
+        "url": "https://aihot.news/story/7e51a462-98ec-4a76-b897-73e6d59aeef1"
+      },
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/exp4qrc72ifc6w7ugzvi5gdud",
+          "locator": "AI 导读"
+        }
+      ],
+      "guideByline": "AIHOT · AI 导读",
+      "readingKind": "aihot-guide",
+      "byline": "AIHOT",
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "bodyProvider": "aihot",
+      "sourceUrl": "https://mp.weixin.qq.com/s/d-JfICK7SPuEhXt7XyaciQ",
+      "paragraphs": [],
+      "inputHash": "96276565be75bc8f6335"
+    },
+    "fc3832798ee680de": {
+      "detailUrl": "https://aihot.news/items/dca5i910zydopbmuirys7ldcs",
+      "originalUrl": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A",
+      "sourceName": "公众号：MiniMax",
+      "aihotPage": {
+        "title": "MiniMax 闫俊杰伙伴日演讲详解 M4 与 H3 背后的技术路线",
+        "titleInline": [
+          {
+            "text": "MiniMax 闫俊杰伙伴日演讲详解 M4 与 H3 背后的技术路线"
+          }
+        ],
+        "publishedAt": "2026-12-06T12:46:47.000Z",
+        "publicationText": "2026-12-06 20:46",
+        "byline": "公众号：MiniMax",
+        "source": {
+          "name": "公众号：MiniMax",
+          "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "MiniMax 创始人闫俊杰在 2026 MiniMax 伙伴日发表主题分享，复盘 M3 失败到 M4 做到国内前沿的历程。M4 基于 2.7T base，两个月内训练二十几个专家模型再整合；技术上自研 MSA2 稀疏注意力，并把 KV 计算放进 SSD 的 MFlashKV 系统，强化学习吞吐相比两个月前提升 5 倍。",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "children": [
+                      {
+                        "text": "MiniMax"
+                      }
+                    ],
+                    "url": "https://aihot.news/topics/minimax"
+                  },
+                  {
+                    "text": " 创始人闫俊杰在 2026 MiniMax 伙伴日发表主题分享，复盘 M3 失败到 M4 做到国内前沿的历程。M4 基于 2.7T base，两个月内训练二十几个专家模型再整合；技术上自研 MSA2 稀疏注意力，并把 KV 计算放进 SSD 的 MFlashKV 系统，强化学习吞吐相比两个月前提升 5 倍。"
+                  }
+                ],
+                "links": [
+                  {
+                    "text": "MiniMax",
+                    "url": "https://aihot.news/topics/minimax"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "related-reports",
+            "heading": "另外 1 家也报道了",
+            "fallbackUrl": "https://aihot.news/items/dca5i910zydopbmuirys7ldcs",
+            "factId": "fh63chMz8iTw"
+          },
+          {
+            "kind": "source",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "来源：公众号：MiniMax · mp.weixin.qq.com",
+                "inline": [
+                  {
+                    "text": "来源："
+                  },
+                  {
+                    "tag": "a",
+                    "children": [
+                      {
+                        "text": "公众号：MiniMax"
+                      }
+                    ],
+                    "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A"
+                  },
+                  {
+                    "text": " · "
+                  },
+                  {
+                    "text": "mp.weixin.qq.com"
+                  }
+                ],
+                "links": [
+                  {
+                    "text": "公众号：MiniMax",
+                    "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "topics",
+            "links": [
+              {
+                "text": "收录于 12月8日 AI 日报",
+                "url": "https://aihot.news/daily/2026-12-08"
+              },
+              {
+                "text": "MiniMax",
+                "url": "https://aihot.news/topics/minimax"
+              },
+              {
+                "text": "开源生态",
+                "url": "https://aihot.news/topics/open-source"
+              },
+              {
+                "text": "模型发布",
+                "url": "https://aihot.news/topics/model-releases"
+              },
+              {
+                "text": "大佬观点",
+                "url": "https://aihot.news/topics/opinions"
+              }
+            ]
+          },
+          {
+            "kind": "related-story",
+            "heading": "所属事件",
+            "links": [
+              {
+                "text": "查看完整事件",
+                "url": "https://aihot.news/story/6aee7ad5-bc18-4d79-a78a-03cb81430b61"
+              },
+              {
+                "text": "MiniMax闫俊杰称M4重回前沿，内部评分仅50分",
+                "url": "https://aihot.news/story/6aee7ad5-bc18-4d79-a78a-03cb81430b61"
+              }
+            ]
+          }
+        ],
+        "publicationParts": [
+          {
+            "kind": "span",
+            "inline": [
+              {
+                "text": "公众号：MiniMax"
+              }
+            ]
+          },
+          {
+            "kind": "span",
+            "inline": [
+              {
+                "text": "· "
+              },
+              {
+                "text": "IO"
+              }
+            ]
+          },
+          {
+            "kind": "span",
+            "inline": [
+              {
+                "text": "·"
+              }
+            ]
+          },
+          {
+            "kind": "time",
+            "inline": [
+              {
+                "text": "2026-12-06 20:46"
+              }
+            ]
+          },
+          {
+            "kind": "span",
+            "inline": [
+              {
+                "text": "AI 评分"
+              },
+              {
+                "text": "62"
+              }
+            ]
+          }
+        ]
+      },
+      "guide": "MiniMax 创始人闫俊杰在 2026 MiniMax 伙伴日发表主题分享，复盘 M3 失败到 M4 做到国内前沿的历程。M4 基于 2.7T base，两个月内训练二十几个专家模型再整合；技术上自研 MSA2 稀疏注意力，并把 KV 计算放进 SSD 的 MFlashKV 系统，强化学习吞吐相比两个月前提升 5 倍。",
+      "guideLinks": [
+        {
+          "text": "MiniMax",
+          "url": "https://aihot.news/topics/minimax"
+        }
+      ],
+      "relatedStory": {
+        "title": "MiniMax闫俊杰称M4重回前沿，内部评分仅50分",
+        "url": "https://aihot.news/story/6aee7ad5-bc18-4d79-a78a-03cb81430b61"
+      },
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/dca5i910zydopbmuirys7ldcs",
+          "locator": "AI 导读"
+        }
+      ],
+      "guideByline": "AIHOT · AI 导读",
+      "readingKind": "aihot-guide",
+      "byline": "AIHOT",
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "bodyProvider": "aihot",
+      "sourceUrl": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A",
+      "paragraphs": [],
+      "inputHash": "cc9c0d4d4a0f7887cc8e"
+    },
     "659e4dfa9d3fb8ce": {
       "detailUrl": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
       "originalUrl": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
@@ -10054,50 +10530,8 @@
           {
             "kind": "related-reports",
             "heading": "另外 5 家也报道了",
-            "reports": [
-              {
-                "id": "pmahluml4q7hp080wmbz56ir4",
-                "title": "Meta 将 Muse 扩展至欧美多国",
-                "sourceName": "Rohan Paul",
-                "url": "https://aihot.news/items/pmahluml4q7hp080wmbz56ir4",
-                "originalUrl": "https://x.com/rohanpaul_ai/status/2130017287088525409",
-                "timelineAt": "2026-12-07T19:14:35.767Z"
-              },
-              {
-                "id": "wcpqs49g3r314t9wfwxyonsho",
-                "title": "Meta Muse 面向欧盟上线",
-                "sourceName": "David Singleton",
-                "url": "https://aihot.news/items/wcpqs49g3r314t9wfwxyonsho",
-                "originalUrl": "https://x.com/dps/status/2129994126519304687",
-                "timelineAt": "2026-12-07T17:43:35.211Z"
-              },
-              {
-                "id": "hy5b2f1h9l847l18qzkx1a3di",
-                "title": "Meta Muse 上线欧盟与瑞士",
-                "sourceName": "Christine Awad",
-                "url": "https://aihot.news/items/hy5b2f1h9l847l18qzkx1a3di",
-                "originalUrl": "https://x.com/christinesed/status/2129967131274170519",
-                "timelineAt": "2026-12-07T17:42:32.999Z"
-              },
-              {
-                "id": "z178cbtwp69y1yd8t65skyz3b",
-                "title": "Meta 的 Muse 智能体上线欧盟 27 国",
-                "sourceName": "Tarek Sheasha",
-                "url": "https://aihot.news/items/z178cbtwp69y1yd8t65skyz3b",
-                "originalUrl": "https://x.com/bigT_sheesh/status/2129967750378606836",
-                "timelineAt": "2026-12-07T17:42:32.990Z"
-              },
-              {
-                "id": "hbr5nkrp06ct2m2p5ztczzvrz",
-                "title": "Meta 旗下 AI 智能体应用 Muse 登陆欧盟地区 App Store",
-                "sourceName": "IT之家·人工智能",
-                "url": "https://aihot.news/items/hbr5nkrp06ct2m2p5ztczzvrz",
-                "originalUrl": "https://www.ithome.com/1/038/299.htm",
-                "timelineAt": "2026-12-07T15:00:34.470Z"
-              }
-            ],
-            "factId": "fuQhKN0UOqik",
-            "fallbackUrl": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69"
+            "fallbackUrl": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+            "factId": "fuQhKN0UOqik"
           },
           {
             "kind": "body",
@@ -17221,6 +17655,12 @@
             ]
           },
           {
+            "kind": "related-reports",
+            "heading": "另外 1 家也报道了",
+            "fallbackUrl": "https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t",
+            "factId": "fc15Ok2g7Ly4"
+          },
+          {
             "kind": "source",
             "blocks": [
               {
@@ -17273,6 +17713,20 @@
               {
                 "text": "教程实践",
                 "url": "https://aihot.news/topics/tutorials"
+              }
+            ]
+          },
+          {
+            "kind": "related-story",
+            "heading": "所属事件",
+            "links": [
+              {
+                "text": "查看完整事件",
+                "url": "https://aihot.news/story/a2ff95c8-04d3-4792-96ea-bb5adc1acc84"
+              },
+              {
+                "text": "Anthropic发布企业智能体五阶段落地方法",
+                "url": "https://aihot.news/story/a2ff95c8-04d3-4792-96ea-bb5adc1acc84"
               }
             ]
           }
@@ -17331,6 +17785,10 @@
         }
       ],
       "reason": "Anthropic 前向部署团队基于真实客户交付经验，给出从想法到生产的五阶段 13 步智能体构建流程，可直接迁移到企业内部。",
+      "relatedStory": {
+        "title": "Anthropic发布企业智能体五阶段落地方法",
+        "url": "https://aihot.news/story/a2ff95c8-04d3-4792-96ea-bb5adc1acc84"
+      },
       "guideSources": [
         {
           "name": "AIHOT",
@@ -19740,6 +20198,12 @@
             ]
           },
           {
+            "kind": "related-reports",
+            "heading": "另外 1 家也报道了",
+            "fallbackUrl": "https://aihot.news/items/f24tjrazygquprqcrny55k7ih",
+            "factId": "fBZ8Q7UU6Ug4"
+          },
+          {
             "kind": "body",
             "heading": "正文 · AI 翻译",
             "blocks": [
@@ -21270,6 +21734,20 @@
                 "url": "https://aihot.news/topics/papers"
               }
             ]
+          },
+          {
+            "kind": "related-story",
+            "heading": "所属事件",
+            "links": [
+              {
+                "text": "查看完整事件",
+                "url": "https://aihot.news/story/c59c70c0-cc68-463b-9516-5cbd08894921"
+              },
+              {
+                "text": "英国AISI综述AI影响人类能力的研究",
+                "url": "https://aihot.news/story/c59c70c0-cc68-463b-9516-5cbd08894921"
+              }
+            ]
           }
         ],
         "publicationParts": [
@@ -21327,6 +21805,10 @@
       "licenseEvidenceLocator": "正文 · AI 翻译",
       "translationByline": "AIHOT · AI 翻译",
       "upstreamOriginalUrl": "https://aihot.news/items/f24tjrazygquprqcrny55k7ih/original",
+      "relatedStory": {
+        "title": "英国AISI综述AI影响人类能力的研究",
+        "url": "https://aihot.news/story/c59c70c0-cc68-463b-9516-5cbd08894921"
+      },
       "guideSources": [
         {
           "name": "AIHOT",
@@ -26982,42 +27464,8 @@
           {
             "kind": "related-reports",
             "heading": "另外 2 家也报道了",
-            "reports": [
-              {
-                "id": "yvjdosiqv4kcbli4j6tid8pgz",
-                "title": "Anthropic 随机对照试验：AI 编程智能体推动新研究启动但未提升论文产出",
-                "sourceName": "IT之家·人工智能",
-                "url": "https://aihot.news/items/yvjdosiqv4kcbli4j6tid8pgz",
-                "originalUrl": "https://www.ithome.com/1/038/324.htm",
-                "timelineAt": "2026-12-08T00:04:33.753Z"
-              },
-              {
-                "id": "f9lkq1z47dvegjr3b0w0pempp",
-                "title": "Anthropic 研究编程智能体如何改变社科研究",
-                "sourceName": "Peter McCrory",
-                "url": "https://aihot.news/items/f9lkq1z47dvegjr3b0w0pempp",
-                "originalUrl": "https://x.com/PeterMcCrory/status/2130060531394572326",
-                "timelineAt": "2026-12-07T22:25:33.289Z"
-              },
-              {
-                "id": "qdv6vhmv8v0b9whkbef3j0jew",
-                "title": "Anthropic：Claude Code 提升研究者 AI 使用",
-                "sourceName": "Peter McCrory",
-                "url": "https://aihot.news/items/qdv6vhmv8v0b9whkbef3j0jew",
-                "originalUrl": "https://x.com/PeterMcCrory/status/2130060532732584107",
-                "timelineAt": "2026-12-07T22:25:33.280Z"
-              },
-              {
-                "id": "znybg75e2ggtf2io80c9esqq7",
-                "title": "Anthropic 研究：获 Claude Code 的研究者多开 14% 项目但六个月内论文未见增多",
-                "sourceName": "Peter McCrory",
-                "url": "https://aihot.news/items/znybg75e2ggtf2io80c9esqq7",
-                "originalUrl": "https://x.com/PeterMcCrory/status/2130060534699696189",
-                "timelineAt": "2026-12-07T22:25:33.272Z"
-              }
-            ],
-            "factId": "fI5bbIvA0GA4",
-            "fallbackUrl": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi"
+            "fallbackUrl": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi",
+            "factId": "fI5bbIvA0GA4"
           },
           {
             "kind": "body",
@@ -28835,75 +29283,6 @@
       ],
       "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
       "paragraphs": []
-    },
-    "a3835fa6b1cf80b5": {
-      "method": "editor-reviewed",
-      "byline": "晨间简报编辑部 · 原报道：Al Jazeera Staff and Reuters",
-      "bodyType": "brief",
-      "readingKind": "记者导读",
-      "guide": "澳大利亚联邦警察12月8日在悉尼拘捕并起诉一名澳大利亚男子。警方指称，他曾为中国国家安全部搜集在澳人士的信息，其中包括一名支持香港民主运动的澳大利亚居民。此案由澳大利亚反外国干预工作组调查。",
-      "guideSources": [
-        {
-          "name": "澳大利亚联邦警察",
-          "url": "https://www.afp.gov.au/news-centre/media-release/man-accused-collecting-information-china-charged-foreign-interference",
-          "locator": "公告首段；The AFP arrested the man in Sydney CBD today"
-        }
-      ],
-      "sourceUrl": "https://www.aljazeera.com/news/2026/12/8/australian-police-arrest-citizen-accused-of-spying-for-china?traffic_source=rss",
-      "sourceName": "半岛电视台",
-      "paragraphs": [],
-      "inputHash": "3833a18c60a27bc9b8ab"
-    },
-    "aafb1a9689864183": {
-      "method": "editor-reviewed",
-      "byline": "欧盟委员会竞争总司、通信网络、内容和技术总司",
-      "bodyType": "brief",
-      "readingKind": "记者导读",
-      "guide": "欧盟委员会12月8日依据《数字市场法》，首次在云计算领域指定守门人，认定亚马逊旗下 AWS 和微软旗下 Azure 适用相关监管义务。两家公司有六个月达到合规要求。这项决定确认了欧委会6月就两项服务作出的初步认定。",
-      "guideSources": [
-        {
-          "name": "欧盟委员会",
-          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
-          "locator": "公告首段及 Next steps for AWS and Azure"
-        },
-        {
-          "name": "路透社｜Foo Yun Chee",
-          "url": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
-          "locator": "12月8日布鲁塞尔电，首段报道正式指定"
-        },
-        {
-          "name": "华尔街日报｜Edith Hancock",
-          "url": "https://www.wsj.com/tech/microsoft-amazon-get-tighter-eu-scrutiny-over-cloud-software-1c1b9449",
-          "locator": "12月8日独立报道，正文开头说明正式指定"
-        }
-      ],
-      "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
-      "sourceName": "欧盟委员会",
-      "paragraphs": [],
-      "inputHash": "24171bb777e3942ab5ce"
-    },
-    "b1f7f3bd6f85452e": {
-      "method": "editor-reviewed",
-      "byline": "国际航空运输协会（IATA）",
-      "bodyType": "brief",
-      "readingKind": "记者导读",
-      "guide": "国际航空运输协会12月8日发布最新行业展望，预计全球航空公司净利润将从2026年的216亿美元降至2027年的139亿美元，净利润率从1.8%降至1.1%。协会把利润承压归因于航空燃油和融资成本上升，以及旅客购买力减弱。",
-      "guideSources": [
-        {
-          "name": "国际航空运输协会",
-          "url": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
-          "locator": "新闻稿第56号，展望摘要及开篇指标"
-        },
-        {
-          "name": "路透社｜Olivia Le Poidevin、Joanna Plucinska",
-          "url": "https://www.reuters.com/business/aerospace-defense/global-airline-profits-tumble-soaring-jet-fuel-costs-iata-says-2026-12-08/",
-          "locator": "12月8日独立报道，开篇载明两年净利润预测"
-        }
-      ],
-      "sourceUrl": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
-      "sourceName": "国际航空运输协会",
-      "paragraphs": [],
-      "inputHash": "9faa6dbad1fbb5df9ed0"
     }
   }
 }

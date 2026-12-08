@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T17:19+08:00",
+  "updatedAt": "2026-12-08T23:59:28+08:00",
   "events": [
     {
       "id": "b1f7f3bd6f85452e",
@@ -647,6 +647,114 @@
       },
       "addedAt": "2026-12-08T11:58:26+08:00",
       "eventId": "a0bc238f53fc8d13",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "06ca675f2d8ce122",
+      "title": "千问创作首发上线阿里视频生成大模型 HappyWan",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-08T00:00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "千问创作12月8日首发上线阿里新一代视频生成大模型 HappyWan，即将在千问创作 PC 端和千问 APP 开启首次生成免会员。",
+      "authority": {
+        "label": "公众号：千问APP（阿里） · AIHOT 日报收录日，原文时刻未核实",
+        "url": "https://mp.weixin.qq.com/s/d-JfICK7SPuEhXt7XyaciQ",
+        "keyword": "千问创作首发上线阿里视频生成大模型 HappyWan"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/exp4qrc72ifc6w7ugzvi5gdud",
+          "angle": "千问创作首发上线阿里视频生成大模型 HappyWan"
+        },
+        {
+          "label": "公众号：千问APP（阿里） · AIHOT 日报收录日，原文时刻未核实",
+          "url": "https://mp.weixin.qq.com/s/d-JfICK7SPuEhXt7XyaciQ",
+          "publishedAt": "2026-12-08T00:00:00+08:00",
+          "angle": "千问创作首发上线阿里视频生成大模型 HappyWan"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/exp4qrc72ifc6w7ugzvi5gdud",
+        "angle": "千问创作首发上线阿里视频生成大模型 HappyWan",
+        "dateBasis": "aihot-edition",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08",
+        "generatedAt": "2026-12-08T05:28:23.994Z",
+        "summary": "千问创作12月8日首发上线阿里新一代视频生成大模型 HappyWan，即将在千问创作 PC 端和千问 APP 开启首次生成免会员。单次生成时长从最长30秒升级到45秒，支持2-45秒自定义和智能时长；单次最多支持70个参考输入，包括50张图片、10个视频、10个音频；还支持报时间戳对指定片段精准修改，如换人物、改动作、换台词。"
+      },
+      "addedAt": "2026-12-08T23:59:28+08:00",
+      "eventId": "06ca675f2d8ce122",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "fc3832798ee680de",
+      "title": "MiniMax 闫俊杰伙伴日演讲详解 M4 与 H3 背后的技术路线",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-08T00:00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "MiniMax 创始人闫俊杰在 2026 MiniMax 伙伴日发表主题分享，复盘 M3 失败到 M4 做到国内前沿的历程。",
+      "authority": {
+        "label": "公众号：MiniMax（稀宇科技） · AIHOT 日报收录日，原文时刻未核实",
+        "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A",
+        "keyword": "MiniMax 闫俊杰伙伴日演讲详解 M4 与 H3 背后的技术路线"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/dca5i910zydopbmuirys7ldcs",
+          "angle": "MiniMax 闫俊杰伙伴日演讲详解 M4 与 H3 背后的技术路线"
+        },
+        {
+          "label": "公众号：MiniMax（稀宇科技） · AIHOT 日报收录日，原文时刻未核实",
+          "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A",
+          "publishedAt": "2026-12-08T00:00:00+08:00",
+          "angle": "MiniMax 闫俊杰伙伴日演讲详解 M4 与 H3 背后的技术路线"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/dca5i910zydopbmuirys7ldcs",
+        "angle": "MiniMax 闫俊杰伙伴日演讲详解 M4 与 H3 背后的技术路线",
+        "dateBasis": "aihot-edition",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08",
+        "generatedAt": "2026-12-08T05:28:23.994Z",
+        "summary": "MiniMax 创始人闫俊杰在 2026 MiniMax 伙伴日发表主题分享，复盘 M3 失败到 M4 做到国内前沿的历程。M4 基于 2.7T base，两个月内训练二十几个专家模型再整合；技术上自研 MSA2 稀疏注意力，并把 KV 计算放进 SSD 的 MFlashKV 系统，强化学习吞吐相比两个月前提升 5 倍。"
+      },
+      "addedAt": "2026-12-08T23:59:28+08:00",
+      "eventId": "fc3832798ee680de",
       "relatedEvents": [],
       "issueDate": "2026-12-08",
       "updateKind": "supplement"
