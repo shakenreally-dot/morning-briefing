@@ -5,12 +5,12 @@ from io import BytesIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 import unittest
 
 from workbench_ai_panels import (
     AIHOT, CATEGORIES, COMPANIES, PRICE_ROUTE, PanelCache, board_snapshot, compile_panels,
-    coverage_snapshot, item_detail, original_price, topic_snapshot,
+    changed_on_public_site, coverage_snapshot, item_detail, original_price, topic_snapshot,
 )
 
 NOW = datetime(2026, 12, 7, 6, tzinfo=timezone.utc)
@@ -373,6 +373,113 @@ class PanelsTest(unittest.TestCase):
         self.assertEqual([row["id"] for row in board["categories"]], [row[0] for row in CATEGORIES])
         self.assertTrue(all(not row["updates"] for row in companies["companies"]))
         self.assertTrue(all(not row["timeline"] for row in companies["companies"]))
+
+    def test_published_fallback_uses_only_failed_slots_and_preserves_their_timestamps(self):
+        empty_topic = company_page().split(b'<article', 1)[0].replace(b"<b>2</b>", b"<b>0</b>") + b"</main>"
+        coding = CATEGORIES[1][2] + ".md"
+
+        class Previous:
+            @staticmethod
+            def fetch(route, *, accept, decode):
+                if route in ("/leaderboard.md", coding):
+                    return decode(ranking())
+                if route in ("/topics/kimi", "/topics/qwen"):
+                    return decode(company_page())
+                return None
+
+        class Current:
+            @staticmethod
+            def fetch(route, *, accept, decode):
+                if route == "/leaderboard.md":
+                    return decode(ranking(0).replace(b"14:00", b"15:00"))
+                if route == "/topics/kimi":
+                    return decode(empty_topic)
+                return None
+
+        old_board, old_companies = compile_panels(Previous(), now=NOW)
+        board, companies = compile_panels(Current(), now=NOW, previous_board=old_board, previous_news=old_companies)
+        self.assertEqual(board["categories"][0]["rows"], [])
+        self.assertEqual(board["categories"][0]["status"], "available")
+        self.assertEqual(board["categories"][1], old_board["categories"][1])
+        self.assertEqual(board["updatedAt"], "2026-12-07T07:00:00Z")
+        by_id = {row["id"]: row for row in companies["companies"]}
+        old_qwen = next(row for row in old_companies["companies"] if row["id"] == "qwen")
+        self.assertEqual(by_id["qwen"], old_qwen)
+        self.assertEqual(by_id["kimi"]["updates"], [])
+        self.assertEqual(by_id["kimi"]["status"], "available")
+        self.assertEqual(companies["linkedArticles"], old_companies["linkedArticles"])
+        self.assertTrue(changed_on_public_site(board, old_board))
+        self.assertTrue(changed_on_public_site(companies, old_companies))
+
+    def test_unparseable_topic_without_an_empty_signal_is_not_a_successful_empty_window(self):
+        incomplete = company_page().split(b'<article', 1)[0] + b"</main>"
+        with self.assertRaises(ValueError):
+            topic_snapshot(incomplete)
+
+    def test_company_short_read_is_retained_through_failure_but_removed_after_withdrawal(self):
+        class Response(BytesIO):
+            headers = {"Cache-Control": "max-age=60"}
+
+        canonical = AIHOT + "/items/release-a"
+        detail = '<script type="application/ld+json">' + json.dumps({
+            "@type": "NewsArticle", "url": canonical, "headline": "公开标题",
+        }) + '</script><section><div>AI 导读</div><p>已上线的摘要。</p></section>'
+
+        def opener(req, *, timeout):
+            if req.full_url == AIHOT + "/topics/qwen":
+                return Response(company_page())
+            if req.full_url == AIHOT + "/leaderboard.md":
+                if mode == "withdrawn":
+                    raise HTTPError(req.full_url, 410, "fixture", Message(), None)
+                return Response(ranking())
+            if req.full_url == canonical:
+                if mode == "live":
+                    return Response(detail.encode())
+                if mode == "failure":
+                    raise URLError("fixture")
+                raise HTTPError(req.full_url, 410, "fixture", Message(), None)
+            raise URLError("fixture")
+
+        with TemporaryDirectory() as temp:
+            mode = "live"
+            old_board, old_companies = compile_panels(
+                PanelCache(Path(temp) / "initial.json", now=NOW, opener=opener), now=NOW,
+            )
+            mode = "failure"
+            _, retained = compile_panels(
+                PanelCache(Path(temp) / "failure.json", now=NOW, opener=opener),
+                now=NOW, previous_board=old_board, previous_news=old_companies,
+            )
+            self.assertFalse(changed_on_public_site(retained, old_companies))
+            mode = "withdrawn"
+            board_removed, removed = compile_panels(
+                PanelCache(Path(temp) / "withdrawn.json", now=NOW, opener=opener),
+                now=NOW, previous_board=old_board, previous_news=old_companies,
+            )
+            self.assertEqual(board_removed["categories"][0]["status"], "unavailable")
+            self.assertEqual(board_removed["categories"][0]["rows"], [])
+            self.assertTrue(changed_on_public_site(board_removed, old_board))
+            self.assertNotIn("linkedArticles", removed)
+            qwen = next(row for row in removed["companies"] if row["id"] == "qwen")
+            self.assertEqual(qwen["updates"], [])
+            self.assertTrue(changed_on_public_site(removed, old_companies))
+
+    def test_complete_outage_can_reuse_public_baseline_without_declaring_a_change(self):
+        class Previous:
+            @staticmethod
+            def fetch(route, *, accept, decode):
+                if route == "/leaderboard.md":
+                    return decode(ranking())
+                if route == "/topics/kimi":
+                    return decode(company_page())
+                return None
+
+        old_board, old_companies = compile_panels(Previous(), now=NOW)
+        board, companies = compile_panels(None, now=NOW, previous_board=old_board, previous_news=old_companies)
+        self.assertEqual(board, old_board)
+        self.assertEqual(companies, old_companies)
+        self.assertFalse(changed_on_public_site(board, old_board))
+        self.assertFalse(changed_on_public_site(companies, None))
 
 
 if __name__ == "__main__":

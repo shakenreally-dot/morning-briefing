@@ -38,30 +38,10 @@ runs:
       shell: bash
       run: python3 scripts/news_photos.py --check
 
-    - name: Build model rankings and company updates
-      shell: bash
-      run: |
-        if ! python3 scripts/workbench_ai_panels.py; then
-          echo '::warning::AIHOT 模型榜和公司动态暂不可用，正文继续发布。'
-          python3 scripts/workbench_ai_panels.py --offline
-        fi
-
-    - name: Check for independently updated rankings and company reports
-      if: inputs.poll-only == 'true' && steps.features.outputs.changed != 'true'
+    - name: Build and compare model rankings and company updates
       id: panels
       shell: bash
-      run: |
-        for panel in leaderboard companies; do
-          previous="$RUNNER_TEMP/$panel-online.json"
-          if ! curl -fsSL --retry 2 --max-time 15 -o "$previous" "https://shakenreally-dot.github.io/morning-briefing/data/workbench/$panel.json?run=$GITHUB_RUN_ID"; then
-            echo "::warning::Unable to compare the published $panel panel; retry on the next poll."
-            continue
-          fi
-          if ! cmp -s "$previous" "public/data/workbench/$panel.json"; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            break
-          fi
-        done
+      run: python3 scripts/workbench_ai_panels.py --published-site https://shakenreally-dot.github.io/morning-briefing
 
     - name: Save upstream cache and retry windows
       if: always() && hashFiles('logs/workbench-aihot-cache.json', 'logs/workbench-ai-panels-cache.json') != ''

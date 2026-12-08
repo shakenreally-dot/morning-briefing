@@ -13,13 +13,16 @@ from datetime import date, datetime, timedelta, timezone
 from html import unescape
 import json
 from math import isfinite
+import os
 from pathlib import Path
 import re
+from urllib.error import URLError
 from urllib.parse import urljoin, urlsplit
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from workbench_features import (
-    AIHOT, AihotCache, DATA, ROOT, atomic_json, hyperlink, maps, moment, plain, read_json, references, stamp,
+    AIHOT, AihotCache, DATA, ROOT, atomic_json, hyperlink, maps, moment, plain, read_json, references, stable_json, stamp,
 )
 
 CACHE = ROOT / "logs" / "workbench-ai-panels-cache.json"
@@ -89,6 +92,7 @@ class PanelCache(AihotCache):
 
     def __init__(self, path: Path, **kwargs):
         super().__init__(path, **kwargs)
+        self.failed_routes = set()
         if self.state.get("topicVersion") != 3:
             self.entries = {route: payload for route, payload in self.entries.items()
                             if not route.startswith("/topics/")}
@@ -107,6 +111,8 @@ class PanelCache(AihotCache):
             self.state["itemVersion"] = 2
 
     def _fallback(self, route: str, record: dict):
+        if record.get("failures") or self.now >= record.get("checkAfter", 0):
+            self.failed_routes.add(route)
         if route.startswith(("/topics/", "/items/", DAILY_API)):
             return super()._fallback(route, record)
         if self.now < record.get("checkAfter", 0) and not record.get("failures"):
@@ -183,7 +189,7 @@ def board_snapshot(raw: bytes) -> dict:
                                   "url": AIHOT + PRICE_ROUTE}
         if len(rows) < SCOREBOARD_LIMIT:
             rows.append(row)
-    if not rows or rows[0]["rank"] != 1 or count != int(total[1]):
+    if count != int(total[1]) or (rows and rows[0]["rank"] != 1):
         raise ValueError("AIHOT leaderboard incomplete")
     result = {"updatedAt": stamp(published), "sourceTotal": int(total[1]), "rows": rows}
     if counts := BOARD_COUNTS.search(document):
@@ -441,7 +447,8 @@ def topic_snapshot(raw: bytes) -> dict:
         raise ValueError("AIHOT company topic missing")
     updates = {}
     inline = {}
-    for article in TOPIC_ARTICLE.findall(document):
+    articles = TOPIC_ARTICLE.findall(document)
+    for article in articles:
         heading = re.search(r'<h[234]\b[^>]*>\s*<a\b[^>]*href="(/items/[\w-]+)"[^>]*>(.*?)</a>', article, re.DOTALL)
         when = re.search(r'<time\b[^>]*datetime="([^"]+)"', article, re.IGNORECASE)
         category = re.search(r'href="/all\?category=([\w-]+)"', article)
@@ -476,6 +483,8 @@ def topic_snapshot(raw: bytes) -> dict:
                 stats[key] = int(found[1].replace(",", ""))
         if stats:
             output["stats"] = {"windowDays": COMPANY_WINDOW_DAYS, **stats}
+    if not articles and output.get("stats", {}).get("recentCount") != 0:
+        raise ValueError("AIHOT company topic has no cards or explicit empty window")
     return output
 
 
@@ -489,13 +498,58 @@ def latest_update(entries: list[dict]) -> dict:
     return {"updatedAt": max(times)} if times else {}
 
 
+def previous_slots(payload: dict, key: str, rows_key: str, expected: set[str]) -> dict:
+    slots = {}
+    for row in maps(payload.get(key)):
+        slug, rows = row.get("id"), row.get(rows_key)
+        if not isinstance(slug, str) or slug not in expected or row.get("status") != "available":
+            continue
+        if not isinstance(rows, list) or len(maps(rows)) != len(rows):
+            continue
+        if row.get("updatedAt") and not moment(row["updatedAt"]):
+            continue
+        if rows_key == "rows":
+            ranks = [model.get("rank") for model in rows]
+            if (row.get("shownCount") != len(rows) or any(type(rank) is not int for rank in ranks)
+                    or ranks != sorted(set(ranks)) or (ranks and ranks[0] != 1)
+                    or any(not plain(model.get("model")) or not plain(model.get("modelUrl"))
+                           or not model_path(model["modelUrl"])
+                           or not isinstance(model.get("score"), (int, float)) for model in rows)):
+                continue
+        elif (not isinstance(row.get("timeline"), list)
+              or any(not item_path(update.get("url")) or not plain(update.get("title"))
+                     or not moment(update.get("publishedAt")) for update in rows)):
+            continue
+        slots[slug] = row
+    return slots
+
+
+def previous_article(row: dict, previous: dict) -> dict:
+    path = item_path(row["url"])
+    old = previous.get(path) or {}
+    if (old.get("id") == f"company-item-{path.split('/')[-1]}"
+            and old.get("sourceUrl") == row["url"] and old.get("title") == row["title"]
+            and old.get("publishedAt") == row["publishedAt"] and maps(old.get("sources"))):
+        return old
+    return {}
+
+
 def compile_panels(
     cache: PanelCache | None, *, now: datetime | None = None, features: list[dict] | None = None,
     reviewed: dict | None = None,
+    previous_board: dict | None = None, previous_news: dict | None = None,
 ) -> tuple[dict, dict]:
     def read(resource):
         route, content_type, parser = resource
         return route, cache.fetch(route, accept=content_type, decode=parser)
+
+    def withdrawn(route):
+        return isinstance(cache, PanelCache) and cache.entries.get(route, {}).get("gone") is True
+
+    def failed(route, value):
+        if withdrawn(route):
+            return False
+        return value is None or (isinstance(cache, PanelCache) and route in cache.failed_routes)
 
     resources = [(PRICE_ROUTE + ".md", "text/markdown", prices_snapshot)]
     resources += [(route + ".md", "text/markdown", board_snapshot) for _, _, route in CATEGORIES]
@@ -521,10 +575,14 @@ def compile_panels(
             item_details = dict(pool.map(read, details))
 
     categories = []
+    old_categories = previous_slots(previous_board or {}, "categories", "rows", {row[0] for row in CATEGORIES})
     prices = received.get(PRICE_ROUTE + ".md") or {}
     for key, label, route in CATEGORIES:
         snapshot = received.get(route + ".md")
         category = {"id": key, "label": label, "url": AIHOT + route, "fullUrl": AIHOT + route + ".md"}
+        if key in old_categories and failed(route + ".md", snapshot):
+            categories.append(old_categories[key])
+            continue
         if snapshot is None:
             categories.append({**category, "status": "unavailable", "rows": [], "shownCount": 0})
             continue
@@ -552,18 +610,30 @@ def compile_panels(
                            "shownCount": len(rows), "methodSummary": method})
 
     companies = []
+    restored = set()
+    old_companies = previous_slots(previous_news or {}, "companies", "updates", {row[0] for row in COMPANIES})
     for slug, name, region in COMPANIES:
         route = f"/topics/{slug}"
         topic = received.get(route)
         company = {"id": slug, "name": name, "region": region, "sourceUrl": AIHOT + route}
+        if slug in old_companies and failed(route, topic):
+            companies.append(old_companies[slug])
+            restored.add(slug)
+            continue
         if topic is None:
             companies.append({**company, "status": "unavailable", "updates": [], "timeline": []})
             continue
         updates = [row for row in topic["updates"] if moment(row["publishedAt"]) >= edge]
         if candidate := topic.get("inlineUpdate"):
-            detail = item_details.get(urlsplit(candidate["url"]).path)
+            path = item_path(candidate["url"])
+            detail = item_details.get(path)
             if detail and detail["url"] == candidate["url"]:
                 updates.append({**candidate, "title": detail["title"]})
+            elif moment(candidate["publishedAt"]) >= edge and failed(path, detail):
+                prior = old_companies.get(slug, {}).get("updates", [])
+                title = next((row["title"] for row in prior if row["url"] == candidate["url"]), "")
+                if title:
+                    updates.append({**candidate, "title": title})
         updates.sort(key=lambda row: row["publishedAt"], reverse=True)
         metadata = {field: topic[field] for field in ("stats", "updatedAt") if field in topic}
         timeline = company_timeline(topic.get("milestones", []), updates, latest_day)
@@ -574,46 +644,94 @@ def compile_panels(
              "status": group_status(categories), **latest_update(categories), "categories": categories}
     news = {"source": {"name": "AIHOT", "url": AIHOT + "/topics", "timeBasis": "topic_timeline"},
             "status": group_status(companies), **latest_update(companies), "companies": companies}
-    if cache is not None:
+    if cache is not None or previous_news is not None:
         covered = featured_item_paths(features or [])
         updates = {}
+        current_paths = set()
+        old_articles = {item_path(row.get("sourceUrl")): row
+                        for row in maps((previous_news or {}).get("linkedArticles"))}
         for company in companies:
             for row in company["updates"]:
                 if (path := item_path(row["url"])) and path not in covered:
                     updates.setdefault(path, row)
+                    if company["id"] not in restored:
+                        current_paths.add(path)
+        kept_articles = {path: old for path, row in updates.items()
+                         if path not in current_paths and (old := previous_article(row, old_articles))}
         for path, row in updates.items():
             edit = (reviewed or {}).get(path.split("/")[-1])
             if isinstance(edit, dict) and (review := reviewed_company_item(row, edit)):
                 item_details[path] = {**(item_details.get(path) or {}), **review}
-        missing = [(path, "text/html", item_detail) for path in sorted(updates.keys() - item_details.keys())]
-        if missing:
+        missing = [(path, "text/html", item_detail)
+                   for path in sorted(updates.keys() - item_details.keys() - kept_articles.keys())]
+        if missing and cache is not None:
             with ThreadPoolExecutor(max_workers=4) as pool:
                 item_details.update(pool.map(read, missing))
         # The daily digest covers the prior UTC day (08:00 to 08:00 in
         # Shanghai). Check only dates of unresolved visible rows.
-        daily_routes = {
-            DAILY_API + (moment(row["publishedAt"]).date() + timedelta(days=1)).isoformat()
+        daily_by_path = {
+            path: DAILY_API + (moment(row["publishedAt"]).date() + timedelta(days=1)).isoformat()
             for path, row in updates.items()
-            if not (item_details.get(path) or {}).get("overview")
+            if path not in kept_articles and not withdrawn(path) and not (item_details.get(path) or {}).get("overview")
             and moment(row["publishedAt"]).date() < utc_day
         }
         daily_details = {}
-        if daily_routes:
-            daily_resources = [(route, "application/json", daily_editorial) for route in sorted(daily_routes)]
+        if daily_by_path and cache is not None:
+            daily_resources = [(route, "application/json", daily_editorial) for route in sorted(set(daily_by_path.values()))]
             with ThreadPoolExecutor(max_workers=4) as pool:
                 daily_details = dict(pool.map(read, daily_resources))
         daily_items = {path: item for day in daily_details.values() if day for path, item in day.items()}
         linked = []
         for path, row in updates.items():
+            if withdrawn(path):
+                continue
+            if previous := kept_articles.get(path):
+                linked.append(previous)
+                continue
+            observed = item_details.get(path)
             detail = item_details.get(path) or {}
             if detail.get("url") != row["url"]:
                 detail = {}
             if not detail.get("overview") and (daily_item := daily_items.get(path)):
                 detail = {**detail, **daily_item}
+            if not detail.get("overview") and (previous := previous_article(row, old_articles)):
+                daily = daily_by_path.get(path)
+                old_daily = daily and any(ref.get("url") == AIHOT + "/daily/" + daily.removeprefix(DAILY_API)
+                                          for ref in maps(previous.get("sources")))
+                if failed(path, observed) or (old_daily and failed(daily, daily_details.get(daily))):
+                    linked.append(previous)
+                    continue
             linked.append(company_short_read(row, detail))
         if linked:
             news["linkedArticles"] = linked
+        removed = {path for path in updates if withdrawn(path)}
+        if removed:
+            for index, company in enumerate(companies):
+                companies[index] = {
+                    **company,
+                    "updates": [row for row in company["updates"] if item_path(row.get("url")) not in removed],
+                    "timeline": [row for row in maps(company["timeline"]) if item_path(row.get("url")) not in removed],
+                }
     return board, news
+
+
+def published_panel(site: str, path: str, rows_key: str) -> dict | None:
+    url = f"{site.rstrip('/')}/data/{path}"
+    try:
+        request = Request(url, headers={"Accept": "application/json", "Cache-Control": "no-cache"})
+        with urlopen(request, timeout=12) as response:
+            payload = json.load(response)
+    except (OSError, URLError, ValueError) as error:
+        print(f"::warning::无法核对线上 {path}（{type(error).__name__}）。")
+        return None
+    if not isinstance(payload, dict) or not isinstance(payload.get(rows_key), list):
+        print(f"::warning::线上 {path} 格式无效。")
+        return None
+    return payload
+
+
+def changed_on_public_site(current: dict, previous: dict | None) -> bool:
+    return previous is not None and stable_json(current) != stable_json(previous)
 
 
 def main():
@@ -622,12 +740,42 @@ def main():
     parser.add_argument("--output", type=Path, default=DATA)
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--require-live", action="store_true")
+    parser.add_argument("--published-site", help="Reuse the last verified public snapshot for failed panels.")
     args = parser.parse_args()
     cache = None if args.offline else PanelCache(args.cache)
     featured = read_json(args.output / FEATURES_PATH, {})
     features = maps(featured.get("events")) if isinstance(featured, dict) else []
     reviewed = read_json(ROOT / "data" / "aihot-reading.json", {})
-    board, companies = compile_panels(cache, features=features, reviewed=reviewed if isinstance(reviewed, dict) else {})
+    previous_board, previous_news = None, None
+    saved_panels = {}
+    if args.published_site:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            previous_board, previous_news = pool.map(
+                lambda values: published_panel(args.published_site, *values),
+                [(LEADERBOARD_PATH, "categories"), (COMPANIES_PATH, "companies")],
+            )
+        if cache is not None:
+            snapshots = cache.state.setdefault("publishedPanels", {})
+            if isinstance(snapshots, dict):
+                saved_panels = snapshots.setdefault(args.published_site, {})
+        if not isinstance(saved_panels, dict):
+            saved_panels = {}
+        if previous_board is not None:
+            saved_panels[LEADERBOARD_PATH] = previous_board
+        if previous_news is not None:
+            saved_panels[COMPANIES_PATH] = previous_news
+    options = {
+        "features": features, "reviewed": reviewed if isinstance(reviewed, dict) else {},
+        "previous_board": None if args.require_live else saved_panels.get(LEADERBOARD_PATH),
+        "previous_news": None if args.require_live else saved_panels.get(COMPANIES_PATH),
+    }
+    try:
+        board, companies = compile_panels(cache, **options)
+    except (TypeError, KeyError, ValueError, OSError) as error:
+        if not args.published_site or args.require_live:
+            raise
+        print(f"::warning::AIHOT 模型面板暂未能编译（{type(error).__name__}），沿用可核对的线上板块。")
+        board, companies = compile_panels(None, **options)
     if cache is not None:
         for note in sorted(set(cache.messages)):
             print(note)
@@ -637,6 +785,10 @@ def main():
             print(f"::warning::AIHOT 榜单与公司动态缓存未保存（{type(error).__name__}）。")
     atomic_json(args.output / LEADERBOARD_PATH, board)
     atomic_json(args.output / COMPANIES_PATH, companies)
+    if args.published_site and (output := os.getenv("GITHUB_OUTPUT")):
+        changed = changed_on_public_site(board, previous_board) or changed_on_public_site(companies, previous_news)
+        with open(output, "a", encoding="utf-8") as stream:
+            stream.write(f"changed={'true' if changed else 'false'}\n")
     print(f"AIHOT 模型榜 {board['status']}，"
           f"{sum(category['shownCount'] for category in board['categories'])} 条；"
           f"公司动态 {companies['status']}，"
