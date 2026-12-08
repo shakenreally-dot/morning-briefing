@@ -146,7 +146,10 @@ def valid_article(article: dict) -> bool:
         return False
     if kind == "limited":
         return bool(article.get("limitation")) and not paragraphs
-    if not article["guide"] or not valid_sources(article.get("guideSources")):
+    is_aihot = article.get("bodyProvider") == "aihot" and aihot_item_path(article.get("detailUrl"))
+    if not article["guide"] and not is_aihot:
+        return False
+    if article["guide"] and not valid_sources(article.get("guideSources")):
         return False
     if not paragraphs and kind != "brief":
         return False
@@ -217,23 +220,24 @@ def aihot_story_link(story, index, previous=None) -> tuple[str, str]:
     return "", ""
 
 
-def aihot_reading(story: dict, detail: dict) -> dict | None:
-    curated = story.get("curation") or {}
-    blocks = detail.get("bodyBlocks")
+def aihot_reading(detail: dict) -> dict | None:
     if not detail:
         return None
+    blocks = detail.get("bodyBlocks") or []
     original = detail.get("originalUrl") or detail["detailUrl"]
-    source = {"name": detail["sourceName"], "url": original, "locator": visible_text(story.get("title"))}
-    guide = detail.get("guide") or visible_text(curated.get("summary")) or visible_text(story.get("title"))
-    guide_sources = detail.get("guideSources") or [source]
-    paragraphs = [{"text": text, "sources": block["sources"]} for block in blocks or [] if (text := detail_block_text(block))]
+    guide_sources = detail.get("guideSources") or []
+    paragraphs = [{"text": text, "sources": block["sources"]} for block in blocks if (text := detail_block_text(block))]
     article = {**detail, "bodyType": "licensed" if blocks else "brief", "method": "editor-reviewed", "bodyProvider": "aihot",
-               "sourceUrl": original, "guide": guide, "guideSources": guide_sources,
-               "guideByline": detail.get("guideByline") or "AIHOT", "paragraphs": paragraphs}
-    if not blocks:
-        article["limitation"] = "AIHOT 此条目提供导读和原文入口，可在发布方页面阅读全文。"
-
+               "sourceUrl": original, "guide": detail.get("guide") or "", "guideSources": guide_sources,
+               "paragraphs": paragraphs}
     return article if valid_article(article) else None
+
+
+def aihot_reference_only(item_url, story):
+    original = (story.get("authority") or {}).get("url")
+    return {"detailUrl": item_url, "sourceUrl": original or item_url, "bodyProvider": "aihot",
+            "bodyType": "brief", "method": "editor-reviewed", "readingKind": "aihot-unavailable",
+            "guide": "", "guideSources": [], "byline": "AIHOT", "paragraphs": []}
 
 
 def version(story: dict) -> str:
@@ -243,59 +247,33 @@ def version(story: dict) -> str:
 
 
 def newsroom_brief(story: dict, *, archived: bool = False) -> dict | None:
-    """Publish the newsroom's own saved copy, keeping its origin and source links visible."""
+    """Reuse the newsroom's own edited lead and direct sources without adding a body."""
     refs = collect_refs(story)
-    if not refs:
+    if not refs or not (archived or story.get("summaryEdited")):
         return None
-    curation = story.get("curation") or {}
-    curated_url = curation.get("url") or ""
-    curator_summary = visible_text(curation.get("summary"))
-    if archived or story.get("summaryEdited"):
-        copy = visible_text(story.get("summary"))
-        method = "archive-brief" if archived else "newsroom-brief"
-        byline = "晨间简报 · 原刊要点" if archived else "晨间简报 · 已编订要点"
-    elif curator_summary and re.fullmatch(r"https://aihot\.news/items/[A-Za-z0-9_-]+/?", curated_url):
-        copy, method, byline = curator_summary, "curated-brief", "AIHOT · 精选要点"
-        refs = [{"url": curated_url, "name": "AIHOT 精选", "locator": curation.get("angle") or copy[:25]}]
-    else:
-        title, excerpt = visible_text(story.get("title")), visible_text(story.get("publisherExcerpt"))
-        paragraphs = []
-        original = (story.get("authority") or {}).get("url")
-        if excerpt and good_url(original):
-            publisher = next((r for r in refs if r["url"] == original), None)
-            if publisher:
-                paragraphs.append({"text": "原报道短摘：“" + excerpt + "”", "sources": [{**publisher, "locator": excerpt}]})
-        for node in story.get("evidenceTimeline") or []:
-            if (node.get("kind") != "background" or not good_url(node.get("url"))
-                    or not node.get("text") or not node.get("locator")
-                    or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", node.get("date", ""))):
-                continue
-            text = node["text"].removeprefix("当日公开报道：")
-            if compact(text) == compact(title):
-                continue
-            paragraphs.append({"text": f'{node["date"]} 的相关报道：{text}', "sources": [
-                {"name": urlparse(node["url"]).hostname, "url": node["url"], "locator": node["locator"]}]})
-        if not paragraphs or not title:
-            return None
-        return {"bodyType": "brief", "method": "source-brief", "byline": "来源消息",
-                "guide": title, "guideSources": refs, "sourceUrl": original if good_url(original) else refs[0]["url"],
-                "paragraphs": paragraphs[:4]}
+    copy = visible_text(story.get("summary"))
     if not copy or compact(copy) == compact(story.get("title") or ""):
         return None
-    sentences = [
-        match[0].strip() for match in re.finditer(r"[^。！？；]+(?:[。！？；]+[”’」』]?|$)", copy)
-        if match[0].strip()
-    ] or [copy]
-    guide, *details = dict.fromkeys(sentences)
-    paragraphs = []
-    for sentence in details:
-        if paragraphs and len(paragraphs[-1]) < 42 and len(paragraphs[-1]) + len(sentence) <= 115:
-            paragraphs[-1] += sentence
-        else:
-            paragraphs.append(sentence)
-    return {"bodyType": "brief", "method": method, "byline": byline,
-            "guide": guide, "guideSources": refs, "sourceUrl": refs[0]["url"],
-            "paragraphs": [{"text": part, "sources": refs} for part in paragraphs]}
+    sentences = [match[0].strip() for match in re.finditer(r"[^。！？；]+(?:[。！？；]+[”’」』]?|$)", copy)
+                 if match[0].strip()] or [copy]
+    return {"bodyType": "brief", "method": "archive-brief" if archived else "newsroom-brief",
+            "byline": "晨间简报 · 原刊要点" if archived else "晨间简报 · 已编订要点",
+            "readingKind": "记者导读", "guide": "".join(dict.fromkeys(sentences)),
+            "guideSources": refs, "sourceUrl": refs[0]["url"], "paragraphs": []}
+
+
+def project_verified_guide(article: dict, *, text=None, references=None, original=None) -> dict:
+    """Project independently reviewed reporting into one sourced lead, with no body."""
+    if article.get("bodyType") == "licensed" or article.get("bodyProvider") == "aihot":
+        return article
+    guide = visible_text(text if text is not None else article.get("guide"))
+    refs = references if references is not None else article["guideSources"]
+    unique = {(ref["url"], visible_text(ref.get("locator"))): ref for ref in refs}
+    result = {key: article[key] for key in ("method", "byline", "inputHash", "claimCheckVersion", "evidenceType")
+              if key in article}
+    result.update(bodyType="brief", readingKind="记者导读", guide=guide, guideSources=list(unique.values()),
+                  sourceUrl=original or article.get("sourceUrl") or refs[0]["url"], paragraphs=[])
+    return result
 
 
 def limited(story: dict, attempted: bool) -> dict:
@@ -308,30 +286,6 @@ def limited(story: dict, attempted: bool) -> dict:
     return {"guide": guide, "guideSources": refs, "bodyType": "limited",
             "paragraphs": [], "byline": "来源消息", "limitation": warning,
             **({"sourceUrl": refs[0]["url"]} if refs else {})}
-
-
-def curated_reading(story: dict, library: dict) -> dict | None:
-    curation = story.get("curation") or {}
-    ref = urlparse(curation.get("url") or "")
-    key = re.fullmatch(r"/items/([A-Za-z0-9_-]+)/?", ref.path)
-    if ref.hostname != "aihot.news" or not key:
-        return None
-    review = library.get(key[1]) or {}
-    sources, paragraphs = review.get("sources"), review.get("paragraphs")
-    if not isinstance(sources, list) or not sources or not isinstance(paragraphs, list):
-        return None
-    if not all(isinstance(r, dict) and r.get("locator") and r.get("name") and good_url(r.get("url"))
-               for r in sources):
-        return None
-    lines = [visible_text(p) for p in paragraphs if isinstance(p, str) and visible_text(p)]
-    if len(lines) < 2:
-        return None
-    guide = visible_text(story.get("summary"))
-    if not guide or guide in lines:
-        guide = lines.pop(0)
-    return {"guide": guide, "guideSources": sources, "bodyType": "synthesis",
-            "paragraphs": [{"text": line, "sources": sources} for line in lines],
-            "byline": EDITOR_BYLINE, "sourceUrl": sources[0]["url"], "method": "editor-reviewed"}
 
 
 def verified_research(story: dict) -> dict | None:
@@ -354,17 +308,14 @@ def verified_research(story: dict) -> dict | None:
     if not main_locator or not all(reasons) or len(locators) < len(reasons) or not all(locators[:len(reasons)]):
         return None
     evidence = {"name": name, "url": url, "locator": main_locator}
-    rows = [{"text": judgment, "sources": [evidence], "role": "judgment"}]
-    for reason, locator in zip(reasons, locators):
-        rows.append({"text": reason, "sources": [{**evidence, "locator": locator}], "role": "reason"})
     issuer, separator, conclusion = visible_text(story.get("title")).partition("：")
     rationale = reasons[0].rstrip("。！？")
     guide = f"{issuer}的判断是{conclusion.rstrip('。！？')}，主要依据之一是{rationale}。" if separator else (
         f"{judgment.rstrip('。！？')}。支撑这一判断的因素包括{rationale}。"
     )
     reason_ref = {**evidence, "locator": locators[0]}
-    return {"guide": guide, "guideSources": [evidence, reason_ref], "bodyType": "synthesis", "paragraphs": rows,
-            "byline": EDITOR_BYLINE, "sourceUrl": url, "evidenceType": evidence_type, "method": "verified-research"}
+    return project_verified_guide({"guide": guide, "guideSources": [evidence, reason_ref], "byline": EDITOR_BYLINE,
+                                   "sourceUrl": url, "evidenceType": evidence_type, "method": "verified-research"})
 
 
 @lru_cache(maxsize=180)
@@ -693,7 +644,6 @@ def build(day: str, public: Path = PUBLIC_DATA, config=None, *, refresh: bool = 
         if valid_article(article) and (article.get("method") not in {"verified-synthesis", "verified-guide"}
                                        or article.get("claimCheckVersion") == CLAIM_CHECK_VERSION)
     }
-    curated = read_json(public.parent.parent / "data" / "aihot-reading.json", {})
     by_id = {item["id"]: item for item in edition["events"]}
     research_feed = read_json(public / "workbench" / "research" / (day + ".json"), {}) or {}
     if research_feed.get("date") == day:
@@ -716,41 +666,27 @@ def build(day: str, public: Path = PUBLIC_DATA, config=None, *, refresh: bool = 
                 or old.get("inputHash") not in {None, version(story)}):
             existing.pop(sid, None)
             old = None
-        if detail_cache is not None and not (old and old["bodyType"] == "licensed" and old.get("bodyProvider") != "aihot"):
-            item_url, expected = aihot_story_link(story, originals, old)
-            if item_url:
+        item_url, expected = aihot_story_link(story, originals, old)
+        if item_url:
+            if detail_cache is not None:
                 if item_url not in details:
                     publisher = story.get("authority") or {}
                     details[item_url] = read_published_item(detail_cache, item_url, publisher.get("label", ""))
                 detail = details[item_url]
-                if detail and (not expected or detail.get("originalUrl") == expected) and (upstream := aihot_reading(story, detail)):
-                    if upstream["bodyType"] == "licensed":
-                        articles[sid] = {**upstream, "inputHash": version(story)}
-                        continue
-                    report = verified_research(story)
-                    if old and old["bodyType"] == "synthesis":
-                        report = old
-                    if report:
-                        upstream.update(bodyType="synthesis", readingKind="local-synthesis", paragraphs=report["paragraphs"],
-                                        byline=report["byline"], bodyProvider="briefing")
-                    articles[sid] = upstream
+                if detail and (not expected or detail.get("originalUrl") == expected) and (upstream := aihot_reading(detail)):
+                    articles[sid] = {**upstream, "inputHash": version(story)}
                     continue
-            if old and old.get("bodyProvider") == "aihot":
                 record = detail_cache.entries.get(aihot_item_path(item_url), {})
-                if (item_url == old.get("detailUrl") and not record.get("gone")
-                        and (record.get("failures") or detail_cache.now < detail_cache.state.get("pauseUntil", 0))):
-                    articles[sid] = old
-                    continue
-                existing.pop(sid, None)
-                old = None
-                if updates_only and sid in morning_ids:
-                    articles[sid] = newsroom_brief(story) or limited(story, attempted=True)
-                    continue
-        waiting = old and old.get("readStatus") == "pending-model"
-        featured = curated_reading(story, curated)
-        if featured and not (old and old.get("method") == "editor-reviewed" and old["bodyType"] != "limited"):
-            articles[sid] = featured
+                unavailable = not record.get("gone") and (record.get("failures")
+                              or detail_cache.now < detail_cache.state.get("pauseUntil", 0))
+            else:
+                unavailable = True
+            if unavailable and old and old.get("bodyProvider") == "aihot" and old.get("detailUrl") == item_url:
+                articles[sid] = old
+            else:
+                articles[sid] = aihot_reference_only(item_url, story)
             continue
+        waiting = old and old.get("readStatus") == "pending-model"
         if updates_only and sid in morning_ids and not waiting:
             if old and old["bodyType"] == "limited":
                 articles[sid] = {**old, **{key: value for key, value in limited(story, attempted=True).items()
@@ -876,7 +812,7 @@ def main() -> None:
         for day in args.date:
             bundle = build(day, config=config, refresh=args.refresh, updates_only=args.updates_only, detail_cache=detail_cache)
             articles = list(bundle["articles"].values())
-            print(day, "站内阅读", len(articles), "条，完整正文", sum(row["bodyType"] in {"synthesis", "licensed"} for row in articles),
+            print(day, "站内阅读", len(articles), "条，完整正文", sum(row["bodyType"] == "licensed" for row in articles),
                   "条，简报", sum(row["bodyType"] == "brief" for row in articles), "条")
     finally:
         if detail_cache is not None:

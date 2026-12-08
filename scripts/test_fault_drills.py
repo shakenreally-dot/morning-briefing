@@ -181,8 +181,8 @@ class IsolatedFaultDrillsTest(unittest.TestCase):
             self.assertEqual(len(saved_cache[day]), 6)
             published = json.loads((base / "updates" / f"{day}.json").read_text())["events"][0]
             brief = daily_reading.newsroom_brief(published)
-            self.assertEqual(brief["guide"], "海关公布最新出口数据。")
-            self.assertEqual(brief["paragraphs"][0]["text"], "报告同时列出了当月进口的变化。")
+            self.assertEqual(brief["guide"], "海关公布最新出口数据。报告同时列出了当月进口的变化。")
+            self.assertEqual(brief["paragraphs"], [])
             self.assertEqual(morning_path.read_bytes(), original)
 
     def test_intraday_blocks_english_only_breaking_title(self):

@@ -108,6 +108,23 @@ class DailyReadingTests(unittest.TestCase):
         self.assertNotIn("Unedited", result["raw"]["guide"])
         self.assertEqual(result["edited"]["bodyType"], "brief")
 
+    def test_projected_editor_brief_keeps_one_lead_and_deduplicates_source_locators(self):
+        archived = prepared()
+        ref = {"name": "原刊", "url": SOURCE, "locator": "背景定位"}
+        another = {**ref, "locator": "新进展定位"}
+        projected = reading.project_verified_guide(
+            archived, text="此前措施处于试行阶段。\n原发布方披露已扩大适用范围。",
+            references=[ref, ref, another], original=SOURCE)
+        self.assertEqual(projected["guide"], "此前措施处于试行阶段。 原发布方披露已扩大适用范围。")
+        self.assertEqual(projected["guideSources"], [ref, another])
+        self.assertEqual(projected["paragraphs"], [])
+        self.assertEqual(projected["bodyType"], "brief")
+        self.assertEqual(projected["sourceUrl"], SOURCE)
+        self.assertEqual(archived["bodyType"], "synthesis")
+        self.assertTrue(archived["paragraphs"])
+        licensed = licensed_article()
+        self.assertEqual(reading.project_verified_guide(licensed, text="编辑导读"), licensed)
+
     def test_official_short_announcement_keeps_the_operational_table(self):
         page = "<p>中国人民银行以固定利率、数量招标方式向参与机构提供了隔夜资金。</p>" + (
             "<table><tr><td>投标量</td><td>中标量</td></tr><tr><td>3045亿元</td><td>3045亿元</td></tr></table>")
@@ -138,9 +155,11 @@ class DailyReadingTests(unittest.TestCase):
         self.assertIn("供应偏紧", article["guide"])
         self.assertIn("库存仍偏低", article["guide"])
         self.assertNotIn("媒体转述", article["guide"])
-        self.assertNotEqual(article["guide"], article["paragraphs"][0]["text"])
+        self.assertEqual(article["bodyType"], "brief")
+        self.assertEqual(article["readingKind"], "记者导读")
+        self.assertEqual(article["paragraphs"], [])
         self.assertEqual(article["evidenceType"], "媒体转述")
-        self.assertEqual([p["role"] for p in article["paragraphs"]], ["judgment", "reason"])
+        self.assertEqual([source["locator"] for source in article["guideSources"]], ["产能继续收缩", "库存仍偏低"])
 
     def test_unverified_research_is_limited_without_model_guess(self):
         self.save_issue([story("research", section="A3",
@@ -435,7 +454,8 @@ class DailyReadingTests(unittest.TestCase):
         reading.write_json(self.path, {"date": DAY, "articles": {"independent": licensed_article()}})
         cache = AihotCache(self.public / "cache.json")
         detail = {"detailUrl": item, "originalUrl": SOURCE, "sourceName": "授权原刊", "byline": "授权作者",
-                  "guide": "AIHOT 原有导读", "licenseName": "页面转载授权", "licenseEvidenceUrl": item,
+                  "guide": "AIHOT 原有导读", "guideSources": [{"name": "AIHOT", "url": item}],
+                  "licenseName": "页面转载授权", "licenseEvidenceUrl": item,
                   "licenseEvidenceLocator": "正文", "bodyBlocks": [{"kind": "paragraph", "text": "授权正文",
                   "sources": [{"name": "AIHOT", "url": item, "locator": "正文"}]}]}
         with patch("workbench_features.read_published_item", return_value=detail) as get:
@@ -443,7 +463,8 @@ class DailyReadingTests(unittest.TestCase):
         get.assert_called_once()
         self.assertEqual(result["morning"]["bodyType"], "licensed")
         self.assertEqual(result["hourly"]["bodyType"], "licensed")
-        self.assertEqual(result["independent"], licensed_article())
+        self.assertEqual(result["independent"]["bodyProvider"], "aihot")
+        self.assertEqual(result["independent"]["paragraphs"], result["morning"]["paragraphs"])
         self.assertNotIn("detailUrl", result["wrong"])
 
         cache.entries["/items/exact"] = {"failures": 1}
@@ -461,19 +482,24 @@ class DailyReadingTests(unittest.TestCase):
         item = "https://aihot.news/items/api-item"
         api = [{"selected": True, "links": {"aihot": item, "original": SOURCE}}]
         cache = AihotCache(self.public / "cache.json")
+        reading.write_json(self.path, {"date": DAY, "articles": {"story": prepared()}})
         guide = {"detailUrl": item, "originalUrl": SOURCE, "sourceName": "原刊",
-                 "byline": "AIHOT", "guide": "实际内容与进展", "reason": "独立的推荐理由"}
+                 "byline": "AIHOT", "guide": "实际内容与进展", "reason": "独立的推荐理由",
+                 "guideSources": [{"name": "AIHOT", "url": item, "locator": "AI 导读"}]}
         with (patch("workbench_features.selected_items", return_value=iter(api)),
               patch("workbench_features.read_published_item", return_value=guide) as get):
             result = reading.build(DAY, self.public, detail_cache=cache)["articles"]["story"]
         get.assert_called_once()
         self.assertEqual(result["guide"], guide["guide"])
         self.assertEqual(result["reason"], guide["reason"])
+        self.assertEqual(result["paragraphs"], [])
+        self.assertNotIn("limitation", result)
         self.assertEqual(result["sourceUrl"], SOURCE)
         with (patch("workbench_features.selected_items", return_value=iter(api)),
               patch("workbench_features.read_published_item", return_value={**guide, "originalUrl": SOURCE + "/other"})):
             result = reading.build(DAY, self.public, detail_cache=cache)["articles"]["story"]
-        self.assertNotIn("detailUrl", result)
+        self.assertEqual(result["readingKind"], "aihot-unavailable")
+        self.assertEqual(result["guide"], "")
 
 
 if __name__ == "__main__":
