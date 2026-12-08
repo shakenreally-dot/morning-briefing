@@ -150,6 +150,26 @@ def impact_key(story):
             story.get('score', 0), story.get('published', ''))
 
 
+def front_page_ids(stories):
+    """Select up to ten distinct news stories, in existing desk value order."""
+    from event_editor import match_story
+
+    ranked = sorted(stories, key=lambda story: story['id'])
+    ranked.sort(key=impact_key, reverse=True)
+    selected, identities = [], set()
+    for story in ranked:
+        if story.get('section') == 'A3':
+            continue
+        keys = {story['id'], story.get('eventId'), *(story.get('aliases') or ())} - {None, ''}
+        if keys & identities or (selected and match_story(story, selected)['relation'] == 'same'):
+            continue
+        selected.append(story)
+        identities.update(keys)
+        if len(selected) == 10:
+            break
+    return [story['id'] for story in selected]
+
+
 def model_relation(story, other):
     left, right = (s.get('newsJudgment') or {} for s in (story, other))
     if not left.get('series') or left['series'] != right.get('series'):

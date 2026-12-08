@@ -2,6 +2,7 @@
 import unittest
 
 from editorial_archive import DATA, check_edition, load
+from news_desk import front_page_ids, impact_key
 
 
 class EditorialPublicationTest(unittest.TestCase):
@@ -46,6 +47,24 @@ class EditorialPublicationTest(unittest.TestCase):
         for path in sorted((DATA / "editorial").glob("*.json")):
             with self.subTest(path=path.name):
                 check_edition(load(path))
+
+    def test_current_front_page_caps_and_keeps_archived_aliases_and_details(self):
+        issue = load(DATA / "editorial/2026-12-08.json")
+        front = issue["frontPageIds"]
+        self.assertEqual(10, len(front))
+        self.assertEqual(front, front_page_ids(reversed(issue["events"])))
+        by_id = {story["id"]: story for story in issue["events"]}
+        ranking = [impact_key(by_id[key]) for key in front]
+        self.assertEqual(ranking, sorted(ranking, reverse=True))
+        self.assertIn("4331e57472120afe", front)
+        self.assertNotIn("6bc9227e24e3d41f", front)
+        self.assertIn("6bc9227e24e3d41f", by_id)
+        self.assertGreater(len(issue["events"]), len(front))
+
+    def test_preview_or_future_front_page_skips_research_without_padded_stories(self):
+        research = {"id": "report", "section": "A3", "importance": 5}
+        news = {"id": "news", "section": "B1", "importance": 3}
+        self.assertEqual(["news"], front_page_ids([research, news]))
 
 
 if __name__ == "__main__":

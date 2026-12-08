@@ -24,7 +24,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-from aihot_feed import allowed_text, homepage_marks
+from aihot_feed import aihot_item_path, attributed_details, detail_block_text, homepage_marks, published_detail
 from event_editor import match_story, story_sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,7 @@ MAX_RESPONSE = 2_500_000
 STALE_SECONDS = 6 * 60 * 60
 MAX_AI_FEATURES = 5
 RECENT_EDITIONS = 7
+INTRADAY_MIN_VALUE = 4
 MAX_EDITORIAL_AGE = timedelta(days=3)
 BEIJING = timezone(timedelta(hours=8))
 TIMELINE_REPORTS = 10
@@ -223,9 +224,9 @@ class AihotCache:
             return record.get("payload")
         return None
 
-    def _fallback(self, route: str, record: dict):
+    def _fallback(self, route: str, record: dict, *, required: bool = True):
         value = self._saved(record)
-        if value is None and not record.get("gone"):
+        if required and value is None and not record.get("gone"):
             self.unavailable.add(route)
         return value
 
@@ -246,16 +247,17 @@ class AihotCache:
             interval = re.search(r"(?:^|[, ])max-age=(\d+)", cache_control)
         return max(60, int(interval[1])) if interval else 60
 
-    def fetch(self, route: str, *, detail: bool = False, accept: str = "application/json", decode=None):
+    def fetch(self, route: str, *, detail: bool = False, accept: str = "application/json", decode=None,
+              required: bool = True):
         old = self.entries.get(route, {})
         if self.now < max(old.get("checkAfter", 0), self.state.get("pauseUntil", 0)):
-            return self._fallback(route, old)
+            return self._fallback(route, old, required=required)
         headers = {"Accept": accept, "Accept-Encoding": "gzip", "User-Agent": AIHOT_AGENT}
         if old.get("etag"):
             headers["If-None-Match"] = old["etag"]
         request = Request(AIHOT + route, headers=headers)
         try:
-            with self.opener(request, timeout=15) as response:
+            with self.opener(request, timeout=15 if required else 5) as response:
                 raw = response.read(MAX_RESPONSE + 1)
                 if len(raw) > MAX_RESPONSE:
                     raise ValueError("response exceeds limit")
@@ -301,7 +303,7 @@ class AihotCache:
                 self.state["pauseUntil"] = max(self.state.get("pauseUntil", 0), self.now + backoff)
             elif code in (401, 403, 451):
                 self.entries.pop(route, None)
-                self.messages.append(f"AIHOT 资源已限制（{code}）")
+                self.messages.append(f"AIHOT {'资源' if required else '条目详情'}已限制（{code}）")
                 return None
             self.messages.append(f"AIHOT 暂时未能更新（HTTP {code}）")
         except (URLError, OSError, ValueError) as error:
@@ -309,7 +311,7 @@ class AihotCache:
         tries = old.get("failures", 0) + 1
         old.update(failures=tries, checkAfter=self.now + min(3600, 60 * 2 ** min(tries - 1, 6)))
         self.entries[route] = old
-        return self._fallback(route, old)
+        return self._fallback(route, old, required=required)
 
     def save(self):
         active = {
@@ -526,7 +528,6 @@ def edition_reading_by_url(data):
 
 def add_homepage_context(cache, tech, articles, data):
     page = cache.fetch("/", accept="text/html", decode=homepage_marks) or {}
-    texts = cache.fetch("/feed/full.xml", accept="application/rss+xml", decode=allowed_text) or {}
     times = page.get("times", {})
     reviewed = read_json(ROOT / "data" / "aihot-reading.json", {})
     for event in tech:
@@ -545,6 +546,16 @@ def add_homepage_context(cache, tech, articles, data):
         if at:
             anchors[key] = article["timelineAt"] = stamp(at)
             article["timeBasis"] = "timeline"
+        detail = read_published_item(cache, article.get("sourceUrl"), _original_source_name(article))
+        if detail:
+            article.update(detail)
+            if article.get("bodyBlocks"):
+                article["overview"] = "\n\n".join(detail_block_text(block) for block in article["bodyBlocks"]
+                                                   if block["kind"] != "image")
+                photo = next((block["photo"] for block in article["bodyBlocks"] if block["kind"] == "image"), None)
+                if photo:
+                    article.setdefault("media", photo)
+                continue
         for ref in article["sources"]:
             local = local_readings.get(url_key(ref["url"]))
             if local and not article.get("overview") and (not edit or matches_review):
@@ -553,9 +564,6 @@ def add_homepage_context(cache, tech, articles, data):
                 article["byline"] = "晨间简报编辑部"
                 article["readingKind"] = "local-synthesis"
                 break
-        if key in texts and not article.get("overview"):
-            article["overview"] = texts[key]
-            article["readingKind"] = "syndicated"
         context = plain(edit.get("context"))
         if context and matches_review and not article.get("overview"):
             article["overview"] = article["summary"] + "\n\n" + context
@@ -568,7 +576,22 @@ def add_homepage_context(cache, tech, articles, data):
             article["sources"] = references([*refs, *article["sources"]])
             article["byline"] = "晨间简报编辑部"
             article["readingKind"] = "editor-reviewed"
+        if not article.get("overview") and article.get("guide"):
+            article["overview"] = article["guide"]
     cache.state["timelineAnchors"] = anchors
+
+
+def read_published_item(cache, url, original_name="") -> dict:
+    route = aihot_item_path(url)
+    detail = cache.fetch(route, accept="text/html", decode=published_detail, required=False) if route else None
+    if not detail or detail.get("detailUrl") != AIHOT + route:
+        return {}
+    return attributed_details(detail, original_name)
+
+
+def _original_source_name(article: dict) -> str:
+    return next((ref["name"] for ref in article.get("sources", []) if
+                 urlsplit(ref.get("url") or "").hostname != "aihot.news"), "")
 
 
 @dataclass
@@ -841,7 +864,7 @@ def editorial_articles(data: Path, as_of: date | None, features: list[dict]) -> 
     for story, sources in collected:
         day = story["issueDate"]
         identity = {story["id"], story.get("eventId"), *(story.get("aliases") or ())} - {None}
-        if story["section"] != "A2" or per_day.get(day, 0) >= 4 or identity & seen:
+        if story.get("updateKind") or story["section"] != "A2" or per_day.get(day, 0) >= 4 or identity & seen:
             continue
         if _number((story.get("newsJudgment") or {}).get("impact", story.get("importance"))) < 3:
             continue
@@ -860,13 +883,101 @@ def editorial_articles(data: Path, as_of: date | None, features: list[dict]) -> 
     return output
 
 
+def _story_identity(story):
+    return {story.get("id"), story.get("eventId"), *(story.get("aliases") or ())} - {None, ""}
+
+
+def _original_urls(sources):
+    return {url_key(ref["url"]) for ref in sources if hyperlink(ref.get("url"))
+            and urlsplit(ref["url"]).hostname not in {"aihot.news", "www.aihot.news"}}
+
+
+def intraday_articles(data: Path, existing: list[dict], as_of: date | None = None) -> list[dict]:
+    """Project high-value, timestamped updates into the rolling article timeline."""
+    upstream_urls = _original_urls(
+        ref for entry in existing if entry.get("origin") == "aihot" and entry.get("format") == "article"
+        for ref in maps(entry.get("sources"))
+    )
+    rows, seen_ids, seen_urls = [], set(), set()
+    for day in recent_edition_dates(data, as_of):
+        raw = read_json(data / "issues" / f"{day}.json", {})
+        edition = read_json(data / "editorial" / f"{day}.json", {})
+        for article in maps(raw.get("events")) + maps(edition.get("events")):
+            seen_ids.update(_story_identity(article))
+            seen_urls.update(_original_urls(story_sources(article)))
+
+        sheet = read_json(data / "updates" / f"{day}.json", {})
+        cutoff = datetime.combine(date.fromisoformat(day) + timedelta(days=1), time.min, BEIJING)
+        candidates = []
+        for story in maps(sheet.get("events")):
+            kind = story.get("updateKind")
+            if kind not in {"breaking", "development", "supplement"} or story.get("section") not in {"A2", "B1", "C1"}:
+                continue
+            value = max(_number((story.get("newsJudgment") or {}).get("impact")), _number(story.get("importance")))
+            published = moment(story.get("published")) if story.get("exact_time") is True else None
+            added = moment(story.get("addedAt"))
+            use_added = added is not None and (kind == "supplement" or published is None)
+            at = added if use_added else published
+            if (value < INTRADAY_MIN_VALUE or not at or at >= cutoff or (added and added >= cutoff)
+                    or not plain(story.get("id")) or not plain(story.get("title")) or not plain(story.get("summary"))):
+                continue
+            source_rows = [*story_sources(story), *maps((sheet.get("sourceAdditions") or {}).get(story["id"]))]
+            if as_of is not None:
+                source_rows = [ref for ref in source_rows if _known_by(ref, cutoff)]
+            sources = references(source_rows)
+            urls = _original_urls(sources)
+            if not urls:
+                continue
+            stage = Stage(dict(story, issueDate=day), sources)
+            item = {
+                "id": f"briefing-article-{story['id']}", "format": "article", "origin": "briefing",
+                "category": "科技" if story["section"] == "B1" else CATEGORIES[story["section"]],
+                "title": stage.title, "summary": story["summary"], "sources": stage.reader_sources(),
+                "canonical": stage.canonical, "timelineAt": stamp(at), "updatedAt": stamp(at),
+                "timeBasis": "discovered" if use_added else "published", "exactTime": True,
+                "newsValue": value, "region": story.get("region", ""), "intraday": True,
+            }
+            if published:
+                item["publishedAt"] = stamp(published)
+            if story.get("media"):
+                item["media"] = story["media"]
+            candidates.append((item, _story_identity(story), urls))
+
+        candidates.sort(key=lambda row: row[0]["id"])
+        candidates.sort(key=lambda row: (row[0]["newsValue"], row[0]["timelineAt"]), reverse=True)
+        for item, identities, urls in candidates:
+            if identities & seen_ids or urls & seen_urls:
+                continue
+            seen_ids.update(identities)
+            seen_urls.update(urls)
+            if not urls & upstream_urls:
+                rows.append(item)
+
+    rows.sort(key=lambda row: row["id"])
+    return sorted(rows, key=lambda row: row["timelineAt"], reverse=True)
+
+
+def with_intraday(data: Path, payload: dict, as_of: date | None = None) -> dict:
+    events = [item for item in payload["events"]
+              if not item.get("intraday") and not (item.get("format") == "article"
+                                                   and (item.get("canonical") or {}).get("kind") == "update")]
+    local = intraday_articles(data, events, as_of)
+    if events == payload["events"] and not local:
+        return payload
+    local_ids = {item["id"] for item in local}
+    events = [item for item in events if item["id"] not in local_ids] + local
+    return {**payload, "events": events,
+            "updatedAt": max((item.get("updatedAt", "") for item in events), default="")}
+
+
 def attach_local_aihot_photos(events: list[dict], data: Path, as_of: date | None) -> None:
     photos = {}
     for day in recent_edition_dates(data, as_of):
         for folder in ("issues", "editorial", "updates"):
             for story in maps(read_json(data / folder / f"{day}.json", {}).get("events")):
                 media = story.get("media")
-                if not isinstance(media, dict) or not media.get("src"):
+                if (not isinstance(media, dict) or not media.get("src") or not media.get("rightsLabel")
+                        or not hyperlink(media.get("rightsUrl"))):
                     continue
                 source = hyperlink(media.get("sourceUrl") or (story.get("authority") or {}).get("url"))
                 if source:
@@ -903,7 +1014,7 @@ def build(data: Path, cache: AihotCache | None, as_of: date | None = None) -> di
     events = sorted([*news, *tech], key=rank, reverse=True)
     events.extend(sorted(articles, key=lambda event: event.get("timelineAt") or event["updatedAt"], reverse=True))
     updated = max((event["updatedAt"] for event in events), default="")
-    return {"updatedAt": updated, "events": events}
+    return with_intraday(data, {"updatedAt": updated, "events": events}, as_of)
 
 
 def main():
@@ -912,11 +1023,18 @@ def main():
     command.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     command.add_argument("--data", type=Path, default=DATA, help="Existing published news data directory")
     command.add_argument("--briefing-only", action="store_true", help="Read only the site's own edition archive")
+    command.add_argument("--merge-local", action="store_true", help="Refresh the intraday timeline in an existing feature snapshot")
     command.add_argument("--as-of", type=date.fromisoformat, help="Replay the editorial archive through this date")
     command.add_argument("--require-aihot", action="store_true", help="Exit if no AIHOT event could be verified")
     command.add_argument("--strict-refresh", action="store_true", help="Retain the published output when upstream is temporarily unavailable")
     command.add_argument("--export-reading-queue", type=Path, help="从现有精选快照导出尚缺背景解读的条目，供云端编辑核查")
     args = command.parse_args()
+    if args.merge_local:
+        snapshot = read_json(args.output, {})
+        if not isinstance(snapshot.get("events"), list):
+            command.error("先准备需要同步盘中精选的快照")
+        atomic_json(args.output, with_intraday(args.data, snapshot))
+        return
     if args.export_reading_queue:
         snapshot = read_json(args.output, {})
         if not isinstance(snapshot.get("events"), list):

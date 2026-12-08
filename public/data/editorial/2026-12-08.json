@@ -7,6 +7,18 @@
   "publish": "2026-12-08T10:00+08:00",
   "issueNumber": "第 012 期",
   "storyCount": 26,
+  "frontPageIds": [
+    "daff074dd28c05ce",
+    "4331e57472120afe",
+    "fb0da6c74acf05f7",
+    "4aa8acb69368f01f",
+    "68babb10d2d8a98f",
+    "075cc3f369a801c8",
+    "c1161beae27cd07e",
+    "1db277e961ee58c4",
+    "e247d10d144848f4",
+    "c250125c526b91c7"
+  ],
   "events": [
     {
       "id": "daff074dd28c05ce",

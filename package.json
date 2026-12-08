@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "refresh-features": "python3 scripts/workbench_features.py --cache logs/workbench-aihot-cache.json --output public/data/workbench/features.json && python3 scripts/workbench_ai_panels.py",
-    "predev": "test -s public/data/workbench/features.json && test -s public/data/workbench/leaderboard.json && test -s public/data/workbench/companies.json || npm run refresh-features",
-    "prebuild": "test -s public/data/workbench/features.json && test -s public/data/workbench/leaderboard.json && test -s public/data/workbench/companies.json || npm run refresh-features",
+    "prepare-workbench": "(test -s public/data/workbench/features.json && test -s public/data/workbench/leaderboard.json && test -s public/data/workbench/companies.json || npm run refresh-features) && python3 scripts/workbench_features.py --merge-local",
+    "predev": "npm run prepare-workbench",
+    "prebuild": "npm run prepare-workbench",
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",

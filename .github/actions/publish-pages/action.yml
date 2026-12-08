@@ -36,6 +36,7 @@ runs:
       shell: bash
       run: |
         python3 scripts/check_publication.py archive
+        python3 scripts/workbench_features.py --merge-local
         python3 scripts/check_publication.py workbench
         python3 scripts/editorial_archive.py --check
         python3 -m unittest discover -s scripts -p 'test_*.py'

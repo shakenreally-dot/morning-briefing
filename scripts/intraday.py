@@ -481,6 +481,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
             raise ValueError(f"{len(absent)} 条云端复核稿未能与本次真实来源或已处理稿件匹配")
     config = detect_llm_config() if cloud_votes is None else None
     reviewed = []
+    added_at = now.isoformat(timespec="minutes")
     for item in candidates:
         # A named, already verified flagship can be carried verbatim during a model outage.
         decision = item.get("newsJudgment") or judgment(item)
@@ -489,6 +490,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
             continue
         known = prior + morning + feed["events"]
         story = _build_base_story(item, False)
+        story["addedAt"] = added_at
         match = match_story(story, known, issue_date=day)
         previous = match["match"]
         target = feeds.get(previous.get("issueDate"), feed) if previous and match["relation"] == "same" else feed
@@ -524,7 +526,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
                         "publishedAt": story["published"], "angle": row["angle"],
                     }]
                 else:
-                    story.update(title=row["title"], summary=row["summary"], summaryEdited=True)
+                    story.update(title=row["title"], summary=row["summary"], summaryEdited=True, addedAt=added_at)
                 if relation == "independent" and match_story(story, feed["events"], issue_date=day)["relation"] != "independent":
                     continue
                 if row.get("major") is True:
@@ -533,7 +535,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
                 integrate(target, morning, story, relation, previous, major=row.get("major") is True)
                 checked.add(item["url"])
     finally:
-        save_changed_feeds(PUBLIC_DATA, feeds, old, now.isoformat(timespec="minutes"))
+        save_changed_feeds(PUBLIC_DATA, feeds, old, added_at)
         save_json(cache_path, {"reviewVersion": 2, day: sorted(checked)})
     print(f"{day} 核查 {len(candidates)} 篇候选，截至本次有 {len(feed['events'])} 条日间进展")
 

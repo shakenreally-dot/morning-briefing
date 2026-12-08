@@ -17,7 +17,7 @@ from aihot_daily_source import collect as collect_daily, dated_report, edition_c
 from aihot_feed import allowed_text, homepage_marks
 from workbench_features import (
     AIHOT, DATA, HOT, ITEMS, AihotCache, aihot_articles, aihot_features, atomic_json, build, editorial_features,
-    stable_json, _sentence_parts,
+    stable_json, with_intraday, _sentence_parts,
 )
 
 NOW = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)
@@ -78,7 +78,9 @@ class Transport:
     def __call__(self, req, timeout):
         self.calls.append(req)
         route = req.full_url.removeprefix(AIHOT)
-        source = self.values[route]
+        source = self.values.get(route, 404) if route.startswith("/items/") else self.values[route]
+        if isinstance(source, OSError):
+            raise source
         if isinstance(source, int):
             headers = Message()
             headers["Cache-Control"] = "public, max-age=60"
@@ -169,6 +171,37 @@ class AihotRefreshTest(unittest.TestCase):
         self.assertEqual(aihot_features(broken), [])
         self.assertEqual(broken.unavailable, {HOT})
 
+    def test_article_source_and_other_cards_survive_one_optional_detail_failure(self):
+        from workbench_features import read_published_item
+
+        route = "/items/item-a"
+        canonical = AIHOT + route
+        html = (
+            f'<script type="application/ld+json">{{"@type":"NewsArticle","url":"{canonical}",'
+            '"isBasedOn":"https://source.example/item-a"}</script>'
+            '<article><section><div>AI 导读</div><p>一项新结果。</p></section>'
+            '<section><div><span>正文 · AI 翻译</span><a href="/items/item-a/original">原文</a></div>'
+            '<div class="prose"><p>译文。</p><figure><img src="https://source.example/chart.png" alt="描述">'
+            '<figcaption>原图注。</figcaption></figure><ul><li>第一项</li></ul><p>下一段。</p></div></section>'
+            '<p>来源：<a href="https://source.example/item-a">原作者</a></p></article>'
+        ).encode()
+        original = self.cache(Transport(**{route: html}))
+        result = read_published_item(original, canonical)
+        self.assertEqual([block["kind"] for block in result["bodyBlocks"]], ["paragraph", "image", "list", "paragraph"])
+        self.assertEqual(result["bodyBlocks"][1]["photo"]["caption"], "原图注。")
+        self.assertEqual(result["byline"], "原作者")
+        self.assertEqual(result["translationByline"], "AIHOT · AI 翻译")
+        original.save()
+
+        failing = publication.PublicationFeatureCache(self.path)
+        failing.now = original.now + 75
+        failing.opener = Transport(**{route: TimeoutError(), "/items/item-b": 404})
+        self.assertEqual(read_published_item(failing, canonical), result)
+        self.assertEqual(read_published_item(failing, AIHOT + "/items/item-b"), {})
+        self.assertFalse(failing.incomplete())
+        self.assertTrue(failing.entries["/items/item-b"]["gone"])
+        self.assertEqual(failing.attempted, set())
+
     def test_merged_story_identity_and_news_detail_gate(self):
         rows = {"items": [
             {"id": "item-a", "storyPublicId": "event-a", "rank": 1},
@@ -230,6 +263,49 @@ class AihotRefreshTest(unittest.TestCase):
 
 
 class FeaturePublicationTest(unittest.TestCase):
+    def test_current_high_value_updates_keep_sources_and_deep_links(self):
+        feed = build(DATA, None, date(2026, 12, 8))
+        rows = [entry for entry in feed["events"] if entry.get("intraday") and entry["canonical"]["date"] == "2026-12-08"]
+        by_id = {row["canonical"]["id"]: row for row in rows}
+        export = by_id["eda531872d1441f9"]
+        self.assertEqual("2026-12-08T04:13:00Z", export["timelineAt"])
+        self.assertEqual("published", export["timeBasis"])
+        self.assertEqual("国内", export["region"])
+        self.assertEqual("海外", by_id["e939512eeb36ef72"]["region"])
+        self.assertEqual("update", export["canonical"]["kind"])
+        self.assertTrue(any("wsj.com" in source["url"] for source in export["sources"]))
+        self.assertNotIn("7fbf63e29774ad63", by_id)
+        self.assertEqual(feed, with_intraday(DATA, feed, date(2026, 12, 8)))
+
+    def test_intraday_timeline_uses_verifiable_times_and_deduplicates_upstream(self):
+        day = "2026-12-08"
+        event = {"title": "当日已完成的重大行动", "summary": "已公布正式结果。", "section": "C1",
+                 "updateKind": "breaking", "region": "海外", "newsJudgment": {"impact": 4}, "published": day}
+        def story(identifier, **fields):
+            return {**event, "id": identifier,
+                    "authority": {"url": f"https://issuer.example/{identifier}", "label": "原文"}, **fields}
+
+        with TemporaryDirectory() as temp:
+            data = Path(temp)
+            atomic_json(data / "issues.json", [{"date": day}])
+            atomic_json(data / f"updates/{day}.json", {"events": [
+                story("unknown", published=day + "T00:00+08:00"),
+                story("local", published=day + "T12:00+08:00", exact_time=True),
+                story("copy", published=day + "T09:00+08:00", exact_time=True),
+                story("supplement", updateKind="supplement", addedAt=day + "T11:01:02+08:00"),
+                story("low", newsJudgment={"impact": 3}, addedAt=day + "T20:00+08:00"),
+                story("late", addedAt="2026-12-09T00:00:01+08:00"),
+            ]})
+            upstream = {"id": "aihot-original", "origin": "aihot", "format": "article", "updatedAt": DATE,
+                        "sources": [{"url": "https://issuer.example/copy?utm_source=aihot"}]}
+            merged = with_intraday(data, {"events": [upstream]})
+            self.assertEqual([upstream], [r for r in merged["events"] if not r.get("intraday")])
+            rows = [row for row in merged["events"] if row.get("intraday")]
+            self.assertEqual(["local", "supplement"], [r["canonical"]["id"] for r in rows])
+            self.assertEqual(["published", "discovered"], [r["timeBasis"] for r in rows])
+            self.assertEqual("2026-12-08T03:01:02Z", rows[1]["timelineAt"])
+            self.assertNotIn("publishedAt", rows[1])
+
     def test_compare_to_live_bytes_and_retain_them_on_a_partial_fetch(self):
         payload = {"updatedAt": DATE, "events": [{"id": "first", "origin": "aihot", "hotRank": 1}]}
         live = stable_json({**payload, "aihotStatus": "available"})
@@ -368,7 +444,8 @@ class PublishedHistoryTest(unittest.TestCase):
         original = "https://publisher.example/news/ferry?id=12"
         other = "https://publisher.example/news/ferry?id=13"
         photo = {"kind": "photo", "src": "./media/today.jpg", "caption": "渡轮停靠在码头",
-                 "credit": "刊发媒体", "sourceUrl": original}
+                 "credit": "刊发媒体", "sourceUrl": original, "rightsLabel": "CC BY 4.0",
+                 "rightsUrl": "https://creativecommons.org/licenses/by/4.0/"}
         title = "渡轮码头开始试运营"
         matching = {"title": title, "sources": [{"url": original + "&utm_source=aihot"}]}
         unrelated = {"title": title, "sources": [{"url": other}]}

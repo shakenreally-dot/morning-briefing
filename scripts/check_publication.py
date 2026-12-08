@@ -17,7 +17,8 @@ from urllib.request import Request, urlopen
 from daily_pipeline import CUTOFF_CLOCK, SHANGHAI
 from market_archive import CLOSE
 from workbench_ai_panels import CATEGORIES as AI_CATEGORIES, COMPANIES as AI_COMPANIES, COMPANIES_PATH, LEADERBOARD_PATH
-from workbench_features import AihotCache, atomic_json, build, stable_json
+from workbench_features import AihotCache, atomic_json, build, stable_json, with_intraday
+from news_desk import front_page_ids
 
 ARCHIVE = Path("public/data")
 PAGES = "https://shakenreally-dot.github.io/morning-briefing"
@@ -70,6 +71,8 @@ def verify_body(raw: bytes, meta: dict) -> None:
         for story in events
     ):
         raise PublicationError(f"{meta['id']} 正文含空标题或摘要")
+    if "frontPageIds" in body and body["frontPageIds"] != front_page_ids(events):
+        raise PublicationError(f"{meta['id']} 新闻版面顺序或上限不符")
 
 
 def issue_path(issue_id: str) -> str:
@@ -103,7 +106,8 @@ class PublicationFeatureCache(AihotCache):
         }
 
     def fetch(self, route: str, **kwargs):
-        self.attempted.add(route)
+        if kwargs.get("required", True):
+            self.attempted.add(route)
         return super().fetch(route, **kwargs)
 
     def incomplete(self) -> bool:
@@ -145,10 +149,12 @@ def refresh_workbench_features(cache_path: Path, require_live: bool, site: str =
         if not isinstance(previous.get("events"), list):
             raise PublicationError("线上精选快照无效")
         path.parent.mkdir(parents=True, exist_ok=True)
-        # Preserve the exact, already verified representation when publishing other sections.
-        path.write_bytes(published)
-        write_report("精选暂未取得完整快照，沿用已发布版本。")
-        changed = False
+        # Local newsroom entries are independently archived and can still be refreshed.
+        merged = with_intraday(ARCHIVE, previous)
+        changed = merged != previous
+        path.write_bytes(stable_json(merged) if changed else published)
+        write_report("沿用已核验的 AIHOT 精选，本站盘中时间线有更新。" if changed else
+                     "精选暂未取得完整快照，沿用已发布版本。")
     else:
         payload["aihotStatus"] = "available"
         atomic_json(path, payload)
@@ -230,6 +236,8 @@ def verify_workbench_archive() -> None:
             or (status is not None and status not in {"available", "unavailable"})
             or (status == "unavailable" and any(entry.get("origin") == "aihot" for entry in events))):
         raise PublicationError("精选列表或 AIHOT 核验状态无效")
+    if with_intraday(ARCHIVE, features) != features:
+        raise PublicationError("精选的盘中条目未与采编归档同步")
     verify_ai_panels()
     brokers = json.loads((workbench / "brokers" / f"{latest}.json").read_bytes())
     rows = brokers.get("brokers") or []

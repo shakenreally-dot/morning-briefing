@@ -110,11 +110,11 @@ class PanelCache(AihotCache):
                 record["checkAfter"] = 0
             self.state["itemVersion"] = 2
 
-    def _fallback(self, route: str, record: dict):
+    def _fallback(self, route: str, record: dict, *, required: bool = True):
         if record.get("failures") or self.now >= record.get("checkAfter", 0):
             self.failed_routes.add(route)
         if route.startswith(("/topics/", "/items/", DAILY_API)):
-            return super()._fallback(route, record)
+            return super()._fallback(route, record, required=required)
         if self.now < record.get("checkAfter", 0) and not record.get("failures"):
             return self._saved(record)
         return None

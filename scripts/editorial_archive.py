@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from event_editor import edit_events, story_sources
-from news_desk import evidence_timeline, report_node
+from news_desk import evidence_timeline, front_page_ids, report_node
 from news_photos import assess_archived_images, attach_archive_covers
 
 DATA = Path(__file__).resolve().parents[1] / "public/data"
@@ -22,6 +22,8 @@ def check_edition(edition):
     ids = {s["id"] for s in events}
     if len(ids) != len(events) or len(events) != edition["storyCount"]:
         raise ValueError(f"{edition['id']} 编订版条目或计数不一致")
+    if "frontPageIds" in edition and edition["frontPageIds"] != front_page_ids(events):
+        raise ValueError(f"{edition['id']} 新闻版面顺序或上限不符")
     for story in events:
         if not story.get("title") or not story.get("summary"):
             raise ValueError(f"{story['id']} 缺少标题或正文")
@@ -114,7 +116,7 @@ def rebuild(data=DATA, from_date=None):
                 story["evidenceTimeline"].append(report_node(story))
                 story["evidenceTimeline"] = evidence_timeline(story, [*history, *edited])
         attach_archive_covers(edited, data.parent)
-        edition.update(storyCount=len(edited), events=edited)
+        edition.update(storyCount=len(edited), events=edited, frontPageIds=front_page_ids(edited))
         check_edition(edition)
         path = directory / (key + ".json")
         path.write_text(json.dumps(edition, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

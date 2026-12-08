@@ -43,7 +43,7 @@ from zoneinfo import ZoneInfo
 from event_editor import edit_events, read_issue_history, read_recent_updates, story_sources
 from market_archive import bind_current_market
 from news_photos import attach_archive_covers, primary_photos, topical_terms
-from news_desk import CORPORATE, LAUNCH, MODEL, confirm_release_times, dated_background, impact_key, judgment, publisher
+from news_desk import CORPORATE, LAUNCH, MODEL, confirm_release_times, dated_background, front_page_ids, impact_key, judgment, publisher
 from news_sources import discovery, kimi_news, listed_filings, model_notes, original_publish_time, sec_filings
 from research_editor import EVIDENCE_PROMPT, KIND_RULES, OUTPUT_EXAMPLE, apply_research_result, attach_evidence, publisher_index
 
@@ -1596,6 +1596,8 @@ def run_pipeline(
     )
     merged_urls = {ref["url"] for s in stories for ref in story_sources(s)}
     available_ids = {story["id"] for story in stories}
+    by_id = {story["id"]: story for story in stories}
+    front_ids = front_page_ids(stories)
     print(f"      Event desk: {candidate_count} articles -> {len(stories)} distinct stories")
 
     # Dynamic quality-first section assembly (upper caps ONLY, zero padding!)
@@ -1645,6 +1647,10 @@ def run_pipeline(
 
     stories = a2_stories + a3_stories + b1_stories + c1_stories
     published_ids = {story["id"] for story in stories}
+    # A section quota may limit archiving that section, but it cannot remove an
+    # entry that ranks in the newspaper's shared top ten.
+    stories.extend(by_id[key] for key in front_ids if key not in published_ids)
+    published_ids.update(front_ids)
     for story in stories:
         story["relatedEvents"] = [
             link for link in story.get("relatedEvents", ())
@@ -1654,7 +1660,7 @@ def run_pipeline(
         conn.close()
         raise SystemExit("No stories passed quality threshold in current window; preserving existing archive.")
 
-    mixed = sorted(b1_stories + a2_stories + c1_stories, key=impact_key, reverse=True)
+    mixed = [by_id[key] for key in front_ids]
     front_pool = [s for s in mixed if impact_key(s)[0] >= 4][:6] or mixed[:3]
 
     for rank, st in enumerate(front_pool[:6], 1):
@@ -1708,6 +1714,7 @@ def run_pipeline(
         "issueNumber": f"第 {issue_num:03d} 期",
         "storyCount": len(stories),
         "events": stories,
+        "frontPageIds": front_ids,
         "sources": statuses,
         "selectionAudit": selection_audit(raw_items, prior_urls, selected, stories, enriched, merged_urls) + [
             {"source": r["source_id"], "url": r["url"], "stage": "cutoff-time-unverified"} for r in deferred
