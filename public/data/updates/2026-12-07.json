@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "updatedAt": "2026-12-07T12:17+08:00",
+  "updatedAt": "2026-12-08T16:19+08:00",
   "events": [
     {
       "id": "2d1dec20350ec0d5",
@@ -48,6 +48,12 @@
         "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/context-as-eisenkot-says-he-has-formed-a-new-government-in-israel?traffic_source=rss",
         "publishedAt": "2026-12-07T09:22+08:00",
         "angle": "补充艾森科特还需在议会获得简单多数票，并引用半岛电视台记者努尔·奥德的解读"
+      },
+      {
+        "label": "半岛电视台 · Global & Conflict",
+        "url": "https://www.aljazeera.com/news/2026/12/8/palestine-weekly-eisenkot-announces-new-coalition-amid-settler-pogroms?traffic_source=rss",
+        "publishedAt": "2026-12-08T15:28+08:00",
+        "angle": "报道补充拟议的四党少数政府尚无议会多数，仍须由议会表决。"
       }
     ],
     "f87de6d6dfffbc98": [
