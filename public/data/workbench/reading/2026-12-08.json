@@ -235,6 +235,33 @@
       "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
       "inputHash": "d0ca8fdc3353de501d39"
     },
+    "f8213c73989e8b51": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "现有公开来源尚不足以核对完整正文。",
+      "sourceUrl": "https://finance.sina.com.cn/money/fund/2026-12-08/doc-inkcktpw2904456.shtml",
+      "inputHash": "ae517cb8578c40c82de7"
+    },
+    "806c63f55c598d9c": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "现有公开来源尚不足以核对完整正文。",
+      "sourceUrl": "https://www.ft.com/content/381f2744-0869-4a33-9f81-0eb82ed26235?syn-25a6b1a6=1",
+      "inputHash": "54364a45fdc56d5cfbb2"
+    },
+    "e939512eeb36ef72": {
+      "guide": "",
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "limitation": "现有公开来源尚不足以核对完整正文。",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+      "inputHash": "67391571af3854e546eb"
+    },
     "c196c52ed16f5a7b": {
       "guide": "",
       "bodyType": "limited",

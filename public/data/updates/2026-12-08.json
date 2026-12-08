@@ -1,7 +1,156 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T08:17+08:00",
+  "updatedAt": "2026-12-08T10:17+08:00",
   "events": [
+    {
+      "id": "f8213c73989e8b51",
+      "title": "中共中央政治局会议首将“稳市机制”写入年度经济部署",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-08T10:05+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "importance": 5,
+      "summary": "12月7日，中共中央政治局召开会议分析研究2027年经济工作，明确提出“完善资本市场稳市机制，促进资本市场平稳健康发展”，这是“稳市机制”首次写入经济工作的年度部署。会议同时部署实施更加积极有效的财政政策和适度宽松的货币政策，并提出主动适应引领新一轮科技革命和产业变革。创金合信基金首席经济学家魏凤春解读称，此举标志着政策承诺性质从相机抉择的应急托底转向制度化安排，向市场提供可置信承诺，压低风险溢价中枢。",
+      "authority": {
+        "label": "新浪财经 · 财经要闻",
+        "url": "https://finance.sina.com.cn/money/fund/2026-12-08/doc-inkcktpw2904456.shtml",
+        "keyword": "政治局会议部署稳市机制 创金合信基金魏凤春：政策含义不在力度加码，而在承诺性质变化"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "eventId": "f8213c73989e8b51",
+      "sources": [
+        {
+          "label": "新浪财经 · 财经要闻",
+          "url": "https://finance.sina.com.cn/money/fund/2026-12-08/doc-inkcktpw2904456.shtml",
+          "publishedAt": "2026-12-08T10:05+08:00",
+          "angle": "中共中央政治局会议首将“稳市机制”写入年度经济部署"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "806c63f55c598d9c",
+      "title": "美国国务院遭黑客攻击导致支付系统瘫痪",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T08:53+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 5,
+      "summary": "美国多个政府网络近几周遭入侵，国务院支付系统被迫关闭，事件仍在调查中。",
+      "authority": {
+        "label": "金融时报 FT · World",
+        "url": "https://www.ft.com/content/381f2744-0869-4a33-9f81-0eb82ed26235?syn-25a6b1a6=1",
+        "keyword": "US state department hack shuts down payment system"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "eventId": "806c63f55c598d9c",
+      "sources": [
+        {
+          "label": "金融时报 FT · World",
+          "url": "https://www.ft.com/content/381f2744-0869-4a33-9f81-0eb82ed26235?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-08T08:53+08:00",
+          "angle": "美国国务院遭黑客攻击导致支付系统瘫痪"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "breaking",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：美国国务院遭黑客攻击导致支付系统瘫痪",
+          "url": "https://www.ft.com/content/381f2744-0869-4a33-9f81-0eb82ed26235?syn-25a6b1a6=1",
+          "locator": "US state department hack shuts down payment system",
+          "kind": "development"
+        }
+      ]
+    },
+    {
+      "id": "e939512eeb36ef72",
+      "title": "NASA发布罗马太空望远镜首批图像",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T08:26+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 5,
+      "summary": "NASA发布南希·格雷斯·罗曼太空望远镜首批科学图像，展示银河系中心及遥远星系，视场比哈勃大100倍，旨在探究暗能量、暗物质及系外行星。",
+      "authority": {
+        "label": "半岛电视台 · Global & Conflict",
+        "url": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+        "keyword": "NASA reveals breathtaking first images from Roman Space Telescope"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "media": {
+        "kind": "photo",
+        "src": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b17385e-1796683870.jpg?resize=770%2C513&quality=80",
+        "caption": "An image from NASA's Nancy Grace Roman Space Telescope shows the galaxies NGC 1317 and Fornax A, a galactic 'odd…",
+        "alt": "This image from NASA’s Nancy Grace Roman Space Telescope showcases a galactic odd couple. Located about 65 million light-years away,…",
+        "credit": "半岛电视台",
+        "sourceUrl": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+        "sourceLocator": "An image from NASA's Nancy Grace Roman Space Telescope shows the galaxies NGC 1317 and Fornax A, a galactic 'odd…",
+        "preview": true,
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 1,
+          "placement": "small",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      },
+      "eventId": "e939512eeb36ef72",
+      "sources": [
+        {
+          "label": "半岛电视台 · Global & Conflict",
+          "url": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+          "publishedAt": "2026-12-08T08:26+08:00",
+          "angle": "NASA发布罗马太空望远镜首批图像"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "breaking",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：NASA发布罗马太空望远镜首批图像",
+          "url": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+          "locator": "NASA reveals breathtaking first images from Roman Space Telescope",
+          "kind": "development"
+        }
+      ]
+    },
     {
       "id": "c196c52ed16f5a7b",
       "title": "More than 100 states pledge to uphold rules of war at Jordan conference",
@@ -50,5 +199,14 @@
       ]
     }
   ],
-  "sourceAdditions": {}
+  "sourceAdditions": {
+    "e2a8a80aa1cf2b11": [
+      {
+        "label": "半岛电视台 · Global & Conflict",
+        "url": "https://www.aljazeera.com/news/2026/12/8/us-lawmakers-release-transcript-of-talk-with-nvidias-top-lawyer-tim-teter?traffic_source=rss",
+        "publishedAt": "2026-12-08T09:44+08:00",
+        "angle": "Members of the United States House of Representatives have released a 183-page transcript of their closed-door"
+      }
+    ]
+  }
 }
