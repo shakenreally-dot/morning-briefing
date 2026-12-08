@@ -541,7 +541,15 @@ def add_homepage_context(cache, tech, articles, data):
     stored = cache.state.get("timelineAnchors", {})
     anchors = {}
     local_readings = edition_reading_by_url(data)
-    for article in articles:
+
+    def next_detail(article):
+        record = cache.entries.get(aihot_item_path(article.get("sourceUrl")), {})
+        observed = record.get("payload") or {}
+        # Revalidate existing articles after filling gaps. A partial upstream run
+        # must not keep revisiting the front of the feed while older items wait.
+        return (bool(observed.get("detailUrl") or record.get("gone")), record.get("verified", 0))
+
+    for article in sorted(articles, key=next_detail):
         key = article["id"].removeprefix("aihot-item-")
         edit = reviewed.get(key, {})
         current_hash = sha256(article["summary"].encode()).hexdigest()[:16]

@@ -269,6 +269,25 @@ class AihotRefreshTest(unittest.TestCase):
             add_homepage_context(cache, [], [article], DATA)
         self.assertNotIn("overview", article)
 
+    def test_partial_sync_reads_missing_originals_first_and_keeps_feed_order(self):
+        from workbench_features import add_homepage_context
+
+        cache = AihotCache(Path("/nonexistent/reader-order-cache.json"))
+        articles = [{"id": "aihot-item-" + key, "title": key, "summary": key, "sources": [],
+                     "sourceUrl": AIHOT + "/items/" + key} for key in ("recent", "new", "older")]
+        for index, verified in ((0, 300), (2, 100)):
+            original = articles[index]["sourceUrl"]
+            route = "/items/" + articles[index]["title"]
+            cache.entries[route] = {"verified": verified, "payload": {"detailUrl": original}}
+        with (patch.object(cache, "fetch", return_value={}),
+              patch("workbench_features.read_json", return_value={}),
+              patch("workbench_features.edition_reading_by_url", return_value={}),
+              patch("workbench_features.read_published_item", return_value={}) as reads):
+            add_homepage_context(cache, [], articles, DATA)
+        self.assertEqual([call.args[1].split("/")[-1] for call in reads.call_args_list],
+                         ["new", "older", "recent"])
+        self.assertEqual([item["title"] for item in articles], ["recent", "new", "older"])
+
     def test_reporter_guide_uses_locatable_sources_without_replacing_aihot_guide(self):
         from hashlib import sha256
         from workbench_features import add_homepage_context
