@@ -28853,6 +28853,57 @@
       "sourceName": "半岛电视台",
       "paragraphs": [],
       "inputHash": "3833a18c60a27bc9b8ab"
+    },
+    "aafb1a9689864183": {
+      "method": "editor-reviewed",
+      "byline": "欧盟委员会竞争总司、通信网络、内容和技术总司",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "欧盟委员会12月8日依据《数字市场法》，首次在云计算领域指定守门人，认定亚马逊旗下 AWS 和微软旗下 Azure 适用相关监管义务。两家公司有六个月达到合规要求。这项决定确认了欧委会6月就两项服务作出的初步认定。",
+      "guideSources": [
+        {
+          "name": "欧盟委员会",
+          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+          "locator": "公告首段及 Next steps for AWS and Azure"
+        },
+        {
+          "name": "路透社｜Foo Yun Chee",
+          "url": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
+          "locator": "12月8日布鲁塞尔电，首段报道正式指定"
+        },
+        {
+          "name": "华尔街日报｜Edith Hancock",
+          "url": "https://www.wsj.com/tech/microsoft-amazon-get-tighter-eu-scrutiny-over-cloud-software-1c1b9449",
+          "locator": "12月8日独立报道，正文开头说明正式指定"
+        }
+      ],
+      "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+      "sourceName": "欧盟委员会",
+      "paragraphs": [],
+      "inputHash": "24171bb777e3942ab5ce"
+    },
+    "b1f7f3bd6f85452e": {
+      "method": "editor-reviewed",
+      "byline": "国际航空运输协会（IATA）",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "国际航空运输协会12月8日发布最新行业展望，预计全球航空公司净利润将从2026年的216亿美元降至2027年的139亿美元，净利润率从1.8%降至1.1%。协会把利润承压归因于航空燃油和融资成本上升，以及旅客购买力减弱。",
+      "guideSources": [
+        {
+          "name": "国际航空运输协会",
+          "url": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+          "locator": "新闻稿第56号，展望摘要及开篇指标"
+        },
+        {
+          "name": "路透社｜Olivia Le Poidevin、Joanna Plucinska",
+          "url": "https://www.reuters.com/business/aerospace-defense/global-airline-profits-tumble-soaring-jet-fuel-costs-iata-says-2026-12-08/",
+          "locator": "12月8日独立报道，开篇载明两年净利润预测"
+        }
+      ],
+      "sourceUrl": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+      "sourceName": "国际航空运输协会",
+      "paragraphs": [],
+      "inputHash": "9faa6dbad1fbb5df9ed0"
     }
   }
 }
