@@ -5,8 +5,8 @@
     {
       "id": "eda531872d1441f9",
       "title": "中国11月出口同比增长30.2%，前11个月贸易顺差达1.16万亿美元",
-      "topic": "金融与财经",
-      "region": "中国",
+      "topic": "财经",
+      "region": "国内",
       "role": "报道",
       "published": "2026-12-08T12:13+08:00",
       "exact_time": true,
@@ -20,7 +20,7 @@
         "keyword": "China’s Export Machine Roared On in November"
       },
       "timeline": [],
-      "section": "C1",
+      "section": "A2",
       "newsJudgment": {
         "kind": "news",
         "impact": 2,
