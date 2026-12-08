@@ -14,7 +14,71 @@ def quote(day):
     return dict(date=day, close=120, change=1, pct=0.84)
 
 
+def snapshot_for_day():
+    return {
+        'asOfDate': '2026-12-08', 'generatedAt': '2026-12-09T09:00+08:00',
+        'markets': [{'key': 'cn', 'status': 'open', 'tradingDate': '2026-12-08',
+                     'indices': [{'symbol': '000001.SH', 'tradingDate': '2026-12-08'}]}],
+    }
+
+
 class MarketFeedTest(unittest.TestCase):
+    def test_cloud_market_job_binds_verified_closes_before_the_edition_and_once(self):
+        day = date(2026, 12, 9)
+        now = datetime.fromisoformat('2026-12-09T01:00:00+00:00')
+        snapshot = snapshot_for_day()
+        with TemporaryDirectory() as directory, patch.object(feed, 'build_market_data', return_value=snapshot) as fetch:
+            data = Path(directory)
+            feed.archive_market_day(data, day, now)
+            fetch.assert_called_once_with(date(2026, 12, 8))
+            archive = data / f'{publication.MARKET_ARCHIVE}/{day}.json'
+            original = archive.read_bytes()
+            publication.verify_market_snapshot(archive, day.isoformat())
+            self.assertEqual(json.loads(original)['editionDate'], day.isoformat())
+            self.assertEqual(json.loads((data / 'market.json').read_bytes()), snapshot)
+
+            feed.archive_market_day(data, day, now)
+            self.assertEqual(fetch.call_count, 1)
+            self.assertEqual(archive.read_bytes(), original)
+
+    def test_cloud_market_job_preserves_previous_snapshot_when_early_historical_or_empty(self):
+        today = date(2026, 12, 9)
+        early = datetime.fromisoformat('2026-12-09T00:59:00+00:00')
+        now = datetime.fromisoformat('2026-12-09T01:00:00+00:00')
+        snapshot = snapshot_for_day()
+        with TemporaryDirectory() as directory, patch.object(feed, 'build_market_data', return_value={**snapshot, 'markets': []}) as fetch:
+            data = Path(directory)
+            previous = json.dumps({**snapshot, 'asOfDate': '2026-12-07', 'generatedAt': '2026-12-08T09:00+08:00'})
+            path = data / 'market.json'
+            path.write_text(previous)
+            feed.archive_market_day(data, today, early)
+            feed.archive_market_day(data, date(2026, 12, 8), now)
+            fetch.assert_not_called()
+            feed.archive_market_day(data, today, now)
+            fetch.assert_called_once()
+            self.assertEqual(path.read_text(), previous)
+            self.assertFalse((data / publication.MARKET_ARCHIVE).exists())
+
+    def test_pages_verification_requires_same_day_market_archive_even_before_the_edition(self):
+        with TemporaryDirectory() as directory:
+            data = Path(directory)
+            market = data / publication.MARKET_ARCHIVE / '2026-12-09.json'
+            market.parent.mkdir(parents=True)
+            market.write_text(json.dumps({**snapshot_for_day(), 'editionDate': '2026-12-09'}))
+            feature = data / publication.FEATURES_PATH
+            feature.write_text('{}')
+            previous = {'2026-12-08': {'date': '2026-12-08', 'issueNumber': '第 012 期', 'storyCount': 26}}
+            public = {'deploy-version.txt': b'revision', '': b'<title>Shaken Workbench',
+                      f'data/{publication.FEATURES_PATH}': b'{}'}
+            with (patch.object(publication, 'ARCHIVE', data), patch.object(publication, 'load_archive', return_value=previous),
+                  patch.object(publication, 'fetch_index', return_value=previous),
+                  patch.object(publication, 'verify_public_issues', return_value=[]),
+                  patch.object(publication, 'fetch', side_effect=lambda _, path: public.get(path))):
+                with self.assertRaisesRegex(publication.PublicationError, 'workbench/markets/2026-12-09.json'):
+                    publication.verify_site('public', '', 'revision')
+                public[f'data/{publication.MARKET_ARCHIVE}/2026-12-09.json'] = market.read_bytes()
+                self.assertIn('版本 revision', publication.verify_site('public', '', 'revision'))
+
     def test_partial_markets_exclude_wrong_day_indices_and_sectors(self):
         target = date(2026, 12, 3)
         quotes = {

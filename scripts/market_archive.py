@@ -13,10 +13,11 @@ CLOSE = {
     'hk': ('Asia/Hong_Kong', time(16)),
     'us': ('America/New_York', time(16)),
 }
+MARKET_MORNING = time(9)
 
 
 def bind_market(data, edition, snapshot, provenance, *, historic=False):
-    if edition.get('preview') or not snapshot:
+    if edition.get('preview') or not isinstance(snapshot, dict) or not isinstance(snapshot.get('markets'), list):
         return False
     day = date.fromisoformat(edition['date'])
     target = day - timedelta(days=1)
@@ -26,32 +27,44 @@ def bind_market(data, edition, snapshot, provenance, *, historic=False):
     try:
         captured = datetime.fromisoformat(snapshot['generatedAt'])
         cutoff = datetime.fromisoformat(edition['cutoff'])
-        if captured.tzinfo is None or captured.astimezone(ZoneInfo('Asia/Shanghai')).date() != day:
+        shanghai = ZoneInfo('Asia/Shanghai')
+        if (captured.tzinfo is None or captured.astimezone(shanghai).date() != day
+                or cutoff.tzinfo is None or cutoff.astimezone(shanghai).date() != day):
             return False
         if historic and captured > cutoff:
             return False
-    except (KeyError, ValueError):
+    except (KeyError, TypeError, ValueError):
         return False
     verified = []
-    for market in snapshot.get('markets', []):
+    seen = set()
+    for market in snapshot['markets']:
+        if not isinstance(market, dict):
+            continue
         key = market.get('key')
         try:
             session = date.fromisoformat(market['tradingDate'])
-        except (KeyError, ValueError):
+        except (KeyError, TypeError, ValueError):
             continue
-        if key not in CLOSE or session > target or market.get('status') not in ('open','closed'):
+        if key not in CLOSE or key in seen or session > target or market.get('status') not in ('open','closed'):
             continue
         zone, closing_time = CLOSE[key]
         closed_at = datetime.combine(session, closing_time, ZoneInfo(zone))
         if closed_at > captured or closed_at > cutoff:
             continue
-        if market['status'] == 'open' and (session != target or not market.get('indices')):
+        indices = market.get('indices')
+        if not isinstance(indices, list) or any(
+            not isinstance(quote, dict) or quote.get('tradingDate', market['tradingDate']) != market['tradingDate']
+            for quote in indices
+        ):
+            continue
+        if market['status'] == 'open' and (session != target or not indices):
             continue
         verified.append(market)
+        seen.add(key)
     if not verified:
         return False
     payload = dict(snapshot, markets=verified, editionDate=day.isoformat(), archivedFrom=provenance,
-                   missingMarkets=sorted(CLOSE.keys() - {market['key'] for market in verified}))
+                   missingMarkets=sorted(CLOSE.keys() - seen))
     destination.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile('w', dir=destination.parent, encoding='utf-8',delete=False) as temp:
         pending = Path(temp.name)
@@ -67,7 +80,7 @@ def bind_market(data, edition, snapshot, provenance, *, historic=False):
     return True
 
 
-def bind_current_market(data, edition):
+def bind_current_market(data, edition, *, provenance='本期出刊时的收盘行情采集文件（market.json）'):
     source = data / 'market.json'
     if not source.is_file():
         return False
@@ -75,4 +88,4 @@ def bind_current_market(data, edition):
         snapshot = json.loads(source.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return False
-    return bind_market(data, edition, snapshot, '本期出刊时的收盘行情采集文件（market.json）')
+    return bind_market(data, edition, snapshot, provenance)

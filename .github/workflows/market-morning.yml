@@ -1,4 +1,4 @@
-name: Collect daily broker meetings and institutional research
+name: Collect daily market closes, broker meetings and institutional research
 on:
   schedule:
     # 09:00 Asia/Shanghai, including weekends.
@@ -36,24 +36,36 @@ jobs:
           created="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
           echo "MARKET_DAY=$(TZ=Asia/Shanghai date -d "$created" +%F)" >> "$GITHUB_ENV"
           echo "MARKET_CUTOFF=$created" >> "$GITHUB_ENV"
+      - name: Archive the verified A-Share / US / HK closes
+        run: |
+          python3 scripts/fetch_market_and_arena.py --market-only --edition-date "$MARKET_DAY" || \
+            echo '::warning::Market refresh incomplete; retaining available data.'
       - name: Collect the five broker morning meetings
         env:
           NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
-        run: python3 scripts/broker_mornings.py --date "$MARKET_DAY" --as-of "$MARKET_CUTOFF"
+        run: |
+          if ! python3 scripts/broker_mornings.py --date "$MARKET_DAY" --as-of "$MARKET_CUTOFF"; then
+            echo '::warning::Broker sources unavailable; retaining verified reports and pending slots.'
+            python3 scripts/broker_mornings.py --date "$MARKET_DAY" --offline
+          fi
       - name: Collect research reports and bank views from fixed publishers
         env:
           NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
-        run: python3 scripts/market_research.py --date "$MARKET_DAY" --as-of "$MARKET_CUTOFF"
+        run: |
+          python3 scripts/market_research.py --date "$MARKET_DAY" --as-of "$MARKET_CUTOFF" || \
+            echo '::warning::Research sources unavailable; retaining available data.'
       - id: archive
         name: Archive dated market reports
         run: |
-          git add -- "public/data/workbench/brokers/$MARKET_DAY.json" "public/data/workbench/research/$MARKET_DAY.json" public/data/workbench/research/index.json
+          for file in 'market' "workbench/markets/$MARKET_DAY" "workbench/brokers/$MARKET_DAY" "workbench/research/$MARKET_DAY" 'workbench/research/index'; do
+            if test -f "public/data/$file.json"; then git add -- "public/data/$file.json"; fi
+          done
           if ! git diff --cached --quiet; then
             git config user.name morning-brief-bot
             git config user.email bot@morning-briefing.local
@@ -68,6 +80,8 @@ jobs:
       - name: Verify the dated market feed
         if: steps.archive.outputs.publish == 'true'
         run: |
-          for file in "brokers/$MARKET_DAY" "research/$MARKET_DAY" "research/index"; do
-            curl -fsSL --retry 3 "https://shakenreally-dot.github.io/morning-briefing/data/workbench/$file.json?run=$GITHUB_RUN_ID" | cmp - "public/data/workbench/$file.json"
+          for file in "workbench/brokers/$MARKET_DAY" "workbench/research/$MARKET_DAY" 'workbench/research/index'; do
+            if test -f "public/data/$file.json"; then
+              curl -fsSL --retry 3 "https://shakenreally-dot.github.io/morning-briefing/data/$file.json?run=$GITHUB_RUN_ID" | cmp - "public/data/$file.json"
+            fi
           done

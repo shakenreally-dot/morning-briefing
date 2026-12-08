@@ -26,6 +26,7 @@ RECENT_ISSUES = 7
 FEATURES_PATH = "workbench/features.json"
 ROLLING_PATHS = (FEATURES_PATH, LEADERBOARD_PATH, COMPANIES_PATH)
 MARKET_ARCHIVE = "workbench/markets"
+MARKET_BOARD = "market.json"
 
 
 class PublicationError(Exception):
@@ -244,10 +245,8 @@ def verify_workbench_archive() -> None:
             or any(story["id"] not in articles and story.get("eventId") not in articles
                    for story in edition["events"])):
         raise PublicationError("当期条目缺少对应导读")
-    for edition_id, meta in index.items():
-        market_path = ARCHIVE / MARKET_ARCHIVE / f"{edition_id}.json"
-        if not meta["preview"] and market_path.is_file():
-            verify_market_snapshot(market_path, meta["date"])
+    for market_path in (ARCHIVE / MARKET_ARCHIVE).glob("????-??-??.json"):
+        verify_market_snapshot(market_path, market_path.stem)
 
 
 def verify_market_snapshot(path: Path, edition_date: str) -> None:
@@ -343,7 +342,7 @@ def decide(site: str, local: dict, target: str) -> tuple[str, str]:
     pending = verify_public_issues(site, local, remote, target)
     if pending:
         return "deploy", f"仓库已入刊，需补发：{', '.join(pending)}"
-    for relative in (*ROLLING_PATHS, "workbench/research/index.json"):
+    for relative in (*ROLLING_PATHS, MARKET_BOARD, "workbench/research/index.json"):
         path = ARCHIVE / relative
         if path.is_file() and fetch(site, f"data/{relative}") != path.read_bytes():
             return "deploy", f"仓库已入刊，{relative} 待补发"
@@ -361,7 +360,9 @@ def verify_site(site: str, target: str, revision: str) -> str:
     page = fetch(site, "")
     if page is None or "<title>Shaken Workbench" not in page.decode():
         raise PublicationError("公开首页无法读取")
-    for relative in (*ROLLING_PATHS, "workbench/research/index.json"):
+    market_path = max((ARCHIVE / MARKET_ARCHIVE).glob("????-??-??.json"), default=None)
+    latest_market = [market_path.relative_to(ARCHIVE).as_posix()] if market_path else []
+    for relative in (*ROLLING_PATHS, MARKET_BOARD, *latest_market, "workbench/research/index.json"):
         path = ARCHIVE / relative
         if (relative == FEATURES_PATH or path.is_file()) and fetch(site, f"data/{relative}") != path.read_bytes():
             raise PublicationError(f"{relative} 与本次构建数据不一致")
@@ -472,7 +473,7 @@ def main() -> None:
         elif args.command == "features":
             refresh_workbench_features(args.cache, args.require_live, args.site)
         elif args.command == "updates":
-            paths = [*ROLLING_PATHS, "workbench/research/index.json"]
+            paths = [*ROLLING_PATHS, MARKET_BOARD, "workbench/research/index.json"]
             for offset in (0, 1, 2):
                 day = args.target - timedelta(days=offset)
                 paths.extend(f"{folder}/{day.isoformat()}.json" for folder in (

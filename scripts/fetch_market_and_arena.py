@@ -20,7 +20,7 @@ from pathlib import Path
 import urllib.request
 from zoneinfo import ZoneInfo
 
-from market_archive import CLOSE
+from market_archive import CLOSE, MARKET_MORNING, bind_current_market, bind_market
 
 APP_ROOT = Path(__file__).resolve().parent.parent
 DATA_OUT = APP_ROOT / "public" / "data"
@@ -505,14 +505,50 @@ def build_arena_data() -> dict:
     }
 
 
+def archive_market_day(data: Path, day: date, now: datetime) -> None:
+    now = now.astimezone(SHANGHAI)
+    if day != now.date() or now.time() < MARKET_MORNING:
+        print(f"{day} 不在北京时间当日收盘采集窗口，保留现有行情")
+        return
+    archive = data / "workbench/markets" / f"{day}.json"
+    if archive.is_file():
+        print(f"{day} 收盘行情已经归档")
+        return
+    edition_path = data / "issues" / f"{day}.json"
+    if edition_path.is_file():
+        edition = json.loads(edition_path.read_text(encoding="utf-8"))
+        if edition.get("date") != day.isoformat():
+            raise ValueError(f"{edition_path.name} 的日期与行情刊期不一致")
+    else:
+        cutoff = datetime.combine(day, MARKET_MORNING, SHANGHAI)
+        edition = {"date": day.isoformat(), "cutoff": cutoff.isoformat()}
+    provenance = "股市工作流的当日收盘行情采集文件（market.json）"
+    if bind_current_market(data, edition, provenance=provenance):
+        print(f"{day} 已归档仓库中可核验的同日收盘行情")
+        return
+
+    market = build_market_data(day - timedelta(days=1))
+    if not bind_market(data, edition, market, provenance):
+        print(f"::warning::{day} 暂无可归档的收盘行情，保留前次快照")
+        return
+    (data / "market.json").write_text(json.dumps(market, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{day} 已归档当日收盘行情")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="拉取三大股市昨日收盘数据与 LMArena 多领域排行榜")
     parser.add_argument(
         "--target-date",
         help="目标昨日收盘日期 (YYYY-MM-DD)，默认取北京时间昨日",
     )
+    parser.add_argument("--edition-date", type=date.fromisoformat, help="只为当日刊期刷新及归档收盘行情")
     parser.add_argument("--market-only", action="store_true", help="只更新收盘行情，不请求历史 Arena 榜单")
     args = parser.parse_args()
+    if args.edition_date:
+        if not args.market_only or args.target_date:
+            parser.error("--edition-date 须与 --market-only 配合，且不能同时指定 --target-date")
+        archive_market_day(DATA_OUT, args.edition_date, datetime.now(SHANGHAI))
+        return
     target_day = (
         date.fromisoformat(args.target_date)
         if args.target_date
