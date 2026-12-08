@@ -332,7 +332,7 @@
 .reading-section-heading h1 { font-size: clamp(30px, 4vw, 53px); }
 .reading-section-heading > span { color: var(--ink-muted); font-size: 12px; }
 
-.reading-detail { min-width: 0; }
+.reading-detail { min-width: 0; overflow-x: clip; }
 .reading-detail-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-hairline); }
 .reading-detail-tools button, .reading-status button {
   display: inline-flex;
@@ -348,14 +348,52 @@
 }
 .reading-detail-tools button:is(:hover,[aria-pressed="true"]), .reading-detail-tools .reading-return { color: var(--reading-accent); }
 .reading-detail-actions { display: flex; flex-wrap: wrap; gap: 4px 19px; }
-.reading-detail-heading { max-width: 980px; padding-block: 26px 23px; }
-.reading-detail h1 { margin: 11px 0 12px; font-size: clamp(34px, 4.7vw, 64px); }
-.reading-detail-grid { display: grid; grid-template-columns: minmax(0, 760px) minmax(230px, 1fr); gap: clamp(24px, 5.4vw, 84px); align-items: start; }
-.reading-detail-prose { min-width: 0; }
-.reading-detail-prose > .reading-photo { margin-bottom: 25px; }
+.reading-detail-heading { max-width: 920px; padding-block: 24px 20px; }
+.reading-detail h1 { margin: 11px 0 12px; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.26; }
+.reading-detail-grid { display: grid; grid-template-columns: minmax(0, 700px) minmax(220px, 1fr); gap: clamp(24px, 4.8vw, 68px); align-items: start; }
+.reading-detail-prose { min-width: 0; max-width: 68ch; }
+.reading-detail-prose > .reading-photo { margin-bottom: 24px; }
 .reading-detail-prose > .reading-photo img { aspect-ratio: 1.85 / 1; }
-.reading-prose { color: var(--ink-body); font-size: clamp(17px, 1.7vw, 20px); line-height: 1.9; }
-.reading-prose p + p { margin-top: .8em; }
+/* Unified Chinese editorial prose: system sans-serif, 18px/32.4px body (1.8), 21.6px paragraph gap (1.2em), 20px/34px guide (1.7) */
+.reading-prose {
+  font-family: var(--font-ui);
+  color: var(--ink-body);
+  font-size: clamp(16.5px, 0.35vw + 15.2px, 18px);
+  line-height: 1.8;
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.reading-prose p + p,
+.reading-para-block + .reading-para-block { margin-top: 1.2em; }
+.reading-guide-prose {
+  font-size: clamp(17px, 0.65vw + 14.4px, 20px);
+  line-height: 1.7;
+  color: var(--ink-primary);
+}
+.reading-section-block + .reading-section-block { margin-top: 28px; }
+.reading-section-title {
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-ink);
+  color: var(--ink-primary);
+  font-family: var(--font-editorial);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.reading-raw-excerpt {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--rule-strong);
+}
+.reading-bullet-list {
+  list-style: disc;
+  padding-left: 1.3em;
+  color: var(--ink-body);
+  font-size: clamp(16px, 0.3vw + 15px, 17.5px);
+  line-height: 1.8;
+}
+.reading-bullet-list li + li { margin-top: 0.6em; }
 .reading-sources, .reading-research, .reading-timeline, .reading-related { min-width: 0; border-top: 2px solid var(--rule-ink); }
 .reading-sources h2, .reading-research h2, .reading-timeline h2, .reading-related h2 { color: var(--ink-primary); font-size: 23px; font-weight: 700; letter-spacing: -.02em; line-height: 1.28; }
 .reading-sources-heading { display: flex; align-items: baseline; justify-content: space-between; padding-block: 11px 10px; }
@@ -418,7 +456,8 @@
 @media (max-width: 820px) {
   .reading-nav { gap: 12px 28px; }
   .reading-hero { gap: 22px; }
-  .reading-detail-grid { grid-template-columns: minmax(0, 2fr) minmax(190px, 1fr); gap: 24px; }
+  .reading-detail-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .reading-detail-prose { max-width: 100%; }
 }
 
 @media (max-width: 650px) {
@@ -461,10 +500,11 @@
   .reading-detail-tools button { gap: 4px; font-size: 11px; min-height: 42px; }
   .reading-detail-tools button svg { width: 14px; }
   .reading-detail-actions { gap: 2px 9px; }
-  .reading-detail-heading { padding-block: 17px 16px; }
-  .reading-detail h1 { margin-block: 8px 10px; font-size: clamp(31px, 8.2vw, 46px); }
+  .reading-detail-heading { padding-block: 14px 14px; }
+  .reading-detail h1 { margin-block: 8px 10px; font-size: clamp(24px, 6.8vw, 34px); }
   .reading-detail-grid { gap: 18px; }
   .reading-detail-prose > .reading-photo { margin-bottom: 14px; }
+  .reading-prose { font-size: 16.5px; line-height: 1.8; }
   .reading-timeline li { grid-template-columns: minmax(50px, 78px) 1fr; gap: 9px; }
   .reading-footer { padding-block: 10px; }
 }

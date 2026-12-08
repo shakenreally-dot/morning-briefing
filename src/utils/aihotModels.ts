@@ -1,4 +1,5 @@
-import { readJson, safeLink } from './reading';
+import type { WorkbenchFeatureEvent } from '../types/news';
+import { isCompanyLinkedFeatureId, readJson, safeLink } from './reading';
 
 export const MODEL_CATEGORIES = [
   { id: 'overall', label: '综合' },
@@ -91,6 +92,7 @@ export interface ModelCompanies {
   updatedAt?: string;
   companies: ModelCompany[];
   sourceUrl?: string;
+  linkedArticles?: WorkbenchFeatureEvent[];
 }
 
 function record(value: unknown): Record<string, unknown> {
@@ -254,16 +256,34 @@ function getCompany(value: unknown): ModelCompany[] {
   }];
 }
 
+function sanitizeLinkedArticles(value: unknown): WorkbenchFeatureEvent[] {
+  if (!Array.isArray(value)) return [];
+  const byId = new Map<string, WorkbenchFeatureEvent>();
+  for (const item of value) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const candidate = item as WorkbenchFeatureEvent;
+    const id = str(candidate.id);
+    const title = str(candidate.title);
+    if (!id || !title || !isCompanyLinkedFeatureId(id)) continue;
+    if (!byId.has(id)) {
+      byId.set(id, { ...candidate, id, title });
+    }
+  }
+  return [...byId.values()];
+}
+
 export async function readModelCompanies(signal: AbortSignal): Promise<ModelCompanies | null> {
   const raw = record(await readJson<unknown>('workbench/companies.json', signal));
   const published = status(raw.status);
   if (!published || !Array.isArray(raw.companies)) return null;
   const companies = list(raw.companies).flatMap(getCompany);
   const available = companies.filter((company) => company.status === 'available').length;
+  const linkedArticles = sanitizeLinkedArticles(raw.linkedArticles);
   return {
     status: !available ? 'unavailable' : published === 'partial' || available < companies.length ? 'partial' : 'available',
     updatedAt: date(raw.updatedAt),
     companies,
     sourceUrl: safeLink(str(record(raw.source).url)),
+    ...(linkedArticles.length ? { linkedArticles } : {}),
   };
 }

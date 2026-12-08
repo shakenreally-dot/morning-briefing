@@ -1,12 +1,31 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, CalendarOff, TrendingDown, TrendingUp } from 'lucide-react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { ArrowRight, ArrowUpRight, CalendarOff, TrendingDown, TrendingUp } from 'lucide-react';
 import { animate } from 'animejs';
-import type { MarketKey, MarketSnapshot } from '../types/news';
+import type { MarketKey, MarketSnapshot, Story } from '../types/news';
 import { EASE_EDITORIAL, prefersReducedMotion } from '../utils/motion';
-import { safeLink } from '../utils/reading';
+import { buildConciseAbstract } from '../utils/prose';
+import {
+  hasReadableMarketNews,
+  marketNewsHref,
+  matchEditionStoryByNews,
+  safeLink,
+  storyHref,
+} from '../utils/reading';
+import type { OpenStory } from './ReadingPaper';
 
 interface MarketCloseBoardProps {
   data: MarketSnapshot | null;
+  editionId?: string;
+  editionStories?: Story[];
+  updateStories?: Story[];
+  onOpenStory?: OpenStory;
+  onOpenMarketNews?: (edition: string, marketKey: MarketKey, index: number) => void;
+}
+
+function followStoryLink(event: MouseEvent<HTMLAnchorElement>, action: () => void) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  action();
 }
 
 function formatDateCN(iso: string): string {
@@ -22,7 +41,14 @@ function formatDateCN(iso: string): string {
   }).format(d);
 }
 
-export function MarketCloseBoard({ data }: MarketCloseBoardProps) {
+export function MarketCloseBoard({
+  data,
+  editionId,
+  editionStories = [],
+  updateStories = [],
+  onOpenStory,
+  onOpenMarketNews,
+}: MarketCloseBoardProps) {
   const [activeKey, setActiveKey] = useState<MarketKey>('cn');
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -252,32 +278,111 @@ export function MarketCloseBoard({ data }: MarketCloseBoardProps) {
 
                 {active.news.length > 0 ? (
                   <div className="divide-y divide-[var(--rule-hairline)]">
-                    {active.news.map((item, i) => (
-                      <article key={i} className="py-3 first:pt-0 last:pb-0">
-                        <div className="mb-1 flex items-center gap-2">
-                          <span className="border border-[var(--accent-coral)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent-coral)]">
-                            {item.tag}
-                          </span>
-                          <h4 className="text-[14.5px] font-semibold leading-snug text-[var(--ink-primary)]">
-                            {item.title}
-                          </h4>
-                        </div>
-                        <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--ink-body)]">
-                          {item.summary}
-                        </p>
-                        <div className="mt-1.5 text-[12px]">
-                          <a
-                            href={item.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 font-medium text-[var(--accent-coral)] hover:underline"
-                          >
-                            <span>权威出处：{item.sourceLabel}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </a>
-                        </div>
-                      </article>
-                    ))}
+                    {active.news.map((item, i) => {
+                      const matchedMorning = editionId
+                        ? matchEditionStoryByNews(item, editionStories)
+                        : undefined;
+                      const matchedUpdate =
+                        !matchedMorning && editionId
+                          ? matchEditionStoryByNews(item, updateStories)
+                          : undefined;
+                      const matchedStory = matchedMorning ?? matchedUpdate;
+                      const isUpdateMatch = Boolean(matchedUpdate && !matchedMorning);
+                      const matchedStoryHref =
+                        matchedStory && editionId && onOpenStory
+                          ? storyHref(editionId, matchedStory, isUpdateMatch)
+                          : undefined;
+                      const standaloneBriefHref =
+                        !matchedStoryHref &&
+                        editionId &&
+                        onOpenMarketNews &&
+                        hasReadableMarketNews(item)
+                          ? marketNewsHref(editionId, active.key, i)
+                          : undefined;
+                      const internalHref = matchedStoryHref ?? standaloneBriefHref;
+                      const concise = buildConciseAbstract(item.summary, {
+                        title: item.title,
+                        maxChars: 150,
+                        maxSentences: 3,
+                      });
+                      return (
+                        <article
+                          key={i}
+                          className={`py-3 first:pt-0 last:pb-0${internalHref ? ' wb-stretched-card' : ''}`}
+                        >
+                          <div className="mb-1 flex items-center gap-2">
+                            <span className="border border-[var(--accent-coral)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent-coral)]">
+                              {item.tag}
+                            </span>
+                            <h4 className="text-[14.5px] font-semibold leading-snug text-[var(--ink-primary)]">
+                              {matchedStoryHref && matchedStory && onOpenStory ? (
+                                <a
+                                  href={matchedStoryHref}
+                                  className="wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)] hover:underline"
+                                  onClick={(e) =>
+                                    followStoryLink(e, () =>
+                                      onOpenStory(matchedStory, editionId!, isUpdateMatch),
+                                    )
+                                  }
+                                >
+                                  {item.title}
+                                </a>
+                              ) : standaloneBriefHref && onOpenMarketNews && editionId ? (
+                                <a
+                                  href={standaloneBriefHref}
+                                  className="wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)] hover:underline"
+                                  onClick={(e) =>
+                                    followStoryLink(e, () =>
+                                      onOpenMarketNews(editionId, active.key, i),
+                                    )
+                                  }
+                                >
+                                  {item.title}
+                                </a>
+                              ) : (
+                                item.title
+                              )}
+                            </h4>
+                          </div>
+                          {concise && (
+                            <p className="mt-1 line-clamp-4 text-[13.5px] leading-relaxed text-[var(--ink-body)]">
+                              {concise}
+                            </p>
+                          )}
+                          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+                            {matchedStoryHref && (
+                              <span
+                                className="inline-flex items-center gap-0.5 font-medium text-[var(--ink-strong)]"
+                                aria-hidden="true"
+                              >
+                                <span>同刊报道</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </span>
+                            )}
+                            {standaloneBriefHref && (
+                              <span
+                                className="inline-flex items-center gap-0.5 font-medium text-[var(--ink-strong)]"
+                                aria-hidden="true"
+                              >
+                                <span>站内摘要</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </span>
+                            )}
+                            {safeLink(item.sourceUrl) && (
+                              <a
+                                href={safeLink(item.sourceUrl)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="wb-card-control inline-flex items-center gap-0.5 font-medium text-[var(--accent-coral)] hover:underline"
+                              >
+                                <span>权威出处：{item.sourceLabel}</span>
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </a>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
                 ) : (
                   <p className="py-4 text-[13.5px] text-[var(--ink-muted)]">

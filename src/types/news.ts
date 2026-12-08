@@ -150,13 +150,17 @@ export interface Story {
   /** Editorial importance 1-5 (5 = ◆◆◆ 重磅, 4 = ◆◆◇ 重要, 3 = ◆◇◇ 关注) */
   importance?: number;
   summary: string;
+  body?: string;
+  content?: string;
+  paragraphs?: Array<ReadingParagraph | string>;
   leadNote?: string;
   authority: AuthoritySource;
   sources?: StorySource[];
   eventId?: string;
   aliases?: string[];
   relatedEvents?: RelatedEvent[];
-  updateKind?: 'development' | 'breaking';
+  updateKind?: 'development' | 'breaking' | 'supplement';
+  addedAt?: string;
   timeline: TimelineEntry[];
   evidenceTimeline?: EvidenceTimelineEntry[];
   newsJudgment?: NewsJudgment;
@@ -335,6 +339,7 @@ export interface WorkbenchTimelineMedia {
   rightsLocator?: string;
   rightsNotice?: string;
   preview?: boolean;
+  aspect?: 'landscape' | 'wide' | 'portrait';
   editorialValue?: EditorialImageValue;
 }
 
@@ -376,11 +381,21 @@ export interface WorkbenchFeatureEvent {
   id: string;
   title: string;
   format?: 'article' | 'event';
+  feedOrder?: number;
+  timelineAt?: string;
+  timeBasis?: 'timeline' | 'discovered' | 'published' | string;
   publishedAt?: string;
   exactTime?: boolean;
   category?: string;
   upstreamCategory?: string;
   summary?: string;
+  guide?: string | string[];
+  body?: string;
+  content?: string;
+  paragraphs?: Array<ReadingParagraph | string>;
+  keyPoints?: string[];
+  originalTitle?: string;
+  aiScore?: number;
   reason?: string;
   updatedAt?: string;
   sources?: WorkbenchSource[];
@@ -414,6 +429,7 @@ export interface WorkbenchFeaturesData {
   updatedAt?: string;
   aihotStatus?: 'available' | 'unavailable';
   events: WorkbenchFeatureEvent[];
+  hotEvents?: WorkbenchFeatureEvent[];
 }
 
 export const FIXED_BROKER_NAMES = [
@@ -431,6 +447,13 @@ export interface BrokerTopicItem {
   topic?: string;
   judgment?: string;
   summary?: string;
+  guide?: string | string[];
+  body?: string;
+  content?: string;
+  paragraphs?: Array<ReadingParagraph | string>;
+  keyPoints?: string[];
+  originalTitle?: string;
+  aiScore?: number;
   reason?: string;
   sourceUrl?: string;
   sourceName?: string;
@@ -438,7 +461,12 @@ export interface BrokerTopicItem {
 
 export interface BrokerBriefItem {
   name: string;
+  slug?: string;
   status: 'verified' | 'pending';
+  guide?: string | string[];
+  summary?: string;
+  body?: string;
+  paragraphs?: Array<ReadingParagraph | string>;
   judgment?: string;
   reason?: string;
   reasons?: string[];
@@ -480,18 +508,32 @@ export interface ReadingSourceRef {
 export interface ReadingParagraph {
   text: string;
   sources?: ReadingSourceRef[];
+  role?: 'judgment' | 'reason';
 }
 
-export type ReadingBodyType = 'synthesis' | 'licensed' | 'limited';
+export interface ResearchSnapshotData {
+  date: string;
+  updatedAt?: string;
+  events: Story[];
+}
+
+export type ReadingBodyType = 'synthesis' | 'licensed' | 'brief' | 'limited';
 
 export interface ReadingArticle {
   guide?: string | string[];
   guideSources?: ReadingSourceRef[];
   bodyType?: ReadingBodyType;
+  readingKind?: string;
   paragraphs?: Array<ReadingParagraph | string>;
+  summary?: string;
+  body?: string;
+  content?: string;
+  keyPoints?: string[];
   byline?: string;
   sourceUrl?: string;
   sourceName?: string;
+  licenseName?: string;
+  licenseEvidenceUrl?: string;
   licenseNote?: string;
   limitation?: string;
   limitationNote?: string;

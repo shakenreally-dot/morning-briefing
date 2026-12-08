@@ -6,14 +6,28 @@ import {
   type BrokerBriefsData,
   type BrokerTopicItem,
   type FixedBrokerName,
+  type ReadingParagraph,
   type Story,
 } from '../types/news';
 import { formatStoryTime } from '../utils/edition';
-import { findStory, normalizeUrlKey, safeLink, storyHref } from '../utils/reading';
+import { buildConciseAbstract } from '../utils/prose';
+import {
+  brokerHref,
+  brokerSlug,
+  findStory,
+  normalizeUrlKey,
+  safeLink,
+  storyHref,
+} from '../utils/reading';
 
 export interface ResolvedBrokerRow {
   name: FixedBrokerName;
+  slug: string;
   status: 'verified' | 'pending';
+  guide?: string | string[];
+  summary?: string;
+  body?: string;
+  paragraphs?: Array<ReadingParagraph | string>;
   judgment?: string;
   reasons: string[];
   publishedAt?: string;
@@ -24,6 +38,8 @@ export interface ResolvedBrokerRow {
   sourceSection?: string;
   meetingTitle?: string;
   crosscheckUrl?: string;
+  wechatAccount?: string;
+  accountEntryUrl?: string;
   locators: string[];
   storyId?: string;
   stance?: string;
@@ -46,6 +62,20 @@ const BROKER_ALIASES: Record<FixedBrokerName, string[]> = {
 
 function matchesFixedBroker(rawName: string | undefined, target: FixedBrokerName): boolean {
   return BROKER_ALIASES[target].includes(rawName?.trim() ?? '');
+}
+
+export function findBrokerRow(
+  rows: ResolvedBrokerRow[],
+  key: string | undefined,
+): ResolvedBrokerRow | undefined {
+  if (!key) return undefined;
+  const normalized = key.trim().toLowerCase();
+  return rows.find(
+    (row) =>
+      row.slug.toLowerCase() === normalized ||
+      row.name.toLowerCase() === normalized ||
+      BROKER_ALIASES[row.name].some((alias) => alias.toLowerCase() === normalized),
+  );
 }
 
 function normalizeTopics(entry: BrokerBriefItem): ResolvedBrokerRow['supplementaryTopics'] {
@@ -100,12 +130,16 @@ export function resolveBrokerLedger(
     );
     if (archive) {
       const matched = archive.find((broker) => matchesFixedBroker(broker.name, fixedName));
+      const slug = brokerSlug(fixedName, matched?.slug);
       if (!matched || matched.status !== 'verified') {
         return {
           name: fixedName,
+          slug,
           status: 'pending',
           reasons: [],
           locators: [],
+          wechatAccount: matched?.wechatAccount?.trim(),
+          accountEntryUrl: safeLink(matched?.accountEntryUrl),
           pendingReason: matched?.pendingReason?.trim(),
           supplementaryTopics: [],
         };
@@ -144,7 +178,12 @@ export function resolveBrokerLedger(
 
       return {
         name: fixedName,
+        slug,
         status: 'verified',
+        guide: matched.guide,
+        summary: matched.summary?.trim(),
+        body: matched.body?.trim(),
+        paragraphs: matched.paragraphs,
         judgment: matched.judgment?.trim(),
         reasons,
         publishedAt: matched.publishedAt,
@@ -154,6 +193,8 @@ export function resolveBrokerLedger(
         sourceSection: matched.sourceSection?.trim(),
         meetingTitle: matched.meetingTitle?.trim(),
         crosscheckUrl: safeLink(matched.crosscheckUrl),
+        wechatAccount: matched.wechatAccount?.trim(),
+        accountEntryUrl: safeLink(matched.accountEntryUrl),
         locators,
         storyId: linkedStory?.id ?? sameSourceStories[0]?.id,
         stance: matched.stance?.trim(),
@@ -166,13 +207,19 @@ export function resolveBrokerLedger(
       const sameDay = /^\d{4}-\d{2}-\d{2}$/.test(story.published)
         ? story.published === issueDate
         : published >= dayStart && published < dayStart + 86_400_000;
-      return sameDay && story.research?.judgment && story.research?.reasons?.length &&
-        safeLink(story.research.evidenceUrl);
+      return (
+        sameDay &&
+        story.research?.judgment &&
+        story.research?.reasons?.length &&
+        safeLink(story.research.evidenceUrl)
+      );
     });
 
+    const slug = brokerSlug(fixedName);
     if (!fallbackStory) {
       return {
         name: fixedName,
+        slug,
         status: 'pending',
         reasons: [],
         locators: [],
@@ -184,6 +231,7 @@ export function resolveBrokerLedger(
 
     return {
       name: fixedName,
+      slug,
       status: 'verified',
       judgment: fallbackStory.research?.judgment?.trim(),
       reasons: (fallbackStory.research?.reasons ?? []).filter(Boolean),
@@ -209,6 +257,7 @@ interface BrokerMorningPanelProps {
   rows: ResolvedBrokerRow[];
   issueStories: Story[];
   onOpenStory: (story: Story, edition: string) => void;
+  onOpenBroker?: (row: ResolvedBrokerRow, edition: string) => void;
 }
 
 function followLink(e: MouseEvent<HTMLAnchorElement>, action: () => void) {
@@ -223,6 +272,7 @@ export function BrokerMorningPanel({
   rows,
   issueStories,
   onOpenStory,
+  onOpenBroker,
 }: BrokerMorningPanelProps) {
   const verifiedCount = rows.filter((r) => r.status === 'verified').length;
 
@@ -264,11 +314,25 @@ export function BrokerMorningPanel({
         {rows.map((row) => {
           const linkedStory = findLinkedStory(row.storyId);
           const isVerified = row.status === 'verified';
+          const detailHref = linkedStory
+            ? storyHref(editionId, linkedStory)
+            : isVerified
+              ? brokerHref(editionId, row.slug)
+              : undefined;
+          const openDetail = linkedStory
+            ? () => onOpenStory(linkedStory, editionId)
+            : isVerified && onOpenBroker
+              ? () => onOpenBroker(row, editionId)
+              : undefined;
+          const conciseReason =
+            row.reasons.length === 1
+              ? buildConciseAbstract(row.reasons[0], { maxChars: 150, maxSentences: 3 })
+              : undefined;
 
           return (
             <div
               key={row.name}
-              className="grid grid-cols-1 gap-3 px-4 py-4 sm:px-5 md:grid-cols-[148px_minmax(0,1fr)] md:gap-6"
+              className={`grid grid-cols-1 gap-3 px-4 py-4 sm:px-5 md:grid-cols-[148px_minmax(0,1fr)] md:gap-6${isVerified && detailHref ? ' wb-stretched-card transition-colors hover:bg-[var(--paper-soft)]/60' : ''}`}
             >
               {/* Left Column: Fixed Brokerage Name */}
               <div className="flex items-baseline justify-between gap-2 md:block">
@@ -306,20 +370,40 @@ export function BrokerMorningPanel({
                     </div>
                   )}
 
-                  {row.judgment && (
+                  {row.judgment ? (
                     <p className="text-[15.5px] font-semibold leading-snug text-[var(--ink-primary)]">
-                      {row.judgment}
+                      {detailHref && openDetail ? (
+                        <a
+                          href={detailHref}
+                          onClick={(e) => followLink(e, openDetail)}
+                          className="wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)] hover:underline"
+                        >
+                          {row.judgment}
+                        </a>
+                      ) : (
+                        row.judgment
+                      )}
                     </p>
-                  )}
+                  ) : detailHref && openDetail ? (
+                    <p className="text-[15.5px] font-semibold leading-snug text-[var(--ink-primary)]">
+                      <a
+                        href={detailHref}
+                        onClick={(e) => followLink(e, openDetail)}
+                        className="wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)] hover:underline"
+                      >
+                        {row.meetingTitle || row.summary || `${row.name}晨会纪要`}
+                      </a>
+                    </p>
+                  ) : null}
 
                   {row.reasons.length > 0 && (
                     <div className="space-y-1 text-[13.5px] leading-relaxed text-[var(--ink-body)]">
                       {row.reasons.length === 1 ? (
-                        <p>
+                        <p className="line-clamp-4">
                           <span className="font-ui mr-1.5 text-[11px] font-semibold text-[var(--ink-muted)]">
                             原因
                           </span>
-                          {row.reasons[0]}
+                          {conciseReason || row.reasons[0]}
                         </p>
                       ) : (
                         <ul className="list-disc space-y-0.5 pl-4">
@@ -351,7 +435,7 @@ export function BrokerMorningPanel({
                                 href={topic.sourceUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-ui ml-1.5 inline-flex items-center gap-0.5 text-[11.5px] text-[var(--accent-coral-deep)] hover:underline"
+                                className="wb-card-control font-ui ml-1.5 inline-flex items-center gap-0.5 text-[11.5px] text-[var(--accent-coral-deep)] hover:underline"
                               >
                                 <span>{topic.sourceName || '原文'}</span>
                                 <ArrowUpRight className="h-3 w-3" />
@@ -389,22 +473,21 @@ export function BrokerMorningPanel({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      {linkedStory && (
-                        <a
-                          href={storyHref(editionId, linkedStory)}
-                          onClick={(e) => followLink(e, () => onOpenStory(linkedStory, editionId))}
-                          className="inline-flex items-center gap-1 font-medium text-[var(--ink-strong)] hover:text-[var(--accent-coral-deep)] hover:underline"
+                      {detailHref && openDetail && (
+                        <span
+                          className="inline-flex items-center gap-1 font-medium text-[var(--ink-strong)]"
+                          aria-hidden="true"
                         >
                           <span>站内详读</span>
                           <ArrowRight className="h-3.5 w-3.5" />
-                        </a>
+                        </span>
                       )}
                       {row.crosscheckUrl && (
                         <a
                           href={row.crosscheckUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-0.5 text-[var(--ink-muted)] hover:text-[var(--accent-coral-deep)] hover:underline"
+                          className="wb-card-control inline-flex items-center gap-0.5 text-[var(--ink-muted)] hover:text-[var(--accent-coral-deep)] hover:underline"
                         >
                           <span>交叉核验</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -415,7 +498,7 @@ export function BrokerMorningPanel({
                           href={row.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-0.5 font-semibold text-[var(--accent-coral-deep)] hover:underline"
+                          className="wb-card-control inline-flex items-center gap-0.5 font-semibold text-[var(--accent-coral-deep)] hover:underline"
                         >
                           <span>原文链接</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />

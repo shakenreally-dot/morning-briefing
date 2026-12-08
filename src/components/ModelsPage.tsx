@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowUpRight, Clock3, RefreshCw, Search, X } from 'lucide-react';
+import type { WorkbenchFeatureEvent } from '../types/news';
 import {
   AIHOT_LEADERBOARD,
   MODEL_CATEGORIES,
@@ -10,9 +11,10 @@ import {
   type RankedModel,
 } from '../utils/aihotModels';
 import { formatFlexibleTime } from '../utils/edition';
+import { featuredReadingHref, matchWorkbenchFeatureByUrl } from '../utils/reading';
 import '../styles/models.css';
 
-const INITIAL_ROWS = 10;
+const MAX_CATEGORY_ROWS = 5;
 const scoreFormat = new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 const priceFormats = {
   CNY: new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY', maximumFractionDigits: 6 }),
@@ -211,7 +213,6 @@ function CategoryPanel({
   const [query, setQuery] = useState('');
   const [domestic, setDomestic] = useState(false);
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState(false);
   const rows = category.rows;
   const fullBoard = category.fullUrl ?? category.url;
   const hasDomestic = rows.some((row) => row.isDomestic === true);
@@ -221,7 +222,7 @@ function CategoryPanel({
     (!domestic || row.isDomestic === true) && (!open || row.isOpen === true) &&
     (!needle || `${row.model} ${row.provider}`.normalize('NFKC').toLowerCase().includes(needle)),
   );
-  const visibleRows = expanded ? matches : matches.slice(0, INITIAL_ROWS);
+  const visibleRows = matches.slice(0, MAX_CATEGORY_ROWS);
   const priced = rows.some((row) => priceColumns.some(({ key }) => row.pricing?.[key] !== undefined));
 
   return (
@@ -241,9 +242,7 @@ function CategoryPanel({
             <div className="models-toolbar-title">
               <h3>{label}榜</h3>
               <span className="models-muted">
-                {category.sourceTotal && category.sourceTotal > rows.length
-                  ? `本站收录 ${rows.length} / ${category.sourceTotal} 个模型`
-                  : `${rows.length} 个模型`}
+                {`每类展示前 ${MAX_CATEGORY_ROWS} 名 · 原榜 ${category.sourceTotal && category.sourceTotal > rows.length ? category.sourceTotal : rows.length} 个模型`}
               </span>
             </div>
             <div className="models-filters">
@@ -254,18 +253,18 @@ function CategoryPanel({
                   aria-label="搜索模型或厂商"
                   placeholder="搜索模型或厂商"
                   value={query}
-                  onChange={(event) => { setQuery(event.target.value); setExpanded(false); }}
+                  onChange={(event) => setQuery(event.target.value)}
                 />
               </label>
               {hasDomestic && (
                 <label className="models-filter">
-                  <input type="checkbox" checked={domestic} onChange={(event) => { setDomestic(event.target.checked); setExpanded(false); }} />
+                  <input type="checkbox" checked={domestic} onChange={(event) => setDomestic(event.target.checked)} />
                   国产模型
                 </label>
               )}
               {hasOpen && (
                 <label className="models-filter">
-                  <input type="checkbox" checked={open} onChange={(event) => { setOpen(event.target.checked); setExpanded(false); }} />
+                  <input type="checkbox" checked={open} onChange={(event) => setOpen(event.target.checked)} />
                   开源模型
                 </label>
               )}
@@ -280,14 +279,12 @@ function CategoryPanel({
             )}
           </div>
           <div className="models-table-footer">
-            {matches.length > INITIAL_ROWS && (
-              <button className="models-button" type="button" onClick={() => setExpanded((value) => !value)}>
-                {expanded ? '收起至前 10 名' : `展示更多（另 ${matches.length - INITIAL_ROWS} 个）`}
-              </button>
-            )}
+            <span className="models-muted">
+              站内仅展示前 {MAX_CATEGORY_ROWS} 名，完整排名请前往原榜查看。
+            </span>
             {fullBoard && (
               <OutLink href={fullBoard}>
-                {category.fullUrl ? '查看 AIHOT 完整榜单（Markdown）' : '查看 AIHOT 榜单'}
+                {category.fullUrl ? '查看 AIHOT 完整榜单（Markdown）' : '查看 AIHOT 原榜'}
               </OutLink>
             )}
           </div>
@@ -299,7 +296,21 @@ function CategoryPanel({
   );
 }
 
-function CompanyCard({ company }: { company: ModelCompany }) {
+function followInternalLink(event: MouseEvent<HTMLAnchorElement>, action: () => void) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  action();
+}
+
+function CompanyCard({
+  company,
+  updateFeatures,
+  onOpenFeature,
+}: {
+  company: ModelCompany;
+  updateFeatures: WorkbenchFeatureEvent[];
+  onOpenFeature?: (event: WorkbenchFeatureEvent) => void;
+}) {
   const [open, setOpen] = useState<'hover' | 'focus' | 'explicit'>();
   const [placement, setPlacement] = useState({ above: false, alignEnd: false });
   const card = useRef<HTMLElement>(null);
@@ -384,11 +395,34 @@ function CompanyCard({ company }: { company: ModelCompany }) {
       </div>
       {company.updates.length ? (
         <ul className="models-company-previews">
-          {company.updates.slice(0, 2).map((update) => (
-            <li key={update.url}>
-              <a href={update.url} title={update.title} target="_blank" rel="noopener noreferrer">{update.title}</a>
-            </li>
-          ))}
+          {company.updates.slice(0, 2).map((update) => {
+            const matched = matchWorkbenchFeatureByUrl(update.url, updateFeatures);
+            if (matched && onOpenFeature) {
+              return (
+                <li key={update.url}>
+                  <a
+                    href={featuredReadingHref(matched)}
+                    title={`${update.title}（站内阅读）`}
+                    onClick={(e) => followInternalLink(e, () => onOpenFeature(matched))}
+                  >
+                    {update.title}
+                  </a>
+                </li>
+              );
+            }
+            return (
+              <li key={update.url}>
+                <a
+                  href={update.url}
+                  title={`${update.title}（原文来源：${update.sourceName}）`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {update.title}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       ) : <p className="models-company-empty">暂无已核验的近期动态</p>}
       {(company.updatedAt || company.stats) && (
@@ -416,7 +450,7 @@ function CompanyCard({ company }: { company: ModelCompany }) {
                     {event.category && <span>{event.category}</span>}
                   </div>
                   <OutLink className="models-update-title" href={event.url}>{event.title}</OutLink>
-                  <small className="models-muted">{event.sourceName}</small>
+                  <small className="models-muted">{event.sourceName} · 外部原文</small>
                 </li>
               ))}
             </ol>
@@ -428,10 +462,18 @@ function CompanyCard({ company }: { company: ModelCompany }) {
 }
 
 interface ModelsPageProps {
+  features?: WorkbenchFeatureEvent[];
+  onOpenFeature?: (event: WorkbenchFeatureEvent) => void;
+  onLinkedArticlesLoaded?: (articles: WorkbenchFeatureEvent[]) => void;
   onBack: () => void;
 }
 
-export function ModelsPage({ onBack }: ModelsPageProps) {
+export function ModelsPage({
+  features = [],
+  onOpenFeature,
+  onLinkedArticlesLoaded,
+  onBack,
+}: ModelsPageProps) {
   const [revision, setRevision] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const { data: leaderboard, refreshFailed: leaderboardRefreshFailed } = useFeed(readModelLeaderboard, revision);
@@ -439,6 +481,16 @@ export function ModelsPage({ onBack }: ModelsPageProps) {
   const active = MODEL_CATEGORIES[activeIndex];
   const category = leaderboard?.categories.find(({ id }) => id === active.id);
   const source = leaderboard?.source ?? AIHOT_LEADERBOARD;
+  const updateFeatures = useMemo(
+    () => [...features, ...(companies?.linkedArticles ?? [])],
+    [companies?.linkedArticles, features],
+  );
+
+  useEffect(() => {
+    if (companies !== undefined) {
+      onLinkedArticlesLoaded?.(companies?.linkedArticles ?? []);
+    }
+  }, [companies, onLinkedArticlesLoaded]);
 
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>) {
     let index: number;
@@ -542,7 +594,14 @@ export function ModelsPage({ onBack }: ModelsPageProps) {
           {companies?.status === 'unavailable' && <p className="models-status">暂未取得可核验的公司动态。</p>}
           {companies && (
             <div className="models-company-grid">
-              {companies.companies.map((company) => <CompanyCard key={company.id} company={company} />)}
+              {companies.companies.map((company) => (
+                <CompanyCard
+                  key={company.id}
+                  company={company}
+                  updateFeatures={updateFeatures}
+                  onOpenFeature={onOpenFeature}
+                />
+              ))}
             </div>
           )}
         </section>

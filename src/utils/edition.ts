@@ -5,6 +5,7 @@ import type {
   SectionDefinition,
   Story,
 } from '../types/news';
+import { buildConciseAbstract } from './prose';
 
 export const BRIEFING_SECTIONS: BriefingSectionDefinition[] = [
   {
@@ -104,16 +105,27 @@ const calendarFormatter = new Intl.DateTimeFormat('zh-CN', {
 });
 
 export function formatMastheadDate(isoDate: string): string {
-  return dayFormatter.format(new Date(`${isoDate}T12:00:00+08:00`));
+  const stamp = new Date(`${isoDate}T12:00:00+08:00`);
+  if (Number.isNaN(stamp.valueOf())) return isoDate;
+  return dayFormatter.format(stamp);
 }
 
 export function formatCoverageWindow(since: string, cutoff: string): string {
-  const s = new Date(since);
-  const c = new Date(cutoff);
+  const sinceTrimmed = since?.trim();
+  const cutoffTrimmed = cutoff?.trim();
+  if (!sinceTrimmed || !cutoffTrimmed) {
+    return '9 点机构观点与晨会快照 · 当日晨间简报尚未出刊';
+  }
+  const s = new Date(sinceTrimmed);
+  const c = new Date(cutoffTrimmed);
+  if (Number.isNaN(s.valueOf()) || Number.isNaN(c.valueOf())) {
+    return '9 点机构观点与晨会快照 · 当日晨间简报尚未出刊';
+  }
   return `采编窗口：北京时间 ${shortDayFormatter.format(s)} ${clockFormatter.format(s)} — ${shortDayFormatter.format(c)} ${clockFormatter.format(c)}`;
 }
 
 export function formatStoryTime(published: string, exactTime: boolean): string {
+  if (!published?.trim()) return '';
   const stamp = new Date(published);
   if (Number.isNaN(stamp.valueOf())) return '';
   if (exactTime) {
@@ -145,12 +157,39 @@ export function getAdjacentSection(
   return SECTIONS[nextIdx];
 }
 
-export function extractLeadSentence(text: string): string {
-  const idx = text.indexOf('。');
-  if (idx > 0 && idx < 95) {
-    return text.slice(0, idx + 1);
+export function extractLeadSentence(text: string, title?: string): string {
+  return buildConciseAbstract(text, { title, maxChars: 120, maxSentences: 2 });
+}
+
+/**
+ * Format Beijing clock time "HH:mm" strictly when an exact timestamp is present.
+ * Returns empty string for date-only values or when exactTime === false (never fabricates a clock time).
+ */
+export function formatBeijingClock(value?: string, exactTime?: boolean): string {
+  if (!value || exactTime === false) return '';
+  const trimmed = value.trim();
+  if (!trimmed || /^\d{4}-\d{2}-\d{2}$/.test(trimmed) || !/[T ]\d{2}:\d{2}/.test(trimmed)) {
+    return '';
   }
-  return text.length > 78 ? `${text.slice(0, 76)}…` : text;
+  const stamp = new Date(trimmed);
+  if (Number.isNaN(stamp.valueOf())) return '';
+  return clockFormatter.format(stamp);
+}
+
+/**
+ * Extract Beijing calendar day "YYYY-MM-DD" from ISO datetime or pure date string.
+ */
+export function extractBeijingDay(value?: string): string {
+  if (!value) return '';
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+  const stamp = new Date(trimmed);
+  if (Number.isNaN(stamp.valueOf())) return '';
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Shanghai',
+    dateStyle: 'short',
+  }).format(stamp);
 }
 
 export function formatFlexibleTime(value?: string): string {

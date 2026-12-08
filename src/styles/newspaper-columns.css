@@ -24,6 +24,10 @@
 .press-cell .press-title-lead { font-size: clamp(1.68rem, 3.1vw, 2.65rem); line-height: 1.19; }
 .press-cell h3 a:hover, .press-cell h4 a:hover { color: var(--accent-coral-deep); text-decoration: underline; text-underline-offset: .15em; }
 .press-cell .press-abstract {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
   margin: .55rem 0 .85rem;
   color: var(--ink-body);
   font-size: 1rem;

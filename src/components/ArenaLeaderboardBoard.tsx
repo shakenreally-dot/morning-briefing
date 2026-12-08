@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Trophy } from 'lucide-react';
+import { ArrowUpRight, Trophy } from 'lucide-react';
 import { animate } from 'animejs';
 import type { ArenaSnapshot } from '../types/news';
 import { EASE_EDITORIAL, prefersReducedMotion } from '../utils/motion';
+
+const MAX_ARENA_ROWS = 5;
 
 interface ArenaLeaderboardBoardProps {
   data: ArenaSnapshot | null;
@@ -10,7 +12,6 @@ interface ArenaLeaderboardBoardProps {
 
 export function ArenaLeaderboardBoard({ data }: ArenaLeaderboardBoardProps) {
   const [activeKey, setActiveKey] = useState<string>('text');
-  const [showAll, setShowAll] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
   const active =
@@ -33,7 +34,7 @@ export function ArenaLeaderboardBoard({ data }: ArenaLeaderboardBoardProps) {
 
   if (!data || !active) return null;
 
-  const visibleModels = showAll ? active.models : active.models.slice(0, 6);
+  const visibleModels = active.models.slice(0, MAX_ARENA_ROWS);
   const scores = active.models.map((m) => m.score);
   const maxScore = Math.max(...scores, 1);
   const minScore = Math.min(...scores, 0);
@@ -83,7 +84,6 @@ export function ArenaLeaderboardBoard({ data }: ArenaLeaderboardBoardProps) {
               aria-selected={isSelected}
               onClick={() => {
                 setActiveKey(cat.key);
-                setShowAll(false);
               }}
               className={`border px-3 py-1.5 text-[13px] transition-colors ${
                 isSelected
@@ -209,32 +209,16 @@ export function ArenaLeaderboardBoard({ data }: ArenaLeaderboardBoardProps) {
           </table>
         </div>
 
-        {/* Footer: Expand Top 10 + Official Attribution */}
+        {/* Footer: Top 5 Note + Official Attribution */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--ink-soft)]">
-          <div className="flex items-center gap-3">
-            {active.models.length > 6 && (
-              <button
-                type="button"
-                onClick={() => setShowAll((v) => !v)}
-                className="inline-flex items-center gap-1 border border-[var(--rule-hairline)] bg-[var(--paper-canvas)] px-2.5 py-1 text-[12px] font-medium text-[var(--ink-strong)] hover:border-[var(--accent-coral)] hover:text-[var(--accent-coral)]"
-              >
-                <span>{showAll ? '收起至前 6 名' : `展开完整前 ${active.models.length} 名`}</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    showAll ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-            )}
-            <span>数据口径：{data.sourceLabel}（人类匿名盲测 Elo / 能力指数）</span>
-          </div>
+          <span>站内展示每类前 {MAX_ARENA_ROWS} 名 · 数据口径：{data.sourceLabel}（人类匿名盲测 Elo / 能力指数）</span>
           <a
             href={data.arenaUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-0.5 text-[var(--ink-muted)] hover:text-[var(--accent-coral)]"
           >
-            <span>arena.ai/leaderboard</span>
+            <span>查看 arena.ai 原榜</span>
             <ArrowUpRight className="h-3 w-3" />
           </a>
         </div>

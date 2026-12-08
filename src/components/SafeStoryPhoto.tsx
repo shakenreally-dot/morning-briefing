@@ -1,10 +1,28 @@
 import { useEffect, useState, type MouseEventHandler } from 'react';
-import type { StoryMedia } from '../types/news';
+import type { StoryMedia, WorkbenchTimelineMedia } from '../types/news';
 import { normalizeUrlKey, safeLink } from '../utils/reading';
 
+type MediaPhotoInput = Partial<
+  Pick<
+    StoryMedia,
+    | 'src'
+    | 'alt'
+    | 'caption'
+    | 'credit'
+    | 'sourceUrl'
+    | 'sourceLocator'
+    | 'rightsUrl'
+    | 'rightsLabel'
+    | 'rightsLocator'
+    | 'rightsNotice'
+    | 'preview'
+    | 'aspect'
+    | 'editorialValue'
+  >
+> & { url?: string };
+
 interface SafeStoryPhotoProps {
-  photo?: Partial<Pick<StoryMedia, 'src' | 'alt' | 'caption' | 'credit' | 'sourceUrl' | 'sourceLocator'
-    | 'rightsUrl' | 'rightsLabel' | 'rightsLocator' | 'rightsNotice' | 'preview' | 'aspect'>>;
+  photo?: MediaPhotoInput | WorkbenchTimelineMedia;
   src?: string;
   alt?: string;
   caption?: string;
@@ -17,7 +35,25 @@ interface SafeStoryPhotoProps {
   onAvailabilityChange?: (available: boolean) => void;
 }
 
-function StoryPhotoCredit({ photo }: { photo: NonNullable<SafeStoryPhotoProps['photo']> }) {
+function isSafeLocalMediaPath(value?: string): boolean {
+  if (!value) return false;
+  const trimmed = value.trim();
+  if (trimmed.includes('..')) return false;
+  return /^(?:\.\/|\/)?media\/[\w./-]+\.(?:jpg|jpeg|png|webp|avif|gif)$/i.test(trimmed);
+}
+
+function resolvePhotoSrc(photo?: MediaPhotoInput, explicitSrc?: string): string | undefined {
+  return (explicitSrc ?? photo?.src ?? photo?.url)?.trim() || undefined;
+}
+
+function isQualifiedRemotePhoto(photo: MediaPhotoInput | undefined, candidateSrc: string): boolean {
+  if (!safeLink(candidateSrc)) return false;
+  if (!safeLink(photo?.sourceUrl)) return false;
+  const licensed = Boolean(photo?.rightsLabel && safeLink(photo?.rightsUrl));
+  return licensed || Boolean(photo?.preview) || Boolean(safeLink(photo?.rightsUrl));
+}
+
+function StoryPhotoCredit({ photo }: { photo: MediaPhotoInput }) {
   const source = safeLink(photo.sourceUrl);
   const rights = safeLink(photo.rightsUrl);
   return (
@@ -25,18 +61,32 @@ function StoryPhotoCredit({ photo }: { photo: NonNullable<SafeStoryPhotoProps['p
       {photo.caption && <span>{photo.caption}</span>}
       {photo.credit && (
         <>
-          {' · '}
+          {photo.caption ? ' · ' : ''}
           {source ? (
-            <a href={source} target="_blank" rel="noreferrer" title={photo.sourceLocator} className="underline underline-offset-2">
+            <a
+              href={source}
+              target="_blank"
+              rel="noreferrer"
+              title={photo.sourceLocator}
+              className="underline underline-offset-2"
+            >
               {photo.credit}
             </a>
-          ) : <span>{photo.credit}</span>}
+          ) : (
+            <span>{photo.credit}</span>
+          )}
         </>
       )}
       {rights && photo.rightsLabel && (
         <>
           {' · '}
-          <a href={rights} target="_blank" rel="noreferrer" title={photo.rightsLocator} className="underline underline-offset-2">
+          <a
+            href={rights}
+            target="_blank"
+            rel="noreferrer"
+            title={photo.rightsLocator}
+            className="underline underline-offset-2"
+          >
             {photo.rightsLabel}
           </a>
         </>
@@ -51,19 +101,34 @@ function photoPhrase(value: string) {
   return value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 }
 
-export function selectEditorialPhoto<T extends Partial<Pick<StoryMedia, 'src' | 'caption' | 'credit' | 'sourceUrl' | 'rightsUrl' | 'rightsLabel' | 'preview' | 'aspect' | 'editorialValue'>>>(
+/**
+ * Editorial photo selector preserving editorialValue scoring/placement and rights/preview gating.
+ */
+export function selectEditorialPhoto<T extends MediaPhotoInput>(
   photo: T | undefined,
   surface: 'lead' | 'feed' | 'detail',
 ): T | undefined {
-  if (!photo?.src || !photo.caption || !photo.credit || !safeLink(photo.sourceUrl)) return undefined;
+  const src = resolvePhotoSrc(photo);
+  if (!photo || !src || !photo.caption || !photo.credit || !safeLink(photo.sourceUrl)) {
+    return undefined;
+  }
+  if (!isSafeLocalMediaPath(src) && !safeLink(src)) return undefined;
   const licensed = Boolean(photo.rightsLabel && safeLink(photo.rightsUrl));
   if (!licensed && !photo.preview) return undefined;
+
   const value = photo.editorialValue;
   if (value) {
-    if (value.placement === 'omit' || (surface === 'lead' && value.placement !== 'large')) return undefined;
+    if (value.placement === 'omit') return undefined;
+    // Allow both 'large' and 'small' qualified photos on lead (caller sizes 'small' compactly).
     return photo;
   }
-  if (surface === 'lead' && (!licensed || photo.aspect === 'portrait' || /资料照|资料图|示意图|示意照/u.test(photo.caption))) return undefined;
+
+  if (
+    surface === 'lead' &&
+    (!licensed || photo.aspect === 'portrait' || /资料照|资料图|示意图|示意照/u.test(photo.caption))
+  ) {
+    return undefined;
+  }
   return photo;
 }
 
@@ -83,11 +148,18 @@ export function photosByParagraph(
     if (index < 0 && photoSource && photo.afterSource) {
       const sourceKey = normalizeUrlKey(photoSource);
       const context = photoPhrase(photo.afterSource);
-      index = references.findIndex((refs) => refs.some((ref) => {
-        const url = safeLink(ref.url);
-        const locator = photoPhrase(ref.locator ?? '');
-        return url && normalizeUrlKey(url) === sourceKey && locator.length >= 6 && context.includes(locator);
-      }));
+      index = references.findIndex((refs) =>
+        refs.some((ref) => {
+          const url = safeLink(ref.url);
+          const locator = photoPhrase(ref.locator ?? '');
+          return (
+            url &&
+            normalizeUrlKey(url) === sourceKey &&
+            locator.length >= 6 &&
+            context.includes(locator)
+          );
+        }),
+      );
     }
     if (index < 0) continue;
     used.add(photo.src);
@@ -96,9 +168,13 @@ export function photosByParagraph(
   return byParagraph;
 }
 
+/**
+ * Covers both legacy story.media objects ({ src, caption, credit, aspect, sourceUrl? })
+ * and qualified editorial photos with rights/preview/editorialValue metadata.
+ */
 export function SafeStoryPhoto({
   photo,
-  src = photo?.src,
+  src,
   alt = photo?.alt || '',
   caption = photo?.caption,
   credit = photo?.credit,
@@ -110,9 +186,11 @@ export function SafeStoryPhoto({
   onAvailabilityChange,
 }: SafeStoryPhotoProps) {
   const [failedSrc, setFailedSrc] = useState<string>();
-  const localPhoto = /^\.\/media\/[\w/-]+\.(?:jpg|jpeg|png|webp)$/i.test(src ?? '');
-  const linkedPhoto = safeLink(src) && safeLink(photo?.sourceUrl) && (photo?.preview || safeLink(photo?.rightsUrl));
-  const imageSrc = localPhoto || linkedPhoto ? src : undefined;
+  const candidateSrc = resolvePhotoSrc(photo, src);
+  const omitted = photo?.editorialValue?.placement === 'omit';
+  const localPhoto = Boolean(candidateSrc && isSafeLocalMediaPath(candidateSrc));
+  const linkedPhoto = Boolean(candidateSrc && isQualifiedRemotePhoto(photo, candidateSrc));
+  const imageSrc = !omitted && (localPhoto || linkedPhoto) ? candidateSrc : undefined;
 
   useEffect(() => {
     onAvailabilityChange?.(Boolean(imageSrc && imageSrc !== failedSrc));
@@ -135,16 +213,28 @@ export function SafeStoryPhoto({
       />
     </div>
   );
+
   return (
     <figure className={`min-w-0 ${className}`}>
       {articleLink ? (
-        <a href={articleLink.href} aria-label={articleLink.label} onClick={articleLink.onClick} tabIndex={-1}>
+        <a
+          href={articleLink.href}
+          aria-label={articleLink.label}
+          onClick={articleLink.onClick}
+          tabIndex={-1}
+        >
           {frame}
         </a>
-      ) : frame}
+      ) : (
+        frame
+      )}
       {(caption || credit) && (
-        <figcaption className="font-ui mt-1.5 text-[11.5px] leading-snug text-[var(--ink-muted)] break-words">
-          {photo ? <StoryPhotoCredit photo={photo} /> : [caption, credit].filter(Boolean).join(' · ')}
+        <figcaption className="font-ui mt-1.5 break-words text-[11.5px] leading-snug text-[var(--ink-muted)]">
+          {photo ? (
+            <StoryPhotoCredit photo={photo} />
+          ) : (
+            [caption, credit].filter(Boolean).join(' · ')
+          )}
         </figcaption>
       )}
     </figure>

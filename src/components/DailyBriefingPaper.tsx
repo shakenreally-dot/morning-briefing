@@ -9,13 +9,13 @@ import type {
   StorySource,
 } from '../types/news';
 import {
-  extractLeadSentence,
   formatStoryTime,
   getBriefingSectionMeta,
   mapStoryToBriefingSection,
   selectDailyLeadAndTop3,
   sortDailyStories,
 } from '../utils/edition';
+import { buildConciseAbstract } from '../utils/prose';
 import { countMedia, hasStoryMark, storyHref } from '../utils/reading';
 import { NewspaperColumns } from './NewspaperColumns';
 import { resolveBrokerLedger } from './BrokerMorningPanel';
@@ -112,14 +112,18 @@ function BriefingStoryGrid({
         const href = storyHref(editionId, story);
         const seen = hasStoryMark(readIds, story);
         const muted = hasStoryMark(skippedIds, story);
-        const preview = story.summary;
+        const preview = buildConciseAbstract(story.research?.judgment || story.summary, {
+          title: story.title,
+          maxChars: 155,
+          maxSentences: 3,
+        });
         const photo = selectEditorialPhoto(story.media, 'feed');
         return (
           <li key={story.id} id={`story-${story.id}`} className="reading-row">
-            <article className={`press-cell ${seen ? 'is-read' : ''} ${muted ? 'is-muted' : ''}`}>
+            <article className={`press-cell wb-stretched-card ${seen ? 'is-read' : ''} ${muted ? 'is-muted' : ''}`}>
               {photo && <SafeStoryPhoto photo={photo} alt={photo.caption || story.title} className={photo.editorialValue?.placement === 'large' ? '' : 'max-w-sm'} />}
-              <h3><a href={href} onClick={(e) => followLink(e, () => onOpenStory(story, editionId))}>{story.title}</a></h3>
-              {preview && preview !== story.title && <p className="press-abstract">{preview}</p>}
+              <h3><a href={href} className="wb-stretched-link" onClick={(e) => followLink(e, () => onOpenStory(story, editionId))}>{story.title}</a></h3>
+              {preview && <p className="press-abstract">{preview}</p>}
               <StoryRowMeta story={story} read={seen} sourceCount={countMedia(getSources({ story, edition: editionId }))} />
             </article>
           </li>
@@ -162,9 +166,13 @@ export function DailyBriefingPaper({
 
   const leadPhoto = selectEditorialPhoto(lead?.media, 'lead');
   const leadPhotoAvailable = Boolean(leadPhoto && leadPhoto.src !== failedLeadPhoto);
+  const leadPhotoIsSmall = leadPhoto?.editorialValue?.placement === 'small';
   const leadItem: StoryItem | null = lead ? { story: lead, edition: issue.id } : null;
   const leadSourcesCount = leadItem ? countMedia(getSources(leadItem)) : 0;
   const leadSectionName = lead ? getBriefingSectionMeta(mapStoryToBriefingSection(lead)).name : '';
+  const leadExcerpt = lead
+    ? buildConciseAbstract(lead.summary, { title: lead.title, maxChars: 210, maxSentences: 3 })
+    : '';
 
   return (
     <div ref={sheetRef}>
@@ -178,13 +186,15 @@ export function DailyBriefingPaper({
         {lead && (
           <section
             aria-label="当期头条"
-            className="border-b-2 border-[var(--rule-ink)] pb-7"
+            className="wb-stretched-card border-b-2 border-[var(--rule-ink)] pb-7"
           >
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
               <div
                 className={
                   leadPhotoAvailable
-                    ? 'min-w-0 lg:col-span-7'
+                    ? leadPhotoIsSmall
+                      ? 'min-w-0 lg:col-span-8'
+                      : 'min-w-0 lg:col-span-7'
                     : 'min-w-0 lg:col-span-12'
                 }
               >
@@ -203,15 +213,17 @@ export function DailyBriefingPaper({
                   <a
                     href={storyHref(issue.id, lead)}
                     onClick={(e) => followLink(e, () => onOpenStory(lead, issue.id))}
-                    className="transition-colors hover:text-[var(--accent-coral-deep)]"
+                    className="wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)]"
                   >
                     {lead.title}
                   </a>
                 </h2>
 
-                <p className="mt-3.5 max-w-[76ch] text-[16.5px] leading-[1.82] text-[var(--ink-body)] sm:text-[17.5px]">
-                  {lead.summary}
-                </p>
+                {leadExcerpt && (
+                  <p className="mt-3.5 line-clamp-4 max-w-[72ch] text-[16.5px] leading-[1.8] text-[var(--ink-body)] sm:text-[17.5px]">
+                    {leadExcerpt}
+                  </p>
+                )}
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="font-ui flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--ink-muted)]">
@@ -232,24 +244,29 @@ export function DailyBriefingPaper({
                     )}
                   </div>
 
-                  <a
-                    href={storyHref(issue.id, lead)}
-                    onClick={(e) => followLink(e, () => onOpenStory(lead, issue.id))}
-                    className="font-ui inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-coral-deep)] hover:underline"
+                  <span
+                    className="font-ui inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-coral-deep)]"
+                    aria-hidden="true"
                   >
                     <span>打开报道</span>
                     <ArrowRight className="h-4 w-4" />
-                  </a>
+                  </span>
                 </div>
               </div>
 
               {leadPhoto && leadPhotoAvailable && (
-                <div className={leadPhotoAvailable ? 'min-w-0 lg:col-span-5' : 'hidden'}>
+                <div
+                  className={
+                    leadPhotoIsSmall
+                      ? 'min-w-0 max-w-[320px] lg:col-span-4 lg:justify-self-end'
+                      : 'min-w-0 lg:col-span-5'
+                  }
+                >
                   <SafeStoryPhoto
                     photo={leadPhoto}
                     alt={leadPhoto.caption || lead.title}
                     priority
-                    aspectClassName="aspect-[16/10]"
+                    aspectClassName={leadPhotoIsSmall ? 'aspect-[4/3]' : 'aspect-[16/10]'}
                     onAvailabilityChange={(available) => { if (!available) setFailedLeadPhoto(leadPhoto.src); }}
                   />
                 </div>
@@ -283,7 +300,7 @@ export function DailyBriefingPaper({
                 return (
                   <article
                     key={story.id}
-                    className={`min-w-0 border-t border-[var(--rule-hairline)] pt-4 first:border-t-0 first:pt-0 md:border-t-0 md:pt-0 ${borderClass}`}
+                    className={`wb-stretched-card min-w-0 border-t border-[var(--rule-hairline)] pt-4 first:border-t-0 first:pt-0 md:border-t-0 md:pt-0 ${borderClass}`}
                   >
                     <div className="font-ui flex flex-wrap items-center gap-2 text-[11px]">
                       <span className="font-semibold text-[var(--accent-coral-deep)]">
@@ -299,7 +316,7 @@ export function DailyBriefingPaper({
                       <a
                         href={storyHref(issue.id, story)}
                         onClick={(e) => followLink(e, () => onOpenStory(story, issue.id))}
-                        className={`transition-colors hover:text-[var(--accent-coral-deep)] ${
+                        className={`wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)] ${
                           seen ? 'text-[var(--ink-muted)]' : 'text-[var(--ink-primary)]'
                         }`}
                       >
@@ -307,9 +324,17 @@ export function DailyBriefingPaper({
                       </a>
                     </h3>
 
-                    <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
-                      {story.research?.judgment || extractLeadSentence(story.summary)}
-                    </p>
+                    {(() => {
+                      const top3Excerpt = buildConciseAbstract(
+                        story.research?.judgment || story.summary,
+                        { title: story.title, maxChars: 135, maxSentences: 3 },
+                      );
+                      return top3Excerpt ? (
+                        <p className="mt-1.5 line-clamp-4 text-[13.5px] leading-[1.68] text-[var(--ink-muted)]">
+                          {top3Excerpt}
+                        </p>
+                      ) : null;
+                    })()}
 
                     <div className="font-ui mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-[var(--ink-soft)]">
                       <span>{story.researchMeta?.institution || story.authority?.label}</span>
@@ -373,6 +398,19 @@ export function DailyBriefingPaper({
             <ul className="divide-y divide-[var(--rule-hairline)] border-t border-[var(--rule-hairline)]">
               {issueUpdates.events.map((story) => {
                 const seen = hasStoryMark(readIds, story);
+                const badgeText =
+                  story.updateKind === 'supplement'
+                    ? '日报补录'
+                    : story.updateKind === 'breaking'
+                      ? '突发'
+                      : '进展';
+                const addedLabel = story.addedAt
+                  ? formatStoryTime(story.addedAt, story.addedAt.includes('T')).replace('北京时间 ', '')
+                  : '';
+                const publishedLabel = formatStoryTime(story.published, story.exact_time).replace(
+                  '北京时间 ',
+                  '',
+                );
                 return (
                   <li key={story.id} id={`update-${story.id}`} className="reading-row min-w-0">
                     <a
@@ -384,7 +422,7 @@ export function DailyBriefingPaper({
                     >
                       <div className="min-w-0">
                         <span className="font-ui mr-2 text-[11px] font-bold text-[var(--accent-coral-deep)]">
-                          {story.updateKind === 'breaking' ? '突发' : '进展'}
+                          {badgeText}
                         </span>
                         <span
                           className={`font-serif-headline text-[15px] font-semibold transition-colors group-hover:text-[var(--accent-coral-deep)] ${
@@ -394,11 +432,9 @@ export function DailyBriefingPaper({
                           {story.title}
                         </span>
                         <span className="font-ui ml-2.5 text-[11px] text-[var(--ink-muted)]">
-                          {story.authority?.label} ·{' '}
-                          {formatStoryTime(story.published, story.exact_time).replace(
-                            '北京时间 ',
-                            '',
-                          )}
+                          {story.authority?.label}
+                          {addedLabel ? ` · 补入 ${addedLabel}` : ''}
+                          {publishedLabel ? ` · 原报 ${publishedLabel}` : ''}
                         </span>
                       </div>
                       <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--accent-coral)]" />

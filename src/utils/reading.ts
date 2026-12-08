@@ -3,9 +3,12 @@ import type {
   EditionUpdates,
   IssueData,
   IssueMeta,
+  MarketKey,
+  MarketSessionNews,
   MarketSnapshot,
   ReadingArticle,
   ReadingEditionData,
+  ResearchSnapshotData,
   Story,
   StoryMedia,
   StorySource,
@@ -14,11 +17,25 @@ import type {
   WorkbenchSource,
   WorkbenchTimelineMedia,
 } from '../types/news';
+import { normalizeCompareText } from './prose';
 
 export interface ReadingRoute {
-  kind: 'home' | 'feature' | 'edition' | 'story' | 'update' | 'saved' | 'archive' | 'models' | 'market';
+  kind:
+    | 'home'
+    | 'feature'
+    | 'edition'
+    | 'story'
+    | 'update'
+    | 'saved'
+    | 'archive'
+    | 'models'
+    | 'market'
+    | 'market-news'
+    | 'broker';
   edition?: string;
   id?: string;
+  marketKey?: MarketKey;
+  newsIndex?: number;
 }
 
 export interface EditionBundle {
@@ -28,6 +45,66 @@ export interface EditionBundle {
 
 const validId = /^[A-Za-z0-9_-]{1,100}$/;
 const validFeatureId = /^(?!\.\.$)[A-Za-z0-9_.:-]{1,140}$/;
+const validBrokerId = /^(?!\.\.$)[\p{L}\p{N}_.:-]{1,80}$/u;
+
+const BROKER_SLUGS: Record<string, string> = {
+  中信证券: 'citic',
+  中金公司: 'cicc',
+  中信建投: 'csc',
+  华泰证券: 'htsc',
+  国泰海通: 'gtht',
+};
+
+export function brokerSlug(name: string, explicitSlug?: string): string {
+  const custom = explicitSlug?.trim().toLowerCase();
+  if (custom && /^[a-z0-9_-]{1,64}$/.test(custom)) return custom;
+  return BROKER_SLUGS[name.trim()] ?? name.trim();
+}
+
+export function brokerHref(edition: string, nameOrSlug: string): string {
+  return '#broker/' + encodeURIComponent(edition) + '/' + encodeURIComponent(brokerSlug(nameOrSlug));
+}
+
+export function isAihotFeature(event: WorkbenchFeatureEvent): boolean {
+  return (
+    event.origin?.toLowerCase() === 'aihot' ||
+    event.attribution?.name?.toUpperCase() === 'AIHOT' ||
+    event.id.startsWith('aihot-')
+  );
+}
+
+/**
+ * Return all distinct features across events[] and optional hotEvents[] (deduplicated by id).
+ * Preserves events[] first, then appends any hotEvents[] entries not already present.
+ */
+export function collectAllWorkbenchFeatures(
+  data: WorkbenchFeaturesData | null | undefined,
+  options?: { aihotOnly?: boolean },
+): WorkbenchFeatureEvent[] {
+  if (!data) return [];
+  const aihotOnly = options?.aihotOnly ?? false;
+  const byId = new Map<string, WorkbenchFeatureEvent>();
+  for (const ev of data.events ?? []) {
+    if (aihotOnly && !isAihotFeature(ev)) continue;
+    byId.set(ev.id, ev);
+  }
+  for (const ev of data.hotEvents ?? []) {
+    if (!ev?.id) continue;
+    const normalized: WorkbenchFeatureEvent = ev.origin ? ev : { ...ev, origin: 'aihot' };
+    if (aihotOnly && !isAihotFeature(normalized)) continue;
+    const existing = byId.get(normalized.id);
+    if (!existing) {
+      byId.set(normalized.id, normalized);
+    } else if (existing.hotRank === undefined && normalized.hotRank !== undefined) {
+      byId.set(normalized.id, {
+        ...existing,
+        hotRank: normalized.hotRank,
+        heat: existing.heat ?? normalized.heat,
+      });
+    }
+  }
+  return [...byId.values()];
+}
 
 export function readRoute(): ReadingRoute {
   const rawHash = window.location.hash.replace(/^#/, '').replace(/^\/+/, '').replace(/\/+$/, '');
@@ -58,6 +135,28 @@ export function readRoute(): ReadingRoute {
 
       if (kind === 'market' && !second && (!first || validId.test(first))) {
         return { kind: 'market', edition: first };
+      }
+
+      if (
+        kind === 'market-news' &&
+        first &&
+        validId.test(first) &&
+        (second === 'cn' || second === 'us' || second === 'hk') &&
+        segments[3] !== undefined &&
+        /^\d{1,3}$/.test(segments[3]) &&
+        segments.length === 4
+      ) {
+        return {
+          kind: 'market-news',
+          edition: first,
+          marketKey: second,
+          newsIndex: Number(segments[3]),
+          id: `${second}-${segments[3]}`,
+        };
+      }
+
+      if (kind === 'broker' && first && validId.test(first) && second && validBrokerId.test(second)) {
+        return { kind: 'broker', edition: first, id: second };
       }
 
       if ((kind === 'story' || kind === 'update') && first && validId.test(first)) {
@@ -117,10 +216,14 @@ export function featuredReadingHref(event: WorkbenchFeatureEvent): string {
 }
 
 export function aihotFeaturedOriginal(id?: string): string | undefined {
-  const article = /^aihot-item-([A-Za-z0-9_-]{1,80})$/.exec(id ?? '');
+  const article = /^(?:aihot|company)-item-([A-Za-z0-9_-]{1,80})$/.exec(id ?? '');
   if (article) return `https://aihot.news/items/${article[1]}`;
   const event = /^aihot-([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$/i.exec(id ?? '');
   return event ? `https://aihot.news/story/${event[1]}` : undefined;
+}
+
+export function isCompanyLinkedFeatureId(id?: string): boolean {
+  return /^company-item-[A-Za-z0-9_-]{1,100}$/.test(id ?? '');
 }
 
 export function historicalFeaturedStoryId(id?: string): string | undefined {
@@ -133,6 +236,19 @@ export function modelsHref(): string {
 
 export function marketHref(edition?: string): string {
   return edition ? '#market/' + encodeURIComponent(edition) : '#market';
+}
+
+export function marketNewsHref(edition: string, marketKey: MarketKey, index: number): string {
+  return `#market-news/${encodeURIComponent(edition)}/${marketKey}/${index}`;
+}
+
+export function hasReadableMarketNews(item: MarketSessionNews | null | undefined): boolean {
+  if (!item) return false;
+  const title = item.title?.trim() ?? '';
+  const summary = item.summary?.trim() ?? '';
+  const sourceUrl = safeLink(item.sourceUrl);
+  if (!title || summary.length < 8 || !sourceUrl) return false;
+  return normalizeCompareText(summary) !== normalizeCompareText(title);
 }
 
 export function savedHref(): string {
@@ -204,18 +320,58 @@ export function findFeatureEvent(
   return events.find((ev) => ev.id === key || ev.aliases?.includes(key));
 }
 
+function isSpecificArticleUrl(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    const segments = u.pathname.split('/').filter(Boolean);
+    if (segments.length === 0) return false;
+    const lowerPath = '/' + segments.map((s) => s.toLowerCase()).join('/') + '/';
+    // Reject generic liveblog / rolling feed / directory index paths
+    if (/\/(?:liveblog|live-updates?|rolling|roll)\//.test(lowerPath)) return false;
+    const last = segments[segments.length - 1].toLowerCase();
+    // Reject generic landing / index / section directory pages
+    if (segments.length === 1 && /^(?:index|home|news|markets|world|tech|ai|finance|stock|stocks|latest|roll|live|topics?)(?:\.(?:html?|shtml|php))?$/.test(last)) {
+      return false;
+    }
+    if (/^(?:index|default)\.(?:html?|shtml|php)$/i.test(last) && !u.search) return false;
+    return segments.length >= 2 || last.length >= 8 || Boolean(u.search);
+  } catch {
+    return false;
+  }
+}
+
 export function findReadingArticle(
   reading: ReadingEditionData | null | undefined,
   story: Story | null | undefined,
 ): ReadingArticle | undefined {
   if (!reading?.articles || !story) return undefined;
+  // Step 1: Strict ID / eventId / all aliases priority
   const keys = [story.id, story.eventId, ...(story.aliases ?? [])].filter(
     (k): k is string => typeof k === 'string' && k.length > 0,
   );
   for (const key of keys) {
     if (reading.articles[key]) return reading.articles[key];
   }
-  return undefined;
+
+  // Step 2: Unique specific-article URL fallback ONLY when no ID/alias matched.
+  // Never assign a shared domain/directory/liveblog URL to a different article.
+  const storyUrlKeys = new Set(
+    [story.authority?.url, ...(story.sources ?? []).map((s) => s.url)]
+      .map((url) => safeLink(url))
+      .filter((url): url is string => Boolean(url && isSpecificArticleUrl(url)))
+      .map((url) => normalizeUrlKey(url)),
+  );
+  if (storyUrlKeys.size === 0) return undefined;
+
+  const matchedByUrl: ReadingArticle[] = [];
+  for (const candidate of Object.values(reading.articles)) {
+    const candidateUrl = safeLink(candidate?.sourceUrl);
+    if (!candidateUrl || !isSpecificArticleUrl(candidateUrl)) continue;
+    if (storyUrlKeys.has(normalizeUrlKey(candidateUrl))) {
+      matchedByUrl.push(candidate);
+    }
+  }
+  return matchedByUrl.length === 1 ? matchedByUrl[0] : undefined;
 }
 
 export function safeLink(value?: string): string | undefined {
@@ -318,6 +474,7 @@ export function countMedia(sources: Array<{ url: string }>): number {
 }
 
 export function shanghaiDate(date = new Date()): string {
+  if (Number.isNaN(date.valueOf())) return '';
   return new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Shanghai',
     dateStyle: 'short',
@@ -345,12 +502,44 @@ export async function readJson<T>(path: string, signal?: AbortSignal): Promise<T
   }
 }
 
+export function sortEditionIndexChronologically(list: IssueMeta[]): IssueMeta[] {
+  return [...list]
+    .map((item, idx) => {
+      const date = extractIssueCalendarDate(item.id, item.date) || item.id;
+      const preview = Boolean(item.preview || item.id.startsWith('preview-'));
+      return {
+        item,
+        idx,
+        date,
+        iso: /^\d{4}-\d{2}-\d{2}$/.test(date),
+        preview,
+        sortTime: resolveIssueChronologicalTime(item),
+      };
+    })
+    .sort((a, b) => {
+      if (a.iso && b.iso && a.date !== b.date) {
+        return b.date.localeCompare(a.date);
+      }
+      if (a.iso !== b.iso) {
+        return a.iso ? -1 : 1;
+      }
+      if (a.preview !== b.preview) {
+        return a.preview ? 1 : -1;
+      }
+      if (a.sortTime !== b.sortTime) {
+        return b.sortTime - a.sortTime;
+      }
+      return a.idx - b.idx;
+    })
+    .map((entry) => entry.item);
+}
+
 export async function readEditionIndex(signal?: AbortSignal): Promise<IssueMeta[]> {
   const list = await readJson<IssueMeta[]>('issues.json', signal);
   if (!Array.isArray(list) || !list[0]?.id || !list[0]?.cutoff) {
     throw new Error('报刊目录暂时无法读取');
   }
-  return list;
+  return sortEditionIndexChronologically(list);
 }
 
 function validIssue(value: IssueData | null, id: string): value is IssueData {
@@ -546,14 +735,25 @@ export async function readWorkbenchFeatures(
     readJson<WorkbenchFeaturesData>('workbench/features.json', signal),
     readNewsPhotos(signal),
   ]);
-  if (!data || !Array.isArray(data.events)) return null;
+  if (!data || (!Array.isArray(data.events) && !Array.isArray(data.hotEvents))) return null;
+  const sanitizeList = (list: unknown): WorkbenchFeatureEvent[] =>
+    Array.isArray(list)
+      ? list
+          .filter(
+            (ev): ev is WorkbenchFeatureEvent =>
+              Boolean(ev) && typeof ev === 'object' && typeof (ev as WorkbenchFeatureEvent).id === 'string' &&
+              typeof (ev as WorkbenchFeatureEvent).title === 'string',
+          )
+          .map((event) => attachFeaturePhotos(event, photos))
+      : [];
+
   return {
     aihotStatus: data.aihotStatus === 'available' || data.aihotStatus === 'unavailable' ? data.aihotStatus : undefined,
     updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : undefined,
-    events: data.events.filter(
-      (ev): ev is WorkbenchFeatureEvent =>
-        Boolean(ev) && typeof ev.id === 'string' && typeof ev.title === 'string',
-    ).map((event) => attachFeaturePhotos(event, photos)),
+    events: sanitizeList(data.events),
+    hotEvents: Array.isArray(data.hotEvents)
+      ? sanitizeList(data.hotEvents).map((ev) => (ev.origin ? ev : { ...ev, origin: 'aihot' }))
+      : undefined,
   };
 }
 
@@ -566,8 +766,420 @@ export async function readBrokerBriefs(
     'workbench/brokers/' + encodeURIComponent(date) + '.json',
     signal,
   );
-  if (!data || !Array.isArray(data.brokers)) return null;
-  return data;
+  if (!data || (typeof data.date === 'string' && data.date !== date) || !Array.isArray(data.brokers)) {
+    return null;
+  }
+  return typeof data.date === 'string' ? data : { ...data, date };
+}
+
+export async function readResearchIndexSnapshot(signal?: AbortSignal): Promise<string[] | null> {
+  const list = await readJson<unknown>('workbench/research/index.json', signal);
+  if (!Array.isArray(list)) return null;
+  return [...new Set(
+    list.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)),
+  )].sort((a, b) => b.localeCompare(a));
+}
+
+export async function readResearchIndex(signal?: AbortSignal): Promise<string[]> {
+  return (await readResearchIndexSnapshot(signal)) ?? [];
+}
+
+export async function readResearchSnapshot(
+  date: string,
+  signal?: AbortSignal,
+): Promise<ResearchSnapshotData | null> {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const [data, photos] = await Promise.all([
+    readJson<ResearchSnapshotData>('workbench/research/' + encodeURIComponent(date) + '.json', signal),
+    readNewsPhotos(signal),
+  ]);
+  if (!data || data.date !== date || !Array.isArray(data.events)) return null;
+  return {
+    date: data.date,
+    updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : undefined,
+    events: data.events
+      .filter((ev): ev is Story => Boolean(ev && typeof ev.id === 'string' && typeof ev.title === 'string'))
+      .map((story) => attachNewsPhotos(story, photos)),
+  };
+}
+
+function storyDetailScore(story: Story, readingData?: ReadingEditionData | null): number {
+  let score = 0;
+  const reading = findReadingArticle(readingData, story);
+  if (reading) {
+    if (Array.isArray(reading.paragraphs) && reading.paragraphs.length > 0) score += 120;
+    else if (reading.guide) score += 60;
+    else score += 20;
+  }
+  if (Array.isArray(story.paragraphs) && story.paragraphs.length > 0) score += 100;
+  if (story.body?.trim() || story.content?.trim()) score += 50;
+  if (story.research?.judgment?.trim()) score += 35;
+  if (story.research?.reasons?.length) score += Math.min(story.research.reasons.length, 5) * 8;
+  if (story.evidenceTimeline?.length) score += 20;
+  if (story.sources?.length) score += Math.min(story.sources.length, 5) * 4;
+  if (story.summary?.trim()) score += Math.min(story.summary.trim().length, 240) / 24;
+  return score;
+}
+
+export function pickRicherStory(
+  candidates: Array<Story | undefined>,
+  readingData?: ReadingEditionData | null,
+): Story | undefined {
+  let best: Story | undefined;
+  let bestScore = -1;
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    const score = storyDetailScore(candidate, readingData);
+    if (!best || score > bestScore) {
+      best = candidate;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+/**
+ * Merge 9:00 research snapshot stories with edition A3 research stories,
+ * deduplicating by story ID, aliases, eventId, and valid normalized source URLs,
+ * prioritizing the copy with richer existing detail.
+ */
+export function mergeMarketResearchStories(
+  issueEvents: Story[],
+  researchSnapshot: ResearchSnapshotData | null | undefined,
+  excludedStoryIds: Set<string> = new Set(),
+  readingData?: ReadingEditionData | null,
+): Story[] {
+  const result: Story[] = [];
+  const idToIndex = new Map<string, number>();
+  const urlToIndex = new Map<string, number>();
+
+  const storyIds = (story: Story): string[] =>
+    [story.id, story.eventId, ...(story.aliases ?? [])].filter((k): k is string => Boolean(k));
+
+  const storyUrlKeys = (story: Story): string[] =>
+    [
+      story.research?.evidenceUrl,
+      story.authority?.url,
+      ...(story.sources ?? []).map((s) => s.url),
+    ]
+      .map((u) => safeLink(u))
+      .filter((u): u is string => Boolean(u && isSpecificArticleUrl(u)))
+      .map((u) => normalizeUrlKey(u));
+
+  const registerKeys = (story: Story, idx: number) => {
+    for (const id of storyIds(story)) idToIndex.set(id, idx);
+    for (const url of storyUrlKeys(story)) urlToIndex.set(url, idx);
+  };
+
+  const tryAdd = (story: Story) => {
+    if (excludedStoryIds.has(story.id)) return;
+    if (story.researchMeta?.kind === 'cn_morning') return;
+    const ids = storyIds(story);
+    const urls = storyUrlKeys(story);
+    const matchedIndex =
+      ids.map((id) => idToIndex.get(id)).find((i): i is number => i !== undefined) ??
+      urls.map((u) => urlToIndex.get(u)).find((i): i is number => i !== undefined);
+
+    if (matchedIndex !== undefined) {
+      const existing = result[matchedIndex];
+      if (storyDetailScore(story, readingData) > storyDetailScore(existing, readingData)) {
+        result[matchedIndex] = story;
+      }
+      registerKeys(story, matchedIndex);
+      return;
+    }
+
+    const idx = result.length;
+    result.push(story);
+    registerKeys(story, idx);
+  };
+
+  for (const story of researchSnapshot?.events ?? []) {
+    tryAdd(story);
+  }
+  for (const story of issueEvents) {
+    if (story.section === 'A3') tryAdd(story);
+  }
+  return result;
+}
+
+/**
+ * Match a company update or milestone URL (AIHOT /items/<id>, /story/<id>, or original article URL)
+ * to a synced WorkbenchFeatureEvent so ModelsPage can reuse in-site #feature/ or canonical reading routes.
+ */
+export function matchWorkbenchFeatureByUrl(
+  rawUrl: string | undefined,
+  features: WorkbenchFeatureEvent[],
+): WorkbenchFeatureEvent | undefined {
+  const safe = safeLink(rawUrl);
+  if (!safe || !features.length) return undefined;
+
+  try {
+    const u = new URL(safe);
+    if (u.hostname === 'aihot.news' || u.hostname === 'www.aihot.news') {
+      const itemMatch = /^\/items\/([A-Za-z0-9_-]{1,100})\/?$/.exec(u.pathname);
+      if (itemMatch) {
+        const hit =
+          findFeatureEvent(features, `aihot-item-${itemMatch[1]}`) ??
+          findFeatureEvent(features, `company-item-${itemMatch[1]}`);
+        if (hit) return hit;
+      }
+      const storyMatch = /^\/story\/([A-Za-z0-9_-]{1,100})\/?$/.exec(u.pathname);
+      if (storyMatch) {
+        const hit = findFeatureEvent(features, `aihot-${storyMatch[1]}`);
+        if (hit) return hit;
+      }
+    }
+  } catch {
+    return undefined;
+  }
+
+  if (!isSpecificArticleUrl(safe)) return undefined;
+  const targetKey = normalizeUrlKey(safe);
+
+  for (const ev of features) {
+    const urls = [
+      ev.sourceUrl,
+      ev.url,
+      ev.canonicalUrl,
+      ev.attribution?.url,
+      ...(ev.sources ?? []).map((s) => s.url),
+    ];
+    for (const candidate of urls) {
+      const link = safeLink(candidate);
+      if (link && isSpecificArticleUrl(link) && normalizeUrlKey(link) === targetKey) {
+        return ev;
+      }
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Match a MarketCloseBoard session news item to a same-edition Story (morning or intraday update)
+ * by specific source URL first, then exact normalized title.
+ */
+export function matchEditionStoryByNews(
+  item: Pick<MarketSessionNews, 'title' | 'sourceUrl'>,
+  stories: Story[],
+): Story | undefined {
+  if (!stories.length) return undefined;
+  const safe = safeLink(item.sourceUrl);
+  if (safe && isSpecificArticleUrl(safe)) {
+    const targetKey = normalizeUrlKey(safe);
+    for (const story of stories) {
+      const urls = [story.authority?.url, ...(story.sources ?? []).map((s) => s.url)];
+      for (const candidate of urls) {
+        const link = safeLink(candidate);
+        if (link && isSpecificArticleUrl(link) && normalizeUrlKey(link) === targetKey) {
+          return story;
+        }
+      }
+    }
+  }
+
+  const titleKey = normalizeCompareText(item.title);
+  if (titleKey.length >= 8) {
+    return stories.find((story) => normalizeCompareText(story.title) === titleKey);
+  }
+  return undefined;
+}
+
+export interface MarketEditionNavEntry {
+  id: string;
+  date: string;
+  preview: boolean;
+  sortTime: number;
+  order: number;
+}
+
+function parseIssueTimestamp(value?: string): number {
+  if (!value) return Number.NaN;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : Number.NaN;
+}
+
+export function extractIssueCalendarDate(id: string, explicitDate?: string): string {
+  if (explicitDate && /^\d{4}-\d{2}-\d{2}$/.test(explicitDate)) return explicitDate;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(id)) return id;
+  const matched = /(\d{4}-\d{2}-\d{2})/.exec(id);
+  return matched ? matched[1] : '';
+}
+
+function resolveIssueChronologicalTime(item: IssueMeta): number {
+  const publishTs = parseIssueTimestamp(item.publish);
+  if (Number.isFinite(publishTs)) return publishTs;
+  const cutoffTs = parseIssueTimestamp(item.cutoff);
+  if (Number.isFinite(cutoffTs)) return cutoffTs;
+  const previewClock = /^preview-(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})$/.exec(item.id);
+  if (previewClock) {
+    const ts = Date.parse(`${previewClock[1]}T${previewClock[2]}:${previewClock[3]}:00+08:00`);
+    if (Number.isFinite(ts)) return ts;
+  }
+  const isoDate = extractIssueCalendarDate(item.id, item.date);
+  if (isoDate) {
+    const ts = Date.parse(`${isoDate}T10:00:00+08:00`);
+    if (Number.isFinite(ts)) return ts;
+  }
+  return Number.NEGATIVE_INFINITY;
+}
+
+/**
+ * Build descending chronological market edition entries (newest -> oldest).
+ * Orders strictly by real issue date & publish/cutoff time so trial/preview IDs
+ * like "preview-2026-11-23-2307" never sort ahead of newer YYYY-MM-DD issues,
+ * while keeping historical preview editions directly deep-linkable and navigable.
+ */
+export function buildMarketEditionEntries(
+  issues: IssueMeta[],
+  researchDates: string[],
+  extraIssue?: Pick<IssueMeta, 'id' | 'date' | 'preview' | 'publish' | 'cutoff'> | null,
+): MarketEditionNavEntry[] {
+  const entries: MarketEditionNavEntry[] = [];
+  const seenIds = new Set<string>();
+  const coveredFormalDates = new Set<string>();
+
+  issues.forEach((item, idx) => {
+    if (!item?.id || seenIds.has(item.id)) return;
+    seenIds.add(item.id);
+    const date = extractIssueCalendarDate(item.id, item.date) || item.id;
+    const preview = Boolean(item.preview || item.id.startsWith('preview-'));
+    if (!preview && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      coveredFormalDates.add(date);
+    }
+    entries.push({
+      id: item.id,
+      date,
+      preview,
+      sortTime: resolveIssueChronologicalTime(item),
+      order: idx,
+    });
+  });
+
+  if (extraIssue?.id && !seenIds.has(extraIssue.id)) {
+    seenIds.add(extraIssue.id);
+    const date = extractIssueCalendarDate(extraIssue.id, extraIssue.date) || extraIssue.id;
+    const preview = Boolean(extraIssue.preview || extraIssue.id.startsWith('preview-'));
+    if (!preview && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      coveredFormalDates.add(date);
+    }
+    entries.push({
+      id: extraIssue.id,
+      date,
+      preview,
+      sortTime: resolveIssueChronologicalTime({
+        ...extraIssue,
+        since: '',
+        issueNumber: '',
+        storyCount: 0,
+      }),
+      order: issues.length,
+    });
+  }
+
+  let nextOrder = entries.length;
+  for (const rawDate of researchDates) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) continue;
+    if (seenIds.has(rawDate) || coveredFormalDates.has(rawDate)) continue;
+    seenIds.add(rawDate);
+    coveredFormalDates.add(rawDate);
+    const ts = Date.parse(`${rawDate}T09:00:00+08:00`);
+    entries.push({
+      id: rawDate,
+      date: rawDate,
+      preview: false,
+      sortTime: Number.isFinite(ts) ? ts : Number.NEGATIVE_INFINITY,
+      order: nextOrder++,
+    });
+  }
+
+  return entries.sort((a, b) => {
+    const aIso = /^\d{4}-\d{2}-\d{2}$/.test(a.date);
+    const bIso = /^\d{4}-\d{2}-\d{2}$/.test(b.date);
+    if (aIso && bIso && a.date !== b.date) {
+      return b.date.localeCompare(a.date);
+    }
+    if (aIso !== bIso) {
+      return aIso ? -1 : 1;
+    }
+    // Same calendar date: formal edition takes precedence over trial/preview edition
+    if (a.preview !== b.preview) {
+      return a.preview ? 1 : -1;
+    }
+    if (a.sortTime !== b.sortTime) {
+      return b.sortTime - a.sortTime;
+    }
+    if (a.order !== b.order) {
+      return a.order - b.order;
+    }
+    return b.id.localeCompare(a.id);
+  });
+}
+
+export interface PreEditionCheckInput {
+  editionId?: string;
+  hasBundle: boolean;
+  isKnownEdition: boolean;
+  researchIndex: string[];
+  researchSnapshot: ResearchSnapshotData | null | undefined;
+  brokerSnapshot: BrokerBriefsData | null | undefined;
+}
+
+/**
+ * Determine whether a YYYY-MM-DD date without a published Daily Briefing edition
+ * genuinely qualifies for a 9:00 pre-edition market snapshot.
+ * Only returns true when the research index lists the date (and per-date fetches haven't
+ * both resolved to 404/empty) OR real research / broker morning data for that date is loaded.
+ * Never treats an arbitrary 404 edition (`missingEditions.has`) as a pre-edition snapshot.
+ */
+export function canUsePreEditionSnapshot({
+  editionId,
+  hasBundle,
+  isKnownEdition,
+  researchIndex,
+  researchSnapshot,
+  brokerSnapshot,
+}: PreEditionCheckInput): boolean {
+  if (!editionId || !/^\d{4}-\d{2}-\d{2}$/.test(editionId)) return false;
+  if (hasBundle || isKnownEdition) return false;
+
+  const hasLoadedResearch = Boolean(
+    researchSnapshot &&
+      researchSnapshot.date === editionId &&
+      Array.isArray(researchSnapshot.events) &&
+      researchSnapshot.events.length > 0,
+  );
+  const hasLoadedBrokers = Boolean(
+    brokerSnapshot &&
+      brokerSnapshot.date === editionId &&
+      Array.isArray(brokerSnapshot.brokers) &&
+      brokerSnapshot.brokers.length > 0,
+  );
+
+  if (hasLoadedResearch || hasLoadedBrokers) return true;
+  if (!researchIndex.includes(editionId)) return false;
+
+  const bothCheckedAndMissing =
+    researchSnapshot !== undefined &&
+    brokerSnapshot !== undefined &&
+    !hasLoadedResearch &&
+    !hasLoadedBrokers;
+  return !bothCheckedAndMissing;
+}
+
+export function createResearchOnlyIssue(date: string): IssueData {
+  return {
+    id: date,
+    date,
+    preview: false,
+    cutoff: '',
+    since: '',
+    publish: '',
+    issueNumber: '9点机构观点与晨会',
+    storyCount: 0,
+    events: [],
+    sources: [],
+  };
 }
 
 export async function readEditionReading(

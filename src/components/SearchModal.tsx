@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import type { SectionCode, Story, WorkbenchFeatureEvent } from '../types/news';
 import { getBriefingSectionMeta, mapStoryToBriefingSection } from '../utils/edition';
+import { buildConciseAbstract } from '../utils/prose';
 import { ImportanceBadge } from './ImportanceBadge';
 
 interface SearchModalProps {
@@ -231,7 +232,14 @@ export function SearchModal({
                         {highlightText(story.title, query)}
                       </div>
                       <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
-                        {highlightText(story.summary, query)}
+                        {highlightText(
+                          buildConciseAbstract(story.summary, {
+                            title: story.title,
+                            maxChars: 130,
+                            maxSentences: 2,
+                          }) || story.summary,
+                          query,
+                        )}
                       </p>
                     </div>
                     <ArrowRight className="mt-6 h-4 w-4 shrink-0 text-[var(--ink-soft)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-coral)]" />

@@ -18,6 +18,8 @@ import {
 } from '../utils/motion';
 import { DataGraphicCard } from './DataGraphicCard';
 import { ImportanceBadge } from './ImportanceBadge';
+import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
+import { buildConciseAbstract } from '../utils/prose';
 
 interface StoryArticleProps {
   story: Story;
@@ -99,10 +101,12 @@ export function StoryArticle({
     }
   }, [timelineOpen]);
 
-  const paragraphs = story.summary
-    .split(/\n\n+/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+  const conciseSummary = buildConciseAbstract(story.summary, {
+    title: story.title,
+    maxChars: variant === 'hero' ? 210 : 155,
+    maxSentences: 3,
+  });
+  const paragraphs = conciseSummary ? [conciseSummary] : [];
 
   const headlineClass =
     variant === 'hero'
@@ -113,10 +117,14 @@ export function StoryArticle({
           ? 'font-serif-headline text-[1.15rem] font-medium leading-[1.35] text-[var(--ink-primary)]'
           : 'font-serif-headline text-[1.28rem] sm:text-[1.42rem] font-medium leading-[1.32] text-[var(--ink-primary)]';
 
-  const showPhoto = Boolean(story.media) && !(preferGraphicOverPhoto && story.graphic);
+  const editorialPhoto = selectEditorialPhoto(
+    story.media,
+    variant === 'hero' ? 'lead' : 'feed',
+  );
+  const showPhoto = Boolean(editorialPhoto) && !(preferGraphicOverPhoto && story.graphic);
   const showGraphic =
-    Boolean(story.graphic) && (preferGraphicOverPhoto || !story.media || variant === 'hero');
-  const useHorizontalPhotoSplit = horizontalMedia && showPhoto && Boolean(story.media);
+    Boolean(story.graphic) && (preferGraphicOverPhoto || !editorialPhoto || variant === 'hero');
+  const useHorizontalPhotoSplit = horizontalMedia && showPhoto && Boolean(editorialPhoto);
   const useHorizontalTextDeck = horizontalMedia && !showPhoto && !showGraphic;
 
   const kickerRow = (
@@ -180,33 +188,21 @@ export function StoryArticle({
     </div>
   );
 
-  const photoFigure = showPhoto && story.media && (
-    <figure className={useHorizontalPhotoSplit ? 'my-0' : 'my-4'}>
-      <div
-        className={`news-photo-frame ${
-          useHorizontalPhotoSplit
-            ? 'aspect-[16/10]'
-            : variant === 'hero'
-              ? 'aspect-[16/9]'
-              : story.media.aspect === 'wide'
-                ? 'aspect-[16/9]'
-                : 'aspect-[3/2]'
-        }`}
-      >
-        <img
-          src={story.media.src}
-          alt={story.media.caption}
-          loading={aboveFold ? 'eager' : 'lazy'}
-          className="news-photo-img"
-        />
-      </div>
-      <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule-hairline-soft)] pb-1.5 text-[12px] leading-snug text-[var(--ink-muted)]">
-        <span>{story.media.caption}</span>
-        <span className="font-mono-num text-[11px] text-[var(--ink-soft)]">
-          {story.media.credit}
-        </span>
-      </figcaption>
-    </figure>
+  const photoFigure = showPhoto && editorialPhoto && (
+    <SafeStoryPhoto
+      photo={editorialPhoto}
+      priority={aboveFold}
+      className={useHorizontalPhotoSplit ? 'my-0' : 'my-4'}
+      aspectClassName={
+        useHorizontalPhotoSplit
+          ? 'aspect-[16/10]'
+          : variant === 'hero' || editorialPhoto.aspect === 'wide'
+            ? 'aspect-[16/9]'
+            : editorialPhoto.aspect === 'portrait'
+              ? 'aspect-[4/5]'
+              : 'aspect-[3/2]'
+      }
+    />
   );
 
   const bodyBlock = (
@@ -216,7 +212,7 @@ export function StoryArticle({
       }`}
     >
       {paragraphs.length > 0 ? (
-        paragraphs.map((p, idx) => <p key={idx}>{p}</p>)
+        paragraphs.map((p, idx) => <p key={idx} className="line-clamp-4">{p}</p>)
       ) : (
         <p className="text-[var(--ink-soft)]">摘要待核对，可查看权威原文。</p>
       )}

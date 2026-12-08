@@ -42,6 +42,12 @@ import {
   storyHref,
   storySources,
 } from '../utils/reading';
+import {
+  buildConciseAbstract,
+  isSubstantiveText,
+  normalizeCompareText,
+  segmentNaturalParagraphs,
+} from '../utils/prose';
 import { DataGraphicCard } from './DataGraphicCard';
 import { ImportanceBadge } from './ImportanceBadge';
 import { EvidenceTimeline } from './EvidenceTimeline';
@@ -173,6 +179,7 @@ function StoryLink({
 }
 
 function updateLabel(story: Story) {
+  if (story.updateKind === 'supplement') return '日报补录';
   return story.updateKind === 'breaking' ? '突发' : '最新进展';
 }
 
@@ -187,11 +194,19 @@ function StoryMetaLine({
 }) {
   const label = story.researchMeta?.institution || story.authority?.label;
   const time = formatStoryTime(story.published, story.exact_time).replace('北京时间 ', '');
+  const addedTime = story.addedAt
+    ? formatStoryTime(story.addedAt, story.addedAt.includes('T')).replace('北京时间 ', '')
+    : '';
   return (
     <div className="reading-story-meta">
       {story.updateKind && <span className="reading-update-label">{updateLabel(story)}</span>}
       {label && <span>{label}</span>}
-      {time && <time dateTime={story.published}>{time}</time>}
+      {addedTime && <time dateTime={story.addedAt}>补入 {addedTime}</time>}
+      {time && (
+        <time dateTime={story.published}>
+          {addedTime ? `原报 ${time}` : time}
+        </time>
+      )}
       {typeof sourceCount === 'number' && sourceCount > 1 && <span>{sourceCount} 个独立来源</span>}
       {read && (
         <span className="reading-read-label">
@@ -261,7 +276,16 @@ export function MorningHero({
   const [lead, ...others] = priorities.length ? priorities : issue.events;
   if (!lead) return null;
   const companions = others.slice(0, 3);
-  const highlighted = !lead.media ? companions.find((story) => story.media) : undefined;
+  const leadPhoto = selectEditorialPhoto(lead.media, 'lead');
+  const highlighted = !leadPhoto
+    ? companions.find((story) => Boolean(selectEditorialPhoto(story.media, 'feed')))
+    : undefined;
+  const highlightedPhoto = highlighted ? selectEditorialPhoto(highlighted.media, 'feed') : undefined;
+  const leadAbstract = buildConciseAbstract(lead.summary, {
+    title: lead.title,
+    maxChars: 210,
+    maxSentences: 3,
+  });
   return (
     <section className="reading-hero" aria-label="本期要闻">
       <div className="reading-hero-main">
@@ -274,7 +298,7 @@ export function MorningHero({
             {lead.title}
           </StoryLink>
         </h1>
-        <p className="reading-hero-excerpt">{lead.summary}</p>
+        {leadAbstract && <p className="reading-hero-excerpt">{leadAbstract}</p>}
         <StoryMetaLine
           story={lead}
           sourceCount={countMedia(sourcesForStory(updates, lead))}
@@ -287,14 +311,18 @@ export function MorningHero({
         >
           阅读详情 <ArrowRight size={17} />
         </StoryLink>
-        {lead.media && (
+        {leadPhoto && (
           <SafeStoryPhoto
-            src={lead.media.src}
-            alt={lead.media.caption}
-            caption={lead.media.caption}
-            credit={lead.media.credit}
+            photo={leadPhoto}
             priority
-            className="mt-4 max-w-[710px]"
+            className={
+              leadPhoto.editorialValue?.placement === 'small'
+                ? 'mt-4 max-w-[320px]'
+                : 'mt-4 max-w-[710px]'
+            }
+            aspectClassName={
+              leadPhoto.editorialValue?.placement === 'small' ? 'aspect-[4/3]' : 'aspect-[16/10]'
+            }
           />
         )}
       </div>
@@ -307,10 +335,9 @@ export function MorningHero({
               onOpen={onOpen}
               className="reading-rail-feature"
             >
-              {highlighted.media && (
+              {highlightedPhoto && (
                 <SafeStoryPhoto
-                  src={highlighted.media.src}
-                  alt={highlighted.media.caption}
+                  photo={highlightedPhoto}
                   priority
                   aspectClassName="aspect-[16/9]"
                 />
@@ -441,11 +468,13 @@ function mergeArticleSources(
 
 export function StoryDetail({
   item,
+  rawStory,
   sources,
   readingArticle,
   read,
   saved,
   skipped,
+  backLabel = '返回',
   onBack,
   onSave,
   onRead,
@@ -457,11 +486,13 @@ export function StoryDetail({
   onOpen,
 }: {
   item: StoryItem;
+  rawStory?: Story;
   sources: StorySource[];
   readingArticle?: ReadingArticle;
   read: boolean;
   saved: boolean;
   skipped: boolean;
+  backLabel?: string;
   related: RelatedEvent[];
   progress: StoryItem[];
   onBack: () => void;
@@ -485,35 +516,96 @@ export function StoryDetail({
   const update = item.update ? updateLabel(story) : null;
 
   const unifiedSectionName = getBriefingSectionMeta(mapStoryToBriefingSection(story)).name;
+  const bodyType = readingArticle?.bodyType;
+  const isBrief =
+    bodyType === 'brief' ||
+    readingArticle?.method === 'archive-brief' ||
+    readingArticle?.method === 'newsroom-brief';
+  const isHumanEdited = Boolean(
+    readingArticle?.method === 'editor-reviewed' ||
+      /编辑部|编订|采编/.test(readingArticle?.byline ?? ''),
+  );
+  const guideHeading = isBrief
+    ? readingArticle?.readingKind ||
+      (readingArticle?.method === 'archive-brief' ? '原刊要点' : '已编订要点')
+    : readingArticle?.readingKind || (bodyType === 'limited' || isHumanEdited ? '编订导读' : 'AI 导读');
   const guideParagraphs = normalizeGuideParagraphs(readingArticle?.guide);
   const guideSources = dedupeWorkbenchSources(readingArticle?.guideSources);
   const readingParagraphs = normalizeReadingParagraphs(readingArticle?.paragraphs);
-  const inlinePhotos = photosByParagraph(
-    readingParagraphs.map(({ text }) => text),
-    story.photos,
-    readingParagraphs.map(({ sources }) => sources),
-  );
-  const hasJudgmentParagraph = readingParagraphs.some(({ role }) => role === 'judgment');
-  const hasReasonParagraphs = readingParagraphs.some(({ role }) => role === 'reason');
-  const consolidatedSources = mergeArticleSources(sources, readingArticle);
+  const storyStructuredParagraphs = normalizeReadingParagraphs(story.paragraphs);
+  const effectiveCompiledParagraphs =
+    readingParagraphs.length > 0 ? readingParagraphs : storyStructuredParagraphs;
 
-  const bodyType = readingArticle?.bodyType;
+  // For limited or missing reading articles (no compiled paragraphs):
+  // Never republish full crawled third-party text from story.summary or rawStory.summary.
+  // Show compiled guide if available, or a concise length-capped 1-2 sentence real abstract.
+  const briefFallbackText =
+    effectiveCompiledParagraphs.length === 0 && !isBrief
+      ? buildConciseAbstract(
+          readingArticle?.summary || story.summary,
+          { title: story.title, maxChars: 170, maxSentences: 2 },
+        )
+      : '';
+  const leadNoteParagraphs =
+    effectiveCompiledParagraphs.length === 0 &&
+    !isBrief &&
+    isSubstantiveText(story.leadNote, story.title) &&
+    normalizeCompareText(story.leadNote) !== normalizeCompareText(briefFallbackText)
+      ? segmentNaturalParagraphs(story.leadNote, { title: story.title })
+      : [];
+
+  const bodyParagraphTexts =
+    effectiveCompiledParagraphs.length > 0
+      ? effectiveCompiledParagraphs.map(({ text }) => text)
+      : briefFallbackText
+        ? [briefFallbackText]
+        : [];
+  const inlinePhotos = photosByParagraph(
+    bodyParagraphTexts,
+    story.photos,
+    effectiveCompiledParagraphs.length > 0
+      ? effectiveCompiledParagraphs.map(({ sources: paraSources }) => paraSources)
+      : [],
+  );
+
+  const hasJudgmentParagraph = effectiveCompiledParagraphs.some(({ role }) => role === 'judgment');
+  const hasReasonParagraphs = effectiveCompiledParagraphs.some(({ role }) => role === 'reason');
+  const consolidatedSources = mergeArticleSources(sources, readingArticle);
+  const hasTimeline = Boolean(story.evidenceTimeline?.length || story.timeline?.length);
+  const hasKeyPoints = Boolean(readingArticle?.keyPoints?.length);
+  const hasSubstantiveContent = Boolean(
+    guideParagraphs.length > 0 ||
+      effectiveCompiledParagraphs.length > 0 ||
+      briefFallbackText ||
+      leadNoteParagraphs.length > 0 ||
+      hasResearchCopy ||
+      hasTimeline ||
+      hasKeyPoints,
+  );
+
   const articleSourceUrl = safeLink(readingArticle?.sourceUrl);
   const primaryOriginalUrl = articleSourceUrl || safeLink(story.authority?.url) || consolidatedSources[0]?.url;
-  const licenseName = readingArticle && 'licenseName' in readingArticle &&
-    typeof readingArticle.licenseName === 'string' ? readingArticle.licenseName : readingArticle?.licenseNote;
-  const licenseUrl = readingArticle && 'licenseEvidenceUrl' in readingArticle &&
-    typeof readingArticle.licenseEvidenceUrl === 'string' ? safeLink(readingArticle.licenseEvidenceUrl) : undefined;
+  const licenseName = readingArticle?.licenseName || readingArticle?.licenseNote;
+  const licenseUrl = safeLink(readingArticle?.licenseEvidenceUrl);
   const sourceLabel = consolidatedSources.find((source) =>
     primaryOriginalUrl && normalizeUrlKey(source.url) === normalizeUrlKey(primaryOriginalUrl),
   )?.label;
+  const bodyBadgeLabel =
+    readingArticle?.readingKind ||
+    (bodyType === 'synthesis'
+      ? '综合报道'
+      : isBrief
+        ? readingArticle?.method === 'archive-brief'
+          ? '原刊要点'
+          : '已编订要点'
+        : undefined);
 
   return (
     <div className="reading-detail px-4 py-6 sm:px-8 sm:py-8 lg:px-11">
       <div className="reading-detail-tools wb-story-desktop-tools">
         <button type="button" className="reading-return" onClick={onBack}>
           <ArrowLeft size={17} />
-          返回
+          {backLabel}
         </button>
         <div className="reading-detail-actions">
           <button
@@ -560,25 +652,32 @@ export function StoryDetail({
             />
           )}
 
-          {/* Above: AI Guide (AI 导读) when supplied by data/workbench/reading/YYYY-MM-DD.json */}
+          {/* Compiled Guide / Brief Key Points (also shown on limited/brief when authored) */}
           {guideParagraphs.length > 0 && (
             <section className="reading-guide-card" aria-labelledby="story-ai-guide-heading">
-              <div className="font-ui mb-2 flex items-center justify-between gap-2">
+              <div className="font-ui mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h2
                   id="story-ai-guide-heading"
                   className="text-[12px] font-bold tracking-[0.1em] uppercase text-[var(--accent-coral-deep)]"
                 >
-                  AI 导读
+                  {guideHeading}
                 </h2>
+                {isBrief && readingArticle?.byline && (
+                  <span className="text-[11.5px] text-[var(--ink-muted)]">
+                    {readingArticle.byline}
+                  </span>
+                )}
               </div>
-              <div className="space-y-2 text-[15.5px] leading-[1.78] text-[var(--ink-strong)]">
+              <div className="reading-prose reading-guide-prose">
                 {guideParagraphs.map((line, i) => (
                   <p key={i}>{line}</p>
                 ))}
               </div>
               {guideSources.length > 0 && (
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--rule-hairline)] pt-2.5">
-                  <span className="font-ui text-[11px] text-[var(--ink-soft)]">导读依据：</span>
+                  <span className="font-ui text-[11px] text-[var(--ink-soft)]">
+                    {isBrief ? '要点依据：' : '导读依据：'}
+                  </span>
                   {guideSources.map((src) => (
                     <a
                       key={src.url}
@@ -597,19 +696,19 @@ export function StoryDetail({
             </section>
           )}
 
-          {/* Reading sidecar and attribution */}
-          {readingArticle && (readingParagraphs.length > 0 || bodyType === 'limited') ? (
-            <section aria-label={bodyType === 'limited' ? '报道来源' : '报道正文'}>
+          {/* Primary reading archive compiled paragraphs (synthesis / licensed / brief with paragraphs) */}
+          {effectiveCompiledParagraphs.length > 0 ? (
+            <section className="reading-section-block" aria-label={isBrief ? '编订要点' : '报道正文'}>
               <div className="reading-body-header">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  {readingArticle.byline && (
+                  {readingArticle?.byline && (
                     <span className="font-semibold text-[var(--ink-primary)]">
                       {readingArticle.byline}
                     </span>
                   )}
-                  {bodyType === 'synthesis' && (
+                  {bodyBadgeLabel && (
                     <span className="border border-[var(--rule-hairline)] bg-[var(--paper-soft)] px-2 py-0.5 text-[11px] text-[var(--ink-strong)]">
-                      综合报道
+                      {bodyBadgeLabel}
                     </span>
                   )}
                   {bodyType === 'licensed' && licenseName && (
@@ -621,9 +720,9 @@ export function StoryDetail({
                   )}
                 </div>
 
-                {bodyType !== 'limited' && articleSourceUrl && (
+                {primaryOriginalUrl && (
                   <a
-                    href={articleSourceUrl}
+                    href={primaryOriginalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
@@ -634,36 +733,12 @@ export function StoryDetail({
                 )}
               </div>
 
-              {bodyType === 'limited' && (
-                <div className="reading-limited-banner" role="note">
-                  <p>
-                    {readingArticle.limitation ||
-                      readingArticle.limitationNote ||
-                      readingArticle.notice ||
-                      '可核实的资料有限，本站尚未编订这条报道的完整正文。'}
-                  </p>
-                  {primaryOriginalUrl && (
-                    <a
-                      href={primaryOriginalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
-                    >
-                      <span>{sourceLabel ? `查看 ${sourceLabel} 原文` : '查看原报道'}</span>
-                      <ArrowUpRight size={15} />
-                    </a>
-                  )}
-                </div>
-              )}
-
-              {/* Paragraphs with Clickable Inline Source Links */}
-              {readingParagraphs.length > 0 && (
-                <div className="reading-prose">
-                  {readingParagraphs.map((para, idx) => (
-                    <Fragment key={idx}>
+              <div className="reading-prose">
+                {effectiveCompiledParagraphs.map((para, idx) => (
+                  <Fragment key={idx}>
                     <p className="reading-para-block">
-                      {para.role && para.role !== readingParagraphs[idx - 1]?.role && (
-                        <strong className="mr-2">
+                      {para.role && para.role !== effectiveCompiledParagraphs[idx - 1]?.role && (
+                        <strong className="mr-2 text-[var(--ink-primary)]">
                           {para.role === 'judgment' ? '机构判断' : '判断理由'}
                         </strong>
                       )}
@@ -694,23 +769,133 @@ export function StoryDetail({
                         className={photo.aspect === 'portrait' || photo.editorialValue?.placement !== 'large' ? 'my-5 max-w-sm' : 'my-5'}
                       />
                     ))}
-                    </Fragment>
-                  ))}
+                  </Fragment>
+                ))}
+              </div>
+            </section>
+          ) : isBrief && guideParagraphs.length > 0 ? (
+            /* Brief with all independent points in guide + guideSources: clean attribution bar, no empty warning */
+            <div className="reading-body-header">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                {readingArticle?.byline && (
+                  <span className="font-semibold text-[var(--ink-primary)]">
+                    {readingArticle.byline}
+                  </span>
+                )}
+                {bodyBadgeLabel && (
+                  <span className="border border-[var(--rule-hairline)] bg-[var(--paper-soft)] px-2 py-0.5 text-[11px] text-[var(--ink-strong)]">
+                    {bodyBadgeLabel}
+                  </span>
+                )}
+              </div>
+              {primaryOriginalUrl && (
+                <a
+                  href={primaryOriginalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
+                >
+                  <span>{sourceLabel ? `查看 ${sourceLabel} 原文` : '查看原报道'}</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+            </div>
+          ) : (
+            <>
+              {/* Real concise archived summary when full compilation is absent/limited (never dumps crawled full third-party body) */}
+              {leadNoteParagraphs.length > 0 && (
+                <section className="reading-guide-card" aria-labelledby="story-lead-note-heading">
+                  <h2
+                    id="story-lead-note-heading"
+                    className="font-ui mb-2 text-[12px] font-bold tracking-[0.1em] uppercase text-[var(--accent-coral-deep)]"
+                  >
+                    核心提示
+                  </h2>
+                  <div className="reading-prose reading-guide-prose">
+                    {leadNoteParagraphs.map((line, i) => (
+                      <p key={i}>{line}</p>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {briefFallbackText && !hasResearchCopy && guideParagraphs.length === 0 && (
+                <section className="reading-section-block" aria-labelledby="story-archive-body-heading">
+                  <div className="reading-body-header">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <h2
+                        id="story-archive-body-heading"
+                        className="font-serif-headline text-[1.15rem] font-semibold text-[var(--ink-primary)]"
+                      >
+                        报道简述
+                      </h2>
+                      {story.authority?.label && (
+                        <span>来源：{story.authority.label}</span>
+                      )}
+                    </div>
+                    {primaryOriginalUrl && (
+                      <a
+                        href={primaryOriginalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
+                      >
+                        <span>{sourceLabel ? `查看 ${sourceLabel} 原文` : '查看原报道'}</span>
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                  </div>
+                  <div className="reading-prose">
+                    <p className="reading-para-block">{briefFallbackText}</p>
+                    {inlinePhotos.get(0)?.map((photo) => (
+                      <SafeStoryPhoto
+                        key={photo.src}
+                        photo={photo}
+                        className={photo.aspect === 'portrait' || photo.editorialValue?.placement !== 'large' ? 'my-5 max-w-sm' : 'my-5'}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {readingArticle?.keyPoints && readingArticle.keyPoints.length > 0 && (
+                <section className="reading-section-block" aria-labelledby="story-keypoints-heading">
+                  <h2 id="story-keypoints-heading" className="reading-section-title">
+                    关键要点
+                  </h2>
+                  <ul className="reading-bullet-list">
+                    {readingArticle.keyPoints.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {/* Honest scope note: calm footnote alongside concise summary/guide/timeline, or concise notice when only title exists */}
+              {(!hasSubstantiveContent || bodyType === 'limited') && (
+                <div className="reading-limited-banner" role="note">
+                  <p>
+                    {!hasSubstantiveContent
+                      ? '当期档案仅收录标题与来源线索，暂缺可供展开的正文内容。'
+                      : readingArticle?.limitation ||
+                        readingArticle?.limitationNote ||
+                        readingArticle?.notice ||
+                        '以上为当期可核实的简述与依据，完整多源编订待补充，可前往原报道查看全文。'}
+                  </p>
+                  {primaryOriginalUrl && (
+                    <a
+                      href={primaryOriginalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
+                    >
+                      <span>{sourceLabel ? `查看 ${sourceLabel} 原文` : '查看原报道'}</span>
+                      <ArrowUpRight size={15} />
+                    </a>
+                  )}
                 </div>
               )}
-            </section>
-          ) : (
-            !hasResearchCopy && (
-              <section className="reading-prose" aria-label="当期摘要">
-                <h2>当期摘要</h2>
-                {story.summary
-                  .split(/\n\s*\n|\n/)
-                  .filter(Boolean)
-                  .map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
-              </section>
-            )
+            </>
           )}
 
           {/* Research Verification Block (Always Readable for Research Articles) */}
@@ -876,7 +1061,7 @@ export function StoryDetail({
         </aside>
       </div>
       <nav className="wb-mobile-reader-tools" aria-label="日报阅读工具">
-        <button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" />返回</button>
+        <button type="button" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" />{backLabel}</button>
         <button type="button" onClick={onSave} aria-pressed={saved}><Bookmark size={17} aria-hidden="true" />{saved ? '已收藏' : '收藏'}</button>
         {(story.evidenceTimeline?.length || story.timeline?.length) ? (
           <button type="button" onClick={() => {
@@ -895,5 +1080,8 @@ export function fallbackSources(item: StoryItem, updates: EditionUpdates | null)
 }
 
 export function editionCoverage(issue: IssueData) {
+  if (!issue.since?.trim() || !issue.cutoff?.trim()) {
+    return '9 点机构观点与晨会快照 · 当日晨间简报尚未出刊';
+  }
   return formatCoverageWindow(issue.since, issue.cutoff);
 }

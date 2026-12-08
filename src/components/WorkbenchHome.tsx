@@ -1,10 +1,22 @@
-import { useEffect, useRef, type MouseEvent } from 'react';
-import { ArrowRight, Bookmark, RefreshCw, Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
+import { ArrowRight, ArrowUpRight, Bookmark, Check, Flame, RefreshCw, Search, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 import type { WorkbenchFeatureEvent, WorkbenchFeaturesData } from '../types/news';
-import { formatMastheadDate, formatStoryTime } from '../utils/edition';
-import { collectFeatureSources, editionHref, featuredReadingHref, hasFeatureMark, shanghaiDate } from '../utils/reading';
+import {
+  extractBeijingDay,
+  formatBeijingClock,
+  formatFlexibleTime,
+  formatMastheadDate,
+} from '../utils/edition';
+import { buildConciseAbstract } from '../utils/prose';
+import {
+  collectFeatureSources,
+  editionHref,
+  featuredReadingHref,
+  hasFeatureMark,
+  isAihotFeature,
+} from '../utils/reading';
 
 export interface FeaturedFilters {
   category: string;
@@ -18,9 +30,19 @@ interface WorkbenchHomeProps {
   filters: FeaturedFilters;
   onFilterChange: (filters: FeaturedFilters) => void;
   savedFeatureIds: Set<string>;
+  readFeatureIds?: Set<string>;
+  onToggleSaveFeature?: (event: WorkbenchFeatureEvent) => void;
   onOpenFeature: (event: WorkbenchFeatureEvent) => void;
   onOpenBriefing: () => void;
   onRefresh: () => void;
+}
+
+interface TimelineSlot {
+  slotKey: string;
+  timeLabel: string;
+  rawTime: string;
+  timeBasisLabel?: string;
+  items: WorkbenchFeatureEvent[];
 }
 
 function followLink(event: MouseEvent<HTMLAnchorElement>, action: () => void) {
@@ -30,15 +52,126 @@ function followLink(event: MouseEvent<HTMLAnchorElement>, action: () => void) {
 }
 
 const topicNames: Record<string, string> = {
-  'ai-models': '模型', 'ai-products': '产品', industry: '产业', paper: '论文', tip: '教程', opinion: '观点',
+  'ai-models': '模型',
+  'ai-products': '产品',
+  industry: '产业',
+  paper: '论文',
+  tip: '教程',
+  opinion: '观点',
 };
 
-function topicOf(event: WorkbenchFeatureEvent) {
+function topicOf(event: WorkbenchFeatureEvent): string {
   return (event.upstreamCategory && topicNames[event.upstreamCategory]) || event.category || '';
 }
 
-function feedTime(event: WorkbenchFeatureEvent) {
-  return event.updatedAt || event.publishedAt || '';
+function feedTime(event: WorkbenchFeatureEvent): string {
+  return event.timelineAt || event.publishedAt || event.updatedAt || '';
+}
+
+function feedTimeIsExact(event: WorkbenchFeatureEvent): boolean | undefined {
+  if (
+    event.timelineAt &&
+    (event.timeBasis === 'timeline' || event.timeBasis === 'discovered') &&
+    /[T ]\d{2}:\d{2}/.test(event.timelineAt)
+  ) {
+    return true;
+  }
+  return event.exactTime;
+}
+
+function timeBasisPrefix(basis?: string): string {
+  if (basis === 'timeline' || basis === 'discovered') return '收录';
+  if (basis === 'published') return '发表';
+  return '';
+}
+
+function eventSearchBlob(event: WorkbenchFeatureEvent): string {
+  const overview =
+    typeof event.overview === 'string'
+      ? event.overview
+      : event.overview
+        ? [event.overview.background, event.overview.recent, event.overview.current, event.overview.summary]
+            .filter(Boolean)
+            .join(' ')
+        : '';
+  return [
+    event.title,
+    event.originalTitle,
+    event.summary,
+    event.reason,
+    overview,
+    event.category,
+    topicOf(event),
+    ...collectFeatureSources(event).map((source) => source.name),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLocaleLowerCase();
+}
+
+/**
+ * Curated timeline items strictly use AIHOT articles (origin=aihot + format=article),
+ * excluding hot topic aggregates (format=event) and local briefing items,
+ * ordered by feedOrder ascending from 0 when provided, falling back to source array order.
+ */
+function collectCuratedTimeline(data: WorkbenchFeaturesData | null): WorkbenchFeatureEvent[] {
+  const indexed = (data?.events ?? [])
+    .filter(
+      (event) =>
+        isAihotFeature(event) &&
+        (event.format ? event.format === 'article' : !Number.isInteger(event.hotRank)),
+    )
+    .map((event, index) => ({ event, index }));
+
+  indexed.sort((a, b) => {
+    const hasA = typeof a.event.feedOrder === 'number';
+    const hasB = typeof b.event.feedOrder === 'number';
+    if (hasA && hasB && a.event.feedOrder !== b.event.feedOrder) {
+      return a.event.feedOrder! - b.event.feedOrder!;
+    }
+    if (hasA !== hasB) return hasA ? -1 : 1;
+    return a.index - b.index;
+  });
+
+  return indexed.map(({ event }) => event);
+}
+
+/**
+ * Collect all AIHOT official hot-ranked items without truncation or intersection with briefing articles.
+ * Supports both optional separated data.hotEvents[] and origin=aihot + hotRank inside data.events[].
+ */
+function collectHotRanking(data: WorkbenchFeaturesData | null): WorkbenchFeatureEvent[] {
+  const byId = new Map<string, WorkbenchFeatureEvent>();
+  const order = new Map<string, number>();
+  let seq = 0;
+
+  if (Array.isArray(data?.hotEvents) && data.hotEvents.length > 0) {
+    for (const raw of data.hotEvents) {
+      if (!raw?.id) continue;
+      const ev = raw.origin ? raw : { ...raw, origin: 'aihot' };
+      byId.set(ev.id, ev);
+      order.set(ev.id, seq++);
+    }
+  }
+
+  for (const ev of data?.events ?? []) {
+    if (!isAihotFeature(ev)) continue;
+    if (!Number.isInteger(ev.hotRank) || (ev.hotRank ?? 0) <= 0) continue;
+    const existing = byId.get(ev.id);
+    if (!existing) {
+      byId.set(ev.id, ev);
+      order.set(ev.id, seq++);
+    } else if (existing.hotRank === undefined) {
+      byId.set(ev.id, { ...existing, hotRank: ev.hotRank, heat: existing.heat ?? ev.heat });
+    }
+  }
+
+  return [...byId.values()].sort((a, b) => {
+    const rankA = Number.isInteger(a.hotRank) ? a.hotRank! : Number.isInteger(a.rank) ? a.rank! : 9999;
+    const rankB = Number.isInteger(b.hotRank) ? b.hotRank! : Number.isInteger(b.rank) ? b.rank! : 9999;
+    if (rankA !== rankB) return rankA - rankB;
+    return (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0);
+  });
 }
 
 export function WorkbenchHome({
@@ -47,37 +180,86 @@ export function WorkbenchHome({
   filters,
   onFilterChange,
   savedFeatureIds,
+  readFeatureIds,
+  onToggleSaveFeature,
   onOpenFeature,
   onOpenBriefing,
   onRefresh,
 }: WorkbenchHomeProps) {
   const search = useRef<HTMLInputElement | null>(null);
-  const events = data?.events ?? [];
-  const categories = [...new Set(events.flatMap((event) => {
-    const category = event.category || '';
-    const topic = topicOf(event);
-    return [category, topic].filter(Boolean);
-  }))];
+
+  // Strict AIHOT curated timeline (format=article only; hot format=event aggregates never mixed in)
+  const curatedTimeline = useMemo(() => collectCuratedTimeline(data), [data]);
+
+  // Official AIHOT hot list (HotTopics displays top 5 official items; all hot items remain searchable)
+  const hotEvents = useMemo(() => collectHotRanking(data), [data]);
+  const topHotEvents = useMemo(() => hotEvents.slice(0, 5), [hotEvents]);
+
+  // Combined deduplicated pool used when searching so separated hot events are searchable without duplicates.
+  const searchablePool = useMemo(() => {
+    const byId = new Map<string, WorkbenchFeatureEvent>();
+    for (const ev of curatedTimeline) byId.set(ev.id, ev);
+    for (const ev of hotEvents) {
+      if (!byId.has(ev.id)) byId.set(ev.id, ev);
+    }
+    return [...byId.values()];
+  }, [curatedTimeline, hotEvents]);
+
+  const categories = useMemo(() => {
+    const topics = curatedTimeline.map((event) => topicOf(event)).filter(Boolean);
+    return [...new Set(topics)];
+  }, [curatedTimeline]);
+
   const query = filters.query.toLocaleLowerCase().trim();
-  const filtered = events.filter((event) => {
-    if (filters.category && ![event.category, topicOf(event)].includes(filters.category)) return false;
-    if (!query) return true;
-    const searchable = [event.title, event.summary, ...collectFeatureSources(event).map((source) => source.name)]
-      .filter(Boolean).join(' ').toLocaleLowerCase();
-    return query.split(/\s+/).every((word) => searchable.includes(word));
-  }).sort((a, b) => feedTime(b).localeCompare(feedTime(a)));
-  const byDate = new Map<string, WorkbenchFeatureEvent[]>();
-  for (const event of filtered) {
-    const raw = feedTime(event);
-    const date = new Date(raw);
-    const day = !raw || Number.isNaN(date.valueOf()) ? '' : shanghaiDate(date);
-    const group = byDate.get(day) ?? [];
-    group.push(event);
-    byDate.set(day, group);
-  }
   const hasFilter = Boolean(filters.category || query);
-  const hot = events.filter((event) => Number.isInteger(event.hotRank))
-    .sort((a, b) => a.hotRank! - b.hotRank!).slice(0, 5);
+
+  // Regular timeline strictly uses curated source order (feedOrder); search includes hot events deduplicated.
+  const filtered = useMemo(() => {
+    const base = query ? searchablePool : curatedTimeline;
+    const terms = query ? query.split(/\s+/).filter(Boolean) : [];
+    return base.filter((event) => {
+      if (filters.category && ![event.category, topicOf(event)].includes(filters.category)) {
+        return false;
+      }
+      if (!terms.length) return true;
+      const blob = eventSearchBlob(event);
+      return terms.every((word) => blob.includes(word));
+    });
+  }, [curatedTimeline, filters.category, query, searchablePool]);
+
+  // Group by Beijing calendar date in source order, then group consecutive same-minute slots ("同一时刻可多卡").
+  const dayGroups = useMemo(() => {
+    const byDay = new Map<string, WorkbenchFeatureEvent[]>();
+    for (const event of filtered) {
+      const day = extractBeijingDay(feedTime(event));
+      const list = byDay.get(day) ?? [];
+      list.push(event);
+      byDay.set(day, list);
+    }
+
+    return [...byDay.entries()].map(([day, entries]) => {
+      const slots: TimelineSlot[] = [];
+      for (const event of entries) {
+        const raw = feedTime(event);
+        const clock = formatBeijingClock(raw, feedTimeIsExact(event));
+        const slotKey = clock || 'date-only';
+        const basisLabel = timeBasisPrefix(event.timeBasis);
+        const previous = slots[slots.length - 1];
+        if (previous && previous.slotKey === slotKey) {
+          previous.items.push(event);
+        } else {
+          slots.push({
+            slotKey,
+            timeLabel: clock,
+            rawTime: raw,
+            timeBasisLabel: basisLabel || undefined,
+            items: [event],
+          });
+        }
+      }
+      return { day, count: entries.length, slots };
+    });
+  }, [filtered]);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -96,9 +278,16 @@ export function WorkbenchHome({
         <div className="wb-masthead-row wb-top-safe-left">
           <h1 className="wb-display-mark" aria-label="Shaken Workbench">
             <BrandMark size={42} />
-            <span><strong>Shaken</strong><small>Workbench</small></span>
+            <span>
+              <strong>Shaken</strong>
+              <small>Workbench</small>
+            </span>
           </h1>
-          <a href={editionHref()} onClick={(event) => followLink(event, onOpenBriefing)} className="wb-feed-edition-link">
+          <a
+            href={editionHref()}
+            onClick={(event) => followLink(event, onOpenBriefing)}
+            className="wb-feed-edition-link"
+          >
             晨间简报 <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
@@ -106,16 +295,29 @@ export function WorkbenchHome({
 
       <main id="main" tabIndex={-1} className="wb-feed-main">
         <div className="wb-feed-tools">
-          <h2 className="wb-feed-title">精选</h2>
+          <div className="wb-feed-title-group">
+            <h2 className="wb-feed-title">AIHOT 精选</h2>
+            <span className="wb-feed-kicker">SHAKEN CURATED FOLIO</span>
+          </div>
           <form role="search" className="wb-feed-search" onSubmit={(event) => event.preventDefault()}>
             <Search size={16} aria-hidden="true" />
             <input
               ref={search}
               type="search"
-              aria-label="检索精选标题、摘要或来源"
+              aria-label="检索精选与热点标题、摘要或来源"
               placeholder="检索标题、摘要或来源"
               value={filters.query}
               onChange={(event) => onFilterChange({ ...filters, query: event.target.value })}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  if (filters.query) {
+                    event.stopPropagation();
+                    onFilterChange({ ...filters, query: '' });
+                  } else {
+                    search.current?.blur();
+                  }
+                }
+              }}
             />
             {filters.query ? (
               <button
@@ -125,100 +327,286 @@ export function WorkbenchHome({
                   onFilterChange({ ...filters, query: '' });
                   search.current?.focus();
                 }}
-              ><X size={15} /></button>
-            ) : <kbd aria-hidden="true">/</kbd>}
+              >
+                <X size={15} />
+              </button>
+            ) : (
+              <kbd aria-hidden="true">/</kbd>
+            )}
           </form>
           <button type="button" className="wb-feed-refresh" onClick={onRefresh} aria-label="刷新精选">
             <RefreshCw size={16} />
           </button>
         </div>
+
         {categories.length > 1 && (
           <div className="wb-feed-categories" role="group" aria-label="按主题筛选精选">
             {['', ...categories].map((category) => (
-              <button key={category} type="button" aria-pressed={filters.category === category}
-                onClick={() => onFilterChange({ ...filters, category })}>
+              <button
+                key={category}
+                type="button"
+                aria-pressed={filters.category === category}
+                onClick={() => onFilterChange({ ...filters, category })}
+              >
                 {category || '全部'}
               </button>
             ))}
           </div>
         )}
 
-        {data?.aihotStatus === 'unavailable' && <p className="wb-feed-status" role="status">AIHOT 精选暂不可用。</p>}
+        {data?.aihotStatus === 'unavailable' && (
+          <p className="wb-feed-status" role="status">AIHOT 精选暂不可用。</p>
+        )}
 
-        {!hasFilter && hot.length > 0 && (
+        {!hasFilter && topHotEvents.length > 0 && (
           <section aria-labelledby="wb-hot-heading" className="wb-hot">
             <div className="wb-hot-head">
-              <h2 id="wb-hot-heading">当前热点</h2>
-              <a href="https://aihot.news/hot" target="_blank" rel="noreferrer">AIHOT 热点榜 <ArrowRight size={13} aria-hidden="true" /></a>
+              <div className="wb-hot-title-wrap">
+                <Flame size={15} className="wb-hot-icon" aria-hidden="true" />
+                <h2 id="wb-hot-heading">当前热点</h2>
+                <span className="wb-hot-count">官方 {topHotEvents.length} 项</span>
+              </div>
+              <a href="https://aihot.news/hot" target="_blank" rel="noreferrer">
+                AIHOT 热点榜 <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
             </div>
-            <ol>
-              {hot.map((event) => (
-                <li key={event.id}>
-                  <a href={featuredReadingHref(event)} onClick={(click) => followLink(click, () => onOpenFeature(event))}>
-                    <span className="wb-hot-rank" aria-label={`AIHOT 第 ${event.hotRank} 名`}>{event.hotRank}</span>
-                    <span>{event.title}</span>
-                    {typeof event.heat === 'number' && <span className="wb-hot-heat">{event.heat} 热度</span>}
-                  </a>
-                </li>
-              ))}
+            <ol className="wb-hot-list">
+              {topHotEvents.map((event) => {
+                const rankValue = Number.isInteger(event.hotRank) ? event.hotRank : event.rank;
+                const isTopThree = typeof rankValue === 'number' && rankValue <= 3;
+                const saved = hasFeatureMark(savedFeatureIds, event);
+                return (
+                  <li key={event.id}>
+                    <a
+                      href={featuredReadingHref(event)}
+                      onClick={(click) => followLink(click, () => onOpenFeature(event))}
+                      className="wb-hot-item"
+                    >
+                      <span
+                        className={`wb-hot-rank${isTopThree ? ' is-top' : ''}`}
+                        aria-label={rankValue !== undefined ? `AIHOT 第 ${rankValue} 名` : 'AIHOT 热点'}
+                      >
+                        {rankValue !== undefined ? `#${rankValue}` : '·'}
+                      </span>
+                      <span className="wb-hot-text">{event.title}</span>
+                      <span className="wb-hot-trail">
+                        {typeof event.heat === 'number' && (
+                          <span className="wb-hot-heat">{event.heat} 热度</span>
+                        )}
+                        {saved && <Bookmark size={12} fill="currentColor" aria-label="已收藏" />}
+                        <ArrowRight size={13} className="wb-hot-arrow" aria-hidden="true" />
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
             </ol>
           </section>
         )}
 
-        <section aria-label="精选新闻流" className="wb-news-flow">
+        <section aria-label="AIHOT 精选时间轴" className="wb-news-flow">
           {loading && !data ? (
             <p role="status" className="wb-feed-status">正在载入精选…</p>
-          ) : filtered.length === 0 ? (
-            <p role="status" className="wb-feed-status">{hasFilter ? '没有符合条件的精选。' : data ? '暂无精选。' : '暂时无法载入精选。'}</p>
-          ) : [...byDate].map(([day, entries]) => {
-            const collapsed = filters.collapsedDays.includes(day);
-            const groupId = `feed-day-${day || 'unknown'}`;
-            return (
-              <section key={day} aria-labelledby={`${groupId}-heading`}>
-                <h2 id={`${groupId}-heading`} className="wb-feed-day">
-                  <button type="button" aria-expanded={!collapsed} aria-controls={groupId}
-                    onClick={() => onFilterChange({
-                      ...filters,
-                      collapsedDays: collapsed ? filters.collapsedDays.filter((date) => date !== day)
-                        : [...filters.collapsedDays, day],
-                    })}>
-                    <span>{day ? formatMastheadDate(day) : '未标注日期'}</span><small>{entries.length} 条 {collapsed ? '＋' : '－'}</small>
-                  </button>
-                </h2>
-                <ol id={groupId} hidden={collapsed}>
-                  {entries.map((event) => {
-                    const href = featuredReadingHref(event);
-                    const reason = event.reason?.trim();
-                    const sources = collectFeatureSources(event).filter(({ name }) => name.toUpperCase() !== 'AIHOT');
-                    const source = sources[0]?.name || event.attribution?.name;
-                    const at = feedTime(event);
-                    const photo = selectEditorialPhoto(event.media, 'feed');
-                    return (
-                      <li key={event.id}>
-                        <article className="wb-flow-story">
-                          <div className="wb-flow-copy">
-                            <div className="wb-meta-line">
-                              {source && <span>{source}</span>}
-                              {at && <time dateTime={at}>{formatStoryTime(at, event.exactTime !== false).replace('北京时间 ', '')}</time>}
-                              {topicOf(event) && <span>{topicOf(event)}</span>}
-                              {(event.format === 'event' || (!event.format && (event.timeline?.length ?? 0) > 1)) && <span>专题</span>}
-                              {event.origin === 'aihot' && <span>AIHOT</span>}
-                              {hasFeatureMark(savedFeatureIds, event) && <Bookmark size={13} fill="currentColor" aria-label="已收藏" />}
-                            </div>
-                            <h3><a href={href} onClick={(click) => followLink(click, () => onOpenFeature(event))}>{event.title}</a></h3>
-                            {event.summary && event.summary !== event.title && <p className="wb-flow-summary">{event.summary}</p>}
-                            {reason && reason !== event.title && reason !== event.summary && reason !== 'AIHOT 精选事件' &&
-                              <p className="wb-flow-reason"><strong>推荐理由</strong>{reason}</p>}
+          ) : dayGroups.length === 0 ? (
+            <p role="status" className="wb-feed-status">
+              {hasFilter ? '没有符合条件的精选或热点。' : data ? '暂无 AIHOT 精选。' : '暂时无法载入精选。'}
+            </p>
+          ) : (
+            dayGroups.map(({ day, count, slots }) => {
+              const collapsed = filters.collapsedDays.includes(day);
+              const groupId = `feed-day-${day || 'unknown'}`;
+              return (
+                <section key={day || 'unknown'} className="wb-day-section" aria-labelledby={`${groupId}-heading`}>
+                  <h2 id={`${groupId}-heading`} className="wb-feed-day">
+                    <button
+                      type="button"
+                      aria-expanded={!collapsed}
+                      aria-controls={groupId}
+                      onClick={() =>
+                        onFilterChange({
+                          ...filters,
+                          collapsedDays: collapsed
+                            ? filters.collapsedDays.filter((date) => date !== day)
+                            : [...filters.collapsedDays, day],
+                        })
+                      }
+                    >
+                      <span className="wb-feed-day-label">
+                        {day ? formatMastheadDate(day) : '未标注日期'}
+                      </span>
+                      <small>
+                        {count} 条 {collapsed ? '＋' : '－'}
+                      </small>
+                    </button>
+                  </h2>
+
+                  <ol id={groupId} hidden={collapsed} className="wb-timeline-stream">
+                    {slots.map((slot, slotIdx) => {
+                      const isMulti = slot.items.length > 1;
+                      return (
+                        <li
+                          key={`${day}-${slot.slotKey}-${slotIdx}`}
+                          className="wb-tl-slot"
+                          data-multi={isMulti ? 'true' : undefined}
+                        >
+                          <div className="wb-tl-axis">
+                            {slot.timeLabel ? (
+                              <div className="wb-tl-stamp">
+                                <time
+                                  dateTime={slot.rawTime}
+                                  className="wb-tl-time"
+                                  title={
+                                    slot.timeBasisLabel
+                                      ? `${slot.timeBasisLabel}于北京时间 ${slot.timeLabel}`
+                                      : `北京时间 ${slot.timeLabel}`
+                                  }
+                                >
+                                  {slot.timeLabel}
+                                </time>
+                                {slot.timeBasisLabel && (
+                                  <span className="wb-tl-basis">{slot.timeBasisLabel}</span>
+                                )}
+                              </div>
+                            ) : (
+                              <span className="wb-tl-time is-date-only" aria-label="仅标注日期">
+                                当日
+                              </span>
+                            )}
+                            <span className="wb-tl-node" aria-hidden="true" />
                           </div>
-                          {photo && <SafeStoryPhoto photo={photo} className="wb-flow-photo" />}
-                        </article>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </section>
-            );
-          })}
+
+                          <div className={`wb-tl-cards${isMulti ? ' is-multi' : ' is-single'}`}>
+                            {slot.items.map((event) => {
+                              const href = featuredReadingHref(event);
+                              const reason = event.reason?.trim();
+                              const showReason =
+                                Boolean(reason) &&
+                                reason !== event.title &&
+                                reason !== event.summary &&
+                                reason !== 'AIHOT 精选事件';
+                              const sources = collectFeatureSources(event).filter(
+                                ({ name }) => name.toUpperCase() !== 'AIHOT',
+                              );
+                              const primarySource = sources[0]?.name || event.attribution?.name;
+                              const topic = topicOf(event);
+                              const isSpecial = event.format === 'event';
+                              const photo = selectEditorialPhoto(event.media, 'feed');
+                              const saved = hasFeatureMark(savedFeatureIds, event);
+                              const isRead = readFeatureIds ? hasFeatureMark(readFeatureIds, event) : false;
+                              const summaryText = buildConciseAbstract(event.summary, {
+                                title: event.title,
+                                maxChars: 175,
+                                maxSentences: 3,
+                              });
+                              const basisLabel = timeBasisPrefix(event.timeBasis);
+                              const publishedDiffers =
+                                Boolean(event.timelineAt && event.publishedAt && event.timelineAt !== event.publishedAt) &&
+                                (event.timeBasis === 'timeline' || event.timeBasis === 'discovered');
+                              const publishedLabel = publishedDiffers
+                                ? formatFlexibleTime(
+                                    event.exactTime === false
+                                      ? event.publishedAt?.slice(0, 10)
+                                      : event.publishedAt,
+                                  )
+                                : '';
+
+                              return (
+                                <article
+                                  key={event.id}
+                                  className={`wb-folio-card wb-stretched-card${isRead ? ' is-read' : ''}${photo ? ' has-photo' : ''}`}
+                                >
+                                  <header className="wb-folio-head">
+                                    <div className="wb-folio-meta">
+                                      {primarySource && (
+                                        <span className="wb-folio-source">{primarySource}</span>
+                                      )}
+                                      {topic && <span className="wb-folio-tag">{topic}</span>}
+                                      {isSpecial && <span className="wb-folio-badge">专题</span>}
+                                      {Number.isInteger(event.hotRank) && (
+                                        <span className="wb-folio-hot-pill">热 #{event.hotRank}</span>
+                                      )}
+                                    </div>
+                                    <div className="wb-folio-actions wb-card-control">
+                                      {isRead && (
+                                        <span className="wb-folio-read" aria-label="已读">
+                                          <Check size={12} aria-hidden="true" />
+                                        </span>
+                                      )}
+                                      {onToggleSaveFeature ? (
+                                        <button
+                                          type="button"
+                                          className={`wb-folio-bookmark${saved ? ' is-saved' : ''}`}
+                                          aria-pressed={saved}
+                                          aria-label={saved ? '取消收藏' : '收藏'}
+                                          onClick={() => onToggleSaveFeature(event)}
+                                        >
+                                          <Bookmark size={14} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" />
+                                        </button>
+                                      ) : saved ? (
+                                        <Bookmark size={13} fill="currentColor" aria-label="已收藏" className="wb-folio-saved-icon" />
+                                      ) : null}
+                                    </div>
+                                  </header>
+
+                                  <div className="wb-folio-body">
+                                    <div className="wb-folio-copy">
+                                      <h3>
+                                        <a
+                                          href={href}
+                                          className="wb-stretched-link"
+                                          onClick={(click) => followLink(click, () => onOpenFeature(event))}
+                                        >
+                                          {event.title}
+                                        </a>
+                                      </h3>
+                                      {summaryText && (
+                                        <p className="wb-folio-summary">{summaryText}</p>
+                                      )}
+                                    </div>
+                                    {photo && (
+                                      <SafeStoryPhoto
+                                        photo={photo}
+                                        className="wb-folio-photo"
+                                        aspectClassName="aspect-[4/3]"
+                                      />
+                                    )}
+                                  </div>
+
+                                  {showReason && (
+                                    <p className="wb-folio-reason">
+                                      <strong>编选注</strong>
+                                      <span>{reason}</span>
+                                    </p>
+                                  )}
+
+                                  <footer className="wb-folio-foot">
+                                    <span className="wb-folio-foot-meta">
+                                      {publishedLabel
+                                        ? `${basisLabel || '收录'} · 原文发表 ${publishedLabel}`
+                                        : typeof event.reportCount === 'number' && event.reportCount > 1
+                                          ? `${event.reportCount} 篇报道`
+                                          : sources.length > 1
+                                            ? `${sources.length} 个来源`
+                                            : basisLabel
+                                              ? `AIHOT ${basisLabel}`
+                                              : 'AIHOT 精选'}
+                                    </span>
+                                    <span className="wb-folio-open" aria-hidden="true">
+                                      阅读 <ArrowRight size={13} />
+                                    </span>
+                                  </footer>
+                                </article>
+                              );
+                            })}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </section>
+              );
+            })
+          )}
         </section>
       </main>
     </div>
