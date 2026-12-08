@@ -333,6 +333,13 @@ def company_short_read(row: dict, detail: dict) -> dict:
     path = item_path(url)
     original = detail.get("originalUrl")
     overview, reason = detail.get("overview"), detail.get("reason")
+    if detail.get("reviewedSources"):
+        credit = {"byline": "晨间简报编辑部", "readingKind": "editor-reviewed"}
+    elif overview or reason:
+        credit = {"byline": "AIHOT 日报" if detail.get("dailyUrl") else "AIHOT 精选",
+                  "readingKind": "syndicated"}
+    else:
+        credit = {"readingKind": "listing-only"}
     sources = [{"name": "AIHOT", "url": url, "locator": row["title"]}]
     if daily := detail.get("dailyUrl"):
         sources.append({"name": "AIHOT 日报", "url": daily, "locator": row["title"]})
@@ -345,6 +352,7 @@ def company_short_read(row: dict, detail: dict) -> dict:
     return {
         "id": f"company-item-{path.split('/')[-1]}", "title": row["title"],
         "format": "article", "origin": "aihot", "category": "公司动态",
+        **credit,
         "publishedAt": row["publishedAt"], "updatedAt": row["publishedAt"],
         "sourceUrl": url, "attribution": {"name": "AIHOT", "url": url}, "sources": sources,
         **({"summary": overview.split("\n", 1)[0]} if overview else {}),
