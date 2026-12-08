@@ -21,6 +21,7 @@ import type {
   WorkbenchFeaturesData,
 } from './types/news';
 import { readModelCompanies } from './utils/aihotModels';
+import { selectDailyFrontPageStories } from './utils/edition';
 import {
   cancelActiveBookFlip,
   captureSheetSnapshot,
@@ -49,6 +50,7 @@ import {
   historicalFeaturedStoryId,
   homeHref,
   isCompanyLinkedFeatureId,
+  isValidFeatureId,
   loadMarks,
   mapFeatureMark,
   mapStoryMark,
@@ -62,6 +64,7 @@ import {
   readEditionIndex,
   readEditionMarket,
   readEditionReading,
+  readFeatureDetail,
   readHistoricalFeature,
   readResearchIndexSnapshot,
   readResearchSnapshot,
@@ -158,6 +161,9 @@ export function App() {
   const [featuresData, setFeaturesData] = useState<WorkbenchFeaturesData | null>(null);
   const [featuresLoading, setFeaturesLoading] = useState(true);
   const [archivedFeatures, setArchivedFeatures] = useState<Record<string, WorkbenchFeatureEvent | null>>({});
+  const [featureDetails, setFeatureDetails] = useState<
+    Record<string, { status: 'loading' | 'ready' | 'error'; data?: WorkbenchFeatureEvent }>
+  >({});
   const [companyLinkedArticles, setCompanyLinkedArticles] = useState<WorkbenchFeatureEvent[] | null>(null);
 
   // Daily Briefing & 9:00 Research Snapshot state
@@ -380,8 +386,8 @@ export function App() {
     featureId && companyLinkedArticles
       ? findFeatureEvent(companyLinkedArticles, featureId)
       : undefined;
-  const activeFeature = featureId
-    ? recentFeature ?? companyLinkedFeature ?? archivedFeatures[featureId]
+  const cardFeature = featureId
+    ? recentFeature ?? companyLinkedFeature ?? archivedFeatures[featureId] ?? undefined
     : undefined;
   const companyLinkedPending = Boolean(
     featureId &&
@@ -396,6 +402,46 @@ export function App() {
       !(featureId in archivedFeatures) &&
       (!error || index.length),
   );
+  const needsReaderFile = Boolean(
+    featureId &&
+      isValidFeatureId(featureId) &&
+      (cardFeature?.hasReaderFile === true ||
+        (!cardFeature && !featuresLoading && !historicalFeaturePending && !companyLinkedPending)),
+  );
+  const detailEntry = featureId ? featureDetails[featureId] : undefined;
+  const featureDetailPending = Boolean(
+    needsReaderFile && (!detailEntry || detailEntry.status === 'loading'),
+  );
+  const featureDetailFailed = Boolean(needsReaderFile && detailEntry?.status === 'error');
+  const activeFeature = featureId
+    ? detailEntry?.status === 'ready' && detailEntry.data
+      ? detailEntry.data
+      : needsReaderFile
+        ? undefined
+        : cardFeature
+    : undefined;
+
+  useEffect(() => {
+    if (route.kind !== 'feature' || !featureId || !needsReaderFile) return;
+    if (detailEntry?.status === 'ready' || detailEntry?.status === 'error') return;
+    const controller = new AbortController();
+    setFeatureDetails((prev) =>
+      prev[featureId]?.status === 'ready' ? prev : { ...prev, [featureId]: { status: 'loading' } },
+    );
+    void readFeatureDetail(featureId, controller.signal)
+      .then((detail) => {
+        if (controller.signal.aborted) return;
+        setFeatureDetails((prev) => ({
+          ...prev,
+          [featureId]: detail ? { status: 'ready', data: detail } : { status: 'error' },
+        }));
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        setFeatureDetails((prev) => ({ ...prev, [featureId]: { status: 'error' } }));
+      });
+    return () => controller.abort();
+  }, [detailEntry?.status, featureId, needsReaderFile, route.kind]);
 
   useEffect(() => {
     const needsForSaved =
@@ -459,7 +505,7 @@ export function App() {
   // Dynamic document title reflecting current workbench surface
   useEffect(() => {
     if (route.kind === 'home') {
-      document.title = 'Shaken Workbench · 跨领域精选';
+      document.title = 'Shaken Workbench · 精选';
     } else if (route.kind === 'feature') {
       document.title = activeFeature
         ? `${activeFeature.title} · Shaken Workbench`
@@ -532,7 +578,7 @@ export function App() {
     if (route.kind === 'home' && featuresLoading) return;
     if (
       route.kind === 'feature' &&
-      (featuresLoading || historicalFeaturePending || companyLinkedPending) &&
+      (featuresLoading || historicalFeaturePending || companyLinkedPending || featureDetailPending) &&
       !activeFeature
     ) {
       return;
@@ -540,7 +586,7 @@ export function App() {
     if (
       route.kind === 'market-news' &&
       resolvedCalendarDate &&
-      !(resolvedCalendarDate in marketsByDate)
+      (!(resolvedCalendarDate in marketsByDate) || !(resolvedCalendarDate in readingByDate))
     ) {
       return;
     }
@@ -575,7 +621,7 @@ export function App() {
       pendingFlipRef.current = null;
       if (sheetRef.current) void runCenterCreaseBookFlip(pending.snapshot, sheetRef.current, pending.direction);
     }
-  }, [activeFeature, brokersByDate, bundle, companyLinkedPending, editionId, featuresLoading, historicalFeaturePending, isBriefingDetail, isMissingEditionArchive, issue?.date, marketsByDate, readyDetail, resolvedCalendarDate, route.id, route.kind]);
+  }, [activeFeature, brokersByDate, bundle, companyLinkedPending, editionId, featureDetailPending, featuresLoading, historicalFeaturePending, isBriefingDetail, isMissingEditionArchive, issue?.date, marketsByDate, readingByDate, readyDetail, resolvedCalendarDate, route.id, route.kind]);
 
   // Initial parallel async loads: Workbench Features + Daily Briefing Index + Boards
   useEffect(() => {
@@ -807,7 +853,9 @@ export function App() {
             readResearchSnapshot(date),
             readBrokerBriefs(date),
             readEditionReading(date),
-            routeKind === 'market' ? readEditionMarket(date) : Promise.resolve(undefined),
+            routeKind === 'market' || routeKind === 'market-news'
+              ? readEditionMarket(date)
+              : Promise.resolve(undefined),
           ]);
           setResearchByDate((previous) => ({ ...previous, [date]: researchSnap }));
           setBrokersByDate((previous) => ({ ...previous, [date]: brokerSnap }));
@@ -1179,6 +1227,7 @@ export function App() {
         if (isBriefingDetail) backFromStory();
         else if (route.kind === 'feature') backFromFeature();
         else if (route.kind === 'broker') backFromBroker();
+        else if (route.kind === 'market-news') backFromMarketNews();
         else if (route.kind === 'models') backFromModels();
       } else if (
         !searchOpen &&
@@ -1259,7 +1308,12 @@ export function App() {
         active={activeNavKey}
         savedCount={totalSavedCount}
         currentEditionId={lastViewedEditionRef.current}
-        reading={isBriefingDetail || route.kind === 'feature' || route.kind === 'broker'}
+        reading={
+          isBriefingDetail ||
+          route.kind === 'feature' ||
+          route.kind === 'broker' ||
+          route.kind === 'market-news'
+        }
         onSelect={handleRailSelect}
       />
 
@@ -1333,13 +1387,45 @@ export function App() {
         ) : (
           <div className="wb-shell">
             <main id="main" className="reading-status" tabIndex={-1}>
-              <h1>{featuresLoading || historicalFeaturePending ? '正在载入精选…' : '未找到该条精选'}</h1>
-              {!featuresLoading && !historicalFeaturePending && (
-                <div className="flex flex-wrap justify-center gap-3">
-                  <button type="button" onClick={backFromFeature}>返回精选</button>
-                  {aihotFeaturedOriginal(route.id) && <a href={aihotFeaturedOriginal(route.id)}>在 AIHOT 查看</a>}
-                </div>
-              )}
+              <h1>
+                {featuresLoading || historicalFeaturePending || companyLinkedPending || featureDetailPending
+                  ? '正在载入精选…'
+                  : featureDetailFailed
+                    ? '暂时无法载入完整正文'
+                    : '未找到该条精选'}
+              </h1>
+              {!featuresLoading &&
+                !historicalFeaturePending &&
+                !companyLinkedPending &&
+                !featureDetailPending && (
+                  <div className="flex flex-wrap justify-center gap-3">
+                    {featureDetailFailed && featureId && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFeatureDetails((prev) => {
+                            const next = { ...prev };
+                            delete next[featureId];
+                            return next;
+                          })
+                        }
+                      >
+                        <RotateCw size={16} />
+                        重试载入
+                      </button>
+                    )}
+                    <button type="button" onClick={backFromFeature}>返回精选</button>
+                    {(cardFeature?.originalUrl || cardFeature?.sourceUrl || aihotFeaturedOriginal(route.id)) && (
+                      <a
+                        href={cardFeature?.originalUrl || cardFeature?.sourceUrl || aihotFeaturedOriginal(route.id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        前往原站阅读
+                      </a>
+                    )}
+                  </div>
+                )}
             </main>
           </div>
         )}
@@ -1480,9 +1566,108 @@ export function App() {
           nextEdition={nextMarketEdition}
           onOpenStory={openStoryDetail}
           onOpenBroker={openBrokerDetail}
+          onOpenMarketNews={openMarketNews}
           onSelectEdition={(id) => navigate(marketHref(id), 'push')}
           onRefresh={() => void refresh(true)}
         />
+      </>
+    );
+  }
+
+  if (route.kind === 'market-news') {
+    const targetEdition = editionId ?? route.edition ?? '';
+    const targetDate = resolvedCalendarDate ?? targetEdition;
+    const marketKey = route.marketKey;
+    const newsIdx = route.newsIndex;
+    const marketChecked = !targetDate || targetDate in marketsByDate;
+    const readingChecked = !targetDate || targetDate in readingByDate;
+    const closeSnap =
+      (targetDate ? marketsByDate[targetDate] : null) ??
+      (market && targetDate && (market.editionDate === targetDate || market.asOfDate === targetDate)
+        ? market
+        : null);
+    const matchedTab = marketKey ? closeSnap?.markets.find((m) => m.key === marketKey) : undefined;
+    const matchedItem =
+      typeof newsIdx === 'number' && matchedTab ? matchedTab.news?.[newsIdx] : undefined;
+    const closeReadingKey =
+      marketKey && typeof newsIdx === 'number' ? `market-close-${marketKey}-${newsIdx}` : '';
+    const closeReadingArticle = closeReadingKey
+      ? activeReadingSnap?.articles?.[closeReadingKey]
+      : undefined;
+
+    const marketMetaMap: Record<MarketKey, { label: string; english: string }> = {
+      cn: { label: 'A股', english: 'A-SHARES' },
+      us: { label: '美股', english: 'US EQUITIES' },
+      hk: { label: '港股', english: 'HONG KONG' },
+    };
+    const effectiveTab =
+      matchedTab ??
+      (marketKey && closeReadingArticle
+        ? {
+            key: marketKey,
+            label: marketMetaMap[marketKey].label,
+            english: marketMetaMap[marketKey].english,
+            status: 'open' as const,
+            tradingDate: targetDate,
+            sessionNote: '',
+            indices: [],
+            sectors: [],
+            news: [],
+            sourceNote: closeReadingArticle.byline ?? '',
+          }
+        : undefined);
+    const effectiveItem =
+      matchedItem ??
+      (closeReadingArticle
+        ? {
+            tag: closeReadingArticle.readingKind || '收盘要闻',
+            title:
+              closeReadingArticle.guideSources?.[0]?.locator ||
+              `${effectiveTab?.label ?? ''}收盘要闻`,
+            summary:
+              (Array.isArray(closeReadingArticle.guide)
+                ? closeReadingArticle.guide.join('\n')
+                : closeReadingArticle.guide) ||
+              closeReadingArticle.summary ||
+              '',
+            sourceLabel:
+              closeReadingArticle.sourceName || closeReadingArticle.guideSources?.[0]?.name || '',
+            sourceUrl:
+              closeReadingArticle.sourceUrl || closeReadingArticle.guideSources?.[0]?.url || '',
+          }
+        : undefined);
+
+    return (
+      <>
+        {skipLink}
+        {sharedOverlays}
+        {effectiveTab && effectiveItem && marketKey && typeof newsIdx === 'number' ? (
+          <MarketNewsDetail
+            editionId={targetEdition}
+            editionDate={targetDate}
+            marketTab={effectiveTab}
+            item={effectiveItem}
+            readingArticle={closeReadingArticle}
+            onBack={backFromMarketNews}
+            onGoMarket={(id) => navigate(marketHref(id), 'push')}
+            onCopyLink={() => void copyShareUrl(marketNewsHref(targetEdition, marketKey, newsIdx))}
+          />
+        ) : (
+          <div className="wb-shell">
+            <main id="main" className="reading-status" tabIndex={-1}>
+              <h1 id="market-news-detail-heading" tabIndex={-1}>
+                {!marketChecked || !readingChecked ? '正在载入收盘要闻…' : '未找到该条收盘要闻'}
+              </h1>
+              {marketChecked && readingChecked && (
+                <div className="flex flex-wrap justify-center gap-3">
+                  <button type="button" onClick={backFromMarketNews}>
+                    返回股市
+                  </button>
+                </div>
+              )}
+            </main>
+          </div>
+        )}
       </>
     );
   }
@@ -1668,11 +1853,16 @@ export function App() {
           .filter((story) => sameEvent(story, selectedItem.story))
           .map((story) => ({ story, edition: issue.id, update: true }))
       : [];
-  const readCount = issue.events.filter((story) => hasStoryMark(readIds, story)).length;
-
   const currentBrokers = brokersByDate[issue.date] ?? null;
   const currentReading = readingByDate[issue.date] ?? null;
   const activeReadingArticle = findReadingArticle(currentReading, activeStory);
+  const { excludedStoryIds: currentBrokerExcluded } = resolveBrokerLedger(
+    issue.date,
+    issue.events,
+    currentBrokers,
+  );
+  const frontPageStories = selectDailyFrontPageStories(issue, currentBrokerExcluded, 10);
+  const readCount = frontPageStories.filter((story) => hasStoryMark(readIds, story)).length;
 
   return (
     <>
@@ -1685,6 +1875,7 @@ export function App() {
           issues={index}
           activeView={route.kind === 'archive' ? 'archive' : 'paper'}
           readCount={readCount}
+          displayStoryCount={frontPageStories.length}
           savedCount={totalSavedCount}
           onSelectIssue={selectEdition}
           onOpenArchive={() => navigate(archiveHref(), 'push')}
@@ -1721,6 +1912,8 @@ export function App() {
                 rawStory={findStory(bundle?.raw.events ?? [], selectedItem.story.id)}
                 sources={getSources(selectedItem)}
                 readingArticle={activeReadingArticle}
+                allFeatures={allWorkbenchFeatures}
+                onOpenFeature={openFeatureDetail}
                 read={hasStoryMark(readIds, selectedItem.story)}
                 saved={hasStoryMark(savedIds, selectedItem.story)}
                 skipped={hasStoryMark(skippedIds, selectedItem.story)}
@@ -1758,8 +1951,6 @@ export function App() {
           ) : (
             <DailyBriefingPaper
               issue={issue}
-              issueUpdates={issueUpdates}
-              isTodayLatest={isTodayLatest}
               previousEdition={previousEdition}
               nextEdition={nextEdition}
               sheetRef={sheetRef}

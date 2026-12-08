@@ -196,6 +196,7 @@ export interface IssueMeta {
   publish: string;
   issueNumber: string;
   storyCount: number;
+  frontPageIds?: string[];
 }
 
 export interface IssueData extends IssueMeta {
@@ -377,10 +378,189 @@ export interface WorkbenchStructuredOverview {
   summary?: string;
 }
 
+export interface AihotPhoto {
+  kind?: string;
+  src?: string;
+  url?: string;
+  alt?: string;
+  caption?: string;
+  credit?: string;
+  sourceUrl?: string;
+  rightsLabel?: string;
+  rightsUrl?: string;
+  width?: number;
+  height?: number;
+}
+
+export interface AihotInlineNode {
+  text?: string;
+  tag?: string;
+  url?: string;
+  children?: AihotInlineNode[];
+  photo?: AihotPhoto;
+}
+
+export interface AihotLinkRef {
+  text: string;
+  url: string;
+}
+
+export interface AihotTableCell {
+  tag?: 'th' | 'td' | string;
+  inline?: AihotInlineNode[];
+  text?: string;
+}
+
+export interface AihotTableRow {
+  group?: 'thead' | 'tbody' | 'tfoot' | string;
+  cells: AihotTableCell[];
+}
+
+export interface AihotListEntry {
+  blocks?: AihotBlock[];
+  inline?: AihotInlineNode[];
+  text?: string;
+}
+
+export interface AihotBlock {
+  kind: 'paragraph' | 'heading' | 'quote' | 'list' | 'image' | 'table' | 'code' | 'separator' | string;
+  id?: string;
+  level?: number;
+  text?: string;
+  inline?: AihotInlineNode[];
+  links?: AihotLinkRef[];
+  blocks?: AihotBlock[];
+  entries?: AihotListEntry[];
+  items?: string[];
+  ordered?: boolean;
+  photo?: AihotPhoto;
+  captionBlocks?: AihotBlock[];
+  container?: string;
+  headers?: string[];
+  rows?: string[][];
+  tableRows?: AihotTableRow[];
+}
+
+export interface AihotRelatedReport {
+  id?: string;
+  title: string;
+  sourceName?: string;
+  url?: string;
+  originalUrl?: string;
+  timelineAt?: string;
+}
+
+export interface AihotBodyVariant {
+  text: string;
+  url: string;
+  current?: boolean;
+}
+
+export interface AihotSection {
+  kind:
+    | 'subtitle'
+    | 'guide'
+    | 'reason'
+    | 'related-reports'
+    | 'body'
+    | 'gallery'
+    | 'quoted-post'
+    | 'source'
+    | 'topics'
+    | 'related-story'
+    | string;
+  heading?: string;
+  headingInline?: AihotInlineNode[];
+  blocks?: AihotBlock[];
+  links?: AihotLinkRef[];
+  reports?: AihotRelatedReport[];
+  factId?: string;
+  fallbackUrl?: string;
+  variants?: AihotBodyVariant[];
+  notices?: AihotBlock[];
+  disclosure?: string;
+}
+
+export interface AihotPublicationPart {
+  kind?: 'span' | 'time' | string;
+  inline?: AihotInlineNode[];
+  text?: string;
+}
+
+export interface AihotPage {
+  title: string;
+  titleInline?: AihotInlineNode[];
+  byline?: string;
+  publicationParts?: AihotPublicationPart[];
+  publicationText?: string;
+  publishedAt?: string;
+  source?: { name?: string; url?: string };
+  sections: AihotSection[];
+}
+
+export interface AihotStoryReportView {
+  id: string;
+  title: string;
+  publishedAt: string;
+  selected?: boolean;
+  summary?: string | null;
+  source: {
+    id?: string;
+    name: string;
+    firstParty?: boolean;
+  };
+}
+
+export interface AihotStoryDevelopment {
+  factId: string;
+  firstReportAt: string;
+  reportCount: number;
+  title: string;
+  representative: AihotStoryReportView;
+}
+
+export interface AihotHeatPoint {
+  hour: string;
+  heat: number;
+  participants: number;
+}
+
+export interface AihotStoryDetail {
+  publicId: string;
+  title: string;
+  status: 'active' | 'watching' | 'settled' | string;
+  reportCount: number;
+  sourceCount: number;
+  firstReportAt?: string | null;
+  latestAt?: string | null;
+  latest?: string | null;
+  latestReport?: { id: string } | null;
+  digest?: string | null;
+  digestUpdatedAt?: string | null;
+  summary?: string | null;
+  excerpt?: { text: string; sourceName: string } | null;
+  mentions?: Array<{ href: string; names: string[] }>;
+  developments: AihotStoryDevelopment[];
+  timeline: AihotStoryReportView[];
+  officialReports: AihotStoryReportView[];
+  heat: AihotHeatPoint[];
+  whyHot?: {
+    participants48h: number;
+    newParticipants6h: number;
+    recentReports24h: number;
+    observationComplete?: boolean;
+    rank?: number | null;
+  };
+  topics: Array<{ name: string; slug: string }>;
+  related: Array<{ publicId: string; title: string; relation?: string }>;
+}
+
 export interface WorkbenchFeatureEvent {
   id: string;
   title: string;
   format?: 'article' | 'event';
+  hasReaderFile?: boolean;
+  intraday?: boolean;
   feedOrder?: number;
   timelineAt?: string;
   timeBasis?: 'timeline' | 'discovered' | 'published' | string;
@@ -390,8 +570,27 @@ export interface WorkbenchFeatureEvent {
   upstreamCategory?: string;
   summary?: string;
   guide?: string | string[];
+  guideByline?: string;
+  guideSources?: ReadingSourceRef[];
+  guideLinks?: AihotLinkRef[];
   body?: string;
   content?: string;
+  bodyBlocks?: AihotBlock[];
+  bodyLanguage?: string;
+  byline?: string;
+  translationByline?: string;
+  readingKind?: string;
+  licenseName?: string;
+  licenseEvidenceUrl?: string;
+  licenseEvidenceLocator?: string;
+  aihotPage?: AihotPage;
+  storyDetail?: AihotStoryDetail;
+  relatedStory?: { title: string; url: string };
+  relatedReports?: AihotRelatedReport[];
+  detailUrl?: string;
+  originalUrl?: string;
+  upstreamOriginalUrl?: string;
+  sourceName?: string;
   paragraphs?: Array<ReadingParagraph | string>;
   keyPoints?: string[];
   originalTitle?: string;
@@ -521,19 +720,32 @@ export type ReadingBodyType = 'synthesis' | 'licensed' | 'brief' | 'limited';
 
 export interface ReadingArticle {
   guide?: string | string[];
+  guideByline?: string;
   guideSources?: ReadingSourceRef[];
+  guideLinks?: AihotLinkRef[];
   bodyType?: ReadingBodyType;
   readingKind?: string;
+  bodyBlocks?: AihotBlock[];
+  bodyLanguage?: string;
+  aihotPage?: AihotPage;
   paragraphs?: Array<ReadingParagraph | string>;
   summary?: string;
   body?: string;
   content?: string;
   keyPoints?: string[];
   byline?: string;
+  translationByline?: string;
+  reason?: string;
+  relatedStory?: { title: string; url: string };
+  relatedReports?: AihotRelatedReport[];
+  detailUrl?: string;
+  originalUrl?: string;
+  upstreamOriginalUrl?: string;
   sourceUrl?: string;
   sourceName?: string;
   licenseName?: string;
   licenseEvidenceUrl?: string;
+  licenseEvidenceLocator?: string;
   licenseNote?: string;
   limitation?: string;
   limitationNote?: string;

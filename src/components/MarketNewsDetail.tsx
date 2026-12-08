@@ -1,15 +1,16 @@
 import type { MouseEvent } from 'react';
 import { ArrowLeft, ArrowUpRight, Link2 } from 'lucide-react';
-import type { MarketSessionNews, MarketTabData } from '../types/news';
+import type { MarketSessionNews, MarketTabData, ReadingArticle } from '../types/news';
 import { formatMastheadDate } from '../utils/edition';
 import { segmentNaturalParagraphs } from '../utils/prose';
-import { marketHref, safeLink } from '../utils/reading';
+import { dedupeWorkbenchSources, marketHref, safeLink } from '../utils/reading';
 
 interface MarketNewsDetailProps {
   editionId: string;
   editionDate: string;
   marketTab: MarketTabData;
   item: MarketSessionNews;
+  readingArticle?: ReadingArticle;
   onBack: () => void;
   onGoMarket: (edition: string) => void;
   onCopyLink: () => void;
@@ -26,13 +27,26 @@ export function MarketNewsDetail({
   editionDate,
   marketTab,
   item,
+  readingArticle,
   onBack,
   onGoMarket,
   onCopyLink,
 }: MarketNewsDetailProps) {
+  const guideRaw = Array.isArray(readingArticle?.guide)
+    ? readingArticle.guide.join('\n')
+    : readingArticle?.guide ?? '';
+  const guideParagraphs = guideRaw
+    .split(/\n\s*\n|\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const guideSources = dedupeWorkbenchSources(readingArticle?.guideSources);
   const paragraphs = segmentNaturalParagraphs(item.summary, { title: item.title });
-  const sourceUrl = safeLink(item.sourceUrl);
-  const sourceLabel = item.sourceLabel?.trim() || (sourceUrl ? new URL(sourceUrl).hostname.replace(/^www\./, '') : '');
+  const sourceUrl = safeLink(item.sourceUrl || readingArticle?.sourceUrl || guideSources[0]?.url);
+  const sourceLabel =
+    item.sourceLabel?.trim() ||
+    readingArticle?.sourceName?.trim() ||
+    guideSources[0]?.name ||
+    (sourceUrl ? new URL(sourceUrl).hostname.replace(/^www\./, '') : '');
 
   return (
     <div className="wb-shell wb-feature-detail">
@@ -88,61 +102,102 @@ export function MarketNewsDetail({
 
         <div className="reading-detail-grid">
           <article className="reading-detail-prose" aria-labelledby="market-news-detail-heading">
-            <section className="reading-section-block" aria-labelledby="market-news-summary-heading">
-              <div className="reading-body-header">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            {guideParagraphs.length > 0 ? (
+              <section className="reading-guide-card" aria-labelledby="market-news-guide-heading">
+                <div className="font-ui mb-2 flex flex-wrap items-center justify-between gap-2">
                   <h2
-                    id="market-news-summary-heading"
-                    className="font-serif-headline text-[1.15rem] font-semibold text-[var(--ink-primary)]"
+                    id="market-news-guide-heading"
+                    className="text-[12px] font-bold tracking-[0.1em] uppercase text-[var(--accent-coral-deep)]"
                   >
-                    行情要闻摘要
+                    {readingArticle?.readingKind || '记者导读'}
                   </h2>
-                  <span className="border border-[var(--rule-hairline)] bg-[var(--paper-soft)] px-2 py-0.5 text-[11px] text-[var(--ink-strong)]">
-                    收盘快照收录
-                  </span>
+                  {readingArticle?.byline && (
+                    <span className="text-[11.5px] text-[var(--ink-muted)]">
+                      {readingArticle.byline}
+                    </span>
+                  )}
                 </div>
-                {sourceUrl && (
-                  <a
-                    href={sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
-                  >
-                    <span>{sourceLabel ? `查看 ${sourceLabel} 原文` : '查看原报道'}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
+                <div className="reading-prose reading-guide-prose">
+                  {guideParagraphs.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+                {guideSources.length > 0 && (
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--rule-hairline)] pt-2.5">
+                    <span className="font-ui text-[11px] text-[var(--ink-soft)]">导读依据：</span>
+                    {guideSources.map((src) => (
+                      <a
+                        key={src.url}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={src.locator ? `原文定位：${src.locator}` : src.name}
+                        className="reading-para-source-link"
+                      >
+                        <span>{src.name}</span>
+                        <ArrowUpRight size={11} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
                 )}
-              </div>
+              </section>
+            ) : (
+              <section className="reading-section-block" aria-labelledby="market-news-summary-heading">
+                <div className="reading-body-header">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <h2
+                      id="market-news-summary-heading"
+                      className="font-serif-headline text-[1.15rem] font-semibold text-[var(--ink-primary)]"
+                    >
+                      行情要闻摘要
+                    </h2>
+                    <span className="border border-[var(--rule-hairline)] bg-[var(--paper-soft)] px-2 py-0.5 text-[11px] text-[var(--ink-strong)]">
+                      收盘快照收录
+                    </span>
+                  </div>
+                  {sourceUrl && (
+                    <a
+                      href={sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
+                    >
+                      <span>{sourceLabel ? `查看 ${sourceLabel} 原文` : '查看原报道'}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
 
-              <div className="reading-prose">
-                {paragraphs.length > 0 ? (
-                  paragraphs.map((para, idx) => (
-                    <p key={idx} className="reading-para-block">
-                      {para}
-                    </p>
-                  ))
-                ) : (
-                  <p className="reading-para-block">{item.summary}</p>
-                )}
-              </div>
-            </section>
+                <div className="reading-prose">
+                  {paragraphs.length > 0 ? (
+                    paragraphs.map((para, idx) => (
+                      <p key={idx} className="reading-para-block">
+                        {para}
+                      </p>
+                    ))
+                  ) : (
+                    <p className="reading-para-block">{item.summary}</p>
+                  )}
+                </div>
+              </section>
+            )}
 
-            <div className="reading-limited-banner" role="note">
-              <p>
-                本条为 {marketTab.tradingDate || editionDate} {marketTab.label}收盘行情快照收录的真实摘要，当期晨间简报未匹配到同题长稿；完整报道请前往独立出处查阅。
-              </p>
-              {sourceUrl && (
+            {sourceUrl && (
+              <div className="reading-body-header mt-4">
+                <span className="text-[var(--ink-muted)]">
+                  {marketTab.tradingDate || editionDate} {marketTab.label}收盘要闻
+                </span>
                 <a
                   href={sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
                 >
-                  <span>{sourceLabel ? `前往 ${sourceLabel}` : '前往独立出处'}</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <span>{sourceLabel ? `前往 ${sourceLabel} 阅读原文` : '前往独立出处'}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-              )}
-            </div>
+              </div>
+            )}
           </article>
 
           <aside className="reading-sources" aria-labelledby="market-news-sources-heading">

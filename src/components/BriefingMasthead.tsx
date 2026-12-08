@@ -9,6 +9,7 @@ interface BriefingMastheadProps {
   issues: IssueMeta[];
   activeView: 'paper' | 'archive';
   readCount: number;
+  displayStoryCount?: number;
   savedCount: number;
   onSelectIssue: (id: string) => void;
   onOpenArchive: () => void;
@@ -23,6 +24,7 @@ export function BriefingMasthead({
   issues,
   activeView,
   readCount,
+  displayStoryCount,
   savedCount,
   onSelectIssue,
   onOpenArchive,
@@ -47,7 +49,8 @@ export function BriefingMasthead({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const readPct = issue.storyCount > 0 ? Math.round((readCount / issue.storyCount) * 100) : 0;
+  const totalCount = displayStoryCount ?? issue.storyCount;
+  const readPct = totalCount > 0 ? Math.round((readCount / totalCount) * 100) : 0;
 
   return (
     <>
@@ -77,7 +80,7 @@ export function BriefingMasthead({
           <div className="font-ui flex items-center gap-3 text-[12px]">
             <span className="text-[var(--ink-muted)]">
               已读 <strong className="font-semibold text-[var(--ink-primary)]">{readCount}</strong>/
-              {issue.storyCount}
+              {totalCount}
             </span>
             <button
               type="button"
@@ -112,24 +115,24 @@ export function BriefingMasthead({
             <span className="text-[var(--rule-strong)]" aria-hidden="true">
               |
             </span>
-            <span>每日北京时间 10:00 定时出刊</span>
+            <span>北京时间 09:10 起采编 · 10:00 为刊头时间</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             {/* Reading Progress Indicator */}
             <div
               className="inline-flex items-center gap-1.5 border border-[var(--rule-hairline)] bg-[var(--paper-soft)] px-2 py-1 text-[11.5px]"
-              title={`今日已读 ${readCount} / ${issue.storyCount} 条（${readPct}%）`}
+              title={`今日已读 ${readCount} / ${totalCount} 条（${readPct}%）`}
             >
               <span className="text-[var(--ink-muted)]">已读</span>
               <span className="font-semibold text-[var(--ink-primary)]">
-                {readCount}/{issue.storyCount}
+                {readCount}/{totalCount}
               </span>
               <span className="hidden h-1.5 w-11 overflow-hidden bg-[var(--paper-strong)] sm:inline-block">
                 <span
                   className="block h-full origin-left bg-[var(--accent-coral)] transition-transform duration-300"
                   style={{
-                    transform: `scaleX(${issue.storyCount ? readCount / issue.storyCount : 0})`,
+                    transform: `scaleX(${totalCount ? readCount / totalCount : 0})`,
                   }}
                 />
               </span>
@@ -206,7 +209,7 @@ export function BriefingMasthead({
             <div className="font-ui mt-3 border-t border-[var(--rule-hairline)] pt-2 text-[11px] text-[var(--ink-muted)]">
               本期收录{' '}
               <strong className="font-semibold text-[var(--ink-primary)]">
-                {issue.storyCount}
+                {totalCount}
               </strong>{' '}
               条要闻 · ← / → 翻阅刊期
             </div>

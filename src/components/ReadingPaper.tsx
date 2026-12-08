@@ -21,6 +21,7 @@ import type {
   SectionCode,
   Story,
   StorySource,
+  WorkbenchFeatureEvent,
 } from '../types/news';
 import {
   formatCoverageWindow,
@@ -52,6 +53,7 @@ import { DataGraphicCard } from './DataGraphicCard';
 import { ImportanceBadge } from './ImportanceBadge';
 import { EvidenceTimeline } from './EvidenceTimeline';
 import { photosByParagraph, SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
+import { AihotPageReader, OrderedBodyBlocks } from './AihotPageReader';
 
 export type ReadingView = 'paper' | 'saved' | 'archive';
 export type OpenStory = (story: Story, edition: string, update?: boolean) => void;
@@ -471,6 +473,8 @@ export function StoryDetail({
   rawStory,
   sources,
   readingArticle,
+  allFeatures = [],
+  onOpenFeature,
   read,
   saved,
   skipped,
@@ -489,6 +493,8 @@ export function StoryDetail({
   rawStory?: Story;
   sources: StorySource[];
   readingArticle?: ReadingArticle;
+  allFeatures?: WorkbenchFeatureEvent[];
+  onOpenFeature?: (id: string) => void;
   read: boolean;
   saved: boolean;
   skipped: boolean;
@@ -504,6 +510,75 @@ export function StoryDetail({
   onOpen: OpenStory;
 }) {
   const { story } = item;
+
+  // Strict 1:1 AIHOT page when readingArticle carries aihotPage
+  if (readingArticle?.aihotPage) {
+    const aihotOriginal = safeLink(
+      readingArticle.aihotPage.source?.url ||
+        readingArticle.originalUrl ||
+        readingArticle.sourceUrl ||
+        story.authority?.url,
+    );
+    return (
+      <div className="px-4 py-4 sm:px-8 sm:py-6 lg:px-11">
+        <div className="reading-detail-tools wb-story-desktop-tools mb-2">
+          <button type="button" className="reading-return" onClick={onBack}>
+            <ArrowLeft size={17} />
+            {backLabel}
+          </button>
+          <div className="reading-detail-actions">
+            <button
+              type="button"
+              onClick={onRead}
+              aria-pressed={read}
+              title={read ? '标为未读' : '标为已读'}
+            >
+              <Check size={17} />
+              {read ? '已读' : '标为已读'}
+            </button>
+            <button type="button" onClick={onSave} aria-pressed={saved}>
+              <Bookmark size={16} />
+              {saved ? '已收藏' : '收藏'}
+            </button>
+            <button type="button" onClick={onCopy}>
+              <Link2 size={17} />
+              复制链接
+            </button>
+          </div>
+        </div>
+
+        <AihotPageReader
+          page={readingArticle.aihotPage}
+          headingId="reading-story-heading"
+          allEvents={allFeatures}
+          onOpenFeature={onOpenFeature ?? (() => {})}
+          originalUrl={aihotOriginal}
+        />
+
+        <nav className="wb-mobile-reader-tools" aria-label="报道阅读工具">
+          <button type="button" onClick={onBack}>
+            <ArrowLeft size={17} aria-hidden="true" />
+            {backLabel}
+          </button>
+          <button type="button" onClick={onSave} aria-pressed={saved}>
+            <Bookmark size={17} aria-hidden="true" />
+            {saved ? '已收藏' : '收藏'}
+          </button>
+          <button type="button" onClick={onCopy}>
+            <Link2 size={17} aria-hidden="true" />
+            分享链接
+          </button>
+          {aihotOriginal && (
+            <a href={aihotOriginal} target="_blank" rel="noopener noreferrer">
+              <ArrowUpRight size={17} aria-hidden="true" />
+              原文
+            </a>
+          )}
+        </nav>
+      </div>
+    );
+  }
+
   const mainPhoto = selectEditorialPhoto(story.media, 'detail');
   const research = story.research;
   const researchMeta = story.researchMeta;
@@ -517,36 +592,56 @@ export function StoryDetail({
 
   const unifiedSectionName = getBriefingSectionMeta(mapStoryToBriefingSection(story)).name;
   const bodyType = readingArticle?.bodyType;
+  const isLicensed = bodyType === 'licensed';
   const isBrief =
     bodyType === 'brief' ||
+    bodyType === 'synthesis' ||
     readingArticle?.method === 'archive-brief' ||
-    readingArticle?.method === 'newsroom-brief';
+    readingArticle?.method === 'newsroom-brief' ||
+    readingArticle?.method === 'verified-guide';
   const isHumanEdited = Boolean(
     readingArticle?.method === 'editor-reviewed' ||
+      readingArticle?.method === 'verified-guide' ||
       /编辑部|编订|采编/.test(readingArticle?.byline ?? ''),
   );
   const guideHeading = isBrief
     ? readingArticle?.readingKind ||
-      (readingArticle?.method === 'archive-brief' ? '原刊要点' : '已编订要点')
-    : readingArticle?.readingKind || (bodyType === 'limited' || isHumanEdited ? '编订导读' : 'AI 导读');
+      (readingArticle?.method === 'archive-brief'
+        ? '原刊要点'
+        : bodyType === 'synthesis'
+          ? '编订导读'
+          : '记者导读')
+    : readingArticle?.readingKind || (bodyType === 'limited' || isHumanEdited ? '编订导读' : '记者导读');
   const guideParagraphs = normalizeGuideParagraphs(readingArticle?.guide);
   const guideSources = dedupeWorkbenchSources(readingArticle?.guideSources);
-  const readingParagraphs = normalizeReadingParagraphs(readingArticle?.paragraphs);
-  const storyStructuredParagraphs = normalizeReadingParagraphs(story.paragraphs);
-  const effectiveCompiledParagraphs =
-    readingParagraphs.length > 0 ? readingParagraphs : storyStructuredParagraphs;
+  const licensedBodyBlocks =
+    isLicensed && Array.isArray(readingArticle?.bodyBlocks) && readingArticle.bodyBlocks.length > 0
+      ? readingArticle.bodyBlocks
+      : [];
+  const readingParagraphs = isLicensed && licensedBodyBlocks.length === 0
+    ? normalizeReadingParagraphs(readingArticle?.paragraphs)
+    : [];
+  const effectiveCompiledParagraphs = readingParagraphs;
+  const coverInBodyBlocks =
+    Boolean(mainPhoto?.src) &&
+    licensedBodyBlocks.some(
+      (b) => b.kind === 'image' && (b.photo?.src || b.photo?.url) === mainPhoto?.src,
+    );
 
-  // For limited or missing reading articles (no compiled paragraphs):
-  // Never republish full crawled third-party text from story.summary or rawStory.summary.
-  // Show compiled guide if available, or a concise length-capped 1-2 sentence real abstract.
+  // For brief / historical synthesis / limited / missing reading articles:
+  // Never project synthesis paragraphs as a second body or republish full crawled third-party text.
+  // Show compiled guide/guideSources if available, or a concise length-capped 1-2 sentence abstract.
   const briefFallbackText =
-    effectiveCompiledParagraphs.length === 0 && !isBrief
+    licensedBodyBlocks.length === 0 &&
+    effectiveCompiledParagraphs.length === 0 &&
+    guideParagraphs.length === 0
       ? buildConciseAbstract(
           readingArticle?.summary || story.summary,
           { title: story.title, maxChars: 170, maxSentences: 2 },
         )
       : '';
   const leadNoteParagraphs =
+    licensedBodyBlocks.length === 0 &&
     effectiveCompiledParagraphs.length === 0 &&
     !isBrief &&
     isSubstantiveText(story.leadNote, story.title) &&
@@ -575,6 +670,7 @@ export function StoryDetail({
   const hasKeyPoints = Boolean(readingArticle?.keyPoints?.length);
   const hasSubstantiveContent = Boolean(
     guideParagraphs.length > 0 ||
+      licensedBodyBlocks.length > 0 ||
       effectiveCompiledParagraphs.length > 0 ||
       briefFallbackText ||
       leadNoteParagraphs.length > 0 ||
@@ -583,21 +679,25 @@ export function StoryDetail({
       hasKeyPoints,
   );
 
-  const articleSourceUrl = safeLink(readingArticle?.sourceUrl);
+  const articleSourceUrl = safeLink(readingArticle?.originalUrl || readingArticle?.sourceUrl);
   const primaryOriginalUrl = articleSourceUrl || safeLink(story.authority?.url) || consolidatedSources[0]?.url;
   const licenseName = readingArticle?.licenseName || readingArticle?.licenseNote;
   const licenseUrl = safeLink(readingArticle?.licenseEvidenceUrl);
-  const sourceLabel = consolidatedSources.find((source) =>
-    primaryOriginalUrl && normalizeUrlKey(source.url) === normalizeUrlKey(primaryOriginalUrl),
-  )?.label;
+  const sourceLabel =
+    readingArticle?.sourceName ||
+    consolidatedSources.find((source) =>
+      primaryOriginalUrl && normalizeUrlKey(source.url) === normalizeUrlKey(primaryOriginalUrl),
+    )?.label;
   const bodyBadgeLabel =
     readingArticle?.readingKind ||
-    (bodyType === 'synthesis'
-      ? '综合报道'
+    (isLicensed
+      ? '授权全文'
       : isBrief
         ? readingArticle?.method === 'archive-brief'
           ? '原刊要点'
-          : '已编订要点'
+          : bodyType === 'synthesis'
+            ? '编订导读'
+            : '记者导读'
         : undefined);
 
   return (
@@ -644,7 +744,7 @@ export function StoryDetail({
 
       <div className="reading-detail-grid">
         <article className="reading-detail-prose" aria-labelledby="reading-story-heading">
-          {mainPhoto && (
+          {mainPhoto && !coverInBodyBlocks && (
             <SafeStoryPhoto
               photo={mainPhoto}
               priority
@@ -652,7 +752,7 @@ export function StoryDetail({
             />
           )}
 
-          {/* Compiled Guide / Brief Key Points (also shown on limited/brief when authored) */}
+          {/* Compiled Guide / Brief Key Points (also shown on limited/brief/synthesis when authored) */}
           {guideParagraphs.length > 0 && (
             <section className="reading-guide-card" aria-labelledby="story-ai-guide-heading">
               <div className="font-ui mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -662,9 +762,9 @@ export function StoryDetail({
                 >
                   {guideHeading}
                 </h2>
-                {isBrief && readingArticle?.byline && (
+                {(readingArticle?.guideByline || (isBrief && readingArticle?.byline)) && (
                   <span className="text-[11.5px] text-[var(--ink-muted)]">
-                    {readingArticle.byline}
+                    {readingArticle?.guideByline || readingArticle?.byline}
                   </span>
                 )}
               </div>
@@ -696,8 +796,69 @@ export function StoryDetail({
             </section>
           )}
 
-          {/* Primary reading archive compiled paragraphs (synthesis / licensed / brief with paragraphs) */}
-          {effectiveCompiledParagraphs.length > 0 ? (
+          {/* Authorized ordered bodyBlocks (e.g. SEC public domain / licensed translation) */}
+          {licensedBodyBlocks.length > 0 ? (
+            <section className="reading-section-block" aria-label="授权正文">
+              <div className="reading-body-header">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  {readingArticle?.byline && (
+                    <span className="font-semibold text-[var(--ink-primary)]">
+                      {readingArticle.byline}
+                    </span>
+                  )}
+                  {readingArticle?.translationByline && (
+                    <span className="text-[var(--ink-muted)]">
+                      {readingArticle.translationByline}
+                    </span>
+                  )}
+                  {bodyBadgeLabel && (
+                    <span className="border border-[var(--rule-hairline)] bg-[var(--paper-soft)] px-2 py-0.5 text-[11px] text-[var(--ink-strong)]">
+                      {bodyBadgeLabel}
+                    </span>
+                  )}
+                  {licenseName && (
+                    licenseUrl ? (
+                      <a
+                        href={licenseUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={readingArticle?.licenseEvidenceLocator}
+                        className="hover:underline"
+                      >
+                        {licenseName}
+                      </a>
+                    ) : (
+                      <span title={readingArticle?.licenseEvidenceLocator}>{licenseName}</span>
+                    )
+                  )}
+                </div>
+
+                {primaryOriginalUrl && (
+                  <a
+                    href={primaryOriginalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
+                  >
+                    <span>{sourceLabel ? `查看 ${sourceLabel} 原文` : '查看原报道'}</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
+              </div>
+
+              <div className="aihot-reader-root">
+                <div className="aihot-prose">
+                  <OrderedBodyBlocks
+                    blocks={licensedBodyBlocks}
+                    keyPrefix="story-blk"
+                    allEvents={allFeatures}
+                    onOpenFeature={onOpenFeature}
+                    showImageCredit
+                  />
+                </div>
+              </div>
+            </section>
+          ) : effectiveCompiledParagraphs.length > 0 ? (
             <section className="reading-section-block" aria-label={isBrief ? '编订要点' : '报道正文'}>
               <div className="reading-body-header">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">

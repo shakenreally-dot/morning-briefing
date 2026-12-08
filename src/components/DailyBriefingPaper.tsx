@@ -1,8 +1,7 @@
 import { useMemo, useState, type MouseEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Check, CircleDot } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import type {
   BrokerBriefsData,
-  EditionUpdates,
   IssueData,
   IssueMeta,
   Story,
@@ -12,8 +11,7 @@ import {
   formatStoryTime,
   getBriefingSectionMeta,
   mapStoryToBriefingSection,
-  selectDailyLeadAndTop3,
-  sortDailyStories,
+  selectDailyFrontPageStories,
 } from '../utils/edition';
 import { buildConciseAbstract } from '../utils/prose';
 import { countMedia, hasStoryMark, storyHref } from '../utils/reading';
@@ -26,8 +24,6 @@ import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 
 interface DailyBriefingPaperProps {
   issue: IssueData;
-  issueUpdates: EditionUpdates | null;
-  isTodayLatest: boolean;
   sheetRef: React.RefObject<HTMLDivElement | null>;
   previousEdition?: IssueMeta;
   nextEdition?: IssueMeta;
@@ -43,10 +39,6 @@ function followLink(e: MouseEvent<HTMLAnchorElement>, action: () => void) {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   action();
-}
-
-function storyKeys(story: Story) {
-  return [story.id, ...(story.eventId ? [story.eventId] : []), ...(story.aliases ?? [])];
 }
 
 function StoryRowMeta({
@@ -135,8 +127,6 @@ function BriefingStoryGrid({
 
 export function DailyBriefingPaper({
   issue,
-  issueUpdates,
-  isTodayLatest,
   sheetRef,
   previousEdition,
   nextEdition,
@@ -153,16 +143,13 @@ export function DailyBriefingPaper({
     [issue.date, issue.events, brokerData],
   );
   const { lead, top3, stories } = useMemo(() => {
-    const newsroom = issue.events.filter((story) => !excludedStoryIds.has(story.id) && story.section !== 'A3');
-    const front = selectDailyLeadAndTop3(newsroom);
-    const featured = new Set([...(front.lead ? storyKeys(front.lead) : []), ...front.top3.flatMap(storyKeys)]);
+    const projected = selectDailyFrontPageStories(issue, excludedStoryIds, 10);
     return {
-      ...front,
-      stories: sortDailyStories(newsroom.filter(
-        (story) => !storyKeys(story).some((key) => featured.has(key)),
-      )),
+      lead: projected[0] ?? null,
+      top3: projected.slice(1, 4),
+      stories: projected.slice(4),
     };
-  }, [issue.events, excludedStoryIds]);
+  }, [issue, excludedStoryIds]);
 
   const leadPhoto = selectEditorialPhoto(lead?.media, 'lead');
   const leadPhotoAvailable = Boolean(leadPhoto && leadPhoto.src !== failedLeadPhoto);
@@ -373,79 +360,6 @@ export function DailyBriefingPaper({
           />
         )}
       </PageTurner>
-      <div className="px-4 pb-6 sm:px-8 lg:px-11">
-        {issueUpdates && issueUpdates.events.length > 0 && (
-          <section
-            aria-labelledby="briefing-updates-heading"
-            className="mt-6 border-t-2 border-[var(--accent-coral)] bg-[#f6efe6] px-4 py-3 sm:px-5"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
-              <h3
-                id="briefing-updates-heading"
-                className="font-serif-headline inline-flex items-center gap-2 text-[1rem] font-semibold text-[var(--ink-primary)]"
-              >
-                <CircleDot className="h-4 w-4 text-[var(--accent-coral-deep)]" />
-                <span>{isTodayLatest ? '出刊后新进展 · 日间更新' : '当日出刊后进展'}</span>
-              </h3>
-              <time
-                dateTime={issueUpdates.updatedAt}
-                className="font-ui text-[11px] text-[var(--ink-muted)]"
-              >
-                更新于 {formatStoryTime(issueUpdates.updatedAt, true).replace('北京时间 ', '')}
-              </time>
-            </div>
-
-            <ul className="divide-y divide-[var(--rule-hairline)] border-t border-[var(--rule-hairline)]">
-              {issueUpdates.events.map((story) => {
-                const seen = hasStoryMark(readIds, story);
-                const badgeText =
-                  story.updateKind === 'supplement'
-                    ? '日报补录'
-                    : story.updateKind === 'breaking'
-                      ? '突发'
-                      : '进展';
-                const addedLabel = story.addedAt
-                  ? formatStoryTime(story.addedAt, story.addedAt.includes('T')).replace('北京时间 ', '')
-                  : '';
-                const publishedLabel = formatStoryTime(story.published, story.exact_time).replace(
-                  '北京时间 ',
-                  '',
-                );
-                return (
-                  <li key={story.id} id={`update-${story.id}`} className="reading-row min-w-0">
-                    <a
-                      href={storyHref(issueUpdates.date, story, true)}
-                      onClick={(e) =>
-                        followLink(e, () => onOpenStory(story, issueUpdates.date, true))
-                      }
-                      className="group flex items-baseline justify-between gap-3 py-2.5"
-                    >
-                      <div className="min-w-0">
-                        <span className="font-ui mr-2 text-[11px] font-bold text-[var(--accent-coral-deep)]">
-                          {badgeText}
-                        </span>
-                        <span
-                          className={`font-serif-headline text-[15px] font-semibold transition-colors group-hover:text-[var(--accent-coral-deep)] ${
-                            seen ? 'text-[var(--ink-muted)]' : 'text-[var(--ink-primary)]'
-                          }`}
-                        >
-                          {story.title}
-                        </span>
-                        <span className="font-ui ml-2.5 text-[11px] text-[var(--ink-muted)]">
-                          {story.authority?.label}
-                          {addedLabel ? ` · 补入 ${addedLabel}` : ''}
-                          {publishedLabel ? ` · 原报 ${publishedLabel}` : ''}
-                        </span>
-                      </div>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--accent-coral)]" />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
-      </div>
     </div>
   );
 }

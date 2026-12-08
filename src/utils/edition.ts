@@ -1,6 +1,7 @@
 import type {
   BriefingSection,
   BriefingSectionDefinition,
+  IssueData,
   SectionCode,
   SectionDefinition,
   Story,
@@ -326,4 +327,50 @@ export function selectDailyLeadAndTop3(events: Story[]): {
     lead,
     top3: picked.slice(0, 3).map((item) => item.story),
   };
+}
+
+/**
+ * Project at most 10 front-page stories for the Daily Briefing paper (lead included):
+ * - When issue.frontPageIds is present, project in exact frontPageIds order (max 10, deduplicated).
+ * - For older issues without frontPageIds, stably project lead + cross-section top 3 + remaining sorted stories (max 10).
+ * Search, archive, and deep links remain backed by the full issue.events archive.
+ */
+export function selectDailyFrontPageStories(
+  issue: Pick<IssueData, 'events' | 'frontPageIds'>,
+  excludedStoryIds: Set<string> = new Set(),
+  limit = 10,
+): Story[] {
+  const newsroom = issue.events.filter(
+    (story) => !excludedStoryIds.has(story.id) && story.section !== 'A3',
+  );
+  if (Array.isArray(issue.frontPageIds) && issue.frontPageIds.length > 0) {
+    const projected: Story[] = [];
+    const seen = new Set<string>();
+    for (const id of issue.frontPageIds) {
+      if (projected.length >= limit) break;
+      const found =
+        newsroom.find((s) => s.id === id || s.aliases?.includes(id) || s.eventId === id) ??
+        issue.events.find((s) => s.id === id || s.aliases?.includes(id) || s.eventId === id);
+      if (!found || seen.has(found.id)) continue;
+      seen.add(found.id);
+      projected.push(found);
+    }
+    if (projected.length > 0) return projected;
+  }
+
+  const front = selectDailyLeadAndTop3(newsroom);
+  const featuredIds = new Set<string>();
+  const ordered: Story[] = [];
+  const pushUnique = (story: Story | null | undefined) => {
+    if (!story || featuredIds.has(story.id)) return;
+    featuredIds.add(story.id);
+    ordered.push(story);
+  };
+  pushUnique(front.lead);
+  for (const s of front.top3) pushUnique(s);
+  for (const s of sortDailyStories(newsroom)) {
+    if (ordered.length >= limit) break;
+    pushUnique(s);
+  }
+  return ordered.slice(0, limit);
 }

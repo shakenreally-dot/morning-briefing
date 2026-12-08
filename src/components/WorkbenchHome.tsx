@@ -109,27 +109,63 @@ function eventSearchBlob(event: WorkbenchFeatureEvent): string {
     .toLocaleLowerCase();
 }
 
+function feedTimestampMs(event: WorkbenchFeatureEvent): number {
+  const raw = feedTime(event);
+  if (!raw) return Number.NEGATIVE_INFINITY;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw.trim())) {
+    const parsed = Date.parse(`${raw.trim()}T00:00:00+08:00`);
+    return Number.isFinite(parsed) ? parsed : Number.NEGATIVE_INFINITY;
+  }
+  const parsed = Date.parse(raw);
+  return Number.isFinite(parsed) ? parsed : Number.NEGATIVE_INFINITY;
+}
+
 /**
- * Curated timeline items strictly use AIHOT articles (origin=aihot + format=article),
- * excluding hot topic aggregates (format=event) and local briefing items,
- * ordered by feedOrder ascending from 0 when provided, falling back to source array order.
+ * Curated timeline includes AIHOT articles (origin=aihot + format=article)
+ * AND high-score intraday supplements (intraday=true),
+ * excluding hot topic aggregates (format=event).
+ * Inserted by real Beijing timestamp descending, preserving AIHOT feedOrder within the same time node.
  */
 function collectCuratedTimeline(data: WorkbenchFeaturesData | null): WorkbenchFeatureEvent[] {
   const indexed = (data?.events ?? [])
-    .filter(
-      (event) =>
+    .filter((event) => {
+      if (event.intraday === true && event.format !== 'event') return true;
+      return (
         isAihotFeature(event) &&
-        (event.format ? event.format === 'article' : !Number.isInteger(event.hotRank)),
-    )
-    .map((event, index) => ({ event, index }));
+        (event.format ? event.format === 'article' : !Number.isInteger(event.hotRank))
+      );
+    })
+    .map((event, index) => ({
+      event,
+      index,
+      day: extractBeijingDay(feedTime(event)),
+      ts: feedTimestampMs(event),
+      minuteKey: Math.floor(feedTimestampMs(event) / 60_000),
+    }));
 
   indexed.sort((a, b) => {
+    if (a.day !== b.day) {
+      if (!a.day) return 1;
+      if (!b.day) return -1;
+      return b.day.localeCompare(a.day);
+    }
+    // Same Beijing minute: preserve AIHOT feedOrder ascending when both have it
+    if (a.minuteKey === b.minuteKey) {
+      const hasA = typeof a.event.feedOrder === 'number';
+      const hasB = typeof b.event.feedOrder === 'number';
+      if (hasA && hasB && a.event.feedOrder !== b.event.feedOrder) {
+        return a.event.feedOrder! - b.event.feedOrder!;
+      }
+      if (hasA !== hasB) return hasA ? -1 : 1;
+    }
+    if (a.ts !== b.ts) {
+      return b.ts - a.ts;
+    }
     const hasA = typeof a.event.feedOrder === 'number';
     const hasB = typeof b.event.feedOrder === 'number';
     if (hasA && hasB && a.event.feedOrder !== b.event.feedOrder) {
       return a.event.feedOrder! - b.event.feedOrder!;
     }
-    if (hasA !== hasB) return hasA ? -1 : 1;
     return a.index - b.index;
   });
 
@@ -296,7 +332,7 @@ export function WorkbenchHome({
       <main id="main" tabIndex={-1} className="wb-feed-main">
         <div className="wb-feed-tools">
           <div className="wb-feed-title-group">
-            <h2 className="wb-feed-title">AIHOT 精选</h2>
+            <h2 className="wb-feed-title">精选</h2>
             <span className="wb-feed-kicker">SHAKEN CURATED FOLIO</span>
           </div>
           <form role="search" className="wb-feed-search" onSubmit={(event) => event.preventDefault()}>
@@ -404,12 +440,12 @@ export function WorkbenchHome({
           </section>
         )}
 
-        <section aria-label="AIHOT 精选时间轴" className="wb-news-flow">
+        <section aria-label="精选时间轴" className="wb-news-flow">
           {loading && !data ? (
             <p role="status" className="wb-feed-status">正在载入精选…</p>
           ) : dayGroups.length === 0 ? (
             <p role="status" className="wb-feed-status">
-              {hasFilter ? '没有符合条件的精选或热点。' : data ? '暂无 AIHOT 精选。' : '暂时无法载入精选。'}
+              {hasFilter ? '没有符合条件的精选或热点。' : data ? '暂无精选。' : '暂时无法载入精选。'}
             </p>
           ) : (
             dayGroups.map(({ day, count, slots }) => {
@@ -581,15 +617,17 @@ export function WorkbenchHome({
 
                                   <footer className="wb-folio-foot">
                                     <span className="wb-folio-foot-meta">
-                                      {publishedLabel
-                                        ? `${basisLabel || '收录'} · 原文发表 ${publishedLabel}`
-                                        : typeof event.reportCount === 'number' && event.reportCount > 1
-                                          ? `${event.reportCount} 篇报道`
-                                          : sources.length > 1
-                                            ? `${sources.length} 个来源`
-                                            : basisLabel
-                                              ? `AIHOT ${basisLabel}`
-                                              : 'AIHOT 精选'}
+                                      {event.intraday
+                                        ? '日间更新'
+                                        : publishedLabel
+                                          ? `${basisLabel || '收录'} · 原文发表 ${publishedLabel}`
+                                          : typeof event.reportCount === 'number' && event.reportCount > 1
+                                            ? `${event.reportCount} 篇报道`
+                                            : sources.length > 1
+                                              ? `${sources.length} 个来源`
+                                              : basisLabel
+                                                ? `${isAihotFeature(event) ? 'AIHOT ' : ''}${basisLabel}`
+                                                : '精选'}
                                     </span>
                                     <span className="wb-folio-open" aria-hidden="true">
                                       阅读 <ArrowRight size={13} />

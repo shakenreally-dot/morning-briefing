@@ -728,13 +728,21 @@ export async function readEditionMarket(date: string, signal?: AbortSignal): Pro
   return snapshot?.editionDate === date && Array.isArray(snapshot.markets) ? snapshot : null;
 }
 
+export function isValidFeatureId(id?: string): id is string {
+  return Boolean(id && validFeatureId.test(id));
+}
+
 export async function readWorkbenchFeatures(
   signal?: AbortSignal,
 ): Promise<WorkbenchFeaturesData | null> {
-  const [data, photos] = await Promise.all([
-    readJson<WorkbenchFeaturesData>('workbench/features.json', signal),
+  const [cardsData, photos] = await Promise.all([
+    readJson<WorkbenchFeaturesData>('workbench/feature-cards.json', signal),
     readNewsPhotos(signal),
   ]);
+  const data =
+    cardsData && (Array.isArray(cardsData.events) || Array.isArray(cardsData.hotEvents))
+      ? cardsData
+      : await readJson<WorkbenchFeaturesData>('workbench/features.json', signal);
   if (!data || (!Array.isArray(data.events) && !Array.isArray(data.hotEvents))) return null;
   const sanitizeList = (list: unknown): WorkbenchFeatureEvent[] =>
     Array.isArray(list)
@@ -755,6 +763,21 @@ export async function readWorkbenchFeatures(
       ? sanitizeList(data.hotEvents).map((ev) => (ev.origin ? ev : { ...ev, origin: 'aihot' }))
       : undefined,
   };
+}
+
+export async function readFeatureDetail(
+  id: string,
+  signal?: AbortSignal,
+): Promise<WorkbenchFeatureEvent | null> {
+  if (!validFeatureId.test(id)) return null;
+  const [data, photos] = await Promise.all([
+    readJson<WorkbenchFeatureEvent>('workbench/feature-details/' + encodeURIComponent(id) + '.json', signal),
+    readNewsPhotos(signal),
+  ]);
+  if (!data || typeof data !== 'object' || data.id !== id || typeof data.title !== 'string') {
+    return null;
+  }
+  return data.aihotPage ? data : attachFeaturePhotos(data, photos);
 }
 
 export async function readBrokerBriefs(

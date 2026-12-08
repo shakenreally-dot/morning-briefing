@@ -571,10 +571,10 @@
 }
 .wb-tl-cards.is-single > .wb-folio-card {
   width: 100%;
-  max-width: 580px;
+  max-width: none;
 }
 .wb-tl-cards.is-single > .wb-folio-card.has-photo {
-  max-width: 680px;
+  max-width: none;
 }
 
 /* Original Shaken Translucent Near-Square Editorial Folio Card (auto height, zero clipping) */

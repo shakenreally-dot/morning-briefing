@@ -23,6 +23,8 @@ import {
 } from '../utils/reading';
 import { EvidenceTimeline } from './EvidenceTimeline';
 import { photosByParagraph, SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
+import { AihotPageReader, OrderedBodyBlocks } from './AihotPageReader';
+import { AihotStoryReader } from './AihotStoryReader';
 
 interface FeatureDetailProps {
   event: WorkbenchFeatureEvent;
@@ -148,18 +150,185 @@ export function FeatureDetail({
     event.origin?.toLowerCase() === 'aihot' ||
     event.attribution?.name?.toUpperCase() === 'AIHOT' ||
     event.id.startsWith('aihot-');
-  const originLabel = isAihot
-    ? article
-      ? 'AIHOT 精选'
-      : 'AIHOT 专题综述'
-    : event.origin === 'briefing'
-      ? '晨间简报采编'
-      : event.attribution?.name;
-  const externalCandidates = [event.sourceUrl, event.attribution?.url, event.canonicalUrl, event.url];
+  const originLabel = '精选';
+  const externalCandidates = [
+    event.originalUrl,
+    event.upstreamOriginalUrl,
+    event.sourceUrl,
+    event.attribution?.url,
+    event.canonicalUrl,
+    event.url,
+  ];
+  const aihotEntryUrl = isAihot
+    ? [event.detailUrl, event.sourceUrl, event.attribution?.url].map((u) => aihotUrl(u, !article)).find(Boolean)
+    : undefined;
   const originalUrl = isAihot
-    ? externalCandidates.map((url) => aihotUrl(url, !article)).find(Boolean) ??
-      externalCandidates.map(safeLink).find(Boolean)
+    ? externalCandidates.map(safeLink).find((u) => Boolean(u && !aihotUrl(u))) ?? aihotEntryUrl
     : externalCandidates.map(safeLink).find(Boolean);
+
+  // Strict 1:1 AIHOT single-item page: aihotPage is the sole visible content inside main
+  if (event.aihotPage) {
+    const mobileOriginal = safeLink(event.aihotPage.source?.url || originalUrl || aihotEntryUrl);
+    return (
+      <div className="wb-shell wb-feature-detail">
+        <header className="wb-masthead wb-detail-topbar">
+          <div className="wb-masthead-row wb-top-safe-left">
+            <button
+              type="button"
+              onClick={onBack}
+              className="font-ui inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--accent-coral-deep)] hover:underline"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              返回
+            </button>
+            <a
+              href={homeHref()}
+              onClick={(e) => followLink(e, onHome)}
+              className="font-serif-headline font-semibold text-[var(--ink-primary)] hover:underline"
+            >
+              Shaken Workbench
+            </a>
+            <div className="font-ui flex items-center gap-2 text-[12px]">
+              <button
+                type="button"
+                onClick={onToggleSave}
+                aria-pressed={saved}
+                className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 transition-colors ${
+                  saved
+                    ? 'border-[var(--accent-coral)] bg-[var(--accent-coral-tint)] font-medium text-[var(--accent-coral-deep)]'
+                    : 'border-[var(--rule-hairline)] bg-[var(--paper-canvas)] text-[var(--ink-strong)] hover:border-[var(--accent-coral)]'
+                }`}
+              >
+                <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
+                {saved ? '已收藏' : '收藏'}
+              </button>
+              <button
+                type="button"
+                onClick={onCopyLink}
+                className="inline-flex items-center gap-1.5 border border-[var(--rule-hairline)] px-2.5 py-1.5 text-[var(--ink-strong)] hover:border-[var(--accent-coral)]"
+              >
+                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                复制链接
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main id="main" tabIndex={-1}>
+          <AihotPageReader
+            page={event.aihotPage}
+            headingId="feature-detail-heading"
+            allEvents={allEvents}
+            onOpenFeature={onOpenFeature}
+            originalUrl={mobileOriginal}
+          />
+        </main>
+
+        <nav className="wb-mobile-reader-tools" aria-label="精选阅读工具">
+          <button type="button" onClick={onBack}>
+            <ArrowLeft size={17} aria-hidden="true" />
+            返回
+          </button>
+          <button type="button" onClick={onToggleSave} aria-pressed={saved}>
+            <Bookmark size={17} aria-hidden="true" />
+            {saved ? '已收藏' : '收藏'}
+          </button>
+          <button type="button" onClick={onCopyLink}>
+            <Link2 size={17} aria-hidden="true" />
+            分享链接
+          </button>
+          {mobileOriginal && (
+            <a href={mobileOriginal} target="_blank" rel="noopener noreferrer">
+              <ArrowUpRight size={17} aria-hidden="true" />
+              原文
+            </a>
+          )}
+        </nav>
+      </div>
+    );
+  }
+
+  // Native AIHOT Story Detail (story.tsx 1:1)
+  if (event.storyDetail) {
+    const storyOrigin = safeLink(aihotEntryUrl || event.sourceUrl);
+    return (
+      <div className="wb-shell wb-feature-detail">
+        <header className="wb-masthead wb-detail-topbar">
+          <div className="wb-masthead-row wb-top-safe-left">
+            <button
+              type="button"
+              onClick={onBack}
+              className="font-ui inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--accent-coral-deep)] hover:underline"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              返回
+            </button>
+            <a
+              href={homeHref()}
+              onClick={(e) => followLink(e, onHome)}
+              className="font-serif-headline font-semibold text-[var(--ink-primary)] hover:underline"
+            >
+              Shaken Workbench
+            </a>
+            <div className="font-ui flex items-center gap-2 text-[12px]">
+              <button
+                type="button"
+                onClick={onToggleSave}
+                aria-pressed={saved}
+                className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 transition-colors ${
+                  saved
+                    ? 'border-[var(--accent-coral)] bg-[var(--accent-coral-tint)] font-medium text-[var(--accent-coral-deep)]'
+                    : 'border-[var(--rule-hairline)] bg-[var(--paper-canvas)] text-[var(--ink-strong)] hover:border-[var(--accent-coral)]'
+                }`}
+              >
+                <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
+                {saved ? '已收藏' : '收藏'}
+              </button>
+              <button
+                type="button"
+                onClick={onCopyLink}
+                className="inline-flex items-center gap-1.5 border border-[var(--rule-hairline)] px-2.5 py-1.5 text-[var(--ink-strong)] hover:border-[var(--accent-coral)]"
+              >
+                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                复制链接
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main id="main" tabIndex={-1}>
+          <AihotStoryReader
+            story={event.storyDetail}
+            headingId="feature-detail-heading"
+            allEvents={allEvents}
+            onOpenFeature={onOpenFeature}
+            originalUrl={storyOrigin}
+          />
+        </main>
+
+        <nav className="wb-mobile-reader-tools" aria-label="专题阅读工具">
+          <button type="button" onClick={onBack}>
+            <ArrowLeft size={17} aria-hidden="true" />
+            返回
+          </button>
+          <button type="button" onClick={onToggleSave} aria-pressed={saved}>
+            <Bookmark size={17} aria-hidden="true" />
+            {saved ? '已收藏' : '收藏'}
+          </button>
+          <button type="button" onClick={onCopyLink}>
+            <Link2 size={17} aria-hidden="true" />
+            分享链接
+          </button>
+          {storyOrigin && (
+            <a href={storyOrigin} target="_blank" rel="noopener noreferrer">
+              <ArrowUpRight size={17} aria-hidden="true" />
+              AIHOT
+            </a>
+          )}
+        </nav>
+      </div>
+    );
+  }
   const canonical = validBriefing(event.canonical) ? event.canonical : undefined;
   const timeline = event.timeline ?? [];
   const coverInTimeline =
@@ -198,8 +367,16 @@ export function FeatureDetail({
   const summarySupplementParagraphs = hasSummarySupplement
     ? segmentNaturalParagraphs(event.summary, { title: event.title })
     : [];
+  const bodyBlocks = Array.isArray(event.bodyBlocks) ? event.bodyBlocks : [];
+  const guideSources = dedupeWorkbenchSources(event.guideSources);
+  const coverInBodyBlocks =
+    Boolean(mainPhoto?.src) &&
+    bodyBlocks.some(
+      (b) => b.kind === 'image' && (b.photo?.src || b.photo?.url) === mainPhoto?.src,
+    );
   const hasAnySubstantiveBody = Boolean(
     guideParagraphs.length > 0 ||
+      bodyBlocks.length > 0 ||
       compiledParagraphs.length > 0 ||
       sections.length > 0 ||
       hasReason ||
@@ -369,7 +546,7 @@ export function FeatureDetail({
 
         <div className="reading-detail-grid mt-6">
           <article className="reading-detail-prose space-y-7" aria-labelledby="feature-detail-heading">
-            {mainPhoto && !coverInTimeline && (
+            {mainPhoto && !coverInTimeline && !coverInBodyBlocks && (
               <SafeStoryPhoto
                 photo={mainPhoto}
                 className={
@@ -383,17 +560,40 @@ export function FeatureDetail({
 
             {guideParagraphs.length > 0 && (
               <section className="reading-guide-card" aria-labelledby="feature-guide-heading">
-                <h2
-                  id="feature-guide-heading"
-                  className="font-ui mb-2 text-[12px] font-bold tracking-[0.1em] uppercase text-[var(--accent-coral-deep)]"
-                >
-                  AI 导读
-                </h2>
+                <div className="font-ui mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <h2
+                    id="feature-guide-heading"
+                    className="text-[12px] font-bold tracking-[0.1em] uppercase text-[var(--accent-coral-deep)]"
+                  >
+                    {event.readingKind || (isAihot ? 'AI 导读' : '记者导读')}
+                  </h2>
+                  {event.guideByline && (
+                    <span className="text-[11.5px] text-[var(--ink-muted)]">{event.guideByline}</span>
+                  )}
+                </div>
                 <div className="reading-prose reading-guide-prose">
                   {guideParagraphs.map((line, i) => (
                     <p key={i}>{line}</p>
                   ))}
                 </div>
+                {guideSources.length > 0 && (
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--rule-hairline)] pt-2.5">
+                    <span className="font-ui text-[11px] text-[var(--ink-soft)]">导读依据：</span>
+                    {guideSources.map((src) => (
+                      <a
+                        key={src.url}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={src.locator ? `原文定位：${src.locator}` : src.name}
+                        className="reading-para-source-link"
+                      >
+                        <span>{src.name}</span>
+                        <ArrowUpRight size={11} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                )}
               </section>
             )}
 
@@ -413,7 +613,46 @@ export function FeatureDetail({
               </section>
             )}
 
-            {compiledParagraphs.length > 0 ? (
+            {bodyBlocks.length > 0 ? (
+              <section aria-labelledby="feature-overview-heading">
+                <div className="reading-body-header">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    {event.byline && (
+                      <span className="font-semibold text-[var(--ink-primary)]">{event.byline}</span>
+                    )}
+                    {event.translationByline && (
+                      <span className="text-[var(--ink-muted)]">{event.translationByline}</span>
+                    )}
+                    {event.licenseName && (
+                      safeLink(event.licenseEvidenceUrl) ? (
+                        <a
+                          href={safeLink(event.licenseEvidenceUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:underline"
+                          title={event.licenseEvidenceLocator}
+                        >
+                          {event.licenseName}
+                        </a>
+                      ) : (
+                        <span>{event.licenseName}</span>
+                      )
+                    )}
+                  </div>
+                </div>
+                <div className="aihot-reader-root">
+                  <div className="aihot-prose">
+                    <OrderedBodyBlocks
+                      blocks={bodyBlocks}
+                      keyPrefix="feat-blk"
+                      allEvents={allEvents}
+                      onOpenFeature={onOpenFeature}
+                      showImageCredit
+                    />
+                  </div>
+                </div>
+              </section>
+            ) : compiledParagraphs.length > 0 ? (
               <section aria-labelledby="feature-overview-heading">
                 <h2
                   id="feature-overview-heading"
