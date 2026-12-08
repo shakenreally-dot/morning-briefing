@@ -157,6 +157,10 @@ def refresh_workbench_features(cache_path: Path, require_live: bool, site: str =
                      "精选暂未取得完整快照，沿用已发布版本。")
     else:
         payload["aihotStatus"] = "available"
+        items = [event for event in payload["events"] if event.get("origin") == "aihot" and event.get("format") == "article"]
+        verified = sum(bool(item.get("detailUrl")) for item in items)
+        full = sum(bool(item.get("bodyBlocks")) for item in items)
+        print(f"AIHOT 精选 {len(items)} 条，本轮快照含已核对详情 {verified} 条，其中站内原文或译文 {full} 条。", flush=True)
         atomic_json(path, payload)
         changed = stable_json(payload) != published
         write_report("AIHOT 已核验，精选有更新。" if changed else "AIHOT 已核验，线上精选内容未变。")

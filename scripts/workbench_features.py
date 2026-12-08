@@ -307,7 +307,11 @@ class AihotCache:
                 return None
             self.messages.append(f"AIHOT 暂时未能更新（HTTP {code}）")
         except (URLError, OSError, ValueError) as error:
-            self.messages.append(f"AIHOT 暂时未能更新（{type(error).__name__}）")
+            path = urlsplit(route).path
+            reason = type(error).__name__
+            if isinstance(error, ValueError):
+                reason += f": {str(error)[:140]}"
+            self.messages.append(f"AIHOT 暂时未能更新 {path}（{reason}）")
         tries = old.get("failures", 0) + 1
         old.update(failures=tries, checkAfter=self.now + min(3600, 60 * 2 ** min(tries - 1, 6)))
         self.entries[route] = old
