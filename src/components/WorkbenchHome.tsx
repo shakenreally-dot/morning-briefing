@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Bookmark, Check, Flame, RefreshCw, Search, X } from 'lucide-react';
-import { BrandMark } from './BrandMark';
+import { WorkbenchWordmark } from './WorkbenchWordmark';
 import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 import type { WorkbenchFeatureEvent, WorkbenchFeaturesData } from '../types/news';
 import {
@@ -313,11 +313,7 @@ export function WorkbenchHome({
       <header className="wb-masthead">
         <div className="wb-masthead-row wb-top-safe-left">
           <h1 className="wb-display-mark" aria-label="Shaken Workbench">
-            <BrandMark size={42} />
-            <span>
-              <strong>Shaken</strong>
-              <small>Workbench</small>
-            </span>
+            <WorkbenchWordmark />
           </h1>
           <a
             href={editionHref()}
