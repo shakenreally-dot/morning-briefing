@@ -1,0 +1,73 @@
+name: Collect daily broker meetings and institutional research
+on:
+  schedule:
+    # 09:00 Asia/Shanghai, including weekends.
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assign the Beijing trading desk date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          created="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          echo "MARKET_DAY=$(TZ=Asia/Shanghai date -d "$created" +%F)" >> "$GITHUB_ENV"
+          echo "MARKET_CUTOFF=$created" >> "$GITHUB_ENV"
+      - name: Collect the five broker morning meetings
+        env:
+          NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python3 scripts/broker_mornings.py --date "$MARKET_DAY" --as-of "$MARKET_CUTOFF"
+      - name: Collect research reports and bank views from fixed publishers
+        env:
+          NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python3 scripts/market_research.py --date "$MARKET_DAY" --as-of "$MARKET_CUTOFF"
+      - id: archive
+        name: Archive dated market reports
+        run: |
+          git add -- "public/data/workbench/brokers/$MARKET_DAY.json" "public/data/workbench/research/$MARKET_DAY.json" public/data/workbench/research/index.json
+          if ! git diff --cached --quiet; then
+            git config user.name morning-brief-bot
+            git config user.email bot@morning-briefing.local
+            git commit -m "market: morning source check $MARKET_DAY"
+            git push origin HEAD:main
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/check_publication.py updates --target "$MARKET_DAY"
+          fi
+      - if: steps.archive.outputs.publish == 'true'
+        uses: ./.github/actions/publish-pages
+      - name: Verify the dated market feed
+        if: steps.archive.outputs.publish == 'true'
+        run: |
+          for file in "brokers/$MARKET_DAY" "research/$MARKET_DAY" "research/index"; do
+            curl -fsSL --retry 3 "https://shakenreally-dot.github.io/morning-briefing/data/workbench/$file.json?run=$GITHUB_RUN_ID" | cmp - "public/data/workbench/$file.json"
+          done

@@ -902,14 +902,32 @@
       "method": "editor-reviewed"
     },
     "489711d06238ee05": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "《金融时报》刊载的文章讨论了一个政策取舍：进一步收紧芯片出口，可能怎样影响美国与欧洲盟友的关系。",
+      "guideSources": [
+        {
+          "name": "金融时报（FT）",
+          "url": "https://www.ft.com/content/fc3f06dc-8c0b-472b-af3a-88be949a088c",
+          "locator": "America must not turn its chip controls on allies",
+          "publishedAt": "2026-12-07T00:00+08:00"
+        }
+      ],
       "sourceUrl": "https://www.ft.com/content/fc3f06dc-8c0b-472b-af3a-88be949a088c",
-      "limitation": "已确认《金融时报》评论的题名。正文受访问限制，尚无法核对作者谈及哪些盟友、政策条款与论据。",
-      "method": "editor-reviewed",
-      "inputHash": "e1c01af4be5da4fabd18"
+      "paragraphs": [
+        {
+          "text": "文章把欧洲能否共同保护芯片设备企业ASML作为讨论条件。所谓跨大西洋分歧，是作者对政策后果的推断。",
+          "sources": [
+            {
+              "name": "金融时报（FT）",
+              "url": "https://www.ft.com/content/fc3f06dc-8c0b-472b-af3a-88be949a088c",
+              "locator": "America must not turn its chip controls on allies",
+              "publishedAt": "2026-12-07T00:00+08:00"
+            }
+          ]
+        }
+      ]
     },
     "a8072121301235e0": {
       "guide": "艾森科特已向总统报告组阁进展。接下来要看支持名单能否转化为议会信任票，表决此时尚未举行。",

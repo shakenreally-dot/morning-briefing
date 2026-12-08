@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-08",
+  "events": [
+    {
+      "id": "975cba2963a3aa4b",
+      "title": "铜冠金源期货：美国服务业订单走强，就业却在降温",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-08T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "铜冠金源期货认为，美国企业的订单需求仍强，但招聘势头已在减弱。服务业的新订单升至近五年高点，就业指标却重新落到收缩区间，接单增加还没有带来同步扩招。美国11月非农就业岗位减少0.6万个，此前两个月的数据也被下修。报告把失业率降到4%归因于劳动力供给减少。按机构的解释，失业率下降和新增岗位减少可以同时发生。",
+      "authority": {
+        "label": "铜冠金源期货研报（东方财富刊载）",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+        "keyword": "美国经济呈现需求偏强、就业降温的分化特征"
+      },
+      "timeline": [],
+      "section": "A3",
+      "newsJudgment": {
+        "kind": "research",
+        "impact": 1,
+        "reason": "机构研究稿归入股市页。",
+        "required": false
+      },
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "铜冠金源期货",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报"
+      },
+      "research": {
+        "judgment": "铜冠金源期货认为，美国企业的订单需求仍强，但招聘势头已在减弱。",
+        "reasons": [
+          "服务业的新订单升至近五年高点，就业指标却重新落到收缩区间，接单增加还没有带来同步扩招。",
+          "美国11月非农就业岗位减少0.6万个，此前两个月的数据也被下修。",
+          "报告把失业率降到4%归因于劳动力供给减少。按机构的解释，失业率下降和新增岗位减少可以同时发生。"
+        ],
+        "evidenceType": "一手研报",
+        "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+        "evidenceLocator": "美国经济呈现需求偏强、就业降温的分化特征",
+        "reasonLocators": [
+          "服务业新订单创近五年新高，但就业分项重回收缩",
+          "11月非农就业意外减少0.6万人，前两个月合计下修7.8万人",
+          "失业率则受劳动力供给收缩影响降至4%"
+        ],
+        "reportUrl": "https://pdf.dfcfw.com/pdf/H3_AP202612081832469623_1.pdf?1796721574000.pdf"
+      }
+    }
+  ],
+  "pendingReview": 0,
+  "matchedSources": 1
+}

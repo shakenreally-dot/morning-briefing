@@ -193,6 +193,7 @@ def discovery(source, earliest, cutoff, cache, fetch, markup, parse):
         links.setdefault(original,stamp)
     def inspect(original):
         office = publisher(original)
+        raw_page = None
         try:
             if urlsplit(original).hostname in ('x.com','twitter.com','www.x.com','www.twitter.com'):
                 post = public_post(original,fetch,markup,parse)
@@ -212,6 +213,13 @@ def discovery(source, earliest, cutoff, cache, fetch, markup, parse):
             return None
         rec = row(source,title,original,stamp,exact,desc,name=office)
         rec['_originalRead'] = True
+        if raw_page is not None:
+            from news_photos import primary_photos
+            cover, figures = primary_photos(raw_page, original, title, office, published=rec["published"])
+            if cover:
+                rec["media"] = cover
+            if figures:
+                rec["photos"] = figures
         if office == 'Artificial Analysis':
             rec['role'] = '独立评测'
         rec['region'] = '国内' if office in ('MiniMax','Kimi','Moonshot AI','Qwen','Z.ai','DeepSeek','阶跃星辰','腾讯','百度') else '海外'

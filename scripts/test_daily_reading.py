@@ -82,6 +82,23 @@ class DailyReadingTests(unittest.TestCase):
         self.assertEqual(article["paragraphs"], [])
         self.assertNotIn(original["summary"], json.dumps(article, ensure_ascii=False))
 
+    def test_source_edited_standfirst_survives_outage_and_raw_copy_stays_out(self):
+        self.save_issue([story("edited", summary="外汇交易员在记者会上解释了这项机构预测。", summaryEdited=True),
+                         story("raw", summary="Unedited licensed full text")])
+        result = reading.build(DAY, self.public)["articles"]
+        self.assertIn("机构预测", result["edited"]["guide"])
+        self.assertEqual(result["edited"]["guideSources"][0]["url"], SOURCE)
+        self.assertNotIn("Unedited", result["raw"]["guide"])
+        self.assertEqual(result["edited"]["bodyType"], "brief")
+
+    def test_official_short_announcement_keeps_the_operational_table(self):
+        page = "<p>中国人民银行以固定利率、数量招标方式向参与机构提供了隔夜资金。</p>" + (
+            "<table><tr><td>投标量</td><td>中标量</td></tr><tr><td>3045亿元</td><td>3045亿元</td></tr></table>")
+        with patch.object(reading, "http_get", return_value=page):
+            reading.extract_body.cache_clear()
+            text = reading.extract_body("https://www.pbc.gov.cn/dated-bulletin")
+            self.assertIn("3045亿元", text)
+
     def test_preferred_edition_and_reviewed_copy_are_preserved(self):
         self.save_issue([story("archived"), story("canonical")])
         reading.write_json(self.public / "editorial" / (DAY + ".json"),

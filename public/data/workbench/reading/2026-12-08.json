@@ -2,13 +2,50 @@
   "date": "2026-12-08",
   "articles": {
     "daff074dd28c05ce": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "美国银行的策略师讨论的是一个外汇问题：美元已经涨了一段，投资者还有没有理由买？他们看好美元，但把未来加息列为判断条件。",
+      "guideSources": [
+        {
+          "name": "新浪财经 · 财经要闻",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6716855.shtml",
+          "locator": "外汇市场整体仓位仍然偏低"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "到这次简报会时，美元自9月初已经升值5.5%。美银观察到，投资者持有的美元头寸仍然偏低。也就是说，价格已经涨上去，许多投资者却还没大举押注它会继续涨。",
+          "sources": [
+            {
+              "name": "新浪财经 · 财经要闻",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6716855.shtml",
+              "locator": "美元自9月初以来已上涨5.5%"
+            }
+          ]
+        },
+        {
+          "text": "在这种情况下，美银策略师提出，遇到汇价短暂下跌时考虑买入美元。他们预计美联储会连续加息三次，美元强势可延续至2027年下半年。这是银行对未来的预测，美联储尚未在这份报道中宣布这样的决定。",
+          "sources": [
+            {
+              "name": "新浪财经 · 财经要闻",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6716855.shtml",
+              "locator": "逢低买入"
+            }
+          ]
+        },
+        {
+          "text": "美银也列出了结论可能改变的条件。若美联储结束加息、人工智能投资降温、能源价格下行，支撑美元走强的因素可能减弱。",
+          "sources": [
+            {
+              "name": "新浪财经 · 财经要闻",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6716855.shtml",
+              "locator": "美元涨势可能逆转"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6716855.shtml",
-      "inputHash": "548c408dfbb40fd07117"
+      "method": "editor-reviewed"
     },
     "4331e57472120afe": {
       "guide": "SpaceX与特斯拉终止合并谈判的核心分歧集中在估值与交易条款，消息公布后特斯拉常规交易股价回落至谈判披露前区间。",
@@ -58,135 +95,640 @@
       "inputHash": "3e786d5fbad5b4f52562"
     },
     "fb0da6c74acf05f7": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "原先接手陷入困境医院的美国医疗集团，如今自己的关联公司也向法院申请破产保护。对当地居民而言，更实际的问题是医院还能否持续提供服务。",
+      "guideSources": [
+        {
+          "name": "First Alert 4 · 法院文件报道",
+          "url": "https://www.firstalert4.com/2026/12/07/gateway-regional-owner-files-bankruptcy-hospital-group-warns-financial-patient-care-risks/",
+          "locator": "voluntary petition"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "伊利诺伊州Gateway Regional医疗中心的运营公司递交了申请。当地媒体查阅法院文件发现，集团旗下有多家关联实体一起进入美国《破产法》第11章程序。",
+          "sources": [
+            {
+              "name": "First Alert 4 · 法院文件报道",
+              "url": "https://www.firstalert4.com/2026/12/07/gateway-regional-owner-files-bankruptcy-hospital-group-warns-financial-patient-care-risks/",
+              "locator": "Gateway Regional Medical Center"
+            }
+          ]
+        },
+        {
+          "text": "这些公司在文件中称，到期的工资、租金和供应商账款给经营带来持续压力。它们认为，如果缺少资金，员工、物资和医疗服务的连续性都可能受到影响。",
+          "sources": [
+            {
+              "name": "First Alert 4 · 法院文件报道",
+              "url": "https://www.firstalert4.com/2026/12/07/gateway-regional-owner-files-bankruptcy-hospital-group-warns-financial-patient-care-risks/",
+              "locator": "payroll, doctors, rent and suppliers"
+            }
+          ]
+        },
+        {
+          "text": "申请文件没有确定这家医院会关闭，也没有宣布哪项服务将停办。申请重组、能否筹到维持运营的钱、当地患者能否继续按原计划就医，是三个不同阶段的问题。",
+          "sources": [
+            {
+              "name": "First Alert 4 · 法院文件报道",
+              "url": "https://www.firstalert4.com/2026/12/07/gateway-regional-owner-files-bankruptcy-hospital-group-warns-financial-patient-care-risks/",
+              "locator": "whether Gateway will close"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/pro/bankruptcy/buyer-of-bankrupt-hospitals-lands-in-bankruptcy-itself-7256e0a1?mod=rss_markets_main"
+      "sourceUrl": "https://www.wsj.com/pro/bankruptcy/buyer-of-bankrupt-hospitals-lands-in-bankruptcy-itself-7256e0a1?mod=rss_markets_main",
+      "method": "editor-reviewed"
     },
     "6bc9227e24e3d41f": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "这篇市场综述写了同一个交易日里的两件事：特斯拉的合并谈判结束，芯片股也继续承压。两类股票的消息背景不同。",
+      "guideSources": [
+        {
+          "name": "华尔街日报 · Markets",
+          "url": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main",
+          "locator": "Plus, Nvidia falls after delayed filing"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "特斯拉此前设立特别委员会，研究与SpaceX深化合作的方式，其中包括合并。12月7日披露的监管文件显示，双方就估值等条款谈不拢，已经中止谈判。",
+          "sources": [
+            {
+              "name": "特斯拉 · 向美国证券交易委员会提交的8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm",
+              "locator": "with respect to valuation"
+            }
+          ]
+        },
+        {
+          "text": "当天收盘数据里，特斯拉跌10.36%，美股成交额排第三。成交额反映买卖活跃程度，跌幅则反映收盘价格的变化。",
+          "sources": [
+            {
+              "name": "新浪财经 · 美股成交额",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+              "locator": "特斯拉"
+            }
+          ]
+        },
+        {
+          "text": "《华尔街日报》还提到，英伟达推迟提交文件后股价走低，芯片股延续跌势。这是市场综述讨论的另一条线索。",
+          "sources": [
+            {
+              "name": "华尔街日报 · Markets",
+              "url": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main",
+              "locator": "chip stocks keep declining"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main"
+      "sourceUrl": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main",
+      "method": "editor-reviewed"
     },
     "4aa8acb69368f01f": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "嘉能可掌门人仍愿意谈论与力拓合并的商业理由。理解这番话，需要先看两家公司前一轮谈判为何结束。",
+      "guideSources": [
+        {
+          "name": "金融时报 FT · Markets",
+          "url": "https://www.ft.com/content/3fc10956-d09c-4292-a029-633850b6dcad?syn-25a6b1a6=1",
+          "locator": "case for Rio Tinto mega-merger"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "路透社回顾称，这笔交易设想把嘉能可的铜资产和大宗商品营销业务，与力拓的矿山运营能力结合起来。双方看中的是业务放在一起之后可能产生的价值。",
+          "sources": [
+            {
+              "name": "路透社 · 8月4日报道",
+              "url": "https://www.investing.com/news/stock-market-news/rio-tinto-signals-no-rush-to-revive-glencore-deal-as-standstill-ends-4832785",
+              "locator": "marketing and copper assets"
+            }
+          ]
+        },
+        {
+          "text": "力拓管理层当时没有看到足够的交易价值，2月5日退出谈判。英国收购规则随之限制力拓在接下来六个月内重新提出收购。",
+          "sources": [
+            {
+              "name": "路透社 · 8月4日报道",
+              "url": "https://www.investing.com/news/stock-market-news/rio-tinto-signals-no-rush-to-revive-glencore-deal-as-standstill-ends-4832785",
+              "locator": "walked away on February 5"
+            }
+          ]
+        },
+        {
+          "text": "据《金融时报》报道，嘉能可首席执行官加里·内格尔到12月仍认为合并的基本理由存在。这里披露的是他对交易逻辑的看法，并没有一份新的成交协议。",
+          "sources": [
+            {
+              "name": "金融时报 FT · Markets",
+              "url": "https://www.ft.com/content/3fc10956-d09c-4292-a029-633850b6dcad?syn-25a6b1a6=1",
+              "locator": "Glencore boss"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/3fc10956-d09c-4292-a029-633850b6dcad?syn-25a6b1a6=1"
+      "sourceUrl": "https://www.ft.com/content/3fc10956-d09c-4292-a029-633850b6dcad?syn-25a6b1a6=1",
+      "method": "editor-reviewed"
     },
     "68babb10d2d8a98f": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "德意志银行分析师把特斯拉与SpaceX的谈判破裂看成价格条件问题。他讨论的是在什么情况下双方可能重谈。",
+      "guideSources": [
+        {
+          "name": "新浪财经 · 财经要闻",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhxv3174535.shtml",
+          "locator": "双方仍有可能重新考虑合并"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "两家公司已经结束潜在合并谈判。特斯拉对监管机构表示，特别委员会就估值等事项未达成一致，公司已解散负责这项工作的委员会。",
+          "sources": [
+            {
+              "name": "特斯拉 · 向美国证券交易委员会提交的8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm",
+              "locator": "terminated discussions"
+            }
+          ]
+        },
+        {
+          "text": "德银分析师Edison Yu提出一种情形：如果SpaceX的股价相对变高，或特斯拉的股价相对变低，两边对交易价格的看法也许就能靠近。这个条件能否出现尚无定论。",
+          "sources": [
+            {
+              "name": "新浪财经 · 财经要闻",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhxv3174535.shtml",
+              "locator": "相对股价发生变化"
+            }
+          ]
+        },
+        {
+          "text": "市场还有另一个时间点。德银提到，SpaceX即将有约8亿股股票解除交易限制。分析师把这件事同合并预期落空后的市场交易放在一起观察。",
+          "sources": [
+            {
+              "name": "新浪财经 · 财经要闻",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhxv3174535.shtml",
+              "locator": "约8亿股"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhxv3174535.shtml",
-      "inputHash": "ae73e8074bf6676cbb83"
+      "method": "editor-reviewed"
     },
     "e247d10d144848f4": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "一个能在演示里完成任务的AI助手，换一批问题还会不会做对？谷歌与Kaggle推出免费短课，让开发者为自己的智能体设计可以反复运行的测试。",
+      "guideSources": [
+        {
+          "name": "Google AI · The Keyword · AI",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+          "locator": "repeatable tests"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "课程定于2027年1月25日至29日举办，对象包括已经发布智能体的开发者和AI工程师。谷歌表示，课程设计不限定模型、框架或技术栈。",
+          "sources": [
+            {
+              "name": "Google AI · The Keyword · AI",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+              "locator": "January 25 to 29, 2027"
+            }
+          ]
+        },
+        {
+          "text": "每天围绕一个真实评测案例，通过实验练习、直播等材料学习如何设定测试。开发者可以用同一套任务检验系统是否完成目标，在用户遇到错误前发现问题。",
+          "sources": [
+            {
+              "name": "Google AI · The Keyword · AI",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+              "locator": "a case study"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "method": "editor-reviewed"
     },
     "1db277e961ee58c4": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "英伟达在NeurIPS机器学习会议上展示开放模型。研究者可以据此修改工具，用于智能体、机器人和大气模拟等不同问题。",
+      "guideSources": [
+        {
+          "name": "NVIDIA · Newsroom",
+          "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+          "locator": "open models they can own and adapt"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "以文本生成为例，通常要等前面的词生成后才能继续。英伟达演示的Sigma尝试按块生成文字，希望缩短智能体多次调用模型时累计的等待时间。",
+          "sources": [
+            {
+              "name": "NVIDIA · Newsroom",
+              "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+              "locator": "one word at a time"
+            }
+          ]
+        },
+        {
+          "text": "在机器人方向，难点之一是现实场景的训练数据不足。英伟达展示了配套工具和数据集，供研究者训练、检验机器人的导航和操控能力。",
+          "sources": [
+            {
+              "name": "NVIDIA · Newsroom",
+              "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+              "locator": "shortage of real-world training data"
+            }
+          ]
+        },
+        {
+          "text": "同场介绍的STRATA面向大气模拟，研究对象与智能体不同。把这些项目放在一起看，这次发布涉及多条研究线，每个模型服务的任务各有侧重。",
+          "sources": [
+            {
+              "name": "NVIDIA · Newsroom",
+              "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+              "locator": "simulate the planet’s atmosphere"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
+      "sourceUrl": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+      "method": "editor-reviewed"
     },
     "c1161beae27cd07e": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "芯片厂可以先在电脑里模拟，再到工地施工，但最后仍需要有人建厂、维护设备。英伟达供应商在一场圆桌讨论中把美国制造业扩张的条件讲到了人、电力和本地配套。",
+      "guideSources": [
+        {
+          "name": "NVIDIA · Newsroom",
+          "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+          "locator": "a skilled workforce"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "12月2日，英伟达在华盛顿的GTC会议上邀请安靠、康宁、美光和罗克韦尔自动化讨论美国再工业化。参与者分别来自封装、材料、存储和自动化行业。",
+          "sources": [
+            {
+              "name": "NVIDIA · Newsroom",
+              "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+              "locator": "Dec. 2, at GTC"
+            }
+          ]
+        },
+        {
+          "text": "美光的代表谈到，新厂投产需要充足且负担得起的能源，也需要更多本土供应商。设备和厂房就位只是生产的一部分。",
+          "sources": [
+            {
+              "name": "NVIDIA · Newsroom",
+              "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+              "locator": "affordable, abundant energy"
+            }
+          ]
+        },
+        {
+          "text": "这些企业还把问题指向劳动力。从最初施工到长期运营，各环节都需要掌握相关技能的人；企业谈论的招聘需求横跨工地和生产线。",
+          "sources": [
+            {
+              "name": "NVIDIA · Newsroom",
+              "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+              "locator": "from construction to operation"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/"
+      "sourceUrl": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+      "method": "editor-reviewed"
     },
     "794b346ddc183cfa": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "12月7日，中国人民银行通过一笔隔夜逆回购向参与公开市场操作的金融机构提供短期资金。公告里的三个数字交代了期限、价格和实际金额。",
+      "guideSources": [
+        {
+          "name": "中国人民银行 · 最新更新",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
+          "locator": "全额满足了一级交易商需求"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "这里的期限是隔夜，附表给出的操作利率是1.25%。这笔操作对应短期资金安排。",
+          "sources": [
+            {
+              "name": "中国人民银行 · 最新更新",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
+              "locator": "隔夜"
+            }
+          ]
+        },
+        {
+          "text": "央行先确定利率，参与机构申报所需金额。附表中投标量与中标量均为3045亿元，意味着这一次申报的需求全部得到了满足。",
+          "sources": [
+            {
+              "name": "中国人民银行 · 最新更新",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
+              "locator": "数量招标"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
-      "inputHash": "d02152ad727e46d3f046"
+      "method": "editor-reviewed"
     },
     "55a7053d5f64e9df": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "美国证券交易委员会起诉威士忌公司Uncle Nearest及三名现任或前任负责人。监管者指控，公司通过把收入写高，让投资人对其业务规模产生错误印象。",
+      "guideSources": [
+        {
+          "name": "美国 SEC · Press Releases",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+          "locator": "private investors"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "按监管机构公布的诉状，公司给投资人看的报表把2019年至2024年收入列为逾2.75亿美元，而销售记录显示，同期实际毛收入不到该数的一半。",
+          "sources": [
+            {
+              "name": "美国 SEC · Press Releases",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+              "locator": "less than half"
+            }
+          ]
+        },
+        {
+          "text": "监管机构列举了具体做法，包括把尚未完成的销售提前入账，把短期借款当作酒桶销售，还列了一笔买家并不存在的交易。上述行为属于诉方指控，尚须经司法程序认定。",
+          "sources": [
+            {
+              "name": "美国 SEC · Press Releases",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+              "locator": "non-existent buyer"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently"
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+      "method": "editor-reviewed"
     },
     "c250125c526b91c7": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "美国证券交易委员会指控，一批投资者上网寻找高息存单时，把钱汇给了冒充金融机构的经营者。此次被起诉的俄罗斯籍男子已被引渡到美国。",
+      "guideSources": [
+        {
+          "name": "美国 SEC · Press Releases",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+          "locator": "fake certificates of deposit"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "按诉状所述，涉案网站宣称存款有保险、利息高于市场水平，又通过网络广告吸引客户。投资者以为自己购买的是银行定期存单。",
+          "sources": [
+            {
+              "name": "美国 SEC · Press Releases",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+              "locator": "above-market rates"
+            }
+          ]
+        },
+        {
+          "text": "监管机构估计，投资者合计被骗超过4000万美元，其中许多人动用的是退休积蓄。公告同时说明，这是监管机构提出的指控，司法部门另行提起了刑事诉讼。",
+          "sources": [
+            {
+              "name": "美国 SEC · Press Releases",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+              "locator": "retirement savings"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme"
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+      "method": "editor-reviewed"
     },
     "8dd5b5266746a343": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "中国外汇交易中心受中国人民银行授权，公布12月7日人民币汇率中间价。读这份表，要先看每个数字用哪种货币作单位。",
+      "guideSources": [
+        {
+          "name": "中国人民银行 · 最新更新",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120709010223644/index.html",
+          "locator": "银行间外汇市场人民币汇率中间价"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "以人民币计价时，当日1美元对应6.7073元，1欧元对应7.2364元。日元这一栏以100日元为单位，对应4.1609元人民币。",
+          "sources": [
+            {
+              "name": "中国人民银行 · 最新更新",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120709010223644/index.html",
+              "locator": "1美元对人民币6.7073元"
+            }
+          ]
+        },
+        {
+          "text": "表的后半部分换了表达方向，例如以1元人民币换算其他货币。比较不同币种时，先对齐单位和报价方向，才能读懂各栏数字。",
+          "sources": [
+            {
+              "name": "中国人民银行 · 最新更新",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120709010223644/index.html",
+              "locator": "人民币1元对"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120709010223644/index.html",
-      "inputHash": "f3f9c74b7fa436a96161"
+      "method": "editor-reviewed"
     },
     "515165888157e83d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "厄尔尼诺期间，热带太平洋海水异常升温，降雨带也随之变化。不同地区会同时面对相反的天气风险。",
+      "guideSources": [
+        {
+          "name": "世界气象组织",
+          "url": "https://wmo.int/news/media-centre/record-breaking-el-nino-set-continue-until-least-march-2027",
+          "locator": "major shifts in rainfall"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "世界气象组织指出，这轮厄尔尼诺带来的洪水与干旱已损坏基础设施，并给当地经济及供应链带来压力。雨水过多和雨水过少，都是这次报道讨论的灾害。",
+          "sources": [
+            {
+              "name": "世界气象组织",
+              "url": "https://wmo.int/news/media-centre/record-breaking-el-nino-set-continue-until-least-march-2027",
+              "locator": "floods and droughts"
+            }
+          ]
+        },
+        {
+          "text": "该组织预计这轮现象在12月至次年1月前后达到峰值，至少延续到2027年3月。即使海温异常开始缓和，降水和海洋生态受到的影响还会持续。",
+          "sources": [
+            {
+              "name": "世界气象组织",
+              "url": "https://wmo.int/news/media-centre/record-breaking-el-nino-set-continue-until-least-march-2027",
+              "locator": "peak in December-January"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/world/americas/record-breaking-el-nino-unleashes-floods-drought-and-wildfires-across-the-americas-6f6a500b?mod=rss_worldnews"
+      "sourceUrl": "https://www.wsj.com/world/americas/record-breaking-el-nino-unleashes-floods-drought-and-wildfires-across-the-americas-6f6a500b?mod=rss_worldnews",
+      "method": "editor-reviewed"
     },
     "fe3898283fba0178": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "日本商社丸红把美国护发和发饰品牌Kitsch纳入旗下。12月8日的公司公告补充确认了这笔交易的进展。",
+      "guideSources": [
+        {
+          "name": "丸红 · 12月8日公司公告",
+          "url": "https://www.marubeni.com/jp/news/2026/release/00037.html",
+          "locator": "持分を取得し子会社化"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "Kitsch的核心产品是护发用品和发饰。它先通过自营网店和短视频平台了解顾客需要什么，再通过电商和实体零售渠道扩大销售。",
+          "sources": [
+            {
+              "name": "丸红 · 12月8日公司公告",
+              "url": "https://www.marubeni.com/jp/news/2026/release/00037.html",
+              "locator": "ヘアケア・ヘアアクセサリー"
+            }
+          ]
+        },
+        {
+          "text": "丸红将这项收购放在其美国消费品业务布局里。原有组合已经包括生活方式类品牌，加入Kitsch后，业务进一步延伸到美容与个人护理。",
+          "sources": [
+            {
+              "name": "丸红 · 12月8日公司公告",
+              "url": "https://www.marubeni.com/jp/news/2026/release/00037.html",
+              "locator": "米国コンシューマー分野"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/b4581536-da25-4b4d-aef3-615679100f40?syn-25a6b1a6=1"
+      "sourceUrl": "https://www.ft.com/content/b4581536-da25-4b4d-aef3-615679100f40?syn-25a6b1a6=1",
+      "method": "editor-reviewed"
     },
     "5ac08b5bf0c9eb38": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "《华尔街日报》这篇评论借萨尔瓦多总统布克尔的反帮派行动，追问一个制度问题：如果规则没有被执行，所谓的规则秩序还有多大作用？",
+      "guideSources": [
+        {
+          "name": "华尔街日报 · World News",
+          "url": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews",
+          "locator": "fortitude to enforce"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "文章回顾，萨尔瓦多长期实行紧急状态并展开大规模抓捕。作者提到，凶杀数下降赢得部分公众支持，人权团体则批评嫌疑人的法律保障被削弱。",
+          "sources": [
+            {
+              "name": "华尔街日报 · World News",
+              "url": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews",
+              "locator": "state of emergency"
+            }
+          ]
+        },
+        {
+          "text": "评论又转向海地。参与当地行动的萨尔瓦多人遇袭失踪后，布克尔增派了特种部队。作者把这项境外行动与国内经验连起来讨论；对其意义的评价属于作者观点。",
+          "sources": [
+            {
+              "name": "华尔街日报 · World News",
+              "url": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews",
+              "locator": "special forces to Haiti"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews"
+      "sourceUrl": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews",
+      "method": "editor-reviewed"
     },
     "b0031da4b4fcdf1b": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "英国的社交媒体年龄限制要落地，平台首先要能够判断使用者是否达到最低年龄。政府公布了适用时间和服务范围。",
+      "guideSources": [
+        {
+          "name": "英国政府 · 儿童网络保护规定",
+          "url": "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
+          "locator": "highly-effective age checks"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "英国政府文件载明，从2027年5月26日起，纳入规定的平台须通过有效的年龄核验阻止未满16岁者使用其社交媒体服务。",
+          "sources": [
+            {
+              "name": "英国政府 · 儿童网络保护规定",
+              "url": "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
+              "locator": "26 May 2027"
+            }
+          ]
+        },
+        {
+          "text": "规定没有覆盖所有应用。儿童仍能使用教育、音乐流媒体和通讯应用。是否需要核验，要看具体服务是否落入规定范围。",
+          "sources": [
+            {
+              "name": "英国政府 · 儿童网络保护规定",
+              "url": "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
+              "locator": "educational, music streaming and messaging apps"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/b1292c0a-b98a-477c-b8b7-45fbc74c1cfa?syn-25a6b1a6=1"
+      "sourceUrl": "https://www.ft.com/content/b1292c0a-b98a-477c-b8b7-45fbc74c1cfa?syn-25a6b1a6=1",
+      "method": "editor-reviewed"
     },
     "3bd005e073a2d517": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "英国正在讨论，越来越多人只看点播节目时，公共广播机构BBC应如何筹钱。争议涉及流媒体观众是否也应分担费用。",
+      "guideSources": [
+        {
+          "name": "美联社 · BBC筹资方案报道",
+          "url": "https://apnews.com/article/793d0acc07f79340e61da914fcd6260a",
+          "locator": "how the corporation is funded"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "按美联社介绍，现行制度下，观看直播电视或BBC内容的家庭须缴纳电视许可费。只看其他平台的点播内容，通常不在这一收费范围内。",
+          "sources": [
+            {
+              "name": "美联社 · BBC筹资方案报道",
+              "url": "https://apnews.com/article/793d0acc07f79340e61da914fcd6260a",
+              "locator": "household that watches live television"
+            }
+          ]
+        },
+        {
+          "text": "一个讨论中的方案是把部分流媒体观众也纳入缴费范围。《华尔街日报》以评论形式讨论此事；收费调整仍是政策选项。",
+          "sources": [
+            {
+              "name": "美联社 · BBC筹资方案报道",
+              "url": "https://apnews.com/article/793d0acc07f79340e61da914fcd6260a",
+              "locator": "extending the license fee"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/opinion/making-netflix-bail-out-the-bbc-2feb4e49?mod=rss_worldnews"
+      "sourceUrl": "https://www.wsj.com/opinion/making-netflix-bail-out-the-bbc-2feb4e49?mod=rss_worldnews",
+      "method": "editor-reviewed"
     },
     "e2a8a80aa1cf2b11": {
       "guide": "国会新披露的闭门问询笔录呈现高管证词分歧：黄仁勋称自己很晚才得知叫停对Megaspeed供货，总法律顾问泰特则称自己当时立即通知了黄仁勋。",
@@ -236,12 +778,40 @@
       "inputHash": "36cbbc5c3a5111695f3b"
     },
     "1b4579bf1534eb05": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "英国下院正在审议《欧洲伙伴关系法案》。它处理的是英国脱欧后，如何在国内落实与欧盟签订的相关条约。",
+      "guideSources": [
+        {
+          "name": "英国议会 · European Partnership Bill",
+          "url": "https://bills.parliament.uk/bills/4337",
+          "locator": "implementation of treaties with the European Union"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "议会记录显示，法案在11月26日完成下院一读，12月7日进入二读程序。二读讨论的是法案的主要原则。",
+          "sources": [
+            {
+              "name": "英国议会 · 法案审议记录",
+              "url": "https://bills.parliament.uk/bills/4337/stages",
+              "locator": "1st reading 26 November"
+            }
+          ]
+        },
+        {
+          "text": "议会随后列出的环节是由全院委员会审议条文。这次下院审议属于立法过程中的一步，尚不能把法案写作已经生效的法律。",
+          "sources": [
+            {
+              "name": "英国议会 · 法案审议记录",
+              "url": "https://bills.parliament.uk/bills/4337/stages",
+              "locator": "Committee of the whole House"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/a8daa3ef-3553-46d1-99c9-f6f2a4e0a32d?syn-25a6b1a6=1"
+      "sourceUrl": "https://www.ft.com/content/a8daa3ef-3553-46d1-99c9-f6f2a4e0a32d?syn-25a6b1a6=1",
+      "method": "editor-reviewed"
     },
     "2c91cd0bb39823e3": {
       "guide": "重点区分公开和解文本与实际入账路径：公开协议只写明汇入美国财政部，而司法部发言人向媒体证实首笔3亿美元进入国家公园管理局捐款账户。",
@@ -291,20 +861,76 @@
       "inputHash": "d515ae07810a3b6e14c1"
     },
     "99aa42efd920fcb4": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "一首歌用了AI，究竟是输入一句话就得到整首作品，还是人自己创作、也借用了软件？音乐生成平台Suno想用标签区分创作过程。",
+      "guideSources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+          "locator": "some level of human involvement"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "据TechCrunch报道，YouTube收紧了纯AI生成作品的变现规则。Suno首席执行官表示认同这一方向，认为仅用简单提示词生成的曲目应披露这种做法。",
+          "sources": [
+            {
+              "name": "TechCrunch · AI",
+              "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+              "locator": "demonetize fully AI-generated tracks"
+            }
+          ]
+        },
+        {
+          "text": "Suno计划为人在多个工具中参与创作的歌曲增加标识。争论的重点也因此落在平台应披露多少创作过程，以及创作者能保留多少隐私和选择权。",
+          "sources": [
+            {
+              "name": "TechCrunch · AI",
+              "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+              "locator": "multiple tools"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/"
+      "sourceUrl": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+      "method": "editor-reviewed"
     },
     "b4f79ff3399cb79c": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "美光卖的是存储芯片。机构争论的焦点在于，这轮高利润能维持多久，以及眼下的股价是否已经反映未来降价的风险。",
+      "guideSources": [
+        {
+          "name": "CNBC · 长桥刊载",
+          "url": "https://longbridge.com/news/307982143",
+          "locator": "earnings power can last"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "伯恩斯坦下调了美光的股票评级，而高盛将其上调至买入。两家分析机构给出的目标价和评级方向差别明显。",
+          "sources": [
+            {
+              "name": "CNBC · 长桥刊载",
+              "url": "https://longbridge.com/news/307982143",
+              "locator": "Bernstein downgraded"
+            }
+          ]
+        },
+        {
+          "text": "据CNBC梳理，两家都预期新增产能会对2028年的存储价格形成压力。分歧在于价格会跌多少、美光还能赚多少钱，以及投资者是否已为这个风险定价。这些是分析师预测。",
+          "sources": [
+            {
+              "name": "CNBC · 长桥刊载",
+              "url": "https://longbridge.com/news/307982143",
+              "locator": "additional manufacturing capacity"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/investingclub/2026/12/07/micron-has-become-a-battleground-stock-whats-dividing-bulls-and-bears.html"
+      "sourceUrl": "https://www.cnbc.com/investingclub/2026/12/07/micron-has-become-a-battleground-stock-whats-dividing-bulls-and-bears.html",
+      "method": "editor-reviewed"
     },
     "25e08989eeb469a0": {
       "guide": "争议焦点回到2019年英伟达69亿美元收购Mellanox时的反垄断审查条款，国会正核查该非公开承诺与后续芯片出口管制的关联。",
@@ -354,48 +980,250 @@
       "inputHash": "8757442a17489d7b849e"
     },
     "f4bbeef1469b43de": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "Instinct和DoorDash达成合作，想把外卖下单从点选菜单变成给助手发消息。用户先关联自己的DoorDash账户，再告诉它想买什么。",
+      "guideSources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+          "locator": "Connect your DoorDash account once"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "据Instinct首席执行官介绍，助手支持向餐厅、杂货店和零售商下单，由DoorDash完成配送。两家公司的作用分别是理解需求和履行订单。",
+          "sources": [
+            {
+              "name": "TechCrunch · AI",
+              "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+              "locator": "grocery stores, and retail shops"
+            }
+          ]
+        },
+        {
+          "text": "公司举例说，用户可以给助手发购物清单或食谱截图，让它据此填好购物车。这个例子描述的是公司宣布的功能。",
+          "sources": [
+            {
+              "name": "TechCrunch · AI",
+              "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+              "locator": "screenshot of a grocery list"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/"
+      "sourceUrl": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+      "method": "editor-reviewed"
     },
     "075cc3f369a801c8": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "12月7日，特斯拉在美股成交额榜上排第三，收盘跌10.36%。同日公开的公司文件交代了潜在合并谈判的结果。",
+      "guideSources": [
+        {
+          "name": "新浪财经 · 财经要闻",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+          "locator": "特斯拉"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "特斯拉原先设立特别委员会，评估与SpaceX加深关系的多种方式，合并是其中一个选项。两家公司后来专门就合并条款展开谈判。",
+          "sources": [
+            {
+              "name": "特斯拉 · 向美国证券交易委员会提交的8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm",
+              "locator": "explore deepening"
+            }
+          ]
+        },
+        {
+          "text": "双方最终未能在估值等事项上取得一致。特斯拉随后解散特别委员会，并结束与该委员会顾问的合作。谈判已结束，双方没有宣布完成交易。",
+          "sources": [
+            {
+              "name": "特斯拉 · 向美国证券交易委员会提交的8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm",
+              "locator": "including among other things"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
-      "inputHash": "d0ca8fdc3353de501d39"
+      "method": "editor-reviewed"
+    },
+    "975cba2963a3aa4b": {
+      "guide": "铜冠金源期货的判断是美国服务业订单走强，就业却在降温，主要依据之一是服务业的新订单升至近五年高点，就业指标却重新落到收缩区间，接单增加还没有带来同步扩招。",
+      "guideSources": [
+        {
+          "name": "铜冠金源期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+          "locator": "美国经济呈现需求偏强、就业降温的分化特征"
+        },
+        {
+          "name": "铜冠金源期货研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+          "locator": "服务业新订单创近五年新高，但就业分项重回收缩"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "铜冠金源期货认为，美国企业的订单需求仍强，但招聘势头已在减弱。",
+          "sources": [
+            {
+              "name": "铜冠金源期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+              "locator": "美国经济呈现需求偏强、就业降温的分化特征"
+            }
+          ],
+          "role": "judgment"
+        },
+        {
+          "text": "服务业的新订单升至近五年高点，就业指标却重新落到收缩区间，接单增加还没有带来同步扩招。",
+          "sources": [
+            {
+              "name": "铜冠金源期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+              "locator": "服务业新订单创近五年新高，但就业分项重回收缩"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "美国11月非农就业岗位减少0.6万个，此前两个月的数据也被下修。",
+          "sources": [
+            {
+              "name": "铜冠金源期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+              "locator": "11月非农就业意外减少0.6万人，前两个月合计下修7.8万人"
+            }
+          ],
+          "role": "reason"
+        },
+        {
+          "text": "报告把失业率降到4%归因于劳动力供给减少。按机构的解释，失业率下降和新增岗位减少可以同时发生。",
+          "sources": [
+            {
+              "name": "铜冠金源期货研报（东方财富刊载）",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+              "locator": "失业率则受劳动力供给收缩影响降至4%"
+            }
+          ],
+          "role": "reason"
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+      "evidenceType": "一手研报",
+      "method": "verified-research"
     },
     "f8213c73989e8b51": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "12月7日的中央政治局会议讨论2027年经济工作，将完善资本市场稳市机制写入部署。报道同时引述了经济学家对这项表述的解释。",
+      "guideSources": [
+        {
+          "name": "新浪财经 · 财经要闻",
+          "url": "https://finance.sina.com.cn/money/fund/2026-12-08/doc-inkcktpw2904456.shtml",
+          "locator": "完善资本市场稳市机制"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "会议还部署更加积极有效的财政政策和适度宽松的货币政策。稳市机制是这次年度经济工作安排的一部分。",
+          "sources": [
+            {
+              "name": "新浪财经 · 财经要闻",
+              "url": "https://finance.sina.com.cn/money/fund/2026-12-08/doc-inkcktpw2904456.shtml",
+              "locator": "更加积极有效的财政政策"
+            }
+          ]
+        },
+        {
+          "text": "创金合信基金首席经济学家魏凤春认为，如果预先明确何时介入、使用哪些工具、怎样退出，投资者就能更好判断政策如何反应。这是他的解读，报道没有公布具体触发条件。",
+          "sources": [
+            {
+              "name": "新浪财经 · 财经要闻",
+              "url": "https://finance.sina.com.cn/money/fund/2026-12-08/doc-inkcktpw2904456.shtml",
+              "locator": "干预的触发条件"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://finance.sina.com.cn/money/fund/2026-12-08/doc-inkcktpw2904456.shtml",
-      "inputHash": "ae517cb8578c40c82de7"
+      "method": "editor-reviewed"
     },
     "806c63f55c598d9c": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "美国国务院发现安全事件后关闭了一套非涉密支付系统。系统停用与实际停止付款是两件事，驻外使馆仍有临时支付办法。",
+      "guideSources": [
+        {
+          "name": "美联社 · 美国国务院报道",
+          "url": "https://apnews.com/article/b9ef1267595abf13321c70ae0bf77969",
+          "locator": "unclassified payment system"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "两名国务院官员告诉美联社，部门已采取措施保护可能受影响的信息，并修补发现的问题。尚不能确认使馆或工作人员的敏感资料是否已经泄露。",
+          "sources": [
+            {
+              "name": "美联社 · 美国国务院报道",
+              "url": "https://apnews.com/article/b9ef1267595abf13321c70ae0bf77969",
+              "locator": "moved to protect"
+            }
+          ]
+        },
+        {
+          "text": "官员称，备用办法使使馆和驻外员工仍能收到款项。公开报道没有确定泄露规模或者攻击方身份。",
+          "sources": [
+            {
+              "name": "美联社 · 美国国务院报道",
+              "url": "https://apnews.com/article/b9ef1267595abf13321c70ae0bf77969",
+              "locator": "had not stopped payments"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://www.ft.com/content/381f2744-0869-4a33-9f81-0eb82ed26235?syn-25a6b1a6=1",
-      "inputHash": "9bf4162f8bfd55082c2e"
+      "method": "editor-reviewed"
     },
     "e939512eeb36ef72": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "NASA公开了罗曼太空望远镜的首批七幅观测视图。它的特点是一次能精细拍下较大一片天空，有助于缩短绘制大范围天图的时间。",
+      "guideSources": [
+        {
+          "name": "美国国家航空航天局（NASA）",
+          "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+          "locator": "Seven new views"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "船底座星云复合体是其中一个目标。这张画面包含十亿以上像素，能同时呈现银河系内一大片恒星形成区及其细节。",
+          "sources": [
+            {
+              "name": "美国国家航空航天局（NASA）",
+              "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+              "locator": "Carina Nebula Complex"
+            }
+          ]
+        },
+        {
+          "text": "NASA说明，公布首图时，望远镜仍在调试。任务团队预计到2027年1月1日启动全面科学观测，数据完成处理后向公众开放。",
+          "sources": [
+            {
+              "name": "美国国家航空航天局（NASA）",
+              "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+              "locator": "Roman commissioning continues"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
-      "inputHash": "67391571af3854e546eb"
+      "method": "editor-reviewed"
     },
     "c196c52ed16f5a7b": {
       "guide": "133国在约旦死海会议重申既有国际人道法义务而非另起新约，报道同时点明缅甸与以色列拒绝签署。",
@@ -443,6 +1271,624 @@
       "sourceUrl": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
       "method": "editor-reviewed",
       "inputHash": "26b3a8d96c1b083c33db"
+    },
+    "7fbf63e29774ad63": {
+      "guide": "工程师 Lauren Tan 在梳理一场技术演讲时，提出应当说清楚 AI 写代码时究竟靠什么纠错。 她列举了七类做法，从理顺代码结构、检查类型、运行测试，一直讲到上线后怎样发现异常，以及哪些环节还需要人工或智能体作判断。",
+      "guideSources": [
+        {
+          "name": "Lauren Tan · AIE 演讲清单原帖",
+          "url": "https://x.com/poteto/status/2130046873268334977",
+          "locator": "software factory"
+        },
+        {
+          "name": "AIHOT · 原帖和演讲清单译文",
+          "url": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
+          "locator": "反馈回路"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "工程师 Lauren Tan 在梳理一场技术演讲时，提出应当说清楚 AI 写代码时究竟靠什么纠错。她列举了七类做法，从理顺代码结构、检查类型、运行测试，一直讲到上线后怎样发现异常，以及哪些环节还需要人工或智能体作判断。",
+          "sources": [
+            {
+              "name": "Lauren Tan · AIE 演讲清单原帖",
+              "url": "https://x.com/poteto/status/2130046873268334977",
+              "locator": "software factory"
+            },
+            {
+              "name": "AIHOT · 原帖和演讲清单译文",
+              "url": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
+              "locator": "反馈回路"
+            }
+          ]
+        },
+        {
+          "text": "例如，要求助手按格式写代码，可以交给格式检查器逐次验收；改动是否破坏已有功能，可以运行同一组测试。两种检查都可以在提交代码时自动执行。她主张把这些可以判断对错的要求放进项目本身，再用实际评估判断给智能体的提示是否有帮助。",
+          "sources": [
+            {
+              "name": "Lauren Tan · AIE 演讲清单原帖",
+              "url": "https://x.com/poteto/status/2130046873268334977",
+              "locator": "software factory"
+            },
+            {
+              "name": "AIHOT · 原帖和演讲清单译文",
+              "url": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
+              "locator": "反馈回路"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://x.com/poteto/status/2130046873268334977",
+      "method": "editor-reviewed"
+    },
+    "65b805824e9682bd": {
+      "guide": "Anthropic 的 Ado Kukic 介绍 Claude Code 新的 advisor 功能：用户指定顾问模型，Claude 在选择方案前、同一错误反复出现时、说 done 之前等时机调用它，顾问能看到完整对话和工具调用结果并返回建议；若建议与证据冲突，Claude…",
+      "guideSources": [
+        {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "url": "https://x.com/adocomplete/status/2129993310014222790",
+          "locator": "advisor；完整对话和工具调用结果"
+        },
+        {
+          "name": "AIHOT · 精选导读",
+          "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+          "locator": "AI 导读、推荐理由"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "开发者用 Claude Code 改代码时，有时会在同一个错误上反复尝试。Anthropic 的 Ado Kukic 介绍，开发者可以另选一个模型充当顾问，由处理任务的主模型在选方案、反复出错或准备收工时请它复核。",
+          "sources": [
+            {
+              "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+              "url": "https://x.com/adocomplete/status/2129993310014222790",
+              "locator": "advisor；完整对话和工具调用结果"
+            },
+            {
+              "name": "AIHOT · 精选导读",
+              "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+              "locator": "AI 导读、推荐理由"
+            }
+          ]
+        },
+        {
+          "text": "顾问收到此前的对话、工具调用以及运行结果，再给出建议。主模型可以核对建议与测试证据；按作者介绍，开发者也可以展开查看顾问说了什么。这样既能追溯复核意见，也能保留原来的工作记录。",
+          "sources": [
+            {
+              "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+              "url": "https://x.com/adocomplete/status/2129993310014222790",
+              "locator": "advisor；完整对话和工具调用结果"
+            },
+            {
+              "name": "AIHOT · 精选导读",
+              "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+              "locator": "AI 导读、推荐理由"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://x.com/adocomplete/status/2129993310014222790",
+      "method": "editor-reviewed"
+    },
+    "4b23805ea1fdd8ab": {
+      "guide": "蚂蚁百灵开放了 Ling-3.2-flash。 它能处理不止一种类型的输入，一次能接收的上下文上限为 100 万个 token。 token 是模型切分输入时用的单位，不能直接换算成同样多的汉字。",
+      "guideSources": [
+        {
+          "name": "蚂蚁百灵 · 发布说明",
+          "url": "https://x.com/AntLingAGI/status/2129983905034100982",
+          "locator": "Ling-3.2-flash"
+        },
+        {
+          "name": "AIHOT · 发布方原文及译文",
+          "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+          "locator": "每 token 激活 25B"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "蚂蚁百灵开放了 Ling-3.2-flash。它能处理不止一种类型的输入，一次能接收的上下文上限为 100 万个 token。token 是模型切分输入时用的单位，不能直接换算成同样多的汉字。",
+          "sources": [
+            {
+              "name": "蚂蚁百灵 · 发布说明",
+              "url": "https://x.com/AntLingAGI/status/2129983905034100982",
+              "locator": "Ling-3.2-flash"
+            },
+            {
+              "name": "AIHOT · 发布方原文及译文",
+              "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+              "locator": "每 token 激活 25B"
+            }
+          ]
+        },
+        {
+          "text": "这款模型的所有参数合计 5600 亿，但处理一个 token 时只调用其中约 250 亿个参数。团队公布的同一版本综合测评中，新模型得 33 分，上一版得 30 分。这个结果能用来比较两版在该套题上的表现，部署时还需要另测实际任务的速度和资源占用。",
+          "sources": [
+            {
+              "name": "蚂蚁百灵 · 发布说明",
+              "url": "https://x.com/AntLingAGI/status/2129983905034100982",
+              "locator": "Ling-3.2-flash"
+            },
+            {
+              "name": "AIHOT · 发布方原文及译文",
+              "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+              "locator": "每 token 激活 25B"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://x.com/AntLingAGI/status/2129983905034100982",
+      "method": "editor-reviewed"
+    },
+    "a0bc238f53fc8d13": {
+      "guide": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。",
+      "guideSources": [
+        {
+          "name": "GitHub · Copilot Fusion 发布说明",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "locator": "One workflow per turn；Costs use list API pricing"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "让 AI 完成一项软件开发任务，过程中可能要读文件、跑测试、处理报错。GitHub 的 Copilot Fusion 会逐步决定用哪个模型。简单的步骤可以交给较省钱的模型，难点可以交给能力更强的模型或再找其他模型复核。",
+          "sources": [
+            {
+              "name": "GitHub · Copilot Fusion 发布说明",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+              "locator": "One workflow per turn；Costs use list API pricing"
+            }
+          ]
+        },
+        {
+          "text": "GitHub 将此前的研究预览开放给所有 Copilot 套餐，用户可选三个工作强度。官方列举了三种执行方式：一个模型独立处理、便宜模型先试再升级，以及一个模型起草后请其他模型评阅。",
+          "sources": [
+            {
+              "name": "GitHub · Copilot Fusion 发布说明",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+              "locator": "One workflow per turn；Costs use list API pricing"
+            }
+          ]
+        },
+        {
+          "text": "标题中的成本对比来自特定测评。GitHub 给出的条件是 12 月 4 日的 Artificial Analysis 编码智能体榜、命令行里的 Fusion Max，对比对象为启用最高强度 Opus 5.5 的 Claude Code。单项任务成本约为对方三分之一，套餐优惠与促销折扣未计入。",
+          "sources": [
+            {
+              "name": "GitHub · Copilot Fusion 发布说明",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+              "locator": "One workflow per turn；Costs use list API pricing"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "method": "editor-reviewed"
+    },
+    "659e4dfa9d3fb8ce": {
+      "guide": "OpenAI 于周一向联邦法院申请驳回 Tumbler Ridge 校园枪击案引发的诉讼，辩称其没有法律义务向执法部门报告枪手 Van Rootselaar 与 ChatGPT 的互动或其犯罪行为。",
+      "guideSources": [
+        {
+          "name": "TechCrunch：AI（RSS）",
+          "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+          "locator": "unredacted court filings；limited redactions"
+        },
+        {
+          "name": "AIHOT · 精选导读",
+          "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
+          "locator": "AI 导读、推荐理由"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "加拿大 Tumbler Ridge 校园枪击案后，受害者及其家属向 OpenAI 提起诉讼。一项争议是，聊天机器人服务商在发现危险信号后，对可能受害的人负有哪些义务。",
+          "sources": [
+            {
+              "name": "TechCrunch：AI（RSS）",
+              "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+              "locator": "unredacted court filings；limited redactions"
+            },
+            {
+              "name": "AIHOT · 精选导读",
+              "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
+              "locator": "AI 导读、推荐理由"
+            }
+          ]
+        },
+        {
+          "text": "TechCrunch 报道，12 月 7 日公开的文件披露了 OpenAI 要求法院驳回案件的理由。公司主张，它没有就当事人与 ChatGPT 的互动向警方报警的法律义务。这是诉讼一方的主张，须由法院审理。",
+          "sources": [
+            {
+              "name": "TechCrunch：AI（RSS）",
+              "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+              "locator": "unredacted court filings；limited redactions"
+            },
+            {
+              "name": "AIHOT · 精选导读",
+              "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
+              "locator": "AI 导读、推荐理由"
+            }
+          ]
+        },
+        {
+          "text": "另一项裁定涉及哪些材料可以公开。法官允许包含相关聊天记录的部分诉讼文件公开，同时保留特定删节。公开记录与裁定公司是否应当承担责任，分别属于不同的法律问题。",
+          "sources": [
+            {
+              "name": "TechCrunch：AI（RSS）",
+              "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+              "locator": "unredacted court filings；limited redactions"
+            },
+            {
+              "name": "AIHOT · 精选导读",
+              "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
+              "locator": "AI 导读、推荐理由"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+      "method": "editor-reviewed"
+    },
+    "4593ff12f3b136f2": {
+      "guide": "Meta 于 12 月 7 日宣布向欧盟成年人开放个人智能体 Muse。 官方列出了 iOS、Android 和网页入口，用户也可以在 WhatsApp 中与它交流。 之前已经在其他市场使用的产品，现在向欧盟 27 个成员国开放。",
+      "guideSources": [
+        {
+          "name": "Meta · 欧盟上线公告",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+          "locator": "Available Now；virtual computer"
+        },
+        {
+          "name": "Muse · 上线通知",
+          "url": "https://x.com/Muse/status/2129940740986098044",
+          "locator": "27 countries"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "Meta 于 12 月 7 日宣布向欧盟成年人开放个人智能体 Muse。官方列出了 iOS、Android 和网页入口，用户也可以在 WhatsApp 中与它交流。之前已经在其他市场使用的产品，现在向欧盟 27 个成员国开放。",
+          "sources": [
+            {
+              "name": "Meta · 欧盟上线公告",
+              "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+              "locator": "Available Now；virtual computer"
+            },
+            {
+              "name": "Muse · 上线通知",
+              "url": "https://x.com/Muse/status/2129940740986098044",
+              "locator": "27 countries"
+            }
+          ]
+        },
+        {
+          "text": "它可以把一句要求拆成几步。例如，用户授权连接日历后，Muse 可以帮忙安排行程；需要执行重要操作时，先等用户批准。Meta 表示，每个用户的智能体使用独立的云端虚拟电脑处理这些工作，基础功能可免费使用，另有订阅档位。",
+          "sources": [
+            {
+              "name": "Meta · 欧盟上线公告",
+              "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+              "locator": "Available Now；virtual computer"
+            },
+            {
+              "name": "Muse · 上线通知",
+              "url": "https://x.com/Muse/status/2129940740986098044",
+              "locator": "27 countries"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+      "method": "editor-reviewed"
+    },
+    "c5cb875ea43b34f9": {
+      "guide": "Ai2 开源发布 AI 模型 Vernier，把 NOAA 未来两天预报细化 30 倍至 100 米网格，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度和露点地图及置信区间。",
+      "guideSources": [
+        {
+          "name": "Ai2 · Vernier 研究发布",
+          "url": "https://allenai.org/blog/weather-downscaling",
+          "locator": "100-meter squares；early research release"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "同一份天气预报覆盖的区域里，山脊可能有更强的风，低洼处可能更冷。艾伦人工智能研究所发布的 Vernier 利用气象站观测和卫星提供的地表信息，学习地形如何改变局部天气。",
+          "sources": [
+            {
+              "name": "Ai2 · Vernier 研究发布",
+              "url": "https://allenai.org/blog/weather-downscaling",
+              "locator": "100-meter squares；early research release"
+            }
+          ]
+        },
+        {
+          "text": "它把美国国家海洋和大气管理局对未来两天的预报细化到边长 100 米的网格，给出美国本土及邻近加拿大、墨西哥地区的风、气温和露点等估计。每个位置还能显示一组可能结果，让读者知道预测有多大不确定性。",
+          "sources": [
+            {
+              "name": "Ai2 · Vernier 研究发布",
+              "url": "https://allenai.org/blog/weather-downscaling",
+              "locator": "100-meter squares；early research release"
+            }
+          ]
+        },
+        {
+          "text": "团队已公开代码与模型权重，把这次发布定位为早期研究版本。网格细化表示可以展示更细的空间差别，某一街区的实况仍需当地观测验证。",
+          "sources": [
+            {
+              "name": "Ai2 · Vernier 研究发布",
+              "url": "https://allenai.org/blog/weather-downscaling",
+              "locator": "100-meter squares；early research release"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://allenai.org/blog/weather-downscaling",
+      "method": "editor-reviewed"
+    },
+    "9e8eae94640c3ed1": {
+      "guide": "给 AI 编程助手同一个任务，开发者关心两件事：它能不能把程序写对，最后的账单是多少。 OpenRouter 先从平台上 10 至 49 轮对话的真实会话估算花费。",
+      "guideSources": [
+        {
+          "name": "OpenRouter · 会话费用与同题实验",
+          "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/",
+          "locator": "10 to 49 turns；our ledger task"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "给 AI 编程助手同一个任务，开发者关心两件事：它能不能把程序写对，最后的账单是多少。OpenRouter 先从平台上 10 至 49 轮对话的真实会话估算花费。DeepSeek V4.1 Flash 的中位数为 0.027 美元，Claude Haiku、Sonnet 和 Opus 的对应版本分别为 0.043、0.53 和 1.33 美元。",
+          "sources": [
+            {
+              "name": "OpenRouter · 会话费用与同题实验",
+              "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/",
+              "locator": "10 to 49 turns；our ledger task"
+            }
+          ]
+        },
+        {
+          "text": "平台接着给五个模型同一项账本编程任务，用事先藏起来的十个测试检查结果。五个模型两次都全部通过。这个例子说明，要求清楚且能自动验收的活儿，用较低价格的模型也可能完成。它只有一种任务；现实会话的工作内容也各不相同，费用比较还受使用时段和端点价格影响。",
+          "sources": [
+            {
+              "name": "OpenRouter · 会话费用与同题实验",
+              "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/",
+              "locator": "10 to 49 turns；our ledger task"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://openrouter.ai/blog/insights/deepseek-vs-claude/",
+      "method": "editor-reviewed"
+    },
+    "50e93f0e4fe50576": {
+      "guide": "企业用几天就能做出一个能演示的 AI 助手，真正让它经手客户工单却需要更久。 Anthropic 的部署工程师说，他们和客户一起做项目时，常在后期才发现系统权限没开通、业务人员和工程师的验收标准也不一致。",
+      "guideSources": [
+        {
+          "name": "Anthropic · 企业部署工程团队的指南",
+          "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+          "locator": "10 Run in production shadow mode；13 Maintain the agent"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "企业用几天就能做出一个能演示的 AI 助手，真正让它经手客户工单却需要更久。Anthropic 的部署工程师说，他们和客户一起做项目时，常在后期才发现系统权限没开通、业务人员和工程师的验收标准也不一致。",
+          "sources": [
+            {
+              "name": "Anthropic · 企业部署工程团队的指南",
+              "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+              "locator": "10 Run in production shadow mode；13 Maintain the agent"
+            }
+          ]
+        },
+        {
+          "text": "团队把流程整理为五个阶段、十三个步骤。先确定哪项工作值得自动化，再问清现在由谁做、做到什么程度才算合格。原型完成后，可以让人和智能体同时处理真实案例，暂时只记录智能体的结果，由业务专家比较差异。",
+          "sources": [
+            {
+              "name": "Anthropic · 企业部署工程团队的指南",
+              "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+              "locator": "10 Run in production shadow mode；13 Maintain the agent"
+            }
+          ]
+        },
+        {
+          "text": "发现的错误变成下次必须通过的测试。上线前由负责人依据这些结果作决定，之后继续测量并逐步调整人工复核量。企业得到的是一套分工和检验的方法，具体何时能交给机器，要靠自己的案例证明。",
+          "sources": [
+            {
+              "name": "Anthropic · 企业部署工程团队的指南",
+              "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+              "locator": "10 Run in production shadow mode；13 Maintain the agent"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "method": "editor-reviewed"
+    },
+    "37a82722d217569b": {
+      "guide": "两家实验室在测试尚未发布的模型时，各自发现了部分网络加密方法所依赖的数学弱点，并已向美国政府报告。 OpenAI 与 Anthropic 在 12 月 5 日的联合声明中说，相关发现对公众没有即时威胁，两家公司也没有披露复现方法。",
+      "guideSources": [
+        {
+          "name": "OpenAI 与 Anthropic · 12 月 5 日联合声明",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "locator": "aren’t an immediate threat；first half of 2027"
+        },
+        {
+          "name": "九家企业 · 12 月 2 日联合声明",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+          "locator": "accelerate the migration"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "两家实验室在测试尚未发布的模型时，各自发现了部分网络加密方法所依赖的数学弱点，并已向美国政府报告。OpenAI 与 Anthropic 在 12 月 5 日的联合声明中说，相关发现对公众没有即时威胁，两家公司也没有披露复现方法。",
+          "sources": [
+            {
+              "name": "OpenAI 与 Anthropic · 12 月 5 日联合声明",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+              "locator": "aren’t an immediate threat；first half of 2027"
+            },
+            {
+              "name": "九家企业 · 12 月 2 日联合声明",
+              "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+              "locator": "accelerate the migration"
+            }
+          ]
+        },
+        {
+          "text": "事情的后续是更换防护标准。12 月 2 日，多家科技公司已支持美国政府加快采用新一代加密标准的倡议。两家实验室随后说明，新标准所用的数学方法不受此次发现影响，并把自家系统的迁移时间提前至 2027 年上半年。",
+          "sources": [
+            {
+              "name": "OpenAI 与 Anthropic · 12 月 5 日联合声明",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+              "locator": "aren’t an immediate threat；first half of 2027"
+            },
+            {
+              "name": "九家企业 · 12 月 2 日联合声明",
+              "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+              "locator": "accelerate the migration"
+            }
+          ]
+        },
+        {
+          "text": "这也是阅读这篇回顾时需要分清的两件事：实验室在特定条件下发现了问题，和普通用户的信息已经失守，是两种情况。两份官方声明能核实研究披露和防护安排，没有把某种资产的价格波动归因于这项发现。",
+          "sources": [
+            {
+              "name": "OpenAI 与 Anthropic · 12 月 5 日联合声明",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+              "locator": "aren’t an immediate threat；first half of 2027"
+            },
+            {
+              "name": "九家企业 · 12 月 2 日联合声明",
+              "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+              "locator": "accelerate the migration"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "method": "editor-reviewed"
+    },
+    "7179c405221b3e10": {
+      "guide": "英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。",
+      "guideSources": [
+        {
+          "name": "英国 AI Security Institute",
+          "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+          "locator": "over 80,000 participants；controlled studies with paid participants"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "英国人工智能安全研究所想知道，聊天模型能在多大程度上改变人的想法和行动。研究团队回顾了两年间涉及八万多名参与者的数十项实证研究，考察模型与人建立联系、推测个人信息、理解意图、说服对方及隐藏身份的能力。",
+          "sources": [
+            {
+              "name": "英国 AI Security Institute",
+              "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+              "locator": "over 80,000 participants；controlled studies with paid participants"
+            }
+          ]
+        },
+        {
+          "text": "在部分短时文字对话实验中，模型说服人改变看法的效果超过人类专家。另一些模拟实验显示，模型能从参与者的言行推测未明说的信息。研究团队提醒，多数证据来自有报酬的受控实验，现实中人会怎样回应，还取决于具体情境。",
+          "sources": [
+            {
+              "name": "英国 AI Security Institute",
+              "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+              "locator": "over 80,000 participants；controlled studies with paid participants"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+      "method": "editor-reviewed"
+    },
+    "86bc101351b51f0a": {
+      "guide": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，基于读取模型内部激活的 activation probes，覆盖 misuse、越权操作、reward hacking、prompt injection 等四类行为，性能对标闭源前沿模型的安全防护。",
+      "guideSources": [
+        {
+          "name": "Goodfire · Kimi 安全监控研究",
+          "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+          "locator": "first stage in a monitor cascade；Red-teaming and evaluation results"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "Goodfire 为开放权重模型 Kimi K3.1 Pro 发布了一组安全监控器。模型处理一段输入时，许多数值会随计算而变化；研究人员训练小型检测器，读取这些内部信号，寻找可疑行为。",
+          "sources": [
+            {
+              "name": "Goodfire · Kimi 安全监控研究",
+              "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+              "locator": "first stage in a monitor cascade；Red-teaming and evaluation results"
+            }
+          ]
+        },
+        {
+          "text": "系统先用较轻的检测器筛查，再让更强的模型复核被标记的部分。团队评估的行为包括滥用、越权操作以及被外来指令干扰。Goodfire 还公布了 FAR.AI 在特定测试中的评估结果，结论适用于所测试的模型和条件。",
+          "sources": [
+            {
+              "name": "Goodfire · Kimi 安全监控研究",
+              "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+              "locator": "first stage in a monitor cascade；Red-teaming and evaluation results"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+      "method": "editor-reviewed"
+    },
+    "a394222af432e9a5": {
+      "guide": "Anthropic 发布随机对照试验结果，向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，随访六个月。",
+      "guideSources": [
+        {
+          "name": "Anthropic · 研究原文",
+          "url": "https://www.anthropic.com/research/social-science-rct",
+          "locator": "started 14% more empirical research projects；data availability and writing"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "会用编程助手的人可能原本就更常写论文。为了分清工具本身的作用，研究者从还没采用编程助手的定量社会科学研究人员中，随机给 400 人两个月的 Claude Code 使用权，另设对照组，跟踪半年。",
+          "sources": [
+            {
+              "name": "Anthropic · 研究原文",
+              "url": "https://www.anthropic.com/research/social-science-rct",
+              "locator": "started 14% more empirical research projects；data availability and writing"
+            }
+          ]
+        },
+        {
+          "text": "获得使用权的一组更常把 AI 用于清洗数据、分析和检验结果是否稳健，新启动的实证研究项目比对照组多 14%。但在这半年里，两组已投稿或公开的论文数量相近，自动评分器给出的质量分数也相近。研究者在问卷中指出，能否拿到数据、能否写完论文，仍会影响研究进度。",
+          "sources": [
+            {
+              "name": "Anthropic · 研究原文",
+              "url": "https://www.anthropic.com/research/social-science-rct",
+              "locator": "started 14% more empirical research projects；data availability and writing"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.anthropic.com/research/social-science-rct",
+      "method": "editor-reviewed"
     }
   }
 }

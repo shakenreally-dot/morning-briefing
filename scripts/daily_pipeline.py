@@ -19,6 +19,7 @@ End-to-end daily publishing workflow:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time, timedelta, timezone
@@ -41,7 +42,7 @@ from zoneinfo import ZoneInfo
 
 from event_editor import edit_events, read_issue_history, read_recent_updates, story_sources
 from market_archive import bind_current_market
-from news_photos import primary_photos
+from news_photos import attach_archive_covers, primary_photos, topical_terms
 from news_desk import CORPORATE, LAUNCH, MODEL, confirm_release_times, dated_background, impact_key, judgment, publisher
 from news_sources import discovery, kimi_news, listed_filings, model_notes, original_publish_time, sec_filings
 from research_editor import EVIDENCE_PROMPT, KIND_RULES, OUTPUT_EXAMPLE, apply_research_result, attach_evidence, publisher_index
@@ -53,7 +54,7 @@ PUBLIC_DATA = APP_ROOT / "public" / "data"
 ISSUES_DIR = PUBLIC_DATA / "issues"
 
 SHANGHAI = ZoneInfo("Asia/Shanghai")
-CUTOFF_CLOCK = time(6, 0)
+CUTOFF_CLOCK = time(9, 10)
 PUBLISH_CLOCK = time(10, 0)
 
 # Compliant SEC EDGAR User-Agent (fixes 403) & standard browser UA
@@ -713,11 +714,16 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
     state = {k: source[k] for k in ("id", "name", "section", "url")}
     try:
         kind = source["kind"]
-        if kind == "aihot_originals":
+        if kind in ("aihot_originals", "aihot_daily"):
             from workbench_features import AihotCache
-            cache = AihotCache(APP_ROOT / "logs" / "desk-discovery-cache.json")
+            from aihot_daily_source import CACHE, collect
+            cache = AihotCache(CACHE if kind == "aihot_daily" else APP_ROOT / "logs" / "desk-discovery-cache.json")
             try:
-                rows = discovery(source, earliest, cutoff, cache, http_get, PageMarkup, parse_datetime)
+                if kind == "aihot_daily":
+                    state["digestOmissions"] = []
+                    rows = collect(source, earliest, cutoff, cache, audit=state["digestOmissions"])
+                else:
+                    rows = discovery(source, earliest, cutoff, cache, http_get, PageMarkup, parse_datetime)
             finally:
                 cache.save()
             inspected = len(rows)
@@ -766,11 +772,26 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
         discarded = items[cap:]
         items = items[:cap] + [r for r in discarded if r["newsJudgment"]["required"]]
         rejected = [{"url": r["url"], "stage": "original-time-outside-window"} for r in outside][:8] + [{"url": r["url"], "stage": "source-cap"} for r in discarded if not r["newsJudgment"]["required"]][:8]
-        status = "正常" if (inspected > 0 or kind in ("rss", "sina_api", "eastmoney_report", "aihot_originals", "sec_filings", "listed_filings", "kimi_news")) else "栏目待核对"
+        status = "正常" if (inspected > 0 or kind in ("rss", "sina_api", "eastmoney_report", "aihot_originals", "aihot_daily", "sec_filings", "listed_filings", "kimi_news")) else "栏目待核对"
+        if kind == "aihot_daily" and not items:
+            status = "当期日报无可用稿"
         return items, state | {"status": status, "count": len(items), "sampleDropped": rejected, "inspected": inspected, "inWindow": window_count}
     except Exception as err:
         reason = getattr(err, "code", None) or type(err).__name__
         return [], state | {"status": "采集失败", "count": 0, "reason": str(reason)}
+
+
+def publisher_excerpt(doc, title):
+    """Keep one short, on-page sentence for attributed reading during an editorial outage."""
+    abstract = clean(doc.meta.get("og:description") or doc.meta.get("description") or "")
+    body = " ".join(doc.paragraphs[:5])
+    for line in re.split(r"(?<=[。！？])\s*|(?<=[.!?])\s+", abstract):
+        if not line or line not in body or BOILERPLATE_P_RE.search(line) or line.casefold() == title.casefold():
+            continue
+        length_ok = 12 <= len(line) <= 42 if re.search(r"[\u3400-\u9fff]", line) else 5 <= len(line.split()) <= 16
+        if length_ok and topical_terms(line) & topical_terms(title):
+            return line
+    return None
 
 
 def fetch_article_detail(item: dict) -> dict:
@@ -792,12 +813,17 @@ def fetch_article_detail(item: dict) -> dict:
             if exact:
                 item["published"] = stamp.isoformat()
                 item["publisher_timestamp"] = item["published"]
+                if (item.get("curation") or {}).get("dateBasis") == "aihot-edition":
+                    item["curation"]["dateBasis"] = "publisher"
+                    item["section_name"] = "AI 日报"
                 item["exact_time"] = True
         cover, figures = primary_photos(html, item["url"], item["title"], item["source"], published=item["published"])
         if cover:
             item["media"] = cover
         if figures:
             item["photos"] = figures
+        if excerpt := publisher_excerpt(doc, item["title"]):
+            item["publisherExcerpt"] = excerpt
         parts = list(doc.paragraphs[:12])
         if item["topic"] == "政治":
             item["backgroundNodes"] = dated_background(parts, item["published"], item["url"])
@@ -813,22 +839,43 @@ def fetch_article_detail(item: dict) -> dict:
     return item
 
 
+DEFAULT_OPENROUTER_MODELS = (
+    "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-3.5-lightning:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "openrouter/free",
+)
+
+
+def openrouter_model_list(value: str) -> str:
+    models = []
+    for item in value.split(","):
+        name = item.strip()
+        if name == "baidu/ernie-5.5-flash-preview:free":
+            models.extend(DEFAULT_OPENROUTER_MODELS[:2])
+        elif name:
+            models.append(name)
+    if value.strip() == "baidu/ernie-5.5-flash-preview:free":
+        models.extend(DEFAULT_OPENROUTER_MODELS[2:])
+    return ",".join(dict.fromkeys(models or DEFAULT_OPENROUTER_MODELS))
+
+
 def detect_llm_config() -> tuple[str, str, str] | None:
     """Resolve OpenAI-compatible LLM endpoint without hardcoding any credentials."""
+    if os.getenv("NEWSROOM_EDITOR", "").strip().lower() == "dots":
+        return None
     base_url = os.getenv("LLM_BASE_URL", "").strip()
     api_key = os.getenv("LLM_API_KEY", "").strip()
     model = os.getenv("LLM_MODEL", "").strip()
 
     if base_url and api_key:
-        if "openrouter.ai" in base_url and not model:
-            model = "google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3.5-lightning:free,nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/free"
+        if urlsplit(base_url).hostname == "openrouter.ai":
+            model = openrouter_model_list(model)
         return base_url.rstrip("/"), api_key, model or "deepseek-v4.1-flash"
 
     if os.getenv("OPENROUTER_API_KEY"):
         return (
             "https://openrouter.ai/api/v1",
             os.getenv("OPENROUTER_API_KEY", "").strip(),
-            model or "google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3.5-lightning:free,nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/free",
+            openrouter_model_list(model),
         )
 
     # Auto-detect local OpenCode Go shim on macOS (127.0.0.1:8787)
@@ -1048,6 +1095,31 @@ def deduplicate_and_quota(items: list[dict], prior_urls: set[str]) -> list[dict]
     return a2 + a3_cn_us + a3_us_cn + a3_morning + b1 + c1
 
 
+def card_summary(text: str) -> str:
+    """Return complete, distinct lead sentences; reserve the article text for the reading page."""
+    clean_text = clean(text).split("【附表】")[0].strip()
+    if not clean_text:
+        return ""
+    chunks = re.split(r"(?<=[。！？])\s*|(?<=[.!?])\s+", clean_text)
+    budget = 145 if re.search(r"[\u3400-\u9fff]", clean_text) else 240
+    kept = []
+    seen = set()
+    for chunk in chunks:
+        key = re.sub(r"\W", "", chunk).casefold()
+        if not key or key in seen:
+            continue
+        if len(" ".join([*kept, chunk])) > budget:
+            if not kept:
+                words = chunk[:budget].rsplit(" ", 1)[0] if " " in chunk[:budget] else chunk[:budget]
+                kept.append(words.rstrip("，、；：") + "…")
+            break
+        kept.append(chunk)
+        seen.add(key)
+        if len(kept) == 3:
+            break
+    return " ".join(kept)
+
+
 def _build_base_story(item: dict, is_lead: bool) -> dict:
     eid = sha256(item["url"].encode()).hexdigest()[:16]
     is_research = item["topic"] == "研报"
@@ -1071,7 +1143,7 @@ def _build_base_story(item: dict, is_lead: bool) -> dict:
         "priority": 2 if is_lead else 0,
         "score": float(item["weight"]),
         "importance": 3,
-        "summary": item.get("snippet") or item["title"],
+        "summary": card_summary(item.get("snippet") or item["title"]),
         "authority": {
             "label": f"{item['source']} · {item['section_name']}",
             "url": item["url"],
@@ -1086,6 +1158,11 @@ def _build_base_story(item: dict, is_lead: bool) -> dict:
         base_story["evidenceTimeline"] = [*item["backgroundNodes"], report_node(base_story)]
     if item.get("timestampSource"):
         base_story["sources"] = [item["timestampSource"]]
+    if curation := item.get("curation"):
+        base_story.setdefault("sources", []).append({key: curation[key] for key in ("label", "url", "angle")})
+        base_story["curation"] = curation
+    if item.get("publisherExcerpt"):
+        base_story["publisherExcerpt"] = item["publisherExcerpt"]
     if item.get("sourceLocator"):
         base_story["authority"]["keyword"] = item["sourceLocator"]
     if base_story["newsJudgment"]["required"]:
@@ -1128,7 +1205,8 @@ def _apply_news_llm_result(base_story: dict, res: dict, is_lead: bool) -> dict |
     if title_cn:
         base_story["title"] = title_cn
     if summary_cn and len(summary_cn) >= 20:
-        base_story["summary"] = summary_cn
+        base_story["summary"] = card_summary(summary_cn)
+        base_story["summaryEdited"] = True
     if not decision.get("required") and res.get("topic") in ("金融", "财经", "AI", "政治"):
         base_story["topic"] = res["topic"]
         base_story["section"] = (
@@ -1391,6 +1469,8 @@ def run_pipeline(
     if explicit_date is not None and explicit_cutoff is not None:
         issue_date = explicit_date
         cutoff = explicit_cutoff.astimezone(SHANGHAI)
+        if explicit_cutoff.tzinfo is None or cutoff.date() != issue_date:
+            raise ValueError("截稿时间须包含时区，并与目标刊期属于同一个北京日期")
     elif preview or cutoff_now:
         cutoff = now
         issue_date = (now - timedelta(days=1)).date() if (cutoff_now and not preview and now.time() < CUTOFF_CLOCK) else now.date()
@@ -1407,6 +1487,11 @@ def run_pipeline(
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         fetched = list(pool.map(lambda s: fetch_source(s, earliest, cutoff), sources))
+
+    if not preview:
+        for source, (items, status) in zip(sources, fetched):
+            if source.get("kind") == "aihot_daily" and not items:
+                raise SystemExit(f"AIHOT 当期日报采集未完成（{status.get('reason') or status['status']}），保留原档等待补查。")
 
     statuses = [st for _, st in fetched]
     raw_items = [it for rows, _ in fetched for it in rows]
@@ -1593,6 +1678,15 @@ def run_pipeline(
         )
     )
 
+    original_covers = sum(bool(story.get("media")) for story in stories)
+    attach_archive_covers(stories)
+    scores = Counter((story.get("media") or {}).get("editorialValue", {}).get("placement", "omit")
+                     for story in stories)
+    print(f"      Photo desk: {original_covers} publisher covers; "
+          f"scored placements large={scores['large']} small={scores['small']} omitted={scores['omit']}.")
+    if not (scores["large"] or scores["small"]):
+        print("::warning::本期未找到达到刊用评分的图片，请复查原报道图注及可用的署名资料图。")
+
     # Build issue payload & merge into public/data/issues.json archive
     PUBLIC_DATA.mkdir(parents=True, exist_ok=True)
     ISSUES_DIR.mkdir(parents=True, exist_ok=True)
@@ -1609,7 +1703,7 @@ def run_pipeline(
         "cutoff": cutoff.isoformat(timespec="minutes"),
         "since": earliest.isoformat(timespec="minutes"),
         "publish": (
-            cutoff if preview else datetime.combine(issue_date, PUBLISH_CLOCK, SHANGHAI)
+            cutoff if preview else max(cutoff, datetime.combine(issue_date, PUBLISH_CLOCK, SHANGHAI))
         ).isoformat(timespec="minutes"),
         "issueNumber": f"第 {issue_num:03d} 期",
         "storyCount": len(stories),

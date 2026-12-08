@@ -126,7 +126,8 @@ def publisher_photo_url(url: str, source: str) -> str:
 
 
 def image_key(url: str) -> str:
-    return urlsplit(url).path.rsplit("/", 1)[-1].casefold()
+    filename = unquote(urlsplit(url).path).rsplit("/", 1)[-1].casefold()
+    return re.sub(r"-(?:scaled|\d{2,4}x\d{2,4})(?=\.(?:jpe?g|png|webp)$)", "", filename)
 
 
 def small_photo(attrs: dict, source: str) -> str:
@@ -233,7 +234,10 @@ def assess_archived_images(story):
         original = photo.get("editorialValue") or {}
         # An earlier quality assessment may establish that the original met the large-image size threshold.
         width = photo.get("width") or (800 if original.get("quality") == 2 else 0)
-        photo["editorialValue"] = image_evaluation(photo, story["title"], published=story.get("published"), width=width)
+        # A translated headline must not erase a publisher-caption match verified on the original.
+        title = photo.get("matchedHeadline") or (story.get("authority") or {}).get("keyword") or story["title"]
+        photo["editorialValue"] = image_evaluation(photo, title, published=story.get("published"), width=width,
+                                                   height=photo.get("height"))
 
 
 def primary_photos(markup: str, source: str, title: str, publisher: str, *, published=None) -> tuple[dict | None, list[dict]]:
@@ -279,13 +283,20 @@ def primary_photos(markup: str, source: str, title: str, publisher: str, *, publ
                 }
             break
     alt = short_caption(meta.get("og:image:alt") or meta.get("twitter:image:alt") or "")
-    social_type = meta.get("og:type") == "article" or "summary_large_image" in meta.get("twitter:card", "")
+    social_type = meta.get("og:type") in {"article", "news"} or "summary_large_image" in meta.get("twitter:card", "")
     if not preview and og_src and social_type:
+        headline_words = set(re.findall(r"\b[A-Z][A-Za-z0-9-]{3,}\b", social_title))
         for attrs in parsed.images:
             direct = publisher_photo_url(attrs.get("data-src") or attrs.get("src") or "", source)
             description = short_caption(attrs.get("alt") or "")
             if (direct and image_key(direct) == image_key(og_src) and len(description) >= 16
-                    and not NON_PHOTO.search(description) and len(topical_terms(description) & article_terms) >= 2):
+                    and not NON_PHOTO.search(description) and description.casefold() != social_title.casefold()
+                    and (len(topical_terms(description) & article_terms) >= 2 or
+                         any(re.search(r"\b" + re.escape(word) + r"\b", description)
+                             for word in headline_words if word.lower() not in STOP_WORDS))):
+                descriptions[small_photo(attrs, source) or og_src] = attrs.get("alt") or ""
+                dimensions[small_photo(attrs, source) or og_src] = (
+                    attrs.get("width") or meta.get("og:image:width"), attrs.get("height") or meta.get("og:image:height"))
                 preview = {"kind": "photo", "src": small_photo(attrs, source) or og_src, "caption": description,
                            "alt": description, "credit": attrs.get("data-credit") or publisher,
                            "sourceUrl": source, "sourceLocator": description, "preview": True}
@@ -298,7 +309,10 @@ def primary_photos(markup: str, source: str, title: str, publisher: str, *, publ
     for photo in candidates:
         width, height = dimensions.get(photo["src"], (meta.get("og:image:width"),meta.get("og:image:height")))
         evidence = descriptions.get(photo["src"]) or " ".join([photo["caption"], photo["alt"], meta.get("og:image:alt","")])
-        photo["editorialValue"] = image_evaluation(photo, title or social_title, width=width, height=height,
+        photo["matchedHeadline"] = social_title
+        if str(width).isdigit() and str(height).isdigit():
+            photo.update(width=int(width), height=int(height))
+        photo["editorialValue"] = image_evaluation(photo, social_title, width=width, height=height,
             published=published or meta.get("article:published_time"), context=evidence)
     candidates = [p for p in candidates if p["editorialValue"]["placement"] != "omit"]
     def rank(photo):
@@ -352,6 +366,33 @@ def listed_photos(public: Path = PUBLIC) -> list[dict]:
             elif not present(location.get("match")):
                 raise ValueError(f"{src}: missing matched passage for {target}")
     return photos
+
+
+def attach_archive_covers(stories: list[dict], public: Path = PUBLIC) -> None:
+    """Match a dated, rights-cleared file photo only to its explicitly reviewed subjects."""
+    photos = [p for p in listed_photos(public) if p.get("archiveSubjects")]
+    used = {s["media"]["src"] for s in stories if s.get("media")}
+    for story in stories:
+        if (story.get("media") or {}).get("editorialValue", {}).get("placement") in {"small", "large"}:
+            continue
+        title = story["title"].casefold()
+        for photo in photos:
+            if photo["src"] in used or not any(
+                subject.casefold() in title if re.search(r"[\u3400-\u9fff]", subject)
+                else re.search(r"\b" + re.escape(subject.casefold()) + r"\b", title)
+                for subject in photo["archiveSubjects"]
+            ):
+                continue
+            if not ARCHIVE_LABEL.search(photo["caption"]) or not YEAR.search(photo["caption"]):
+                continue
+            score = image_evaluation(photo, title, reviewed=True, width=photo.get("width"), height=photo.get("height"))
+            if score["placement"] != "small":
+                continue
+            story["media"] = {k: v for k, v in photo.items()
+                              if k not in {"placements", "archiveSubjects", "imageUrl"}}
+            story["media"]["editorialValue"] = score
+            used.add(photo["src"])
+            break
 
 
 def valid_bytes(content: bytes, suffix: str) -> bool:

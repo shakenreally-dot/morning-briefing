@@ -367,12 +367,43 @@
       "method": "verified-research"
     },
     "0028670bfb028052": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.bbc.co.uk/news/videos/cx62pljm88y2o?at_medium=RSS&at_campaign=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "以色列极端分子在遭占领的约旦河西岸纵火袭击两处巴勒斯坦教堂，其中一座受损严重，目击者称墙上被喷涂希伯来文涂鸦，包括“复仇”和“宗教战争”。",
+      "guideSources": [
+        {
+          "name": "BBC News（Middle East）",
+          "url": "https://www.bbc.co.uk/news/videos/cx62pljm88y2o?at_medium=RSS&at_campaign=rss",
+          "locator": "Inside a West Bank church set on fire by Israeli extremists",
+          "publishedAt": "2026-12-02T03:05+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.bbc.co.uk/news/videos/cx62pljm88y2o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "text": "以方安全部队表示正在调查。美国驻以色列大使迈克·赫卡比称袭击是“以色列恐怖分子”所为并“可恶”。",
+          "sources": [
+            {
+              "name": "BBC News（Middle East）",
+              "url": "https://www.bbc.co.uk/news/videos/cx62pljm88y2o?at_medium=RSS&at_campaign=rss",
+              "locator": "Inside a West Bank church set on fire by Israeli extremists",
+              "publishedAt": "2026-12-02T03:05+08:00"
+            }
+          ]
+        },
+        {
+          "text": "以色列看守政府总理本雅明·内塔尼亚胡和主要竞争对手加迪·艾森科特均谴责袭击，其中一处目标是西岸唯一的纯基督徒村庄。",
+          "sources": [
+            {
+              "name": "BBC News（Middle East）",
+              "url": "https://www.bbc.co.uk/news/videos/cx62pljm88y2o?at_medium=RSS&at_campaign=rss",
+              "locator": "Inside a West Bank church set on fire by Israeli extremists",
+              "publishedAt": "2026-12-02T03:05+08:00"
+            }
+          ]
+        }
+      ]
     },
     "b8d851a5154ba779": {
       "guide": "中信证券的判断是A股现多项底部特征，主要依据之一是股票型ETF持续净申购，回购增加，净增减持资金由流出转为流入。",
@@ -430,12 +461,43 @@
       "method": "verified-research"
     },
     "f0a6a9f9eb49a9fb": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/26/china-ev-xpeng-humanoid-robots-household-chores.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "小鹏汽车联合总裁顾宏地向CNBC表示，人形机器人在商业场景成功部署后，可能再过1至2年进入家庭。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/26/china-ev-xpeng-humanoid-robots-household-chores.html",
+          "locator": "Robots could be doing household chores in just 1-2 years, Chinese EV firm says",
+          "publishedAt": "2026-12-02T21:22+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/26/china-ev-xpeng-humanoid-robots-household-chores.html",
+      "paragraphs": [
+        {
+          "text": "小鹏发布通用人形机器人Iron，计划1月量产，一季度在门店培训为店员，二季度开售，年内交付。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/26/china-ev-xpeng-humanoid-robots-household-chores.html",
+              "locator": "Robots could be doing household chores in just 1-2 years, Chinese EV firm says",
+              "publishedAt": "2026-12-02T21:22+08:00"
+            }
+          ]
+        },
+        {
+          "text": "机器人业务首轮融资9亿美元，估值63亿美元。小鹏股价今年跌超55%，中国人形机器人行业面临融资监管收紧。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/26/china-ev-xpeng-humanoid-robots-household-chores.html",
+              "locator": "Robots could be doing household chores in just 1-2 years, Chinese EV firm says",
+              "publishedAt": "2026-12-02T21:22+08:00"
+            }
+          ]
+        }
+      ]
     },
     "7e95694e01373d6d": {
       "guide": "这是欧盟海军行动在阿拉伯海首次执行船旗核验。公告记录了船只是否具有国籍的检查结果，制裁名单和后续处置还各有法律依据。",
@@ -509,12 +571,32 @@
       "method": "editor-reviewed"
     },
     "09b600d6dd73aedd": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/world/europe/nato-split-on-countering-russian-hybrid-attacks-as-war-creeps-toward-its-borders-bbc1f1dc?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "报道提及北约在应对俄罗斯混合攻击问题上存在分歧。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/world/europe/nato-split-on-countering-russian-hybrid-attacks-as-war-creeps-toward-its-borders-bbc1f1dc?mod=rss_worldnews",
+          "locator": "NATO Split on Countering Russian Hybrid Attacks as War Creeps Toward Its Borders",
+          "publishedAt": "2026-12-03T01:02+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/world/europe/nato-split-on-countering-russian-hybrid-attacks-as-war-creeps-toward-its-borders-bbc1f1dc?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "美国国务卿鲁比奥支持波兰提出的在俄罗斯导弹或无人机抵达北约领土前、于乌克兰上空实施拦截的提议。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/world/europe/nato-split-on-countering-russian-hybrid-attacks-as-war-creeps-toward-its-borders-bbc1f1dc?mod=rss_worldnews",
+              "locator": "NATO Split on Countering Russian Hybrid Attacks as War Creeps Toward Its Borders",
+              "publishedAt": "2026-12-03T01:02+08:00"
+            }
+          ]
+        }
+      ]
     },
     "af21313ae18d3442": {
       "guide": "接近 80 万辆是全球召回口径，美国监管文件确认的本土范围是 704,152 辆。确认函还区分了风险告知和永久修复两步。",
@@ -583,20 +665,90 @@
       "method": "editor-reviewed"
     },
     "dd6cf77770228d42": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/02/senate-epstein-files-bill-trump.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国参议院周三以一致同意通过扩大版《爱泼斯坦透明法案》，送交特朗普考虑签署。",
+      "guideSources": [
+        {
+          "name": "CNBC（Politics）",
+          "url": "https://www.cnbc.com/2026/12/02/senate-epstein-files-bill-trump.html",
+          "locator": "Senate unanimously passes expanded Epstein Transparency Act, sends it to Trump",
+          "publishedAt": "2026-12-03T02:01+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/02/senate-epstein-files-bill-trump.html",
+      "paragraphs": [
+        {
+          "text": "众议院周二以419比4通过。法案允许国会议员、州总检察长、地方检察官和爱泼斯坦幸存者就司法部扣押或删改相关文件起诉司法部。",
+          "sources": [
+            {
+              "name": "CNBC（Politics）",
+              "url": "https://www.cnbc.com/2026/12/02/senate-epstein-files-bill-trump.html",
+              "locator": "Senate unanimously passes expanded Epstein Transparency Act, sends it to Trump",
+              "publishedAt": "2026-12-03T02:01+08:00"
+            }
+          ]
+        },
+        {
+          "text": "司法部在首版法案通过后公布约300万页文件，但仍扣留约300万页。白宫未直接回答特朗普是否签署，发言人Lauren Bis称特朗普为受害者做得最多。",
+          "sources": [
+            {
+              "name": "CNBC（Politics）",
+              "url": "https://www.cnbc.com/2026/12/02/senate-epstein-files-bill-trump.html",
+              "locator": "Senate unanimously passes expanded Epstein Transparency Act, sends it to Trump",
+              "publishedAt": "2026-12-03T02:01+08:00"
+            }
+          ]
+        },
+        {
+          "text": "幸存者团体World Without Exploitation首席执行官Lauren Hersh发表声明。",
+          "sources": [
+            {
+              "name": "CNBC（Politics）",
+              "url": "https://www.cnbc.com/2026/12/02/senate-epstein-files-bill-trump.html",
+              "locator": "Senate unanimously passes expanded Epstein Transparency Act, sends it to Trump",
+              "publishedAt": "2026-12-03T02:01+08:00"
+            }
+          ]
+        }
+      ]
     },
     "c722f58ce4e678ed": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120208495997722/index.html"
+      "guide": "12月2日，中国人民银行面向公开市场一级交易商开展隔夜逆回购，提供短期资金，操作金额为7060亿元。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120208495997722/index.html",
+          "locator": "固定利率、数量招标"
+        }
+      ],
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120208495997722/index.html",
+      "paragraphs": [
+        {
+          "text": "公告附表列出的利率为1.25%。央行先确定利率，由参与机构申报所需资金量。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120208495997722/index.html",
+              "locator": "操作 利率"
+            }
+          ]
+        },
+        {
+          "text": "当日中标量与投标量都是7060亿元，所有申报需求都得到了满足。这两栏数字相等，指的是这一次操作的结果。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120208495997722/index.html",
+              "locator": "全额满足了一级交易商需求"
+            }
+          ]
+        }
+      ]
     },
     "417d850b7ce15755": {
       "guide": "证交会处分的是三家注册证券互换交易商的报告制度。公告说明了缺失的两类控制，也解释了为何作出谴责而未处民事罚款。",
@@ -665,12 +817,32 @@
       "method": "editor-reviewed"
     },
     "a51b84e0f6cef119": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/70376dd9-66f5-4c85-8886-b872e396bbe0?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "原刊比较的是五年累计表现：英国富时100指数跑赢美国标普500和纳斯达克100指数。",
+      "guideSources": [
+        {
+          "name": "金融时报（Markets）",
+          "url": "https://www.ft.com/content/70376dd9-66f5-4c85-8886-b872e396bbe0?syn-25a6b1a6=1",
+          "locator": "Lack of AI stocks helps London’s FTSE 100 outpace Wall Street",
+          "publishedAt": "2026-12-03T01:06+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/70376dd9-66f5-4c85-8886-b872e396bbe0?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "报道把差异与英国指数较高的股息收益率、较低的科技股权重联系起来。这里比较的是不同成分构成的指数，不能把结果推广到每只英国股票。",
+          "sources": [
+            {
+              "name": "金融时报（Markets）",
+              "url": "https://www.ft.com/content/70376dd9-66f5-4c85-8886-b872e396bbe0?syn-25a6b1a6=1",
+              "locator": "Lack of AI stocks helps London’s FTSE 100 outpace Wall Street",
+              "publishedAt": "2026-12-03T01:06+08:00"
+            }
+          ]
+        }
+      ]
     },
     "8b8076f20ed9f649": {
       "guide": "欧洲央行讲话把银行资本缓冲、住房借款人约束和对非银行中介的监管放在同一个框架。最直接的政策分歧是，金融周期走弱后，哪些条件才值得释放银行缓冲。",
@@ -744,28 +916,121 @@
       "method": "editor-reviewed"
     },
     "02623e9f71a51775": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkaunsw9248996.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "Millennium Management 11月收益0.9%，年迄今6.6%；",
+      "guideSources": [
+        {
+          "name": "新浪财经（财经要闻）",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkaunsw9248996.shtml",
+          "locator": "城堡和Millennium等对冲基金11月逆市上涨 AI交易平仓引发市场震荡",
+          "publishedAt": "2026-12-03T01:35+08:00"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkaunsw9248996.shtml",
+      "paragraphs": [
+        {
+          "text": "Schonfeld Partners基金11月上涨1%，年迄今5.2%，Fundamental Equity基金11月上涨2.3%，年迄今8.6%；",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkaunsw9248996.shtml",
+              "locator": "城堡和Millennium等对冲基金11月逆市上涨 AI交易平仓引发市场震荡",
+              "publishedAt": "2026-12-03T01:35+08:00"
+            }
+          ]
+        },
+        {
+          "text": "城堡Citadel Equities基金11月上涨3%，Wellington基金上涨0.1%，Tactical Trading基金上涨2.3%，年迄今29.9%；",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkaunsw9248996.shtml",
+              "locator": "城堡和Millennium等对冲基金11月逆市上涨 AI交易平仓引发市场震荡",
+              "publishedAt": "2026-12-03T01:35+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Coatue Management 11月上涨5.1%；LMR Partners多策略基金11月上涨0.6%，年迄今5.7%；",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkaunsw9248996.shtml",
+              "locator": "城堡和Millennium等对冲基金11月逆市上涨 AI交易平仓引发市场震荡",
+              "publishedAt": "2026-12-03T01:35+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Dymon Asia Capital 11月下跌近1%，年迄今4%；Quantedge Capital 11月下跌9.4%，年迄今45%。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkaunsw9248996.shtml",
+              "locator": "城堡和Millennium等对冲基金11月逆市上涨 AI交易平仓引发市场震荡",
+              "publishedAt": "2026-12-03T01:35+08:00"
+            }
+          ]
+        }
+      ]
     },
     "d7f19bd552014eb7": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/b1176c05-7d7e-482b-96a1-809f729b7611?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "金融时报报道，英国对罗斯班克油田项目的决定预计推迟至明年；",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/b1176c05-7d7e-482b-96a1-809f729b7611?syn-25a6b1a6=1",
+          "locator": "UK decision on Rosebank oilfield unlikely until next year",
+          "publishedAt": "2026-12-03T01:38+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/b1176c05-7d7e-482b-96a1-809f729b7611?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "该项目争议较大，被视为经济增长与应对气候变化优先事项冲突的象征。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/b1176c05-7d7e-482b-96a1-809f729b7611?syn-25a6b1a6=1",
+              "locator": "UK decision on Rosebank oilfield unlikely until next year",
+              "publishedAt": "2026-12-03T01:38+08:00"
+            }
+          ]
+        }
+      ]
     },
     "47a8b42dbd8e11b3": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.aljazeera.com/video/inside-story/2026/12/2/will-condemnation-of-israeli-settler-attacks-change-anything-2?traffic_source=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "三处巴勒斯坦基督徒礼拜场所本周在遭占领的约旦河西岸被纵火和破坏。",
+      "guideSources": [
+        {
+          "name": "半岛电视台（Global & Conflict）",
+          "url": "https://www.aljazeera.com/video/inside-story/2026/12/2/will-condemnation-of-israeli-settler-attacks-change-anything-2?traffic_source=rss",
+          "locator": "Will condemnation of Israeli settler attacks change anything?",
+          "publishedAt": "2026-12-03T01:41+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/video/inside-story/2026/12/2/will-condemnation-of-israeli-settler-attacks-change-anything-2?traffic_source=rss",
+      "paragraphs": [
+        {
+          "text": "半岛电视台节目讨论定居者暴力引发谴责、部分以色列政治人物发声，并邀请牧师、律师和和平活动人士参与。",
+          "sources": [
+            {
+              "name": "半岛电视台（Global & Conflict）",
+              "url": "https://www.aljazeera.com/video/inside-story/2026/12/2/will-condemnation-of-israeli-settler-attacks-change-anything-2?traffic_source=rss",
+              "locator": "Will condemnation of Israeli settler attacks change anything?",
+              "publishedAt": "2026-12-03T01:41+08:00"
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T11:15+08:00",
+  "updatedAt": "2026-12-08T12:10:25+08:00",
   "events": [
     {
       "id": "f8213c73989e8b51",
@@ -203,6 +203,707 @@
           "kind": "development"
         }
       ]
+    },
+    {
+      "id": "7fbf63e29774ad63",
+      "title": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-08T05:08:43+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "工程师 Lauren Tan 在梳理一场技术演讲时，提出应当说清楚 AI 写代码时究竟靠什么纠错。 她列举了七类做法，从理顺代码结构、检查类型、运行测试，一直讲到上线后怎样发现异常，以及哪些环节还需要人工或智能体作判断。",
+      "authority": {
+        "label": "X：Lauren Tan（SpaceXSI，Grok Bot 工程负责人） (@poteto) · 技巧与观点",
+        "url": "https://x.com/poteto/status/2130046873268334977",
+        "keyword": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
+          "angle": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单"
+        },
+        {
+          "label": "X：Lauren Tan（SpaceXSI，Grok Bot 工程负责人） (@poteto) · 技巧与观点",
+          "url": "https://x.com/poteto/status/2130046873268334977",
+          "publishedAt": "2026-12-08T05:08:43+08:00",
+          "angle": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
+        "angle": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08",
+        "generatedAt": "2026-12-08T00:00:32.384Z",
+        "summary": "Lauren Tan 表示 software factory 一词语义已被稀释成空洞行话，呼吁工程师更具体地讨论能真正改善 Agent 效果的技术。"
+      },
+      "addedAt": "2026-12-08T12:10:25+08:00",
+      "eventId": "7fbf63e29774ad63",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "65b805824e9682bd",
+      "title": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-08T01:35:53+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "Anthropic 的 Ado Kukic 介绍 Claude Code 新的 advisor 功能：用户指定顾问模型，Claude 在选择方案前、同一错误反复出现时、说 done 之前等时机调用它，顾问能看到完整对话和工具调用结果并返回建议；若建议与证据冲突，Claude…",
+      "authority": {
+        "label": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete) · 快讯",
+        "url": "https://x.com/adocomplete/status/2129993310014222790",
+        "keyword": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+          "angle": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议"
+        },
+        {
+          "label": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete) · 快讯",
+          "url": "https://x.com/adocomplete/status/2129993310014222790",
+          "publishedAt": "2026-12-08T01:35:53+08:00",
+          "angle": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+        "angle": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08"
+      },
+      "addedAt": "2026-12-08T11:58:26+08:00",
+      "eventId": "65b805824e9682bd",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "4b23805ea1fdd8ab",
+      "title": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-08T00:58:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "蚂蚁百灵开放了 Ling-3.2-flash。 它能处理不止一种类型的输入，一次能接收的上下文上限为 100 万个 token。 token 是模型切分输入时用的单位，不能直接换算成同样多的汉字。",
+      "authority": {
+        "label": "X：蚂蚁百灵 (@AntLingAGI) · 模型发布/更新",
+        "url": "https://x.com/AntLingAGI/status/2129983905034100982",
+        "keyword": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+          "angle": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型"
+        },
+        {
+          "label": "X：蚂蚁百灵 (@AntLingAGI) · 模型发布/更新",
+          "url": "https://x.com/AntLingAGI/status/2129983905034100982",
+          "publishedAt": "2026-12-08T00:58:30+08:00",
+          "angle": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+        "angle": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08",
+        "generatedAt": "2026-12-08T00:00:32.384Z",
+        "summary": "蚂蚁百灵开源 Ling-3.2-flash，原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，支持 1M token 上下文窗口。该模型在 Artificial Analysis Intelligence Index v5.0.2 得分 33，较 Ling-3.1-flash-1019 的 30 分提升 3 分。"
+      },
+      "addedAt": "2026-12-08T12:10:25+08:00",
+      "eventId": "4b23805ea1fdd8ab",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "a0bc238f53fc8d13",
+      "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-08T00:54:29+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。",
+      "authority": {
+        "label": "GitHub Blog · 产品发布/更新",
+        "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+        "keyword": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+          "angle": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一"
+        },
+        {
+          "label": "GitHub Blog · 产品发布/更新",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "publishedAt": "2026-12-08T00:54:29+08:00",
+          "angle": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+        "angle": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08"
+      },
+      "addedAt": "2026-12-08T11:58:26+08:00",
+      "eventId": "a0bc238f53fc8d13",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "659e4dfa9d3fb8ce",
+      "title": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-07T23:47:33+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "OpenAI 于周一向联邦法院申请驳回 Tumbler Ridge 校园枪击案引发的诉讼，辩称其没有法律义务向执法部门报告枪手 Van Rootselaar 与 ChatGPT 的互动或其犯罪行为。",
+      "authority": {
+        "label": "TechCrunch：AI（RSS） · 行业动态",
+        "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+        "keyword": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
+          "angle": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录"
+        },
+        {
+          "label": "TechCrunch：AI（RSS） · 行业动态",
+          "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+          "publishedAt": "2026-12-07T23:47:33+08:00",
+          "angle": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
+        "angle": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08"
+      },
+      "addedAt": "2026-12-08T11:58:26+08:00",
+      "eventId": "659e4dfa9d3fb8ce",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "4593ff12f3b136f2",
+      "title": "Muse 智能体上线欧盟 27 国",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-07T22:06:59+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "Meta 于 12 月 7 日宣布向欧盟成年人开放个人智能体 Muse。 官方列出了 iOS、Android 和网页入口，用户也可以在 WhatsApp 中与它交流。 之前已经在其他市场使用的产品，现在向欧盟 27 个成员国开放。",
+      "authority": {
+        "label": "X：Muse（Meta 个人智能体官方号） (@Muse) · 快讯",
+        "url": "https://x.com/Muse/status/2129940740986098044",
+        "keyword": "Muse 智能体上线欧盟 27 国"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+          "angle": "Muse 智能体上线欧盟 27 国"
+        },
+        {
+          "label": "X：Muse（Meta 个人智能体官方号） (@Muse) · 快讯",
+          "url": "https://x.com/Muse/status/2129940740986098044",
+          "publishedAt": "2026-12-07T22:06:59+08:00",
+          "angle": "Muse 智能体上线欧盟 27 国"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+        "angle": "Muse 智能体上线欧盟 27 国",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08",
+        "generatedAt": "2026-12-08T00:00:32.384Z",
+        "summary": ""
+      },
+      "addedAt": "2026-12-08T12:10:25+08:00",
+      "eventId": "4593ff12f3b136f2",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "c5cb875ea43b34f9",
+      "title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-07T16:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "Ai2 开源发布 AI 模型 Vernier，把 NOAA 未来两天预报细化 30 倍至 100 米网格，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度和露点地图及置信区间。",
+      "authority": {
+        "label": "Ai2 / Allen Institute for AI（RSS） · 快讯",
+        "url": "https://allenai.org/blog/weather-downscaling",
+        "keyword": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+          "angle": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率"
+        },
+        {
+          "label": "Ai2 / Allen Institute for AI（RSS） · 快讯",
+          "url": "https://allenai.org/blog/weather-downscaling",
+          "publishedAt": "2026-12-07T16:00:00+08:00",
+          "angle": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+        "angle": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08"
+      },
+      "addedAt": "2026-12-08T11:58:26+08:00",
+      "eventId": "c5cb875ea43b34f9",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "9e8eae94640c3ed1",
+      "title": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-07T08:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "给 AI 编程助手同一个任务，开发者关心两件事：它能不能把程序写对，最后的账单是多少。 OpenRouter 先从平台上 10 至 49 轮对话的真实会话估算花费。",
+      "authority": {
+        "label": "OpenRouter：Announcements（RSS） · 技巧与观点",
+        "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/",
+        "keyword": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false,
+        "series": "deepseekv4.1flash"
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp",
+          "angle": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量"
+        },
+        {
+          "label": "OpenRouter：Announcements（RSS） · 技巧与观点",
+          "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/",
+          "publishedAt": "2026-12-07T08:00:00+08:00",
+          "angle": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp",
+        "angle": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08",
+        "generatedAt": "2026-12-08T00:00:32.384Z",
+        "summary": "OpenRouter 基于 Claude Code 真实会话和一项账本编码任务对比 DeepSeek 与 Claude。10 到 49 轮会话的中位成本为 DeepSeek V4.1 Flash 1017 $0.027、Claude Haiku 5.5 $0.043、Sonnet 5.5 $0.53、Opus 5.5 $1.33；五个模型均通过全部 10 个隐藏测试。"
+      },
+      "addedAt": "2026-12-08T12:10:25+08:00",
+      "eventId": "9e8eae94640c3ed1",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-07",
+          "text": "当日公开报道：OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量",
+          "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/",
+          "locator": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量",
+          "kind": "development"
+        }
+      ]
+    },
+    {
+      "id": "50e93f0e4fe50576",
+      "title": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-07T08:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "企业用几天就能做出一个能演示的 AI 助手，真正让它经手客户工单却需要更久。 Anthropic 的部署工程师说，他们和客户一起做项目时，常在后期才发现系统权限没开通、业务人员和工程师的验收标准也不一致。",
+      "authority": {
+        "label": "Claude：Blog（网页） · 技巧与观点",
+        "url": "https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents",
+        "keyword": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t",
+          "angle": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法"
+        },
+        {
+          "label": "Claude：Blog（网页） · 技巧与观点",
+          "url": "https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents",
+          "publishedAt": "2026-12-07T08:00:00+08:00",
+          "angle": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t",
+        "angle": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08",
+        "generatedAt": "2026-12-08T00:00:32.384Z",
+        "summary": "Anthropic 的前向部署工程师团队分享企业级智能体从想法到生产的完整方法论，分为五个阶段共 13 步，覆盖用例优先级、发现与设计、构建与评估、上线和持续维护。"
+      },
+      "addedAt": "2026-12-08T12:10:25+08:00",
+      "eventId": "50e93f0e4fe50576",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "37a82722d217569b",
+      "title": "OpenAI 与 Anthropic 披露加密研究进展，将提前更换自家系统的防护标准",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-07T07:56:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "两家实验室在测试尚未发布的模型时，各自发现了部分网络加密方法所依赖的数学弱点，并已向美国政府报告。 OpenAI 与 Anthropic 在 12 月 5 日的联合声明中说，相关发现对公众没有即时威胁，两家公司也没有披露复现方法。",
+      "authority": {
+        "label": "公众号：数字生命卡兹克 · 行业动态",
+        "url": "https://mp.weixin.qq.com/s/u0Ov3dewRsz2dicW7Ts7Dw",
+        "keyword": "AI与密码学危机始末梳理：OpenAI与Anthropic发布联合声明，比特币跌破42000美元"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5",
+          "angle": "AI与密码学危机始末梳理：OpenAI与Anthropic发布联合声明，比特币跌破42000美元"
+        },
+        {
+          "label": "公众号：数字生命卡兹克 · 行业动态",
+          "url": "https://mp.weixin.qq.com/s/u0Ov3dewRsz2dicW7Ts7Dw",
+          "publishedAt": "2026-12-07T07:56:00+08:00",
+          "angle": "OpenAI 与 Anthropic 披露加密研究进展，将提前更换自家系统的防护标准"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5",
+        "angle": "AI与密码学危机始末梳理：OpenAI与Anthropic发布联合声明，比特币跌破42000美元",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08",
+        "generatedAt": "2026-12-08T00:00:32.384Z",
+        "summary": "作者梳理了近期AI与密码学危机的完整时间线。"
+      },
+      "addedAt": "2026-12-08T12:10:25+08:00",
+      "eventId": "37a82722d217569b",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "7179c405221b3e10",
+      "title": "英国 AISI 总结 AI 系统影响人类能力的研究发现",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-07T07:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。",
+      "authority": {
+        "label": "英国 AI Security Institute：Blog（网页） · 论文研究",
+        "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+        "keyword": "英国 AISI 总结 AI 系统影响人类能力的研究发现"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/f24tjrazygquprqcrny55k7ih",
+          "angle": "英国 AISI 总结 AI 系统影响人类能力的研究发现"
+        },
+        {
+          "label": "英国 AI Security Institute：Blog（网页） · 论文研究",
+          "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+          "publishedAt": "2026-12-07T07:00:00+08:00",
+          "angle": "英国 AISI 总结 AI 系统影响人类能力的研究发现"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/f24tjrazygquprqcrny55k7ih",
+        "angle": "英国 AISI 总结 AI 系统影响人类能力的研究发现",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08"
+      },
+      "addedAt": "2026-12-08T11:58:26+08:00",
+      "eventId": "7179c405221b3e10",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
+    },
+    {
+      "id": "86bc101351b51f0a",
+      "title": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-07T00:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，基于读取模型内部激活的 activation probes，覆盖 misuse、越权操作、reward hacking、prompt injection 等四类行为，性能对标闭源前沿模型的安全防护。",
+      "authority": {
+        "label": "Goodfire Research（网页） · 产品发布/更新",
+        "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+        "keyword": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "model-release",
+        "impact": 3,
+        "reason": "发布报道，尚需核对官方定位。",
+        "required": false,
+        "series": "kimik3.1pro"
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+          "angle": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统"
+        },
+        {
+          "label": "Goodfire Research（网页） · 产品发布/更新",
+          "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+          "publishedAt": "2026-12-07T00:00:00+08:00",
+          "angle": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+        "angle": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08"
+      },
+      "addedAt": "2026-12-08T11:58:26+08:00",
+      "eventId": "86bc101351b51f0a",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-07",
+          "text": "当日公开报道：Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统",
+          "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+          "locator": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统",
+          "kind": "development"
+        }
+      ]
+    },
+    {
+      "id": "a394222af432e9a5",
+      "title": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-07T00:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "Anthropic 发布随机对照试验结果，向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，随访六个月。",
+      "authority": {
+        "label": "Anthropic：Research（发表成果 · 网页） · 论文研究",
+        "url": "https://www.anthropic.com/research/social-science-rct",
+        "keyword": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi",
+          "angle": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究"
+        },
+        {
+          "label": "Anthropic：Research（发表成果 · 网页） · 论文研究",
+          "url": "https://www.anthropic.com/research/social-science-rct",
+          "publishedAt": "2026-12-07T00:00:00+08:00",
+          "angle": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi",
+        "angle": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究",
+        "issueUrl": "https://aihot.news/daily/2026-12-08",
+        "issueDate": "2026-12-08"
+      },
+      "addedAt": "2026-12-08T11:58:26+08:00",
+      "eventId": "a394222af432e9a5",
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "supplement"
     }
   ],
   "sourceAdditions": {
@@ -220,6 +921,29 @@
         "url": "https://www.cnbc.com/2026/12/07/tesla-under-pressure-to-find-growth-with-spacex-merger-talks-on-ice.html",
         "publishedAt": "2026-12-08T07:36+08:00",
         "angle": "补充特斯拉面临寻找新增长动力压力、机器人出租车和Optimus机器人尚未商业化等分析"
+      }
+    ],
+    "25e08989eeb469a0": [
+      {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+        "angle": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶",
+        "addedAt": "2026-12-08T11:58:26+08:00"
+      }
+    ],
+    "99aa42efd920fcb4": [
+      {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/hnd22inik5hmn1ydr5uu1bzm5",
+        "angle": "Suno 发布 AI 音乐与人类创作变现原则，将推出 Liner Notes 和 human-authored 徽章",
+        "addedAt": "2026-12-08T12:10:25+08:00"
+      },
+      {
+        "label": "Suno：Blog（网页） · 行业动态",
+        "url": "https://suno.com/blog/promoting-human-artistry-and-a-healthy-music-ecosystem",
+        "keyword": "Suno 发布 AI 音乐与人类创作变现原则，将推出 Liner Notes 和 human-authored 徽章",
+        "publishedAt": "2026-12-08T01:18:00+08:00",
+        "addedAt": "2026-12-08T12:10:25+08:00"
       }
     ]
   }

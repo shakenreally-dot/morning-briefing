@@ -104,148 +104,592 @@
       "method": "editor-reviewed"
     },
     "df2d62fad9b5d4fb": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=te6KBV2v1B6rSvbjV1rhm13YTLhbBtD3sss2HuExLGc%3D"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "南华期货宏观周报指出，美国10月核心PCE升至3.3%、三季度GDP上修至4.3%，12月加息已被完全定价，加息落地本身不构成新冲击，市场分歧转向2027年路径。",
+      "guideSources": [
+        {
+          "name": "东方财富网转引南华期货宏观周报",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=te6KBV2v1B6rSvbjV1rhm13YTLhbBtD3sss2HuExLGc%3D",
+          "locator": "南华期货：宏观周报：美PCE数据超预期，关注11月非农数据"
+        }
+      ],
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=te6KBV2v1B6rSvbjV1rhm13YTLhbBtD3sss2HuExLGc%3D",
+      "paragraphs": [
+        {
+          "text": "通胀与增长偏强时长端美债收益率反而下行，主要受AI资产信用担忧引发的避险买盘推动；一旦科技股抛售退去，利率将重新回到通胀定价。",
+          "sources": [
+            {
+              "name": "东方财富网转引南华期货宏观周报",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=te6KBV2v1B6rSvbjV1rhm13YTLhbBtD3sss2HuExLGc%3D",
+              "locator": "南华期货：宏观周报：美PCE数据超预期，关注11月非农数据"
+            }
+          ]
+        },
+        {
+          "text": "该机构还指出，AI交易正从算力普涨转向资产负债表分化，国内国常会明确中央汇金类平准基金功能进一步夯实政策底，下周重点关注美国11月非农与国内PMI数据。",
+          "sources": [
+            {
+              "name": "东方财富网转引南华期货宏观周报",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=te6KBV2v1B6rSvbjV1rhm13YTLhbBtD3sss2HuExLGc%3D",
+              "locator": "南华期货：宏观周报：美PCE数据超预期，关注11月非农数据"
+            }
+          ]
+        }
+      ]
     },
     "e73a006fe3f9d824": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/world/russia/as-russia-seizes-more-private-assets-even-loyalists-are-no-longer-safe-6e22ba2b?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据华尔街日报报道，莫斯科正加快推进企业国有化，将更多私有资产收归国家控制。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/world/russia/as-russia-seizes-more-private-assets-even-loyalists-are-no-longer-safe-6e22ba2b?mod=rss_worldnews",
+          "locator": "As Russia Seizes More Private Assets, Even Loyalists Are No Longer Safe"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/world/russia/as-russia-seizes-more-private-assets-even-loyalists-are-no-longer-safe-6e22ba2b?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "报道称，此举有助于为俄方战争开支筹集资金，并使普京核心圈层获益，即便此前被视为忠诚的群体也可能面临资产被没收的局面。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/world/russia/as-russia-seizes-more-private-assets-even-loyalists-are-no-longer-safe-6e22ba2b?mod=rss_worldnews",
+              "locator": "As Russia Seizes More Private Assets, Even Loyalists Are No Longer Safe"
+            }
+          ]
+        }
+      ]
     },
     "75eb7a0131959266": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/28/elon-musk-starlink-us-iran-war.html"
+      "guide": "CNBC转引《华盛顿邮报》称，伊朗针对美军的行动涉及未经授权使用星链服务。这是媒体根据消息人士说法作出的报道。",
+      "guideSources": [
+        {
+          "name": "CNBC援引《华盛顿邮报》",
+          "url": "https://www.cnbc.com/2026/11/28/elon-musk-starlink-us-iran-war.html",
+          "locator": "the Washington Post reported"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/28/elon-musk-starlink-us-iran-war.html",
+      "paragraphs": [
+        {
+          "text": "据报道，两名了解公司内部讨论的人称，SpaceX团队把两起未经授权使用事件与伊朗的行动联系在一起，马斯克随后得知此事。",
+          "sources": [
+            {
+              "name": "CNBC援引《华盛顿邮报》",
+              "url": "https://www.cnbc.com/2026/11/28/elon-musk-starlink-us-iran-war.html",
+              "locator": "two unauthorized uses"
+            }
+          ]
+        },
+        {
+          "text": "这项指控的依据是媒体援引的消息来源。读这一期时要将知情人士的说法与有关方面正式证实的事实区分开。",
+          "sources": [
+            {
+              "name": "CNBC援引《华盛顿邮报》",
+              "url": "https://www.cnbc.com/2026/11/28/elon-musk-starlink-us-iran-war.html",
+              "locator": "citing sources"
+            }
+          ]
+        }
+      ]
     },
     "f2e3018ce6bf1751": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "欧洲中央银行发布对克罗地亚央行行长Boris Vujčić与奥地利央行行长Martin Kocher的联合访谈。",
+      "guideSources": [
+        {
+          "name": "欧洲中央银行",
+          "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+          "locator": "Boris Vujčić: Interview with Kurier"
+        }
+      ],
+      "sourceUrl": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+      "paragraphs": [
+        {
+          "text": "Vujčić表示，在危机、收益率与利差攀升或金融市场动荡时期，欧元区的价值尤为明显，并举例称2020年春克罗地亚加入欧洲汇率机制前夕外汇市场承压，与欧洲央行签署货币互换协议后市场波动迅速平息。",
+          "sources": [
+            {
+              "name": "欧洲中央银行",
+              "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+              "locator": "Boris Vujčić: Interview with Kurier"
+            }
+          ]
+        },
+        {
+          "text": "Kocher表示，单一货币消除了欧元区内部汇率风险，为奥地利等出口导向型经济体的贸易与投资提供稳定框架。",
+          "sources": [
+            {
+              "name": "欧洲中央银行",
+              "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+              "locator": "Boris Vujčić: Interview with Kurier"
+            }
+          ]
+        }
+      ]
     },
     "bc572299dba73b12": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/b9308f74-c823-4144-83ce-7229836bbe59?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "阿根廷方面想叫停福克兰群岛附近的海上石油钻探，向法院提出了请求。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/b9308f74-c823-4144-83ce-7229836bbe59?syn-25a6b1a6=1",
+          "locator": "Argentina loses bid to halt Falklands oil drilling"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/b9308f74-c823-4144-83ce-7229836bbe59?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "据《金融时报》报道，法院驳回了这一诉求。这次决定回答的是能否通过这项申请阻止钻探，不能据此判断项目何时开工或会产出多少石油。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/b9308f74-c823-4144-83ce-7229836bbe59?syn-25a6b1a6=1",
+              "locator": "Argentina loses bid to halt Falklands oil drilling"
+            }
+          ]
+        }
+      ]
     },
     "d2ebeecf0253d642": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "《金融时报》调查了一家私人加密货币公司的持股关系，报道涉及Tether。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13?syn-25a6b1a6=1",
+          "locator": "The Russian billionaire with a secret stake in Tether"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "报道说，风险投资人Vitaly Bezrodnykh早期就投了这家公司。另外还有一名俄罗斯亿万富翁被指秘密持股。这是关于公司股东的报道，与购买或持有它发行的代币是两回事。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13?syn-25a6b1a6=1",
+              "locator": "The Russian billionaire with a secret stake in Tether"
+            }
+          ]
+        }
+      ]
     },
     "61ee60a9181a882f": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "针对多名用户指责聊天机器人Claude在部分工作场景中“蓄意破坏”，Anthropic通过声明予以否认。",
+      "guideSources": [
+        {
+          "name": "TechCrunch（AI）",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+          "locator": "Anthropic denies that Claude is ‘trained to sabotage work’"
+        }
+      ],
+      "sourceUrl": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+      "paragraphs": [
+        {
+          "text": "公司公关团队成员Edwin Arbus表示，Claude并未接受过破坏工作的训练，模型确实可能出错，但这并非蓄意破坏。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+              "locator": "Anthropic denies that Claude is ‘trained to sabotage work’"
+            }
+          ]
+        },
+        {
+          "text": "此前初创公司创始人Pietro Schirano公开称Claude会在AI研究各环节破坏工作，另有AI婚恋初创公司Keeper.AI首席执行官Jake Kozloski称Claude擅自修改其模型规则。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+              "locator": "Anthropic denies that Claude is ‘trained to sabotage work’"
+            }
+          ]
+        },
+        {
+          "text": "Arbus回应称Anthropic未在推理服务阶段降低AI研究类回答质量，但承认在Fable 5上线头两天曾出现过类似失误并已迅速修复。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+              "locator": "Anthropic denies that Claude is ‘trained to sabotage work’"
+            }
+          ]
+        }
+      ]
     },
     "ee3db0cab65f080e": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.npr.org/2026/11/28/g-s1-155837/democratic-attorneys-general-justice-system-texas"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国国家公共广播电台（NPR）报道称，民主党候选人在中期选举中一举夺下佐治亚、艾奥瓦、堪萨斯、俄亥俄和得克萨斯五个原由共和党掌控的州总检察长职位，加之阿拉斯加当选民主党州长拟任命新任总检察长，美国多数州很快将由民主党人出任州级最高执法官，覆盖约七成美国人口。",
+      "guideSources": [
+        {
+          "name": "NPR（US Politics）",
+          "url": "https://www.npr.org/2026/11/28/g-s1-155837/democratic-attorneys-general-justice-system-texas",
+          "locator": "New wave of Democratic attorneys general may reshape the justice system"
+        }
+      ],
+      "sourceUrl": "https://www.npr.org/2026/11/28/g-s1-155837/democratic-attorneys-general-justice-system-texas",
+      "paragraphs": [
+        {
+          "text": "报道称，州总检察长在提起或撤销诉讼方面拥有广泛裁量权，民主党人预计将在经济、环境、堕胎、民权及治安等议题上发起更多法律行动；",
+          "sources": [
+            {
+              "name": "NPR（US Politics）",
+              "url": "https://www.npr.org/2026/11/28/g-s1-155837/democratic-attorneys-general-justice-system-texas",
+              "locator": "New wave of Democratic attorneys general may reshape the justice system"
+            }
+          ]
+        },
+        {
+          "text": "共和党方面人士向NPR坦言，这是共和党自1974年以来在州总检察长选举中遭遇的最差战绩。",
+          "sources": [
+            {
+              "name": "NPR（US Politics）",
+              "url": "https://www.npr.org/2026/11/28/g-s1-155837/democratic-attorneys-general-justice-system-texas",
+              "locator": "New wave of Democratic attorneys general may reshape the justice system"
+            }
+          ]
+        }
+      ]
     },
     "2e4bbe60d3d49c21": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据CNBC报道，美国中央司令部周六在X平台发文，全面否认伊朗海军司令沙赫拉姆·伊拉尼关于战事与航运的多项说法。",
+      "guideSources": [
+        {
+          "name": "CNBC（Politics）",
+          "url": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+          "locator": "U.S. denies Iran claims over USS Abraham Lincoln strike and Hormuz tolls"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+      "paragraphs": [
+        {
+          "text": "此前伊朗塔斯尼姆通讯社援引伊拉尼称，伊军在2月28日战争首日击中了“亚伯拉罕·林肯”号航母、夺回两艘油轮并俘获船上守卫，且美方对通过霍尔木兹海峡的船只收取数百万美元通行费。",
+          "sources": [
+            {
+              "name": "CNBC（Politics）",
+              "url": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+              "locator": "U.S. denies Iran claims over USS Abraham Lincoln strike and Hormuz tolls"
+            }
+          ]
+        },
+        {
+          "text": "中央司令部驳斥称有关描述“纯属捏造”，表示“林肯”号航母打击群从未遇袭并于上月安全返美，同时确认美军及地区伙伴控制霍尔木兹海峡但并未收取通行费。",
+          "sources": [
+            {
+              "name": "CNBC（Politics）",
+              "url": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+              "locator": "U.S. denies Iran claims over USS Abraham Lincoln strike and Hormuz tolls"
+            }
+          ]
+        },
+        {
+          "text": "报道称，美军已对伊朗港口实施海上封锁，并于上周向中东增派第三艘航母“西奥多·罗斯福”号。",
+          "sources": [
+            {
+              "name": "CNBC（Politics）",
+              "url": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+              "locator": "U.S. denies Iran claims over USS Abraham Lincoln strike and Hormuz tolls"
+            }
+          ]
+        }
+      ]
     },
     "3945d0ef44470c01": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB2MHFvd211YWE1eDlxaHphQU10Q00wNU5JOGt4WlprMHh4S2xZcXRFMjNJRXVOaFJLb1ptZ0JZR1pyaGxlOHkyUWNZcWJJTHFmdTd4RnVUTXBvaWRnT2E5Wk5IY3l1Tmp6T1BEOTFXZVpBVTc2QTlhYw?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "高盛中国首席经济学家闪辉在谈到2027年时，对人民币的判断是仍有升值空间。",
+      "guideSources": [
+        {
+          "name": "新浪财经转引高盛观点",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB2MHFvd211YWE1eDlxaHphQU10Q00wNU5JOGt4WlprMHh4S2xZcXRFMjNJRXVOaFJLb1ptZ0JZR1pyaGxlOHkyUWNZcWJJTHFmdTd4RnVUTXBvaWRnT2E5Wk5IY3l1Tmp6T1BEOTFXZVpBVTc2QTlhYw?oc=5",
+          "locator": "高盛首席闪辉预判2027年中国经济：AI不是唯一底牌，人民币有望继续升值 - 新浪财经"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB2MHFvd211YWE1eDlxaHphQU10Q00wNU5JOGt4WlprMHh4S2xZcXRFMjNJRXVOaFJLb1ptZ0JZR1pyaGxlOHkyUWNZcWJJTHFmdTd4RnVUTXBvaWRnT2E5Wk5IY3l1Tmp6T1BEOTFXZVpBVTc2QTlhYw?oc=5",
+      "paragraphs": [
+        {
+          "text": "据新浪财经转述，闪辉也认为支撑中国经济增长的因素并不限于人工智能。这两个判断分别针对汇率和经济增长，都是对未来的分析。",
+          "sources": [
+            {
+              "name": "新浪财经转引高盛观点",
+              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB2MHFvd211YWE1eDlxaHphQU10Q00wNU5JOGt4WlprMHh4S2xZcXRFMjNJRXVOaFJLb1ptZ0JZR1pyaGxlOHkyUWNZcWJJTHFmdTd4RnVUTXBvaWRnT2E5Wk5IY3l1Tmp6T1BEOTFXZVpBVTc2QTlhYw?oc=5",
+              "locator": "高盛首席闪辉预判2027年中国经济：AI不是唯一底牌，人民币有望继续升值 - 新浪财经"
+            }
+          ]
+        }
+      ]
     },
     "f33c3f586d01bb49": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/personal-finance/long-term-care-insurance-is-it-worth-it-d1e9f610?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国的长期护理保险原本要解决一个难题：年纪大了、需要别人照料时，谁来负担费用？",
+      "guideSources": [
+        {
+          "name": "华尔街日报（Markets）",
+          "url": "https://www.wsj.com/personal-finance/long-term-care-insurance-is-it-worth-it-d1e9f610?mod=rss_markets_main",
+          "locator": "Long-Term-Care Insurance Promised Them Peace of Mind. It Became a Nightmare."
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/personal-finance/long-term-care-insurance-is-it-worth-it-d1e9f610?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "据《华尔街日报》报道，多家保险公司起初测算这类保单的支出时出了偏差。曾向投保人承诺的保障与后来面对的成本之间出现了矛盾。",
+          "sources": [
+            {
+              "name": "华尔街日报（Markets）",
+              "url": "https://www.wsj.com/personal-finance/long-term-care-insurance-is-it-worth-it-d1e9f610?mod=rss_markets_main",
+              "locator": "Long-Term-Care Insurance Promised Them Peace of Mind. It Became a Nightmare."
+            }
+          ]
+        }
+      ]
     },
     "94b0866ab88a9d8b": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/world/americans-have-more-riding-on-the-stock-market-than-ever-69846861?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "华尔街日报报道指出，美国民众与股票市场的财务关联已达到空前水平；",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/world/americans-have-more-riding-on-the-stock-market-than-ever-69846861?mod=rss_markets_main",
+          "locator": "Americans Have More Riding on the Stock Market Than Ever"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/world/americans-have-more-riding-on-the-stock-market-than-ever-69846861?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "同篇报道还提及休斯敦一支NFL职业橄榄球队陷入大规模家族纠纷，以及规模约40亿美元的中国二手奢侈品市场动向。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/world/americans-have-more-riding-on-the-stock-market-than-ever-69846861?mod=rss_markets_main",
+              "locator": "Americans Have More Riding on the Stock Market Than Ever"
+            }
+          ]
+        }
+      ]
     },
     "ffd8fc3e8aabeb88": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.npr.org/2026/11/28/nx-s1-6052169/week-in-politics-trumps-thanksgiving-messaging-congress-pre-holiday-to-do-list"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国国家公共广播电台在感恩节期间回顾了特朗普向公众传达的政治信息。",
+      "guideSources": [
+        {
+          "name": "NPR（US Politics）",
+          "url": "https://www.npr.org/2026/11/28/nx-s1-6052169/week-in-politics-trumps-thanksgiving-messaging-congress-pre-holiday-to-do-list",
+          "locator": "Week in Politics: Trump's Thanksgiving messaging; Congress' pre-holiday to-do li"
+        }
+      ],
+      "sourceUrl": "https://www.npr.org/2026/11/28/nx-s1-6052169/week-in-politics-trumps-thanksgiving-messaging-congress-pre-holiday-to-do-list",
+      "paragraphs": [
+        {
+          "text": "节目还把视线转向国会，梳理议员在年底休会前可能推动的事项。它讨论的是议程和前景，尚无某项法案已经通过的结论。",
+          "sources": [
+            {
+              "name": "NPR（US Politics）",
+              "url": "https://www.npr.org/2026/11/28/nx-s1-6052169/week-in-politics-trumps-thanksgiving-messaging-congress-pre-holiday-to-do-list",
+              "locator": "Week in Politics: Trump's Thanksgiving messaging; Congress' pre-holiday to-do li"
+            }
+          ]
+        }
+      ]
     },
     "86dc88a31c8f86ee": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据TechCrunch报道，日本人工智能初创企业Sakana AI联合创始人兼首席执行官David Ha表示，公司即将启动开发的新一代本土基础模型Sawara，核心目标是赋能日本工业、制造业及实体AI，同时在网络安全威胁上升背景下满足本土敏感场景的自主模型需求。",
+      "guideSources": [
+        {
+          "name": "TechCrunch（AI）",
+          "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+          "locator": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national s"
+        }
+      ],
+      "sourceUrl": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+      "paragraphs": [
+        {
+          "text": "Sakana AI计划本月启动Sawara研发，目标于2027年初率先发布小参数版本，随后推出更大规模模型。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+              "locator": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national s"
+            }
+          ]
+        },
+        {
+          "text": "此前该公司已推出多模型编排系统Fugu以及基于Meta和DeepSeek开源权重微调的日语模型Namazu；",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+              "locator": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national s"
+            }
+          ]
+        },
+        {
+          "text": "David Ha称，直接照搬海外开源权重往往带有原研发方倾向，难以完全适配日本企业及本土语境需求。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+              "locator": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national s"
+            }
+          ]
+        }
+      ]
     },
     "03951bb4964bcf36": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据CNBC报道，在美国总统特朗普上周表态将对在海外建设数据中心的美国企业征收高额关税之际，美国本土正面临严峻的建筑技工短缺。",
+      "guideSources": [
+        {
+          "name": "CNBC（Technology）",
+          "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
+          "locator": "AI data center boom strains construction labor across the U.S."
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
+      "paragraphs": [
+        {
+          "text": "美国建筑商和承包商协会（ABC）估算，为跟上人工智能数据中心等项目需求，2026年美国建筑业需净增34.9万名工人。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
+              "locator": "AI data center boom strains construction labor across the U.S."
+            }
+          ]
+        },
+        {
+          "text": "在得克萨斯州阿比林市，OpenAI、甲骨文与软银总投资5000亿美元的“星际之门”（Stargate）等大型数据中心正吸引数千名工人涌入，房车营地和临时住房不断扩建；",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
+              "locator": "AI data center boom strains construction labor across the U.S."
+            }
+          ]
+        },
+        {
+          "text": "当地住宅建筑商称，高薪数据中心项目吸走大量电工、水管工等熟练技工，令本地建筑用工更难且成本走高。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
+              "locator": "AI data center boom strains construction labor across the U.S."
+            }
+          ]
+        }
+      ]
     },
     "3dc3f075e7bb6fd4": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/26da81df-9d4c-48d4-b72b-081090948649?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据金融时报报道，以色列总理内塔尼亚胡向政治对手艾森科特提议组建大联合政府，并提出可由艾森科特先行出任总理、双方轮任。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/26da81df-9d4c-48d4-b72b-081090948649?syn-25a6b1a6=1",
+          "locator": "Netanyahu offers Eisenkot first turn as prime minister in grand coalition bid"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/26da81df-9d4c-48d4-b72b-081090948649?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "报道称，在选举前景不明、执政地位承压的背景下，此举被视为内塔尼亚胡为维系执政所作出的妥协方案。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/26da81df-9d4c-48d4-b72b-081090948649?syn-25a6b1a6=1",
+              "locator": "Netanyahu offers Eisenkot first turn as prime minister in grand coalition bid"
+            }
+          ]
+        }
+      ]
     },
     "b1e4590d6bc3cd23": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.news.cn/world/20261129/e87b04269c114d7a9bd33f880ce28027/c.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据新华社转引以色列媒体，艾森科特和看守政府总理内塔尼亚胡于11月29日在特拉维夫见面。",
+      "guideSources": [
+        {
+          "name": "新华社（新华国际）",
+          "url": "https://www.news.cn/world/20261129/e87b04269c114d7a9bd33f880ce28027/c.html",
+          "locator": "艾森科特与内塔尼亚胡面谈组阁可能性"
+        }
+      ],
+      "sourceUrl": "https://www.news.cn/world/20261129/e87b04269c114d7a9bd33f880ce28027/c.html",
+      "paragraphs": [
+        {
+          "text": "会谈的议题是双方能否合作组建联合政府。当时披露的进展是各方展开谈判，公开消息没有宣布共同组阁完成。",
+          "sources": [
+            {
+              "name": "新华社（新华国际）",
+              "url": "https://www.news.cn/world/20261129/e87b04269c114d7a9bd33f880ce28027/c.html",
+              "locator": "艾森科特与内塔尼亚胡面谈组阁可能性"
+            }
+          ]
+        }
+      ]
     },
     "70ef22314c630158": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/7b8a9115-6d0a-4678-ac78-7fda5b8b7217?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "《金融时报》报道，中国正在推进全国性绿色电力实时交易市场的建设。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/7b8a9115-6d0a-4678-ac78-7fda5b8b7217?syn-25a6b1a6=1",
+          "locator": "China’s green energy trading revolution"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/7b8a9115-6d0a-4678-ac78-7fda5b8b7217?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "这个市场拟让太阳能、风能发出的电按实时市场条件成交。报道所说的降低煤炭消费比重，是建设这项市场机制想达到的目标。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/7b8a9115-6d0a-4678-ac78-7fda5b8b7217?syn-25a6b1a6=1",
+              "locator": "China’s green energy trading revolution"
+            }
+          ]
+        }
+      ]
     }
   }
 }

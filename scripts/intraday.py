@@ -27,6 +27,30 @@ def save_json(path, data):
     temporary.replace(path)
 
 
+def recent_feeds(data, day):
+    """Load the current and two preceding editions for cross-day source attribution."""
+    feeds, prior = {}, []
+    for offset in (2, 1, 0):
+        key = (day - timedelta(days=offset)).isoformat()
+        if offset:
+            edition = read_json(data / "editorial" / f"{key}.json") or read_json(data / "issues" / f"{key}.json")
+            if not edition:
+                continue
+        feeds[key] = read_json(data / "updates" / f"{key}.json",
+                               {"date": key, "updatedAt": "", "events": [], "sourceAdditions": {}})
+        if offset:
+            prior.extend(dict(s, issueDate=key) for s in edition["events"] + feeds[key]["events"])
+    return feeds, prior
+
+
+def save_changed_feeds(data, feeds, before, at):
+    for key, sheet in feeds.items():
+        if before[key] != json.dumps(sheet, sort_keys=True):
+            sheet["updatedAt"] = at
+            sheet["events"].sort(key=lambda s: s["published"], reverse=True)
+            save_json(data / "updates" / f"{key}.json", sheet)
+
+
 def sources(story):
     return story.get("sources") or [dict(story["authority"], publishedAt=story.get("published", ""))]
 
@@ -405,7 +429,25 @@ def collect(first, end, seen):
     return sorted(valid.values(), key=lambda s: s["published"])
 
 
-def scan(now, cache_path):
+def cloud_decisions(votes, batch, known, day):
+    """Match cloud reviews by canonical URL and run the same evidence checks as API reviews."""
+    records = {s["id"]: _known_record(s) for s in known if s.get("section") != "A3" and not s.get("research")}
+    decisions = {}
+    for i, article in enumerate(batch):
+        pair = votes.get(article["url"], {})
+        if not isinstance(pair, dict):
+            raise ValueError("云端复核稿格式无效")
+        first, second = pair.get("first"), pair.get("second")
+        if first is None or second is None:
+            decisions[i] = {"relation": "pending"}
+            continue
+        if not all(isinstance(row, dict) and row.get("relation") in RELATIONS for row in (first, second)):
+            raise ValueError("云端复核稿缺少有效的关系判定")
+        decisions[i] = _publication_decision(first, second, article, known, records, day)
+    return decisions
+
+
+def scan(now, cache_path, *, export_path=None, cloud_votes=None):
     day = now.date().isoformat()
     morning_path = PUBLIC_DATA / "issues" / (day + ".json")
     raw = read_json(morning_path)
@@ -418,20 +460,8 @@ def scan(now, cache_path):
     if end <= cutoff:
         print("尚未到本期截稿时间")
         return
-    def get_feed(key):
-        return read_json(PUBLIC_DATA / "updates" / (key + ".json"),
-                         {"date": key, "updatedAt": "", "events": [], "sourceAdditions": {}})
-    feed = get_feed(day)
-    feeds = {day: feed}
-    prior = []
-    for offset in (2, 1):
-        key = (now.date() - timedelta(days=offset)).isoformat()
-        archive = read_json(PUBLIC_DATA / "editorial" / (key + ".json"))
-        if archive is None:
-            archive = read_json(PUBLIC_DATA / "issues" / (key + ".json"))
-        if archive:
-            feeds[key] = get_feed(key)
-            prior.extend(dict(s, issueDate=key) for s in archive["events"] + feeds[key]["events"])
+    feeds, prior = recent_feeds(PUBLIC_DATA, now.date())
+    feed = feeds[day]
     old = {key: json.dumps(sheet, sort_keys=True) for key, sheet in feeds.items()}
     morning = edition["events"]
     cache = read_json(cache_path, {})
@@ -439,12 +469,22 @@ def scan(now, cache_path):
     known_urls = {ref["url"] for story in prior + raw["events"] + morning + feed["events"] for ref in sources(story)}
     known_urls.update(ref["url"] for sheet in feeds.values() for refs in sheet["sourceAdditions"].values() for ref in refs)
     candidates = collect(cutoff, end, known_urls | checked)
-    config = detect_llm_config()
+    if export_path is not None:
+        save_json(export_path, {"asOf": now.isoformat(), "firstInstructions": SYSTEM, "reviewInstructions": REVIEW_SYSTEM,
+                                "known": [_known_record(s) for s in prior + morning + feed["events"] if s.get("section") != "A3"],
+                                "candidates": [dict(_evidence(item, i), url=item["url"]) for i, item in enumerate(candidates)]})
+        print(f"已导出 {len(candidates)} 条待核候选")
+        return
+    if cloud_votes is not None:
+        absent = set(cloud_votes) - {item["url"] for item in candidates} - known_urls - checked
+        if absent:
+            raise ValueError(f"{len(absent)} 条云端复核稿未能与本次真实来源或已处理稿件匹配")
+    config = detect_llm_config() if cloud_votes is None else None
     reviewed = []
     for item in candidates:
         # A named, already verified flagship can be carried verbatim during a model outage.
         decision = item.get("newsJudgment") or judgment(item)
-        if not decision["required"]:
+        if cloud_votes is not None or not decision["required"]:
             reviewed.append(item)
             continue
         known = prior + morning + feed["events"]
@@ -454,14 +494,15 @@ def scan(now, cache_path):
         target = feeds.get(previous.get("issueDate"), feed) if previous and match["relation"] == "same" else feed
         integrate(target, morning, story, match["relation"], previous, major=True)
         checked.add(item["url"])
-    if reviewed and not config and len(reviewed) == len(candidates):
+    if reviewed and cloud_votes is None and not config and len(reviewed) == len(candidates):
         raise RuntimeError("日间采编需要已配置的云端模型；本次保持上次已发布的数据")
-    candidates = reviewed if config else []
+    candidates = reviewed if config or cloud_votes is not None else []
     try:
         for start in range(0, len(candidates), 6):
             batch = candidates[start:start + 6]
             known = prior + morning + feed["events"]
-            decisions = edit_batch(config, batch, known, issue_date=day)
+            decisions = (cloud_decisions(cloud_votes, batch, known, day) if cloud_votes is not None
+                         else edit_batch(config, batch, known, issue_date=day))
             known_by_id = {s["id"]: s for s in known}
             for i, item in enumerate(batch):
                 row = decisions[i]
@@ -492,11 +533,7 @@ def scan(now, cache_path):
                 integrate(target, morning, story, relation, previous, major=row.get("major") is True)
                 checked.add(item["url"])
     finally:
-        for key, sheet in feeds.items():
-            if old[key] != json.dumps(sheet, sort_keys=True):
-                sheet["updatedAt"] = now.isoformat(timespec="minutes")
-                sheet["events"].sort(key=lambda s: s["published"], reverse=True)
-                save_json(PUBLIC_DATA / "updates" / (key + ".json"), sheet)
+        save_changed_feeds(PUBLIC_DATA, feeds, old, now.isoformat(timespec="minutes"))
         save_json(cache_path, {"reviewVersion": 2, day: sorted(checked)})
     print(f"{day} 核查 {len(candidates)} 篇候选，截至本次有 {len(feed['events'])} 条日间进展")
 
@@ -505,9 +542,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--as-of", help="ISO timestamp with time zone, for a delayed cloud trigger")
     parser.add_argument("--cache", type=Path, default=Path("logs/intraday-seen.json"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--export-review", type=Path, help="导出只读巡查材料给云端 GPT 编辑")
+    mode.add_argument("--review", type=Path, help="重查实际来源并导入同一时点的云端初审及复核结果")
     args = parser.parse_args()
     load_dotenv()
     moment = datetime.fromisoformat(args.as_of.replace("Z", "+00:00")) if args.as_of else datetime.now(SHANGHAI)
     if moment.tzinfo is None:
         parser.error("--as-of 需要时区")
-    scan(moment.astimezone(SHANGHAI), args.cache)
+    votes = None
+    if args.review:
+        packet = read_json(args.review)
+        if not isinstance(packet, dict) or not isinstance(packet.get("votes"), dict) or not isinstance(packet.get("asOf"), str) or not args.as_of:
+            parser.error("--review 需要 --as-of 以及带 asOf、votes 的 JSON")
+        if datetime.fromisoformat(packet["asOf"].replace("Z", "+00:00")) != moment:
+            parser.error("云端复核稿与本次巡查时点不一致")
+        votes = packet["votes"]
+    scan(moment.astimezone(SHANGHAI), args.cache, export_path=args.export_review, cloud_votes=votes)

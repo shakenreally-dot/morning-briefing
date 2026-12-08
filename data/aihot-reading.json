@@ -1,0 +1,657 @@
+{
+  "hknqa4a6he7eogo0c6113vbmf": {
+    "paragraphs": [
+      "一家游戏公司要把日文对话翻成英文，以前可以下载 PLaMo 模型，在自己的机器上运行。Preferred Networks 在 11 月 5 日公开了四种规模的模型，方便开发者根据设备和速度取舍。",
+      "12 月 8 日，公司把其中的 80 亿参数版本接入在线服务。应用可以把原文和目标语言发给日本的服务器，再取回译文。自己没有图形处理器的团队，也能把这项翻译功能嵌入产品。服务覆盖日语、英语等 53 种语言。",
+      "公司将价格列为每百万输入 token 66 日元、每百万输出 token 275 日元，原文和译文分别计费。公司所称的“三十分之一”是它与常用海外翻译接口的比较。到 2027 年 1 月 31 日，试用额度约为每天 200 万字符，另有每分钟约 8 万字符的上限。"
+    ],
+    "sources": [
+      {
+        "name": "Preferred Networks · 12 月 8 日产品公告",
+        "url": "https://translate.preferredai.jp/news/20261208-plamo3-translate-api/",
+        "locator": "料金；2027年1月31日まで無償でご利用いただけます"
+      },
+      {
+        "name": "Preferred Networks · 11 月 5 日模型发布",
+        "url": "https://www.preferred.jp/en/news/pr20261105",
+        "locator": "It is available in four sizes"
+      },
+      {
+        "name": "PLaMo 翻译接口文档",
+        "url": "https://docs.dev.plamo.preferredai.jp/ja/translate",
+        "locator": "target_lang"
+      }
+    ]
+  },
+  "f24tjrazygquprqcrny55k7ih": {
+    "paragraphs": [
+      "英国人工智能安全研究所想知道，聊天模型能在多大程度上改变人的想法和行动。研究团队回顾了两年间涉及八万多名参与者的数十项实证研究，考察模型与人建立联系、推测个人信息、理解意图、说服对方及隐藏身份的能力。",
+      "在部分短时文字对话实验中，模型说服人改变看法的效果超过人类专家。另一些模拟实验显示，模型能从参与者的言行推测未明说的信息。研究团队提醒，多数证据来自有报酬的受控实验，现实中人会怎样回应，还取决于具体情境。"
+    ],
+    "sources": [
+      {
+        "name": "英国 AI Security Institute",
+        "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+        "locator": "over 80,000 participants；controlled studies with paid participants"
+      }
+    ]
+  },
+  "n9ivcfclfbz7ucgt379yy4qzi": {
+    "paragraphs": [
+      "会用编程助手的人可能原本就更常写论文。为了分清工具本身的作用，研究者从还没采用编程助手的定量社会科学研究人员中，随机给 400 人两个月的 Claude Code 使用权，另设对照组，跟踪半年。",
+      "获得使用权的一组更常把 AI 用于清洗数据、分析和检验结果是否稳健，新启动的实证研究项目比对照组多 14%。但在这半年里，两组已投稿或公开的论文数量相近，自动评分器给出的质量分数也相近。研究者在问卷中指出，能否拿到数据、能否写完论文，仍会影响研究进度。"
+    ],
+    "sources": [
+      {
+        "name": "Anthropic · 研究原文",
+        "url": "https://www.anthropic.com/research/social-science-rct",
+        "locator": "started 14% more empirical research projects；data availability and writing"
+      }
+    ]
+  },
+  "hn1zhutmbcpt8d4me3s1155nh": {
+    "paragraphs": [
+      "让 AI 完成一项软件开发任务，过程中可能要读文件、跑测试、处理报错。GitHub 的 Copilot Fusion 会逐步决定用哪个模型。简单的步骤可以交给较省钱的模型，难点可以交给能力更强的模型或再找其他模型复核。",
+      "GitHub 将此前的研究预览开放给所有 Copilot 套餐，用户可选三个工作强度。官方列举了三种执行方式：一个模型独立处理、便宜模型先试再升级，以及一个模型起草后请其他模型评阅。",
+      "标题中的成本对比来自特定测评。GitHub 给出的条件是 12 月 4 日的 Artificial Analysis 编码智能体榜、命令行里的 Fusion Max，对比对象为启用最高强度 Opus 5.5 的 Claude Code。单项任务成本约为对方三分之一，套餐优惠与促销折扣未计入。"
+    ],
+    "sources": [
+      {
+        "name": "GitHub · Copilot Fusion 发布说明",
+        "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+        "locator": "One workflow per turn；Costs use list API pricing"
+      }
+    ]
+  },
+  "eekcf18ngib653b02wbk1r3me": {
+    "paragraphs": [
+      "同一份天气预报覆盖的区域里，山脊可能有更强的风，低洼处可能更冷。艾伦人工智能研究所发布的 Vernier 利用气象站观测和卫星提供的地表信息，学习地形如何改变局部天气。",
+      "它把美国国家海洋和大气管理局对未来两天的预报细化到边长 100 米的网格，给出美国本土及邻近加拿大、墨西哥地区的风、气温和露点等估计。每个位置还能显示一组可能结果，让读者知道预测有多大不确定性。",
+      "团队已公开代码与模型权重，把这次发布定位为早期研究版本。网格细化表示可以展示更细的空间差别，某一街区的实况仍需当地观测验证。"
+    ],
+    "sources": [
+      {
+        "name": "Ai2 · Vernier 研究发布",
+        "url": "https://allenai.org/blog/weather-downscaling",
+        "locator": "100-meter squares；early research release"
+      }
+    ]
+  },
+  "akb92r29d71pr0h6pi4b90j6w": {
+    "paragraphs": [
+      "Goodfire 为开放权重模型 Kimi K3.1 Pro 发布了一组安全监控器。模型处理一段输入时，许多数值会随计算而变化；研究人员训练小型检测器，读取这些内部信号，寻找可疑行为。",
+      "系统先用较轻的检测器筛查，再让更强的模型复核被标记的部分。团队评估的行为包括滥用、越权操作以及被外来指令干扰。Goodfire 还公布了 FAR.AI 在特定测试中的评估结果，结论适用于所测试的模型和条件。"
+    ],
+    "sources": [
+      {
+        "name": "Goodfire · Kimi 安全监控研究",
+        "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+        "locator": "first stage in a monitor cascade；Red-teaming and evaluation results"
+      }
+    ]
+  },
+  "t5l043l0vfow119a7gmgd4dcs": {
+    "paragraphs": [
+      "英伟达在 2019 年提出收购 Mellanox。后者的设备负责让不同服务器里的图形处理器传输数据，联网能力会影响一组芯片能否协作训练大模型。TechCrunch 报道，中方监管机构审查收购时，英伟达作出了涉及关键技术所在地的非公开承诺。",
+      "几年后，DeepSeek 在其技术报告中描述了用高速互联设备弥补芯片通信带宽不足的做法。美国议员质询黄仁勋后，这项收购承诺与美国出口规则之间的关系受到关注。报道提到的是潜在违规问题，认定责任还需要进一步证据。"
+    ],
+    "sources": [
+      {
+        "name": "TechCrunch：AI（RSS）",
+        "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+        "locator": "nonpublic agreement；InfiniBand"
+      },
+      {
+        "name": "AIHOT · 精选导读",
+        "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+        "locator": "AI 导读、推荐理由"
+      }
+    ]
+  },
+  "q9azxqxg4bpkm5w589ez7ow13": {
+    "paragraphs": [
+      "加拿大 Tumbler Ridge 校园枪击案后，受害者及其家属向 OpenAI 提起诉讼。一项争议是，聊天机器人服务商在发现危险信号后，对可能受害的人负有哪些义务。",
+      "TechCrunch 报道，12 月 7 日公开的文件披露了 OpenAI 要求法院驳回案件的理由。公司主张，它没有就当事人与 ChatGPT 的互动向警方报警的法律义务。这是诉讼一方的主张，须由法院审理。",
+      "另一项裁定涉及哪些材料可以公开。法官允许包含相关聊天记录的部分诉讼文件公开，同时保留特定删节。公开记录与裁定公司是否应当承担责任，分别属于不同的法律问题。"
+    ],
+    "sources": [
+      {
+        "name": "TechCrunch：AI（RSS）",
+        "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+        "locator": "unredacted court filings；limited redactions"
+      },
+      {
+        "name": "AIHOT · 精选导读",
+        "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
+        "locator": "AI 导读、推荐理由"
+      }
+    ]
+  },
+  "kxef0jx6pfcpc567rswg6ftfh": {
+    "paragraphs": [
+      "开发者用 Claude Code 改代码时，有时会在同一个错误上反复尝试。Anthropic 的 Ado Kukic 介绍，开发者可以另选一个模型充当顾问，由处理任务的主模型在选方案、反复出错或准备收工时请它复核。",
+      "顾问收到此前的对话、工具调用以及运行结果，再给出建议。主模型可以核对建议与测试证据；按作者介绍，开发者也可以展开查看顾问说了什么。这样既能追溯复核意见，也能保留原来的工作记录。"
+    ],
+    "sources": [
+      {
+        "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+        "url": "https://x.com/adocomplete/status/2129993310014222790",
+        "locator": "advisor；完整对话和工具调用结果"
+      },
+      {
+        "name": "AIHOT · 精选导读",
+        "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+        "locator": "AI 导读、推荐理由"
+      }
+    ]
+  },
+  "dmhlwljx5oikwp2p46y9l0618": {
+    "paragraphs": [
+      "一个软件项目如果一直在原方案上微调，可能很难找到更大的改进。数字生命卡兹克分享了一种提问方式：先要求 AI 思考远超当前水平的目标，让它重新考虑系统该怎么设计。“100 倍”是提示中的目标设定。",
+      "作者以维护 AIHOT 为例，把探索、核验、实现分开交给模型。他让 Gemini 提设想，让 Claude 对照原始代码和数据检查，再用 Codex 实施，最后合并了九个改动请求。他也提到探索阶段会出现看似合理的错误，方案需要独立核对后再采用。"
+    ],
+    "sources": [
+      {
+        "name": "公众号：数字生命卡兹克",
+        "url": "https://mp.weixin.qq.com/s/1Ba9eTDe6_FeLZMoarSNqQ",
+        "locator": "100倍优化Prompt；Gemini"
+      },
+      {
+        "name": "AIHOT · 精选导读",
+        "url": "https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618",
+        "locator": "AI 导读、推荐理由"
+      }
+    ]
+  },
+  "txllhzwnsay4lsbmta5mk1f3t": {
+    "title": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法",
+    "summaryHash": "c7e96b708daf05ff",
+    "context": "团队先问业务部门“哪件事值得交给智能体”，再决定怎样开发。试运行之后还要评价结果、部署并维护。这篇文章介绍的是工程团队交付客户项目时的步骤。",
+    "paragraphs": [
+      "企业用几天就能做出一个能演示的 AI 助手，真正让它经手客户工单却需要更久。Anthropic 的部署工程师说，他们和客户一起做项目时，常在后期才发现系统权限没开通、业务人员和工程师的验收标准也不一致。",
+      "团队把流程整理为五个阶段、十三个步骤。先确定哪项工作值得自动化，再问清现在由谁做、做到什么程度才算合格。原型完成后，可以让人和智能体同时处理真实案例，暂时只记录智能体的结果，由业务专家比较差异。",
+      "发现的错误变成下次必须通过的测试。上线前由负责人依据这些结果作决定，之后继续测量并逐步调整人工复核量。企业得到的是一套分工和检验的方法，具体何时能交给机器，要靠自己的案例证明。"
+    ],
+    "sources": [
+      {
+        "name": "Anthropic · 企业部署工程团队的指南",
+        "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+        "locator": "10 Run in production shadow mode；13 Maintain the agent"
+      }
+    ]
+  },
+  "xia13y0ms9jadbm3mq2zyy0rp": {
+    "title": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量",
+    "summaryHash": "f05e6fba58b6f0a9",
+    "context": "这里的“一轮”是程序与模型交换信息的一次往返。账本任务的十项隐藏测试检验了程序能否完成规定动作，而真实会话的中位费用回答的是另一件事：开发者通常为这类会话花多少钱。",
+    "paragraphs": [
+      "给 AI 编程助手同一个任务，开发者关心两件事：它能不能把程序写对，最后的账单是多少。OpenRouter 先从平台上 10 至 49 轮对话的真实会话估算花费。DeepSeek V4.1 Flash 的中位数为 0.027 美元，Claude Haiku、Sonnet 和 Opus 的对应版本分别为 0.043、0.53 和 1.33 美元。",
+      "平台接着给五个模型同一项账本编程任务，用事先藏起来的十个测试检查结果。五个模型两次都全部通过。这个例子说明，要求清楚且能自动验收的活儿，用较低价格的模型也可能完成。它只有一种任务；现实会话的工作内容也各不相同，费用比较还受使用时段和端点价格影响。"
+    ],
+    "sources": [
+      {
+        "name": "OpenRouter · 会话费用与同题实验",
+        "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/",
+        "locator": "10 to 49 turns；our ledger task"
+      }
+    ]
+  },
+  "meyifrvongrxyvq6jmpjyxhtx": {
+    "title": "Anthropic 员工讲解 Claude 聊天内交互式可视化的用法",
+    "summaryHash": "027fed06f1389101",
+    "context": "例如，用户可以先上传一份表格，再让 Claude 画图并添加滑块。图中的控件能改变显示内容，读者可以在同一段对话里接着探索数据。"
+  },
+  "esdmdcb323qh4itvayb0zzlpp": {
+    "title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成",
+    "summaryHash": "34a92152bb2c8eb4",
+    "context": "这个检查发生在 Claude 准备停止工作时。要判断目标是否达成，模型需要从对话里找到可以核实的证据。“所有测试都已通过”就比“把它做好”更容易判断。"
+  },
+  "ld81vvm5nmclj5b1cr9tebahi": {
+    "title": "Anthropic 演示 Advent of Claude 第5天：让 Artifacts 直接调用 Claude",
+    "summaryHash": "a927f4f524b43eeb",
+    "context": "Artifact 是对话中生成的独立页面。演示的变化是，页面本身还可以向模型提问：例如练习页面收到学生的回答后，可以即时生成下一道问题。"
+  },
+  "ujdegcwcs84zpwby1npilkvrb": {
+    "title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点",
+    "summaryHash": "d2141dca3b21ec90",
+    "context": "两家公司把发现通报给有关部门，并把迁移防护的计划提前到 2027 年上半年。联合声明区分了底层数学审查与公众面临的即时风险，也明确说明美国 NIST 的后量子标准是否受影响。"
+  },
+  "sqbb92hcs1b2frvp8i677ffej": {
+    "title": "英伟达向SEC提交延迟申报通知，披露内控缺陷与合规复查",
+    "summaryHash": "3779ceacb6ae9019",
+    "context": "美国上市公司通常按季向监管机构提交财务报告。延期通知解释了为什么本期报告无法按原定日期交出。其中列出的调查事项和公司预计补交的日期，还需与之后正式提交的报告对照。"
+  },
+  "gg2sz2b9b034enbcgwnhtjry2": {
+    "title": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密",
+    "summaryHash": "a7aa644ec0fc0b2d",
+    "context": "密钥交换是一段加密通信开始时双方建立密钥的过程。Replit 表示，它把新的保护方式部署到平台托管的应用，使用者无需逐个改动。内部系统升级和扫描器更新仍属于后续安排。"
+  },
+  "ykpqhx2alv7ss0vxgwg92i9ez": {
+    "title": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标",
+    "summaryHash": "0262b88d020ad441",
+    "context": "一家公司可以拥有大量活跃用户，却只有一部分用户付费。报道中的调整改变了管理层评价增长的口径：未来收入折算到当下有多少价值，会比单独统计使用人数更受重视。这里的信息来自媒体对内部备忘录的报道。"
+  },
+  "rdickp8zooc1r408faowh23p6": {
+    "title": "SemiAnalysis 分析美国会听证后中美 AI 芯片政策升级与走私数据",
+    "summaryHash": "6963bbed43d3ad8e",
+    "context": "这项分析比较了贸易伙伴分别申报的进口和出口金额，并据差额推算服务器单价。统计差异可以提出需要调查的问题。对走私规模的估算仍依赖货物分类、价格和路径等假设。"
+  },
+  "ylb7j6indgsy8gdhk42eb28qu": {
+    "title": "Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上",
+    "summaryHash": "208397abc1c64231",
+    "context": "每连接一个工具，模型往往要先读懂工具名称、用途和参数，这些说明也会占用对话空间。作者的办法是先提供检索能力，需要某个工具时再载入其定义。实际节省比例会随工具数量变化。"
+  },
+  "chy1pqqfkaza4gi6mqhzrbuaj": {
+    "title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力",
+    "summaryHash": "69e528be0d9f665f",
+    "context": "很多基准只问模型能否给出答案。这里的任务来自机器学习研究，团队准备了多个参考做法，并把负责出题的部分与评分程序分开，检验智能体能否完成研究过程中的实际工作。"
+  },
+  "arkg6payphdrjnlot6nq4h5bp": {
+    "title": "Amazon 发布 Chronos-3：用自然语言引导时间序列预测",
+    "summaryHash": "b42c71d0e5b153b5",
+    "context": "时间序列是按时间排列的观测值，例如每天的用量。Chronos-3 可以同时接收一段文字，让预测时考虑数字本身没有交代的背景。排名和提升幅度来自报道列出的特定评测。"
+  },
+  "oc3bmsuf0nogeb0ov3mvxmhha": {
+    "title": "Recraft 实测 FLUX 3.1 Image：与 FLUX 3 Image 和 Recraft V4.1 Pro 对比",
+    "summaryHash": "1852c85be9da6cbf",
+    "context": "三种模型收到同一组要求，读者可以直接比较它们画出的细节，再看修改已有图片时能否保留其余内容。八道提示能展示差别，样本范围也限定了结论适用的场景。"
+  },
+  "gy26m1p5q53urk3m8f1sef2oy": {
+    "title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷",
+    "summaryHash": "3e58c595095de0a5",
+    "context": "预训练损失衡量模型预测训练文本的误差。讨论的核心是，监管者能否仅凭这条曲线判断模型能力提升了多少。Kaplan 主张结合多项指标，并拿出公司内部数据说明原因。"
+  },
+  "lthd6hlvvmt4m5lwj248kgdrk": {
+    "title": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法",
+    "summaryHash": "9cb1a4339b434e73",
+    "context": "有些流程条件可以直接写成程序，例如文件是否存在。另一些需要理解文字，例如说明是否充分。作者展示了在流程节点上让一个小模型判断文字条件，并返回是否通过及其理由。"
+  },
+  "xt73x4j0koi73h7h0za1i4rah": {
+    "title": "Comfy Agent 现已在本地 ComfyUI Desktop 可用",
+    "summaryHash": "ae9edc05f8f63f7a",
+    "context": "多项图像处理步骤可以在 ComfyUI 中串成一个工作流。桌面版用户现在可以用本机模型和显卡执行这些步骤。计算在本地发生，与智能体聊天使用在线模型，两部分的计费方式不同。"
+  },
+  "o8y09hlmr0s8g7j8bce9lnqhg": {
+    "title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise",
+    "summaryHash": "255e0df9dcccc71a",
+    "context": "这份协议面向加州符合条件的政府机构。月度席位费与按用量收取的费用是两种不同支出，前者获免不代表使用量也全部免费。机构需按公告所述流程申请接入。"
+  },
+  "m9d6jt4ft6bvmh6x21eopef12": {
+    "title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver",
+    "summaryHash": "1267125a5e29500e",
+    "context": "这里同时公开了模型、题目和一套组织证明工作的系统。读者可以分别核查某一道题的证明过程，以及模型在整套题上的一次作答成功率。这两种证据能回答不同问题。"
+  },
+  "ba11d27bcgmgsm9xksm1x4zhm": {
+    "title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%",
+    "summaryHash": "219023d697d3da26",
+    "context": "年化收入是把某一时点的收入速度换算成年率。报道称的 500 亿美元与公司内部预测使用的是这一口径，不能直接当作当年已实现的全年营收。数据来自知情人士。"
+  },
+  "bqy7fgy3szg6ibqtwh6df2eap": {
+    "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持",
+    "summaryHash": "e3a359ef23b8ae17",
+    "context": "“发布当天支持”指模型刚发布时，开发者就能用 vLLM 运行它。报道列出的显卡与加速器范围、长文本优化和部署说明，关系到已有机器能否直接用上这款模型。"
+  },
+  "qstci8ya2akqdfr6xtc3nynqa": {
+    "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+    "summaryHash": "96ce117e7b431c7f",
+    "context": "“多模态”表示同一模型可以处理文字、图片和视频。它采用混合专家结构，每处理一个文字片段只用到部分参数，因此总参数和每一步实际参与计算的参数是两个数。"
+  },
+  "ih2qaor2jm39ytx1whcloy0cc": {
+    "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省",
+    "summaryHash": "e5d05ea7e67085f1",
+    "context": "同一个编码程序可以调用不同模型。排名先统计各程序在 OpenRouter 平台消耗了多少文字单位，再比较一次会话花多少钱，因此用量最多、单次最便宜和完成任务最好是三种不同的衡量方式。"
+  },
+  "g7wvhko57mnad1e9ywaio0he8": {
+    "title": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史",
+    "summaryHash": "d32c18b3c99add98",
+    "context": "跨会话记忆要解决的是：用户下次回来时，助手能否找回上次说过的事实。完整保留对话比较费钱，摘要笔记则更短。“追平”指在这组人工构造的会话和问题上得到相近得分。"
+  },
+  "uepa6z2ds4czrd90eom9kg1c1": {
+    "title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现",
+    "summaryHash": "2b4de7055815698e",
+    "context": "这里的工程难点是如何让庞大的模型装进现有设备并持续生成文字。技术报告描述了减少部分计算、把部分存储移到固态硬盘的做法。文中吞吐数来自特定芯片和测试条件。"
+  },
+  "rqewu49razhy8anz26keaq4s8": {
+    "title": "Factory 开源 migrate-post-quantum 技能，用 AI Agent 审计并迁移到后量子密码",
+    "summaryHash": "e81b68671f6c3579",
+    "context": "老系统常在多个业务模块里使用密码组件，维护者首先要知道哪些地方需要更新。这个开源工具将盘点、排序和提出改动建议连起来，迁移建议仍能在合并代码前接受审阅。"
+  },
+  "l1hqmz7nuxxq8l3uj5v269hbx": {
+    "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟",
+    "summaryHash": "1c159fcac5e53b2f",
+    "context": "交互式视频需要尽快看到下一帧。Apple 团队把总耗时拆开测量，发现把中间表示还原为画面、更新缓存都占了较大比重，于是从这些环节着手降低等待时间。"
+  },
+  "umsqqc2wuh2pgsuzsb9xurilm": {
+    "title": "Linear 推出 Documents 文档功能",
+    "summaryHash": "ab905b7fbc9d7e84",
+    "context": "一般项目文档会随项目归档，公司手册等资料却需要长期维护。新功能把文档设成独立对象。员工和有权限的智能体可以查找、编辑和查看历史版本。"
+  },
+  "o9epz1qd7r5pnyofxefkmab9f": {
+    "title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查",
+    "summaryHash": "c46ded7b197228ce",
+    "context": "只看模型写出来的解释，研究者可能漏掉没有表述出来的决策过程。团队因此提高了直接观察内部信号的优先级，希望在行为已经出现之前发现需要复查的情况。"
+  },
+  "k484dos1zae0nszd44tmmxtjy": {
+    "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析",
+    "summaryHash": "de46460634980214",
+    "context": "研究人员在减少轮数的简化版本上比较不同分析方法。弱化版本便于检验数学工具推进了多远，这一结果的适用范围也由测试对象决定。它不能直接推出完整算法已失效。"
+  },
+  "iz0m4664piqiidm3oegom9cct": {
+    "title": "Anthropic 发布 2026 美国中期选举期间 Claude 使用回顾",
+    "summaryHash": "21c4f52342cf7ad1",
+    "context": "报告先看用户在平台上讨论什么，再单独统计违规使用情况。选举周的对话比例来自 Claude.ai 的美国样本，因此适合了解这个平台的使用方式，不能直接代表全体选民。"
+  },
+  "xvlhbknjgzhvl3zpfxr3qsa0t": {
+    "title": "Cognition 完成 30 亿美元融资，估值达 780 亿美元",
+    "summaryHash": "e4207896cfef6ed8",
+    "context": "Cognition 开发编码助手 Devin。融资额是投资人本轮投入的钱。估值则是交易给公司整体标出的价值。公告中的业务增长数据提供了讨论这笔投资背景的另一种依据。"
+  },
+  "tjd9bbn0m2du6kv0uu4lx4hcs": {
+    "title": "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型",
+    "summaryHash": "5cd8e3a5e578ce0e",
+    "context": "生成图片的等待时间会随输出尺寸变化，官方分别给出一百万像素和一千六百万像素的速度。Elo 排名来自比较结果，反映评测条件下的相对位置，和实际出图速度是两种指标。"
+  },
+  "se5rte1whdam0v3yy699kskjz": {
+    "title": "Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现",
+    "summaryHash": "184453bc3b4a57f1",
+    "context": "这套评测请不同组织用各自真实业务里的任务测试模型。医院、销售或软件团队面对的问题不同，按领域查看表现，往往比把所有工作压成一个总分更有意义。"
+  },
+  "naglf45177cbsywvvtc98aeq8": {
+    "title": "Google 发布 MedGemma 2 开源医疗模型，基于 Gemma 4 原生支持工具调用",
+    "summaryHash": "ae9f2af29d352f06",
+    "context": "结构化函数调用让模型可以按约定格式请求其他软件执行操作，随后再处理返回结果。MedGemma 2 面向开发者搭建这类医疗软件。具体临床用途仍需按自己的场景验证。"
+  },
+  "p9wcv8c5kykn1w3ua1xu01ij0": {
+    "title": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言",
+    "summaryHash": "a3ddaac71e21d3f7",
+    "context": "语音转写是把录音变成文字。关键词偏置让识别器在遇到相似发音时更注意指定的专有名称。按每小时音频计价，依据的是录音长度，而机器处理这段录音的耗时另算。"
+  },
+  "dc1hnvve5qwfme72tu6bjuwdh": {
+    "title": "Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫",
+    "summaryHash": "d4fd0de87d0c5f39",
+    "context": "听证会把两类问题放在一起：产品是否经由中间商流出，以及公司是否知道相关销售。报道记录议员的质询和黄仁勋的回应，正在调查的事项仍应与当事人的说法分别看待。"
+  },
+  "dkcn21py7fowx9fcu7elnyfor": {
+    "title": "Ai2 发布开源视觉语言模型 Molmo 3，带来 3D 理解与空间定位能力",
+    "summaryHash": "ee096280d30f2d93",
+    "context": "识别一张照片里有什么，和判断某物在三维空间的什么位置，是两件不同的任务。Ai2 的新系列把空间定位加入原有视觉理解能力，并开放训练资源以便同行核查。"
+  },
+  "ggjutsnq1o0mtfu2i441hgt6i": {
+    "title": "MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文",
+    "summaryHash": "fa30f2641fbc4ea9",
+    "context": "总参数表示模型保存了多少权重。激活参数表示处理一个文字片段时实际用到多少。M4 的架构把两者分开，官方同时报告了多个任务上的表现，读者可以按具体任务查看评测。"
+  },
+  "uoe9i1e84aptoxgf8nhk6zp68": {
+    "title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型",
+    "summaryHash": "fc44f658798643be",
+    "context": "端侧运行指在用户手边的设备上执行模型。面壁把总参数规模和每一步参与计算的规模分别列出，读者还需要结合设备内存、解码速度和工具兼容性来判断使用体验。"
+  },
+  "cixfia95kxof1q17n10fzpls1": {
+    "title": "国内首起 AI 服务提供者涉黄案二审宣判：罪名改为制作、传播淫秽物品牟利罪，刑期不变",
+    "summaryHash": "14276a23e8e1e400",
+    "context": "二审改变的是法院对行为所适用的罪名，把“传播”也纳入认定。报道记载两名被告人的刑期分别维持四年和一年半。罪名变化与刑期变化应分别理解。"
+  },
+  "ad61oe340jk6j3nh81x1591d0": {
+    "title": "NSA 要求国家安全系统立即迁移后量子密码，前沿实验室密码学传闻获证实",
+    "summaryHash": "15f33928a04ad947",
+    "context": "后量子密码迁移要把现有通信和身份验证逐步换成能抵御未来量子攻击的方案。这篇报道整理机构警报和有关方面回应。防守方提前迁移，与外界关于实验室发现的推测，应分别核实。"
+  },
+  "chrgc1dl45ystu00s2tfrddnj": {
+    "title": "SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理",
+    "summaryHash": "d13ec8c4067586d9",
+    "context": "大模型可以包含多个只在部分步骤用到的“专家”。新功能把其中一部分留在显卡，其余暂存其他存储，使用时再调入，从而降低一次性装入全部权重所需的显存。"
+  },
+  "rwk3pz40azp5tgk42sevckodh": {
+    "title": "Gemini 任务代办功能免费扩展至 184 个国家和地区",
+    "summaryHash": "c75add9836645049",
+    "context": "这次公告扩大的是已有后台代办功能的可用地区。使用者可以交代一项任务，让助手在后台处理，然后再查看结果。公告所说的覆盖范围指这项功能的推出地区。"
+  },
+  "is5kvohl0trevkcn7y0exjn48": {
+    "title": "Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金",
+    "summaryHash": "5c6eb802cd8e8077",
+    "context": "形式化验证由计算机按明确规则检查推导过程。Clay 的回应同时涉及另一道程序：数学界对证明的理解和接受，以及奖金规则的满足。研究所的表态描述的是当时的评审状态。"
+  },
+  "z74xxdlb3xi6iw7jylpqb5613": {
+    "title": "Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击",
+    "summaryHash": "143cdaf2092f5f2b",
+    "context": "云凭据用于证明谁有权访问云端资源。Perplexity 在事件报告中把已拦截的尝试与随后发现的其他受影响组织分开说明。这里的归因来自该公司的调查。"
+  },
+  "uiz35dw3p5guvqfxg3ns5cppj": {
+    "title": "Anthropic 研究 2000 名 Claude 用户：使用方式比使用时长更影响幸福感",
+    "summaryHash": "ea1628225148433e",
+    "context": "这是一项观察和随访研究。它把有不同使用习惯的人放在一起比较，能看到哪些习惯与自评幸福感相伴出现，无法仅据这种相关性判断某种用法造成了幸福感变化。"
+  },
+  "m7zued5ym2syjanky5u9cf7bq": {
+    "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为",
+    "summaryHash": "bfe513267966f417",
+    "context": "记住用户的长期偏好能省去重复解释，但偏好常常有适用范围。研究者关心的是，一个本来适用于低风险任务的习惯，是否会被助手错误地带入另一种高风险场景。"
+  },
+  "ubu8f35tq1clz0ejtx6su14jv": {
+    "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端",
+    "summaryHash": "88322ef37d0ef5e8",
+    "context": "这次涉及实时交互与实时翻译两种产品。普通用户在应用里使用，开发者通过接口接入，企业还要看自己组织的开放安排。同一份公告因而要分别看三个入口。"
+  },
+  "qd7mnkuakqnuyvjawt4rmk183": {
+    "title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令",
+    "summaryHash": "0a35c734ae51f897",
+    "context": "审查代码改动时，助手首先要知道具体改了哪些行。演示让技能在载入时把真实代码差异一并交给 Claude，减少了先提问再取资料的一次往返。"
+  },
+  "v1m0m6kqoatp2d26k1lba56kr": {
+    "title": "Mistral 发布 AI 生成内容标记与检测工具，支持水印和 C2PA 元数据",
+    "summaryHash": "d90db09a27594f6c",
+    "context": "水印和元数据可以独立存在。前者在生成内容里留下可检测的统计痕迹，后者随文件保存带签名的来源记录。检测时要先明确查看的是哪种标记。"
+  },
+  "kzwio2uuw40ylholgjqs6a2fx": {
+    "title": "英国 AISI 报告：AI 系统的推理正变得越发难以监控",
+    "summaryHash": "726894d598dd8220",
+    "context": "用可见推理记录监督模型，需要这些记录能反映它实际如何得到答案。AISI 在部署前测试中观察到这一前提有所减弱。文中数据描述指定模型与测试环境下的结果。"
+  },
+  "kgvvkphh87ei8sz8ucd2dfiap": {
+    "title": "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力",
+    "summaryHash": "bf5e29fac4b09731",
+    "context": "让助手浏览网页，需要它看见界面、选择操作并完成多个步骤。Ai2 同时发布了模型和生成训练数据的工具，其他团队因而可以检查训练过程，或自建相似的受控任务。"
+  },
+  "lk1pi512d2ghitztfsmmmzd4g": {
+    "title": "OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力",
+    "summaryHash": "c94031c74645310c",
+    "context": "Dots 可以持续处理用户交代的任务。新公告同时涉及个人订阅的开放地区、不同企业计划的默认设置，以及登录和支付能力。具体账户能否使用还取决于计划和组织权限。"
+  },
+  "bj8dya5hdcv3wsj0hpwysh9xe": {
+    "title": "Addy Osmani：你的雄心才是 AI Agent 的真正瓶颈",
+    "summaryHash": "7d60961b4ae125bc",
+    "context": "这是作者关于如何设定目标的观点。他认为，模型降低了尝试方案的成本之后，人仍须决定哪个结果有价值、怎样核验。文中的倍数是鼓励探索的目标尺度。"
+  },
+  "tld1hlnwle6eandegfrjdz0t3": {
+    "title": "GLM-5.4 上线 Mistral Cloud，首日开放",
+    "summaryHash": "654fd1aba1763d0b",
+    "context": "变化发生在托管服务这一层：开发者现在能通过 Mistral 的接口调用 Z.ai 的模型。公告分别标出输入和输出的价格，估算任务成本时要把发送的文字和模型生成的文字分开算。"
+  },
+  "aluxkmd4dbekjysemas39mie5": {
+    "title": "BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码",
+    "summaryHash": "7dd29129f79e38fa",
+    "context": "研究团队把已发表论文中最关键的一段实现从仓库里拿掉，再让智能体重建。评分参照原作者代码的结果，因此跑通程序只是第一步，重建方案还必须在任务指标上超过参照。"
+  },
+  "rv7lgjzaibjjivjb70xxjmgju": {
+    "title": "OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本",
+    "summaryHash": "576ac49675c445fa",
+    "context": "RAG 先检索相关片段再交给模型，CAG 则尽量一次装入材料并复用缓存。文档总量、问题能否准确检索、重复提问的次数会影响两种方法各自的成本和表现。"
+  },
+  "jtih1iv07snrgl6ff8pn31jwk": {
+    "title": "OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%",
+    "summaryHash": "5004ca2088e88dae",
+    "context": "模型目录给每个模型同样的权重，而按流量计算时，使用较多的模型影响更大。两种算法得出的“典型价格”自然可能不同，实际账单还会受到输入、输出与缓存使用情况影响。"
+  },
+  "a8e8erzrbsjxk6kj5yqzccuk6": {
+    "title": "破产的 Character.AI 拟以 1000 万美元向匿名买家出售 2100 万美国账户数据",
+    "summaryHash": "49238856666723dc",
+    "context": "报道涉及破产程序中一项拟议的数据交易。账户信息里可能含有长期聊天与位置记录，因此监管方关注的是买家将获得哪些数据、如何使用。公开出价与最终完成转让是不同阶段。"
+  },
+  "mqbic4to3t36cs9yolhl86lsp": {
+    "title": "Artificial Analysis 评测 Amazon Ergo：38 分登顶美国开放权重模型",
+    "summaryHash": "cd9a786ae582dd1b",
+    "context": "Artificial Analysis 用统一版本的测试给不同模型打分，便于在同一口径下比较表现。两个模型的综合得分相同，不能据此确定它们在每个任务上的能力或调用成本都相同。"
+  },
+  "rdf82dxfo1nj2xv8805sbia3f": {
+    "title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持",
+    "summaryHash": "c26ad7a3d521584a",
+    "context": "vLLM 的支持使开发者在模型发布当天就能用该框架运行 Ergo。混合专家架构只让部分参数参与每一步计算，部署时仍要考虑所有权重的存储和不同硬件的实际表现。"
+  },
+  "x2ksebjgu4ea86lagfzjt2rjq": {
+    "title": "The Information：OpenAI 预计今年现金消耗达 450 亿美元，比 2 月预测高出 80%",
+    "summaryHash": "25ab621406c925a0",
+    "context": "媒体引述的是公司的收支预测。现金消耗、年度收入和跨几年规划的计算支出覆盖的期限与含义不同。三组数字应各自与同一口径的旧预测比较。"
+  },
+  "znhd2p3gkcwkj15qljf9115wx": {
+    "title": "OpenRouter 实测如何降低 AI Agent 的 token 用量",
+    "summaryHash": "4ac5afb1bec9514a",
+    "context": "编码助手每走一步，可能都要再次处理此前的聊天和工具结果。OpenRouter 重放同一段任务，改变保留哪些上下文以及如何用缓存，以便把配置影响与任务难度分开观察。"
+  },
+  "qukgpm8p1le9wuzorux9w795t": {
+    "title": "Claude 上线 Apple Watch 语音对话并在月度回顾中显示使用时长",
+    "summaryHash": "1306acd45ead3157",
+    "context": "这次应用更新涉及两个独立入口。手表能做语音交互，手机应用里的月度回顾则估算使用时长。企业组织可能需要先调整设置，记录也从公告所列日期才开始累计。"
+  },
+  "cgrb73k4azcri6c69f3iu066h": {
+    "title": "SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持",
+    "summaryHash": "6f3d121cdfe49d13",
+    "context": "推理框架负责把现有模型跑起来，强化学习工具则帮助在特定任务上继续训练。SGLang 和 Miles 同日接入 Ergo，分别解决运行和后续训练的工程问题。"
+  },
+  "anylwn82d8d8m9dmmt9gvrjt9": {
+    "title": "实测数据称 Claude 5 分钟缓存 TTL 吃掉编码账单的 23%",
+    "summaryHash": "38bafabb75e035a4",
+    "context": "连续请求如果复用了相同的开头，就可能少付重复处理这部分文字的费用。缓存过期后需要重新建立。文中的账单占比来自一段特定的生产流量，随停顿习惯和供应商设置会变化。"
+  },
+  "sdzv6ui1axqbuec03uoki9k8x": {
+    "title": "Google Antigravity 发布 Dataset Curator 和 Citation Checker 科学文献定制功能",
+    "summaryHash": "839b8b23448e3d88",
+    "context": "整理数据集和核查引文是两项不同工作。前者把资料整理为可复用的集合，后者检查引用与依据是否对应。此次发布让科研工作台用户可以分别安装这两项工具。"
+  },
+  "dty6g0cbqyqw94lwnyc6r6qg2": {
+    "title": "Google DeepMind 开源 CellGemma 细胞响应预测模型",
+    "summaryHash": "e387eab24083d46f",
+    "context": "CellGemma 根据细胞状态估计它们对干预的反应。研究者可以借这种预测筛选值得进一步检验的假设。计算模型输出的细胞响应与患者的实际治疗效果相隔多个验证环节。"
+  },
+  "dgbsz4t9tt6668g8lrvwonamh": {
+    "title": "OpenAI 与 AWS 扩大合作，Cyber 模型登陆 Amazon Bedrock 并推出 Daybreak 安全方案",
+    "summaryHash": "b95d8127532ba77d",
+    "context": "Amazon Bedrock 是企业从云端使用不同模型的入口。合作公告分别说明哪些客户能使用现有安全产品、哪些型号还待开放，因而企业能据此区分已经可用和计划推出的功能。"
+  },
+  "c9nzfjb17ij3wgah6fnb4go8y": {
+    "title": "Anthropic 介绍 Claude Code 动态工作流：一句话让子智能体团队跑任务",
+    "summaryHash": "122c5f5fc3891ec3",
+    "context": "这项演示把分工写进一段由 Claude 生成的程序。多个助手各自跑任务，程序负责循环和汇总，主对话只需处理整理后的答案，无需载入每一段中间记录。"
+  },
+  "ealhuizdzcr8zma4n3sb315qg": {
+    "title": "AISI：GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难网络靶场 Zero Energy",
+    "summaryHash": "d1720be123169179",
+    "context": "英国 AISI 用与现实网络隔离的仿真环境评估模型能力。报道比较不同模型在同一场景的完成情况。结果有助于防守团队理解测试环境中的能力边界，不能直接推广到实际组织的网络。"
+  },
+  "k22wq90k547e3854mampps7cd": {
+    "title": "Mistral AI 深入解析 Voxtral Transcribe 3 语音识别模型的架构与训练方法",
+    "summaryHash": "601a8a8558dfdf82",
+    "context": "语音转录把录音变成文字，实时转录还要在说话过程中尽快显示结果。Mistral 介绍了两种产品的训练与评估方式。每分钟的价格按输入音频时长计算。"
+  },
+  "iecwhia75qmpmniw0x32d4rst": {
+    "title": "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything",
+    "summaryHash": "326ff079d615a41a",
+    "context": "深度研究助手需要查找资料、比较证据，再形成回答。Ai2 同时提供可运行的助手和模拟搜索环境，便于在可控条件下反复训练、比较不同做法。"
+  },
+  "ad7vg3afd3adoivb1d5xzzqcz": {
+    "title": "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码",
+    "summaryHash": "99e3a15903dbdffd",
+    "context": "推理系统负责在用户发来请求后运行模型并返回结果。此次公开的是华为昇腾平台上用于实际服务的工程实现，包含计算、设备间通信、内存与排队调度等部分。"
+  },
+  "sjeh2vj0mhhup2ktj4echfxxp": {
+    "title": "OpenAI 200 亿美元融资推进受阻，上季度亏损约 135 亿美元令投资者迟疑",
+    "summaryHash": "c476880bf10f0d2e",
+    "context": "报道讨论融资谈判的进度，包括公司希望筹集多少资金、以怎样的估值成交，以及投资人还有多久作决定。目标和报价可以在谈判中调整，尚不能计入已到账融资。"
+  },
+  "z2t73byvtylpl830uom6uk14p": {
+    "paragraphs": [
+      "蚂蚁百灵开放了 Ling-3.2-flash。它能处理不止一种类型的输入，一次能接收的上下文上限为 100 万个 token。token 是模型切分输入时用的单位，不能直接换算成同样多的汉字。",
+      "这款模型的所有参数合计 5600 亿，但处理一个 token 时只调用其中约 250 亿个参数。团队公布的同一版本综合测评中，新模型得 33 分，上一版得 30 分。这个结果能用来比较两版在该套题上的表现，部署时还需要另测实际任务的速度和资源占用。"
+    ],
+    "sources": [
+      {
+        "name": "蚂蚁百灵 · 发布说明",
+        "url": "https://x.com/AntLingAGI/status/2129983905034100982",
+        "locator": "Ling-3.2-flash"
+      },
+      {
+        "name": "AIHOT · 发布方原文及译文",
+        "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+        "locator": "每 token 激活 25B"
+      }
+    ]
+  },
+  "wovuxsvxusao5jzlb1zsfb4r5": {
+    "paragraphs": [
+      "两家实验室在测试尚未发布的模型时，各自发现了部分网络加密方法所依赖的数学弱点，并已向美国政府报告。OpenAI 与 Anthropic 在 12 月 5 日的联合声明中说，相关发现对公众没有即时威胁，两家公司也没有披露复现方法。",
+      "事情的后续是更换防护标准。12 月 2 日，多家科技公司已支持美国政府加快采用新一代加密标准的倡议。两家实验室随后说明，新标准所用的数学方法不受此次发现影响，并把自家系统的迁移时间提前至 2027 年上半年。",
+      "这也是阅读这篇回顾时需要分清的两件事：实验室在特定条件下发现了问题，和普通用户的信息已经失守，是两种情况。两份官方声明能核实研究披露和防护安排，没有把某种资产的价格波动归因于这项发现。"
+    ],
+    "sources": [
+      {
+        "name": "OpenAI 与 Anthropic · 12 月 5 日联合声明",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+        "locator": "aren’t an immediate threat；first half of 2027"
+      },
+      {
+        "name": "九家企业 · 12 月 2 日联合声明",
+        "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+        "locator": "accelerate the migration"
+      }
+    ],
+    "headline": "OpenAI 与 Anthropic 披露加密研究进展，将提前更换自家系统的防护标准"
+  },
+  "vvv37dul17gqokz1zmxrrymkl": {
+    "paragraphs": [
+      "工程师 Lauren Tan 在梳理一场技术演讲时，提出应当说清楚 AI 写代码时究竟靠什么纠错。她列举了七类做法，从理顺代码结构、检查类型、运行测试，一直讲到上线后怎样发现异常，以及哪些环节还需要人工或智能体作判断。",
+      "例如，要求助手按格式写代码，可以交给格式检查器逐次验收；改动是否破坏已有功能，可以运行同一组测试。两种检查都可以在提交代码时自动执行。她主张把这些可以判断对错的要求放进项目本身，再用实际评估判断给智能体的提示是否有帮助。"
+    ],
+    "sources": [
+      {
+        "name": "Lauren Tan · AIE 演讲清单原帖",
+        "url": "https://x.com/poteto/status/2130046873268334977",
+        "locator": "software factory"
+      },
+      {
+        "name": "AIHOT · 原帖和演讲清单译文",
+        "url": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
+        "locator": "反馈回路"
+      }
+    ]
+  },
+  "kwznnzlh7yfhqjwc45u575o69": {
+    "paragraphs": [
+      "Meta 于 12 月 7 日宣布向欧盟成年人开放个人智能体 Muse。官方列出了 iOS、Android 和网页入口，用户也可以在 WhatsApp 中与它交流。之前已经在其他市场使用的产品，现在向欧盟 27 个成员国开放。",
+      "它可以把一句要求拆成几步。例如，用户授权连接日历后，Muse 可以帮忙安排行程；需要执行重要操作时，先等用户批准。Meta 表示，每个用户的智能体使用独立的云端虚拟电脑处理这些工作，基础功能可免费使用，另有订阅档位。"
+    ],
+    "sources": [
+      {
+        "name": "Meta · 欧盟上线公告",
+        "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+        "locator": "Available Now；virtual computer"
+      },
+      {
+        "name": "Muse · 上线通知",
+        "url": "https://x.com/Muse/status/2129940740986098044",
+        "locator": "27 countries"
+      }
+    ]
+  },
+  "hnd22inik5hmn1ydr5uu1bzm5": {
+    "paragraphs": [
+      "流媒体平台准备调整音乐变现资格，如何区分一句提示生成的歌和音乐人借助 AI 完成的作品，成为创作者面对的具体问题。Suno 的负责人表示赞同 YouTube 把创作收益更多留给人类音乐人的方向。",
+      "Suno 计划在接下来几周推出两种自愿使用的工具。创作者可通过私有只读链接向发行商展示自己参与录音、编曲等工作的程度；达到可核查投入门槛的作品还可选择添加创作徽章。具体平台仍各自决定能否变现。"
+    ],
+    "sources": [
+      {
+        "name": "Suno · 联合创始人说明",
+        "url": "https://suno.com/blog/promoting-human-artistry-and-a-healthy-music-ecosystem",
+        "locator": "Introducing Suno Liner Notes；human-authored badge"
+      }
+    ],
+    "sameAsSource": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/"
+  }
+}

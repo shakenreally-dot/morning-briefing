@@ -1,5 +1,13 @@
 name: Compile current Workbench features
 description: Validate rolling events, model rankings, and company updates
+inputs:
+  poll-only:
+    description: Compare rolling feeds with the published site before requesting a deploy
+    default: 'false'
+outputs:
+  changed:
+    description: The verified featured feed, model rankings or company news changed
+    value: ${{ (steps.features.outputs.changed == 'true' || steps.panels.outputs.changed == 'true') && 'true' || 'false' }}
 runs:
   using: composite
   steps:
@@ -10,14 +18,21 @@ runs:
         path: |
           logs/workbench-aihot-cache.json
           logs/workbench-ai-panels-cache.json
-        key: workbench-aihot-v3-${{ github.run_id }}-${{ github.run_attempt }}
+        key: workbench-aihot-v4-${{ github.run_id }}-${{ github.run_attempt }}
         restore-keys: |
+          workbench-aihot-v4-
           workbench-aihot-v3-
           workbench-aihot-v2-
 
     - name: Build the current event dossiers
+      id: features
       shell: bash
-      run: python3 scripts/check_publication.py features
+      env:
+        POLL_ONLY: ${{ inputs.poll-only }}
+      run: |
+        args=(features)
+        if [[ "$POLL_ONLY" == "true" ]]; then args+=(--require-live); fi
+        python3 scripts/check_publication.py "${args[@]}"
 
     - name: Verify licensed news photo records
       shell: bash
@@ -31,6 +46,23 @@ runs:
           python3 scripts/workbench_ai_panels.py --offline
         fi
 
+    - name: Check for independently updated rankings and company reports
+      if: inputs.poll-only == 'true' && steps.features.outputs.changed != 'true'
+      id: panels
+      shell: bash
+      run: |
+        for panel in leaderboard companies; do
+          previous="$RUNNER_TEMP/$panel-online.json"
+          if ! curl -fsSL --retry 2 --max-time 15 -o "$previous" "https://shakenreally-dot.github.io/morning-briefing/data/workbench/$panel.json?run=$GITHUB_RUN_ID"; then
+            echo "::warning::Unable to compare the published $panel panel; retry on the next poll."
+            continue
+          fi
+          if ! cmp -s "$previous" "public/data/workbench/$panel.json"; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            break
+          fi
+        done
+
     - name: Save upstream cache and retry windows
       if: always() && hashFiles('logs/workbench-aihot-cache.json', 'logs/workbench-ai-panels-cache.json') != ''
       uses: actions/cache/save@v4
@@ -39,4 +71,4 @@ runs:
         path: |
           logs/workbench-aihot-cache.json
           logs/workbench-ai-panels-cache.json
-        key: workbench-aihot-v3-${{ github.run_id }}-${{ github.run_attempt }}
+        key: workbench-aihot-v4-${{ github.run_id }}-${{ github.run_attempt }}

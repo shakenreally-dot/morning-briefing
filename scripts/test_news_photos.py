@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from news_photos import primary_photos
+from news_photos import attach_archive_covers, primary_photos
 
 
 ARTICLE = "https://publisher.example/local/harbor"
@@ -83,3 +83,29 @@ class NewsPhotoTest(TestCase):
                            "European Central Bank announced its rate decision today")
         self.assertEqual(building["editorialValue"]["placement"], "small")
         self.assertIn("2019",building["caption"])
+
+
+    def test_translated_headline_keeps_native_photo_evidence_and_full_capture_date(self):
+        markup = """
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="DoorDash delivery partnership">
+          <meta property="og:image" content="https://publisher.example/photos/phone-scaled.jpg">
+          <main><img src="/photos/phone-1024x682.jpg" width="1024" height="682"
+                     alt="DoorDash app on phone"></main>
+        """
+        photo, _ = primary_photos(markup, ARTICLE, "外卖配送合作上线", "记者", published="2026-12-08")
+        self.assertEqual(photo["editorialValue"]["placement"], "small")
+        self.assertEqual(photo["matchedHeadline"], "DoorDash delivery partnership")
+        archived = markup.replace("DoorDash app on phone",
+            "DoorDash app on phone at a launch event with invited customers and staff talking about the partnership at a reception in 2017")
+        self.assertIsNone(primary_photos(archived, ARTICLE, "外卖配送合作上线", "记者", published="2026-12-08")[0])
+
+    def test_new_story_can_reuse_a_dated_subject_photo_once_per_edition(self):
+        rows = [{"id": "new-id", "title": "美联储会议讨论利率"},
+                {"id": "next-id", "title": "Federal Reserve meets"},
+                {"id": "unrelated", "title": "欧洲银行讨论宏观增长"}]
+        attach_archive_covers(rows)
+        self.assertEqual(rows[0]["media"]["editorialValue"]["placement"], "small")
+        self.assertIn("2011", rows[0]["media"]["caption"])
+        self.assertNotIn("media", rows[1])
+        self.assertNotIn("media", rows[2])

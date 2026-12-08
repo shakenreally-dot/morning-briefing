@@ -109,12 +109,54 @@
       "method": "editor-reviewed"
     },
     "af2193993b452a3e": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "英伟达首席执行官黄仁勋同意于12月10日出席美国众议院情报常设委员会闭门听证。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html",
+          "locator": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, commi",
+          "publishedAt": "2026-12-05T06:49+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html",
+      "paragraphs": [
+        {
+          "text": "此前，他已在参议院银行委员会公开作证，并向众议院两个小组闭门作证，证词文本计划公布。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html",
+              "locator": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, commi",
+              "publishedAt": "2026-12-05T06:49+08:00"
+            }
+          ]
+        },
+        {
+          "text": "黄仁勋因与被怀疑为中国间谍的Megaspeed高管有婚外情面临压力；Megaspeed因涉嫌将英伟达先进芯片转往中国接受司法部调查。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html",
+              "locator": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, commi",
+              "publishedAt": "2026-12-05T06:49+08:00"
+            }
+          ]
+        },
+        {
+          "text": "他11月初辞任首席执行官，11天后在特朗普敦促后复职。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html",
+              "locator": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, commi",
+              "publishedAt": "2026-12-05T06:49+08:00"
+            }
+          ]
+        }
+      ]
     },
     "3654f39c2e376998": {
       "guide": "东吴证券的判断是美国AI投资放慢，传统部门复苏颠簸，主要依据之一是该机构测算AI投资对美国增长的平均拉动将回落。",
@@ -172,28 +214,110 @@
       "method": "verified-research"
     },
     "ba4332bcabc8138b": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "沙特主导联盟称，已拦截胡塞武装连续第三夜向沙特首都利雅得发射的一枚弹道导弹。",
+      "guideSources": [
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss",
+          "locator": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
+          "publishedAt": "2026-12-05T08:00+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss",
+      "paragraphs": [
+        {
+          "text": "黎巴嫩抗议持续，此前真主党呼吁举行全国示威。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss",
+              "locator": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
+              "publishedAt": "2026-12-05T08:00+08:00"
+            }
+          ]
+        }
+      ]
     },
     "1746fa8ab57a5b3b": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/7756351f-c5f3-4e63-a96e-7c7d098ed30e?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国最高法院允许对前士兵奈达尔·马利克·哈桑执行枪决。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/7756351f-c5f3-4e63-a96e-7c7d098ed30e?syn-25a6b1a6=1",
+          "locator": "US Supreme Court allows firing squad execution of former soldier",
+          "publishedAt": "2026-12-05T04:47+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/7756351f-c5f3-4e63-a96e-7c7d098ed30e?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "他将于周六因2009年得克萨斯州胡德堡杀害13人被处决。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/7756351f-c5f3-4e63-a96e-7c7d098ed30e?syn-25a6b1a6=1",
+              "locator": "US Supreme Court allows firing squad execution of former soldier",
+              "publishedAt": "2026-12-05T04:47+08:00"
+            }
+          ]
+        }
+      ]
     },
     "ff190e770a9e3ebb": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120418133030631/index.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "2026年12月3日，中国人民银行和国际货币基金组织联合举办“人工智能、货币政策和金融稳定”高级别会议，国际货币基金组织上海中心承办。",
+      "guideSources": [
+        {
+          "name": "中国人民银行（最新更新）",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120418133030631/index.html",
+          "locator": "中国人民银行和国际货币基金组织联合举办“人工智能、货币政策和金融稳定”高级别会议",
+          "publishedAt": "2026-12-04T00:00+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120418133030631/index.html",
+      "paragraphs": [
+        {
+          "text": "格奥尔基耶娃和潘功胜致开幕辞。潘功胜表示，全球人工智能快速发展，中国人民银行将完善人工智能企业融资支持体系。",
+          "sources": [
+            {
+              "name": "中国人民银行（最新更新）",
+              "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120418133030631/index.html",
+              "locator": "中国人民银行和国际货币基金组织联合举办“人工智能、货币政策和金融稳定”高级别会议",
+              "publishedAt": "2026-12-04T00:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "格奥尔基耶娃表示，人工智能带动投资、经济增长和通胀上升，中长期影响尚待充分显现，政策制定者需关注货币政策、金融稳定等影响。",
+          "sources": [
+            {
+              "name": "中国人民银行（最新更新）",
+              "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120418133030631/index.html",
+              "locator": "中国人民银行和国际货币基金组织联合举办“人工智能、货币政策和金融稳定”高级别会议",
+              "publishedAt": "2026-12-04T00:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "宣昌能和滕雷罗作主旨演讲。",
+          "sources": [
+            {
+              "name": "中国人民银行（最新更新）",
+              "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120418133030631/index.html",
+              "locator": "中国人民银行和国际货币基金组织联合举办“人工智能、货币政策和金融稳定”高级别会议",
+              "publishedAt": "2026-12-04T00:00+08:00"
+            }
+          ]
+        }
+      ]
     },
     "cd03d5989fe84cc9": {
       "guide": "浙商期货的判断是美国加息临近，国内景气略回升，主要依据之一是美国制造业与服务业调查指标保持扩张。",
@@ -306,12 +430,32 @@
       "method": "verified-research"
     },
     "2935447037632390": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国证券交易委员会宣布，对Freedom Holding Corp.和首席执行官Timur Turlov提出欺诈指控。",
+      "guideSources": [
+        {
+          "name": "美国证券交易委员会（SEC）",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+          "locator": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
+          "publishedAt": "2026-12-04T19:47+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+      "paragraphs": [
+        {
+          "text": "美国证券交易委员会称，相关指控针对误导投资者关于公司海外经纪业务和财务状况的信息。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会（SEC）",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+              "locator": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
+              "publishedAt": "2026-12-04T19:47+08:00"
+            }
+          ]
+        }
+      ]
     },
     "66eeae9f97f76664": {
       "guide": "摩根士丹利王滢的判断是A股筑底基本完成，主要依据之一是她将判断放在国常会进一步加力稳市的政策背景下。",
@@ -369,12 +513,43 @@
       "method": "verified-research"
     },
     "529d164107af58d1": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国证券交易委员会宣布，作为全国性证券交易所的纳斯达克将支付800万美元民事罚款，以和解美国证券交易委员会提出的指控。",
+      "guideSources": [
+        {
+          "name": "美国证券交易委员会（SEC）",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
+          "locator": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Micr",
+          "publishedAt": "2026-12-04T21:55+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
+      "paragraphs": [
+        {
+          "text": "美国证券交易委员会称，纳斯达克在审查微型股首次公开募股申请时，未能遵守纳斯达克的一项上市规则。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会（SEC）",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
+              "locator": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Micr",
+              "publishedAt": "2026-12-04T21:55+08:00"
+            }
+          ]
+        },
+        {
+          "text": "该和解以支付民事罚款结案。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会（SEC）",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
+              "locator": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Micr",
+              "publishedAt": "2026-12-04T21:55+08:00"
+            }
+          ]
+        }
+      ]
     },
     "f82b635efd747cc7": {
       "guide": "华泰证券的判断是国产算力进入头部模型推理部署，主要依据之一是其依据是昇腾芯片已承接DeepSeek实际大规模推理流量。",
@@ -421,20 +596,71 @@
       "method": "verified-research"
     },
     "11eb8bf0aa56f5e0": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/6fd7b7de-ee44-46da-959e-6ba98f758aa0?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国前特朗普官员约翰·博尔顿因不当处理机密文件被判六个月监禁。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/6fd7b7de-ee44-46da-959e-6ba98f758aa0?syn-25a6b1a6=1",
+          "locator": "John Bolton sentenced to six months in prison for mishandling classified documen",
+          "publishedAt": "2026-12-05T02:36+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/6fd7b7de-ee44-46da-959e-6ba98f758aa0?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "司法部此前要求美国地区法官判处其五年刑期。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/6fd7b7de-ee44-46da-959e-6ba98f758aa0?syn-25a6b1a6=1",
+              "locator": "John Bolton sentenced to six months in prison for mishandling classified documen",
+              "publishedAt": "2026-12-05T02:36+08:00"
+            }
+          ]
+        }
+      ]
     },
     "57b388641761040b": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.aljazeera.com/news/2026/12/4/palestinian-dies-of-medical-neglect-in-israeli-prison-rights-groups-say?traffic_source=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "人权团体称，32岁巴勒斯坦人巴西姆·奥梅尔自2024年12月16日起被行政拘留在以色列内盖夫监狱，因疥疮未获适当治疗死于医疗忽视。",
+      "guideSources": [
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/4/palestinian-dies-of-medical-neglect-in-israeli-prison-rights-groups-say?traffic_source=rss",
+          "locator": "Palestinian dies of medical neglect in Israeli prison, rights groups say",
+          "publishedAt": "2026-12-05T07:47+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/4/palestinian-dies-of-medical-neglect-in-israeli-prison-rights-groups-say?traffic_source=rss",
+      "paragraphs": [
+        {
+          "text": "团体称他是加沙战争以来已知第93名在以色列拘押中死亡的巴勒斯坦人，其中53人来自加沙，并指以色列监狱服务隐瞒死亡、未通知家属。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/4/palestinian-dies-of-medical-neglect-in-israeli-prison-rights-groups-say?traffic_source=rss",
+              "locator": "Palestinian dies of medical neglect in Israeli prison, rights groups say",
+              "publishedAt": "2026-12-05T07:47+08:00"
+            }
+          ]
+        },
+        {
+          "text": "律师就继续拘留申诉时得知其死亡，团体要求公开死亡日期及解剖细节。自2023年10月以来，以色列已在约旦河西岸拘押超过2.5万名巴勒斯坦人，并在加沙拘押数千人。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/4/palestinian-dies-of-medical-neglect-in-israeli-prison-rights-groups-say?traffic_source=rss",
+              "locator": "Palestinian dies of medical neglect in Israeli prison, rights groups say",
+              "publishedAt": "2026-12-05T07:47+08:00"
+            }
+          ]
+        }
+      ]
     },
     "ac8a811174256a78": {
       "guide": "早期可以确认两件事，一架美军战机坠毁，飞行员已经获救。坠毁原因仍是另一个问题。",
@@ -483,12 +709,40 @@
       "method": "editor-reviewed"
     },
     "8070e13f8298167d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+      "guide": "据TechCrunch转述《华尔街日报》消息人士的说法，到11月底，OpenAI的年化收入约为500亿美元。",
+      "guideSources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+          "locator": "annualized revenue"
+        }
+      ],
+      "sourceUrl": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "paragraphs": [
+        {
+          "text": "消息人士表示，这个数与两个月前相比变化不大。年化收入把当时的收入速度折算成一年的规模，所以不能直接读成过去一年已经入账的总收入。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+              "locator": "largely unchanged from two months earlier"
+            }
+          ]
+        },
+        {
+          "text": "据报道，这一增速低于该季度先前预期。TechCrunch称发稿时尚未收到OpenAI对其置评请求的答复，数字应保留消息人士的归属。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+              "locator": "did not immediately respond"
+            }
+          ]
+        }
+      ]
     },
     "a3c9e5967eeef019": {
       "guide": "这期新增的材料是众院公布的逐字记录。现在可以把周二闭门问了什么，与周四参议院公开听证说了什么分开核对。",
@@ -552,52 +806,202 @@
       "method": "editor-reviewed"
     },
     "6f0e3dd244c82ded": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120408485382818/index.html"
+      "guide": "12月4日，中国人民银行面向公开市场一级交易商开展隔夜逆回购，提供短期资金，操作金额为2230亿元。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120408485382818/index.html",
+          "locator": "固定利率、数量招标"
+        }
+      ],
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120408485382818/index.html",
+      "paragraphs": [
+        {
+          "text": "公告附表列出的利率为1.25%。央行先确定利率，由参与机构申报所需资金量。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120408485382818/index.html",
+              "locator": "操作 利率"
+            }
+          ]
+        },
+        {
+          "text": "当日中标量与投标量都是2230亿元，所有申报需求都得到了满足。这两栏数字相等，指的是这一次操作的结果。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120408485382818/index.html",
+              "locator": "全额满足了一级交易商需求"
+            }
+          ]
+        }
+      ]
     },
     "f8ecb10969a542af": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "国家统计局发布2026年11月下旬流通领域重要生产资料市场价格变动情况。",
+      "guideSources": [
+        {
+          "name": "国家统计局（数据发布）",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+          "locator": "2026年11月下旬流通领域重要生产资料市场价格变动情况",
+          "publishedAt": "2026-12-04T09:30+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+      "paragraphs": [
+        {
+          "text": "据对全国流通领域9大类50种重要生产资料市场价格的监测显示，与11月中旬相比，7种产品价格上涨，41种下降，2种持平。",
+          "sources": [
+            {
+              "name": "国家统计局（数据发布）",
+              "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+              "locator": "2026年11月下旬流通领域重要生产资料市场价格变动情况",
+              "publishedAt": "2026-12-04T09:30+08:00"
+            }
+          ]
+        },
+        {
+          "text": "监测范围涵盖全国31个省（区、市）300多个交易市场的近2000家批发商、代理商、经销商等经营企业。",
+          "sources": [
+            {
+              "name": "国家统计局（数据发布）",
+              "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+              "locator": "2026年11月下旬流通领域重要生产资料市场价格变动情况",
+              "publishedAt": "2026-12-04T09:30+08:00"
+            }
+          ]
+        }
+      ]
     },
     "cfce46c4e2119d69": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "CNBC报道，中国多地高尔夫球场关闭，包括由知名建筑师设计、曾举办重大赛事的球场。",
+      "guideSources": [
+        {
+          "name": "CNBC（Markets）",
+          "url": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html",
+          "locator": "Top Chinese golf courses shut abruptly in 'biggest scale' crackdown",
+          "publishedAt": "2026-12-04T13:17+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html",
+      "paragraphs": [
+        {
+          "text": "亚洲高尔夫产业联合会发言人称，这是该行业迄今规模最大的整治，已知18家俱乐部关闭，预计另有20至30家可能关闭，数千个工作岗位可能受影响。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html",
+              "locator": "Top Chinese golf courses shut abruptly in 'biggest scale' crackdown",
+              "publishedAt": "2026-12-04T13:17+08:00"
+            }
+          ]
+        },
+        {
+          "text": "多份闭园通知称依据政府要求，北京一家乡村高尔夫俱乐部11月22日通知三天后关闭，海南一家度假村援引政府文件处置球场。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html",
+              "locator": "Top Chinese golf courses shut abruptly in 'biggest scale' crackdown",
+              "publishedAt": "2026-12-04T13:17+08:00"
+            }
+          ]
+        }
+      ]
     },
     "4d4f21bfbe4cddc1": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "《金融时报》报道援引一项评估，认为Anthropic和OpenAI保护部分敏感研究资产的能力仍有不足。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3?syn-25a6b1a6=1",
+          "locator": "Anthropic and OpenAI systems vulnerable to Chinese state hackers",
+          "publishedAt": "2026-12-05T05:53+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "评估关注的是模型权重，即决定模型如何工作的参数，以及其他研究资料。原刊披露的是防护能力评估，没有提供相关资产已经失窃的事实。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3?syn-25a6b1a6=1",
+              "locator": "Anthropic and OpenAI systems vulnerable to Chinese state hackers",
+              "publishedAt": "2026-12-05T05:53+08:00"
+            }
+          ]
+        }
+      ]
     },
     "e1339eeac2a7d204": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.npr.org/2026/12/04/nx-s1-6043191/democrats-learned-lessons-about-investigating-trump-can-they-apply-them-this-time"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "民主党准备接管委员会主席席位。",
+      "guideSources": [
+        {
+          "name": "NPR",
+          "url": "https://www.npr.org/2026/12/04/nx-s1-6043191/democrats-learned-lessons-about-investigating-trump-can-they-apply-them-this-time",
+          "locator": "Democrats learned lessons about investigating Trump. Can they apply them this ti",
+          "publishedAt": "2026-12-05T06:16+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.npr.org/2026/12/04/nx-s1-6043191/democrats-learned-lessons-about-investigating-trump-can-they-apply-them-this-time",
+      "paragraphs": [
+        {
+          "text": "上次担任多数时得出的经验，正被用于推动行政部门配合监督请求。",
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6043191/democrats-learned-lessons-about-investigating-trump-can-they-apply-them-this-time",
+              "locator": "Democrats learned lessons about investigating Trump. Can they apply them this ti",
+              "publishedAt": "2026-12-05T06:16+08:00"
+            }
+          ]
+        }
+      ]
     },
     "cd6763e6f00b68e6": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.npr.org/2026/12/04/nx-s1-6060531/10-years-on-how-pizzagate-changed-political-discourse-in-the-u-s"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "十年前，一名男子走进华盛顿特区一家社区披萨店开枪。",
+      "guideSources": [
+        {
+          "name": "NPR",
+          "url": "https://www.npr.org/2026/12/04/nx-s1-6060531/10-years-on-how-pizzagate-changed-political-discourse-in-the-u-s",
+          "locator": "10 years on, how 'Pizzagate' changed political discourse in the U.S.",
+          "publishedAt": "2026-12-05T07:28+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.npr.org/2026/12/04/nx-s1-6060531/10-years-on-how-pizzagate-changed-political-discourse-in-the-u-s",
+      "paragraphs": [
+        {
+          "text": "这一如今被称为“披萨门”的事件在美国政治中留下持久影响。",
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6060531/10-years-on-how-pizzagate-changed-political-discourse-in-the-u-s",
+              "locator": "10 years on, how 'Pizzagate' changed political discourse in the U.S.",
+              "publishedAt": "2026-12-05T07:28+08:00"
+            }
+          ]
+        }
+      ]
     },
     "4f3a758770016c4a": {
       "guide": "中信证券的判断是国产模型与芯片有望加快相互适配，主要依据之一是DeepSeek在昇腾平台实现了生产级推理，国产芯片进入主流模型推理生态。",

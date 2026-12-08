@@ -99,212 +99,950 @@
       "method": "editor-reviewed"
     },
     "f1742e9a2104b9fc": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/index.html"
+      "guide": "人民银行发布的《中国金融稳定报告（2026）》回顾了2025年的金融运行。理解报告要先看年份：报告名标注2026年，多项经济数据和政策操作回顾的都是上一年。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/index.html",
+          "locator": "中国金融稳定报告（2026）"
+        }
+      ],
+      "sourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/index.html",
+      "paragraphs": [
+        {
+          "text": "按报告口径，2025年国内生产总值同比增长5%，规模为140.19万亿元。央行把金融支持政策放在这一经济背景下说明。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/index.html",
+              "locator": "国内生产总值(GDP)达到140.19万亿元"
+            }
+          ]
+        },
+        {
+          "text": "报告说，2025年降低存款准备金率0.5个百分点，向市场提供约1万亿元长期流动性；同时下调多项政策工具利率，以降低融资成本。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/index.html",
+              "locator": "降低存款准备金率0.5个百分点"
+            }
+          ]
+        },
+        {
+          "text": "在防范金融风险方面，央行列出对地方融资平台新增融资的约束，以及通过修复、兼并和退出等方式处置高风险中小银行的措施。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/index.html",
+              "locator": "融资平台退出条件"
+            }
+          ]
+        }
+      ]
     },
     "53689786f16ca58c": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/banking/citigroups-35-billion-bookkeeping-snafu-sparks-shake-up-in-upper-ranks-71d8afe9?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据华尔街日报报道，花旗集团一笔350亿美元记账失误引发内部高层调整。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/finance/banking/citigroups-35-billion-bookkeeping-snafu-sparks-shake-up-in-upper-ranks-71d8afe9?mod=rss_markets_main",
+          "locator": "Citigroup’s $35 Billion Bookkeeping Snafu Sparks Shake-Up in Upper Ranks"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/banking/citigroups-35-billion-bookkeeping-snafu-sparks-shake-up-in-upper-ranks-71d8afe9?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "多名常驻伦敦的高管将离开，一名高级风险官员负责监督银行交易枢纽相关清理工作。报道未披露更多细节，但高管变动与风险清理同步进行，显示该行正在处理交易业务中的账务与内控问题。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/finance/banking/citigroups-35-billion-bookkeeping-snafu-sparks-shake-up-in-upper-ranks-71d8afe9?mod=rss_markets_main",
+              "locator": "Citigroup’s $35 Billion Bookkeeping Snafu Sparks Shake-Up in Upper Ranks"
+            }
+          ]
+        },
+        {
+          "text": "相关调整发生在银行交易枢纽，涉及伦敦多名高管职位变化。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/finance/banking/citigroups-35-billion-bookkeeping-snafu-sparks-shake-up-in-upper-ranks-71d8afe9?mod=rss_markets_main",
+              "locator": "Citigroup’s $35 Billion Bookkeeping Snafu Sparks Shake-Up in Upper Ranks"
+            }
+          ]
+        }
+      ]
     },
     "793e364067c52cf6": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/world/europe/s-p-revises-outlook-on-french-credit-rating-to-negative-from-stable-eab7384f?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "华尔街日报报道，标普全球评级将法国主权信用评级展望由稳定调整为负面。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/world/europe/s-p-revises-outlook-on-french-credit-rating-to-negative-from-stable-eab7384f?mod=rss_worldnews",
+          "locator": "S&P Revises Outlook on France’s Credit Rating to Negative From Stable"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/world/europe/s-p-revises-outlook-on-french-credit-rating-to-negative-from-stable-eab7384f?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "文章指出，这一决定为今后可能下调评级铺路，原因是法国公共债务不断累积，政治不确定性也对国家财政构成压力。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/world/europe/s-p-revises-outlook-on-french-credit-rating-to-negative-from-stable-eab7384f?mod=rss_worldnews",
+              "locator": "S&P Revises Outlook on France’s Credit Rating to Negative From Stable"
+            }
+          ]
+        },
+        {
+          "text": "报道没有给出法国当前评级等级、债务规模、赤字比例或调整时间表。原文将此次展望调整与法国财政状况和政治不确定性直接联系起来，未提及具体财政数据或政府应对措施。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/world/europe/s-p-revises-outlook-on-french-credit-rating-to-negative-from-stable-eab7384f?mod=rss_worldnews",
+              "locator": "S&P Revises Outlook on France’s Credit Rating to Negative From Stable"
+            }
+          ]
+        }
+      ]
     },
     "a2c7a0e2d782b16a": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/opinion/nvidia-chips-u-s-export-controls-china-jensen-huang-c457c915?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "华尔街日报评论文章围绕英伟达与美国出口管制展开。",
+      "guideSources": [
+        {
+          "name": "华尔街日报评论",
+          "url": "https://www.wsj.com/opinion/nvidia-chips-u-s-export-controls-china-jensen-huang-c457c915?mod=rss_worldnews",
+          "locator": "Opinion | Nvidia and Failing U.S. Export Controls"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/opinion/nvidia-chips-u-s-export-controls-china-jensen-huang-c457c915?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "文章称，新的报告显示中国获取高端芯片的程度，并认为这一问题适合由美国国会展开调查。评论没有列出具体报告名称、芯片型号、涉及企业、出口数量或执法细节。",
+          "sources": [
+            {
+              "name": "华尔街日报评论",
+              "url": "https://www.wsj.com/opinion/nvidia-chips-u-s-export-controls-china-jensen-huang-c457c915?mod=rss_worldnews",
+              "locator": "Opinion | Nvidia and Failing U.S. Export Controls"
+            }
+          ]
+        },
+        {
+          "text": "文章重点是评估美国出口管制措施是否失效，以及国会是否应加强监督。议题核心为英伟达、高端芯片和美国出口管制。",
+          "sources": [
+            {
+              "name": "华尔街日报评论",
+              "url": "https://www.wsj.com/opinion/nvidia-chips-u-s-export-controls-china-jensen-huang-c457c915?mod=rss_worldnews",
+              "locator": "Opinion | Nvidia and Failing U.S. Export Controls"
+            }
+          ]
+        }
+      ]
     },
     "0fca98cb2231729b": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkYSI8f4vpCGwkxschhOHd3s%3D"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "西南证券宏观周报指出，海外方面，韩国11月前20天出口同比增长101.5%，半导体暴增294.4%，出口结构集中度上升；",
+      "guideSources": [
+        {
+          "name": "西南证券宏观周报",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkYSI8f4vpCGwkxschhOHd3s%3D",
+          "locator": "西南证券：宏观周报：新一代通信网建设方案落地，美国核心PCE超预期推升加息押注"
+        }
+      ],
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkYSI8f4vpCGwkxschhOHd3s%3D",
+      "paragraphs": [
+        {
+          "text": "欧元区11月PMI为52.9，德国综合PMI创两年半新高，法国连续两月收缩。美国10月核心PCE同比上涨3.3%，创近一年新高，褐皮书警示企业成本压力难消，美联储12月加息预期升温。",
+          "sources": [
+            {
+              "name": "西南证券宏观周报",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkYSI8f4vpCGwkxschhOHd3s%3D",
+              "locator": "西南证券：宏观周报：新一代通信网建设方案落地，美国核心PCE超预期推升加息押注"
+            }
+          ]
+        },
+        {
+          "text": "国内部分提及财政收入转正、数字经济和通信网方案落地，但核心看点为美国通胀与加息押注。",
+          "sources": [
+            {
+              "name": "西南证券宏观周报",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkYSI8f4vpCGwkxschhOHd3s%3D",
+              "locator": "西南证券：宏观周报：新一代通信网建设方案落地，美国核心PCE超预期推升加息押注"
+            }
+          ]
+        }
+      ]
     },
     "7f53f98db98d936d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkfDdzGVjP9HdK9VIVPwh26c%3D"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "光银国际资本指出，美国贸易代表署11月25日公布，以结构性产能过剩为由对14个贸易经济伙伴额外加征关税，关税幅度上限由10%至12.5%提高至15%至20%，中国内地上限为20%。",
+      "guideSources": [
+        {
+          "name": "光银国际资本《经济触角》",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkfDdzGVjP9HdK9VIVPwh26c%3D",
+          "locator": "光银国际资本：经济触角：美国新关税潜在冲击相对较低"
+        }
+      ],
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkfDdzGVjP9HdK9VIVPwh26c%3D",
+      "paragraphs": [
+        {
+          "text": "该措施是301条款延续，不与7月政策叠加，仍待公众征询及听证程序，明年1月公布是否实施。",
+          "sources": [
+            {
+              "name": "光银国际资本《经济触角》",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkfDdzGVjP9HdK9VIVPwh26c%3D",
+              "locator": "光银国际资本：经济触角：美国新关税潜在冲击相对较低"
+            }
+          ]
+        },
+        {
+          "text": "由于涉及范围与幅度可控，报告认为美国新关税潜在冲击相对较低。",
+          "sources": [
+            {
+              "name": "光银国际资本《经济触角》",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkfDdzGVjP9HdK9VIVPwh26c%3D",
+              "locator": "光银国际资本：经济触角：美国新关税潜在冲击相对较低"
+            }
+          ]
+        }
+      ]
     },
     "54746027e75f57d3": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkdRPnTrJbS0dtG61hpI609g%3D"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "华泰期货宏观日报显示，美联储12月加息概率101.3%，较昨日下降4.1个百分点；",
+      "guideSources": [
+        {
+          "name": "华泰期货宏观日报",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkdRPnTrJbS0dtG61hpI609g%3D",
+          "locator": "华泰期货：宏观日报：美国10月PCE继续强化加息"
+        }
+      ],
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkdRPnTrJbS0dtG61hpI609g%3D",
+      "paragraphs": [
+        {
+          "text": "美元指数103.7，比特币59821.3点；美元SOFR/FFR利差20日均值-7.7BP。",
+          "sources": [
+            {
+              "name": "华泰期货宏观日报",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkdRPnTrJbS0dtG61hpI609g%3D",
+              "locator": "华泰期货：宏观日报：美国10月PCE继续强化加息"
+            }
+          ]
+        },
+        {
+          "text": "美债期限利差20日均值30.8BP，较昨日-0.3BP；美股同比7.4%，A股同比-13.7%。",
+          "sources": [
+            {
+              "name": "华泰期货宏观日报",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkdRPnTrJbS0dtG61hpI609g%3D",
+              "locator": "华泰期货：宏观日报：美国10月PCE继续强化加息"
+            }
+          ]
+        },
+        {
+          "text": "报告以美国10月PCE继续强化加息为主线，跟踪美元流动性、货币利差、商品与债券市场变化。",
+          "sources": [
+            {
+              "name": "华泰期货宏观日报",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=B7cL1uV42pNTyX4ITOTlkdRPnTrJbS0dtG61hpI609g%3D",
+              "locator": "华泰期货：宏观日报：美国10月PCE继续强化加息"
+            }
+          ]
+        }
+      ]
     },
     "ff3bbb18e70f7d9d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SbFlzZVNGTjlwQ25meFEwRTdmM3ByS3MycUtYaS1pV0x2VFMwVU1sYVF3dW9vT3FMVGdkYW1ERGs3SWp2N2tVMEdDWE02YUtHVnEzNm1INXJoMi1jVk4tbl9SN3BPS1Z0WU9XWXhudFRjUFNreUQ2Qg?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "摩根大通看多A股，预计沪深300指数明年有望站上4800点。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SbFlzZVNGTjlwQ25meFEwRTdmM3ByS3MycUtYaS1pV0x2VFMwVU1sYVF3dW9vT3FMVGdkYW1ERGs3SWp2N2tVMEdDWE02YUtHVnEzNm1INXJoMi1jVk4tbl9SN3BPS1Z0WU9XWXhudFRjUFNreUQ2Qg?oc=5",
+          "locator": "摩根大通看多A股：沪深300指数明年有望站上4800点 - 新浪财经"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SbFlzZVNGTjlwQ25meFEwRTdmM3ByS3MycUtYaS1pV0x2VFMwVU1sYVF3dW9vT3FMVGdkYW1ERGs3SWp2N2tVMEdDWE02YUtHVnEzNm1INXJoMi1jVk4tbl9SN3BPS1Z0WU9XWXhudFRjUFNreUQ2Qg?oc=5",
+      "paragraphs": [
+        {
+          "text": "该观点由美资机构摩根大通针对中国A股市场作出，明确给出沪深300明年站上4800点的点位目标，整体方向偏多。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SbFlzZVNGTjlwQ25meFEwRTdmM3ByS3MycUtYaS1pV0x2VFMwVU1sYVF3dW9vT3FMVGdkYW1ERGs3SWp2N2tVMEdDWE02YUtHVnEzNm1INXJoMi1jVk4tbl9SN3BPS1Z0WU9XWXhudFRjUFNreUQ2Qg?oc=5",
+              "locator": "摩根大通看多A股：沪深300指数明年有望站上4800点 - 新浪财经"
+            }
+          ]
+        },
+        {
+          "text": "原文核心数据为沪深300明年4800点这一目标点位，摘录未进一步披露估值依据、盈利预测或点位测算逻辑，建议投资者结合完整研报理解其看多A股的具体理由与假设。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5SbFlzZVNGTjlwQ25meFEwRTdmM3ByS3MycUtYaS1pV0x2VFMwVU1sYVF3dW9vT3FMVGdkYW1ERGs3SWp2N2tVMEdDWE02YUtHVnEzNm1INXJoMi1jVk4tbl9SN3BPS1Z0WU9XWXhudFRjUFNreUQ2Qg?oc=5",
+              "locator": "摩根大通看多A股：沪深300指数明年有望站上4800点 - 新浪财经"
+            }
+          ]
+        }
+      ]
     },
     "002e316aa6db4b5f": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWFF0bl9TcTNZdHRtUG5IMkNoWndVSFZkZUtZVUYyUWRlNVFDWW9wRDdfM2tvVmNQWnVnZVE2aW5VcXNfOHo2WHdPcTgxVC01bGhmaXM2UGttSS1VcnVhWWVZdW9wbm4tRVEzTWhGQTRYekZCUjZrdnVyVGFwbVYtSjM5WQ?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "高盛预计沪深300指数明年上涨10%，同时将港股评级上调至高配。",
+      "guideSources": [
+        {
+          "name": "手机新浪网",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWFF0bl9TcTNZdHRtUG5IMkNoWndVSFZkZUtZVUYyUWRlNVFDWW9wRDdfM2tvVmNQWnVnZVE2aW5VcXNfOHo2WHdPcTgxVC01bGhmaXM2UGttSS1VcnVhWWVZdW9wbm4tRVEzTWhGQTRYekZCUjZrdnVyVGFwbVYtSjM5WQ?oc=5",
+          "locator": "高盛预计沪深300明年上涨10%，将港股上调至高配 - 手机新浪网"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWFF0bl9TcTNZdHRtUG5IMkNoWndVSFZkZUtZVUYyUWRlNVFDWW9wRDdfM2tvVmNQWnVnZVE2aW5VcXNfOHo2WHdPcTgxVC01bGhmaXM2UGttSS1VcnVhWWVZdW9wbm4tRVEzTWhGQTRYekZCUjZrdnVyVGFwbVYtSjM5WQ?oc=5",
+      "paragraphs": [
+        {
+          "text": "该观点由美资机构高盛针对中国A股与港股市场作出，明确给出沪深300明年10%的涨幅预期，并上调港股配置评级，整体方向偏多。",
+          "sources": [
+            {
+              "name": "手机新浪网",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWFF0bl9TcTNZdHRtUG5IMkNoWndVSFZkZUtZVUYyUWRlNVFDWW9wRDdfM2tvVmNQWnVnZVE2aW5VcXNfOHo2WHdPcTgxVC01bGhmaXM2UGttSS1VcnVhWWVZdW9wbm4tRVEzTWhGQTRYekZCUjZrdnVyVGFwbVYtSjM5WQ?oc=5",
+              "locator": "高盛预计沪深300明年上涨10%，将港股上调至高配 - 手机新浪网"
+            }
+          ]
+        },
+        {
+          "text": "原文核心数据为沪深300明年上涨10%及港股上调至高配两项，摘录未进一步披露估值区间、盈利预测细节或上调评级的具体逻辑，建议结合完整研报理解其判断依据。",
+          "sources": [
+            {
+              "name": "手机新浪网",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWFF0bl9TcTNZdHRtUG5IMkNoWndVSFZkZUtZVUYyUWRlNVFDWW9wRDdfM2tvVmNQWnVnZVE2aW5VcXNfOHo2WHdPcTgxVC01bGhmaXM2UGttSS1VcnVhWWVZdW9wbm4tRVEzTWhGQTRYekZCUjZrdnVyVGFwbVYtSjM5WQ?oc=5",
+              "locator": "高盛预计沪深300明年上涨10%，将港股上调至高配 - 手机新浪网"
+            }
+          ]
+        }
+      ]
     },
     "a6c850aafe1b5eb3": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/17a849f1-7e64-4f56-b756-ccf12662ebff?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "报道指出，特朗普政府继续强化关税政策，宣布对十四个贸易伙伴加征新的进口税。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/17a849f1-7e64-4f56-b756-ccf12662ebff?syn-25a6b1a6=1",
+          "locator": "Trump doubles down on his tariff agenda"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/17a849f1-7e64-4f56-b756-ccf12662ebff?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "文章认为，这一做法与选民诉求相悖，并可能进一步推高国内价格压力。由于涉及多个贸易伙伴，政策外溢效应值得关注。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/17a849f1-7e64-4f56-b756-ccf12662ebff?syn-25a6b1a6=1",
+              "locator": "Trump doubles down on his tariff agenda"
+            }
+          ]
+        },
+        {
+          "text": "原文未提供具体税率、生效时间和伙伴名单，市场仍需等待后续细节。报道强调关税议程仍在推进。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/17a849f1-7e64-4f56-b756-ccf12662ebff?syn-25a6b1a6=1",
+              "locator": "Trump doubles down on his tariff agenda"
+            }
+          ]
+        }
+      ]
     },
     "979e22972f743c14": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据《华尔街日报》报道，英伟达已要求戴尔、Super Micro等制造合作伙伴暂停向马来西亚、新加坡、泰国和印度尼西亚运送服务器，暂停期限未说明。",
+      "guideSources": [
+        {
+          "name": "TechCrunch（AI）",
+          "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+          "locator": "Nvidia hits pause on chip shipments to Southeast Asia"
+        }
+      ],
+      "sourceUrl": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+      "paragraphs": [
+        {
+          "text": "公司正在评估这些地区的合作伙伴是否满足美国出口要求。报道还称，中国企业被指通过东南亚远程使用英伟达芯片，促使美国进一步收紧人工智能芯片管制。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+              "locator": "Nvidia hits pause on chip shipments to Southeast Asia"
+            }
+          ]
+        },
+        {
+          "text": "文章认为，这反映英伟达在合规压力下调整区域出货安排。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+              "locator": "Nvidia hits pause on chip shipments to Southeast Asia"
+            }
+          ]
+        }
+      ]
     },
     "0f889ad86b232033": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o?at_medium=RSS&at_campaign=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据意大利外交部消息，两名意大利籍技术人员在德国武器制造商莱茵金属位于科威特的设施遭袭后死亡。",
+      "guideSources": [
+        {
+          "name": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o?at_medium=RSS&at_campaign=rss",
+          "locator": "Two Italians killed in strike in Kuwait, as Iran denies responsibility"
+        }
+      ],
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "text": "意大利和科威特当局将袭击归咎于伊朗，伊朗方面否认负有责任。伊朗外长阿拉格奇表示事件看起来可疑，德黑兰将与科威特和意大利合作查明原因。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o?at_medium=RSS&at_campaign=rss",
+              "locator": "Two Italians killed in strike in Kuwait, as Iran denies responsibility"
+            }
+          ]
+        },
+        {
+          "text": "科威特国防部也就事件作出说明，但报道未披露更多细节。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o?at_medium=RSS&at_campaign=rss",
+              "locator": "Two Italians killed in strike in Kuwait, as Iran denies responsibility"
+            }
+          ]
+        }
+      ]
     },
     "da1e6fed24ce0ae9": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "BBC报道，胡塞武装对沙特境内安全形势构成压力，并宣称对10月3日利雅得以南一处石油设施袭击负责。",
+      "guideSources": [
+        {
+          "name": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss",
+          "locator": "Inside Saudi Arabia, Houthi attacks test kingdom's image of security"
+        }
+      ],
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "text": "尽管发生袭击，利雅得市场和餐厅仍照常营业，居民对政府保护能力表达信任。报道还提到，也门民众因冲突流离失所，部分逃至沙特谋生。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss",
+              "locator": "Inside Saudi Arabia, Houthi attacks test kingdom's image of security"
+            }
+          ]
+        },
+        {
+          "text": "事件凸显中东地缘冲突对沙特安全形象和能源设施风险的影响，也提醒市场关注地区局势对能源安全的潜在扰动。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss",
+              "locator": "Inside Saudi Arabia, Houthi attacks test kingdom's image of security"
+            }
+          ]
+        }
+      ]
     },
     "0352b0cbf8cc18c3": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/27/eu-budget-2028-2034-deadlock.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "CNBC报道，欧盟领导人未能就1.7万亿美元预算打破僵局，相关谈判将于12月重启，关键期限临近。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/27/eu-budget-2028-2034-deadlock.html",
+          "locator": "EU leaders fail to break $1.7 trillion budget deadlock as political pressure mou"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/27/eu-budget-2028-2034-deadlock.html",
+      "paragraphs": [
+        {
+          "text": "政治压力持续上升，预算分歧可能影响欧盟后续财政安排与政策推进。由于涉及欧盟整体预算和成员国之间的博弈，市场关注其对欧洲经济以及全球财政稳定的潜在外溢影响。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/27/eu-budget-2028-2034-deadlock.html",
+              "locator": "EU leaders fail to break $1.7 trillion budget deadlock as political pressure mou"
+            }
+          ]
+        },
+        {
+          "text": "若僵局延续，可能影响欧盟后续预算安排，并加大成员国之间的协调难度。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/27/eu-budget-2028-2034-deadlock.html",
+              "locator": "EU leaders fail to break $1.7 trillion budget deadlock as political pressure mou"
+            }
+          ]
+        }
+      ]
     },
     "d5f73ba4b22ba402": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "CNBC报道，美国总统特朗普周四将最新第三季度国内生产总值数据修正称为错误，并要求立即展开调查。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html",
+          "locator": "Trump demands probe into 'record setting error' after third-quarter GDP data get"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html",
+      "paragraphs": [
+        {
+          "text": "该数据此前出现大幅上修。特朗普的表态显示，其试图质疑官方经济统计结果，可能加剧市场对美国数据可信度和政治干预经济统计的担忧。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html",
+              "locator": "Trump demands probe into 'record setting error' after third-quarter GDP data get"
+            }
+          ]
+        },
+        {
+          "text": "事件也反映美国政治人物与官方统计机构之间的紧张关系。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html",
+              "locator": "Trump demands probe into 'record setting error' after third-quarter GDP data get"
+            }
+          ]
+        }
+      ]
     },
     "97001944f8c409aa": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/3318a827-bf20-4826-947d-9327381c3c10?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "金融时报报道，特朗普政府对英伟达的干预已对美元和美国国债造成一定影响，并开始波及美国股票市场。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/3318a827-bf20-4826-947d-9327381c3c10?syn-25a6b1a6=1",
+          "locator": "Trump’s Nvidia intervention has a cost for US stocks"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/3318a827-bf20-4826-947d-9327381c3c10?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "文章认为，政治干预削弱了美元与美债的吸引力，当前进一步影响美股表现。该事件显示，美国政治因素正通过英伟达这一人工智能芯片核心企业传导至金融市场，投资者开始重新评估政策干预带来的风险。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/3318a827-bf20-4826-947d-9327381c3c10?syn-25a6b1a6=1",
+              "locator": "Trump’s Nvidia intervention has a cost for US stocks"
+            }
+          ]
+        }
+      ]
     },
     "58a5e641d971db9d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/opinion/vladimir-putin-grandmaster-of-stalemate-ddd1c304?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "华尔街日报评论文章称，俄罗斯总统普京不会在乌克兰问题上作出让步，即便这场战争正在破坏俄罗斯自身。",
+      "guideSources": [
+        {
+          "name": "华尔街日报评论",
+          "url": "https://www.wsj.com/opinion/vladimir-putin-grandmaster-of-stalemate-ddd1c304?mod=rss_worldnews",
+          "locator": "Opinion | Vladimir Putin: Grandmaster of Stalemate"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/opinion/vladimir-putin-grandmaster-of-stalemate-ddd1c304?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "文章没有提供具体战场进展、谈判条件、伤亡数字或制裁细节。评论将俄乌冲突描述为一种僵局，并强调战争对俄罗斯造成的长期代价。",
+          "sources": [
+            {
+              "name": "华尔街日报评论",
+              "url": "https://www.wsj.com/opinion/vladimir-putin-grandmaster-of-stalemate-ddd1c304?mod=rss_worldnews",
+              "locator": "Opinion | Vladimir Putin: Grandmaster of Stalemate"
+            }
+          ]
+        },
+        {
+          "text": "该内容属于地缘政治与安全议题，核心关注俄罗斯在乌克兰问题上的立场以及战争对俄罗斯的影响。",
+          "sources": [
+            {
+              "name": "华尔街日报评论",
+              "url": "https://www.wsj.com/opinion/vladimir-putin-grandmaster-of-stalemate-ddd1c304?mod=rss_worldnews",
+              "locator": "Opinion | Vladimir Putin: Grandmaster of Stalemate"
+            }
+          ]
+        }
+      ]
     },
     "1a1c384e05daba65": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "CNBC刊文称，2026年半导体出口首次超过石油和天然气，人工智能热潮推动芯片需求上升。",
+      "guideSources": [
+        {
+          "name": "CNBC（Markets）",
+          "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+          "locator": "Semiconductor chips are the new oil. Here's why"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+      "paragraphs": [
+        {
+          "text": "文章将半导体称为新的石油，认为芯片已成为全球经济与产业竞争中的关键资源。原文没有给出具体出口金额、国家或企业数据，主要强调半导体贸易地位发生变化。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+              "locator": "Semiconductor chips are the new oil. Here's why"
+            }
+          ]
+        },
+        {
+          "text": "报道认为，这一变化反映出人工智能基础设施建设对芯片的持续需求，也使半导体供应链更受关注。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+              "locator": "Semiconductor chips are the new oil. Here's why"
+            }
+          ]
+        }
+      ]
     },
     "79a298acf9520c42": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "CNBC报道，过去一周英伟达相关股票与市场出现剧烈波动，围绕该公司的戏剧性事件凸显美联储主席凯文·沃什面临的判断困境。",
+      "guideSources": [
+        {
+          "name": "CNBC（Markets）",
+          "url": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html",
+          "locator": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html",
+      "paragraphs": [
+        {
+          "text": "文章称，极端市场波动使美联储更难从价格变化中读取可靠信号，也令货币政策沟通承受更大压力。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html",
+              "locator": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals"
+            }
+          ]
+        },
+        {
+          "text": "原文未披露具体数据或政策决定，只强调市场波动增加了解读市场信号的难度。文章没有说明后续政策路径。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html",
+              "locator": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals"
+            }
+          ]
+        }
+      ]
     },
     "cbbae6846f066bf7": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据CNBC报道，人工智能购物代理正成为行业热点，OpenAI、Meta、谷歌与Instinct等公司推出的相关产品承诺帮助用户完成购物。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html",
+          "locator": "AI shopping agents are having a moment, but Amazon and a growing number of sites"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html",
+      "paragraphs": [
+        {
+          "text": "但报道指出，这些代理在亚马逊及越来越多零售网站上遭遇阻碍，增长前景可能因此受到限制。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html",
+              "locator": "AI shopping agents are having a moment, but Amazon and a growing number of sites"
+            }
+          ]
+        },
+        {
+          "text": "文章认为，平台方的限制措施或抑制此类工具的发展速度，行业落地仍面临渠道与兼容性方面的挑战。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html",
+              "locator": "AI shopping agents are having a moment, but Amazon and a growing number of sites"
+            }
+          ]
+        }
+      ]
     },
     "fb1df87992db7f28": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/27/spacex-shares-musk-donations.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据CNBC报道，在科技股整体走强的背景下，SpaceX相关股票周五上涨超过4%。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/27/spacex-shares-musk-donations.html",
+          "locator": "SpaceX shares jump over 4% amid tech rally and after Musk says he will expand on"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/27/spacex-shares-musk-donations.html",
+      "paragraphs": [
+        {
+          "text": "此前，埃隆·马斯克在社交平台X上表示，将每年向美国儿童捐赠股票，并计划扩大其在特朗普账户中的股票捐赠安排。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/27/spacex-shares-musk-donations.html",
+              "locator": "SpaceX shares jump over 4% amid tech rally and after Musk says he will expand on"
+            }
+          ]
+        },
+        {
+          "text": "报道将此次股价上涨与科技板块反弹以及马斯克的捐赠表态联系起来，但未说明相关股票的具体交易场所与估值情况。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/27/spacex-shares-musk-donations.html",
+              "locator": "SpaceX shares jump over 4% amid tech rally and after Musk says he will expand on"
+            }
+          ]
+        }
+      ]
     },
     "00fdd07b37e8ca6d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/b80e6259-dca8-4da3-962d-402106a3cd81?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据金融时报报道，美国科技股在最新一轮市场波动中上涨。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/b80e6259-dca8-4da3-962d-402106a3cd81?syn-25a6b1a6=1",
+          "locator": "US tech stocks rise in latest market swing"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/b80e6259-dca8-4da3-962d-402106a3cd81?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "报道指出，此前主导市场的人工智能交易已被更剧烈的价格波动盖过，市场正在努力为未来盈利定价。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/b80e6259-dca8-4da3-962d-402106a3cd81?syn-25a6b1a6=1",
+              "locator": "US tech stocks rise in latest market swing"
+            }
+          ]
+        },
+        {
+          "text": "科技股走势显示，投资者仍在人工智能相关资产与整体估值之间重新权衡。报道强调，当前市场难以对未来盈利进行定价，价格波动明显加大，市场定价难度上升。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/b80e6259-dca8-4da3-962d-402106a3cd81?syn-25a6b1a6=1",
+              "locator": "US tech stocks rise in latest market swing"
+            }
+          ]
+        }
+      ]
     },
     "cb3d9ebf7366cd42": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/stocks/stocks-poised-to-end-week-strong-as-investors-take-break-from-ai-jitters-ce6b2846?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据华尔街日报报道，随着投资者暂时放下对人工智能的担忧，科技股出现反弹。",
+      "guideSources": [
+        {
+          "name": "华尔街日报（WSJ）",
+          "url": "https://www.wsj.com/finance/stocks/stocks-poised-to-end-week-strong-as-investors-take-break-from-ai-jitters-ce6b2846?mod=rss_markets_main",
+          "locator": "Tech Stocks Jump as Investors Take a Break From AI Jitters"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/stocks/stocks-poised-to-end-week-strong-as-investors-take-break-from-ai-jitters-ce6b2846?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "纳斯达克综合指数录得4月以来最佳单周表现，道琼斯工业平均指数与标普500指数周线亦同步走强。",
+          "sources": [
+            {
+              "name": "华尔街日报（WSJ）",
+              "url": "https://www.wsj.com/finance/stocks/stocks-poised-to-end-week-strong-as-investors-take-break-from-ai-jitters-ce6b2846?mod=rss_markets_main",
+              "locator": "Tech Stocks Jump as Investors Take a Break From AI Jitters"
+            }
+          ]
+        },
+        {
+          "text": "报道认为，市场对人工智能估值与前景的紧张情绪有所缓和，推动资金重新流入科技板块，三大股指本周集体收高。",
+          "sources": [
+            {
+              "name": "华尔街日报（WSJ）",
+              "url": "https://www.wsj.com/finance/stocks/stocks-poised-to-end-week-strong-as-investors-take-break-from-ai-jitters-ce6b2846?mod=rss_markets_main",
+              "locator": "Tech Stocks Jump as Investors Take a Break From AI Jitters"
+            }
+          ]
+        }
+      ]
     },
     "5044dca411c617a2": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/1953fdc7-b061-4a0c-86c5-5ffd00ebcec4?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "金融时报报道，台湾地区地方选举被视为对执政民进党支持度的一次检验，也被放在2028年关键选举的背景下观察。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/1953fdc7-b061-4a0c-86c5-5ffd00ebcec4?syn-25a6b1a6=1",
+          "locator": "The ‘diehard separatist’ shaking up Taipei’s election"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/1953fdc7-b061-4a0c-86c5-5ffd00ebcec4?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "文章提到，一位被形容为死硬分离主义者的政治人物正在搅动台北选情。报道没有提供具体民调数字、候选人完整名单或投票结果。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/1953fdc7-b061-4a0c-86c5-5ffd00ebcec4?syn-25a6b1a6=1",
+              "locator": "The ‘diehard separatist’ shaking up Taipei’s election"
+            }
+          ]
+        },
+        {
+          "text": "原文将地方选举与执政党支持度及未来选举背景联系起来，未涉及美国政策或地缘冲突内容。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/1953fdc7-b061-4a0c-86c5-5ffd00ebcec4?syn-25a6b1a6=1",
+              "locator": "The ‘diehard separatist’ shaking up Taipei’s election"
+            }
+          ]
+        }
+      ]
     },
     "7ae69505aa5b8927": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/f83dd2dc-f51e-4151-9139-cf1918eb9d0a?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "金融时报报道，奇瑞旗下Jaecoo品牌母公司正试图在电动汽车转型中弥补迟到带来的劣势，并将业务延伸至警用和护理机器人领域。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/f83dd2dc-f51e-4151-9139-cf1918eb9d0a?syn-25a6b1a6=1",
+          "locator": "The Chinese car champion turning to police and nurse robots"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/f83dd2dc-f51e-4151-9139-cf1918eb9d0a?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "文章称，奇瑞在电动汽车革命中进入较晚，因此努力寻找新的增长空间。机器人业务被放在这一转型叙事中，原文未说明具体产品、销量、财务数据或商业化安排。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/f83dd2dc-f51e-4151-9139-cf1918eb9d0a?syn-25a6b1a6=1",
+              "locator": "The Chinese car champion turning to police and nurse robots"
+            }
+          ]
+        },
+        {
+          "text": "该报道呈现中国汽车企业在电动汽车竞争之外寻找新业务方向的动向。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/f83dd2dc-f51e-4151-9139-cf1918eb9d0a?syn-25a6b1a6=1",
+              "locator": "The Chinese car champion turning to police and nurse robots"
+            }
+          ]
+        }
+      ]
     },
     "9eae768b9532caeb": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.aljazeera.com/news/2026/11/28/thousands-of-puerto-ricans-join-day-of-national-outrage-protest?traffic_source=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "数千名波多黎各民众在首都圣胡安参加全国愤怒日抗议，表达对创纪录电价、生活成本上升和公共服务恶化的不满。",
+      "guideSources": [
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/11/28/thousands-of-puerto-ricans-join-day-of-national-outrage-protest?traffic_source=rss",
+          "locator": "Thousands of Puerto Ricans join ‘Day of National Outrage’ protest"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/news/2026/11/28/thousands-of-puerto-ricans-join-day-of-national-outrage-protest?traffic_source=rss",
+      "paragraphs": [
+        {
+          "text": "组织者包括约三十个工会和宗教团体，参与者有退休者、大学生和公交司机等。抗议活动集中在购物中心前举行。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/11/28/thousands-of-puerto-ricans-join-day-of-national-outrage-protest?traffic_source=rss",
+              "locator": "Thousands of Puerto Ricans join ‘Day of National Outrage’ protest"
+            }
+          ]
+        },
+        {
+          "text": "报道未说明政府回应或后续安排，事件反映当地民生压力持续升温。这是当地社会不满情绪的一次集中表达。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/11/28/thousands-of-puerto-ricans-join-day-of-national-outrage-protest?traffic_source=rss",
+              "locator": "Thousands of Puerto Ricans join ‘Day of National Outrage’ protest"
+            }
+          ]
+        }
+      ]
     }
   }
 }

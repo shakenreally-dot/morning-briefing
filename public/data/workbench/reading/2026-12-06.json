@@ -48,12 +48,32 @@
       "method": "editor-reviewed"
     },
     "d76e23e08d1ea4ea": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/fe164c14-9148-4130-9ea6-9719554296f6?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "前美国陆军少校尼达尔·马利克·哈桑被执行死刑。执行地点是得克萨斯州胡德堡。",
+      "guideSources": [
+        {
+          "name": "金融时报FT（US Politics & Policy）",
+          "url": "https://www.ft.com/content/fe164c14-9148-4130-9ea6-9719554296f6?syn-25a6b1a6=1",
+          "locator": "US military executes Fort Hood murderer by firing squad",
+          "publishedAt": "2026-12-06T05:07+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/fe164c14-9148-4130-9ea6-9719554296f6?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "2009年，哈桑曾在同一基地开枪，造成13人死亡、32人受伤。原刊用地点和时间把当年的案件与本次刑罚执行联系起来。",
+          "sources": [
+            {
+              "name": "金融时报FT（US Politics & Policy）",
+              "url": "https://www.ft.com/content/fe164c14-9148-4130-9ea6-9719554296f6?syn-25a6b1a6=1",
+              "locator": "US military executes Fort Hood murderer by firing squad",
+              "publishedAt": "2026-12-06T05:07+08:00"
+            }
+          ]
+        }
+      ]
     },
     "4f74d0be62886077": {
       "guide": "两家实验室这次公开确认自己发现了现用密码机制的弱点，并说明了各自的迁移安排。12月2日多家科技公司的共同声明主要支持迁移政策。",
@@ -112,36 +132,154 @@
       "method": "editor-reviewed"
     },
     "57eb6c8d3f4f95b4": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-06/doc-inkccyzy7494948.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "下周，美联储将公布2026年最后一次利率决议，并发布最新经济预测及利率点阵图，主席凯文·沃什将召开新闻发布会；",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-06/doc-inkccyzy7494948.shtml",
+          "locator": "环球下周看点：美联储年内最后一次决议来袭 AI交易能否迎来转机？",
+          "publishedAt": "2026-12-06T08:19+08:00"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-06/doc-inkccyzy7494948.shtml",
+      "paragraphs": [
+        {
+          "text": "美国11月CPI数据也将出炉。澳大利亚、加拿大、新西兰等多国央行将公布利率决定，博通、Adobe等科技公司发布财报。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-06/doc-inkccyzy7494948.shtml",
+              "locator": "环球下周看点：美联储年内最后一次决议来袭 AI交易能否迎来转机？",
+              "publishedAt": "2026-12-06T08:19+08:00"
+            }
+          ]
+        },
+        {
+          "text": "市场普遍预计美联储将加息25个基点，把联邦基金利率目标区间从3.75%至4%上调至4%至4.25%，投资者预计2027年还有两次25个基点加息。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-12-06/doc-inkccyzy7494948.shtml",
+              "locator": "环球下周看点：美联储年内最后一次决议来袭 AI交易能否迎来转机？",
+              "publishedAt": "2026-12-06T08:19+08:00"
+            }
+          ]
+        }
+      ]
     },
     "3cacafcaa22029df": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-12-06/doc-inkcczaa4267003.shtml"
+      "guide": "美国11月非农就业人数减少6000人，而此前市场预期就业会增长。报告同时把此前两个月原先公布的新增就业人数下修。",
+      "guideSources": [
+        {
+          "name": "新浪财经/中国经济网",
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-06/doc-inkcczaa4267003.shtml",
+          "locator": "非农就业人数减少6000人"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-12-06/doc-inkcczaa4267003.shtml",
+      "paragraphs": [
+        {
+          "text": "就业变化并非各行各业同时下滑。教育和医疗服务、专业及商业服务、制造业增加岗位，休闲住宿、交通仓储等行业则减少岗位。",
+          "sources": [
+            {
+              "name": "新浪财经/中国经济网",
+              "url": "https://finance.sina.com.cn/jjxw/2026-12-06/doc-inkcczaa4267003.shtml",
+              "locator": "制造业就业岗位"
+            }
+          ]
+        },
+        {
+          "text": "报告发布后，市场仍预计美联储12月加息的可能性较高，但降低了对2027年继续加息的预期。这是利率市场的定价变化。",
+          "sources": [
+            {
+              "name": "新浪财经/中国经济网",
+              "url": "https://finance.sina.com.cn/jjxw/2026-12-06/doc-inkcczaa4267003.shtml",
+              "locator": "对2027年继续加息的押注"
+            }
+          ]
+        }
+      ]
     },
     "32d29664e1972e50": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/t/2026-12-06/doc-inkccyzv4138738.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "过去48小时，比特币从周二收盘近5.96万美元跌至周六早间4万美元，全网爆仓金额达数十亿美元。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/t/2026-12-06/doc-inkccyzv4138738.shtml",
+          "locator": "刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁",
+          "publishedAt": "2026-12-06T07:44+08:00"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/t/2026-12-06/doc-inkccyzv4138738.shtml",
+      "paragraphs": [
+        {
+          "text": "OpenAI与Anthropic联合声明称，研究人员测试未发布模型时，发现部分保护互联网安全的密码学体系存在弱点，弱点位于底层数学原理。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/t/2026-12-06/doc-inkccyzv4138738.shtml",
+              "locator": "刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁",
+              "publishedAt": "2026-12-06T07:44+08:00"
+            }
+          ]
+        },
+        {
+          "text": "12月2日，美国国家安全局联合多家安全机构要求加快升级数字基础设施和网络安全能力；九家科技巨头声明支持加快向后量子密码学迁移。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/t/2026-12-06/doc-inkccyzv4138738.shtml",
+              "locator": "刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁",
+              "publishedAt": "2026-12-06T07:44+08:00"
+            }
+          ]
+        }
+      ]
     },
     "03d16c8354583c27": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120515584864543/index.html"
+      "guide": "12月4日，国际货币基金组织上海中心举办年度研究会议。中国人民银行副行长宣昌能在会上谈到中国国内政策和全球贸易失衡。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120515584864543/index.html",
+          "locator": "第二届年度研究会议"
+        }
+      ],
+      "sourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120515584864543/index.html",
+      "paragraphs": [
+        {
+          "text": "就国内经济，宣昌能说，中国将进一步扩大内需、提振消费，人民银行也在完善利率体系和货币政策工具。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120515584864543/index.html",
+              "locator": "扩大有效内需"
+            }
+          ]
+        },
+        {
+          "text": "谈到国际收支，他将各国顺差或逆差的分布与国际分工及货币体系联系起来，主张双方共同推动改革。这一部分是发言人的政策观点。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120515584864543/index.html",
+              "locator": "逆差国和顺差国共同努力"
+            }
+          ]
+        }
+      ]
     },
     "df390f04f847ef9b": {
       "guide": "东吴证券的判断是美国非农单月转负尚不足改写就业判断，主要依据之一是过去数月新增就业数据强弱交替，且前值调整削弱单月读数参考价值。",
@@ -254,60 +392,288 @@
       "method": "verified-research"
     },
     "618277911a3028ea": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "黄仁勋周四在参议院银行委员会听证会上，就与前Megaspeed高管Alice Huang的关系及英伟达芯片流向中国接受两党质询。",
+      "guideSources": [
+        {
+          "name": "CNBC（Markets）",
+          "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+          "locator": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
+          "publishedAt": "2026-12-05T06:49+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+      "paragraphs": [
+        {
+          "text": "Kalshi押注其3月前离任概率约三分之一，7月前41%，2028年前48%，听证前约20%。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+              "locator": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
+              "publishedAt": "2026-12-05T06:49+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Polymarket给出2027年底前46%概率。黄仁勋称英伟达无需继任计划。特朗普周五称希望结束听证并让黄仁勋复工。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+              "locator": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
+              "publishedAt": "2026-12-05T06:49+08:00"
+            }
+          ]
+        },
+        {
+          "text": "英伟达股价周五跌逾8%，部分跌幅在Semafor援引匿名消息报道公司将延迟10-Q申报后出现。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+              "locator": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
+              "publishedAt": "2026-12-05T06:49+08:00"
+            }
+          ]
+        }
+      ]
     },
     "40c9529ca899c2d0": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "唐纳德·特朗普确认霍尔木兹海峡附近发生一起事件。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+          "locator": "US pilot rescued after F-16 fighter jet downed near Iran",
+          "publishedAt": "2026-12-05T19:40+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "一名飞行员获救，一架F-16战斗机坠落。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+              "locator": "US pilot rescued after F-16 fighter jet downed near Iran",
+              "publishedAt": "2026-12-05T19:40+08:00"
+            }
+          ]
+        }
+      ]
     },
     "881fff0f8efbb388": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "沙特领导的多国联军周六称，拦截并摧毁一枚伊朗支持的胡塞武装向利雅得地区发射的弹道导弹。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html",
+          "locator": "Saudi Arabia says it destroyed ballistic missile launched by Iran-backed Houthis",
+          "publishedAt": "2026-12-05T22:09+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html",
+      "paragraphs": [
+        {
+          "text": "沙特民防发布警报后又通知危险解除。联军说胡塞武装向红海法拉桑群岛法拉桑港码头发射弹道导弹，造成有限损坏、无人员伤亡，并挫败对法拉桑岛发电站的袭击。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html",
+              "locator": "Saudi Arabia says it destroyed ballistic missile launched by Iran-backed Houthis",
+              "publishedAt": "2026-12-05T22:09+08:00"
+            }
+          ]
+        },
+        {
+          "text": "近期胡塞武装加强对沙特基础设施和能源设施的导弹与无人机袭击，沙特以空袭回应。9月以来胡塞武装在红海沿岸推进并逼近曼德海峡，2022年联合国斡旋停火被打破。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html",
+              "locator": "Saudi Arabia says it destroyed ballistic missile launched by Iran-backed Houthis",
+              "publishedAt": "2026-12-05T22:09+08:00"
+            }
+          ]
+        }
+      ]
     },
     "11facb2e8c01c823": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "特朗普宣布，现任美国驻联合国大使迈克尔·沃尔兹将于2026年1月1日出任白宫新闻秘书。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html",
+          "locator": "Trump names Michael Waltz as White House press secretary",
+          "publishedAt": "2026-12-05T23:01+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html",
+      "paragraphs": [
+        {
+          "text": "特朗普在Truth Social发文称，这是“世界上最有声望的职位之一”。沃尔兹曾任特朗普国家安全顾问，2025年5月因Signal群聊讨论美军计划的争议离任，随后获提名联合国职位。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html",
+              "locator": "Trump names Michael Waltz as White House press secretary",
+              "publishedAt": "2026-12-05T23:01+08:00"
+            }
+          ]
+        },
+        {
+          "text": "他将于星期六在里根国防论坛发言。特朗普周五在该论坛批评对其伊朗战争和关税的指责，称自己正引领美国经历比第40任总统更全面的国家复兴，并暗示沃尔兹可能调职。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html",
+              "locator": "Trump names Michael Waltz as White House press secretary",
+              "publishedAt": "2026-12-05T23:01+08:00"
+            }
+          ]
+        }
+      ]
     },
     "8a78a9e47e35bbab": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "比特币周六一度跌至40906.74美元，后回升至42886.86美元，为2024年1月以来最低水平，较11月4日下跌约50%。",
+      "guideSources": [
+        {
+          "name": "CNBC（Technology）",
+          "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+          "locator": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
+          "publishedAt": "2026-12-05T23:23+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+      "paragraphs": [
+        {
+          "text": "美国国家安全局警告企业升级加密，称AI前沿模型已展示解决复杂数学问题的能力，对数字安全系统产生影响。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+              "locator": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
+              "publishedAt": "2026-12-05T23:23+08:00"
+            }
+          ]
+        },
+        {
+          "text": "多家科技公司周四发布联合声明，要求认真对待该警告。Cloudflare首席执行官马修·普林斯称，亟需将加密系统迁移至后量子。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+              "locator": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
+              "publishedAt": "2026-12-05T23:23+08:00"
+            }
+          ]
+        },
+        {
+          "text": "比特币上次升级五年前完成，历时三年。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+              "locator": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
+              "publishedAt": "2026-12-05T23:23+08:00"
+            }
+          ]
+        }
+      ]
     },
     "d713d88d2fef15b8": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "英伟达首席执行官黄仁勋在美国众议院外交委员会闭门证词后，委员会称其在证词中138次表示“我不记得”、122次表示“我不知道”。",
+      "guideSources": [
+        {
+          "name": "TechCrunch（AI）",
+          "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+          "locator": "Jensen Huang does not recall",
+          "publishedAt": "2026-12-06T00:45+08:00"
+        }
+      ],
+      "sourceUrl": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+      "paragraphs": [
+        {
+          "text": "主席布莱恩·马斯特批评其“故意视而不见”，称其对基本问题反复表示不知情。公开文本显示，约翰·穆莱纳询问黄仁勋是否持有国家安全许可，黄仁勋回答“时常持有”，对具体许可称不确定。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+              "locator": "Jensen Huang does not recall",
+              "publishedAt": "2026-12-06T00:45+08:00"
+            }
+          ]
+        },
+        {
+          "text": "被问Megaspeed尽调材料时，黄仁勋称不记得。黄仁勋承认与Alice Huang有染，其律师曾请求调整语气。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+              "locator": "Jensen Huang does not recall",
+              "publishedAt": "2026-12-06T00:45+08:00"
+            }
+          ]
+        }
+      ]
     },
     "77814c7cc235f572": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国总统特朗普签署BAAJA，该法是数十年来最广泛的联邦许可法改革，旨在加快联邦审批，限制撤销已发许可，缩小部分环境审查范围，并缩短起诉阻止项目的窗口。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+          "locator": "Trump just signed a law to speed up energy projects. What it means for consumers",
+          "publishedAt": "2026-12-06T00:58+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+      "paragraphs": [
+        {
+          "text": "力拓亚利桑那Resolution Copper铜矿获批用时13年，SunZia输电线路建设三年但许可近二十年，Mountain Valley Pipeline成本从35亿美元升至96亿美元。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+              "locator": "Trump just signed a law to speed up energy projects. What it means for consumers",
+              "publishedAt": "2026-12-06T00:58+08:00"
+            }
+          ]
+        },
+        {
+          "text": "环保组织批评该法会增加污染并锁定化石燃料项目。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+              "locator": "Trump just signed a law to speed up energy projects. What it means for consumers",
+              "publishedAt": "2026-12-06T00:58+08:00"
+            }
+          ]
+        }
+      ]
     },
     "99857b68a09f1840": {
       "guide": "相比最先公布的坠机和救援消息，这一阶段多了一个调查方向。友军误击成为初步排查的可能性，军方当时还没有宣布结果。",
@@ -361,12 +727,32 @@
       "method": "editor-reviewed"
     },
     "0a377c9a0bfac996": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "伊朗伊斯兰革命卫队称五艘油轮起火。",
+      "guideSources": [
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+          "locator": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
+          "publishedAt": "2026-12-06T08:00+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+      "paragraphs": [
+        {
+          "text": "真主党表示，其支持者将继续抗议黎巴嫩政府决定将一起武器走私案提交安全法院。阿拉格齐在多哈论坛表示，海湾需要新的集体安全安排。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+              "locator": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
+              "publishedAt": "2026-12-06T08:00+08:00"
+            }
+          ]
+        }
+      ]
     },
     "edf03e29f609d031": {
       "guide": "摩根大通证券陆芳的判断是深港通反映长期双向配置需求，主要依据之一是她将持续运行与双方配置需求、国内市场体量和新经济产业发展相联系。",
@@ -424,44 +810,196 @@
       "method": "verified-research"
     },
     "e18f6166c1d20e04": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/3e510b20-6ac5-4051-878b-f6c85515e5ac?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "比特币跌破42000美元，市场担忧人工智能可能破解其安全。",
+      "guideSources": [
+        {
+          "name": "金融时报 FT（Markets）",
+          "url": "https://www.ft.com/content/3e510b20-6ac5-4051-878b-f6c85515e5ac?syn-25a6b1a6=1",
+          "locator": "Bitcoin plunges below $42,000 on fears AI could crack its security",
+          "publishedAt": "2026-12-05T21:51+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/3e510b20-6ac5-4051-878b-f6c85515e5ac?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "世界最大加密代币被视为特别脆弱，因为无单一个人或群体掌握决策权。",
+          "sources": [
+            {
+              "name": "金融时报 FT（Markets）",
+              "url": "https://www.ft.com/content/3e510b20-6ac5-4051-878b-f6c85515e5ac?syn-25a6b1a6=1",
+              "locator": "Bitcoin plunges below $42,000 on fears AI could crack its security",
+              "publishedAt": "2026-12-05T21:51+08:00"
+            }
+          ]
+        }
+      ]
     },
     "95ebf94e90a76233": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/05/ai-notetaker-workplace-legal-risks.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "Otter.ai、Granola等AI会议记录工具因便捷录制和转录工作会话而扩散，同时面临集体诉讼和州同意法带来的隐私、就业法律风险。",
+      "guideSources": [
+        {
+          "name": "CNBC（Technology）",
+          "url": "https://www.cnbc.com/2026/12/05/ai-notetaker-workplace-legal-risks.html",
+          "locator": "AI notetakers are spreading at work. The legal risks are growing",
+          "publishedAt": "2026-12-05T22:00+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/05/ai-notetaker-workplace-legal-risks.html",
+      "paragraphs": [
+        {
+          "text": "加州联邦法院一起拟议集体诉讼指控Otter未经同意录制和转录虚拟会议，并将对话用于训练语音模型；",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/12/05/ai-notetaker-workplace-legal-risks.html",
+              "locator": "AI notetakers are spreading at work. The legal risks are growing",
+              "publishedAt": "2026-12-05T22:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "8月联邦法官允许窃听、隐私和生物识别核心主张继续审理，指控尚未被证实。7月一起拟议诉讼指控Granola未告知参会者即录制。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/12/05/ai-notetaker-workplace-legal-risks.html",
+              "locator": "AI notetakers are spreading at work. The legal risks are growing",
+              "publishedAt": "2026-12-05T22:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Otter称拥有超过4000万用户，覆盖86%的《财富》500强团队。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/12/05/ai-notetaker-workplace-legal-risks.html",
+              "locator": "AI notetakers are spreading at work. The legal risks are growing",
+              "publishedAt": "2026-12-05T22:00+08:00"
+            }
+          ]
+        }
+      ]
     },
     "5b5935909a686805": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+      "guide": "YouTube宣布调整音乐订阅收入的分配方式：完全由AI生成的音乐将不参与面向艺术家的这一项分成。",
+      "guideSources": [
+        {
+          "name": "TechCrunch（AI）",
+          "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+          "locator": "pays out subscription revenue"
+        }
+      ],
+      "sourceUrl": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "paragraphs": [
+        {
+          "text": "“完全由AI生成”是这条消息的重要条件。报道特意区分了纯AI曲目与只有部分环节使用AI的歌曲。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+              "locator": "songs that may have AI-generated elements"
+            }
+          ]
+        },
+        {
+          "text": "公告讨论的是订阅收入。TechCrunch指出，YouTube没有宣布同时取消广告收入，也没有把所有AI生成音乐从平台下架。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+              "locator": "doesn’t say anything about cutting off ad revenue"
+            }
+          ]
+        }
+      ]
     },
     "ec7a75b2d2788a90": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/3472604a-9cec-4ad8-88f4-2fc7cb02e45a?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "德国梅赛德斯-奔驰工人同意延长工时，以避免德国工厂关闭；",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/3472604a-9cec-4ad8-88f4-2fc7cb02e45a?syn-25a6b1a6=1",
+          "locator": "Mercedes workers agree longer hours to avoid closure of German plants",
+          "publishedAt": "2026-12-06T04:00+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/3472604a-9cec-4ad8-88f4-2fc7cb02e45a?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "该公司将向整车组装和零部件设施投资70亿欧元。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/3472604a-9cec-4ad8-88f4-2fc7cb02e45a?syn-25a6b1a6=1",
+              "locator": "Mercedes workers agree longer hours to avoid closure of German plants",
+              "publishedAt": "2026-12-06T04:00+08:00"
+            }
+          ]
+        }
+      ]
     },
     "30dcb36e482c6904": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "OpenAI与Anthropic发布联合声明，讨论近期密码学研究促使联邦安全机构关注。",
+      "guideSources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+          "locator": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immedi",
+          "publishedAt": "2026-12-06T04:22+08:00"
+        }
+      ],
+      "sourceUrl": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "paragraphs": [
+        {
+          "text": "美国国家安全局与其他安全机构声明称，超级智能相关进展未对现有密码构成即时和广泛威胁，但要求产业界与政府合作升级数字基础设施和网络安全能力。",
+          "sources": [
+            {
+              "name": "TechCrunch AI",
+              "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+              "locator": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immedi",
+              "publishedAt": "2026-12-06T04:22+08:00"
+            }
+          ]
+        },
+        {
+          "text": "九家公司随后声明支持美国政府指引，加快向后量子密码学过渡。Cloudflare首席执行官Matthew Prince称，应假定使用RSA或椭圆曲线密码学的系统可能受影响。",
+          "sources": [
+            {
+              "name": "TechCrunch AI",
+              "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+              "locator": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immedi",
+              "publishedAt": "2026-12-06T04:22+08:00"
+            }
+          ]
+        },
+        {
+          "text": "市场随后出现比特币等加密货币抛售。",
+          "sources": [
+            {
+              "name": "TechCrunch AI",
+              "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+              "locator": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immedi",
+              "publishedAt": "2026-12-06T04:22+08:00"
+            }
+          ]
+        }
+      ]
     },
     "80d15a7d6dbd5fbf": {
       "guide": "从读报表的角度，当前缺口是完整10-Q尚未公开，与此前控制有效性判断被撤回。两者不能替代对营收、利润和供应链风险的后续核对。",
@@ -510,12 +1048,32 @@
       "method": "editor-reviewed"
     },
     "2d8de966c3472a9e": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/39e3b81f-9a41-4e77-b1cf-cc75ca863a0a?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "Apollo将支付5800万美元，以结束一项股东诉讼。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/39e3b81f-9a41-4e77-b1cf-cc75ca863a0a?syn-25a6b1a6=1",
+          "locator": "Apollo settles lawsuit over alleged sweetheart tax deal for founders",
+          "publishedAt": "2026-12-06T05:31+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/39e3b81f-9a41-4e77-b1cf-cc75ca863a0a?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "该诉讼指控其向创始人提供的5.7亿美元税收优惠安排不当。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/39e3b81f-9a41-4e77-b1cf-cc75ca863a0a?syn-25a6b1a6=1",
+              "locator": "Apollo settles lawsuit over alleged sweetheart tax deal for founders",
+              "publishedAt": "2026-12-06T05:31+08:00"
+            }
+          ]
+        }
+      ]
     }
   }
 }

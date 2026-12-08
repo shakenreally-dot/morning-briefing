@@ -94,180 +94,706 @@
       "method": "editor-reviewed"
     },
     "0cf13ab8cfb12c07": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/money/future/fmnews/2026-11-30/doc-inkannmn3661218.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "华泰期货研报指出，11月27日午间国务院常务会议研究持续深化资本市场投融资综合改革，通稿出现三个“第一次”：发布时间首次前置至交易时段；",
+      "guideSources": [
+        {
+          "name": "新浪财经·华泰期货",
+          "url": "https://finance.sina.com.cn/money/future/fmnews/2026-11-30/doc-inkannmn3661218.shtml",
+          "locator": "华泰期货：国常会释放稳市组合拳，市场情绪快速回暖"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/money/future/fmnews/2026-11-30/doc-inkannmn3661218.shtml",
+      "paragraphs": [
+        {
+          "text": "首次提出“资本市场事关经济发展大局”；首次将“国家队”写入高层会议通稿并明确“加力发挥‘国家队’稳市作用”。",
+          "sources": [
+            {
+              "name": "新浪财经·华泰期货",
+              "url": "https://finance.sina.com.cn/money/future/fmnews/2026-11-30/doc-inkannmn3661218.shtml",
+              "locator": "华泰期货：国常会释放稳市组合拳，市场情绪快速回暖"
+            }
+          ]
+        },
+        {
+          "text": "会议同时提出深入实施新一轮上市公司治理专项行动，严格规范控股股东和实际控制人减持。华泰期货认为，稳市组合拳带动国内市场情绪回暖，但海外美国通胀与关税预期升温、美联储加息计价上行及中东局势僵持等风险仍需警惕。",
+          "sources": [
+            {
+              "name": "新浪财经·华泰期货",
+              "url": "https://finance.sina.com.cn/money/future/fmnews/2026-11-30/doc-inkannmn3661218.shtml",
+              "locator": "华泰期货：国常会释放稳市组合拳，市场情绪快速回暖"
+            }
+          ]
+        }
+      ]
     },
     "f6fddb5cc90496fc": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-11-30/doc-inkannmn3658087.shtml"
+      "guide": "据新浪财经转述韩国金融服务委员会声明，韩国金融机构同意扩大股票市场稳定基金，应对股票市场规模扩大后的波动。",
+      "guideSources": [
+        {
+          "name": "新浪财经（财经要闻）",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-11-30/doc-inkannmn3658087.shtml",
+          "locator": "进一步扩大该国的股市稳定基金"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-11-30/doc-inkannmn3658087.shtml",
+      "paragraphs": [
+        {
+          "text": "这只基金设立于2020年，原有规模10.76万亿韩元。参与讨论的官员认为，后来股市规模已明显大于基金建立时。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-11-30/doc-inkannmn3658087.shtml",
+              "locator": "2020年设立"
+            }
+          ]
+        },
+        {
+          "text": "管理委员会在11月29日批准增资，参与机构自11月30日起缴款。具体扩容安排由韩国产业银行和行业协会牵头制定。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-11-30/doc-inkannmn3658087.shtml",
+              "locator": "11月29日批准"
+            }
+          ]
+        }
+      ]
     },
     "779d4b2264f5ce9f": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBSOHJtWjdBbUx6UHFDR1RzQ19jSTlpbUtaZWJXRkFpLXFYaU5kNm00WFRwdjF0X3dvclc0aklnclloOVl6eGRzVVpVZzVtbW5EUlJNajhVeFFOdUZ3RjRqbXQzM3RMU0V3UjNkb0xxemlCQTNKdnlKbw?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "摩根大通在面向2027年的展望里，对亚洲股票持积极态度。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBSOHJtWjdBbUx6UHFDR1RzQ19jSTlpbUtaZWJXRkFpLXFYaU5kNm00WFRwdjF0X3dvclc0aklnclloOVl6eGRzVVpVZzVtbW5EUlJNajhVeFFOdUZ3RjRqbXQzM3RMU0V3UjNkb0xxemlCQTNKdnlKbw?oc=5",
+          "locator": "摩根大通：2027年亚洲股市展望积极，建议超配韩国、中国 - 新浪财经"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBSOHJtWjdBbUx6UHFDR1RzQ19jSTlpbUtaZWJXRkFpLXFYaU5kNm00WFRwdjF0X3dvclc0aklnclloOVl6eGRzVVpVZzVtbW5EUlJNajhVeFFOdUZ3RjRqbXQzM3RMU0V3UjNkb0xxemlCQTNKdnlKbw?oc=5",
+      "paragraphs": [
+        {
+          "text": "其特别建议是“超配”韩国和中国，即在投资组合中给予这两个市场比参照基准更高的权重。这是机构配置建议，原刊来源为新浪财经转述。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBSOHJtWjdBbUx6UHFDR1RzQ19jSTlpbUtaZWJXRkFpLXFYaU5kNm00WFRwdjF0X3dvclc0aklnclloOVl6eGRzVVpVZzVtbW5EUlJNajhVeFFOdUZ3RjRqbXQzM3RMU0V3UjNkb0xxemlCQTNKdnlKbw?oc=5",
+              "locator": "摩根大通：2027年亚洲股市展望积极，建议超配韩国、中国 - 新浪财经"
+            }
+          ]
+        }
+      ]
     },
     "8f5f11ebbe27fded": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/4d9460a0-1c97-4ee4-9785-5375c8b4d70d?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据《金融时报》报道，西班牙大选后，人民党与呼声党合计取得议会多数席位。",
+      "guideSources": [
+        {
+          "name": "金融时报（World）",
+          "url": "https://www.ft.com/content/4d9460a0-1c97-4ee4-9785-5375c8b4d70d?syn-25a6b1a6=1",
+          "locator": "Spain’s far right wins chance to govern as Sánchez defeated"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/4d9460a0-1c97-4ee4-9785-5375c8b4d70d?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "原刊指出，执政八年的社会党败选。议会席位的变化使右翼阵营获得组阁机会；联合政府如何组成，是选举结果之后的另一道程序。",
+          "sources": [
+            {
+              "name": "金融时报（World）",
+              "url": "https://www.ft.com/content/4d9460a0-1c97-4ee4-9785-5375c8b4d70d?syn-25a6b1a6=1",
+              "locator": "Spain’s far right wins chance to govern as Sánchez defeated"
+            }
+          ]
+        }
+      ]
     },
     "31ad67751dd8c262": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026113008494995067/index.html"
+      "guide": "11月30日，中国人民银行面向公开市场一级交易商开展隔夜逆回购，提供短期资金，操作金额为10835亿元。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026113008494995067/index.html",
+          "locator": "固定利率、数量招标"
+        }
+      ],
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026113008494995067/index.html",
+      "paragraphs": [
+        {
+          "text": "公告附表列出的利率为1.25%。央行先确定利率，由参与机构申报所需资金量。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026113008494995067/index.html",
+              "locator": "操作 利率"
+            }
+          ]
+        },
+        {
+          "text": "当日中标量与投标量都是10835亿元，所有申报需求都得到了满足。这两栏数字相等，指的是这一次操作的结果。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026113008494995067/index.html",
+              "locator": "全额满足了一级交易商需求"
+            }
+          ]
+        }
+      ]
     },
     "aa975490332a0969": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/commodities-futures/golds-rebound-likely-to-remain-uneven-7e11b5f6?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "《华尔街日报》市场版转述华侨银行对黄金的判断：即使金价反弹，上行过程也可能反复。",
+      "guideSources": [
+        {
+          "name": "华尔街日报市场版",
+          "url": "https://www.wsj.com/finance/commodities-futures/golds-rebound-likely-to-remain-uneven-7e11b5f6?mod=rss_markets_main",
+          "locator": "Gold’s Rebound Likely to Remain Uneven"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/commodities-futures/golds-rebound-likely-to-remain-uneven-7e11b5f6?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "该行列出两项压力，一是扣除通胀因素后美国实际收益率仍高，二是美元走强。这是对影响价格因素的分析，不能从中得出金价必然上涨或下跌的结论。",
+          "sources": [
+            {
+              "name": "华尔街日报市场版",
+              "url": "https://www.wsj.com/finance/commodities-futures/golds-rebound-likely-to-remain-uneven-7e11b5f6?mod=rss_markets_main",
+              "locator": "Gold’s Rebound Likely to Remain Uneven"
+            }
+          ]
+        }
+      ]
     },
     "954c8809d4378384": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/b6501c1e-5296-4214-925a-55032304816a?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "金融时报市场版报道称，受人工智能交易乐观情绪及上周五美股反弹带动，科技股走高；",
+      "guideSources": [
+        {
+          "name": "金融时报市场版",
+          "url": "https://www.ft.com/content/b6501c1e-5296-4214-925a-55032304816a?syn-25a6b1a6=1",
+          "locator": "Tech stocks climb as South Korea prepares $15bn backstop fund"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/b6501c1e-5296-4214-925a-55032304816a?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "同时，韩国正筹备一项规模150亿美元的市场支持基金，以应对股市波动。",
+          "sources": [
+            {
+              "name": "金融时报市场版",
+              "url": "https://www.ft.com/content/b6501c1e-5296-4214-925a-55032304816a?syn-25a6b1a6=1",
+              "locator": "Tech stocks climb as South Korea prepares $15bn backstop fund"
+            }
+          ]
+        }
+      ]
     },
     "6e06666a2d2c9226": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/commodities-futures/oil-prices-mixed-may-be-buoyed-by-supply-concerns-bc5f4300?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "当日亚洲早盘，不同国际油价报价有涨有跌，方向没有统一。",
+      "guideSources": [
+        {
+          "name": "华尔街日报市场版",
+          "url": "https://www.wsj.com/finance/commodities-futures/oil-prices-mixed-may-be-buoyed-by-supply-concerns-bc5f4300?mod=rss_markets_main",
+          "locator": "Oil Prices Mixed; May Be Buoyed by Supply Concerns"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/commodities-futures/oil-prices-mixed-may-be-buoyed-by-supply-concerns-bc5f4300?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "《华尔街日报》市场版提到，交易者仍在担心原油供应，供应担忧可能托住价格。原刊没有披露已经发生的具体减产量。",
+          "sources": [
+            {
+              "name": "华尔街日报市场版",
+              "url": "https://www.wsj.com/finance/commodities-futures/oil-prices-mixed-may-be-buoyed-by-supply-concerns-bc5f4300?mod=rss_markets_main",
+              "locator": "Oil Prices Mixed; May Be Buoyed by Supply Concerns"
+            }
+          ]
+        }
+      ]
     },
     "526e6bcac479df0c": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/29/saudi-houthi-ras-isa-jeddah-hormuz-tanker.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据CNBC报道，沙特领导的多国联军周日表示，已针对伊朗支持的也门胡塞武装实施军事回击，以回应其对平民和民用设施的袭击；",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/29/saudi-houthi-ras-isa-jeddah-hormuz-tanker.html",
+          "locator": "Saudi-led coalition strikes Houthi targets as the Iran-backed group vows to hit "
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/29/saudi-houthi-ras-isa-jeddah-hormuz-tanker.html",
+      "paragraphs": [
+        {
+          "text": "联军当天早些时候称拦截并摧毁了一枚射向沙特首都利雅得的弹道导弹，摧毁了也门北部萨达省一处用于袭击沙特吉赞的发射平台，并警告平民撤离也门红海港口拉斯伊萨。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/29/saudi-houthi-ras-isa-jeddah-hormuz-tanker.html",
+              "locator": "Saudi-led coalition strikes Houthi targets as the Iran-backed group vows to hit "
+            }
+          ]
+        },
+        {
+          "text": "胡塞武装军事发言人叶海亚·萨雷亚随即在X平台宣布，将把吉达港及沙特红海沿岸所有港口列为打击目标。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/29/saudi-houthi-ras-isa-jeddah-hormuz-tanker.html",
+              "locator": "Saudi-led coalition strikes Houthi targets as the Iran-backed group vows to hit "
+            }
+          ]
+        },
+        {
+          "text": "另据美联社报道，巴基斯坦军方表示将派兵协助加强沙特针对胡塞武装的防务。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/29/saudi-houthi-ras-isa-jeddah-hormuz-tanker.html",
+              "locator": "Saudi-led coalition strikes Houthi targets as the Iran-backed group vows to hit "
+            }
+          ]
+        }
+      ]
     },
     "babec6722bf50f57": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据CNBC报道，埃隆·马斯克旗下SpaceX周日在X平台发表声明，否认《华盛顿邮报》关于伊朗军方利用星链（Starlink）袭击美军的报道，称其“明显失实”且公司内部和五角大楼均无相关证据，要求该报撤稿并道歉。",
+      "guideSources": [
+        {
+          "name": "CNBC（Technology）",
+          "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+          "locator": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+      "paragraphs": [
+        {
+          "text": "不过美国总统特朗普周日向记者表示不排除伊朗使用过星链的可能，但未说明美方是否掌握证据。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+              "locator": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands"
+            }
+          ]
+        },
+        {
+          "text": "五角大楼发言人肖恩·帕内尔发文称，国防部没有中央司令部就此向国防部长办公室提交报告的记录，但未直接否认伊朗是否使用过星链。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+              "locator": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands"
+            }
+          ]
+        },
+        {
+          "text": "报道提到，民主党将于明年1月掌控国会，正准备加大对马斯克旗下企业的审查力度。",
+          "sources": [
+            {
+              "name": "CNBC（Technology）",
+              "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+              "locator": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands"
+            }
+          ]
+        }
+      ]
     },
     "b6c46e08cb637118": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/f101d0d7-e80d-4d80-be8c-9eb175ad751a?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "西班牙右翼阵营在选举中获胜后，《金融时报》讨论了这一结果在欧洲其他国家可能产生的影响。",
+      "guideSources": [
+        {
+          "name": "金融时报（World）",
+          "url": "https://www.ft.com/content/f101d0d7-e80d-4d80-be8c-9eb175ad751a?syn-25a6b1a6=1",
+          "locator": "Spanish rightward shift sets tone for Europe’s election supercycle"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/f101d0d7-e80d-4d80-be8c-9eb175ad751a?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "文章认为，欧洲民族主义与保守派政治力量可能从中受到鼓舞。西班牙的投票已有结果，关于其他国家选举的部分则是作者的判断。",
+          "sources": [
+            {
+              "name": "金融时报（World）",
+              "url": "https://www.ft.com/content/f101d0d7-e80d-4d80-be8c-9eb175ad751a?syn-25a6b1a6=1",
+              "locator": "Spanish rightward shift sets tone for Europe’s election supercycle"
+            }
+          ]
+        }
+      ]
     },
     "72c9a3cef73c173f": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.npr.org/2026/11/29/nx-s1-6047662/state-voting-changes-democrats"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据美国国家公共广播电台（NPR）报道，民主党在中期选举中巩固了在亚利桑那、宾夕法尼亚和威斯康星等州的执政优势后，预计明年起将推动多州出台扩大投票权与选票获取渠道的新法案。",
+      "guideSources": [
+        {
+          "name": "NPR",
+          "url": "https://www.npr.org/2026/11/29/nx-s1-6047662/state-voting-changes-democrats",
+          "locator": "5 ways states could expand voting access after Democrats' election gains"
+        }
+      ],
+      "sourceUrl": "https://www.npr.org/2026/11/29/nx-s1-6047662/state-voting-changes-democrats",
+      "paragraphs": [
+        {
+          "text": "此前自2020年以来，多个共和党主导州收紧了选民登记与邮寄投票规定。投票权倡导组织Common Cause政策主管Andrew Walchuk称，民主党有望由防守转为积极推进便利投票政策；",
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/29/nx-s1-6047662/state-voting-changes-democrats",
+              "locator": "5 ways states could expand voting access after Democrats' election gains"
+            }
+          ]
+        },
+        {
+          "text": "响应型政府研究所高级顾问Barbara Smith Warner预计，在新罕布什尔州（民主党赢得州议会两院多数）和得克萨斯州（民主党赢得州众议院多数），两州或将推动引入在线选民登记。",
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/29/nx-s1-6047662/state-voting-changes-democrats",
+              "locator": "5 ways states could expand voting access after Democrats' election gains"
+            }
+          ]
+        }
+      ]
     },
     "62a7744a22371bcc": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.npr.org/2026/11/29/nx-s1-6053857/politics-chat-is-a-new-era-of-bipartisanship-dawning-in-congress"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国国家公共广播电台把两件事放进同一场政治讨论：国会对英伟达的问询，以及议员对总统关税政策的态度。",
+      "guideSources": [
+        {
+          "name": "NPR",
+          "url": "https://www.npr.org/2026/11/29/nx-s1-6053857/politics-chat-is-a-new-era-of-bipartisanship-dawning-in-congress",
+          "locator": "Politics chat: Is a new era of bipartisanship dawning in Congress?"
+        }
+      ],
+      "sourceUrl": "https://www.npr.org/2026/11/29/nx-s1-6053857/politics-chat-is-a-new-era-of-bipartisanship-dawning-in-congress",
+      "paragraphs": [
+        {
+          "text": "节目关心的是，共和党议员是否会在具体议题上与民主党人合作。对黄仁勋的质询与可能举行的关税表决属于不同事项。",
+          "sources": [
+            {
+              "name": "NPR",
+              "url": "https://www.npr.org/2026/11/29/nx-s1-6053857/politics-chat-is-a-new-era-of-bipartisanship-dawning-in-congress",
+              "locator": "Politics chat: Is a new era of bipartisanship dawning in Congress?"
+            }
+          ]
+        }
+      ]
     },
     "6b99468b971a3e02": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据TechCrunch报道，印度人工智能编程工具初创公司Rocket已向用户发送邮件，宣布将于12月31日停止运营并督促用户在截止日前下载代码和数据，目前网站已停止接受新购买。",
+      "guideSources": [
+        {
+          "name": "TechCrunch（AI）",
+          "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+          "locator": "Rocket, an Indian rival to Lovable and Replit, is shutting down"
+        }
+      ],
+      "sourceUrl": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+      "paragraphs": [
+        {
+          "text": "公司发言人称，联合创始人兼首席执行官Vishal Virani于9月底突发重病后，投资方取消了原定新一轮融资计划，公司当时仅余数月现金流。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+              "locator": "Rocket, an Indian rival to Lovable and Replit, is shutting down"
+            }
+          ]
+        },
+        {
+          "text": "Rocket前身为2021年创立的DhiWise，去年6月推出“氛围编程”平台后获Salesforce Ventures领投、Accel等参投的1500万美元种子轮融资，当时披露用户超40万、年化经常性收入达450万美元；",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+              "locator": "Rocket, an Indian rival to Lovable and Replit, is shutting down"
+            }
+          ]
+        },
+        {
+          "text": "另据印度媒体Moneycontrol上周报道，尽职调查发现财务数据差异导致其新融资告吹。",
+          "sources": [
+            {
+              "name": "TechCrunch（AI）",
+              "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+              "locator": "Rocket, an Indian rival to Lovable and Replit, is shutting down"
+            }
+          ]
+        }
+      ]
     },
     "7a49c0ec48084af8": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/1b1d3763-be97-4cd1-9766-53362d12d30c?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "金融时报市场版报道称，美国玉米种植者正敦促国会批准全年销售E15高比例乙醇汽油，以帮助农户覆盖农业投入成本；",
+      "guideSources": [
+        {
+          "name": "金融时报市场版",
+          "url": "https://www.ft.com/content/1b1d3763-be97-4cd1-9766-53362d12d30c?syn-25a6b1a6=1",
+          "locator": "US corn farmers’ push for ethanol ‘lifeline’ rankles oil refiners"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/1b1d3763-be97-4cd1-9766-53362d12d30c?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "该诉求被视为乙醇行业的“生命线”，但引发美国石油炼油商的强烈不满。",
+          "sources": [
+            {
+              "name": "金融时报市场版",
+              "url": "https://www.ft.com/content/1b1d3763-be97-4cd1-9766-53362d12d30c?syn-25a6b1a6=1",
+              "locator": "US corn farmers’ push for ethanol ‘lifeline’ rankles oil refiners"
+            }
+          ]
+        }
+      ]
     },
     "916fa9afd0b0325d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据CNBC援引路透社及西班牙埃菲社报道，在周日举行的西班牙提前议会选举中，中右翼人民党与极右翼呼声党合计赢得议会绝对多数，社会党首相佩德罗·桑切斯已致电人民党领袖费霍承认败选并致贺，极右翼政党也将在西班牙现代民主史上首次进入政府。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
+          "locator": "Spain's Sanchez concedes defeat in election that could pull Madrid closer to Tru"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
+      "paragraphs": [
+        {
+          "text": "已统计约92%选票显示，在350席议会中人民党获134席、社会党获115席、呼声党由2023年的33席增至53席。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
+              "locator": "Spain's Sanchez concedes defeat in election that could pull Madrid closer to Tru"
+            }
+          ]
+        },
+        {
+          "text": "报道指出，尽管西班牙三季度GDP同比增长2.7%，但本次选战主要围绕住房与生活成本危机展开——截至10月的一年通胀率达4.9%（11月初值回落至4.1%），欧盟统计局数据显示过去十年西班牙房价近乎翻倍。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
+              "locator": "Spain's Sanchez concedes defeat in election that could pull Madrid closer to Tru"
+            }
+          ]
+        }
+      ]
     },
     "7bae1d546c8b33db": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE54QjltQkM4T1oxQ19RQkt5SWIwM2VBc0lxNUNrY0JuTVlVc3lkZXBfWE50b2wtRzl5M0g1ZElfOUlsRFBHV05QNVFxclo5U0pSRmJKYV90cFZ3MWJ4ak53ODBGTjJLQ1AtSHBiWWNPTlFadw?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "中金在线整理的券商晨会里，部分机构用“杠铃中段”形容偏好的配置方向。",
+      "guideSources": [
+        {
+          "name": "中金在线（国内机构当日晨会观点）",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE54QjltQkM4T1oxQ19RQkt5SWIwM2VBc0lxNUNrY0JuTVlVc3lkZXBfWE50b2wtRzl5M0g1ZElfOUlsRFBHV05QNVFxclo5U0pSRmJKYV90cFZ3MWJ4ak53ODBGTjJLQ1AtSHBiWWNPTlFadw?oc=5",
+          "locator": "券商晨会精华：以“杠铃中段”行业为主稳健配置_市场测评_市场 - 中金在线"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE54QjltQkM4T1oxQ19RQkt5SWIwM2VBc0lxNUNrY0JuTVlVc3lkZXBfWE50b2wtRzl5M0g1ZElfOUlsRFBHV05QNVFxclo5U0pSRmJKYV90cFZ3MWJ4ak53ODBGTjJLQ1AtSHBiWWNPTlFadw?oc=5",
+      "paragraphs": [
+        {
+          "text": "原刊能确认的是机构倾向于稳健配置。摘要没有列出具体行业、产品或仓位，无法据这句话还原一份可操作的持仓组合。",
+          "sources": [
+            {
+              "name": "中金在线（国内机构当日晨会观点）",
+              "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE54QjltQkM4T1oxQ19RQkt5SWIwM2VBc0lxNUNrY0JuTVlVc3lkZXBfWE50b2wtRzl5M0g1ZElfOUlsRFBHV05QNVFxclo5U0pSRmJKYV90cFZ3MWJ4ak53ODBGTjJLQ1AtSHBiWWNPTlFadw?oc=5",
+              "locator": "券商晨会精华：以“杠铃中段”行业为主稳健配置_市场测评_市场 - 中金在线"
+            }
+          ]
+        }
+      ]
     },
     "2a1cd00354179739": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9Lc2p0SXNEdWR6RDZpMG1zVG9LN2xKRjJJUlppTHF5UkRKcWdBQUtIeEp2OU1HYjY2SDFWamRiaDlZRW1NbjlNOUljZldDWllNOG9IU0NGMDlmV3VGLUlES2JR?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据证券之星整理的券商晨会，部分机构认为政策对市场已有支撑，短期可关注此前跌幅较大的板块。",
+      "guideSources": [
+        {
+          "name": "证券之星（国内机构当日晨会观点）",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9Lc2p0SXNEdWR6RDZpMG1zVG9LN2xKRjJJUlppTHF5UkRKcWdBQUtIeEp2OU1HYjY2SDFWamRiaDlZRW1NbjlNOUljZldDWllNOG9IU0NGMDlmV3VGLUlES2JR?oc=5",
+          "locator": "券商晨会精华| 政策底确认反弹非反转聚焦超跌修复主线_短线策略 - 证券之星"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9Lc2p0SXNEdWR6RDZpMG1zVG9LN2xKRjJJUlppTHF5UkRKcWdBQUtIeEp2OU1HYjY2SDFWamRiaDlZRW1NbjlNOUljZldDWllNOG9IU0NGMDlmV3VGLUlES2JR?oc=5",
+      "paragraphs": [
+        {
+          "text": "这些机构使用了“反弹”和“反转”两个词：前者指下跌后阶段性回升，后者指更持久的走势改变。晨会表达的是对前者的判断。",
+          "sources": [
+            {
+              "name": "证券之星（国内机构当日晨会观点）",
+              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9Lc2p0SXNEdWR6RDZpMG1zVG9LN2xKRjJJUlppTHF5UkRKcWdBQUtIeEp2OU1HYjY2SDFWamRiaDlZRW1NbjlNOUljZldDWllNOG9IU0NGMDlmV3VGLUlES2JR?oc=5",
+              "locator": "券商晨会精华| 政策底确认反弹非反转聚焦超跌修复主线_短线策略 - 证券之星"
+            }
+          ]
+        }
+      ]
     },
     "009068ca7f726453": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.aljazeera.com/news/2026/11/30/hundreds-of-myanmar-nationalists-protest-un-courts-genocide-ruling?traffic_source=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据半岛电视台报道，缅甸数百名民族主义者周日在南部城市勃固街头游行，挥舞旗帜和标语抗议联合国国际法院（ICJ）11月19日作出的缅甸于2017年在若开邦对罗兴亚人实施种族灭绝的裁决。",
+      "guideSources": [
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/11/30/hundreds-of-myanmar-nationalists-protest-un-courts-genocide-ruling?traffic_source=rss",
+          "locator": "Hundreds of Myanmar nationalists protest UN court’s genocide ruling"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/news/2026/11/30/hundreds-of-myanmar-nationalists-protest-un-courts-genocide-ruling?traffic_source=rss",
+      "paragraphs": [
+        {
+          "text": "游行由身着藏红袈裟的佛教僧侣带领，极端民族主义僧侣威拉杜（Wirathu）现身集会，指责联合国法院干涉缅甸主权并宣称裁决“反佛教”。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/11/30/hundreds-of-myanmar-nationalists-protest-un-courts-genocide-ruling?traffic_source=rss",
+              "locator": "Hundreds of Myanmar nationalists protest UN court’s genocide ruling"
+            }
+          ]
+        },
+        {
+          "text": "报道称，缅甸官方一直否认种族灭绝指控，声称当年军事行动系针对造成十余名安全人员死亡的武装叛乱。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/11/30/hundreds-of-myanmar-nationalists-protest-un-courts-genocide-ruling?traffic_source=rss",
+              "locator": "Hundreds of Myanmar nationalists protest UN court’s genocide ruling"
+            }
+          ]
+        }
+      ]
     },
     "0f5581aa9009f20c": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/currencies/u-s-dollar-seen-supported-unless-jobs-data-cools-df5e421d?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "华尔街日报市场版报道援引机构观点称，除非美国11月就业数据明显降温，否则美元可能获得支撑；",
+      "guideSources": [
+        {
+          "name": "华尔街日报市场版",
+          "url": "https://www.wsj.com/finance/currencies/u-s-dollar-seen-supported-unless-jobs-data-cools-df5e421d?mod=rss_markets_main",
+          "locator": "U.S. Dollar Seen Supported Unless Jobs Data Cools"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/currencies/u-s-dollar-seen-supported-unless-jobs-data-cools-df5e421d?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "若即将公布的11月非农新增就业强于预期，将抬升市场对更激进紧缩政策的预期并提振美元。",
+          "sources": [
+            {
+              "name": "华尔街日报市场版",
+              "url": "https://www.wsj.com/finance/currencies/u-s-dollar-seen-supported-unless-jobs-data-cools-df5e421d?mod=rss_markets_main",
+              "locator": "U.S. Dollar Seen Supported Unless Jobs Data Cools"
+            }
+          ]
+        }
+      ]
     },
     "bc31a7fe6925da21": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/world/china/xi-jinping-purges-china-government-c6c7bd6d?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "《华尔街日报》讨论了中国高层整肃行动对官员决策的影响。",
+      "guideSources": [
+        {
+          "name": "华尔街日报（World News）",
+          "url": "https://www.wsj.com/world/china/xi-jinping-purges-china-government-c6c7bd6d?mod=rss_worldnews",
+          "locator": "Xi Jinping Has Made His Government Afraid to Govern"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/world/china/xi-jinping-purges-china-government-c6c7bd6d?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "该报认为，一些官员出于对问责的顾虑，遇到紧迫问题时也不愿采取行动。这里陈述的是媒体对行政行为的解释。",
+          "sources": [
+            {
+              "name": "华尔街日报（World News）",
+              "url": "https://www.wsj.com/world/china/xi-jinping-purges-china-government-c6c7bd6d?mod=rss_worldnews",
+              "locator": "Xi Jinping Has Made His Government Afraid to Govern"
+            }
+          ]
+        }
+      ]
     },
     "16cb0329bd1650bb": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/2026-11-30/doc-inkannmr3345824.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据新浪财经报道，11月30日港股石油股普遍走低，中国石油化工股份跌超2%，中国海洋石油跌超1%，中国石油股份、昆仑能源及中海油田服务跟跌。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/hkstock/2026-11-30/doc-inkannmr3345824.shtml",
+          "locator": "国际油价承压！港股石油股集体下行，中石化跌超2%"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/2026-11-30/doc-inkannmr3345824.shtml",
+      "paragraphs": [
+        {
+          "text": "上周五（11月27日）国际油价承压，WTI原油1月合约收报83.08美元/桶（跌0.72%），布伦特原油收报95.44美元/桶（跌1.17%）。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/hkstock/2026-11-30/doc-inkannmr3345824.shtml",
+              "locator": "国际油价承压！港股石油股集体下行，中石化跌超2%"
+            }
+          ]
+        },
+        {
+          "text": "报道称，市场目前主流预计12月油价在90至95美元区间震荡，并聚焦11月30日召开的OPEC+产量政策会议，预计其将维持2027年一季度产量目标不变，同时留意中东、胡塞武装及伊朗局势对油价的扰动。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/hkstock/2026-11-30/doc-inkannmr3345824.shtml",
+              "locator": "国际油价承压！港股石油股集体下行，中石化跌超2%"
+            }
+          ]
+        }
+      ]
     }
   }
 }

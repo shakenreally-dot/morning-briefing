@@ -145,12 +145,50 @@
       "method": "editor-reviewed"
     },
     "8a42104fdb3c5541": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
       "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html"
+      "guide": "据CNBC的听证会直播报道，黄仁勋在美国参议院银行委员会接受有关芯片出口管制、个人关系与英伟达接班安排的质询。",
+      "guideSources": [
+        {
+          "name": "CNBC Technology",
+          "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+          "locator": "Senate banking committee"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+      "paragraphs": [
+        {
+          "text": "CNBC报道，议员问及英伟达如何防止先进芯片违反美国出口规定流向中国。报道还称，众议院议员此前曾对黄仁勋进行近12小时的闭门问询，英伟达总法律顾问随后也接受了问询。",
+          "sources": [
+            {
+              "name": "CNBC Technology",
+              "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+              "locator": "controls to prevent advanced semiconductor chips"
+            }
+          ]
+        },
+        {
+          "text": "对于爱丽丝·黄是否为中国情报人员的怀疑，黄仁勋作证时表示，他不认为她是中国的情报资产；他同时承认两人存在婚外关系。报道中的间谍身份仍是怀疑，不能将议员的质询当作已证实的结论。",
+          "sources": [
+            {
+              "name": "CNBC Technology",
+              "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+              "locator": "did not believe that Alice Huang"
+            }
+          ]
+        },
+        {
+          "text": "CNBC将此次听证放在其管理层变动的背景下：黄仁勋于11月23日恢复首席执行官职务，距他因承认婚外关系而被免职相隔11天。",
+          "sources": [
+            {
+              "name": "CNBC Technology",
+              "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+              "locator": "reinstated as Nvidia CEO on Nov. 23, 11 days"
+            }
+          ]
+        }
+      ]
     },
     "2eced36c60b7eea2": {
       "guide": "AWS 同时介绍了处于有限预览的 Trainium3SR 和仍待交付的 Trainium4。后者亮出的主要变化是性能指标上修，以及搭载它的服务器供货窗口。",
@@ -219,12 +257,43 @@
       "method": "editor-reviewed"
     },
     "09701ace8aaefdd3": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkawrsa9982119.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "比特币周四一度下跌14%至5.1万美元下方，为2024年8月以来最低，较2025年10月约12.6万美元高点下跌近60%。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkawrsa9982119.shtml",
+          "locator": "恐慌指标升至FTX崩盘以来最高 交易员警惕比特币跌向4万美元",
+          "publishedAt": "2026-12-03T22:53+08:00"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkawrsa9982119.shtml",
+      "paragraphs": [
+        {
+          "text": "比特币Volmex隐含波动率指数上涨逾60%至87左右，创四年多最大单日涨幅。衍生品市场押注4万美元继续下跌，数十亿美元撤出加密货币基金。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkawrsa9982119.shtml",
+              "locator": "恐慌指标升至FTX崩盘以来最高 交易员警惕比特币跌向4万美元",
+              "publishedAt": "2026-12-03T22:53+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Orbit Markets的Caroline Mauron称，5万美元是重要支撑，若守不住价格可能很快跌至3万美元。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-03/doc-inkawrsa9982119.shtml",
+              "locator": "恐慌指标升至FTX崩盘以来最高 交易员警惕比特币跌向4万美元",
+              "publishedAt": "2026-12-03T22:53+08:00"
+            }
+          ]
+        }
+      ]
     },
     "080608ca63cd00d8": {
       "guide": "东方金诚的判断是美国核心通胀回升，实际消费近乎持平，主要依据之一是威廉姆斯认为通胀仍未达标，未来仍需采取行动。",
@@ -408,44 +477,177 @@
       "method": "editor-reviewed"
     },
     "0f767a15d84d4cb0": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/cb35c556-53fa-435b-84d5-47ec585088a0?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国国会议员约翰·穆莱纳对英伟达首席律师蒂姆·泰特的国会证词提出严厉批评。",
+      "guideSources": [
+        {
+          "name": "金融时报（FT，US Politics & Policy）",
+          "url": "https://www.ft.com/content/cb35c556-53fa-435b-84d5-47ec585088a0?syn-25a6b1a6=1",
+          "locator": "US lawmaker blasts Nvidia’s top lawyer for ‘alarming cluelessness’",
+          "publishedAt": "2026-12-03T11:13+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/cb35c556-53fa-435b-84d5-47ec585088a0?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "穆莱纳把证词中他认为存在的认知问题，与公司对国家安全议题的态度联系起来。该判断出自议员本人。",
+          "sources": [
+            {
+              "name": "金融时报（FT，US Politics & Policy）",
+              "url": "https://www.ft.com/content/cb35c556-53fa-435b-84d5-47ec585088a0?syn-25a6b1a6=1",
+              "locator": "US lawmaker blasts Nvidia’s top lawyer for ‘alarming cluelessness’",
+              "publishedAt": "2026-12-03T11:13+08:00"
+            }
+          ]
+        }
+      ]
     },
     "187752789f78de29": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "NPR 报道，英伟达 CEO 黄仁勋计划在参议院银行委员会听证会上表示，直到最近才看清英伟达在地缘政治中的位置，并回答先进人工智能芯片如何进入中国。",
+      "guideSources": [
+        {
+          "name": "NPR（US Politics）",
+          "url": "https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells",
+          "locator": "SCOTUS skeptical in gun case. And, Nolan Wells' parents discuss fight for answer",
+          "publishedAt": "2026-12-03T20:24+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells",
+      "paragraphs": [
+        {
+          "text": "报道还称，美国最高法院保守派多数似乎倾向禁止州和地方政府实施 AR-15 等半自动武器禁令；",
+          "sources": [
+            {
+              "name": "NPR（US Politics）",
+              "url": "https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells",
+              "locator": "SCOTUS skeptical in gun case. And, Nolan Wells' parents discuss fight for answer",
+              "publishedAt": "2026-12-03T20:24+08:00"
+            }
+          ]
+        },
+        {
+          "text": "交通部长 Sean Duffy 作证批评涉事承包商，并承认联邦航空局对 L3Harris Technologies 监管不足。",
+          "sources": [
+            {
+              "name": "NPR（US Politics）",
+              "url": "https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells",
+              "locator": "SCOTUS skeptical in gun case. And, Nolan Wells' parents discuss fight for answer",
+              "publishedAt": "2026-12-03T20:24+08:00"
+            }
+          ]
+        }
+      ]
     },
     "dfb11165ec10af31": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet?traffic_source=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "刚果（金）开始测试针对埃博拉本迪布焦型毒株的ChAdOx1 BDBV疫苗，本周初在伊图里省布尼亚接种首批受试者；",
+      "guideSources": [
+        {
+          "name": "半岛电视台（Global & Conflict）",
+          "url": "https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet?traffic_source=rss",
+          "locator": "New Ebola vaccine now being tested in DRC: Is it a silver bullet?",
+          "publishedAt": "2026-12-03T22:11+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet?traffic_source=rss",
+      "paragraphs": [
+        {
+          "text": "当地疫情已报告逾12200例、死亡逾6000人。CEPI资助牛津大学开发、印度血清研究所生产的两款候选疫苗，另一款Moderna mRNA-1469也将进入试验。",
+          "sources": [
+            {
+              "name": "半岛电视台（Global & Conflict）",
+              "url": "https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet?traffic_source=rss",
+              "locator": "New Ebola vaccine now being tested in DRC: Is it a silver bullet?",
+              "publishedAt": "2026-12-03T22:11+08:00"
+            }
+          ]
+        }
+      ]
     },
     "3f7b441e336c12a8": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国证券文件显示，Coinbase子公司和Blockchain.com关联方分别向特朗普媒体贷款2.5亿美元和2亿美元，合计4.5亿美元，用于偿还2025年加密投资相关债务，并以比特币作担保。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html",
+          "locator": "Major crypto political donors lend Trump Media $450 million to help repay debt",
+          "publishedAt": "2026-12-03T22:23+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html",
+      "paragraphs": [
+        {
+          "text": "两家公司均为2026年中期选举主要捐款方。联邦选举委员会记录显示，Blockchain.com曾向MAGA Inc.捐款500万美元，Coinbase向候选人捐款5780万美元。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html",
+              "locator": "Major crypto political donors lend Trump Media $450 million to help repay debt",
+              "publishedAt": "2026-12-03T22:23+08:00"
+            }
+          ]
+        }
+      ]
     },
     "3add270c2ab09aba": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国国会听证后，众议员米克斯称，黄仁勋当天首次承认英伟达芯片曾被走私至中国，此前曾称没有走私并称相关说法是骗局。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+          "locator": "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admit",
+          "publishedAt": "2026-12-03T22:33+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+      "paragraphs": [
+        {
+          "text": "马斯特指责黄仁勋对国家安全与先进半导体交叉问题故意视而不见，并称其被问及与Alice Huang关系时反复回答不记得或不知道。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+              "locator": "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admit",
+              "publishedAt": "2026-12-03T22:33+08:00"
+            }
+          ]
+        },
+        {
+          "text": "米克斯还称黄仁勋承认与Alice Huang有婚外情。新加坡Megaspeed是英伟达客户，因涉嫌向中国走私先进芯片被调查。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+              "locator": "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admit",
+              "publishedAt": "2026-12-03T22:33+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Khanna称需查英伟达是否违反出口管制法及政府是否视而不见。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+              "locator": "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admit",
+              "publishedAt": "2026-12-03T22:33+08:00"
+            }
+          ]
+        }
+      ]
     },
     "9d740275a52e0e01": {
       "guide": "12 月 3 日报道的数字是对既有动议的联署人数。英国议会记录可核对议员要求政府采取哪些行动，也能看出哪些只是议员提出的要求。",
@@ -519,28 +721,110 @@
       "method": "editor-reviewed"
     },
     "26cb1087de268f99": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/4773cec0-58ed-45bf-b656-30a035578ff1?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "一批美国生物技术企业和投资者公开支持限制对华投资，主张防止资金流入中国竞争对手。",
+      "guideSources": [
+        {
+          "name": "金融时报（FT，US Politics & Policy）",
+          "url": "https://www.ft.com/content/4773cec0-58ed-45bf-b656-30a035578ff1?syn-25a6b1a6=1",
+          "locator": "US biotechs break with Big Pharma to back Trump curbs on China investment",
+          "publishedAt": "2026-12-03T13:00+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/4773cec0-58ed-45bf-b656-30a035578ff1?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "原刊还提到，大型制药企业与这些支持者的看法存在分歧。报道讨论的是美国生物医药行业对投资政策的不同立场。",
+          "sources": [
+            {
+              "name": "金融时报（FT，US Politics & Policy）",
+              "url": "https://www.ft.com/content/4773cec0-58ed-45bf-b656-30a035578ff1?syn-25a6b1a6=1",
+              "locator": "US biotechs break with Big Pharma to back Trump curbs on China investment",
+              "publishedAt": "2026-12-03T13:00+08:00"
+            }
+          ]
+        }
+      ]
     },
     "89d00e1c5afdc294": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/03/bitcoin-vs-ai-inside-the-high-stakes-competition-for-capital.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "贝莱德数字资产负责人罗伯特·米奇尼克在《ETF Edge》节目中表示，加密货币与人工智能交易正展开高风险的资本争夺，这由AI建设的大规模推动，并影响企业和政府的借贷成本。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/03/bitcoin-vs-ai-inside-the-high-stakes-competition-for-capital.html",
+          "locator": "Bitcoin vs. AI: Inside the high-stakes competition for capital",
+          "publishedAt": "2026-12-03T20:00+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/bitcoin-vs-ai-inside-the-high-stakes-competition-for-capital.html",
+      "paragraphs": [
+        {
+          "text": "比特币11月下跌25%，为2022年以来最差月度表现，较2025年10月创下的126279美元历史高点回落逾50%。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/bitcoin-vs-ai-inside-the-high-stakes-competition-for-capital.html",
+              "locator": "Bitcoin vs. AI: Inside the high-stakes competition for capital",
+              "publishedAt": "2026-12-03T20:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "其管理的iShares比特币信托ETF年初至今下跌32%。米奇尼克仍看好持有加密货币。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/bitcoin-vs-ai-inside-the-high-stakes-competition-for-capital.html",
+              "locator": "Bitcoin vs. AI: Inside the high-stakes competition for capital",
+              "publishedAt": "2026-12-03T20:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Neoclassic Capital管理合伙人迈克尔·布切拉称金融服务领域区块链发展活跃。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/bitcoin-vs-ai-inside-the-high-stakes-competition-for-capital.html",
+              "locator": "Bitcoin vs. AI: Inside the high-stakes competition for capital",
+              "publishedAt": "2026-12-03T20:00+08:00"
+            }
+          ]
+        }
+      ]
     },
     "a75c51c21e34a6e0": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/049e215d-8e78-48dd-80e4-b99c46525a50?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "法国政府债券上涨，收益率降至9月以来最低。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/049e215d-8e78-48dd-80e4-b99c46525a50?syn-25a6b1a6=1",
+          "locator": "French government bonds rally on Lisnard polling surge",
+          "publishedAt": "2026-12-03T21:39+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/049e215d-8e78-48dd-80e4-b99c46525a50?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "市场因右翼总统候选人Lisnard民调上升而期待避免Le Pen与Mélenchon进入第二轮。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/049e215d-8e78-48dd-80e4-b99c46525a50?syn-25a6b1a6=1",
+              "locator": "French government bonds rally on Lisnard polling surge",
+              "publishedAt": "2026-12-03T21:39+08:00"
+            }
+          ]
+        }
+      ]
     },
     "e7b5089f466e3084": {
       "guide": "组阁一度卡在盟党对外部支持和征兵条件的分歧上。艾森科特仍在争取多数并面对截止日期。",
@@ -609,20 +893,60 @@
       "method": "editor-reviewed"
     },
     "149a40fd8cb095d4": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/banking/senate-committee-heaps-pressure-on-ubs-over-nazi-accounts-e3815616?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国参议院委员会就纳粹账户向瑞银施压，并呼吁加强财政部监督。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/finance/banking/senate-committee-heaps-pressure-on-ubs-over-nazi-accounts-e3815616?mod=rss_markets_main",
+          "locator": "Senate Committee Heaps Pressure on UBS Over Nazi Accounts",
+          "publishedAt": "2026-12-03T22:18+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/banking/senate-committee-heaps-pressure-on-ubs-over-nazi-accounts-e3815616?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "瑞银正日益寻求美国市场增长。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/finance/banking/senate-committee-heaps-pressure-on-ubs-over-nazi-accounts-e3815616?mod=rss_markets_main",
+              "locator": "Senate Committee Heaps Pressure on UBS Over Nazi Accounts",
+              "publishedAt": "2026-12-03T22:18+08:00"
+            }
+          ]
+        }
+      ]
     },
     "00e5c8b1b132f735": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/0d5550fd-5215-46ca-9919-bd34e180c5c9?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "英国电力系统运营商负责人Fintan Slye在电网承压后辞职。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/0d5550fd-5215-46ca-9919-bd34e180c5c9?syn-25a6b1a6=1",
+          "locator": "Head of Britain’s electricity system operator quits after grid strains",
+          "publishedAt": "2026-12-03T22:23+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/0d5550fd-5215-46ca-9919-bd34e180c5c9?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "能源部长承认，6月热浪期间电力储备可能低于要求水平。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/0d5550fd-5215-46ca-9919-bd34e180c5c9?syn-25a6b1a6=1",
+              "locator": "Head of Britain’s electricity system operator quits after grid strains",
+              "publishedAt": "2026-12-03T22:23+08:00"
+            }
+          ]
+        }
+      ]
     },
     "ebb9b93d3435cfaa": {
       "guide": "交易各方给出的原始对价以加元计。区分普通股收购价、股权估值和含债企业价值，就能读清同一交易的不同数字。",
@@ -691,28 +1015,88 @@
       "method": "editor-reviewed"
     },
     "7fad00b5eed90b54": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/7a7b7097-f413-4f35-9a29-b0aaf9d6e015?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "比特币下跌。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/7a7b7097-f413-4f35-9a29-b0aaf9d6e015?syn-25a6b1a6=1",
+          "locator": "Bitcoin tumbles as NSA warning sparks crypto security fears",
+          "publishedAt": "2026-12-03T22:46+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/7a7b7097-f413-4f35-9a29-b0aaf9d6e015?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "Circle、Coinbase和Strategy股价下跌。报道提到，美国国家安全局警告引发对数字资产基础设施安全的担忧。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/7a7b7097-f413-4f35-9a29-b0aaf9d6e015?syn-25a6b1a6=1",
+              "locator": "Bitcoin tumbles as NSA warning sparks crypto security fears",
+              "publishedAt": "2026-12-03T22:46+08:00"
+            }
+          ]
+        }
+      ]
     },
     "6db01c35b8a09ad0": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-03/doc-inkawrsa9980870.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "12月3日晚间，山石网科发布风险提示公告，称股票11月30日至12月2日收盘价格涨幅偏离值累计达30%，12月3日再以20%涨停收盘，近5个交易日累计涨幅接近82%。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-03/doc-inkawrsa9980870.shtml",
+          "locator": "连续2天“20cm”涨停！688030 提示炒作风险：抗量子密码未形成直接收入",
+          "publishedAt": "2026-12-03T22:47+08:00"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-03/doc-inkawrsa9980870.shtml",
+      "paragraphs": [
+        {
+          "text": "公司表示国内抗量子算法标准尚未正式发布，抗量子密码能力未单独销售，未形成直接收入。公司日常生产经营正常，不存在筹划中的重大资产重组、股份发行、债务重组或资产注入，第一大股东及董事、高级管理人员在异常波动期间未买卖股票。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-03/doc-inkawrsa9980870.shtml",
+              "locator": "连续2天“20cm”涨停！688030 提示炒作风险：抗量子密码未形成直接收入",
+              "publishedAt": "2026-12-03T22:47+08:00"
+            }
+          ]
+        }
+      ]
     },
     "250a59170c3a0121": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/world/middle-east/hezbollah-protests-spark-violence-in-standoff-with-lebanon-2076d54d?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "黎巴嫩一场涉及真主党的示威演变成支持者与士兵之间的冲突。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/world/middle-east/hezbollah-protests-spark-violence-in-standoff-with-lebanon-2076d54d?mod=rss_worldnews",
+          "locator": "Hezbollah Protests Spark Violence in Standoff With Lebanon",
+          "publishedAt": "2026-12-03T22:49+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/world/middle-east/hezbollah-protests-spark-violence-in-standoff-with-lebanon-2076d54d?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "据原刊所据报道，示威针对的是对涉嫌运输爆炸物的真主党成员提起诉讼。涉案人员受到指控，是理解抗议缘由的前情。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/world/middle-east/hezbollah-protests-spark-violence-in-standoff-with-lebanon-2076d54d?mod=rss_worldnews",
+              "locator": "Hezbollah Protests Spark Violence in Standoff With Lebanon",
+              "publishedAt": "2026-12-03T22:49+08:00"
+            }
+          ]
+        }
+      ]
     }
   }
 }

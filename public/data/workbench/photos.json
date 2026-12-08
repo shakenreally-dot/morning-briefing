@@ -121,6 +121,8 @@
     },
     {
       "kind": "photo",
+      "archiveSubjects": ["黄仁勋", "Jensen Huang"],
+      "width": 960, "height": 1280,
       "src": "./media/news/jensen-huang-anders-eidesvik.jpg",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Jensen_Huang_at_the_%E2%80%9CU.S._Leadership_in_AI%E2%80%9D_discussion%2C_Stanford_University%2C_2026.jpg/960px-Jensen_Huang_at_the_%E2%80%9CU.S._Leadership_in_AI%E2%80%9D_discussion%2C_Stanford_University%2C_2026.jpg",
       "caption": "黄仁勋于 2026 年 4 月在斯坦福大学参加人工智能讨论。资料图，页面按版面裁切显示。",
@@ -180,6 +182,8 @@
     },
     {
       "kind": "photo",
+      "archiveSubjects": ["欧洲央行", "European Central Bank"],
+      "width": 500,
       "src": "./media/news/european-central-bank-acediscovery.jpg",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/European_Central_Bank_building%2C_Frankfurt.jpg/500px-European_Central_Bank_building%2C_Frankfurt.jpg",
       "caption": "法兰克福欧洲央行总部，摄于 2019 年。资料图。",
@@ -195,6 +199,25 @@
       "placements": [
         {"target": "52093f454fd05226", "placement": "cover"}
       ]
+    },
+    {
+      "kind": "photo",
+      "src": "./media/news/federal-reserve-eccles-leckman.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Eccles_Building_%2826088200676%29.jpg",
+      "caption": "美联储理事会所在的埃克尔斯大楼，2011 年摄于华盛顿。资料图。",
+      "alt": "华盛顿埃克尔斯大楼正门",
+      "credit": "Britt Leckman／美国联邦储备系统理事会",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg",
+      "sourceLocator": "29 March 2011 · Official Federal Reserve Photo · Britt Leckman",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg#Licensing",
+      "rightsLabel": "美国政府公有领域图片",
+      "rightsLocator": "public domain in the United States",
+      "width": 3000,
+      "height": 2041,
+      "aspect": "landscape",
+      "archiveSubjects": ["美联储", "Federal Reserve"],
+      "editorialValue": {"relevance": 2, "information": 1, "quality": 2, "placement": "small", "reason": "注明年份的机构总部资料图。"},
+      "placements": [{"target": "daff074dd28c05ce", "placement": "cover"}]
     }
   ]
 }

@@ -104,260 +104,1196 @@
       "method": "editor-reviewed"
     },
     "e6ec41e637f05a6a": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhe7466814.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "伊朗正将打击目标从油轮和货船扩大至维持霍尔木兹海峡航运的拖船和服务船只。",
+      "guideSources": [
+        {
+          "name": "新浪财经（财经要闻）",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhe7466814.shtml",
+          "locator": "伊朗将打击范围扩大到维持霍尔木兹海峡通航的拖船船队"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhe7466814.shtml",
+      "paragraphs": [
+        {
+          "text": "波斯湾海峡管理局新增26艘海上服务船只至禁止通过海峡名单。英国海上贸易行动办公室数据显示，冲突以来至少5艘海上服务船只遭袭；",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhe7466814.shtml",
+              "locator": "伊朗将打击范围扩大到维持霍尔木兹海峡通航的拖船船队"
+            }
+          ]
+        },
+        {
+          "text": "巴拿马籍拖船Selat Storm遭袭后沉没，荷兰籍JIF Barracuda受损，一名船员受伤。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhe7466814.shtml",
+              "locator": "伊朗将打击范围扩大到维持霍尔木兹海峡通航的拖船船队"
+            }
+          ]
+        },
+        {
+          "text": "国际海事组织称，3月初一艘阿联酋拖船遭导弹袭击，造成至少4名船员死亡、3人重伤。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhe7466814.shtml",
+              "locator": "伊朗将打击范围扩大到维持霍尔木兹海峡通航的拖船船队"
+            }
+          ]
+        }
+      ]
     },
     "fbe8e194d7bcd01f": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "中国已开始执行更严格的对外投资规则。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html",
+          "locator": "China tightens grip on outbound investment as firms grow more cautious of going "
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html",
+      "paragraphs": [
+        {
+          "text": "国家发展改革委发布规则，要求中国企业在任何规模对外投资前提前10个工作日报告，取消此前3亿美元门槛。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html",
+              "locator": "China tightens grip on outbound investment as firms grow more cautious of going "
+            }
+          ]
+        },
+        {
+          "text": "主管部门将审查交易是否损害北京经济规划优先级或引发安全关切，并可在20个工作日内作出决定，必要时延长。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html",
+              "locator": "China tightens grip on outbound investment as firms grow more cautious of going "
+            }
+          ]
+        },
+        {
+          "text": "违规交易可能被叫停、限期出售资产或没收非法所得。规则针对人工智能、半导体、电动汽车和太阳能制造等领域，防止关键技术和人才外流。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html",
+              "locator": "China tightens grip on outbound investment as firms grow more cautious of going "
+            }
+          ]
+        }
+      ]
     },
     "54a6b1ee0a681794": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "英伟达宣布在以色列建设大规模AI基础设施，并与Crusoe、Highrise AI、Nebius和SDS AI合作，部署超过20万台英伟达GPU，以及Grace和Vera CPU、Quantum-X800 InfiniBand和Spectrum-X以太网网络与软件。",
+      "guideSources": [
+        {
+          "name": "NVIDIA Newsroom",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+          "locator": "NVIDIA and Partners Power Israel’s AI Infrastructure Buildout"
+        }
+      ],
+      "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+      "paragraphs": [
+        {
+          "text": "相关AI工厂将分阶段至2030年上线。英伟达称，这将扩大以色列的AI计算能力，为研究人员、开发者、AI实验室、初创企业和企业提供本地基础设施，用于开发和运行先进AI。",
+          "sources": [
+            {
+              "name": "NVIDIA Newsroom",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+              "locator": "NVIDIA and Partners Power Israel’s AI Infrastructure Buildout"
+            }
+          ]
+        }
+      ]
     },
     "ed36a6f663ddfbb0": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "OpenAI发布由山姆·奥特曼、格雷格·布罗克曼署名的文章，提出共享AI安全标准起点，以确保随着AI能力增强，人类保持控制。",
+      "guideSources": [
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "locator": "People must remain in control of the future"
+        }
+      ],
+      "sourceUrl": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "paragraphs": [
+        {
+          "text": "文章称AI正在加速科学发现、促进新业务、帮助疾病治疗并增强国家安全，包括网络防御。OpenAI表示应继续构建更智能AI，同时就超级智能能力相对于人类设置限制，并保护个人能动性、自由和人类对未来控制。",
+          "sources": [
+            {
+              "name": "OpenAI News",
+              "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+              "locator": "People must remain in control of the future"
+            }
+          ]
+        },
+        {
+          "text": "文章从商业、国家和人类视角讨论AI发展，提出超级智能能力应有演进限制。",
+          "sources": [
+            {
+              "name": "OpenAI News",
+              "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+              "locator": "People must remain in control of the future"
+            }
+          ]
+        }
+      ]
     },
     "df9fbe60e1cdef42": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiKVII3B711C48X79G%2FQ2pdQ%3D"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "民银证券海外宏观周报前瞻12月全球重点事件：多国央行或同步加息，美联储12月加息25BP且明年上半年约两次，欧央行、日央行加息概率大，英加亦有可能，澳联储或观望；",
+      "guideSources": [
+        {
+          "name": "民银证券",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiKVII3B711C48X79G%2FQ2pdQ%3D",
+          "locator": "民银证券：海外宏观周报（2026年第45期）：12月全球经济重要事件前瞻"
+        }
+      ],
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiKVII3B711C48X79G%2FQ2pdQ%3D",
+      "paragraphs": [
+        {
+          "text": "美国临时拨款12月11日到期，政府停摆小概率但影响有限；新版301关税调查拟对14国征税，1月听证会；",
+          "sources": [
+            {
+              "name": "民银证券",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiKVII3B711C48X79G%2FQ2pdQ%3D",
+              "locator": "民银证券：海外宏观周报（2026年第45期）：12月全球经济重要事件前瞻"
+            }
+          ]
+        },
+        {
+          "text": "G20峰会中美元首可能会面。数据面：美国GDP上修、PCE升温、耐用品订单稳健、贸易逆差扩大、PMI回落；",
+          "sources": [
+            {
+              "name": "民银证券",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiKVII3B711C48X79G%2FQ2pdQ%3D",
+              "locator": "民银证券：海外宏观周报（2026年第45期）：12月全球经济重要事件前瞻"
+            }
+          ]
+        },
+        {
+          "text": "欧洲德法GDP下修、PMI分化；日本东京CPI持续抬升。欧洲新行长基本敲定，英欧均称需加息；",
+          "sources": [
+            {
+              "name": "民银证券",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiKVII3B711C48X79G%2FQ2pdQ%3D",
+              "locator": "民银证券：海外宏观周报（2026年第45期）：12月全球经济重要事件前瞻"
+            }
+          ]
+        },
+        {
+          "text": "日本官员主张加快加息；韩国加息并推救市措施。",
+          "sources": [
+            {
+              "name": "民银证券",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiKVII3B711C48X79G%2FQ2pdQ%3D",
+              "locator": "民银证券：海外宏观周报（2026年第45期）：12月全球经济重要事件前瞻"
+            }
+          ]
+        }
+      ]
     },
     "13b68473457dc28c": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiOSDnolTpP9LW0L%2F107QODI%3D"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "铜冠金源期货宏观周报称美国三季度GDP上修至4.3%，10月PCE3.8%、核心PCE3.3%创新高，11月PMI制造业54.5、服务业54.7显示扩张放缓但未失速，经济“增长偏强、通胀风险未消”强化12月加息25BP预期。",
+      "guideSources": [
+        {
+          "name": "铜冠金源期货",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiOSDnolTpP9LW0L%2F107QODI%3D",
+          "locator": "铜冠金源期货：宏观周报：美国经济韧性强化12月加息预期，国内高规格稳市政策提振风险偏好"
+        }
+      ],
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiOSDnolTpP9LW0L%2F107QODI%3D",
+      "paragraphs": [
+        {
+          "text": "海外市场纳指反弹6.7%，10年期美债利率回落至4.8%后反弹，美元指数重返104，贵金属铜反弹，但核心压制因素未缓解，关注ISM PMI及非农。",
+          "sources": [
+            {
+              "name": "铜冠金源期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiOSDnolTpP9LW0L%2F107QODI%3D",
+              "locator": "铜冠金源期货：宏观周报：美国经济韧性强化12月加息预期，国内高规格稳市政策提振风险偏好"
+            }
+          ]
+        },
+        {
+          "text": "国内10月工业利润增20.1%，盈利改善集中于AI及上游原材料；国常会强调稳资本市场，首提“国家队”优化汇金功能，央行拟建非银流动性机制，证监会部署增量政策；",
+          "sources": [
+            {
+              "name": "铜冠金源期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiOSDnolTpP9LW0L%2F107QODI%3D",
+              "locator": "铜冠金源期货：宏观周报：美国经济韧性强化12月加息预期，国内高规格稳市政策提振风险偏好"
+            }
+          ]
+        },
+        {
+          "text": "A股放量反弹，沪指涨3.7%收复3600点，成交额回升至2.02万亿，短期或转阶段性企稳，关注成交额中枢、科技持续性及两融意愿；",
+          "sources": [
+            {
+              "name": "铜冠金源期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiOSDnolTpP9LW0L%2F107QODI%3D",
+              "locator": "铜冠金源期货：宏观周报：美国经济韧性强化12月加息预期，国内高规格稳市政策提振风险偏好"
+            }
+          ]
+        },
+        {
+          "text": "风险因素：全球紧缩超预期、地缘冲突、国内复苏不及预期。",
+          "sources": [
+            {
+              "name": "铜冠金源期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiOSDnolTpP9LW0L%2F107QODI%3D",
+              "locator": "铜冠金源期货：宏观周报：美国经济韧性强化12月加息预期，国内高规格稳市政策提振风险偏好"
+            }
+          ]
+        }
+      ]
     },
     "f081d433047ff892": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiBBpbyBCBfI%2FJqmaIZlBGv8%3D"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "宝城期货12月报告指出美国中期选举民主党控参众两院，引发AI监管严格预期利空全球AI资本开支，叠加美联储延续紧缩预期致风险资产估值回落、流动性收紧。",
+      "guideSources": [
+        {
+          "name": "宝城期货",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiBBpbyBCBfI%2FJqmaIZlBGv8%3D",
+          "locator": "宝城期货：2026年12月报：宏观海外加息共振，国内宏观分化"
+        }
+      ],
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiBBpbyBCBfI%2FJqmaIZlBGv8%3D",
+      "paragraphs": [
+        {
+          "text": "欧洲方面，中东能源供给成通胀关键，地缘冲突或迫使欧央行被动紧缩，但经济疲软致主动加息意愿低。",
+          "sources": [
+            {
+              "name": "宝城期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiBBpbyBCBfI%2FJqmaIZlBGv8%3D",
+              "locator": "宝城期货：2026年12月报：宏观海外加息共振，国内宏观分化"
+            }
+          ]
+        },
+        {
+          "text": "日本日元贬值压力升、抛售美债空间受限、输入性通胀升，预计渐进式加息。国内10月制造业PMI偏弱，核心因终端消费疲软及贸易摩擦加剧，出口韧性强但消费投资增速下滑，呈“外需强韧、内需不足”分化。",
+          "sources": [
+            {
+              "name": "宝城期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiBBpbyBCBfI%2FJqmaIZlBGv8%3D",
+              "locator": "宝城期货：2026年12月报：宏观海外加息共振，国内宏观分化"
+            }
+          ]
+        },
+        {
+          "text": "货币政策倾向结构性宽松，短期全面降息概率低，11月LPR不变，央行以隔夜逆回购精准调控短端利率维持流动性合理充裕。",
+          "sources": [
+            {
+              "name": "宝城期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=85RghSMsuPieW5SXs%2FdkiBBpbyBCBfI%2FJqmaIZlBGv8%3D",
+              "locator": "宝城期货：2026年12月报：宏观海外加息共振，国内宏观分化"
+            }
+          ]
+        }
+      ]
     },
     "1e2109c3d143b297": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwZGBRnG2o6S2Mpj3nyFC3NE%3D"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "华泰期货宏观日报显示：美联储12月加息概率96.7%，美元指数104.0，比特币59439.6点；",
+      "guideSources": [
+        {
+          "name": "华泰期货",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwZGBRnG2o6S2Mpj3nyFC3NE%3D",
+          "locator": "华泰期货：宏观日报：强美元之下维持谨慎乐观"
+        }
+      ],
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwZGBRnG2o6S2Mpj3nyFC3NE%3D",
+      "paragraphs": [
+        {
+          "text": "美元SOFR/FFR利差20日均值-7.5BP，人民币DR007/OMO007利差-3.4BP；",
+          "sources": [
+            {
+              "name": "华泰期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwZGBRnG2o6S2Mpj3nyFC3NE%3D",
+              "locator": "华泰期货：宏观日报：强美元之下维持谨慎乐观"
+            }
+          ]
+        },
+        {
+          "text": "铜金比3.44，油金比2.49；美债期限利差30.2BP，中债39.5BP，德债30.0BP；",
+          "sources": [
+            {
+              "name": "华泰期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwZGBRnG2o6S2Mpj3nyFC3NE%3D",
+              "locator": "华泰期货：宏观日报：强美元之下维持谨慎乐观"
+            }
+          ]
+        },
+        {
+          "text": "美股同比+6.2%，A股-10.0%，欧股+7.0%；经济意外指数20日均值61.3，金融条件指数-1.4；",
+          "sources": [
+            {
+              "name": "华泰期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwZGBRnG2o6S2Mpj3nyFC3NE%3D",
+              "locator": "华泰期货：宏观日报：强美元之下维持谨慎乐观"
+            }
+          ]
+        },
+        {
+          "text": "碳排权91.5；内贸集运指数1049.0，外贸进口117.6，出口159.6；30城地产周成交259.73万平，环比+16.59%，同比-22.02%。",
+          "sources": [
+            {
+              "name": "华泰期货",
+              "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=GnYOaaklcxjBg05PLp1MwZGBRnG2o6S2Mpj3nyFC3NE%3D",
+              "locator": "华泰期货：宏观日报：强美元之下维持谨慎乐观"
+            }
+          ]
+        }
+      ]
     },
     "5e6a02e4b69a55fd": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9Sak5xTlVGU3hSWHFwNm11NDAyNGRkN1dTUVRRZkFieUJmZ1p0VXFWZFU3YTZMUGdzcUlxWTBXc2NEYjUwblBYSkhGNFV1Vkx5aU1ySWtxT0xEdF9CTGFvdw?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "摩根士丹利的王滢看好中国内地股票，并称海外资金增加中国资产配置的兴趣正在升温。",
+      "guideSources": [
+        {
+          "name": "ThePaper.cn",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9Sak5xTlVGU3hSWHFwNm11NDAyNGRkN1dTUVRRZkFieUJmZ1p0VXFWZFU3YTZMUGdzcUlxWTBXc2NEYjUwblBYSkhGNFV1Vkx5aU1ySWtxT0xEdF9CTGFvdw?oc=5",
+          "locator": "首席连线｜摩根士丹利王滢：看好A股表现，全球资金增配中国兴趣升温 - ThePaper.cn"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9Sak5xTlVGU3hSWHFwNm11NDAyNGRkN1dTUVRRZkFieUJmZ1p0VXFWZFU3YTZMUGdzcUlxWTBXc2NEYjUwblBYSkhGNFV1Vkx5aU1ySWtxT0xEdF9CTGFvdw?oc=5",
+      "paragraphs": [
+        {
+          "text": "读这条观点要区分两个阶段：投资者对一个市场更感兴趣，并不等同于资金已经按同等规模实际流入。原刊记录的是机构观察。",
+          "sources": [
+            {
+              "name": "ThePaper.cn",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9Sak5xTlVGU3hSWHFwNm11NDAyNGRkN1dTUVRRZkFieUJmZ1p0VXFWZFU3YTZMUGdzcUlxWTBXc2NEYjUwblBYSkhGNFV1Vkx5aU1ySWtxT0xEdF9CTGFvdw?oc=5",
+              "locator": "首席连线｜摩根士丹利王滢：看好A股表现，全球资金增配中国兴趣升温 - ThePaper.cn"
+            }
+          ]
+        }
+      ]
     },
     "922375c46aa5bbc2": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQ05Md0t6OHp6WUlEMy03NG5DSG9tcGFiQXE2X1ctdDVlVmM4OU95aWRWalpweXhyNFlsUmM2WUdEZ0t4bnBKaWdKLWxTcEJzMFVFcGhjS0tYYXpyZlYxXzNKU2ZGd2hTakxObU1LaGpkWi1NUV9aU2RaYlROaW5vTkNCNGlQYkhwZ0xwQ3JvZkJXd0FWa1g5YnNSR0lSU3VFNUZn?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "高盛当时给内地和香港股市的判断是，下一年的表现可能先弱后强。",
+      "guideSources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQ05Md0t6OHp6WUlEMy03NG5DSG9tcGFiQXE2X1ctdDVlVmM4OU95aWRWalpweXhyNFlsUmM2WUdEZ0t4bnBKaWdKLWxTcEJzMFVFcGhjS0tYYXpyZlYxXzNKU2ZGd2hTakxObU1LaGpkWi1NUV9aU2RaYlROaW5vTkNCNGlQYkhwZ0xwQ3JvZkJXd0FWa1g5YnNSR0lSU3VFNUZn?oc=5",
+          "locator": "高盛料明年内地及本港股市先低后高 - 香港電台"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQ05Md0t6OHp6WUlEMy03NG5DSG9tcGFiQXE2X1ctdDVlVmM4OU95aWRWalpweXhyNFlsUmM2WUdEZ0t4bnBKaWdKLWxTcEJzMFVFcGhjS0tYYXpyZlYxXzNKU2ZGd2hTakxObU1LaGpkWi1NUV9aU2RaYlROaW5vTkNCNGlQYkhwZ0xwQ3JvZkJXd0FWa1g5YnNSR0lSU3VFNUZn?oc=5",
+      "paragraphs": [
+        {
+          "text": "这份展望描述的是该机构预计的先后走势。原刊没有给出拐点的月份或目标点位，不能把这句概括换算成具体交易日期。",
+          "sources": [
+            {
+              "name": "香港電台",
+              "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQ05Md0t6OHp6WUlEMy03NG5DSG9tcGFiQXE2X1ctdDVlVmM4OU95aWRWalpweXhyNFlsUmM2WUdEZ0t4bnBKaWdKLWxTcEJzMFVFcGhjS0tYYXpyZlYxXzNKU2ZGd2hTakxObU1LaGpkWi1NUV9aU2RaYlROaW5vTkNCNGlQYkhwZ0xwQ3JvZkJXd0FWa1g5YnNSR0lSU3VFNUZn?oc=5",
+              "locator": "高盛料明年内地及本港股市先低后高 - 香港電台"
+            }
+          ]
+        }
+      ]
     },
     "707f68e8f347778e": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "黎巴嫩安全官员向路透社称，巴斯姆·哈桑上周被捕并接受问询；",
+      "guideSources": [
+        {
+          "name": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss",
+          "locator": "Lebanon arrests Syrian ex-general wanted in connection with chemical weapons att"
+        }
+      ],
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "text": "另有黎巴嫩高级官员称下一步将引渡至法国。法国司法部门对其发布逮捕令，国际刑警组织曾转发该逮捕令。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss",
+              "locator": "Lebanon arrests Syrian ex-general wanted in connection with chemical weapons att"
+            }
+          ]
+        },
+        {
+          "text": "哈桑曾任阿萨德政权化学武器项目主管和高级顾问，法国司法机构就其2013年化学武器攻击提出指控。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss",
+              "locator": "Lebanon arrests Syrian ex-general wanted in connection with chemical weapons att"
+            }
+          ]
+        },
+        {
+          "text": "律师克莱芒丝·贝克泰向法新社表示，这是首次有阿萨德政权高级官员因法国司法逮捕令被捕。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss",
+              "locator": "Lebanon arrests Syrian ex-general wanted in connection with chemical weapons att"
+            }
+          ]
+        },
+        {
+          "text": "BBC调查发现其曾在美国记者奥斯汀·泰斯2012年在叙利亚被绑架时处于指挥链中。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss",
+              "locator": "Lebanon arrests Syrian ex-general wanted in connection with chemical weapons att"
+            }
+          ]
+        }
+      ]
     },
     "15e9e032e5f1f741": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/30/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国堪萨斯联邦法官安东尼·马蒂维周一临时中止对前陆军少校尼达尔·哈桑本周处决。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/30/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan.html",
+          "locator": "U.S. judge delays execution of Fort Hood shooter Nidal Hasan"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/30/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan.html",
+      "paragraphs": [
+        {
+          "text": "哈桑因2009年在得州福特胡德杀害13人被定罪，若执行将是1961年以来首次美国军事法院定罪后的处决。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan.html",
+              "locator": "U.S. judge delays execution of Fort Hood shooter Nidal Hasan"
+            }
+          ]
+        },
+        {
+          "text": "他请求更多时间提出法律挑战，法官据此裁定。特朗普10月批准军事行刑队处决，称他‘非常邪恶’；",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan.html",
+              "locator": "U.S. judge delays execution of Fort Hood shooter Nidal Hasan"
+            }
+          ]
+        },
+        {
+          "text": "赫格塞思曾承诺直播，后在反对下取消。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan.html",
+              "locator": "U.S. judge delays execution of Fort Hood shooter Nidal Hasan"
+            }
+          ]
+        }
+      ]
     },
     "ca234d8849a76fc5": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "黄仁勋和蒂姆·蒂特本周将接受美国众议院多个委员会转录访谈。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html",
+          "locator": "Democrats slam House intelligence panel leadership's exclusion from Huang interv"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html",
+      "paragraphs": [
+        {
+          "text": "《纽约时报》报道黄仁勋交往的一名女子是疑似中国间谍。情报委员会民主党首席议员吉姆·海姆斯称，主席里克·克劳福德决定该委员会两党首席议员不参加周二对黄仁勋的访谈。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html",
+              "locator": "Democrats slam House intelligence panel leadership's exclusion from Huang interv"
+            }
+          ]
+        },
+        {
+          "text": "杰弗里斯批评共和党未举行公开听证并排除情报委员会，称共和党试图掩埋丑闻，民主党明年将继续调查；",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html",
+              "locator": "Democrats slam House intelligence panel leadership's exclusion from Huang interv"
+            }
+          ]
+        },
+        {
+          "text": "他还提出黄仁勋证词可能未宣誓。众议院外交委员会发言人称黄仁勋将宣誓作证。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/jensen-huang-nvidia-congress.html",
+              "locator": "Democrats slam House intelligence panel leadership's exclusion from Huang interv"
+            }
+          ]
+        }
+      ]
     },
     "84bc9e6ccfbb4854": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/01/iran-trump-war-hormuz-oil-.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "沙特领导联军周二称，伊朗支持的胡塞武装向利雅得发射两枚巡航导弹和数架无人机，联军防空拦截并摧毁来袭目标，并警告针对平民和民用物体的企图将遭坚决回应。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/01/iran-trump-war-hormuz-oil-.html",
+          "locator": "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/iran-trump-war-hormuz-oil-.html",
+      "paragraphs": [
+        {
+          "text": "周一，胡塞武装用无人机袭击沙特西南部一处民用天然气设施，引发小火，其发言人萨雷称这是对沙特侵略的报复。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/iran-trump-war-hormuz-oil-.html",
+              "locator": "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says"
+            }
+          ]
+        },
+        {
+          "text": "联军周日称打击了胡塞控制区拉斯伊萨港多个目标。自美国和以色列今年2月对伊朗发动战争以来，海湾国家被卷入冲突，地区能源供应受到影响。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/iran-trump-war-hormuz-oil-.html",
+              "locator": "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says"
+            }
+          ]
+        }
+      ]
     },
     "dbf548a3adf117ea": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/400d40d1-96b3-442f-ba86-6247f678110e?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国拟调整能源基础设施项目的开发规则，支持者看重可能由此释放的投资。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/400d40d1-96b3-442f-ba86-6247f678110e?syn-25a6b1a6=1",
+          "locator": "US poised for sweeping overhaul of energy infrastructure development"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/400d40d1-96b3-442f-ba86-6247f678110e?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "环保团体对保护措施可能被削弱存在分歧。争论发生在方案阶段，报道提到的数十亿美元是潜在投资规模。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/400d40d1-96b3-442f-ba86-6247f678110e?syn-25a6b1a6=1",
+              "locator": "US poised for sweeping overhaul of energy infrastructure development"
+            }
+          ]
+        }
+      ]
     },
     "a63cc6fb22da43a5": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/01/xpeng-turing-ai-chip-sales.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "小鹏总裁 Brian Gu 对 CNBC 表示，小鹏当前在售汽车均使用自研 Turing 芯片，并已从 Nvidia 半导体转向自研芯片。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/01/xpeng-turing-ai-chip-sales.html",
+          "locator": "Xpeng says its own chip now powers every car it sells — and eyes sales to rival "
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/xpeng-turing-ai-chip-sales.html",
+      "paragraphs": [
+        {
+          "text": "他说 Turing 芯片算力是此前替代芯片的数倍，并具备成本优势。小鹏 2020 年开始自研芯片，以更好掌控车辆、半导体和软件技术。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/xpeng-turing-ai-chip-sales.html",
+              "locator": "Xpeng says its own chip now powers every car it sells — and eyes sales to rival "
+            }
+          ]
+        },
+        {
+          "text": "公司还计划将 Turing 芯片、AI 模型和自动驾驶系统开放给汽车及机器人行业外部伙伴。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/01/xpeng-turing-ai-chip-sales.html",
+              "locator": "Xpeng says its own chip now powers every car it sells — and eyes sales to rival "
+            }
+          ]
+        }
+      ]
     },
     "99361e2c0ec8e40d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.aljazeera.com/news/2026/12/1/us-military-says-six-killed-in-strike-on-alleged-drug-boat-in-caribbean-sea?traffic_source=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国军方称在加勒比海炸毁一艘被指走私毒品的船只，致6人死亡。",
+      "guideSources": [
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/1/us-military-says-six-killed-in-strike-on-alleged-drug-boat-in-caribbean-sea?traffic_source=rss",
+          "locator": "US military says six killed in strike on alleged drug boat in Caribbean Sea"
+        }
+      ],
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/1/us-military-says-six-killed-in-strike-on-alleged-drug-boat-in-caribbean-sea?traffic_source=rss",
+      "paragraphs": [
+        {
+          "text": "美国南方司令部称，情报显示该船积极参与毒品走私，打击沿已知走私路线展开；军方未提供船只运输毒品的证据。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/1/us-military-says-six-killed-in-strike-on-alleged-drug-boat-in-caribbean-sea?traffic_source=rss",
+              "locator": "US military says six killed in strike on alleged drug boat in Caribbean Sea"
+            }
+          ]
+        },
+        {
+          "text": "自2025年9月特朗普政府对所谓“毒品恐怖主义分子”展开打击以来，此类船只打击已造成至少246人死亡。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/1/us-military-says-six-killed-in-strike-on-alleged-drug-boat-in-caribbean-sea?traffic_source=rss",
+              "locator": "US military says six killed in strike on alleged drug boat in Caribbean Sea"
+            }
+          ]
+        },
+        {
+          "text": "发布的黑白视频显示，船只漂浮后被击中起火。批评者质疑打击的合法性和有效性，认为许多芬太尼死亡与经墨西哥陆路输入有关。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/1/us-military-says-six-killed-in-strike-on-alleged-drug-boat-in-caribbean-sea?traffic_source=rss",
+              "locator": "US military says six killed in strike on alleged drug boat in Caribbean Sea"
+            }
+          ]
+        }
+      ]
     },
     "7543df63fdbb91f9": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/modest-long-duration-in-u-s-treasurys-favored-5cd4c6c3?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "摩根大通表示，美国国债收益率收高，并在2027年初仍有上升空间。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/finance/modest-long-duration-in-u-s-treasurys-favored-5cd4c6c3?mod=rss_markets_main",
+          "locator": "U.S. 10-Year Treasury Yield Could Rise to 5.10% by End-First Quarter 2027"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/modest-long-duration-in-u-s-treasurys-favored-5cd4c6c3?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "报道标题显示，美国10年期国债收益率到2027年第一季度末可能升至5.10%。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/finance/modest-long-duration-in-u-s-treasurys-favored-5cd4c6c3?mod=rss_markets_main",
+              "locator": "U.S. 10-Year Treasury Yield Could Rise to 5.10% by End-First Quarter 2027"
+            }
+          ]
+        }
+      ]
     },
     "790e145099f5be9c": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9729363.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "12月1日，英国首相安迪·伯纳姆警告，AI发展已达可能造成重大危害的临界点，AI在无人类参与下自主发展的可能性过去数月增加。",
+      "guideSources": [
+        {
+          "name": "新浪财经（财经要闻）",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9729363.shtml",
+          "locator": "英国首相警告AI发展已至“临界点”，拟推动G20达成全球监管协议"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9729363.shtml",
+      "paragraphs": [
+        {
+          "text": "他计划在英国2027年担任G20轮值主席国期间推动各国达成AI安全监管协议，并争取在明年曼彻斯特G20领导人峰会获批。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9729363.shtml",
+              "locator": "英国首相警告AI发展已至“临界点”，拟推动G20达成全球监管协议"
+            }
+          ]
+        },
+        {
+          "text": "伯纳姆称，英国国家网络安全中心11月收到的AI辅助网络攻击报告超过此前六个月总和，并提出保障专家接触AI系统等原则。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9729363.shtml",
+              "locator": "英国首相警告AI发展已至“临界点”，拟推动G20达成全球监管协议"
+            }
+          ]
+        },
+        {
+          "text": "巴德诺赫质疑其判断，阿莫代伊呼吁立法确保人类参与AI研发。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9729363.shtml",
+              "locator": "英国首相警告AI发展已至“临界点”，拟推动G20达成全球监管协议"
+            }
+          ]
+        }
+      ]
     },
     "63f199beebc7d16d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/268385eb-c630-4a93-a2d5-c91d2f35ad55?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "得克萨斯州民主党胜选后，马斯克旗下企业在当地扩张所依赖的许可和激励措施受到关注。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/268385eb-c630-4a93-a2d5-c91d2f35ad55?syn-25a6b1a6=1",
+          "locator": "Texas ‘blue wave’ threatens Musk’s SpaceX expansion"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/268385eb-c630-4a93-a2d5-c91d2f35ad55?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "报道说，原先享有的安排将面临新的审视。对现有政策进行审查，与企业已经失去许可或优惠并不是同一个进展。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/268385eb-c630-4a93-a2d5-c91d2f35ad55?syn-25a6b1a6=1",
+              "locator": "Texas ‘blue wave’ threatens Musk’s SpaceX expansion"
+            }
+          ]
+        }
+      ]
     },
     "888c997f6f5aa111": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "2026年11月30日，欧洲央行行长拉加德在布鲁塞尔出席欧洲议会经济与货币事务委员会听证会。",
+      "guideSources": [
+        {
+          "name": "欧洲央行",
+          "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+          "locator": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of "
+        }
+      ],
+      "sourceUrl": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+      "paragraphs": [
+        {
+          "text": "她回顾2020年疫情、近期供应冲击、地缘政治紧张与人工智能等议题，称挑战超出单个国家范围时欧洲共同行动效果最好。",
+          "sources": [
+            {
+              "name": "欧洲央行",
+              "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+              "locator": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of "
+            }
+          ]
+        },
+        {
+          "text": "她谈到产业政策，全球竞争日益受规模、补贴和地缘经济影响，欧盟更多使用产业政策，包括补贴、公共采购、本地含量要求及贸易投资措施，并关注其对增长和通胀的影响。",
+          "sources": [
+            {
+              "name": "欧洲央行",
+              "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261130~d2ee564cfe.en.html",
+              "locator": "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of "
+            }
+          ]
+        }
+      ]
     },
     "2d75190cedf9b85e": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026120109225145409/index.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "2026年12月1日，财政部、中国人民银行以利率招标、单一价位中标方式开展2026年中央国库现金管理商业银行定期存款（二十四期）招投标。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026120109225145409/index.html",
+          "locator": "2026年中央国库现金管理商业银行定期存款（二十四期）招投标结果"
+        }
+      ],
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026120109225145409/index.html",
+      "paragraphs": [
+        {
+          "text": "本期中标总量1000亿元，起息日为2026年12月1日，到期日为2027年2月2日，中标利率1.35%。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026120109225145409/index.html",
+              "locator": "2026年中央国库现金管理商业银行定期存款（二十四期）招投标结果"
+            }
+          ]
+        }
+      ]
     },
     "8529b0a62c11a4bb": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120108501543972/index.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "2026年12月1日，中国人民银行以固定利率、数量招标方式开展13970亿元隔夜逆回购操作，全额满足一级交易商需求。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120108501543972/index.html",
+          "locator": "公开市场业务交易公告 [2026]第233号"
+        }
+      ],
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120108501543972/index.html",
+      "paragraphs": [
+        {
+          "text": "隔夜操作利率为1.25%，投标量和中标量均为13970亿元。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120108501543972/index.html",
+              "locator": "公开市场业务交易公告 [2026]第233号"
+            }
+          ]
+        }
+      ]
     },
     "10d2162787d225eb": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "Hugging Face发布秋季开源AI状况分析，回顾自2026年夏季以来变化。",
+      "guideSources": [
+        {
+          "name": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+          "locator": "State of Open Source on Hugging Face: Fall 2026"
+        }
+      ],
+      "sourceUrl": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "paragraphs": [
+        {
+          "text": "报告称，Qwen3.8-27B首月获超13000个赞，三个月超18000个；最受欢迎开放模型多来自中国实验室的Qwen、Kimi、DeepSeek。",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+              "locator": "State of Open Source on Hugging Face: Fall 2026"
+            }
+          ]
+        },
+        {
+          "text": "开放模型与专有前沿相差数月，成本约十分之一。Thinking Machines、Mistral、Meta、NVIDIA、Reflection等模型获快速点赞。",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+              "locator": "State of Open Source on Hugging Face: Fall 2026"
+            }
+          ]
+        },
+        {
+          "text": "机器人与评估数据集一年增长十五倍。平台托管超300万模型、100万数据集和150万空间。",
+          "sources": [
+            {
+              "name": "Hugging Face Blog",
+              "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+              "locator": "State of Open Source on Hugging Face: Fall 2026"
+            }
+          ]
+        }
+      ]
     },
     "7662882ce29c868d": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/152cfafc-4f9e-4641-936b-a39d26db8a64?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "据《金融时报》报道，美国方面向在华经营的美国企业提示了业务风险。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/152cfafc-4f9e-4641-936b-a39d26db8a64?syn-25a6b1a6=1",
+          "locator": "US warns American companies of ‘heightened’ business risks in China"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/152cfafc-4f9e-4641-936b-a39d26db8a64?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "美国方面把风险归因于中国有关供应链和遵守外国法律的规则发生变化。这是美方发出的经营风险提示，报道没有宣布某个具体企业停业。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/152cfafc-4f9e-4641-936b-a39d26db8a64?syn-25a6b1a6=1",
+              "locator": "US warns American companies of ‘heightened’ business risks in China"
+            }
+          ]
+        }
+      ]
     },
     "2565b0f6e859f331": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FYUpRN1NWazhKRnZZVTdEWV85amdFYXJyMEpZMHgzcVlrZXQzbnZkOWVISGVibE1md0k4eGxlVE1pRHZlTGU5N21VUzRoUzJkU0lvSDVFQlNiRkxGSEJqYkN2MXpwUkFiU19faTdkS2U?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "当期券商晨会认为，政策预期升温可能让市场反弹继续，并建议留意此前跌幅较大的成长板块。",
+      "guideSources": [
+        {
+          "name": "英为财情 Investing.com（智通财经）",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FYUpRN1NWazhKRnZZVTdEWV85amdFYXJyMEpZMHgzcVlrZXQzbnZkOWVISGVibE1md0k4eGxlVE1pRHZlTGU5N21VUzRoUzJkU0lvSDVFQlNiRkxGSEJqYkN2MXpwUkFiU19faTdkS2U?oc=5",
+          "locator": "券商晨会精华 | 反弹有望延续 政策预期升温 聚焦超跌成长主线 提供者 智通财经 - 英为财情 Investing.com"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FYUpRN1NWazhKRnZZVTdEWV85amdFYXJyMEpZMHgzcVlrZXQzbnZkOWVISGVibE1md0k4eGxlVE1pRHZlTGU5N21VUzRoUzJkU0lvSDVFQlNiRkxGSEJqYkN2MXpwUkFiU19faTdkS2U?oc=5",
+      "paragraphs": [
+        {
+          "text": "“超跌修复”指市场价格从较深跌幅中回升的可能性。晨会表达的是投资观点，没有提供个股已经实现反弹的证据。",
+          "sources": [
+            {
+              "name": "英为财情 Investing.com（智通财经）",
+              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FYUpRN1NWazhKRnZZVTdEWV85amdFYXJyMEpZMHgzcVlrZXQzbnZkOWVISGVibE1md0k4eGxlVE1pRHZlTGU5N21VUzRoUzJkU0lvSDVFQlNiRkxGSEJqYkN2MXpwUkFiU19faTdkS2U?oc=5",
+              "locator": "券商晨会精华 | 反弹有望延续 政策预期升温 聚焦超跌成长主线 提供者 智通财经 - 英为财情 Investing.com"
+            }
+          ]
+        }
+      ]
     },
     "158199aefec4ed63": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81UUtDNEx3VUtIVFJKNFRQODFzZ2lFVE9jaVBSV2tRUjB6LTZqbWRHSVhQdjdydXMtZXNXNUVSelpRZkhfTUlydHlMYzhYS1o0ODM0UThjMVpWZFRYNElJVnlWWjJlQkw3V1E?oc=5"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "当期券商晨会提了两种安排：短期兼顾能提供分红的防御性品种，同时等待景气方向出现更合适的价格。",
+      "guideSources": [
+        {
+          "name": "中金在线",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81UUtDNEx3VUtIVFJKNFRQODFzZ2lFVE9jaVBSV2tRUjB6LTZqbWRHSVhQdjdydXMtZXNXNUVSelpRZkhfTUlydHlMYzhYS1o0ODM0UThjMVpWZFRYNElJVnlWWjJlQkw3V1E?oc=5",
+          "locator": "券商晨会精华：短期兼顾红利防御，景气方向宜待调整后择优布局 - 中金在线"
+        }
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81UUtDNEx3VUtIVFJKNFRQODFzZ2lFVE9jaVBSV2tRUjB6LTZqbWRHSVhQdjdydXMtZXNXNUVSelpRZkhfTUlydHlMYzhYS1o0ODM0UThjMVpWZFRYNElJVnlWWjJlQkw3V1E?oc=5",
+      "paragraphs": [
+        {
+          "text": "这条建议包含时间条件。对后一个方向，机构说的是经过调整后再选择机会，原刊没有给出具体进场点位或荐股名单。",
+          "sources": [
+            {
+              "name": "中金在线",
+              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81UUtDNEx3VUtIVFJKNFRQODFzZ2lFVE9jaVBSV2tRUjB6LTZqbWRHSVhQdjdydXMtZXNXNUVSelpRZkhfTUlydHlMYzhYS1o0ODM0UThjMVpWZFRYNElJVnlWWjJlQkw3V1E?oc=5",
+              "locator": "券商晨会精华：短期兼顾红利防御，景气方向宜待调整后择优布局 - 中金在线"
+            }
+          ]
+        }
+      ]
     },
     "50a96176cbdfac6b": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/stocks/nikkei-rises-0-1-led-by-tech-stocks-e4e46cac?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "花旗把东南亚股市的主要压力归因于利率上升，并认为市场更加关注借钱的成本。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/finance/stocks/nikkei-rises-0-1-led-by-tech-stocks-e4e46cac?mod=rss_markets_main",
+          "locator": "Southeast Asian Stocks’ Focus Shifting to Borrowing Costs"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/stocks/nikkei-rises-0-1-led-by-tech-stocks-e4e46cac?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "换句话说，该行认为此时投资者更在意融资条件的变化。它在比较利率与油价两项因素对市场的相对影响。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/finance/stocks/nikkei-rises-0-1-led-by-tech-stocks-e4e46cac?mod=rss_markets_main",
+              "locator": "Southeast Asian Stocks’ Focus Shifting to Borrowing Costs"
+            }
+          ]
+        }
+      ]
     },
     "4becf2472c73e5c2": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "《金融时报》报道，一些投资者对OpenAI的公司估值和继续募集资金的能力更为担忧。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1",
+          "locator": "OpenAI’s high-stakes fundraising"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "估值讨论的是公司值多少钱，融资讨论的是能否以可接受的条件拿到资金。报道记录了投资者的疑虑，没有宣布某一轮融资已经失败。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1",
+              "locator": "OpenAI’s high-stakes fundraising"
+            }
+          ]
+        }
+      ]
     },
     "24f202441b683de5": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/stocks/asian-stocks-mixed-as-call-for-ai-development-slowdown-cools-tech-rally-ae693806?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "亚洲股市当日走势分化，科技股此前的涨势有所降温。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/finance/stocks/asian-stocks-mixed-as-call-for-ai-development-slowdown-cools-tech-rally-ae693806?mod=rss_markets_main",
+          "locator": "Asian Stocks Mixed as Call for AI Development Slowdown Cools Tech Rally"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/stocks/asian-stocks-mixed-as-call-for-ai-development-slowdown-cools-tech-rally-ae693806?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "报道把市场反应与Anthropic首席执行官呼吁放慢AI模型开发联系起来。企业负责人的公开呼吁与行业已统一放慢开发是不同的进展。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/finance/stocks/asian-stocks-mixed-as-call-for-ai-development-slowdown-cools-tech-rally-ae693806?mod=rss_markets_main",
+              "locator": "Asian Stocks Mixed as Call for AI Development Slowdown Cools Tech Rally"
+            }
+          ]
+        }
+      ]
     },
     "99d0c4deec6712d6": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&at_campaign=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "BBC报道，今年约旦河西岸以色列定居者对巴勒斯坦人的袭击达到联合国记录高位。",
+      "guideSources": [
+        {
+          "name": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&at_campaign=rss",
+          "locator": "The retired Israeli generals protecting Palestinians from West Bank settler atta"
+        }
+      ],
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "text": "退役少将Amram Mitzna和退役准将Eran Dolev等前指挥官志愿在巴勒斯坦人采摘橄榄时提供保护。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&at_campaign=rss",
+              "locator": "The retired Israeli generals protecting Palestinians from West Bank settler atta"
+            }
+          ]
+        },
+        {
+          "text": "Mitzna称以色列政府支持犹太恐怖主义，并对自己国家和社会感到羞耻。Dolev称，若孙辈询问内塔尼亚胡时代自己做了什么，他希望回答已尽最低限度。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&at_campaign=rss",
+              "locator": "The retired Israeli generals protecting Palestinians from West Bank settler atta"
+            }
+          ]
+        },
+        {
+          "text": "多名退伍军人加入组织，原因是定居者行为和以色列安全部队未能阻止。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&at_campaign=rss",
+              "locator": "The retired Israeli generals protecting Palestinians from West Bank settler atta"
+            }
+          ]
+        }
+      ]
     },
     "da68ae45be6f9351": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9724885.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "12月1日，国际黄金价格在亚洲交易时段窄幅波动。",
+      "guideSources": [
+        {
+          "name": "新浪财经（财经要闻）",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9724885.shtml",
+          "locator": "今日黄金：股市反弹的支撑作用减弱，美债收益率上升压制金价"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9724885.shtml",
+      "paragraphs": [
+        {
+          "text": "现货黄金上涨0.39%，报3640.88美元/盎司；纽约黄金上涨0.04%，报3667.14美元/盎司；",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9724885.shtml",
+              "locator": "今日黄金：股市反弹的支撑作用减弱，美债收益率上升压制金价"
+            }
+          ]
+        },
+        {
+          "text": "美元指数持稳于104.38。人工智能相关股票延续反弹改善风险偏好，股市回暖对黄金的支撑作用减弱，美债收益率上升及美联储加息预期压制金价。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9724885.shtml",
+              "locator": "今日黄金：股市反弹的支撑作用减弱，美债收益率上升压制金价"
+            }
+          ]
+        },
+        {
+          "text": "此前黄金11月录得2016年以来最大单月跌幅。市场已计入美联储12月9日加息25个基点预期，并预计此后还有约两次25个基点加息。",
+          "sources": [
+            {
+              "name": "新浪财经（财经要闻）",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-01/doc-inkarhhk9724885.shtml",
+              "locator": "今日黄金：股市反弹的支撑作用减弱，美债收益率上升压制金价"
+            }
+          ]
+        }
+      ]
     }
   }
 }

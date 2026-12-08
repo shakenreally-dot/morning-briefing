@@ -11,6 +11,10 @@ import json
 import unittest
 from unittest.mock import patch
 
+import check_publication as publication
+from aihot_daily_source import collect as collect_daily, dated_report, edition_cutoff
+
+from aihot_feed import allowed_text, homepage_marks
 from workbench_features import (
     AIHOT, DATA, HOT, ITEMS, AihotCache, aihot_articles, aihot_features, atomic_json, build, editorial_features,
     stable_json, _sentence_parts,
@@ -53,12 +57,12 @@ def new_items():
 
 
 def hot_rows():
-    return {"items": [{"id": "item-a", "storyPublicId": "event-a", "rank": 1}]}
+    return {"items": [{"id": "item-a", "storyPublicId": "event-a", "rank": 1, "title": "已上榜事件", "latestAt": DATE}]}
 
 
 class Response(BytesIO):
     def __init__(self, payload, etag, cached_for):
-        super().__init__(gzip.compress(json.dumps(payload).encode("utf-8")))
+        super().__init__(gzip.compress(payload if isinstance(payload, bytes) else json.dumps(payload).encode("utf-8")))
         self.headers = Message()
         self.headers["Content-Encoding"] = "gzip"
         self.headers["Cache-Control"] = f"public, max-age={cached_for}, s-maxage={cached_for}"
@@ -67,7 +71,8 @@ class Response(BytesIO):
 
 class Transport:
     def __init__(self, **kwargs):
-        self.values = kwargs
+        self.values = {"/": b'<li data-card-key="a"><time datetime="2026-12-07T03:00:00Z"></time><a href="/items/item-a"></a></li>',
+                       "/feed/full.xml": b"<rss><channel /></rss>", **kwargs}
         self.calls = []
 
     def __call__(self, req, timeout):
@@ -122,18 +127,22 @@ class AihotRefreshTest(unittest.TestCase):
         self.assertEqual(len(aihot_features(first)), 1)
         first.save()
         deletion = self.cache(Transport(**{ITEMS: 304, HOT: 304, STORY: 404}), 70)
-        self.assertEqual(aihot_features(deletion), [])
+        retained = aihot_features(deletion)
+        self.assertEqual([(r["hotRank"], r["readingKind"]) for r in retained], [(1, "listing-only")])
+        self.assertEqual(retained[0]["timeline"], [])
+        self.assertNotIn("AIHOT 自有综述", retained[0]["overview"])
         self.assertFalse(deletion.unavailable)
         deletion.save()
-        empty_transport = Transport(**{ITEMS: {"items": []}})
+        empty_transport = Transport(**{HOT: {"items": []}})
         self.assertEqual(aihot_features(self.cache(empty_transport, 150)), [])
         self.assertEqual(len(empty_transport.calls), 1)
 
-    def test_selected_article_keeps_original_provenance_and_avoids_duplicate_event_reports(self):
+    def test_selected_article_keeps_original_provenance_even_when_it_belongs_to_a_hot_topic(self):
         cache = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()}))
         articles = aihot_articles(cache, aihot_features(cache))
-        self.assertEqual([article["id"] for article in articles], ["aihot-item-item-solo"])
-        article = articles[0]
+        self.assertEqual([article["id"] for article in articles], ["aihot-item-item-a", "aihot-item-item-solo"])
+        self.assertIn("overview", articles[0])
+        article = articles[1]
         self.assertEqual(article["format"], "article")
         self.assertEqual(article["publishedAt"], DATE)
         self.assertEqual(article["attribution"]["url"], AIHOT + "/items/item-solo")
@@ -144,7 +153,7 @@ class AihotRefreshTest(unittest.TestCase):
         original = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()}))
         snapshot = build(DATA, original)
         original.save()
-        throttled_transport = Transport(**{ITEMS: 429})
+        throttled_transport = Transport(**{HOT: 429})
         throttled = self.cache(throttled_transport, 75)
         self.assertEqual(stable_json(snapshot), stable_json(build(DATA, throttled)))
         self.assertFalse(throttled.unavailable)
@@ -156,9 +165,9 @@ class AihotRefreshTest(unittest.TestCase):
 
         # A separate cold start has no temporary copy whose facts can be revalidated.
         self.path.unlink()
-        broken = self.cache(Transport(**{ITEMS: 503}), 500)
+        broken = self.cache(Transport(**{HOT: 503}), 500)
         self.assertEqual(aihot_features(broken), [])
-        self.assertEqual(broken.unavailable, {ITEMS})
+        self.assertEqual(broken.unavailable, {HOT})
 
     def test_merged_story_identity_and_news_detail_gate(self):
         rows = {"items": [
@@ -169,11 +178,122 @@ class AihotRefreshTest(unittest.TestCase):
         redirected = Transport(**{ITEMS: listed, HOT: rows, STORY: detail("event-b")})
         result = aihot_features(self.cache(redirected))
         self.assertEqual([row["id"] for row in result], ["aihot-event-b"])
-        self.assertEqual(len(redirected.calls), 3)
+        self.assertEqual(len(redirected.calls), 2)
 
         single = detail(reports=[item("item-a", "没有第二视角")])
         limited = Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: single})
-        self.assertEqual(aihot_features(self.cache(limited)), [])
+        self.assertEqual(len(aihot_features(self.cache(limited))[0]["timeline"]), 1)
+
+
+    def test_independent_hot_top_five_and_paginated_feed(self):
+        hot = {"items": [{"rank": i, "id": f"unselected-{i}", "storyPublicId": f"s{i}"} for i in range(1, 8)]}
+        pages = {STORY.replace("event-a", f"s{i}"): detail(f"s{i}") for i in range(1, 6)}
+        rows = new_items() | {"page": {"hasMore": True, "nextCursor": "part/2"}}
+        transport = Transport(**{HOT: hot, ITEMS: rows, ITEMS + "&cursor=part%2F2": {"items": [item("last", "末条")]}, **pages})
+        cache = self.cache(transport)
+        topics = aihot_features(cache)
+        self.assertEqual([e["hotRank"] for e in topics], [1, 2, 3, 4, 5])
+        items = aihot_articles(cache, topics)
+        self.assertEqual(items[-1]["id"], "aihot-item-last")
+        self.assertEqual([a["feedOrder"] for a in items], [0, 1, 2])
+
+    def test_missing_source_date_keeps_discovery_time_and_invalid_cursor_retains_snapshot(self):
+        only = item("nodate", "无原文时刻") | {"publishedAt": None, "discoveredAt": DATE}
+        cache = self.cache(Transport(**{HOT: {"items": []}, ITEMS: {"items": [only]}}))
+        result = next(r for r in build(DATA, cache)["events"] if r["id"] == "aihot-item-nodate")
+        self.assertEqual(result["timelineAt"], DATE)
+        self.assertNotIn("publishedAt", result)
+        missing_cursor = self.cache(Transport(**{ITEMS: {"items": [only], "page": {"hasMore": True, "nextCursor": ""}}}))
+        with self.assertRaises(ValueError):
+            aihot_articles(missing_cursor, [])
+
+    def test_html_time_and_heat_are_keyed_by_public_id(self):
+        html = ('<section aria-labelledby="hot-topics"><a href="/story/st">1 通告 <span>205</span> 热度</a></section>'
+                '<li data-card-key="g"><time datetime="2026-12-08T01:20:11Z">09:20</time>'
+                '<a href="/items/b">稿件</a></li>')
+        self.assertEqual(homepage_marks(html.encode()), {"heat": {"st": 205}, "times": {"b": "2026-12-08T01:20:11Z"}})
+        rss = b'<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><item><guid>a</guid><description>summary</description></item><item><guid>b</guid><content:encoded><![CDATA[<p>one</p><p>two</p>]]></content:encoded></item></channel></rss>'
+        self.assertEqual(allowed_text(rss), {"b": "one\n\ntwo"})
+
+
+class FeaturePublicationTest(unittest.TestCase):
+    def test_compare_to_live_bytes_and_retain_them_on_a_partial_fetch(self):
+        payload = {"updatedAt": DATE, "events": [{"id": "first", "origin": "aihot", "hotRank": 1}]}
+        live = stable_json({**payload, "aihotStatus": "available"})
+        with TemporaryDirectory() as tmp, patch.object(publication, "ARCHIVE", Path(tmp)), \
+                patch.object(publication, "build", side_effect=lambda *_: dict(payload)), \
+                patch.object(publication, "PublicationFeatureCache") as constructor, \
+                patch.object(publication, "fetch", return_value=live) as online:
+            cache = constructor.return_value
+            cache.incomplete.return_value = False
+            path = Path(tmp) / publication.FEATURES_PATH
+            self.assertFalse(publication.refresh_workbench_features(Path(tmp) / "cache", True))
+            self.assertEqual(path.read_bytes(), live)
+            online.return_value = stable_json({"aihotStatus": "available", "events": [{"id": "older"}]})
+            self.assertTrue(publication.refresh_workbench_features(Path(tmp) / "cache", True))
+            cache.incomplete.return_value = True
+            with self.assertRaises(publication.PublicationError):
+                publication.refresh_workbench_features(Path(tmp) / "cache", True)
+            self.assertFalse(publication.refresh_workbench_features(Path(tmp) / "cache", False))
+            self.assertEqual(path.read_bytes(), online.return_value)
+            online.side_effect = publication.PublicationError("HTTP 503")
+            with self.assertRaises(publication.PublicationError):
+                publication.refresh_workbench_features(Path(tmp) / "cache", False)
+            cache.incomplete.return_value = False
+            self.assertTrue(publication.refresh_workbench_features(Path(tmp) / "cache", False))
+            self.assertEqual(path.read_bytes(), live)
+
+    def test_daily_gate_rejects_the_wrong_day_and_unpublished_empty_editions(self):
+        class JsonSource:
+            def __init__(self, doc):
+                self.doc = doc
+
+            def fetch(self, route, decode):
+                return decode(json.dumps({"report": self.doc}).encode())
+        day = date(2026, 12, 8)
+        ready = {"date": str(day), "generatedAt": "2026-12-08T00:00:32Z",
+                 "sections": [{"items": [{"id": "confirmed", "title": "日报正式新闻"}]}]}
+        self.assertEqual(dated_report(JsonSource(ready), day), ready)
+        planned = datetime.fromisoformat("2026-12-08T09:10:00+08:00")
+        later = datetime.fromisoformat("2026-12-08T10:00:02+08:00")
+        late_report = dict(ready, generatedAt=later.isoformat())
+        self.assertEqual(edition_cutoff(planned, ready, later), planned)
+        self.assertEqual(edition_cutoff(planned, late_report, later), later)
+        with self.assertRaises(ValueError):
+            edition_cutoff(planned, late_report, planned)
+        for invalid in (dict(ready, date="2026-12-07"), dict(ready, sections=[]), dict(ready, generatedAt="")):
+            with self.assertRaises(ValueError):
+                dated_report(JsonSource(invalid), day)
+
+
+    def test_archived_digest_works_after_selected_window_ends(self):
+        target = date(2020, 1, 2)
+        original = "https://example.com/publisher/story"
+        story = {"id": "old", "title": "已刊稿", "summary": "当期原件明确交代了两项事实。",
+                 "links": {"original": original, "aihot": AIHOT + "/items/old"}}
+        class Archived:
+            def fetch(self, route, decode):
+                self.route = route
+                if not route.endswith(str(target)):
+                    raise AssertionError("older digest should not query current selected list")
+                return decode(json.dumps({"report": {
+                    "date": str(target), "generatedAt": "2020-01-02T00:00:20Z",
+                    "sections": [{"label": "本日新闻", "items": [story]}],
+                    "flashes": [{**story, "id": "thin", "summary": "", "title": "无正文快讯"}],
+                }}).encode())
+        start = datetime(2020, 1, 1, tzinfo=timezone.utc)
+        cutoff = datetime(2020, 1, 2, 2, tzinfo=timezone.utc)
+        source = {"id": "aihot-daily", "section": "AI 日报", "topic": "AI", "role": "报道", "region": "海外"}
+        audit = []
+        rows = collect_daily(source, start, cutoff, Archived(), audit=audit, lookup=lambda _: (None, False, ""))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["curation"]["dateBasis"], "aihot-edition")
+        self.assertFalse(rows[0]["exact_time"])
+        self.assertIn("原文时刻未核实", rows[0]["section_name"])
+        self.assertEqual([entry["title"] for entry in audit], ["无正文快讯"])
+        confirmed = collect_daily(source, start, cutoff, Archived(), lookup=lambda _: (cutoff, True, "已读取到原文"))
+        self.assertTrue(confirmed[0]["exact_time"])
+        self.assertEqual(confirmed[0]["curation"]["dateBasis"], "publisher")
 
 
 class PublishedHistoryTest(unittest.TestCase):
@@ -253,7 +373,7 @@ class PublishedHistoryTest(unittest.TestCase):
                  "authority": {"url": original}},
             ]})
             with patch("workbench_features.aihot_features", return_value=features), patch("workbench_features.aihot_articles", return_value=[]):
-                with patch("workbench_features.urlopen", side_effect=AssertionError("unexpected network")):
+                with patch("workbench_features.add_homepage_context"), patch("workbench_features.urlopen", side_effect=AssertionError("unexpected network")):
                     result = {event["id"]: event for event in build(data, object())["events"]}
         self.assertEqual(result["aihot-match"]["media"], photo)
         self.assertEqual(result["aihot-match"]["timeline"][0]["media"], photo)

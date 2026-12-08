@@ -120,6 +120,12 @@ def confirm_release_times(items, cutoff):
         if item.get("exact_time") and decision["kind"] in ("model-release", "flagship-release"):
             exact.setdefault(decision.get("series"), []).append(item)
     for item in in_time:
+        curation = item.get("curation") or {}
+        if curation.get("issueUrl") and curation.get("generatedAt"):
+            admitted = datetime.fromisoformat(curation["generatedAt"].replace("Z", "+00:00"))
+            if admitted <= cutoff:
+                kept.append(item)
+                continue
         if item.get("topic") != "AI" or item.get("exact_time") or item["published"][:10] != cutoff.date().isoformat():
             kept.append(item)
             continue

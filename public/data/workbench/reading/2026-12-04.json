@@ -211,20 +211,82 @@
       "method": "editor-reviewed"
     },
     "a2172da45cf64e95": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpu9731929.shtml"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国政府就数字安全发出紧急警告后，比特币周四一度暴跌14%至50800美元下方，创2月暴跌以来最大跌幅，以太币一度下跌11%。",
+      "guideSources": [
+        {
+          "name": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpu9731929.shtml",
+          "locator": "比特币暴跌至两年低点 市场担忧AI和量子计算威胁加密资产安全",
+          "publishedAt": "2026-12-04T05:46+08:00"
+        }
+      ],
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpu9731929.shtml",
+      "paragraphs": [
+        {
+          "text": "美国情报官员与苹果、微软、OpenAI、Anthropic呼吁升级网络安全防御，美国国家安全局敦促采用抗量子密码技术。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpu9731929.shtml",
+              "locator": "比特币暴跌至两年低点 市场担忧AI和量子计算威胁加密资产安全",
+              "publishedAt": "2026-12-04T05:46+08:00"
+            }
+          ]
+        },
+        {
+          "text": "12小时内超27.7亿美元看涨押注被平仓，Strategy跌15%，Circle跌9.5%，Coinbase跌10%。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpu9731929.shtml",
+              "locator": "比特币暴跌至两年低点 市场担忧AI和量子计算威胁加密资产安全",
+              "publishedAt": "2026-12-04T05:46+08:00"
+            }
+          ]
+        },
+        {
+          "text": "美国官员表示AI近期进展未构成即期广泛威胁。",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkaxhpu9731929.shtml",
+              "locator": "比特币暴跌至两年低点 市场担忧AI和量子计算威胁加密资产安全",
+              "publishedAt": "2026-12-04T05:46+08:00"
+            }
+          ]
+        }
+      ]
     },
     "2a29e29c4862ae6c": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/e0407c02-32b8-4974-9b20-6172fe6587a3?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "英伟达首席执行官黄仁勋出席美国参议院听证会，接受有关AI芯片走私和国家安全的质询。",
+      "guideSources": [
+        {
+          "name": "金融时报",
+          "url": "https://www.ft.com/content/e0407c02-32b8-4974-9b20-6172fe6587a3?syn-25a6b1a6=1",
+          "locator": "Huang hammered by senators over AI chip smuggling and national security",
+          "publishedAt": "2026-12-04T05:25+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/e0407c02-32b8-4974-9b20-6172fe6587a3?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "议员还问及其与一名被怀疑存在间谍身份的女性的关系。听证会披露的是议员提出的问题；被问及本身不能证明指控成立。",
+          "sources": [
+            {
+              "name": "金融时报",
+              "url": "https://www.ft.com/content/e0407c02-32b8-4974-9b20-6172fe6587a3?syn-25a6b1a6=1",
+              "locator": "Huang hammered by senators over AI chip smuggling and national security",
+              "publishedAt": "2026-12-04T05:25+08:00"
+            }
+          ]
+        }
+      ]
     },
     "3536a8cadcdfd28c": {
       "guide": "英伟达的量子计算发布涉及纠错解码、设备校准和带噪声仿真。三个例子分别测的是经典侧吞吐、设备运行和模拟规模，应用进度也各不相同。",
@@ -455,36 +517,138 @@
       "method": "editor-reviewed"
     },
     "e371d90fc56ed95e": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "叙利亚和沙特方面称，包括叙利亚海军少将穆罕默德·绍德在内的4名叙利亚军官在沙特一处海军基地联合训练中身亡。",
+      "guideSources": [
+        {
+          "name": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss",
+          "locator": "Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attac",
+          "publishedAt": "2026-12-04T03:10+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        {
+          "text": "叙利亚国防部长称他们在执行任务时死亡；叙官员告诉路透社，他们死于也门胡塞武装打击，胡塞称袭击两处沙特基地。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss",
+              "locator": "Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attac",
+              "publishedAt": "2026-12-04T03:10+08:00"
+            }
+          ]
+        },
+        {
+          "text": "叙国防部称，11月初叙沙签署防务合作协议后，叙方人员参与培训，周四上午海军营地发生军事项目意外错误，造成多名军官死亡、他人受伤。",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss",
+              "locator": "Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attac",
+              "publishedAt": "2026-12-04T03:10+08:00"
+            }
+          ]
+        }
+      ]
     },
     "e6df5e6c477acd58": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/politics/policy/the-six-key-takeaways-from-jensen-huangs-capitol-hill-grilling-7a01c1a4?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "《华尔街日报》报道，英伟达首席执行官黄仁勋在美国参议院作证超过三小时。",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/politics/policy/the-six-key-takeaways-from-jensen-huangs-capitol-hill-grilling-7a01c1a4?mod=rss_worldnews",
+          "locator": "The Six Key Takeaways From Jensen Huang’s Capitol Hill Grilling",
+          "publishedAt": "2026-12-04T03:50+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/politics/policy/the-six-key-takeaways-from-jensen-huangs-capitol-hill-grilling-7a01c1a4?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "争点是英伟达是否足够重视国家安全。该报认为，黄仁勋的答复没有打消参议员的疑虑。原刊报道的是听证反应。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/politics/policy/the-six-key-takeaways-from-jensen-huangs-capitol-hill-grilling-7a01c1a4?mod=rss_worldnews",
+              "locator": "The Six Key Takeaways From Jensen Huang’s Capitol Hill Grilling",
+              "publishedAt": "2026-12-04T03:50+08:00"
+            }
+          ]
+        }
+      ]
     },
     "d9d24f305d3579a8": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "周四，黄金期货上涨近3%至每盎司3785美元，比特币下跌13%，接近2024年以来最低水平。",
+      "guideSources": [
+        {
+          "name": "CNBC（Markets）",
+          "url": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
+          "locator": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
+          "publishedAt": "2026-12-04T04:04+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
+      "paragraphs": [
+        {
+          "text": "微软、Anthropic和Cloudflare呼吁机构采用抗量子加密标准。官员称当前AI进展未构成即时广泛威胁，专家称尚未展示针对比特币加密的实际攻击。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
+              "locator": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
+              "publishedAt": "2026-12-04T04:04+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Jeff Weniger称黄金走势几乎归因量子和比特币；William Osnato称系统性交易者正将资产从比特币转向黄金。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
+              "locator": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
+              "publishedAt": "2026-12-04T04:04+08:00"
+            }
+          ]
+        }
+      ]
     },
     "845428efb4907e59": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/world/rubio-told-nato-officials-russia-isnt-serious-about-peace-in-ukraine-8d4afd14?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国国务卿鲁比奥告诉北约官员，俄罗斯对乌克兰和平并不认真；",
+      "guideSources": [
+        {
+          "name": "华尔街日报",
+          "url": "https://www.wsj.com/world/rubio-told-nato-officials-russia-isnt-serious-about-peace-in-ukraine-8d4afd14?mod=rss_worldnews",
+          "locator": "Rubio Told NATO Officials Russia Isn’t Serious About Peace in Ukraine",
+          "publishedAt": "2026-12-04T04:58+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/world/rubio-told-nato-officials-russia-isnt-serious-about-peace-in-ukraine-8d4afd14?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "这一评估与特朗普特使史蒂夫·维特科夫和贾里德·库什纳的立场形成对比。",
+          "sources": [
+            {
+              "name": "华尔街日报",
+              "url": "https://www.wsj.com/world/rubio-told-nato-officials-russia-isnt-serious-about-peace-in-ukraine-8d4afd14?mod=rss_worldnews",
+              "locator": "Rubio Told NATO Officials Russia Isn’t Serious About Peace in Ukraine",
+              "publishedAt": "2026-12-04T04:58+08:00"
+            }
+          ]
+        }
+      ]
     },
     "92d8d18dab6c27bb": {
       "guide": "卫生协调机制确认中断的是 40 家医疗设施的世卫组织资助燃油配给。医院随后削减手术、供氧等服务，发电机维护物资还存在另一重短缺。",
@@ -655,28 +819,99 @@
       "method": "editor-reviewed"
     },
     "bd12d14daf2854f1": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/world/russia/moscow-threatens-the-west-over-a-call-the-u-k-and-france-say-didnt-happen-2fdfb24c?mod=rss_worldnews"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "法国和英国官员表示，一份据称导致克里姆林宫发出威胁的通话文字记录是伪造的；",
+      "guideSources": [
+        {
+          "name": "华尔街日报（World News）",
+          "url": "https://www.wsj.com/world/russia/moscow-threatens-the-west-over-a-call-the-u-k-and-france-say-didnt-happen-2fdfb24c?mod=rss_worldnews",
+          "locator": "Moscow Threatens the West Over a Call the U.K. and France Say Didn’t Happen",
+          "publishedAt": "2026-12-04T02:41+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/world/russia/moscow-threatens-the-west-over-a-call-the-u-k-and-france-say-didnt-happen-2fdfb24c?mod=rss_worldnews",
+      "paragraphs": [
+        {
+          "text": "两国官员还称相关通话没有发生。",
+          "sources": [
+            {
+              "name": "华尔街日报（World News）",
+              "url": "https://www.wsj.com/world/russia/moscow-threatens-the-west-over-a-call-the-u-k-and-france-say-didnt-happen-2fdfb24c?mod=rss_worldnews",
+              "locator": "Moscow Threatens the West Over a Call the U.K. and France Say Didn’t Happen",
+              "publishedAt": "2026-12-04T02:41+08:00"
+            }
+          ]
+        }
+      ]
     },
     "242574acc4961a74": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.ft.com/content/6d63978d-d57e-4a5b-b154-3ffd97f4dc40?syn-25a6b1a6=1"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "英国石油公司拨备60亿美元，用于未决的深水地平线事故索赔。",
+      "guideSources": [
+        {
+          "name": "金融时报 FT（Markets）",
+          "url": "https://www.ft.com/content/6d63978d-d57e-4a5b-b154-3ffd97f4dc40?syn-25a6b1a6=1",
+          "locator": "BP earmarks $6bn for outstanding Deepwater Horizon claims",
+          "publishedAt": "2026-12-04T03:01+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.ft.com/content/6d63978d-d57e-4a5b-b154-3ffd97f4dc40?syn-25a6b1a6=1",
+      "paragraphs": [
+        {
+          "text": "该公司寻求了结这场造成死亡、被视为行业最严重环境灾难之一的事故。",
+          "sources": [
+            {
+              "name": "金融时报 FT（Markets）",
+              "url": "https://www.ft.com/content/6d63978d-d57e-4a5b-b154-3ffd97f4dc40?syn-25a6b1a6=1",
+              "locator": "BP earmarks $6bn for outstanding Deepwater Horizon claims",
+              "publishedAt": "2026-12-04T03:01+08:00"
+            }
+          ]
+        }
+      ]
     },
     "8428008858747980": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "美国商品期货交易委员会周四宣布拟议规则，保护预测市场零售交易者，涉及激励计划和受监管交易所营销实践，并开放公众评论。",
+      "guideSources": [
+        {
+          "name": "CNBC（Markets）",
+          "url": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html",
+          "locator": "Regulator wants to rein in prediction markets' incentive programs, marketing pra",
+          "publishedAt": "2026-12-04T03:08+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html",
+      "paragraphs": [
+        {
+          "text": "委员会主席Michael Selig称，零售参与增加，规则需保护参与者并避免不必要合规成本。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html",
+              "locator": "Regulator wants to rein in prediction markets' incentive programs, marketing pra",
+              "publishedAt": "2026-12-04T03:08+08:00"
+            }
+          ]
+        },
+        {
+          "text": "提案称，受监管实体营销可能误导公众，现行规则不足。提案还将使受监管实体对第三方代其广告负责，禁止重大虚假内容营销及‘交易衍生品适合所有人’表述。",
+          "sources": [
+            {
+              "name": "CNBC（Markets）",
+              "url": "https://www.cnbc.com/2026/12/03/cftc-prediction-markets-incentives-marketing.html",
+              "locator": "Regulator wants to rein in prediction markets' incentive programs, marketing pra",
+              "publishedAt": "2026-12-04T03:08+08:00"
+            }
+          ]
+        }
+      ]
     },
     "d2473b0fef1d2773": {
       "guide": "TechCrunch 并列了三家 B200 出租价格指标。同一型号的价格水平也各不相同，关键在于哪些交易进入指标、合同承诺有多长。",
@@ -730,28 +965,143 @@
       "method": "editor-reviewed"
     },
     "0d0a96041641b203": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "Foundation CEO Sankaet Pathak解雇联合创始人Mike LeBlanc，双方因公司提供给Pathak的460万美元贷款发生纠纷。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
+          "locator": "Robot startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4",
+          "publishedAt": "2026-12-04T05:45+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
+      "paragraphs": [
+        {
+          "text": "LeBlanc曾要求Pathak偿还贷款，该贷款2025年用于购买加州索萨利托房产。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
+              "locator": "Robot startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4",
+              "publishedAt": "2026-12-04T05:45+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Pathak于11月25日解雇LeBlanc，并终止洛杉矶办公室四名员工，称整合旧金山总部。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
+              "locator": "Robot startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4",
+              "publishedAt": "2026-12-04T05:45+08:00"
+            }
+          ]
+        },
+        {
+          "text": "LeBlanc在洛杉矶高等法院提起不当解雇诉讼，称Pathak向投资者虚假陈述贷款。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
+              "locator": "Robot startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4",
+              "publishedAt": "2026-12-04T05:45+08:00"
+            }
+          ]
+        },
+        {
+          "text": "联合创始人Arjun Sethi也已离开，其Tribe Capital是主要投资方。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
+              "locator": "Robot startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4",
+              "publishedAt": "2026-12-04T05:45+08:00"
+            }
+          ]
+        }
+      ]
     },
     "a2b10d50ba1453f8": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "由Michael Saylor创立的Strategy股价最后下跌15%。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html",
+          "locator": "Michael Saylor’s Strategy plummets as security scare sends bitcoin far below com",
+          "publishedAt": "2026-12-04T05:48+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html",
+      "paragraphs": [
+        {
+          "text": "比特币下跌12%至52124.24美元，低于该公司平均购买价30%以上。Strategy通过债务、优先股和普通股发行买入比特币。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html",
+              "locator": "Michael Saylor’s Strategy plummets as security scare sends bitcoin far below com",
+              "publishedAt": "2026-12-04T05:48+08:00"
+            }
+          ]
+        },
+        {
+          "text": "Strive跌20%，Coinbase跌9%，Robinhood跌3%，Circle跌9.5%，Bullish跌13%。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html",
+              "locator": "Michael Saylor’s Strategy plummets as security scare sends bitcoin far below com",
+              "publishedAt": "2026-12-04T05:48+08:00"
+            }
+          ]
+        },
+        {
+          "text": "美国国家安全局和科技巨头敦促升级安全基础设施。StoneX分析师Mark Palmer称，市场误读文件，将加密升级周期误认为灭绝事件。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html",
+              "locator": "Michael Saylor’s Strategy plummets as security scare sends bitcoin far below com",
+              "publishedAt": "2026-12-04T05:48+08:00"
+            }
+          ]
+        }
+      ]
     },
     "f891ecc082348097": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
-      "byline": "晨间简报编辑部",
-      "limitation": "本站尚未完成这条报道的独立正文编订。",
-      "sourceUrl": "https://www.wsj.com/finance/currencies/ai-is-threatening-to-swallow-the-crypto-trade-b7b83c8e?mod=rss_markets_main"
+      "bodyType": "brief",
+      "method": "archive-brief",
+      "byline": "晨间简报 · 原刊要点",
+      "guide": "《华尔街日报》报道称，一条关于加密技术威胁的新警告再度打击比特币；",
+      "guideSources": [
+        {
+          "name": "华尔街日报（Markets）",
+          "url": "https://www.wsj.com/finance/currencies/ai-is-threatening-to-swallow-the-crypto-trade-b7b83c8e?mod=rss_markets_main",
+          "locator": "AI Is Threatening to Swallow the Crypto Trade",
+          "publishedAt": "2026-12-04T05:55+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.wsj.com/finance/currencies/ai-is-threatening-to-swallow-the-crypto-trade-b7b83c8e?mod=rss_markets_main",
+      "paragraphs": [
+        {
+          "text": "该资产此前已在交易者中失去吸引力。",
+          "sources": [
+            {
+              "name": "华尔街日报（Markets）",
+              "url": "https://www.wsj.com/finance/currencies/ai-is-threatening-to-swallow-the-crypto-trade-b7b83c8e?mod=rss_markets_main",
+              "locator": "AI Is Threatening to Swallow the Crypto Trade",
+              "publishedAt": "2026-12-04T05:55+08:00"
+            }
+          ]
+        }
+      ]
     },
     "64470470e3396d0f": {
       "guide": "这次发布先落到 MiniMax 自家的编码工具里。官方日志和当晚报道分别给出了型号定位与首个入口。",

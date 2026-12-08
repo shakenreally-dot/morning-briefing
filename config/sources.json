@@ -446,6 +446,18 @@
     "maxPerIssue": 6
   },
   {
+    "id": "aihot-daily",
+    "name": "AIHOT",
+    "section": "AI 日报",
+    "topic": "AI",
+    "region": "海外",
+    "kind": "aihot_daily",
+    "url": "https://aihot.news/daily",
+    "role": "媒体报道",
+    "weight": 5,
+    "maxPerIssue": 12
+  },
+  {
     "id": "aihot-originals",
     "name": "AIHOT",
     "section": "精选线索 · 原发布方核验",

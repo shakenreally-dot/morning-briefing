@@ -488,13 +488,15 @@ def pending_slot(name):
     }
 
 
-def merge_feed(rows, updates):
+def merge_feed(rows, updates, reviewed_sources=()):
     merged = {name: pending_slot(name) for name in BROKERS}
     merged.update(rows)
     for row in updates:
         name = row["name"]
         previous = merged[name]
-        if OWN_OR_MEDIA[row["sourceType"]] > OWN_OR_MEDIA.get(previous.get("sourceType"), 0):
+        same_reviewed_source = ((name, row["sourceUrl"]) in reviewed_sources
+                                and row["sourceUrl"] == previous.get("sourceUrl"))
+        if same_reviewed_source or OWN_OR_MEDIA[row["sourceType"]] > OWN_OR_MEDIA.get(previous.get("sourceType"), 0):
             info = BROKERS[name]
             merged[name] = row | {"wechatAccount": info["accounts"][0], "accountEntryUrl": info["entry"]}
     return [merged[name] for name in BROKERS]
@@ -529,6 +531,8 @@ def main():
     parser.add_argument("--date", type=date.fromisoformat, default=datetime.now(SHANGHAI).date())
     parser.add_argument("--as-of", help="同一北京时间日期的 ISO 8601 截止时间，可用于复验早间版")
     parser.add_argument("--source", action="append", default=[], help="可重复附加已知公开晨会直达 URL")
+    parser.add_argument("--pending-only", action="store_true", help="只补采已有归档中尚缺的机构")
+    parser.add_argument("--review", type=Path, help="校验云端编辑提交的晨会判断、依据及原文定位词")
     parser.add_argument("--offline", action="store_true", help="只校验并补齐固定槽位，不访问网络或模型")
     parser.add_argument("--check", action="store_true", help="校验同日归档，不保存或访问网络")
     parser.add_argument("--show-sources", action="store_true", help="仅核对并显示可读来源，不保存或访问模型")
@@ -546,19 +550,38 @@ def main():
         name for name in BROKERS
         if rows.get(name, {}).get("sourceType") != "微信公众号原文"
     ]
+    if args.pending_only:
+        needed = [name for name in needed if rows.get(name, {}).get("status") != "verified"]
+        if not needed and not args.review:
+            print(f"{target} 五家晨会齐备，跳过补采")
+            return
     updates = []
+    reviewed_sources = set()
     if not args.offline:
-        excerpts = discover(target, as_of, args.source, needed)
+        reviews = json.loads(args.review.read_text()) if args.review else []
+        if not isinstance(reviews, list) or any(not isinstance(row, dict) or not isinstance(row.get("sourceUrl"), str)
+                                                or row.get("name") not in BROKERS for row in reviews):
+            raise ValueError("晨会编订稿须列出固定机构、来源URL、判断、理由和两个原文定位词")
+        excerpts = discover(target, as_of, [*args.source, *(row["sourceUrl"] for row in reviews)], set(needed) | {row["name"] for row in reviews})
         if args.show_sources:
             for item in excerpts:
                 print(item.broker, item.published.isoformat(), item.source_type, item.source_url, item.title)
             return
         # Only send absent or higher-priority entries through the editorial model.
         candidates = [item for item in excerpts if OWN_OR_MEDIA[item.source_type] > OWN_OR_MEDIA.get(rows.get(item.broker, {}).get("sourceType"), 0)]
+        for draft in reviews:
+            source = next((item for item in excerpts if item.broker == draft["name"] and item.source_url == draft["sourceUrl"]), None)
+            row = validate_summary(draft, source) if source else None
+            if not row:
+                raise ValueError(f"晨会编订稿未通过当日原文核验：{draft['name']}")
+            updates.append(row)
+            reviewed_sources.add((row["name"], row["sourceUrl"]))
+        reviewed = {row["name"] for row in updates}
+        candidates = [item for item in candidates if item.broker not in reviewed]
         if candidates:
             load_dotenv()
-            updates = edited_rows(candidates, detect_llm_config())
-    merged = merge_feed(rows, updates)
+            updates.extend(edited_rows(candidates, detect_llm_config()))
+    merged = merge_feed(rows, updates, reviewed_sources)
     saved = save_feed(path, target, datetime.now(SHANGHAI), rows, merged)
     print(f"{target} 已核验 {sum(row['status'] == 'verified' for row in merged)}/{len(BROKERS)} 家 · {'已更新' if saved else '无变化'}")
 

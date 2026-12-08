@@ -12,6 +12,9 @@ on:
         type: boolean
         default: false
 
+env:
+  NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
+
 permissions:
   actions: read
   contents: write
@@ -42,7 +45,7 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: python3 scripts/test_intraday_review.py --live-model
   update:
-    if: github.ref == 'refs/heads/main' && !inputs.audit_only
+    if: github.ref == 'refs/heads/main' && !inputs.audit_only && vars.NEWSROOM_EDITOR != 'dots'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment:
@@ -80,14 +83,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           RUN_CREATED: ${{ steps.clock.outputs.created }}
         run: python3 scripts/intraday.py --as-of "$RUN_CREATED"
-      - name: Recover the committed feed if this scan failed
-        if: steps.scan.outcome == 'failure'
-        uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Refresh current Workbench features
-        uses: ./.github/actions/workbench-features
-      - name: Check this edition for new broker reports and article evidence
+      - name: Check this edition for new article evidence
         env:
           ISSUE_DATE: ${{ steps.clock.outputs.day }}
           CREATED: ${{ steps.clock.outputs.created }}
@@ -96,10 +92,6 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: |
           if test -f "public/data/issues/$ISSUE_DATE.json"; then
-            if ! python3 scripts/broker_mornings.py --date "$ISSUE_DATE" --as-of "$CREATED"; then
-              echo "::warning::Broker sources could not be refreshed; retaining verified reports and pending slots."
-              python3 scripts/broker_mornings.py --date "$ISSUE_DATE" --offline
-            fi
             python3 scripts/daily_reading.py --date "$ISSUE_DATE" --updates-only
           fi
       - name: Save changes and check whether the public feed needs publishing
@@ -131,7 +123,6 @@ jobs:
         uses: ./.github/actions/publish-pages
         with:
           target: ${{ steps.sync.outputs.target }}
-          features-prepared: 'true'
       - name: Surface incomplete collection after publication recovery
         if: steps.scan.outcome == 'failure'
         run: |

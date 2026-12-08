@@ -2,10 +2,8 @@ name: Daily Morning Brief Broadsheet
 
 on:
   schedule:
-    # Asia/Shanghai 08:12, 08:47, 09:23, 12:47, and 17:53 (after 00:00 UTC / 08:00 CST quota reset).
-    - cron: '12 0 * * *'
-    - cron: '47 0 * * *'
-    - cron: '23 1 * * *'
+    # 09:10 Beijing follows the 08:00 AIHOT digest and the 09:00 market collection.
+    - cron: '10,45 1 * * *'
     - cron: '47 4 * * *'
     - cron: '53 9 * * *'
   workflow_dispatch:
@@ -21,6 +19,9 @@ on:
       target_date:
         description: 'Optional Beijing edition date (YYYY-MM-DD)'
         type: string
+
+env:
+  NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
 
 permissions:
   actions: read
@@ -61,6 +62,14 @@ jobs:
           created_at="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
           python3 scripts/check_publication.py plan --created-at "$created_at" --target-date "$TARGET_DATE"
 
+      - name: Check that the current AIHOT digest is published
+        id: digest
+        if: steps.plan.outputs.state == 'collect'
+        env:
+          TARGET_DATE: ${{ steps.plan.outputs.target }}
+          PLANNED_CUTOFF: ${{ steps.plan.outputs.cutoff }}
+        run: python3 scripts/aihot_daily_source.py --date "$TARGET_DATE" --cutoff "$PLANNED_CUTOFF"
+
       - name: Refresh A-Share / US / HK closes
         if: steps.plan.outputs.state == 'collect'
         run: python3 scripts/fetch_market_and_arena.py --market-only || echo "::warning::Market refresh incomplete; retaining available data."
@@ -75,28 +84,37 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           WINDOW_HOURS: ${{ inputs.window_hours || '36' }}
           TARGET_DATE: ${{ steps.plan.outputs.target }}
-          EDITORIAL_CUTOFF: ${{ steps.plan.outputs.cutoff }}
+          EDITORIAL_CUTOFF: ${{ steps.digest.outputs.cutoff }}
         run: |
           python3 scripts/daily_pipeline.py --issue-date "$TARGET_DATE" --cutoff-at "$EDITORIAL_CUTOFF" --window-hours "$WINDOW_HOURS"
           python3 scripts/check_publication.py archive
 
       - name: Prepare this edition's Workbench reading and broker reports
+        if: steps.plan.outputs.state != 'wait'
         env:
           TARGET_DATE: ${{ steps.plan.outputs.target }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: |
-          python3 scripts/daily_reading.py --date "$TARGET_DATE"
-          if ! python3 scripts/broker_mornings.py --date "$TARGET_DATE"; then
-            echo "::warning::Broker sources could not be refreshed; retaining verified reports and pending slots."
-            python3 scripts/broker_mornings.py --date "$TARGET_DATE" --offline
+          # A reviewed digest item arriving after the original cutoff belongs in this issue's updates.
+          python3 scripts/aihot_daily_source.py --date "$TARGET_DATE" --supplement || echo "::warning::AIHOT supplement unavailable; retaining the published edition"
+          # Normally both dated files are produced by the 09:00 market job.
+          follow_up=false
+          if [[ "$TARGET_DATE" == "$(TZ=Asia/Shanghai date +%F)" && "$(TZ=Asia/Shanghai date +%H%M)" > "0944" ]]; then follow_up=true; fi
+          if ! test -s "public/data/workbench/brokers/$TARGET_DATE.json" || "$follow_up"; then
+            if ! python3 scripts/broker_mornings.py --date "$TARGET_DATE" --pending-only; then
+              echo "::warning::Broker sources could not be refreshed; retaining verified reports and pending slots."
+              python3 scripts/broker_mornings.py --date "$TARGET_DATE" --offline
+            fi
           fi
-
-      - name: Refresh current Workbench features
-        uses: ./.github/actions/workbench-features
+          if ! test -s "public/data/workbench/research/$TARGET_DATE.json" || "$follow_up"; then
+            python3 scripts/market_research.py --date "$TARGET_DATE" --retry-missing || echo "::warning::09:00 institutional research snapshot unavailable"
+          fi
+          python3 scripts/daily_reading.py --date "$TARGET_DATE"
 
       - name: Commit the edition and Workbench changes
+        if: steps.plan.outputs.state != 'wait'
         id: sync
         env:
           TARGET_DATE: ${{ steps.plan.outputs.target }}
@@ -131,7 +149,6 @@ jobs:
         uses: ./.github/actions/publish-pages
         with:
           target: ${{ steps.plan.outputs.target }}
-          features-prepared: 'true'
 
       - name: Report publication failure
         if: failure()

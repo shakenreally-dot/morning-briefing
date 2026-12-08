@@ -8,7 +8,7 @@ from pathlib import Path
 
 from event_editor import edit_events, story_sources
 from news_desk import evidence_timeline, report_node
-from news_photos import assess_archived_images
+from news_photos import assess_archived_images, attach_archive_covers
 
 DATA = Path(__file__).resolve().parents[1] / "public/data"
 
@@ -97,7 +97,9 @@ def rebuild(data=DATA, from_date=None):
             match = next((s for s in edited if contributors <= {s["id"], *s.get("aliases", [])}), None)
             if match is None:
                 raise ValueError(f"{key} 已核对的来源未归在同一事件：{sorted(contributors)}")
-            match.update(title=correction["title"], summary=correction["summary"])
+            match.update(title=correction["title"], summary=correction["summary"], summaryEdited=True)
+            if correction.get("media"):
+                match["media"] = dict(correction["media"])
             if correction.get("authority"):
                 match["authority"] = correction["authority"]
             if correction.get("sources"):
@@ -111,6 +113,7 @@ def rebuild(data=DATA, from_date=None):
                 story["evidenceTimeline"] = [n for n in story["evidenceTimeline"] if n["kind"] == "background"]
                 story["evidenceTimeline"].append(report_node(story))
                 story["evidenceTimeline"] = evidence_timeline(story, [*history, *edited])
+        attach_archive_covers(edited, data.parent)
         edition.update(storyCount=len(edited), events=edited)
         check_edition(edition)
         path = directory / (key + ".json")
