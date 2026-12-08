@@ -1659,56 +1659,21 @@
       "method": "editor-reviewed"
     },
     "0c6c7c38dd918386": {
-      "guide": "住房市场走弱、失业率上升，为什么澳大利亚央行仍维持利率？委员会在12月声明中给出了对物价回落时间的判断。",
+      "guide": "12月8日，澳大利亚储备银行货币政策委员会一致决定，将现金利率目标维持在4.85%。委员会指出，年内加息已抑制国内经济活动，但燃料成本向其他商品和服务传导，通胀仍偏高。",
       "guideSources": [
         {
           "name": "澳大利亚储备银行货币政策委员会",
           "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-          "locator": "Financial conditions are restrictive"
+          "locator": "声明开头第1、4段；Decision 第1段及末段"
         }
       ],
-      "bodyType": "synthesis",
-      "paragraphs": [
-        {
-          "text": "年初以来的加息已经传导到澳大利亚住房市场，就业也比央行预想的更快转弱。物价却还没跟着降温。中东冲突推高的燃料成本正传到其他商品和服务，企业向央行反映，有的已经提价，有的还在考虑提价。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "Liaison indicates that many firms"
-            },
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "The unemployment rate has risen"
-            }
-          ]
-        },
-        {
-          "text": "12月8日，澳大利亚储备银行货币政策委员会一致决定，将现金利率目标维持在4.85%。委员会预计，通胀在2027年大部分时间仍会高于3%，到当年年底才有望回到2%至3%目标区间的上沿。委员会认为，利率还要在一段时间内保持足以抑制需求的水平。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "leave the cash rate target unchanged"
-            },
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "top of the 2–3 per cent target band"
-            },
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "policy decision was unanimous"
-            }
-          ]
-        }
-      ],
+      "bodyType": "brief",
+      "paragraphs": [],
       "byline": "晨间简报编辑部",
       "sourceUrl": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
       "method": "editor-reviewed",
-      "inputHash": "9a6716fa32790f3616fa"
+      "inputHash": "9a6716fa32790f3616fa",
+      "readingKind": "记者导读"
     },
     "f8213c73989e8b51": {
       "guide": "12月7日的中央政治局会议讨论2027年经济工作，将完善资本市场稳市机制写入部署。报道同时引述了经济学家对这项表述的解释。",
