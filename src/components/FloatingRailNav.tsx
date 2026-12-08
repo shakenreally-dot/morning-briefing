@@ -1,6 +1,6 @@
 import { BarChart3, Bookmark, ChartCandlestick, LayoutGrid, Newspaper, type LucideIcon } from 'lucide-react';
 import { editionHref, homeHref, marketHref, modelsHref, savedHref } from '../utils/reading';
-import { BrandMark } from './BrandMark';
+import { WorkbenchWordmark } from './WorkbenchWordmark';
 
 export type WorkbenchNavKey = 'featured' | 'briefing' | 'market' | 'models' | 'saved';
 
@@ -29,8 +29,7 @@ export function FloatingRailNav({ active, savedCount, currentEditionId, reading,
           event.preventDefault();
           onSelect('featured');
         }}>
-        <BrandMark size={28} />
-        <span><strong>Shaken</strong><small>Workbench</small></span>
+        <WorkbenchWordmark />
       </a>
       <nav aria-label="工作台视图切换">
         {items.map((item) => (
