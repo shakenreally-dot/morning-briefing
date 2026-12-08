@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-08",
+  "updatedAt": "2026-12-08T08:17+08:00",
+  "events": [
+    {
+      "id": "c196c52ed16f5a7b",
+      "title": "More than 100 states pledge to uphold rules of war at Jordan conference",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T07:28+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 5,
+      "summary": "133个国家在约旦会议上通过《战争中维护人性宣言》，承诺维护国际人道法，缅甸和以色列未签署。",
+      "authority": {
+        "label": "半岛电视台 · Global & Conflict",
+        "url": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
+        "keyword": "More than 100 states pledge to uphold rules of war at Jordan conference"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "eventId": "c196c52ed16f5a7b",
+      "sources": [
+        {
+          "label": "半岛电视台 · Global & Conflict",
+          "url": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
+          "publishedAt": "2026-12-08T07:28+08:00",
+          "angle": "More than 100 states pledge to uphold rules of war at Jordan conference"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "breaking",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：More than 100 states pledge to uphold rules of war at Jordan conference",
+          "url": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
+          "locator": "More than 100 states pledge to uphold rules of war at Jordan conference",
+          "kind": "development"
+        }
+      ]
+    }
+  ],
+  "sourceAdditions": {}
+}
