@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T12:17+08:00",
+  "updatedAt": "2026-12-08T13:25+08:00",
   "events": [
     {
       "id": "eda531872d1441f9",
@@ -60,6 +60,45 @@
         }
       ],
       "addedAt": "2026-12-08T12:17+08:00"
+    },
+    {
+      "id": "0c6c7c38dd918386",
+      "title": "澳大利亚央行一致决定将现金利率目标维持在4.85%",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T11:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 5,
+      "summary": "澳大利亚储备银行维持利率不变。委员会预计，燃料涨价仍将推高其他商品和服务价格，通胀要到明年年底才会回到目标区间。",
+      "authority": {
+        "label": "澳大利亚储备银行 · 货币政策声明",
+        "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+        "keyword": "Statement by the Monetary Policy Board: Monetary Policy Decision"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "eventId": "0c6c7c38dd918386",
+      "sources": [
+        {
+          "label": "澳大利亚储备银行 · 货币政策声明",
+          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+          "publishedAt": "2026-12-08T11:30+08:00",
+          "angle": "澳大利亚央行一致决定将现金利率目标维持在4.85%"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "breaking"
     },
     {
       "id": "f8213c73989e8b51",
