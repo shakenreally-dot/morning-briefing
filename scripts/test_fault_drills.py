@@ -13,6 +13,7 @@ from urllib.error import HTTPError
 
 import check_publication as pub
 import daily_pipeline as pipeline
+import daily_reading
 import intraday
 
 
@@ -162,7 +163,10 @@ class IsolatedFaultDrillsTest(unittest.TestCase):
             def fake_edit_batch(_cfg, batch, _known, **_kw):
                 call_idx["n"] += 1
                 if call_idx["n"] == 1:
-                    return {i: {"relation": "skip", "reason": "ok"} for i in range(len(batch))}
+                    rows = {i: {"relation": "skip", "reason": "ok"} for i in range(len(batch))}
+                    rows[0] = {"relation": "independent", "major": True, "title": "出口数据公布",
+                               "summary": "海关公布最新出口数据。报告同时列出了当月进口的变化。"}
+                    return rows
                 raise ValueError("日间编审未返回可核验的结果")
 
             with (
@@ -175,6 +179,10 @@ class IsolatedFaultDrillsTest(unittest.TestCase):
                     intraday.scan(datetime.fromisoformat(f"{day}T15:00+08:00"), cache_path)
             saved_cache = json.loads(cache_path.read_text(encoding="utf-8"))
             self.assertEqual(len(saved_cache[day]), 6)
+            published = json.loads((base / "updates" / f"{day}.json").read_text())["events"][0]
+            brief = daily_reading.newsroom_brief(published)
+            self.assertEqual(brief["guide"], "海关公布最新出口数据。")
+            self.assertEqual(brief["paragraphs"][0]["text"], "报告同时列出了当月进口的变化。")
             self.assertEqual(morning_path.read_bytes(), original)
 
     def test_intraday_blocks_english_only_breaking_title(self):

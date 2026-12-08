@@ -524,7 +524,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
                         "publishedAt": story["published"], "angle": row["angle"],
                     }]
                 else:
-                    story.update(title=row["title"], summary=row["summary"])
+                    story.update(title=row["title"], summary=row["summary"], summaryEdited=True)
                 if relation == "independent" and match_story(story, feed["events"], issue_date=day)["relation"] != "independent":
                     continue
                 if row.get("major") is True:
