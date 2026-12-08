@@ -724,5 +724,25 @@
         "locator": "researcher plants 2m canaries into the AI supply chain"
       }
     ]
+  },
+  "ziaxcdmek1emssg36ac42g18a": {
+    "title": "DeepSeek 开源 chat-demo：纯静态网页聊天应用",
+    "companyItemUrl": "https://aihot.news/items/ziaxcdmek1emssg36ac42g18a",
+    "paragraphs": [
+      "DeepSeek 公开了一款聊天网页的源代码，演示开发者怎样把模型接进自己的产品。它把提问、上传文件和显示回答这些操作放在浏览器里，再把需要处理的内容发送给模型服务。开发者因此可以直接试用一套能工作的界面。",
+      "在演示里，用户可以边生成边看回答，也可以让模型读链接、查资料。对话历史存在自己的浏览器中。需要模型作答时，问题和随问题上传的材料仍会交给配置的服务处理。读者可以在官方说明的“数据”一节核对这两步的区别。"
+    ],
+    "sources": [
+      {
+        "name": "DeepSeek API 文档 · 构建 Chatbot",
+        "url": "https://api-docs.deepseek.com/zh-cn/guides/build_a_chatbot/",
+        "locator": "演示客户端"
+      },
+      {
+        "name": "DeepSeek · chat-demo 中文说明",
+        "url": "https://github.com/deepseek-ai/chat-demo/blob/main/README.zh-CN.md",
+        "locator": "会话及附件原件保存在 IndexedDB"
+      }
+    ]
   }
 }
