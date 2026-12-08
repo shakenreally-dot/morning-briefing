@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T07:25:06+08:00",
+  "updatedAt": "2026-12-08T11:31:49+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -11,8 +11,17 @@
     },
     {
       "name": "中金公司",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "judgment": "中金公司认为政治局会议积极定调明年经济工作，政策将沿着提效率、防风险两条主线演进。",
+      "reason": "中金公司指出会议释放明显资本市场维稳决心，稳市工具深化叠加政策协同有望增强市场内在稳定性。",
+      "publishedAt": "2026-12-08",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850034638220/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会焦点",
+      "sourceSection": "晨会焦点",
+      "judgmentLocator": "我们预计为平衡稳增长和调结构，明年政策或沿着提效率和防风险两条主线演进",
+      "reasonLocator": "此次中央政治局会议结合近期重要会议及多项政策部署，释放了明显的资本市场维稳决心",
       "wechatAccount": "中金点睛",
       "accountEntryUrl": "https://www.cicc.com/insights"
     },

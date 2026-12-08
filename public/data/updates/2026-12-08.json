@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T10:17+08:00",
+  "updatedAt": "2026-12-08T11:15+08:00",
   "events": [
     {
       "id": "f8213c73989e8b51",
@@ -72,6 +72,12 @@
           "url": "https://www.ft.com/content/381f2744-0869-4a33-9f81-0eb82ed26235?syn-25a6b1a6=1",
           "publishedAt": "2026-12-08T08:53+08:00",
           "angle": "美国国务院遭黑客攻击导致支付系统瘫痪"
+        },
+        {
+          "label": "CNBC · Technology",
+          "url": "https://www.cnbc.com/2026/12/08/state-department-cybersecurity-hack.html",
+          "publishedAt": "2026-12-08T10:33+08:00",
+          "angle": "A State Department payment system that handles overseas payments for American diplomats was shut down after a "
         }
       ],
       "relatedEvents": [],
@@ -206,6 +212,14 @@
         "url": "https://www.aljazeera.com/news/2026/12/8/us-lawmakers-release-transcript-of-talk-with-nvidias-top-lawyer-tim-teter?traffic_source=rss",
         "publishedAt": "2026-12-08T09:44+08:00",
         "angle": "Members of the United States House of Representatives have released a 183-page transcript of their closed-door"
+      }
+    ],
+    "4331e57472120afe": [
+      {
+        "label": "CNBC · Technology",
+        "url": "https://www.cnbc.com/2026/12/07/tesla-under-pressure-to-find-growth-with-spacex-merger-talks-on-ice.html",
+        "publishedAt": "2026-12-08T07:36+08:00",
+        "angle": "补充特斯拉面临寻找新增长动力压力、机器人出租车和Optimus机器人尚未商业化等分析"
       }
     ]
   }
