@@ -21,7 +21,9 @@
         "url": "https://docs.dev.plamo.preferredai.jp/ja/translate",
         "locator": "target_lang"
       }
-    ]
+    ],
+    "title": "Preferred Networks 推出翻译专用 LLM PLaMo 3 Translate 8B API，价格低至海外翻译 API 的 1/30 以下",
+    "summaryHash": "a6a53893f4e1e096"
   },
   "f24tjrazygquprqcrny55k7ih": {
     "paragraphs": [
@@ -34,7 +36,9 @@
         "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
         "locator": "over 80,000 participants；controlled studies with paid participants"
       }
-    ]
+    ],
+    "title": "英国 AISI 总结 AI 系统影响人类能力的研究发现",
+    "summaryHash": "1ebf786d3d2be58d"
   },
   "n9ivcfclfbz7ucgt379yy4qzi": {
     "paragraphs": [
@@ -47,7 +51,9 @@
         "url": "https://www.anthropic.com/research/social-science-rct",
         "locator": "started 14% more empirical research projects；data availability and writing"
       }
-    ]
+    ],
+    "title": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究",
+    "summaryHash": "ae384ebb28ddca21"
   },
   "hn1zhutmbcpt8d4me3s1155nh": {
     "paragraphs": [
@@ -61,7 +67,9 @@
         "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
         "locator": "One workflow per turn；Costs use list API pricing"
       }
-    ]
+    ],
+    "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一",
+    "summaryHash": "ef1030d96f407436"
   },
   "eekcf18ngib653b02wbk1r3me": {
     "paragraphs": [
@@ -75,7 +83,9 @@
         "url": "https://allenai.org/blog/weather-downscaling",
         "locator": "100-meter squares；early research release"
       }
-    ]
+    ],
+    "title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率",
+    "summaryHash": "1845a3c16276e3c9"
   },
   "akb92r29d71pr0h6pi4b90j6w": {
     "paragraphs": [
@@ -88,7 +98,9 @@
         "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
         "locator": "first stage in a monitor cascade；Red-teaming and evaluation results"
       }
-    ]
+    ],
+    "title": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统",
+    "summaryHash": "4a0e88f289afe4bf"
   },
   "t5l043l0vfow119a7gmgd4dcs": {
     "paragraphs": [
@@ -106,7 +118,9 @@
         "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
         "locator": "AI 导读、推荐理由"
       }
-    ]
+    ],
+    "title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶",
+    "summaryHash": "0518fb28bb33a775"
   },
   "q9azxqxg4bpkm5w589ez7ow13": {
     "paragraphs": [
@@ -125,7 +139,9 @@
         "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
         "locator": "AI 导读、推荐理由"
       }
-    ]
+    ],
+    "title": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录",
+    "summaryHash": "96be3dc0a32802c1"
   },
   "kxef0jx6pfcpc567rswg6ftfh": {
     "paragraphs": [
@@ -143,7 +159,9 @@
         "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
         "locator": "AI 导读、推荐理由"
       }
-    ]
+    ],
+    "title": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议",
+    "summaryHash": "164267d3e6283be1"
   },
   "dmhlwljx5oikwp2p46y9l0618": {
     "paragraphs": [
@@ -161,7 +179,9 @@
         "url": "https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618",
         "locator": "AI 导读、推荐理由"
       }
-    ]
+    ],
+    "title": "卡兹克分享100倍优化Prompt及Gemini探索加Claude验证的工作流",
+    "summaryHash": "3adab1dacfdbd8c4"
   },
   "txllhzwnsay4lsbmta5mk1f3t": {
     "title": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法",
@@ -582,7 +602,9 @@
         "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
         "locator": "每 token 激活 25B"
       }
-    ]
+    ],
+    "title": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型",
+    "summaryHash": "801927cc2ac8b3ad"
   },
   "wovuxsvxusao5jzlb1zsfb4r5": {
     "paragraphs": [
@@ -602,7 +624,9 @@
         "locator": "accelerate the migration"
       }
     ],
-    "headline": "OpenAI 与 Anthropic 披露加密研究进展，将提前更换自家系统的防护标准"
+    "headline": "OpenAI 与 Anthropic 披露加密研究进展，将提前更换自家系统的防护标准",
+    "title": "AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点",
+    "summaryHash": "f36f03688e98052f"
   },
   "vvv37dul17gqokz1zmxrrymkl": {
     "paragraphs": [
@@ -620,7 +644,9 @@
         "url": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
         "locator": "反馈回路"
       }
-    ]
+    ],
+    "title": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单",
+    "summaryHash": "1aadba7465530715"
   },
   "kwznnzlh7yfhqjwc45u575o69": {
     "paragraphs": [

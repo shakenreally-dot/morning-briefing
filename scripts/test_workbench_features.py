@@ -207,6 +207,19 @@ class AihotRefreshTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             aihot_articles(missing_cursor, [])
 
+    def test_changed_upstream_copy_does_not_resurface_an_older_review_by_its_source_url(self):
+        from workbench_features import add_homepage_context
+        cache = self.cache(Transport())
+        article = {"id": "aihot-item-x", "title": "上游澄清原消息", "summary": "当日已更正",
+                   "sources": [{"name": "首发", "url": "https://example.org/x"}]}
+        stale = {"x": {"title": "早期消息", "summaryHash": "outdated", "paragraphs": ["先前的报道。"],
+                       "sources": [{"name": "首发", "url": "https://example.org/x", "locator": "早期"}]}}
+        with (patch.object(cache, "fetch", return_value={}),
+              patch("workbench_features.read_json", return_value=stale),
+              patch("workbench_features.edition_reading_by_url", return_value={"https://example.org/x": ("旧稿", [])})):
+            add_homepage_context(cache, [], [article], DATA)
+        self.assertNotIn("overview", article)
+
     def test_html_time_and_heat_are_keyed_by_public_id(self):
         html = ('<section aria-labelledby="hot-topics"><a href="/story/st">1 通告 <span>205</span> 热度</a></section>'
                 '<li data-card-key="g"><time datetime="2026-12-08T01:20:11Z">09:20</time>'

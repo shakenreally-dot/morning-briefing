@@ -1,17 +1,17 @@
 # Shaken Workbench
 
-[工作台首页](https://shakenreally-dot.github.io/morning-briefing/)展示持续更新的跨领域精选事件。左侧导航进入《晨间简报》，从右上日历选期，阅读当天的头条、今日看点和分版报道。
+工作台首页展示 AIHOT 当前热点与按北京时间排列的精选报道。侧栏可进入《晨间简报》、股市和模型榜，日报支持从日历选期。[工作台首页](https://shakenreally-dot.github.io/morning-briefing/)
 
 ## 核心架构
 
 - **前端（Vite + React + TypeScript + Tailwind CSS + Anime.js）**：
   - 融合 `claude` 暖奶油纸底（`#faf9f5`）、陶土强调（`#cc785c`）、深炭报底（`#181715`）与实体大报双线、垂直栏线与中缝 3D 书本无缝翻页；
-  - 英数统一罗马体（`Times New Roman` + `size-adjust: 106%` 齐高），中文统一宋体；
-  - 日报保留居中报头、头条与三个纸面栏目。金融与财经合并研报，单列五家券商当日晨会。科技与国际版保留 Arena 排行和国际地图。文章详情提供导读、可核实的站内报道和来源。
+  - 报纸标题使用衬线字体。详情正文使用系统无衬线字体，段落间留白。
+  - 日报包含当期头条、今日看点、双栏报道和出刊后进展。股市页按日展示收盘行情、五家券商晨会及机构观点。模型榜每类展示五个模型，保留原榜入口。
   - `npm run refresh-features` 从本站档案与 AIHOT 公开接口刷新工作台精选。AIHOT 的滚动内容随 Pages 构建发布，Git 仅保存采编程序及本站档案。
   - 内置已读标记与今日进度、键盘翻报（`←/→`、`J/K`、`T`、`S`、`R`、`/`、`?`）、站内全文检索与往期多期归档。
 - **自动采编与出版管线（`scripts/`）**：
-  - `config/sources.json`：24 个实测可用的金融财经、AI 官方发布（OpenAI / Anthropic / Google AI / DeepMind / NVIDIA / DeepSeek / Qwen / Hugging Face 等，含已修复 403 的 SEC 官方 RSS）与精选国际信源；
+  - 信源配置包括 AIHOT 正式日报、财经报道、研究机构、公司官方发布、监管披露与国际新闻。[信源目录](config/sources.json)
   - `scripts/fetch_market_and_arena.py`：直连腾讯证券、东方财富与 Hugging Face 官方 `lmarena-ai/leaderboard-dataset`，自动检测休市日并更新三地收盘与 6 领域 Arena 榜单；
   - `scripts/daily_pipeline.py` 采集后按事件合并报道，保留各家出处与后续进展，再按栏目选稿。A3 要求有可追溯的机构判断和理由，并标注原研报或媒体转述。
   - `scripts/intraday.py` 从晨报截稿时刻巡查至北京时间 22:00。转载只增补出处，实质进展及重大新事件写入 `public/data/updates/`。当天的期号和晨报定稿保持稳定。
@@ -25,7 +25,7 @@
 
 ### Dots 云端编辑任务
 
-将云端 GPT 采编任务连接到本仓库后，先验证一篇真实新闻可从查证、编订、提交到网页显示。再将仓库 Actions 变量 `NEWSROOM_EDITOR` 设为 `dots`。这个模式让 GitHub 继续采集、检查和部署。日报等待 GPT 的同日稿，盘中编辑交给 dot；Python 采集器停止调用模型 API。变量未启用时，原采编工作流继续运行。
+将云端 GPT 采编任务连接到本仓库后，先验证一篇真实新闻可从查证、编订、提交到网页显示。再将仓库 Actions 变量 `NEWSROOM_EDITOR` 设为 `dots`。这个模式让 GitHub 继续采集、检查和部署。日报等待 GPT 的同日稿，盘中编辑交给 dot，Python 采集器停止调用模型 API。变量未启用时，原采编工作流继续运行。
 
 - 晨会从 `python3 scripts/broker_mornings.py --date YYYY-MM-DD --show-sources` 检索。云端编辑用中文写清机构判断和理由，提交含 `name, sourceUrl, judgment, reason, judgmentQuote, reasonQuote` 的 JSON 数组，用同一命令的 `--review 文件` 校验入档。
 - 精选巡查先运行 `python3 scripts/check_publication.py features --require-live`，再用 `python3 scripts/workbench_features.py --export-reading-queue logs/featured-review.json` 读取尚缺背景解读的条目。按 ID 编入 `data/aihot-reading.json`。只需解释摘要里的术语时，保留队列中的 `title`、`summaryHash` 并写入 `context`。有原始报道支持前因、经过和进展时，写入独立措辞的 `paragraphs` 与逐篇可定位的 `sources`（`name, url, locator`）。保留已有条目，重建精选快照，打开新稿核对适用的来源与署名。

@@ -538,13 +538,16 @@ def add_homepage_context(cache, tech, articles, data):
     local_readings = edition_reading_by_url(data)
     for article in articles:
         key = article["id"].removeprefix("aihot-item-")
+        edit = reviewed.get(key, {})
+        current_hash = sha256(article["summary"].encode()).hexdigest()[:16]
+        matches_review = edit.get("summaryHash") == current_hash and edit.get("title") == article["title"]
         at = moment(times.get(key) or stored.get(key))
         if at:
             anchors[key] = article["timelineAt"] = stamp(at)
             article["timeBasis"] = "timeline"
         for ref in article["sources"]:
             local = local_readings.get(url_key(ref["url"]))
-            if local and not article.get("overview"):
+            if local and not article.get("overview") and (not edit or matches_review):
                 article["overview"], refs = local
                 article["sources"] = references([*article["sources"], *refs])
                 article["byline"] = "晨间简报编辑部"
@@ -553,17 +556,14 @@ def add_homepage_context(cache, tech, articles, data):
         if key in texts and not article.get("overview"):
             article["overview"] = texts[key]
             article["readingKind"] = "syndicated"
-        edit = reviewed.get(key, {})
         context = plain(edit.get("context"))
-        reviewed_hash = edit.get("summaryHash")
-        current_hash = sha256(article["summary"].encode()).hexdigest()[:16]
-        if context and reviewed_hash == current_hash and edit.get("title") == article["title"] and not article.get("overview"):
+        if context and matches_review and not article.get("overview"):
             article["overview"] = article["summary"] + "\n\n" + context
             article["readingKind"] = "explained-brief"
             article["byline"] = "AIHOT 摘要 · 晨间简报编辑部释读"
         facts = [plain(p) for p in edit.get("paragraphs", []) if plain(p)]
         refs = references(edit.get("sources", []))
-        if facts and refs:
+        if facts and refs and matches_review:
             article["overview"] = "\n\n".join(facts)
             article["sources"] = references([*refs, *article["sources"]])
             article["byline"] = "晨间简报编辑部"
