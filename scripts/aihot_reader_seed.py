@@ -30,17 +30,24 @@ class RecordedFeed:
 def build_seed(cache: Path, story_globs: list[str], items: list[Path], item_globs: list[str], now: float) -> dict:
     records = read_json(cache)["entries"]
     feed = RecordedFeed(records)
-    stories = aihot_features(feed)
+    # Adjacent topics can trade places before Pages finishes building. The live
+    # ranking still chooses all five displayed cards on every production run.
+    stories = aihot_features(feed, limit=6)
     articles = {row["sourceUrl"]: row for row in aihot_articles(feed, stories)}
-    story_files = {Path(path).stem: Path(path) for pattern in story_globs for path in glob(pattern)}
+    story_files = {}
+    for path in sorted({Path(name) for pattern in story_globs for name in glob(pattern)}, key=lambda source: source.stat().st_mtime):
+        reader = read_json(path)
+        if isinstance(reader, dict) and isinstance(reader.get("publicId"), str):
+            story_files[reader["publicId"]] = path, reader
     result = {}
     for row in stories:
         identifier = row["id"].removeprefix("aihot-")
-        source = story_files.get("mb-topic-" + identifier)
-        if source is None or not 0 <= now - source.stat().st_mtime <= STALE_SECONDS:
+        if identifier not in story_files:
+            continue
+        source, reader = story_files[identifier]
+        if not 0 <= now - source.stat().st_mtime <= STALE_SECONDS:
             continue
         upstream = records["/api/v1/stories/" + identifier]["payload"]["story"]
-        reader = read_json(source)
         fields = ("publicId", "title", "status", "digest", "digestUpdatedAt", "latestAt", "reportCount", "sourceCount")
         if not all(reader.get(key) == upstream.get(key) for key in fields):
             continue
@@ -88,7 +95,7 @@ def build_seed(cache: Path, story_globs: list[str], items: list[Path], item_glob
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True, help="Observed AIHOT ranked and selected feeds")
-    parser.add_argument("--story-glob", action="append", default=[], help="Glob for mb-topic-<publicId>.json files")
+    parser.add_argument("--story-glob", action="append", default=[], help="Glob for verified upstream story JSON files with a publicId")
     parser.add_argument("--items", type=Path, action="append", default=[], help="Verified published_detail output keyed by URL")
     parser.add_argument("--item-glob", action="append", default=[], help="Glob for verified AIHOT item HTML snapshots")
     parser.add_argument("--output", type=Path, default=READER_SEED)
