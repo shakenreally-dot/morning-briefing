@@ -1,8 +1,8 @@
 """Build the workbench's rolling feature file without modifying published editions.
 
-AIHOT's approved recent feed and event layer use the public v1 API. The private
-HTTP cache is separate from the generated Pages artifact. Editorial archive data
-is read locally and anchors non-technology events to their published stories.
+AIHOT's recent feed and event ranks use the public v1 API. The event reader uses
+the same story response as the AIHOT website. The private HTTP cache is separate
+from the generated Pages artifact. Editorial archive data is read locally.
 """
 
 from __future__ import annotations
@@ -24,12 +24,17 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-from aihot_feed import ITEM_DETAIL_VERSION, aihot_item_path, attributed_details, detail_block_text, homepage_marks, published_detail
+from aihot_feed import (
+    ITEM_DETAIL_VERSION, aihot_item_path, attach_group_reports, attributed_details, current_item_schema,
+    detail_block_text, group_reports, homepage_marks, published_detail,
+)
+from aihot_route_data import published_route_data
 from event_editor import match_story, story_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public" / "data"
 DEFAULT_CACHE = ROOT / "logs" / "workbench-aihot-cache.json"
+READER_SEED = ROOT / "data" / "aihot-reader-seed.json.gz"
 AIHOT = "https://aihot.news"
 ITEMS = "/api/v1/items?mode=selected&window=7d&limit=50"
 HOT = "/api/v1/hot-topics"
@@ -302,7 +307,7 @@ class AihotCache:
                     backoff = max(3600, backoff)
                 self.state["pauseUntil"] = max(self.state.get("pauseUntil", 0), self.now + backoff)
             elif code in (401, 403, 451):
-                self.entries.pop(route, None)
+                self.entries[route] = {"restricted": True, "verified": self.now, "checkAfter": self.now + 60}
                 self.messages.append(f"AIHOT {'资源' if required else '条目详情'}已限制（{code}）")
                 return None
             self.messages.append(f"AIHOT 暂时未能更新（HTTP {code}）")
@@ -391,6 +396,7 @@ def _feature_from_story(story: dict, selected: dict, rank: int | None):
     return {
         "id": f"aihot-{public_id}", "title": title, "category": "科技", "format": "event",
         "origin": "aihot", "updatedAt": stamp(when), "sourceUrl": canonical,
+        "readerSourceVersion": sha256(stable_json(story)).hexdigest(),
         "publishedAt": timeline[0]["at"] if timeline else stamp(when), "summary": summary or (plain(digest.split("\n")[0]) if digest else title), "reason": original_reason,
         "sources": references([
             {"name": "AIHOT", "url": canonical},
@@ -404,6 +410,20 @@ def _feature_from_story(story: dict, selected: dict, rank: int | None):
         **({"hotRank": rank} if isinstance(rank, int) else {}),
         "overview": digest or "\n\n".join(dict.fromkeys(r["summary"] or r["title"] for r in relevant)) or summary,
     }
+
+
+def _published_story(raw: bytes, public_id: str) -> dict:
+    """Decode the public /story document's route data without running its scripts."""
+    story = published_route_data(raw, "routes/story", "story")
+    if (not isinstance(story, dict) or story.get("publicId") != public_id
+            or story.get("status") not in {"active", "watching", "settled"}
+            or not plain(story.get("title")) or not isinstance(story.get("whyHot"), dict)
+            or not all(isinstance(story.get(key), int) for key in ("reportCount", "sourceCount"))
+            or not all(isinstance(story.get(key), list) for key in (
+                "developments", "officialReports", "timeline", "heat", "related", "topics", "mentions",
+            ))):
+        raise ValueError("unexpected AIHOT story page data")
+    return story
 
 
 def selected_items(cache: AihotCache):
@@ -452,6 +472,11 @@ def aihot_articles(cache: AihotCache, events: list[dict]) -> list[dict]:
             "feedOrder": len(output), "updatedAt": stamp(at), "title": title, "summary": summary or title,
             "upstreamCategory": row.get("category"), "reason": plain(row.get("reason")),
             "sources": sources, "sourceUrl": url, "attribution": {"name": "AIHOT", "url": url},
+            "readerSourceVersion": sha256(stable_json({
+                "schema": ITEM_DETAIL_VERSION, "title": row.get("title"), "summary": row.get("summary"),
+                "publishedAt": row.get("publishedAt"), "updatedAt": row.get("updatedAt"),
+                "source": row.get("source"), "original": (row.get("links") or {}).get("original"),
+            })).hexdigest(),
         }
         if published:
             entry["publishedAt"] = stamp(published)
@@ -464,7 +489,7 @@ def aihot_articles(cache: AihotCache, events: list[dict]) -> list[dict]:
     return list(output.values())
 
 
-def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES) -> list[dict]:
+def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_readers=True) -> list[dict]:
     hot = cache.fetch(HOT)
     ranked = sorted(maps((hot or {}).get("items")), key=lambda row: _number(row.get("rank")) or 999)[:limit]
     if ranked and [r.get("rank") for r in ranked] != list(range(1, len(ranked) + 1)):
@@ -493,9 +518,9 @@ def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES) -> list[dict
                 "id": "aihot-" + story_id, "title": title, "category": "科技", "format": "event",
                 "origin": "aihot", "updatedAt": stamp(when), "hotRank": row["rank"],
                 "sourceUrl": AIHOT + "/hot", "attribution": {"name": "AIHOT", "url": AIHOT + "/hot"},
-                "summary": title, "overview": "AIHOT 仍将此事列入当前热点，原专题详情已不可用。",
+                "summary": title, "overview": "",
                 "timeline": [], "sources": references([{"name": "AIHOT 热点榜", "url": AIHOT + "/hot"}, *_aihot_sources(row)]),
-                "readingKind": "listing-only",
+                "readingKind": "listing-only", "readerWithdrawn": True,
             }
         else:
             continue
@@ -507,99 +532,153 @@ def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES) -> list[dict
         if feature["id"] not in seen:
             output.append(feature)
             seen.update((story_id, feature["id"], feature["id"].removeprefix("aihot-")))
+    if include_readers:
+        add_story_readers(cache, output)
     return output
 
 
-def edition_reading_by_url(data):
-    """Reuse already verified local reporting only when it shares the exact source article."""
-    readings = {}
-    for day in recent_edition_dates(data, None):
-        by_id = (read_json(data / "workbench/reading" / f"{day}.json", {}) or {}).get("articles", {})
-        for folder in ("editorial", "updates"):
-            for story in maps((read_json(data / folder / f"{day}.json", {}) or {}).get("events")):
-                article = by_id.get(story.get("id")) or {}
-                if article.get("bodyType") != "synthesis":
-                    continue
-                parts = [plain(p.get("text")) for p in maps(article.get("paragraphs")) if plain(p.get("text"))]
-                if not parts:
-                    continue
-                refs = references(ref for p in maps(article.get("paragraphs")) for ref in maps(p.get("sources")))
-                for source in story_sources(story):
-                    if hyperlink(source.get("url")):
-                        readings.setdefault(url_key(source["url"]), ("\n\n".join(parts), refs))
-    return readings
+def add_story_readers(cache, features) -> None:
+    for feature in features:
+        if not feature.get("readerSourceVersion") or feature.get("readingKind") == "listing-only":
+            continue
+        public_id = feature["id"].removeprefix("aihot-")
+        route = "/story/" + quote(public_id, safe="")
+        story_detail = cache.fetch(route, accept="text/html", required=False,
+                                   decode=lambda raw: _published_story(raw, public_id))
+        if story_detail is not None:
+            feature["storyDetail"] = story_detail
 
 
-def add_homepage_context(cache, tech, articles, data):
+def add_homepage_context(cache, tech, articles):
     page = cache.fetch("/", accept="text/html", decode=homepage_marks) or {}
     times = page.get("times", {})
-    reviewed = read_json(ROOT / "data" / "aihot-reading.json", {})
     for event in tech:
         key = event["id"].removeprefix("aihot-")
         if key in page.get("heat", {}):
             event["heat"] = page["heat"][key]
     stored = cache.state.get("timelineAnchors", {})
     anchors = {}
-    local_readings = edition_reading_by_url(data)
 
     def next_detail(article):
         record = cache.entries.get(aihot_item_path(article.get("sourceUrl")), {})
         observed = record.get("payload") or {}
         # Revalidate existing articles after filling gaps. A partial upstream run
         # must not keep revisiting the front of the feed while older items wait.
-        return (bool(observed.get("detailUrl") or record.get("gone")), record.get("verified", 0))
+        if record.get("gone") or (observed.get("detailUrl") and current_item_schema(observed)):
+            priority = 2
+        elif observed.get("detailUrl"):
+            priority = 1
+        else:
+            priority = 0
+        return (priority, record.get("verified", 0))
 
     for article in sorted(articles, key=next_detail):
         key = article["id"].removeprefix("aihot-item-")
-        edit = reviewed.get(key, {})
-        current_hash = sha256(article["summary"].encode()).hexdigest()[:16]
-        matches_review = edit.get("summaryHash") == current_hash and edit.get("title") == article["title"]
         at = moment(times.get(key) or stored.get(key))
         if at:
             anchors[key] = article["timelineAt"] = stamp(at)
             article["timeBasis"] = "timeline"
+        # The rolling feed and any linked event provide navigation, not article text.
+        for field in ("overview", "reason", "readingKind", "timeline", "related"):
+            article.pop(field, None)
         detail = read_published_item(cache, article.get("sourceUrl"), _original_source_name(article))
-        if detail:
-            article.update(detail)
-        context = plain(edit.get("context")) if matches_review else ""
-        refs = references(edit.get("sources", [])) if matches_review else []
-        if context and refs:
-            context_sources = [ref for ref in refs if ref.get("locator")]
-            if context_sources and not article.get("guide"):
-                article.update(guide=context, guideSources=context_sources, guideByline="晨间简报编辑部")
-            else:
-                article.update(context=context, contextSources=context_sources, contextByline="晨间简报编辑部")
-        if article.get("bodyBlocks"):
-            article["overview"] = "\n\n".join(detail_block_text(block) for block in article["bodyBlocks"]
-                                               if block["kind"] != "image")
-            photo = next((block["photo"] for block in article["bodyBlocks"] if block["kind"] == "image"), None)
-            if photo:
-                article.setdefault("media", photo)
+        if not detail:
+            article["readingKind"] = "aihot-unavailable"
             continue
-        for ref in article["sources"]:
-            local = local_readings.get(url_key(ref["url"]))
-            if local and not article.get("overview") and (not edit or matches_review):
-                article["overview"], local_refs = local
-                article["sources"] = references([*article["sources"], *local_refs])
-                article["byline"] = "晨间简报编辑部"
-                article["readingKind"] = "local-synthesis"
-                break
-        if context and not article.get("overview") and not article.get("guide"):
-            article["overview"] = article["summary"] + "\n\n" + context
-            article["readingKind"] = "explained-brief"
-            article["byline"] = "AIHOT 摘要 · 晨间简报编辑部释读"
-        facts = [plain(p) for p in edit.get("paragraphs", []) if plain(p)]
-        if facts and refs:
-            article["overview"] = "\n\n".join(facts)
-            article["sources"] = references([*refs, *article["sources"]])
-            article["byline"] = "晨间简报编辑部"
-            article["readingKind"] = "editor-reviewed"
-        if not article.get("overview") and article.get("guide"):
-            article["overview"] = article["guide"]
-            if article.get("guideByline") == "晨间简报编辑部":
-                article["readingKind"] = "explained-brief"
-                article["byline"] = article["guideByline"]
+        apply_aihot_item_detail(article, detail)
     cache.state["timelineAnchors"] = anchors
+
+
+def apply_aihot_item_detail(article: dict, detail: dict) -> None:
+    article.update(detail)
+    if article.get("bodyBlocks"):
+        article["overview"] = "\n\n".join(detail_block_text(block) for block in article["bodyBlocks"]
+                                           if block["kind"] != "image")
+        photo = next((block["photo"] for block in article["bodyBlocks"] if block["kind"] == "image"), None)
+        if photo:
+            article.setdefault("media", photo)
+    elif article.get("guide"):
+        article["overview"] = article["guide"]
+
+
+AIHOT_ITEM_READER_FIELDS = frozenset({
+    "aihotPage", "bodyBlocks", "bodyLanguage", "byline", "detailUrl", "guide", "guideByline", "guideLinks",
+    "guideSources", "licenseEvidenceLocator", "licenseEvidenceUrl", "licenseName", "originalUrl",
+    "readingKind", "reason", "relatedReports", "relatedStory", "sourceName", "translationByline", "upstreamOriginalUrl",
+})
+
+
+def _reader_route(event: dict) -> str:
+    if event.get("origin") != "aihot":
+        return ""
+    if event.get("format") == "article":
+        return aihot_item_path(event.get("sourceUrl"))
+    if event.get("format") == "event" and isinstance(event.get("id"), str):
+        return "/story/" + quote(event["id"].removeprefix("aihot-"), safe="")
+    return ""
+
+
+def _reader_revoked(cache, route: str) -> bool:
+    routes = (route, "/api/v1/stories/" + route.removeprefix("/story/")) if route.startswith("/story/") else (route,)
+    return any(cache.entries.get(key, {}).get("gone") or cache.entries.get(key, {}).get("restricted") for key in routes)
+
+
+def _withdraw_reader(event: dict, route: str) -> None:
+    if route.startswith("/story/"):
+        event.pop("storyDetail", None)
+        event.update(overview="", timeline=[], related=[], readingKind="listing-only", summary=event["title"])
+    else:
+        for key in AIHOT_ITEM_READER_FIELDS | {"overview", "media"}:
+            event.pop(key, None)
+        event["readingKind"] = "aihot-unavailable"
+    event["readerWithdrawn"] = True
+
+
+def discard_revoked_readers(cache, snapshot: dict) -> bool:
+    changed = False
+    for event in maps(snapshot.get("events")):
+        route = _reader_route(event)
+        if not route or event.get("readerWithdrawn") or not _reader_revoked(cache, route):
+            continue
+        _withdraw_reader(event, route)
+        changed = True
+    return changed
+
+
+def restore_aihot_readers(cache, snapshot: dict, previous: dict) -> None:
+    """Retain a verified reader on a transient failure of the unchanged upstream entry."""
+    earlier = {event.get("id"): event for event in maps(previous.get("events"))}
+    seed = None
+    discard_revoked_readers(cache, snapshot)
+    for event in maps(snapshot.get("events")):
+        route, revision = _reader_route(event), event.get("readerSourceVersion")
+        if (not route or not revision or event.get("readerWithdrawn")
+                or event.get("aihotPage") or event.get("storyDetail")):
+            continue
+        record = cache.entries.get(route, {})
+        if not record.get("failures") and (record.get("payload") or not cache.now < cache.state.get("pauseUntil", 0)):
+            continue
+        prior = earlier.get(event["id"])
+        if prior and prior.get("readerWithdrawn"):
+            _withdraw_reader(event, route)
+            continue
+        if seed is None:
+            seed = {}
+            if READER_SEED.is_file():
+                with gzip.open(READER_SEED, "rt", encoding="utf-8") as source:
+                    observed = json.load(source)
+                if 0 <= cache.now - observed["verifiedAt"] <= STALE_SECONDS:
+                    seed = {name: candidate for name, candidate in observed["events"].items()
+                            if 0 <= cache.now - candidate.get("verifiedAt", 0) <= STALE_SECONDS}
+        for candidate in (prior, seed.get(event["id"])):
+            if not candidate or (candidate.get("sourceUrl"), candidate.get("readerSourceVersion")) != (event.get("sourceUrl"), revision):
+                continue
+            if route.startswith("/story/") and not event.get("storyDetail") and candidate.get("storyDetail"):
+                event["storyDetail"] = candidate["storyDetail"]
+                break
+            if not event.get("aihotPage") and candidate.get("aihotPage") and candidate.get("detailUrl") == AIHOT + route:
+                apply_aihot_item_detail(event, {key: candidate[key] for key in AIHOT_ITEM_READER_FIELDS if key in candidate})
+                break
 
 
 def read_published_item(cache, url, original_name="") -> dict:
@@ -608,15 +687,22 @@ def read_published_item(cache, url, original_name="") -> dict:
         return {}
     record = cache.entries.get(route, {})
     observed = record.get("payload")
-    if (observed and observed.get("parserVersion") != ITEM_DETAIL_VERSION
-            and record.get("parserRefresh") != ITEM_DETAIL_VERSION):
+    if observed and not current_item_schema(observed) and record.get("parserRefresh") != ITEM_DETAIL_VERSION:
         # A 304 can only reuse an observation parsed with the same schema.
         record.pop("etag", None)
         record.update(checkAfter=0, parserRefresh=ITEM_DETAIL_VERSION)
     detail = cache.fetch(route, accept="text/html", decode=published_detail, required=False)
-    if not detail or detail.get("detailUrl") != AIHOT + route:
+    if not detail or detail.get("detailUrl") != AIHOT + route or not current_item_schema(detail):
         return {}
-    return attributed_details(detail, original_name)
+
+    def load_reports(fact_id):
+        reports_route = "/api/site/groups/" + quote(fact_id, safe="") + "/reports"
+        reports = cache.fetch(reports_route, required=False, decode=lambda raw: group_reports(raw, fact_id))
+        if cache.entries.get(reports_route, {}).get("failures"):
+            return None
+        return reports
+
+    return attach_group_reports(attributed_details(detail, original_name), load_reports)
 
 
 def _original_source_name(article: dict) -> str:
@@ -1025,7 +1111,7 @@ def attach_local_aihot_photos(events: list[dict], data: Path, as_of: date | None
 
 def build(data: Path, cache: AihotCache | None, as_of: date | None = None) -> dict:
     news = editorial_features(data, as_of)
-    tech = aihot_features(cache) if cache is not None else []
+    tech = aihot_features(cache, include_readers=False) if cache is not None else []
     if tech:
         attach_local_aihot_photos(tech, data, as_of)
 
@@ -1039,7 +1125,8 @@ def build(data: Path, cache: AihotCache | None, as_of: date | None = None) -> di
     articles = editorial_articles(data, as_of, news)
     if cache is not None and as_of is None:
         ai_articles = aihot_articles(cache, tech)
-        add_homepage_context(cache, tech, ai_articles, data)
+        add_homepage_context(cache, tech, ai_articles)
+        add_story_readers(cache, tech)
         articles.extend(ai_articles)
     events = sorted([*news, *tech], key=rank, reverse=True)
     events.extend(sorted(articles, key=lambda event: event.get("timelineAt") or event["updatedAt"], reverse=True))
@@ -1057,7 +1144,7 @@ def main():
     command.add_argument("--as-of", type=date.fromisoformat, help="Replay the editorial archive through this date")
     command.add_argument("--require-aihot", action="store_true", help="Exit if no AIHOT event could be verified")
     command.add_argument("--strict-refresh", action="store_true", help="Retain the published output when upstream is temporarily unavailable")
-    command.add_argument("--export-reading-queue", type=Path, help="从现有精选快照导出尚缺背景解读的条目，供云端编辑核查")
+    command.add_argument("--export-reading-queue", type=Path, help="列出待核对 AIHOT 原详情页的精选条目")
     args = command.parse_args()
     if args.merge_local:
         snapshot = read_json(args.output, {})
@@ -1071,13 +1158,13 @@ def main():
             command.error("先刷新或取得网站当前的精选快照")
         pending = []
         for event in snapshot["events"]:
-            if event.get("origin") != "aihot" or event.get("format") != "article" or event.get("overview"):
+            if event.get("origin") != "aihot" or event.get("format") != "article" or event.get("aihotPage"):
                 continue
-            pending.append({"id": event["id"].removeprefix("aihot-item-"), "title": event["title"],
+            pending.append({"id": event["id"].removeprefix("aihot-item-"), "title": event["title"], "sourceUrl": event.get("sourceUrl"),
                             "summary": event["summary"], "summaryHash": sha256(event["summary"].encode()).hexdigest()[:16],
                             "reason": event.get("reason", ""), "sources": event["sources"]})
         atomic_json(args.export_reading_queue, pending, mode=0o600)
-        print(f"待核精选解读 {len(pending)} 条")
+        print(f"待核对 AIHOT 原详情页 {len(pending)} 条")
         return
     if args.as_of and not args.briefing_only:
         command.error("--as-of requires --briefing-only because AIHOT is a live rolling feed")
@@ -1086,6 +1173,7 @@ def main():
     cache = None if args.briefing_only else AihotCache(args.cache)
     payload = build(args.data, cache, args.as_of)
     if cache is not None:
+        restore_aihot_readers(cache, payload, read_json(args.output, {}) or {})
         cache.save()
         for reason in sorted(set(cache.messages)):
             print(reason)

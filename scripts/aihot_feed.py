@@ -6,6 +6,8 @@ import re
 from urllib.parse import parse_qs, urljoin, urlsplit
 from xml.etree import ElementTree
 
+from aihot_route_data import published_route_data
+
 
 class Homepage(HTMLParser):
     def __init__(self):
@@ -101,7 +103,9 @@ def allowed_text(raw):
 
 ITEM_PATH = re.compile(r"/items/([A-Za-z0-9_-]{1,80})/?")
 AIHOT = "https://aihot.news"
-ITEM_DETAIL_VERSION = 2
+ITEM_DETAIL_VERSION = 4
+GROUP_HEADING = re.compile(r"(?:另外\s*\d+\s*家也报道了|\d+\s*篇报道)")
+PUBLIC_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 HIDDEN_TAGS = {"button", "nav", "script", "style", "svg", "template"}
 
@@ -121,7 +125,7 @@ class Element:
             yield from child.walk()
 
     def text(self) -> str:
-        if self.tag in HIDDEN_TAGS:
+        if self.tag in HIDDEN_TAGS - {"button"}:
             return ""
         if self.tag == "br":
             return "\n"
@@ -190,32 +194,73 @@ def source_name(article, original, canonical) -> str:
     return ""
 
 
+INLINE_TAGS = {"a", "strong", "b", "em", "i", "code", "mark", "sub", "sup", "del", "s", "u", "kbd", "small", "q"}
+BLOCK_KINDS = {"p": "paragraph", "blockquote": "quote", "pre": "code",
+               **dict.fromkeys(("h1", "h2", "h3", "h4", "h5", "h6"), "heading")}
+
+
+def inline_content(node, canonical, pictures=None):
+    """Keep exact editor text and positional markup; never export executable HTML."""
+    for child in node.children:
+        if isinstance(child, str):
+            yield {"text": child}
+            continue
+        if child.tag in HIDDEN_TAGS or child.attrs.get("aria-hidden") == "true":
+            continue
+        if child.tag == "br":
+            yield {"tag": "br"}
+            continue
+        if child.tag == "img" and pictures:
+            if photo := pictures.get(id(child)):
+                yield {"tag": "img", "photo": photo}
+            continue
+        if child.tag in INLINE_TAGS:
+            url = detail_url(child.attrs.get("href"), canonical) if child.tag == "a" else ""
+            if child.tag != "a" or url:
+                node_data = {"tag": child.tag, "children": list(inline_content(child, canonical, pictures))}
+                if url:
+                    node_data["url"] = url
+                yield node_data
+                continue
+        yield from inline_content(child, canonical, pictures)
+
+
+def inline_of(node, canonical, pictures=None):
+    return list(inline_content(node, canonical, pictures))
+
+
 def picture_blocks(node, canonical, original, publisher):
-    caption = next((clean_detail_text(item.text()) for item in node.walk() if item.tag == "figcaption"), "")
+    figure_caption = next((item for item in node.walk() if item.tag == "figcaption"), None)
+    caption = clean_detail_text(figure_caption.text()) if figure_caption else ""
     for image in (item for item in (node, *node.walk()) if item.tag == "img"):
         src = detail_url(image.attrs.get("src") or image.attrs.get("data-src"), canonical)
         if not src:
             continue
         url = urlsplit(src)
         if url.hostname == "aihot.news" and url.path == "/api/img-proxy":
-            # Published reader images use expiring links; the u field points to the original public asset.
+            # Published reader images use expiring links; u points to the original public asset.
             src = detail_url(parse_qs(url.query).get("u", [""])[0], canonical)
         if not src:
             continue
-        alt = clean_detail_text(image.attrs.get("alt") or "")
-        credit = image.attrs.get("data-credit") or image.attrs.get("data-author") or publisher
-        photo = {"url": src, "src": src, "kind": "photo", "caption": caption or alt, "alt": alt,
-                 "credit": credit, "sourceUrl": original or canonical,
-                 "rightsLabel": "AIHOT 站内正文配图授权", "rightsUrl": canonical}
+        alt = image.attrs.get("alt") or ""
+        photo = {"url": src, "src": src, "kind": "photo", "caption": caption, "alt": alt,
+                 "sourceUrl": original or canonical, "rightsLabel": "AIHOT 站内正文配图授权", "rightsUrl": canonical}
+        if credit := image.attrs.get("data-credit") or image.attrs.get("data-author"):
+            photo["credit"] = credit
         photo.update({key: int(value) for key in ("width", "height")
                       if (value := image.attrs.get(key) or "").isdigit()})
-        yield {"kind": "image", "photo": photo}
+        block = {"kind": "image", "photo": photo}
+        if figure_caption:
+            block["captionBlocks"] = nested_blocks(figure_caption, canonical, original, publisher)
+        yield block
 
 
-def table_block(table):
-    headers, rows = [], []
-    for row in (element for element in table.walk() if element.tag == "tr"):
-        cells = tuple(cell for cell in row.elements() if cell.tag in {"th", "td"})
+def table_block(table, canonical):
+    headers, rows, formatted = [], [], []
+    groups = ((section.tag, row) for section in table.elements()
+              for row in ([section] if section.tag == "tr" else section.elements()) if row.tag == "tr")
+    for group, row in groups:
+        cells = [cell for cell in row.elements() if cell.tag in {"th", "td"}]
         values = [clean_detail_text(cell.text()) for cell in cells]
         if not values:
             continue
@@ -223,7 +268,43 @@ def table_block(table):
             headers = values
         else:
             rows.append(values)
-    return {"kind": "table", "headers": headers, "rows": rows}
+        data = []
+        for cell in cells:
+            entry = {"tag": cell.tag, "inline": inline_of(cell, canonical)}
+            for name in ("colspan", "rowspan"):
+                if (value := cell.attrs.get(name) or "").isdigit():
+                    entry[name] = int(value)
+            if scope := cell.attrs.get("scope"):
+                entry["scope"] = scope
+            if align := re.search(r"text-align\s*:\s*(left|right|center|justify)", cell.attrs.get("style") or ""):
+                entry["align"] = align[1]
+            elif cell.attrs.get("align") in {"left", "right", "center", "justify"}:
+                entry["align"] = cell.attrs["align"]
+            data.append(entry)
+        formatted.append({"group": group if group != "tr" else "tbody", "cells": data})
+    result = {"kind": "table", "headers": headers, "rows": rows, "tableRows": formatted}
+    if caption := next((node for node in table.elements() if node.tag == "caption"), None):
+        result["captionInline"] = inline_of(caption, canonical)
+    if (group := next((node for node in table.elements() if node.tag == "colgroup"), None)):
+        result["columns"] = [{"span": int(span) if (span := col.attrs.get("span") or "").isdigit() else 1}
+                             for col in group.elements() if col.tag == "col"]
+    return result
+
+
+def nested_blocks(container, canonical, original, publisher):
+    blocks = []
+    pending = []
+    for child in container.children:
+        if isinstance(child, Element) and child.tag in {*BLOCK_KINDS, "hr", "div", "figure", "img", "table", "ol", "ul"}:
+            if pending and (text := clean_detail_text(Element("span", children=pending).text())):
+                blocks.append({"kind": "paragraph", "text": text, "inline": inline_of(Element("span", children=pending), canonical)})
+            pending = []
+            blocks.extend(prose_blocks(Element("div", children=[child]), canonical, original, publisher))
+        else:
+            pending.append(child)
+    if pending and (text := clean_detail_text(Element("span", children=pending).text())):
+        blocks.append({"kind": "paragraph", "text": text, "inline": inline_of(Element("span", children=pending), canonical)})
+    return blocks
 
 
 def prose_blocks(container, canonical, original, publisher):
@@ -234,39 +315,120 @@ def prose_blocks(container, canonical, original, publisher):
             yield from picture_blocks(node, canonical, original, publisher)
             continue
         if node.tag == "table":
-            yield table_block(node)
+            yield table_block(node, canonical)
             continue
         if node.tag in {"ol", "ul"}:
-            items = [clean_detail_text(item.text()) for item in node.elements() if item.tag == "li"]
-            if items:
-                yield {"kind": "list", "items": items, "ordered": node.tag == "ol"}
+            children = list(item for item in node.elements() if item.tag == "li")
+            if children:
+                entries = []
+                for item in children:
+                    entry = {"blocks": nested_blocks(item, canonical, original, publisher)}
+                    if re.fullmatch(r"-?\d+", item.attrs.get("value") or ""):
+                        entry["value"] = int(item.attrs["value"])
+                    entries.append(entry)
+                result = {"kind": "list", "items": [clean_detail_text(item.text()) for item in children],
+                          "ordered": node.tag == "ol", "entries": entries}
+                if re.fullmatch(r"-?\d+", node.attrs.get("start") or ""):
+                    result["start"] = int(node.attrs["start"])
+                if "reversed" in node.attrs:
+                    result["reversed"] = True
+                yield result
             continue
-        kinds = {"p": "paragraph", "blockquote": "quote", "pre": "code", "hr": "paragraph",
-                 **dict.fromkeys(("h1", "h2", "h3", "h4", "h5", "h6"), "heading")}
-        if node.tag in kinds:
-            images = list(picture_blocks(node, canonical, original, publisher))
-            text = node.text().strip("\n") if node.tag == "pre" else clean_detail_text(node.text())
-            if node.tag == "hr":
-                text = "—"
+        if node.tag == "hr":
+            yield {"kind": "separator"}
+            continue
+        if node.tag in BLOCK_KINDS:
+            images = {id(image): block for image in node.walk() if node.tag == "p" and image.tag == "img"
+                      for block in picture_blocks(image, canonical, original, publisher)}
+            text = node.text() if node.tag == "pre" else clean_detail_text(node.text())
             if text:
-                block = {"kind": kinds[node.tag], "text": text}
+                block = {"kind": BLOCK_KINDS[node.tag], "text": text}
+                if node.tag == "blockquote":
+                    block["blocks"] = nested_blocks(node, canonical, original, publisher)
+                elif node.tag != "pre":
+                    block["inline"] = inline_of(node, canonical, {key: value["photo"] for key, value in images.items()})
+                if block["kind"] == "heading":
+                    block["level"] = int(node.tag[1])
+                    if section_id := node.attrs.get("id"):
+                        block["id"] = section_id
                 links = visible_links(node, canonical)
                 if links:
                     block["links"] = links
                 yield block
-            yield from images
+            else:
+                yield from ({**block, "container": "p"} for block in images.values())
             continue
-        yield from prose_blocks(node, canonical, original, publisher)
+        yield from nested_blocks(node, canonical, original, publisher)
+
+
+def current_item_schema(detail):
+    version = detail.get("parserVersion", 0)
+    if version >= ITEM_DETAIL_VERSION:
+        return True
+    sections = (detail.get("aihotPage") or {}).get("sections", [])
+    return version == 3 and not any(section["kind"] == "related-reports"
+                                    and GROUP_HEADING.fullmatch(section.get("heading", "")) for section in sections)
+
+
+def item_group_id(document, item_id):
+    """Read only this item's public group key from the reader page's loader data."""
+    try:
+        if published_route_data(document, "routes/item", "item", "id") != item_id:
+            return ""
+        group = published_route_data(document, "routes/item", "item", "group", "factId")
+    except ValueError:
+        return ""
+    return group if isinstance(group, str) and PUBLIC_ID.fullmatch(group) else ""
+
+
+def group_reports(raw, fact_id):
+    result = json.loads(raw)
+    if not isinstance(result, dict) or result.get("factId") != fact_id or not isinstance(result.get("reports"), list):
+        raise ValueError("unexpected AIHOT report group")
+    rows = []
+    for item in result["reports"]:
+        if (not isinstance(item, dict) or not isinstance(item.get("id"), str) or not PUBLIC_ID.fullmatch(item["id"])
+                or not isinstance(item.get("source"), dict)):
+            raise ValueError("malformed AIHOT group report")
+        source = item["source"]
+        original_url = item.get("originalUrl")
+        original = detail_url(original_url, AIHOT) if isinstance(original_url, str) else ""
+        title = item.get("title")
+        name = source.get("name")
+        timeline_at = item.get("timelineAt")
+        if not original or not isinstance(title, str) or not title.strip() or not isinstance(name, str) or not name.strip():
+            raise ValueError("incomplete AIHOT group report")
+        rows.append({"id": item["id"], "title": title, "sourceName": name,
+                     "url": AIHOT + "/items/" + item["id"], "originalUrl": original, "timelineAt": timeline_at})
+    return rows
+
+
+def attach_group_reports(detail, lookup):
+    page = detail.get("aihotPage")
+    if not page or not page.get("sections"):
+        return detail
+    item_id = aihot_item_path(detail.get("detailUrl")).rsplit("/", 1)[-1]
+    sections = []
+    for section in page["sections"]:
+        if section["kind"] == "related-reports" and GROUP_HEADING.fullmatch(section.get("heading", "")):
+            section = {**section, "fallbackUrl": detail["detailUrl"]}
+            rows = lookup(section["factId"]) if section.get("factId") else None
+            if rows is not None:
+                section["reports"] = [row for row in rows if row["id"] != item_id]
+        sections.append(section)
+    return {**detail, "aihotPage": {**page, "sections": sections}}
 
 
 def published_detail(raw: bytes) -> dict:
     """Read the AIHOT detail page's marked editor panels and visible publisher body."""
     document = raw.decode("utf-8")
     original = canonical = ""
+    metadata = {}
     for section in re.findall(r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', document, re.S):
         entries = json.loads(section)
         for article in entries if isinstance(entries, list) else [entries]:
             if isinstance(article, dict) and article.get("@type") == "NewsArticle":
+                metadata = article
                 canonical = article.get("url") or ""
                 original = detail_url(article.get("isBasedOn"), canonical)
                 break
@@ -282,21 +444,75 @@ def published_detail(raw: bytes) -> dict:
     markup = ItemMarkup()
     markup.feed(part[1])
     publisher = source_name(markup.root, original, canonical)
+    headline = next((node for node in markup.root.elements() if node.tag == "h1"), None)
+    time_node = next((node for node in markup.root.walk() if node.tag == "time" and node.attrs.get("datetime")), None)
+    metadata_node = next((node for node in markup.root.elements() if time_node and time_node in node.walk()), None)
+    author = next((node.text().strip() for node in metadata_node.elements() if node.tag == "span" and node.text().strip()), "") if metadata_node else ""
+    page = {"title": headline.text().strip() if headline else metadata.get("headline", ""),
+            "titleInline": inline_of(headline, canonical) if headline else [],
+            "publishedAt": time_node.attrs["datetime"] if time_node else metadata.get("datePublished", ""),
+            "publicationText": time_node.text().strip() if time_node else "",
+            "byline": author or publisher, "source": {"name": publisher, "url": original}, "sections": []}
+    if metadata_node:
+        page["publicationParts"] = [{"kind": node.tag, "inline": inline_of(node, canonical)}
+                                    for node in metadata_node.elements() if node.text().strip()]
     result = {"detailUrl": canonical, "originalUrl": original, "sourceName": publisher, "bodyBlocks": [],
-              "parserVersion": ITEM_DETAIL_VERSION}
-    for section in (element for element in markup.root.elements() if element.tag == "section"):
+              "parserVersion": ITEM_DETAIL_VERSION, "aihotPage": page}
+    for section in markup.root.elements():
+        if section.tag == "p":
+            blocks = list(prose_blocks(Element("div", children=[section]), canonical, original, publisher))
+            text = section.text().lstrip()
+            kind = "source" if text.startswith("来源：") else "subtitle"
+            if text.startswith("同一件事"):
+                kind = "same-event"
+            elif text.startswith("本站只提供"):
+                kind = "notice"
+            page["sections"].append({"kind": kind, "blocks": blocks})
+            continue
+        if section.tag == "figure":
+            caption = next((node for node in section.elements() if node.tag == "figcaption"), None)
+            quote = next((node for node in section.elements() if node.tag == "blockquote"), None)
+            if caption and quote:
+                panel = {"kind": "quoted-post", "headingInline": inline_of(caption, canonical),
+                         "blocks": nested_blocks(quote, canonical, original, publisher),
+                         "links": [{"text": node.text().strip(), "url": url} for node in section.elements()
+                                   if node.tag == "a" and (url := detail_url(node.attrs.get("href"), canonical))]}
+                if disclosure := next((node for node in section.elements() if node.tag == "details"), None):
+                    heading = next((node.text().strip() for node in disclosure.elements() if node.tag == "summary"), "")
+                    contents = Element("div", children=[node for node in disclosure.elements() if node.tag != "summary"])
+                    panel["disclosure"] = {"heading": heading, "blocks": nested_blocks(contents, canonical, original, publisher)}
+                page["sections"].append(panel)
+            continue
+        if section.tag != "section":
+            report_label = next((node.text().strip() for node in section.walk() if node.tag == "button"
+                                 and GROUP_HEADING.fullmatch(node.text().strip())), "")
+            if report_label:
+                item_id = aihot_item_path(canonical).rsplit("/", 1)[-1]
+                section = {"kind": "related-reports", "heading": report_label, "fallbackUrl": canonical}
+                if fact_id := item_group_id(document, item_id):
+                    section["factId"] = fact_id
+                page["sections"].append(section)
+            elif section.tag == "div" and any(name.startswith("grid-cols-") for name in (section.attrs.get("class") or "").split()):
+                if photos := list(picture_blocks(section, canonical, original, publisher)):
+                    page["sections"].append({"kind": "gallery", "blocks": photos})
+            elif any(node.tag == "a" and "chip" in (node.attrs.get("class") or "").split() for node in section.elements()):
+                page["sections"].append({"kind": "topics", "links": visible_links(section, canonical)})
+            continue
         first = next(section.elements(), None)
         label = clean_detail_text(first.text()) if first else ""
-        if label in {"AI 导读", "推荐理由"}:
-            value = "\n\n".join(clean_detail_text(node.text()) for node in section.elements() if node.tag == "p")
-            if value:
-                result["guide" if label == "AI 导读" else "reason"] = value
-            if label == "AI 导读" and (links := visible_links(section, canonical)):
+        if label in {"AI 导读", "摘要", "推荐理由"}:
+            kind = "reason" if label == "推荐理由" else "guide"
+            visible = Element("div", children=[child for child in section.children if child is not first])
+            blocks = list(prose_blocks(visible, canonical, original, publisher))
+            if blocks:
+                page["sections"].append({"kind": kind, "heading": label, "blocks": blocks})
+                result[kind] = "\n\n".join(text for block in blocks if (text := detail_block_text(block)))
+            if kind == "guide" and (links := visible_links(section, canonical)):
                 result["guideLinks"] = links
             continue
         heading = next((item.text().strip() for item in (first, *(first.elements() if first else ()))
                         if item and item.tag == "h2"), "")
-        if heading in {"所属事件", "相关报道", "更多报道", "其他报道"}:
+        if heading in {"所属事件", "相关报道", "更多报道", "其他报道", "相关事件"} or heading.startswith("事件后续 "):
             related = visible_links(section, canonical)
             if heading == "所属事件":
                 event = next((link for link in reversed(related) if re.fullmatch(
@@ -304,9 +520,15 @@ def published_detail(raw: bytes) -> dict:
                     and urlsplit(link["url"]).netloc == "aihot.news"), None)
                 if event:
                     result["relatedStory"] = {"title": event["text"], "url": event["url"]}
+                    page["sections"].append({"kind": "related-story", "heading": heading, "links": related})
             elif related:
-                result["relatedReports"] = [{"title": link["text"], "url": link["url"]} for link in related
-                                            if not urlsplit(link["url"]).path.startswith(("/topics/", "/tags/"))]
+                related = [link for link in related if not urlsplit(link["url"]).path.startswith(("/topics/", "/tags/"))]
+                result["relatedReports"] = [{"title": link["text"], "url": link["url"]} for link in related]
+                panel = {"kind": "related-stories" if heading == "相关事件" else "related-reports",
+                         "heading": heading, "links": related}
+                panel["blocks"] = [block for block in prose_blocks(section, canonical, original, publisher)
+                                   if block["kind"] == "list"]
+                page["sections"].append(panel)
             continue
         body_label = next((node.text().strip() for node in section.walk()
                            if node.tag == "span" and re.fullmatch(r"正文(?:\s*·\s*[^\n]+)?", node.text().strip())), "")
@@ -316,6 +538,14 @@ def published_detail(raw: bytes) -> dict:
         if body is None:
             continue
         result["bodyBlocks"] = list(prose_blocks(body, canonical, original, publisher))
+        navigation = next((node for node in section.walk() if node.attrs.get("aria-label") == "正文语言"), None)
+        variants = [{"text": anchor.text().strip(), "url": url, "current": anchor.attrs.get("aria-current") == "page"}
+                    for anchor in navigation.walk() if anchor.tag == "a"
+                    if (url := detail_url(anchor.attrs.get("href"), canonical))] if navigation else []
+        body_panel = {"kind": "body", "heading": body_label, "blocks": result["bodyBlocks"], "variants": variants}
+        if notices := [node for node in section.elements() if node.tag == "p"]:
+            body_panel["notices"] = list(prose_blocks(Element("div", children=notices), canonical, original, publisher))
+        page["sections"].append(body_panel)
         translated = "翻译" in body_label
         result.update(bodyLanguage="zh" if translated or re.search(r"[\u3400-\u9fff]", body.text()) else "original",
                       readingKind="aihot-translation" if translated else "aihot-original",
@@ -336,7 +566,9 @@ def attributed_details(detail, original_name="") -> dict:
         return {}
     data = {key: value for key, value in detail.items() if key != "parserVersion" and value}
     canonical = data["detailUrl"]
-    guide_refs = [{"name": "AIHOT", "url": canonical, "locator": "AI 导读"}]
+    heading = next((section["heading"] for section in (data.get("aihotPage") or {}).get("sections", [])
+                    if section["kind"] == "guide"), "AI 导读")
+    guide_refs = [{"name": "AIHOT", "url": canonical, "locator": heading}]
     if data.get("guide"):
         data["guideSources"] = guide_refs
         data["guideByline"] = "AIHOT · AI 导读"

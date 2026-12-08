@@ -11,5 +11,7 @@ data/*.sqlite3-journal
 data/*.sqlite3-wal
 data/*.sqlite3-shm
 public/data/workbench/features.json
+public/data/workbench/feature-cards.json
+public/data/workbench/feature-details/
 public/data/workbench/leaderboard.json
 public/data/workbench/companies.json

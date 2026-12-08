@@ -17,7 +17,9 @@ from urllib.request import Request, urlopen
 from daily_pipeline import CUTOFF_CLOCK, SHANGHAI
 from market_archive import CLOSE
 from workbench_ai_panels import CATEGORIES as AI_CATEGORIES, COMPANIES as AI_COMPANIES, COMPANIES_PATH, LEADERBOARD_PATH
-from workbench_features import AihotCache, atomic_json, build, stable_json, with_intraday
+from workbench_features import (
+    AihotCache, atomic_json, build, discard_revoked_readers, restore_aihot_readers, stable_json, with_intraday,
+)
 from news_desk import front_page_ids
 
 ARCHIVE = Path("public/data")
@@ -142,21 +144,23 @@ def refresh_workbench_features(cache_path: Path, require_live: bool, site: str =
             raise PublicationError("上游与已上线快照均未能核对，保留已上线版本") from error
         print(f"::warning::无法比较线上精选，发布本次已核验的完整数据：{error}", flush=True)
         published = None
+    previous = json.loads(published) if published is not None else {}
     if payload is None or cache.incomplete():
-        if require_live or published is None:
+        withdrawn = discard_revoked_readers(cache, previous)
+        if published is None or (require_live and not withdrawn):
             raise PublicationError("本轮精选未取得完整快照，保留已上线版本")
-        previous = json.loads(published)
         if not isinstance(previous.get("events"), list):
             raise PublicationError("线上精选快照无效")
         path.parent.mkdir(parents=True, exist_ok=True)
         # Local newsroom entries are independently archived and can still be refreshed.
         merged = with_intraday(ARCHIVE, previous)
-        changed = merged != previous
+        changed = withdrawn or merged != previous
         path.write_bytes(stable_json(merged) if changed else published)
         write_report("沿用已核验的 AIHOT 精选，本站盘中时间线有更新。" if changed else
                      "精选暂未取得完整快照，沿用已发布版本。")
     else:
         payload["aihotStatus"] = "available"
+        restore_aihot_readers(cache, payload, previous)
         items = [event for event in payload["events"] if event.get("origin") == "aihot" and event.get("format") == "article"]
         verified = sum(bool(item.get("detailUrl")) for item in items)
         full = sum(bool(item.get("bodyBlocks")) for item in items)

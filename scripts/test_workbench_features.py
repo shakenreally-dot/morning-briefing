@@ -22,6 +22,7 @@ from workbench_features import (
 
 NOW = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)
 STORY = "/api/v1/stories/event-a"
+STORY_PAGE = "/story/event-a"
 DATE = "2026-12-07T03:00:00Z"
 
 
@@ -60,6 +61,48 @@ def hot_rows():
     return {"items": [{"id": "item-a", "storyPublicId": "event-a", "rank": 1, "title": "已上榜事件", "latestAt": DATE}]}
 
 
+def published_story():
+    newest = {
+        "id": "item-a", "title": "最新报道", "summary": "报道详文。\n下一行。",
+        "publishedAt": DATE, "source": {"id": "issuer", "name": "消息源", "firstParty": True}, "selected": True,
+    }
+    return {
+        "publicId": "event-a", "status": "active", "title": "详情原始标题",
+        "reportCount": 12, "sourceCount": 1, "digest": "首段。\n\n正文原有的下一段。",
+        "digestUpdatedAt": DATE, "firstReportAt": DATE, "latestAt": DATE, "latest": "原版最新消息",
+        "latestReport": {"id": "item-a"}, "summary": None, "excerpt": None,
+        "timeline": [newest, *[dict(newest, id=f"item-{i}", title=f"早期报道 {i}") for i in range(11)]],
+        "developments": [{"factId": "fact1", "title": "原站发展标题", "firstReportAt": DATE,
+                          "representative": newest, "reportCount": 1}],
+        "officialReports": [newest],
+        "heat": [{"hour": DATE, "heat": 20, "participants": 3}],
+        "whyHot": {"participants48h": 3, "newParticipants6h": 1, "recentReports24h": 2,
+                   "observationComplete": True, "rank": 1},
+        "related": [{"publicId": "event-b", "title": "原站相关事件", "relation": "storyline"}],
+        "topics": [{"slug": "openai", "name": "OpenAI / ChatGPT"}],
+        "mentions": [{"href": "/topics/openai", "names": ["OpenAI"]}],
+    }
+
+
+def story_document(story):
+    values = []
+
+    def encode(value):
+        if value is None:
+            return -5
+        index = len(values)
+        values.append(value)
+        if isinstance(value, dict):
+            values[index] = {f"_{encode(key)}": encode(field) for key, field in value.items()}
+        elif isinstance(value, list):
+            values[index] = [encode(field) for field in value]
+        return index
+
+    encode({"loaderData": {"routes/story": {"story": story}}})
+    return ("<script>window.__reactRouterContext.streamController.enqueue("
+            + json.dumps(json.dumps(values)) + ");</script>").encode()
+
+
 class Response(BytesIO):
     def __init__(self, payload, etag, cached_for):
         super().__init__(gzip.compress(payload if isinstance(payload, bytes) else json.dumps(payload).encode("utf-8")))
@@ -78,7 +121,7 @@ class Transport:
     def __call__(self, req, timeout):
         self.calls.append(req)
         route = req.full_url.removeprefix(AIHOT)
-        source = self.values.get(route, 404) if route.startswith("/items/") else self.values[route]
+        source = self.values.get(route, 404) if route.startswith(("/items/", "/story/")) else self.values[route]
         if isinstance(source, OSError):
             raise source
         if isinstance(source, int):
@@ -100,7 +143,8 @@ class AihotRefreshTest(unittest.TestCase):
         return AihotCache(self.path, now=NOW + timedelta(seconds=seconds), opener=transport)
 
     def test_gzip_sources_canonical_and_conditional_requests(self):
-        first = Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()})
+        original = published_story()
+        first = Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail(), STORY_PAGE: story_document(original)})
         cache = self.cache(first)
         features = aihot_features(cache)
         self.assertTrue(cache.save())
@@ -112,32 +156,67 @@ class AihotRefreshTest(unittest.TestCase):
         self.assertEqual(2, len(lead["timeline"]))
         self.assertEqual("AIHOT", lead["attribution"]["name"])
         self.assertEqual(f"{AIHOT}/story/event-b", lead["related"][0]["url"])
+        self.assertEqual(lead["title"], "已上榜事件")
+        self.assertEqual(lead["storyDetail"], original)
         self.assertTrue(all(req.get_header("Accept-encoding") == "gzip" for req in first.calls))
 
         within_ttl = Transport()
         cached = self.cache(within_ttl, 20)
         self.assertEqual(features, aihot_features(cached))
         self.assertEqual([], within_ttl.calls)
-        revalidation = Transport(**{ITEMS: 304, HOT: 304, STORY: 304})
+        revalidation = Transport(**{ITEMS: 304, HOT: 304, STORY: 304, STORY_PAGE: 304})
         check = self.cache(revalidation, 70)
         self.assertEqual(features, aihot_features(check))
         self.assertEqual([], list(check.unavailable))
         self.assertTrue(all(req.get_header("If-none-match") == 'W/"reviewed"' for req in revalidation.calls))
 
     def test_explicit_story_removal_and_empty_selection_are_real_changes(self):
-        first = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()}))
+        first = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail(),
+                                       STORY_PAGE: story_document(published_story())}))
         self.assertEqual(len(aihot_features(first)), 1)
         first.save()
         deletion = self.cache(Transport(**{ITEMS: 304, HOT: 304, STORY: 404}), 70)
         retained = aihot_features(deletion)
         self.assertEqual([(r["hotRank"], r["readingKind"]) for r in retained], [(1, "listing-only")])
         self.assertEqual(retained[0]["timeline"], [])
-        self.assertNotIn("AIHOT 自有综述", retained[0]["overview"])
+        self.assertEqual(retained[0]["overview"], "")
+        self.assertNotIn("storyDetail", retained[0])
         self.assertFalse(deletion.unavailable)
         deletion.save()
         empty_transport = Transport(**{HOT: {"items": []}})
         self.assertEqual(aihot_features(self.cache(empty_transport, 150)), [])
         self.assertEqual(len(empty_transport.calls), 1)
+
+    def test_reader_fallback_checks_current_source_and_withdrawal(self):
+        from workbench_features import restore_aihot_readers
+
+        transport = Transport(**{HOT: hot_rows(), STORY: detail(), STORY_PAGE: story_document(published_story())})
+        previous = {"events": aihot_features(self.cache(transport))}
+        browser_check = self.cache(Transport(**{HOT: hot_rows(), STORY: detail(), STORY_PAGE: b"<script></script>"}))
+        current = {"events": aihot_features(browser_check)}
+        self.assertNotIn("storyDetail", current["events"][0])
+        restore_aihot_readers(browser_check, current, previous)
+        self.assertEqual(current["events"][0]["storyDetail"], published_story())
+
+        changed_story = detail()
+        changed_story["story"]["digest"] = "上游修订。"
+        changed = self.cache(Transport(**{HOT: hot_rows(), STORY: changed_story, STORY_PAGE: TimeoutError()}))
+        current = {"events": aihot_features(changed)}
+        restore_aihot_readers(changed, current, previous)
+        self.assertNotIn("storyDetail", current["events"][0])
+
+        withdrawn = self.cache(Transport(**{HOT: hot_rows(), STORY: detail(), STORY_PAGE: 410}))
+        current = {"events": aihot_features(withdrawn)}
+        restore_aihot_readers(withdrawn, current, previous)
+        self.assertNotIn("storyDetail", current["events"][0])
+        self.assertEqual(current["events"][0]["readingKind"], "listing-only")
+        self.assertTrue(current["events"][0]["readerWithdrawn"])
+        subsequent = {"events": aihot_features(browser_check)}
+        with patch("workbench_features.READER_SEED") as seed:
+            seed.is_file.side_effect = AssertionError("a withdrawn original cannot reuse the seed")
+            restore_aihot_readers(browser_check, subsequent, current)
+        self.assertNotIn("storyDetail", subsequent["events"][0])
+        self.assertTrue(subsequent["events"][0]["readerWithdrawn"])
 
     def test_selected_article_keeps_original_provenance_even_when_it_belongs_to_a_hot_topic(self):
         cache = self.cache(Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: detail()}))
@@ -227,7 +306,8 @@ class AihotRefreshTest(unittest.TestCase):
         redirected = Transport(**{ITEMS: listed, HOT: rows, STORY: detail("event-b")})
         result = aihot_features(self.cache(redirected))
         self.assertEqual([row["id"] for row in result], ["aihot-event-b"])
-        self.assertEqual(len(redirected.calls), 2)
+        self.assertEqual([request.full_url for request in redirected.calls],
+                         [AIHOT + HOT, AIHOT + STORY, AIHOT + "/story/event-b"])
 
         single = detail(reports=[item("item-a", "没有第二视角")])
         limited = Transport(**{ITEMS: new_items(), HOT: hot_rows(), STORY: single})
@@ -256,62 +336,109 @@ class AihotRefreshTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             aihot_articles(missing_cursor, [])
 
-    def test_changed_upstream_copy_does_not_resurface_an_older_review_by_its_source_url(self):
-        from workbench_features import add_homepage_context
-        cache = self.cache(Transport())
-        article = {"id": "aihot-item-x", "title": "上游澄清原消息", "summary": "当日已更正",
-                   "sources": [{"name": "首发", "url": "https://example.org/x"}]}
-        stale = {"x": {"title": "早期消息", "summaryHash": "outdated", "paragraphs": ["先前的报道。"],
-                       "sources": [{"name": "首发", "url": "https://example.org/x", "locator": "早期"}]}}
-        with (patch.object(cache, "fetch", return_value={}),
-              patch("workbench_features.read_json", return_value=stale),
-              patch("workbench_features.edition_reading_by_url", return_value={"https://example.org/x": ("旧稿", [])})):
-            add_homepage_context(cache, [], [article], DATA)
-        self.assertNotIn("overview", article)
-
     def test_partial_sync_reads_missing_originals_first_and_keeps_feed_order(self):
         from workbench_features import add_homepage_context
 
         cache = AihotCache(Path("/nonexistent/reader-order-cache.json"))
+        from aihot_feed import ITEM_DETAIL_VERSION
         articles = [{"id": "aihot-item-" + key, "title": key, "summary": key, "sources": [],
-                     "sourceUrl": AIHOT + "/items/" + key} for key in ("recent", "new", "older")]
-        for index, verified in ((0, 300), (2, 100)):
+                     "sourceUrl": AIHOT + "/items/" + key} for key in ("recent", "new", "older", "migrate")]
+        for index, verified in ((0, 300), (2, 100), (3, 400)):
             original = articles[index]["sourceUrl"]
             route = "/items/" + articles[index]["title"]
-            cache.entries[route] = {"verified": verified, "payload": {"detailUrl": original}}
+            version = ITEM_DETAIL_VERSION - 1 if index == 3 else ITEM_DETAIL_VERSION
+            cached = {"detailUrl": original, "parserVersion": version}
+            if index == 3:
+                cached["aihotPage"] = {"sections": [{"kind": "related-reports", "heading": "另外 1 家也报道了"}]}
+            cache.entries[route] = {"verified": verified, "payload": cached}
         with (patch.object(cache, "fetch", return_value={}),
-              patch("workbench_features.read_json", return_value={}),
-              patch("workbench_features.edition_reading_by_url", return_value={}),
               patch("workbench_features.read_published_item", return_value={}) as reads):
-            add_homepage_context(cache, [], articles, DATA)
+            add_homepage_context(cache, [], articles)
         self.assertEqual([call.args[1].split("/")[-1] for call in reads.call_args_list],
-                         ["new", "older", "recent"])
-        self.assertEqual([item["title"] for item in articles], ["recent", "new", "older"])
+                         ["new", "migrate", "older", "recent"])
+        self.assertEqual([item["title"] for item in articles], ["recent", "new", "older", "migrate"])
 
-    def test_reporter_guide_uses_locatable_sources_without_replacing_aihot_guide(self):
-        from hashlib import sha256
+    def test_aihot_detail_never_merges_linked_or_local_reading(self):
         from workbench_features import add_homepage_context
 
         canonical = AIHOT + "/items/x"
         article = {"id": "aihot-item-x", "title": "进展标题", "summary": "列表摘要", "sourceUrl": canonical,
-                   "sources": [{"name": "AIHOT", "url": canonical}]}
-        evidence = {"name": "原刊", "url": "https://example.org/item", "locator": "公布初步判断"}
-        edit = {"x": {"title": article["title"], "summaryHash": sha256(article["summary"].encode()).hexdigest()[:16],
-                      "context": "记者补充已发生的进展。", "sources": [evidence]}}
+                   "sources": [{"name": "AIHOT", "url": canonical}], "overview": "另一篇报道的正文",
+                   "readingKind": "event", "timeline": [{"summary": "额外的报道"}], "reason": "列表推荐"}
         cache = self.cache(Transport())
-        upstream = {"guide": "AIHOT 导读正文。", "guideByline": "AIHOT · AI 导读",
+        upstream = {"guide": "AIHOT 原文", "guideByline": "AIHOT · AI 导读", "reason": "原页推荐理由",
                     "guideSources": [{"name": "AIHOT", "url": canonical, "locator": "AI 导读"}]}
-        with (patch("workbench_features.read_json", return_value=edit),
-              patch("workbench_features.edition_reading_by_url", return_value={}),
-              patch("workbench_features.read_published_item", side_effect=[upstream, {}])):
+        with patch("workbench_features.read_published_item", side_effect=[upstream, {}]):
             known, missing = dict(article), dict(article)
-            add_homepage_context(cache, [], [known, missing], DATA)
+            add_homepage_context(cache, [], [known, missing])
         self.assertEqual(known["guide"], upstream["guide"])
-        self.assertEqual(known["guideByline"], upstream["guideByline"])
-        self.assertEqual(known["context"], edit["x"]["context"])
-        self.assertEqual(missing["guide"], edit["x"]["context"])
-        self.assertEqual(missing["guideSources"], [evidence])
-        self.assertEqual(missing["guideByline"], "晨间简报编辑部")
+        self.assertEqual(known["overview"], upstream["guide"])
+        self.assertEqual(known["reason"], upstream["reason"])
+        self.assertNotIn("timeline", known)
+        self.assertNotIn("overview", missing)
+        self.assertEqual(missing["readingKind"], "aihot-unavailable")
+
+    def test_aihot_article_preserves_semantic_layout_and_inline_positions(self):
+        from aihot_feed import published_detail
+
+        html = (f'<script type="application/ld+json">{{"@type":"NewsArticle","url":"{AIHOT}/items/fixture"}}</script>'
+                '<article><div><span>发布者</span><time datetime="2026-12-08">12月8日</time></div><h1>原题</h1>'
+                '<p>原文副标题</p><section><div>AI 导读</div><p>前<em>斜体<a href="/topics/fixture">链接</a></em>后</p><p>第二段</p></section>'
+                '<section><div>推荐理由</div><p>原推荐</p></section><section><span>正文</span><div class="prose">'
+                '<h3 id="key">小标题</h3><ol start="4"><li>外层<strong>强调</strong><ul><li>内层</li></ul>末尾</li></ol>'
+                '<table><thead><tr><th colspan="2">表头</th></tr></thead><tbody><tr><td style="text-align:right"><code>12</code></td></tr></tbody></table>'
+                '<figure><img src="/original.png" alt="仅供无障碍读取"><figcaption><p><strong>原图注</strong>尾部</p></figcaption></figure>'
+                '</div></section><p>来源：<a href="https://example.org/article">发布者</a></p></article>')
+        data = published_detail(html.encode())
+        page = data["aihotPage"]
+        self.assertEqual((page["title"], page["byline"], page["publicationText"]), ("原题", "发布者", "12月8日"))
+        self.assertEqual([section["kind"] for section in page["sections"]], ["subtitle", "guide", "reason", "body", "source"])
+        lead = page["sections"][1]["blocks"]
+        self.assertEqual([block["text"] for block in lead], ["前斜体链接后", "第二段"])
+        self.assertEqual(lead[0]["inline"], [{"text": "前"}, {"tag": "em", "children": [
+            {"text": "斜体"}, {"tag": "a", "url": AIHOT + "/topics/fixture", "children": [{"text": "链接"}]}]}, {"text": "后"}])
+        heading, ordered, table, image = data["bodyBlocks"]
+        self.assertEqual((heading["level"], heading["id"]), (3, "key"))
+        self.assertEqual(ordered["start"], 4)
+        self.assertEqual([block["kind"] for block in ordered["entries"][0]["blocks"]], ["paragraph", "list", "paragraph"])
+        self.assertEqual(table["tableRows"][0]["cells"][0]["colspan"], 2)
+        self.assertEqual(table["tableRows"][1]["cells"][0]["align"], "right")
+        self.assertEqual(image["captionBlocks"][0]["inline"][0]["tag"], "strong")
+
+    def test_related_report_disclosure_preserves_api_order_and_falls_back_to_original_page(self):
+        from workbench_features import read_published_item
+
+        item_route = "/items/main"
+        source = AIHOT + item_route
+        group_route = "/api/site/groups/fact-a/reports"
+        records = [{"_1": 2}, "loaderData", {"_3": 4}, "routes/item", {"_5": 6}, "item",
+                   {"_7": 8, "_9": 10}, "id", "main", "group", {"_11": 12}, "factId", "fact-a"]
+        encoded = json.dumps(json.dumps(records))
+        html = (f'<script type="application/ld+json">{{"@type":"NewsArticle","url":"{source}"}}</script>'
+                '<article><h1>原题</h1><div><button>另外 2 家也报道了</button></div></article>'
+                f'<script>window.__reactRouterContext.streamController.enqueue({encoded});</script>').encode()
+
+        def report(key):
+            return {"id": key, "source": {"name": "媒体-" + key}, "title": "新闻-" + key,
+                    "originalUrl": "https://example.org/" + key, "timelineAt": DATE}
+
+        response = {"factId": "fact-a", "reports": [report("b"), report("main"), report("a")]}
+        transport = Transport(**{item_route: html, group_route: response})
+        result = read_published_item(self.cache(transport), source)
+        section = result["aihotPage"]["sections"][0]
+        self.assertEqual(section["heading"], "另外 2 家也报道了")
+        self.assertEqual([row["id"] for row in section["reports"]], ["b", "a"])
+        self.assertEqual(section["reports"][0]["originalUrl"], "https://example.org/b")
+        self.assertEqual(section["reports"][1]["url"], AIHOT + "/items/a")
+        self.assertEqual(section["fallbackUrl"], source)
+        self.assertEqual([request.full_url for request in transport.calls], [source, AIHOT + group_route])
+
+        unavailable = Transport(**{item_route: html, group_route: 403})
+        recovered = read_published_item(self.cache(unavailable), source)
+        section = recovered["aihotPage"]["sections"][0]
+        self.assertNotIn("reports", section)
+        self.assertEqual(section["fallbackUrl"], source)
+        self.assertEqual(section["heading"], "另外 2 家也报道了")
 
     def test_html_time_and_heat_are_keyed_by_public_id(self):
         html = ('<section aria-labelledby="hot-topics"><a href="/story/st">1 通告 <span>205</span> 热度</a></section>'
@@ -323,6 +450,24 @@ class AihotRefreshTest(unittest.TestCase):
 
 
 class FeaturePublicationTest(unittest.TestCase):
+    def test_feature_reader_files_follow_the_snapshot_and_remove_withdrawn_copy(self):
+        from feature_readers import publish_readers
+
+        with TemporaryDirectory() as scratch:
+            folder = Path(scratch)
+            full = {"id": "article-a", "overview": "可搜索的正文", "aihotPage": {"sections": [{"kind": "guide"}]}}
+            short = {"id": "article-b", "title": "只在卡片显示"}
+            snapshot = {"events": [full, short], "updatedAt": DATE}
+            atomic_json(folder / "features.json", snapshot)
+            publish_readers(folder)
+            index = json.loads((folder / "feature-cards.json").read_bytes())
+            self.assertEqual(index["events"], [{"id": "article-a", "overview": "可搜索的正文", "hasReaderFile": True}, short])
+            reader = folder / "feature-details/article-a.json"
+            self.assertEqual(json.loads(reader.read_bytes()), full)
+            atomic_json(folder / "features.json", {"events": [short]})
+            publish_readers(folder)
+            self.assertFalse(reader.exists())
+
     def test_current_high_value_updates_keep_sources_and_deep_links(self):
         feed = build(DATA, None, date(2026, 12, 8))
         rows = [entry for entry in feed["events"] if entry.get("intraday") and entry["canonical"]["date"] == "2026-12-08"]
