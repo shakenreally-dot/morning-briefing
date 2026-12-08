@@ -107,7 +107,7 @@ progress 和重大独立事件给出中文 title 和 summary，仅写 quote 及�
 输出 {"items":[{"i":0,"relation":"same|progress|independent|skip","previousId":"已刊 id 或空",
 "major":false,"quote":"报道原话","priorQuote":"已刊原话","anchors":{"actor":["",""],"object":["",""],
 "action":["",""]},"angle":"只为 same 写这篇报道补充的具体事实","angleQuote":"补充事实原话",
-"changeType":"action|outcome|plan-change","title":"发布用原标题","summary":"发布用中文正文"}]}。
+"changeType":"action|outcome|plan-change","title":"发布用中文标题","summary":"发布用中文正文"}]}。
 对无需发布或不符合的字段可以留空。每个输入须有一行。"""
 
 ACTIVE_CHANGES = {"action", "outcome", "plan-change"}
@@ -174,7 +174,7 @@ def _known_record(story):
 
 
 def _model_rows(config, system, payload, requested):
-    response = call_llm_json(config, system, json.dumps(payload, ensure_ascii=False), timeout=75)
+    response = call_llm_json(config, system, json.dumps(payload, ensure_ascii=False), timeout=150)
     rows = response.get("items") if isinstance(response, dict) else None
     if not isinstance(rows, list):
         raise ValueError("日间编审未返回可核验的结果")
@@ -332,10 +332,12 @@ def _publication_decision(first, second, item, known, known_records, issue_date)
             return {"relation": "pending", "reason": "存在已刊关联候选，暂缓重大独立事件"}
 
     copy = {key: _text(second.get(key)) for key in ("title", "summary")}
-    if not all(copy.values()) or not all(
-        number in original for number in re.findall(r"\d+(?:[.,]\d+)*", " ".join(copy.values()))
+    if (
+        not all(copy.values())
+        or not re.search(r"[\u4e00-\u9fff]", copy["title"])
+        or not all(number in original for number in re.findall(r"\d+(?:[.,]\d+)*", " ".join(copy.values())))
     ):
-        return {"relation": "pending", "reason": "发布文案缺少支持"}
+        return {"relation": "pending", "reason": "发布文案缺少支持或未中文化"}
     return {
         **copy, "relation": relation, "previousId": reference,
         "major": relation == "independent", "quote": _text(second["quote"]),
@@ -455,45 +457,47 @@ def scan(now, cache_path):
     if reviewed and not config and len(reviewed) == len(candidates):
         raise RuntimeError("日间采编需要已配置的云端模型；本次保持上次已发布的数据")
     candidates = reviewed if config else []
-    for start in range(0, len(candidates), 6):
-        batch = candidates[start:start + 6]
-        known = prior + morning + feed["events"]
-        decisions = edit_batch(config, batch, known, issue_date=day)
-        known_by_id = {s["id"]: s for s in known}
-        for i, item in enumerate(batch):
-            row = decisions[i]
-            relation = row.get("relation")
-            if relation == "pending":
-                continue
-            if relation == "skip":
-                if _body_available(item):
-                    checked.add(item["url"])
-                continue
-            story = _build_base_story(item, False)
-            reference = row.get("previousId")
-            previous = known_by_id.get(reference)
-            if relation in ("same", "progress") and previous is None:
-                continue
-            if relation == "same":
-                story["sources"] = [{
-                    "label": story["authority"]["label"], "url": story["authority"]["url"],
-                    "publishedAt": story["published"], "angle": row["angle"],
-                }]
-            else:
-                story.update(title=row["title"], summary=row["summary"])
-            if relation == "independent" and match_story(story, feed["events"], issue_date=day)["relation"] != "independent":
-                continue
-            if row.get("major") is True:
-                story["importance"] = 5
-            target = feeds.get(previous.get("issueDate"), feed) if previous and relation == "same" else feed
-            integrate(target, morning, story, relation, previous, major=row.get("major") is True)
-            checked.add(item["url"])
-    for key, sheet in feeds.items():
-        if old[key] != json.dumps(sheet, sort_keys=True):
-            sheet["updatedAt"] = now.isoformat(timespec="minutes")
-            sheet["events"].sort(key=lambda s: s["published"], reverse=True)
-            save_json(PUBLIC_DATA / "updates" / (key + ".json"), sheet)
-    save_json(cache_path, {"reviewVersion": 2, day: sorted(checked)})
+    try:
+        for start in range(0, len(candidates), 6):
+            batch = candidates[start:start + 6]
+            known = prior + morning + feed["events"]
+            decisions = edit_batch(config, batch, known, issue_date=day)
+            known_by_id = {s["id"]: s for s in known}
+            for i, item in enumerate(batch):
+                row = decisions[i]
+                relation = row.get("relation")
+                if relation == "pending":
+                    continue
+                if relation == "skip":
+                    if _body_available(item):
+                        checked.add(item["url"])
+                    continue
+                story = _build_base_story(item, False)
+                reference = row.get("previousId")
+                previous = known_by_id.get(reference)
+                if relation in ("same", "progress") and previous is None:
+                    continue
+                if relation == "same":
+                    story["sources"] = [{
+                        "label": story["authority"]["label"], "url": story["authority"]["url"],
+                        "publishedAt": story["published"], "angle": row["angle"],
+                    }]
+                else:
+                    story.update(title=row["title"], summary=row["summary"])
+                if relation == "independent" and match_story(story, feed["events"], issue_date=day)["relation"] != "independent":
+                    continue
+                if row.get("major") is True:
+                    story["importance"] = 5
+                target = feeds.get(previous.get("issueDate"), feed) if previous and relation == "same" else feed
+                integrate(target, morning, story, relation, previous, major=row.get("major") is True)
+                checked.add(item["url"])
+    finally:
+        for key, sheet in feeds.items():
+            if old[key] != json.dumps(sheet, sort_keys=True):
+                sheet["updatedAt"] = now.isoformat(timespec="minutes")
+                sheet["events"].sort(key=lambda s: s["published"], reverse=True)
+                save_json(PUBLIC_DATA / "updates" / (key + ".json"), sheet)
+        save_json(cache_path, {"reviewVersion": 2, day: sorted(checked)})
     print(f"{day} 核查 {len(candidates)} 篇候选，截至本次有 {len(feed['events'])} 条日间进展")
 
 

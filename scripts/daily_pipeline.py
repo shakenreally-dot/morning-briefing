@@ -821,14 +821,14 @@ def detect_llm_config() -> tuple[str, str, str] | None:
 
     if base_url and api_key:
         if "openrouter.ai" in base_url and not model:
-            model = "baidu/ernie-5.5-flash-preview:free,nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/free"
+            model = "google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3.5-lightning:free,nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/free"
         return base_url.rstrip("/"), api_key, model or "deepseek-v4.1-flash"
 
     if os.getenv("OPENROUTER_API_KEY"):
         return (
             "https://openrouter.ai/api/v1",
             os.getenv("OPENROUTER_API_KEY", "").strip(),
-            model or "baidu/ernie-5.5-flash-preview:free,nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/free",
+            model or "google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3.5-lightning:free,nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/free",
         )
 
     # Auto-detect local OpenCode Go shim on macOS (127.0.0.1:8787)
@@ -1005,7 +1005,8 @@ def call_llm_json(
                 wait_budget -= wait
             except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as error:
                 print(f"  [LLM {type(error).__name__}] 结构化请求未完成。")
-                if attempt or wait_budget < 2:
+                is_timeout = isinstance(error, TimeoutError) or "timed out" in str(error).lower()
+                if is_timeout or attempt or wait_budget < 2:
                     break
                 pytime.sleep(2.0)
                 wait_budget -= 2.0

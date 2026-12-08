@@ -1,0 +1,2455 @@
+{
+  "id": "2026-12-08",
+  "date": "2026-12-08",
+  "preview": false,
+  "cutoff": "2026-12-08T07:23+08:00",
+  "since": "2026-12-06T19:23+08:00",
+  "publish": "2026-12-08T10:00+08:00",
+  "issueNumber": "第 012 期",
+  "storyCount": 26,
+  "events": [
+    {
+      "id": "daff074dd28c05ce",
+      "title": "美国银行建议逢低买入美元 预计美联储将连续加息三次",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T05:16+08:00",
+      "exact_time": true,
+      "priority": 6,
+      "score": 2.0,
+      "importance": 3,
+      "summary": "美国银行策略师建议逢低买入美元，因为投资者仍不愿押注这一全球储备货币进一步上涨。 该行预计美联储将连续加息三次，并认为美元强势将持续至2027年下半年。 美国银行 策略师建议逢低买入美元，因为投资者仍不愿押注这一全球储备货币进一步上涨。 该行预计美联储将连续加息三次，并认为美元强势将持续至2027年下半年。该行表示，当美联储结束加息周期、人工智能投资放缓以及能源价格下跌时，美元涨势可能逆转。 “我们认为，美元只要出现回调，可能就应该考虑逢低买入，”策略师Adarsh Sinha周一在媒体简报会上表示。 美元自9月初以来已上涨5.5%，受到美联储鹰派立场、油价高企、避险需求以及人工智能乐观情绪重燃的支撑。尽管美元已突破长期以来的交易区间，但美银表示，外汇市场整体仓位仍然偏低，因为今年市场剧烈波动削弱了投资者的风险偏好。 “我们的感觉是，临近年底，外汇市场自主决策型投资者的风险偏好相当低，”策略师Alex Cohen在简报会后表示。 这些策略师倾向于明年做多美元兑澳元，理由是两国经济和利率前景分化，而且有迹象显示投资者尚未建立大量澳元空头仓位。 尽管看好美元，这些策略师仍认为其他几种货币存在亮点。美银预计，英镑兑美元将在2027年升至2021年高点1.40，因为英镑将继续受益于较高的利率和外国投资者资金流入。 Sinha和Cohen还预计，随着日本国际收支状况在经历多年疲软后改善，日元兑美元及其他主要货币将反弹，预计2027年日元将升至1美元兑147日元。 Sinha表示，日本央行到2027年年中将加息三次，也将提振日元，并补充称，日元兑瑞郎和欧元的升值幅度将尤其明显。 与此同时，美银认为欧元将继续承压。该行预计，随着法国明年4月总统大选临近，明年初该国政治风险将上升，这可能推动法国与德国国债利差走阔。 这些担忧可能推动法国与德国10年期国债利差扩大至约250个基点，约为当前水平的两倍，并引发欧元在明年上半年大幅下跌约6%。 “可以说，相比极右翼，市场更担忧极左翼执政下的财政政策，”Sinha表示。“归根结底，这取决于市场如何看待法国大选后的财政纪律。”",
+      "authority": {
+        "label": "新浪财经 · 财经要闻",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6716855.shtml",
+        "keyword": "美国银行建议逢低买入美元 预计美联储将连续加息三次"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "monetary-policy",
+        "impact": 5,
+        "reason": "央行利率或准备金政策出现明确变化。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "daff074dd28c05ce",
+      "sources": [
+        {
+          "label": "新浪财经 · 财经要闻",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6716855.shtml",
+          "publishedAt": "2026-12-08T05:16+08:00",
+          "angle": "美国银行建议逢低买入美元 预计美联储将连续加息三次"
+        }
+      ],
+      "relatedEvents": [],
+      "frontPageRank": 1
+    },
+    {
+      "id": "4331e57472120afe",
+      "title": "SpaceX与特斯拉因估值等条款分歧终止合并谈判",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T05:44+08:00",
+      "exact_time": true,
+      "priority": 5,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "SpaceX与特斯拉周一表示，因双方特别委员会未能就估值等条款达成一致，两家公司已终止潜在合并谈判。消息公布后，特斯拉股价周一常规交易下跌10.36%，SpaceX股价下跌2.89%。马斯克曾在10月财报电话会上表示，双方均已成立特别委员会评估潜在合并。",
+      "authority": {
+        "label": "CNBC · Technology",
+        "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+        "keyword": "SpaceX and Tesla terminate merger talks after valuation clash"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "company-event",
+        "impact": 4,
+        "reason": "公司业绩或重大经营事件。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "d6ad03213b289081",
+      "sources": [
+        {
+          "label": "CNBC · Technology",
+          "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+          "publishedAt": "2026-12-08T05:44+08:00",
+          "angle": "SpaceX and Tesla terminate merger talks after valuation clash"
+        },
+        {
+          "label": "华尔街日报 · Markets",
+          "url": "https://www.wsj.com/finance/commodities-futures/u-s-stock-indexes-steady-as-23-hour-trade-arrives-9852b1ca?mod=rss_markets_main",
+          "publishedAt": "2026-12-08T03:35+08:00",
+          "angle": "Stocks Decline, Tesla Shares Slide After SpaceX Merger Talks End"
+        }
+      ],
+      "relatedEvents": [],
+      "aliases": [
+        "d6ad03213b289081"
+      ],
+      "frontPageRank": 2
+    },
+    {
+      "id": "fb0da6c74acf05f7",
+      "title": "专购破产医院的美国医疗系统公司自身陷入破产",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T05:42+08:00",
+      "exact_time": true,
+      "priority": 4,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "据《华尔街日报》报道，专门收购破产医院的American Healthcare Systems自身陷入破产。该公司所有者兼首席执行官迈克尔·萨里安此前曾面临涉及财务不当行为的诉讼。",
+      "authority": {
+        "label": "华尔街日报 · Markets",
+        "url": "https://www.wsj.com/pro/bankruptcy/buyer-of-bankrupt-hospitals-lands-in-bankruptcy-itself-7256e0a1?mod=rss_markets_main",
+        "keyword": "Buyer of Bankrupt Hospitals Lands in Bankruptcy Itself"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "company-event",
+        "impact": 4,
+        "reason": "公司业绩或重大经营事件。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "fb0da6c74acf05f7",
+      "sources": [
+        {
+          "label": "华尔街日报 · Markets",
+          "url": "https://www.wsj.com/pro/bankruptcy/buyer-of-bankrupt-hospitals-lands-in-bankruptcy-itself-7256e0a1?mod=rss_markets_main",
+          "publishedAt": "2026-12-08T05:42+08:00",
+          "angle": "Buyer of Bankrupt Hospitals Lands in Bankruptcy Itself"
+        }
+      ],
+      "relatedEvents": [],
+      "frontPageRank": 3
+    },
+    {
+      "id": "6bc9227e24e3d41f",
+      "title": "SpaceX与特斯拉合并告吹，英伟达及芯片股走低",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T05:28+08:00",
+      "exact_time": true,
+      "priority": 3,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "据《华尔街日报》市场综述报道，SpaceX与特斯拉的潜在合并计划告吹；同时，英伟达因延迟提交文件股价下跌，芯片板块持续走低。",
+      "authority": {
+        "label": "华尔街日报 · Markets",
+        "url": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main",
+        "keyword": "SpaceX-Tesla Merger Fails to Launch"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "company-event",
+        "impact": 4,
+        "reason": "公司业绩或重大经营事件。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "6bc9227e24e3d41f",
+      "sources": [
+        {
+          "label": "华尔街日报 · Markets",
+          "url": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main",
+          "publishedAt": "2026-12-08T05:28+08:00",
+          "angle": "SpaceX-Tesla Merger Fails to Launch"
+        }
+      ],
+      "relatedEvents": [],
+      "frontPageRank": 4
+    },
+    {
+      "id": "4aa8acb69368f01f",
+      "title": "嘉能可CEO称与力拓大型合并的基本逻辑未变",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-07T23:24+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "据《金融时报》报道，嘉能可首席执行官加里·内格尔今年未能促成与竞争对手力拓的合并交易，但他表示推动双方合并的底层逻辑依然存在。",
+      "authority": {
+        "label": "金融时报 FT · Markets",
+        "url": "https://www.ft.com/content/3fc10956-d09c-4292-a029-633850b6dcad?syn-25a6b1a6=1",
+        "keyword": "Glencore boss: case for Rio Tinto mega-merger ‘hasn’t changed’"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "company-event",
+        "impact": 4,
+        "reason": "公司业绩或重大经营事件。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "4aa8acb69368f01f",
+      "sources": [
+        {
+          "label": "金融时报 FT · Markets",
+          "url": "https://www.ft.com/content/3fc10956-d09c-4292-a029-633850b6dcad?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-07T23:24+08:00",
+          "angle": "Glencore boss: case for Rio Tinto mega-merger ‘hasn’t changed’"
+        }
+      ],
+      "relatedEvents": [],
+      "frontPageRank": 5
+    },
+    {
+      "id": "68babb10d2d8a98f",
+      "title": "德银：SpaceX与特斯拉未来仍有可能重新考虑合并",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-08T07:19+08:00",
+      "exact_time": true,
+      "priority": 1,
+      "score": 2.0,
+      "importance": 3,
+      "summary": "尽管马斯克旗下SpaceX与特斯拉的合并谈判已终止，但德意志银行认为，如果两家公司的相对股价发生变化，双方仍有可能重新考虑合并。 尽管马斯克旗下SpaceX与 特斯拉 的合并谈判已终止，但德意志银行认为，如果两家公司的相对股价发生变化，双方仍有可能重新考虑合并。 “展望未来，我们预计双方未来将重新考虑合并，或许是在SpaceX股价相对更高（或特斯拉股价相对更低）的时候，”分析师Edison Yu在致客户的报告中写道。 虽然谈判失败可能令那些原以为合并公告即将出炉的特斯拉股东感到失望，但“现在看来，即使长期愿景是将两家公司合并，SpaceX似乎不像此前预期的那样，愿意为了加快达成交易而‘支付过高价格’”。 他补充称，在预期合并交易即将宣布之际，市场可能曾“倾向于买入特斯拉股票、卖出SpaceX股票”，但现在认为这一交易正在“被平仓”。 他指出，SpaceX周二将迎来上市后一次大规模股票解禁，涉及约8亿股。",
+      "authority": {
+        "label": "新浪财经 · 财经要闻",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhxv3174535.shtml",
+        "keyword": "德银：SpaceX与特斯拉未来仍有可能重新考虑合并"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "company-event",
+        "impact": 4,
+        "reason": "公司业绩或重大经营事件。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "68babb10d2d8a98f",
+      "sources": [
+        {
+          "label": "新浪财经 · 财经要闻",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhxv3174535.shtml",
+          "publishedAt": "2026-12-08T07:19+08:00",
+          "angle": "德银：SpaceX与特斯拉未来仍有可能重新考虑合并"
+        }
+      ],
+      "relatedEvents": [],
+      "frontPageRank": 6
+    },
+    {
+      "id": "e247d10d144848f4",
+      "title": "谷歌联合Kaggle推出5天免费AI智能体评测强化课程",
+      "topic": "AI",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-08T02:00+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "谷歌宣布与Kaggle合作推出“5天AI评测强化课程”，定于2027年1月25日至29日免费举办，现已开放报名。该课程由谷歌研究人员与工程师设计，帮助开发者跨模型、框架与技术栈构建可重复的AI智能体评测体系。",
+      "authority": {
+        "label": "Google AI · The Keyword · AI",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+        "keyword": "Join Google and Kaggle’s new AI Evaluation Intensive"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "e247d10d144848f4",
+      "sources": [
+        {
+          "label": "Google AI · The Keyword · AI",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+          "publishedAt": "2026-12-08T02:00+08:00",
+          "angle": "Join Google and Kaggle’s new AI Evaluation Intensive"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "1db277e961ee58c4",
+      "title": "英伟达在NeurIPS大会面向科研人员推介开源模型",
+      "topic": "AI",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-08T06:09+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "英伟达在机器学习顶会NeurIPS期间面向科研界推介可供自主掌控与适配的开源模型，助力各学科研究人员攻克长期难题。本届NeurIPS大会在悉尼举办至12月12日，并在亚特兰大设有分会场活动。",
+      "authority": {
+        "label": "NVIDIA · Newsroom",
+        "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+        "keyword": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "1db277e961ee58c4",
+      "sources": [
+        {
+          "label": "NVIDIA · Newsroom",
+          "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+          "publishedAt": "2026-12-08T06:09+08:00",
+          "angle": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "c1161beae27cd07e",
+      "title": "英伟达供应链伙伴呼吁扩充美国先进制造与半导体人力",
+      "topic": "AI",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-08T07:05+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "英伟达官方博客引述其供应链伙伴观点，介绍通过精细仿真规划建厂与运维、以及机器人协同产线工人制造从汽车到超级计算机等先进制造业实践，呼吁更多力量加入美国先进半导体与制造业供应链建设。",
+      "authority": {
+        "label": "NVIDIA · Newsroom",
+        "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+        "keyword": "American Manufacturing Needs You, NVIDIA’s Suppliers Say"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "c1161beae27cd07e",
+      "sources": [
+        {
+          "label": "NVIDIA · Newsroom",
+          "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+          "publishedAt": "2026-12-08T07:05+08:00",
+          "angle": "American Manufacturing Needs You, NVIDIA’s Suppliers Say"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "794b346ddc183cfa",
+      "title": "公开市场业务交易公告 [2026]第237号",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-07T00:00:00+08:00",
+      "exact_time": false,
+      "priority": 2,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "2026年12月7日中国人民银行以固定利率、数量招标方式开展了3045亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下： 【附表】期限 | 操作 利率 | 投标量 | 中标量 ; 隔夜 | 1. 25 % | 3045 亿元 | 3045 亿元",
+      "authority": {
+        "label": "中国人民银行 · 最新更新",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
+        "keyword": "公开市场业务交易公告 [2026]第237号"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "794b346ddc183cfa",
+      "sources": [
+        {
+          "label": "中国人民银行 · 最新更新",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
+          "publishedAt": "2026-12-07T00:00:00+08:00",
+          "angle": "公开市场业务交易公告 [2026]第237号"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "55a7053d5f64e9df",
+      "title": "美国SEC起诉威士忌企业Uncle Nearest及高管虚增营收欺诈募资",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T01:09+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "美国证券交易委员会（SEC）宣布起诉总部位于田纳西州谢尔比维尔的威士忌公司Uncle Nearest、其联合创始人福恩·韦弗与基思·韦弗及前首席财务官迈克尔·森崎，指控其虚增数百万美元营收以欺诈方式向私募投资者募集逾1.36亿美元。",
+      "authority": {
+        "label": "美国 SEC · Press Releases",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+        "keyword": "SEC Charges Co-Founders, Former CFO, and Tennessee-Based Whiskey Company Uncle N"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "55a7053d5f64e9df",
+      "sources": [
+        {
+          "label": "美国 SEC · Press Releases",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+          "publishedAt": "2026-12-08T01:09+08:00",
+          "angle": "SEC Charges Co-Founders, Former CFO, and Tennessee-Based Whiskey Company Uncle Nearest for Fraudulently Inflating Millions of Dollars of Revenue to Attract Private Investors"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "c250125c526b91c7",
+      "title": "美国SEC起诉被引渡俄罗斯籍人士涉4000万美元虚假存单骗局",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T01:58+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "美国证券交易委员会（SEC）宣布起诉近期被引渡至美国的俄罗斯公民维亚切斯拉夫·斯拉本科，指控其在长期运行的4000万美元虚假大额存单投资骗局中通过网站兜售伪造存单。",
+      "authority": {
+        "label": "美国 SEC · Press Releases",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+        "keyword": "SEC Charges Recently Extradited Russian National in $40 Million Fake CD Investme"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "c250125c526b91c7",
+      "sources": [
+        {
+          "label": "美国 SEC · Press Releases",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+          "publishedAt": "2026-12-08T01:58+08:00",
+          "angle": "SEC Charges Recently Extradited Russian National in $40 Million Fake CD Investment Scheme"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "8dd5b5266746a343",
+      "title": "2026年12月7日中国外汇交易中心受权公布人民币汇率中间价公告",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-07T00:00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "中国人民银行授权中国外汇交易中心公布，2026年12月7日银行间外汇市场人民币汇率中间价为1美元对人民币6.7073元，1欧元对人民币7.2364元，100日元对人民币4.1609元，1港元对人民币0.85616元，1英镑对人民币8.6830元，1澳大利亚元对人民币4.4024元，1新西兰元对人民币3.5958元，1新加坡元对人民币5.1599元，1瑞士法郎对人民币7.8394元，1加拿大元对人民币4.6979元，人民币1元对1.2036澳门元，人民币1元对0.62574林吉特，人民币1元对12.4893俄罗斯卢布，人民币1元对2.6035南非兰特，人民币1元对197.50韩元，人民币1元对0.54962阿联酋迪拉姆，人民币1元对0.56169沙特里亚尔，人民币1元对50.9715匈牙利福林，人民币1元对0.61446波兰兹罗提，人民币1元对1.0329丹麦克朗，人民币1元对1.5526瑞典克朗，人民币1元对1.4846挪威克朗，人民币1元对7.62784土耳其里拉，人民币1元对2.9522墨西哥比索，人民币1元对5.0876泰铢。",
+      "authority": {
+        "label": "中国人民银行 · 最新更新",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120709010223644/index.html",
+        "keyword": "2026年12月7日中国外汇交易中心受权公布人民币汇率中间价公告"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "8dd5b5266746a343",
+      "sources": [
+        {
+          "label": "中国人民银行 · 最新更新",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120709010223644/index.html",
+          "publishedAt": "2026-12-07T00:00:00+08:00",
+          "angle": "2026年12月7日中国外汇交易中心受权公布人民币汇率中间价公告"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "515165888157e83d",
+      "title": "创纪录厄尔尼诺现象引发美洲多地洪涝、干旱与山火",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T05:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "据《华尔街日报》报道，快速增强的创纪录厄尔尼诺气候事件正导致太平洋沿岸城镇遭遇洪涝，同时在亚马孙地区引发森林火灾，且本轮厄尔尼诺尚未达到峰值。",
+      "authority": {
+        "label": "华尔街日报 · World News",
+        "url": "https://www.wsj.com/world/americas/record-breaking-el-nino-unleashes-floods-drought-and-wildfires-across-the-americas-6f6a500b?mod=rss_worldnews",
+        "keyword": "Record-Breaking El Niño Unleashes Floods, Drought and Wildfires Across the Ameri"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "515165888157e83d",
+      "sources": [
+        {
+          "label": "华尔街日报 · World News",
+          "url": "https://www.wsj.com/world/americas/record-breaking-el-nino-unleashes-floods-drought-and-wildfires-across-the-americas-6f6a500b?mod=rss_worldnews",
+          "publishedAt": "2026-12-08T05:00+08:00",
+          "angle": "Record-Breaking El Niño Unleashes Floods, Drought and Wildfires Across the Americas"
+        }
+      ],
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：创纪录厄尔尼诺现象引发美洲多地洪涝、干旱与山火",
+          "url": "https://www.wsj.com/world/americas/record-breaking-el-nino-unleashes-floods-drought-and-wildfires-across-the-americas-6f6a500b?mod=rss_worldnews",
+          "locator": "Record-Breaking El Niño Unleashes Floods, Drought and Wildfires Across the Ameri",
+          "kind": "development"
+        }
+      ],
+      "briefOnly": true
+    },
+    {
+      "id": "fe3898283fba0178",
+      "title": "日本商社丸红拟约6.5亿美元收购Z世代品牌Kitsch 85%股权",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T06:01+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "据《金融时报》报道，获伯克希尔·哈撒韦持股的日本商社丸红拟支付约6.5亿美元，收购面向Z世代的健康与生活方式品牌Kitsch约85%股权。",
+      "authority": {
+        "label": "金融时报 FT · World",
+        "url": "https://www.ft.com/content/b4581536-da25-4b4d-aef3-615679100f40?syn-25a6b1a6=1",
+        "keyword": "Japanese trading house buys Gen Z wellness brand Kitsch"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "fe3898283fba0178",
+      "sources": [
+        {
+          "label": "金融时报 FT · World",
+          "url": "https://www.ft.com/content/b4581536-da25-4b4d-aef3-615679100f40?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-08T06:01+08:00",
+          "angle": "Japanese trading house buys Gen Z wellness brand Kitsch"
+        }
+      ],
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：日本商社丸红拟约6.5亿美元收购Z世代品牌Kitsch 85%股权",
+          "url": "https://www.ft.com/content/b4581536-da25-4b4d-aef3-615679100f40?syn-25a6b1a6=1",
+          "locator": "Japanese trading house buys Gen Z wellness brand Kitsch",
+          "kind": "development"
+        }
+      ],
+      "briefOnly": true
+    },
+    {
+      "id": "5ac08b5bf0c9eb38",
+      "title": "华尔街日报评论：布克尔现象与旧秩序失灵",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T06:22+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "《华尔街日报》评论文章围绕萨尔瓦多总统布克尔及既有国际与治理秩序展开讨论，指出若既有机构缺乏执行规则的决心，所谓“基于规则”的体系便名不副实。",
+      "authority": {
+        "label": "华尔街日报 · World News",
+        "url": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews",
+        "keyword": "Opinion | Bukele and the Failure of the Old Order"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "5ac08b5bf0c9eb38",
+      "sources": [
+        {
+          "label": "华尔街日报 · World News",
+          "url": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews",
+          "publishedAt": "2026-12-08T06:22+08:00",
+          "angle": "Opinion | Bukele and the Failure of the Old Order"
+        }
+      ],
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：华尔街日报评论：布克尔现象与旧秩序失灵",
+          "url": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews",
+          "locator": "Opinion | Bukele and the Failure of the Old Order",
+          "kind": "development"
+        }
+      ],
+      "briefOnly": true
+    },
+    {
+      "id": "b0031da4b4fcdf1b",
+      "title": "英国拟对社交媒体用户实施身份核验以防16岁以下绕过禁令",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T06:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "据《金融时报》报道，英国社交媒体用户将面临使用护照或银行信息的年龄与身份核验，以防止16岁以下青少年绕过禁令；此前澳大利亚相关禁令因执行不力而效果受挫。",
+      "authority": {
+        "label": "金融时报 FT · World",
+        "url": "https://www.ft.com/content/b1292c0a-b98a-477c-b8b7-45fbc74c1cfa?syn-25a6b1a6=1",
+        "keyword": "UK users face ID checks on social media sites to stop under-16s bypassing ban"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "b0031da4b4fcdf1b",
+      "sources": [
+        {
+          "label": "金融时报 FT · World",
+          "url": "https://www.ft.com/content/b1292c0a-b98a-477c-b8b7-45fbc74c1cfa?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-08T06:30+08:00",
+          "angle": "UK users face ID checks on social media sites to stop under-16s bypassing ban"
+        }
+      ],
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：英国拟对社交媒体用户实施身份核验以防16岁以下绕过禁令",
+          "url": "https://www.ft.com/content/b1292c0a-b98a-477c-b8b7-45fbc74c1cfa?syn-25a6b1a6=1",
+          "locator": "UK users face ID checks on social media sites to stop under-16s bypassing ban",
+          "kind": "development"
+        }
+      ],
+      "briefOnly": true
+    },
+    {
+      "id": "3bd005e073a2d517",
+      "title": "华尔街日报评论：英国政府考虑向流媒体征税以补贴BBC",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T06:38+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "《华尔街日报》评论文章指出，英国政府正在考虑对流媒体服务征收新税，以向英国广播公司（BBC）提供资金支持。",
+      "authority": {
+        "label": "华尔街日报 · World News",
+        "url": "https://www.wsj.com/opinion/making-netflix-bail-out-the-bbc-2feb4e49?mod=rss_worldnews",
+        "keyword": "Opinion | Making Netflix Bail Out the BBC"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "3bd005e073a2d517",
+      "sources": [
+        {
+          "label": "华尔街日报 · World News",
+          "url": "https://www.wsj.com/opinion/making-netflix-bail-out-the-bbc-2feb4e49?mod=rss_worldnews",
+          "publishedAt": "2026-12-08T06:38+08:00",
+          "angle": "Opinion | Making Netflix Bail Out the BBC"
+        }
+      ],
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：华尔街日报评论：英国政府考虑向流媒体征税以补贴BBC",
+          "url": "https://www.wsj.com/opinion/making-netflix-bail-out-the-bbc-2feb4e49?mod=rss_worldnews",
+          "locator": "Opinion | Making Netflix Bail Out the BBC",
+          "kind": "development"
+        }
+      ]
+    },
+    {
+      "id": "e2a8a80aa1cf2b11",
+      "title": "国会笔录显示英伟达总法律顾问就Megaspeed断供知情时间与黄仁勋说法相左",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T06:55+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "美国众议院两个委员会公开的问询笔录显示，英伟达总法律顾问蒂姆·泰特上周在国会作证时，就首席执行官黄仁勋何时知晓公司于2025年10月叫停向新加坡企业Megaspeed出售芯片一事，给出与黄仁勋12月1日证词相矛盾的表述；黄仁勋此前称自己“直到相当晚之后才知情”。",
+      "authority": {
+        "label": "CNBC · Politics",
+        "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+        "keyword": "Nvidia lawyer Tim Teter contradicted Jensen Huang on Megaspeed sales block: Tran"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "e2a8a80aa1cf2b11",
+      "sources": [
+        {
+          "label": "CNBC · Politics",
+          "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+          "publishedAt": "2026-12-08T06:55+08:00",
+          "angle": "Nvidia lawyer Tim Teter contradicted Jensen Huang on Megaspeed sales block: Transcript"
+        }
+      ],
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：国会笔录显示英伟达总法律顾问就Megaspeed断供知情时间与黄仁勋说法相左",
+          "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+          "locator": "Nvidia lawyer Tim Teter contradicted Jensen Huang on Megaspeed sales block: Tran",
+          "kind": "development"
+        }
+      ]
+    },
+    {
+      "id": "1b4579bf1534eb05",
+      "title": "英国议员支持改革脱欧安排法案，推动与欧盟部分规则对齐",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T06:58+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "据《金融时报》报道，英国议会下院议员支持一项旨在调整脱欧安排、使英国与欧盟部分规则重新对齐的法案，保守党与英国改革党试图阻挠该法案的动议未能通过。",
+      "authority": {
+        "label": "金融时报 FT · World",
+        "url": "https://www.ft.com/content/a8daa3ef-3553-46d1-99c9-f6f2a4e0a32d?syn-25a6b1a6=1",
+        "keyword": "MPs back legislation to overhaul Brexit and align UK with some EU rules"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "1b4579bf1534eb05",
+      "sources": [
+        {
+          "label": "金融时报 FT · World",
+          "url": "https://www.ft.com/content/a8daa3ef-3553-46d1-99c9-f6f2a4e0a32d?syn-25a6b1a6=1",
+          "publishedAt": "2026-12-08T06:58+08:00",
+          "angle": "MPs back legislation to overhaul Brexit and align UK with some EU rules"
+        }
+      ],
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：英国议员支持改革脱欧安排法案，推动与欧盟部分规则对齐",
+          "url": "https://www.ft.com/content/a8daa3ef-3553-46d1-99c9-f6f2a4e0a32d?syn-25a6b1a6=1",
+          "locator": "MPs back legislation to overhaul Brexit and align UK with some EU rules",
+          "kind": "development"
+        }
+      ]
+    },
+    {
+      "id": "2c91cd0bb39823e3",
+      "title": "纽约时报称TikTok 3亿美元和解款被用于特朗普华盛顿改造项目",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T07:10+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "据CNBC援引《纽约时报》报道，特朗普政府将TikTok隐私诉讼的3亿美元和解款项通过国家公园管理局账户转用于特朗普在华盛顿特区的建设项目，且政府还将其他法律和解款用于相关项目而未公开披露，引发国会对联邦开支监督的质疑。",
+      "authority": {
+        "label": "CNBC · Politics",
+        "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
+        "keyword": "TikTok's $300 million settlement reportedly used for Trump's DC makeover, NYT sa"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "2c91cd0bb39823e3",
+      "sources": [
+        {
+          "label": "CNBC · Politics",
+          "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
+          "publishedAt": "2026-12-08T07:10+08:00",
+          "angle": "TikTok's $300 million settlement reportedly used for Trump's DC makeover, NYT says"
+        }
+      ],
+      "relatedEvents": [],
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：纽约时报称TikTok 3亿美元和解款被用于特朗普华盛顿改造项目",
+          "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
+          "locator": "TikTok's $300 million settlement reportedly used for Trump's DC makeover, NYT sa",
+          "kind": "development"
+        }
+      ]
+    },
+    {
+      "id": "99aa42efd920fcb4",
+      "title": "AI音乐平台Suno拟推新标签以区分纯AI生成与人机共创作品",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T04:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "随着流媒体平台收紧对AI生成音乐的政策，Suno周一宣布计划推出新标签，用于标注作品在多工具创作过程中包含一定程度的人类参与。Suno联合创始人兼CEO米基·舒尔曼表示，公司认同YouTube近期取消纯AI生成内容变现资格的决定。",
+      "authority": {
+        "label": "TechCrunch · AI",
+        "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+        "keyword": "Suno wants to redefine what counts as AI-generated music with new label"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "99aa42efd920fcb4",
+      "sources": [
+        {
+          "label": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+          "publishedAt": "2026-12-08T04:00+08:00",
+          "angle": "Suno wants to redefine what counts as AI-generated music with new label"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "b4f79ff3399cb79c",
+      "title": "美光成华尔街多空焦点，分析师对AI存储景气持续性分歧加剧",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T04:05+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "据CNBC报道，华尔街多份针锋相对的分析师报告凸显出市场对AI驱动的存储芯片景气周期能否持续存在严重分歧，美光科技成为多空博弈焦点股。",
+      "authority": {
+        "label": "CNBC · Technology",
+        "url": "https://www.cnbc.com/investingclub/2026/12/07/micron-has-become-a-battleground-stock-whats-dividing-bulls-and-bears.html",
+        "keyword": "Micron has become a battleground stock. Here's what's dividing bulls and bears"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "b4f79ff3399cb79c",
+      "sources": [
+        {
+          "label": "CNBC · Technology",
+          "url": "https://www.cnbc.com/investingclub/2026/12/07/micron-has-become-a-battleground-stock-whats-dividing-bulls-and-bears.html",
+          "publishedAt": "2026-12-08T04:05+08:00",
+          "angle": "Micron has become a battleground stock. Here's what's dividing bulls and bears"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "25e08989eeb469a0",
+      "title": "英伟达2019年收购Mellanox期间与中方监管非公开协议引发美国国会审视",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T05:23+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "据TechCrunch报道，英伟达首席执行官黄仁勋上周接受美国国会议员质询时，称公司与中国监管部门达成的协议并非“秘密”而是“非公开协议”。报道称该协议涉及英伟达2019年收购以色列高速网络设备商Mellanox相关安排，DeepSeek曾表示2024年训练前沿大模型使用了相关技术，如今该协议因潜在出口管制问题受到新一轮审视。",
+      "authority": {
+        "label": "TechCrunch · AI",
+        "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+        "keyword": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "25e08989eeb469a0",
+      "sources": [
+        {
+          "label": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+          "publishedAt": "2026-12-08T05:23+08:00",
+          "angle": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "f4bbeef1469b43de",
+      "title": "AI智能体初创公司Instinct与DoorDash合作推出智能体代下单配送",
+      "topic": "AI",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T07:21+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "外卖平台DoorDash与AI智能体初创公司Instinct宣布达成合作。Instinct首席执行官诺亚·辛恩周一宣布，用户一次绑定DoorDash账户后，即可通过发消息让Instinct智能体代为向餐厅、生鲜杂货及零售商店下单配送上门。",
+      "authority": {
+        "label": "TechCrunch · AI",
+        "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+        "keyword": "Instinct and DoorDash team up for agent-led deliveries"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "f4bbeef1469b43de",
+      "sources": [
+        {
+          "label": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+          "publishedAt": "2026-12-08T07:21+08:00",
+          "angle": "Instinct and DoorDash team up for agent-led deliveries"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "075cc3f369a801c8",
+      "title": "12月8日美股成交额前20：特斯拉暴跌10% 与SpaceX合并案谈崩",
+      "topic": "财经",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T06:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 2.0,
+      "importance": 3,
+      "summary": "周一美股成交额第1名英伟达跌5.72%，成交426.49亿。 一名英伟达投资者起诉该公司董事会，称他们在有消息披露黄仁勋事件后仍恢复其首席执行官职务，违反了董事职责。 周一美股成交额第1名英伟达跌5.72%，成交426.49亿。 一名英伟达投资者起诉该公司董事会，称他们在有消息披露黄仁勋事件后仍恢复其首席执行官职务，违反了董事职责。 英伟达已聘请领导力和高管咨询公司罗盛咨询为其寻找首任首席合规官。 200周移动平均线一直是长期支撑位。英伟达股价自2023年初以来首次在这一水平附近交易。 美股成交额第3名 特斯拉 跌10.36%，成交267.32亿。 当地时间12月7日，特斯拉、SpaceX均向美国证券交易委员会（SEC）提交文件，宣布终止潜在业务合并的谈判。据介绍，两家公司的特别委员会一直在就相关条款进行谈判，但未能达成一致，其中包括价格、估值等事项。特斯拉、SpaceX特别委员会已解散。SpaceX还在文件中表示，公司将继续专注于执行其独立战略和使命。 美股成交额第5名 美光 跌6.73%，成交203.93亿。 美股成交额第6名Anthropic跌8.19%，成交128.52亿。 Anthropic PBC首席执行官Dario Amodei表示，包括该公司在内的人工智能行业不应单方面暂停开发，除非全球范围内出现可核实的放缓，而且中国也参与其中。 美股成交额第7名SpaceX跌2.89%，成交109.31亿。 美股成交额第8名 闪迪 跌11.35%，成交106.65亿。 美股成交额第9名 苹果 涨1.04%，成交103.67亿。",
+      "authority": {
+        "label": "新浪财经 · 财经要闻",
+        "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+        "keyword": "12月8日美股成交额前20：特斯拉暴跌10% 与SpaceX合并案谈崩"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "company-event",
+        "impact": 4,
+        "reason": "公司业绩或重大经营事件。",
+        "required": false
+      },
+      "issueDate": "2026-12-08",
+      "eventId": "075cc3f369a801c8",
+      "sources": [
+        {
+          "label": "新浪财经 · 财经要闻",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+          "publishedAt": "2026-12-08T06:00+08:00",
+          "angle": "12月8日美股成交额前20：特斯拉暴跌10% 与SpaceX合并案谈崩"
+        }
+      ],
+      "relatedEvents": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 68,
+      "inWindow": 2
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 9,
+      "inWindow": 0
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 18,
+      "inWindow": 0
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 15,
+      "inWindow": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 15,
+      "inWindow": 0
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 25,
+      "inWindow": 2
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [],
+      "inspected": 30,
+      "inWindow": 3
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-07-2026?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/commodities-futures/gold-falls-as-investors-assess-outlook-for-u-s-monetary-policy-63f5b66b?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-flight-from-tech-continues-46639942?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/health-care-roundup-market-talk-6d4eca81?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/financial-services-roundup-market-talk-9efd1fe4?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/basic-materials-roundup-market-talk-59de57d9?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/energy-utilities-roundup-market-talk-7d2b6e61?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/investing/auto-transport-roundup-market-talk-5eb393c0?mod=rss_markets_main",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 61,
+      "inWindow": 35
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/1aa9c0a7-a336-4332-8661-b290ff6da497?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/54af2c26-88e7-4e4a-8371-a02648bab32a?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/8ab3d901-fc07-4932-beac-461e5328a607",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/589c8baf-7859-42d5-bc22-a96b5ee6a461?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/ec56949f-7365-47e0-bb84-e0f80b5d26d4?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/41f99224-273b-444b-9823-3da7eee1bc1b?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/c68998ea-adac-4f47-9fc3-a1593f0778af?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/091cb611-555f-4ff0-b295-cfec7b645651?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 23
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://finance.sina.com.cn/stock/2026-12-08/doc-inkckhyt6795917.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3042716.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhxv3174098.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6790979.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6787926.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-08/doc-inkckhxv3153974.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/bxjj/2026-12-08/doc-inkckhxv3138223.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3010009.shtml",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 18,
+      "inWindow": 18
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 4,
+      "sampleDropped": [
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwDd94VVPfZJwhlzBOvAaCKg%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxExI%2BuFGLIel5HBMfXdkL0%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2E3epiu%2Bx60zaKplfyIkt8%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG%2BfjLJ41qeNnZ%2FST5YWqKaM%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxanBipl4rvaW6%2FKH6zhKto%3D",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 11,
+      "inWindow": 11
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1YRXNvMmR0OFBsc2xKOHo4Z084WDkzUEtwQng1Y29XcWR5M1RFQVFHQ3hkMWRFRHMxa2dfT2tZMzF2VUZyX0VZWTVsOGl3djF6S0d3?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1xZW9QTjNaVlR4WG9zdWJqYmRWRVhvOW9hYnA1LXNnV2pmQkZ5bm5uNGU2VWhHVWJXSHlGa1p3R18yTTN5Ukc2czJsdnBQakt3bF9yUGxIcUtkdWpiYlpDUnpCem8zWWlSVkJv?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBkNHZBOW1QbzZ3aVBkVktZOEdaQ1lqT2hKSnYyTE5aU1F0LUhDZVgxcXFiRzlyMHBNbkE0WFpTQzg0TFlCTHFxQmFMaE5CQnRib3pfY3J0d296MFlvUWJoN3Azb3JONk1vOXc?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zbjFRVjNPUEZQeG1RNWhrb3ZuemVwZXVGRFM5TDBhRVFzZE9mUEFDblJoTld4NEQzaE9zVE5kTlM3Z2kwa3hWSHhaQWFXdld2MVYzd01YZU5XeVhscWEtRg?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9MRlhqUVRtdEFGNzZxR0NyWDBPTl9BdXIzNUtUOHN6YWNHQXFQRWE5WV8zaWEwTHYwNnBsU0pGbWQ5TGdsNlRzcm1ldk1LZmY4NFJpb0VfdGxTWVRK?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBPaTlEYTJrOWtxNmpKQklCRWdkS0NaOWtxMHZkb0RSY1B3dU9fdE03NWNmeVFVV0VrZ3IwUWNJM2R2cmlKLUMtMEJMWERvalV1ZHZtTHY1NHUtWjVuNHhTQUZPMEU3N2Y3UFk4V3pwcVVrQQ?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE04SWNwN2kwakFVSnMxTUZ5WDR3dUVEZEJ2dlRxOFI0WWZiSWljbE9kM0dqenBJNnBGTmRNSXlmUlFsSjI5Y0llSHdhRlRGUERGX2FGMUlxNVN2TU1VN3c?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBPRGZTbFlxQ2FSVnV2cS1DRjdiY1BXZEw2YTRReHdFampKOGJGcTRxTFIxWWdUcHF2OGM5bEY5YnZnTDY3TGJMU2hfTVU?oc=5",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 16,
+      "inWindow": 16
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 4,
+      "sampleDropped": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5vUVNEM2tjRnpiZVRua0c5NHRGSUNZWFhmLXIxZDNlWHdLa0VaS05HenQyZDktbTQyQlNObnQwV2lFNVZoUHNZWGMzWQ?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE13ZlF0T1JUUnpQZUZZN2dVTzVoSVFlU1FrMzVha29ZVjlkNVV1VXBoZ1VRUU5VN3Bob3hEYV94X2ZjRzRmWnl2QUc3V0tOSHc5aXBSQmM4S0ZDSXFGQVUtMEdudw?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5tb2lJSTdqWmtyRWRMQm10MENBNTJpbGVISDR6aTlGLXR3d3NjeUliZzRWT3YtdkFlTWdtczFPXzIweFN2TGNxUjR1SVFVMWwwamYydndFYTFNejNOSF9LTGVlRzByNzdWZWZsZDhkVDA?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5LYXpOZDdnTTlmMW40Y1daWTNOT2M0UFFzVlc3dmhKV3NWN1BsMHZGMlZ0TFpTRjN1ZEppSnQ1Wm5hWGl1RmRQV19mR2RkZDJ1cG43T3Y3QS1qV0E0d2c?oc=5",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 8,
+      "inWindow": 8
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 85,
+      "inWindow": 0
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 2,
+      "inWindow": 2
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 1447,
+      "inWindow": 0
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 26,
+      "inWindow": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 20,
+      "inWindow": 1
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 100,
+      "inWindow": 0
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 20,
+      "inWindow": 2
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 25,
+      "inWindow": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 44,
+      "inWindow": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 929,
+      "inWindow": 1
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/07/qiz-security-raises-19-million-series-a-promising-better-encryption-in-a-time-of-cyber-anxiety/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 20,
+      "inWindow": 11
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.cnbc.com/2026/12/07/amd-china-export-controls-nvidia.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/doj-alice-huang-nvidia-ai-security.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/spacex-shares-trump-accounts.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/tech-trade-volatility-nvidia-falls-bitcoin-bounces-after-nearing-three-year-low.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/binance-ceo-richard-teng-bitcoin-quantum.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 30,
+      "inWindow": 12
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/c84a5ee8-6498-4ff3-a26e-ea8bad804928?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/f5070568-0569-49c6-b226-f4d19dd751e6?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/4ec5a740-74aa-4836-88b4-941e39672ed7?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/fc3f06dc-8c0b-472b-af3a-88be949a088c",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 7
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.cnbc.com/2026/12/07/uncle-nearest-whiskey-fraud-fawn-weaver.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/doj-alice-huang-nvidia-ai-security.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/putin-ukraine-peace-talks-ratcliffe.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/06/us-military-f-16-middle-east-friendly-fire.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/06/chuck-schumer-will-not-seek-reelection-2028.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 30,
+      "inWindow": 11
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 28,
+      "inWindow": 2
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.npr.org/2026/12/07/g-s1-157811/up-first-newsletter-gadi-eisenkot-israel-chuck-schumer-government-shutdown-nvidia-mike-waltz",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/07/nx-s1-6027719/gulf-of-america-trump-alabama-public-radio-wbhm",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/07/nx-s1-6067280/death-penalty-trial-for-gunman-in-buffalo-supermarket-mass-shooting-begins",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/07/nx-s1-6065244/nvidia-ceo-faces-hearing-with-house-intelligence-committee",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/06/nx-s1-6067262/senator-schumer-announces-plans-to-retire",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/06/nx-s1-6065234/politics-chat-huang-hearing-g20-summit-schumers-last-term",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/06/g-s1-157724/senate-democratic-leader-chuck-schumer-says-he-will-not-seek-reelection-in-2028",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 10,
+      "inWindow": 10
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.wsj.com/health/pharma/how-making-a-simple-painkiller-became-a-test-of-europes-industrial-might-6b9624c8?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/opinion/if-we-build-it-keep-it-secret-11a8fd49?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/opinion/is-it-reasonable-to-hope-for-a-rebuilt-gaza-01b40e3f?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/middle-east/israeli-opposition-leader-gambles-on-a-high-stakes-vote-to-oust-netanyahu-0ea12245?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/buyside/personal-finance/banking/best-high-yield-savings-account?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/europe/eu-seeks-european-growth-with-merger-guidelines-revamp-76bb68cb?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/uk/boe-u-k-watchdog-set-out-plans-for-regulating-blockchain-based-assets-4163606a?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/energy-oil/oil-prices-rebound-as-fresh-attacks-renew-middle-east-supply-concerns-21cd4ca3?mod=rss_worldnews",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 71,
+      "inWindow": 21
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/0f2d8ad1-d32e-43dc-a91d-e8649768edce?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/1aa9c0a7-a336-4332-8661-b290ff6da497?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/bcdd712b-0dd4-4293-abfa-90f1380ab106?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/54af2c26-88e7-4e4a-8371-a02648bab32a?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/53c04fed-0a4d-4b1e-b737-631d9b0f51e7?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/e3e021bf-7020-427b-8918-4780b28b7f5a?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/e1e12d8c-a36a-4099-827c-e82fe703abec?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 25
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cje39dnq1lplo?at_medium=RSS&at_campaign=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&at_campaign=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cm9d74128nzpo?at_medium=RSS&at_campaign=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 31,
+      "inWindow": 7
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/lebanese-army-fires-tear-gas-at-hezbollah-supporters?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/economy/2026/12/7/nvidia-investor-sues-board-for-damage-caused-by-rehiring-huang?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/thousands-protest-election-rules-that-favour-the-ruling-party-in-mexico?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/israeli-cruise-ship-faces-pro-palestinian-protests-in-italy?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/7/hezbollah-supporters-block-roads-burn-tyres-as-protests-in-lebanon-persist?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/7/uk-police-probing-packages-sent-to-barracks-ireland-links-suspected?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/7/search-on-for-canadian-pilot-who-crash-landed-in-florida-after-cuba-stunt?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/7/trump-administration-diverts-300m-tiktok-settlement-to-dc-projects?traffic_source=rss",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 25
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 8,
+      "inWindow": 1
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.news.cn/world/20261208/409c03cf80a94697a28c15390fa174d8/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261208/1144327fbd3146b7ae1ae530e2fc8fca/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261208/646eee64d74d4a938436941945d66b7a/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261208/292a53c4deac41489e336e3a9f65397f/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261208/8ee15544573e4528a32f027d98a128aa/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261208/d3aba6cb582345a6b96d5e5ff26398ac/c.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 23,
+      "inWindow": 8
+    },
+    {
+      "id": "minimax-models",
+      "name": "MiniMax",
+      "section": "官方模型发布日志",
+      "url": "https://platform.minimax.io/docs/release-notes/models.md",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 21,
+      "inWindow": 0
+    },
+    {
+      "id": "aihot-originals",
+      "name": "AIHOT",
+      "section": "精选线索 · 原发布方核验",
+      "url": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=50",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 0,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-nvidia",
+      "name": "英伟达",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 52,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-apple",
+      "name": "苹果",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 91,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-tesla",
+      "name": "特斯拉",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001318605.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 121,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-msft",
+      "name": "微软",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 51,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-alibaba",
+      "name": "阿里巴巴",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001577552.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 12,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-amazon",
+      "name": "亚马逊",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001018724.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 53,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-alphabet",
+      "name": "Alphabet",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 28,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-meta",
+      "name": "Meta",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 21,
+      "inWindow": 0
+    },
+    {
+      "id": "cn-company-filings",
+      "name": "上市公司公告",
+      "section": "A 股重点公司",
+      "url": "https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=100&page_index=1&ann_type=A&stock_list=300750,600519,688981,002594,601318,600036,000858,300059,688256",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 13,
+      "inWindow": 0
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "section": "科技快讯",
+      "url": "https://www.ithome.com/rss/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 60,
+      "inWindow": 0
+    },
+    {
+      "id": "meta-ai",
+      "name": "Meta AI",
+      "section": "官方发布",
+      "url": "https://ai.meta.com/blog/",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "400"
+    },
+    {
+      "id": "mistral-news",
+      "name": "Mistral AI",
+      "section": "官方发布",
+      "url": "https://mistral.ai/news/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 100,
+      "inWindow": 0
+    },
+    {
+      "id": "kimi-official",
+      "name": "月之暗面",
+      "section": "Kimi 研究博客",
+      "url": "https://www.kimi.com/blog",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 0,
+      "inWindow": 0
+    }
+  ],
+  "selectionAudit": [
+    {
+      "source": "pbc",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "pbc",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120709010223644/index.html",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "sec",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "sec",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-markets",
+      "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-markets",
+      "url": "https://www.cnbc.com/2026/12/07/kalshi-wants-scotus-to-punt-on-sports-prediction-markets-case.html",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-markets",
+      "url": "https://www.cnbc.com/2026/12/07/china-wealth-succession-common-prosperity.html",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-markets",
+      "url": "https://www.wsj.com/pro/bankruptcy/buyer-of-bankrupt-hospitals-lands-in-bankruptcy-itself-7256e0a1?mod=rss_markets_main",
+      "stage": "published",
+      "kind": "company-event"
+    },
+    {
+      "source": "wsj-markets",
+      "url": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main",
+      "stage": "published",
+      "kind": "company-event"
+    },
+    {
+      "source": "wsj-markets",
+      "url": "https://www.wsj.com/finance/commodities-futures/u-s-stock-indexes-steady-as-23-hour-trade-arrives-9852b1ca?mod=rss_markets_main",
+      "stage": "published",
+      "kind": "company-event"
+    },
+    {
+      "source": "ft-markets",
+      "url": "https://www.ft.com/content/3fc10956-d09c-4292-a029-633850b6dcad?syn-25a6b1a6=1",
+      "stage": "published",
+      "kind": "company-event"
+    },
+    {
+      "source": "ft-markets",
+      "url": "https://www.ft.com/content/0f2d8ad1-d32e-43dc-a91d-e8649768edce?syn-25a6b1a6=1",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "sina-finance",
+      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhyt6716855.shtml",
+      "stage": "published",
+      "kind": "monetary-policy"
+    },
+    {
+      "source": "sina-finance",
+      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhxv3174535.shtml",
+      "stage": "published",
+      "kind": "company-event"
+    },
+    {
+      "source": "sina-finance",
+      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
+      "stage": "published",
+      "kind": "company-event"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwGbJFcT8RhA6dbWj1FjF2f0%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwMC3Z%2BkZ1bxYjlJTYoTDQRs%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwCpJlLq9faGhFRuqLl3swkU%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwD%2FrD7TDJFRUBmeC%2FfH4cTA%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-brokers-us",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE11Z2thRWUyVzNoYi1MWER2WnoxcFZZZG9OWjdXa1hVT2pGeFlnWjh0MDI4Nmx1aUJ3WUZybkg2aElPLXJob2VnM25ROUtUUV96MVhjaTRwR00xTDhsNVJ0YkdnSTR4MzZ5YTBKOXU0cw?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-brokers-us",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ON2c4RlJCUkdubm1rZnpjaFphQjdweThDUVliNEw0TjhnSWIybU4wNWV4d1FaMWtCRUg5Rmx2XzJiMjY2aE1Eek5hNHhLbG5WczBoMHpWdjVIclRlbHFEOG1SaGlBQ1FWVEFRY0ZR?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-brokers-us",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBjSTZjZ1lMN3pQSF9CRXVfQ09ROW93MGN4WVdGLTJtTnZDSUxhMy1QekNHRUN0MmlrdHVUbkdMZGFTWnZMOGMxeHExVGlOQTBIc2NQd0YycExLSnRBa3c?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBRTnR0RG1pQmQ4dkhkVV9LYnU2ZHBaVEpDZFF6MzFzZlJoNTAzOEplaXEzMXl1c3R4V25qVGVQRXZfOXdWS2xaQ3huTnFCbGdyTGxKejNONmlWbDc1cjNjSjhzeE1Fd2lPUUgzMkRma0duRzg?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1COWlhQkJnWTduUkNjNjZOdGZwV1VqZDVoenI2bm9yZ0FsQUdKZkJvRzhTTGcxdS1rQlRvMXZKQUhQUFc1Y1FpX0gycENlVlV2eG1DV0FTOTVNX29Vc3poZXNBaw?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPUzl3VDg2RWdLRXlqQUZlcXlMUnFsMVozc3Q4QVAxZ09aTTJuOEU1T21EUEVhME53QnFOMUtLSTJmOXJDVFh4NkdzSVMwMnF6Ri1ObkhsY2JDdjVMVTFTcjhvUFZQRGRMQzNJMXNFSWRDRHN5UnJjSHZIQWFRX200Tkc2dHU2eFZCVXB0ZQ?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBRNnRlUURqUjVfZllaaTFMTUY0VU9XamdyNTRORHhET1RwU0cybThSaFp4N2t1aGVrUDJSejRZTzBfenRhSzJvR1JvZTh0SHdpNi1ETEY2SXJtTFh1anc?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-morning-brief",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTlBDc3lqMWc5ckFKRmE2NXZNQmdFVVdMRGREbXdNSnVXejl6LW1HYlZKYTBnVm9SUTQzWUdmZzJBMXBFaXNSRmtkQThmN3ZQb3F6M1hKS2J5Y2JYUWt0a3BVT0dnczA4SjlSOElaQ1RHOGphRTA2REM0ZmRRY29zTVdUbnFuRjVKczllYjJpSWZ1WjBjTFNmaFJFVXBIWG9XY1V6YUR3Q2t1b0VjV1hsNFhn?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-morning-brief",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBEbXE3Vy1JbjR6Z2JSUXE2X2dFSDlXTVQtUnFOOWN6WXZVNy0zR0NBUVZVbjVwdnNxV1lWNW1OV0tFQjdrN1NWMnU3dzNNaXlDV28yTnNHLUQ4UTRIblBtTjNkR2VDOHkxbDZyVW1BZktpV2M?oc=5",
+      "stage": "prior-url",
+      "kind": "research"
+    },
+    {
+      "source": "google-ai",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "nvidia",
+      "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "nvidia",
+      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "huggingface",
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-tech",
+      "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-tech",
+      "url": "https://www.cnbc.com/investingclub/2026/12/07/micron-has-become-a-battleground-stock-whats-dividing-bulls-and-bears.html",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-tech",
+      "url": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "ft-us-politics",
+      "url": "https://www.ft.com/content/ec56949f-7365-47e0-bb84-e0f80b5d26d4?syn-25a6b1a6=1",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "ft-us-politics",
+      "url": "https://www.ft.com/content/5170504d-bc1f-4fd8-a5a9-403f7e410b1d?syn-25a6b1a6=1",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "ft-us-politics",
+      "url": "https://www.ft.com/content/e8062af8-e092-423e-8df7-d340ba21d77d",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-politics",
+      "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-politics",
+      "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-politics",
+      "url": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "politico-politics",
+      "url": "https://www.politico.com/video/2026/12/07/progressives-are-waiting-on-aoc-2249070",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "politico-politics",
+      "url": "https://www.politico.com/news/2026/12/06/aoc-senate-2028-01195068",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "npr-politics",
+      "url": "https://www.npr.org/2026/12/07/nx-s1-6067974/trump-wants-to-fund-his-arch-with-tiktok-settlement-money-critics-call-it-illegal",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "npr-politics",
+      "url": "https://www.npr.org/2026/12/07/nx-s1-5946873/what-dsa-backed-lawmakers-might-learn-from-the-rise-of-alexandria-ocasio-cortez",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-world",
+      "url": "https://www.wsj.com/opinion/making-netflix-bail-out-the-bbc-2feb4e49?mod=rss_worldnews",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-world",
+      "url": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-world",
+      "url": "https://www.wsj.com/world/americas/record-breaking-el-nino-unleashes-floods-drought-and-wildfires-across-the-americas-6f6a500b?mod=rss_worldnews",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "ft-world",
+      "url": "https://www.ft.com/content/a8daa3ef-3553-46d1-99c9-f6f2a4e0a32d?syn-25a6b1a6=1",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "ft-world",
+      "url": "https://www.ft.com/content/b1292c0a-b98a-477c-b8b7-45fbc74c1cfa?syn-25a6b1a6=1",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "ft-world",
+      "url": "https://www.ft.com/content/b4581536-da25-4b4d-aef3-615679100f40?syn-25a6b1a6=1",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "bbc-middle-east",
+      "url": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o?at_medium=RSS&at_campaign=rss",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "bbc-middle-east",
+      "url": "https://www.bbc.co.uk/news/articles/c6n839em4570o?at_medium=RSS&at_campaign=rss",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "aljazeera-world",
+      "url": "https://www.aljazeera.com/news/2026/12/7/trump-threatens-ukraine-aid-military-shift-over-budget-row-with-democrats?traffic_source=rss",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "aljazeera-world",
+      "url": "https://www.aljazeera.com/news/2026/12/7/what-does-chuck-schumers-retirement-in-2028-mean-for-democrats?traffic_source=rss",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "mfa",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/jzhsl_673025/202612/t20261207_12074540.shtml",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "xinhua",
+      "url": "https://www.news.cn/world/20261208/4bb0cb68e5ae481ca754f97e8dc1883e/c.html",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "xinhua",
+      "url": "https://www.news.cn/world/20261208/645e04f0d4a641aabe3a73a8e895b817/c.html",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    }
+  ]
+}

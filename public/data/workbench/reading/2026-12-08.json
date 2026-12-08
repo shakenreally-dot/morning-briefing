@@ -11,40 +11,75 @@
       "inputHash": "548c408dfbb40fd07117"
     },
     "4331e57472120afe": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "SpaceX与特斯拉终止合并谈判的核心分歧集中在估值与交易条款，消息公布后特斯拉常规交易股价回落至谈判披露前区间。",
+      "guideSources": [
+        {
+          "name": "CNBC｜SpaceX与特斯拉终止合并谈判报道",
+          "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+          "locator": "terminated discussions regarding a potential merger"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "特斯拉12月7日向美国证监会提交的文件披露，两家公司的特别委员会此前就潜在业务合并展开谈判，但未能就估值等条款达成一致，因此正式终止谈判。SpaceX在另行提交的文件中亦指出价格是终止因素之一，并表示将继续专注执行独立战略与使命。",
+          "sources": [
+            {
+              "name": "CNBC｜双方SEC文件引述",
+              "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+              "locator": "unable to reach agreement on the terms, including among other things, with respect to valuation"
+            }
+          ]
+        },
+        {
+          "text": "知情人士向CNBC透露，谈判一度讨论对特斯拉股票给予10%至30%的溢价，但双方最终未能在此区间内就价格达成一致。两家公司此前原希望在圣诞节前敲定交易条款。",
+          "sources": [
+            {
+              "name": "CNBC｜溢价区间与谈判进度",
+              "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+              "locator": "potential for a premium of 10% to 30%"
+            }
+          ]
+        },
+        {
+          "text": "公告发布后，特斯拉12月7日常规交易下跌10.36%，股价回落至370美元下方，接近马斯克10月在SpaceX财报电话会上披露双方成立特别委员会探讨合并前的交易水平；SpaceX股价当日下跌2.89%。",
+          "sources": [
+            {
+              "name": "CNBC｜股价反应与10月背景",
+              "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+              "locator": "Tesla shares fell 10.36% in regular trading on Monday"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
-      "inputHash": "3efaca81a82cff6d8733"
+      "method": "editor-reviewed",
+      "inputHash": "3e786d5fbad5b4f52562"
     },
     "fb0da6c74acf05f7": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.wsj.com/pro/bankruptcy/buyer-of-bankrupt-hospitals-lands-in-bankruptcy-itself-7256e0a1?mod=rss_markets_main",
-      "inputHash": "38d881cdc0522e3324da"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/pro/bankruptcy/buyer-of-bankrupt-hospitals-lands-in-bankruptcy-itself-7256e0a1?mod=rss_markets_main"
     },
     "6bc9227e24e3d41f": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main",
-      "inputHash": "c2b95ce6352857428153"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main"
     },
     "4aa8acb69368f01f": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.ft.com/content/3fc10956-d09c-4292-a029-633850b6dcad?syn-25a6b1a6=1",
-      "inputHash": "691b760781afd6e8a848"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/3fc10956-d09c-4292-a029-633850b6dcad?syn-25a6b1a6=1"
     },
     "68babb10d2d8a98f": {
       "guide": "",
@@ -60,27 +95,24 @@
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
-      "inputHash": "2a8a0a8575179e725efd"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
     },
     "1db277e961ee58c4": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
-      "inputHash": "bd2e8623bd450492b034"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
     },
     "c1161beae27cd07e": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
-      "inputHash": "10c3311cdcf5384f705b"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/"
     },
     "794b346ddc183cfa": {
       "guide": "",
@@ -96,18 +128,16 @@
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
-      "inputHash": "cece9dc90f058b3b3f86"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently"
     },
     "c250125c526b91c7": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
-      "inputHash": "b79e25940e096df0c979"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme"
     },
     "8dd5b5266746a343": {
       "guide": "",
@@ -123,108 +153,213 @@
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.wsj.com/world/americas/record-breaking-el-nino-unleashes-floods-drought-and-wildfires-across-the-americas-6f6a500b?mod=rss_worldnews",
-      "inputHash": "e3c646c407420335bf00"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/world/americas/record-breaking-el-nino-unleashes-floods-drought-and-wildfires-across-the-americas-6f6a500b?mod=rss_worldnews"
     },
     "fe3898283fba0178": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.ft.com/content/b4581536-da25-4b4d-aef3-615679100f40?syn-25a6b1a6=1",
-      "inputHash": "5d3bdcad25d9dd552347"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/b4581536-da25-4b4d-aef3-615679100f40?syn-25a6b1a6=1"
     },
     "5ac08b5bf0c9eb38": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews",
-      "inputHash": "47dc0163eb5d0a90c869"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/opinion/bukele-and-the-failure-of-the-old-order-de0f589c?mod=rss_worldnews"
     },
     "b0031da4b4fcdf1b": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.ft.com/content/b1292c0a-b98a-477c-b8b7-45fbc74c1cfa?syn-25a6b1a6=1",
-      "inputHash": "cd2e75adafc9c1ff2c2f"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/b1292c0a-b98a-477c-b8b7-45fbc74c1cfa?syn-25a6b1a6=1"
     },
     "3bd005e073a2d517": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.wsj.com/opinion/making-netflix-bail-out-the-bbc-2feb4e49?mod=rss_worldnews",
-      "inputHash": "928abc01e59fb763c935"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.wsj.com/opinion/making-netflix-bail-out-the-bbc-2feb4e49?mod=rss_worldnews"
     },
     "e2a8a80aa1cf2b11": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "国会新披露的闭门问询笔录呈现高管证词分歧：黄仁勋称自己很晚才得知叫停对Megaspeed供货，总法律顾问泰特则称自己当时立即通知了黄仁勋。",
+      "guideSources": [
+        {
+          "name": "CNBC｜国会问询笔录报道",
+          "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+          "locator": "contradicted CEO Jensen Huang"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国众议院外交事务委员会及涉华特别委员会12月7日公开的闭门问询笔录显示，黄仁勋12月1日作证谈及英伟达2025年10月叫停向新加坡企业Megaspeed出售芯片一事时称，自己直到“相当晚之后才知情”。",
+          "sources": [
+            {
+              "name": "CNBC｜黄仁勋12月1日证词",
+              "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+              "locator": "I didn't know until later, quite a bit later, in fact"
+            }
+          ]
+        },
+        {
+          "text": "英伟达总法律顾问蒂姆·泰特在次日闭门作证时给出了相反说法。泰特表示，2025年10月Megaspeed拒绝英伟达进入其马来西亚设施开展合规核查后，他亲自下令叫停供货，并“立即”通知了黄仁勋，且黄仁勋当时“完全没有抵触”，接受了该决定。",
+          "sources": [
+            {
+              "name": "CNBC｜蒂姆·泰特证词",
+              "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+              "locator": "he informed Huang \"right away\""
+            }
+          ]
+        },
+        {
+          "text": "CNBC报道指出，两名高管证词的时间线矛盾预计将引发国会进一步追问。黄仁勋定于周四出席众议院情报委员会闭门听证会，此前国会启动相关质询与围绕先进芯片出口管制执法的争议有关。",
+          "sources": [
+            {
+              "name": "CNBC｜后续情报委员会听证安排",
+              "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+              "locator": "appears Thursday behind closed doors at the House Intelligence Committee"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
-      "inputHash": "601708b6cbf84d9adf5b"
+      "method": "editor-reviewed",
+      "inputHash": "36cbbc5c3a5111695f3b"
     },
     "1b4579bf1534eb05": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.ft.com/content/a8daa3ef-3553-46d1-99c9-f6f2a4e0a32d?syn-25a6b1a6=1",
-      "inputHash": "d47244261986e5239cc8"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.ft.com/content/a8daa3ef-3553-46d1-99c9-f6f2a4e0a32d?syn-25a6b1a6=1"
     },
     "2c91cd0bb39823e3": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "重点区分公开和解文本与实际入账路径：公开协议只写明汇入美国财政部，而司法部发言人向媒体证实首笔3亿美元进入国家公园管理局捐款账户。",
+      "guideSources": [
+        {
+          "name": "CNBC｜TikTok和解款用途报道",
+          "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
+          "locator": "National Park Service account"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "美国总统特朗普12月7日为计划使用TikTok隐私诉讼和解款在华盛顿特区兴建凯旋门辩护，称自己有权将其用于改善华盛顿市容。此前《纽约时报》报道称，特朗普政府已将3亿美元TikTok和解款引向其在首都的建设项目。",
+          "sources": [
+            {
+              "name": "CNBC｜特朗普回应与纽时报道",
+              "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
+              "locator": "entitled to use it for the enhancement of Washington"
+            }
+          ]
+        },
+        {
+          "text": "美国司法部信息显示，TikTok及其母公司字节跳动与关联实体已于8月同意支付最高4亿美元，以和解涉及儿童隐私法的诉讼，其中3亿美元需立即支付，另1亿美元取决于法院是否撤销此前的一项同意令。",
+          "sources": [
+            {
+              "name": "CNBC｜8月4亿美元和解结构",
+              "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
+              "locator": "agreed in August to pay up to  million"
+            }
+          ]
+        },
+        {
+          "text": "司法部发言人告诉《纽约时报》，谈判期间TikTok同意将首笔付款汇入国家公园管理局用于募集捐款的账户，该账户可支持白宫宴会厅和凯旋门等项目；但公开提交的和解协议仅写明款项汇往美国财政部。民主党议员此前已致函要求政府披露9月存入该账户的3.45亿美元来源及用途。",
+          "sources": [
+            {
+              "name": "CNBC｜账户流向与国会质询",
+              "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
+              "locator": " million deposited into a National Park Service donations account"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
-      "inputHash": "3f54cc051a461a4c4cd8"
+      "method": "editor-reviewed",
+      "inputHash": "d515ae07810a3b6e14c1"
     },
     "99aa42efd920fcb4": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
-      "inputHash": "9c7d44b085df727321a1"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/"
     },
     "b4f79ff3399cb79c": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://www.cnbc.com/investingclub/2026/12/07/micron-has-become-a-battleground-stock-whats-dividing-bulls-and-bears.html",
-      "inputHash": "bea2ea4180cf6137265a"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://www.cnbc.com/investingclub/2026/12/07/micron-has-become-a-battleground-stock-whats-dividing-bulls-and-bears.html"
     },
     "25e08989eeb469a0": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "争议焦点回到2019年英伟达69亿美元收购Mellanox时的反垄断审查条款，国会正核查该非公开承诺与后续芯片出口管制的关联。",
+      "guideSources": [
+        {
+          "name": "TechCrunch｜Mellanox非公开协议报道",
+          "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+          "locator": "nonpublic agreement is attracting new scrutiny"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "上周接受美国国会议员质询时，英伟达CEO黄仁勋称公司与中国监管机构之间的安排并非“秘密”，而是“非公开协议”。TechCrunch报道称，该协议因涉及潜在出口管制问题正受到新一轮审视。",
+          "sources": [
+            {
+              "name": "TechCrunch｜黄仁勋国会表述",
+              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+              "locator": "a non-public agreement"
+            }
+          ]
+        },
+        {
+          "text": "该协议源于2019年英伟达以69亿美元收购以色列高速网络设备商Mellanox的交易。报道称，中国反垄断监管机构当时要求英伟达同意若干非公开条款以确保中国企业可继续获得InfiniBand相关网络技术，其中一项关键条款约定不将Mellanox的核心技术迁往美国。",
+          "sources": [
+            {
+              "name": "TechCrunch｜2019年收购与条款内容",
+              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+              "locator": "acquire Mellanox in a .9 billion deal"
+            }
+          ]
+        },
+        {
+          "text": "报道指出，中国AI实验室DeepSeek在2024年使用获批出口的英伟达H800芯片及不足600万美元训练预算推出V3模型时，曾表示其训练过程用到了受该协议约束的相关网络互连技术。",
+          "sources": [
+            {
+              "name": "TechCrunch｜DeepSeek V3训练背景",
+              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+              "locator": "training cost of just under  million"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-      "inputHash": "3178a640c2d32aa582c9"
+      "method": "editor-reviewed",
+      "inputHash": "8757442a17489d7b849e"
     },
     "f4bbeef1469b43de": {
       "guide": "",
       "bodyType": "limited",
       "paragraphs": [],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
-      "sourceUrl": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
-      "inputHash": "3e3a4f13cc96c1cd2a55"
+      "limitation": "本站尚未完成这条报道的独立正文编订。",
+      "sourceUrl": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/"
     },
     "075cc3f369a801c8": {
       "guide": "",
@@ -236,13 +371,51 @@
       "inputHash": "d0ca8fdc3353de501d39"
     },
     "c196c52ed16f5a7b": {
-      "guide": "",
-      "bodyType": "limited",
-      "paragraphs": [],
+      "guide": "133国在约旦死海会议重申既有国际人道法义务而非另起新约，报道同时点明缅甸与以色列拒绝签署。",
+      "guideSources": [
+        {
+          "name": "半岛电视台｜约旦会议人道宣言报道",
+          "url": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
+          "locator": "Ministers, heads of government and other officials from 133 states"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "来自133个国家的部长、政府首脑及其他官员12月7日在约旦死海地区举行的“战争中维护人性高级别会议”上通过《战争中维护人性宣言》，声明当代武装冲突造成的人员代价与大范围破坏已达到“不可容忍”的程度。",
+          "sources": [
+            {
+              "name": "半岛电视台｜133国通过宣言",
+              "url": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
+              "locator": "The Declaration on Preserving Humanity in War was adopted"
+            }
+          ]
+        },
+        {
+          "text": "宣言强调，人道主义保护必须“毫无例外地覆盖所有受武装冲突与占领影响的人群”，包括平民、伤员和战俘；签署方同时重申依据《联合国宪章》和平解决争端、应对武装冲突根源并支持恢复与和解的承诺。",
+          "sources": [
+            {
+              "name": "半岛电视台｜宣言核心条款",
+              "url": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
+              "locator": "must reach, without exception, all people affected by armed conflict and occupation"
+            }
+          ]
+        },
+        {
+          "text": "主持开幕式的约旦国王阿卜杜拉二世表示，会议并非重新撰写国际人道法，而是敦促落实业已成文的规则，且所有平民与人道救援人员在战时均须受到保护。半岛电视台报道同时指出，缅甸和以色列拒绝支持该宣言。",
+          "sources": [
+            {
+              "name": "半岛电视台｜阿卜杜拉二世致辞与未签署方",
+              "url": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
+              "locator": "Myanmar, Israel refuse to back declaration"
+            }
+          ]
+        }
+      ],
       "byline": "晨间简报编辑部",
-      "limitation": "现有公开来源尚不足以核对完整正文。",
       "sourceUrl": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
-      "inputHash": "ba26070ab4554b31bc9b"
+      "method": "editor-reviewed",
+      "inputHash": "26b3a8d96c1b083c33db"
     }
   }
 }

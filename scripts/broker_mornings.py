@@ -411,7 +411,7 @@ def edited_rows(excerpts, config):
         {"i": i, "机构": excerpt.broker, "晨会小节": excerpt.title, "正文": excerpt.evidence[:3200]}
         for i, excerpt in enumerate(chosen)
     ]
-    output = call_llm_json(config, SYSTEM, json.dumps(source_material, ensure_ascii=False), timeout=75) or {}
+    output = call_llm_json(config, SYSTEM, json.dumps(source_material, ensure_ascii=False), timeout=120) or {}
     raw = output.get("items")
     if not isinstance(raw, list):
         return []

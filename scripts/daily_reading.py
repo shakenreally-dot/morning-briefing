@@ -442,7 +442,7 @@ def generate(config: tuple, stories: list[tuple[dict, list[dict]]], *, on_unavai
             delay = retry_after
 
         response = call_llm_json(
-            config, system, json.dumps(data, ensure_ascii=False), timeout=40, on_unavailable=note_failure,
+            config, system, json.dumps(data, ensure_ascii=False), timeout=120, on_unavailable=note_failure,
         )
         rows = response.get(key) if isinstance(response, dict) else None
         if not isinstance(rows, list) and on_unavailable:
