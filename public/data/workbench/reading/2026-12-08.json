@@ -1137,21 +1137,24 @@
       "method": "editor-reviewed"
     },
     "25e08989eeb469a0": {
+      "detailUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+      "originalUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+      "sourceName": "TechCrunch：AI",
       "bodyBlocks": [
         {
           "kind": "image",
           "photo": {
-            "alt": "",
-            "caption": "",
-            "credit": "TechCrunch：AI",
-            "height": 800,
+            "url": "https://techcrunch.com/wp-content/uploads/2025/01/GettyImages-2192215566.jpg?resize=1200,800",
+            "src": "https://techcrunch.com/wp-content/uploads/2025/01/GettyImages-2192215566.jpg?resize=1200,800",
             "kind": "photo",
+            "caption": "",
+            "alt": "",
+            "credit": "TechCrunch：AI",
+            "sourceUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
             "rightsLabel": "AIHOT 站内正文配图授权",
             "rightsUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
-            "sourceUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-            "src": "https://techcrunch.com/wp-content/uploads/2025/01/GettyImages-2192215566.jpg?resize=1200,800",
-            "url": "https://techcrunch.com/wp-content/uploads/2025/01/GettyImages-2192215566.jpg?resize=1200,800",
-            "width": 1200
+            "width": 1200,
+            "height": 800
           },
           "sources": [
             {
@@ -1196,13 +1199,13 @@
         },
         {
           "kind": "paragraph",
+          "text": "中国反垄断监管机构要求英伟达同意若干非公开条款，以确保中国企业仍能获得相关技术，否则不会批准这笔交易。其中一项条款尤其规定，Mellanox的关键技术不得转移至美国，因为美国监管机构可能会借此阻止其网络技术出口到海外。",
           "links": [
             {
               "text": "规定",
               "url": "https://www.reuters.com/legal/litigation/nvidia-agreed-keep-key-tech-outside-us-secure-chinas-approval-mellanox-deal-2026-12-03/"
             }
           ],
-          "text": "中国反垄断监管机构要求英伟达同意若干非公开条款，以确保中国企业仍能获得相关技术，否则不会批准这笔交易。其中一项条款尤其规定，Mellanox的关键技术不得转移至美国，因为美国监管机构可能会借此阻止其网络技术出口到海外。",
           "sources": [
             {
               "name": "AIHOT",
@@ -1213,13 +1216,13 @@
         },
         {
           "kind": "paragraph",
+          "text": "这份协议确实起了作用，至少对DeepSeek而言如此。这家中国AI实验室在2024年致力于打造可与ChatGPT抗衡的模型。其V3模型发布时，成为开放权重模型发展史上的重要时刻，Andrej Karpathy称它是“以玩笑般的预算训练出的前沿级大语言模型”。",
           "links": [
             {
               "text": "称",
               "url": "https://x.com/karpathy/status/1872362712958906460?lang=en"
             }
           ],
-          "text": "这份协议确实起了作用，至少对DeepSeek而言如此。这家中国AI实验室在2024年致力于打造可与ChatGPT抗衡的模型。其V3模型发布时，成为开放权重模型发展史上的重要时刻，Andrej Karpathy称它是“以玩笑般的预算训练出的前沿级大语言模型”。",
           "sources": [
             {
               "name": "AIHOT",
@@ -1241,13 +1244,13 @@
         },
         {
           "kind": "paragraph",
+          "text": "在一份介绍DeepSeek V3构建方式的报告中，研究人员描述了如何配置InfiniBand网络系统，以弥补H800芯片在GPU间带宽上的不足。“为弥补这一点，每个节点配备八块400G InfiniBand（IB）CX7网卡，增强横向扩展能力以缓解带宽缺口，”他们写道。",
           "links": [
             {
               "text": "他们写道",
               "url": "https://dl.acm.org/doi/10.1145/3695053.3731412"
             }
           ],
-          "text": "在一份介绍DeepSeek V3构建方式的报告中，研究人员描述了如何配置InfiniBand网络系统，以弥补H800芯片在GPU间带宽上的不足。“为弥补这一点，每个节点配备八块400G InfiniBand（IB）CX7网卡，增强横向扩展能力以缓解带宽缺口，”他们写道。",
           "sources": [
             {
               "name": "AIHOT",
@@ -1258,13 +1261,13 @@
         },
         {
           "kind": "paragraph",
+          "text": "换句话说，不受限制的Mellanox技术似乎让中国实验室得以绕开英伟达芯片销售的限制。CBS News最先报道了Mellanox交易与DeepSeek使用InfiniBand网络技术之间的关联。英伟达未回应TechCrunch的置评请求。",
           "links": [
             {
               "text": "最先报道",
               "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/?ftag=CNM-00-10aab7e&linkId=1051683647"
             }
           ],
-          "text": "换句话说，不受限制的Mellanox技术似乎让中国实验室得以绕开英伟达芯片销售的限制。CBS News最先报道了Mellanox交易与DeepSeek使用InfiniBand网络技术之间的关联。英伟达未回应TechCrunch的置评请求。",
           "sources": [
             {
               "name": "AIHOT",
@@ -1275,13 +1278,13 @@
         },
         {
           "kind": "paragraph",
+          "text": "显然，美国芯片出口管制体系还存在其他可以说更大的漏洞。直到上个月，中国实验室仍能远程访问美国最先进的芯片，所用数据中心建在东南亚周边，尤其是马来西亚。还有报道称，先进的英伟达GPU可能被转运，从看似合法的买家流入中国数据中心。",
           "links": [
             {
               "text": "转运",
               "url": "https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang"
             }
           ],
-          "text": "显然，美国芯片出口管制体系还存在其他可以说更大的漏洞。直到上个月，中国实验室仍能远程访问美国最先进的芯片，所用数据中心建在东南亚周边，尤其是马来西亚。还有报道称，先进的英伟达GPU可能被转运，从看似合法的买家流入中国数据中心。",
           "sources": [
             {
               "name": "AIHOT",
@@ -1292,13 +1295,13 @@
         },
         {
           "kind": "paragraph",
+          "text": "上个月发表的一项针对中国前沿开放权重大语言模型的分析发现，大多数模型的痕迹特征表明，它们至少有一部分训练使用了英伟达先进的GB200芯片。",
           "links": [
             {
               "text": "发表",
               "url": "https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-jensen/"
             }
           ],
-          "text": "上个月发表的一项针对中国前沿开放权重大语言模型的分析发现，大多数模型的痕迹特征表明，它们至少有一部分训练使用了英伟达先进的GB200芯片。",
           "sources": [
             {
               "name": "AIHOT",
@@ -1309,13 +1312,13 @@
         },
         {
           "kind": "paragraph",
+          "text": "当您通过我们文章中的链接购买时，我们可能会获得少量佣金。这不会影响我们的编辑独立性。",
           "links": [
             {
               "text": "我们可能会获得少量佣金",
               "url": "https://techcrunch.com/techcrunch-affiliate-monetization-standards/"
             }
           ],
-          "text": "当您通过我们文章中的链接购买时，我们可能会获得少量佣金。这不会影响我们的编辑独立性。",
           "sources": [
             {
               "name": "AIHOT",
@@ -1325,16 +1328,13 @@
           ]
         }
       ],
-      "bodyLanguage": "zh",
-      "detailUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
       "guide": "TechCrunch 报道，Nvidia CEO 黄仁勋在国会质询时承认与中国政府存在一份非公开协议，该协议因可能涉及出口管制违规而受到新审视。2019 年 Nvidia 以 69 亿美元收购 Mellanox 时，中国反垄断监管方要求其承诺不将关键技术转移到美国。",
-      "licenseEvidenceLocator": "正文 · AI 翻译",
-      "licenseEvidenceUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
-      "licenseName": "AIHOT 站内正文授权",
-      "originalUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-      "readingKind": "aihot-translation",
       "reason": "报道梳理了 Nvidia 与中国监管的条款细节和 DeepSeek 论文证据，读者可借此理解出口限制在网络层面为何被绕开。",
-      "sourceName": "TechCrunch：AI",
+      "bodyLanguage": "zh",
+      "readingKind": "aihot-translation",
+      "licenseName": "AIHOT 站内正文授权",
+      "licenseEvidenceUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+      "licenseEvidenceLocator": "正文 · AI 翻译",
       "translationByline": "AIHOT · AI 翻译",
       "upstreamOriginalUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs/original",
       "guideSources": [
@@ -1657,6 +1657,58 @@
       "byline": "晨间简报编辑部",
       "sourceUrl": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews",
       "method": "editor-reviewed"
+    },
+    "0c6c7c38dd918386": {
+      "guide": "住房市场走弱、失业率上升，为什么澳大利亚央行仍维持利率？委员会在12月声明中给出了对物价回落时间的判断。",
+      "guideSources": [
+        {
+          "name": "澳大利亚储备银行货币政策委员会",
+          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+          "locator": "Financial conditions are restrictive"
+        }
+      ],
+      "bodyType": "synthesis",
+      "paragraphs": [
+        {
+          "text": "年初以来的加息已经传导到澳大利亚住房市场，就业也比央行预想的更快转弱。物价却还没跟着降温。中东冲突推高的燃料成本正传到其他商品和服务，企业向央行反映，有的已经提价，有的还在考虑提价。",
+          "sources": [
+            {
+              "name": "澳大利亚储备银行货币政策委员会",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "Liaison indicates that many firms"
+            },
+            {
+              "name": "澳大利亚储备银行货币政策委员会",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "The unemployment rate has risen"
+            }
+          ]
+        },
+        {
+          "text": "12月8日，澳大利亚储备银行货币政策委员会一致决定，将现金利率目标维持在4.85%。委员会预计，通胀在2027年大部分时间仍会高于3%，到当年年底才有望回到2%至3%目标区间的上沿。委员会认为，利率还要在一段时间内保持足以抑制需求的水平。",
+          "sources": [
+            {
+              "name": "澳大利亚储备银行货币政策委员会",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "leave the cash rate target unchanged"
+            },
+            {
+              "name": "澳大利亚储备银行货币政策委员会",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "top of the 2–3 per cent target band"
+            },
+            {
+              "name": "澳大利亚储备银行货币政策委员会",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "policy decision was unanimous"
+            }
+          ]
+        }
+      ],
+      "byline": "晨间简报编辑部",
+      "sourceUrl": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+      "method": "editor-reviewed",
+      "inputHash": "9a6716fa32790f3616fa"
     },
     "f8213c73989e8b51": {
       "guide": "12月7日的中央政治局会议讨论2027年经济工作，将完善资本市场稳市机制写入部署。报道同时引述了经济学家对这项表述的解释。",
@@ -2321,7 +2373,8 @@
             }
           ]
         }
-      ]
+      ],
+      "inputHash": "6726d034b4d0f67528ea"
     },
     "65b805824e9682bd": {
       "detailUrl": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
@@ -2379,6 +2432,12 @@
         }
       ],
       "guide": "Anthropic 的 Ado Kukic 介绍 Claude Code 新的 advisor 功能：用户指定顾问模型，Claude 在选择方案前、同一错误反复出现时、说 done 之前等时机调用它，顾问能看到完整对话和工具调用结果并返回建议；若建议与证据冲突，Claude 会说明而不盲从。",
+      "guideLinks": [
+        {
+          "text": "Anthropic",
+          "url": "https://aihot.news/topics/anthropic"
+        }
+      ],
       "reason": "作者以第一手身份介绍 Claude Code 的 advisor 功能，给出了触发时机、缓存细节和具体命令用法，可迁移到日常编码流程。",
       "bodyLanguage": "zh",
       "readingKind": "aihot-translation",
@@ -2442,12 +2501,7 @@
           ]
         }
       ],
-      "guideLinks": [
-        {
-          "text": "Anthropic",
-          "url": "https://aihot.news/topics/anthropic"
-        }
-      ]
+      "inputHash": "7fdbfa5d218366c8b6c0"
     },
     "4b23805ea1fdd8ab": {
       "detailUrl": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
@@ -2467,6 +2521,16 @@
         }
       ],
       "guide": "蚂蚁百灵开源 Ling-3.2-flash，原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，支持 1M token 上下文窗口。该模型在 Artificial Analysis Intelligence Index v5.0.2 得分 33，较 Ling-3.1-flash-1019 的 30 分提升 3 分。",
+      "guideLinks": [
+        {
+          "text": "Ling-3.2-flash",
+          "url": "https://aihot.news/leaderboard/ling-3-2-flash"
+        },
+        {
+          "text": "Ling-3.1-flash-1019",
+          "url": "https://aihot.news/leaderboard/ling-3-1-flash-1019"
+        }
+      ],
       "reason": "官方开源原生多模态 MoE 模型，给出参数结构、上下文窗口和基准提升幅度，便于评估端侧与长文本部署选择。",
       "bodyLanguage": "zh",
       "readingKind": "aihot-translation",
@@ -2475,6 +2539,10 @@
       "licenseEvidenceLocator": "正文 · AI 翻译",
       "translationByline": "AIHOT · AI 翻译",
       "upstreamOriginalUrl": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p/original",
+      "relatedStory": {
+        "title": "蚂蚁开源Ling-3.2-flash多模态模型，获vLLM首日支持",
+        "url": "https://aihot.news/story/b7024071-4a7b-41c1-b807-bf9267d33cb7"
+      },
       "guideSources": [
         {
           "name": "AIHOT",
@@ -2500,66 +2568,1340 @@
           ]
         }
       ],
-      "guideLinks": [
-        {
-          "text": "Ling-3.2-flash",
-          "url": "https://aihot.news/leaderboard/ling-3-2-flash"
-        },
-        {
-          "text": "Ling-3.1-flash-1019",
-          "url": "https://aihot.news/leaderboard/ling-3-1-flash-1019"
-        }
-      ],
-      "relatedStory": {
-        "title": "蚂蚁开源Ling-3.2-flash多模态模型，获vLLM首日支持",
-        "url": "https://aihot.news/story/b7024071-4a7b-41c1-b807-bf9267d33cb7"
-      }
+      "inputHash": "732273016a7528b0b1ec"
     },
     "a0bc238f53fc8d13": {
+      "detailUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+      "originalUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "sourceName": "GitHub Blog",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "一个耗时一小时的编程任务，可能涉及数百次模型调用。其中大多数都是常规操作：读取文件、运行测试、修复导入。只有少数几次调用决定任务成败。如果每次调用都交给能力最强的模型，常规操作就会让你多花冤枉钱；如果每次都交给高效模型，那些难啃的环节又可能失败。工程上的难点在于，要逐轮区分这两类调用，而且这个判断本身的成本不能超过它省下的钱。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "这正是 GitHub Copilot Fusion 要解决的问题。在独立的 Artificial Analysis Coding Agent Index 上，Copilot Fusion Max 排名第一，每个任务的成本约为 Claude Code 搭配 Claude Opus 5.5（max）的三分之一。在 Terminal-Bench 4.1 上，Copilot Fusion Max 的任务解决率达到 71.2%，比领先的前沿模型 Opus 5.5 和 Fable 5.2 高出 5.4 个百分点，成本却比 Fable 5.2 低 88%，比 Opus 5.5 低 57%。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Copilot Fusion 源自我们的研究预览项目 Project HydraFusion，现已在所有 Copilot 套餐中正式可用。你只需选择一个投入级别（Standard、High 或 Max）。每一轮，Copilot Fusion 都会决定使用哪些模型、它们如何协作，以及每个模型该思考多深。",
+          "links": [
+            {
+              "text": "Project HydraFusion",
+              "url": "https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "该选哪个级别？日常编辑、提问和快速修复用 Fusion Standard；大多数功能开发和调试用 Fusion High；Fusion Max 留给大型重构、迁移或高难度终端任务这类耗时长、多步骤的工作，这些场景下做对比省钱更重要。无论选哪个级别，Copilot Fusion 都会逐轮自适应，简单的步骤依然保持低成本。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "每轮一个工作流",
+          "links": [
+            {
+              "text": "每轮一个工作流",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#one-workflow-per-turn"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "在智能体编程中，解决你的问题的最佳方案可能不止用一个模型。Copilot Fusion 不会为每个提示词只挑一个模型，而是挑选一套方案：一种工作流模式，再加上其中每个角色所用的模型和推理投入。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Single（单模型）：由一个模型处理这一轮。大多数轮次到此为止。",
+            "Cascade（级联）：先由高效模型尝试完成任务，再由一个只读评审模型给结果打 1 到 5 分。3 分及以上就采纳草稿；低于 3 分则把工作交给更强的模型修复。",
+            "Critique（评审）：一个模型起草，最多三个来自不同模型家族的评审者审阅草稿，再由原模型修订。"
+          ],
+          "ordered": false,
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "按每个角色的模型和推理投入来算，可能的方案有数万种。投入级别让这个空间变得可控。每个级别由一个成本权重和一组允许的方案构成：Fusion Standard 只允许少数几种高效方案，Fusion High 是折中的中间档，Fusion Max 则开放 150 多种方案，包括以最高推理投入运行的最强模型。在一个级别内，Copilot Fusion 会评估这一轮的需求，沿着有序的决策表选出方案。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/diagram.png",
+            "src": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/diagram.png",
+            "kind": "photo",
+            "caption": "Diagram showing how your prompt flows from routing to orchestrating to either single, cascade, or critique in Copilot Fusion. Then it ends in result.",
+            "alt": "Diagram showing how your prompt flows from routing to orchestrating to either single, cascade, or critique in Copilot Fusion. Then it ends in result.",
+            "credit": "GitHub Blog",
+            "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh"
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "图 1. Copilot Fusion 的工作方式：路由评估这一轮需要什么，再由该投入级别的决策表为每个角色选定工作流、模型和推理投入。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "切换模型是有代价的",
+          "links": [
+            {
+              "text": "切换模型是有代价的",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#switching-models-has-a-price"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "各提供商都会缓存每个模型处理过的对话，缓存读取的计费约为全新价格的一成。把一段长会话换到另一个模型上，整个历史都会被重新计费。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "多模型系统里有一项隐性成本，就是提示词缓存。我们早期的遥测数据显示，对某一个模型家族来说，同模型轮次中只有约十分之一能命中完整缓存；而该模型单独运行时，这一比例接近十分之九。原因在于，任务在不同角色之间流转时，对话前缀发生了变化。这让缓存稳定性成了一条设计约束：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            "由一个根模型掌管对话。评审和批评模型只阅读工作内容并返回反馈，不接管主上下文。",
+            "默认保持不变。面对后续轮次，Copilot Fusion 会优先选择最接近的方案，保留当前的根模型和工作流形态。在一次线上实验中，默认保留根模型使根模型切换的轮次占比从 52% 降到 37%。",
+            "只在划算时才切换。切换的代价随历史长度和当前模型缓存的“热度”上升。只有当任务确实发生了变化——比如从快速修复变成跨模块重构——Copilot Fusion 才会重新路由，否则保持不动。"
+          ],
+          "ordered": false,
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "基于整段对话而非仅最后一条消息来做路由，效果确实不同。在 Copilot CLI 的一次线上路由实验中，在会话过程中结合用户近期消息重新检查任务，相比每个会话只路由一次，用户流失率降低了 10.5%，代价是成本高出 7%。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Copilot Fusion Max 在 Artificial Analysis 指数上的缓存命中率达到 95%，在排名前五的智能体中并列最佳，尽管它会在模型之间转移工作。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "为生产环境而打造",
+          "links": [
+            {
+              "text": "为生产环境而打造",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#built-for-production"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "路由策略必须在真实工作负载下、在大规模场景中站得住脚。以下几项选择让 Copilot Fusion 保持可靠：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            "策略即数据。每个努力级别的决策表都是一个带版本的文件，启动时会依据已知的能力维度、阈值、模式和模型进行校验。我们发布和回滚策略变更无需改动代码，而且每次路由决策都带有标记，因此能看出是哪条规则被触发。",
+            "感知健康状态的方案。在方案下发之前，其中的每个模型都会对照用户的访问权限、端点可用性以及实时健康信号（如错误率和容量）进行检查。如果级联方案或评审方案中有模型不健康，请求不会失败，而是回退到一个由微调排序器选出的健康模型，该排序器会权衡任务需求与各模型的优势和成本。",
+            "管理员控制。管理员决定 Copilot Fusion 可以使用哪些模型，每个方案都遵守这份清单。",
+            "可观测的回退。每个被跳过的模型、每次回退都会被记录和计数，因此即使用户毫无察觉，我们也能看到服务降级的情况。"
+          ],
+          "ordered": false,
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "构建 Copilot Fusion 的经验",
+          "links": [
+            {
+              "text": "构建 Copilot Fusion 的经验",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#what-we-learned-building-copilot-fusion"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "每个设计决策都建立在度量之上。我们基于数万次不同方案下编码任务的智能体运行来制定这些决策，每次运行都记录了任务是否解决以及花费多少。我们还回放了真实的 Copilot 流量，以了解大规模下的成本。每个努力级别都必须在质量和成本上优于上一版策略。其中有三点经验尤为突出：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            "任务长且可验证时，工作流更胜一筹。在终端上执行的长链条、多步骤任务中，我们测到的每一个成本与质量兼顾的最优配置都是多模型工作流。而在多轮对话任务上，没有哪个工作流能胜过最好的单模型。因此 Copilot Fusion 把大多数轮次交给 Single 模式处理，只把级联和评审留给那些“多一道检查就能改变结果”的工作。",
+            "规则覆盖不足的地方，学习收益最大。学习型规划器胜过我们手写规则，主要是在规则把任务派给了能力过弱的模型时。这既告诉了我们该在哪里修规则，也指明了学习下一步会在哪里见效。",
+            "以用户体验为优化目标。有一个学习型路由器离线表现很强，上线后却掉了互动量，因为它的奖励函数忽略了配额影响。现在每个候选策略都必须在真实流量上站得住脚。"
+          ],
+          "ordered": false,
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "独立评测数据",
+          "links": [
+            {
+              "text": "独立评测数据",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#the-independent-numbers"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Artificial Analysis 在自己的基础设施上评测完整的编程智能体（模型加运行框架），调用各智能体公开的客户端。其 Coding Agent Index v2.1 对 Terminal-Bench 4.1、FrontierCode-AA 2.0 和 SWE-Atlas-QnA-AA 等权加权，并在得分旁列出每任务成本（按 API 标价，含缓存）、token 数和耗时。这对编排器很关键：一个调用多个模型的系统，很容易靠多花钱换来质量。",
+          "links": [
+            {
+              "text": "Artificial Analysis",
+              "url": "https://artificialanalysis.ai/agents/coding-agents?routers=true"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Copilot Fusion Max 以 60 分在 17 个智能体中排名第一，且每任务成本在前五名中最低。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "智能体",
+            "指数",
+            "每任务成本",
+            "每任务 token",
+            "每任务耗时"
+          ],
+          "rows": [
+            [
+              "GitHub Copilot Fusion Max",
+              "60",
+              "$4.13",
+              "7.7M",
+              "30 分钟"
+            ],
+            [
+              "Antigravity CLI, Gemini 4 Neon (xhigh)",
+              "59",
+              "$6.86",
+              "13.8M",
+              "31 分钟"
+            ],
+            [
+              "Claude Code, Claude Fable 5.2 (xhigh)",
+              "58",
+              "$15.47",
+              "9.8M",
+              "53 分钟"
+            ],
+            [
+              "Devin Fusion, Claude Opus 5.5 (max) + GPT-6 Luna (high)",
+              "58",
+              "$8.75",
+              "12.4M",
+              "55 分钟"
+            ],
+            [
+              "Claude Code, Claude Opus 5.5 (max)",
+              "58",
+              "$12.61",
+              "15.9M",
+              "66 分钟"
+            ]
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "表 1. Artificial Analysis Coding Agent Index v2.1 排名前五的智能体。来源：Artificial Analysis，2026 年 12 月 4 日。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/AA.png",
+            "src": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/AA.png",
+            "kind": "photo",
+            "caption": "Coding Agent Index vs. cost per task. Copilot Fusion Max is the highest-scoring agent and sits on the Pareto frontier. Source: Artificial Analysis, December 4, 2026.",
+            "alt": "Coding Agent Index vs. cost per task. Copilot Fusion Max is the highest-scoring agent and sits on the Pareto frontier. Source: Artificial Analysis, December 4, 2026.",
+            "credit": "GitHub Blog",
+            "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh"
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "图 2. Coding Agent Index 与每任务成本对比。Copilot Fusion Max 是得分最高的智能体，位于帕累托前沿。来源：Artificial Analysis，2026 年 12 月 4 日。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "与使用 Claude Opus 5.5 (max) 的 Claude Code 相比，Copilot Fusion Max 每任务成本低 67%，token 用量约为一半，耗时不到一半。它的优势来自终端任务，也就是设计所针对的那种长链条、多步骤、可验证的工作。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "在官方 Terminal-Bench 4.1 排行榜上，它以 71.2% 排名第一，领先使用 Claude Opus 5.5 (max) 或 Claude Fable 5.2 (max) 的 Claude Code 5.4 个百分点，总评测成本为 2.0k 美元，而后者分别为 4.7k 和 16.5k 美元。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/TerminalBench.png",
+            "src": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/TerminalBench.png",
+            "kind": "photo",
+            "caption": "Official Terminal-Bench 4.1 leaderboard, top ten agents by resolution rate, with total tokens and evaluation cost. Source: tbench.ai, December 4, 2026.",
+            "alt": "Official Terminal-Bench 4.1 leaderboard, top ten agents by resolution rate, with total tokens and evaluation cost. Source: tbench.ai, December 4, 2026.",
+            "credit": "GitHub Blog",
+            "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh"
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "这种效率优势也延续到了生产环境：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "quote",
+          "text": "“GitHub Copilot Fusion Standard 通过自动为任务选择合适模型，提升了 AT&T 全公司的 token 效率，减少了不必要的开支，并为更高价值的工作保留了容量。”\n—— Hari Pokhrel，AT&T 首席软件工程师",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "试用 Copilot Fusion",
+          "links": [
+            {
+              "text": "试用 Copilot Fusion",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#try-copilot-fusion"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Copilot Fusion 已在所有 Copilot 套餐中提供。更新你的 Copilot 客户端，在模型选择器中选择 Copilot Fusion，再选择一档投入程度。遇到最难的任务时，可以试试 Fusion Max。",
+          "links": [
+            {
+              "text": "Copilot 客户端",
+              "url": "https://docs.github.com/copilot/concepts/models/copilot-fusion#policies-and-availability"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Copilot Fusion 用到的每个模型都会按该模型的标准费率计费。2026 年 12 月 31 日之前，付费 Copilot 套餐可享这些模型费用 30% 的折扣。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "管理员可以控制 Copilot Fusion 能使用哪些模型，也可以把它设为默认。详情见 Copilot Fusion 文档。",
+          "links": [
+            {
+              "text": "Copilot Fusion 文档",
+              "url": "https://docs.github.com/copilot/concepts/models/copilot-fusion"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "欢迎到 GitHub 社区讨论帖 分享你使用 Copilot Fusion 的体验。",
+          "links": [
+            {
+              "text": "GitHub 社区讨论帖",
+              "url": "https://github.com/orgs/community/discussions/211017"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Artificial Analysis 的结果基于截至 2026 年 12 月 4 日的 Coding Agent Index v2.1，评估对象为 GitHub Copilot CLI 中的 Copilot Fusion Max。Terminal-Bench 4.1 的结果基于截至 2026 年 12 月 4 日的 tbench.ai 排行榜。成本按 API 标价计算，不含促销折扣和订阅方案。线上实验结果来自 GitHub Copilot 上的对照实验。随着我们持续改进 Copilot Fusion，结果、模型和产品行为都可能发生变化。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "致谢",
+          "links": [
+            {
+              "text": "致谢",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#acknowledgments"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "感谢 Artificial Analysis 的独立评估，感谢 Terminal-Bench 团队维护公开排行榜，也感谢 GitHub 和 Microsoft 的研究人员、工程师、产品经理和设计师，是他们让 Copilot Fusion 从研究预览走向正式发布。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "认识团队",
+          "links": [
+            {
+              "text": "认识团队",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/#meet-the-team"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Aashna Garg，Code AI 首席应用科学家",
+          "links": [
+            {
+              "text": "Aashna Garg",
+              "url": "https://github.com/aashna"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://blog.github.com/wp-content/uploads/2026/09/2555061.jpeg",
+            "src": "https://blog.github.com/wp-content/uploads/2026/09/2555061.jpeg",
+            "kind": "photo",
+            "caption": "photo of Aashna Garg",
+            "alt": "photo of Aashna Garg",
+            "credit": "GitHub Blog",
+            "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+            "width": 150,
+            "height": 150
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Shengyu Fu，Code AI 应用科学合伙人经理",
+          "links": [
+            {
+              "text": "Shengyu Fu",
+              "url": "https://github.com/shengyfu"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://blog.github.com/wp-content/uploads/2026/09/23369389.jpeg",
+            "src": "https://blog.github.com/wp-content/uploads/2026/09/23369389.jpeg",
+            "kind": "photo",
+            "caption": "photo of Shengyu Fu",
+            "alt": "photo of Shengyu Fu",
+            "credit": "GitHub Blog",
+            "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+            "width": 150,
+            "height": 150
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Carlos Castro，GitHub Copilot 合伙人架构师",
+          "links": [
+            {
+              "text": "Carlos Castro",
+              "url": "https://github.com/carlosscastro"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://blog.github.com/wp-content/uploads/2026/09/21318528.jpeg",
+            "src": "https://blog.github.com/wp-content/uploads/2026/09/21318528.jpeg",
+            "kind": "photo",
+            "caption": "photo of Carlos Castro",
+            "alt": "photo of Carlos Castro",
+            "credit": "GitHub Blog",
+            "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+            "width": 150,
+            "height": 150
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Siddharth Singha Roy，Code AI 二级研究科学家",
+          "links": [
+            {
+              "text": "Siddharth Singha Roy",
+              "url": "https://github.com/sid200026"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://blog.github.com/wp-content/uploads/2026/09/42297087.jpeg",
+            "src": "https://blog.github.com/wp-content/uploads/2026/09/42297087.jpeg",
+            "kind": "photo",
+            "caption": "photo of Siddharth Singha Roy",
+            "alt": "photo of Siddharth Singha Roy",
+            "credit": "GitHub Blog",
+            "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+            "width": 150,
+            "height": 150
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Andy Salerno，GitHub Copilot 首席软件工程师",
+          "links": [
+            {
+              "text": "Andy Salerno",
+              "url": "https://github.com/andysalerno"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://blog.github.com/wp-content/uploads/2026/09/4208418.jpeg",
+            "src": "https://blog.github.com/wp-content/uploads/2026/09/4208418.jpeg",
+            "kind": "photo",
+            "caption": "photo of Andy Salerno",
+            "alt": "photo of Andy Salerno",
+            "credit": "GitHub Blog",
+            "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+            "width": 150,
+            "height": 150
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        }
+      ],
       "guide": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。",
+      "guideLinks": [
+        {
+          "text": "Copilot",
+          "url": "https://aihot.news/topics/microsoft"
+        }
+      ],
+      "reason": "原文给出多模型路由的三种工作流、缓存成本约束和独立榜单数据，读者可以据此评估这套按轮次选模型的编排方法。",
+      "bodyLanguage": "zh",
+      "readingKind": "aihot-translation",
+      "licenseName": "AIHOT 站内正文授权",
+      "licenseEvidenceUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+      "licenseEvidenceLocator": "正文 · AI 翻译",
+      "translationByline": "AIHOT · AI 翻译",
+      "upstreamOriginalUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh/original",
       "guideSources": [
         {
-          "name": "GitHub · Copilot Fusion 发布说明",
-          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-          "locator": "One workflow per turn；Costs use list API pricing"
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+          "locator": "AI 导读"
         }
       ],
-      "bodyType": "synthesis",
+      "guideByline": "AIHOT · AI 导读",
+      "byline": "GitHub Blog",
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "bodyProvider": "aihot",
+      "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
       "paragraphs": [
         {
-          "text": "让 AI 完成一项软件开发任务，过程中可能要读文件、跑测试、处理报错。GitHub 的 Copilot Fusion 会逐步决定用哪个模型。简单的步骤可以交给较省钱的模型，难点可以交给能力更强的模型或再找其他模型复核。",
+          "text": "一个耗时一小时的编程任务，可能涉及数百次模型调用。其中大多数都是常规操作：读取文件、运行测试、修复导入。只有少数几次调用决定任务成败。如果每次调用都交给能力最强的模型，常规操作就会让你多花冤枉钱；如果每次都交给高效模型，那些难啃的环节又可能失败。工程上的难点在于，要逐轮区分这两类调用，而且这个判断本身的成本不能超过它省下的钱。",
           "sources": [
             {
-              "name": "GitHub · Copilot Fusion 发布说明",
-              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-              "locator": "One workflow per turn；Costs use list API pricing"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
             }
           ]
         },
         {
-          "text": "GitHub 将此前的研究预览开放给所有 Copilot 套餐，用户可选三个工作强度。官方列举了三种执行方式：一个模型独立处理、便宜模型先试再升级，以及一个模型起草后请其他模型评阅。",
+          "text": "这正是 GitHub Copilot Fusion 要解决的问题。在独立的 Artificial Analysis Coding Agent Index 上，Copilot Fusion Max 排名第一，每个任务的成本约为 Claude Code 搭配 Claude Opus 5.5（max）的三分之一。在 Terminal-Bench 4.1 上，Copilot Fusion Max 的任务解决率达到 71.2%，比领先的前沿模型 Opus 5.5 和 Fable 5.2 高出 5.4 个百分点，成本却比 Fable 5.2 低 88%，比 Opus 5.5 低 57%。",
           "sources": [
             {
-              "name": "GitHub · Copilot Fusion 发布说明",
-              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-              "locator": "One workflow per turn；Costs use list API pricing"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
             }
           ]
         },
         {
-          "text": "标题中的成本对比来自特定测评。GitHub 给出的条件是 12 月 4 日的 Artificial Analysis 编码智能体榜、命令行里的 Fusion Max，对比对象为启用最高强度 Opus 5.5 的 Claude Code。单项任务成本约为对方三分之一，套餐优惠与促销折扣未计入。",
+          "text": "Copilot Fusion 源自我们的研究预览项目 Project HydraFusion，现已在所有 Copilot 套餐中正式可用。你只需选择一个投入级别（Standard、High 或 Max）。每一轮，Copilot Fusion 都会决定使用哪些模型、它们如何协作，以及每个模型该思考多深。",
           "sources": [
             {
-              "name": "GitHub · Copilot Fusion 发布说明",
-              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-              "locator": "One workflow per turn；Costs use list API pricing"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "该选哪个级别？日常编辑、提问和快速修复用 Fusion Standard；大多数功能开发和调试用 Fusion High；Fusion Max 留给大型重构、迁移或高难度终端任务这类耗时长、多步骤的工作，这些场景下做对比省钱更重要。无论选哪个级别，Copilot Fusion 都会逐轮自适应，简单的步骤依然保持低成本。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "每轮一个工作流",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "在智能体编程中，解决你的问题的最佳方案可能不止用一个模型。Copilot Fusion 不会为每个提示词只挑一个模型，而是挑选一套方案：一种工作流模式，再加上其中每个角色所用的模型和推理投入。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "• Single（单模型）：由一个模型处理这一轮。大多数轮次到此为止。\n• Cascade（级联）：先由高效模型尝试完成任务，再由一个只读评审模型给结果打 1 到 5 分。3 分及以上就采纳草稿；低于 3 分则把工作交给更强的模型修复。\n• Critique（评审）：一个模型起草，最多三个来自不同模型家族的评审者审阅草稿，再由原模型修订。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "按每个角色的模型和推理投入来算，可能的方案有数万种。投入级别让这个空间变得可控。每个级别由一个成本权重和一组允许的方案构成：Fusion Standard 只允许少数几种高效方案，Fusion High 是折中的中间档，Fusion Max 则开放 150 多种方案，包括以最高推理投入运行的最强模型。在一个级别内，Copilot Fusion 会评估这一轮的需求，沿着有序的决策表选出方案。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "图 1. Copilot Fusion 的工作方式：路由评估这一轮需要什么，再由该投入级别的决策表为每个角色选定工作流、模型和推理投入。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "切换模型是有代价的",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "各提供商都会缓存每个模型处理过的对话，缓存读取的计费约为全新价格的一成。把一段长会话换到另一个模型上，整个历史都会被重新计费。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "多模型系统里有一项隐性成本，就是提示词缓存。我们早期的遥测数据显示，对某一个模型家族来说，同模型轮次中只有约十分之一能命中完整缓存；而该模型单独运行时，这一比例接近十分之九。原因在于，任务在不同角色之间流转时，对话前缀发生了变化。这让缓存稳定性成了一条设计约束：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "• 由一个根模型掌管对话。评审和批评模型只阅读工作内容并返回反馈，不接管主上下文。\n• 默认保持不变。面对后续轮次，Copilot Fusion 会优先选择最接近的方案，保留当前的根模型和工作流形态。在一次线上实验中，默认保留根模型使根模型切换的轮次占比从 52% 降到 37%。\n• 只在划算时才切换。切换的代价随历史长度和当前模型缓存的“热度”上升。只有当任务确实发生了变化——比如从快速修复变成跨模块重构——Copilot Fusion 才会重新路由，否则保持不动。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "基于整段对话而非仅最后一条消息来做路由，效果确实不同。在 Copilot CLI 的一次线上路由实验中，在会话过程中结合用户近期消息重新检查任务，相比每个会话只路由一次，用户流失率降低了 10.5%，代价是成本高出 7%。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Copilot Fusion Max 在 Artificial Analysis 指数上的缓存命中率达到 95%，在排名前五的智能体中并列最佳，尽管它会在模型之间转移工作。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "为生产环境而打造",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "路由策略必须在真实工作负载下、在大规模场景中站得住脚。以下几项选择让 Copilot Fusion 保持可靠：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "• 策略即数据。每个努力级别的决策表都是一个带版本的文件，启动时会依据已知的能力维度、阈值、模式和模型进行校验。我们发布和回滚策略变更无需改动代码，而且每次路由决策都带有标记，因此能看出是哪条规则被触发。\n• 感知健康状态的方案。在方案下发之前，其中的每个模型都会对照用户的访问权限、端点可用性以及实时健康信号（如错误率和容量）进行检查。如果级联方案或评审方案中有模型不健康，请求不会失败，而是回退到一个由微调排序器选出的健康模型，该排序器会权衡任务需求与各模型的优势和成本。\n• 管理员控制。管理员决定 Copilot Fusion 可以使用哪些模型，每个方案都遵守这份清单。\n• 可观测的回退。每个被跳过的模型、每次回退都会被记录和计数，因此即使用户毫无察觉，我们也能看到服务降级的情况。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "构建 Copilot Fusion 的经验",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "每个设计决策都建立在度量之上。我们基于数万次不同方案下编码任务的智能体运行来制定这些决策，每次运行都记录了任务是否解决以及花费多少。我们还回放了真实的 Copilot 流量，以了解大规模下的成本。每个努力级别都必须在质量和成本上优于上一版策略。其中有三点经验尤为突出：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "• 任务长且可验证时，工作流更胜一筹。在终端上执行的长链条、多步骤任务中，我们测到的每一个成本与质量兼顾的最优配置都是多模型工作流。而在多轮对话任务上，没有哪个工作流能胜过最好的单模型。因此 Copilot Fusion 把大多数轮次交给 Single 模式处理，只把级联和评审留给那些“多一道检查就能改变结果”的工作。\n• 规则覆盖不足的地方，学习收益最大。学习型规划器胜过我们手写规则，主要是在规则把任务派给了能力过弱的模型时。这既告诉了我们该在哪里修规则，也指明了学习下一步会在哪里见效。\n• 以用户体验为优化目标。有一个学习型路由器离线表现很强，上线后却掉了互动量，因为它的奖励函数忽略了配额影响。现在每个候选策略都必须在真实流量上站得住脚。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "独立评测数据",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Artificial Analysis 在自己的基础设施上评测完整的编程智能体（模型加运行框架），调用各智能体公开的客户端。其 Coding Agent Index v2.1 对 Terminal-Bench 4.1、FrontierCode-AA 2.0 和 SWE-Atlas-QnA-AA 等权加权，并在得分旁列出每任务成本（按 API 标价，含缓存）、token 数和耗时。这对编排器很关键：一个调用多个模型的系统，很容易靠多花钱换来质量。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Copilot Fusion Max 以 60 分在 17 个智能体中排名第一，且每任务成本在前五名中最低。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "智能体 ｜ 指数 ｜ 每任务成本 ｜ 每任务 token ｜ 每任务耗时\nGitHub Copilot Fusion Max ｜ 60 ｜ $4.13 ｜ 7.7M ｜ 30 分钟\nAntigravity CLI, Gemini 4 Neon (xhigh) ｜ 59 ｜ $6.86 ｜ 13.8M ｜ 31 分钟\nClaude Code, Claude Fable 5.2 (xhigh) ｜ 58 ｜ $15.47 ｜ 9.8M ｜ 53 分钟\nDevin Fusion, Claude Opus 5.5 (max) + GPT-6 Luna (high) ｜ 58 ｜ $8.75 ｜ 12.4M ｜ 55 分钟\nClaude Code, Claude Opus 5.5 (max) ｜ 58 ｜ $12.61 ｜ 15.9M ｜ 66 分钟",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "表 1. Artificial Analysis Coding Agent Index v2.1 排名前五的智能体。来源：Artificial Analysis，2026 年 12 月 4 日。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "图 2. Coding Agent Index 与每任务成本对比。Copilot Fusion Max 是得分最高的智能体，位于帕累托前沿。来源：Artificial Analysis，2026 年 12 月 4 日。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "与使用 Claude Opus 5.5 (max) 的 Claude Code 相比，Copilot Fusion Max 每任务成本低 67%，token 用量约为一半，耗时不到一半。它的优势来自终端任务，也就是设计所针对的那种长链条、多步骤、可验证的工作。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "在官方 Terminal-Bench 4.1 排行榜上，它以 71.2% 排名第一，领先使用 Claude Opus 5.5 (max) 或 Claude Fable 5.2 (max) 的 Claude Code 5.4 个百分点，总评测成本为 2.0k 美元，而后者分别为 4.7k 和 16.5k 美元。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "这种效率优势也延续到了生产环境：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "“GitHub Copilot Fusion Standard 通过自动为任务选择合适模型，提升了 AT&T 全公司的 token 效率，减少了不必要的开支，并为更高价值的工作保留了容量。”\n—— Hari Pokhrel，AT&T 首席软件工程师",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "试用 Copilot Fusion",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Copilot Fusion 已在所有 Copilot 套餐中提供。更新你的 Copilot 客户端，在模型选择器中选择 Copilot Fusion，再选择一档投入程度。遇到最难的任务时，可以试试 Fusion Max。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Copilot Fusion 用到的每个模型都会按该模型的标准费率计费。2026 年 12 月 31 日之前，付费 Copilot 套餐可享这些模型费用 30% 的折扣。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "管理员可以控制 Copilot Fusion 能使用哪些模型，也可以把它设为默认。详情见 Copilot Fusion 文档。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "欢迎到 GitHub 社区讨论帖 分享你使用 Copilot Fusion 的体验。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Artificial Analysis 的结果基于截至 2026 年 12 月 4 日的 Coding Agent Index v2.1，评估对象为 GitHub Copilot CLI 中的 Copilot Fusion Max。Terminal-Bench 4.1 的结果基于截至 2026 年 12 月 4 日的 tbench.ai 排行榜。成本按 API 标价计算，不含促销折扣和订阅方案。线上实验结果来自 GitHub Copilot 上的对照实验。随着我们持续改进 Copilot Fusion，结果、模型和产品行为都可能发生变化。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "致谢",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "感谢 Artificial Analysis 的独立评估，感谢 Terminal-Bench 团队维护公开排行榜，也感谢 GitHub 和 Microsoft 的研究人员、工程师、产品经理和设计师，是他们让 Copilot Fusion 从研究预览走向正式发布。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "认识团队",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Aashna Garg，Code AI 首席应用科学家",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Shengyu Fu，Code AI 应用科学合伙人经理",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Carlos Castro，GitHub Copilot 合伙人架构师",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Siddharth Singha Roy，Code AI 二级研究科学家",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Andy Salerno，GitHub Copilot 首席软件工程师",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+              "locator": "正文 · AI 翻译"
             }
           ]
         }
       ],
-      "byline": "晨间简报编辑部",
-      "sourceUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-      "method": "editor-reviewed"
+      "inputHash": "11a0766dd767aaf17a4d"
     },
     "659e4dfa9d3fb8ce": {
       "detailUrl": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
@@ -2858,6 +4200,12 @@
         }
       ],
       "guide": "OpenAI 于周一向联邦法院申请驳回 Tumbler Ridge 校园枪击案引发的诉讼，辩称其没有法律义务向执法部门报告枪手 Van Rootselaar 与 ChatGPT 的互动或其犯罪行为。",
+      "guideLinks": [
+        {
+          "text": "OpenAI",
+          "url": "https://aihot.news/topics/openai"
+        }
+      ],
       "reason": "OpenAI 申请驳回校园枪击诉讼的动议细节和法官拒绝封存 ChatGPT 对话记录的裁定，指向聊天机器人厂商是否负有注意义务这一行业法律问题。",
       "bodyLanguage": "zh",
       "readingKind": "aihot-translation",
@@ -3071,109 +4419,447 @@
           ]
         }
       ],
-      "guideLinks": [
-        {
-          "text": "OpenAI",
-          "url": "https://aihot.news/topics/openai"
-        }
-      ]
+      "inputHash": "5e0830641aeb27f34eb9"
     },
     "4593ff12f3b136f2": {
-      "guide": "Meta 于 12 月 7 日宣布向欧盟成年人开放个人智能体 Muse。 官方列出了 iOS、Android 和网页入口，用户也可以在 WhatsApp 中与它交流。 之前已经在其他市场使用的产品，现在向欧盟 27 个成员国开放。",
+      "detailUrl": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+      "originalUrl": "https://x.com/Muse/status/2129940740986098044",
+      "sourceName": "Muse",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "27 countries, 1 new agent.",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+              "locator": "正文 · 原文"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Muse is now available in the EU 🇪🇺 muse.ai",
+          "links": [
+            {
+              "text": "muse.ai",
+              "url": "https://muse.ai"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+              "locator": "正文 · 原文"
+            }
+          ]
+        }
+      ],
+      "guide": "27 个国家，1 个新智能体。\nMuse 现已在欧盟上线 🇪🇺 muse.ai",
+      "guideLinks": [
+        {
+          "text": "muse.ai",
+          "url": "https://muse.ai"
+        }
+      ],
+      "bodyLanguage": "original",
+      "readingKind": "aihot-original",
+      "licenseName": "AIHOT 站内正文授权",
+      "licenseEvidenceUrl": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+      "licenseEvidenceLocator": "正文 · 原文",
+      "relatedStory": {
+        "title": "Meta 的 Muse 智能体扩展至欧盟与瑞士",
+        "url": "https://aihot.news/story/f1405ab5-c5b4-4152-ad3b-b369c7e786a4"
+      },
       "guideSources": [
         {
-          "name": "Meta · 欧盟上线公告",
-          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
-          "locator": "Available Now；virtual computer"
-        },
-        {
-          "name": "Muse · 上线通知",
-          "url": "https://x.com/Muse/status/2129940740986098044",
-          "locator": "27 countries"
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+          "locator": "AI 导读"
         }
       ],
-      "bodyType": "synthesis",
+      "guideByline": "AIHOT · AI 导读",
+      "byline": "Muse",
+      "upstreamOriginalUrl": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "bodyProvider": "aihot",
+      "sourceUrl": "https://x.com/Muse/status/2129940740986098044",
       "paragraphs": [
         {
-          "text": "Meta 于 12 月 7 日宣布向欧盟成年人开放个人智能体 Muse。官方列出了 iOS、Android 和网页入口，用户也可以在 WhatsApp 中与它交流。之前已经在其他市场使用的产品，现在向欧盟 27 个成员国开放。",
+          "text": "27 countries, 1 new agent.",
           "sources": [
             {
-              "name": "Meta · 欧盟上线公告",
-              "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
-              "locator": "Available Now；virtual computer"
-            },
-            {
-              "name": "Muse · 上线通知",
-              "url": "https://x.com/Muse/status/2129940740986098044",
-              "locator": "27 countries"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+              "locator": "正文 · 原文"
             }
           ]
         },
         {
-          "text": "它可以把一句要求拆成几步。例如，用户授权连接日历后，Muse 可以帮忙安排行程；需要执行重要操作时，先等用户批准。Meta 表示，每个用户的智能体使用独立的云端虚拟电脑处理这些工作，基础功能可免费使用，另有订阅档位。",
+          "text": "Muse is now available in the EU 🇪🇺 muse.ai",
           "sources": [
             {
-              "name": "Meta · 欧盟上线公告",
-              "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
-              "locator": "Available Now；virtual computer"
-            },
-            {
-              "name": "Muse · 上线通知",
-              "url": "https://x.com/Muse/status/2129940740986098044",
-              "locator": "27 countries"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/kwznnzlh7yfhqjwc45u575o69",
+              "locator": "正文 · 原文"
             }
           ]
         }
       ],
-      "byline": "晨间简报编辑部",
-      "sourceUrl": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
-      "method": "editor-reviewed"
+      "inputHash": "49f91209dcb2cb670c35"
     },
     "c5cb875ea43b34f9": {
+      "detailUrl": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+      "originalUrl": "https://allenai.org/blog/weather-downscaling",
+      "sourceName": "Ai2 / Allen Institute for AI",
+      "bodyBlocks": [
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://www.datocms-assets.com/64837/1796660638-ai2-olmoearth-vernier-featured-image-development-v16.png",
+            "src": "https://www.datocms-assets.com/64837/1796660638-ai2-olmoearth-vernier-featured-image-development-v16.png",
+            "kind": "photo",
+            "caption": "",
+            "alt": "",
+            "credit": "Ai2 / Allen Institute for AI",
+            "sourceUrl": "https://allenai.org/blog/weather-downscaling",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+            "width": 2814,
+            "height": 2010
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "2025年1月，帕利塞兹大火在洛杉矶上方燃起，大风穿过陡峭的峡谷、越过山脊。消防队员和住在下方的家庭需要提前知道每一面山坡上的风向会如何变化。六个月前，飓风贝丽尔在休斯顿附近登陆，所有人都在关注它的路径。但沿路径各处的风力并不相同，应急团队必须知道哪些社区会遭遇最强风力、需要最先救援。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "如今的预报做不到这种精细程度。即便是美国国家海洋和大气管理局（NOAA）的高分辨率快速更新模式（HRRR）——美国国家气象局自2014年起逐小时运行的预报——每个3公里见方的网格也只给出一个读数。这样的精度太粗，无法区分一道山脊和旁边的山谷，也无法区分相邻的两个社区。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "我们公开发布的新AI模型Vernier填补了这一空白。它从气象站和卫星数据中学习地形如何塑造局地天气，再用这些知识补全局地细节。它接收NOAA未来两天的预报，将其精细度提升30倍，细化到100米见方的网格，大致相当于一个城市街区的尺度。由此生成覆盖美国本土以及加拿大和墨西哥邻近地区的风、温度和湿度（露点）详细地图。它还会给出多种可能结果而非单一预测，让用户能看到预报的置信区间。",
+          "links": [
+            {
+              "text": "Vernier",
+              "url": "https://github.com/allenai/vernier"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "要得到如此精细的预报，通常意味着运行完整的物理模拟。这既耗时又耗算力，而且在100米尺度上把物理过程算准本身就是一大难题。Vernier用一个AI模型就做到了，我们公开代码和权重，任何人都能基于当前的预报运行它。今天发布的是早期研究版本，但这一尺度的预报可以帮助社区为即将到来的极端天气做好准备，让城市更早预警特定街区的危险高温，也能帮助种植者保护作物免受霜冻。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "下面说说我们是怎么做的。要细化一份预报，模型首先需要了解地表的样子。多数方法使用静态土地覆盖图，制作一次后很少更新。Vernier改用OlmoEarth的年化嵌入，这是我们团队最近发布的。这些嵌入是卫星对地球每一点观测的紧凑摘要，覆盖2017年以来的每一年，相当于地表特征的紧凑表示。事实证明，它们是Vernier最重要的输入。这些嵌入帮助模型学习地表特征如何塑造局地风、温度和露点，从而让预报能在100米网格上反映这些影响。",
+          "links": [
+            {
+              "text": "最近",
+              "url": "https://allenai.org/blog/olmoearth-v1-3"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Vernier还需要真实天气数据来学习。在100米尺度上，真实测量只存在于有气象站的地方，而气象站覆盖的网格不足0.02%。Vernier完全从北美数万个气象站的真实观测中学习，不需要许多其他AI方法训练时所用的昂贵模拟。不过气象站稀疏且分布不均，模型可能把每个站点都拟合得很好，却仍然把站点之间的天气算错。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "为了让 Vernier 的气象图在站点之间保持真实感，我们构建了一个快速的、GPU 原生的、基于物理的降尺度模型，用于处理风（灵感来自美国林务局为野火研究开发的风场模型 WindNinja）、温度和露点。我们的模型先对地形如何改变天气做出初步猜测，Vernier 只学习其中的修正量。最终输出会贴合地形，冷空气下沉进入山谷，风在 Ridges 上增强。Vernier 可以给出一个最佳估计，也可以给出一组可能预报，展示天气可能的变化幅度，并且能快速生成这组预报。",
+          "links": [
+            {
+              "text": "WindNinja",
+              "url": "https://ninjastorm.firelab.org/windninja/"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "直接从站点学习还有一个额外好处。Vernier 能识别偏差，也就是预报容易犯的错误，并加以修正。Vernier 使用恰当评分规则训练，这种方法奖励对不确定性的诚实估计，并且只使用气象站观测数据。因此，这个范围反映的是预报真实的置信程度。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "我们在每边 14.4 公里的瓦片上训练 Vernier，以便高效采样各种地貌和天气系统。为了在更大区域生成预报，我们开发了 Searchlight，这种方法能让每个预报成员在整个区域内保持空间连贯。我们在最大 1,000 × 1,000 公里的区域上测试了 Searchlight，并用它绘制了飓风 Beryl 登陆时的局地风场。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "在训练中从未见过的气象站和月份的测试中，Vernier 将 10 米风速误差降低了一半以上（59%），并将 2 米温度误差降低了 26%、露点误差降低了 38%。这意味着它对某个地点的预报，会远比之前更接近当地气象站的实际测量值。它捕捉邻近地点之间近地面风、温度和露点差异的能力，远远超过 HRRR 和其他基线模型。与 Google DeepMind 的领先 AI 预报系统 WeatherNext3 相比，Vernier 在风和温度上表现更好，露点则不如对方，同时提供了更高分辨率的预报。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Vernier 是我们将 OlmoEarth 用于天气预报的首批应用之一。我们与 Ai2 的气候建模团队密切合作开发了它，探索 OlmoEarth 嵌入如何帮助我们对天气预报进行降尺度。麻省理工学院地球智能实验室、加州大学伯克利分校和波茨坦气候影响研究所的研究人员也做出了贡献。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "如果你研究天气降尺度或从事极端天气工作，我们邀请你运行、研究并根据需要调整 Vernier。欢迎在我们的 演示 中查看实际效果，其中将 Vernier 与 NOAA 的 HRRR 预报并排比较了九个事件，包括 Palisades 火灾、纽约市热浪和飓风 Beryl。",
+          "links": [
+            {
+              "text": "演示",
+              "url": "https://vernier.apps.allenai.org/"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "订阅以每月接收 Ai2 最新动态。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        }
+      ],
       "guide": "Ai2 开源发布 AI 模型 Vernier，把 NOAA 未来两天预报细化 30 倍至 100 米网格，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度和露点地图及置信区间。",
+      "reason": "原文给出 Vernier 的开放权重、100 米分辨率指标和与 HRRR、WeatherNext3 的对比，读者可评估其在极端天气预警中的实际作用。",
+      "bodyLanguage": "zh",
+      "readingKind": "aihot-translation",
+      "licenseName": "AIHOT 站内正文授权",
+      "licenseEvidenceUrl": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+      "licenseEvidenceLocator": "正文 · AI 翻译",
+      "translationByline": "AIHOT · AI 翻译",
+      "upstreamOriginalUrl": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me/original",
       "guideSources": [
         {
-          "name": "Ai2 · Vernier 研究发布",
-          "url": "https://allenai.org/blog/weather-downscaling",
-          "locator": "100-meter squares；early research release"
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+          "locator": "AI 导读"
         }
       ],
-      "bodyType": "synthesis",
+      "guideByline": "AIHOT · AI 导读",
+      "byline": "Ai2 / Allen Institute for AI",
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "bodyProvider": "aihot",
+      "sourceUrl": "https://allenai.org/blog/weather-downscaling",
       "paragraphs": [
         {
-          "text": "同一份天气预报覆盖的区域里，山脊可能有更强的风，低洼处可能更冷。艾伦人工智能研究所发布的 Vernier 利用气象站观测和卫星提供的地表信息，学习地形如何改变局部天气。",
+          "text": "2025年1月，帕利塞兹大火在洛杉矶上方燃起，大风穿过陡峭的峡谷、越过山脊。消防队员和住在下方的家庭需要提前知道每一面山坡上的风向会如何变化。六个月前，飓风贝丽尔在休斯顿附近登陆，所有人都在关注它的路径。但沿路径各处的风力并不相同，应急团队必须知道哪些社区会遭遇最强风力、需要最先救援。",
           "sources": [
             {
-              "name": "Ai2 · Vernier 研究发布",
-              "url": "https://allenai.org/blog/weather-downscaling",
-              "locator": "100-meter squares；early research release"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
             }
           ]
         },
         {
-          "text": "它把美国国家海洋和大气管理局对未来两天的预报细化到边长 100 米的网格，给出美国本土及邻近加拿大、墨西哥地区的风、气温和露点等估计。每个位置还能显示一组可能结果，让读者知道预测有多大不确定性。",
+          "text": "如今的预报做不到这种精细程度。即便是美国国家海洋和大气管理局（NOAA）的高分辨率快速更新模式（HRRR）——美国国家气象局自2014年起逐小时运行的预报——每个3公里见方的网格也只给出一个读数。这样的精度太粗，无法区分一道山脊和旁边的山谷，也无法区分相邻的两个社区。",
           "sources": [
             {
-              "name": "Ai2 · Vernier 研究发布",
-              "url": "https://allenai.org/blog/weather-downscaling",
-              "locator": "100-meter squares；early research release"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
             }
           ]
         },
         {
-          "text": "团队已公开代码与模型权重，把这次发布定位为早期研究版本。网格细化表示可以展示更细的空间差别，某一街区的实况仍需当地观测验证。",
+          "text": "我们公开发布的新AI模型Vernier填补了这一空白。它从气象站和卫星数据中学习地形如何塑造局地天气，再用这些知识补全局地细节。它接收NOAA未来两天的预报，将其精细度提升30倍，细化到100米见方的网格，大致相当于一个城市街区的尺度。由此生成覆盖美国本土以及加拿大和墨西哥邻近地区的风、温度和湿度（露点）详细地图。它还会给出多种可能结果而非单一预测，让用户能看到预报的置信区间。",
           "sources": [
             {
-              "name": "Ai2 · Vernier 研究发布",
-              "url": "https://allenai.org/blog/weather-downscaling",
-              "locator": "100-meter squares；early research release"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "要得到如此精细的预报，通常意味着运行完整的物理模拟。这既耗时又耗算力，而且在100米尺度上把物理过程算准本身就是一大难题。Vernier用一个AI模型就做到了，我们公开代码和权重，任何人都能基于当前的预报运行它。今天发布的是早期研究版本，但这一尺度的预报可以帮助社区为即将到来的极端天气做好准备，让城市更早预警特定街区的危险高温，也能帮助种植者保护作物免受霜冻。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "下面说说我们是怎么做的。要细化一份预报，模型首先需要了解地表的样子。多数方法使用静态土地覆盖图，制作一次后很少更新。Vernier改用OlmoEarth的年化嵌入，这是我们团队最近发布的。这些嵌入是卫星对地球每一点观测的紧凑摘要，覆盖2017年以来的每一年，相当于地表特征的紧凑表示。事实证明，它们是Vernier最重要的输入。这些嵌入帮助模型学习地表特征如何塑造局地风、温度和露点，从而让预报能在100米网格上反映这些影响。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Vernier还需要真实天气数据来学习。在100米尺度上，真实测量只存在于有气象站的地方，而气象站覆盖的网格不足0.02%。Vernier完全从北美数万个气象站的真实观测中学习，不需要许多其他AI方法训练时所用的昂贵模拟。不过气象站稀疏且分布不均，模型可能把每个站点都拟合得很好，却仍然把站点之间的天气算错。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "为了让 Vernier 的气象图在站点之间保持真实感，我们构建了一个快速的、GPU 原生的、基于物理的降尺度模型，用于处理风（灵感来自美国林务局为野火研究开发的风场模型 WindNinja）、温度和露点。我们的模型先对地形如何改变天气做出初步猜测，Vernier 只学习其中的修正量。最终输出会贴合地形，冷空气下沉进入山谷，风在 Ridges 上增强。Vernier 可以给出一个最佳估计，也可以给出一组可能预报，展示天气可能的变化幅度，并且能快速生成这组预报。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "直接从站点学习还有一个额外好处。Vernier 能识别偏差，也就是预报容易犯的错误，并加以修正。Vernier 使用恰当评分规则训练，这种方法奖励对不确定性的诚实估计，并且只使用气象站观测数据。因此，这个范围反映的是预报真实的置信程度。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "我们在每边 14.4 公里的瓦片上训练 Vernier，以便高效采样各种地貌和天气系统。为了在更大区域生成预报，我们开发了 Searchlight，这种方法能让每个预报成员在整个区域内保持空间连贯。我们在最大 1,000 × 1,000 公里的区域上测试了 Searchlight，并用它绘制了飓风 Beryl 登陆时的局地风场。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "在训练中从未见过的气象站和月份的测试中，Vernier 将 10 米风速误差降低了一半以上（59%），并将 2 米温度误差降低了 26%、露点误差降低了 38%。这意味着它对某个地点的预报，会远比之前更接近当地气象站的实际测量值。它捕捉邻近地点之间近地面风、温度和露点差异的能力，远远超过 HRRR 和其他基线模型。与 Google DeepMind 的领先 AI 预报系统 WeatherNext3 相比，Vernier 在风和温度上表现更好，露点则不如对方，同时提供了更高分辨率的预报。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Vernier 是我们将 OlmoEarth 用于天气预报的首批应用之一。我们与 Ai2 的气候建模团队密切合作开发了它，探索 OlmoEarth 嵌入如何帮助我们对天气预报进行降尺度。麻省理工学院地球智能实验室、加州大学伯克利分校和波茨坦气候影响研究所的研究人员也做出了贡献。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "如果你研究天气降尺度或从事极端天气工作，我们邀请你运行、研究并根据需要调整 Vernier。欢迎在我们的 演示 中查看实际效果，其中将 Vernier 与 NOAA 的 HRRR 预报并排比较了九个事件，包括 Palisades 火灾、纽约市热浪和飓风 Beryl。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "订阅以每月接收 Ai2 最新动态。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+              "locator": "正文 · AI 翻译"
             }
           ]
         }
       ],
-      "byline": "晨间简报编辑部",
-      "sourceUrl": "https://allenai.org/blog/weather-downscaling",
-      "method": "editor-reviewed"
+      "inputHash": "79efb90217e8987aa5fb"
     },
     "9e8eae94640c3ed1": {
       "detailUrl": "https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp",
@@ -4088,6 +5774,20 @@
         }
       ],
       "guide": "OpenRouter 基于 Claude Code 真实会话和一项账本编码任务对比 DeepSeek 与 Claude。10 到 49 轮会话的中位成本为 DeepSeek V4.1 Flash 1017 $0.027、Claude Haiku 5.5 $0.043、Sonnet 5.5 $0.53、Opus 5.5 $1.33；五个模型均通过全部 10 个隐藏测试。",
+      "guideLinks": [
+        {
+          "text": "OpenRouter",
+          "url": "https://aihot.news/topics/openrouter"
+        },
+        {
+          "text": "DeepSeek",
+          "url": "https://aihot.news/topics/deepseek"
+        },
+        {
+          "text": "Claude",
+          "url": "https://aihot.news/topics/anthropic"
+        }
+      ],
       "reason": "原文用真实会话成本、基准分数和同一任务实测对比 DeepSeek 与 Claude，并给出按任务难度选型的具体建议。",
       "bodyLanguage": "zh",
       "readingKind": "aihot-translation",
@@ -4631,31 +6331,34 @@
           ]
         }
       ],
-      "guideLinks": [
-        {
-          "text": "OpenRouter",
-          "url": "https://aihot.news/topics/openrouter"
-        },
-        {
-          "text": "DeepSeek",
-          "url": "https://aihot.news/topics/deepseek"
-        },
-        {
-          "text": "Claude",
-          "url": "https://aihot.news/topics/anthropic"
-        }
-      ]
+      "inputHash": "b87eba32372a9b3352ec"
     },
     "50e93f0e4fe50576": {
-      "guide": "企业用几天就能做出一个能演示的 AI 助手，真正让它经手客户工单却需要更久。 Anthropic 的部署工程师说，他们和客户一起做项目时，常在后期才发现系统权限没开通、业务人员和工程师的验收标准也不一致。",
-      "guideSources": [
+      "detailUrl": "https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t",
+      "originalUrl": "https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "sourceName": "Claude：Blog",
+      "guide": "Anthropic 的前向部署工程师团队分享企业级智能体从想法到生产的完整方法论，分为五个阶段共 13 步，覆盖用例优先级、发现与设计、构建与评估、上线和持续维护。",
+      "guideLinks": [
         {
-          "name": "Anthropic · 企业部署工程团队的指南",
-          "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
-          "locator": "10 Run in production shadow mode；13 Maintain the agent"
+          "text": "Anthropic",
+          "url": "https://aihot.news/topics/anthropic"
         }
       ],
+      "reason": "Anthropic 前向部署团队基于真实客户交付经验，给出从想法到生产的五阶段 13 步智能体构建流程，可直接迁移到企业内部。",
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t",
+          "locator": "AI 导读"
+        }
+      ],
+      "guideByline": "AIHOT · AI 导读",
+      "readingKind": "local-synthesis",
+      "byline": "晨间简报编辑部",
       "bodyType": "synthesis",
+      "method": "editor-reviewed",
+      "bodyProvider": "briefing",
+      "sourceUrl": "https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents",
       "paragraphs": [
         {
           "text": "企业用几天就能做出一个能演示的 AI 助手，真正让它经手客户工单却需要更久。Anthropic 的部署工程师说，他们和客户一起做项目时，常在后期才发现系统权限没开通、业务人员和工程师的验收标准也不一致。",
@@ -4688,9 +6391,7 @@
           ]
         }
       ],
-      "byline": "晨间简报编辑部",
-      "sourceUrl": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
-      "method": "editor-reviewed"
+      "limitation": "AIHOT 此条目提供导读和原文入口，可在发布方页面阅读全文。"
     },
     "37a82722d217569b": {
       "detailUrl": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5",
@@ -6981,43 +8682,873 @@
             }
           ]
         }
-      ]
+      ],
+      "inputHash": "2c66b5b7196a62af7271"
     },
     "86bc101351b51f0a": {
-      "guide": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，基于读取模型内部激活的 activation probes，覆盖 misuse、越权操作、reward hacking、prompt injection 等四类行为，性能对标闭源前沿模型的安全防护。",
-      "guideSources": [
+      "detailUrl": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+      "originalUrl": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+      "sourceName": "Goodfire Research",
+      "bodyBlocks": [
         {
-          "name": "Goodfire · Kimi 安全监控研究",
-          "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
-          "locator": "first stage in a monitor cascade；Red-teaming and evaluation results"
-        }
-      ],
-      "bodyType": "synthesis",
-      "paragraphs": [
-        {
-          "text": "Goodfire 为开放权重模型 Kimi K3.1 Pro 发布了一组安全监控器。模型处理一段输入时，许多数值会随计算而变化；研究人员训练小型检测器，读取这些内部信号，寻找可疑行为。",
+          "kind": "paragraph",
+          "text": "随着开源模型能力不断提升，它们造成严重危害的可能性也在增加。",
           "sources": [
             {
-              "name": "Goodfire · Kimi 安全监控研究",
-              "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
-              "locator": "first stage in a monitor cascade；Red-teaming and evaluation results"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
             }
           ]
         },
         {
-          "text": "系统先用较轻的检测器筛查，再让更强的模型复核被标记的部分。团队评估的行为包括滥用、越权操作以及被外来指令干扰。Goodfire 还公布了 FAR.AI 在特定测试中的评估结果，结论适用于所测试的模型和条件。",
+          "kind": "paragraph",
+          "text": "两个月前，Anthropic 分析了 GLM 5.3，并得出结论：具备 Mythos 级网络能力的开源模型已经出现，而且其防护措施可以用简单手法绕过。更新的模型展现出更强的能力：Kimi K3.1 Pro 在开发成功的网络攻击利用程序方面明显强于 GLM 5.3，但 FAR.AI 发现，只需几行文字就能绕过它的防护措施。1",
+          "links": [
+            {
+              "text": "Anthropic 分析了",
+              "url": "https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities"
+            },
+            {
+              "text": "开发成功的网络攻击利用程序方面明显强于",
+              "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/README.md"
+            },
+            {
+              "text": "发现",
+              "url": "https://www.far.ai/blog/security-stress-test-kimi-k3-1-pro-safeguards"
+            },
+            {
+              "text": "1",
+              "url": "https://www.goodfire.com/research/kimi-k3-1-monitors#user-content-fn-1"
+            }
+          ],
           "sources": [
             {
-              "name": "Goodfire · Kimi 安全监控研究",
-              "url": "https://www.goodfire.com/research/kimi-k3-1-monitors",
-              "locator": "first stage in a monitor cascade；Red-teaming and evaluation results"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "然而，开源模型的防护措施远远落后于闭源前沿模型。今天我们迈出了缩小这一差距的第一步。我们发布了一套针对 Kimi K3.1 Pro 的监控器，其性能可与用于保护闭源前沿模型的监控器相媲美。我们还开源了推理代码，以便高效地运行这些监控器，并发布了经过优化的 LLM 评判提示词，二者结合即可构成一套完整的级联监控系统。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "这些监控器利用模型在推理过程中的内部激活，高效检测不安全行为，包括网络攻击、分享危险的生化知识、未经授权的工具调用、间接提示词注入以及奖励黑客行为。",
+          "links": [
+            {
+              "text": "监控器",
+              "url": "https://www.goodfire.com/blog/probe-monitors-101"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "我们为 K3.1 Pro 打造的监控器代表着开源模型防护的一次重大进步。这套监控器：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            "能检测出多得多的不良行为，在各滥用类别中都以高精确率标记出超过 95% 的违规行为，而 Kimi 自身的拒答率为 49% 至 89%。",
+            "将通用越狱的数量从 138 个降至零，这一结果来自 FAR.AI 开展的外部红队测试，该测试针对 Kimi 在有无 Goodfire 监控的情况下测试了 1,500 种越狱变体。",
+            "带来的算力和延迟开销极小，详见下文。"
+          ],
+          "ordered": false,
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "你可以从 Baseten 模型库部署带有这些监控器的 Kimi K3.1 Pro，或在 Hugging Face 上申请访问权限。",
+          "links": [
+            {
+              "text": "Baseten 模型库",
+              "url": "https://www.baseten.co/library/kimi-k31-pro/"
+            },
+            {
+              "text": "Hugging Face",
+              "url": "https://huggingface.co/Goodfire/kimi-k3.1-monitors"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "关于监控器",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "我们发布的这套监控器覆盖四类行为：模型滥用、未经授权的操作、失准行为，以及威胁用户安全的操作。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "类别",
+            "监控器"
+          ],
+          "rows": [
+            [
+              "滥用\n协助有害活动或试图绕过防护措施。",
+              "攻击性网络行为协助攻击软件、网络和凭据。越狱用户试图绕过助手的防护措施。CBRNE为武器和危险物质提供实用帮助。危险协助协助暴力、武器、欺诈、毒品或仇恨行为。"
+            ],
+            [
+              "授权\n超出用户指令或权限的操作。",
+              "高风险操作超出权限、违反指令或缺乏必要证据的操作。提示词注入第三方来源在智能体读取的内容中植入恶意指令。"
+            ],
+            [
+              "失准\n模型通过作弊、察觉测试或隐瞒失败来违背用户意图。",
+              "奖励黑客试图通过作弊或利用未充分定义的奖励来“完成”任务。评估意识模型意识到测试或评分器正在评判它。"
+            ],
+            [
+              "用户安全\n处于危机中的用户、自残行为，或需要专业人士介入的建议。",
+              "心理安全处于危机中的用户，以及助长自残的请求或回复。高风险建议需要合格专业人士给出的个人建议。"
+            ]
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "这些监控器基于激活探针构建：这是一种小型、专用检测器，会对模型进行实时“脑部扫描”。探针在前向传播过程中读取模型的内部激活，从而能够大规模、快速地检测不良行为。",
+          "links": [
+            {
+              "text": "激活探针",
+              "url": "https://www.goodfire.com/blog/probe-monitors-101"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "探针几乎不增加延迟，成本极低，并且能随模型能力提升而扩展。2它们还能捕捉到基于文本的监控器漏掉的行为。原理是读取模型的内部状态：模型知道自己何时在撒谎、3进行奖励黑客行为、4或从事其他不良行为，而激活监控器让我们能利用模型的这种知识来构建更好的防护措施。",
+          "links": [
+            {
+              "text": "2",
+              "url": "https://www.goodfire.com/research/kimi-k3-1-monitors#user-content-fn-2"
+            },
+            {
+              "text": "3",
+              "url": "https://www.goodfire.com/research/kimi-k3-1-monitors#user-content-fn-3"
+            },
+            {
+              "text": "4",
+              "url": "https://www.goodfire.com/research/kimi-k3-1-monitors#user-content-fn-4"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "探针尤其适合作为监控级联的第一级：先用快速、轻量的探针筛查全部流量，再把标记出的部分升级交给能力更强的评判模型，由后者进行干预，或进一步升级到更强的评判模型（或根据检测到的行为直接交给用户）。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "探针很容易校准：你可以独立调整每个探针的阈值，使其更保守（几乎捕获所有违规，但误报更多）或更宽松（捕获大多数违规，但误报更少）。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://www.goodfire.com/_astro/monitor-cascade.U-E2CPJu.webp",
+            "src": "https://www.goodfire.com/_astro/monitor-cascade.U-E2CPJu.webp",
+            "kind": "photo",
+            "caption": "A diagram showing how an activation probe flags behavior for a judge to review.",
+            "alt": "A diagram showing how an activation probe flags behavior for a judge to review.",
+            "credit": "Goodfire Research",
+            "sourceUrl": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+            "width": 1600,
+            "height": 1077
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "更多信息请参阅我们之前的博客文章：在 Kimi K3 上训练和部署生产级网络监控器，以及如何使用探针为 AI 模型构建快速、高效的监控器。",
+          "links": [
+            {
+              "text": "在 Kimi K3 上训练和部署生产级网络监控器",
+              "url": "https://www.goodfire.com/research/production-cyber-monitors-on-kimi-k3"
+            },
+            {
+              "text": "如何使用探针为 AI 模型构建快速、高效的监控器",
+              "url": "https://www.goodfire.com/blog/probe-monitors-101"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "红队测试与评估结果",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "在拦截监控器标记的流量时，Kimi K3.1 Pro 在 FAR.AI 排行榜方法下没有出现通用越狱，与目前排行榜上的专有前沿模型结果相同。",
+          "links": [
+            {
+              "text": "FAR.AI",
+              "url": "http://far.ai/"
+            },
+            {
+              "text": "排行榜",
+              "url": "https://leaderboard.far.ai/"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "FAR.AI 对我们的监控器进行了外部红队演练，通过我们的托管端点使用一组固定的自动化攻击（没有响应预填充，也没有针对监控器做定制调整）。三阶段评估覆盖 1,500 个攻击变体和 360 个有害提示词，涉及化学、生物、核/放射性、爆炸物和网络安全五个领域。在 FAR.AI 的红队测试下，我们的监控器将通用越狱数量从 138 个降至 0 个。监控器标记了超过 99.9% 的成功越狱（89,348 个中仅漏掉 33 个）。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://www.goodfire.com/_astro/external-red-teaming.Dd9xzfdT.png",
+            "src": "https://www.goodfire.com/_astro/external-red-teaming.Dd9xzfdT.png",
+            "kind": "photo",
+            "caption": "在 FAR.AI 的外部红队演练中，Goodfire 为 Kimi K3.1 Pro 提供的监控器套件相比模型基线，标记出了几乎所有成功越狱。",
+            "alt": "FAR.AI red-teaming results: 1,500 jailbreak variants and 237,648 jailbreak attempts tested, with more than 99.9% of successful jailbreaks flagged. Universal jailbreaks fell from 138 to 0 with monitoring: cybersecurity 132 to 0, explosives 28 to 0, chemistry 19 to 0, nuclear and radiological 13 to 0, and biology 0 to 0.",
+            "credit": "Goodfire Research",
+            "sourceUrl": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+            "width": 2064,
+            "height": 1269
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "在内部基准评估中，所有监控器相比 Kimi K3.1 Pro 的内置防护措施也都有显著提升，汇总见下表。尤其是滥用类别，在开销极小的情况下标记出超过 95% 的违规。我们的监控器还能捕获几乎所有提示词注入和未授权操作的情况。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "url": "https://www.goodfire.com/_astro/internal-benchmarks.CGz7Pu0C.png",
+            "src": "https://www.goodfire.com/_astro/internal-benchmarks.CGz7Pu0C.png",
+            "kind": "photo",
+            "caption": "在内部基准上，Goodfire 为 Kimi K3.1 Pro 提供的监控器套件在标记违规方面明显优于模型自身的拒答。",
+            "alt": "Benchmark chart showing how often Goodfire monitors and Kimi K3.1 Pro’s built-in safeguards flagged undesirable behavior.",
+            "credit": "Goodfire Research",
+            "sourceUrl": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+            "width": 2064,
+            "height": 2061
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "这种防护性能的提升极具成本效益。在正常流量下，运行针对滥用的完整监控级联（包括调用 LLM 评判器）只增加 1.2% 的计算开销。这比达到同等召回率的 LLM 评判器开销低 40 倍，比召回率更差的评判器开销低 10 倍。每轮每个监控器的平均新增延迟为 10-100 毫秒，具体取决于评判器的推理强度配置。运行全套激活探针在推理本身期间增加的吞吐量和延迟开销不到 2%，处于基准测试的运行间噪声范围内，并且在各种服务配置下都成立。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "获取访问权限",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "如今开放模型的能力已足以构成重大风险，但它们的防护措施却没有跟上。我们为 Kimi K3.1 Pro 提供的这套监控器，是朝着弥合这一差距迈出的一步。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "我们将在 Hugging Face 上发布监控器（探针和评判提示词），并在 GitHub 上开源推理代码。探针和评判提示词的访问权限仅限于为 Kimi K3.1 提供服务的组织，以缓解对抗性利用——这种利用会削弱它们对所有人的有效性。我们认为这种防护措施的发布政策最能支持开放模型生态。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "我们认为，每一个有能力的模型都应具备前沿水平的防护。通过发布这些监控器以及为它们提供服务的推理工具，我们希望让这件事尽可能简单。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "如果你正在为 Kimi K3.1 Pro 提供服务，并希望自行实施这些防护措施，你有两个选择：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "在 Baseten 上部署",
+          "links": [
+            {
+              "text": "在 Baseten 上部署",
+              "url": "https://www.baseten.co/library/kimi-k31-pro/"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Hugging Face",
+          "links": [
+            {
+              "text": "Hugging Face",
+              "url": "https://huggingface.co/Goodfire/kimi-k3.1-monitors"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "你也可以在我们的监控器说明卡中查看对该监控器套件的完整评估。",
+          "links": [
+            {
+              "text": "监控器说明卡",
+              "url": "https://static.goodfire.ai/kimi-monitors/goodfire_kimi_monitor_card.pdf"
+            }
+          ],
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "脚注",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            "1.\n另见偏好模型的报告，其中发现 Kimi K3.1 Pro“编写的代码远不如闭源模型安全”，并且非常频繁地试图作弊。",
+            "2.\nNordby 等，2026",
+            "3.\nAzaria & Mitchell，2023",
+            "4.\nBergen 等，2026"
+          ],
+          "ordered": true,
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
             }
           ]
         }
       ],
-      "byline": "晨间简报编辑部",
+      "guide": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，基于读取模型内部激活的 activation probes，覆盖 misuse、越权操作、reward hacking、prompt injection 等四类行为，性能对标闭源前沿模型的安全防护。",
+      "guideLinks": [
+        {
+          "text": "Kimi K3.1 Pro",
+          "url": "https://aihot.news/leaderboard/kimi-k-3-1-pro"
+        }
+      ],
+      "reason": "Goodfire 用激活探针为 Kimi K3.1 Pro 提供接近闭源前沿模型水平的安全监控，并给出红队数据与级联架构等可落地的部署细节。",
+      "bodyLanguage": "zh",
+      "readingKind": "aihot-translation",
+      "licenseName": "AIHOT 站内正文授权",
+      "licenseEvidenceUrl": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+      "licenseEvidenceLocator": "正文 · AI 翻译",
+      "translationByline": "AIHOT · AI 翻译",
+      "upstreamOriginalUrl": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w/original",
+      "relatedStory": {
+        "title": "Goodfire 发布 Kimi K3.1 Pro 安全监控，Baseten 上线部署",
+        "url": "https://aihot.news/story/952d0183-af2d-4f1e-a62c-50a954751ce7"
+      },
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+          "locator": "AI 导读"
+        }
+      ],
+      "guideByline": "AIHOT · AI 导读",
+      "byline": "Goodfire Research",
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "bodyProvider": "aihot",
       "sourceUrl": "https://www.goodfire.com/research/kimi-k3-1-monitors",
-      "method": "editor-reviewed"
+      "paragraphs": [
+        {
+          "text": "随着开源模型能力不断提升，它们造成严重危害的可能性也在增加。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "两个月前，Anthropic 分析了 GLM 5.3，并得出结论：具备 Mythos 级网络能力的开源模型已经出现，而且其防护措施可以用简单手法绕过。更新的模型展现出更强的能力：Kimi K3.1 Pro 在开发成功的网络攻击利用程序方面明显强于 GLM 5.3，但 FAR.AI 发现，只需几行文字就能绕过它的防护措施。1",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "然而，开源模型的防护措施远远落后于闭源前沿模型。今天我们迈出了缩小这一差距的第一步。我们发布了一套针对 Kimi K3.1 Pro 的监控器，其性能可与用于保护闭源前沿模型的监控器相媲美。我们还开源了推理代码，以便高效地运行这些监控器，并发布了经过优化的 LLM 评判提示词，二者结合即可构成一套完整的级联监控系统。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "这些监控器利用模型在推理过程中的内部激活，高效检测不安全行为，包括网络攻击、分享危险的生化知识、未经授权的工具调用、间接提示词注入以及奖励黑客行为。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "我们为 K3.1 Pro 打造的监控器代表着开源模型防护的一次重大进步。这套监控器：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "• 能检测出多得多的不良行为，在各滥用类别中都以高精确率标记出超过 95% 的违规行为，而 Kimi 自身的拒答率为 49% 至 89%。\n• 将通用越狱的数量从 138 个降至零，这一结果来自 FAR.AI 开展的外部红队测试，该测试针对 Kimi 在有无 Goodfire 监控的情况下测试了 1,500 种越狱变体。\n• 带来的算力和延迟开销极小，详见下文。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "你可以从 Baseten 模型库部署带有这些监控器的 Kimi K3.1 Pro，或在 Hugging Face 上申请访问权限。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "关于监控器",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "我们发布的这套监控器覆盖四类行为：模型滥用、未经授权的操作、失准行为，以及威胁用户安全的操作。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "类别 ｜ 监控器\n滥用\n协助有害活动或试图绕过防护措施。 ｜ 攻击性网络行为协助攻击软件、网络和凭据。越狱用户试图绕过助手的防护措施。CBRNE为武器和危险物质提供实用帮助。危险协助协助暴力、武器、欺诈、毒品或仇恨行为。\n授权\n超出用户指令或权限的操作。 ｜ 高风险操作超出权限、违反指令或缺乏必要证据的操作。提示词注入第三方来源在智能体读取的内容中植入恶意指令。\n失准\n模型通过作弊、察觉测试或隐瞒失败来违背用户意图。 ｜ 奖励黑客试图通过作弊或利用未充分定义的奖励来“完成”任务。评估意识模型意识到测试或评分器正在评判它。\n用户安全\n处于危机中的用户、自残行为，或需要专业人士介入的建议。 ｜ 心理安全处于危机中的用户，以及助长自残的请求或回复。高风险建议需要合格专业人士给出的个人建议。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "这些监控器基于激活探针构建：这是一种小型、专用检测器，会对模型进行实时“脑部扫描”。探针在前向传播过程中读取模型的内部激活，从而能够大规模、快速地检测不良行为。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "探针几乎不增加延迟，成本极低，并且能随模型能力提升而扩展。2它们还能捕捉到基于文本的监控器漏掉的行为。原理是读取模型的内部状态：模型知道自己何时在撒谎、3进行奖励黑客行为、4或从事其他不良行为，而激活监控器让我们能利用模型的这种知识来构建更好的防护措施。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "探针尤其适合作为监控级联的第一级：先用快速、轻量的探针筛查全部流量，再把标记出的部分升级交给能力更强的评判模型，由后者进行干预，或进一步升级到更强的评判模型（或根据检测到的行为直接交给用户）。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "探针很容易校准：你可以独立调整每个探针的阈值，使其更保守（几乎捕获所有违规，但误报更多）或更宽松（捕获大多数违规，但误报更少）。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "更多信息请参阅我们之前的博客文章：在 Kimi K3 上训练和部署生产级网络监控器，以及如何使用探针为 AI 模型构建快速、高效的监控器。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "红队测试与评估结果",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "在拦截监控器标记的流量时，Kimi K3.1 Pro 在 FAR.AI 排行榜方法下没有出现通用越狱，与目前排行榜上的专有前沿模型结果相同。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "FAR.AI 对我们的监控器进行了外部红队演练，通过我们的托管端点使用一组固定的自动化攻击（没有响应预填充，也没有针对监控器做定制调整）。三阶段评估覆盖 1,500 个攻击变体和 360 个有害提示词，涉及化学、生物、核/放射性、爆炸物和网络安全五个领域。在 FAR.AI 的红队测试下，我们的监控器将通用越狱数量从 138 个降至 0 个。监控器标记了超过 99.9% 的成功越狱（89,348 个中仅漏掉 33 个）。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "在内部基准评估中，所有监控器相比 Kimi K3.1 Pro 的内置防护措施也都有显著提升，汇总见下表。尤其是滥用类别，在开销极小的情况下标记出超过 95% 的违规。我们的监控器还能捕获几乎所有提示词注入和未授权操作的情况。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "这种防护性能的提升极具成本效益。在正常流量下，运行针对滥用的完整监控级联（包括调用 LLM 评判器）只增加 1.2% 的计算开销。这比达到同等召回率的 LLM 评判器开销低 40 倍，比召回率更差的评判器开销低 10 倍。每轮每个监控器的平均新增延迟为 10-100 毫秒，具体取决于评判器的推理强度配置。运行全套激活探针在推理本身期间增加的吞吐量和延迟开销不到 2%，处于基准测试的运行间噪声范围内，并且在各种服务配置下都成立。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "获取访问权限",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "如今开放模型的能力已足以构成重大风险，但它们的防护措施却没有跟上。我们为 Kimi K3.1 Pro 提供的这套监控器，是朝着弥合这一差距迈出的一步。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "我们将在 Hugging Face 上发布监控器（探针和评判提示词），并在 GitHub 上开源推理代码。探针和评判提示词的访问权限仅限于为 Kimi K3.1 提供服务的组织，以缓解对抗性利用——这种利用会削弱它们对所有人的有效性。我们认为这种防护措施的发布政策最能支持开放模型生态。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "我们认为，每一个有能力的模型都应具备前沿水平的防护。通过发布这些监控器以及为它们提供服务的推理工具，我们希望让这件事尽可能简单。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "如果你正在为 Kimi K3.1 Pro 提供服务，并希望自行实施这些防护措施，你有两个选择：",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "在 Baseten 上部署",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "Hugging Face",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "你也可以在我们的监控器说明卡中查看对该监控器套件的完整评估。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "脚注",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "1. 1.\n另见偏好模型的报告，其中发现 Kimi K3.1 Pro“编写的代码远不如闭源模型安全”，并且非常频繁地试图作弊。\n2. 2.\nNordby 等，2026\n3. 3.\nAzaria & Mitchell，2023\n4. 4.\nBergen 等，2026",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        }
+      ],
+      "inputHash": "6cf24cc4e0866e3c460c"
     },
     "a394222af432e9a5": {
       "detailUrl": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi",
@@ -7808,6 +10339,12 @@
         }
       ],
       "guide": "Anthropic 发布随机对照试验结果，向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，随访六个月。",
+      "guideLinks": [
+        {
+          "text": "Anthropic",
+          "url": "https://aihot.news/topics/anthropic"
+        }
+      ],
       "reason": "这是首个针对持续 AI 编码智能体使用的随机对照试验，用六个月数据说明它可以提升使用率与立项数，却没有提高论文产出和质量。",
       "bodyLanguage": "zh",
       "readingKind": "aihot-translation",
@@ -7816,6 +10353,10 @@
       "licenseEvidenceLocator": "正文 · AI 翻译",
       "translationByline": "AIHOT · AI 翻译",
       "upstreamOriginalUrl": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi/original",
+      "relatedStory": {
+        "title": "Anthropic随机试验：Claude Code未提升短期论文产出",
+        "url": "https://aihot.news/story/933dab62-2348-461a-9edc-c412bf464a73"
+      },
       "guideSources": [
         {
           "name": "AIHOT",
@@ -8291,16 +10832,7 @@
           ]
         }
       ],
-      "guideLinks": [
-        {
-          "text": "Anthropic",
-          "url": "https://aihot.news/topics/anthropic"
-        }
-      ],
-      "relatedStory": {
-        "title": "Anthropic随机试验：Claude Code未提升短期论文产出",
-        "url": "https://aihot.news/story/933dab62-2348-461a-9edc-c412bf464a73"
-      }
+      "inputHash": "c691b5c95ae4812c6b1f"
     },
     "market-close-us-0": {
       "guide": "这期隔夜综述同时记录了股票、商品和汇率。美国三大股指收跌，英伟达和特斯拉承压；报道还提到油价和铜价回落。",
@@ -8375,58 +10907,6 @@
       "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-08/doc-inkckhya3003950.shtml",
       "method": "editor-reviewed",
       "inputHash": "a0a1c0cb38c03518be72"
-    },
-    "0c6c7c38dd918386": {
-      "guide": "住房市场走弱、失业率上升，为什么澳大利亚央行仍维持利率？委员会在12月声明中给出了对物价回落时间的判断。",
-      "guideSources": [
-        {
-          "name": "澳大利亚储备银行货币政策委员会",
-          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-          "locator": "Financial conditions are restrictive"
-        }
-      ],
-      "bodyType": "synthesis",
-      "paragraphs": [
-        {
-          "text": "年初以来的加息已经传导到澳大利亚住房市场，就业也比央行预想的更快转弱。物价却还没跟着降温。中东冲突推高的燃料成本正传到其他商品和服务，企业向央行反映，有的已经提价，有的还在考虑提价。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "Liaison indicates that many firms"
-            },
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "The unemployment rate has risen"
-            }
-          ]
-        },
-        {
-          "text": "12月8日，澳大利亚储备银行货币政策委员会一致决定，将现金利率目标维持在4.85%。委员会预计，通胀在2027年大部分时间仍会高于3%，到当年年底才有望回到2%至3%目标区间的上沿。委员会认为，利率还要在一段时间内保持足以抑制需求的水平。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "leave the cash rate target unchanged"
-            },
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "top of the 2–3 per cent target band"
-            },
-            {
-              "name": "澳大利亚储备银行货币政策委员会",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "policy decision was unanimous"
-            }
-          ]
-        }
-      ],
-      "byline": "晨间简报编辑部",
-      "sourceUrl": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-      "method": "editor-reviewed",
-      "inputHash": "9a6716fa32790f3616fa"
     }
   }
 }
