@@ -101,6 +101,7 @@ def allowed_text(raw):
 
 ITEM_PATH = re.compile(r"/items/([A-Za-z0-9_-]{1,80})/?")
 AIHOT = "https://aihot.news"
+ITEM_DETAIL_VERSION = 2
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 HIDDEN_TAGS = {"button", "nav", "script", "style", "svg", "template"}
 
@@ -175,6 +176,11 @@ def detail_url(value, canonical) -> str:
     return url.geturl()
 
 
+def visible_links(node, canonical):
+    return [{"text": text, "url": url} for anchor in node.walk() if anchor.tag == "a"
+            and (text := clean_detail_text(anchor.text())) and (url := detail_url(anchor.attrs.get("href"), canonical))]
+
+
 def source_name(article, original, canonical) -> str:
     for node in article.walk():
         if node.tag == "a" and detail_url(node.attrs.get("href"), canonical) == original:
@@ -244,8 +250,7 @@ def prose_blocks(container, canonical, original, publisher):
                 text = "—"
             if text:
                 block = {"kind": kinds[node.tag], "text": text}
-                links = [{"text": clean_detail_text(a.text()), "url": url}
-                         for a in node.walk() if a.tag == "a" and (url := detail_url(a.attrs.get("href"), canonical))]
+                links = visible_links(node, canonical)
                 if links:
                     block["links"] = links
                 yield block
@@ -269,7 +274,7 @@ def published_detail(raw: bytes) -> dict:
             break
     if not aihot_item_path(canonical):
         if "<main" in document:
-            return {}
+            return {"parserVersion": ITEM_DETAIL_VERSION}
         raise ValueError("AIHOT returned no public item detail")
     part = re.search(r"<article\b[^>]*>(.*?)</article>", document, re.S)
     if not part:
@@ -277,7 +282,8 @@ def published_detail(raw: bytes) -> dict:
     markup = ItemMarkup()
     markup.feed(part[1])
     publisher = source_name(markup.root, original, canonical)
-    result = {"detailUrl": canonical, "originalUrl": original, "sourceName": publisher, "bodyBlocks": []}
+    result = {"detailUrl": canonical, "originalUrl": original, "sourceName": publisher, "bodyBlocks": [],
+              "parserVersion": ITEM_DETAIL_VERSION}
     for section in (element for element in markup.root.elements() if element.tag == "section"):
         first = next(section.elements(), None)
         label = clean_detail_text(first.text()) if first else ""
@@ -285,6 +291,22 @@ def published_detail(raw: bytes) -> dict:
             value = "\n\n".join(clean_detail_text(node.text()) for node in section.elements() if node.tag == "p")
             if value:
                 result["guide" if label == "AI 导读" else "reason"] = value
+            if label == "AI 导读" and (links := visible_links(section, canonical)):
+                result["guideLinks"] = links
+            continue
+        heading = next((item.text().strip() for item in (first, *(first.elements() if first else ()))
+                        if item and item.tag == "h2"), "")
+        if heading in {"所属事件", "相关报道", "更多报道", "其他报道"}:
+            related = visible_links(section, canonical)
+            if heading == "所属事件":
+                event = next((link for link in reversed(related) if re.fullmatch(
+                    r"/story/[A-Za-z0-9_-]+/?", urlsplit(link["url"]).path)
+                    and urlsplit(link["url"]).netloc == "aihot.news"), None)
+                if event:
+                    result["relatedStory"] = {"title": event["text"], "url": event["url"]}
+            elif related:
+                result["relatedReports"] = [{"title": link["text"], "url": link["url"]} for link in related
+                                            if not urlsplit(link["url"]).path.startswith(("/topics/", "/tags/"))]
             continue
         body_label = next((node.text().strip() for node in section.walk()
                            if node.tag == "span" and re.fullmatch(r"正文(?:\s*·\s*[^\n]+)?", node.text().strip())), "")
@@ -305,7 +327,6 @@ def published_detail(raw: bytes) -> dict:
                               if node.tag == "a" and node.text().strip() == "原文"), "")
             if from_page == canonical + "/original":
                 result["upstreamOriginalUrl"] = from_page
-        break
     return result
 
 
@@ -313,7 +334,7 @@ def attributed_details(detail, original_name="") -> dict:
     """Public JSON keeps the AIHOT detail, publisher original and editor guide distinct."""
     if not detail.get("detailUrl"):
         return {}
-    data = {key: value for key, value in detail.items() if value}
+    data = {key: value for key, value in detail.items() if key != "parserVersion" and value}
     canonical = data["detailUrl"]
     guide_refs = [{"name": "AIHOT", "url": canonical, "locator": "AI 导读"}]
     if data.get("guide"):

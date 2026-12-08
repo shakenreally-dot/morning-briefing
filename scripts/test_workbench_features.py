@@ -179,11 +179,14 @@ class AihotRefreshTest(unittest.TestCase):
         html = (
             f'<script type="application/ld+json">{{"@type":"NewsArticle","url":"{canonical}",'
             '"isBasedOn":"https://source.example/item-a"}</script>'
-            '<article><section><div>AI 导读</div><p>一项新结果。</p></section>'
+            '<article><section><div>AI 导读</div><p>一项<a href="/leaderboard/model-a">新结果</a>。</p></section>'
             '<section><div><span>正文 · AI 翻译</span><a href="/items/item-a/original">原文</a></div>'
             '<div class="prose"><p>译文。</p><figure><img src="https://source.example/chart.png" alt="描述">'
             '<figcaption>原图注。</figcaption></figure><ul><li>第一项</li></ul><p>下一段。</p></div></section>'
-            '<p>来源：<a href="https://source.example/item-a">原作者</a></p></article>'
+            '<p>来源：<a href="https://source.example/item-a">原作者</a></p>'
+            '<section><div><h2>所属事件</h2><a href="/story/story-a">查看完整事件</a></div>'
+            '<a href="/story/story-a">独立事件名</a></section>'
+            '<section><h2>相关报道</h2><a href="/items/report-b">另一篇报道</a></section></article>'
         ).encode()
         original = self.cache(Transport(**{route: html}))
         result = read_published_item(original, canonical)
@@ -191,6 +194,9 @@ class AihotRefreshTest(unittest.TestCase):
         self.assertEqual(result["bodyBlocks"][1]["photo"]["caption"], "原图注。")
         self.assertEqual(result["byline"], "原作者")
         self.assertEqual(result["translationByline"], "AIHOT · AI 翻译")
+        self.assertEqual(result["guideLinks"], [{"text": "新结果", "url": AIHOT + "/leaderboard/model-a"}])
+        self.assertEqual(result["relatedStory"], {"title": "独立事件名", "url": AIHOT + "/story/story-a"})
+        self.assertEqual(result["relatedReports"], [{"title": "另一篇报道", "url": AIHOT + "/items/report-b"}])
         original.save()
 
         failing = publication.PublicationFeatureCache(self.path)
@@ -201,6 +207,16 @@ class AihotRefreshTest(unittest.TestCase):
         self.assertFalse(failing.incomplete())
         self.assertTrue(failing.entries["/items/item-b"]["gone"])
         self.assertEqual(failing.attempted, set())
+
+        legacy_transport = Transport(**{route: html})
+        legacy = self.cache(legacy_transport, 20)
+        record = legacy.entries[route]
+        record["payload"] = {key: value for key, value in record["payload"].items()
+                             if key not in {"parserVersion", "guideLinks", "relatedStory"}}
+        migrated = read_published_item(legacy, canonical)
+        self.assertIsNone(legacy_transport.calls[0].get_header("If-none-match"))
+        self.assertEqual(migrated["guideLinks"], result["guideLinks"])
+        self.assertEqual(migrated["relatedStory"], result["relatedStory"])
 
     def test_merged_story_identity_and_news_detail_gate(self):
         rows = {"items": [
@@ -252,6 +268,31 @@ class AihotRefreshTest(unittest.TestCase):
               patch("workbench_features.edition_reading_by_url", return_value={"https://example.org/x": ("旧稿", [])})):
             add_homepage_context(cache, [], [article], DATA)
         self.assertNotIn("overview", article)
+
+    def test_reporter_guide_uses_locatable_sources_without_replacing_aihot_guide(self):
+        from hashlib import sha256
+        from workbench_features import add_homepage_context
+
+        canonical = AIHOT + "/items/x"
+        article = {"id": "aihot-item-x", "title": "进展标题", "summary": "列表摘要", "sourceUrl": canonical,
+                   "sources": [{"name": "AIHOT", "url": canonical}]}
+        evidence = {"name": "原刊", "url": "https://example.org/item", "locator": "公布初步判断"}
+        edit = {"x": {"title": article["title"], "summaryHash": sha256(article["summary"].encode()).hexdigest()[:16],
+                      "context": "记者补充已发生的进展。", "sources": [evidence]}}
+        cache = self.cache(Transport())
+        upstream = {"guide": "AIHOT 导读正文。", "guideByline": "AIHOT · AI 导读",
+                    "guideSources": [{"name": "AIHOT", "url": canonical, "locator": "AI 导读"}]}
+        with (patch("workbench_features.read_json", return_value=edit),
+              patch("workbench_features.edition_reading_by_url", return_value={}),
+              patch("workbench_features.read_published_item", side_effect=[upstream, {}])):
+            known, missing = dict(article), dict(article)
+            add_homepage_context(cache, [], [known, missing], DATA)
+        self.assertEqual(known["guide"], upstream["guide"])
+        self.assertEqual(known["guideByline"], upstream["guideByline"])
+        self.assertEqual(known["context"], edit["x"]["context"])
+        self.assertEqual(missing["guide"], edit["x"]["context"])
+        self.assertEqual(missing["guideSources"], [evidence])
+        self.assertEqual(missing["guideByline"], "晨间简报编辑部")
 
     def test_html_time_and_heat_are_keyed_by_public_id(self):
         html = ('<section aria-labelledby="hot-topics"><a href="/story/st">1 通告 <span>205</span> 热度</a></section>'

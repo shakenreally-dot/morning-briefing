@@ -24,7 +24,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-from aihot_feed import aihot_item_path, attributed_details, detail_block_text, homepage_marks, published_detail
+from aihot_feed import ITEM_DETAIL_VERSION, aihot_item_path, attributed_details, detail_block_text, homepage_marks, published_detail
 from event_editor import match_story, story_sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -549,41 +549,59 @@ def add_homepage_context(cache, tech, articles, data):
         detail = read_published_item(cache, article.get("sourceUrl"), _original_source_name(article))
         if detail:
             article.update(detail)
-            if article.get("bodyBlocks"):
-                article["overview"] = "\n\n".join(detail_block_text(block) for block in article["bodyBlocks"]
-                                                   if block["kind"] != "image")
-                photo = next((block["photo"] for block in article["bodyBlocks"] if block["kind"] == "image"), None)
-                if photo:
-                    article.setdefault("media", photo)
-                continue
+        context = plain(edit.get("context")) if matches_review else ""
+        refs = references(edit.get("sources", [])) if matches_review else []
+        if context and refs:
+            context_sources = [ref for ref in refs if ref.get("locator")]
+            if context_sources and not article.get("guide"):
+                article.update(guide=context, guideSources=context_sources, guideByline="晨间简报编辑部")
+            else:
+                article.update(context=context, contextSources=context_sources, contextByline="晨间简报编辑部")
+        if article.get("bodyBlocks"):
+            article["overview"] = "\n\n".join(detail_block_text(block) for block in article["bodyBlocks"]
+                                               if block["kind"] != "image")
+            photo = next((block["photo"] for block in article["bodyBlocks"] if block["kind"] == "image"), None)
+            if photo:
+                article.setdefault("media", photo)
+            continue
         for ref in article["sources"]:
             local = local_readings.get(url_key(ref["url"]))
             if local and not article.get("overview") and (not edit or matches_review):
-                article["overview"], refs = local
-                article["sources"] = references([*article["sources"], *refs])
+                article["overview"], local_refs = local
+                article["sources"] = references([*article["sources"], *local_refs])
                 article["byline"] = "晨间简报编辑部"
                 article["readingKind"] = "local-synthesis"
                 break
-        context = plain(edit.get("context"))
-        if context and matches_review and not article.get("overview"):
+        if context and not article.get("overview") and not article.get("guide"):
             article["overview"] = article["summary"] + "\n\n" + context
             article["readingKind"] = "explained-brief"
             article["byline"] = "AIHOT 摘要 · 晨间简报编辑部释读"
         facts = [plain(p) for p in edit.get("paragraphs", []) if plain(p)]
-        refs = references(edit.get("sources", []))
-        if facts and refs and matches_review:
+        if facts and refs:
             article["overview"] = "\n\n".join(facts)
             article["sources"] = references([*refs, *article["sources"]])
             article["byline"] = "晨间简报编辑部"
             article["readingKind"] = "editor-reviewed"
         if not article.get("overview") and article.get("guide"):
             article["overview"] = article["guide"]
+            if article.get("guideByline") == "晨间简报编辑部":
+                article["readingKind"] = "explained-brief"
+                article["byline"] = article["guideByline"]
     cache.state["timelineAnchors"] = anchors
 
 
 def read_published_item(cache, url, original_name="") -> dict:
     route = aihot_item_path(url)
-    detail = cache.fetch(route, accept="text/html", decode=published_detail, required=False) if route else None
+    if not route:
+        return {}
+    record = cache.entries.get(route, {})
+    observed = record.get("payload")
+    if (observed and observed.get("parserVersion") != ITEM_DETAIL_VERSION
+            and record.get("parserRefresh") != ITEM_DETAIL_VERSION):
+        # A 304 can only reuse an observation parsed with the same schema.
+        record.pop("etag", None)
+        record.update(checkAfter=0, parserRefresh=ITEM_DETAIL_VERSION)
+    detail = cache.fetch(route, accept="text/html", decode=published_detail, required=False)
     if not detail or detail.get("detailUrl") != AIHOT + route:
         return {}
     return attributed_details(detail, original_name)

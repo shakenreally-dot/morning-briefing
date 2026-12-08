@@ -1137,51 +1137,332 @@
       "method": "editor-reviewed"
     },
     "25e08989eeb469a0": {
-      "guide": "争议焦点回到2019年英伟达69亿美元收购Mellanox时的反垄断审查条款，国会正核查该非公开承诺与后续芯片出口管制的关联。",
+      "bodyBlocks": [
+        {
+          "kind": "image",
+          "photo": {
+            "alt": "",
+            "caption": "",
+            "credit": "TechCrunch：AI",
+            "height": 800,
+            "kind": "photo",
+            "rightsLabel": "AIHOT 站内正文配图授权",
+            "rightsUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+            "sourceUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+            "src": "https://techcrunch.com/wp-content/uploads/2025/01/GettyImages-2192215566.jpg?resize=1200,800",
+            "url": "https://techcrunch.com/wp-content/uploads/2025/01/GettyImages-2192215566.jpg?resize=1200,800",
+            "width": 1200
+          },
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "上周，英伟达CEO黄仁勋在国会接受议员质询时，有一句话令人印象深刻：他解释说，公司与中国政府之间的一项私下安排并非“秘密——而是一份非公开协议”。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "如今，这份非公开协议正受到新的审视，因为它可能与这家美国芯片设计公司涉嫌违反出口管制有关。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "2019年，英伟达想收购以色列公司Mellanox。这家公司生产的超高速网络设备基于InfiniBand标准，用于连接GPU服务器。在将Mellanox的设备整合进英伟达产品多年之后，英伟达着手以69亿美元收购该公司。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "规定",
+              "url": "https://www.reuters.com/legal/litigation/nvidia-agreed-keep-key-tech-outside-us-secure-chinas-approval-mellanox-deal-2026-12-03/"
+            }
+          ],
+          "text": "中国反垄断监管机构要求英伟达同意若干非公开条款，以确保中国企业仍能获得相关技术，否则不会批准这笔交易。其中一项条款尤其规定，Mellanox的关键技术不得转移至美国，因为美国监管机构可能会借此阻止其网络技术出口到海外。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "称",
+              "url": "https://x.com/karpathy/status/1872362712958906460?lang=en"
+            }
+          ],
+          "text": "这份协议确实起了作用，至少对DeepSeek而言如此。这家中国AI实验室在2024年致力于打造可与ChatGPT抗衡的模型。其V3模型发布时，成为开放权重模型发展史上的重要时刻，Andrej Karpathy称它是“以玩笑般的预算训练出的前沿级大语言模型”。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "该实验室仅用略低于600万美元的训练成本就实现了这样的能力，这迫使他们在使用被美国实验室视为过时的硬件时另辟蹊径——当时美国实验室主要使用H100加速器。DeepSeek用的是英伟达H800芯片来训练模型，这是H100芯片中获准出口的版本，通信链路速度较慢。而即便是这些性能较弱的芯片，也在2023年被限制对华出口。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "他们写道",
+              "url": "https://dl.acm.org/doi/10.1145/3695053.3731412"
+            }
+          ],
+          "text": "在一份介绍DeepSeek V3构建方式的报告中，研究人员描述了如何配置InfiniBand网络系统，以弥补H800芯片在GPU间带宽上的不足。“为弥补这一点，每个节点配备八块400G InfiniBand（IB）CX7网卡，增强横向扩展能力以缓解带宽缺口，”他们写道。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "最先报道",
+              "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/?ftag=CNM-00-10aab7e&linkId=1051683647"
+            }
+          ],
+          "text": "换句话说，不受限制的Mellanox技术似乎让中国实验室得以绕开英伟达芯片销售的限制。CBS News最先报道了Mellanox交易与DeepSeek使用InfiniBand网络技术之间的关联。英伟达未回应TechCrunch的置评请求。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "转运",
+              "url": "https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang"
+            }
+          ],
+          "text": "显然，美国芯片出口管制体系还存在其他可以说更大的漏洞。直到上个月，中国实验室仍能远程访问美国最先进的芯片，所用数据中心建在东南亚周边，尤其是马来西亚。还有报道称，先进的英伟达GPU可能被转运，从看似合法的买家流入中国数据中心。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "发表",
+              "url": "https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-jensen/"
+            }
+          ],
+          "text": "上个月发表的一项针对中国前沿开放权重大语言模型的分析发现，大多数模型的痕迹特征表明，它们至少有一部分训练使用了英伟达先进的GB200芯片。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "我们可能会获得少量佣金",
+              "url": "https://techcrunch.com/techcrunch-affiliate-monetization-standards/"
+            }
+          ],
+          "text": "当您通过我们文章中的链接购买时，我们可能会获得少量佣金。这不会影响我们的编辑独立性。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        }
+      ],
+      "bodyLanguage": "zh",
+      "detailUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+      "guide": "TechCrunch 报道，Nvidia CEO 黄仁勋在国会质询时承认与中国政府存在一份非公开协议，该协议因可能涉及出口管制违规而受到新审视。2019 年 Nvidia 以 69 亿美元收购 Mellanox 时，中国反垄断监管方要求其承诺不将关键技术转移到美国。",
+      "licenseEvidenceLocator": "正文 · AI 翻译",
+      "licenseEvidenceUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+      "licenseName": "AIHOT 站内正文授权",
+      "originalUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+      "readingKind": "aihot-translation",
+      "reason": "报道梳理了 Nvidia 与中国监管的条款细节和 DeepSeek 论文证据，读者可借此理解出口限制在网络层面为何被绕开。",
+      "sourceName": "TechCrunch：AI",
+      "translationByline": "AIHOT · AI 翻译",
+      "upstreamOriginalUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs/original",
       "guideSources": [
         {
-          "name": "TechCrunch｜Mellanox非公开协议报道",
-          "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-          "locator": "nonpublic agreement is attracting new scrutiny"
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+          "locator": "AI 导读"
         }
       ],
-      "bodyType": "synthesis",
+      "guideByline": "AIHOT · AI 导读",
+      "byline": "TechCrunch：AI",
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "bodyProvider": "aihot",
+      "sourceUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
       "paragraphs": [
         {
-          "text": "上周接受美国国会议员质询时，英伟达CEO黄仁勋称公司与中国监管机构之间的安排并非“秘密”，而是“非公开协议”。TechCrunch报道称，该协议因涉及潜在出口管制问题正受到新一轮审视。",
+          "text": "上周，英伟达CEO黄仁勋在国会接受议员质询时，有一句话令人印象深刻：他解释说，公司与中国政府之间的一项私下安排并非“秘密——而是一份非公开协议”。",
           "sources": [
             {
-              "name": "TechCrunch｜黄仁勋国会表述",
-              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-              "locator": "a non-public agreement"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
             }
           ]
         },
         {
-          "text": "该协议源于2019年英伟达以69亿美元收购以色列高速网络设备商Mellanox的交易。报道称，中国反垄断监管机构当时要求英伟达同意若干非公开条款以确保中国企业可继续获得InfiniBand相关网络技术，其中一项关键条款约定不将Mellanox的核心技术迁往美国。",
+          "text": "如今，这份非公开协议正受到新的审视，因为它可能与这家美国芯片设计公司涉嫌违反出口管制有关。",
           "sources": [
             {
-              "name": "TechCrunch｜2019年收购与条款内容",
-              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-              "locator": "acquire Mellanox in a .9 billion deal"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
             }
           ]
         },
         {
-          "text": "报道指出，中国AI实验室DeepSeek在2024年使用获批出口的英伟达H800芯片及不足600万美元训练预算推出V3模型时，曾表示其训练过程用到了受该协议约束的相关网络互连技术。",
+          "text": "2019年，英伟达想收购以色列公司Mellanox。这家公司生产的超高速网络设备基于InfiniBand标准，用于连接GPU服务器。在将Mellanox的设备整合进英伟达产品多年之后，英伟达着手以69亿美元收购该公司。",
           "sources": [
             {
-              "name": "TechCrunch｜DeepSeek V3训练背景",
-              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-              "locator": "training cost of just under  million"
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "中国反垄断监管机构要求英伟达同意若干非公开条款，以确保中国企业仍能获得相关技术，否则不会批准这笔交易。其中一项条款尤其规定，Mellanox的关键技术不得转移至美国，因为美国监管机构可能会借此阻止其网络技术出口到海外。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "这份协议确实起了作用，至少对DeepSeek而言如此。这家中国AI实验室在2024年致力于打造可与ChatGPT抗衡的模型。其V3模型发布时，成为开放权重模型发展史上的重要时刻，Andrej Karpathy称它是“以玩笑般的预算训练出的前沿级大语言模型”。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "该实验室仅用略低于600万美元的训练成本就实现了这样的能力，这迫使他们在使用被美国实验室视为过时的硬件时另辟蹊径——当时美国实验室主要使用H100加速器。DeepSeek用的是英伟达H800芯片来训练模型，这是H100芯片中获准出口的版本，通信链路速度较慢。而即便是这些性能较弱的芯片，也在2023年被限制对华出口。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "在一份介绍DeepSeek V3构建方式的报告中，研究人员描述了如何配置InfiniBand网络系统，以弥补H800芯片在GPU间带宽上的不足。“为弥补这一点，每个节点配备八块400G InfiniBand（IB）CX7网卡，增强横向扩展能力以缓解带宽缺口，”他们写道。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "换句话说，不受限制的Mellanox技术似乎让中国实验室得以绕开英伟达芯片销售的限制。CBS News最先报道了Mellanox交易与DeepSeek使用InfiniBand网络技术之间的关联。英伟达未回应TechCrunch的置评请求。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "显然，美国芯片出口管制体系还存在其他可以说更大的漏洞。直到上个月，中国实验室仍能远程访问美国最先进的芯片，所用数据中心建在东南亚周边，尤其是马来西亚。还有报道称，先进的英伟达GPU可能被转运，从看似合法的买家流入中国数据中心。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "上个月发表的一项针对中国前沿开放权重大语言模型的分析发现，大多数模型的痕迹特征表明，它们至少有一部分训练使用了英伟达先进的GB200芯片。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
+            }
+          ]
+        },
+        {
+          "text": "当您通过我们文章中的链接购买时，我们可能会获得少量佣金。这不会影响我们的编辑独立性。",
+          "sources": [
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+              "locator": "正文 · AI 翻译"
             }
           ]
         }
       ],
-      "byline": "晨间简报编辑部",
-      "sourceUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-      "method": "editor-reviewed",
-      "inputHash": "8757442a17489d7b849e"
+      "inputHash": "f6eee355efdfe626ff7d"
     },
     "f4bbeef1469b43de": {
       "guide": "Instinct和DoorDash达成合作，想把外卖下单从点选菜单变成给助手发消息。用户先关联自己的DoorDash账户，再告诉它想买什么。",
@@ -2160,6 +2441,12 @@
             }
           ]
         }
+      ],
+      "guideLinks": [
+        {
+          "text": "Anthropic",
+          "url": "https://aihot.news/topics/anthropic"
+        }
       ]
     },
     "4b23805ea1fdd8ab": {
@@ -2212,7 +2499,21 @@
             }
           ]
         }
-      ]
+      ],
+      "guideLinks": [
+        {
+          "text": "Ling-3.2-flash",
+          "url": "https://aihot.news/leaderboard/ling-3-2-flash"
+        },
+        {
+          "text": "Ling-3.1-flash-1019",
+          "url": "https://aihot.news/leaderboard/ling-3-1-flash-1019"
+        }
+      ],
+      "relatedStory": {
+        "title": "蚂蚁开源Ling-3.2-flash多模态模型，获vLLM首日支持",
+        "url": "https://aihot.news/story/b7024071-4a7b-41c1-b807-bf9267d33cb7"
+      }
     },
     "a0bc238f53fc8d13": {
       "guide": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。",
@@ -2768,6 +3069,12 @@
               "locator": "正文 · AI 翻译"
             }
           ]
+        }
+      ],
+      "guideLinks": [
+        {
+          "text": "OpenAI",
+          "url": "https://aihot.news/topics/openai"
         }
       ]
     },
@@ -4322,6 +4629,20 @@
               "locator": "正文 · AI 翻译"
             }
           ]
+        }
+      ],
+      "guideLinks": [
+        {
+          "text": "OpenRouter",
+          "url": "https://aihot.news/topics/openrouter"
+        },
+        {
+          "text": "DeepSeek",
+          "url": "https://aihot.news/topics/deepseek"
+        },
+        {
+          "text": "Claude",
+          "url": "https://aihot.news/topics/anthropic"
         }
       ]
     },
@@ -7969,7 +8290,17 @@
             }
           ]
         }
-      ]
+      ],
+      "guideLinks": [
+        {
+          "text": "Anthropic",
+          "url": "https://aihot.news/topics/anthropic"
+        }
+      ],
+      "relatedStory": {
+        "title": "Anthropic随机试验：Claude Code未提升短期论文产出",
+        "url": "https://aihot.news/story/933dab62-2348-461a-9edc-c412bf464a73"
+      }
     },
     "market-close-us-0": {
       "guide": "这期隔夜综述同时记录了股票、商品和汇率。美国三大股指收跌，英伟达和特斯拉承压；报道还提到油价和铜价回落。",

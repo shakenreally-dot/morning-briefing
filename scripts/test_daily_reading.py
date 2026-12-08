@@ -181,7 +181,12 @@ class DailyReadingTests(unittest.TestCase):
             self.assertEqual(reading.generate(("test",), [(item, evidence)]), {})
         self.assertEqual(model.call_count, 2)
         with patch.object(reading, "call_llm_json", side_effect=[{"articles": [draft]}, {"approved": ["live"]}]):
-            self.assertEqual(reading.generate(("test",), [(item, evidence)])["live"]["bodyType"], "synthesis")
+            result = reading.generate(("test",), [(item, evidence)])["live"]
+        self.assertEqual(result["bodyType"], "brief")
+        self.assertEqual(result["method"], "verified-guide")
+        self.assertEqual(result["paragraphs"], [])
+        self.assertEqual(result["guide"], draft["guide"]["text"])
+        self.assertEqual(result["guideSources"][0]["url"], SOURCE)
 
     def test_hourly_retries_404_and_429_then_publishes_in_the_same_edition(self):
         self.save_issue([story("live"), story("thin"), story("reviewed")])
@@ -216,7 +221,7 @@ class DailyReadingTests(unittest.TestCase):
                 self.assertEqual(request.call_count, 2)
                 recovered = reading.build(DAY, self.public, config=("test",), updates_only=True,
                                           now=START + timedelta(hours=5))
-                self.assertEqual(recovered["articles"]["live"]["bodyType"], "synthesis")
+                self.assertEqual(recovered["articles"]["live"]["bodyType"], "brief")
                 self.assertEqual(recovered["articles"]["reviewed"], prepared())
                 self.assertEqual(recovered["articles"]["thin"], first["articles"]["thin"])
                 self.assertNotIn("modelRetry", recovered)
@@ -294,7 +299,7 @@ class DailyReadingTests(unittest.TestCase):
                                                    now=START + timedelta(hours=1)), first)
                     final = reading.build(DAY, self.public, config=config, updates_only=True,
                                           now=START + timedelta(hours=2))
-        self.assertEqual(final["articles"]["live"]["bodyType"], "synthesis")
+        self.assertEqual(final["articles"]["live"]["bodyType"], "brief")
         self.assertEqual([json.loads(call.args[0].data)["model"] for call in request.call_args_list],
                          ["retired", "available", "available", "available"])
 
@@ -314,7 +319,7 @@ class DailyReadingTests(unittest.TestCase):
                 self.assertEqual(closed["articles"]["old"]["readStatus"], "model-unavailable")
                 self.assertEqual(request.call_count, 1)
                 new = reading.build(tomorrow, self.public, config=("test",), now=later)
-                self.assertEqual(new["articles"]["new"]["bodyType"], "synthesis")
+                self.assertEqual(new["articles"]["new"]["bodyType"], "brief")
 
     def test_citations_must_match_and_foreign_url_is_ignored(self):
         evidence = {"1": {"url": SOURCE, "name": "采访记录",
@@ -416,6 +421,59 @@ class DailyReadingTests(unittest.TestCase):
             self.assertEqual(reading.build(DAY, self.public, config=("test",), refresh=True)["articles"], articles)
             self.assertEqual(reading.build(DAY, self.public, config=("test",), refresh=True,
                                            updates_only=True)["articles"], articles)
+
+    def test_shared_exact_match_reuses_one_detail_and_preserves_independent_license(self):
+        from workbench_features import AihotCache
+
+        date_path = self.public / "workbench" / "features.json"
+        item = "https://aihot.news/items/exact"
+        reading.write_json(date_path, {"events": [{"origin": "aihot", "format": "article", "sourceUrl": item,
+                                                   "sources": [{"url": SOURCE}]}]})
+        different = story("wrong", authority={"label": "另一篇", "url": SOURCE + "?edition=2"})
+        self.save_issue([story("morning"), story("independent"), different])
+        self.save_updates([story("hourly", updateKind="development")])
+        reading.write_json(self.path, {"date": DAY, "articles": {"independent": licensed_article()}})
+        cache = AihotCache(self.public / "cache.json")
+        detail = {"detailUrl": item, "originalUrl": SOURCE, "sourceName": "授权原刊", "byline": "授权作者",
+                  "guide": "AIHOT 原有导读", "licenseName": "页面转载授权", "licenseEvidenceUrl": item,
+                  "licenseEvidenceLocator": "正文", "bodyBlocks": [{"kind": "paragraph", "text": "授权正文",
+                  "sources": [{"name": "AIHOT", "url": item, "locator": "正文"}]}]}
+        with patch("workbench_features.read_published_item", return_value=detail) as get:
+            result = reading.build(DAY, self.public, detail_cache=cache)["articles"]
+        get.assert_called_once()
+        self.assertEqual(result["morning"]["bodyType"], "licensed")
+        self.assertEqual(result["hourly"]["bodyType"], "licensed")
+        self.assertEqual(result["independent"], licensed_article())
+        self.assertNotIn("detailUrl", result["wrong"])
+
+        cache.entries["/items/exact"] = {"failures": 1}
+        with patch("workbench_features.read_published_item", return_value={}):
+            self.assertEqual(reading.build(DAY, self.public, detail_cache=cache)["articles"]["morning"], result["morning"])
+            cache.entries["/items/exact"] = {"gone": True}
+            withdrawn = reading.build(DAY, self.public, detail_cache=cache)["articles"]["morning"]
+        self.assertEqual(withdrawn["sourceUrl"], SOURCE)
+        self.assertNotIn("bodyBlocks", withdrawn)
+
+    def test_clean_checkout_reads_public_api_and_rechecks_exact_original(self):
+        from workbench_features import AihotCache
+
+        self.save_issue([story()])
+        item = "https://aihot.news/items/api-item"
+        api = [{"selected": True, "links": {"aihot": item, "original": SOURCE}}]
+        cache = AihotCache(self.public / "cache.json")
+        guide = {"detailUrl": item, "originalUrl": SOURCE, "sourceName": "原刊",
+                 "byline": "AIHOT", "guide": "实际内容与进展", "reason": "独立的推荐理由"}
+        with (patch("workbench_features.selected_items", return_value=iter(api)),
+              patch("workbench_features.read_published_item", return_value=guide) as get):
+            result = reading.build(DAY, self.public, detail_cache=cache)["articles"]["story"]
+        get.assert_called_once()
+        self.assertEqual(result["guide"], guide["guide"])
+        self.assertEqual(result["reason"], guide["reason"])
+        self.assertEqual(result["sourceUrl"], SOURCE)
+        with (patch("workbench_features.selected_items", return_value=iter(api)),
+              patch("workbench_features.read_published_item", return_value={**guide, "originalUrl": SOURCE + "/other"})):
+            result = reading.build(DAY, self.public, detail_cache=cache)["articles"]["story"]
+        self.assertNotIn("detailUrl", result)
 
 
 if __name__ == "__main__":
