@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T13:25+08:00",
+  "updatedAt": "2026-12-08T16:19+08:00",
   "events": [
     {
       "id": "eda531872d1441f9",
@@ -94,6 +94,52 @@
           "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
           "publishedAt": "2026-12-08T11:30+08:00",
           "angle": "澳大利亚央行一致决定将现金利率目标维持在4.85%"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-08",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "a3835fa6b1cf80b5",
+      "title": "澳大利亚联邦警察在悉尼拘捕一名涉嫌为中国情报机构搜集信息的男子",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T10:29+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 5,
+      "summary": "澳大利亚联邦警察在悉尼拘捕并起诉一名澳大利亚男子，指称他曾为中国国家安全部搜集在澳人士的信息。",
+      "authority": {
+        "label": "半岛电视台 · Global & Conflict",
+        "url": "https://www.aljazeera.com/news/2026/12/8/australian-police-arrest-citizen-accused-of-spying-for-china?traffic_source=rss",
+        "keyword": "Australian police arrest citizen accused of spying for China"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-08T16:19+08:00",
+      "eventId": "a3835fa6b1cf80b5",
+      "sources": [
+        {
+          "label": "半岛电视台 · Global & Conflict",
+          "url": "https://www.aljazeera.com/news/2026/12/8/australian-police-arrest-citizen-accused-of-spying-for-china?traffic_source=rss",
+          "publishedAt": "2026-12-08T10:29+08:00",
+          "angle": "澳大利亚联邦警察在悉尼拘捕一名涉嫌为中国情报机构搜集信息的男子"
+        },
+        {
+          "label": "澳大利亚联邦警察",
+          "url": "https://www.afp.gov.au/news-centre/media-release/man-accused-collecting-information-china-charged-foreign-interference",
+          "publishedAt": "2026-12-08T11:05+08:00",
+          "angle": "警方公布拘捕与起诉，并说明案件由反外国干预工作组调查。"
         }
       ],
       "relatedEvents": [],
@@ -1011,6 +1057,12 @@
         "url": "https://www.aljazeera.com/news/2026/12/8/us-lawmakers-release-transcript-of-talk-with-nvidias-top-lawyer-tim-teter?traffic_source=rss",
         "publishedAt": "2026-12-08T09:44+08:00",
         "angle": "Members of the United States House of Representatives have released a 183-page transcript of their closed-door"
+      },
+      {
+        "label": "华尔街日报 · World News",
+        "url": "https://www.wsj.com/politics/policy/how-jensen-huang-and-his-top-lawyer-differed-in-their-testimony-1bf584b8?mod=rss_worldnews",
+        "publishedAt": "2026-12-08T11:24+08:00",
+        "angle": "报道比较泰特与黄仁勋就 Megaspeed 向国会所作的证词。"
       }
     ],
     "4331e57472120afe": [
