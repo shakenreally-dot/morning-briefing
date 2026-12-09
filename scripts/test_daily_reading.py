@@ -441,6 +441,7 @@ class DailyReadingTests(unittest.TestCase):
             self.assertEqual(reading.build(DAY, self.public, config=("test",), refresh=True,
                                            updates_only=True)["articles"], articles)
 
+    @patch.dict("os.environ", {"NEWSROOM_EDITOR": ""})
     def test_shared_exact_match_reuses_one_detail_and_preserves_independent_license(self):
         from workbench_features import AihotCache
 
@@ -524,6 +525,7 @@ class DailyReadingTests(unittest.TestCase):
                 withdrawn = reading.build(DAY, self.public, now=START, detail_cache=cache)["articles"]
             self.assertEqual(withdrawn["reviewed"]["readingKind"], "aihot-unavailable")
 
+    @patch.dict("os.environ", {"NEWSROOM_EDITOR": ""})
     def test_clean_checkout_reads_public_api_and_rechecks_exact_original(self):
         from workbench_features import AihotCache
 
