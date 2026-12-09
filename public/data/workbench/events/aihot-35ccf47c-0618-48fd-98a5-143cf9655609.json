@@ -1,0 +1,802 @@
+{
+  "id": "aihot-35ccf47c-0618-48fd-98a5-143cf9655609",
+  "overview": "《华尔街日报》援引知情人士称，OpenAI 截至 11 月底的年化收入约 500 亿美元，与两个月前基本持平，比内部对第四季度的预期低近 20%。该报将增长乏力主要归因于 GPT-6.2 推出后市场反响平平，未能复制 9 月 GPT-6 发布后的销售激增；消费者和企业支出增长均慢于预期。\n\n这一指标按活跃订阅与近期用量年化推算。此前彭博社称，OpenAI 第三季度营收首次达到 100 亿美元，环比增长近 50%，当季调整后营业利润率从 -150% 改善至 -109%。《华尔街日报》称，第四季度未达标加大了公司在未来可能上市前改善财务状况的压力。\n\nTechCrunch 报道补充，OpenAI 的 Tibo Sottiaux 于 11 月 25 日承认 GPT-6.2 上线时存在计费错误，多数用户对 GPT-6.2 Astra 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。《华尔街日报》后续报道称，OpenAI 2026 年烧钱比 25 亿美元预测高约 80%，2027 年预计再有 400 亿美元现金流出；第三季度计入股权激励后亏损 135 亿美元，季末持有的逾 1000 亿美元现金储备可能快速缩水。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ygsf1d3az25zd92g38ah9rz1v",
+      "id": "ygsf1d3az25zd92g38ah9rz1v",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2130385545251737698",
+      "publishedAt": "2026-12-08T19:34:29.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/ygsf1d3az25zd92g38ah9rz1v",
+      "summary": "据 WSJ 报道，OpenAI 因两个月销售平淡，11 月底年化营收接近 $50B，低于其对该季度的预期。支出已超出公司 2 月计划，2026 年烧钱比 $25B 预测高约 80%，2027 年预计再有 $40B 现金流出；第三季度计入股权激励后亏损 $13.5B，季末持有的 $100B+ 现金储备可能快速缩水。",
+      "title": "WSJ 报道 OpenAI 11 月底年化营收近 $50B，2026 年烧钱超计划约 80%"
+    },
+    {
+      "articleId": "aihot-item-dqydgqlwn831g6aakpkizapmo",
+      "id": "dqydgqlwn831g6aakpkizapmo",
+      "originalUrl": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "publishedAt": "2026-12-05T00:14:47.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/dqydgqlwn831g6aakpkizapmo",
+      "summary": "据《华尔街日报》报道，OpenAI 截至 11 月底年化收入约 500 亿美元，与两个月前基本持平，增长未达本季度预期。11 月 25 日 OpenAI 的 Tibo Sottiaux 承认 GPT-6.2 上线时存在计费错误，多数用户对 GPT-6.2 Astra 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。",
+      "title": "OpenAI 年化收入据报徘徊在 500 亿美元，增长不及预期"
+    },
+    {
+      "articleId": "aihot-item-ba11d27bcgmgsm9xksm1x4zhm",
+      "id": "ba11d27bcgmgsm9xksm1x4zhm",
+      "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
+      "publishedAt": "2026-12-04T11:23:35.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/ba11d27bcgmgsm9xksm1x4zhm",
+      "summary": "据《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化收入为 500 亿美元，与两个月前基本持平，比内部季度预测低近 20%，主因 GPT-6.2 推出反响平淡，而 9 月发布的 GPT-6 反响良好。",
+      "title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%"
+    },
+    {
+      "articleId": "aihot-item-mrokon1lulco5q3qknwithbkz",
+      "id": "mrokon1lulco5q3qknwithbkz",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2128708517213442173",
+      "publishedAt": "2026-12-04T04:30:34.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/mrokon1lulco5q3qknwithbkz",
+      "summary": "WSJ 报道，OpenAI 年化收入两个月停滞在 50B，比内部第四季度预期低近 20%。作者归因于 GPT-6.2 反响平平，未能复制 9 月 GPT-6 发布后的销售激增；该指标结合活跃订阅与近期用量的年化推算，消费者和企业支出增长均慢于预期。投资者担忧加剧：OpenAI 比 Anthropic 收入更少但亏损更多，到十年末约有 750B 算力承诺。",
+      "title": "WSJ 报道 OpenAI 年化收入停滞在 50B，低于内部 Q4 目标近 20%"
+    },
+    {
+      "articleId": "aihot-item-glfr4gtu11oos1r4j1sezrz6o",
+      "id": "glfr4gtu11oos1r4j1sezrz6o",
+      "originalUrl": "https://www.ithome.com/1/036/840.htm",
+      "publishedAt": "2026-12-04T03:13:08.437Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/glfr4gtu11oos1r4j1sezrz6o",
+      "summary": "《华尔街日报》援引知情人士消息称，OpenAI 第四季度营收未能跟上内部目标，销售额增长乏力很大程度上受 GPT-6.2 推出后市场反响平平的影响。截至 11 月底其年化营收指标为 500 亿美元，与两个月前基本持平；此前彭博社称其第三季度营收首次达到 100 亿美元，环比增长近 50%，第三季度调整后营业利润率从-150% 改善至-109%。",
+      "title": "GPT-6.2 反响平平，曝 OpenAI 第四季度营收未达内部目标"
+    }
+  ],
+  "sourceObservedAt": 1796797609.9045959,
+  "sourceUrl": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fL0vlxI3xTP4",
+        "firstReportAt": "2026-12-04T03:13:08.437Z",
+        "reportCount": 5,
+        "representative": {
+          "id": "ba11d27bcgmgsm9xksm1x4zhm",
+          "publishedAt": "2026-12-04T11:23:35.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "rss-the-decoder",
+            "name": "The Decoder：AI News"
+          },
+          "summary": "据《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化收入为 500 亿美元，与两个月前基本持平，比内部季度预测低近 20%，主因 GPT-6.2 推出反响平淡，而 9 月发布的 GPT-6 反响良好。",
+          "title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%"
+        },
+        "title": "曝 OpenAI Q4 营收未达内部目标"
+      }
+    ],
+    "digest": "《华尔街日报》援引知情人士称，OpenAI 截至 11 月底的年化收入约 500 亿美元，与两个月前基本持平，比内部对第四季度的预期低近 20%。该报将增长乏力主要归因于 GPT-6.2 推出后市场反响平平，未能复制 9 月 GPT-6 发布后的销售激增；消费者和企业支出增长均慢于预期。\n\n这一指标按活跃订阅与近期用量年化推算。此前彭博社称，OpenAI 第三季度营收首次达到 100 亿美元，环比增长近 50%，当季调整后营业利润率从 -150% 改善至 -109%。《华尔街日报》称，第四季度未达标加大了公司在未来可能上市前改善财务状况的压力。\n\nTechCrunch 报道补充，OpenAI 的 Tibo Sottiaux 于 11 月 25 日承认 GPT-6.2 上线时存在计费错误，多数用户对 GPT-6.2 Astra 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。《华尔街日报》后续报道称，OpenAI 2026 年烧钱比 25 亿美元预测高约 80%，2027 年预计再有 400 亿美元现金流出；第三季度计入股权激励后亏损 135 亿美元，季末持有的逾 1000 亿美元现金储备可能快速缩水。",
+    "digestInline": [
+      {
+        "text": "《华尔街日报》援引知情人士称，"
+      },
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": " 截至 11 月底的年化收入约 500 亿美元，与两个月前基本持平，比内部对第四季度的预期低近 20%。该报将增长乏力主要归因于 GPT-6.2 推出后市场反响平平，未能复制 9 月 GPT-6 发布后的销售激增；消费者和企业支出增长均慢于预期。\n\n这一指标按活跃订阅与近期用量年化推算。此前彭博社称，OpenAI 第三季度营收首次达到 100 亿美元，环比增长近 50%，当季调整后营业利润率从 -150% 改善至 -109%。《华尔街日报》称，第四季度未达标加大了公司在未来可能上市前改善财务状况的压力。\n\nTechCrunch 报道补充，OpenAI 的 Tibo Sottiaux 于 11 月 25 日承认 GPT-6.2 上线时存在计费错误，多数用户对 "
+      },
+      {
+        "children": [
+          {
+            "text": "GPT-6.2 Astra"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/gpt-6-2-astra"
+      },
+      {
+        "text": " 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。《华尔街日报》后续报道称，OpenAI 2026 年烧钱比 25 亿美元预测高约 80%，2027 年预计再有 400 亿美元现金流出；第三季度计入股权激励后亏损 135 亿美元，季末持有的逾 1000 亿美元现金储备可能快速缩水。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T20:02:16.927Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T03:13:08.437Z",
+    "heat": [
+      {
+        "heat": 29.2,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 38.2,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 37.2,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 46,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 44.7,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 43.4,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.2,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 41,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 49.6,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 57.9,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 56.3,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 64.5,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 72.5,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 70.4,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 68.4,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 66.5,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 64.6,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 72.5,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 70.4,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 68.4,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 66.5,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 74.4,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 72.2,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 70.2,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 68.2,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 66.2,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 64.4,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 72.4,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 70.3,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 68.3,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 66.4,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 64.5,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 62.7,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 60.9,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 59.1,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 57.5,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 55.8,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 54.2,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 52.7,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 51.2,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 49.7,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 48.3,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 46.9,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 45.6,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 44.3,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 43,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 41.8,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 38.2,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 32.2,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 28.8,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 28,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 24.7,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 24,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 23.3,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 22.7,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 22,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 18.9,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 16,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 15.5,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 12.6,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 9.8,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.6,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.6,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.2,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 15,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.6,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.2,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.8,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.4,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.6,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.3,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 21.8,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.2,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.6,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.4,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.3,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.8,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.3,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.8,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.3,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 3
+      }
+    ],
+    "latest": "WSJ 报道 OpenAI 11 月底年化营收近 $50B，2026 年烧钱超计划约 80%",
+    "latestAt": "2026-12-08T19:34:29.000Z",
+    "latestReport": {
+      "id": "ygsf1d3az25zd92g38ah9rz1v"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      },
+      {
+        "href": "/leaderboard/gpt-6-2-astra",
+        "names": [
+          "GPT-6.2 Astra"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "35ccf47c-0618-48fd-98a5-143cf9655609",
+    "related": [],
+    "reportCount": 5,
+    "sourceCount": 4,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ygsf1d3az25zd92g38ah9rz1v",
+        "publishedAt": "2026-12-08T19:34:29.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "据 WSJ 报道，OpenAI 因两个月销售平淡，11 月底年化营收接近 $50B，低于其对该季度的预期。支出已超出公司 2 月计划，2026 年烧钱比 $25B 预测高约 80%，2027 年预计再有 $40B 现金流出；第三季度计入股权激励后亏损 $13.5B，季末持有的 $100B+ 现金储备可能快速缩水。",
+        "title": "WSJ 报道 OpenAI 11 月底年化营收近 $50B，2026 年烧钱超计划约 80%"
+      },
+      {
+        "id": "dqydgqlwn831g6aakpkizapmo",
+        "publishedAt": "2026-12-05T00:14:47.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "据《华尔街日报》报道，OpenAI 截至 11 月底年化收入约 500 亿美元，与两个月前基本持平，增长未达本季度预期。11 月 25 日 OpenAI 的 Tibo Sottiaux 承认 GPT-6.2 上线时存在计费错误，多数用户对 GPT-6.2 Astra 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。",
+        "title": "OpenAI 年化收入据报徘徊在 500 亿美元，增长不及预期"
+      },
+      {
+        "id": "ba11d27bcgmgsm9xksm1x4zhm",
+        "publishedAt": "2026-12-04T11:23:35.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "据《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化收入为 500 亿美元，与两个月前基本持平，比内部季度预测低近 20%，主因 GPT-6.2 推出反响平淡，而 9 月发布的 GPT-6 反响良好。",
+        "title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%"
+      },
+      {
+        "id": "mrokon1lulco5q3qknwithbkz",
+        "publishedAt": "2026-12-04T04:30:34.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "WSJ 报道，OpenAI 年化收入两个月停滞在 50B，比内部第四季度预期低近 20%。作者归因于 GPT-6.2 反响平平，未能复制 9 月 GPT-6 发布后的销售激增；该指标结合活跃订阅与近期用量的年化推算，消费者和企业支出增长均慢于预期。投资者担忧加剧：OpenAI 比 Anthropic 收入更少但亏损更多，到十年末约有 750B 算力承诺。",
+        "title": "WSJ 报道 OpenAI 年化收入停滞在 50B，低于内部 Q4 目标近 20%"
+      },
+      {
+        "id": "glfr4gtu11oos1r4j1sezrz6o",
+        "publishedAt": "2026-12-04T03:13:08.437Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "《华尔街日报》援引知情人士消息称，OpenAI 第四季度营收未能跟上内部目标，销售额增长乏力很大程度上受 GPT-6.2 推出后市场反响平平的影响。截至 11 月底其年化营收指标为 500 亿美元，与两个月前基本持平；此前彭博社称其第三季度营收首次达到 100 亿美元，环比增长近 50%，第三季度调整后营业利润率从-150% 改善至-109%。",
+        "title": "GPT-6.2 反响平平，曝 OpenAI 第四季度营收未达内部目标"
+      }
+    ],
+    "title": "OpenAI 第四季度营收未达内部目标",
+    "topics": [
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 3,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "OpenAI 第四季度营收未达内部目标"
+}

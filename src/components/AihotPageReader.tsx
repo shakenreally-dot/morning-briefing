@@ -7,10 +7,367 @@ import type {
   AihotPublicationPart,
   AihotRelatedReport,
   AihotSection,
+  StoryMedia,
+  WorkbenchEventIndex,
   WorkbenchFeatureEvent,
 } from '../types/news';
-import { featureHref, findFeatureEvent, safeLink } from '../utils/reading';
+import {
+  eventHref,
+  featureHref,
+  findFeatureEvent,
+  isValidFeatureId,
+  normalizeUrlKey,
+  safeHttpsLink,
+  safeLink,
+} from '../utils/reading';
+import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 import '../styles/aihot-reader.css';
+
+const ALLOWED_VIDEO_EMBED_HOSTS = new Set([
+  'youtube.com',
+  'www.youtube.com',
+  'www.youtube-nocookie.com',
+  'player.vimeo.com',
+  'player.bilibili.com',
+]);
+
+function isAllowedVideoEmbedHost(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' && ALLOWED_VIDEO_EMBED_HOSTS.has(parsed.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+function isDirectVideoUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') return false;
+    return /\.(?:mp4|webm|mov|m4v|ogv)$/i.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
+function isDirectAudioUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') return false;
+    return /\.(?:mp3|m4a|aac|ogg|oga|opus|wav|flac|webm)$/i.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
+export function collectBlockImageKeys(blocks: AihotBlock[] | undefined, out = new Set<string>()): Set<string> {
+  if (!Array.isArray(blocks)) return out;
+  for (const block of blocks) {
+    if (!block || typeof block !== 'object') continue;
+    if (block.kind === 'image') {
+      const raw = (block.photo?.src || block.photo?.url)?.trim();
+      if (raw) {
+        out.add(raw);
+        const safe = safeLink(raw);
+        if (safe) out.add(normalizeUrlKey(safe));
+      }
+    }
+    if (Array.isArray(block.blocks)) collectBlockImageKeys(block.blocks, out);
+    if (Array.isArray(block.captionBlocks)) collectBlockImageKeys(block.captionBlocks, out);
+    if (Array.isArray(block.entries)) {
+      for (const entry of block.entries) {
+        if (Array.isArray(entry.blocks)) collectBlockImageKeys(entry.blocks, out);
+      }
+    }
+  }
+  return out;
+}
+
+export function isMediaDuplicateOfKeys(media: StoryMedia | undefined, keys: Set<string>): boolean {
+  const raw = media?.src?.trim();
+  if (!raw || keys.size === 0) return false;
+  if (keys.has(raw)) return true;
+  const safe = safeLink(raw);
+  return Boolean(safe && keys.has(normalizeUrlKey(safe)));
+}
+
+function SafeBlockImage({
+  src,
+  alt,
+  captionBlocks,
+  captionText,
+  credit,
+  photoSourceUrl,
+  container,
+  keyPrefix,
+  allEvents,
+  onOpenFeature,
+}: {
+  src: string;
+  alt: string;
+  captionBlocks?: AihotBlock[];
+  captionText?: string;
+  credit?: string;
+  photoSourceUrl?: string;
+  container?: string;
+  keyPrefix: string;
+  allEvents?: WorkbenchFeatureEvent[];
+  onOpenFeature?: (id: string) => void;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+
+  const hasCaptionBlocks = Array.isArray(captionBlocks) && captionBlocks.length > 0;
+  const hasCaption = Boolean(hasCaptionBlocks || captionText || credit);
+  const imgEl = (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+    />
+  );
+
+  if (container === 'p' && !hasCaption) {
+    return <div className="aihot-img-wrap">{imgEl}</div>;
+  }
+
+  return (
+    <figure>
+      {imgEl}
+      {hasCaption && (
+        <figcaption>
+          {hasCaptionBlocks ? (
+            <OrderedBodyBlocks
+              blocks={captionBlocks}
+              keyPrefix={`${keyPrefix}-cap`}
+              allEvents={allEvents}
+              onOpenFeature={onOpenFeature}
+            />
+          ) : (
+            captionText && <span>{captionText}</span>
+          )}
+          {credit && (
+            <span>
+              {captionText || hasCaptionBlocks ? ' · ' : ''}
+              {photoSourceUrl ? (
+                <a href={photoSourceUrl} target="_blank" rel="noopener noreferrer">
+                  {credit}
+                </a>
+              ) : (
+                credit
+              )}
+            </span>
+          )}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+function VideoBlock({
+  block,
+  keyPrefix,
+  allEvents,
+  onOpenFeature,
+}: {
+  block: AihotBlock;
+  keyPrefix: string;
+  allEvents?: WorkbenchFeatureEvent[];
+  onOpenFeature?: (id: string) => void;
+}) {
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
+
+  const safeVideoUrl = safeHttpsLink(block.url);
+  const safePoster = safeHttpsLink(block.poster) || (block.poster?.startsWith('./media/') ? block.poster : undefined);
+  const safeSource = safeLink(block.sourceUrl || block.photo?.sourceUrl || block.url);
+  const captionText = block.text?.trim() || block.photo?.caption?.trim();
+  const credit = block.photo?.credit?.trim();
+  const hasCaptionBlocks = Array.isArray(block.captionBlocks) && block.captionBlocks.length > 0;
+
+  if (!safeVideoUrl && !safeSource) return null;
+
+  const canEmbed = Boolean(block.embed && safeVideoUrl && isAllowedVideoEmbedHost(safeVideoUrl));
+  const canPlayDirect = Boolean(!block.embed && safeVideoUrl && isDirectVideoUrl(safeVideoUrl) && !videoFailed);
+
+  return (
+    <figure className="aihot-video-figure">
+      {canEmbed && safeVideoUrl ? (
+        <div className="aihot-video-embed">
+          <iframe
+            src={safeVideoUrl}
+            title={captionText || '来源视频'}
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-presentation"
+          />
+        </div>
+      ) : canPlayDirect && safeVideoUrl ? (
+        <video
+          className="aihot-video-player"
+          controls
+          preload="metadata"
+          playsInline
+          autoPlay={false}
+          poster={!posterFailed ? safePoster : undefined}
+          src={safeVideoUrl}
+          onError={() => setVideoFailed(true)}
+        />
+      ) : (
+        <div className="aihot-video-fallback">
+          {safePoster && !posterFailed && (
+            <img
+              src={safePoster}
+              alt={captionText || '视频封面'}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="aihot-video-fallback-poster"
+              onError={() => setPosterFailed(true)}
+            />
+          )}
+          {safeSource && (
+            <a
+              href={safeSource}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="aihot-video-fallback-link"
+            >
+              <span>前往来源观看视频</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      )}
+      {(hasCaptionBlocks || captionText || credit || (canEmbed && safeSource)) && (
+        <figcaption>
+          {hasCaptionBlocks ? (
+            <OrderedBodyBlocks
+              blocks={block.captionBlocks}
+              keyPrefix={`${keyPrefix}-vcap`}
+              allEvents={allEvents}
+              onOpenFeature={onOpenFeature}
+            />
+          ) : (
+            captionText && <span>{captionText}</span>
+          )}
+          {credit && (
+            <span>
+              {captionText || hasCaptionBlocks ? ' · ' : ''}
+              {safeSource ? (
+                <a href={safeSource} target="_blank" rel="noopener noreferrer">
+                  {credit}
+                </a>
+              ) : (
+                credit
+              )}
+            </span>
+          )}
+          {(canEmbed || canPlayDirect) && safeSource && !credit && (
+            <span>
+              {captionText || hasCaptionBlocks ? ' · ' : ''}
+              <a href={safeSource} target="_blank" rel="noopener noreferrer">
+                去来源观看
+              </a>
+            </span>
+          )}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+function AudioBlock({
+  block,
+  keyPrefix,
+  allEvents,
+  onOpenFeature,
+}: {
+  block: AihotBlock;
+  keyPrefix: string;
+  allEvents?: WorkbenchFeatureEvent[];
+  onOpenFeature?: (id: string) => void;
+}) {
+  const [audioFailed, setAudioFailed] = useState(false);
+
+  const safeAudioUrl = safeHttpsLink(block.url);
+  const safeSource = safeLink(block.sourceUrl || block.photo?.sourceUrl || block.url);
+  const captionText = block.text?.trim() || block.photo?.caption?.trim();
+  const credit = block.photo?.credit?.trim();
+  const hasCaptionBlocks = Array.isArray(block.captionBlocks) && block.captionBlocks.length > 0;
+
+  if (!safeAudioUrl && !safeSource) return null;
+
+  const canPlayDirect = Boolean(safeAudioUrl && isDirectAudioUrl(safeAudioUrl) && !audioFailed);
+
+  return (
+    <figure className="aihot-audio-figure">
+      {canPlayDirect && safeAudioUrl ? (
+        <div className="aihot-audio-player-wrap">
+          <audio
+            className="aihot-audio-player"
+            controls
+            preload="none"
+            src={safeAudioUrl}
+            onError={() => setAudioFailed(true)}
+          />
+        </div>
+      ) : (
+        <div className="aihot-audio-fallback">
+          {safeSource && (
+            <a
+              href={safeSource}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="aihot-audio-fallback-link"
+            >
+              <span>前往来源收听音频</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      )}
+      {(hasCaptionBlocks || captionText || credit || (canPlayDirect && safeSource)) && (
+        <figcaption>
+          {hasCaptionBlocks ? (
+            <OrderedBodyBlocks
+              blocks={block.captionBlocks}
+              keyPrefix={`${keyPrefix}-acap`}
+              allEvents={allEvents}
+              onOpenFeature={onOpenFeature}
+            />
+          ) : (
+            captionText && <span>{captionText}</span>
+          )}
+          {credit && (
+            <span>
+              {captionText || hasCaptionBlocks ? ' · ' : ''}
+              {safeSource ? (
+                <a href={safeSource} target="_blank" rel="noopener noreferrer">
+                  {credit}
+                </a>
+              ) : (
+                credit
+              )}
+            </span>
+          )}
+          {canPlayDirect && safeSource && !credit && (
+            <span>
+              {captionText || hasCaptionBlocks ? ' · ' : ''}
+              <a href={safeSource} target="_blank" rel="noopener noreferrer">
+                来源音频
+              </a>
+            </span>
+          )}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 
 type XWidgets = {
@@ -363,57 +720,47 @@ export function OrderedBodyBlocks({
           const src = rawSrc?.startsWith('./media/') ? rawSrc : safeLink(rawSrc);
           if (!src) return null;
           const alt = block.photo?.alt ?? '';
-          const hasCaptionBlocks = Array.isArray(block.captionBlocks) && block.captionBlocks.length > 0;
           const captionText = block.photo?.caption?.trim();
           const credit = showImageCredit ? block.photo?.credit?.trim() : '';
           const photoSourceUrl = showImageCredit ? safeLink(block.photo?.sourceUrl) : undefined;
-          const hasCaption = Boolean(hasCaptionBlocks || captionText || credit);
-          const imgEl = (
-            <img
+          return (
+            <SafeBlockImage
+              key={key}
               src={src}
               alt={alt}
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
+              captionBlocks={block.captionBlocks}
+              captionText={captionText}
+              credit={credit}
+              photoSourceUrl={photoSourceUrl}
+              container={block.container}
+              keyPrefix={key}
+              allEvents={allEvents}
+              onOpenFeature={onOpenFeature}
             />
           );
-          if (block.container === 'p' && !hasCaption) {
-            return (
-              <div key={key} className="aihot-img-wrap">
-                {imgEl}
-              </div>
-            );
-          }
+        }
+
+        if (kind === 'video') {
           return (
-            <figure key={key}>
-              {imgEl}
-              {hasCaption && (
-                <figcaption>
-                  {hasCaptionBlocks ? (
-                    <OrderedBodyBlocks
-                      blocks={block.captionBlocks}
-                      keyPrefix={`${key}-cap`}
-                      allEvents={allEvents}
-                      onOpenFeature={onOpenFeature}
-                    />
-                  ) : (
-                    captionText && <span>{captionText}</span>
-                  )}
-                  {credit && (
-                    <span>
-                      {captionText || hasCaptionBlocks ? ' · ' : ''}
-                      {photoSourceUrl ? (
-                        <a href={photoSourceUrl} target="_blank" rel="noopener noreferrer">
-                          {credit}
-                        </a>
-                      ) : (
-                        credit
-                      )}
-                    </span>
-                  )}
-                </figcaption>
-              )}
-            </figure>
+            <VideoBlock
+              key={key}
+              block={block}
+              keyPrefix={key}
+              allEvents={allEvents}
+              onOpenFeature={onOpenFeature}
+            />
+          );
+        }
+
+        if (kind === 'audio') {
+          return (
+            <AudioBlock
+              key={key}
+              block={block}
+              keyPrefix={key}
+              allEvents={allEvents}
+              onOpenFeature={onOpenFeature}
+            />
           );
         }
 
@@ -690,16 +1037,42 @@ interface AihotPageReaderProps {
   page: AihotPage;
   headingId?: string;
   allEvents: WorkbenchFeatureEvent[];
+  eventIndex?: WorkbenchEventIndex | null;
   onOpenFeature: (id: string) => void;
+  onOpenEvent?: (eventId: string) => void;
   originalUrl?: string;
+  aihotEntryUrl?: string;
+  fullTextStatus?: 'complete' | 'unavailable' | string;
+  fullTextReason?: string;
+  sourceName?: string;
+  byline?: string;
+  translationByline?: string;
+  supplementBodyBlocks?: AihotBlock[];
+  warmPaperTheme?: boolean;
+  embedded?: boolean;
+  hideTitle?: boolean;
+  leadMedia?: StoryMedia;
 }
 
 export function AihotPageReader({
   page,
   headingId = 'feature-detail-heading',
   allEvents,
+  eventIndex,
   onOpenFeature,
+  onOpenEvent,
   originalUrl,
+  aihotEntryUrl,
+  fullTextStatus,
+  fullTextReason,
+  sourceName,
+  byline,
+  translationByline,
+  supplementBodyBlocks,
+  warmPaperTheme = false,
+  embedded = false,
+  hideTitle = false,
+  leadMedia,
 }: AihotPageReaderProps) {
   const parts = Array.isArray(page.publicationParts) ? page.publicationParts : [];
   let hasSelectedBadge = false;
@@ -726,16 +1099,112 @@ export function AihotPageReader({
   const firstTimeIdx = metaParts.findIndex((part) => part.kind === 'time');
 
   const sections = Array.isArray(page.sections) ? page.sections : [];
+  const hasPageBodySection = sections.some(
+    (s) => s.kind === 'body' && Array.isArray(s.blocks) && s.blocks.length > 0,
+  );
+  const hasSupplementBody = Boolean(
+    !hasPageBodySection && Array.isArray(supplementBodyBlocks) && supplementBodyBlocks.length > 0,
+  );
+  const hasAnyFullText = hasPageBodySection || hasSupplementBody;
+  const lastGuideOrReasonIdx = (() => {
+    let idx = -1;
+    sections.forEach((s, i) => {
+      if (s.kind === 'guide' || s.kind === 'reason') idx = i;
+    });
+    return idx;
+  })();
+
   const reasonSection = sections.find((s) => s.kind === 'reason');
   const topicsSection = sections.find((s) => s.kind === 'topics');
   const safeOriginal = safeLink(originalUrl || page.source?.url);
-  const hasRightRail = Boolean(
+  const safeAihotEntry = safeLink(aihotEntryUrl);
+  const publisherName = sourceName?.trim() || page.source?.name?.trim();
+  const authorByline = byline?.trim() || page.byline?.trim();
+  const defaultBodyLabel = translationByline?.trim() ? '完整中文译文' : '出版方原文';
+
+  const hasRightRail = !embedded && Boolean(
     safeOriginal ||
       reasonSection ||
       (topicsSection && topicsSection.links && topicsSection.links.length > 0) ||
       hasSelectedBadge ||
       scoreValue,
   );
+
+  const qualifiedLeadMedia = (() => {
+    const selected = selectEditorialPhoto(leadMedia, 'detail');
+    if (!selected) return undefined;
+    const bodyImageKeys = collectBlockImageKeys(supplementBodyBlocks);
+    for (const sec of sections) {
+      if (Array.isArray(sec.blocks)) collectBlockImageKeys(sec.blocks, bodyImageKeys);
+    }
+    return isMediaDuplicateOfKeys(selected, bodyImageKeys) ? undefined : selected;
+  })();
+
+  const renderSupplementOrShortStatus = () => {
+    if (hasSupplementBody && supplementBodyBlocks) {
+      return (
+        <section className="aihot-body-section">
+          <div className="aihot-body-bar">
+            <span className="aihot-body-label">{defaultBodyLabel}</span>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-[var(--aihot-ink-4)]">
+              {publisherName && <span>{publisherName}</span>}
+              {authorByline && authorByline !== publisherName && <span>{authorByline}</span>}
+              {translationByline && <span>{translationByline}</span>}
+              {safeOriginal && (
+                <a
+                  href={safeOriginal}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 text-[var(--aihot-accent)] no-underline hover:underline"
+                >
+                  <span>查看原文</span>
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
+          <div className="aihot-prose">
+            <OrderedBodyBlocks
+              blocks={supplementBodyBlocks}
+              keyPrefix="supp-body"
+              allEvents={allEvents}
+              onOpenFeature={onOpenFeature}
+              showImageCredit
+            />
+          </div>
+        </section>
+      );
+    }
+
+    if (!hasAnyFullText && (fullTextStatus === 'unavailable' || safeOriginal || safeAihotEntry)) {
+      const reasonText =
+        fullTextReason?.trim() ||
+        '当前仅收录 AIHOT 导读，未获取原发布方完整正文。请通过下方链接前往原发布方阅读完整内容。';
+      return (
+        <section className="aihot-fulltext-notice" role="note" aria-label="全文状态说明">
+          <p className="m-0">{reasonText}</p>
+          {(safeOriginal || safeAihotEntry) && (
+            <div className="aihot-fulltext-notice-actions">
+              {safeOriginal && (
+                <a href={safeOriginal} target="_blank" rel="noopener noreferrer">
+                  <span>前往{publisherName ? ` ${publisherName} ` : ''}阅读原文</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+              {safeAihotEntry && safeAihotEntry !== safeOriginal && (
+                <a href={safeAihotEntry} target="_blank" rel="noopener noreferrer">
+                  <span>查看 AIHOT 条目</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
+        </section>
+      );
+    }
+
+    return null;
+  };
 
   const verdictBadges = (hasSelectedBadge || scoreValue) && (
     <>
@@ -749,10 +1218,10 @@ export function AihotPageReader({
   );
 
   return (
-    <div className="aihot-reader-root">
-      <div className={`aihot-item-layout${hasRightRail ? '' : ' is-single-col'}`}>
-        <article className="aihot-item-main" aria-labelledby={headingId}>
-          {(metaParts.length > 0 || hasSelectedBadge || scoreValue) && (
+    <div className={`aihot-reader-root${warmPaperTheme ? ' wb-event-surface' : ''}${embedded ? ' is-embedded' : ''}`}>
+      <div className={embedded ? 'wb-event-embedded-page' : `aihot-item-layout${hasRightRail ? '' : ' is-single-col'}`}>
+        <article className={embedded ? 'wb-event-embedded-article' : 'aihot-item-main'} aria-labelledby={hideTitle ? undefined : headingId}>
+          {!hideTitle && (metaParts.length > 0 || hasSelectedBadge || scoreValue) && (
             <div className="aihot-pub-meta">
               {metaParts.map((part, idx) => {
                 const content = part.inline?.length
@@ -783,11 +1252,28 @@ export function AihotPageReader({
             </div>
           )}
 
-          <h1 id={headingId} tabIndex={-1} className="aihot-title">
-            {page.titleInline?.length
-              ? renderInlineNodes(page.titleInline, 'title', { allEvents, onOpenFeature })
-              : page.title}
-          </h1>
+          {!hideTitle && (
+            <h1 id={headingId} tabIndex={-1} className="aihot-title">
+              {page.titleInline?.length
+                ? renderInlineNodes(page.titleInline, 'title', { allEvents, onOpenFeature })
+                : page.title}
+            </h1>
+          )}
+
+          {qualifiedLeadMedia && (
+            <div className="my-5">
+              <SafeStoryPhoto
+                photo={qualifiedLeadMedia}
+                className={
+                  qualifiedLeadMedia.aspect === 'portrait' ||
+                  qualifiedLeadMedia.editorialValue?.placement === 'small'
+                    ? 'max-w-sm'
+                    : ''
+                }
+                priority
+              />
+            </div>
+          )}
 
           {sections.map((section, sIdx) => {
             const skey = `sec-${sIdx}-${section.kind}`;
@@ -805,33 +1291,69 @@ export function AihotPageReader({
             }
 
             if (section.kind === 'guide') {
+              const rawHeading = section.heading?.trim();
+              const guideLabel =
+                !rawHeading || rawHeading === 'AI 导读' ? 'AIHOT 导读' : rawHeading;
               return (
-                <section key={skey} className="aihot-guide-section">
-                  {section.heading && <div className="aihot-guide-heading">{section.heading}</div>}
-                  <div className="aihot-guide-body">
-                    <OrderedBodyBlocks
-                      blocks={section.blocks}
-                      keyPrefix={skey}
-                      allEvents={allEvents}
-                      onOpenFeature={onOpenFeature}
-                    />
-                  </div>
-                </section>
+                <Fragment key={skey}>
+                  <section className="aihot-guide-section">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="aihot-guide-heading">{guideLabel}</div>
+                      {safeAihotEntry && (
+                        <a
+                          href={safeAihotEntry}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 text-[12px] text-[var(--aihot-ink-4)] no-underline hover:text-[var(--aihot-accent)] hover:underline"
+                        >
+                          <span>AIHOT 条目</span>
+                          <ArrowUpRight size={12} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                    <div className="aihot-guide-body">
+                      <OrderedBodyBlocks
+                        blocks={section.blocks}
+                        keyPrefix={skey}
+                        allEvents={allEvents}
+                        onOpenFeature={onOpenFeature}
+                      />
+                    </div>
+                  </section>
+                  {sIdx === lastGuideOrReasonIdx && renderSupplementOrShortStatus()}
+                </Fragment>
               );
             }
 
             if (section.kind === 'reason') {
               return (
-                <section key={skey} className="aihot-reason-section aihot-inline-only">
-                  {section.heading && <div className="aihot-reason-heading">{section.heading}</div>}
-                  <div className="aihot-reason-body">
-                    <OrderedBodyBlocks
-                      blocks={section.blocks}
-                      keyPrefix={skey}
-                      allEvents={allEvents}
-                      onOpenFeature={onOpenFeature}
-                    />
-                  </div>
+                <Fragment key={skey}>
+                  <section className="aihot-reason-section aihot-inline-only">
+                    {section.heading && <div className="aihot-reason-heading">{section.heading}</div>}
+                    <div className="aihot-reason-body">
+                      <OrderedBodyBlocks
+                        blocks={section.blocks}
+                        keyPrefix={skey}
+                        allEvents={allEvents}
+                        onOpenFeature={onOpenFeature}
+                      />
+                    </div>
+                  </section>
+                  {sIdx === lastGuideOrReasonIdx && renderSupplementOrShortStatus()}
+                </Fragment>
+              );
+            }
+
+            if (section.kind === 'same-event') {
+              if (!section.blocks?.length) return null;
+              return (
+                <section key={skey} className="aihot-same-event">
+                  <OrderedBodyBlocks
+                    blocks={section.blocks}
+                    keyPrefix={skey}
+                    allEvents={allEvents}
+                    onOpenFeature={onOpenFeature}
+                  />
                 </section>
               );
             }
@@ -850,41 +1372,68 @@ export function AihotPageReader({
             if (section.kind === 'body') {
               const variants = Array.isArray(section.variants) ? section.variants : [];
               const notices = Array.isArray(section.notices) ? section.notices : [];
+              const isCompleteFullText = fullTextStatus === 'complete';
+              const bodyHeading = isCompleteFullText
+                ? defaultBodyLabel
+                : section.heading?.trim() || defaultBodyLabel;
               return (
                 <section key={skey} className="aihot-body-section">
-                  {(section.heading || variants.length > 0) && (
-                    <div className="aihot-body-bar">
-                      {section.heading && <span className="aihot-body-label">{section.heading}</span>}
-                      {variants.length > 0 && (
-                        <div className="aihot-variant-tabs" aria-label="正文语言">
-                          {variants.map((variant, vIdx) => {
-                            const href = safeLink(variant.url);
-                            if (variant.current || !href) {
-                              return (
-                                <span
-                                  key={vIdx}
-                                  aria-current={variant.current ? 'page' : undefined}
-                                  className={`aihot-variant-tab${variant.current ? ' is-current' : ''}`}
-                                >
-                                  {variant.text}
-                                </span>
-                              );
-                            }
-                            return (
-                              <a
-                                key={vIdx}
-                                href={href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="aihot-variant-tab"
-                              >
-                                {variant.text}
-                              </a>
-                            );
-                          })}
-                        </div>
+                  <div className="aihot-body-bar">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span className="aihot-body-label">{bodyHeading}</span>
+                      {publisherName && (
+                        <span className="text-[12px] text-[var(--aihot-ink-4)]">{publisherName}</span>
+                      )}
+                      {authorByline && authorByline !== publisherName && (
+                        <span className="text-[12px] text-[var(--aihot-ink-4)]">{authorByline}</span>
+                      )}
+                      {translationByline && (
+                        <span className="text-[12px] text-[var(--aihot-ink-4)]">{translationByline}</span>
+                      )}
+                      {safeOriginal && (
+                        <a
+                          href={safeOriginal}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 text-[12px] text-[var(--aihot-accent)] no-underline hover:underline"
+                        >
+                          <span>原文入口</span>
+                          <ArrowUpRight size={12} aria-hidden="true" />
+                        </a>
                       )}
                     </div>
+                    {variants.length > 0 && (
+                      <div className="aihot-variant-tabs" aria-label="正文语言">
+                        {variants.map((variant, vIdx) => {
+                          const href = safeLink(variant.url);
+                          if (variant.current || !href) {
+                            return (
+                              <span
+                                key={vIdx}
+                                aria-current={variant.current ? 'page' : undefined}
+                                className={`aihot-variant-tab${variant.current ? ' is-current' : ''}`}
+                              >
+                                {variant.text}
+                              </span>
+                            );
+                          }
+                          return (
+                            <a
+                              key={vIdx}
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="aihot-variant-tab"
+                            >
+                              {variant.text}
+                            </a>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                  {typeof section.disclosure === 'string' && section.disclosure.trim() && (
+                    <p className="aihot-body-disclosure">{section.disclosure.trim()}</p>
                   )}
                   {notices.length > 0 && (
                     <div className="aihot-body-notice">
@@ -902,6 +1451,7 @@ export function AihotPageReader({
                       keyPrefix={`${skey}-body`}
                       allEvents={allEvents}
                       onOpenFeature={onOpenFeature}
+                      showImageCredit
                     />
                   </div>
                 </section>
@@ -916,20 +1466,40 @@ export function AihotPageReader({
                     keyPrefix={skey}
                     allEvents={allEvents}
                     onOpenFeature={onOpenFeature}
+                    showImageCredit
                   />
                 </section>
               );
             }
 
             if (section.kind === 'quoted-post') {
+              const quotedLinks = (section.links ?? []).filter((l) => Boolean(safeLink(l?.url)));
+              const rawDisclosure = section.disclosure;
+              const disclosureText =
+                typeof rawDisclosure === 'string' ? rawDisclosure.trim() : '';
+              const disclosureObj =
+                rawDisclosure && typeof rawDisclosure === 'object' ? rawDisclosure : null;
+              const disclosureBlocks =
+                disclosureObj && Array.isArray(disclosureObj.blocks)
+                  ? disclosureObj.blocks
+                  : [];
+              const disclosureHeading =
+                disclosureObj && typeof disclosureObj.heading === 'string' && disclosureObj.heading.trim()
+                  ? disclosureObj.heading.trim()
+                  : '原文';
+              const hasDisclosure = Boolean(disclosureText || disclosureBlocks.length > 0);
+              const hasHeading = Boolean(section.headingInline?.length || section.heading?.trim());
+
               return (
                 <section key={skey} className="aihot-quoted-post">
-                  {section.headingInline?.length && (
+                  {hasHeading && (
                     <div className="aihot-quoted-head">
-                      {renderInlineNodes(section.headingInline, `${skey}-qh`, {
-                        allEvents,
-                        onOpenFeature,
-                      })}
+                      {section.headingInline?.length
+                        ? renderInlineNodes(section.headingInline, `${skey}-qh`, {
+                            allEvents,
+                            onOpenFeature,
+                          })
+                        : section.heading?.trim()}
                     </div>
                   )}
                   <div className="aihot-prose">
@@ -940,6 +1510,59 @@ export function AihotPageReader({
                       onOpenFeature={onOpenFeature}
                     />
                   </div>
+                  {quotedLinks.length > 0 && (
+                    <div className="aihot-quoted-links">
+                      {quotedLinks.map((link, lIdx) => {
+                        const href = safeLink(link.url)!;
+                        const matched = resolveAihotInSiteFeature(href, allEvents);
+                        if (matched) {
+                          return (
+                            <a
+                              key={lIdx}
+                              href={featureHref(matched.id)}
+                              onClick={(e) => followInternal(e, () => onOpenFeature(matched.id))}
+                              className="aihot-quoted-link"
+                            >
+                              <span>{link.text}</span>
+                              <ChevronRight size={13} aria-hidden="true" />
+                            </a>
+                          );
+                        }
+                        return (
+                          <a
+                            key={lIdx}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="aihot-quoted-link"
+                          >
+                            <span>{link.text}</span>
+                            <ArrowUpRight size={13} aria-hidden="true" />
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
+                  {hasDisclosure && (
+                    <details className="aihot-quoted-disclosure">
+                      <summary className="aihot-quoted-disclosure-summary">
+                        <span>{disclosureHeading}</span>
+                        <ChevronDown size={14} aria-hidden="true" className="aihot-quoted-disclosure-icon" />
+                      </summary>
+                      <div className="aihot-quoted-disclosure-body aihot-prose">
+                        {disclosureBlocks.length > 0 ? (
+                          <OrderedBodyBlocks
+                            blocks={disclosureBlocks}
+                            keyPrefix={`${skey}-disc`}
+                            allEvents={allEvents}
+                            onOpenFeature={onOpenFeature}
+                          />
+                        ) : (
+                          <p>{disclosureText}</p>
+                        )}
+                      </div>
+                    </details>
+                  )}
                 </section>
               );
             }
@@ -995,6 +1618,30 @@ export function AihotPageReader({
               ) => {
                 const safeHref = safeLink(link.url);
                 if (!safeHref) return null;
+                try {
+                  const parsed = new URL(safeHref);
+                  if (parsed.hostname === 'aihot.news' || parsed.hostname === 'www.aihot.news') {
+                    const storyMatch = /^\/story\/([A-Za-z0-9_-]{1,100})\/?$/.exec(parsed.pathname);
+                    if (storyMatch && onOpenEvent) {
+                      const mappedEventId = eventIndex?.features?.[`aihot-${storyMatch[1]}`];
+                      if (mappedEventId && isValidFeatureId(mappedEventId)) {
+                        return (
+                          <a
+                            key={k}
+                            href={eventHref(mappedEventId)}
+                            onClick={(e) => followInternal(e, () => onOpenEvent(mappedEventId))}
+                            className={className}
+                          >
+                            {link.text}
+                            {withChevron && <ChevronRight size={14} aria-hidden="true" />}
+                          </a>
+                        );
+                      }
+                    }
+                  }
+                } catch {
+                  // fall through
+                }
                 const matched = resolveAihotInSiteFeature(safeHref, allEvents);
                 if (matched) {
                   return (
@@ -1036,8 +1683,79 @@ export function AihotPageReader({
               );
             }
 
-            return null;
+            const fallbackTitle = section.heading?.trim() || section.title?.trim();
+            const hasFallbackHeading = Boolean(section.headingInline?.length || fallbackTitle);
+            const fallbackBlocks = Array.isArray(section.blocks) ? section.blocks : [];
+            const fallbackNotices = Array.isArray(section.notices) ? section.notices : [];
+            const fallbackLinks = (section.links ?? []).filter((l) => Boolean(safeLink(l?.url)));
+            if (
+              !hasFallbackHeading &&
+              fallbackBlocks.length === 0 &&
+              fallbackNotices.length === 0 &&
+              fallbackLinks.length === 0
+            ) {
+              return null;
+            }
+            return (
+              <section key={skey} className="aihot-generic-section">
+                {hasFallbackHeading && (
+                  <h2 className="aihot-generic-heading">
+                    {section.headingInline?.length
+                      ? renderInlineNodes(section.headingInline, `${skey}-gh`, {
+                          allEvents,
+                          onOpenFeature,
+                        })
+                      : fallbackTitle}
+                  </h2>
+                )}
+                {fallbackNotices.length > 0 && (
+                  <div className="aihot-body-notice">
+                    <OrderedBodyBlocks
+                      blocks={fallbackNotices}
+                      keyPrefix={`${skey}-gnotice`}
+                      allEvents={allEvents}
+                      onOpenFeature={onOpenFeature}
+                    />
+                  </div>
+                )}
+                {fallbackBlocks.length > 0 && (
+                  <div className="aihot-prose">
+                    <OrderedBodyBlocks
+                      blocks={fallbackBlocks}
+                      keyPrefix={`${skey}-gblk`}
+                      allEvents={allEvents}
+                      onOpenFeature={onOpenFeature}
+                    />
+                  </div>
+                )}
+                {fallbackLinks.length > 0 && (
+                  <ul className="aihot-generic-links">
+                    {fallbackLinks.map((link, lIdx) => {
+                      const href = safeLink(link.url)!;
+                      const matched = resolveAihotInSiteFeature(href, allEvents);
+                      return (
+                        <li key={lIdx}>
+                          {matched ? (
+                            <a
+                              href={featureHref(matched.id)}
+                              onClick={(e) => followInternal(e, () => onOpenFeature(matched.id))}
+                            >
+                              {link.text}
+                            </a>
+                          ) : (
+                            <a href={href} target="_blank" rel="noopener noreferrer">
+                              {link.text}
+                            </a>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            );
           })}
+          {lastGuideOrReasonIdx === -1 && renderSupplementOrShortStatus()}
         </article>
 
         {hasRightRail && (

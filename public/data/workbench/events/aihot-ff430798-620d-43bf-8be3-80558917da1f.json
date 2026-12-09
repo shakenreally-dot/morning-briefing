@@ -1,0 +1,268 @@
+{
+  "id": "aihot-ff430798-620d-43bf-8be3-80558917da1f",
+  "overview": "Grok Bot 工程负责人 Lauren Tan 批驳“software factory”一词，称其语义已被稀释成空洞行话，呼吁工程师更具体地讨论能真正改善 AI Agent 效果的技术。\n\n她分享了一份从自己 AIE 演讲中提取的清单，列出七大类可用于提升 AI Agent 代码质量的技术，并称这份清单并不详尽，可让 Agent 自行研究并解释。",
+  "reports": [
+    {
+      "articleId": "aihot-item-vvv37dul17gqokz1zmxrrymkl",
+      "id": "vvv37dul17gqokz1zmxrrymkl",
+      "originalUrl": "https://x.com/poteto/status/2130046873268334977",
+      "publishedAt": "2026-12-07T21:08:43.000Z",
+      "sourceName": "Lauren Tan",
+      "sourceUrl": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
+      "summary": "Lauren Tan 表示 software factory 一词语义已被稀释成空洞行话，呼吁工程师更具体地讨论能真正改善 Agent 效果的技术。",
+      "title": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单"
+    }
+  ],
+  "sourceObservedAt": 1796797840.3246603,
+  "sourceUrl": "https://aihot.news/story/ff430798-620d-43bf-8be3-80558917da1f",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fZeh3311zejg",
+        "firstReportAt": "2026-12-07T21:08:43.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "vvv37dul17gqokz1zmxrrymkl",
+          "publishedAt": "2026-12-07T21:08:43.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-poteto",
+            "name": "Lauren Tan"
+          },
+          "summary": "Lauren Tan 表示 software factory 一词语义已被稀释成空洞行话，呼吁工程师更具体地讨论能真正改善 Agent 效果的技术。",
+          "title": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单"
+        },
+        "title": "分享提升AI Agent代码质量的7类具体技术清单"
+      }
+    ],
+    "digest": "Grok Bot 工程负责人 Lauren Tan 批驳“software factory”一词，称其语义已被稀释成空洞行话，呼吁工程师更具体地讨论能真正改善 AI Agent 效果的技术。\n\n她分享了一份从自己 AIE 演讲中提取的清单，列出七大类可用于提升 AI Agent 代码质量的技术，并称这份清单并不详尽，可让 Agent 自行研究并解释。",
+    "digestUpdatedAt": "2026-12-07T21:25:13.560Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-07T21:08:43.000Z",
+    "heat": [
+      {
+        "heat": 9.8,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 18.7,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.1,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.6,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.1,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.6,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.2,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.7,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.3,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.8,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.4,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.6,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.2,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.8,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.5,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 22,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.3,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.7,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.1,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.6,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.5,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.9,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.4,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.9,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.5,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.5,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.1,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 3
+      }
+    ],
+    "latest": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单",
+    "latestAt": "2026-12-07T21:08:43.000Z",
+    "latestReport": {
+      "id": "vvv37dul17gqokz1zmxrrymkl"
+    },
+    "mentions": [
+      {
+        "href": "/topics/xai",
+        "names": [
+          "Grok"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "ff430798-620d-43bf-8be3-80558917da1f",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "vvv37dul17gqokz1zmxrrymkl",
+        "publishedAt": "2026-12-07T21:08:43.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-poteto",
+          "name": "Lauren Tan"
+        },
+        "summary": "Lauren Tan 表示 software factory 一词语义已被稀释成空洞行话，呼吁工程师更具体地讨论能真正改善 Agent 效果的技术。",
+        "title": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单"
+      }
+    ],
+    "title": "Grok Bot 工程负责人批驳 software factory 并列出 Agent 改进代码七类技术",
+    "topics": [
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 3,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Grok Bot 工程负责人批驳 software factory 并列出 Agent 改进代码七类技术"
+}

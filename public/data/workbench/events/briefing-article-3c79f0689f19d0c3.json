@@ -1,0 +1,28 @@
+{
+  "id": "briefing-article-3c79f0689f19d0c3",
+  "overview": "美国证交会 12 月 8 日提出修改经纪交易商的资本及客户资产保护规则，明确现有规定如何适用于代币化证券，并为客户持有的非证券类加密资产增设保护规则。方案仍处于征求意见阶段，意见期自《联邦公报》刊登提案之日起算 60 天。",
+  "primaryArticleId": "source-06b47b1af30816c56efa",
+  "reports": [
+    {
+      "articleId": "source-06b47b1af30816c56efa",
+      "id": "source-06b47b1af30816c56efa",
+      "originalTitle": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
+      "publishedAt": "2026-12-08T14:06:00Z",
+      "sourceName": "美国证券交易委员会",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+      "summary": "美国证交会提议更新经纪交易商的加密资产财务责任规则",
+      "title": "美国证交会提议更新经纪交易商的加密资产财务责任规则"
+    },
+    {
+      "articleId": "source-9297898129e8881ea0fc",
+      "id": "source-9297898129e8881ea0fc",
+      "originalTitle": "SEC.gov | Broker-Dealer Financial Responsibility Rules as Applied to Tokenized Securities and Non-Security Crypto Assets",
+      "sourceName": "美国证券交易委员会",
+      "sourceUrl": "https://www.sec.gov/rules-regulations/2026/12/s7-2026-41",
+      "summary": "公告 2026-126 及案号 S7-2026-41",
+      "title": "规则提案案卷 S7-2026-41"
+    }
+  ],
+  "sourceUrl": "https://www.sec.gov/rules-regulations/2026/12/s7-2026-41",
+  "title": "美国证交会提议更新经纪交易商的加密资产财务责任规则"
+}

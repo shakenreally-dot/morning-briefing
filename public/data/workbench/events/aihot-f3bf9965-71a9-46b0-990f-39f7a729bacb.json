@@ -1,0 +1,294 @@
+{
+  "id": "aihot-f3bf9965-71a9-46b0-990f-39f7a729bacb",
+  "overview": "Ai2（艾伦人工智能研究所）开源发布AI天气模型Vernier，可将美国国家海洋和大气管理局（NOAA）未来两天的预报细化约30倍，输出100米网格的风速、温度和露点地图及置信区间，覆盖美国本土及加拿大、墨西哥部分地区。Ai2称已公开代码和权重，任何人都能将其用于当前预报。\n\nAi2将Vernier定位为早期研究版本（early research release），尚未说明业务化运行或精度验证结果。",
+  "reports": [
+    {
+      "articleId": "aihot-item-eekcf18ngib653b02wbk1r3me",
+      "id": "eekcf18ngib653b02wbk1r3me",
+      "originalUrl": "https://allenai.org/blog/weather-downscaling",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "sourceName": "Ai2 / Allen Institute for AI",
+      "sourceUrl": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+      "summary": "Ai2 开源发布 AI 模型 Vernier，把 NOAA 未来两天预报细化 30 倍至 100 米网格，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度和露点地图及置信区间。",
+      "title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率"
+    }
+  ],
+  "sourceObservedAt": 1796797602.425879,
+  "sourceUrl": "https://aihot.news/story/f3bf9965-71a9-46b0-990f-39f7a729bacb",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fTBsrloko_mU",
+        "firstReportAt": "2026-12-07T08:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "eekcf18ngib653b02wbk1r3me",
+          "publishedAt": "2026-12-07T08:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-allenai-research",
+            "name": "Ai2 / Allen Institute for AI"
+          },
+          "summary": "Ai2 开源发布 AI 模型 Vernier，把 NOAA 未来两天预报细化 30 倍至 100 米网格，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度和露点地图及置信区间。",
+          "title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率"
+        },
+        "title": "Ai2发布Vernier高分辨率天气降尺度模型"
+      }
+    ],
+    "digest": "Ai2（艾伦人工智能研究所）开源发布AI天气模型Vernier，可将美国国家海洋和大气管理局（NOAA）未来两天的预报细化约30倍，输出100米网格的风速、温度和露点地图及置信区间，覆盖美国本土及加拿大、墨西哥部分地区。Ai2称已公开代码和权重，任何人都能将其用于当前预报。\n\nAi2将Vernier定位为早期研究版本（early research release），尚未说明业务化运行或精度验证结果。",
+    "digestUpdatedAt": "2026-12-07T17:11:49.757Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-07T08:00:00.000Z",
+    "heat": [
+      {
+        "heat": 7.5,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率",
+    "latestAt": "2026-12-07T08:00:00.000Z",
+    "latestReport": {
+      "id": "eekcf18ngib653b02wbk1r3me"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "eekcf18ngib653b02wbk1r3me",
+        "publishedAt": "2026-12-07T08:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-allenai-research",
+          "name": "Ai2 / Allen Institute for AI"
+        },
+        "summary": "Ai2 开源发布 AI 模型 Vernier，把 NOAA 未来两天预报细化 30 倍至 100 米网格，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度和露点地图及置信区间。",
+        "title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率"
+      }
+    ],
+    "publicId": "f3bf9965-71a9-46b0-990f-39f7a729bacb",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "eekcf18ngib653b02wbk1r3me",
+        "publishedAt": "2026-12-07T08:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-allenai-research",
+          "name": "Ai2 / Allen Institute for AI"
+        },
+        "summary": "Ai2 开源发布 AI 模型 Vernier，把 NOAA 未来两天预报细化 30 倍至 100 米网格，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度和露点地图及置信区间。",
+        "title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率"
+      }
+    ],
+    "title": "Ai2开源Vernier天气降尺度模型",
+    "topics": [
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "数据与训练",
+        "slug": "data-training"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Ai2开源Vernier天气降尺度模型"
+}

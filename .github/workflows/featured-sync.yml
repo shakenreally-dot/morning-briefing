@@ -22,7 +22,7 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 65
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
@@ -36,8 +36,47 @@ jobs:
         uses: ./.github/actions/workbench-features
         with:
           poll-only: 'true'
-      - name: Publish the changed selection
-        if: steps.features.outputs.changed == 'true'
+      - name: Check the published readers for outstanding sources
+        id: readers
+        env:
+          SELECTION_CHANGED: ${{ steps.features.outputs.changed }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from check_publication import fetch, PublicationError
+          try:
+              result = json.loads(fetch("https://shakenreally-dot.github.io/morning-briefing", "data/workbench/reader-status.json") or "{}")
+          except (ValueError, PublicationError) as exc:
+              print("::warning::暂时无法核对已发布读物", type(exc).__name__)
+              result = {}
+          digest = result.get("fingerprint", "")
+          digest = digest if isinstance(digest, str) and re.fullmatch("[0-9a-f]{64}", digest) else ""
+          refresh = not digest or bool(result.get("pending")) or os.environ["SELECTION_CHANGED"] == "true"
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
+              print(f"refresh={str(refresh).lower()}\nprevious={digest}", file=out)
+          PY
+      - name: Fetch newly available source articles
+        if: steps.readers.outputs.refresh == 'true'
+        uses: ./.github/actions/event-readers
+      - name: Compare the new reader content with the public site
+        id: compare
+        if: steps.readers.outputs.refresh == 'true'
+        env:
+          PREVIOUS: ${{ steps.readers.outputs.previous }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          current = json.loads(Path("public/data/workbench/reader-status.json").read_bytes())
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
+              print("changed=" + str(current["fingerprint"] != os.environ["PREVIOUS"]).lower(), file=out)
+          PY
+      - name: Publish the changed selection or newly available readers
+        if: steps.features.outputs.changed == 'true' || steps.compare.outputs.changed == 'true'
         uses: ./.github/actions/publish-pages
         with:
           features-prepared: 'true'
+          readers-prepared: 'true'

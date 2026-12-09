@@ -1,0 +1,424 @@
+{
+  "id": "aihot-9b4806dc-7c59-416a-8c24-f5dc2e798c7d",
+  "overview": "Anthropic 发布了 Claude Code Skills 的官方文档，地址为 code.claude.com/docs/en/skills。该文档由 Anthropic 开发者关系的 Ado Kukic 对外介绍。\n\nKukic 称，技能支持在 SKILL.md 中写入 !`command` 语法，例如 !`gh pr diff`：这属于预处理而非工具调用，Claude Code 会先运行命令、把占位符替换为输出，再交给 Claude，因此技能加载时 diff 已就位，省去先检查 diff 的回合。他同时提到 context: fork 行为。",
+  "reports": [
+    {
+      "articleId": "aihot-item-dt9icfj3g0wimez8juq0agbvb",
+      "id": "dt9icfj3g0wimez8juq0agbvb",
+      "originalUrl": "https://x.com/adocomplete/status/2128161676474413537",
+      "publishedAt": "2026-12-02T16:17:37.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/dt9icfj3g0wimez8juq0agbvb",
+      "summary": "文档：\nhttps://code.claude.com/docs/en/skills",
+      "title": "Claude Code 技能文档上线"
+    },
+    {
+      "articleId": "aihot-item-y88t4cp1m0mmz9wx71ort19hk",
+      "id": "y88t4cp1m0mmz9wx71ort19hk",
+      "originalUrl": "https://x.com/adocomplete/status/2128161675111199182",
+      "publishedAt": "2026-12-02T16:17:37.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/y88t4cp1m0mmz9wx71ort19hk",
+      "summary": "Ado Kukic 详解 Claude Code 技能的 !`command` 语法：它属于预处理而非工具调用，Claude Code 先运行命令、把占位符替换为输出，再交给 Claude，因此不会多出先检查 diff 的回合。",
+      "title": "Anthropic 员工详解 Claude Code 技能中 !`command` 语法与 context: fork 行为"
+    },
+    {
+      "articleId": "aihot-item-qd7mnkuakqnuyvjawt4rmk183",
+      "id": "qd7mnkuakqnuyvjawt4rmk183",
+      "originalUrl": "https://x.com/adocomplete/status/2128161673454489903",
+      "publishedAt": "2026-12-02T16:17:36.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/qd7mnkuakqnuyvjawt4rmk183",
+      "summary": "Anthropic 开发者关系的 Ado 在 Advent of Claude 2026 第二天介绍 Claude Code 的一个技巧，技能可以在 Claude 读取前先运行 shell 命令。在 SKILL.md 中写入 !`gh pr diff`，技能加载时真实 diff 就已就位，省去一轮'让我看看 diff'的等待。",
+      "title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令"
+    }
+  ],
+  "sourceObservedAt": 1796797826.3945987,
+  "sourceUrl": "https://aihot.news/story/9b4806dc-7c59-416a-8c24-f5dc2e798c7d",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fkW_bWECSpes",
+        "firstReportAt": "2026-12-02T16:17:37.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "dt9icfj3g0wimez8juq0agbvb",
+          "publishedAt": "2026-12-02T16:17:37.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-adocomplete",
+            "name": "Ado Kukic"
+          },
+          "summary": "文档：\nhttps://code.claude.com/docs/en/skills",
+          "title": "Claude Code 技能文档上线"
+        },
+        "title": "Claude Code Skills 文档发布"
+      },
+      {
+        "factId": "fJGTvnW7QIYM",
+        "firstReportAt": "2026-12-02T16:17:36.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "qd7mnkuakqnuyvjawt4rmk183",
+          "publishedAt": "2026-12-02T16:17:36.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-adocomplete",
+            "name": "Ado Kukic"
+          },
+          "summary": "Anthropic 开发者关系的 Ado 在 Advent of Claude 2026 第二天介绍 Claude Code 的一个技巧，技能可以在 Claude 读取前先运行 shell 命令。在 SKILL.md 中写入 !`gh pr diff`，技能加载时真实 diff 就已就位，省去一轮'让我看看 diff'的等待。",
+          "title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令"
+        },
+        "title": "Anthropic 员工详解 Claude Code 技能中 !`command` 语法与 context: fork 行为"
+      }
+    ],
+    "digest": "Anthropic 发布了 Claude Code Skills 的官方文档，地址为 code.claude.com/docs/en/skills。该文档由 Anthropic 开发者关系的 Ado Kukic 对外介绍。\n\nKukic 称，技能支持在 SKILL.md 中写入 !`command` 语法，例如 !`gh pr diff`：这属于预处理而非工具调用，Claude Code 会先运行命令、把占位符替换为输出，再交给 Claude，因此技能加载时 diff 已就位，省去先检查 diff 的回合。他同时提到 context: fork 行为。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 发布了 Claude Code Skills 的官方文档，地址为 code.claude.com/docs/en/skills。该文档由 Anthropic 开发者关系的 Ado Kukic 对外介绍。\n\nKukic 称，技能支持在 SKILL.md 中写入 !`command` 语法，例如 !`gh pr diff`：这属于预处理而非工具调用，Claude Code 会先运行命令、把占位符替换为输出，再交给 Claude，因此技能加载时 diff 已就位，省去先检查 diff 的回合。他同时提到 context: fork 行为。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-02T16:42:52.512Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-02T16:17:36.000Z",
+    "heat": [
+      {
+        "heat": 9.8,
+        "hour": "2026-12-02T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.2,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.8,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Claude Code 技能文档上线",
+    "latestAt": "2026-12-02T16:17:37.000Z",
+    "latestReport": {
+      "id": "dt9icfj3g0wimez8juq0agbvb"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "9b4806dc-7c59-416a-8c24-f5dc2e798c7d",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "dt9icfj3g0wimez8juq0agbvb",
+        "publishedAt": "2026-12-02T16:17:37.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "文档：\nhttps://code.claude.com/docs/en/skills",
+        "title": "Claude Code 技能文档上线"
+      },
+      {
+        "id": "y88t4cp1m0mmz9wx71ort19hk",
+        "publishedAt": "2026-12-02T16:17:37.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Ado Kukic 详解 Claude Code 技能的 !`command` 语法：它属于预处理而非工具调用，Claude Code 先运行命令、把占位符替换为输出，再交给 Claude，因此不会多出先检查 diff 的回合。",
+        "title": "Anthropic 员工详解 Claude Code 技能中 !`command` 语法与 context: fork 行为"
+      },
+      {
+        "id": "qd7mnkuakqnuyvjawt4rmk183",
+        "publishedAt": "2026-12-02T16:17:36.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Anthropic 开发者关系的 Ado 在 Advent of Claude 2026 第二天介绍 Claude Code 的一个技巧，技能可以在 Claude 读取前先运行 shell 命令。在 SKILL.md 中写入 !`gh pr diff`，技能加载时真实 diff 就已就位，省去一轮'让我看看 diff'的等待。",
+        "title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令"
+      }
+    ],
+    "title": "Anthropic 发布 Claude Code Skills 文档",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Anthropic 发布 Claude Code Skills 文档"
+}

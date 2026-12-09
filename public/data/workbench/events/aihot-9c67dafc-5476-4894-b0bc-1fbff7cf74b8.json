@@ -1,0 +1,1650 @@
+{
+  "id": "aihot-9c67dafc-5476-4894-b0bc-1fbff7cf74b8",
+  "overview": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 发表联合声明，支持美国政府敦促各组织迁移至 NIST 后量子密码（PQC）标准算法并尽快加速迁移；声明称这些公司正协助各组织与政府在互联网上落实这一变更，但未给出具体时间表或分工。\n\n背景是美国 NSA、CISA 和 ONCD 警告 AI 模型可能威胁支撑现有加密系统的数学问题，但同时表示目前不存在迫在眉睫的大范围威胁。Anthropic 与 OpenAI 随后联合声明称，两家在测试未发布模型时各自独立发现部分互联网密码学弱点，根源在于底层数学且一直存在，不影响 NIST 后量子标准，对公众无即时威胁；两家已限制相关发现的访问、收紧最强模型的安全措施，且不公开方法与确切发现时间，并加强对商用及内部模型的防护，防止其被用于开发针对广泛使用密码学的新攻击。The Decoder 报道称，两家把采用 NIST 后量子标准的计划提前到 2027 年上半年，关键系统将更早切换。\n\nCloudflare CEO Matthew Prince 称向抗量子密码学过渡不容低估，敦促各方尽快迁移加密系统。Google CEO Sundar Pichai 转发声明表示乐见行业共同推动这一过渡；其转发帖将 SpaceX 也列为联合声明方，与声明原文的八家公司名单不一致。The Verge 报道，声明发布后比特币跌至约 52,000 美元，为 2024 年 9 月以来最低。据 FT 报道，NSA 称外国间谍正积极瞄准美国头部 AI 实验室的模型、研究与人员，并否认曾要求 OpenAI 和 Anthropic 暂停密码学工作。",
+  "reports": [
+    {
+      "articleId": "aihot-item-u7xg3lx0vwvqz5esqt896i9gg",
+      "id": "u7xg3lx0vwvqz5esqt896i9gg",
+      "originalUrl": "https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory/",
+      "publishedAt": "2026-12-08T21:03:07.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/u7xg3lx0vwvqz5esqt896i9gg",
+      "summary": "Anthropic 更新使用政策，禁止用 Claude 破解广泛使用的加密或求解相关数学问题，过滤已对 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 生效，预计影响不到 0.006% 的 Opus 会话，公司承认过滤可能误伤数论等合法研究。",
+      "title": "Anthropic 禁止用 Claude 破解加密，其数学家 Levent Alpöge 同期宣称数论新突破"
+    },
+    {
+      "articleId": "aihot-item-xwchai612wyk9n4yo7xl8pjq2",
+      "id": "xwchai612wyk9n4yo7xl8pjq2",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2130372148380434628",
+      "publishedAt": "2026-12-08T18:41:15.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/xwchai612wyk9n4yo7xl8pjq2",
+      "summary": "据 FT 报道，美国国家安全局表示外国间谍正在积极瞄准美国头部 AI 实验室的模型、研究和人员。NSA 否认曾要求 OpenAI 和 Anthropic 暂停密码学工作，强调没有放缓技术进步。两家实验室未发布的模型在现有加密中发现未知弱点，促使 NSA 呼吁立即过渡到后量子标准，Anthropic 已禁止包括经审查的安全研究员在内的所有 Claude 用户开发针对广泛使用密码学的新攻击。",
+      "title": "NSA 称外国间谍正积极瞄准美国头部 AI 实验室的模型、研究与人员"
+    },
+    {
+      "articleId": "aihot-item-rmpkdgv6wo6rqscoogy1slvyg",
+      "id": "rmpkdgv6wo6rqscoogy1slvyg",
+      "originalUrl": "https://x.com/Khazix0918/status/2129766608050815467",
+      "publishedAt": "2026-12-07T02:35:03.000Z",
+      "sourceName": "卡兹克",
+      "sourceUrl": "https://aihot.news/items/rmpkdgv6wo6rqscoogy1slvyg",
+      "summary": "作者梳理近一周AI与密码学危机的全过程：Anthropic 11月30日公开格密码学论文及Lean形式化证明，12月2日白宫、NSA、CISA联合警告，9家科技巨头发声明要求加快向后量子密码学迁移，Cloudflare将迁移目标提前到2027年，比特币一度跌破42000美元。",
+      "title": "AI与密码学危机始末：从Anthropic格密码论文到OpenAI与Anthropic联合声明"
+    },
+    {
+      "articleId": "aihot-item-wovuxsvxusao5jzlb1zsfb4r5",
+      "id": "wovuxsvxusao5jzlb1zsfb4r5",
+      "originalUrl": "https://mp.weixin.qq.com/s/u0Ov3dewRsz2dicW7Ts7Dw",
+      "publishedAt": "2026-12-06T23:56:00.000Z",
+      "sourceName": "公众号：数字生命卡兹克",
+      "sourceUrl": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5",
+      "summary": "卡兹克用近万字梳理近期AI与密码学危机时间线。",
+      "title": "AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点"
+    },
+    {
+      "articleId": "aihot-item-rjbvnrt2tuznbopmjqpxqir2f",
+      "id": "rjbvnrt2tuznbopmjqpxqir2f",
+      "originalUrl": "https://www.exponentialview.co/p/ev-613",
+      "publishedAt": "2026-12-06T09:55:01.000Z",
+      "sourceName": "Azeem Azhar：Exponential View",
+      "sourceUrl": "https://aihot.news/items/rjbvnrt2tuznbopmjqpxqir2f",
+      "summary": "Exponential View 本期周报聚焦互联网与AI对文化生产的冲击、NSA 推动后量子密码迁移，以及11月成为有记录以来首个月均温突破2°C的月份。OpenAI 与 Anthropic 就相关风险发表联合声明并收紧系统，Apple 等八家公司支持 NSA 的后量子密码指引。",
+      "title": "互联网遭攻击、首个月均温破2°C与人类-机器人情感：Exponential View 周报"
+    },
+    {
+      "articleId": "aihot-item-e2cxxaz0it30cyjvaap7mk0ey",
+      "id": "e2cxxaz0it30cyjvaap7mk0ey",
+      "originalUrl": "https://www.ithome.com/1/037/562.htm",
+      "publishedAt": "2026-12-05T22:48:03.080Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/e2cxxaz0it30cyjvaap7mk0ey",
+      "summary": "Anthropic 和 OpenAI 于 12 月 5 日发布联合声明，称近几个月测试尚未发布的模型时分别发现现有互联网加密算法底层数学中的漏洞，已报告美国政府，美国政府在 12 月 2 日公告中提及这些发现。",
+      "title": "Anthropic 与 OpenAI 联合声明：未发布模型发现互联网加密算法漏洞，支持加快转向后量子密码学"
+    },
+    {
+      "articleId": "aihot-item-r20y4jplbzeu55f2cai8r6s5v",
+      "id": "r20y4jplbzeu55f2cai8r6s5v",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2129319895892627855",
+      "publishedAt": "2026-12-05T20:59:58.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/r20y4jplbzeu55f2cai8r6s5v",
+      "summary": "Rohan Paul 转述 OpenAI 与 Anthropic 联合声明，两家在测试未发布模型时各自发现互联网密码学底层数学中长期存在的弱点，已私下报告美国政府，NSA 随后于 12 月 2 日推动国家安全系统加速后量子迁移。",
+      "title": "OpenAI 与 Anthropic 联合声明称未发布模型发现互联网密码学底层弱点"
+    },
+    {
+      "articleId": "aihot-item-g8w7fyfxraepuzzqu3yweqq9a",
+      "id": "g8w7fyfxraepuzzqu3yweqq9a",
+      "originalUrl": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "publishedAt": "2026-12-05T20:22:40.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/g8w7fyfxraepuzzqu3yweqq9a",
+      "summary": "OpenAI 和 Anthropic 发布联合声明，称两家研究人员各自发现了保护互联网的部分密码学弱点，但这些弱点存在于底层数学中且一直存在，不对公众构成即时威胁。",
+      "title": "OpenAI 和 Anthropic 联合声明称发现的密码学弱点不构成即时威胁"
+    },
+    {
+      "articleId": "aihot-item-jkevlt4kq2t6vz91xdiy2atrs",
+      "id": "jkevlt4kq2t6vz91xdiy2atrs",
+      "originalUrl": "https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/",
+      "publishedAt": "2026-12-05T20:04:56.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/jkevlt4kq2t6vz91xdiy2atrs",
+      "summary": "OpenAI 和 Anthropic 发布联合声明，确认双方研究人员各自用未发布模型发现了互联网所用密码学的数学弱点，但未公布受影响算法。两家公司把采用 NIST 后量子标准的计划提前到 2027 年上半年，关键系统将更早切换，并限制研究结果访问、收紧最强模型的安全管控。",
+      "title": "OpenAI 与 Anthropic 确认未发布模型发现互联网加密弱点，迁移提前至 2027 年上半年"
+    },
+    {
+      "articleId": "aihot-item-oijusxaf3xf42ftsy7ows8c44",
+      "id": "oijusxaf3xf42ftsy7ows8c44",
+      "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+      "publishedAt": "2026-12-05T19:49:32.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/oijusxaf3xf42ftsy7ows8c44",
+      "summary": "OpenAI 和 Anthropic 发布联合声明，称两家研究人员在测试未发布模型时分别发现保护互联网的部分密码学存在弱点，弱点存在于底层数学中且一直存在。",
+      "title": "OpenAI 和 Anthropic 联合声明称发现互联网底层密码学弱点"
+    },
+    {
+      "articleId": "aihot-item-rjwmj7ezs263l0a7kbx7ti8w1",
+      "id": "rjwmj7ezs263l0a7kbx7ti8w1",
+      "originalUrl": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+      "publishedAt": "2026-12-05T18:13:53.000Z",
+      "sourceName": "Simon Willison 博客",
+      "sourceUrl": "https://aihot.news/items/rjwmj7ezs263l0a7kbx7ti8w1",
+      "summary": "OpenAI 和 Anthropic 发布联合声明，称近月测试未发布模型时各自发现了一些保护互联网的密码学弱点。声明称弱点存在于底层数学中且一直存在，不影响 NIST 的后量子标准，对公众也无直接威胁，两家强烈支持政府加快向后量子密码迁移的呼吁，并称这些发现与 Anthropic 近期关于格密码学的论文无关。",
+      "title": "OpenAI 与 Anthropic 联合声明称测试未发布模型时发现密码学弱点"
+    },
+    {
+      "articleId": "aihot-item-pxm2pydxrv5ifr02yx3hbeuyg",
+      "id": "pxm2pydxrv5ifr02yx3hbeuyg",
+      "originalUrl": "https://x.com/markchen90/status/2129274484528136675",
+      "publishedAt": "2026-12-05T17:59:31.000Z",
+      "sourceName": "Mark Chen",
+      "sourceUrl": "https://aihot.news/items/pxm2pydxrv5ifr02yx3hbeuyg",
+      "summary": "OpenAI 与 Anthropic 就近期密码学进展发布联合声明，OpenAI 首席研究官 Mark Chen 转发并表示感谢与 Anthropic 管理层保持畅通沟通。他称期待与 Anthropic 及其他前沿实验室一起研究这个超越各公司自身利益的重要问题。",
+      "title": "OpenAI 与 Anthropic 就密码学进展发布联合声明，Mark Chen 表示将共同研究"
+    },
+    {
+      "articleId": "aihot-item-w3jeuzcsu9uyhj3fp4ybs3kd9",
+      "id": "w3jeuzcsu9uyhj3fp4ybs3kd9",
+      "originalUrl": "https://x.com/adocomplete/status/2129272882429849718",
+      "publishedAt": "2026-12-05T17:53:09.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/w3jeuzcsu9uyhj3fp4ybs3kd9",
+      "summary": "Anthropic 开发者关系的 Ado 引用转发 Anthropic 官方账号发布的链接，内容为 Anthropic 与 OpenAI 就密码学近期进展发布的联合声明，原文仅附链接 https://www.anthropic.com/news/joint-statement-cryptography，未补充其他说明。",
+      "title": "Ado 转发 Anthropic 与 OpenAI 关于密码学近期进展的联合声明链接"
+    },
+    {
+      "articleId": "aihot-item-lvanp3yvbhjazs4zamv8ained",
+      "id": "lvanp3yvbhjazs4zamv8ained",
+      "originalUrl": "https://x.com/OpenAI/status/2129265016436334731",
+      "publishedAt": "2026-12-05T17:21:54.000Z",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://aihot.news/items/lvanp3yvbhjazs4zamv8ained",
+      "summary": "OpenAI 与 Anthropic 发布关于密码学近期进展的联合声明，链接指向 https://openai.com/index/joint-statement-recent-advances-cryptography/。",
+      "title": "OpenAI 与 Anthropic 就密码学近期进展发布联合声明"
+    },
+    {
+      "articleId": "aihot-item-vsvzzx5dw4k50767ga06l9qgh",
+      "id": "vsvzzx5dw4k50767ga06l9qgh",
+      "originalUrl": "https://x.com/AnthropicAI/status/2129264898932899987",
+      "publishedAt": "2026-12-05T17:21:26.000Z",
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://aihot.news/items/vsvzzx5dw4k50767ga06l9qgh",
+      "summary": "Anthropic 与 OpenAI 关于近期密码学进展的联合声明 https://www.anthropic.com/news/joint-statement-cryptography",
+      "title": "Anthropic 与 OpenAI 密码学联合声明"
+    },
+    {
+      "articleId": "aihot-item-cvftt7oxk840lq77q1zlpoi0o",
+      "id": "cvftt7oxk840lq77q1zlpoi0o",
+      "originalUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "publishedAt": "2026-12-05T09:00:00.000Z",
+      "sourceName": "OpenAI 官网动态",
+      "sourceUrl": "https://aihot.news/items/cvftt7oxk840lq77q1zlpoi0o",
+      "summary": "OpenAI 与 Anthropic 发布联合声明，称近几个月在测试未发布模型时各自发现了互联网部分密码学的数学层面弱点，这些弱点一直存在，不影响 NIST 后量子标准，也不对公众构成直接威胁。",
+      "title": "OpenAI 与 Anthropic 联合声明：模型测试中发现部分密码学弱点并提前迁移后量子加密"
+    },
+    {
+      "articleId": "aihot-item-ujdegcwcs84zpwby1npilkvrb",
+      "id": "ujdegcwcs84zpwby1npilkvrb",
+      "originalUrl": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "publishedAt": "2026-12-04T16:00:00.000Z",
+      "sourceName": "Anthropic：Newsroom",
+      "sourceUrl": "https://aihot.news/items/ujdegcwcs84zpwby1npilkvrb",
+      "summary": "Anthropic 与 OpenAI 发表联合声明，称近月各自在测试未发布模型时独立发现保护互联网的部分密码学存在弱点，其根源在于底层数学且一直存在，不影响 NIST 后量子标准，对公众无即时威胁。",
+      "title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点"
+    },
+    {
+      "articleId": "aihot-item-aio45q6n20ysdvo8dyyf8ghnv",
+      "id": "aio45q6n20ysdvo8dyyf8ghnv",
+      "originalUrl": "https://www.newcomer.co/p/cybersecurity-fears-and-the-jensen",
+      "publishedAt": "2026-12-04T14:57:03.000Z",
+      "sourceName": "Newcomer 新闻长文",
+      "sourceUrl": "https://aihot.news/items/aio45q6n20ysdvo8dyyf8ghnv",
+      "summary": "Newcomer周报梳理AI加密安全恐慌事件：NSA称AI进展暂不构成对密码安全的直接广泛威胁，但OpenAI、Anthropic、Cloudflare、Google等8家公司联合建议尽快迁移到抗量子标准。Cloudflare CEO警告将有更多加密威胁披露，引发比特币及加密相关股票下跌，网络安全公司股价上涨。此外，Ramp数据显示AI代理使用仍集中在工作日，周末显著下降。",
+      "title": "AI加密安全恐慌与抗量子迁移建议：一周AI行业动态梳理"
+    },
+    {
+      "articleId": "aihot-item-sqw18vjrm1oo8w7fde1ow60kf",
+      "id": "sqw18vjrm1oo8w7fde1ow60kf",
+      "originalUrl": "https://www.theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security",
+      "publishedAt": "2026-12-03T15:16:24.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/sqw18vjrm1oo8w7fde1ow60kf",
+      "summary": "在 Amazon、Anthropic、Apple、Google、OpenAI、Microsoft、Cloudflare 和 Oracle 联合声明支持美国政府向后量子密码迁移的指引后，比特币跌至约 $52,000，为 2024 年 9 月以来最低。",
+      "title": "AI 安全风险警告后比特币跌至约 $52,000，多家科技公司支持迁移后量子密码"
+    },
+    {
+      "articleId": "aihot-item-f8cgs3cu8r65zlfoea4zfvj8r",
+      "id": "f8cgs3cu8r65zlfoea4zfvj8r",
+      "originalUrl": "https://the-decoder.com/germanys-bsi-joins-us-agencies-in-pushing-post-quantum-encryption-and-approves-hybrid-tls-1-3-key-exchanges/",
+      "publishedAt": "2026-12-03T14:21:39.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/f8cgs3cu8r65zlfoea4zfvj8r",
+      "summary": "继 NSA、CISA 和 ONCD 就 AI 带来的加密风险发出警告后，德国联邦信息安全局（BSI）也敦促尽快转向后量子加密，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 和 SpaceX 九家科技公司联署支持。",
+      "title": "德国 BSI 呼吁加快迁移后量子加密，Cloudflare 将时间表提前至 2027"
+    },
+    {
+      "articleId": "aihot-item-z7u9nrtubu4uft06qxygq0djx",
+      "id": "z7u9nrtubu4uft06qxygq0djx",
+      "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
+      "publishedAt": "2026-12-03T10:28:30.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/z7u9nrtubu4uft06qxygq0djx",
+      "summary": "Amazon、Anthropic、Apple、Google、Microsoft、OpenAI 等公司发布联合声明，支持美国政府指导意见，敦促各组织尽快迁移到 NIST 后量子加密（PQC）标准。",
+      "title": "Anthropic、OpenAI 等联合声明敦促尽快迁移至 NIST 后量子加密标准"
+    },
+    {
+      "articleId": "aihot-item-bmq4lqe6bfjawjqu3ugitan47",
+      "id": "bmq4lqe6bfjawjqu3ugitan47",
+      "originalUrl": "https://the-decoder.com/nsa-cisa-and-oncd-warn-of-ai-risks-to-current-encryption-systems/",
+      "publishedAt": "2026-12-03T10:02:11.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/bmq4lqe6bfjawjqu3ugitan47",
+      "summary": "美国 NSA、CISA 和 ONCD 联合警告，AI 模型可能威胁支撑现有加密系统的数学问题，但声明目前不存在迫在眉睫的大范围威胁。NSA 另行呼吁国家安全系统加速向后量子密码（PQC）迁移，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 联合表态支持快速采用 PQC 新标准。",
+      "title": "NSA、CISA 和 ONCD 警告 AI 对现有加密系统构成新风险"
+    },
+    {
+      "articleId": "aihot-item-xjbcvnhl7rgxprz3wg67abyr8",
+      "id": "xjbcvnhl7rgxprz3wg67abyr8",
+      "originalUrl": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+      "publishedAt": "2026-12-03T05:06:41.000Z",
+      "sourceName": "Simon Willison 博客",
+      "sourceUrl": "https://aihot.news/items/xjbcvnhl7rgxprz3wg67abyr8",
+      "summary": "Simon Willison 引用 Cloudflare CEO Matthew Prince 的话，称 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 联合声明向抗量子密码学过渡一事不容低估，且已被提前通报但细节暂不能公开。他敦促各方尽快将加密系统迁移到抗量子标准，并称其或许更应称为 post-AI 标准。",
+      "title": "Cloudflare CEO Matthew Prince 呼吁尽快将加密系统迁移到抗量子标准"
+    },
+    {
+      "articleId": "aihot-item-y0vy6j0hvvg9tfb5r1to764ra",
+      "id": "y0vy6j0hvvg9tfb5r1to764ra",
+      "originalUrl": "https://x.com/OpenAI/status/2128337212819357795",
+      "publishedAt": "2026-12-03T03:55:08.000Z",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://aihot.news/items/y0vy6j0hvvg9tfb5r1to764ra",
+      "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 发布联合声明，强烈支持美国政府敦促各组织采用 NIST 后量子密码（PQC）标准算法并尽快加速迁移的指南。各方表示正在协助组织和政府在全网实施这一变更。",
+      "title": "Amazon、Anthropic、OpenAI 等八家公司联合声明支持迁移至 NIST 后量子密码标准"
+    },
+    {
+      "articleId": "aihot-item-tw308bmxmxssizr4zk5ljopu8",
+      "id": "tw308bmxmxssizr4zk5ljopu8",
+      "originalUrl": "https://x.com/sundarpichai/status/2128331825252823318",
+      "publishedAt": "2026-12-03T03:33:44.000Z",
+      "sourceName": "Sundar Pichai",
+      "sourceUrl": "https://aihot.news/items/tw308bmxmxssizr4zk5ljopu8",
+      "summary": "Sundar Pichai 转发并乐见行业共同推动向后量子密码过渡。被引内容称 Google 自 2015 年起推动这一转变，并支持 NSA 的指导意见。Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 和 SpaceX 发布联合声明，呼吁组织尽快迁移到 NIST 后量子密码（PQC）标准，声明链接见 https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities。",
+      "title": "Sundar Pichai 转发 Amazon、Google、OpenAI 等公司向后量子密码迁移的联合声明"
+    },
+    {
+      "articleId": "aihot-item-wjvfjbabj1oo5s9p1n1dtuayx",
+      "id": "wjvfjbabj1oo5s9p1n1dtuayx",
+      "originalUrl": "https://x.com/adocomplete/status/2128331277992702134",
+      "publishedAt": "2026-12-03T03:31:33.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/wjvfjbabj1oo5s9p1n1dtuayx",
+      "summary": "👇",
+      "title": "八巨头联合声明支持后量子密码迁移"
+    },
+    {
+      "articleId": "aihot-item-ukbwjy9kw3cil69cipwv4ys5r",
+      "id": "ukbwjy9kw3cil69cipwv4ys5r",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2128330694602678704",
+      "publishedAt": "2026-12-03T03:29:14.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/ukbwjy9kw3cil69cipwv4ys5r",
+      "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 发布联合声明，强烈支持美国政府指导意见，敦促各组织尽快迁移到 NIST 后量子密码学（PQC）标准中的算法。声明发布于美国安全机构周三发出指导意见之后，背景是美国 AI 公司披露了削弱现有部分加密算法的发现；机构称这些发现暂不构成即时和广泛威胁，但仍敦促加快迁移，各家表示将支持组织和政府在全网实施这一变更。",
+      "title": "Amazon、Anthropic、OpenAI 等八家公司联合呼吁尽快迁移到 NIST 后量子加密标准"
+    },
+    {
+      "articleId": "aihot-item-q7ao9ia3lf0n494dorgvzytfs",
+      "id": "q7ao9ia3lf0n494dorgvzytfs",
+      "originalUrl": "https://x.com/AnthropicAI/status/2128328091781226844",
+      "publishedAt": "2026-12-03T03:18:54.000Z",
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://aihot.news/items/q7ao9ia3lf0n494dorgvzytfs",
+      "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 发布联合声明，强烈支持美国政府敦促各组织采用 NIST 后量子密码（PQC）标准算法并尽快加速迁移的指导意见。",
+      "title": "Amazon、Anthropic、Apple 等八家公司联合声明支持向 NIST 后量子密码标准迁移"
+    },
+    {
+      "articleId": "aihot-item-zdjrszsvuvk9l9rdbehkvwit4",
+      "id": "zdjrszsvuvk9l9rdbehkvwit4",
+      "originalUrl": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "publishedAt": "2026-12-01T16:00:00.000Z",
+      "sourceName": "Anthropic：Newsroom",
+      "sourceUrl": "https://aihot.news/items/zdjrszsvuvk9l9rdbehkvwit4",
+      "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 发表联合声明，支持美国政府推动组织迁移至 NIST 后量子密码（PQC）标准的指引，并呼吁尽快加速迁移。声明称，这些公司正协助各组织与政府在互联网上落实这一变更。",
+      "title": "Amazon、Anthropic、Apple、Google、Microsoft、OpenAI 等联合声明支持迁移后量子密码"
+    }
+  ],
+  "sourceObservedAt": 1796797827.6762986,
+  "sourceUrl": "https://aihot.news/story/9c67dafc-5476-4894-b0bc-1fbff7cf74b8",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fq9qf5eS4NRA",
+        "firstReportAt": "2026-12-08T18:41:15.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "xwchai612wyk9n4yo7xl8pjq2",
+          "publishedAt": "2026-12-08T18:41:15.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-rohanpaulai",
+            "name": "Rohan Paul"
+          },
+          "summary": "据 FT 报道，美国国家安全局表示外国间谍正在积极瞄准美国头部 AI 实验室的模型、研究和人员。NSA 否认曾要求 OpenAI 和 Anthropic 暂停密码学工作，强调没有放缓技术进步。两家实验室未发布的模型在现有加密中发现未知弱点，促使 NSA 呼吁立即过渡到后量子标准，Anthropic 已禁止包括经审查的安全研究员在内的所有 Claude 用户开发针对广泛使用密码学的新攻击。",
+          "title": "NSA 称外国间谍正积极瞄准美国头部 AI 实验室的模型、研究与人员"
+        },
+        "title": "NSA称外国间谍正针对美国AI实验室"
+      },
+      {
+        "factId": "fbi0k_n5l5TE",
+        "firstReportAt": "2026-12-04T16:00:00.000Z",
+        "reportCount": 11,
+        "representative": {
+          "id": "ujdegcwcs84zpwby1npilkvrb",
+          "publishedAt": "2026-12-04T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-anthropic-news",
+            "name": "Anthropic：Newsroom"
+          },
+          "summary": "Anthropic 与 OpenAI 发表联合声明，称近月各自在测试未发布模型时独立发现保护互联网的部分密码学存在弱点，其根源在于底层数学且一直存在，不影响 NIST 后量子标准，对公众无即时威胁。",
+          "title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点"
+        },
+        "title": "Anthropic与OpenAI联合声明披露加密弱点"
+      },
+      {
+        "factId": "f3qn8vA7JmNo",
+        "firstReportAt": "2026-12-03T10:02:11.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "bmq4lqe6bfjawjqu3ugitan47",
+          "publishedAt": "2026-12-03T10:02:11.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-the-decoder",
+            "name": "The Decoder：AI News"
+          },
+          "summary": "美国 NSA、CISA 和 ONCD 联合警告，AI 模型可能威胁支撑现有加密系统的数学问题，但声明目前不存在迫在眉睫的大范围威胁。NSA 另行呼吁国家安全系统加速向后量子密码（PQC）迁移，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 联合表态支持快速采用 PQC 新标准。",
+          "title": "NSA、CISA 和 ONCD 警告 AI 对现有加密系统构成新风险"
+        },
+        "title": "NSA等机构警告AI对加密系统的风险"
+      },
+      {
+        "factId": "f1VetIKRUwaQ",
+        "firstReportAt": "2026-12-03T05:06:41.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "xjbcvnhl7rgxprz3wg67abyr8",
+          "publishedAt": "2026-12-03T05:06:41.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-simon-willison",
+            "name": "Simon Willison 博客"
+          },
+          "summary": "Simon Willison 引用 Cloudflare CEO Matthew Prince 的话，称 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 联合声明向抗量子密码学过渡一事不容低估，且已被提前通报但细节暂不能公开。他敦促各方尽快将加密系统迁移到抗量子标准，并称其或许更应称为 post-AI 标准。",
+          "title": "Cloudflare CEO Matthew Prince 呼吁尽快将加密系统迁移到抗量子标准"
+        },
+        "title": "Cloudflare CEO呼吁迁移至后量子加密标准"
+      },
+      {
+        "factId": "ftn0OEZcLays",
+        "firstReportAt": "2026-12-01T16:00:00.000Z",
+        "reportCount": 8,
+        "representative": {
+          "id": "zdjrszsvuvk9l9rdbehkvwit4",
+          "publishedAt": "2026-12-01T16:00:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "web-anthropic-news",
+            "name": "Anthropic：Newsroom"
+          },
+          "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 发表联合声明，支持美国政府推动组织迁移至 NIST 后量子密码（PQC）标准的指引，并呼吁尽快加速迁移。声明称，这些公司正协助各组织与政府在互联网上落实这一变更。",
+          "title": "Amazon、Anthropic、Apple、Google、Microsoft、OpenAI 等联合声明支持迁移后量子密码"
+        },
+        "title": "八家科技公司联合声明支持后量子密码迁移"
+      }
+    ],
+    "digest": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 发表联合声明，支持美国政府敦促各组织迁移至 NIST 后量子密码（PQC）标准算法并尽快加速迁移；声明称这些公司正协助各组织与政府在互联网上落实这一变更，但未给出具体时间表或分工。\n\n背景是美国 NSA、CISA 和 ONCD 警告 AI 模型可能威胁支撑现有加密系统的数学问题，但同时表示目前不存在迫在眉睫的大范围威胁。Anthropic 与 OpenAI 随后联合声明称，两家在测试未发布模型时各自独立发现部分互联网密码学弱点，根源在于底层数学且一直存在，不影响 NIST 后量子标准，对公众无即时威胁；两家已限制相关发现的访问、收紧最强模型的安全措施，且不公开方法与确切发现时间，并加强对商用及内部模型的防护，防止其被用于开发针对广泛使用密码学的新攻击。The Decoder 报道称，两家把采用 NIST 后量子标准的计划提前到 2027 年上半年，关键系统将更早切换。\n\nCloudflare CEO Matthew Prince 称向抗量子密码学过渡不容低估，敦促各方尽快迁移加密系统。Google CEO Sundar Pichai 转发声明表示乐见行业共同推动这一过渡；其转发帖将 SpaceX 也列为联合声明方，与声明原文的八家公司名单不一致。The Verge 报道，声明发布后比特币跌至约 52,000 美元，为 2024 年 9 月以来最低。据 FT 报道，NSA 称外国间谍正积极瞄准美国头部 AI 实验室的模型、研究与人员，并否认曾要求 OpenAI 和 Anthropic 暂停密码学工作。",
+    "digestInline": [
+      {
+        "text": "Amazon、"
+      },
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": "、Apple、Cloudflare、"
+      },
+      {
+        "children": [
+          {
+            "text": "Google"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/google"
+      },
+      {
+        "text": "、"
+      },
+      {
+        "children": [
+          {
+            "text": "Microsoft"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/microsoft"
+      },
+      {
+        "text": "、OpenAI 与 Oracle 发表联合声明，支持美国政府敦促各组织迁移至 NIST 后量子密码（PQC）标准算法并尽快加速迁移；声明称这些公司正协助各组织与政府在互联网上落实这一变更，但未给出具体时间表或分工。\n\n背景是美国 NSA、CISA 和 ONCD 警告 AI 模型可能威胁支撑现有加密系统的数学问题，但同时表示目前不存在迫在眉睫的大范围威胁。Anthropic 与 OpenAI 随后联合声明称，两家在测试未发布模型时各自独立发现部分互联网密码学弱点，根源在于底层数学且一直存在，不影响 NIST 后量子标准，对公众无即时威胁；两家已限制相关发现的访问、收紧最强模型的安全措施，且不公开方法与确切发现时间，并加强对商用及内部模型的防护，防止其被用于开发针对广泛使用密码学的新攻击。The Decoder 报道称，两家把采用 NIST 后量子标准的计划提前到 2027 年上半年，关键系统将更早切换。\n\nCloudflare CEO Matthew Prince 称向抗量子密码学过渡不容低估，敦促各方尽快迁移加密系统。Google CEO Sundar Pichai 转发声明表示乐见行业共同推动这一过渡；其转发帖将 SpaceX 也列为联合声明方，与声明原文的八家公司名单不一致。The Verge 报道，声明发布后比特币跌至约 52,000 美元，为 2024 年 9 月以来最低。据 FT 报道，NSA 称外国间谍正积极瞄准美国头部 AI 实验室的模型、研究与人员，并否认曾要求 OpenAI 和 Anthropic 暂停密码学工作。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T18:58:52.413Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-01T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 75.2,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 114.8,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 200.3,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 223.8,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 267.9,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 331.3,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 341.6,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 374.8,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 42
+      },
+      {
+        "heat": 376.1,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 43
+      },
+      {
+        "heat": 375.1,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 44
+      },
+      {
+        "heat": 374.3,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 45
+      },
+      {
+        "heat": 376.8,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 46
+      },
+      {
+        "heat": 367.3,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 46
+      },
+      {
+        "heat": 356.9,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 46
+      },
+      {
+        "heat": 346.7,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 46
+      },
+      {
+        "heat": 336.8,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 46
+      },
+      {
+        "heat": 337,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 47
+      },
+      {
+        "heat": 327.4,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 47
+      },
+      {
+        "heat": 337.7,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 49
+      },
+      {
+        "heat": 337.8,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 50
+      },
+      {
+        "heat": 328.2,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 50
+      },
+      {
+        "heat": 318.8,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 50
+      },
+      {
+        "heat": 309.8,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 50
+      },
+      {
+        "heat": 310.8,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 51
+      },
+      {
+        "heat": 321.6,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 53
+      },
+      {
+        "heat": 312.5,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 53
+      },
+      {
+        "heat": 313.5,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 54
+      },
+      {
+        "heat": 305.4,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 54
+      },
+      {
+        "heat": 296.7,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 54
+      },
+      {
+        "heat": 298.2,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 289.7,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 281.4,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 273.4,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 265.7,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 258.1,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 250.7,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 250.1,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 243,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 236.1,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 229.4,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 222.8,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 216.5,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 210.3,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 204.3,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 198.5,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 192.9,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 187.4,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 182,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 55
+      },
+      {
+        "heat": 166.9,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 51
+      },
+      {
+        "heat": 154.8,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 48
+      },
+      {
+        "heat": 130.7,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 122.1,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 106.3,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 33
+      },
+      {
+        "heat": 93.6,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 86,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 71.3,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 64.3,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 60,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 55.9,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 46.9,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 52.9,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 51.4,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 97.1,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 153.3,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 215.6,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 229.2,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 217.8,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 229.1,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 249.5,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 252.7,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 275.7,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 294.9,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 285.3,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 287.2,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 276.5,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 268.7,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 262.7,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 252.8,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 245.6,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 248.4,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 241.3,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 235.8,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 229.1,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 242.4,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 235.5,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 234,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 227.4,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 220.9,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 214.6,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 208.5,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 202.6,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 38
+      },
+      {
+        "heat": 206.7,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 39
+      },
+      {
+        "heat": 210.8,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 204.8,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 198.9,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 193.3,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 187.8,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 182.4,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 177.2,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 172.2,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 167.3,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 168.2,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 40
+      },
+      {
+        "heat": 173.3,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 41
+      },
+      {
+        "heat": 178.1,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 42
+      },
+      {
+        "heat": 173,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 42
+      },
+      {
+        "heat": 168.1,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 42
+      },
+      {
+        "heat": 163.3,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 42
+      },
+      {
+        "heat": 158.7,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 42
+      },
+      {
+        "heat": 154.1,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 42
+      },
+      {
+        "heat": 149.8,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 42
+      },
+      {
+        "heat": 133.1,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 112.1,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 91.7,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 84.1,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 81.7,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 76.9,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 82.2,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 77.4,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 67.7,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 58.4,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 56.8,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 50.2,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 50.2,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 48.7,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 47.4,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 46,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 54.6,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 50.6,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 49.1,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 45.3,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 44,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 37.8,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 36.7,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 33.2,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 32.2,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 51.1,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 49.6,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 48.2,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 46.8,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 43,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 39.3,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 38.2,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 37.1,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 36,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 33,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 7
+      }
+    ],
+    "latest": "NSA 称外国间谍正积极瞄准美国头部 AI 实验室的模型、研究与人员",
+    "latestAt": "2026-12-08T18:41:15.000Z",
+    "latestReport": {
+      "id": "xwchai612wyk9n4yo7xl8pjq2"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic"
+        ]
+      },
+      {
+        "href": "/topics/google",
+        "names": [
+          "Google"
+        ]
+      },
+      {
+        "href": "/topics/microsoft",
+        "names": [
+          "Microsoft"
+        ]
+      },
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "cvftt7oxk840lq77q1zlpoi0o",
+        "publishedAt": "2026-12-05T09:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openai-news",
+          "name": "OpenAI 官网动态"
+        },
+        "summary": "OpenAI 与 Anthropic 发布联合声明，称近几个月在测试未发布模型时各自发现了互联网部分密码学的数学层面弱点，这些弱点一直存在，不影响 NIST 后量子标准，也不对公众构成直接威胁。",
+        "title": "OpenAI 与 Anthropic 联合声明：模型测试中发现部分密码学弱点并提前迁移后量子加密"
+      },
+      {
+        "id": "ujdegcwcs84zpwby1npilkvrb",
+        "publishedAt": "2026-12-04T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-news",
+          "name": "Anthropic：Newsroom"
+        },
+        "summary": "Anthropic 与 OpenAI 发表联合声明，称近月各自在测试未发布模型时独立发现保护互联网的部分密码学存在弱点，其根源在于底层数学且一直存在，不影响 NIST 后量子标准，对公众无即时威胁。",
+        "title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点"
+      },
+      {
+        "id": "zdjrszsvuvk9l9rdbehkvwit4",
+        "publishedAt": "2026-12-01T16:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-news",
+          "name": "Anthropic：Newsroom"
+        },
+        "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 发表联合声明，支持美国政府推动组织迁移至 NIST 后量子密码（PQC）标准的指引，并呼吁尽快加速迁移。声明称，这些公司正协助各组织与政府在互联网上落实这一变更。",
+        "title": "Amazon、Anthropic、Apple、Google、Microsoft、OpenAI 等联合声明支持迁移后量子密码"
+      }
+    ],
+    "publicId": "9c67dafc-5476-4894-b0bc-1fbff7cf74b8",
+    "related": [
+      {
+        "publicId": "8c2d62ab-5ea6-49e2-9a3c-010dafdd0523",
+        "relation": "related",
+        "title": "Anthropic格密码论文引多方回应：现有加密仍安全"
+      },
+      {
+        "publicId": "0f44cb1d-a090-49f5-94ae-9c8dca8d277b",
+        "relation": "related",
+        "title": "未公开AI研究触发美国机构呼吁迁移后量子加密"
+      },
+      {
+        "publicId": "04ee4171-a508-4e8c-afaf-ce1cf5492560",
+        "relation": "related",
+        "title": "数学家警告AI或威胁RSA加密"
+      }
+    ],
+    "reportCount": 29,
+    "sourceCount": 17,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "u7xg3lx0vwvqz5esqt896i9gg",
+        "publishedAt": "2026-12-08T21:03:07.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Anthropic 更新使用政策，禁止用 Claude 破解广泛使用的加密或求解相关数学问题，过滤已对 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 生效，预计影响不到 0.006% 的 Opus 会话，公司承认过滤可能误伤数论等合法研究。",
+        "title": "Anthropic 禁止用 Claude 破解加密，其数学家 Levent Alpöge 同期宣称数论新突破"
+      },
+      {
+        "id": "xwchai612wyk9n4yo7xl8pjq2",
+        "publishedAt": "2026-12-08T18:41:15.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "据 FT 报道，美国国家安全局表示外国间谍正在积极瞄准美国头部 AI 实验室的模型、研究和人员。NSA 否认曾要求 OpenAI 和 Anthropic 暂停密码学工作，强调没有放缓技术进步。两家实验室未发布的模型在现有加密中发现未知弱点，促使 NSA 呼吁立即过渡到后量子标准，Anthropic 已禁止包括经审查的安全研究员在内的所有 Claude 用户开发针对广泛使用密码学的新攻击。",
+        "title": "NSA 称外国间谍正积极瞄准美国头部 AI 实验室的模型、研究与人员"
+      },
+      {
+        "id": "rmpkdgv6wo6rqscoogy1slvyg",
+        "publishedAt": "2026-12-07T02:35:03.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-khazix0918",
+          "name": "卡兹克"
+        },
+        "summary": "作者梳理近一周AI与密码学危机的全过程：Anthropic 11月30日公开格密码学论文及Lean形式化证明，12月2日白宫、NSA、CISA联合警告，9家科技巨头发声明要求加快向后量子密码学迁移，Cloudflare将迁移目标提前到2027年，比特币一度跌破42000美元。",
+        "title": "AI与密码学危机始末：从Anthropic格密码论文到OpenAI与Anthropic联合声明"
+      },
+      {
+        "id": "wovuxsvxusao5jzlb1zsfb4r5",
+        "publishedAt": "2026-12-06T23:56:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-kazike-digital-life",
+          "name": "公众号：数字生命卡兹克"
+        },
+        "summary": "卡兹克用近万字梳理近期AI与密码学危机时间线。",
+        "title": "AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点"
+      },
+      {
+        "id": "rjbvnrt2tuznbopmjqpxqir2f",
+        "publishedAt": "2026-12-06T09:55:01.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-exponential-view",
+          "name": "Azeem Azhar：Exponential View"
+        },
+        "summary": "Exponential View 本期周报聚焦互联网与AI对文化生产的冲击、NSA 推动后量子密码迁移，以及11月成为有记录以来首个月均温突破2°C的月份。OpenAI 与 Anthropic 就相关风险发表联合声明并收紧系统，Apple 等八家公司支持 NSA 的后量子密码指引。",
+        "title": "互联网遭攻击、首个月均温破2°C与人类-机器人情感：Exponential View 周报"
+      },
+      {
+        "id": "e2cxxaz0it30cyjvaap7mk0ey",
+        "publishedAt": "2026-12-05T22:48:03.080Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "Anthropic 和 OpenAI 于 12 月 5 日发布联合声明，称近几个月测试尚未发布的模型时分别发现现有互联网加密算法底层数学中的漏洞，已报告美国政府，美国政府在 12 月 2 日公告中提及这些发现。",
+        "title": "Anthropic 与 OpenAI 联合声明：未发布模型发现互联网加密算法漏洞，支持加快转向后量子密码学"
+      },
+      {
+        "id": "r20y4jplbzeu55f2cai8r6s5v",
+        "publishedAt": "2026-12-05T20:59:58.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Rohan Paul 转述 OpenAI 与 Anthropic 联合声明，两家在测试未发布模型时各自发现互联网密码学底层数学中长期存在的弱点，已私下报告美国政府，NSA 随后于 12 月 2 日推动国家安全系统加速后量子迁移。",
+        "title": "OpenAI 与 Anthropic 联合声明称未发布模型发现互联网密码学底层弱点"
+      },
+      {
+        "id": "g8w7fyfxraepuzzqu3yweqq9a",
+        "publishedAt": "2026-12-05T20:22:40.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "OpenAI 和 Anthropic 发布联合声明，称两家研究人员各自发现了保护互联网的部分密码学弱点，但这些弱点存在于底层数学中且一直存在，不对公众构成即时威胁。",
+        "title": "OpenAI 和 Anthropic 联合声明称发现的密码学弱点不构成即时威胁"
+      },
+      {
+        "id": "jkevlt4kq2t6vz91xdiy2atrs",
+        "publishedAt": "2026-12-05T20:04:56.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "OpenAI 和 Anthropic 发布联合声明，确认双方研究人员各自用未发布模型发现了互联网所用密码学的数学弱点，但未公布受影响算法。两家公司把采用 NIST 后量子标准的计划提前到 2027 年上半年，关键系统将更早切换，并限制研究结果访问、收紧最强模型的安全管控。",
+        "title": "OpenAI 与 Anthropic 确认未发布模型发现互联网加密弱点，迁移提前至 2027 年上半年"
+      },
+      {
+        "id": "oijusxaf3xf42ftsy7ows8c44",
+        "publishedAt": "2026-12-05T19:49:32.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "OpenAI 和 Anthropic 发布联合声明，称两家研究人员在测试未发布模型时分别发现保护互联网的部分密码学存在弱点，弱点存在于底层数学中且一直存在。",
+        "title": "OpenAI 和 Anthropic 联合声明称发现互联网底层密码学弱点"
+      },
+      {
+        "id": "rjwmj7ezs263l0a7kbx7ti8w1",
+        "publishedAt": "2026-12-05T18:13:53.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-simon-willison",
+          "name": "Simon Willison 博客"
+        },
+        "summary": "OpenAI 和 Anthropic 发布联合声明，称近月测试未发布模型时各自发现了一些保护互联网的密码学弱点。声明称弱点存在于底层数学中且一直存在，不影响 NIST 的后量子标准，对公众也无直接威胁，两家强烈支持政府加快向后量子密码迁移的呼吁，并称这些发现与 Anthropic 近期关于格密码学的论文无关。",
+        "title": "OpenAI 与 Anthropic 联合声明称测试未发布模型时发现密码学弱点"
+      },
+      {
+        "id": "pxm2pydxrv5ifr02yx3hbeuyg",
+        "publishedAt": "2026-12-05T17:59:31.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-mark-chen",
+          "name": "Mark Chen"
+        },
+        "summary": "OpenAI 与 Anthropic 就近期密码学进展发布联合声明，OpenAI 首席研究官 Mark Chen 转发并表示感谢与 Anthropic 管理层保持畅通沟通。他称期待与 Anthropic 及其他前沿实验室一起研究这个超越各公司自身利益的重要问题。",
+        "title": "OpenAI 与 Anthropic 就密码学进展发布联合声明，Mark Chen 表示将共同研究"
+      },
+      {
+        "id": "w3jeuzcsu9uyhj3fp4ybs3kd9",
+        "publishedAt": "2026-12-05T17:53:09.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Anthropic 开发者关系的 Ado 引用转发 Anthropic 官方账号发布的链接，内容为 Anthropic 与 OpenAI 就密码学近期进展发布的联合声明，原文仅附链接 https://www.anthropic.com/news/joint-statement-cryptography，未补充其他说明。",
+        "title": "Ado 转发 Anthropic 与 OpenAI 关于密码学近期进展的联合声明链接"
+      },
+      {
+        "id": "lvanp3yvbhjazs4zamv8ained",
+        "publishedAt": "2026-12-05T17:21:54.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openai",
+          "name": "OpenAI"
+        },
+        "summary": "OpenAI 与 Anthropic 发布关于密码学近期进展的联合声明，链接指向 https://openai.com/index/joint-statement-recent-advances-cryptography/。",
+        "title": "OpenAI 与 Anthropic 就密码学近期进展发布联合声明"
+      },
+      {
+        "id": "vsvzzx5dw4k50767ga06l9qgh",
+        "publishedAt": "2026-12-05T17:21:26.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-anthropic",
+          "name": "Anthropic"
+        },
+        "summary": "Anthropic 与 OpenAI 关于近期密码学进展的联合声明 https://www.anthropic.com/news/joint-statement-cryptography",
+        "title": "Anthropic 与 OpenAI 密码学联合声明"
+      },
+      {
+        "id": "cvftt7oxk840lq77q1zlpoi0o",
+        "publishedAt": "2026-12-05T09:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openai-news",
+          "name": "OpenAI 官网动态"
+        },
+        "summary": "OpenAI 与 Anthropic 发布联合声明，称近几个月在测试未发布模型时各自发现了互联网部分密码学的数学层面弱点，这些弱点一直存在，不影响 NIST 后量子标准，也不对公众构成直接威胁。",
+        "title": "OpenAI 与 Anthropic 联合声明：模型测试中发现部分密码学弱点并提前迁移后量子加密"
+      },
+      {
+        "id": "ujdegcwcs84zpwby1npilkvrb",
+        "publishedAt": "2026-12-04T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-news",
+          "name": "Anthropic：Newsroom"
+        },
+        "summary": "Anthropic 与 OpenAI 发表联合声明，称近月各自在测试未发布模型时独立发现保护互联网的部分密码学存在弱点，其根源在于底层数学且一直存在，不影响 NIST 后量子标准，对公众无即时威胁。",
+        "title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点"
+      },
+      {
+        "id": "aio45q6n20ysdvo8dyyf8ghnv",
+        "publishedAt": "2026-12-04T14:57:03.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-newcomer",
+          "name": "Newcomer 新闻长文"
+        },
+        "summary": "Newcomer周报梳理AI加密安全恐慌事件：NSA称AI进展暂不构成对密码安全的直接广泛威胁，但OpenAI、Anthropic、Cloudflare、Google等8家公司联合建议尽快迁移到抗量子标准。Cloudflare CEO警告将有更多加密威胁披露，引发比特币及加密相关股票下跌，网络安全公司股价上涨。此外，Ramp数据显示AI代理使用仍集中在工作日，周末显著下降。",
+        "title": "AI加密安全恐慌与抗量子迁移建议：一周AI行业动态梳理"
+      },
+      {
+        "id": "sqw18vjrm1oo8w7fde1ow60kf",
+        "publishedAt": "2026-12-03T15:16:24.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "在 Amazon、Anthropic、Apple、Google、OpenAI、Microsoft、Cloudflare 和 Oracle 联合声明支持美国政府向后量子密码迁移的指引后，比特币跌至约 $52,000，为 2024 年 9 月以来最低。",
+        "title": "AI 安全风险警告后比特币跌至约 $52,000，多家科技公司支持迁移后量子密码"
+      },
+      {
+        "id": "f8cgs3cu8r65zlfoea4zfvj8r",
+        "publishedAt": "2026-12-03T14:21:39.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "继 NSA、CISA 和 ONCD 就 AI 带来的加密风险发出警告后，德国联邦信息安全局（BSI）也敦促尽快转向后量子加密，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 和 SpaceX 九家科技公司联署支持。",
+        "title": "德国 BSI 呼吁加快迁移后量子加密，Cloudflare 将时间表提前至 2027"
+      },
+      {
+        "id": "z7u9nrtubu4uft06qxygq0djx",
+        "publishedAt": "2026-12-03T10:28:30.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "Amazon、Anthropic、Apple、Google、Microsoft、OpenAI 等公司发布联合声明，支持美国政府指导意见，敦促各组织尽快迁移到 NIST 后量子加密（PQC）标准。",
+        "title": "Anthropic、OpenAI 等联合声明敦促尽快迁移至 NIST 后量子加密标准"
+      },
+      {
+        "id": "bmq4lqe6bfjawjqu3ugitan47",
+        "publishedAt": "2026-12-03T10:02:11.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "美国 NSA、CISA 和 ONCD 联合警告，AI 模型可能威胁支撑现有加密系统的数学问题，但声明目前不存在迫在眉睫的大范围威胁。NSA 另行呼吁国家安全系统加速向后量子密码（PQC）迁移，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 联合表态支持快速采用 PQC 新标准。",
+        "title": "NSA、CISA 和 ONCD 警告 AI 对现有加密系统构成新风险"
+      },
+      {
+        "id": "xjbcvnhl7rgxprz3wg67abyr8",
+        "publishedAt": "2026-12-03T05:06:41.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-simon-willison",
+          "name": "Simon Willison 博客"
+        },
+        "summary": "Simon Willison 引用 Cloudflare CEO Matthew Prince 的话，称 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 联合声明向抗量子密码学过渡一事不容低估，且已被提前通报但细节暂不能公开。他敦促各方尽快将加密系统迁移到抗量子标准，并称其或许更应称为 post-AI 标准。",
+        "title": "Cloudflare CEO Matthew Prince 呼吁尽快将加密系统迁移到抗量子标准"
+      },
+      {
+        "id": "y0vy6j0hvvg9tfb5r1to764ra",
+        "publishedAt": "2026-12-03T03:55:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openai",
+          "name": "OpenAI"
+        },
+        "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 发布联合声明，强烈支持美国政府敦促各组织采用 NIST 后量子密码（PQC）标准算法并尽快加速迁移的指南。各方表示正在协助组织和政府在全网实施这一变更。",
+        "title": "Amazon、Anthropic、OpenAI 等八家公司联合声明支持迁移至 NIST 后量子密码标准"
+      },
+      {
+        "id": "tw308bmxmxssizr4zk5ljopu8",
+        "publishedAt": "2026-12-03T03:33:44.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-sundarpichai",
+          "name": "Sundar Pichai"
+        },
+        "summary": "Sundar Pichai 转发并乐见行业共同推动向后量子密码过渡。被引内容称 Google 自 2015 年起推动这一转变，并支持 NSA 的指导意见。Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 和 SpaceX 发布联合声明，呼吁组织尽快迁移到 NIST 后量子密码（PQC）标准，声明链接见 https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities。",
+        "title": "Sundar Pichai 转发 Amazon、Google、OpenAI 等公司向后量子密码迁移的联合声明"
+      },
+      {
+        "id": "wjvfjbabj1oo5s9p1n1dtuayx",
+        "publishedAt": "2026-12-03T03:31:33.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "👇",
+        "title": "八巨头联合声明支持后量子密码迁移"
+      },
+      {
+        "id": "ukbwjy9kw3cil69cipwv4ys5r",
+        "publishedAt": "2026-12-03T03:29:14.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 发布联合声明，强烈支持美国政府指导意见，敦促各组织尽快迁移到 NIST 后量子密码学（PQC）标准中的算法。声明发布于美国安全机构周三发出指导意见之后，背景是美国 AI 公司披露了削弱现有部分加密算法的发现；机构称这些发现暂不构成即时和广泛威胁，但仍敦促加快迁移，各家表示将支持组织和政府在全网实施这一变更。",
+        "title": "Amazon、Anthropic、OpenAI 等八家公司联合呼吁尽快迁移到 NIST 后量子加密标准"
+      },
+      {
+        "id": "q7ao9ia3lf0n494dorgvzytfs",
+        "publishedAt": "2026-12-03T03:18:54.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-anthropic",
+          "name": "Anthropic"
+        },
+        "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 发布联合声明，强烈支持美国政府敦促各组织采用 NIST 后量子密码（PQC）标准算法并尽快加速迁移的指导意见。",
+        "title": "Amazon、Anthropic、Apple 等八家公司联合声明支持向 NIST 后量子密码标准迁移"
+      },
+      {
+        "id": "zdjrszsvuvk9l9rdbehkvwit4",
+        "publishedAt": "2026-12-01T16:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-news",
+          "name": "Anthropic：Newsroom"
+        },
+        "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 发表联合声明，支持美国政府推动组织迁移至 NIST 后量子密码（PQC）标准的指引，并呼吁尽快加速迁移。声明称，这些公司正协助各组织与政府在互联网上落实这一变更。",
+        "title": "Amazon、Anthropic、Apple、Google、Microsoft、OpenAI 等联合声明支持迁移后量子密码"
+      }
+    ],
+    "title": "八家科技公司支持后量子密码迁移，OpenAI与Anthropic披露模型发现密码学弱点",
+    "topics": [
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "Google / Gemini",
+        "slug": "google"
+      },
+      {
+        "name": "Microsoft / Copilot",
+        "slug": "microsoft"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 7,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "八家科技公司支持后量子密码迁移，OpenAI与Anthropic披露模型发现密码学弱点"
+}

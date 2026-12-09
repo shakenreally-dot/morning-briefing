@@ -1,0 +1,207 @@
+{
+  "id": "aihot-814b6f97-797c-4795-a7df-04a490a6bd4e",
+  "overview": "Addy Osmani 发文讨论如何在使用或不用 AI 智能体的情况下写出好文章。他称，好写作必须有用、清晰且属于作者自己；模型能改进句子，但无法替代个人经历、立场和独特视角。\n\n这一判断针对的是写作者对智能体的使用：工具可以打磨表达，文章的价值仍取决于作者自身的经验与观点。",
+  "reports": [
+    {
+      "articleId": "aihot-item-o47fy1f979e5r1er7htud17m1",
+      "id": "o47fy1f979e5r1er7htud17m1",
+      "originalUrl": "https://x.com/addyosmani/status/2130198795678015606",
+      "publishedAt": "2026-12-08T07:12:24.000Z",
+      "sourceName": "Addy Osmani",
+      "sourceUrl": "https://aihot.news/items/o47fy1f979e5r1er7htud17m1",
+      "summary": "Addy Osmani 发文讨论如何在使用或不用 AI 智能体的情况下写出好文章，核心观点是好写作必须有用、清晰且属于你自己，模型能改进句子但无法替代个人经历、立场和独特视角。",
+      "title": "Addy Osmani 谈有或没有智能体的好写作"
+    }
+  ],
+  "sourceObservedAt": 1796797746.4851785,
+  "sourceUrl": "https://aihot.news/story/814b6f97-797c-4795-a7df-04a490a6bd4e",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fhlLvkDYC_T4",
+        "firstReportAt": "2026-12-08T07:12:24.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "o47fy1f979e5r1er7htud17m1",
+          "publishedAt": "2026-12-08T07:12:24.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-addyosmani",
+            "name": "Addy Osmani"
+          },
+          "summary": "Addy Osmani 发文讨论如何在使用或不用 AI 智能体的情况下写出好文章，核心观点是好写作必须有用、清晰且属于你自己，模型能改进句子但无法替代个人经历、立场和独特视角。",
+          "title": "Addy Osmani 谈有或没有智能体的好写作"
+        },
+        "title": "Addy Osmani 谈有或没有智能体的好写作"
+      }
+    ],
+    "digest": "Addy Osmani 发文讨论如何在使用或不用 AI 智能体的情况下写出好文章。他称，好写作必须有用、清晰且属于作者自己；模型能改进句子，但无法替代个人经历、立场和独特视角。\n\n这一判断针对的是写作者对智能体的使用：工具可以打磨表达，文章的价值仍取决于作者自身的经验与观点。",
+    "digestUpdatedAt": "2026-12-08T07:19:23.610Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T07:12:24.000Z",
+    "heat": [
+      {
+        "heat": 9.8,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 17.5,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.5,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.1,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.6,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.2,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.7,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.9,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.5,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.1,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.7,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 22.2,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.6,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 3
+      }
+    ],
+    "latest": "Addy Osmani 谈有或没有智能体的好写作",
+    "latestAt": "2026-12-08T07:12:24.000Z",
+    "latestReport": {
+      "id": "o47fy1f979e5r1er7htud17m1"
+    },
+    "mentions": [],
+    "officialReports": [],
+    "publicId": "814b6f97-797c-4795-a7df-04a490a6bd4e",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "o47fy1f979e5r1er7htud17m1",
+        "publishedAt": "2026-12-08T07:12:24.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-addyosmani",
+          "name": "Addy Osmani"
+        },
+        "summary": "Addy Osmani 发文讨论如何在使用或不用 AI 智能体的情况下写出好文章，核心观点是好写作必须有用、清晰且属于你自己，模型能改进句子但无法替代个人经历、立场和独特视角。",
+        "title": "Addy Osmani 谈有或没有智能体的好写作"
+      }
+    ],
+    "title": "Addy Osmani 谈 AI 智能体与好写作",
+    "topics": [
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 1,
+      "observationComplete": true,
+      "participants48h": 3,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Addy Osmani 谈 AI 智能体与好写作"
+}

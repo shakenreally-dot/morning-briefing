@@ -1,0 +1,379 @@
+{
+  "id": "aihot-9c77b9f0-35cf-465a-8e97-38e2cf66bd6e",
+  "overview": "vLLM 与 Amazon Frontier Model Research 合作，在 Amazon Ergo 发布当天为其提供 vLLM 支持。据 vLLM 官方博客介绍，Ergo 是 1.1T 总参数、55B 激活参数的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表，支持 1M token 上下文窗口，面向长程推理和智能体编码。\n\nNVIDIA 随后介绍另一条部署路径：其工程师与 RadixArk、SGLang 团队合作，为 Ergo 优化推理软件，覆盖投机解码、MegaMoE 跨 GPU 专家通信和分层 KV 缓存复用，面向 Vera Rubin 和 Blackwell 平台。NVIDIA 称，实验性的 SGLang Model-Free NIM 容器已打包 Ergo 服务软件以减少配置工作，开发者可将实验性 Ergo 部署配方作为跨节点智能体负载的起点。",
+  "reports": [
+    {
+      "articleId": "aihot-item-na6pfpf0ggs7mvbuoe3x0hv4i",
+      "id": "na6pfpf0ggs7mvbuoe3x0hv4i",
+      "originalUrl": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
+      "publishedAt": "2026-12-07T16:00:00.000Z",
+      "sourceName": "NVIDIA Technical Blog：Agentic AI / Generative AI",
+      "sourceUrl": "https://aihot.news/items/na6pfpf0ggs7mvbuoe3x0hv4i",
+      "summary": "NVIDIA 工程师与 RadixArk、SGLang 团队合作为 Amazon Ergo（1.1T 总参数、55B 激活、1M 上下文的开放权重编码模型）优化推理软件，覆盖投机解码、MegaMoE 跨 GPU 专家通信和分层 KV 缓存复用。",
+      "title": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体"
+    },
+    {
+      "articleId": "aihot-item-w2f5x9l7dqcfh5p2kov0st39p",
+      "id": "w2f5x9l7dqcfh5p2kov0st39p",
+      "originalUrl": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+      "publishedAt": "2026-12-02T00:02:51.000Z",
+      "sourceName": "Latent Space",
+      "sourceUrl": "https://aihot.news/items/w2f5x9l7dqcfh5p2kov0st39p",
+      "summary": "Latent Space AINews 汇总 2026-12-01 前后 AI 新闻，核心是 Amazon 在 re:Invent 第 4 天发布首个开源权重模型 Ergo，1.1T 参数 MoE、每 token 激活 55B、1M 上下文，面向软件工程与智能体。",
+      "title": "Amazon 在 re:Invent 发布 1.1T 开源权重模型 Ergo，AA 智能指数仅次于 Kimi K3.1 Pro"
+    },
+    {
+      "articleId": "aihot-item-rdf82dxfo1nj2xv8805sbia3f",
+      "id": "rdf82dxfo1nj2xv8805sbia3f",
+      "originalUrl": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "sourceName": "vLLM 官方博客",
+      "sourceUrl": "https://aihot.news/items/rdf82dxfo1nj2xv8805sbia3f",
+      "summary": "vLLM 与 Amazon Frontier Model Research 合作，为 Amazon Ergo 提供发布当日支持。Ergo 是 1.1T 总参数（55B 激活）的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表、1M token 上下文窗口，面向长程推理和智能体编码。",
+      "title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持"
+    }
+  ],
+  "sourceObservedAt": 1796797750.0278497,
+  "sourceUrl": "https://aihot.news/story/9c77b9f0-35cf-465a-8e97-38e2cf66bd6e",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "flYdre4VNks4",
+        "firstReportAt": "2026-12-07T16:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "na6pfpf0ggs7mvbuoe3x0hv4i",
+          "publishedAt": "2026-12-07T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-nvidia-ai-technical",
+            "name": "NVIDIA Technical Blog：Agentic AI / Generative AI"
+          },
+          "summary": "NVIDIA 工程师与 RadixArk、SGLang 团队合作为 Amazon Ergo（1.1T 总参数、55B 激活、1M 上下文的开放权重编码模型）优化推理软件，覆盖投机解码、MegaMoE 跨 GPU 专家通信和分层 KV 缓存复用。",
+          "title": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体"
+        },
+        "title": "NVIDIA发布Amazon Ergo在Vera Rubin/Blackwell上的优化方案"
+      },
+      {
+        "factId": "fTqoqOeOzKUY",
+        "firstReportAt": "2026-12-01T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "rdf82dxfo1nj2xv8805sbia3f",
+          "publishedAt": "2026-12-01T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-vllm-blog",
+            "name": "vLLM 官方博客"
+          },
+          "summary": "vLLM 与 Amazon Frontier Model Research 合作，为 Amazon Ergo 提供发布当日支持。Ergo 是 1.1T 总参数（55B 激活）的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表、1M token 上下文窗口，面向长程推理和智能体编码。",
+          "title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持"
+        },
+        "title": "vLLM 发布 Amazon Ergo Day-0 支持"
+      }
+    ],
+    "digest": "vLLM 与 Amazon Frontier Model Research 合作，在 Amazon Ergo 发布当天为其提供 vLLM 支持。据 vLLM 官方博客介绍，Ergo 是 1.1T 总参数、55B 激活参数的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表，支持 1M token 上下文窗口，面向长程推理和智能体编码。\n\nNVIDIA 随后介绍另一条部署路径：其工程师与 RadixArk、SGLang 团队合作，为 Ergo 优化推理软件，覆盖投机解码、MegaMoE 跨 GPU 专家通信和分层 KV 缓存复用，面向 Vera Rubin 和 Blackwell 平台。NVIDIA 称，实验性的 SGLang Model-Free NIM 容器已打包 Ergo 服务软件以减少配置工作，开发者可将实验性 Ergo 部署配方作为跨节点智能体负载的起点。",
+    "digestInline": [
+      {
+        "text": "vLLM 与 Amazon Frontier Model Research 合作，在 "
+      },
+      {
+        "children": [
+          {
+            "text": "Amazon Ergo"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/amazon-ergo"
+      },
+      {
+        "text": " 发布当天为其提供 vLLM 支持。据 vLLM 官方博客介绍，Ergo 是 1.1T 总参数、55B 激活参数的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表，支持 1M token 上下文窗口，面向长程推理和智能体编码。\n\n"
+      },
+      {
+        "children": [
+          {
+            "text": "NVIDIA"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/nvidia"
+      },
+      {
+        "text": " 随后介绍另一条部署路径：其工程师与 RadixArk、SGLang 团队合作，为 Ergo 优化推理软件，覆盖投机解码、MegaMoE 跨 GPU 专家通信和分层 KV 缓存复用，面向 Vera Rubin 和 Blackwell 平台。NVIDIA 称，实验性的 SGLang Model-Free NIM 容器已打包 Ergo 服务软件以减少配置工作，开发者可将实验性 Ergo 部署配方作为跨节点智能体负载的起点。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T19:52:46.638Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-01T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 4.1,
+        "hour": "2026-12-02T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-02T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-02T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-02T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-02T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-02T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-02T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-02T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-02T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-02T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-02T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体",
+    "latestAt": "2026-12-07T16:00:00.000Z",
+    "latestReport": {
+      "id": "na6pfpf0ggs7mvbuoe3x0hv4i"
+    },
+    "mentions": [
+      {
+        "href": "/leaderboard/amazon-ergo",
+        "names": [
+          "Amazon Ergo"
+        ]
+      },
+      {
+        "href": "/topics/nvidia",
+        "names": [
+          "NVIDIA"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "na6pfpf0ggs7mvbuoe3x0hv4i",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-nvidia-ai-technical",
+          "name": "NVIDIA Technical Blog：Agentic AI / Generative AI"
+        },
+        "summary": "NVIDIA 工程师与 RadixArk、SGLang 团队合作为 Amazon Ergo（1.1T 总参数、55B 激活、1M 上下文的开放权重编码模型）优化推理软件，覆盖投机解码、MegaMoE 跨 GPU 专家通信和分层 KV 缓存复用。",
+        "title": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体"
+      },
+      {
+        "id": "rdf82dxfo1nj2xv8805sbia3f",
+        "publishedAt": "2026-12-01T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vllm-blog",
+          "name": "vLLM 官方博客"
+        },
+        "summary": "vLLM 与 Amazon Frontier Model Research 合作，为 Amazon Ergo 提供发布当日支持。Ergo 是 1.1T 总参数（55B 激活）的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表、1M token 上下文窗口，面向长程推理和智能体编码。",
+        "title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持"
+      }
+    ],
+    "publicId": "9c77b9f0-35cf-465a-8e97-38e2cf66bd6e",
+    "related": [
+      {
+        "publicId": "0ff167e3-98d9-4102-b8fe-9b56fa172386",
+        "relation": "related",
+        "title": "Amazon 发布首个开源权重模型 Ergo"
+      }
+    ],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "na6pfpf0ggs7mvbuoe3x0hv4i",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-nvidia-ai-technical",
+          "name": "NVIDIA Technical Blog：Agentic AI / Generative AI"
+        },
+        "summary": "NVIDIA 工程师与 RadixArk、SGLang 团队合作为 Amazon Ergo（1.1T 总参数、55B 激活、1M 上下文的开放权重编码模型）优化推理软件，覆盖投机解码、MegaMoE 跨 GPU 专家通信和分层 KV 缓存复用。",
+        "title": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体"
+      },
+      {
+        "id": "w2f5x9l7dqcfh5p2kov0st39p",
+        "publishedAt": "2026-12-02T00:02:51.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "hot-rss-latent",
+          "name": "Latent Space"
+        },
+        "summary": "Latent Space AINews 汇总 2026-12-01 前后 AI 新闻，核心是 Amazon 在 re:Invent 第 4 天发布首个开源权重模型 Ergo，1.1T 参数 MoE、每 token 激活 55B、1M 上下文，面向软件工程与智能体。",
+        "title": "Amazon 在 re:Invent 发布 1.1T 开源权重模型 Ergo，AA 智能指数仅次于 Kimi K3.1 Pro"
+      },
+      {
+        "id": "rdf82dxfo1nj2xv8805sbia3f",
+        "publishedAt": "2026-12-01T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vllm-blog",
+          "name": "vLLM 官方博客"
+        },
+        "summary": "vLLM 与 Amazon Frontier Model Research 合作，为 Amazon Ergo 提供发布当日支持。Ergo 是 1.1T 总参数（55B 激活）的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表、1M token 上下文窗口，面向长程推理和智能体编码。",
+        "title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持"
+      }
+    ],
+    "title": "vLLM 与 NVIDIA 分别支持 Amazon Ergo 推理",
+    "topics": [
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "NVIDIA 英伟达",
+        "slug": "nvidia"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "vLLM 与 NVIDIA 分别支持 Amazon Ergo 推理"
+}

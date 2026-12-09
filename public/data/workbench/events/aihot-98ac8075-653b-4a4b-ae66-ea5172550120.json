@@ -1,0 +1,298 @@
+{
+  "id": "aihot-98ac8075-653b-4a4b-ae66-ea5172550120",
+  "overview": "英伟达 CEO 黄仁勋在国会质询中承认，公司与中国政府存在一份非公开协议，该协议正因可能涉及出口管制违规而受到新的审视。\n\n据 TechCrunch 报道，这份协议源于 2019 年英伟达以 69 亿美元收购 Mellanox 的交易：中国反垄断监管机构当时要求英伟达承诺不将关键技术转移到美国。报道称，该协议与 DeepSeek 等中国 AI 实验室绕过出口管制追赶有关。",
+  "reports": [
+    {
+      "articleId": "aihot-item-t5l043l0vfow119a7gmgd4dcs",
+      "id": "t5l043l0vfow119a7gmgd4dcs",
+      "originalUrl": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+      "publishedAt": "2026-12-07T21:23:35.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
+      "summary": "TechCrunch 报道，Nvidia CEO 黄仁勋在国会质询时承认与中国政府存在一份非公开协议，该协议因可能涉及出口管制违规而受到新审视。2019 年 Nvidia 以 69 亿美元收购 Mellanox 时，中国反垄断监管方要求其承诺不将关键技术转移到美国。",
+      "title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶"
+    }
+  ],
+  "sourceObservedAt": 1796797825.7383196,
+  "sourceUrl": "https://aihot.news/story/98ac8075-653b-4a4b-ae66-ea5172550120",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fB5kKQbF6GbE",
+        "firstReportAt": "2026-12-07T21:23:35.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "t5l043l0vfow119a7gmgd4dcs",
+          "publishedAt": "2026-12-07T21:23:35.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "rss-techcrunch-ai",
+            "name": "TechCrunch：AI"
+          },
+          "summary": "TechCrunch 报道，Nvidia CEO 黄仁勋在国会质询时承认与中国政府存在一份非公开协议，该协议因可能涉及出口管制违规而受到新审视。2019 年 Nvidia 以 69 亿美元收购 Mellanox 时，中国反垄断监管方要求其承诺不将关键技术转移到美国。",
+          "title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶"
+        },
+        "title": "英伟达与北京监管机构的秘密协议助中国AI实验室追赶"
+      }
+    ],
+    "digest": "英伟达 CEO 黄仁勋在国会质询中承认，公司与中国政府存在一份非公开协议，该协议正因可能涉及出口管制违规而受到新的审视。\n\n据 TechCrunch 报道，这份协议源于 2019 年英伟达以 69 亿美元收购 Mellanox 的交易：中国反垄断监管机构当时要求英伟达承诺不将关键技术转移到美国。报道称，该协议与 DeepSeek 等中国 AI 实验室绕过出口管制追赶有关。",
+    "digestInline": [
+      {
+        "text": "英伟达 CEO 黄仁勋在国会质询中承认，公司与中国政府存在一份非公开协议，该协议正因可能涉及出口管制违规而受到新的审视。\n\n据 TechCrunch 报道，这份协议源于 2019 年"
+      },
+      {
+        "children": [
+          {
+            "text": "英伟达"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/nvidia"
+      },
+      {
+        "text": "以 69 亿美元收购 Mellanox 的交易：中国反垄断监管机构当时要求英伟达承诺不将关键技术转移到美国。报道称，该协议与 "
+      },
+      {
+        "children": [
+          {
+            "text": "DeepSeek"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/deepseek"
+      },
+      {
+        "text": " 等中国 AI 实验室绕过出口管制追赶有关。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-07T22:19:13.985Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-07T21:23:35.000Z",
+    "heat": [
+      {
+        "heat": 27.5,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 46.2,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 44.9,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 43.7,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 52.4,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 50.9,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 59.2,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 57.5,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 55.9,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 54.3,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 52.7,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 51.2,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 49.8,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 48.4,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 47,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 45.6,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 44.3,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 43.1,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 41.9,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 40.7,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 39.5,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 38.4,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 37.3,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 36.2,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 35.2,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 34.2,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 33.2,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 32.3,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 31.4,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 30.5,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 29.6,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 28.8,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 7
+      }
+    ],
+    "latest": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶",
+    "latestAt": "2026-12-07T21:23:35.000Z",
+    "latestReport": {
+      "id": "t5l043l0vfow119a7gmgd4dcs"
+    },
+    "mentions": [
+      {
+        "href": "/topics/nvidia",
+        "names": [
+          "英伟达"
+        ]
+      },
+      {
+        "href": "/topics/deepseek",
+        "names": [
+          "DeepSeek"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "98ac8075-653b-4a4b-ae66-ea5172550120",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "t5l043l0vfow119a7gmgd4dcs",
+        "publishedAt": "2026-12-07T21:23:35.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "TechCrunch 报道，Nvidia CEO 黄仁勋在国会质询时承认与中国政府存在一份非公开协议，该协议因可能涉及出口管制违规而受到新审视。2019 年 Nvidia 以 69 亿美元收购 Mellanox 时，中国反垄断监管方要求其承诺不将关键技术转移到美国。",
+        "title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶"
+      }
+    ],
+    "title": "英伟达承认与中国监管机构存在非公开协议",
+    "topics": [
+      {
+        "name": "NVIDIA 英伟达",
+        "slug": "nvidia"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "政策监管",
+        "slug": "policy"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 7,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "英伟达承认与中国监管机构存在非公开协议"
+}

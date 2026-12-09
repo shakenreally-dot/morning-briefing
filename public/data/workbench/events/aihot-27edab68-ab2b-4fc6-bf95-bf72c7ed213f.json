@@ -1,0 +1,344 @@
+{
+  "id": "aihot-27edab68-ab2b-4fc6-bf95-bf72c7ed213f",
+  "overview": "François Chollet 转引 Anthropic 与 OpenAI 关于密码学近期进展的联合声明，称 ECC 加密算法已被破解或削弱。他表示，256 bit 及以下强度应视为不安全，用相当有限的算力即可破解，攻击不仅理论可行，而且具备现实操作性。\n\n上述判断来自 Chollet 对两家公司联合声明的转述，报道未给出破解的具体方法、适用场景或验证细节。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ky4elc2n99ufxed6nny04x6q0",
+      "id": "ky4elc2n99ufxed6nny04x6q0",
+      "originalUrl": "https://x.com/fchollet/status/2129285542634570186",
+      "publishedAt": "2026-12-05T18:43:28.000Z",
+      "sourceName": "Francois Chollet",
+      "sourceUrl": "https://aihot.news/items/ky4elc2n99ufxed6nny04x6q0",
+      "summary": "François Chollet 转引 Anthropic 与 OpenAI 关于密码学近期进展的联合声明，称 ECC 已被破解或削弱。他表示 256 bit 及以下强度应视为不安全，用相当有限的算力即可破解，攻击不仅理论可行而且具备现实操作性。",
+      "title": "François Chollet 称 ECC 已被削弱，256 bit 及以下应视为不安全"
+    }
+  ],
+  "sourceObservedAt": 1796797718.0313714,
+  "sourceUrl": "https://aihot.news/story/27edab68-ab2b-4fc6-bf95-bf72c7ed213f",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fUJv6cqBFacg",
+        "firstReportAt": "2026-12-05T18:43:28.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ky4elc2n99ufxed6nny04x6q0",
+          "publishedAt": "2026-12-05T18:43:28.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-francois-chollet",
+            "name": "Francois Chollet"
+          },
+          "summary": "François Chollet 转引 Anthropic 与 OpenAI 关于密码学近期进展的联合声明，称 ECC 已被破解或削弱。他表示 256 bit 及以下强度应视为不安全，用相当有限的算力即可破解，攻击不仅理论可行而且具备现实操作性。",
+          "title": "François Chollet 称 ECC 已被削弱，256 bit 及以下应视为不安全"
+        },
+        "title": "ECC加密算法被破解或削弱"
+      }
+    ],
+    "digest": "François Chollet 转引 Anthropic 与 OpenAI 关于密码学近期进展的联合声明，称 ECC 加密算法已被破解或削弱。他表示，256 bit 及以下强度应视为不安全，用相当有限的算力即可破解，攻击不仅理论可行，而且具备现实操作性。\n\n上述判断来自 Chollet 对两家公司联合声明的转述，报道未给出破解的具体方法、适用场景或验证细节。",
+    "digestInline": [
+      {
+        "text": "François Chollet 转引 "
+      },
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 与 "
+      },
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": " 关于密码学近期进展的联合声明，称 ECC 加密算法已被破解或削弱。他表示，256 bit 及以下强度应视为不安全，用相当有限的算力即可破解，攻击不仅理论可行，而且具备现实操作性。\n\n上述判断来自 Chollet 对两家公司联合声明的转述，报道未给出破解的具体方法、适用场景或验证细节。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-06T00:12:42.478Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-05T18:43:28.000Z",
+    "heat": [
+      {
+        "heat": 8.3,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.6,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.2,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.8,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "François Chollet 称 ECC 已被削弱，256 bit 及以下应视为不安全",
+    "latestAt": "2026-12-05T18:43:28.000Z",
+    "latestReport": {
+      "id": "ky4elc2n99ufxed6nny04x6q0"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic"
+        ]
+      },
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "27edab68-ab2b-4fc6-bf95-bf72c7ed213f",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ky4elc2n99ufxed6nny04x6q0",
+        "publishedAt": "2026-12-05T18:43:28.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-francois-chollet",
+          "name": "Francois Chollet"
+        },
+        "summary": "François Chollet 转引 Anthropic 与 OpenAI 关于密码学近期进展的联合声明，称 ECC 已被破解或削弱。他表示 256 bit 及以下强度应视为不安全，用相当有限的算力即可破解，攻击不仅理论可行而且具备现实操作性。",
+        "title": "François Chollet 称 ECC 已被削弱，256 bit 及以下应视为不安全"
+      }
+    ],
+    "title": "Chollet称ECC已被削弱，256位及以下不安全",
+    "topics": [
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Chollet称ECC已被削弱，256位及以下不安全"
+}

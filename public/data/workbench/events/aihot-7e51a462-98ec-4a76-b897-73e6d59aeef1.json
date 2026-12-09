@@ -1,0 +1,983 @@
+{
+  "id": "aihot-7e51a462-98ec-4a76-b897-73e6d59aeef1",
+  "overview": "阿里巴巴 12 月 8 日推出视频生成模型 HappyWan，称单次原生生成最长 45 秒、最多接收 70 个参考素材（50 张图片、10 个视频、10 个音频）。IT之家报道称其 API 价格最低每秒 0.3 元，45 秒成片约 13.5 元起，并已在官网、千问 AI 平台、千问办公、千问 App、LibTV 及 Flova 上线；HappyWan 官方另称其已登陆 Flova AI 和 NadouPro。\n\n千问创作称在 PC 端和千问 App 上线 HappyWan，支持 2–45 秒自定义时长和按时间戳修改指定片段的人物、动作或台词；其早先称“即将开启首次生成免会员”，随后改称使用 HappyWan 模型视频生成首次免费。昆仑万维 SkyProduction 天工工作台称与阿里联合独家首发接入，首发价格低至 0.03 元/秒。\n\nfal 称已通过 API 向开发者和工作室开放，模型路径为 alibaba/happy-wan，提供文生视频、图生视频、参考生视频、视频编辑、视频延长五类端点。fal 随后上线 HappyWan Prime，称其具备 HappyWan 全部电影级能力、生成速度更快，本周在 fal 享 50% 折扣；fal 又宣布接下来一周向所有人免费开放 HappyWan 生成。此前 fal 曾称 HappyWan 上线首周所有 fal 用户享 50% 折扣。",
+  "reports": [
+    {
+      "articleId": "aihot-item-u7en4xci56i6zunkbfs5cu6ul",
+      "id": "u7en4xci56i6zunkbfs5cu6ul",
+      "originalUrl": "https://x.com/HappyWanAI/status/2130272212292964816",
+      "publishedAt": "2026-12-08T12:04:08.000Z",
+      "sourceName": "HappyWan",
+      "sourceUrl": "https://aihot.news/items/u7en4xci56i6zunkbfs5cu6ul",
+      "summary": "你现在就可以在 NadouPro 上使用 HappyWan 了！如果你笔记里还记着一个点子，今天就拿 HappyWan 试一试吧！",
+      "title": "HappyWan 上线 NadouPro"
+    },
+    {
+      "articleId": "aihot-item-tipibqk4sxbwl03h3k0354ztr",
+      "id": "tipibqk4sxbwl03h3k0354ztr",
+      "originalUrl": "https://mp.weixin.qq.com/s/oZ5azj280nUWQH7Evp82Eg",
+      "publishedAt": "2026-12-08T11:09:23.000Z",
+      "sourceName": "公众号：千问APP",
+      "sourceUrl": "https://aihot.news/items/tipibqk4sxbwl03h3k0354ztr",
+      "summary": "千问创作上线 HappyWan 视频模型，首次生成免费。用户可在千问创作中体验该视频生成模型，免费尝鲜。",
+      "title": "千问创作上线 HappyWan 视频模型，首次生成免费"
+    },
+    {
+      "articleId": "aihot-item-lp3wtx2vinpmevsn3gbos0cn7",
+      "id": "lp3wtx2vinpmevsn3gbos0cn7",
+      "originalUrl": "https://x.com/HappyWanAI/status/2130242371229261940",
+      "publishedAt": "2026-12-08T10:05:33.000Z",
+      "sourceName": "HappyWan",
+      "sourceUrl": "https://aihot.news/items/lp3wtx2vinpmevsn3gbos0cn7",
+      "summary": "HappyWan 现已登陆 Fal。感谢这次合作，期待看到它所能实现的作品 ✨",
+      "title": "HappyWan 上线 fal 平台"
+    },
+    {
+      "articleId": "aihot-item-b217prihfmoy5cjpxi7ysvbv4",
+      "id": "b217prihfmoy5cjpxi7ysvbv4",
+      "originalUrl": "https://x.com/HappyWanAI/status/2130153768381804652",
+      "publishedAt": "2026-12-08T04:13:29.000Z",
+      "sourceName": "HappyWan",
+      "sourceUrl": "https://aihot.news/items/b217prihfmoy5cjpxi7ysvbv4",
+      "summary": "HappyWan 已登陆 Flova AI ✨ —— 快去试试吧！",
+      "title": "HappyWan 上线 Flova AI 平台"
+    },
+    {
+      "articleId": "aihot-item-cuwgxu2rj9hrlt13319kuwztz",
+      "id": "cuwgxu2rj9hrlt13319kuwztz",
+      "originalUrl": "https://mp.weixin.qq.com/s/PP6sL7h0MRlsjgLiOvwEIw",
+      "publishedAt": "2026-12-07T23:59:21.000Z",
+      "sourceName": "公众号：昆仑万维",
+      "sourceUrl": "https://aihot.news/items/cuwgxu2rj9hrlt13319kuwztz",
+      "summary": "昆仑万维 SkyProduction 天工工作台宣布与阿里联合独家首发接入旗舰视频生成模型 HappyWan，并与千问办公联动。模型支持单次最长 45 秒生成、文生/图生/参考生视频、最多 70 项多模态参考、局部编辑与视频延长，首发价格低至 0.03 元/秒，官网为 https://www.skyproduction.cn/。",
+      "title": "SkyProduction 独家首发接入 HappyWan 视频生成模型，价格低至 0.03 元/秒"
+    },
+    {
+      "articleId": "aihot-item-s2r3zfhgpk7ey9ani1fkfwzao",
+      "id": "s2r3zfhgpk7ey9ani1fkfwzao",
+      "originalUrl": "https://www.ithome.com/1/038/316.htm",
+      "publishedAt": "2026-12-07T23:08:16.897Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/s2r3zfhgpk7ey9ani1fkfwzao",
+      "summary": "阿里巴巴于 12 月 8 日凌晨正式推出新一代 AI 视频生成模型 HappyWan，支持单次原生生成最长 45 秒的视频，一次最多接收 70 个参考素材（50 张图片、10 个视频、10 个音频），API 价格最低每秒 0.3 元，45 秒成片约 13.5 元起。",
+      "title": "阿里巴巴推出 AI 视频生成模型 HappyWan：单次直出 45 秒视频，API 每秒 0.3 元起"
+    },
+    {
+      "articleId": "aihot-item-bu1jywooil31jcbdybs1dvad0",
+      "id": "bu1jywooil31jcbdybs1dvad0",
+      "originalUrl": "https://x.com/fal/status/2130076806418198541",
+      "publishedAt": "2026-12-07T23:07:40.000Z",
+      "sourceName": "fal",
+      "sourceUrl": "https://aihot.news/items/bu1jywooil31jcbdybs1dvad0",
+      "summary": "接下来一周，我们向所有人免费开放 HappyWan 生成。\n\n开始创作：https://fal.ai/happy-wan",
+      "title": "fal 免费开放 HappyWan 视频生成"
+    },
+    {
+      "articleId": "aihot-item-y6rqrt51xcd8f10w4g0scw5ar",
+      "id": "y6rqrt51xcd8f10w4g0scw5ar",
+      "originalUrl": "https://x.com/fal/status/2129991909959705054",
+      "publishedAt": "2026-12-07T17:30:19.000Z",
+      "sourceName": "fal",
+      "sourceUrl": "https://aihot.news/items/y6rqrt51xcd8f10w4g0scw5ar",
+      "summary": "fal 宣布 alibaba happy-wan prime 视频模型现已可在其平台试用，并提供五个入口：text-to-video、image-to-video、reference-to-video、edit-video 和 extend-video，均附 fal.ai 模型页链接。",
+      "title": "fal 上线 alibaba happy-wan prime 视频模型，提供五种视频生成与编辑入口"
+    },
+    {
+      "articleId": "aihot-item-i9hkvhho43lfuzolfi2ar52e9",
+      "id": "i9hkvhho43lfuzolfi2ar52e9",
+      "originalUrl": "https://x.com/fal/status/2129991908047065483",
+      "publishedAt": "2026-12-07T17:30:18.000Z",
+      "sourceName": "fal",
+      "sourceUrl": "https://aihot.news/items/i9hkvhho43lfuzolfi2ar52e9",
+      "summary": "HappyWan Prime 刚刚上线 fal。\n\n拥有 HappyWan 全部电影级能力，生成速度更快。\n\n本周在 fal 上享 50% 折扣。",
+      "title": "HappyWan Prime 上线 fal"
+    },
+    {
+      "articleId": "aihot-item-exp4qrc72ifc6w7ugzvi5gdud",
+      "id": "exp4qrc72ifc6w7ugzvi5gdud",
+      "originalUrl": "https://mp.weixin.qq.com/s/d-JfICK7SPuEhXt7XyaciQ",
+      "publishedAt": "2026-12-07T16:55:16.000Z",
+      "sourceName": "公众号：千问APP",
+      "sourceUrl": "https://aihot.news/items/exp4qrc72ifc6w7ugzvi5gdud",
+      "summary": "千问创作12月8日首发上线阿里新一代视频生成大模型 HappyWan，即将在千问创作 PC 端和千问 APP 开启首次生成免会员。单次生成时长从最长30秒升级到45秒，支持2-45秒自定义和智能时长；单次最多支持70个参考输入，包括50张图片、10个视频、10个音频；还支持报时间戳对指定片段精准修改，如换人物、改动作、换台词。",
+      "title": "千问创作首发上线阿里视频生成大模型 HappyWan"
+    },
+    {
+      "articleId": "aihot-item-e28i456ngqyn0w60gwwf2i0sp",
+      "id": "e28i456ngqyn0w60gwwf2i0sp",
+      "originalUrl": "https://x.com/HappyWanAI/status/2129969789766668733",
+      "publishedAt": "2026-12-07T16:02:25.000Z",
+      "sourceName": "HappyWan",
+      "sourceUrl": "https://aihot.news/items/e28i456ngqyn0w60gwwf2i0sp",
+      "summary": "在官网体验 HappyWan → https://happywan.com\n申请 API 访问：https://www.qwencloud.com/models/happywan",
+      "title": "HappyWan 官网体验与 API 申请"
+    },
+    {
+      "articleId": "aihot-item-uo52igivgblfranfppd79rx5h",
+      "id": "uo52igivgblfranfppd79rx5h",
+      "originalUrl": "https://x.com/HappyWanAI/status/2129968179116113926",
+      "publishedAt": "2026-12-07T15:56:01.000Z",
+      "sourceName": "HappyWan",
+      "sourceUrl": "https://aihot.news/items/uo52igivgblfranfppd79rx5h",
+      "summary": "HappyWan 官方宣布推出阿里新一代视频模型 HappyWan。主要能力包括单次生成 45 秒完整故事、支持最多 70 个全模态参考、可灵活控制的精准编辑、多种风格的真实感画面，以及数十种语言和方言。",
+      "title": "HappyWan 发布：阿里新一代视频生成模型"
+    },
+    {
+      "articleId": "aihot-item-npizkhxaealivk8q16m4ugtnt",
+      "id": "npizkhxaealivk8q16m4ugtnt",
+      "originalUrl": "https://x.com/fal/status/2129968026179019229",
+      "publishedAt": "2026-12-07T15:55:24.000Z",
+      "sourceName": "fal",
+      "sourceUrl": "https://aihot.news/items/npizkhxaealivk8q16m4ugtnt",
+      "summary": "fal 宣布 HappyWan 已通过 API 向开发者和工作室开放，可集成进自有应用与生产管线。提供文生视频、图生视频、参考生视频、视频编辑、视频延长五类端点，模型路径为 alibaba/happy-wan。",
+      "title": "fal 上线 HappyWan 视频生成 API"
+    },
+    {
+      "articleId": "aihot-item-ridlhqkvixfh84hpkoidcz06b",
+      "id": "ridlhqkvixfh84hpkoidcz06b",
+      "originalUrl": "https://x.com/fal/status/2129968023486304466",
+      "publishedAt": "2026-12-07T15:55:24.000Z",
+      "sourceName": "fal",
+      "sourceUrl": "https://aihot.news/items/ridlhqkvixfh84hpkoidcz06b",
+      "summary": "HappyWan 现已在 fal 上线。\n\n它树立了电影级视频生成的新标准。\n\n可生成视觉一致的 45 秒视频，具备出色的电影级真实感、逼真的运动效果，并支持最多 70 个参考。\n\nHappyWan 上线首周，所有 fal 用户享 50% 折扣。",
+      "title": "HappyWan 上线 fal 平台"
+    },
+    {
+      "articleId": "aihot-item-ugpi6axfiauzdymdbyqemqu3g",
+      "id": "ugpi6axfiauzdymdbyqemqu3g",
+      "originalUrl": "https://x.com/fal/status/2129313651941421496",
+      "publishedAt": "2026-12-05T20:35:10.000Z",
+      "sourceName": "fal",
+      "sourceUrl": "https://aihot.news/items/ugpi6axfiauzdymdbyqemqu3g",
+      "summary": "HappyWan 将于 12 月 8 日登陆 fal。",
+      "title": "HappyWan 将于 12 月 8 日上线 fal"
+    }
+  ],
+  "sourceObservedAt": 1796797742.752867,
+  "sourceUrl": "https://aihot.news/story/7e51a462-98ec-4a76-b897-73e6d59aeef1",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fKw7vhwBYFkM",
+        "firstReportAt": "2026-12-08T12:04:08.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "u7en4xci56i6zunkbfs5cu6ul",
+          "publishedAt": "2026-12-08T12:04:08.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-happywan-ai",
+            "name": "HappyWan"
+          },
+          "summary": "你现在就可以在 NadouPro 上使用 HappyWan 了！如果你笔记里还记着一个点子，今天就拿 HappyWan 试一试吧！",
+          "title": "HappyWan 上线 NadouPro"
+        },
+        "title": "HappyWan上线NadouPro平台"
+      },
+      {
+        "factId": "f3AvobfLz_TM",
+        "firstReportAt": "2026-12-08T04:13:29.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "b217prihfmoy5cjpxi7ysvbv4",
+          "publishedAt": "2026-12-08T04:13:29.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-happywan-ai",
+            "name": "HappyWan"
+          },
+          "summary": "HappyWan 已登陆 Flova AI ✨ —— 快去试试吧！",
+          "title": "HappyWan 上线 Flova AI 平台"
+        },
+        "title": "HappyWan模型上线Flova AI平台"
+      },
+      {
+        "factId": "fzWMSMTbdpJc",
+        "firstReportAt": "2026-12-07T23:07:40.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "bu1jywooil31jcbdybs1dvad0",
+          "publishedAt": "2026-12-07T23:07:40.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-fal",
+            "name": "fal"
+          },
+          "summary": "接下来一周，我们向所有人免费开放 HappyWan 生成。\n\n开始创作：https://fal.ai/happy-wan",
+          "title": "fal 免费开放 HappyWan 视频生成"
+        },
+        "title": "fal提供一周免费HappyWan生成"
+      },
+      {
+        "factId": "fFoK_Yym2cfo",
+        "firstReportAt": "2026-12-07T17:30:18.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "i9hkvhho43lfuzolfi2ar52e9",
+          "publishedAt": "2026-12-07T17:30:18.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-fal",
+            "name": "fal"
+          },
+          "summary": "HappyWan Prime 刚刚上线 fal。\n\n拥有 HappyWan 全部电影级能力，生成速度更快。\n\n本周在 fal 上享 50% 折扣。",
+          "title": "HappyWan Prime 上线 fal"
+        },
+        "title": "fal上线HappyWan Prime模型"
+      },
+      {
+        "factId": "fwRtJ4T0l5tQ",
+        "firstReportAt": "2026-12-07T16:55:16.000Z",
+        "reportCount": 4,
+        "representative": {
+          "id": "exp4qrc72ifc6w7ugzvi5gdud",
+          "publishedAt": "2026-12-07T16:55:16.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "mp-account-qianwen-app",
+            "name": "公众号：千问APP"
+          },
+          "summary": "千问创作12月8日首发上线阿里新一代视频生成大模型 HappyWan，即将在千问创作 PC 端和千问 APP 开启首次生成免会员。单次生成时长从最长30秒升级到45秒，支持2-45秒自定义和智能时长；单次最多支持70个参考输入，包括50张图片、10个视频、10个音频；还支持报时间戳对指定片段精准修改，如换人物、改动作、换台词。",
+          "title": "千问创作首发上线阿里视频生成大模型 HappyWan"
+        },
+        "title": "千问创作上线HappyWan模型"
+      },
+      {
+        "factId": "fJCp4vtZlTx4",
+        "firstReportAt": "2026-12-07T16:02:25.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "e28i456ngqyn0w60gwwf2i0sp",
+          "publishedAt": "2026-12-07T16:02:25.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-happywan-ai",
+            "name": "HappyWan"
+          },
+          "summary": "在官网体验 HappyWan → https://happywan.com\n申请 API 访问：https://www.qwencloud.com/models/happywan",
+          "title": "HappyWan 官网体验与 API 申请"
+        },
+        "title": "HappyWan 上线官网及 API 申请入口"
+      },
+      {
+        "factId": "fxt_3OwcKchg",
+        "firstReportAt": "2026-12-07T15:56:01.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "uo52igivgblfranfppd79rx5h",
+          "publishedAt": "2026-12-07T15:56:01.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-happywan-ai",
+            "name": "HappyWan"
+          },
+          "summary": "HappyWan 官方宣布推出阿里新一代视频模型 HappyWan。主要能力包括单次生成 45 秒完整故事、支持最多 70 个全模态参考、可灵活控制的精准编辑、多种风格的真实感画面，以及数十种语言和方言。",
+          "title": "HappyWan 发布：阿里新一代视频生成模型"
+        },
+        "title": "阿里发布新一代视频模型HappyWan"
+      },
+      {
+        "factId": "fqdNLeeyINI0",
+        "firstReportAt": "2026-12-07T15:55:24.000Z",
+        "reportCount": 4,
+        "representative": {
+          "id": "y6rqrt51xcd8f10w4g0scw5ar",
+          "publishedAt": "2026-12-07T17:30:19.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-fal",
+            "name": "fal"
+          },
+          "summary": "fal 宣布 alibaba happy-wan prime 视频模型现已可在其平台试用，并提供五个入口：text-to-video、image-to-video、reference-to-video、edit-video 和 extend-video，均附 fal.ai 模型页链接。",
+          "title": "fal 上线 alibaba happy-wan prime 视频模型，提供五种视频生成与编辑入口"
+        },
+        "title": "fal上线HappyWan API端点"
+      },
+      {
+        "factId": "fanGE5EbOc10",
+        "firstReportAt": "2026-12-05T20:35:10.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ugpi6axfiauzdymdbyqemqu3g",
+          "publishedAt": "2026-12-05T20:35:10.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-fal",
+            "name": "fal"
+          },
+          "summary": "HappyWan 将于 12 月 8 日登陆 fal。",
+          "title": "HappyWan 将于 12 月 8 日上线 fal"
+        },
+        "title": "HappyWan将于12月8日上线fal平台"
+      }
+    ],
+    "digest": "阿里巴巴 12 月 8 日推出视频生成模型 HappyWan，称单次原生生成最长 45 秒、最多接收 70 个参考素材（50 张图片、10 个视频、10 个音频）。IT之家报道称其 API 价格最低每秒 0.3 元，45 秒成片约 13.5 元起，并已在官网、千问 AI 平台、千问办公、千问 App、LibTV 及 Flova 上线；HappyWan 官方另称其已登陆 Flova AI 和 NadouPro。\n\n千问创作称在 PC 端和千问 App 上线 HappyWan，支持 2–45 秒自定义时长和按时间戳修改指定片段的人物、动作或台词；其早先称“即将开启首次生成免会员”，随后改称使用 HappyWan 模型视频生成首次免费。昆仑万维 SkyProduction 天工工作台称与阿里联合独家首发接入，首发价格低至 0.03 元/秒。\n\nfal 称已通过 API 向开发者和工作室开放，模型路径为 alibaba/happy-wan，提供文生视频、图生视频、参考生视频、视频编辑、视频延长五类端点。fal 随后上线 HappyWan Prime，称其具备 HappyWan 全部电影级能力、生成速度更快，本周在 fal 享 50% 折扣；fal 又宣布接下来一周向所有人免费开放 HappyWan 生成。此前 fal 曾称 HappyWan 上线首周所有 fal 用户享 50% 折扣。",
+    "digestInline": [
+      {
+        "text": "阿里巴巴 12 月 8 日推出视频生成模型 HappyWan，称单次原生生成最长 45 秒、最多接收 70 个参考素材（50 张图片、10 个视频、10 个音频）。IT之家报道称其 API 价格最低每秒 0.3 元，45 秒成片约 13.5 元起，并已在官网、千问 AI 平台、千问办公、千问 App、LibTV 及 Flova 上线；HappyWan 官方另称其已登陆 Flova AI 和 NadouPro。\n\n千问创作称在 PC 端和千问 App 上线 HappyWan，支持 2–45 秒自定义时长和按时间戳修改指定片段的人物、动作或台词；其早先称“即将开启首次生成免会员”，随后改称使用 HappyWan 模型视频生成首次免费。昆仑万维 SkyProduction 天工工作台称与"
+      },
+      {
+        "children": [
+          {
+            "text": "阿里"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/qwen"
+      },
+      {
+        "text": "联合独家首发接入，首发价格低至 0.03 元/秒。\n\nfal 称已通过 API 向开发者和工作室开放，模型路径为 alibaba/happy-wan，提供文生视频、图生视频、参考生视频、视频编辑、视频延长五类端点。fal 随后上线 HappyWan Prime，称其具备 HappyWan 全部电影级能力、生成速度更快，本周在 fal 享 50% 折扣；fal 又宣布接下来一周向所有人免费开放 HappyWan 生成。此前 fal 曾称 HappyWan 上线首周所有 fal 用户享 50% 折扣。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T12:16:10.419Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-05T20:35:10.000Z",
+    "heat": [
+      {
+        "heat": 8.8,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.6,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.2,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.8,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 10,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 69,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 77.4,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 75.2,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 92.7,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 109.9,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 116.5,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 113.2,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 142.4,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 148.2,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 155.8,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 18
+      },
+      {
+        "heat": 192.2,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 186.9,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 181.6,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 177.3,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 182,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 177.8,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 172.8,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 169.6,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 196.9,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 191.3,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 188.6,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 187.5,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 182.5,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 177.3,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 172.3,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 167.4,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 162.6,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 158,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 153.5,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 149.1,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 144.8,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 140.7,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 136.7,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 132.8,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 134,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 130.1,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 126.4,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 122.8,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 26
+      }
+    ],
+    "latest": "HappyWan 上线 NadouPro",
+    "latestAt": "2026-12-08T12:04:08.000Z",
+    "latestReport": {
+      "id": "u7en4xci56i6zunkbfs5cu6ul"
+    },
+    "mentions": [
+      {
+        "href": "/topics/qwen",
+        "names": [
+          "阿里巴巴",
+          "阿里",
+          "Alibaba"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "7e51a462-98ec-4a76-b897-73e6d59aeef1",
+    "related": [
+      {
+        "publicId": "f1aba8ae-8d20-4dfa-b2dc-0a41151d8372",
+        "relation": "related",
+        "title": "HappyWan 视频模型接入 Runware，单次最长 45 秒"
+      },
+      {
+        "publicId": "f2c3528a-5c43-4201-9b22-cf5c05ef616f",
+        "relation": "related",
+        "title": "PixVerse上线Wan模型，Ultra用户享五折"
+      }
+    ],
+    "reportCount": 15,
+    "sourceCount": 5,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "u7en4xci56i6zunkbfs5cu6ul",
+        "publishedAt": "2026-12-08T12:04:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-happywan-ai",
+          "name": "HappyWan"
+        },
+        "summary": "你现在就可以在 NadouPro 上使用 HappyWan 了！如果你笔记里还记着一个点子，今天就拿 HappyWan 试一试吧！",
+        "title": "HappyWan 上线 NadouPro"
+      },
+      {
+        "id": "tipibqk4sxbwl03h3k0354ztr",
+        "publishedAt": "2026-12-08T11:09:23.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-qianwen-app",
+          "name": "公众号：千问APP"
+        },
+        "summary": "千问创作上线 HappyWan 视频模型，首次生成免费。用户可在千问创作中体验该视频生成模型，免费尝鲜。",
+        "title": "千问创作上线 HappyWan 视频模型，首次生成免费"
+      },
+      {
+        "id": "lp3wtx2vinpmevsn3gbos0cn7",
+        "publishedAt": "2026-12-08T10:05:33.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-happywan-ai",
+          "name": "HappyWan"
+        },
+        "summary": "HappyWan 现已登陆 Fal。感谢这次合作，期待看到它所能实现的作品 ✨",
+        "title": "HappyWan 上线 fal 平台"
+      },
+      {
+        "id": "b217prihfmoy5cjpxi7ysvbv4",
+        "publishedAt": "2026-12-08T04:13:29.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-happywan-ai",
+          "name": "HappyWan"
+        },
+        "summary": "HappyWan 已登陆 Flova AI ✨ —— 快去试试吧！",
+        "title": "HappyWan 上线 Flova AI 平台"
+      },
+      {
+        "id": "cuwgxu2rj9hrlt13319kuwztz",
+        "publishedAt": "2026-12-07T23:59:21.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-kunlun",
+          "name": "公众号：昆仑万维"
+        },
+        "summary": "昆仑万维 SkyProduction 天工工作台宣布与阿里联合独家首发接入旗舰视频生成模型 HappyWan，并与千问办公联动。模型支持单次最长 45 秒生成、文生/图生/参考生视频、最多 70 项多模态参考、局部编辑与视频延长，首发价格低至 0.03 元/秒，官网为 https://www.skyproduction.cn/。",
+        "title": "SkyProduction 独家首发接入 HappyWan 视频生成模型，价格低至 0.03 元/秒"
+      },
+      {
+        "id": "s2r3zfhgpk7ey9ani1fkfwzao",
+        "publishedAt": "2026-12-07T23:08:16.897Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "阿里巴巴于 12 月 8 日凌晨正式推出新一代 AI 视频生成模型 HappyWan，支持单次原生生成最长 45 秒的视频，一次最多接收 70 个参考素材（50 张图片、10 个视频、10 个音频），API 价格最低每秒 0.3 元，45 秒成片约 13.5 元起。",
+        "title": "阿里巴巴推出 AI 视频生成模型 HappyWan：单次直出 45 秒视频，API 每秒 0.3 元起"
+      },
+      {
+        "id": "bu1jywooil31jcbdybs1dvad0",
+        "publishedAt": "2026-12-07T23:07:40.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fal",
+          "name": "fal"
+        },
+        "summary": "接下来一周，我们向所有人免费开放 HappyWan 生成。\n\n开始创作：https://fal.ai/happy-wan",
+        "title": "fal 免费开放 HappyWan 视频生成"
+      },
+      {
+        "id": "y6rqrt51xcd8f10w4g0scw5ar",
+        "publishedAt": "2026-12-07T17:30:19.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fal",
+          "name": "fal"
+        },
+        "summary": "fal 宣布 alibaba happy-wan prime 视频模型现已可在其平台试用，并提供五个入口：text-to-video、image-to-video、reference-to-video、edit-video 和 extend-video，均附 fal.ai 模型页链接。",
+        "title": "fal 上线 alibaba happy-wan prime 视频模型，提供五种视频生成与编辑入口"
+      },
+      {
+        "id": "i9hkvhho43lfuzolfi2ar52e9",
+        "publishedAt": "2026-12-07T17:30:18.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fal",
+          "name": "fal"
+        },
+        "summary": "HappyWan Prime 刚刚上线 fal。\n\n拥有 HappyWan 全部电影级能力，生成速度更快。\n\n本周在 fal 上享 50% 折扣。",
+        "title": "HappyWan Prime 上线 fal"
+      },
+      {
+        "id": "exp4qrc72ifc6w7ugzvi5gdud",
+        "publishedAt": "2026-12-07T16:55:16.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-qianwen-app",
+          "name": "公众号：千问APP"
+        },
+        "summary": "千问创作12月8日首发上线阿里新一代视频生成大模型 HappyWan，即将在千问创作 PC 端和千问 APP 开启首次生成免会员。单次生成时长从最长30秒升级到45秒，支持2-45秒自定义和智能时长；单次最多支持70个参考输入，包括50张图片、10个视频、10个音频；还支持报时间戳对指定片段精准修改，如换人物、改动作、换台词。",
+        "title": "千问创作首发上线阿里视频生成大模型 HappyWan"
+      },
+      {
+        "id": "e28i456ngqyn0w60gwwf2i0sp",
+        "publishedAt": "2026-12-07T16:02:25.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-happywan-ai",
+          "name": "HappyWan"
+        },
+        "summary": "在官网体验 HappyWan → https://happywan.com\n申请 API 访问：https://www.qwencloud.com/models/happywan",
+        "title": "HappyWan 官网体验与 API 申请"
+      },
+      {
+        "id": "uo52igivgblfranfppd79rx5h",
+        "publishedAt": "2026-12-07T15:56:01.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-happywan-ai",
+          "name": "HappyWan"
+        },
+        "summary": "HappyWan 官方宣布推出阿里新一代视频模型 HappyWan。主要能力包括单次生成 45 秒完整故事、支持最多 70 个全模态参考、可灵活控制的精准编辑、多种风格的真实感画面，以及数十种语言和方言。",
+        "title": "HappyWan 发布：阿里新一代视频生成模型"
+      },
+      {
+        "id": "npizkhxaealivk8q16m4ugtnt",
+        "publishedAt": "2026-12-07T15:55:24.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fal",
+          "name": "fal"
+        },
+        "summary": "fal 宣布 HappyWan 已通过 API 向开发者和工作室开放，可集成进自有应用与生产管线。提供文生视频、图生视频、参考生视频、视频编辑、视频延长五类端点，模型路径为 alibaba/happy-wan。",
+        "title": "fal 上线 HappyWan 视频生成 API"
+      },
+      {
+        "id": "ridlhqkvixfh84hpkoidcz06b",
+        "publishedAt": "2026-12-07T15:55:24.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fal",
+          "name": "fal"
+        },
+        "summary": "HappyWan 现已在 fal 上线。\n\n它树立了电影级视频生成的新标准。\n\n可生成视觉一致的 45 秒视频，具备出色的电影级真实感、逼真的运动效果，并支持最多 70 个参考。\n\nHappyWan 上线首周，所有 fal 用户享 50% 折扣。",
+        "title": "HappyWan 上线 fal 平台"
+      },
+      {
+        "id": "ugpi6axfiauzdymdbyqemqu3g",
+        "publishedAt": "2026-12-05T20:35:10.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fal",
+          "name": "fal"
+        },
+        "summary": "HappyWan 将于 12 月 8 日登陆 fal。",
+        "title": "HappyWan 将于 12 月 8 日上线 fal"
+      }
+    ],
+    "title": "阿里 HappyWan 上线多平台，fal 推 Prime 版并限时免费",
+    "topics": [
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "AI 视频",
+        "slug": "video"
+      },
+      {
+        "name": "千问 Qwen",
+        "slug": "qwen"
+      },
+      {
+        "name": "多模态",
+        "slug": "multimodal"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 27,
+      "rank": 4,
+      "recentReports24h": 3
+    }
+  },
+  "title": "阿里 HappyWan 上线多平台，fal 推 Prime 版并限时免费"
+}

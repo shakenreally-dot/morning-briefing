@@ -1,0 +1,361 @@
+{
+  "id": "aihot-f1aba8ae-8d20-4dfa-b2dc-0a41151d8372",
+  "overview": "HappyWan 宣布其视频模型 HappyWan（Wan4.0）已接入 Runware 创意产品体系，上线首日即开放。据 Runware 介绍，该模型单次生成最长 45 秒并带原生音频（此前 Wan3.0 为 30 秒），支持最高 1080p 输出、每请求最多 50 张参考图、10 段参考视频和 10 段参考音频，以及首帧/尾帧控制、单次多处定点编辑与视频扩展，模型 ID 为 alibaba:happywan@0，价格自每秒 0.05 美元起。\n\n此前 HappyWan 一方称可生成单个 45 秒长镜头，最多支持 70 个参考输入（含最多 50 张图像），并展示了一段由单一提示词一次生成、含丰富光影和调色的 45 秒视频，称可从单一提示词生成多镜头、同一故事线的长视频。这些生成效果说法均来自 HappyWan 一方，尚无第三方验证或公开的生成效果对比。\n\n另有公众号作者称在 LibTV 内测中实测 HappyWan，直出最长 45 秒、支持 70 个全模态参考和多语言台词，并跑了 10 个案例；该说法同样来自作者一方。",
+  "reports": [
+    {
+      "articleId": "aihot-item-u6xjcffo8gpnmv4uajkl9rb19",
+      "id": "u6xjcffo8gpnmv4uajkl9rb19",
+      "originalUrl": "https://x.com/aiwarts/status/2130306664956145977",
+      "publishedAt": "2026-12-08T14:21:02.000Z",
+      "sourceName": "卡尔的 AI 沃茨",
+      "sourceUrl": "https://aihot.news/items/u6xjcffo8gpnmv4uajkl9rb19",
+      "summary": "作者在 LibTV 上实测阿里新视频模型 HappyWan（Wan 4.0，与 HappyHorse 合体），支持最长45秒视频直出、最多70个全模态参考和多语言原生台词，并用文戏、武戏、异世界特效、商业广告等10个场景做了测试。",
+      "title": "10大场景实测阿里 HappyWan 视频模型：45秒直出、70个全模态参考"
+    },
+    {
+      "articleId": "aihot-item-spal2ycls2yfz4yd44r68rais",
+      "id": "spal2ycls2yfz4yd44r68rais",
+      "originalUrl": "https://mp.weixin.qq.com/s/rVZTKv3f8Kqvn1sLzRf1Qw",
+      "publishedAt": "2026-12-08T11:32:47.000Z",
+      "sourceName": "公众号：卡尔的AI沃茨",
+      "sourceUrl": "https://aihot.news/items/spal2ycls2yfz4yd44r68rais",
+      "summary": "作者实测阿里新视频模型 HappyWan（Wan 4.0，与 HappyHorse 合体而来）在 LibTV 的内测，直出最长45秒、支持70个全模态参考和多语言台词，并跑了古堡交易、异世界特效、武戏、广告、手绘动画等10个案例。",
+      "title": "HappyWan 支持45秒直出：10大场景实测与创作经验分享"
+    },
+    {
+      "articleId": "aihot-item-ftt31yg8l6rbd9i4gljkie8j0",
+      "id": "ftt31yg8l6rbd9i4gljkie8j0",
+      "originalUrl": "https://x.com/HappyWanAI/status/2130236993410048103",
+      "publishedAt": "2026-12-08T09:44:11.000Z",
+      "sourceName": "HappyWan",
+      "sourceUrl": "https://aihot.news/items/ftt31yg8l6rbd9i4gljkie8j0",
+      "summary": "HappyWan 官方宣布其视频模型 HappyWan（Wan4.0）已接入 Runware 创意产品体系，并感谢相关支持者。引用 Runware 的介绍称，该模型上线首日即开放，为阿里一体化视频模型，单次生成最长 45 秒并带原生音频（此前 Wan3.0 为 30 秒），支持最高 1080p 输出、每请求最多 50 张参考图、10 段参考视频和 10 段参考音频、首帧/尾帧控制、单次多处定点编辑与视频扩展，模型 ID 为 alibaba:happywan@0，价格自 $0.05 per second 起。",
+      "title": "HappyWan 宣布加入 Runware 创意产品体系"
+    },
+    {
+      "articleId": "aihot-item-ba5azdx0wnimzx33qdpkg9eal",
+      "id": "ba5azdx0wnimzx33qdpkg9eal",
+      "originalUrl": "https://x.com/HappyWanAI/status/2130203838049362236",
+      "publishedAt": "2026-12-08T07:32:26.000Z",
+      "sourceName": "HappyWan",
+      "sourceUrl": "https://aihot.news/items/ba5azdx0wnimzx33qdpkg9eal",
+      "summary": "HappyWan 官方展示一次提示词生成 45 秒电影感视频，画面包含丰富光影和调色。引用内容提到此前需把多个 8 秒 AI 片段拼接成故事，而 HappyWan 可从单一提示词生成多镜头、同一故事线的长视频。",
+      "title": "HappyWan 展示一次生成 45 秒电影感多镜头视频"
+    },
+    {
+      "articleId": "aihot-item-ou2bnjbcysdc4516g7bqe0kj5",
+      "id": "ou2bnjbcysdc4516g7bqe0kj5",
+      "originalUrl": "https://x.com/HappyWanAI/status/2130190150215012578",
+      "publishedAt": "2026-12-08T06:38:03.000Z",
+      "sourceName": "HappyWan",
+      "sourceUrl": "https://aihot.news/items/ou2bnjbcysdc4516g7bqe0kj5",
+      "summary": "三、二、Wan……开拍！🎬\n一场对决。三个长镜头。\n\nHappyWan 可生成单个 45 秒长镜头，最多支持 70 个参考输入，其中包括最多 50 张图像。\n\n由 @hq4ai 创作",
+      "title": "HappyWan 单镜头 45 秒生成"
+    }
+  ],
+  "sourceObservedAt": 1796797598.5651312,
+  "sourceUrl": "https://aihot.news/story/f1aba8ae-8d20-4dfa-b2dc-0a41151d8372",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fXX-OmN_ZqAc",
+        "firstReportAt": "2026-12-08T11:32:47.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "spal2ycls2yfz4yd44r68rais",
+          "publishedAt": "2026-12-08T11:32:47.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "mp-account-karl-aiwatts",
+            "name": "公众号：卡尔的AI沃茨"
+          },
+          "summary": "作者实测阿里新视频模型 HappyWan（Wan 4.0，与 HappyHorse 合体而来）在 LibTV 的内测，直出最长45秒、支持70个全模态参考和多语言台词，并跑了古堡交易、异世界特效、武戏、广告、手绘动画等10个案例。",
+          "title": "HappyWan 支持45秒直出：10大场景实测与创作经验分享"
+        },
+        "title": "实测HappyWan并分享AI视频创作技巧"
+      },
+      {
+        "factId": "f0-Wbxe7FaKc",
+        "firstReportAt": "2026-12-08T09:44:11.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ftt31yg8l6rbd9i4gljkie8j0",
+          "publishedAt": "2026-12-08T09:44:11.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-happywan-ai",
+            "name": "HappyWan"
+          },
+          "summary": "HappyWan 官方宣布其视频模型 HappyWan（Wan4.0）已接入 Runware 创意产品体系，并感谢相关支持者。引用 Runware 的介绍称，该模型上线首日即开放，为阿里一体化视频模型，单次生成最长 45 秒并带原生音频（此前 Wan3.0 为 30 秒），支持最高 1080p 输出、每请求最多 50 张参考图、10 段参考视频和 10 段参考音频、首帧/尾帧控制、单次多处定点编辑与视频扩展，模型 ID 为 alibaba:happywan@0，价格自 $0.05 per second 起。",
+          "title": "HappyWan 宣布加入 Runware 创意产品体系"
+        },
+        "title": "HappyWan模型上线Runware平台"
+      },
+      {
+        "factId": "fGOW5ZmQVnyk",
+        "firstReportAt": "2026-12-08T06:38:03.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "ba5azdx0wnimzx33qdpkg9eal",
+          "publishedAt": "2026-12-08T07:32:26.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-happywan-ai",
+            "name": "HappyWan"
+          },
+          "summary": "HappyWan 官方展示一次提示词生成 45 秒电影感视频，画面包含丰富光影和调色。引用内容提到此前需把多个 8 秒 AI 片段拼接成故事，而 HappyWan 可从单一提示词生成多镜头、同一故事线的长视频。",
+          "title": "HappyWan 展示一次生成 45 秒电影感多镜头视频"
+        },
+        "title": "HappyWan支持生成45秒长镜头"
+      }
+    ],
+    "digest": "HappyWan 宣布其视频模型 HappyWan（Wan4.0）已接入 Runware 创意产品体系，上线首日即开放。据 Runware 介绍，该模型单次生成最长 45 秒并带原生音频（此前 Wan3.0 为 30 秒），支持最高 1080p 输出、每请求最多 50 张参考图、10 段参考视频和 10 段参考音频，以及首帧/尾帧控制、单次多处定点编辑与视频扩展，模型 ID 为 alibaba:happywan@0，价格自每秒 0.05 美元起。\n\n此前 HappyWan 一方称可生成单个 45 秒长镜头，最多支持 70 个参考输入（含最多 50 张图像），并展示了一段由单一提示词一次生成、含丰富光影和调色的 45 秒视频，称可从单一提示词生成多镜头、同一故事线的长视频。这些生成效果说法均来自 HappyWan 一方，尚无第三方验证或公开的生成效果对比。\n\n另有公众号作者称在 LibTV 内测中实测 HappyWan，直出最长 45 秒、支持 70 个全模态参考和多语言台词，并跑了 10 个案例；该说法同样来自作者一方。",
+    "digestUpdatedAt": "2026-12-08T14:51:25.766Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T06:38:03.000Z",
+    "heat": [
+      {
+        "heat": 0,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 0
+      },
+      {
+        "heat": 0,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 0
+      },
+      {
+        "heat": 0,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 0
+      },
+      {
+        "heat": 0,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 0
+      },
+      {
+        "heat": 9.9,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 19.5,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 19,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 28.2,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 37.2,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 36.2,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 35.1,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 44,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.8,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 41.6,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 40.4,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 39.2,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 38.1,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 37,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 36,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 33,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 32.1,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 31.1,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 5
+      }
+    ],
+    "latest": "10大场景实测阿里 HappyWan 视频模型：45秒直出、70个全模态参考",
+    "latestAt": "2026-12-08T14:21:02.000Z",
+    "latestReport": {
+      "id": "u6xjcffo8gpnmv4uajkl9rb19"
+    },
+    "mentions": [
+      {
+        "href": "/topics/qwen",
+        "names": [
+          "Alibaba"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "f1aba8ae-8d20-4dfa-b2dc-0a41151d8372",
+    "related": [
+      {
+        "publicId": "7e51a462-98ec-4a76-b897-73e6d59aeef1",
+        "relation": "related",
+        "title": "阿里 HappyWan 上线多平台，fal 推 Prime 版并限时免费"
+      }
+    ],
+    "reportCount": 5,
+    "sourceCount": 3,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "u6xjcffo8gpnmv4uajkl9rb19",
+        "publishedAt": "2026-12-08T14:21:02.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-aiwarts",
+          "name": "卡尔的 AI 沃茨"
+        },
+        "summary": "作者在 LibTV 上实测阿里新视频模型 HappyWan（Wan 4.0，与 HappyHorse 合体），支持最长45秒视频直出、最多70个全模态参考和多语言原生台词，并用文戏、武戏、异世界特效、商业广告等10个场景做了测试。",
+        "title": "10大场景实测阿里 HappyWan 视频模型：45秒直出、70个全模态参考"
+      },
+      {
+        "id": "spal2ycls2yfz4yd44r68rais",
+        "publishedAt": "2026-12-08T11:32:47.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-karl-aiwatts",
+          "name": "公众号：卡尔的AI沃茨"
+        },
+        "summary": "作者实测阿里新视频模型 HappyWan（Wan 4.0，与 HappyHorse 合体而来）在 LibTV 的内测，直出最长45秒、支持70个全模态参考和多语言台词，并跑了古堡交易、异世界特效、武戏、广告、手绘动画等10个案例。",
+        "title": "HappyWan 支持45秒直出：10大场景实测与创作经验分享"
+      },
+      {
+        "id": "ftt31yg8l6rbd9i4gljkie8j0",
+        "publishedAt": "2026-12-08T09:44:11.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-happywan-ai",
+          "name": "HappyWan"
+        },
+        "summary": "HappyWan 官方宣布其视频模型 HappyWan（Wan4.0）已接入 Runware 创意产品体系，并感谢相关支持者。引用 Runware 的介绍称，该模型上线首日即开放，为阿里一体化视频模型，单次生成最长 45 秒并带原生音频（此前 Wan3.0 为 30 秒），支持最高 1080p 输出、每请求最多 50 张参考图、10 段参考视频和 10 段参考音频、首帧/尾帧控制、单次多处定点编辑与视频扩展，模型 ID 为 alibaba:happywan@0，价格自 $0.05 per second 起。",
+        "title": "HappyWan 宣布加入 Runware 创意产品体系"
+      },
+      {
+        "id": "ba5azdx0wnimzx33qdpkg9eal",
+        "publishedAt": "2026-12-08T07:32:26.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-happywan-ai",
+          "name": "HappyWan"
+        },
+        "summary": "HappyWan 官方展示一次提示词生成 45 秒电影感视频，画面包含丰富光影和调色。引用内容提到此前需把多个 8 秒 AI 片段拼接成故事，而 HappyWan 可从单一提示词生成多镜头、同一故事线的长视频。",
+        "title": "HappyWan 展示一次生成 45 秒电影感多镜头视频"
+      },
+      {
+        "id": "ou2bnjbcysdc4516g7bqe0kj5",
+        "publishedAt": "2026-12-08T06:38:03.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-happywan-ai",
+          "name": "HappyWan"
+        },
+        "summary": "三、二、Wan……开拍！🎬\n一场对决。三个长镜头。\n\nHappyWan 可生成单个 45 秒长镜头，最多支持 70 个参考输入，其中包括最多 50 张图像。\n\n由 @hq4ai 创作",
+        "title": "HappyWan 单镜头 45 秒生成"
+      }
+    ],
+    "title": "HappyWan 视频模型接入 Runware，单次最长 45 秒",
+    "topics": [
+      {
+        "name": "AI 视频",
+        "slug": "video"
+      },
+      {
+        "name": "千问 Qwen",
+        "slug": "qwen"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 6,
+      "rank": null,
+      "recentReports24h": 5
+    }
+  },
+  "title": "HappyWan 视频模型接入 Runware，单次最长 45 秒"
+}

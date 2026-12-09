@@ -1,0 +1,243 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-05",
+      "kind": "background",
+      "locator": "美军F‑16疑似被伊朗导弹击落 飞行员获救",
+      "text": "当日公开报道：美军F-16在霍尔木兹海峡坠毁 飞行员获救",
+      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrve5095873.shtml"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "background",
+      "locator": "US pilot rescued after F-16 fighter jet downed near Iran",
+      "text": "当日公开报道：特朗普确认霍尔木兹海峡附近F-16坠落",
+      "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "background",
+      "locator": "U.S. Investigating Whether Friendly Fire Brought Down F-16 Near Iran",
+      "text": "当日公开报道：美国调查F-16在伊朗附近被友军击落",
+      "url": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94?mod=rss_worldnews"
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "development",
+      "locator": "U.S. F-16 went down in the Middle East after ‘incorrect targeting’ by another Am",
+      "text": "当日公开报道：美军确认一架 F-16 在霍尔木兹海峡附近遭另一架美军飞机误击",
+      "url": "https://www.cnbc.com/2026/12/06/us-military-f-16-middle-east-friendly-fire.html"
+    }
+  ],
+  "id": "briefing-ac8a811174256a78",
+  "overview": "一架美军 F-16 在霍尔木兹海峡附近坠毁。Axios 援引知情人士报道，飞行员由无人救援艇救起。\n\n《华尔街日报》随后报道，美国正在核查这起事故是否涉及友军火力，原因仍待调查。\n\n美国中央司令部初步评估认为，飞行员紧急弹射与另一架美军飞机错误瞄准有关，事故疑似友军误击。军方说飞行员状况良好，事故仍在调查。",
+  "primaryArticleId": "source-26cefa9f29752652bed3",
+  "reports": [
+    {
+      "articleId": "source-10ad2ea1183c25dc652f",
+      "id": "source-10ad2ea1183c25dc652f",
+      "originalTitle": "Iran war updates: Hormuz tanker hit, over 500 Houthi sites struck in Yemen",
+      "publishedAt": "2026-12-07T00:00:00Z",
+      "sourceName": "半岛电视台",
+      "sourceUrl": "https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft?traffic_source=rss",
+      "summary": "美军称，一架在霍尔木兹附近被击落的F-16战机，是被另一架美军飞机因“错误瞄准”击落。",
+      "title": "Iran war updates: Hormuz tanker hit, over 500 Houthi sites struck in Yemen"
+    },
+    {
+      "articleId": "source-a83b3b44bde659881061",
+      "id": "source-a83b3b44bde659881061",
+      "publishedAt": "2026-12-06T21:28:00Z",
+      "sourceName": "金融时报",
+      "sourceUrl": "https://www.ft.com/content/f5070568-0569-49c6-b226-f4d19dd751e6?syn-25a6b1a6=1",
+      "summary": "美军F-16战机被美国飞机误击坠毁",
+      "title": "金融时报 · 相关报道"
+    },
+    {
+      "articleId": "source-26cefa9f29752652bed3",
+      "id": "source-26cefa9f29752652bed3",
+      "originalTitle": "U.S. F-16 went down in the Middle East after ‘incorrect targeting’ by another American aircraft, military says",
+      "publishedAt": "2026-12-06T21:12:00Z",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/06/us-military-f-16-middle-east-friendly-fire.html",
+      "summary": "美军称F-16因错误瞄准在中东坠毁",
+      "title": "美军确认一架 F-16 在霍尔木兹海峡附近遭另一架美军飞机误击"
+    },
+    {
+      "articleId": "source-d0987597bc5bc91db258",
+      "id": "source-d0987597bc5bc91db258",
+      "publishedAt": "2026-12-05T23:17:00Z",
+      "sourceName": "华尔街日报（World News）",
+      "sourceUrl": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94?mod=rss_worldnews",
+      "summary": "美国调查F-16在伊朗附近被友军击落",
+      "title": "美国核查霍尔木兹 F-16 是否遭友军误击"
+    },
+    {
+      "articleId": "source-7522099cf568d1e73c5f",
+      "id": "source-7522099cf568d1e73c5f",
+      "publishedAt": "2026-12-05T11:40:00Z",
+      "sourceName": "金融时报",
+      "sourceUrl": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+      "summary": "特朗普确认霍尔木兹海峡附近F-16坠落",
+      "title": "金融时报 · 相关报道"
+    },
+    {
+      "articleId": "source-abe44156271b7a2f9ef1",
+      "id": "source-abe44156271b7a2f9ef1",
+      "publishedAt": "2026-12-05T00:03:00Z",
+      "sourceName": "华尔街日报",
+      "sourceUrl": "https://www.wsj.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-e500ba05?mod=rss_worldnews",
+      "summary": "一架美军F-16在伊朗附近坠毁",
+      "title": "华尔街日报 · 相关报道"
+    },
+    {
+      "articleId": "source-e4e3f63726bd438f1d80",
+      "id": "source-e4e3f63726bd438f1d80",
+      "originalTitle": "Iran war updates: Araghchi tells Doha Forum that US failed to achieve goals",
+      "publishedAt": "2026-12-05T00:00:00Z",
+      "sourceName": "半岛电视台",
+      "sourceUrl": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss",
+      "summary": "美国一架F-16战机在霍尔木兹海峡附近坠毁，飞行员获救，事故原因正在调查。",
+      "title": "Iran war updates: Araghchi tells Doha Forum that US failed to achieve goals"
+    },
+    {
+      "articleId": "source-ac8a811174256a78bb0b",
+      "id": "source-ac8a811174256a78bb0b",
+      "originalTitle": "美军F‑16疑似被伊朗导弹击落 飞行员获救",
+      "publishedAt": "2026-12-04T23:51:00Z",
+      "sourceName": "新浪财经",
+      "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrve5095873.shtml",
+      "summary": "美军F-16在霍尔木兹海峡坠毁 飞行员获救",
+      "title": "美军F-16在霍尔木兹海峡坠毁 飞行员获救"
+    },
+    {
+      "articleId": "source-a124f80b35c6bfa94938",
+      "id": "source-a124f80b35c6bfa94938",
+      "originalTitle": "Downing of U.S. F-16 fighter jet near Strait of Hormuz confirmed as friendly fire, CENTCOM says",
+      "sourceName": "CBS News",
+      "sourceUrl": "https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/",
+      "summary": "引述中央司令部初步评估及调查仍在进行的声明",
+      "title": "Downing of U.S. F-16 fighter jet near Strait of Hormuz confirmed as friendly fire, CENTCOM says"
+    },
+    {
+      "articleId": "source-34d6dcd1f041d4ebad1e",
+      "id": "source-34d6dcd1f041d4ebad1e",
+      "originalTitle": "U.S. F-16 goes down near Hormuz, pilot rescued by drone boat",
+      "sourceName": "Axios",
+      "sourceUrl": "https://www.axios.com/2026/12/05/f-16-downed-iran-hormuz-usv",
+      "summary": "首段：飞行员获救与救援方式",
+      "title": "U.S. F-16 goes down near Hormuz, pilot rescued by drone boat"
+    }
+  ],
+  "sourceUrl": "https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/",
+  "timeline": [
+    {
+      "at": "2026-12-04T23:51:00Z",
+      "canonical": {
+        "date": "2026-12-05",
+        "id": "ac8a811174256a78",
+        "kind": "story"
+      },
+      "sources": [
+        {
+          "angle": "首段：飞行员获救与救援方式",
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/12/05/f-16-downed-iran-hormuz-usv"
+        },
+        {
+          "angle": "美军F-16在霍尔木兹海峡坠毁 飞行员获救",
+          "name": "新浪财经",
+          "publishedAt": "2026-12-04T23:51:00Z",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-05/doc-inkazrve5095873.shtml"
+        },
+        {
+          "angle": "一架美军F-16在伊朗附近坠毁",
+          "name": "华尔街日报",
+          "publishedAt": "2026-12-05T00:03:00Z",
+          "url": "https://www.wsj.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-e500ba05?mod=rss_worldnews"
+        },
+        {
+          "angle": "美国一架F-16战机在霍尔木兹海峡附近坠毁，飞行员获救，事故原因正在调查。",
+          "name": "半岛电视台",
+          "publishedAt": "2026-12-05T00:00:00Z",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss"
+        },
+        {
+          "angle": "特朗普确认霍尔木兹海峡附近F-16坠落",
+          "name": "金融时报",
+          "publishedAt": "2026-12-05T11:40:00Z",
+          "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1"
+        }
+      ],
+      "summary": "一架美军 F-16 在霍尔木兹海峡附近坠毁。Axios 援引知情人士报道，飞行员由无人救援艇救起。",
+      "title": "霍尔木兹海峡附近一架美军 F-16 坠毁，飞行员获救"
+    },
+    {
+      "at": "2026-12-05T23:17:00Z",
+      "canonical": {
+        "date": "2026-12-06",
+        "id": "99857b68a09f1840",
+        "kind": "story"
+      },
+      "sources": [
+        {
+          "angle": "美国调查F-16在伊朗附近被友军击落",
+          "name": "华尔街日报（World News）",
+          "publishedAt": "2026-12-05T23:17:00Z",
+          "url": "https://www.wsj.com/politics/national-security/u-s-investigating-whether-friendly-fire-brought-down-f-16-near-iran-f2223c94?mod=rss_worldnews"
+        }
+      ],
+      "summary": "《华尔街日报》随后报道，美国正在核查这起事故是否涉及友军火力，原因仍待调查。",
+      "title": "美国核查霍尔木兹 F-16 是否遭友军误击"
+    },
+    {
+      "at": "2026-12-06T21:12:00Z",
+      "canonical": {
+        "date": "2026-12-07",
+        "id": "fe3b55afdcf8addb",
+        "kind": "story"
+      },
+      "media": {
+        "aspect": "wide",
+        "caption": "美军称F-16因错误瞄准在中东坠毁",
+        "credit": "图源：CNBC",
+        "editorialValue": {
+          "information": 0,
+          "placement": "omit",
+          "quality": 0,
+          "reason": "缺少图片出处或使用依据。",
+          "relevance": 0
+        },
+        "kind": "photo",
+        "src": "./media/2026-12-07_fe3b55afdcf8addb.jpg"
+      },
+      "sources": [
+        {
+          "angle": "引述中央司令部初步评估及调查仍在进行的声明",
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/"
+        },
+        {
+          "angle": "美军称F-16因错误瞄准在中东坠毁",
+          "name": "CNBC",
+          "publishedAt": "2026-12-06T21:12:00Z",
+          "url": "https://www.cnbc.com/2026/12/06/us-military-f-16-middle-east-friendly-fire.html"
+        },
+        {
+          "angle": "美军F-16战机被美国飞机误击坠毁",
+          "name": "金融时报",
+          "publishedAt": "2026-12-06T21:28:00Z",
+          "url": "https://www.ft.com/content/f5070568-0569-49c6-b226-f4d19dd751e6?syn-25a6b1a6=1"
+        },
+        {
+          "angle": "美军称，一架在霍尔木兹附近被击落的F-16战机，是被另一架美军飞机因“错误瞄准”击落。",
+          "name": "半岛电视台",
+          "publishedAt": "2026-12-07T00:00:00Z",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft?traffic_source=rss"
+        }
+      ],
+      "summary": "美国中央司令部初步评估认为，飞行员紧急弹射与另一架美军飞机错误瞄准有关，事故疑似友军误击。军方说飞行员状况良好，事故仍在调查。",
+      "title": "美军初步判断霍尔木兹 F-16 坠机涉及友军误击"
+    }
+  ],
+  "title": "美军初步判断霍尔木兹 F-16 坠机涉及友军误击"
+}

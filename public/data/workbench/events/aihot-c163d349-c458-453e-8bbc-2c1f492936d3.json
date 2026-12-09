@@ -1,0 +1,248 @@
+{
+  "id": "aihot-c163d349-c458-453e-8bbc-2c1f492936d3",
+  "overview": "World Labs 发布 Atlas 世界模型技术报告，并称将于 2027 年初开源该模型权重，供任何人使用。Atlas 是一个 14B 参数的自回归扩散模型，通过视角合成统一 3D 重建与生成，逐帧生成并以所有先前帧为条件，原生上下文为 128 帧、1280×720。\n\nWorld Labs 称，Atlas 在稀疏输入视角下优于此前的生成方法，在 128 个视角下与领先的基于优化的 3D 重建方法相当，Atlas-3D 也优于专门的前馈 3D 重建模型；技术报告包含详细对比和消融研究。开源计划目前只是公司方面的说法，权重尚未发布。",
+  "reports": [
+    {
+      "articleId": "aihot-item-avsco7ako9abvm9j59q6kql74",
+      "id": "avsco7ako9abvm9j59q6kql74",
+      "originalUrl": "https://x.com/drfeifei/status/2130364010222797031",
+      "publishedAt": "2026-12-08T18:08:54.000Z",
+      "sourceName": "Fei-Fei Li",
+      "sourceUrl": "https://aihot.news/items/avsco7ako9abvm9j59q6kql74",
+      "summary": "🥁 我们拼尽全力打造了 Atlas——@theworldlabs 用于生成和重建 3D 世界的世界模型。现在我们非常激动地要与大家分享 Atlas 的深度技术洞见！\n\n更激动的是，我们宣布即将开源 Atlas！🚀\n\n@AMD",
+      "title": "World Labs 将开源 3D 世界模型 Atlas"
+    },
+    {
+      "articleId": "aihot-item-gvp34a61z9mslsbzghafia0vj",
+      "id": "gvp34a61z9mslsbzghafia0vj",
+      "originalUrl": "https://x.com/theworldlabs/status/2130362462734327813",
+      "publishedAt": "2026-12-08T18:02:45.000Z",
+      "sourceName": "World Labs",
+      "sourceUrl": "https://aihot.news/items/gvp34a61z9mslsbzghafia0vj",
+      "summary": "Atlas 在稀疏输入视角下优于此前的生成方法，在 128 个视角下与领先的基于优化的 3D 重建方法相当。Atlas-3D 也优于专门的前馈 3D 重建模型。\n\n在技术报告中，我们分享了 Atlas 制作过程的完整细节，包括详细对比和消融研究。\n\n阅读更多并探索交互示例：\nhttps://worldlabs.ai/blog/atlas-paper",
+      "title": "World Labs 发布 Atlas 3D 重建模型"
+    },
+    {
+      "articleId": "aihot-item-kbidz8w99lpvgmbqudju0oj7r",
+      "id": "kbidz8w99lpvgmbqudju0oj7r",
+      "originalUrl": "https://x.com/theworldlabs/status/2130362451237748764",
+      "publishedAt": "2026-12-08T18:02:43.000Z",
+      "sourceName": "World Labs",
+      "sourceUrl": "https://aihot.news/items/kbidz8w99lpvgmbqudju0oj7r",
+      "summary": "作为 @AMD 的一员，我们正在为研究人员、开发者和合作伙伴支持一个开放模型生态。\n\n今天，我们分享了一份关于 Atlas 的完整技术报告，这是我们用于重建和生成 3D 世界的模型。\n\n2027 年初，我们将开源该模型的权重，供任何人使用。",
+      "title": "World Labs 发布 Atlas 技术报告"
+    },
+    {
+      "articleId": "aihot-item-za17kiaftocbs0wl194xy35pd",
+      "id": "za17kiaftocbs0wl194xy35pd",
+      "originalUrl": "https://worldlabs.ai/blog/atlas-paper",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sourceName": "World Labs 官方博客",
+      "sourceUrl": "https://aihot.news/items/za17kiaftocbs0wl194xy35pd",
+      "summary": "World Labs 发布 Atlas 技术报告，Atlas 是一个 14B 参数的自回归扩散模型，通过视角合成统一 3D 重建与生成，逐帧生成并以所有先前帧为条件，原生上下文为 128 帧、1280×720。",
+      "title": "World Labs 发布 Atlas 技术报告：用自回归视角合成统一 3D 重建与生成"
+    }
+  ],
+  "sourceObservedAt": 1796797832.2487607,
+  "sourceUrl": "https://aihot.news/story/c163d349-c458-453e-8bbc-2c1f492936d3",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fGMsjNNWlMwc",
+        "firstReportAt": "2026-12-08T00:00:00.000Z",
+        "reportCount": 4,
+        "representative": {
+          "id": "za17kiaftocbs0wl194xy35pd",
+          "publishedAt": "2026-12-08T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-world-labs",
+            "name": "World Labs 官方博客"
+          },
+          "summary": "World Labs 发布 Atlas 技术报告，Atlas 是一个 14B 参数的自回归扩散模型，通过视角合成统一 3D 重建与生成，逐帧生成并以所有先前帧为条件，原生上下文为 128 帧、1280×720。",
+          "title": "World Labs 发布 Atlas 技术报告：用自回归视角合成统一 3D 重建与生成"
+        },
+        "title": "World Labs发布Atlas世界模型技术报告"
+      }
+    ],
+    "digest": "World Labs 发布 Atlas 世界模型技术报告，并称将于 2027 年初开源该模型权重，供任何人使用。Atlas 是一个 14B 参数的自回归扩散模型，通过视角合成统一 3D 重建与生成，逐帧生成并以所有先前帧为条件，原生上下文为 128 帧、1280×720。\n\nWorld Labs 称，Atlas 在稀疏输入视角下优于此前的生成方法，在 128 个视角下与领先的基于优化的 3D 重建方法相当，Atlas-3D 也优于专门的前馈 3D 重建模型；技术报告包含详细对比和消融研究。开源计划目前只是公司方面的说法，权重尚未发布。",
+    "digestUpdatedAt": "2026-12-08T18:33:51.513Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 5.9,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 29.5,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 38.4,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 37.3,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 46,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 44.7,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 43.4,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.2,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 41,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 39.8,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 38.7,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 37.6,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 36.5,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 5
+      }
+    ],
+    "latest": "World Labs 将开源 3D 世界模型 Atlas",
+    "latestAt": "2026-12-08T18:08:54.000Z",
+    "latestReport": {
+      "id": "avsco7ako9abvm9j59q6kql74"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "za17kiaftocbs0wl194xy35pd",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-world-labs",
+          "name": "World Labs 官方博客"
+        },
+        "summary": "World Labs 发布 Atlas 技术报告，Atlas 是一个 14B 参数的自回归扩散模型，通过视角合成统一 3D 重建与生成，逐帧生成并以所有先前帧为条件，原生上下文为 128 帧、1280×720。",
+        "title": "World Labs 发布 Atlas 技术报告：用自回归视角合成统一 3D 重建与生成"
+      }
+    ],
+    "publicId": "c163d349-c458-453e-8bbc-2c1f492936d3",
+    "related": [],
+    "reportCount": 4,
+    "sourceCount": 3,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "avsco7ako9abvm9j59q6kql74",
+        "publishedAt": "2026-12-08T18:08:54.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fei-fei-li",
+          "name": "Fei-Fei Li"
+        },
+        "summary": "🥁 我们拼尽全力打造了 Atlas——@theworldlabs 用于生成和重建 3D 世界的世界模型。现在我们非常激动地要与大家分享 Atlas 的深度技术洞见！\n\n更激动的是，我们宣布即将开源 Atlas！🚀\n\n@AMD",
+        "title": "World Labs 将开源 3D 世界模型 Atlas"
+      },
+      {
+        "id": "gvp34a61z9mslsbzghafia0vj",
+        "publishedAt": "2026-12-08T18:02:45.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-theworldlabs",
+          "name": "World Labs"
+        },
+        "summary": "Atlas 在稀疏输入视角下优于此前的生成方法，在 128 个视角下与领先的基于优化的 3D 重建方法相当。Atlas-3D 也优于专门的前馈 3D 重建模型。\n\n在技术报告中，我们分享了 Atlas 制作过程的完整细节，包括详细对比和消融研究。\n\n阅读更多并探索交互示例：\nhttps://worldlabs.ai/blog/atlas-paper",
+        "title": "World Labs 发布 Atlas 3D 重建模型"
+      },
+      {
+        "id": "kbidz8w99lpvgmbqudju0oj7r",
+        "publishedAt": "2026-12-08T18:02:43.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-theworldlabs",
+          "name": "World Labs"
+        },
+        "summary": "作为 @AMD 的一员，我们正在为研究人员、开发者和合作伙伴支持一个开放模型生态。\n\n今天，我们分享了一份关于 Atlas 的完整技术报告，这是我们用于重建和生成 3D 世界的模型。\n\n2027 年初，我们将开源该模型的权重，供任何人使用。",
+        "title": "World Labs 发布 Atlas 技术报告"
+      },
+      {
+        "id": "za17kiaftocbs0wl194xy35pd",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-world-labs",
+          "name": "World Labs 官方博客"
+        },
+        "summary": "World Labs 发布 Atlas 技术报告，Atlas 是一个 14B 参数的自回归扩散模型，通过视角合成统一 3D 重建与生成，逐帧生成并以所有先前帧为条件，原生上下文为 128 帧、1280×720。",
+        "title": "World Labs 发布 Atlas 技术报告：用自回归视角合成统一 3D 重建与生成"
+      }
+    ],
+    "title": "World Labs发布Atlas报告，称2027年初开源权重",
+    "topics": [
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "多模态",
+        "slug": "multimodal"
+      },
+      {
+        "name": "具身智能",
+        "slug": "embodied"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 5,
+      "rank": null,
+      "recentReports24h": 3
+    }
+  },
+  "title": "World Labs发布Atlas报告，称2027年初开源权重"
+}

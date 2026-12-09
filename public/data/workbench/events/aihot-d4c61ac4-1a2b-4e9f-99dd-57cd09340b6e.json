@@ -1,0 +1,287 @@
+{
+  "id": "aihot-d4c61ac4-1a2b-4e9f-99dd-57cd09340b6e",
+  "overview": "Anthropic 更新 Claude 使用政策，即日起禁止用 Claude 开发或改进破解广泛使用密码学的新方法，也禁止用它求解这类密码学安全性所依赖的数学问题。TechCrunch 报道称，新限制在 Mythos 5.2、Opus 5.5 和 Fable 5.2 上生效，并对所有用户执行，包括获准较自由使用模型做安全研究的 Cyber Verification Program 成员。\n\nThe Verge 援引 Anthropic 的说法称，禁令针对攻击现行标准算法、其后量子替代方案以及安全通信协议设计；但为应用添加加密、开发非密码学的量子算法、查找密码学代码中的漏洞不在限制之列。Rohan Paul 的报道补充称，与政策中的黑客条款不同，密码学部分没有为获授权的攻击研究设例外。\n\nIT之家报道称，这些更改可能误伤“部分未违规的工作”，包括与密码学重叠的某些数学研究。该政策针对“广泛使用”的密码学及开发、改进破解方法，报道未说明是否影响其他安全研究用途。",
+  "reports": [
+    {
+      "articleId": "aihot-item-eb8av0yxw9lbpsddp92lty4yv",
+      "id": "eb8av0yxw9lbpsddp92lty4yv",
+      "originalUrl": "https://www.ithome.com/1/038/955.htm",
+      "publishedAt": "2026-12-08T22:47:21.450Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/eb8av0yxw9lbpsddp92lty4yv",
+      "summary": "Anthropic 宣布禁止所有用户使用 Claude 研究广泛使用的加密标准中的漏洞，新护栏已在 Mythos 5.2、Opus 5.5 和 Fable 5.2 模型中生效，覆盖网络验证计划中的安全专家。",
+      "title": "Anthropic 收紧安全策略，禁止用 Claude 研究通用加密标准漏洞"
+    },
+    {
+      "articleId": "aihot-item-wl9go7ttb2rpmw4ubm1tdef7v",
+      "id": "wl9go7ttb2rpmw4ubm1tdef7v",
+      "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+      "publishedAt": "2026-12-08T21:31:00.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/wl9go7ttb2rpmw4ubm1tdef7v",
+      "summary": "Anthropic 宣布更新使用政策，阻止用户用 Claude 研究破解广泛使用的密码学的新方法，包括攻击现行标准算法、其后量子替代方案或安全通信协议的设计，限制适用于 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2。",
+      "title": "Anthropic 更新使用政策，禁止用 Claude 研究破解密码学的方法"
+    },
+    {
+      "articleId": "aihot-item-u7xg3lx0vwvqz5esqt896i9gg",
+      "id": "u7xg3lx0vwvqz5esqt896i9gg",
+      "originalUrl": "https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory/",
+      "publishedAt": "2026-12-08T21:03:07.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/u7xg3lx0vwvqz5esqt896i9gg",
+      "summary": "Anthropic 更新使用政策，禁止用 Claude 破解广泛使用的加密或求解相关数学问题，过滤已对 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 生效，预计影响不到 0.006% 的 Opus 会话，公司承认过滤可能误伤数论等合法研究。",
+      "title": "Anthropic 禁止用 Claude 破解加密，其数学家 Levent Alpöge 同期宣称数论新突破"
+    },
+    {
+      "articleId": "aihot-item-wgnb5apyrwrqfilzpqctfpz8h",
+      "id": "wgnb5apyrwrqfilzpqctfpz8h",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2130404340506697859",
+      "publishedAt": "2026-12-08T20:49:10.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/wgnb5apyrwrqfilzpqctfpz8h",
+      "summary": "Anthropic 更新使用政策，禁止任何人用 Claude 开发攻击广泛使用的密码学（含后量子方案）的新方法，也禁止寻找更好解法破解加密所依赖的数学难题。",
+      "title": "Anthropic 更新使用政策，禁止用 Claude 破解主流密码学算法"
+    },
+    {
+      "articleId": "aihot-item-mdnbpchto936h3xvw6ocp92r1",
+      "id": "mdnbpchto936h3xvw6ocp92r1",
+      "originalUrl": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+      "publishedAt": "2026-12-08T19:45:07.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/mdnbpchto936h3xvw6ocp92r1",
+      "summary": "Anthropic 于周二宣布禁止用 Claude 研究广泛使用的加密标准漏洞，新护栏在 Mythos 5.2、Opus 5.5 和 Fable 5.2 上生效，并对所有用户包括 Cyber Verification Program 成员执行。",
+      "title": "Anthropic 禁止用 Claude 研究主流加密算法漏洞"
+    },
+    {
+      "articleId": "aihot-item-f9yag0osddwjp3ucrtqj7koxj",
+      "id": "f9yag0osddwjp3ucrtqj7koxj",
+      "originalUrl": "https://simonwillison.net/2026/Dec/8/anthropic/",
+      "publishedAt": "2026-12-08T19:17:25.000Z",
+      "sourceName": "Simon Willison 博客",
+      "sourceUrl": "https://aihot.news/items/f9yag0osddwjp3ucrtqj7koxj",
+      "summary": "Anthropic 宣布自即日起更新使用政策，禁止使用 Claude 开发或改进破解广泛使用密码学的方法，或求解其安全性所依赖的数学问题。作者 Simon Willison 引用该官方公告，标注了 anthropic、ai-security-research、cryptography 等相关标签。",
+      "title": "Anthropic 更新使用政策，禁止用 Claude 破解广泛使用的密码学"
+    }
+  ],
+  "sourceObservedAt": 1796797759.2734227,
+  "sourceUrl": "https://aihot.news/story/d4c61ac4-1a2b-4e9f-99dd-57cd09340b6e",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f04DiCoRraT0",
+        "firstReportAt": "2026-12-08T19:17:25.000Z",
+        "reportCount": 5,
+        "representative": {
+          "id": "mdnbpchto936h3xvw6ocp92r1",
+          "publishedAt": "2026-12-08T19:45:07.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-techcrunch-ai",
+            "name": "TechCrunch：AI"
+          },
+          "summary": "Anthropic 于周二宣布禁止用 Claude 研究广泛使用的加密标准漏洞，新护栏在 Mythos 5.2、Opus 5.5 和 Fable 5.2 上生效，并对所有用户包括 Cyber Verification Program 成员执行。",
+          "title": "Anthropic 禁止用 Claude 研究主流加密算法漏洞"
+        },
+        "title": "Anthropic更新使用政策禁止破解加密"
+      }
+    ],
+    "digest": "Anthropic 更新 Claude 使用政策，即日起禁止用 Claude 开发或改进破解广泛使用密码学的新方法，也禁止用它求解这类密码学安全性所依赖的数学问题。TechCrunch 报道称，新限制在 Mythos 5.2、Opus 5.5 和 Fable 5.2 上生效，并对所有用户执行，包括获准较自由使用模型做安全研究的 Cyber Verification Program 成员。\n\nThe Verge 援引 Anthropic 的说法称，禁令针对攻击现行标准算法、其后量子替代方案以及安全通信协议设计；但为应用添加加密、开发非密码学的量子算法、查找密码学代码中的漏洞不在限制之列。Rohan Paul 的报道补充称，与政策中的黑客条款不同，密码学部分没有为获授权的攻击研究设例外。\n\nIT之家报道称，这些更改可能误伤“部分未违规的工作”，包括与密码学重叠的某些数学研究。该政策针对“广泛使用”的密码学及开发、改进破解方法，报道未说明是否影响其他安全研究用途。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 更新 Claude 使用政策，即日起禁止用 Claude 开发或改进破解广泛使用密码学的新方法，也禁止用它求解这类密码学安全性所依赖的数学问题。TechCrunch 报道称，新限制在 Mythos 5.2、Opus 5.5 和 Fable 5.2 上生效，并对所有用户执行，包括获准较自由使用模型做安全研究的 Cyber Verification Program 成员。\n\nThe Verge 援引 Anthropic 的说法称，禁令针对攻击现行标准算法、其后量子替代方案以及安全通信协议设计；但为应用添加加密、开发非密码学的量子算法、查找密码学代码中的漏洞不在限制之列。Rohan Paul 的报道补充称，与政策中的黑客条款不同，密码学部分没有为获授权的攻击研究设例外。\n\nIT之家报道称，这些更改可能误伤“部分未违规的工作”，包括与密码学重叠的某些数学研究。该政策针对“广泛使用”的密码学及开发、改进破解方法，报道未说明是否影响其他安全研究用途。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T23:19:07.726Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T19:17:25.000Z",
+    "heat": [
+      {
+        "heat": 86.5,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 103.8,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 120.7,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 146.8,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 143.1,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 139.1,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 146.3,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 181.2,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 176.1,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 180.8,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 175.7,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 22
+      }
+    ],
+    "latest": "Anthropic 收紧安全策略，禁止用 Claude 研究通用加密标准漏洞",
+    "latestAt": "2026-12-08T22:47:21.450Z",
+    "latestReport": {
+      "id": "eb8av0yxw9lbpsddp92lty4yv"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "d4c61ac4-1a2b-4e9f-99dd-57cd09340b6e",
+    "related": [],
+    "reportCount": 6,
+    "sourceCount": 6,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "eb8av0yxw9lbpsddp92lty4yv",
+        "publishedAt": "2026-12-08T22:47:21.450Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "Anthropic 宣布禁止所有用户使用 Claude 研究广泛使用的加密标准中的漏洞，新护栏已在 Mythos 5.2、Opus 5.5 和 Fable 5.2 模型中生效，覆盖网络验证计划中的安全专家。",
+        "title": "Anthropic 收紧安全策略，禁止用 Claude 研究通用加密标准漏洞"
+      },
+      {
+        "id": "wl9go7ttb2rpmw4ubm1tdef7v",
+        "publishedAt": "2026-12-08T21:31:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "Anthropic 宣布更新使用政策，阻止用户用 Claude 研究破解广泛使用的密码学的新方法，包括攻击现行标准算法、其后量子替代方案或安全通信协议的设计，限制适用于 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2。",
+        "title": "Anthropic 更新使用政策，禁止用 Claude 研究破解密码学的方法"
+      },
+      {
+        "id": "u7xg3lx0vwvqz5esqt896i9gg",
+        "publishedAt": "2026-12-08T21:03:07.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Anthropic 更新使用政策，禁止用 Claude 破解广泛使用的加密或求解相关数学问题，过滤已对 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 生效，预计影响不到 0.006% 的 Opus 会话，公司承认过滤可能误伤数论等合法研究。",
+        "title": "Anthropic 禁止用 Claude 破解加密，其数学家 Levent Alpöge 同期宣称数论新突破"
+      },
+      {
+        "id": "wgnb5apyrwrqfilzpqctfpz8h",
+        "publishedAt": "2026-12-08T20:49:10.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Anthropic 更新使用政策，禁止任何人用 Claude 开发攻击广泛使用的密码学（含后量子方案）的新方法，也禁止寻找更好解法破解加密所依赖的数学难题。",
+        "title": "Anthropic 更新使用政策，禁止用 Claude 破解主流密码学算法"
+      },
+      {
+        "id": "mdnbpchto936h3xvw6ocp92r1",
+        "publishedAt": "2026-12-08T19:45:07.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "Anthropic 于周二宣布禁止用 Claude 研究广泛使用的加密标准漏洞，新护栏在 Mythos 5.2、Opus 5.5 和 Fable 5.2 上生效，并对所有用户包括 Cyber Verification Program 成员执行。",
+        "title": "Anthropic 禁止用 Claude 研究主流加密算法漏洞"
+      },
+      {
+        "id": "f9yag0osddwjp3ucrtqj7koxj",
+        "publishedAt": "2026-12-08T19:17:25.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-simon-willison",
+          "name": "Simon Willison 博客"
+        },
+        "summary": "Anthropic 宣布自即日起更新使用政策，禁止使用 Claude 开发或改进破解广泛使用密码学的方法，或求解其安全性所依赖的数学问题。作者 Simon Willison 引用该官方公告，标注了 anthropic、ai-security-research、cryptography 等相关标签。",
+        "title": "Anthropic 更新使用政策，禁止用 Claude 破解广泛使用的密码学"
+      }
+    ],
+    "title": "Anthropic 禁止用 Claude 破解主流密码学",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "政策监管",
+        "slug": "policy"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 6,
+      "observationComplete": true,
+      "participants48h": 22,
+      "rank": 2,
+      "recentReports24h": 5
+    }
+  },
+  "title": "Anthropic 禁止用 Claude 破解主流密码学"
+}

@@ -1,0 +1,379 @@
+{
+  "id": "aihot-952d0183-af2d-4f1e-a62c-50a954751ce7",
+  "overview": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，通过读取模型内部激活的探针，覆盖滥用、越权操作、reward hacking、prompt injection 等四类行为。Goodfire 称其性能对标闭源前沿模型的安全防护，并开源了推理代码、发布了优化后的 LLM judge 提示词；但探针和 judge 提示词仅向服务 Kimi K3.1 的组织开放，以防被用于对抗性利用。\n\n随后 Baseten 与 Goodfire 合作，在 Baseten Model Library 上线集成该监测的 Kimi K3.1 Pro 部署选项，通过 10 个探针覆盖滥用、越权行为、模型失调和用户安全。Baseten 现有客户可在 Model Library 一键部署；新用户若想在自己的工作负载上试用激活监测，需联系其团队。",
+  "reports": [
+    {
+      "articleId": "aihot-item-fsvqwsrgdf1b0sj4vkt9n4p72",
+      "id": "fsvqwsrgdf1b0sj4vkt9n4p72",
+      "originalUrl": "https://www.baseten.co/blog/run-kimi-k31-pro-with-inline-safety-monitoring",
+      "publishedAt": "2026-12-07T18:10:33.000Z",
+      "sourceName": "Baseten 工程博客",
+      "sourceUrl": "https://aihot.news/items/fsvqwsrgdf1b0sj4vkt9n4p72",
+      "summary": "Baseten 与 Goodfire 合作，在 Baseten Model Library 开放部署带内联安全监测的 Kimi K3.1 Pro，通过监测模型激活的 10 个探针覆盖滥用、越权行为、模型失调和用户安全。",
+      "title": "Baseten 开放部署带 Goodfire 内联安全监测的 Kimi K3.1 Pro"
+    },
+    {
+      "articleId": "aihot-item-akb92r29d71pr0h6pi4b90j6w",
+      "id": "akb92r29d71pr0h6pi4b90j6w",
+      "originalUrl": "https://www.goodfire.com/research/kimi-k3-1-monitors",
+      "publishedAt": "2026-12-06T16:00:00.000Z",
+      "sourceName": "Goodfire Research",
+      "sourceUrl": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w",
+      "summary": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，基于读取模型内部激活的 activation probes，覆盖 misuse、越权操作、reward hacking、prompt injection 等四类行为，性能对标闭源前沿模型的安全防护。",
+      "title": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统"
+    }
+  ],
+  "sourceObservedAt": 1796797617.123701,
+  "sourceUrl": "https://aihot.news/story/952d0183-af2d-4f1e-a62c-50a954751ce7",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f6Kux_bRL-qs",
+        "firstReportAt": "2026-12-07T18:10:33.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "fsvqwsrgdf1b0sj4vkt9n4p72",
+          "publishedAt": "2026-12-07T18:10:33.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "web-baseten-blog",
+            "name": "Baseten 工程博客"
+          },
+          "summary": "Baseten 与 Goodfire 合作，在 Baseten Model Library 开放部署带内联安全监测的 Kimi K3.1 Pro，通过监测模型激活的 10 个探针覆盖滥用、越权行为、模型失调和用户安全。",
+          "title": "Baseten 开放部署带 Goodfire 内联安全监测的 Kimi K3.1 Pro"
+        },
+        "title": "Baseten上线带Goodfire安全监控的Kimi K3.1 Pro"
+      },
+      {
+        "factId": "fYZ1eLCwzYlk",
+        "firstReportAt": "2026-12-06T16:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "akb92r29d71pr0h6pi4b90j6w",
+          "publishedAt": "2026-12-06T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-goodfire-research",
+            "name": "Goodfire Research"
+          },
+          "summary": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，基于读取模型内部激活的 activation probes，覆盖 misuse、越权操作、reward hacking、prompt injection 等四类行为，性能对标闭源前沿模型的安全防护。",
+          "title": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统"
+        },
+        "title": "Goodfire发布Kimi K3.1 Pro安全监控套件"
+      }
+    ],
+    "digest": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，通过读取模型内部激活的探针，覆盖滥用、越权操作、reward hacking、prompt injection 等四类行为。Goodfire 称其性能对标闭源前沿模型的安全防护，并开源了推理代码、发布了优化后的 LLM judge 提示词；但探针和 judge 提示词仅向服务 Kimi K3.1 的组织开放，以防被用于对抗性利用。\n\n随后 Baseten 与 Goodfire 合作，在 Baseten Model Library 上线集成该监测的 Kimi K3.1 Pro 部署选项，通过 10 个探针覆盖滥用、越权行为、模型失调和用户安全。Baseten 现有客户可在 Model Library 一键部署；新用户若想在自己的工作负载上试用激活监测，需联系其团队。",
+    "digestInline": [
+      {
+        "text": "Goodfire Research 发布一套针对 "
+      },
+      {
+        "children": [
+          {
+            "text": "Kimi K3.1 Pro"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/kimi-k-3-1-pro"
+      },
+      {
+        "text": " 的安全监控器，通过读取模型内部激活的探针，覆盖滥用、越权操作、reward hacking、prompt injection 等四类行为。Goodfire 称其性能对标闭源前沿模型的安全防护，并开源了推理代码、发布了优化后的 LLM judge 提示词；但探针和 judge 提示词仅向服务 Kimi K3.1 的组织开放，以防被用于对抗性利用。\n\n随后 Baseten 与 Goodfire 合作，在 Baseten Model Library 上线集成该监测的 Kimi K3.1 Pro 部署选项，通过 10 个探针覆盖滥用、越权行为、模型失调和用户安全。Baseten 现有客户可在 Model Library 一键部署；新用户若想在自己的工作负载上试用激活监测，需联系其团队。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-07T18:20:20.512Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-06T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 14.3,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.9,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.5,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.2,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.8,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.4,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.1,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.4,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.8,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.4,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.1,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.9,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.6,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Baseten 开放部署带 Goodfire 内联安全监测的 Kimi K3.1 Pro",
+    "latestAt": "2026-12-07T18:10:33.000Z",
+    "latestReport": {
+      "id": "fsvqwsrgdf1b0sj4vkt9n4p72"
+    },
+    "mentions": [
+      {
+        "href": "/leaderboard/kimi-k-3-1-pro",
+        "names": [
+          "Kimi K3.1 Pro"
+        ]
+      },
+      {
+        "href": "/leaderboard/kimi-k-3",
+        "names": [
+          "Kimi K3"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "fsvqwsrgdf1b0sj4vkt9n4p72",
+        "publishedAt": "2026-12-07T18:10:33.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-baseten-blog",
+          "name": "Baseten 工程博客"
+        },
+        "summary": "Baseten 与 Goodfire 合作，在 Baseten Model Library 开放部署带内联安全监测的 Kimi K3.1 Pro，通过监测模型激活的 10 个探针覆盖滥用、越权行为、模型失调和用户安全。",
+        "title": "Baseten 开放部署带 Goodfire 内联安全监测的 Kimi K3.1 Pro"
+      },
+      {
+        "id": "akb92r29d71pr0h6pi4b90j6w",
+        "publishedAt": "2026-12-06T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-goodfire-research",
+          "name": "Goodfire Research"
+        },
+        "summary": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，基于读取模型内部激活的 activation probes，覆盖 misuse、越权操作、reward hacking、prompt injection 等四类行为，性能对标闭源前沿模型的安全防护。",
+        "title": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统"
+      }
+    ],
+    "publicId": "952d0183-af2d-4f1e-a62c-50a954751ce7",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 2,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "fsvqwsrgdf1b0sj4vkt9n4p72",
+        "publishedAt": "2026-12-07T18:10:33.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-baseten-blog",
+          "name": "Baseten 工程博客"
+        },
+        "summary": "Baseten 与 Goodfire 合作，在 Baseten Model Library 开放部署带内联安全监测的 Kimi K3.1 Pro，通过监测模型激活的 10 个探针覆盖滥用、越权行为、模型失调和用户安全。",
+        "title": "Baseten 开放部署带 Goodfire 内联安全监测的 Kimi K3.1 Pro"
+      },
+      {
+        "id": "akb92r29d71pr0h6pi4b90j6w",
+        "publishedAt": "2026-12-06T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-goodfire-research",
+          "name": "Goodfire Research"
+        },
+        "summary": "Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，基于读取模型内部激活的 activation probes，覆盖 misuse、越权操作、reward hacking、prompt injection 等四类行为，性能对标闭源前沿模型的安全防护。",
+        "title": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统"
+      }
+    ],
+    "title": "Goodfire 发布 Kimi K3.1 Pro 安全监控，Baseten 上线部署",
+    "topics": [
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Goodfire 发布 Kimi K3.1 Pro 安全监控，Baseten 上线部署"
+}

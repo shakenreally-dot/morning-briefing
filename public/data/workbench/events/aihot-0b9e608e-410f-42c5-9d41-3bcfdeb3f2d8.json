@@ -1,0 +1,734 @@
+{
+  "id": "aihot-0b9e608e-410f-42c5-9d41-3bcfdeb3f2d8",
+  "overview": "YouTube 当地时间 4 日宣布，完全由 AI 生成的音乐不再参与 YouTube Premium 订阅收入分成，上传者无法借此获利；这类内容不会被下架。TechCrunch 称公告未提及切断广告收入，IT之家则报道上传者仍可能通过广告分成获得收入，但需符合平台其他营利政策。\n\n平台同时上线声音模仿检测工具，自动扫描模仿参与计划艺人嗓音的 AI 内容，匹配后艺人可要求下架或保留视频；YouTube 和 YouTube Music 还将在推荐中降权低质 AI 曲目，并给大量使用 AI 制作的歌曲加标签。环球音乐集团称这是重要一步。The Decoder 指出，「完全 AI」的定义仍较为模糊。",
+  "reports": [
+    {
+      "articleId": "aihot-item-t8i5y93eswhnsvizx4fpohrm6",
+      "id": "t8i5y93eswhnsvizx4fpohrm6",
+      "originalUrl": "https://x.com/mustafasuleyman/status/2129628585657094295",
+      "publishedAt": "2026-12-06T17:26:36.000Z",
+      "sourceName": "Mustafa Suleyman",
+      "sourceUrl": "https://aihot.news/items/t8i5y93eswhnsvizx4fpohrm6",
+      "summary": "Mustafa Suleyman 转引 YouTube CEO Neal Mohan 的公告，YouTube 将停止为 100% AI 生成的曲目支付音乐订阅分成，让收益流向真人创作者。同时推出帮助艺人查找并要求下架模仿其嗓音的 AI 歌曲、在推荐中优先真人音乐并减少低质 AI 曲目。",
+      "title": "YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成"
+    },
+    {
+      "articleId": "aihot-item-pmryt7meenbm2j7vc8g1dubym",
+      "id": "pmryt7meenbm2j7vc8g1dubym",
+      "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+      "publishedAt": "2026-12-06T16:21:15.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/pmryt7meenbm2j7vc8g1dubym",
+      "summary": "YouTube 宣布将完全 AI 生成的音乐排除在订阅分成之外，并推出针对歌手声音的 likeness 检测工具，此前其已有视频 likeness 检测，新工具供选择加入的艺人标记冒用其声音的欺骗性模仿并要求移除。此举延续 Tidal 和 Deezer 已把大部分全 AI 生成音乐移出版税池的做法，环球音乐首席数字官 Michael Nash 称这是很有意义的一步。",
+      "title": "YouTube 将对全 AI 生成音乐取消订阅分成，并推出歌声 likeness 检测工具"
+    },
+    {
+      "articleId": "aihot-item-dax8o89dge5xflyge3b7prkvb",
+      "id": "dax8o89dge5xflyge3b7prkvb",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2129346311640195245",
+      "publishedAt": "2026-12-05T22:44:56.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/dax8o89dge5xflyge3b7prkvb",
+      "summary": "YouTube 决定把完全 AI 生成的歌曲排除出订阅分成，但这些歌曲可以继续留在平台上。截图显示 YouTube 官方博客发布了题为《在 AI 改变音乐之际我们如何保护和奖励艺术家》的文章，作者是全球录制音乐业务发展负责人 Waleed Diab。",
+      "title": "YouTube 将完全 AI 生成的歌曲排除出订阅分成，但歌曲可继续保留"
+    },
+    {
+      "articleId": "aihot-item-f1bra9wacqplyry74h709o3u7",
+      "id": "f1bra9wacqplyry74h709o3u7",
+      "originalUrl": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "publishedAt": "2026-12-05T18:51:03.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/f1bra9wacqplyry74h709o3u7",
+      "summary": "YouTube 宣布在向艺术家支付订阅收入时排除“完全 AI”生成的音乐，但不会将 AI 音乐从平台下架，此前的处理方式与 Tidal 上月封禁此类曲目的做法一致。此外，YouTube 推出一款工具，供艺术家扫描平台上疑似使用其声音 AI 模拟的歌曲并申请移除，并继续在推荐中优先“人类制作的高质量音乐”。公告未提及切断广告收入。",
+      "title": "YouTube 宣布将“完全 AI”生成曲目排除在订阅分成之外"
+    },
+    {
+      "articleId": "aihot-item-mbcxjbngwboqkbl7n1lyu9sla",
+      "id": "mbcxjbngwboqkbl7n1lyu9sla",
+      "originalUrl": "https://the-decoder.com/youtube-cuts-fully-ai-songs-from-music-subscription-payouts-and-adds-voice-mimicry-detection-for-artists/",
+      "publishedAt": "2026-12-05T14:01:59.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/mbcxjbngwboqkbl7n1lyu9sla",
+      "summary": "YouTube 宣布将「完全 AI」生成的歌曲排除出音乐订阅分成，把更多收益导向人类艺术家，环球音乐集团称这是重要一步。YouTube 同时上线检测工具，自动扫描平台上模仿参与艺术家演唱嗓音的 AI 内容，发现匹配后艺术家可要求下架或保留视频。此外 YouTube 和 YouTube Music 将在推荐中降权低质 AI 曲目，并对大量使用 AI 制作的歌曲加标签，但「完全 AI」的定义较为模糊。",
+      "title": "YouTube 将纯 AI 歌曲排除出音乐订阅分成，并上线歌手声音模仿检测工具"
+    },
+    {
+      "articleId": "aihot-item-prax5uazyjs2lnlovuhxzry90",
+      "id": "prax5uazyjs2lnlovuhxzry90",
+      "originalUrl": "https://www.ithome.com/1/037/340.htm",
+      "publishedAt": "2026-12-05T00:08:32.587Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/prax5uazyjs2lnlovuhxzry90",
+      "summary": "YouTube 当地时间 4 日通过官方博客宣布，完全由 AI 生成的音乐将无法获得 YouTube Premium 订阅收入分成，上传者无法从中获利，但仍可能通过广告分成获得收入。平台还将扩大 AI 仿声识别能力，自动扫描模仿参与计划艺人声音的内容，艺人可要求删除；公司同时向用户开放 Veo 模型生成短视频，并对 AI 生成内容进行标注。",
+      "title": "YouTube 新规：完全 AI 生成的音乐无法参与 Premium 订阅分成"
+    }
+  ],
+  "sourceObservedAt": 1796797807.8693047,
+  "sourceUrl": "https://aihot.news/story/0b9e608e-410f-42c5-9d41-3bcfdeb3f2d8",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fk88pZCBPsuE",
+        "firstReportAt": "2026-12-05T00:08:32.587Z",
+        "reportCount": 6,
+        "representative": {
+          "id": "t8i5y93eswhnsvizx4fpohrm6",
+          "publishedAt": "2026-12-06T17:26:36.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-mustafasuleyman",
+            "name": "Mustafa Suleyman"
+          },
+          "summary": "Mustafa Suleyman 转引 YouTube CEO Neal Mohan 的公告，YouTube 将停止为 100% AI 生成的曲目支付音乐订阅分成，让收益流向真人创作者。同时推出帮助艺人查找并要求下架模仿其嗓音的 AI 歌曲、在推荐中优先真人音乐并减少低质 AI 曲目。",
+          "title": "YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成"
+        },
+        "title": "YouTube宣布AI生成音乐不参与Premium分成"
+      }
+    ],
+    "digest": "YouTube 当地时间 4 日宣布，完全由 AI 生成的音乐不再参与 YouTube Premium 订阅收入分成，上传者无法借此获利；这类内容不会被下架。TechCrunch 称公告未提及切断广告收入，IT之家则报道上传者仍可能通过广告分成获得收入，但需符合平台其他营利政策。\n\n平台同时上线声音模仿检测工具，自动扫描模仿参与计划艺人嗓音的 AI 内容，匹配后艺人可要求下架或保留视频；YouTube 和 YouTube Music 还将在推荐中降权低质 AI 曲目，并给大量使用 AI 制作的歌曲加标签。环球音乐集团称这是重要一步。The Decoder 指出，「完全 AI」的定义仍较为模糊。",
+    "digestUpdatedAt": "2026-12-06T17:50:59.602Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-05T00:08:32.587Z",
+    "heat": [
+      {
+        "heat": 47.3,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 45.9,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 44.6,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 43.4,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.1,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 40.9,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 49.7,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 48.3,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 46.9,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 45.6,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 44.3,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 43,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 41.8,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.6,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 49.2,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 47.8,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 46.4,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 45.1,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 53.8,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 52.3,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 50.8,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 49.3,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 57.8,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 56.2,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 54.6,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 53,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 51.5,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 50.1,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 48.6,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 47.3,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 45.9,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 44.6,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 43.3,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 42.1,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 40.9,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 39.7,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 38.6,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 37.5,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 36.4,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 45.4,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 63.8,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 71.8,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 69.8,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 67.8,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 65.9,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 59,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 57.4,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 53.2,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 46.9,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 45.5,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 44.2,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 43,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 41.7,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 40.6,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 36.9,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 35.9,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 34.8,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 33.8,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 32.9,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 41.8,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 40.6,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 39.5,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 35.9,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 34.9,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 33.9,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 32.9,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 29.5,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 28.7,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 27.8,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 27,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 23.8,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 23.1,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 22.5,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 21.8,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 21.2,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 20.6,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 20,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 19.4,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 18.9,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 18.3,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 17.8,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 17.3,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 16.8,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 16.3,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 15.9,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 15.4,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 15,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 12.1,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成",
+    "latestAt": "2026-12-06T17:26:36.000Z",
+    "latestReport": {
+      "id": "t8i5y93eswhnsvizx4fpohrm6"
+    },
+    "mentions": [],
+    "officialReports": [],
+    "publicId": "0b9e608e-410f-42c5-9d41-3bcfdeb3f2d8",
+    "related": [
+      {
+        "publicId": "64c83a56-c894-4eee-a50f-fe157651ab42",
+        "relation": "related",
+        "title": "Suno公布人类创作变现原则，遭用户反弹"
+      }
+    ],
+    "reportCount": 6,
+    "sourceCount": 6,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "t8i5y93eswhnsvizx4fpohrm6",
+        "publishedAt": "2026-12-06T17:26:36.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-mustafasuleyman",
+          "name": "Mustafa Suleyman"
+        },
+        "summary": "Mustafa Suleyman 转引 YouTube CEO Neal Mohan 的公告，YouTube 将停止为 100% AI 生成的曲目支付音乐订阅分成，让收益流向真人创作者。同时推出帮助艺人查找并要求下架模仿其嗓音的 AI 歌曲、在推荐中优先真人音乐并减少低质 AI 曲目。",
+        "title": "YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成"
+      },
+      {
+        "id": "pmryt7meenbm2j7vc8g1dubym",
+        "publishedAt": "2026-12-06T16:21:15.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "YouTube 宣布将完全 AI 生成的音乐排除在订阅分成之外，并推出针对歌手声音的 likeness 检测工具，此前其已有视频 likeness 检测，新工具供选择加入的艺人标记冒用其声音的欺骗性模仿并要求移除。此举延续 Tidal 和 Deezer 已把大部分全 AI 生成音乐移出版税池的做法，环球音乐首席数字官 Michael Nash 称这是很有意义的一步。",
+        "title": "YouTube 将对全 AI 生成音乐取消订阅分成，并推出歌声 likeness 检测工具"
+      },
+      {
+        "id": "dax8o89dge5xflyge3b7prkvb",
+        "publishedAt": "2026-12-05T22:44:56.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "YouTube 决定把完全 AI 生成的歌曲排除出订阅分成，但这些歌曲可以继续留在平台上。截图显示 YouTube 官方博客发布了题为《在 AI 改变音乐之际我们如何保护和奖励艺术家》的文章，作者是全球录制音乐业务发展负责人 Waleed Diab。",
+        "title": "YouTube 将完全 AI 生成的歌曲排除出订阅分成，但歌曲可继续保留"
+      },
+      {
+        "id": "f1bra9wacqplyry74h709o3u7",
+        "publishedAt": "2026-12-05T18:51:03.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "YouTube 宣布在向艺术家支付订阅收入时排除“完全 AI”生成的音乐，但不会将 AI 音乐从平台下架，此前的处理方式与 Tidal 上月封禁此类曲目的做法一致。此外，YouTube 推出一款工具，供艺术家扫描平台上疑似使用其声音 AI 模拟的歌曲并申请移除，并继续在推荐中优先“人类制作的高质量音乐”。公告未提及切断广告收入。",
+        "title": "YouTube 宣布将“完全 AI”生成曲目排除在订阅分成之外"
+      },
+      {
+        "id": "mbcxjbngwboqkbl7n1lyu9sla",
+        "publishedAt": "2026-12-05T14:01:59.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "YouTube 宣布将「完全 AI」生成的歌曲排除出音乐订阅分成，把更多收益导向人类艺术家，环球音乐集团称这是重要一步。YouTube 同时上线检测工具，自动扫描平台上模仿参与艺术家演唱嗓音的 AI 内容，发现匹配后艺术家可要求下架或保留视频。此外 YouTube 和 YouTube Music 将在推荐中降权低质 AI 曲目，并对大量使用 AI 制作的歌曲加标签，但「完全 AI」的定义较为模糊。",
+        "title": "YouTube 将纯 AI 歌曲排除出音乐订阅分成，并上线歌手声音模仿检测工具"
+      },
+      {
+        "id": "prax5uazyjs2lnlovuhxzry90",
+        "publishedAt": "2026-12-05T00:08:32.587Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "YouTube 当地时间 4 日通过官方博客宣布，完全由 AI 生成的音乐将无法获得 YouTube Premium 订阅收入分成，上传者无法从中获利，但仍可能通过广告分成获得收入。平台还将扩大 AI 仿声识别能力，自动扫描模仿参与计划艺人声音的内容，艺人可要求删除；公司同时向用户开放 Veo 模型生成短视频，并对 AI 生成内容进行标注。",
+        "title": "YouTube 新规：完全 AI 生成的音乐无法参与 Premium 订阅分成"
+      }
+    ],
+    "title": "YouTube 将纯 AI 音乐排除出 Premium 分成",
+    "topics": [
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "Google / Gemini",
+        "slug": "google"
+      },
+      {
+        "name": "政策监管",
+        "slug": "policy"
+      },
+      {
+        "name": "Microsoft / Copilot",
+        "slug": "microsoft"
+      },
+      {
+        "name": "多模态",
+        "slug": "multimodal"
+      },
+      {
+        "name": "AI 视频",
+        "slug": "video"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "YouTube 将纯 AI 音乐排除出 Premium 分成"
+}

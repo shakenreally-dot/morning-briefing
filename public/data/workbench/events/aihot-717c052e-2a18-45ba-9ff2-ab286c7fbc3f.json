@@ -1,0 +1,389 @@
+{
+  "id": "aihot-717c052e-2a18-45ba-9ff2-ab286c7fbc3f",
+  "overview": "SGLang 项目宣布已支持 Qwen4-35B-A3B 在本地设备上推理，千问官方转发确认。据 SGLang 公布的数据，在 cc=1 条件下，解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s。\n\nSGLang 称还实现了 Paged Experts，使 16 GB 显存的 NVIDIA GPU 也能运行该模型，在 16 GB Blackwell 上实测 102 tok/s，并建议搭配 64 GB 主机内存。\n\n千问方面表示，Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next 的 QSA + HC + PLE 架构。上述速度均为 SGLang 自行公布的实测值。",
+  "reports": [
+    {
+      "articleId": "aihot-item-kpfau9nz82dhl4016wab9t01u",
+      "id": "kpfau9nz82dhl4016wab9t01u",
+      "originalUrl": "https://x.com/Alibaba_Qwen/status/2128684188610261276",
+      "publishedAt": "2026-12-04T02:53:54.000Z",
+      "sourceName": "通义千问 / Qwen",
+      "sourceUrl": "https://aihot.news/items/kpfau9nz82dhl4016wab9t01u",
+      "summary": "千问官方转发 SGLang 的支持公告，确认 Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next 的 QSA + HC + PLE 架构，可本地运行。SGLang 在 cc=1 下实测解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s；另通过 Paged Experts 让 16 GB NVIDIA GPU 也能运行，16 GB Blackwell 上达 102 tok/s，建议搭配 64 GB 主机内存。",
+      "title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s"
+    }
+  ],
+  "sourceObservedAt": 1796797735.9146473,
+  "sourceUrl": "https://aihot.news/story/717c052e-2a18-45ba-9ff2-ab286c7fbc3f",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fQR-RHAJ_x-0",
+        "firstReportAt": "2026-12-04T02:53:54.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "kpfau9nz82dhl4016wab9t01u",
+          "publishedAt": "2026-12-04T02:53:54.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-alibaba-qwen",
+            "name": "通义千问 / Qwen"
+          },
+          "summary": "千问官方转发 SGLang 的支持公告，确认 Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next 的 QSA + HC + PLE 架构，可本地运行。SGLang 在 cc=1 下实测解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s；另通过 Paged Experts 让 16 GB NVIDIA GPU 也能运行，16 GB Blackwell 上达 102 tok/s，建议搭配 64 GB 主机内存。",
+          "title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s"
+        },
+        "title": "SGLang支持本地运行Qwen4-35B-A3B"
+      }
+    ],
+    "digest": "SGLang 项目宣布已支持 Qwen4-35B-A3B 在本地设备上推理，千问官方转发确认。据 SGLang 公布的数据，在 cc=1 条件下，解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s。\n\nSGLang 称还实现了 Paged Experts，使 16 GB 显存的 NVIDIA GPU 也能运行该模型，在 16 GB Blackwell 上实测 102 tok/s，并建议搭配 64 GB 主机内存。\n\n千问方面表示，Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next 的 QSA + HC + PLE 架构。上述速度均为 SGLang 自行公布的实测值。",
+    "digestInline": [
+      {
+        "text": "SGLang 项目宣布已支持 "
+      },
+      {
+        "children": [
+          {
+            "text": "Qwen4-35B-A3B"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/qwen-4-35-b-a-3-b"
+      },
+      {
+        "text": " 在本地设备上推理，千问官方转发确认。据 SGLang 公布的数据，在 cc=1 条件下，解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s。\n\nSGLang 称还实现了 Paged Experts，使 16 GB 显存的 NVIDIA GPU 也能运行该模型，在 16 GB Blackwell 上实测 102 tok/s，并建议搭配 64 GB 主机内存。\n\n千问方面表示，Qwen4-35B-A3B 继承 "
+      },
+      {
+        "children": [
+          {
+            "text": "Qwen3.8-Flash-Next"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/qwen-3-8-flash-next"
+      },
+      {
+        "text": " 的 QSA + HC + PLE 架构。上述速度均为 SGLang 自行公布的实测值。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T03:16:19.552Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T02:53:54.000Z",
+    "heat": [
+      {
+        "heat": 9.7,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.8,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s",
+    "latestAt": "2026-12-04T02:53:54.000Z",
+    "latestReport": {
+      "id": "kpfau9nz82dhl4016wab9t01u"
+    },
+    "mentions": [
+      {
+        "href": "/leaderboard/qwen-4-35-b-a-3-b",
+        "names": [
+          "Qwen4 35B A3B"
+        ]
+      },
+      {
+        "href": "/topics/nvidia",
+        "names": [
+          "NVIDIA"
+        ]
+      },
+      {
+        "href": "/leaderboard/qwen-3-8-flash-next",
+        "names": [
+          "Qwen3.8 Flash Next"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "717c052e-2a18-45ba-9ff2-ab286c7fbc3f",
+    "related": [
+      {
+        "publicId": "e086f6c3-bf88-4034-b10b-8db26c5bc0b4",
+        "relation": "related",
+        "title": "千问开源 Qwen4-35B-A3B，vLLM 首日支持"
+      }
+    ],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "kpfau9nz82dhl4016wab9t01u",
+        "publishedAt": "2026-12-04T02:53:54.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-alibaba-qwen",
+          "name": "通义千问 / Qwen"
+        },
+        "summary": "千问官方转发 SGLang 的支持公告，确认 Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next 的 QSA + HC + PLE 架构，可本地运行。SGLang 在 cc=1 下实测解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s；另通过 Paged Experts 让 16 GB NVIDIA GPU 也能运行，16 GB Blackwell 上达 102 tok/s，建议搭配 64 GB 主机内存。",
+        "title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s"
+      }
+    ],
+    "title": "SGLang 支持 Qwen4-35B-A3B 本地运行",
+    "topics": [
+      {
+        "name": "千问 Qwen",
+        "slug": "qwen"
+      },
+      {
+        "name": "端侧 AI",
+        "slug": "on-device"
+      },
+      {
+        "name": "部署工程",
+        "slug": "engineering"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "SGLang 支持 Qwen4-35B-A3B 本地运行"
+}

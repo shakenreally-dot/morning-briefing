@@ -1,0 +1,211 @@
+{
+  "id": "aihot-d672c211-bdc8-41f6-9574-4fb168e284d4",
+  "overview": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。据 Google 介绍，新能力包括把图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节也更清晰。\n\n目前公开的信息只说明这些功能随 Nano Banana 3 在 Google Pics 上线，未提及适用地区、收费或使用额度。",
+  "primaryArticleId": "source-ace4465975f5bdf0ccca",
+  "primaryMedia": {
+    "alt": "Google Pics 中被选中的邀请函文字图层。",
+    "aspect": "landscape",
+    "caption": "Google Pics 邀请函的文字图层编辑演示。画面截自 Google 官方动图。",
+    "captionReviewed": true,
+    "credit": "Google Workspace Updates",
+    "editorialValue": {
+      "information": 2,
+      "placement": "large",
+      "quality": 2,
+      "reason": "图片与报道对象匹配，可补充现场或数据信息。",
+      "relevance": 2
+    },
+    "height": 750,
+    "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9XS4cEMmEYve3q5-D_cmxvx-eaARiVuA2ASAxUGZdIMYSt9FdWxI34og0XlYGNJlDjiJ-i3fGPzAinhPESppm7qKyp5h_ejn-5VYvAGQvu4bGwofQIn_dVUn4p4zYu61YKw9-y8uas7iZGnV5huIa3LQIQ1jkwfgPWXgWPNCVKWw2XnVv3XL4mJwnvNU/s1600/Google%20Pics%20upgrades%20to%20Nano%20Banana%203%20with%20layer%20editing,%20one-click%20image%20tools,%20and%20visual%20inspiration%20-%207122.gif",
+    "kind": "photo",
+    "matchedHeadline": "Google Pics：使用 Nano Banana 3 编辑图层",
+    "rightsLabel": "来源协议授权",
+    "rightsLocator": "Google Workspace Updates 原始演示动图；日报配图取其中一帧。",
+    "rightsUrl": "https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html",
+    "sourceLocator": "Editing a text layer in an invitation from the Google Pics inspiration gallery",
+    "sourceUrl": "https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html",
+    "src": "./media/news/google-pics-text-layer.webp",
+    "width": 1200
+  },
+  "reports": [
+    {
+      "articleId": "aihot-item-sr8negro0jb9ce56he6n94fst",
+      "id": "sr8negro0jb9ce56he6n94fst",
+      "originalUrl": "https://x.com/Google/status/2130408856610054484",
+      "publishedAt": "2026-12-08T21:07:07.000Z",
+      "sourceName": "Google",
+      "sourceUrl": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst",
+      "summary": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+      "title": "Nano Banana 3 开始在 Google Pics 推出"
+    },
+    {
+      "articleId": "source-ace4465975f5bdf0ccca",
+      "id": "source-ace4465975f5bdf0ccca",
+      "originalTitle": "Google Workspace Updates: Google Pics upgrades to Nano Banana 3 with layer editing, one-click image tools, and visual inspiration",
+      "sourceName": "Google Workspace Updates",
+      "sourceUrl": "https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html",
+      "summary": "Google Pics 上线公告",
+      "title": "Google Workspace Updates: Google Pics upgrades to Nano Banana 3 with layer editing, one-click image tools, and visual inspiration"
+    },
+    {
+      "articleId": "source-5f652b6e416eaa91435a",
+      "id": "source-5f652b6e416eaa91435a",
+      "publishedAt": "2026-12-09T05:07:07+08:00",
+      "sourceName": "Google",
+      "sourceUrl": "https://x.com/Google/status/2130408856610054484",
+      "title": "Nano Banana 3 开始在 Google Pics 推出"
+    }
+  ],
+  "sourceObservedAt": 1796797834.5153267,
+  "sourceUrl": "https://aihot.news/story/d672c211-bdc8-41f6-9574-4fb168e284d4",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f1Q2rhbRvoaw",
+        "firstReportAt": "2026-12-08T21:07:07.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "sr8negro0jb9ce56he6n94fst",
+          "publishedAt": "2026-12-08T21:07:07.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-google",
+            "name": "Google"
+          },
+          "summary": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+          "title": "Nano Banana 3 开始在 Google Pics 推出"
+        },
+        "title": "Nano Banana 3 在 Google Pics 推出"
+      }
+    ],
+    "digest": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。据 Google 介绍，新能力包括把图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节也更清晰。\n\n目前公开的信息只说明这些功能随 Nano Banana 3 在 Google Pics 上线，未提及适用地区、收费或使用额度。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Google"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/google"
+      },
+      {
+        "text": " 宣布 Nano Banana 3 开始在 Google Pics 中推出。据 Google 介绍，新能力包括把图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节也更清晰。\n\n目前公开的信息只说明这些功能随 Nano Banana 3 在 Google Pics 上线，未提及适用地区、收费或使用额度。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T21:36:37.042Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T21:07:07.000Z",
+    "heat": [
+      {
+        "heat": 17.8,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.8,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.3,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.9,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.4,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.6,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.1,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 2
+      }
+    ],
+    "latest": "Nano Banana 3 开始在 Google Pics 推出",
+    "latestAt": "2026-12-08T21:07:07.000Z",
+    "latestReport": {
+      "id": "sr8negro0jb9ce56he6n94fst"
+    },
+    "mentions": [
+      {
+        "href": "/topics/google",
+        "names": [
+          "Google"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "d672c211-bdc8-41f6-9574-4fb168e284d4",
+    "related": [
+      {
+        "publicId": "16dd47d6-f3a4-4a35-8b23-0b879de7295f",
+        "relation": "related",
+        "title": "Google 发布 Nano Banana 3，主打分层精准编辑"
+      }
+    ],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "sr8negro0jb9ce56he6n94fst",
+        "publishedAt": "2026-12-08T21:07:07.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google",
+          "name": "Google"
+        },
+        "summary": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+        "title": "Nano Banana 3 开始在 Google Pics 推出"
+      }
+    ],
+    "title": "Nano Banana 3 在 Google Pics 推出",
+    "topics": [
+      {
+        "name": "Google / Gemini",
+        "slug": "google"
+      },
+      {
+        "name": "图像生成",
+        "slug": "image-gen"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 2,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Nano Banana 3 在 Google Pics 推出"
+}

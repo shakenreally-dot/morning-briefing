@@ -1,0 +1,407 @@
+{
+  "id": "aihot-befed63f-d76f-458c-a0fc-6106abd4c0f6",
+  "overview": "OpenRouter 发布 Agent 跨会话记忆设计的实测与教程，用 12 个合成会话、8 个精确问答，在 Claude Haiku 5.5、GPT-6 Luna、DeepSeek V4.1 Flash 三款模型上对比全量历史、摘要笔记、检索、笔记加检索四种方案。\n\nOpenRouter 称，摘要笔记以不到 1% 的 token 追平全量历史；评测还记录了各方案在单次请求成本、出错环节上的差异，并给出优先搭建哪种设计的建议。",
+  "reports": [
+    {
+      "articleId": "aihot-item-g7wvhko57mnad1e9ywaio0he8",
+      "id": "g7wvhko57mnad1e9ywaio0he8",
+      "originalUrl": "https://openrouter.ai/blog/tutorials/agent-memory/",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "sourceName": "OpenRouter：Announcements",
+      "sourceUrl": "https://aihot.news/items/g7wvhko57mnad1e9ywaio0he8",
+      "summary": "OpenRouter 用 12 个合成会话、8 个精确问答和 Claude Haiku 5.5、GPT-6 Luna、DeepSeek V4.1 Flash 三款模型，对比全量历史、摘要笔记、检索、笔记加检索四种记忆设计。",
+      "title": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史"
+    }
+  ],
+  "sourceObservedAt": 1796797753.7515087,
+  "sourceUrl": "https://aihot.news/story/befed63f-d76f-458c-a0fc-6106abd4c0f6",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fF105Vfu7k1I",
+        "firstReportAt": "2026-12-04T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "g7wvhko57mnad1e9ywaio0he8",
+          "publishedAt": "2026-12-04T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-openrouter-announcements",
+            "name": "OpenRouter：Announcements"
+          },
+          "summary": "OpenRouter 用 12 个合成会话、8 个精确问答和 Claude Haiku 5.5、GPT-6 Luna、DeepSeek V4.1 Flash 三款模型，对比全量历史、摘要笔记、检索、笔记加检索四种记忆设计。",
+          "title": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史"
+        },
+        "title": "OpenRouter发布Agent记忆设计评测与最佳实践教程"
+      }
+    ],
+    "digest": "OpenRouter 发布 Agent 跨会话记忆设计的实测与教程，用 12 个合成会话、8 个精确问答，在 Claude Haiku 5.5、GPT-6 Luna、DeepSeek V4.1 Flash 三款模型上对比全量历史、摘要笔记、检索、笔记加检索四种方案。\n\nOpenRouter 称，摘要笔记以不到 1% 的 token 追平全量历史；评测还记录了各方案在单次请求成本、出错环节上的差异，并给出优先搭建哪种设计的建议。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "OpenRouter"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openrouter"
+      },
+      {
+        "text": " 发布 Agent 跨会话记忆设计的实测与教程，用 12 个合成会话、8 个精确问答，在 "
+      },
+      {
+        "children": [
+          {
+            "text": "Claude Haiku 5.5"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/claude-haiku-5-5"
+      },
+      {
+        "text": "、"
+      },
+      {
+        "children": [
+          {
+            "text": "GPT-6 Luna"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/gpt-6-luna"
+      },
+      {
+        "text": "、DeepSeek V4.1 Flash 三款模型上对比全量历史、摘要笔记、检索、笔记加检索四种方案。\n\nOpenRouter 称，摘要笔记以不到 1% 的 token 追平全量历史；评测还记录了各方案在单次请求成本、出错环节上的差异，并给出优先搭建哪种设计的建议。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T00:37:19.669Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 9.7,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史",
+    "latestAt": "2026-12-04T00:00:00.000Z",
+    "latestReport": {
+      "id": "g7wvhko57mnad1e9ywaio0he8"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openrouter",
+        "names": [
+          "OpenRouter"
+        ]
+      },
+      {
+        "href": "/leaderboard/claude-haiku-5-5",
+        "names": [
+          "Claude Haiku 5.5"
+        ]
+      },
+      {
+        "href": "/leaderboard/gpt-6-luna",
+        "names": [
+          "GPT-6 Luna"
+        ]
+      },
+      {
+        "href": "/leaderboard/deepseek-v-4-1-flash",
+        "names": [
+          "DeepSeek V4.1 Flash"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "g7wvhko57mnad1e9ywaio0he8",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openrouter-announcements",
+          "name": "OpenRouter：Announcements"
+        },
+        "summary": "OpenRouter 用 12 个合成会话、8 个精确问答和 Claude Haiku 5.5、GPT-6 Luna、DeepSeek V4.1 Flash 三款模型，对比全量历史、摘要笔记、检索、笔记加检索四种记忆设计。",
+        "title": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史"
+      }
+    ],
+    "publicId": "befed63f-d76f-458c-a0fc-6106abd4c0f6",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "g7wvhko57mnad1e9ywaio0he8",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openrouter-announcements",
+          "name": "OpenRouter：Announcements"
+        },
+        "summary": "OpenRouter 用 12 个合成会话、8 个精确问答和 Claude Haiku 5.5、GPT-6 Luna、DeepSeek V4.1 Flash 三款模型，对比全量历史、摘要笔记、检索、笔记加检索四种记忆设计。",
+        "title": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史"
+      }
+    ],
+    "title": "OpenRouter实测四种Agent记忆设计",
+    "topics": [
+      {
+        "name": "OpenRouter",
+        "slug": "openrouter"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "OpenRouter实测四种Agent记忆设计"
+}

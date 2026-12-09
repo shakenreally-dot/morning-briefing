@@ -1,0 +1,358 @@
+{
+  "id": "aihot-11d2eeee-29ca-4329-a3df-d14554d85b0e",
+  "overview": "OpenAI 总裁格雷格·布罗克曼本周四向员工发送内部备忘录，称公司在 IPO 前将不再把用户数量作为最重要指标，转而以“时间折现收入”作为“北极星”考核指标，周活跃用户数则被视为间接指标。\n\n据彭博社 12 月 5 日报道，这一调整意味着 OpenAI 在上市前把重心放在近期营收增长上，而非用户规模扩张。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ykpqhx2alv7ss0vxgwg92i9ez",
+      "id": "ykpqhx2alv7ss0vxgwg92i9ez",
+      "originalUrl": "https://www.ithome.com/1/037/328.htm",
+      "publishedAt": "2026-12-04T23:11:04.643Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/ykpqhx2alv7ss0vxgwg92i9ez",
+      "summary": "彭博社 12 月 5 日报道，OpenAI 总裁格雷格·布罗克曼本周四向员工发送备忘录，称 IPO 前将不再以用户数量为最重要指标，转而以“时间折现收入”作为“北极星”考核指标，周活跃用户数被视为间接指标。",
+      "title": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标"
+    }
+  ],
+  "sourceObservedAt": 1796797809.958214,
+  "sourceUrl": "https://aihot.news/story/11d2eeee-29ca-4329-a3df-d14554d85b0e",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fB3nugdku4uw",
+        "firstReportAt": "2026-12-04T23:11:04.643Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ykpqhx2alv7ss0vxgwg92i9ez",
+          "publishedAt": "2026-12-04T23:11:04.643Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
+            "name": "IT之家·人工智能"
+          },
+          "summary": "彭博社 12 月 5 日报道，OpenAI 总裁格雷格·布罗克曼本周四向员工发送备忘录，称 IPO 前将不再以用户数量为最重要指标，转而以“时间折现收入”作为“北极星”考核指标，周活跃用户数被视为间接指标。",
+          "title": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标"
+        },
+        "title": "OpenAI总裁布罗克曼发内部备忘录调整IPO前重心"
+      }
+    ],
+    "digest": "OpenAI 总裁格雷格·布罗克曼本周四向员工发送内部备忘录，称公司在 IPO 前将不再把用户数量作为最重要指标，转而以“时间折现收入”作为“北极星”考核指标，周活跃用户数则被视为间接指标。\n\n据彭博社 12 月 5 日报道，这一调整意味着 OpenAI 在上市前把重心放在近期营收增长上，而非用户规模扩张。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": " 总裁格雷格·布罗克曼本周四向员工发送内部备忘录，称公司在 IPO 前将不再把用户数量作为最重要指标，转而以“时间折现收入”作为“北极星”考核指标，周活跃用户数则被视为间接指标。\n\n据彭博社 12 月 5 日报道，这一调整意味着 OpenAI 在上市前把重心放在近期营收增长上，而非用户规模扩张。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T23:30:38.298Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T23:11:04.643Z",
+    "heat": [
+      {
+        "heat": 45.5,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 54.1,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 52.5,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 51,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 49.6,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 48.2,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 46.8,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 45.5,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 44.2,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 42.9,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 41.7,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.5,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 39.3,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 38.2,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 37.1,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 36.1,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 34.1,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 33.1,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 32.1,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 31.2,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 30.3,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 29.5,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 28.6,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 27.8,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 27,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 26.3,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 25.5,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 24.8,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 24.1,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 23.4,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 22.7,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 22.1,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 21.5,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 20.8,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 20.2,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 19.7,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 19.1,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 18.6,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 18,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 17.5,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 17,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 16.5,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 16.1,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 10.7,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标",
+    "latestAt": "2026-12-04T23:11:04.643Z",
+    "latestReport": {
+      "id": "ykpqhx2alv7ss0vxgwg92i9ez"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "11d2eeee-29ca-4329-a3df-d14554d85b0e",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ykpqhx2alv7ss0vxgwg92i9ez",
+        "publishedAt": "2026-12-04T23:11:04.643Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "彭博社 12 月 5 日报道，OpenAI 总裁格雷格·布罗克曼本周四向员工发送备忘录，称 IPO 前将不再以用户数量为最重要指标，转而以“时间折现收入”作为“北极星”考核指标，周活跃用户数被视为间接指标。",
+        "title": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标"
+      }
+    ],
+    "title": "OpenAI IPO前改以营收增长为核心指标",
+    "topics": [
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "OpenAI IPO前改以营收增长为核心指标"
+}

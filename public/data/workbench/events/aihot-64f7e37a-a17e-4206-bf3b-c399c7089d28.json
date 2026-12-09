@@ -1,0 +1,270 @@
+{
+  "id": "aihot-64f7e37a-a17e-4206-bf3b-c399c7089d28",
+  "overview": "Anthropic 发布对开放标准 Workload Authorization Grant（WAG）的支持。该标准基于 OAuth，由 Anthropic 发起并联合编写，让每个 Agent 获得各自独立的短期凭证，而非共享 API key 或服务账号；系统可识别调用方、追踪操作，并只授予所需权限。Anthropic 称，任何智能体平台、MCP 服务器、API 或身份提供商都可采用该标准。\n\nWAG 目前已在 Claude Tag 中进入公开测试，在 Claude Managed Agents 中进入私有测试，覆盖托管和自托管部署；Claude Managed Agents 需申请访问权限。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ttxiligsnk8luvitiyx1l94lp",
+      "id": "ttxiligsnk8luvitiyx1l94lp",
+      "originalUrl": "https://x.com/ClaudeDevs/status/2130359354142474590",
+      "publishedAt": "2026-12-08T17:50:24.000Z",
+      "sourceName": "Claude Devs",
+      "sourceUrl": "https://aihot.news/items/ttxiligsnk8luvitiyx1l94lp",
+      "summary": "WAG 基于 OAuth 构建。任何智能体平台、MCP 服务器、API 或身份提供商都可以采用它。\n\n了解更多：https://claude.com/blog/workload-authorization-grant",
+      "title": "WAG 基于 OAuth 构建"
+    },
+    {
+      "articleId": "aihot-item-zu127blqxcb6le8idl63epiqc",
+      "id": "zu127blqxcb6le8idl63epiqc",
+      "originalUrl": "https://x.com/ClaudeDevs/status/2130359352934773075",
+      "publishedAt": "2026-12-08T17:50:24.000Z",
+      "sourceName": "Claude Devs",
+      "sourceUrl": "https://aihot.news/items/zu127blqxcb6le8idl63epiqc",
+      "summary": "WAG 为每个智能体发放各自独立的短期凭证，而非共享 API key 或服务账号。\n\n系统可以准确识别是哪个智能体在调用、追踪其操作，并且只授予其所需的访问权限。",
+      "title": "Claude 为每个智能体发放独立短期凭证"
+    },
+    {
+      "articleId": "aihot-item-dsx7cbwb830gzs0dr2ynon0tx",
+      "id": "dsx7cbwb830gzs0dr2ynon0tx",
+      "originalUrl": "https://x.com/ClaudeDevs/status/2130359349377986909",
+      "publishedAt": "2026-12-08T17:50:23.000Z",
+      "sourceName": "Claude Devs",
+      "sourceUrl": "https://aihot.news/items/dsx7cbwb830gzs0dr2ynon0tx",
+      "summary": "Claude Managed Agents 和 Claude Tag 现已支持 Workload Authorization Grants（WAG）测试版。\n\nWAG 是一项开放标准，由 Anthropic 发起并联合编写，可让智能体以自身身份安全访问系统。\n\nhttps://claude.com/blog/workload-authorization-grant",
+      "title": "Claude 智能体支持 WAG 身份授权"
+    },
+    {
+      "articleId": "aihot-item-a1kcx3a3tk5qpwhhggqxzm6tq",
+      "id": "a1kcx3a3tk5qpwhhggqxzm6tq",
+      "originalUrl": "https://claude.com/blog/workload-authorization-grant",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sourceName": "Claude：Blog",
+      "sourceUrl": "https://aihot.news/items/a1kcx3a3tk5qpwhhggqxzm6tq",
+      "summary": "Anthropic 发布对开放标准 Workload Authorization Grant（WAG）的支持，该标准基于 OAuth，让每个 Agent 拥有可追溯的短期凭证和按权限限定的访问，无需共享 API key。",
+      "title": "Anthropic 推出开放标准 Workload Authorization Grant，让 Agent 以独立身份安全访问系统"
+    }
+  ],
+  "sourceObservedAt": 1796797600.0227473,
+  "sourceUrl": "https://aihot.news/story/64f7e37a-a17e-4206-bf3b-c399c7089d28",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f9itCxAfNwgk",
+        "firstReportAt": "2026-12-08T00:00:00.000Z",
+        "reportCount": 4,
+        "representative": {
+          "id": "a1kcx3a3tk5qpwhhggqxzm6tq",
+          "publishedAt": "2026-12-08T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-claude-blog",
+            "name": "Claude：Blog"
+          },
+          "summary": "Anthropic 发布对开放标准 Workload Authorization Grant（WAG）的支持，该标准基于 OAuth，让每个 Agent 拥有可追溯的短期凭证和按权限限定的访问，无需共享 API key。",
+          "title": "Anthropic 推出开放标准 Workload Authorization Grant，让 Agent 以独立身份安全访问系统"
+        },
+        "title": "Anthropic推出WAG开放标准支持"
+      }
+    ],
+    "digest": "Anthropic 发布对开放标准 Workload Authorization Grant（WAG）的支持。该标准基于 OAuth，由 Anthropic 发起并联合编写，让每个 Agent 获得各自独立的短期凭证，而非共享 API key 或服务账号；系统可识别调用方、追踪操作，并只授予所需权限。Anthropic 称，任何智能体平台、MCP 服务器、API 或身份提供商都可采用该标准。\n\nWAG 目前已在 Claude Tag 中进入公开测试，在 Claude Managed Agents 中进入私有测试，覆盖托管和自托管部署；Claude Managed Agents 需申请访问权限。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 发布对开放标准 Workload Authorization Grant（WAG）的支持。该标准基于 OAuth，由 Anthropic 发起并联合编写，让每个 Agent 获得各自独立的短期凭证，而非共享 API key 或服务账号；系统可识别调用方、追踪操作，并只授予所需权限。Anthropic 称，任何智能体平台、MCP 服务器、API 或身份提供商都可采用该标准。\n\nWAG 目前已在 Claude Tag 中进入公开测试，在 Claude Managed Agents 中进入私有测试，覆盖托管和自托管部署；Claude Managed Agents 需申请访问权限。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T17:57:24.487Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 10,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 19.5,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.9,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.4,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.8,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 37.1,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 36,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 33,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 32.1,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 31.2,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 30.3,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 4
+      }
+    ],
+    "latest": "WAG 基于 OAuth 构建",
+    "latestAt": "2026-12-08T17:50:24.000Z",
+    "latestReport": {
+      "id": "ttxiligsnk8luvitiyx1l94lp"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "a1kcx3a3tk5qpwhhggqxzm6tq",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-blog",
+          "name": "Claude：Blog"
+        },
+        "summary": "Anthropic 发布对开放标准 Workload Authorization Grant（WAG）的支持，该标准基于 OAuth，让每个 Agent 拥有可追溯的短期凭证和按权限限定的访问，无需共享 API key。",
+        "title": "Anthropic 推出开放标准 Workload Authorization Grant，让 Agent 以独立身份安全访问系统"
+      }
+    ],
+    "publicId": "64f7e37a-a17e-4206-bf3b-c399c7089d28",
+    "related": [],
+    "reportCount": 4,
+    "sourceCount": 2,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ttxiligsnk8luvitiyx1l94lp",
+        "publishedAt": "2026-12-08T17:50:24.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-claudedevs",
+          "name": "Claude Devs"
+        },
+        "summary": "WAG 基于 OAuth 构建。任何智能体平台、MCP 服务器、API 或身份提供商都可以采用它。\n\n了解更多：https://claude.com/blog/workload-authorization-grant",
+        "title": "WAG 基于 OAuth 构建"
+      },
+      {
+        "id": "zu127blqxcb6le8idl63epiqc",
+        "publishedAt": "2026-12-08T17:50:24.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-claudedevs",
+          "name": "Claude Devs"
+        },
+        "summary": "WAG 为每个智能体发放各自独立的短期凭证，而非共享 API key 或服务账号。\n\n系统可以准确识别是哪个智能体在调用、追踪其操作，并且只授予其所需的访问权限。",
+        "title": "Claude 为每个智能体发放独立短期凭证"
+      },
+      {
+        "id": "dsx7cbwb830gzs0dr2ynon0tx",
+        "publishedAt": "2026-12-08T17:50:23.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-claudedevs",
+          "name": "Claude Devs"
+        },
+        "summary": "Claude Managed Agents 和 Claude Tag 现已支持 Workload Authorization Grants（WAG）测试版。\n\nWAG 是一项开放标准，由 Anthropic 发起并联合编写，可让智能体以自身身份安全访问系统。\n\nhttps://claude.com/blog/workload-authorization-grant",
+        "title": "Claude 智能体支持 WAG 身份授权"
+      },
+      {
+        "id": "a1kcx3a3tk5qpwhhggqxzm6tq",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-blog",
+          "name": "Claude：Blog"
+        },
+        "summary": "Anthropic 发布对开放标准 Workload Authorization Grant（WAG）的支持，该标准基于 OAuth，让每个 Agent 拥有可追溯的短期凭证和按权限限定的访问，无需共享 API key。",
+        "title": "Anthropic 推出开放标准 Workload Authorization Grant，让 Agent 以独立身份安全访问系统"
+      }
+    ],
+    "title": "Anthropic 推出 WAG 开放标准，让 Agent 拥有独立身份",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "MCP 与工具调用",
+        "slug": "mcp"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 4,
+      "rank": null,
+      "recentReports24h": 3
+    }
+  },
+  "title": "Anthropic 推出 WAG 开放标准，让 Agent 拥有独立身份"
+}

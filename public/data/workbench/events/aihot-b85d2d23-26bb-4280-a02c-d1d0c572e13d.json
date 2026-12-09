@@ -1,0 +1,596 @@
+{
+  "id": "aihot-b85d2d23-26bb-4280-a02c-d1d0c572e13d",
+  "overview": "Google Gemini 先于 11 月 20 日太平洋时间上午 11:30 在 Discord 活动中由团队成员直播演示 Tasks in Gemini，称该功能可在后台运行、由用户指挥，处理大型项目、持续性工作流和日常琐事。\n\n12 月 3 日，Gemini 宣布将 Tasks 免费向 190 个国家和地区的数亿更多符合条件的用户开放，并引导用户试用、反馈使用方式。免费开放范围限于“符合条件的用户”，并非所有用户。\n\n同日，Google Labs 副总裁 Josh Woodward 称该能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展而来；他建议用户把任务交给 Gemini 在后台充当个人助理。直播演示的实际效果及开放后的使用反馈尚未披露。",
+  "reports": [
+    {
+      "articleId": "aihot-item-rwk3pz40azp5tgk42sevckodh",
+      "id": "rwk3pz40azp5tgk42sevckodh",
+      "originalUrl": "https://x.com/joshwoodward/status/2128229982975689048",
+      "publishedAt": "2026-12-02T20:49:03.000Z",
+      "sourceName": "Josh Woodward",
+      "sourceUrl": "https://aihot.news/items/rwk3pz40azp5tgk42sevckodh",
+      "summary": "Google Labs VP Josh Woodward 宣布 Gemini 的任务代办能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展到 184 个。他表示多数人仍把 AI 当问答机器，建议把任务交给 Gemini 在后台充当个人助理以省时省钱。",
+      "title": "Gemini 任务代办功能免费扩展至 184 个国家和地区"
+    },
+    {
+      "articleId": "aihot-item-io26na1pimy2ll8tromq9tbzg",
+      "id": "io26na1pimy2ll8tromq9tbzg",
+      "originalUrl": "https://x.com/GeminiApp/status/2128202877047046287",
+      "publishedAt": "2026-12-02T19:01:20.000Z",
+      "sourceName": "Gemini",
+      "sourceUrl": "https://aihot.news/items/io26na1pimy2ll8tromq9tbzg",
+      "summary": "今天就试一试，并在回复中告诉我们你是如何使用它的。\n\n有关如何在 Gemini 中管理任务及可用性的更多信息：https://support.google.com/gemini/answer/17094507",
+      "title": "Gemini 任务管理功能使用说明"
+    },
+    {
+      "articleId": "aihot-item-od3z0h99jn4kncotw000docpe",
+      "id": "od3z0h99jn4kncotw000docpe",
+      "originalUrl": "https://x.com/GeminiApp/status/2128202754875441383",
+      "publishedAt": "2026-12-02T19:00:51.000Z",
+      "sourceName": "Gemini",
+      "sourceUrl": "https://aihot.news/items/od3z0h99jn4kncotw000docpe",
+      "summary": "Google Gemini 宣布免费向 190 个国家和地区的数亿更多符合条件的用户开放 Tasks 功能。Tasks 让 Gemini 在用户指导下于后台完成任务，帮助节省时间和金钱。",
+      "title": "Gemini 免费向 190 个国家和地区的更多用户开放 Tasks 功能"
+    },
+    {
+      "articleId": "aihot-item-l86b6fl09pd899xt777ht5pb8",
+      "id": "l86b6fl09pd899xt777ht5pb8",
+      "originalUrl": "https://x.com/GeminiApp/status/2123560288670871751",
+      "publishedAt": "2026-11-19T23:33:21.000Z",
+      "sourceName": "Gemini",
+      "sourceUrl": "https://aihot.news/items/l86b6fl09pd899xt777ht5pb8",
+      "summary": "让 Gemini 中的 Tasks 帮你搞定待办清单。\n\n在我们的下一场 Gemini Discord 活动中，团队成员将演示 Tasks in Gemini 如何帮你处理大型项目、持续性工作流和日常琐事——全部在后台运行，并由你指挥。\n\n👉 加入 Discord 观看直播：http://discord.gg/gemini\n📅 明天，11 月 20 日太平洋时间上午 11:30",
+      "title": "Gemini Tasks 直播演示待办管理"
+    }
+  ],
+  "sourceObservedAt": 1796797830.669855,
+  "sourceUrl": "https://aihot.news/story/b85d2d23-26bb-4280-a02c-d1d0c572e13d",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fupZE51FWj3k",
+        "firstReportAt": "2026-12-02T19:00:51.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "rwk3pz40azp5tgk42sevckodh",
+          "publishedAt": "2026-12-02T20:49:03.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-josh-woodward",
+            "name": "Josh Woodward"
+          },
+          "summary": "Google Labs VP Josh Woodward 宣布 Gemini 的任务代办能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展到 184 个。他表示多数人仍把 AI 当问答机器，建议把任务交给 Gemini 在后台充当个人助理以省时省钱。",
+          "title": "Gemini 任务代办功能免费扩展至 184 个国家和地区"
+        },
+        "title": "Gemini任务管理功能上线"
+      },
+      {
+        "factId": "fV_7i17yPBbo",
+        "firstReportAt": "2026-11-19T23:33:21.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "l86b6fl09pd899xt777ht5pb8",
+          "publishedAt": "2026-11-19T23:33:21.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-geminiapp",
+            "name": "Gemini"
+          },
+          "summary": "让 Gemini 中的 Tasks 帮你搞定待办清单。\n\n在我们的下一场 Gemini Discord 活动中，团队成员将演示 Tasks in Gemini 如何帮你处理大型项目、持续性工作流和日常琐事——全部在后台运行，并由你指挥。\n\n👉 加入 Discord 观看直播：http://discord.gg/gemini\n📅 明天，11 月 20 日太平洋时间上午 11:30",
+          "title": "Gemini Tasks 直播演示待办管理"
+        },
+        "title": "Gemini Tasks功能演示活动预告"
+      }
+    ],
+    "digest": "Google Gemini 先于 11 月 20 日太平洋时间上午 11:30 在 Discord 活动中由团队成员直播演示 Tasks in Gemini，称该功能可在后台运行、由用户指挥，处理大型项目、持续性工作流和日常琐事。\n\n12 月 3 日，Gemini 宣布将 Tasks 免费向 190 个国家和地区的数亿更多符合条件的用户开放，并引导用户试用、反馈使用方式。免费开放范围限于“符合条件的用户”，并非所有用户。\n\n同日，Google Labs 副总裁 Josh Woodward 称该能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展而来；他建议用户把任务交给 Gemini 在后台充当个人助理。直播演示的实际效果及开放后的使用反馈尚未披露。",
+    "digestInline": [
+      {
+        "text": "Google "
+      },
+      {
+        "children": [
+          {
+            "text": "Gemini"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/google"
+      },
+      {
+        "text": " 先于 11 月 20 日太平洋时间上午 11:30 在 Discord 活动中由团队成员直播演示 Tasks in Gemini，称该功能可在后台运行、由用户指挥，处理大型项目、持续性工作流和日常琐事。\n\n12 月 3 日，Gemini 宣布将 Tasks 免费向 190 个国家和地区的数亿更多符合条件的用户开放，并引导用户试用、反馈使用方式。免费开放范围限于“符合条件的用户”，并非所有用户。\n\n同日，Google Labs 副总裁 Josh Woodward 称该能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展而来；他建议用户把任务交给 Gemini 在后台充当个人助理。直播演示的实际效果及开放后的使用反馈尚未披露。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-02T20:51:58.373Z",
+    "excerpt": null,
+    "firstReportAt": "2026-11-19T23:33:21.000Z",
+    "heat": [
+      {
+        "heat": 19.7,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 19.6,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 19.1,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.5,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.5,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.5,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.6,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.1,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.7,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.3,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.9,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.5,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.1,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.7,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.4,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.3,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.7,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.4,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.1,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.8,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.6,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.1,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.6,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.1,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.6,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.1,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.6,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.2,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.8,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.3,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.9,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.5,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.1,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.8,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.4,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.1,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.4,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.8,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Gemini 任务代办功能免费扩展至 184 个国家和地区",
+    "latestAt": "2026-12-02T20:49:03.000Z",
+    "latestReport": {
+      "id": "rwk3pz40azp5tgk42sevckodh"
+    },
+    "mentions": [
+      {
+        "href": "/topics/google",
+        "names": [
+          "Google",
+          "Gemini"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "b85d2d23-26bb-4280-a02c-d1d0c572e13d",
+    "related": [
+      {
+        "publicId": "2ff1f46f-7e98-4965-a5b2-87329632ca5d",
+        "relation": "related",
+        "title": "Google 发布 Gemini 4 Hydrogen，Tasks 免费开放六国"
+      }
+    ],
+    "reportCount": 4,
+    "sourceCount": 2,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "rwk3pz40azp5tgk42sevckodh",
+        "publishedAt": "2026-12-02T20:49:03.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-josh-woodward",
+          "name": "Josh Woodward"
+        },
+        "summary": "Google Labs VP Josh Woodward 宣布 Gemini 的任务代办能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展到 184 个。他表示多数人仍把 AI 当问答机器，建议把任务交给 Gemini 在后台充当个人助理以省时省钱。",
+        "title": "Gemini 任务代办功能免费扩展至 184 个国家和地区"
+      },
+      {
+        "id": "io26na1pimy2ll8tromq9tbzg",
+        "publishedAt": "2026-12-02T19:01:20.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-geminiapp",
+          "name": "Gemini"
+        },
+        "summary": "今天就试一试，并在回复中告诉我们你是如何使用它的。\n\n有关如何在 Gemini 中管理任务及可用性的更多信息：https://support.google.com/gemini/answer/17094507",
+        "title": "Gemini 任务管理功能使用说明"
+      },
+      {
+        "id": "od3z0h99jn4kncotw000docpe",
+        "publishedAt": "2026-12-02T19:00:51.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-geminiapp",
+          "name": "Gemini"
+        },
+        "summary": "Google Gemini 宣布免费向 190 个国家和地区的数亿更多符合条件的用户开放 Tasks 功能。Tasks 让 Gemini 在用户指导下于后台完成任务，帮助节省时间和金钱。",
+        "title": "Gemini 免费向 190 个国家和地区的更多用户开放 Tasks 功能"
+      },
+      {
+        "id": "l86b6fl09pd899xt777ht5pb8",
+        "publishedAt": "2026-11-19T23:33:21.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-geminiapp",
+          "name": "Gemini"
+        },
+        "summary": "让 Gemini 中的 Tasks 帮你搞定待办清单。\n\n在我们的下一场 Gemini Discord 活动中，团队成员将演示 Tasks in Gemini 如何帮你处理大型项目、持续性工作流和日常琐事——全部在后台运行，并由你指挥。\n\n👉 加入 Discord 观看直播：http://discord.gg/gemini\n📅 明天，11 月 20 日太平洋时间上午 11:30",
+        "title": "Gemini Tasks 直播演示待办管理"
+      }
+    ],
+    "title": "Gemini Tasks 直播演示后免费开放多国",
+    "topics": [
+      {
+        "name": "Google / Gemini",
+        "slug": "google"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Gemini Tasks 直播演示后免费开放多国"
+}

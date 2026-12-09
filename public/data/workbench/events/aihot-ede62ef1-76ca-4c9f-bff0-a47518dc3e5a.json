@@ -1,0 +1,166 @@
+{
+  "id": "aihot-ede62ef1-76ca-4c9f-bff0-a47518dc3e5a",
+  "overview": "Krea 宣布 Google DeepMind 的 Nano Banana 3 已上线其平台，用户现已可试用。\n\nKrea 官方列出的能力包括：SOTA 级角色一致性、带可编辑文本的分层 SVG、精确 HEX 色值控制，以及放大至 8K。这些能力描述来自 Krea 的说法。",
+  "reports": [
+    {
+      "articleId": "aihot-item-er50u20aghqjdln8tb5i4j1qc",
+      "id": "er50u20aghqjdln8tb5i4j1qc",
+      "originalUrl": "https://x.com/krea_ai/status/2130429729446797552",
+      "publishedAt": "2026-12-08T22:30:03.000Z",
+      "sourceName": "Krea AI",
+      "sourceUrl": "https://aihot.news/items/er50u20aghqjdln8tb5i4j1qc",
+      "summary": "Krea 宣布 Google DeepMind 的 Nano Banana 3 已上线其平台。官方列出的能力包括 SOTA 级角色一致性、带可编辑文本的分层 SVG、精确 HEX 色值控制以及放大至 8K，用户现已可试用。",
+      "title": "Google DeepMind 的 Nano Banana 3 上线 Krea 平台"
+    }
+  ],
+  "sourceObservedAt": 1796797590.4446096,
+  "sourceUrl": "https://aihot.news/story/ede62ef1-76ca-4c9f-bff0-a47518dc3e5a",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fwE3aGpGTzvs",
+        "firstReportAt": "2026-12-08T22:30:03.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "er50u20aghqjdln8tb5i4j1qc",
+          "publishedAt": "2026-12-08T22:30:03.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-krea",
+            "name": "Krea AI"
+          },
+          "summary": "Krea 宣布 Google DeepMind 的 Nano Banana 3 已上线其平台。官方列出的能力包括 SOTA 级角色一致性、带可编辑文本的分层 SVG、精确 HEX 色值控制以及放大至 8K，用户现已可试用。",
+          "title": "Google DeepMind 的 Nano Banana 3 上线 Krea 平台"
+        },
+        "title": "Krea上线Nano Banana 3模型"
+      }
+    ],
+    "digest": "Krea 宣布 Google DeepMind 的 Nano Banana 3 已上线其平台，用户现已可试用。\n\nKrea 官方列出的能力包括：SOTA 级角色一致性、带可编辑文本的分层 SVG、精确 HEX 色值控制，以及放大至 8K。这些能力描述来自 Krea 的说法。",
+    "digestInline": [
+      {
+        "text": "Krea 宣布 "
+      },
+      {
+        "children": [
+          {
+            "text": "Google DeepMind"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/google"
+      },
+      {
+        "text": " 的 Nano Banana 3 已上线其平台，用户现已可试用。\n\nKrea 官方列出的能力包括：SOTA 级角色一致性、带可编辑文本的分层 SVG、精确 HEX 色值控制，以及放大至 8K。这些能力描述来自 Krea 的说法。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T22:36:07.121Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T22:30:03.000Z",
+    "heat": [
+      {
+        "heat": 9.9,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.6,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Google DeepMind 的 Nano Banana 3 上线 Krea 平台",
+    "latestAt": "2026-12-08T22:30:03.000Z",
+    "latestReport": {
+      "id": "er50u20aghqjdln8tb5i4j1qc"
+    },
+    "mentions": [
+      {
+        "href": "/topics/google",
+        "names": [
+          "Google DeepMind"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "ede62ef1-76ca-4c9f-bff0-a47518dc3e5a",
+    "related": [
+      {
+        "publicId": "16dd47d6-f3a4-4a35-8b23-0b879de7295f",
+        "relation": "related",
+        "title": "Google 发布 Nano Banana 3，主打分层精准编辑"
+      }
+    ],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "er50u20aghqjdln8tb5i4j1qc",
+        "publishedAt": "2026-12-08T22:30:03.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-krea",
+          "name": "Krea AI"
+        },
+        "summary": "Krea 宣布 Google DeepMind 的 Nano Banana 3 已上线其平台。官方列出的能力包括 SOTA 级角色一致性、带可编辑文本的分层 SVG、精确 HEX 色值控制以及放大至 8K，用户现已可试用。",
+        "title": "Google DeepMind 的 Nano Banana 3 上线 Krea 平台"
+      }
+    ],
+    "title": "Krea上线Nano Banana 3模型",
+    "topics": [
+      {
+        "name": "Google / Gemini",
+        "slug": "google"
+      },
+      {
+        "name": "图像生成",
+        "slug": "image-gen"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Krea上线Nano Banana 3模型"
+}

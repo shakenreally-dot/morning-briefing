@@ -1,0 +1,217 @@
+{
+  "id": "aihot-c21bcb10-8475-42e9-a603-e2bfa4f036c4",
+  "overview": "英国 AI Security Institute（AISI）在三个新增网络靶场中评测开源权重模型 Kimi K3.1 Pro，发现其网络攻防表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。AISI 称，最新结果显示两者差距总体保持，但公开可用模型的网络能力水平有所上升。\n\n评测条件有限制：所有运行都在无互联网访问的隔离环境中进行；Claude Mythos 5 是在关闭系统级防护的情况下评测的，以测量其最大能力。",
+  "reports": [
+    {
+      "articleId": "aihot-item-cnke140kohg990jnaiicqriyo",
+      "id": "cnke140kohg990jnaiicqriyo",
+      "originalUrl": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "publishedAt": "2026-12-07T23:00:00.000Z",
+      "sourceName": "英国 AI Security Institute：Blog",
+      "sourceUrl": "https://aihot.news/items/cnke140kohg990jnaiicqriyo",
+      "summary": "英国 AI Security Institute 在三个新增网络靶场评测开源权重模型 Kimi K3.1 Pro，发现其表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。",
+      "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5"
+    }
+  ],
+  "sourceObservedAt": 1796797605.9592743,
+  "sourceUrl": "https://aihot.news/story/c21bcb10-8475-42e9-a603-e2bfa4f036c4",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f4Sz8Ci00umE",
+        "firstReportAt": "2026-12-07T23:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "cnke140kohg990jnaiicqriyo",
+          "publishedAt": "2026-12-07T23:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-aisi-blog",
+            "name": "英国 AI Security Institute：Blog"
+          },
+          "summary": "英国 AI Security Institute 在三个新增网络靶场评测开源权重模型 Kimi K3.1 Pro，发现其表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。",
+          "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5"
+        },
+        "title": "AISI发布新网络靶场评测结果"
+      }
+    ],
+    "digest": "英国 AI Security Institute（AISI）在三个新增网络靶场中评测开源权重模型 Kimi K3.1 Pro，发现其网络攻防表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。AISI 称，最新结果显示两者差距总体保持，但公开可用模型的网络能力水平有所上升。\n\n评测条件有限制：所有运行都在无互联网访问的隔离环境中进行；Claude Mythos 5 是在关闭系统级防护的情况下评测的，以测量其最大能力。",
+    "digestInline": [
+      {
+        "text": "英国 AI Security Institute（AISI）在三个新增网络靶场中评测开源权重模型 "
+      },
+      {
+        "children": [
+          {
+            "text": "Kimi K3.1 Pro"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/kimi-k-3-1-pro"
+      },
+      {
+        "text": "，发现其网络攻防表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。AISI 称，最新结果显示两者差距总体保持，但公开可用模型的网络能力水平有所上升。\n\n评测条件有限制：所有运行都在无互联网访问的隔离环境中进行；Claude Mythos 5 是在关闭系统级防护的情况下评测的，以测量其最大能力。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T16:07:00.338Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-07T23:00:00.000Z",
+    "heat": [
+      {
+        "heat": 5.9,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 15.6,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.1,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.7,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.3,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.9,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.5,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.1,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.7,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.4,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.3,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 2
+      }
+    ],
+    "latest": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5",
+    "latestAt": "2026-12-07T23:00:00.000Z",
+    "latestReport": {
+      "id": "cnke140kohg990jnaiicqriyo"
+    },
+    "mentions": [
+      {
+        "href": "/leaderboard/kimi-k-3-1-pro",
+        "names": [
+          "Kimi K3.1 Pro"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "cnke140kohg990jnaiicqriyo",
+        "publishedAt": "2026-12-07T23:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-aisi-blog",
+          "name": "英国 AI Security Institute：Blog"
+        },
+        "summary": "英国 AI Security Institute 在三个新增网络靶场评测开源权重模型 Kimi K3.1 Pro，发现其表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。",
+        "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5"
+      }
+    ],
+    "publicId": "c21bcb10-8475-42e9-a603-e2bfa4f036c4",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "cnke140kohg990jnaiicqriyo",
+        "publishedAt": "2026-12-07T23:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-aisi-blog",
+          "name": "英国 AI Security Institute：Blog"
+        },
+        "summary": "英国 AI Security Institute 在三个新增网络靶场评测开源权重模型 Kimi K3.1 Pro，发现其表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。",
+        "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5"
+      }
+    ],
+    "title": "AISI 新靶场评测：Kimi K3.1 Pro 网络攻防接近 Claude Mythos 5",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "月之暗面 / Kimi",
+        "slug": "kimi"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 2,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "AISI 新靶场评测：Kimi K3.1 Pro 网络攻防接近 Claude Mythos 5"
+}

@@ -1,0 +1,347 @@
+{
+  "id": "aihot-d7df498b-22be-4c46-b508-9c9abd2be5fd",
+  "overview": "星系研究博士生 Nolan Koblischke 让 Anthropic 的 Claude Fable 5.2 寻找太阳系“第九行星”。Claude 没有找到第九行星，但自行编写了叠加天文图像的软件，在 NASA TESS 望远镜的公开图像中不到五小时发现了一个异常明亮的候选天体，并在可追溯至 2010 年的图像中再次找到它。Anthropic 称，另一台望远镜随后在 Claude 预测的位置精确找到了该天体。\n\n据 Rohan Paul 转引 Anthropic 的内容，Koblischke 只用了 1 条提示词，要求 Claude 寻找第九行星，或退而求其次寻找绝对星等亮于 4.5、约 500 公里或更大的矮行星候选；Claude 把大部分精力花在去除星光上，并用植入真实图像的假天体验证方法。该候选体估计直径 700–900 公里，约为冥王星的三分之一，在已知矮行星及候选体中排名第 20 位左右；转引内容还称，它也在 11 月被 MIT 团队并行找到。IT之家称，Claude 自行选定了银河系北部的搜索区域，该天体在 2019 年 TESS 图像和最早 2010 年的 Pan-STARRS 图像中已有踪迹。上述结果来自 Anthropic Research 的一手发布，候选体尚待进一步确认。",
+  "reports": [
+    {
+      "articleId": "aihot-item-mtflv6a0v4v4ryy8apylfv8ft",
+      "id": "mtflv6a0v4v4ryy8apylfv8ft",
+      "originalUrl": "https://www.ithome.com/1/039/038.htm",
+      "publishedAt": "2026-12-09T02:11:00.570Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/mtflv6a0v4v4ryy8apylfv8ft",
+      "summary": "多伦多大学博士生 Nolan Koblischke 利用 Anthropic 的 Claude 在公开望远镜图像中发现一颗潜在矮行星，用时不到五个小时。Claude 自行编写了移位叠加软件处理 TESS 图像，并自选了银河系北部搜索区域；该天体宽度约为冥王星三分之一，此前在 2019 年 TESS 图像和最早 2010 年的 Pan-STARRS 图像中已有踪迹。",
+      "title": "博士生用 Claude 在公开天文影像中发现潜在矮行星"
+    },
+    {
+      "articleId": "aihot-item-jetv5skiiqlbs9cnszf9wzrlb",
+      "id": "jetv5skiiqlbs9cnszf9wzrlb",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2130440395989680339",
+      "publishedAt": "2026-12-08T23:12:26.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/jetv5skiiqlbs9cnszf9wzrlb",
+      "summary": "Rohan Paul 转引 Anthropic 的内容称，多伦多大学天体物理博士生 Nolan Koblischke 用 Claude 在公开望远镜数据中发现一个新的矮行星候选。作者称 Claude 只用不到 5 小时和 1 条提示词，要求找 Planet 9 或退而求其次找绝对星等亮于 4.5、约 500 km 或更大的矮行星候选；搜索前 Claude 自己编写 shift-and-stack 软件，把大部分精力花在去除星光上，并用植入真实图像的假天体验证方法。引用内容补充，海王星外 500 km 以上的天体此前只发现几十个，该候选也在 11 月被 MIT 团队并行找到。",
+      "title": "Rohan Paul 引述 Anthropic：Claude 用不到 5 小时在海王星外望远镜数据中发现矮行星候选"
+    },
+    {
+      "articleId": "aihot-item-w6yxly7gdgad0oy1ivp6p0xhz",
+      "id": "w6yxly7gdgad0oy1ivp6p0xhz",
+      "originalUrl": "https://x.com/AnthropicAI/status/2130380802764746820",
+      "publishedAt": "2026-12-08T19:15:38.000Z",
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://aihot.news/items/w6yxly7gdgad0oy1ivp6p0xhz",
+      "summary": "Claude 没有找到第九行星，但在五小时内，它确实在 NASA 望远镜 TESS 的图像中发现了一个异常明亮的候选天体，随后又在可追溯至 2010 年的图像中再次找到了它。另一台望远镜随后在 Claude 预测的位置精确找到了该天体。",
+      "title": "Claude 五小时内找到极亮候选天体"
+    },
+    {
+      "articleId": "aihot-item-z8nv4ur0l4080quhg24zzta2m",
+      "id": "z8nv4ur0l4080quhg24zzta2m",
+      "originalUrl": "https://x.com/AnthropicAI/status/2130380798281068685",
+      "publishedAt": "2026-12-08T19:15:37.000Z",
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://aihot.news/items/z8nv4ur0l4080quhg24zzta2m",
+      "summary": "@astro_nolan 让 Claude Fable 5.2 寻找太阳系中可能存在的第九行星。为此，Claude 自己编写软件，将大量天文图像叠加在一起，以便让微弱的天体显现出来。",
+      "title": "Claude 搜寻太阳系第九行星"
+    },
+    {
+      "articleId": "aihot-item-rx0421azgt3lv3fihd9nmwz6w",
+      "id": "rx0421azgt3lv3fihd9nmwz6w",
+      "originalUrl": "https://x.com/AnthropicAI/status/2130380794904317956",
+      "publishedAt": "2026-12-08T19:15:36.000Z",
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://aihot.news/items/rx0421azgt3lv3fihd9nmwz6w",
+      "summary": "天文学家已在其他恒星周围发现数千颗行星，但在海王星之外的太阳系中只找到几十个大天体。研究星系的博士生 Nolan Koblischke 利用 Claude，在公开望远镜数据中发现了一个新的矮行星候选体。",
+      "title": "Claude 助力发现新矮行星候选体"
+    },
+    {
+      "articleId": "aihot-item-lnyv9zrzkr45ruc04y4c8043i",
+      "id": "lnyv9zrzkr45ruc04y4c8043i",
+      "originalUrl": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "publishedAt": "2026-12-07T16:00:00.000Z",
+      "sourceName": "Anthropic：Research",
+      "sourceUrl": "https://aihot.news/items/lnyv9zrzkr45ruc04y4c8043i",
+      "summary": "作者向 Claude Fable 5.2 提出寻找 Planet 9 的提示词，不到五小时，Claude 自行编写 shift and stack 软件并在 TESS 公开档案中发现一个明亮的新矮行星候选体，估计直径 700–900 公里，约为冥王星的三分之一，排名已知矮行星及候选体第 20 位左右。",
+      "title": "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体"
+    }
+  ],
+  "sourceObservedAt": 1796797760.1380277,
+  "sourceUrl": "https://aihot.news/story/d7df498b-22be-4c46-b508-9c9abd2be5fd",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "foyuxP1PXDGE",
+        "firstReportAt": "2026-12-08T19:15:37.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "z8nv4ur0l4080quhg24zzta2m",
+          "publishedAt": "2026-12-08T19:15:37.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-anthropic",
+            "name": "Anthropic"
+          },
+          "summary": "@astro_nolan 让 Claude Fable 5.2 寻找太阳系中可能存在的第九行星。为此，Claude 自己编写软件，将大量天文图像叠加在一起，以便让微弱的天体显现出来。",
+          "title": "Claude 搜寻太阳系第九行星"
+        },
+        "title": "用户展示Claude Fable 5.2编写软件寻找第九行星"
+      },
+      {
+        "factId": "fQ4-FMwwZlKw",
+        "firstReportAt": "2026-12-07T16:00:00.000Z",
+        "reportCount": 5,
+        "representative": {
+          "id": "lnyv9zrzkr45ruc04y4c8043i",
+          "publishedAt": "2026-12-07T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-anthropic-research",
+            "name": "Anthropic：Research"
+          },
+          "summary": "作者向 Claude Fable 5.2 提出寻找 Planet 9 的提示词，不到五小时，Claude 自行编写 shift and stack 软件并在 TESS 公开档案中发现一个明亮的新矮行星候选体，估计直径 700–900 公里，约为冥王星的三分之一，排名已知矮行星及候选体第 20 位左右。",
+          "title": "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体"
+        },
+        "title": "利用Claude发现新矮行星候选体"
+      }
+    ],
+    "digest": "星系研究博士生 Nolan Koblischke 让 Anthropic 的 Claude Fable 5.2 寻找太阳系“第九行星”。Claude 没有找到第九行星，但自行编写了叠加天文图像的软件，在 NASA TESS 望远镜的公开图像中不到五小时发现了一个异常明亮的候选天体，并在可追溯至 2010 年的图像中再次找到它。Anthropic 称，另一台望远镜随后在 Claude 预测的位置精确找到了该天体。\n\n据 Rohan Paul 转引 Anthropic 的内容，Koblischke 只用了 1 条提示词，要求 Claude 寻找第九行星，或退而求其次寻找绝对星等亮于 4.5、约 500 公里或更大的矮行星候选；Claude 把大部分精力花在去除星光上，并用植入真实图像的假天体验证方法。该候选体估计直径 700–900 公里，约为冥王星的三分之一，在已知矮行星及候选体中排名第 20 位左右；转引内容还称，它也在 11 月被 MIT 团队并行找到。IT之家称，Claude 自行选定了银河系北部的搜索区域，该天体在 2019 年 TESS 图像和最早 2010 年的 Pan-STARRS 图像中已有踪迹。上述结果来自 Anthropic Research 的一手发布，候选体尚待进一步确认。",
+    "digestInline": [
+      {
+        "text": "星系研究博士生 Nolan Koblischke 让 "
+      },
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 的 "
+      },
+      {
+        "children": [
+          {
+            "text": "Claude Fable 5.2"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/claude-fable-5-2"
+      },
+      {
+        "text": " 寻找太阳系“第九行星”。Claude 没有找到第九行星，但自行编写了叠加天文图像的软件，在 NASA TESS 望远镜的公开图像中不到五小时发现了一个异常明亮的候选天体，并在可追溯至 2010 年的图像中再次找到它。Anthropic 称，另一台望远镜随后在 Claude 预测的位置精确找到了该天体。\n\n据 Rohan Paul 转引 Anthropic 的内容，Koblischke 只用了 1 条提示词，要求 Claude 寻找第九行星，或退而求其次寻找绝对星等亮于 4.5、约 500 公里或更大的矮行星候选；Claude 把大部分精力花在去除星光上，并用植入真实图像的假天体验证方法。该候选体估计直径 700–900 公里，约为冥王星的三分之一，在已知矮行星及候选体中排名第 20 位左右；转引内容还称，它也在 11 月被 MIT 团队并行找到。IT之家称，Claude 自行选定了银河系北部的搜索区域，该天体在 2019 年 TESS 图像和最早 2010 年的 Pan-STARRS 图像中已有踪迹。上述结果来自 Anthropic Research 的一手发布，候选体尚待进一步确认。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-09T02:41:14.069Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-07T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 19.7,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 38.9,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 37.8,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 46.6,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 55.1,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 63.5,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 71.5,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 89,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 86.4,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 93.7,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 91.1,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 11
+      }
+    ],
+    "latest": "博士生用 Claude 在公开天文影像中发现潜在矮行星",
+    "latestAt": "2026-12-09T02:11:00.570Z",
+    "latestReport": {
+      "id": "mtflv6a0v4v4ryy8apylfv8ft"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      },
+      {
+        "href": "/leaderboard/claude-fable-5-2",
+        "names": [
+          "Claude Fable 5.2"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "lnyv9zrzkr45ruc04y4c8043i",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-research",
+          "name": "Anthropic：Research"
+        },
+        "summary": "作者向 Claude Fable 5.2 提出寻找 Planet 9 的提示词，不到五小时，Claude 自行编写 shift and stack 软件并在 TESS 公开档案中发现一个明亮的新矮行星候选体，估计直径 700–900 公里，约为冥王星的三分之一，排名已知矮行星及候选体第 20 位左右。",
+        "title": "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体"
+      }
+    ],
+    "publicId": "d7df498b-22be-4c46-b508-9c9abd2be5fd",
+    "related": [],
+    "reportCount": 6,
+    "sourceCount": 4,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "mtflv6a0v4v4ryy8apylfv8ft",
+        "publishedAt": "2026-12-09T02:11:00.570Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "多伦多大学博士生 Nolan Koblischke 利用 Anthropic 的 Claude 在公开望远镜图像中发现一颗潜在矮行星，用时不到五个小时。Claude 自行编写了移位叠加软件处理 TESS 图像，并自选了银河系北部搜索区域；该天体宽度约为冥王星三分之一，此前在 2019 年 TESS 图像和最早 2010 年的 Pan-STARRS 图像中已有踪迹。",
+        "title": "博士生用 Claude 在公开天文影像中发现潜在矮行星"
+      },
+      {
+        "id": "jetv5skiiqlbs9cnszf9wzrlb",
+        "publishedAt": "2026-12-08T23:12:26.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Rohan Paul 转引 Anthropic 的内容称，多伦多大学天体物理博士生 Nolan Koblischke 用 Claude 在公开望远镜数据中发现一个新的矮行星候选。作者称 Claude 只用不到 5 小时和 1 条提示词，要求找 Planet 9 或退而求其次找绝对星等亮于 4.5、约 500 km 或更大的矮行星候选；搜索前 Claude 自己编写 shift-and-stack 软件，把大部分精力花在去除星光上，并用植入真实图像的假天体验证方法。引用内容补充，海王星外 500 km 以上的天体此前只发现几十个，该候选也在 11 月被 MIT 团队并行找到。",
+        "title": "Rohan Paul 引述 Anthropic：Claude 用不到 5 小时在海王星外望远镜数据中发现矮行星候选"
+      },
+      {
+        "id": "w6yxly7gdgad0oy1ivp6p0xhz",
+        "publishedAt": "2026-12-08T19:15:38.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-anthropic",
+          "name": "Anthropic"
+        },
+        "summary": "Claude 没有找到第九行星，但在五小时内，它确实在 NASA 望远镜 TESS 的图像中发现了一个异常明亮的候选天体，随后又在可追溯至 2010 年的图像中再次找到了它。另一台望远镜随后在 Claude 预测的位置精确找到了该天体。",
+        "title": "Claude 五小时内找到极亮候选天体"
+      },
+      {
+        "id": "z8nv4ur0l4080quhg24zzta2m",
+        "publishedAt": "2026-12-08T19:15:37.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-anthropic",
+          "name": "Anthropic"
+        },
+        "summary": "@astro_nolan 让 Claude Fable 5.2 寻找太阳系中可能存在的第九行星。为此，Claude 自己编写软件，将大量天文图像叠加在一起，以便让微弱的天体显现出来。",
+        "title": "Claude 搜寻太阳系第九行星"
+      },
+      {
+        "id": "rx0421azgt3lv3fihd9nmwz6w",
+        "publishedAt": "2026-12-08T19:15:36.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-anthropic",
+          "name": "Anthropic"
+        },
+        "summary": "天文学家已在其他恒星周围发现数千颗行星，但在海王星之外的太阳系中只找到几十个大天体。研究星系的博士生 Nolan Koblischke 利用 Claude，在公开望远镜数据中发现了一个新的矮行星候选体。",
+        "title": "Claude 助力发现新矮行星候选体"
+      },
+      {
+        "id": "lnyv9zrzkr45ruc04y4c8043i",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-research",
+          "name": "Anthropic：Research"
+        },
+        "summary": "作者向 Claude Fable 5.2 提出寻找 Planet 9 的提示词，不到五小时，Claude 自行编写 shift and stack 软件并在 TESS 公开档案中发现一个明亮的新矮行星候选体，估计直径 700–900 公里，约为冥王星的三分之一，排名已知矮行星及候选体第 20 位左右。",
+        "title": "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体"
+      }
+    ],
+    "title": "Claude 五小时发现新矮行星候选体",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 5,
+      "observationComplete": true,
+      "participants48h": 11,
+      "rank": 6,
+      "recentReports24h": 5
+    }
+  },
+  "title": "Claude 五小时发现新矮行星候选体"
+}

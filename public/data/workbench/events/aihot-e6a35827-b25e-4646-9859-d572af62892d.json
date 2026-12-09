@@ -1,0 +1,345 @@
+{
+  "id": "aihot-e6a35827-b25e-4646-9859-d572af62892d",
+  "overview": "Replit 首席技术官 Luis Héctor Chávez 称，公司已在上周末将平台上所有已发布应用切换为支持后量子加密的混合密钥交换，用户无需自行操作。这一动作发生在 NSA 等机构 12 月 2 日发布警示之前；该警示认为，AI 实验室的发现可能使量子计算机破解非对称加密的时间提前到 2027 至 2028 年。\n\nChávez 表示，Replit 接下来将升级其余内部系统，安全扫描器也将自动检测并修复用户所建应用中的弱加密。上述效果来自 Replit 方面的说法。",
+  "reports": [
+    {
+      "articleId": "aihot-item-gg2sz2b9b034enbcgwnhtjry2",
+      "id": "gg2sz2b9b034enbcgwnhtjry2",
+      "originalUrl": "https://replit.com/blog/encryption-y2k-moment",
+      "publishedAt": "2026-12-05T00:00:00.000Z",
+      "sourceName": "Replit：Blog",
+      "sourceUrl": "https://aihot.news/items/gg2sz2b9b034enbcgwnhtjry2",
+      "summary": "Replit CTO Luis Héctor Chávez 撰文回应 NSA 等机构 12 月 2 日的警示：AI 实验室的发现可能使量子计算机破解非对称加密的时间提前到 2027 至 2028 年。Replit 已在上周末将平台上所有发布应用切换为支持后量子加密混合密钥交换，用户无需自行操作，接下来将升级其余内部系统，安全扫描器也将自动检测并修复所建应用中的弱加密。",
+      "title": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密"
+    }
+  ],
+  "sourceObservedAt": 1796797764.0569148,
+  "sourceUrl": "https://aihot.news/story/e6a35827-b25e-4646-9859-d572af62892d",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "faXQObjbYLMw",
+        "firstReportAt": "2026-12-05T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "gg2sz2b9b034enbcgwnhtjry2",
+          "publishedAt": "2026-12-05T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-replit-blog",
+            "name": "Replit：Blog"
+          },
+          "summary": "Replit CTO Luis Héctor Chávez 撰文回应 NSA 等机构 12 月 2 日的警示：AI 实验室的发现可能使量子计算机破解非对称加密的时间提前到 2027 至 2028 年。Replit 已在上周末将平台上所有发布应用切换为支持后量子加密混合密钥交换，用户无需自行操作，接下来将升级其余内部系统，安全扫描器也将自动检测并修复所建应用中的弱加密。",
+          "title": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密"
+        },
+        "title": "Replit宣布已为所有应用启用后量子加密"
+      }
+    ],
+    "digest": "Replit 首席技术官 Luis Héctor Chávez 称，公司已在上周末将平台上所有已发布应用切换为支持后量子加密的混合密钥交换，用户无需自行操作。这一动作发生在 NSA 等机构 12 月 2 日发布警示之前；该警示认为，AI 实验室的发现可能使量子计算机破解非对称加密的时间提前到 2027 至 2028 年。\n\nChávez 表示，Replit 接下来将升级其余内部系统，安全扫描器也将自动检测并修复用户所建应用中的弱加密。上述效果来自 Replit 方面的说法。",
+    "digestUpdatedAt": "2026-12-05T01:23:05.396Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-05T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 24.7,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.3,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.6,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.4,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.8,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.2,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.6,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.5,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.5,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.5,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.6,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.1,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.7,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.3,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.9,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.5,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.1,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.7,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.3,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.6,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密",
+    "latestAt": "2026-12-05T00:00:00.000Z",
+    "latestReport": {
+      "id": "gg2sz2b9b034enbcgwnhtjry2"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "gg2sz2b9b034enbcgwnhtjry2",
+        "publishedAt": "2026-12-05T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-replit-blog",
+          "name": "Replit：Blog"
+        },
+        "summary": "Replit CTO Luis Héctor Chávez 撰文回应 NSA 等机构 12 月 2 日的警示：AI 实验室的发现可能使量子计算机破解非对称加密的时间提前到 2027 至 2028 年。Replit 已在上周末将平台上所有发布应用切换为支持后量子加密混合密钥交换，用户无需自行操作，接下来将升级其余内部系统，安全扫描器也将自动检测并修复所建应用中的弱加密。",
+        "title": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密"
+      }
+    ],
+    "publicId": "e6a35827-b25e-4646-9859-d572af62892d",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "gg2sz2b9b034enbcgwnhtjry2",
+        "publishedAt": "2026-12-05T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-replit-blog",
+          "name": "Replit：Blog"
+        },
+        "summary": "Replit CTO Luis Héctor Chávez 撰文回应 NSA 等机构 12 月 2 日的警示：AI 实验室的发现可能使量子计算机破解非对称加密的时间提前到 2027 至 2028 年。Replit 已在上周末将平台上所有发布应用切换为支持后量子加密混合密钥交换，用户无需自行操作，接下来将升级其余内部系统，安全扫描器也将自动检测并修复所建应用中的弱加密。",
+        "title": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密"
+      }
+    ],
+    "title": "Replit宣布已为所有应用启用后量子加密",
+    "topics": [
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Replit宣布已为所有应用启用后量子加密"
+}

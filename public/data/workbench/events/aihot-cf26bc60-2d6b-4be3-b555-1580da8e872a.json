@@ -1,0 +1,741 @@
+{
+  "id": "aihot-cf26bc60-2d6b-4be3-b555-1580da8e872a",
+  "overview": "Black Forest Labs 发布图像生成与编辑模型 FLUX 3.1 Image，分 Quality 和 Fast 两档。该公司称，生成或编辑 1 MP 图像仅需 3 秒，处理最高 16 MP 分辨率不到 15 秒，并称其质量优于 Nano Banana 2.1，支持多参考图一致性编辑与像素级精确编辑，同时开放权重授权，供用户按自有数据、IP 或视觉风格定制。\n\n第三方评测机构 Artificial Analysis 称，该模型在其 AA-Image-T2I v2.1 和 AA-Image-Editing v2.1 榜单上均上升 14 位，分列第 7 和第 8，价格最多下降 69%。各平台定价不一：Artificial Analysis 给出每 1000 张 30 美元（Quality）和 15 美元（Fast）；The Decoder 称 Fast 每 1 MP 1.5 美分、Quality 3 美分，均含输入图像，用户可免费试用；OpenRouter 公布 1K 分辨率下 Fast 每张 0.0075 美元、Quality 0.015 美元，输入图像计入用量，12 月 17 日至 31 日全档 75 折，之后恢复为 0.015 和 0.03 美元。\n\nfal 宣布该模型已上线其平台，提供文生图、图像编辑及对应 Fast 版本入口，支持 1K、2K、4K 输出，最多可使用 10 张参考图和 32 个版式框控制物体摆放。Recraft 称已将该模型接入 Recraft Studio，并用八个提示词与 FLUX 3 Image、Recraft V4.1 Pro 做了对比测试。上述速度、排名和降价数据均来自厂商及评测方说法，尚未经独立验证。",
+  "reports": [
+    {
+      "articleId": "aihot-item-qvwu8mcvghitmg80f32d5hk46",
+      "id": "qvwu8mcvghitmg80f32d5hk46",
+      "originalUrl": "https://x.com/OpenRouter/status/2128973853980545210",
+      "publishedAt": "2026-12-04T22:04:55.000Z",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://aihot.news/items/qvwu8mcvghitmg80f32d5hk46",
+      "summary": "BFL 发布 FLUX 3.1 Image，称其为最快的 frontier 图像模型，可在 3 秒内完成图像生成和编辑。据其介绍，该模型质量优于 Nano Banana 2.1，擅长多参考图一致性编辑与像素级精确编辑，并开放权重授权以便用户按自有数据、IP、产品或视觉风格定制。",
+      "title": "OpenRouter 转发 BFL 发布 FLUX 3.1 Image 图像模型"
+    },
+    {
+      "articleId": "aihot-item-mswg0e068wy2bayg6v18f6bap",
+      "id": "mswg0e068wy2bayg6v18f6bap",
+      "originalUrl": "https://x.com/OpenRouter/status/2128973842202959910",
+      "publishedAt": "2026-12-04T22:04:53.000Z",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://aihot.news/items/mswg0e068wy2bayg6v18f6bap",
+      "summary": "OpenRouter 公布 FLUX 3.1 图像生成的上线定价，1K 分辨率下 fast 档每张 $0.0075、quality 档每张 $0.015，输入图像计入用量。12月17日至31日全档75折，之后恢复为 $0.015 和 $0.03。详情见 openrouter.ai/black-forest-labs/flux-3-1-image。",
+      "title": "OpenRouter 公布 FLUX 3.1 图像生成定价，12月17日至31日享75折"
+    },
+    {
+      "articleId": "aihot-item-foq5cncc4852yt4k1qibuw63j",
+      "id": "foq5cncc4852yt4k1qibuw63j",
+      "originalUrl": "https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/",
+      "publishedAt": "2026-12-04T17:56:52.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/foq5cncc4852yt4k1qibuw63j",
+      "summary": "Black Forest Labs 发布 FLUX 3.1 Image，可在 3 秒内生成或编辑 100 万像素图像，15 秒内处理最高 1600 万像素分辨率，外部基准排名比 FLUX 3 Image 高 14 位并超过 Nano Banana 2.1。",
+      "title": "Black Forest Labs 发布 FLUX 3.1 Image，3 秒完成 100 万像素生成或编辑"
+    },
+    {
+      "articleId": "aihot-item-oc3bmsuf0nogeb0ov3mvxmhha",
+      "id": "oc3bmsuf0nogeb0ov3mvxmhha",
+      "originalUrl": "https://www.recraft.ai/blog/flux-3-1-image",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "sourceName": "Recraft 自有模型与设计产品",
+      "sourceUrl": "https://aihot.news/items/oc3bmsuf0nogeb0ov3mvxmhha",
+      "summary": "Black Forest Labs 的 FLUX 3.1 Image 已上线 Recraft Studio，Recraft 用八个新提示词将其与 FLUX 3 Image 和 Recraft V4.1 Pro 并排对比，并测试了官方主打的编辑功能。",
+      "title": "Recraft 实测 FLUX 3.1 Image：与 FLUX 3 Image 和 Recraft V4.1 Pro 对比"
+    },
+    {
+      "articleId": "aihot-item-w56kf2h3o4krgwkbfwxlieh4g",
+      "id": "w56kf2h3o4krgwkbfwxlieh4g",
+      "originalUrl": "https://x.com/ArtificialAnlys/status/2128584872960888950",
+      "publishedAt": "2026-12-03T20:19:15.000Z",
+      "sourceName": "Artificial Analysis",
+      "sourceUrl": "https://aihot.news/items/w56kf2h3o4krgwkbfwxlieh4g",
+      "summary": "Black Forest Labs 发布 FLUX 3.1 Image，在 Artificial Analysis 的 AA-Image-T2I v2.1 和 AA-Image-Editing v2.1 榜单上均上升 14 位，分列第 7 和第 8，价格最多下降 69%。",
+      "title": "Black Forest Labs 发布 FLUX 3.1 Image，排名升至第 7、第 8 且降价至多 69%"
+    },
+    {
+      "articleId": "aihot-item-bkxk3lpq91xs7cx2dpvhi6xf2",
+      "id": "bkxk3lpq91xs7cx2dpvhi6xf2",
+      "originalUrl": "https://x.com/fal/status/2128575363265482952",
+      "publishedAt": "2026-12-03T19:41:28.000Z",
+      "sourceName": "fal",
+      "sourceUrl": "https://aihot.news/items/bkxk3lpq91xs7cx2dpvhi6xf2",
+      "summary": "fal 宣布 BFL 最新图像生成与编辑模型 FLUX 3.1 Image 正式上线 fal 平台。提供 Quality 和 Fast 两种模式，支持 1K、2K、4K 输出，最多可使用 10 张参考图和 32 个版式框来控制物体摆放。",
+      "title": "FLUX 3.1 Image 上线 fal，支持图像生成与编辑"
+    },
+    {
+      "articleId": "aihot-item-hsy7939ke562jf7ie24oz7wlm",
+      "id": "hsy7939ke562jf7ie24oz7wlm",
+      "originalUrl": "https://x.com/fal/status/2128575365631053939",
+      "publishedAt": "2026-12-03T19:41:28.000Z",
+      "sourceName": "fal",
+      "sourceUrl": "https://aihot.news/items/hsy7939ke562jf7ie24oz7wlm",
+      "summary": "fal 宣布 Black Forest Labs 的 FLUX 3.1 可在其平台上试用，提供 Text to Image、Image Edit 及对应的 Fast 版本四条入口。页面链接包括 https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image、https://fal.ai/models/blackforestlabs/flux-3.1/edit-image、https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image 和 https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image。",
+      "title": "fal 上线 Black Forest Labs FLUX 3.1 文生图与图像编辑模型"
+    },
+    {
+      "articleId": "aihot-item-tjd9bbn0m2du6kv0uu4lx4hcs",
+      "id": "tjd9bbn0m2du6kv0uu4lx4hcs",
+      "originalUrl": "https://bfl.ai/blog/flux-3-1",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sourceName": "Black Forest Labs：Blog",
+      "sourceUrl": "https://aihot.news/items/tjd9bbn0m2du6kv0uu4lx4hcs",
+      "summary": "Black Forest Labs 发布 FLUX 3.1 Image，1 MP 生成仅需 3 秒、16 MP 不到 15 秒，第三方 Elo 排名较 FLUX 3 Image 上升 14 位并超过 Nano Banana 2.1。",
+      "title": "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型"
+    }
+  ],
+  "sourceObservedAt": 1796797758.5400262,
+  "sourceUrl": "https://aihot.news/story/cf26bc60-2d6b-4be3-b555-1580da8e872a",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fG4wjc94qFQo",
+        "firstReportAt": "2026-12-04T22:04:53.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "mswg0e068wy2bayg6v18f6bap",
+          "publishedAt": "2026-12-04T22:04:53.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-openrouter",
+            "name": "OpenRouter"
+          },
+          "summary": "OpenRouter 公布 FLUX 3.1 图像生成的上线定价，1K 分辨率下 fast 档每张 $0.0075、quality 档每张 $0.015，输入图像计入用量。12月17日至31日全档75折，之后恢复为 $0.015 和 $0.03。详情见 openrouter.ai/black-forest-labs/flux-3-1-image。",
+          "title": "OpenRouter 公布 FLUX 3.1 图像生成定价，12月17日至31日享75折"
+        },
+        "title": "OpenRouter公布Flux-3.1图像生成启动定价"
+      },
+      {
+        "factId": "fP43kpnnF94I",
+        "firstReportAt": "2026-12-04T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "oc3bmsuf0nogeb0ov3mvxmhha",
+          "publishedAt": "2026-12-04T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-recraft-blog",
+            "name": "Recraft 自有模型与设计产品"
+          },
+          "summary": "Black Forest Labs 的 FLUX 3.1 Image 已上线 Recraft Studio，Recraft 用八个新提示词将其与 FLUX 3 Image 和 Recraft V4.1 Pro 并排对比，并测试了官方主打的编辑功能。",
+          "title": "Recraft 实测 FLUX 3.1 Image：与 FLUX 3 Image 和 Recraft V4.1 Pro 对比"
+        },
+        "title": "Recraft Studio 集成 FLUX 3.1 Image"
+      },
+      {
+        "factId": "frZMxrZTAfuM",
+        "firstReportAt": "2026-12-03T19:41:28.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "hsy7939ke562jf7ie24oz7wlm",
+          "publishedAt": "2026-12-03T19:41:28.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-fal",
+            "name": "fal"
+          },
+          "summary": "fal 宣布 Black Forest Labs 的 FLUX 3.1 可在其平台上试用，提供 Text to Image、Image Edit 及对应的 Fast 版本四条入口。页面链接包括 https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image、https://fal.ai/models/blackforestlabs/flux-3.1/edit-image、https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image 和 https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image。",
+          "title": "fal 上线 Black Forest Labs FLUX 3.1 文生图与图像编辑模型"
+        },
+        "title": "fal上线FLUX.3.1模型API"
+      },
+      {
+        "factId": "fyJuVGclWKbo",
+        "firstReportAt": "2026-12-03T00:00:00.000Z",
+        "reportCount": 4,
+        "representative": {
+          "id": "tjd9bbn0m2du6kv0uu4lx4hcs",
+          "publishedAt": "2026-12-03T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-black-forest-labs-blog",
+            "name": "Black Forest Labs：Blog"
+          },
+          "summary": "Black Forest Labs 发布 FLUX 3.1 Image，1 MP 生成仅需 3 秒、16 MP 不到 15 秒，第三方 Elo 排名较 FLUX 3 Image 上升 14 位并超过 Nano Banana 2.1。",
+          "title": "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型"
+        },
+        "title": "Black Forest Labs 发布 FLUX 3.1 Image 模型"
+      }
+    ],
+    "digest": "Black Forest Labs 发布图像生成与编辑模型 FLUX 3.1 Image，分 Quality 和 Fast 两档。该公司称，生成或编辑 1 MP 图像仅需 3 秒，处理最高 16 MP 分辨率不到 15 秒，并称其质量优于 Nano Banana 2.1，支持多参考图一致性编辑与像素级精确编辑，同时开放权重授权，供用户按自有数据、IP 或视觉风格定制。\n\n第三方评测机构 Artificial Analysis 称，该模型在其 AA-Image-T2I v2.1 和 AA-Image-Editing v2.1 榜单上均上升 14 位，分列第 7 和第 8，价格最多下降 69%。各平台定价不一：Artificial Analysis 给出每 1000 张 30 美元（Quality）和 15 美元（Fast）；The Decoder 称 Fast 每 1 MP 1.5 美分、Quality 3 美分，均含输入图像，用户可免费试用；OpenRouter 公布 1K 分辨率下 Fast 每张 0.0075 美元、Quality 0.015 美元，输入图像计入用量，12 月 17 日至 31 日全档 75 折，之后恢复为 0.015 和 0.03 美元。\n\nfal 宣布该模型已上线其平台，提供文生图、图像编辑及对应 Fast 版本入口，支持 1K、2K、4K 输出，最多可使用 10 张参考图和 32 个版式框控制物体摆放。Recraft 称已将该模型接入 Recraft Studio，并用八个提示词与 FLUX 3 Image、Recraft V4.1 Pro 做了对比测试。上述速度、排名和降价数据均来自厂商及评测方说法，尚未经独立验证。",
+    "digestInline": [
+      {
+        "text": "Black Forest Labs 发布图像生成与编辑模型 FLUX 3.1 Image，分 Quality 和 Fast 两档。该公司称，生成或编辑 1 MP 图像仅需 3 秒，处理最高 16 MP 分辨率不到 15 秒，并称其质量优于 Nano Banana 2.1，支持多参考图一致性编辑与像素级精确编辑，同时开放权重授权，供用户按自有数据、IP 或视觉风格定制。\n\n第三方评测机构 Artificial Analysis 称，该模型在其 AA-Image-T2I v2.1 和 AA-Image-Editing v2.1 榜单上均上升 14 位，分列第 7 和第 8，价格最多下降 69%。各平台定价不一：Artificial Analysis 给出每 1000 张 30 美元（Quality）和 15 美元（Fast）；The Decoder 称 Fast 每 1 MP 1.5 美分、Quality 3 美分，均含输入图像，用户可免费试用；"
+      },
+      {
+        "children": [
+          {
+            "text": "OpenRouter"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openrouter"
+      },
+      {
+        "text": " 公布 1K 分辨率下 Fast 每张 0.0075 美元、Quality 0.015 美元，输入图像计入用量，12 月 17 日至 31 日全档 75 折，之后恢复为 0.015 和 0.03 美元。\n\nfal 宣布该模型已上线其平台，提供文生图、图像编辑及对应 Fast 版本入口，支持 1K、2K、4K 输出，最多可使用 10 张参考图和 32 个版式框控制物体摆放。Recraft 称已将该模型接入 Recraft Studio，并用八个提示词与 FLUX 3 Image、Recraft V4.1 Pro 做了对比测试。上述速度、排名和降价数据均来自厂商及评测方说法，尚未经独立验证。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T22:14:42.818Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-03T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 25.5,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 34.7,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 43.5,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.3,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 41.1,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 49.9,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 48.5,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 47.1,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 45.8,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 44.5,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 43.2,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 42,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.8,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 39.6,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 38.5,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 37.4,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 36.3,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 35.3,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 34.3,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 33.3,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 32.4,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 31.5,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.3,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 49.2,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 47.8,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 46.4,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 45.1,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 43.8,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 52.3,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 48.3,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 46.9,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 45.6,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 44.3,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 43,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 41.8,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 40.6,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 39.5,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 38.3,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 37.2,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 36.2,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 35.1,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 34.1,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 33.2,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 32.2,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 31.3,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 30.4,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 29.6,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 28.7,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 23,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 19.8,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 16.8,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.3,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.9,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.9,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.5,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.2,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.8,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.5,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.2,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.9,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.6,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.3,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "OpenRouter 转发 BFL 发布 FLUX 3.1 Image 图像模型",
+    "latestAt": "2026-12-04T22:04:55.000Z",
+    "latestReport": {
+      "id": "qvwu8mcvghitmg80f32d5hk46"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openrouter",
+        "names": [
+          "OpenRouter"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "oc3bmsuf0nogeb0ov3mvxmhha",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-recraft-blog",
+          "name": "Recraft 自有模型与设计产品"
+        },
+        "summary": "Black Forest Labs 的 FLUX 3.1 Image 已上线 Recraft Studio，Recraft 用八个新提示词将其与 FLUX 3 Image 和 Recraft V4.1 Pro 并排对比，并测试了官方主打的编辑功能。",
+        "title": "Recraft 实测 FLUX 3.1 Image：与 FLUX 3 Image 和 Recraft V4.1 Pro 对比"
+      },
+      {
+        "id": "tjd9bbn0m2du6kv0uu4lx4hcs",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-black-forest-labs-blog",
+          "name": "Black Forest Labs：Blog"
+        },
+        "summary": "Black Forest Labs 发布 FLUX 3.1 Image，1 MP 生成仅需 3 秒、16 MP 不到 15 秒，第三方 Elo 排名较 FLUX 3 Image 上升 14 位并超过 Nano Banana 2.1。",
+        "title": "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型"
+      }
+    ],
+    "publicId": "cf26bc60-2d6b-4be3-b555-1580da8e872a",
+    "related": [],
+    "reportCount": 8,
+    "sourceCount": 6,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "qvwu8mcvghitmg80f32d5hk46",
+        "publishedAt": "2026-12-04T22:04:55.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openrouter",
+          "name": "OpenRouter"
+        },
+        "summary": "BFL 发布 FLUX 3.1 Image，称其为最快的 frontier 图像模型，可在 3 秒内完成图像生成和编辑。据其介绍，该模型质量优于 Nano Banana 2.1，擅长多参考图一致性编辑与像素级精确编辑，并开放权重授权以便用户按自有数据、IP、产品或视觉风格定制。",
+        "title": "OpenRouter 转发 BFL 发布 FLUX 3.1 Image 图像模型"
+      },
+      {
+        "id": "mswg0e068wy2bayg6v18f6bap",
+        "publishedAt": "2026-12-04T22:04:53.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openrouter",
+          "name": "OpenRouter"
+        },
+        "summary": "OpenRouter 公布 FLUX 3.1 图像生成的上线定价，1K 分辨率下 fast 档每张 $0.0075、quality 档每张 $0.015，输入图像计入用量。12月17日至31日全档75折，之后恢复为 $0.015 和 $0.03。详情见 openrouter.ai/black-forest-labs/flux-3-1-image。",
+        "title": "OpenRouter 公布 FLUX 3.1 图像生成定价，12月17日至31日享75折"
+      },
+      {
+        "id": "foq5cncc4852yt4k1qibuw63j",
+        "publishedAt": "2026-12-04T17:56:52.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Black Forest Labs 发布 FLUX 3.1 Image，可在 3 秒内生成或编辑 100 万像素图像，15 秒内处理最高 1600 万像素分辨率，外部基准排名比 FLUX 3 Image 高 14 位并超过 Nano Banana 2.1。",
+        "title": "Black Forest Labs 发布 FLUX 3.1 Image，3 秒完成 100 万像素生成或编辑"
+      },
+      {
+        "id": "oc3bmsuf0nogeb0ov3mvxmhha",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-recraft-blog",
+          "name": "Recraft 自有模型与设计产品"
+        },
+        "summary": "Black Forest Labs 的 FLUX 3.1 Image 已上线 Recraft Studio，Recraft 用八个新提示词将其与 FLUX 3 Image 和 Recraft V4.1 Pro 并排对比，并测试了官方主打的编辑功能。",
+        "title": "Recraft 实测 FLUX 3.1 Image：与 FLUX 3 Image 和 Recraft V4.1 Pro 对比"
+      },
+      {
+        "id": "w56kf2h3o4krgwkbfwxlieh4g",
+        "publishedAt": "2026-12-03T20:19:15.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-artificialanlys",
+          "name": "Artificial Analysis"
+        },
+        "summary": "Black Forest Labs 发布 FLUX 3.1 Image，在 Artificial Analysis 的 AA-Image-T2I v2.1 和 AA-Image-Editing v2.1 榜单上均上升 14 位，分列第 7 和第 8，价格最多下降 69%。",
+        "title": "Black Forest Labs 发布 FLUX 3.1 Image，排名升至第 7、第 8 且降价至多 69%"
+      },
+      {
+        "id": "bkxk3lpq91xs7cx2dpvhi6xf2",
+        "publishedAt": "2026-12-03T19:41:28.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fal",
+          "name": "fal"
+        },
+        "summary": "fal 宣布 BFL 最新图像生成与编辑模型 FLUX 3.1 Image 正式上线 fal 平台。提供 Quality 和 Fast 两种模式，支持 1K、2K、4K 输出，最多可使用 10 张参考图和 32 个版式框来控制物体摆放。",
+        "title": "FLUX 3.1 Image 上线 fal，支持图像生成与编辑"
+      },
+      {
+        "id": "hsy7939ke562jf7ie24oz7wlm",
+        "publishedAt": "2026-12-03T19:41:28.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fal",
+          "name": "fal"
+        },
+        "summary": "fal 宣布 Black Forest Labs 的 FLUX 3.1 可在其平台上试用，提供 Text to Image、Image Edit 及对应的 Fast 版本四条入口。页面链接包括 https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image、https://fal.ai/models/blackforestlabs/flux-3.1/edit-image、https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image 和 https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image。",
+        "title": "fal 上线 Black Forest Labs FLUX 3.1 文生图与图像编辑模型"
+      },
+      {
+        "id": "tjd9bbn0m2du6kv0uu4lx4hcs",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-black-forest-labs-blog",
+          "name": "Black Forest Labs：Blog"
+        },
+        "summary": "Black Forest Labs 发布 FLUX 3.1 Image，1 MP 生成仅需 3 秒、16 MP 不到 15 秒，第三方 Elo 排名较 FLUX 3 Image 上升 14 位并超过 Nano Banana 2.1。",
+        "title": "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型"
+      }
+    ],
+    "title": "Black Forest Labs 发布 FLUX 3.1 Image 模型",
+    "topics": [
+      {
+        "name": "图像生成",
+        "slug": "image-gen"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "OpenRouter",
+        "slug": "openrouter"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Black Forest Labs 发布 FLUX 3.1 Image 模型"
+}

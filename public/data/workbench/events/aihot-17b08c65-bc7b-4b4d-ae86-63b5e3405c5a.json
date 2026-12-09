@@ -1,0 +1,241 @@
+{
+  "id": "aihot-17b08c65-bc7b-4b4d-ae86-63b5e3405c5a",
+  "overview": "OpenAI 称，微软已修复 Windows .NET Framework 的严重漏洞 NemesIIS（CVE-2026-142748）。据 OpenAI 介绍，该漏洞由 Searchlight Cyber 使用 Codex 和 Daybreak 模型发现，OpenAI 协调了响应，并与 Searchlight Cyber 共同向微软报告，同时通知了美国网络安全和基础设施安全局（CISA）。\n\n据 IT之家报道，该漏洞是 Exchange Server 与 SharePoint Server 共用软件中的逻辑缺陷。\n\n在微软开发补丁期间，OpenAI 称其使用 Codex 在实验室中设计并测试了临时防护措施。这些临时防护措施的实际效果来自 OpenAI 的说法，报道未给出独立验证。",
+  "reports": [
+    {
+      "articleId": "aihot-item-neyzuutkui5xrcs8ynp9zk0dh",
+      "id": "neyzuutkui5xrcs8ynp9zk0dh",
+      "originalUrl": "https://www.ithome.com/1/038/954.htm",
+      "publishedAt": "2026-12-08T22:38:08.293Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/neyzuutkui5xrcs8ynp9zk0dh",
+      "summary": "OpenAI 于 12 月 8 日发布博文，介绍 Searchlight Cyber 研究团队借助 Codex 和 OpenAI 的 Daybreak 模型在 Windows 平台 .NET 中发现严重漏洞 NemesIIS（CVE-2026-142748），涉及 Exchange Server 与 SharePoint Server 共用软件的逻辑缺陷。",
+      "title": "OpenAI 介绍用 Codex 与 Daybreak 模型发现并协调处置 .NET 严重漏洞 NemesIIS"
+    },
+    {
+      "articleId": "aihot-item-exxx79ket9f3us35yfxxv8k6v",
+      "id": "exxx79ket9f3us35yfxxv8k6v",
+      "originalUrl": "https://x.com/OpenAI/status/2130429982266843333",
+      "publishedAt": "2026-12-08T22:31:03.000Z",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://aihot.news/items/exxx79ket9f3us35yfxxv8k6v",
+      "summary": "OpenAI 宣布 Microsoft 已修复 @SLCyberSec 用 Codex 和 Daybreak 模型发现的 Windows .NET Framework 严重漏洞，OpenAI 协调了响应。",
+      "title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复"
+    },
+    {
+      "articleId": "aihot-item-g9abcorvdhq1wc8p341ucxwev",
+      "id": "g9abcorvdhq1wc8p341ucxwev",
+      "originalUrl": "https://openai.com/index/vulnerability-response-with-ai",
+      "publishedAt": "2026-12-08T18:00:00.000Z",
+      "sourceName": "OpenAI 官网动态",
+      "sourceUrl": "https://aihot.news/items/g9abcorvdhq1wc8p341ucxwev",
+      "summary": "OpenAI 介绍其如何用 Codex 和 Daybreak 模型协同处置严重漏洞。",
+      "title": "OpenAI 用 Codex 协同处置 .NET 漏洞 NemesIIS"
+    }
+  ],
+  "sourceObservedAt": 1796797615.932623,
+  "sourceUrl": "https://aihot.news/story/17b08c65-bc7b-4b4d-ae86-63b5e3405c5a",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fT0rziDQTV1Y",
+        "firstReportAt": "2026-12-08T18:00:00.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "exxx79ket9f3us35yfxxv8k6v",
+          "publishedAt": "2026-12-08T22:31:03.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-openai",
+            "name": "OpenAI"
+          },
+          "summary": "OpenAI 宣布 Microsoft 已修复 @SLCyberSec 用 Codex 和 Daybreak 模型发现的 Windows .NET Framework 严重漏洞，OpenAI 协调了响应。",
+          "title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复"
+        },
+        "title": "OpenAI披露利用Codex协助响应.NET漏洞NemesIIS"
+      }
+    ],
+    "digest": "OpenAI 称，微软已修复 Windows .NET Framework 的严重漏洞 NemesIIS（CVE-2026-142748）。据 OpenAI 介绍，该漏洞由 Searchlight Cyber 使用 Codex 和 Daybreak 模型发现，OpenAI 协调了响应，并与 Searchlight Cyber 共同向微软报告，同时通知了美国网络安全和基础设施安全局（CISA）。\n\n据 IT之家报道，该漏洞是 Exchange Server 与 SharePoint Server 共用软件中的逻辑缺陷。\n\n在微软开发补丁期间，OpenAI 称其使用 Codex 在实验室中设计并测试了临时防护措施。这些临时防护措施的实际效果来自 OpenAI 的说法，报道未给出独立验证。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": " 称，"
+      },
+      {
+        "children": [
+          {
+            "text": "微软"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/microsoft"
+      },
+      {
+        "text": "已修复 Windows .NET Framework 的严重漏洞 NemesIIS（CVE-2026-142748）。据 OpenAI 介绍，该漏洞由 Searchlight Cyber 使用 Codex 和 Daybreak 模型发现，OpenAI 协调了响应，并与 Searchlight Cyber 共同向微软报告，同时通知了美国网络安全和基础设施安全局（CISA）。\n\n据 IT之家报道，该漏洞是 Exchange Server 与 SharePoint Server 共用软件中的逻辑缺陷。\n\n在微软开发补丁期间，OpenAI 称其使用 Codex 在实验室中设计并测试了临时防护措施。这些临时防护措施的实际效果来自 OpenAI 的说法，报道未给出独立验证。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T23:19:07.516Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T18:00:00.000Z",
+    "heat": [
+      {
+        "heat": 8.9,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 39.6,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 38.5,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 37.4,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 36.3,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 45.2,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 44,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.7,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 41.5,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 5
+      }
+    ],
+    "latest": "OpenAI 介绍用 Codex 与 Daybreak 模型发现并协调处置 .NET 严重漏洞 NemesIIS",
+    "latestAt": "2026-12-08T22:38:08.293Z",
+    "latestReport": {
+      "id": "neyzuutkui5xrcs8ynp9zk0dh"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      },
+      {
+        "href": "/topics/microsoft",
+        "names": [
+          "微软"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "g9abcorvdhq1wc8p341ucxwev",
+        "publishedAt": "2026-12-08T18:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openai-news",
+          "name": "OpenAI 官网动态"
+        },
+        "summary": "OpenAI 介绍其如何用 Codex 和 Daybreak 模型协同处置严重漏洞。",
+        "title": "OpenAI 用 Codex 协同处置 .NET 漏洞 NemesIIS"
+      }
+    ],
+    "publicId": "17b08c65-bc7b-4b4d-ae86-63b5e3405c5a",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "neyzuutkui5xrcs8ynp9zk0dh",
+        "publishedAt": "2026-12-08T22:38:08.293Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "OpenAI 于 12 月 8 日发布博文，介绍 Searchlight Cyber 研究团队借助 Codex 和 OpenAI 的 Daybreak 模型在 Windows 平台 .NET 中发现严重漏洞 NemesIIS（CVE-2026-142748），涉及 Exchange Server 与 SharePoint Server 共用软件的逻辑缺陷。",
+        "title": "OpenAI 介绍用 Codex 与 Daybreak 模型发现并协调处置 .NET 严重漏洞 NemesIIS"
+      },
+      {
+        "id": "exxx79ket9f3us35yfxxv8k6v",
+        "publishedAt": "2026-12-08T22:31:03.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openai",
+          "name": "OpenAI"
+        },
+        "summary": "OpenAI 宣布 Microsoft 已修复 @SLCyberSec 用 Codex 和 Daybreak 模型发现的 Windows .NET Framework 严重漏洞，OpenAI 协调了响应。",
+        "title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复"
+      },
+      {
+        "id": "g9abcorvdhq1wc8p341ucxwev",
+        "publishedAt": "2026-12-08T18:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openai-news",
+          "name": "OpenAI 官网动态"
+        },
+        "summary": "OpenAI 介绍其如何用 Codex 和 Daybreak 模型协同处置严重漏洞。",
+        "title": "OpenAI 用 Codex 协同处置 .NET 漏洞 NemesIIS"
+      }
+    ],
+    "title": "OpenAI称用Codex协助处置.NET漏洞NemesIIS",
+    "topics": [
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "Microsoft / Copilot",
+        "slug": "microsoft"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 1,
+      "observationComplete": true,
+      "participants48h": 5,
+      "rank": null,
+      "recentReports24h": 3
+    }
+  },
+  "title": "OpenAI称用Codex协助处置.NET漏洞NemesIIS"
+}

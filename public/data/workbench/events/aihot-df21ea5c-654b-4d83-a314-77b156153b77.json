@@ -1,0 +1,596 @@
+{
+  "id": "aihot-df21ea5c-654b-4d83-a314-77b156153b77",
+  "overview": "Anthropic发布一项针对约2000名Claude用户的付费观察性研究，并在六个月后随访其中624人，比较其AI使用数据与生活满意度、能力感、人际关系和自我认知。结果显示，使用时长与幸福感几乎没有关联；更有意图地使用AI（如为具体任务主动使用）的人，在上述指标上得分更高，其中自我认知关联最强（相关系数0.36），生活满意度最弱（0.17）。\n\n研究同时发现，六个月内用户的自我能力感小幅下降，在18至24岁且使用意图最低的群体中最明显。Anthropic作者称这些关联幅度不大，且观察性设计无法确定因果关系。",
+  "reports": [
+    {
+      "articleId": "aihot-item-jnxv8pn0l3eg873a508jo9nj5",
+      "id": "jnxv8pn0l3eg873a508jo9nj5",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2128201086008012870",
+      "publishedAt": "2026-12-02T18:54:13.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/jnxv8pn0l3eg873a508jo9nj5",
+      "summary": "Anthropic 发布一项观察性研究，调查约 2192 名 Claude 用户并在 6 个月后回访 624 人，发现 AI 使用量与幸福感没有明显关联。使用意愿性更关键：为具体任务主动使用 AI 的人在全部 4 项指标上得分更高，自我认知关联最强（相关系数 0.36），生活满意度最弱（0.17）。",
+      "title": "Anthropic 调查 2192 名 Claude 用户：使用时长与幸福感无关，使用方式才是关键"
+    },
+    {
+      "articleId": "aihot-item-pyshvcpdw9xtcqa8nk7ia0y84",
+      "id": "pyshvcpdw9xtcqa8nk7ia0y84",
+      "originalUrl": "https://x.com/AnthropicAI/status/2128191064435802542",
+      "publishedAt": "2026-12-02T18:14:24.000Z",
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://aihot.news/items/pyshvcpdw9xtcqa8nk7ia0y84",
+      "summary": "Anthropic 发布一项观察性研究，调查约 2,000 名 Claude 用户的生活满意度、能力感、人际关系和自我认知，并在六个月后随访其中约 600 人，与其 AI 使用数据对比。结果显示使用量与幸福感关联不大，更有意图地使用 AI 的人幸福感更高；六个月内自我能力感小幅下降，在 18 至 24 岁且使用意图最低的群体中最明显。作者强调关联 modest 且观察性设计无法确定因果。",
+      "title": "Anthropic 观察性研究：AI 使用方式比使用时长更关联幸福感"
+    },
+    {
+      "articleId": "aihot-item-uiz35dw3p5guvqfxg3ns5cppj",
+      "id": "uiz35dw3p5guvqfxg3ns5cppj",
+      "originalUrl": "https://www.anthropic.com/research/wellbeing-ai-use",
+      "publishedAt": "2026-12-01T16:00:00.000Z",
+      "sourceName": "Anthropic：Research",
+      "sourceUrl": "https://aihot.news/items/uiz35dw3p5guvqfxg3ns5cppj",
+      "summary": "Anthropic 对约 2000 名 Claude 用户开展付费观察研究，并在六个月后随访其中 624 人，考察 AI 使用与幸福感的关系。结果显示，使用时长与幸福感几乎没有关联，而有意使用的用户在能力感、自我认知、人际关系和生活满意度上得分更高；18 至 24 岁用户各项得分更低，能力感六个月内下降 0.27（五分制），整体降幅 0.09。",
+      "title": "Anthropic 研究 2000 名 Claude 用户：使用方式比使用时长更影响幸福感"
+    }
+  ],
+  "sourceObservedAt": 1796797835.113108,
+  "sourceUrl": "https://aihot.news/story/df21ea5c-654b-4d83-a314-77b156153b77",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fNAAuBGgK700",
+        "firstReportAt": "2026-12-01T16:00:00.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "uiz35dw3p5guvqfxg3ns5cppj",
+          "publishedAt": "2026-12-01T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-anthropic-research",
+            "name": "Anthropic：Research"
+          },
+          "summary": "Anthropic 对约 2000 名 Claude 用户开展付费观察研究，并在六个月后随访其中 624 人，考察 AI 使用与幸福感的关系。结果显示，使用时长与幸福感几乎没有关联，而有意使用的用户在能力感、自我认知、人际关系和生活满意度上得分更高；18 至 24 岁用户各项得分更低，能力感六个月内下降 0.27（五分制），整体降幅 0.09。",
+          "title": "Anthropic 研究 2000 名 Claude 用户：使用方式比使用时长更影响幸福感"
+        },
+        "title": "Anthropic发布Claude用户幸福感与AI使用关系研究"
+      }
+    ],
+    "digest": "Anthropic发布一项针对约2000名Claude用户的付费观察性研究，并在六个月后随访其中624人，比较其AI使用数据与生活满意度、能力感、人际关系和自我认知。结果显示，使用时长与幸福感几乎没有关联；更有意图地使用AI（如为具体任务主动使用）的人，在上述指标上得分更高，其中自我认知关联最强（相关系数0.36），生活满意度最弱（0.17）。\n\n研究同时发现，六个月内用户的自我能力感小幅下降，在18至24岁且使用意图最低的群体中最明显。Anthropic作者称这些关联幅度不大，且观察性设计无法确定因果关系。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": "发布一项针对约2000名Claude用户的付费观察性研究，并在六个月后随访其中624人，比较其AI使用数据与生活满意度、能力感、人际关系和自我认知。结果显示，使用时长与幸福感几乎没有关联；更有意图地使用AI（如为具体任务主动使用）的人，在上述指标上得分更高，其中自我认知关联最强（相关系数0.36），生活满意度最弱（0.17）。\n\n研究同时发现，六个月内用户的自我能力感小幅下降，在18至24岁且使用意图最低的群体中最明显。Anthropic作者称这些关联幅度不大，且观察性设计无法确定因果关系。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-02T19:42:04.514Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-01T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 39.4,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 48.1,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 46.7,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 45.4,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 44.1,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.8,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 41.6,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 40.4,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 39.3,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 38.2,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 37.1,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 36,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 33,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 32.1,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 31.2,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 40.1,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 39,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 37.9,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 36.8,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 35.8,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 34.7,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 33.8,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 32.8,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 31.9,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 31,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 30.1,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 29.2,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 28.4,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 27.6,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 26.8,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 26,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 45,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 43.7,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 42.5,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 41.3,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 49.9,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 48.5,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 47.1,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 45.8,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 44.5,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 43.2,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 42,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 40.8,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 39.6,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 38.5,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 37.4,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 26.5,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 23.3,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 22.6,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 22,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 21.4,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 20.7,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 20.2,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 19.6,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 19,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 18.5,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 18,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 17.4,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.9,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.5,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.5,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.1,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.2,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.9,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.5,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.2,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.9,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.6,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.3,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Anthropic 调查 2192 名 Claude 用户：使用时长与幸福感无关，使用方式才是关键",
+    "latestAt": "2026-12-02T18:54:13.000Z",
+    "latestReport": {
+      "id": "jnxv8pn0l3eg873a508jo9nj5"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "uiz35dw3p5guvqfxg3ns5cppj",
+        "publishedAt": "2026-12-01T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-research",
+          "name": "Anthropic：Research"
+        },
+        "summary": "Anthropic 对约 2000 名 Claude 用户开展付费观察研究，并在六个月后随访其中 624 人，考察 AI 使用与幸福感的关系。结果显示，使用时长与幸福感几乎没有关联，而有意使用的用户在能力感、自我认知、人际关系和生活满意度上得分更高；18 至 24 岁用户各项得分更低，能力感六个月内下降 0.27（五分制），整体降幅 0.09。",
+        "title": "Anthropic 研究 2000 名 Claude 用户：使用方式比使用时长更影响幸福感"
+      }
+    ],
+    "publicId": "df21ea5c-654b-4d83-a314-77b156153b77",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "jnxv8pn0l3eg873a508jo9nj5",
+        "publishedAt": "2026-12-02T18:54:13.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Anthropic 发布一项观察性研究，调查约 2192 名 Claude 用户并在 6 个月后回访 624 人，发现 AI 使用量与幸福感没有明显关联。使用意愿性更关键：为具体任务主动使用 AI 的人在全部 4 项指标上得分更高，自我认知关联最强（相关系数 0.36），生活满意度最弱（0.17）。",
+        "title": "Anthropic 调查 2192 名 Claude 用户：使用时长与幸福感无关，使用方式才是关键"
+      },
+      {
+        "id": "pyshvcpdw9xtcqa8nk7ia0y84",
+        "publishedAt": "2026-12-02T18:14:24.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-anthropic",
+          "name": "Anthropic"
+        },
+        "summary": "Anthropic 发布一项观察性研究，调查约 2,000 名 Claude 用户的生活满意度、能力感、人际关系和自我认知，并在六个月后随访其中约 600 人，与其 AI 使用数据对比。结果显示使用量与幸福感关联不大，更有意图地使用 AI 的人幸福感更高；六个月内自我能力感小幅下降，在 18 至 24 岁且使用意图最低的群体中最明显。作者强调关联 modest 且观察性设计无法确定因果。",
+        "title": "Anthropic 观察性研究：AI 使用方式比使用时长更关联幸福感"
+      },
+      {
+        "id": "uiz35dw3p5guvqfxg3ns5cppj",
+        "publishedAt": "2026-12-01T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-research",
+          "name": "Anthropic：Research"
+        },
+        "summary": "Anthropic 对约 2000 名 Claude 用户开展付费观察研究，并在六个月后随访其中 624 人，考察 AI 使用与幸福感的关系。结果显示，使用时长与幸福感几乎没有关联，而有意使用的用户在能力感、自我认知、人际关系和生活满意度上得分更高；18 至 24 岁用户各项得分更低，能力感六个月内下降 0.27（五分制），整体降幅 0.09。",
+        "title": "Anthropic 研究 2000 名 Claude 用户：使用方式比使用时长更影响幸福感"
+      }
+    ],
+    "title": "Anthropic研究：有意图使用Claude与更高幸福感相关",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Anthropic研究：有意图使用Claude与更高幸福感相关"
+}

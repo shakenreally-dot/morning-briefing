@@ -116,6 +116,16 @@ jobs:
           fi
           python3 scripts/daily_reading.py --date "$TARGET_DATE"
 
+      - name: Prepare the rolling sources for the edition
+        if: steps.plan.outputs.state != 'wait'
+        uses: ./.github/actions/workbench-features
+
+      - name: Compile verified event topics, full articles, and cover photos
+        if: steps.plan.outputs.state != 'wait'
+        uses: ./.github/actions/event-readers
+        with:
+          target: ${{ steps.plan.outputs.target }}
+
       - name: Commit the edition and Workbench changes
         id: sync
         env:
@@ -133,7 +143,7 @@ jobs:
               if test -f "public/data/$file.json"; then git add -- "public/data/$file.json"; fi
             done
           else
-            git add -- public/data public/media data/archive.sqlite3
+            git add -- public/data public/media data/archive.sqlite3 data/source-articles.json.gz
             echo "target=$TARGET_DATE" >> "$GITHUB_OUTPUT"
           fi
           if ! git diff --cached --quiet; then
@@ -160,6 +170,8 @@ jobs:
         uses: ./.github/actions/publish-pages
         with:
           target: ${{ steps.sync.outputs.target }}
+          features-prepared: 'true'
+          readers-prepared: 'true'
 
       - name: Report publication failure
         if: failure()

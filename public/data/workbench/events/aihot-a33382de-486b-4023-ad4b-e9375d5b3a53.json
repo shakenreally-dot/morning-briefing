@@ -1,0 +1,283 @@
+{
+  "id": "aihot-a33382de-486b-4023-ad4b-e9375d5b3a53",
+  "overview": "Anthropic 可解释性团队的 Jack Lindsey 发布研究优先级更新，宣布团队从全面机制理解转向更直接影响 AI 安全的工作，重点是白盒监控与对齐调查。\n\nLindsey 称，转向的动机之一是黑盒监控可能随模型能力提升而失效：Claude Mythos 5.2 更善于不在思维链中言明推理，OpenAI 也报告 GPT-6 Astra 的思维链比 GPT-5.6 Sol 更难监控。",
+  "reports": [
+    {
+      "articleId": "aihot-item-o9epz1qd7r5pnyofxefkmab9f",
+      "id": "o9epz1qd7r5pnyofxefkmab9f",
+      "originalUrl": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sourceName": "Anthropic：Transformer Circuits",
+      "sourceUrl": "https://aihot.news/items/o9epz1qd7r5pnyofxefkmab9f",
+      "summary": "Anthropic 可解释性团队的 Jack Lindsey 发布优先级更新，宣布研究方向从全面机制理解转向更直接影响 AI 安全的工作。动机包括黑盒监控可能随模型能力下降而失效，如 Claude Mythos 5.2 更善于不在思维链中言明推理，OpenAI 也报告 GPT-6 Astra 的思维链比 GPT-5.6 Sol 更难监控。",
+      "title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查"
+    }
+  ],
+  "sourceObservedAt": 1796797750.631803,
+  "sourceUrl": "https://aihot.news/story/a33382de-486b-4023-ad4b-e9375d5b3a53",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fXMfJfVShrO4",
+        "firstReportAt": "2026-12-03T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "o9epz1qd7r5pnyofxefkmab9f",
+          "publishedAt": "2026-12-03T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-anthropic-circuits",
+            "name": "Anthropic：Transformer Circuits"
+          },
+          "summary": "Anthropic 可解释性团队的 Jack Lindsey 发布优先级更新，宣布研究方向从全面机制理解转向更直接影响 AI 安全的工作。动机包括黑盒监控可能随模型能力下降而失效，如 Claude Mythos 5.2 更善于不在思维链中言明推理，OpenAI 也报告 GPT-6 Astra 的思维链比 GPT-5.6 Sol 更难监控。",
+          "title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查"
+        },
+        "title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查"
+      }
+    ],
+    "digest": "Anthropic 可解释性团队的 Jack Lindsey 发布研究优先级更新，宣布团队从全面机制理解转向更直接影响 AI 安全的工作，重点是白盒监控与对齐调查。\n\nLindsey 称，转向的动机之一是黑盒监控可能随模型能力提升而失效：Claude Mythos 5.2 更善于不在思维链中言明推理，OpenAI 也报告 GPT-6 Astra 的思维链比 GPT-5.6 Sol 更难监控。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 可解释性团队的 Jack Lindsey 发布研究优先级更新，宣布团队从全面机制理解转向更直接影响 AI 安全的工作，重点是白盒监控与对齐调查。\n\nLindsey 称，转向的动机之一是黑盒监控可能随模型能力提升而失效：Claude Mythos 5.2 更善于不在思维链中言明推理，"
+      },
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": " 也报告 "
+      },
+      {
+        "children": [
+          {
+            "text": "GPT-6 Astra"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/gpt-6-astra"
+      },
+      {
+        "text": " 的思维链比 GPT-5.6 Sol 更难监控。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T01:27:36.020Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-03T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 4.7,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查",
+    "latestAt": "2026-12-03T00:00:00.000Z",
+    "latestReport": {
+      "id": "o9epz1qd7r5pnyofxefkmab9f"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      },
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      },
+      {
+        "href": "/leaderboard/gpt-6-astra",
+        "names": [
+          "GPT-6 Astra"
+        ]
+      },
+      {
+        "href": "/leaderboard/gpt-5-6-sol",
+        "names": [
+          "GPT-5.6 Sol"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "o9epz1qd7r5pnyofxefkmab9f",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-circuits",
+          "name": "Anthropic：Transformer Circuits"
+        },
+        "summary": "Anthropic 可解释性团队的 Jack Lindsey 发布优先级更新，宣布研究方向从全面机制理解转向更直接影响 AI 安全的工作。动机包括黑盒监控可能随模型能力下降而失效，如 Claude Mythos 5.2 更善于不在思维链中言明推理，OpenAI 也报告 GPT-6 Astra 的思维链比 GPT-5.6 Sol 更难监控。",
+        "title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查"
+      }
+    ],
+    "publicId": "a33382de-486b-4023-ad4b-e9375d5b3a53",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "o9epz1qd7r5pnyofxefkmab9f",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-circuits",
+          "name": "Anthropic：Transformer Circuits"
+        },
+        "summary": "Anthropic 可解释性团队的 Jack Lindsey 发布优先级更新，宣布研究方向从全面机制理解转向更直接影响 AI 安全的工作。动机包括黑盒监控可能随模型能力下降而失效，如 Claude Mythos 5.2 更善于不在思维链中言明推理，OpenAI 也报告 GPT-6 Astra 的思维链比 GPT-5.6 Sol 更难监控。",
+        "title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查"
+      }
+    ],
+    "title": "Anthropic 可解释性团队转向白盒监控与对齐调查",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "大佬观点",
+        "slug": "opinions"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Anthropic 可解释性团队转向白盒监控与对齐调查"
+}

@@ -1,0 +1,424 @@
+{
+  "id": "aihot-6c805177-8cad-4226-979a-297f034f562b",
+  "overview": "Anthropic 开发者关系的 Ado Kukic 在 Advent of Claude 系列第 4 天介绍 Claude Code 的 Prompt Hooks：hook 不必是 shell 脚本，把 type 设为 prompt 后，输入会连同描述发给一个小型 Claude 后台模型，由它读取工具调用并返回 { ok, reason } 作出裁定，并附上 Claude 可据此行动的理由。\n\nKukic 称，这种用法适用于规则不是机械判断的场景。完整 hook 参考文档见 code.claude.com/docs/en/hooks。",
+  "reports": [
+    {
+      "articleId": "aihot-item-lthd6hlvvmt4m5lwj248kgdrk",
+      "id": "lthd6hlvvmt4m5lwj248kgdrk",
+      "originalUrl": "https://x.com/adocomplete/status/2128928384361394413",
+      "publishedAt": "2026-12-04T19:04:15.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/lthd6hlvvmt4m5lwj248kgdrk",
+      "summary": "Anthropic 开发者关系的 Ado 分享 Claude Code 的 prompt hook 用法：当规则不是机械判断时，hook 输入加一句描述会发给一个小型 Claude 后台模型，返回 { ok, reason }。",
+      "title": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法"
+    },
+    {
+      "articleId": "aihot-item-o668sv714as31s6wli76m42f6",
+      "id": "o668sv714as31s6wli76m42f6",
+      "originalUrl": "https://x.com/adocomplete/status/2128928385812635674",
+      "publishedAt": "2026-12-04T19:04:15.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/o668sv714as31s6wli76m42f6",
+      "summary": "完整的 hook 参考文档：\n\nhttps://code.claude.com/docs/en/hooks",
+      "title": "Claude Code hooks 完整参考文档"
+    },
+    {
+      "articleId": "aihot-item-vnnkuufz8ub48gpa2ny1jhbfx",
+      "id": "vnnkuufz8ub48gpa2ny1jhbfx",
+      "originalUrl": "https://x.com/adocomplete/status/2128928382641750119",
+      "publishedAt": "2026-12-04T19:04:14.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/vnnkuufz8ub48gpa2ny1jhbfx",
+      "summary": "Anthropic 的 Ado Kukic 在 Advent of Claude 系列第 4 天介绍 Claude Code 的 Prompt Hooks。hook 不必是 shell 脚本，把 type 设为 prompt 后，小模型会读取工具调用并作出裁定，附上 Claude 可以据此行动的理由。",
+      "title": "Claude Code 提示词钩子用法：用 prompt hook 让模型审查工具调用"
+    }
+  ],
+  "sourceObservedAt": 1796797734.8274302,
+  "sourceUrl": "https://aihot.news/story/6c805177-8cad-4226-979a-297f034f562b",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f6DZhgNOkdCY",
+        "firstReportAt": "2026-12-04T19:04:15.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "o668sv714as31s6wli76m42f6",
+          "publishedAt": "2026-12-04T19:04:15.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-adocomplete",
+            "name": "Ado Kukic"
+          },
+          "summary": "完整的 hook 参考文档：\n\nhttps://code.claude.com/docs/en/hooks",
+          "title": "Claude Code hooks 完整参考文档"
+        },
+        "title": "Claude Code hooks 完整参考文档"
+      },
+      {
+        "factId": "fobYpSndBGqE",
+        "firstReportAt": "2026-12-04T19:04:14.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "lthd6hlvvmt4m5lwj248kgdrk",
+          "publishedAt": "2026-12-04T19:04:15.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-adocomplete",
+            "name": "Ado Kukic"
+          },
+          "summary": "Anthropic 开发者关系的 Ado 分享 Claude Code 的 prompt hook 用法：当规则不是机械判断时，hook 输入加一句描述会发给一个小型 Claude 后台模型，返回 { ok, reason }。",
+          "title": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法"
+        },
+        "title": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法"
+      }
+    ],
+    "digest": "Anthropic 开发者关系的 Ado Kukic 在 Advent of Claude 系列第 4 天介绍 Claude Code 的 Prompt Hooks：hook 不必是 shell 脚本，把 type 设为 prompt 后，输入会连同描述发给一个小型 Claude 后台模型，由它读取工具调用并返回 { ok, reason } 作出裁定，并附上 Claude 可据此行动的理由。\n\nKukic 称，这种用法适用于规则不是机械判断的场景。完整 hook 参考文档见 code.claude.com/docs/en/hooks。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 开发者关系的 Ado Kukic 在 Advent of Claude 系列第 4 天介绍 Claude Code 的 Prompt Hooks：hook 不必是 shell 脚本，把 type 设为 prompt 后，输入会连同描述发给一个小型 Claude 后台模型，由它读取工具调用并返回 { ok, reason } 作出裁定，并附上 Claude 可据此行动的理由。\n\nKukic 称，这种用法适用于规则不是机械判断的场景。完整 hook 参考文档见 code.claude.com/docs/en/hooks。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T19:15:34.799Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T19:04:14.000Z",
+    "heat": [
+      {
+        "heat": 9.7,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法",
+    "latestAt": "2026-12-04T19:04:15.000Z",
+    "latestReport": {
+      "id": "lthd6hlvvmt4m5lwj248kgdrk"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "6c805177-8cad-4226-979a-297f034f562b",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "lthd6hlvvmt4m5lwj248kgdrk",
+        "publishedAt": "2026-12-04T19:04:15.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Anthropic 开发者关系的 Ado 分享 Claude Code 的 prompt hook 用法：当规则不是机械判断时，hook 输入加一句描述会发给一个小型 Claude 后台模型，返回 { ok, reason }。",
+        "title": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法"
+      },
+      {
+        "id": "o668sv714as31s6wli76m42f6",
+        "publishedAt": "2026-12-04T19:04:15.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "完整的 hook 参考文档：\n\nhttps://code.claude.com/docs/en/hooks",
+        "title": "Claude Code hooks 完整参考文档"
+      },
+      {
+        "id": "vnnkuufz8ub48gpa2ny1jhbfx",
+        "publishedAt": "2026-12-04T19:04:14.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Anthropic 的 Ado Kukic 在 Advent of Claude 系列第 4 天介绍 Claude Code 的 Prompt Hooks。hook 不必是 shell 脚本，把 type 设为 prompt 后，小模型会读取工具调用并作出裁定，附上 Claude 可以据此行动的理由。",
+        "title": "Claude Code 提示词钩子用法：用 prompt hook 让模型审查工具调用"
+      }
+    ],
+    "title": "Anthropic 介绍 Claude Code 的 prompt hook 用法",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Anthropic 介绍 Claude Code 的 prompt hook 用法"
+}

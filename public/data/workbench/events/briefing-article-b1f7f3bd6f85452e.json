@@ -1,0 +1,52 @@
+{
+  "id": "briefing-article-b1f7f3bd6f85452e",
+  "overview": "国际航空运输协会 12 月 8 日发布行业展望，预计 2027 年全球航司净利润从 2026 年估计的 216 亿美元降至 139 亿美元，净利率降至 1.1%。协会预计行业收入仍会增长，但运营成本上升更快。",
+  "primaryArticleId": "source-3f1e5d22eb7ec17a0e97",
+  "primaryMedia": {
+    "alt": "欧洲航空燃油每吨现货价格折线图。",
+    "aspect": "landscape",
+    "caption": "2026 年欧洲航空燃油现货价格走势，单位为美元／吨。",
+    "captionReviewed": true,
+    "credit": "路透社制图 · LSEG 数据",
+    "editorialValue": {
+      "information": 2,
+      "placement": "large",
+      "quality": 2,
+      "reason": "图片与报道对象匹配，可补充现场或数据信息。",
+      "relevance": 2
+    },
+    "height": 499,
+    "imageUrl": "https://www.reuters.com/graphics/AUTOMATED-20261207/JET-FUEL-365D/zgpoxaoarvd/index.html_2.jpg",
+    "kind": "photo",
+    "matchedHeadline": "Airline profits set for extended slide on record jet fuel costs, IATA says",
+    "rightsLabel": "来源协议授权",
+    "rightsUrl": "https://www.reuters.com/graphics/AUTOMATED-20261207/JET-FUEL-365D/zgpoxaoarvd/index.html",
+    "sourceLocator": "European jet fuel spot price · USD per tonne · Source: LSEG",
+    "sourceUrl": "https://www.reuters.com/business/aerospace-defense/global-airline-profits-tumble-soaring-jet-fuel-costs-iata-says-2026-12-08/",
+    "src": "./media/news/european-jet-fuel-spot.jpg",
+    "width": 800
+  },
+  "reports": [
+    {
+      "articleId": "source-3f1e5d22eb7ec17a0e97",
+      "id": "source-3f1e5d22eb7ec17a0e97",
+      "originalTitle": "Airline Margins Will Be Squeezed in 2027",
+      "publishedAt": "2026-12-08T08:47:00Z",
+      "sourceName": "国际航空运输协会",
+      "sourceUrl": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+      "summary": "机构原始发布",
+      "title": "国际航协发布新展望，预计2027年全球航司净利润降至139亿美元"
+    },
+    {
+      "articleId": "source-43e6032ff8052b9927f0",
+      "id": "source-43e6032ff8052b9927f0",
+      "originalTitle": "Airline profits set for extended slide on record jet fuel costs, IATA says",
+      "sourceName": "路透社｜Olivia Le Poidevin、Joanna Plucinska",
+      "sourceUrl": "https://www.reuters.com/business/aerospace-defense/global-airline-profits-tumble-soaring-jet-fuel-costs-iata-says-2026-12-08/",
+      "summary": "12月8日独立报道，开篇载明两年净利润预测",
+      "title": "Airline profits set for extended slide on record jet fuel costs, IATA says"
+    }
+  ],
+  "sourceUrl": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+  "title": "国际航协预计 2027 年全球航司净利润降至 139 亿美元"
+}

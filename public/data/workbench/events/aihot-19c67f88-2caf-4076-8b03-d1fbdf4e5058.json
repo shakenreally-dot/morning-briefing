@@ -1,0 +1,227 @@
+{
+  "id": "aihot-19c67f88-2caf-4076-8b03-d1fbdf4e5058",
+  "overview": "安全公司 Trail of Bits 基于 Patch the Planet 项目中 500 多个已合并修复的经验，发布了一套补丁修复工作流指南（playbook），目标是帮助开发者更快地构建、测试和审查补丁，从而缩短漏洞被利用的时间窗口。涉及的软件包括 PHP、Node.js、SQLite、OpenSSL 等关键开源项目。\n\n该公司称，使用这套指南需要先申请 Daybreak 访问权限，再从 Trail of Bits 技能市场安装 patching-bugs、regression-hunt、review-walkthrough 三个技能，以及 OpenAI 的 $threat-model。上述“更快合并”的效果是 Trail of Bits 的说法，报道未提供独立验证。",
+  "reports": [
+    {
+      "articleId": "aihot-item-dcjw829my3jxnydmqasa48162",
+      "id": "dcjw829my3jxnydmqasa48162",
+      "originalUrl": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "sourceName": "Trail of Bits：AI安全研究",
+      "sourceUrl": "https://aihot.news/items/dcjw829my3jxnydmqasa48162",
+      "summary": "Trail of Bits 基于 Patch the Planet 项目 500 多个已合并修复的经验，发布一套帮助更快构建、测试和审查补丁的 playbook，涉及 PHP、Node.js、SQLite、OpenSSL 等关键开源软件。",
+      "title": "Trail of Bits 基于 500+ 已合并修复发布开源漏洞补丁 playbook"
+    }
+  ],
+  "sourceObservedAt": 1796797595.577691,
+  "sourceUrl": "https://aihot.news/story/19c67f88-2caf-4076-8b03-d1fbdf4e5058",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fT7SIaYv6liI",
+        "firstReportAt": "2026-12-08T12:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "dcjw829my3jxnydmqasa48162",
+          "publishedAt": "2026-12-08T12:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-trailofbits-ai",
+            "name": "Trail of Bits：AI安全研究"
+          },
+          "summary": "Trail of Bits 基于 Patch the Planet 项目 500 多个已合并修复的经验，发布一套帮助更快构建、测试和审查补丁的 playbook，涉及 PHP、Node.js、SQLite、OpenSSL 等关键开源软件。",
+          "title": "Trail of Bits 基于 500+ 已合并修复发布开源漏洞补丁 playbook"
+        },
+        "title": "Trail of Bits发布AI补丁修复工作流指南"
+      }
+    ],
+    "digest": "安全公司 Trail of Bits 基于 Patch the Planet 项目中 500 多个已合并修复的经验，发布了一套补丁修复工作流指南（playbook），目标是帮助开发者更快地构建、测试和审查补丁，从而缩短漏洞被利用的时间窗口。涉及的软件包括 PHP、Node.js、SQLite、OpenSSL 等关键开源项目。\n\n该公司称，使用这套指南需要先申请 Daybreak 访问权限，再从 Trail of Bits 技能市场安装 patching-bugs、regression-hunt、review-walkthrough 三个技能，以及 OpenAI 的 $threat-model。上述“更快合并”的效果是 Trail of Bits 的说法，报道未提供独立验证。",
+    "digestInline": [
+      {
+        "text": "安全公司 Trail of Bits 基于 Patch the Planet 项目中 500 多个已合并修复的经验，发布了一套补丁修复工作流指南（playbook），目标是帮助开发者更快地构建、测试和审查补丁，从而缩短漏洞被利用的时间窗口。涉及的软件包括 PHP、Node.js、SQLite、OpenSSL 等关键开源项目。\n\n该公司称，使用这套指南需要先申请 Daybreak 访问权限，再从 Trail of Bits 技能市场安装 patching-bugs、regression-hunt、review-walkthrough 三个技能，以及 "
+      },
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": " 的 $threat-model。上述“更快合并”的效果是 Trail of Bits 的说法，报道未提供独立验证。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T12:12:39.640Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T12:00:00.000Z",
+    "heat": [
+      {
+        "heat": 9.7,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Trail of Bits 基于 500+ 已合并修复发布开源漏洞补丁 playbook",
+    "latestAt": "2026-12-08T12:00:00.000Z",
+    "latestReport": {
+      "id": "dcjw829my3jxnydmqasa48162"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "dcjw829my3jxnydmqasa48162",
+        "publishedAt": "2026-12-08T12:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-trailofbits-ai",
+          "name": "Trail of Bits：AI安全研究"
+        },
+        "summary": "Trail of Bits 基于 Patch the Planet 项目 500 多个已合并修复的经验，发布一套帮助更快构建、测试和审查补丁的 playbook，涉及 PHP、Node.js、SQLite、OpenSSL 等关键开源软件。",
+        "title": "Trail of Bits 基于 500+ 已合并修复发布开源漏洞补丁 playbook"
+      }
+    ],
+    "publicId": "19c67f88-2caf-4076-8b03-d1fbdf4e5058",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "dcjw829my3jxnydmqasa48162",
+        "publishedAt": "2026-12-08T12:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-trailofbits-ai",
+          "name": "Trail of Bits：AI安全研究"
+        },
+        "summary": "Trail of Bits 基于 Patch the Planet 项目 500 多个已合并修复的经验，发布一套帮助更快构建、测试和审查补丁的 playbook，涉及 PHP、Node.js、SQLite、OpenSSL 等关键开源软件。",
+        "title": "Trail of Bits 基于 500+ 已合并修复发布开源漏洞补丁 playbook"
+      }
+    ],
+    "title": "Trail of Bits发布AI补丁修复工作流指南",
+    "topics": [
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Trail of Bits发布AI补丁修复工作流指南"
+}

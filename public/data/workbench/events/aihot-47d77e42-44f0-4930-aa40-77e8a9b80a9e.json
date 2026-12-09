@@ -1,0 +1,530 @@
+{
+  "id": "aihot-47d77e42-44f0-4930-aa40-77e8a9b80a9e",
+  "overview": "AI 编程助手 Devin 的开发方 Cognition 宣布，以 780 亿美元估值完成超过 30 亿美元融资，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。这是该公司迄今规模最大的一轮融资。\n\nCognition 称，自 9 月上一轮融资以来，Devin 每日合并 PR 增长 95%，run-rate 从约 9 亿美元增至超 14 亿美元；约 20% 的 Devin 会话涉及安全工作，近两个月 Devin Security 扫描增长 5 倍。Citi 已在 14000 名工程师中部署 Devin，节省 30% 技术供应商支出。\n\nKarina Nguyen 预测，Cognition 将在 2028 年底前 IPO。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ybi8s5dj9xge5p29hovnygbq9",
+      "id": "ybi8s5dj9xge5p29hovnygbq9",
+      "originalUrl": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
+      "publishedAt": "2026-12-04T04:47:10.000Z",
+      "sourceName": "Latent Space",
+      "sourceUrl": "https://aihot.news/items/ybi8s5dj9xge5p29hovnygbq9",
+      "summary": "Cognition 以 780 亿美元估值融资超 30 亿美元，Baseten 分两笔融资 30 亿美元、估值达 300 亿美元。Cognition 称年化收入从近 9 亿美元增至超 14 亿美元，Devin 每日合并 PR 数增长 95%；Baseten 年化收入较上轮翻三倍，净收入留存率超 400%。",
+      "title": "Cognition 以 780 亿美元估值融资超 30 亿美元，Baseten 估值 300 亿美元"
+    },
+    {
+      "articleId": "aihot-item-li9htertt19wa1dnp8er4cccb",
+      "id": "li9htertt19wa1dnp8er4cccb",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2128610082535645264",
+      "publishedAt": "2026-12-03T21:59:25.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/li9htertt19wa1dnp8er4cccb",
+      "summary": "Devin 开发商 Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。",
+      "title": "Cognition 以 780 亿美元估值融资超 30 亿美元"
+    },
+    {
+      "articleId": "aihot-item-wx783kc9fihlrdiklwyupu4wb",
+      "id": "wx783kc9fihlrdiklwyupu4wb",
+      "originalUrl": "https://x.com/karinanguyen/status/2128589210601103549",
+      "publishedAt": "2026-12-03T20:36:29.000Z",
+      "sourceName": "Karina Nguyen",
+      "sourceUrl": "https://aihot.news/items/wx783kc9fihlrdiklwyupu4wb",
+      "summary": "预测：Cognition 将在 2028 年底前 IPO",
+      "title": "Karina Nguyen 预测：Cognition 2028 年底前 IPO"
+    },
+    {
+      "articleId": "aihot-item-m7obm81b6nlygbuxluke8yiv7",
+      "id": "m7obm81b6nlygbuxluke8yiv7",
+      "originalUrl": "https://x.com/cognition/status/2128555235354292489",
+      "publishedAt": "2026-12-03T18:21:29.000Z",
+      "sourceName": "Cognition",
+      "sourceUrl": "https://aihot.news/items/m7obm81b6nlygbuxluke8yiv7",
+      "summary": "Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。自 9 月上一轮以来，Devin 每日合并 PR 增长 95%，run-rate 从约 9 亿美元增至超 14 亿美元；约 20% 的 Devin 会话涉及安全工作，近两个月 Devin Security 扫描增长 5 倍，Citi 已在 14000 名工程师中部署 Devin，节省 30% 技术供应商支出。",
+      "title": "Cognition 以 780 亿美元估值融资超 30 亿美元"
+    },
+    {
+      "articleId": "aihot-item-xvlhbknjgzhvl3zpfxr3qsa0t",
+      "id": "xvlhbknjgzhvl3zpfxr3qsa0t",
+      "originalUrl": "https://cognition.com/blog/cognition-at-78b",
+      "publishedAt": "2026-12-02T16:00:00.000Z",
+      "sourceName": "Cognition 模型 / Devin 博客",
+      "sourceUrl": "https://aihot.news/items/xvlhbknjgzhvl3zpfxr3qsa0t",
+      "summary": "Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。",
+      "title": "Cognition 完成 30 亿美元融资，估值达 780 亿美元"
+    }
+  ],
+  "sourceObservedAt": 1796797818.4565425,
+  "sourceUrl": "https://aihot.news/story/47d77e42-44f0-4930-aa40-77e8a9b80a9e",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fDx4F6ZbRPns",
+        "firstReportAt": "2026-12-03T20:36:29.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "wx783kc9fihlrdiklwyupu4wb",
+          "publishedAt": "2026-12-03T20:36:29.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-karinanguyen",
+            "name": "Karina Nguyen"
+          },
+          "summary": "预测：Cognition 将在 2028 年底前 IPO",
+          "title": "Karina Nguyen 预测：Cognition 2028 年底前 IPO"
+        },
+        "title": "Karina Nguyen 预测：Cognition 2028 年底前 IPO"
+      },
+      {
+        "factId": "fwL2mthwAQxM",
+        "firstReportAt": "2026-12-02T16:00:00.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "xvlhbknjgzhvl3zpfxr3qsa0t",
+          "publishedAt": "2026-12-02T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-cognition-blog",
+            "name": "Cognition 模型 / Devin 博客"
+          },
+          "summary": "Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。",
+          "title": "Cognition 完成 30 亿美元融资，估值达 780 亿美元"
+        },
+        "title": "Cognition融资30亿美元估值780亿"
+      }
+    ],
+    "digest": "AI 编程助手 Devin 的开发方 Cognition 宣布，以 780 亿美元估值完成超过 30 亿美元融资，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。这是该公司迄今规模最大的一轮融资。\n\nCognition 称，自 9 月上一轮融资以来，Devin 每日合并 PR 增长 95%，run-rate 从约 9 亿美元增至超 14 亿美元；约 20% 的 Devin 会话涉及安全工作，近两个月 Devin Security 扫描增长 5 倍。Citi 已在 14000 名工程师中部署 Devin，节省 30% 技术供应商支出。\n\nKarina Nguyen 预测，Cognition 将在 2028 年底前 IPO。",
+    "digestUpdatedAt": "2026-12-03T22:22:48.452Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-02T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 44.1,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 52.6,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 61,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 69.2,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 77.2,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 84.9,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 82.5,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 80.2,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 87.6,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 94.8,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 102,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 99.1,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 106.3,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 103.3,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 100.3,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 117.2,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 113.8,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 110.6,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 107.4,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 104.4,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 101.4,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 96,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 93.3,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 90.6,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 88.1,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 85.5,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 83.1,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 80.7,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 78.4,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 76.2,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 74,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 71.9,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 69.9,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 67.9,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 66,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 64.1,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 62.3,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 60.5,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 58.8,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 57.1,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 55.5,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 53.9,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 52.4,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 50.9,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 49.4,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 48,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 46.6,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 45.3,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 34.1,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 30.7,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 27.4,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 24.1,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 20.9,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 17.9,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 17.4,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 16.9,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 14,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 2
+      }
+    ],
+    "latest": "Cognition 以 780 亿美元估值融资超 30 亿美元",
+    "latestAt": "2026-12-03T21:59:25.000Z",
+    "latestReport": {
+      "id": "li9htertt19wa1dnp8er4cccb"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "xvlhbknjgzhvl3zpfxr3qsa0t",
+        "publishedAt": "2026-12-02T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-cognition-blog",
+          "name": "Cognition 模型 / Devin 博客"
+        },
+        "summary": "Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。",
+        "title": "Cognition 完成 30 亿美元融资，估值达 780 亿美元"
+      }
+    ],
+    "publicId": "47d77e42-44f0-4930-aa40-77e8a9b80a9e",
+    "related": [],
+    "reportCount": 5,
+    "sourceCount": 5,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ybi8s5dj9xge5p29hovnygbq9",
+        "publishedAt": "2026-12-04T04:47:10.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "hot-rss-latent",
+          "name": "Latent Space"
+        },
+        "summary": "Cognition 以 780 亿美元估值融资超 30 亿美元，Baseten 分两笔融资 30 亿美元、估值达 300 亿美元。Cognition 称年化收入从近 9 亿美元增至超 14 亿美元，Devin 每日合并 PR 数增长 95%；Baseten 年化收入较上轮翻三倍，净收入留存率超 400%。",
+        "title": "Cognition 以 780 亿美元估值融资超 30 亿美元，Baseten 估值 300 亿美元"
+      },
+      {
+        "id": "li9htertt19wa1dnp8er4cccb",
+        "publishedAt": "2026-12-03T21:59:25.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Devin 开发商 Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。",
+        "title": "Cognition 以 780 亿美元估值融资超 30 亿美元"
+      },
+      {
+        "id": "wx783kc9fihlrdiklwyupu4wb",
+        "publishedAt": "2026-12-03T20:36:29.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-karinanguyen",
+          "name": "Karina Nguyen"
+        },
+        "summary": "预测：Cognition 将在 2028 年底前 IPO",
+        "title": "Karina Nguyen 预测：Cognition 2028 年底前 IPO"
+      },
+      {
+        "id": "m7obm81b6nlygbuxluke8yiv7",
+        "publishedAt": "2026-12-03T18:21:29.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-cognition",
+          "name": "Cognition"
+        },
+        "summary": "Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。自 9 月上一轮以来，Devin 每日合并 PR 增长 95%，run-rate 从约 9 亿美元增至超 14 亿美元；约 20% 的 Devin 会话涉及安全工作，近两个月 Devin Security 扫描增长 5 倍，Citi 已在 14000 名工程师中部署 Devin，节省 30% 技术供应商支出。",
+        "title": "Cognition 以 780 亿美元估值融资超 30 亿美元"
+      },
+      {
+        "id": "xvlhbknjgzhvl3zpfxr3qsa0t",
+        "publishedAt": "2026-12-02T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-cognition-blog",
+          "name": "Cognition 模型 / Devin 博客"
+        },
+        "summary": "Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。",
+        "title": "Cognition 完成 30 亿美元融资，估值达 780 亿美元"
+      }
+    ],
+    "title": "Cognition融资超30亿美元，估值780亿",
+    "topics": [
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "大佬观点",
+        "slug": "opinions"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Cognition融资超30亿美元，估值780亿"
+}

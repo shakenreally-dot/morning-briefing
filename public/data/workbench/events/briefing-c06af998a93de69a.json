@@ -1,0 +1,106 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-07",
+      "kind": "development",
+      "locator": "Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending lon",
+      "text": "当日公开报道：舒默宣布 2028 年不再竞选连任美国参议员",
+      "url": "https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html"
+    }
+  ],
+  "id": "briefing-c06af998a93de69a",
+  "overview": "美国参议院民主党领袖查克·舒默在纽约宣布，2028 年不会竞选连任，将完成本届参议员任期。\n\n舒默于 1998 年当选纽约州联邦参议员，2017 年开始领导参议院民主党人。\n\n美联社指出，这项决定让纽约州参议院席位的接班选举和参议院民主党领袖的继任竞争成为两件需要分别关注的事。",
+  "primaryArticleId": "source-56a098d14c2954559c2a",
+  "reports": [
+    {
+      "articleId": "source-ace6bdd3ed8c6d36606d",
+      "id": "source-ace6bdd3ed8c6d36606d",
+      "originalTitle": "Senator Schumer announces plans to retire",
+      "publishedAt": "2026-12-06T22:49:00Z",
+      "sourceName": "NPR",
+      "sourceUrl": "https://www.npr.org/2026/12/06/nx-s1-6067262/senator-schumer-announces-plans-to-retire",
+      "summary": "舒默宣布2028年卸任",
+      "title": "Senator Schumer announces plans to retire"
+    },
+    {
+      "articleId": "source-56a098d14c2954559c2a",
+      "id": "source-56a098d14c2954559c2a",
+      "originalTitle": "Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending long run on his own terms",
+      "publishedAt": "2026-12-06T17:21:00Z",
+      "sourceName": "CNBC（Politics）",
+      "sourceUrl": "https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html",
+      "summary": "舒默宣布2028年不再寻求连任",
+      "title": "舒默宣布 2028 年不再竞选连任美国参议员"
+    },
+    {
+      "articleId": "source-f9a260856a398d7cfbd8",
+      "id": "source-f9a260856a398d7cfbd8",
+      "originalTitle": "Senate Democratic leader Chuck Schumer won't run in 2028, ending a career that's shaped his party",
+      "sourceName": "美联社",
+      "sourceUrl": "https://apnews.com/article/schumer-retires-senate-4c278b5c35b94bc4aa6da82a6e9b6201",
+      "summary": "正文 His retirement tees up two political contests",
+      "title": "Senate Democratic leader Chuck Schumer won't run in 2028, ending a career that's shaped his party"
+    },
+    {
+      "articleId": "source-70d9b3a7ccd3671e441f",
+      "id": "source-70d9b3a7ccd3671e441f",
+      "originalTitle": "Sen. Chuck Schumer announces he will not run for reelection in 2028",
+      "sourceName": "CBS News",
+      "sourceUrl": "https://www.cbsnews.com/news/chuck-schumer-retiring-2028-senate-democrats/",
+      "summary": "纽约记者会、1998 年当选参议员及 2017 年起担任党团领袖",
+      "title": "Sen. Chuck Schumer announces he will not run for reelection in 2028"
+    }
+  ],
+  "sourceUrl": "https://apnews.com/article/schumer-retires-senate-4c278b5c35b94bc4aa6da82a6e9b6201",
+  "timeline": [
+    {
+      "at": "2026-12-06T17:21:00Z",
+      "canonical": {
+        "date": "2026-12-07",
+        "id": "c06af998a93de69a",
+        "kind": "story"
+      },
+      "media": {
+        "aspect": "wide",
+        "caption": "舒默宣布2028年不再寻求连任",
+        "credit": "图源：CNBC",
+        "editorialValue": {
+          "information": 0,
+          "placement": "omit",
+          "quality": 0,
+          "reason": "缺少图片出处或使用依据。",
+          "relevance": 0
+        },
+        "kind": "photo",
+        "src": "./media/2026-12-07_c06af998a93de69a.jpg"
+      },
+      "sources": [
+        {
+          "angle": "正文 His retirement tees up two political contests",
+          "name": "美联社",
+          "url": "https://apnews.com/article/schumer-retires-senate-4c278b5c35b94bc4aa6da82a6e9b6201"
+        },
+        {
+          "angle": "纽约记者会、1998 年当选参议员及 2017 年起担任党团领袖",
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/chuck-schumer-retiring-2028-senate-democrats/"
+        },
+        {
+          "angle": "舒默宣布2028年不再寻求连任",
+          "name": "CNBC（Politics）",
+          "publishedAt": "2026-12-06T17:21:00Z",
+          "url": "https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html"
+        },
+        {
+          "angle": "舒默宣布2028年卸任",
+          "name": "NPR",
+          "publishedAt": "2026-12-06T22:49:00Z",
+          "url": "https://www.npr.org/2026/12/06/nx-s1-6067262/senator-schumer-announces-plans-to-retire"
+        }
+      ],
+      "summary": "美国参议院民主党领袖查克·舒默在纽约宣布，2028 年不会竞选连任，将完成本届参议员任期。舒默于 1998 年当选纽约州联邦参议员，2017 年开始领导参议院民主党人。美联社指出，这项决定让纽约州参议院席位的接班选举和参议院民主党领袖的继任竞争成为两件需要分别关注的事。",
+      "title": "查克·舒默宣布 2028 年不再竞选连任"
+    }
+  ],
+  "title": "查克·舒默宣布 2028 年不再竞选连任"
+}

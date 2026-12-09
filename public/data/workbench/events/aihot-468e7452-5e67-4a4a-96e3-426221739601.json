@@ -1,0 +1,293 @@
+{
+  "id": "aihot-468e7452-5e67-4a4a-96e3-426221739601",
+  "overview": "纽约时报在旧金山联邦法院起诉马斯克旗下公司，指控其未经授权使用时报文章训练和运行AI聊天机器人Grok。诉讼称，Grok被宣传为新闻来源和新闻替代品，会逐字复述或“近似改写”时报内容，分流订阅，构成系统性侵权；Ars Technica报道称，诉状还指Grok被设计为实时抓取突发新闻并重组文章，以把用户留在X上。\n\n被告主体在报道中表述不一：The Verge称起诉对象为SpaceX，TechCrunch则称是“SpaceXAI”，并指Grok使用该报版权作品训练模型。TechCrunch称，时报主张生成式AI与独立新闻并非互斥，但Grok的新闻类服务依赖对原创新闻的复制；截至该报道，被告尚未回应。\n\n时报此前已就版权问题起诉OpenAI、微软和Perplexity等AI公司。TechCrunch还提到，Anthropic图书训练案虽被判定为合理使用，但因使用盗版内容支付15亿美元和解。",
+  "reports": [
+    {
+      "articleId": "aihot-item-fmt5dd9ypeb2u89jfwtw6fgjm",
+      "id": "fmt5dd9ypeb2u89jfwtw6fgjm",
+      "originalUrl": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/",
+      "publishedAt": "2026-12-08T19:22:29.000Z",
+      "sourceName": "Ars Technica：AI",
+      "sourceUrl": "https://aihot.news/items/fmt5dd9ypeb2u89jfwtw6fgjm",
+      "summary": "纽约时报于周一午夜起诉 SpaceX，指控其聊天机器人 Grok 被设计为实时窃取突发新闻、重组文章以留住 X 用户，是马斯克以社交产品取代传统新闻媒体计划的一部分。诉状称马斯克自 2023 年起对版权法表现出公开蔑视，并曾承认自己的公司同样使用版权数据训练 AI 但不像 Anthropic 那样虚伪；Grok 被宣传为新闻替代品，其计划是结合突发新闻与社交评论实时呈现，并可通过聊天深入探究。",
+      "title": "纽约时报起诉 SpaceX，指控 Grok 被设计为实时盗用突发新闻重组报道"
+    },
+    {
+      "articleId": "aihot-item-p5pqgmdmqk4fffg7kc36rbnmb",
+      "id": "p5pqgmdmqk4fffg7kc36rbnmb",
+      "originalUrl": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
+      "publishedAt": "2026-12-08T15:01:22.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/p5pqgmdmqk4fffg7kc36rbnmb",
+      "summary": "纽约时报周一晚间起诉马斯克的 SpaceXAI，指控其聊天机器人 Grok 使用该报版权作品训练模型。诉讼称生成式 AI 与独立新闻并非互斥，但 Grok 的新闻类服务依赖对原创新闻的复制。纽约时报此前已起诉 OpenAI、微软和 Perplexity；文中提及 Anthropic 图书训练案虽被判合理使用，但因盗版支付 15 亿美元和解。SpaceXAI 尚未回应。",
+      "title": "纽约时报起诉马斯克旗下 SpaceXAI 指控其用版权新闻训练 Grok"
+    },
+    {
+      "articleId": "aihot-item-vt5jfvqcrsnuf3kgqdgewilx7",
+      "id": "vt5jfvqcrsnuf3kgqdgewilx7",
+      "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
+      "publishedAt": "2026-12-08T11:35:34.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/vt5jfvqcrsnuf3kgqdgewilx7",
+      "summary": "纽约时报在旧金山联邦法院起诉马斯克的 SpaceX，指其未经授权使用时报文章训练和运行 AI 聊天机器人 Grok。诉讼称 Grok 会逐字摘录或近似改写时报内容并分流订阅，指控属系统性侵权；时报此前已起诉 OpenAI、Microsoft、Perplexity 等 AI 公司。",
+      "title": "纽约时报起诉 SpaceX 称 Grok 侵权使用其新闻内容"
+    }
+  ],
+  "sourceObservedAt": 1796797816.7069185,
+  "sourceUrl": "https://aihot.news/story/468e7452-5e67-4a4a-96e3-426221739601",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fM1uDYzAqWPA",
+        "firstReportAt": "2026-12-08T11:35:34.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "vt5jfvqcrsnuf3kgqdgewilx7",
+          "publishedAt": "2026-12-08T11:35:34.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-the-verge-ai",
+            "name": "The Verge：AI"
+          },
+          "summary": "纽约时报在旧金山联邦法院起诉马斯克的 SpaceX，指其未经授权使用时报文章训练和运行 AI 聊天机器人 Grok。诉讼称 Grok 会逐字摘录或近似改写时报内容并分流订阅，指控属系统性侵权；时报此前已起诉 OpenAI、Microsoft、Perplexity 等 AI 公司。",
+          "title": "纽约时报起诉 SpaceX 称 Grok 侵权使用其新闻内容"
+        },
+        "title": "纽约时报起诉SpaceX侵犯Grok版权"
+      }
+    ],
+    "digest": "纽约时报在旧金山联邦法院起诉马斯克旗下公司，指控其未经授权使用时报文章训练和运行AI聊天机器人Grok。诉讼称，Grok被宣传为新闻来源和新闻替代品，会逐字复述或“近似改写”时报内容，分流订阅，构成系统性侵权；Ars Technica报道称，诉状还指Grok被设计为实时抓取突发新闻并重组文章，以把用户留在X上。\n\n被告主体在报道中表述不一：The Verge称起诉对象为SpaceX，TechCrunch则称是“SpaceXAI”，并指Grok使用该报版权作品训练模型。TechCrunch称，时报主张生成式AI与独立新闻并非互斥，但Grok的新闻类服务依赖对原创新闻的复制；截至该报道，被告尚未回应。\n\n时报此前已就版权问题起诉OpenAI、微软和Perplexity等AI公司。TechCrunch还提到，Anthropic图书训练案虽被判定为合理使用，但因使用盗版内容支付15亿美元和解。",
+    "digestInline": [
+      {
+        "text": "纽约时报在旧金山联邦法院起诉马斯克旗下公司，指控其未经授权使用时报文章训练和运行AI聊天机器人"
+      },
+      {
+        "children": [
+          {
+            "text": "Grok"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/xai"
+      },
+      {
+        "text": "。诉讼称，Grok被宣传为新闻来源和新闻替代品，会逐字复述或“近似改写”时报内容，分流订阅，构成系统性侵权；Ars Technica报道称，诉状还指Grok被设计为实时抓取突发新闻并重组文章，以把用户留在X上。\n\n被告主体在报道中表述不一：The Verge称起诉对象为SpaceX，TechCrunch则称是“SpaceXAI”，并指Grok使用该报版权作品训练模型。TechCrunch称，时报主张生成式AI与独立新闻并非互斥，但Grok的新闻类服务依赖对原创新闻的复制；截至该报道，被告尚未回应。\n\n时报此前已就版权问题起诉"
+      },
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": "、"
+      },
+      {
+        "children": [
+          {
+            "text": "微软"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/microsoft"
+      },
+      {
+        "text": "和Perplexity等AI公司。TechCrunch还提到，Anthropic图书训练案虽被判定为合理使用，但因使用盗版内容支付15亿美元和解。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T19:42:01.075Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T11:35:34.000Z",
+    "heat": [
+      {
+        "heat": 68.4,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 66.4,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 74.4,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 82,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 79.6,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 87.3,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 84.9,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 92.3,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 99.6,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 96.8,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 94,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 91.4,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 88.8,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 86.2,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 83.8,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 81.4,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 79.1,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 76.8,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 13
+      }
+    ],
+    "latest": "纽约时报起诉 SpaceX，指控 Grok 被设计为实时盗用突发新闻重组报道",
+    "latestAt": "2026-12-08T19:22:29.000Z",
+    "latestReport": {
+      "id": "fmt5dd9ypeb2u89jfwtw6fgjm"
+    },
+    "mentions": [
+      {
+        "href": "/topics/xai",
+        "names": [
+          "Grok",
+          "SpaceXAI"
+        ]
+      },
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      },
+      {
+        "href": "/topics/microsoft",
+        "names": [
+          "微软"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "468e7452-5e67-4a4a-96e3-426221739601",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "fmt5dd9ypeb2u89jfwtw6fgjm",
+        "publishedAt": "2026-12-08T19:22:29.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-arstechnica-ai",
+          "name": "Ars Technica：AI"
+        },
+        "summary": "纽约时报于周一午夜起诉 SpaceX，指控其聊天机器人 Grok 被设计为实时窃取突发新闻、重组文章以留住 X 用户，是马斯克以社交产品取代传统新闻媒体计划的一部分。诉状称马斯克自 2023 年起对版权法表现出公开蔑视，并曾承认自己的公司同样使用版权数据训练 AI 但不像 Anthropic 那样虚伪；Grok 被宣传为新闻替代品，其计划是结合突发新闻与社交评论实时呈现，并可通过聊天深入探究。",
+        "title": "纽约时报起诉 SpaceX，指控 Grok 被设计为实时盗用突发新闻重组报道"
+      },
+      {
+        "id": "p5pqgmdmqk4fffg7kc36rbnmb",
+        "publishedAt": "2026-12-08T15:01:22.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "纽约时报周一晚间起诉马斯克的 SpaceXAI，指控其聊天机器人 Grok 使用该报版权作品训练模型。诉讼称生成式 AI 与独立新闻并非互斥，但 Grok 的新闻类服务依赖对原创新闻的复制。纽约时报此前已起诉 OpenAI、微软和 Perplexity；文中提及 Anthropic 图书训练案虽被判合理使用，但因盗版支付 15 亿美元和解。SpaceXAI 尚未回应。",
+        "title": "纽约时报起诉马斯克旗下 SpaceXAI 指控其用版权新闻训练 Grok"
+      },
+      {
+        "id": "vt5jfvqcrsnuf3kgqdgewilx7",
+        "publishedAt": "2026-12-08T11:35:34.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "纽约时报在旧金山联邦法院起诉马斯克的 SpaceX，指其未经授权使用时报文章训练和运行 AI 聊天机器人 Grok。诉讼称 Grok 会逐字摘录或近似改写时报内容并分流订阅，指控属系统性侵权；时报此前已起诉 OpenAI、Microsoft、Perplexity 等 AI 公司。",
+        "title": "纽约时报起诉 SpaceX 称 Grok 侵权使用其新闻内容"
+      }
+    ],
+    "title": "纽约时报起诉SpaceX，指Grok侵权使用新闻",
+    "topics": [
+      {
+        "name": "xAI / Grok",
+        "slug": "xai"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 13,
+      "rank": 9,
+      "recentReports24h": 3
+    }
+  },
+  "title": "纽约时报起诉SpaceX，指Grok侵权使用新闻"
+}

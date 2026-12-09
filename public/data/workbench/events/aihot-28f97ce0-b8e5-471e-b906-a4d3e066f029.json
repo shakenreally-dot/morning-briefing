@@ -1,0 +1,320 @@
+{
+  "id": "aihot-28f97ce0-b8e5-471e-b906-a4d3e066f029",
+  "overview": "Anthropic 与 Intuit 合作，在 Claude 中上线 QuickBooks in Claude 和 Intuit Accountant Suite 两款插件，面向美国小企业主及为其服务的会计师，以 beta 形式在美国提供。QuickBooks in Claude 在美国所有 Claude 套餐中可用，网页端和桌面端均可使用，但部分功能取决于用户所订阅的 QuickBooks 套餐。\n\n据 Claude 介绍，用户可在 Claude 中归类企业交易、核对账户并管理账单，还可设置 QuickBooks 账户、连接银行和银行卡，并导入来自 Shopify、PayPal、Stripe 和 Square 的销售数据。\n\n关于更改是否需经用户确认，Claude 的说法并不一致：一篇介绍称所有更改在保存前均由用户审核批准，而发布说明称用户可控制 Claude 何时在更改前询问，部分设置允许其不经询问直接更改。一位持证会计师在评论中称，这类会计工作繁而不难，交给 AI 比人更有用。",
+  "reports": [
+    {
+      "articleId": "aihot-item-w5vwqnp6lruwf0k460yjuxqax",
+      "id": "w5vwqnp6lruwf0k460yjuxqax",
+      "originalUrl": "https://x.com/howie_serious/status/2130511073354899734",
+      "publishedAt": "2026-12-09T03:53:17.000Z",
+      "sourceName": "howie.serious",
+      "sourceUrl": "https://aihot.news/items/w5vwqnp6lruwf0k460yjuxqax",
+      "summary": "作者评论 Anthropic 推出的 QuickBooks in Claude 集成，该功能可对交易分类、对账和管理账单，变更保存前需人工审核，目前面向美国所有 Claude 套餐开放。作者拥有 CICPA 和 HKICPA 执照但十年前已转行，认为会计工作繁而不难、难以实现事实上的独立性，换成 AI 来做比人更有用。",
+      "title": "持证会计师谈 Claude 集成 QuickBooks：支持 AI 替代会计财务工作"
+    },
+    {
+      "articleId": "aihot-item-nafy26jpql1kpicesw7f2tjvz",
+      "id": "nafy26jpql1kpicesw7f2tjvz",
+      "originalUrl": "https://x.com/claudeai/status/2130290330486337765",
+      "publishedAt": "2026-12-08T13:16:08.000Z",
+      "sourceName": "Claude",
+      "sourceUrl": "https://aihot.news/items/nafy26jpql1kpicesw7f2tjvz",
+      "summary": "设置你的 QuickBooks 账户，连接你的银行和银行卡，并导入来自 Shopify、PayPal、Stripe 和 Square 的销售数据。\n\n了解更多：https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+      "title": "Claude 接入 QuickBooks 财务数据"
+    },
+    {
+      "articleId": "aihot-item-u19knn5sv4ev1xwfmxy447pbk",
+      "id": "u19knn5sv4ev1xwfmxy447pbk",
+      "originalUrl": "https://x.com/claudeai/status/2130290328305565878",
+      "publishedAt": "2026-12-08T13:16:07.000Z",
+      "sourceName": "Claude",
+      "sourceUrl": "https://aihot.news/items/u19knn5sv4ev1xwfmxy447pbk",
+      "summary": "在 Claude 中使用 QuickBooks，你现在可以归类企业交易、核对账户并管理账单。所有更改在保存前均由你审核批准。\n\n美国所有 Claude 套餐均可使用。",
+      "title": "Claude 接入 QuickBooks 管理财务"
+    },
+    {
+      "articleId": "aihot-item-nu3rdyt9lswmprxiftr7r20vc",
+      "id": "nu3rdyt9lswmprxiftr7r20vc",
+      "originalUrl": "https://claude.com/changelog/intuit-quickbooks-in-claude",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sourceName": "Claude 应用发布说明",
+      "sourceUrl": "https://aihot.news/items/nu3rdyt9lswmprxiftr7r20vc",
+      "summary": "Anthropic 宣布 Claude 现已支持添加 Intuit QuickBooks 插件，可对 QuickBooks 交易分类并匹配发票和账单、对账银行流水、拉取利润表或现金流数据。",
+      "title": "Claude 上线 Intuit QuickBooks 插件"
+    },
+    {
+      "articleId": "aihot-item-p57995hxivrz2juipee98jcpi",
+      "id": "p57995hxivrz2juipee98jcpi",
+      "originalUrl": "https://claude.com/blog/intuit-quickbooks-in-claude",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sourceName": "Claude：Blog",
+      "sourceUrl": "https://aihot.news/items/p57995hxivrz2juipee98jcpi",
+      "summary": "Anthropic 与 Intuit 合作推出 QuickBooks in Claude 插件和 Intuit Accountant Suite 插件（beta）。",
+      "title": "Intuit QuickBooks 插件上线 Claude，面向美国小企业主与会计师开放"
+    }
+  ],
+  "sourceObservedAt": 1796797721.598607,
+  "sourceUrl": "https://aihot.news/story/28f97ce0-b8e5-471e-b906-a4d3e066f029",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fk6TQHgTwlXk",
+        "firstReportAt": "2026-12-08T00:00:00.000Z",
+        "reportCount": 5,
+        "representative": {
+          "id": "p57995hxivrz2juipee98jcpi",
+          "publishedAt": "2026-12-08T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-claude-blog",
+            "name": "Claude：Blog"
+          },
+          "summary": "Anthropic 与 Intuit 合作推出 QuickBooks in Claude 插件和 Intuit Accountant Suite 插件（beta）。",
+          "title": "Intuit QuickBooks 插件上线 Claude，面向美国小企业主与会计师开放"
+        },
+        "title": "Claude推出QuickBooks及Intuit Accountant Suite插件"
+      }
+    ],
+    "digest": "Anthropic 与 Intuit 合作，在 Claude 中上线 QuickBooks in Claude 和 Intuit Accountant Suite 两款插件，面向美国小企业主及为其服务的会计师，以 beta 形式在美国提供。QuickBooks in Claude 在美国所有 Claude 套餐中可用，网页端和桌面端均可使用，但部分功能取决于用户所订阅的 QuickBooks 套餐。\n\n据 Claude 介绍，用户可在 Claude 中归类企业交易、核对账户并管理账单，还可设置 QuickBooks 账户、连接银行和银行卡，并导入来自 Shopify、PayPal、Stripe 和 Square 的销售数据。\n\n关于更改是否需经用户确认，Claude 的说法并不一致：一篇介绍称所有更改在保存前均由用户审核批准，而发布说明称用户可控制 Claude 何时在更改前询问，部分设置允许其不经询问直接更改。一位持证会计师在评论中称，这类会计工作繁而不难，交给 AI 比人更有用。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 与 Intuit 合作，在 Claude 中上线 QuickBooks in Claude 和 Intuit Accountant Suite 两款插件，面向美国小企业主及为其服务的会计师，以 beta 形式在美国提供。QuickBooks in Claude 在美国所有 Claude 套餐中可用，网页端和桌面端均可使用，但部分功能取决于用户所订阅的 QuickBooks 套餐。\n\n据 Claude 介绍，用户可在 Claude 中归类企业交易、核对账户并管理账单，还可设置 QuickBooks 账户、连接银行和银行卡，并导入来自 Shopify、PayPal、Stripe 和 Square 的销售数据。\n\n关于更改是否需经用户确认，Claude 的说法并不一致：一篇介绍称所有更改在保存前均由用户审核批准，而发布说明称用户可控制 Claude 何时在更改前询问，部分设置允许其不经询问直接更改。一位持证会计师在评论中称，这类会计工作繁而不难，交给 AI 比人更有用。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-09T04:18:43.660Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 26.3,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.6,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.8,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.1,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.4,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.8,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.1,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.5,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.9,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.7,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.2,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 28.5,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 27.7,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 36.9,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 35.8,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 34.8,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 5
+      }
+    ],
+    "latest": "持证会计师谈 Claude 集成 QuickBooks：支持 AI 替代会计财务工作",
+    "latestAt": "2026-12-09T03:53:17.000Z",
+    "latestReport": {
+      "id": "w5vwqnp6lruwf0k460yjuxqax"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "nu3rdyt9lswmprxiftr7r20vc",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-release-notes",
+          "name": "Claude 应用发布说明"
+        },
+        "summary": "Anthropic 宣布 Claude 现已支持添加 Intuit QuickBooks 插件，可对 QuickBooks 交易分类并匹配发票和账单、对账银行流水、拉取利润表或现金流数据。",
+        "title": "Claude 上线 Intuit QuickBooks 插件"
+      },
+      {
+        "id": "p57995hxivrz2juipee98jcpi",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-blog",
+          "name": "Claude：Blog"
+        },
+        "summary": "Anthropic 与 Intuit 合作推出 QuickBooks in Claude 插件和 Intuit Accountant Suite 插件（beta）。",
+        "title": "Intuit QuickBooks 插件上线 Claude，面向美国小企业主与会计师开放"
+      }
+    ],
+    "publicId": "28f97ce0-b8e5-471e-b906-a4d3e066f029",
+    "related": [],
+    "reportCount": 5,
+    "sourceCount": 4,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "w5vwqnp6lruwf0k460yjuxqax",
+        "publishedAt": "2026-12-09T03:53:17.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-howie-serious",
+          "name": "howie.serious"
+        },
+        "summary": "作者评论 Anthropic 推出的 QuickBooks in Claude 集成，该功能可对交易分类、对账和管理账单，变更保存前需人工审核，目前面向美国所有 Claude 套餐开放。作者拥有 CICPA 和 HKICPA 执照但十年前已转行，认为会计工作繁而不难、难以实现事实上的独立性，换成 AI 来做比人更有用。",
+        "title": "持证会计师谈 Claude 集成 QuickBooks：支持 AI 替代会计财务工作"
+      },
+      {
+        "id": "nafy26jpql1kpicesw7f2tjvz",
+        "publishedAt": "2026-12-08T13:16:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-claudeai",
+          "name": "Claude"
+        },
+        "summary": "设置你的 QuickBooks 账户，连接你的银行和银行卡，并导入来自 Shopify、PayPal、Stripe 和 Square 的销售数据。\n\n了解更多：https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+        "title": "Claude 接入 QuickBooks 财务数据"
+      },
+      {
+        "id": "u19knn5sv4ev1xwfmxy447pbk",
+        "publishedAt": "2026-12-08T13:16:07.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-claudeai",
+          "name": "Claude"
+        },
+        "summary": "在 Claude 中使用 QuickBooks，你现在可以归类企业交易、核对账户并管理账单。所有更改在保存前均由你审核批准。\n\n美国所有 Claude 套餐均可使用。",
+        "title": "Claude 接入 QuickBooks 管理财务"
+      },
+      {
+        "id": "nu3rdyt9lswmprxiftr7r20vc",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-release-notes",
+          "name": "Claude 应用发布说明"
+        },
+        "summary": "Anthropic 宣布 Claude 现已支持添加 Intuit QuickBooks 插件，可对 QuickBooks 交易分类并匹配发票和账单、对账银行流水、拉取利润表或现金流数据。",
+        "title": "Claude 上线 Intuit QuickBooks 插件"
+      },
+      {
+        "id": "p57995hxivrz2juipee98jcpi",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-blog",
+          "name": "Claude：Blog"
+        },
+        "summary": "Anthropic 与 Intuit 合作推出 QuickBooks in Claude 插件和 Intuit Accountant Suite 插件（beta）。",
+        "title": "Intuit QuickBooks 插件上线 Claude，面向美国小企业主与会计师开放"
+      }
+    ],
+    "title": "Claude 上线 QuickBooks 插件，美国全套餐可用",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "大佬观点",
+        "slug": "opinions"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 2,
+      "observationComplete": true,
+      "participants48h": 5,
+      "rank": null,
+      "recentReports24h": 3
+    }
+  },
+  "title": "Claude 上线 QuickBooks 插件，美国全套餐可用"
+}

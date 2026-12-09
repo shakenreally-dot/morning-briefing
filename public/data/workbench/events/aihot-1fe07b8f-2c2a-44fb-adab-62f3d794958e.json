@@ -1,0 +1,516 @@
+{
+  "id": "aihot-1fe07b8f-2c2a-44fb-adab-62f3d794958e",
+  "overview": "Ai2 发布 MolmoWeb 2 系列视觉网页代理模型，开源 4B、9B、27B 三档模型权重、训练数据、训练代码和评测工具，采用 Apache 2.0 许可。Ai2 称这些模型可直接处理长程浏览任务，为开发者自建网页代理提供起点；其中 4B 为紧凑版本，27B 为能力最强的版本。\n\n据 Hugging Face 社区博客，该系列以 Qwen3.5 为基座，经两阶段 SFT 和异步 RL 训练，27B 版用 RL 提升浏览任务成功率。模型仅凭浏览器截图和最近 30 步操作文本输出下一步动作。长程浏览能力目前是 Ai2 的发布说法，尚无第三方测试结果。",
+  "reports": [
+    {
+      "articleId": "aihot-item-neq2u8asie3czcvr5jzszrhhh",
+      "id": "neq2u8asie3czcvr5jzszrhhh",
+      "originalUrl": "https://www.marktechpost.com/2026/12/02/ai2-molmoweb-2-open-visual-web-agent/",
+      "publishedAt": "2026-12-03T06:50:44.000Z",
+      "sourceName": "MarkTechPost",
+      "sourceUrl": "https://aihot.news/items/neq2u8asie3czcvr5jzszrhhh",
+      "summary": "Ai2 发布开源视觉网页智能体 MolmoWeb 2，提供 4B、9B 和 27B 三档模型，以 Qwen3.5 为基座，仅凭浏览器截图和最近 30 步操作文本输出下一步动作，采用 Apache 2.0 许可并开放权重、训练数据、训练代码和评测工具。",
+      "title": "Ai2 发布开源视觉网页智能体 MolmoWeb 2，含 4B、9B 和 27B 三档"
+    },
+    {
+      "articleId": "aihot-item-alotjtn2aiqh3o9oagrwa1vge",
+      "id": "alotjtn2aiqh3o9oagrwa1vge",
+      "originalUrl": "https://huggingface.co/blog/allenai/molmoweb2",
+      "publishedAt": "2026-12-02T15:59:23.000Z",
+      "sourceName": "Hugging Face 社区博客",
+      "sourceUrl": "https://aihot.news/items/alotjtn2aiqh3o9oagrwa1vge",
+      "summary": "AI2 发布视觉网页智能体 MolmoWeb 2，开源三个尺寸的模型权重、训练数据、训练代码与数据生成 pipeline，基于 Qwen3.5 经两阶段 SFT 和异步 RL 训练。",
+      "title": "AI2 发布开源视觉网页智能体 MolmoWeb 2，27B 版用 RL 提升 browsing 任务成功率"
+    },
+    {
+      "articleId": "aihot-item-kgvvkphh87ei8sz8ucd2dfiap",
+      "id": "kgvvkphh87ei8sz8ucd2dfiap",
+      "originalUrl": "https://allenai.org/blog/molmoweb2",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "sourceName": "Ai2 / Allen Institute for AI",
+      "sourceUrl": "https://aihot.news/items/kgvvkphh87ei8sz8ucd2dfiap",
+      "summary": "Ai2 发布 MolmoWeb 2 视觉网页智能体系列，提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码和数据生成管线。",
+      "title": "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力"
+    }
+  ],
+  "sourceObservedAt": 1796797715.8196132,
+  "sourceUrl": "https://aihot.news/story/1fe07b8f-2c2a-44fb-adab-62f3d794958e",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "feVf4R9Ln78I",
+        "firstReportAt": "2026-12-02T08:00:00.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "kgvvkphh87ei8sz8ucd2dfiap",
+          "publishedAt": "2026-12-02T08:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-allenai-research",
+            "name": "Ai2 / Allen Institute for AI"
+          },
+          "summary": "Ai2 发布 MolmoWeb 2 视觉网页智能体系列，提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码和数据生成管线。",
+          "title": "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力"
+        },
+        "title": "Ai2发布MolmoWeb 2视觉网页代理模型"
+      }
+    ],
+    "digest": "Ai2 发布 MolmoWeb 2 系列视觉网页代理模型，开源 4B、9B、27B 三档模型权重、训练数据、训练代码和评测工具，采用 Apache 2.0 许可。Ai2 称这些模型可直接处理长程浏览任务，为开发者自建网页代理提供起点；其中 4B 为紧凑版本，27B 为能力最强的版本。\n\n据 Hugging Face 社区博客，该系列以 Qwen3.5 为基座，经两阶段 SFT 和异步 RL 训练，27B 版用 RL 提升浏览任务成功率。模型仅凭浏览器截图和最近 30 步操作文本输出下一步动作。长程浏览能力目前是 Ai2 的发布说法，尚无第三方测试结果。",
+    "digestInline": [
+      {
+        "text": "Ai2 发布 MolmoWeb 2 系列视觉网页代理模型，开源 4B、9B、27B 三档模型权重、训练数据、训练代码和评测工具，采用 Apache 2.0 许可。Ai2 称这些模型可直接处理长程浏览任务，为开发者自建网页代理提供起点；其中 4B 为紧凑版本，27B 为能力最强的版本。\n\n据 "
+      },
+      {
+        "children": [
+          {
+            "text": "Hugging Face"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/hugging-face"
+      },
+      {
+        "text": " 社区博客，该系列以 Qwen3.5 为基座，经两阶段 SFT 和异步 RL 训练，27B 版用 RL 提升浏览任务成功率。模型仅凭浏览器截图和最近 30 步操作文本输出下一步动作。长程浏览能力目前是 Ai2 的发布说法，尚无第三方测试结果。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-03T07:38:52.115Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-02T08:00:00.000Z",
+    "heat": [
+      {
+        "heat": 17.9,
+        "hour": "2026-12-02T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 37.3,
+        "hour": "2026-12-02T17:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 36.3,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 35.2,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 34.2,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 33.2,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 32.3,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 31.4,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 30.5,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 29.6,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 28.8,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 28,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 27.2,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 26.4,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 25.6,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 34.9,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 33.9,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.9,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 41.7,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.5,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 39.3,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 38.2,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 37.1,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 36.1,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 33.1,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 32.1,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 31.2,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 30.3,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 29.5,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 28.6,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 27.8,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 27,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 26.2,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 25.5,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 24.8,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 24.1,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 23.4,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 22.7,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 19.6,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 19,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 18.5,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 17.9,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 17.4,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 16.9,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 16.5,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 16,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 13,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Ai2 发布开源视觉网页智能体 MolmoWeb 2，含 4B、9B 和 27B 三档",
+    "latestAt": "2026-12-03T06:50:44.000Z",
+    "latestReport": {
+      "id": "neq2u8asie3czcvr5jzszrhhh"
+    },
+    "mentions": [
+      {
+        "href": "/topics/hugging-face",
+        "names": [
+          "Hugging Face"
+        ]
+      },
+      {
+        "href": "/topics/qwen",
+        "names": [
+          "Qwen"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "kgvvkphh87ei8sz8ucd2dfiap",
+        "publishedAt": "2026-12-02T08:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-allenai-research",
+          "name": "Ai2 / Allen Institute for AI"
+        },
+        "summary": "Ai2 发布 MolmoWeb 2 视觉网页智能体系列，提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码和数据生成管线。",
+        "title": "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力"
+      }
+    ],
+    "publicId": "1fe07b8f-2c2a-44fb-adab-62f3d794958e",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "neq2u8asie3czcvr5jzszrhhh",
+        "publishedAt": "2026-12-03T06:50:44.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-marktechpost",
+          "name": "MarkTechPost"
+        },
+        "summary": "Ai2 发布开源视觉网页智能体 MolmoWeb 2，提供 4B、9B 和 27B 三档模型，以 Qwen3.5 为基座，仅凭浏览器截图和最近 30 步操作文本输出下一步动作，采用 Apache 2.0 许可并开放权重、训练数据、训练代码和评测工具。",
+        "title": "Ai2 发布开源视觉网页智能体 MolmoWeb 2，含 4B、9B 和 27B 三档"
+      },
+      {
+        "id": "alotjtn2aiqh3o9oagrwa1vge",
+        "publishedAt": "2026-12-02T15:59:23.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-huggingface-blog",
+          "name": "Hugging Face 社区博客"
+        },
+        "summary": "AI2 发布视觉网页智能体 MolmoWeb 2，开源三个尺寸的模型权重、训练数据、训练代码与数据生成 pipeline，基于 Qwen3.5 经两阶段 SFT 和异步 RL 训练。",
+        "title": "AI2 发布开源视觉网页智能体 MolmoWeb 2，27B 版用 RL 提升 browsing 任务成功率"
+      },
+      {
+        "id": "kgvvkphh87ei8sz8ucd2dfiap",
+        "publishedAt": "2026-12-02T08:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-allenai-research",
+          "name": "Ai2 / Allen Institute for AI"
+        },
+        "summary": "Ai2 发布 MolmoWeb 2 视觉网页智能体系列，提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码和数据生成管线。",
+        "title": "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力"
+      }
+    ],
+    "title": "Ai2 开源 MolmoWeb 2 视觉网页代理模型",
+    "topics": [
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "多模态",
+        "slug": "multimodal"
+      },
+      {
+        "name": "Hugging Face",
+        "slug": "hugging-face"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Ai2 开源 MolmoWeb 2 视觉网页代理模型"
+}

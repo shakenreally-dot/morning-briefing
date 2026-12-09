@@ -1,0 +1,227 @@
+{
+  "id": "aihot-e35c1e35-3811-40a5-a3bd-f03fe34f6aa5",
+  "overview": "Anthropic 开发者关系团队成员 Ado Kukic 介绍了 Claude Code 的 worktree 隔离功能：用 claude --worktree {name} 启动会话，会话会获得独立的文件夹和 git 分支。\n\n在 agent 文件中添加 isolation: worktree 后，每次运行都会获得独立的 git worktree，避免多个 subagent 同时编辑同一 checkout 时互相冲突；配合 .worktreeinclude 文件，可以把 .env 等文件带入各自的 worktree。\n\n上述用法出自 Kukic 的说明，完整文档见 code.claude.com/docs/en/worktrees。",
+  "reports": [
+    {
+      "articleId": "aihot-item-drm9zr2v9c8m81bv0a2b1w6i1",
+      "id": "drm9zr2v9c8m81bv0a2b1w6i1",
+      "originalUrl": "https://x.com/adocomplete/status/2130352618946056469",
+      "publishedAt": "2026-12-08T17:23:39.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/drm9zr2v9c8m81bv0a2b1w6i1",
+      "summary": "阅读文档：\nhttps://code.claude.com/docs/en/worktrees",
+      "title": "Claude Code worktrees 文档"
+    },
+    {
+      "articleId": "aihot-item-ewswcipwwavjx1t28xetg0tae",
+      "id": "ewswcipwwavjx1t28xetg0tae",
+      "originalUrl": "https://x.com/adocomplete/status/2130352617612247227",
+      "publishedAt": "2026-12-08T17:23:38.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/ewswcipwwavjx1t28xetg0tae",
+      "summary": "Anthropic 开发者关系团队成员介绍 Claude Code 的 worktree 隔离用法：claude --worktree {name} 给会话独立的文件夹和分支。",
+      "title": "Claude Code 实用技巧：用 worktree 让会话和 subagent 各自隔离文件夹与分支"
+    },
+    {
+      "articleId": "aihot-item-uubzr6xkgrwz1thbtcxr9t8dt",
+      "id": "uubzr6xkgrwz1thbtcxr9t8dt",
+      "originalUrl": "https://x.com/adocomplete/status/2130352615968104923",
+      "publishedAt": "2026-12-08T17:23:38.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/uubzr6xkgrwz1thbtcxr9t8dt",
+      "summary": "Anthropic 开发者关系员工 Ado Kukic 发布 Advent of Claude 2026 第 8 天的 Claude Code 技巧：在 agent 文件中添加 isolation: worktree，让每次运行获得独立的 git worktree，避免三个 subagent 同时编辑同一 checkout 互相冲突；配合 .worktreeinclude 文件可将 .env 等文件带入各自的 worktree。",
+      "title": "Claude Code 教程：用 worktree 隔离让多个 subagent 各自独立工作"
+    }
+  ],
+  "sourceObservedAt": 1796797591.7574818,
+  "sourceUrl": "https://aihot.news/story/e35c1e35-3811-40a5-a3bd-f03fe34f6aa5",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fmJzJ1BOeLwA",
+        "firstReportAt": "2026-12-08T17:23:38.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "ewswcipwwavjx1t28xetg0tae",
+          "publishedAt": "2026-12-08T17:23:38.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-adocomplete",
+            "name": "Ado Kukic"
+          },
+          "summary": "Anthropic 开发者关系团队成员介绍 Claude Code 的 worktree 隔离用法：claude --worktree {name} 给会话独立的文件夹和分支。",
+          "title": "Claude Code 实用技巧：用 worktree 让会话和 subagent 各自隔离文件夹与分支"
+        },
+        "title": "Claude Code worktrees 文档"
+      }
+    ],
+    "digest": "Anthropic 开发者关系团队成员 Ado Kukic 介绍了 Claude Code 的 worktree 隔离功能：用 claude --worktree {name} 启动会话，会话会获得独立的文件夹和 git 分支。\n\n在 agent 文件中添加 isolation: worktree 后，每次运行都会获得独立的 git worktree，避免多个 subagent 同时编辑同一 checkout 时互相冲突；配合 .worktreeinclude 文件，可以把 .env 等文件带入各自的 worktree。\n\n上述用法出自 Kukic 的说明，完整文档见 code.claude.com/docs/en/worktrees。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 开发者关系团队成员 Ado Kukic 介绍了 Claude Code 的 worktree 隔离功能：用 claude --worktree {name} 启动会话，会话会获得独立的文件夹和 git 分支。\n\n在 agent 文件中添加 isolation: worktree 后，每次运行都会获得独立的 git worktree，避免多个 subagent 同时编辑同一 checkout 时互相冲突；配合 .worktreeinclude 文件，可以把 .env 等文件带入各自的 worktree。\n\n上述用法出自 Kukic 的说明，完整文档见 code.claude.com/docs/en/worktrees。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T17:26:30.817Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T17:23:38.000Z",
+    "heat": [
+      {
+        "heat": 9.8,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Claude Code worktrees 文档",
+    "latestAt": "2026-12-08T17:23:39.000Z",
+    "latestReport": {
+      "id": "drm9zr2v9c8m81bv0a2b1w6i1"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "e35c1e35-3811-40a5-a3bd-f03fe34f6aa5",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "drm9zr2v9c8m81bv0a2b1w6i1",
+        "publishedAt": "2026-12-08T17:23:39.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "阅读文档：\nhttps://code.claude.com/docs/en/worktrees",
+        "title": "Claude Code worktrees 文档"
+      },
+      {
+        "id": "ewswcipwwavjx1t28xetg0tae",
+        "publishedAt": "2026-12-08T17:23:38.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Anthropic 开发者关系团队成员介绍 Claude Code 的 worktree 隔离用法：claude --worktree {name} 给会话独立的文件夹和分支。",
+        "title": "Claude Code 实用技巧：用 worktree 让会话和 subagent 各自隔离文件夹与分支"
+      },
+      {
+        "id": "uubzr6xkgrwz1thbtcxr9t8dt",
+        "publishedAt": "2026-12-08T17:23:38.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Anthropic 开发者关系员工 Ado Kukic 发布 Advent of Claude 2026 第 8 天的 Claude Code 技巧：在 agent 文件中添加 isolation: worktree，让每次运行获得独立的 git worktree，避免三个 subagent 同时编辑同一 checkout 互相冲突；配合 .worktreeinclude 文件可将 .env 等文件带入各自的 worktree。",
+        "title": "Claude Code 教程：用 worktree 隔离让多个 subagent 各自独立工作"
+      }
+    ],
+    "title": "Anthropic 介绍 Claude Code 的 worktree 隔离用法",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 3
+    }
+  },
+  "title": "Anthropic 介绍 Claude Code 的 worktree 隔离用法"
+}

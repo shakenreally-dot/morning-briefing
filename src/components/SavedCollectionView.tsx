@@ -1,26 +1,30 @@
 import type { MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Bookmark } from 'lucide-react';
-import type { StorySource, WorkbenchFeatureEvent } from '../types/news';
+import type { StorySource, WorkbenchEventIndex, WorkbenchFeatureEvent } from '../types/news';
 import { formatFlexibleTime } from '../utils/edition';
 import {
   collectFeatureSources,
   countMedia,
   editionHref,
+  eventHref,
   featureHref,
   homeHref,
+  resolveExplicitTopicEventId,
 } from '../utils/reading';
 import { BrandMark } from './BrandMark';
 import { ScanList, type OpenStory, type StoryItem } from './ReadingPaper';
 
 interface SavedCollectionViewProps {
   savedFeatures: WorkbenchFeatureEvent[];
-  archivedLinks: { id: string; label: string; href: string }[];
+  archivedLinks: { id: string; label: string; href: string; eventId?: string }[];
   savedStories: StoryItem[];
   pendingStoryCount: number;
   readIds: Set<string>;
   skippedIds: Set<string>;
+  eventIndex?: WorkbenchEventIndex | null;
   getSources: (item: StoryItem) => StorySource[];
   onOpenFeature: (event: WorkbenchFeatureEvent) => void;
+  onOpenEvent?: (eventId: string) => void;
   onOpenStory: OpenStory;
   onGoHome: () => void;
   onGoBriefing: () => void;
@@ -39,8 +43,10 @@ export function SavedCollectionView({
   pendingStoryCount,
   readIds,
   skippedIds,
+  eventIndex,
   getSources,
   onOpenFeature,
+  onOpenEvent,
   onOpenStory,
   onGoHome,
   onGoBriefing,
@@ -142,11 +148,21 @@ export function SavedCollectionView({
                 <ul className="divide-y divide-[var(--rule-hairline)]">
                   {savedFeatures.map((ev) => {
                     const srcCount = countMedia(collectFeatureSources(ev));
+                    const mappedEventId = resolveExplicitTopicEventId(eventIndex, ev);
+                    const href = mappedEventId ? eventHref(mappedEventId) : featureHref(ev.id);
                     return (
                       <li key={ev.id} className="min-w-0 py-3.5">
                         <a
-                          href={featureHref(ev.id)}
-                          onClick={(e) => followLink(e, () => onOpenFeature(ev))}
+                          href={href}
+                          onClick={(e) =>
+                            followLink(e, () => {
+                              if (mappedEventId && onOpenEvent) {
+                                onOpenEvent(mappedEventId);
+                              } else {
+                                onOpenFeature(ev);
+                              }
+                            })
+                          }
                           className="group flex items-start justify-between gap-4"
                         >
                           <div className="min-w-0">
@@ -168,10 +184,21 @@ export function SavedCollectionView({
                       </li>
                     );
                   })}
-                  {archivedLinks.map(({ id, label, href }) => (
+                  {archivedLinks.map(({ id, label, href, eventId }) => (
                     <li key={id} className="py-3">
                       <a href={href} className="font-ui text-[13px] text-[var(--accent-coral-deep)] hover:underline"
-                        onClick={href.startsWith('#') ? (event) => followLink(event, () => onOpenFeature({ id, title: label })) : undefined}>
+                        onClick={
+                          href.startsWith('#')
+                            ? (event) =>
+                                followLink(event, () => {
+                                  if (eventId && onOpenEvent) {
+                                    onOpenEvent(eventId);
+                                  } else {
+                                    onOpenFeature({ id, title: label });
+                                  }
+                                })
+                            : undefined
+                        }>
                         {label}
                       </a>
                     </li>

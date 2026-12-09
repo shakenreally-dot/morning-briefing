@@ -1,0 +1,218 @@
+{
+  "id": "aihot-707d337a-3473-4175-b2aa-897e571e699d",
+  "overview": "Anthropic 开发者博客（作者 Lance Martin）总结了几类会拖累新版 Claude 的 agent harness 反模式，并在 claude-api skill 中发布 harness-audit 和 prompt-audit 两个命令，用于查找并修复这些问题。\n\n文中列出的反模式包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小的 token 预算。Anthropic 在 support-desk 基准上量化了部分代价：逐次工具调用评审使单票成本上升约 89%，强制委派专家上升约 55%。这些数字来自 Anthropic 自述的基准测试。\n\nClaude Devs 随后发文复述了同一内容，称该技能可帮助查找和修复限制 Claude 表现的反模式。",
+  "reports": [
+    {
+      "articleId": "aihot-item-p6z44t7gdgh0osmnblw32cpad",
+      "id": "p6z44t7gdgh0osmnblw32cpad",
+      "originalUrl": "https://x.com/ClaudeDevs/status/2130377920824877172",
+      "publishedAt": "2026-12-08T19:04:11.000Z",
+      "sourceName": "Claude Devs",
+      "sourceUrl": "https://aihot.news/items/p6z44t7gdgh0osmnblw32cpad",
+      "summary": "Claude Devs 发布新博文，讲解常见 agent harness 反模式如何限制 Claude 的表现，并分享一个可帮助查找和修复这些反模式的技能。博文地址为 https://claude.dev/blog/unhobbling-agent-harnesses/。",
+      "title": "Claude Devs 博文解析限制 Claude 表现的 agent harness 反模式并分享修复技能"
+    },
+    {
+      "articleId": "aihot-item-s8gkkfb024qfp3chqtkcgly37",
+      "id": "s8gkkfb024qfp3chqtkcgly37",
+      "originalUrl": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "sourceName": "Anthropic：Claude.dev 开发者博客",
+      "sourceUrl": "https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37",
+      "summary": "Anthropic 开发者博客总结了几类拖累新版 Claude 的 harness 反模式，包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小 token 预算等，并在 support-desk 基准上量化其代价，如逐次工具调用评审使单票成本升约 89%，强制委派专家升约 55%。",
+      "title": "Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令"
+    }
+  ],
+  "sourceObservedAt": 1796797821.007575,
+  "sourceUrl": "https://aihot.news/story/707d337a-3473-4175-b2aa-897e571e699d",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "ffupzKaXFcFg",
+        "firstReportAt": "2026-12-08T12:00:00.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "s8gkkfb024qfp3chqtkcgly37",
+          "publishedAt": "2026-12-08T12:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-claude-dev",
+            "name": "Anthropic：Claude.dev 开发者博客"
+          },
+          "summary": "Anthropic 开发者博客总结了几类拖累新版 Claude 的 harness 反模式，包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小 token 预算等，并在 support-desk 基准上量化其代价，如逐次工具调用评审使单票成本升约 89%，强制委派专家升约 55%。",
+          "title": "Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令"
+        },
+        "title": "分享 Claude Agent Harness 反模式与审计命令"
+      }
+    ],
+    "digest": "Anthropic 开发者博客（作者 Lance Martin）总结了几类会拖累新版 Claude 的 agent harness 反模式，并在 claude-api skill 中发布 harness-audit 和 prompt-audit 两个命令，用于查找并修复这些问题。\n\n文中列出的反模式包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小的 token 预算。Anthropic 在 support-desk 基准上量化了部分代价：逐次工具调用评审使单票成本上升约 89%，强制委派专家上升约 55%。这些数字来自 Anthropic 自述的基准测试。\n\nClaude Devs 随后发文复述了同一内容，称该技能可帮助查找和修复限制 Claude 表现的反模式。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 开发者博客（作者 Lance Martin）总结了几类会拖累新版 Claude 的 agent harness 反模式，并在 claude-api skill 中发布 harness-audit 和 prompt-audit 两个命令，用于查找并修复这些问题。\n\n文中列出的反模式包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小的 token 预算。Anthropic 在 support-desk 基准上量化了部分代价：逐次工具调用评审使单票成本上升约 89%，强制委派专家上升约 55%。这些数字来自 Anthropic 自述的基准测试。\n\nClaude Devs 随后发文复述了同一内容，称该技能可帮助查找和修复限制 Claude 表现的反模式。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T19:34:00.763Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T12:00:00.000Z",
+    "heat": [
+      {
+        "heat": 8.4,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 18,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 27.4,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 26.6,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.8,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.1,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 3
+      }
+    ],
+    "latest": "Claude Devs 博文解析限制 Claude 表现的 agent harness 反模式并分享修复技能",
+    "latestAt": "2026-12-08T19:04:11.000Z",
+    "latestReport": {
+      "id": "p6z44t7gdgh0osmnblw32cpad"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "s8gkkfb024qfp3chqtkcgly37",
+        "publishedAt": "2026-12-08T12:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-claude-dev",
+          "name": "Anthropic：Claude.dev 开发者博客"
+        },
+        "summary": "Anthropic 开发者博客总结了几类拖累新版 Claude 的 harness 反模式，包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小 token 预算等，并在 support-desk 基准上量化其代价，如逐次工具调用评审使单票成本升约 89%，强制委派专家升约 55%。",
+        "title": "Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令"
+      }
+    ],
+    "publicId": "707d337a-3473-4175-b2aa-897e571e699d",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 2,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "p6z44t7gdgh0osmnblw32cpad",
+        "publishedAt": "2026-12-08T19:04:11.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-claudedevs",
+          "name": "Claude Devs"
+        },
+        "summary": "Claude Devs 发布新博文，讲解常见 agent harness 反模式如何限制 Claude 的表现，并分享一个可帮助查找和修复这些反模式的技能。博文地址为 https://claude.dev/blog/unhobbling-agent-harnesses/。",
+        "title": "Claude Devs 博文解析限制 Claude 表现的 agent harness 反模式并分享修复技能"
+      },
+      {
+        "id": "s8gkkfb024qfp3chqtkcgly37",
+        "publishedAt": "2026-12-08T12:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-claude-dev",
+          "name": "Anthropic：Claude.dev 开发者博客"
+        },
+        "summary": "Anthropic 开发者博客总结了几类拖累新版 Claude 的 harness 反模式，包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小 token 预算等，并在 support-desk 基准上量化其代价，如逐次工具调用评审使单票成本升约 89%，强制委派专家升约 55%。",
+        "title": "Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令"
+      }
+    ],
+    "title": "Anthropic 总结 Claude Agent Harness 反模式并发布审计命令",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 2,
+      "observationComplete": true,
+      "participants48h": 3,
+      "rank": null,
+      "recentReports24h": 2
+    }
+  },
+  "title": "Anthropic 总结 Claude Agent Harness 反模式并发布审计命令"
+}

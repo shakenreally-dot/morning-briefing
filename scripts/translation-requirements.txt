@@ -1,0 +1,3 @@
+ctranslate2==4.9.2
+sentencepiece==0.2.2
+PyMuPDF==1.26.5

@@ -1,0 +1,929 @@
+{
+  "id": "aihot-e3880d5c-de41-4816-93f8-3a8fca40acc7",
+  "overview": "面壁智能（OpenBMB）开源发布面向端侧智能体的 MoE 模型 MiniCPM5-15B-A2.5B，总参数 15B、每 token 激活约 2.5B，主权重采用 Apache 2.0 协议，权重和 Demo 已上架，并提供 GGUF、GPTQ、MLX 等部署格式。\n\nArtificial Analysis 的评测显示，该模型在 Intelligence Index 上得 11 分，是激活参数低于 4B 的开源权重模型中得分最高的；面壁智能引述并确认了这一结果。该排名仅限上述参数区间，不代表全部开源模型中的最高分。Artificial Analysis 称，该模型每 token 激活 2.77B 参数，以少 91% 的激活参数得分超过 Meta 的 Muse Glimmer 30B（6 分）。IT之家则称其位列 AA-Index 20B 以下模型第一。\n\n面壁智能一方称，该模型在 iPhone 上约 3GB 运行内存下可达 30 tps，依赖 Layered Expert Streaming 按需从闪存加载专家，支持 524K 上下文和工具调用，兼容 Claude Code、Codex 等 agent harness。有引述指出，30 tps/3GB 测试所用的具体上下文长度尚未披露。",
+  "reports": [
+    {
+      "articleId": "aihot-item-s8xmr6zxcn8mz4od5m2x7bpen",
+      "id": "s8xmr6zxcn8mz4od5m2x7bpen",
+      "originalUrl": "https://www.ithome.com/1/036/912.htm",
+      "publishedAt": "2026-12-04T06:27:40.243Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/s8xmr6zxcn8mz4od5m2x7bpen",
+      "summary": "面壁智能于 12 月 4 日发布并开源原生端侧智能体基座 MiniCPM5-15B-A2.5B，在 AA-Index 榜单取得 11 分，位列 20B 以下模型第一。",
+      "title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧智能体基座，AA-Index 20B 以下模型第一"
+    },
+    {
+      "articleId": "aihot-item-rlmtda640uyed098ff4yg0ihc",
+      "id": "rlmtda640uyed098ff4yg0ihc",
+      "originalUrl": "https://x.com/OpenBMB/status/2128733521506345213",
+      "publishedAt": "2026-12-04T06:09:56.000Z",
+      "sourceName": "面壁智能 OpenBMB",
+      "sourceUrl": "https://aihot.news/items/rlmtda640uyed098ff4yg0ihc",
+      "summary": "OpenBMB 发布 MiniCPM5-15B-A2.5B，主打本地 Agent 的工具调用、多步编码和长上下文能力，每 token 仅激活 2.5B 参数，总参数 15B，上下文最长 524,288 tokens。ModelScope 介绍称在 OpenBMB 对比的 36 项基准中有 22 项居首，主权重采用 Apache 2.0 协议，提供 GGUF、GPTQ、MLX 部署格式及用于投机解码的 DSpark 草稿模型。",
+      "title": "面壁智能发布 MiniCPM5-15B-A2.5B：2.5B 激活参数面向手机和 PC 本地 Agent"
+    },
+    {
+      "articleId": "aihot-item-a2bd11eju87m2q3d0djd601db",
+      "id": "a2bd11eju87m2q3d0djd601db",
+      "originalUrl": "https://x.com/OpenBMB/status/2128671371026952196",
+      "publishedAt": "2026-12-04T02:02:58.000Z",
+      "sourceName": "面壁智能 OpenBMB",
+      "sourceUrl": "https://aihot.news/items/a2bd11eju87m2q3d0djd601db",
+      "summary": "OpenBMB 发布开源权重 MoE 模型 MiniCPM5-15B-A2.5B，主打端侧推理与智能体能力，总参数 15B、激活 2.5B，支持 524K 上下文和工具调用，采用 Apache 2.0 协议。据引述的评测整理，该模型在 iPhone 上用约 3GB 运行内存生成 30 tps，依赖 Layered Expert Streaming 按需从闪存加载专家，并在训练中融入专家预取预测（准确率约提升 11%）；OpenBMB 报告的 36 项基准平均分 64.4，高于 Qwen3.5-27B 的 63.2。兼容 Claude Code、Codex 等 agent harness，可用 llama.cpp、Ollama、MLX 等推理。",
+      "title": "面壁智能 OpenBMB 发布 MiniCPM5-15B-A2.5B 端侧 MoE 模型，iPhone 上约 3GB 内存跑出 30 tps"
+    },
+    {
+      "articleId": "aihot-item-jbjywjjz64rl22siuxsage4b8",
+      "id": "jbjywjjz64rl22siuxsage4b8",
+      "originalUrl": "https://x.com/OpenBMB/status/2128503971442749440",
+      "publishedAt": "2026-12-03T14:57:47.000Z",
+      "sourceName": "面壁智能 OpenBMB",
+      "sourceUrl": "https://aihot.news/items/jbjywjjz64rl22siuxsage4b8",
+      "summary": "OpenBMB 转发并感谢 @AdinaYakup 对 MiniCPM5-15B-A2.5B 的介绍，称小模型正在强势回归。该模型为 15B/A2.5B MoE 架构，在 iPhone 18 Pro Max 上可达 52 tok/s，3GB 内存下 30 tok/s，具备 IMO 金牌级推理能力和 512K 上下文，采用 Apache 2.0 协议，权重和 Demo 已上架。",
+      "title": "面壁智能 OpenBMB 响应 MiniCPM5-15B-A2.5B 热议：小模型正在强势回归"
+    },
+    {
+      "articleId": "aihot-item-ctkfr0rixbhwhsnz6n5lynucq",
+      "id": "ctkfr0rixbhwhsnz6n5lynucq",
+      "originalUrl": "https://x.com/OpenBMB/status/2128484848797155610",
+      "publishedAt": "2026-12-03T13:41:47.000Z",
+      "sourceName": "面壁智能 OpenBMB",
+      "sourceUrl": "https://aihot.news/items/ctkfr0rixbhwhsnz6n5lynucq",
+      "summary": "感谢 @ArtificialAnlys 的详细评测！很自豪 MiniCPM5-15B-A2.5B 在智能指数上获得 11 分——在活跃参数低于 4B 的开源权重模型中得分最高。🙌",
+      "title": "MiniCPM5 智能指数达 11 分"
+    },
+    {
+      "articleId": "aihot-item-mq26mwtgrrvc8lyudmik8w5u1",
+      "id": "mq26mwtgrrvc8lyudmik8w5u1",
+      "originalUrl": "https://x.com/ArtificialAnlys/status/2128483904474775868",
+      "publishedAt": "2026-12-03T13:38:02.000Z",
+      "sourceName": "Artificial Analysis",
+      "sourceUrl": "https://aihot.news/items/mq26mwtgrrvc8lyudmik8w5u1",
+      "summary": "OpenBMB 的 MiniCPM5-15B-A2.5B 在 Artificial Analysis 智能指数上得分 11，是所有激活参数低于 4B 的开源权重模型中最高分。\n\n@OpenBMB 是一家中国实验室，由清华大学 NLP 实验室与 ModelBest Inc. 联合创立。其新推出的 15B 总参数 MoE 推理模型每 token 仅激活 2.77B 参数。它以少 91% 的激活参数，得分超过 Meta 的 Muse Glimmer 30B（6 分）。\n\n祝贺 OpenBMB 发布！🧵",
+      "title": "OpenBMB MiniCPM5 智能指数得分 11"
+    },
+    {
+      "articleId": "aihot-item-uoe9i1e84aptoxgf8nhk6zp68",
+      "id": "uoe9i1e84aptoxgf8nhk6zp68",
+      "originalUrl": "https://x.com/OpenBMB/status/2128481966773452987",
+      "publishedAt": "2026-12-03T13:30:20.000Z",
+      "sourceName": "面壁智能 OpenBMB",
+      "sourceUrl": "https://aihot.news/items/uoe9i1e84aptoxgf8nhk6zp68",
+      "summary": "面壁智能 OpenBMB 发布开源基础模型 MiniCPM5-15B-A2.5B，面向端侧智能体，总参数 15B、激活参数仅 2.5B。",
+      "title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型"
+    },
+    {
+      "articleId": "aihot-item-s09btt7ekq6puvrl9yl5kxk9j",
+      "id": "s09btt7ekq6puvrl9yl5kxk9j",
+      "originalUrl": "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters",
+      "publishedAt": "2026-12-01T16:00:00.000Z",
+      "sourceName": "Artificial Analysis 完整文章",
+      "sourceUrl": "https://aihot.news/items/s09btt7ekq6puvrl9yl5kxk9j",
+      "summary": "OpenBMB 的 MiniCPM5-15B-A2.5B 在 Artificial Analysis Intelligence Index 上得分 11，是激活参数低于 4B 的开源权重模型中最高分。",
+      "title": "OpenBMB 的 MiniCPM5-15B-A2.5B 成为 4B 以下激活参数最高分开源权重模型"
+    }
+  ],
+  "sourceObservedAt": 1796797835.8854194,
+  "sourceUrl": "https://aihot.news/story/e3880d5c-de41-4816-93f8-3a8fca40acc7",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fEWanAXaUEwY",
+        "firstReportAt": "2026-12-03T13:30:20.000Z",
+        "reportCount": 5,
+        "representative": {
+          "id": "uoe9i1e84aptoxgf8nhk6zp68",
+          "publishedAt": "2026-12-03T13:30:20.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-openbmb",
+            "name": "面壁智能 OpenBMB"
+          },
+          "summary": "面壁智能 OpenBMB 发布开源基础模型 MiniCPM5-15B-A2.5B，面向端侧智能体，总参数 15B、激活参数仅 2.5B。",
+          "title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型"
+        },
+        "title": "面壁智能开源MiniCPM5-15B-A2.5B端侧模型"
+      },
+      {
+        "factId": "f_CLc4h7Q_Hg",
+        "firstReportAt": "2026-12-01T16:00:00.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "s09btt7ekq6puvrl9yl5kxk9j",
+          "publishedAt": "2026-12-01T16:00:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "web-artificial-analysis-articles",
+            "name": "Artificial Analysis 完整文章"
+          },
+          "summary": "OpenBMB 的 MiniCPM5-15B-A2.5B 在 Artificial Analysis Intelligence Index 上得分 11，是激活参数低于 4B 的开源权重模型中最高分。",
+          "title": "OpenBMB 的 MiniCPM5-15B-A2.5B 成为 4B 以下激活参数最高分开源权重模型"
+        },
+        "title": "MiniCPM5-15B-A2.5B在智能指数中获最高分"
+      }
+    ],
+    "digest": "面壁智能（OpenBMB）开源发布面向端侧智能体的 MoE 模型 MiniCPM5-15B-A2.5B，总参数 15B、每 token 激活约 2.5B，主权重采用 Apache 2.0 协议，权重和 Demo 已上架，并提供 GGUF、GPTQ、MLX 等部署格式。\n\nArtificial Analysis 的评测显示，该模型在 Intelligence Index 上得 11 分，是激活参数低于 4B 的开源权重模型中得分最高的；面壁智能引述并确认了这一结果。该排名仅限上述参数区间，不代表全部开源模型中的最高分。Artificial Analysis 称，该模型每 token 激活 2.77B 参数，以少 91% 的激活参数得分超过 Meta 的 Muse Glimmer 30B（6 分）。IT之家则称其位列 AA-Index 20B 以下模型第一。\n\n面壁智能一方称，该模型在 iPhone 上约 3GB 运行内存下可达 30 tps，依赖 Layered Expert Streaming 按需从闪存加载专家，支持 524K 上下文和工具调用，兼容 Claude Code、Codex 等 agent harness。有引述指出，30 tps/3GB 测试所用的具体上下文长度尚未披露。",
+    "digestInline": [
+      {
+        "text": "面壁智能（OpenBMB）开源发布面向端侧智能体的 MoE 模型 "
+      },
+      {
+        "children": [
+          {
+            "text": "MiniCPM5-15B-A2.5B"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/minicpm-5-15-b-a-2-5-b"
+      },
+      {
+        "text": "，总参数 15B、每 token 激活约 2.5B，主权重采用 Apache 2.0 协议，权重和 Demo 已上架，并提供 GGUF、GPTQ、MLX 等部署格式。\n\nArtificial Analysis 的评测显示，该模型在 Intelligence Index 上得 11 分，是激活参数低于 4B 的开源权重模型中得分最高的；面壁智能引述并确认了这一结果。该排名仅限上述参数区间，不代表全部开源模型中的最高分。Artificial Analysis 称，该模型每 token 激活 2.77B 参数，以少 91% 的激活参数得分超过 "
+      },
+      {
+        "children": [
+          {
+            "text": "Meta"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/meta"
+      },
+      {
+        "text": " 的 Muse Glimmer 30B（6 分）。IT之家则称其位列 AA-Index 20B 以下模型第一。\n\n面壁智能一方称，该模型在 iPhone 上约 3GB 运行内存下可达 30 tps，依赖 Layered Expert Streaming 按需从闪存加载专家，支持 524K 上下文和工具调用，兼容 Claude Code、Codex 等 agent harness。有引述指出，30 tps/3GB 测试所用的具体上下文长度尚未披露。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T07:13:31.003Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-01T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 41.5,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 70.1,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 65.6,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 63.7,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 61.9,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 60.1,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 58.4,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 56.8,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 55.1,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 53.6,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 52,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 50.6,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 49.1,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 50.4,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 58.8,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 61.1,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 59.4,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 69.1,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 67.2,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 75.2,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 73,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 71,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 68.9,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 71.6,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 69.6,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 67.6,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 65.7,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 63.8,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 62,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 60.2,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 58.5,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 56.8,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 55.2,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 53.7,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 52.1,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 50.6,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 49.2,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 47.8,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 46.4,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 45.1,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 43.8,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 42.6,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 41.4,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 50.2,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 48.7,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 47.4,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 46,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 44.7,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 38.5,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 32.5,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 31.6,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 30.7,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 29.8,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 28.9,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 28.1,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 27.3,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 26.5,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 25.8,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 25,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 24.3,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 23.6,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 23,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 19.9,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 19.3,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 18.7,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 10.8,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.5,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.6,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.2,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧智能体基座，AA-Index 20B 以下模型第一",
+    "latestAt": "2026-12-04T06:27:40.243Z",
+    "latestReport": {
+      "id": "s8xmr6zxcn8mz4od5m2x7bpen"
+    },
+    "mentions": [
+      {
+        "href": "/leaderboard/minicpm-5-15-b-a-2-5-b",
+        "names": [
+          "MiniCPM5-15B-A2.5B"
+        ]
+      },
+      {
+        "href": "/topics/meta",
+        "names": [
+          "Meta"
+        ]
+      },
+      {
+        "href": "/leaderboard/muse-glimmer",
+        "names": [
+          "Muse Glimmer"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "s09btt7ekq6puvrl9yl5kxk9j",
+        "publishedAt": "2026-12-01T16:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-artificial-analysis-articles",
+          "name": "Artificial Analysis 完整文章"
+        },
+        "summary": "OpenBMB 的 MiniCPM5-15B-A2.5B 在 Artificial Analysis Intelligence Index 上得分 11，是激活参数低于 4B 的开源权重模型中最高分。",
+        "title": "OpenBMB 的 MiniCPM5-15B-A2.5B 成为 4B 以下激活参数最高分开源权重模型"
+      }
+    ],
+    "publicId": "e3880d5c-de41-4816-93f8-3a8fca40acc7",
+    "related": [
+      {
+        "publicId": "c755dea9-fbfa-4b5a-aa80-8bd5665fd398",
+        "relation": "related",
+        "title": "面壁智能MiniCPM5端侧模型上架并获实测、量化与竞赛成绩"
+      },
+      {
+        "publicId": "b2cac4a1-95f8-4c00-89d4-22bf8e6c38e9",
+        "relation": "related",
+        "title": "OpenBMB转发MiniCPM5在RTX 3080实测146 tok/s"
+      },
+      {
+        "publicId": "2b894465-281e-4cfe-ab80-0d70d455bfbc",
+        "relation": "related",
+        "title": "OpenBMB回应MiniCPM5-15B-A2.5B第三方实测"
+      },
+      {
+        "publicId": "83cde4c6-eed1-405b-8f94-9be92dcb07af",
+        "relation": "related",
+        "title": "用户实测单张 RTX 3060 运行 MiniCPM5-15B-A2.5B"
+      },
+      {
+        "publicId": "680b7708-a87e-44e3-a56e-40b7175e6a26",
+        "relation": "related",
+        "title": "OpenBMB回应MiniCPM5-15B-A2.5B独立测试"
+      },
+      {
+        "publicId": "a221a44b-4381-4501-8f4d-fed44bc28667",
+        "relation": "related",
+        "title": "MiniCPM5-15B-A2.5B预发布API通过3项Agent测试"
+      },
+      {
+        "publicId": "4b344ab5-f34c-4549-87e2-a1027986d27a",
+        "relation": "related",
+        "title": "用户发布MiniCPM5端侧测试，面壁智能回应"
+      }
+    ],
+    "reportCount": 8,
+    "sourceCount": 4,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "s8xmr6zxcn8mz4od5m2x7bpen",
+        "publishedAt": "2026-12-04T06:27:40.243Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "面壁智能于 12 月 4 日发布并开源原生端侧智能体基座 MiniCPM5-15B-A2.5B，在 AA-Index 榜单取得 11 分，位列 20B 以下模型第一。",
+        "title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧智能体基座，AA-Index 20B 以下模型第一"
+      },
+      {
+        "id": "rlmtda640uyed098ff4yg0ihc",
+        "publishedAt": "2026-12-04T06:09:56.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openbmb",
+          "name": "面壁智能 OpenBMB"
+        },
+        "summary": "OpenBMB 发布 MiniCPM5-15B-A2.5B，主打本地 Agent 的工具调用、多步编码和长上下文能力，每 token 仅激活 2.5B 参数，总参数 15B，上下文最长 524,288 tokens。ModelScope 介绍称在 OpenBMB 对比的 36 项基准中有 22 项居首，主权重采用 Apache 2.0 协议，提供 GGUF、GPTQ、MLX 部署格式及用于投机解码的 DSpark 草稿模型。",
+        "title": "面壁智能发布 MiniCPM5-15B-A2.5B：2.5B 激活参数面向手机和 PC 本地 Agent"
+      },
+      {
+        "id": "a2bd11eju87m2q3d0djd601db",
+        "publishedAt": "2026-12-04T02:02:58.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openbmb",
+          "name": "面壁智能 OpenBMB"
+        },
+        "summary": "OpenBMB 发布开源权重 MoE 模型 MiniCPM5-15B-A2.5B，主打端侧推理与智能体能力，总参数 15B、激活 2.5B，支持 524K 上下文和工具调用，采用 Apache 2.0 协议。据引述的评测整理，该模型在 iPhone 上用约 3GB 运行内存生成 30 tps，依赖 Layered Expert Streaming 按需从闪存加载专家，并在训练中融入专家预取预测（准确率约提升 11%）；OpenBMB 报告的 36 项基准平均分 64.4，高于 Qwen3.5-27B 的 63.2。兼容 Claude Code、Codex 等 agent harness，可用 llama.cpp、Ollama、MLX 等推理。",
+        "title": "面壁智能 OpenBMB 发布 MiniCPM5-15B-A2.5B 端侧 MoE 模型，iPhone 上约 3GB 内存跑出 30 tps"
+      },
+      {
+        "id": "jbjywjjz64rl22siuxsage4b8",
+        "publishedAt": "2026-12-03T14:57:47.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openbmb",
+          "name": "面壁智能 OpenBMB"
+        },
+        "summary": "OpenBMB 转发并感谢 @AdinaYakup 对 MiniCPM5-15B-A2.5B 的介绍，称小模型正在强势回归。该模型为 15B/A2.5B MoE 架构，在 iPhone 18 Pro Max 上可达 52 tok/s，3GB 内存下 30 tok/s，具备 IMO 金牌级推理能力和 512K 上下文，采用 Apache 2.0 协议，权重和 Demo 已上架。",
+        "title": "面壁智能 OpenBMB 响应 MiniCPM5-15B-A2.5B 热议：小模型正在强势回归"
+      },
+      {
+        "id": "ctkfr0rixbhwhsnz6n5lynucq",
+        "publishedAt": "2026-12-03T13:41:47.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openbmb",
+          "name": "面壁智能 OpenBMB"
+        },
+        "summary": "感谢 @ArtificialAnlys 的详细评测！很自豪 MiniCPM5-15B-A2.5B 在智能指数上获得 11 分——在活跃参数低于 4B 的开源权重模型中得分最高。🙌",
+        "title": "MiniCPM5 智能指数达 11 分"
+      },
+      {
+        "id": "mq26mwtgrrvc8lyudmik8w5u1",
+        "publishedAt": "2026-12-03T13:38:02.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-artificialanlys",
+          "name": "Artificial Analysis"
+        },
+        "summary": "OpenBMB 的 MiniCPM5-15B-A2.5B 在 Artificial Analysis 智能指数上得分 11，是所有激活参数低于 4B 的开源权重模型中最高分。\n\n@OpenBMB 是一家中国实验室，由清华大学 NLP 实验室与 ModelBest Inc. 联合创立。其新推出的 15B 总参数 MoE 推理模型每 token 仅激活 2.77B 参数。它以少 91% 的激活参数，得分超过 Meta 的 Muse Glimmer 30B（6 分）。\n\n祝贺 OpenBMB 发布！🧵",
+        "title": "OpenBMB MiniCPM5 智能指数得分 11"
+      },
+      {
+        "id": "uoe9i1e84aptoxgf8nhk6zp68",
+        "publishedAt": "2026-12-03T13:30:20.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openbmb",
+          "name": "面壁智能 OpenBMB"
+        },
+        "summary": "面壁智能 OpenBMB 发布开源基础模型 MiniCPM5-15B-A2.5B，面向端侧智能体，总参数 15B、激活参数仅 2.5B。",
+        "title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型"
+      },
+      {
+        "id": "s09btt7ekq6puvrl9yl5kxk9j",
+        "publishedAt": "2026-12-01T16:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-artificial-analysis-articles",
+          "name": "Artificial Analysis 完整文章"
+        },
+        "summary": "OpenBMB 的 MiniCPM5-15B-A2.5B 在 Artificial Analysis Intelligence Index 上得分 11，是激活参数低于 4B 的开源权重模型中最高分。",
+        "title": "OpenBMB 的 MiniCPM5-15B-A2.5B 成为 4B 以下激活参数最高分开源权重模型"
+      }
+    ],
+    "title": "面壁智能开源端侧 MoE 模型 MiniCPM5-15B-A2.5B",
+    "topics": [
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "端侧 AI",
+        "slug": "on-device"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "面壁智能开源端侧 MoE 模型 MiniCPM5-15B-A2.5B"
+}

@@ -17,6 +17,8 @@ import type {
   RelatedEvent,
   ResearchSnapshotData,
   Story,
+  WorkbenchEventDetail,
+  WorkbenchEventIndex,
   WorkbenchFeatureEvent,
   WorkbenchFeaturesData,
 } from './types/news';
@@ -37,6 +39,7 @@ import {
   collectAllWorkbenchFeatures,
   createResearchOnlyIssue,
   editionHref,
+  eventHref,
   extractIssueCalendarDate,
   featuredReadingHref,
   featureHref,
@@ -64,13 +67,20 @@ import {
   readEditionIndex,
   readEditionMarket,
   readEditionReading,
+  readEventDetail,
+  readEventIndex,
   readFeatureDetail,
   readHistoricalFeature,
+  readReaderFingerprint,
   readResearchIndexSnapshot,
   readResearchSnapshot,
   readRoute,
   readUpdates,
   readWorkbenchFeatures,
+  resolveExplicitTopicEventId,
+  resolveFeatureEventId,
+  resolveHistoricalTopicEventId,
+  resolveStoryEventId,
   savedHref,
   saveMarks,
   shanghaiDate,
@@ -87,6 +97,11 @@ import {
   type ResolvedBrokerRow,
 } from './components/BrokerMorningPanel';
 import { DailyBriefingPaper } from './components/DailyBriefingPaper';
+import {
+  EventDetail,
+  type EventOrderValue,
+  type PrimaryArticleStatus,
+} from './components/EventDetail';
 import { FeatureDetail } from './components/FeatureDetail';
 import { FloatingRailNav, type WorkbenchNavKey } from './components/FloatingRailNav';
 import {
@@ -116,10 +131,128 @@ interface ListPosition {
   href: string;
 }
 
+interface EventAnchorHint {
+  viewportTop: number;
+  regionId?: string;
+  matchIndex?: number;
+}
+
+interface EventViewPosition {
+  eventId: string;
+  top: number;
+  href: string;
+  order: EventOrderValue;
+  developmentsExpanded: boolean;
+  anchor?: EventAnchorHint;
+}
+
+function isVisibleMatchingAnchor(el: Element | null, href: string): el is HTMLAnchorElement {
+  return (
+    el instanceof HTMLAnchorElement &&
+    el.getAttribute('href') === href &&
+    el.tabIndex >= 0 &&
+    el.getClientRects().length > 0
+  );
+}
+
+function getMatchingAnchors(root: ParentNode, href: string): HTMLAnchorElement[] {
+  return [...root.querySelectorAll<HTMLAnchorElement>('a[href]')].filter((item) =>
+    isVisibleMatchingAnchor(item, href),
+  );
+}
+
+function getAnchorRegion(el: HTMLAnchorElement): { regionId?: string; root: ParentNode } {
+  const main = document.getElementById('main');
+  const region = el.closest('section[id], aside[id], aside');
+  if (region && (!main || main.contains(region))) {
+    if (region.id) return { regionId: region.id, root: region };
+    if (region.tagName === 'ASIDE') return { regionId: 'aside', root: region };
+  }
+  return { root: main ?? document };
+}
+
+function resolveRegionRoot(regionId?: string): ParentNode | null {
+  if (!regionId) return null;
+  const main = document.getElementById('main');
+  if (regionId === 'aside') {
+    return (main ?? document).querySelector('aside');
+  }
+  const el = document.getElementById(regionId);
+  if (el && (!main || main.contains(el))) return el;
+  return null;
+}
+
+function findEventRestoreLink(eventPos: EventViewPosition): HTMLAnchorElement | null {
+  const anchor = eventPos.anchor;
+  if (anchor?.regionId) {
+    const regionRoot = resolveRegionRoot(anchor.regionId);
+    if (regionRoot) {
+      const regionLinks = getMatchingAnchors(regionRoot, eventPos.href);
+      if (regionLinks.length > 0) {
+        return regionLinks[anchor.matchIndex ?? 0] ?? regionLinks[0];
+      }
+    }
+  }
+  const main = document.getElementById('main') ?? document;
+  const mainLinks = getMatchingAnchors(main, eventPos.href);
+  if (mainLinks.length === 0) return null;
+  if (anchor && typeof anchor.matchIndex === 'number' && !anchor.regionId) {
+    return mainLinks[anchor.matchIndex] ?? mainLinks[0];
+  }
+  const inViewport = mainLinks.find((item) => {
+    const rect = item.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight;
+  });
+  return inViewport ?? mainLinks[0];
+}
+
+function resolveEventPrimaryArticleId(event: WorkbenchEventDetail | undefined): string | undefined {
+  if (!event) return undefined;
+  if (isValidFeatureId(event.primaryArticleId)) {
+    return event.primaryArticleId;
+  }
+  const hasMultipleDevs = (event.storyDetail?.developments?.length ?? 0) > 1;
+  if (event.storyDetail && hasMultipleDevs) {
+    return undefined;
+  }
+  for (const report of event.reports ?? []) {
+    if (isValidFeatureId(report.articleId)) {
+      return report.articleId;
+    }
+  }
+  return undefined;
+}
+
 interface PendingFlip {
   snapshot: BookFlipSnapshot;
   direction: 'next' | 'prev';
   targetEdition: string;
+}
+
+interface DetailCacheEntry<T> {
+  status: 'loading' | 'ready' | 'error';
+  data?: T;
+  stale?: boolean;
+}
+
+function invalidateDetailCache<T>(
+  prev: Record<string, DetailCacheEntry<T>>,
+): Record<string, DetailCacheEntry<T>> {
+  let changed = false;
+  const next: Record<string, DetailCacheEntry<T>> = {};
+  for (const [id, entry] of Object.entries(prev)) {
+    if (entry.data !== undefined) {
+      if (entry.status !== 'ready' || !entry.stale) {
+        next[id] = { status: 'ready', data: entry.data, stale: true };
+        changed = true;
+      } else {
+        next[id] = entry;
+      }
+    } else {
+      changed = true;
+    }
+  }
+  return changed ? next : prev;
 }
 
 function currentUrl(hash: string) {
@@ -157,13 +290,21 @@ export function App() {
   const [route, setRoute] = useState<ReadingRoute>(readRoute);
   const [featuredFilters, setFeaturedFilters] = useState<FeaturedFilters>({ category: '', query: '', collapsedDays: [] });
 
-  // Workbench Featured state
+  // Workbench Featured & Event state
   const [featuresData, setFeaturesData] = useState<WorkbenchFeaturesData | null>(null);
   const [featuresLoading, setFeaturesLoading] = useState(true);
+  const [eventIndex, setEventIndex] = useState<WorkbenchEventIndex | null>(null);
+  const [eventDetails, setEventDetails] = useState<
+    Record<string, DetailCacheEntry<WorkbenchEventDetail>>
+  >({});
+  const [eventViewState, setEventViewState] = useState<
+    Record<string, { order: EventOrderValue; developmentsExpanded: boolean }>
+  >({});
   const [archivedFeatures, setArchivedFeatures] = useState<Record<string, WorkbenchFeatureEvent | null>>({});
   const [featureDetails, setFeatureDetails] = useState<
-    Record<string, { status: 'loading' | 'ready' | 'error'; data?: WorkbenchFeatureEvent }>
+    Record<string, DetailCacheEntry<WorkbenchFeatureEvent>>
   >({});
+  const [readerVersion, setReaderVersion] = useState(0);
   const [companyLinkedArticles, setCompanyLinkedArticles] = useState<WorkbenchFeatureEvent[] | null>(null);
 
   // Daily Briefing & 9:00 Research Snapshot state
@@ -198,6 +339,9 @@ export function App() {
 
   // Refs for scroll restoration, center-crease lower-sheet flip, and timers
   const restoreRef = useRef<ListPosition | null>(null);
+  const eventRestoreRef = useRef<EventViewPosition | null>(null);
+  const lastEventClickRef = useRef<{ element: HTMLAnchorElement; href: string; ts: number } | null>(null);
+  const cancelEventAnchorRestoreRef = useRef<(() => void) | null>(null);
   const previousPageRef = useRef('');
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const pendingFlipRef = useRef<PendingFlip | null>(null);
@@ -206,6 +350,24 @@ export function App() {
   const refreshing = useRef(false);
   const lastCheck = useRef(Date.now());
   const lastViewedEditionRef = useRef<string | undefined>(undefined);
+  const readerFingerprintRef = useRef<string | null>(null);
+  const readerVersionRef = useRef(0);
+
+  const applyReaderFingerprint = useCallback((nextFingerprint: string | null) => {
+    const normalized = typeof nextFingerprint === 'string' ? nextFingerprint.trim() : '';
+    if (!normalized) return;
+    const prev = readerFingerprintRef.current;
+    if (prev === null) {
+      readerFingerprintRef.current = normalized;
+      return;
+    }
+    if (prev === normalized) return;
+    readerFingerprintRef.current = normalized;
+    readerVersionRef.current += 1;
+    setReaderVersion(readerVersionRef.current);
+    setEventDetails(invalidateDetailCache);
+    setFeatureDetails(invalidateDetailCache);
+  }, []);
 
   const verifiedResearchIndex = useMemo(
     () =>
@@ -406,6 +568,7 @@ export function App() {
     featureId &&
       isValidFeatureId(featureId) &&
       (cardFeature?.hasReaderFile === true ||
+        featureId.startsWith('source-') ||
         (!cardFeature && !featuresLoading && !historicalFeaturePending && !companyLinkedPending)),
   );
   const detailEntry = featureId ? featureDetails[featureId] : undefined;
@@ -421,27 +584,188 @@ export function App() {
         : cardFeature
     : undefined;
 
+  const mappedFeatureEventId = useMemo(() => {
+    if (route.kind !== 'feature' || !eventIndex) return undefined;
+    if (activeFeature) {
+      return resolveExplicitTopicEventId(eventIndex, activeFeature);
+    }
+    return resolveHistoricalTopicEventId(eventIndex, featureId);
+  }, [route.kind, eventIndex, activeFeature, featureId]);
+
+  const activeEventId = route.kind === 'event' ? route.id : undefined;
+  const eventDetailEntry = activeEventId ? eventDetails[activeEventId] : undefined;
+  const eventDetailPending = Boolean(
+    activeEventId && isValidFeatureId(activeEventId) && (!eventDetailEntry || eventDetailEntry.status === 'loading'),
+  );
+  const eventDetailFailed = Boolean(activeEventId && eventDetailEntry?.status === 'error');
+  const activeEvent =
+    activeEventId && eventDetailEntry?.status === 'ready' ? eventDetailEntry.data : undefined;
+
+  const activePrimaryArticleId = useMemo(
+    () => (route.kind === 'event' ? resolveEventPrimaryArticleId(activeEvent) : undefined),
+    [activeEvent, route.kind],
+  );
+  const primaryArticleEntry = activePrimaryArticleId
+    ? featureDetails[activePrimaryArticleId]
+    : undefined;
+  const activePrimaryArticle =
+    activePrimaryArticleId && primaryArticleEntry?.status === 'ready'
+      ? primaryArticleEntry.data
+      : undefined;
+  const primaryArticlePending = Boolean(
+    activePrimaryArticleId && (!primaryArticleEntry || primaryArticleEntry.status === 'loading'),
+  );
+  const primaryArticleStatus: PrimaryArticleStatus = !activePrimaryArticleId
+    ? 'none'
+    : activePrimaryArticle
+      ? 'ready'
+      : primaryArticleEntry?.status === 'error'
+        ? 'error'
+        : 'loading';
+
+  const primaryArticleNeedFetch = Boolean(
+    route.kind === 'event' &&
+      activePrimaryArticleId &&
+      (!primaryArticleEntry ||
+        primaryArticleEntry.status === 'loading' ||
+        (primaryArticleEntry.status === 'ready' && primaryArticleEntry.stale)),
+  );
+
   useEffect(() => {
-    if (route.kind !== 'feature' || !featureId || !needsReaderFile) return;
-    if (detailEntry?.status === 'ready' || detailEntry?.status === 'error') return;
+    if (!primaryArticleNeedFetch || !activePrimaryArticleId) return;
     const controller = new AbortController();
+    const fetchVersion = readerVersionRef.current;
     setFeatureDetails((prev) =>
-      prev[featureId]?.status === 'ready' ? prev : { ...prev, [featureId]: { status: 'loading' } },
+      prev[activePrimaryArticleId]?.data !== undefined ||
+      prev[activePrimaryArticleId]?.status === 'loading'
+        ? prev
+        : { ...prev, [activePrimaryArticleId]: { status: 'loading' } },
+    );
+    void readFeatureDetail(activePrimaryArticleId, controller.signal)
+      .then((detail) => {
+        if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
+        setFeatureDetails((prev) => {
+          const existing = prev[activePrimaryArticleId];
+          if (detail) {
+            return {
+              ...prev,
+              [activePrimaryArticleId]: { status: 'ready', data: detail, stale: false },
+            };
+          }
+          if (existing?.data !== undefined) {
+            return {
+              ...prev,
+              [activePrimaryArticleId]: { status: 'ready', data: existing.data, stale: false },
+            };
+          }
+          return { ...prev, [activePrimaryArticleId]: { status: 'error' } };
+        });
+      })
+      .catch(() => {
+        if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
+        setFeatureDetails((prev) => {
+          const existing = prev[activePrimaryArticleId];
+          if (existing?.data !== undefined) {
+            return {
+              ...prev,
+              [activePrimaryArticleId]: { status: 'ready', data: existing.data, stale: false },
+            };
+          }
+          return { ...prev, [activePrimaryArticleId]: { status: 'error' } };
+        });
+      });
+    return () => controller.abort();
+  }, [activePrimaryArticleId, primaryArticleNeedFetch, readerVersion]);
+
+  const eventDetailNeedFetch = Boolean(
+    route.kind === 'event' &&
+      activeEventId &&
+      isValidFeatureId(activeEventId) &&
+      (!eventDetailEntry ||
+        eventDetailEntry.status === 'loading' ||
+        (eventDetailEntry.status === 'ready' && eventDetailEntry.stale)),
+  );
+
+  useEffect(() => {
+    if (!eventDetailNeedFetch || !activeEventId) return;
+    const controller = new AbortController();
+    const fetchVersion = readerVersionRef.current;
+    setEventDetails((prev) =>
+      prev[activeEventId]?.data !== undefined || prev[activeEventId]?.status === 'loading'
+        ? prev
+        : { ...prev, [activeEventId]: { status: 'loading' } },
+    );
+    void readEventDetail(activeEventId, controller.signal)
+      .then((detail) => {
+        if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
+        setEventDetails((prev) => {
+          const existing = prev[activeEventId];
+          if (detail) {
+            return { ...prev, [activeEventId]: { status: 'ready', data: detail, stale: false } };
+          }
+          if (existing?.data !== undefined) {
+            return { ...prev, [activeEventId]: { status: 'ready', data: existing.data, stale: false } };
+          }
+          return { ...prev, [activeEventId]: { status: 'error' } };
+        });
+      })
+      .catch(() => {
+        if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
+        setEventDetails((prev) => {
+          const existing = prev[activeEventId];
+          if (existing?.data !== undefined) {
+            return { ...prev, [activeEventId]: { status: 'ready', data: existing.data, stale: false } };
+          }
+          return { ...prev, [activeEventId]: { status: 'error' } };
+        });
+      });
+    return () => controller.abort();
+  }, [activeEventId, eventDetailNeedFetch, readerVersion]);
+
+  const featureDetailNeedFetch = Boolean(
+    route.kind === 'feature' &&
+      featureId &&
+      needsReaderFile &&
+      (!detailEntry ||
+        detailEntry.status === 'loading' ||
+        (detailEntry.status === 'ready' && detailEntry.stale)),
+  );
+
+  useEffect(() => {
+    if (!featureDetailNeedFetch || !featureId) return;
+    const controller = new AbortController();
+    const fetchVersion = readerVersionRef.current;
+    setFeatureDetails((prev) =>
+      prev[featureId]?.data !== undefined || prev[featureId]?.status === 'loading'
+        ? prev
+        : { ...prev, [featureId]: { status: 'loading' } },
     );
     void readFeatureDetail(featureId, controller.signal)
       .then((detail) => {
-        if (controller.signal.aborted) return;
-        setFeatureDetails((prev) => ({
-          ...prev,
-          [featureId]: detail ? { status: 'ready', data: detail } : { status: 'error' },
-        }));
+        if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
+        setFeatureDetails((prev) => {
+          const existing = prev[featureId];
+          if (detail) {
+            return { ...prev, [featureId]: { status: 'ready', data: detail, stale: false } };
+          }
+          if (existing?.data !== undefined) {
+            return { ...prev, [featureId]: { status: 'ready', data: existing.data, stale: false } };
+          }
+          return { ...prev, [featureId]: { status: 'error' } };
+        });
       })
       .catch(() => {
-        if (controller.signal.aborted) return;
-        setFeatureDetails((prev) => ({ ...prev, [featureId]: { status: 'error' } }));
+        if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
+        setFeatureDetails((prev) => {
+          const existing = prev[featureId];
+          if (existing?.data !== undefined) {
+            return { ...prev, [featureId]: { status: 'ready', data: existing.data, stale: false } };
+          }
+          return { ...prev, [featureId]: { status: 'error' } };
+        });
       });
     return () => controller.abort();
-  }, [detailEntry?.status, featureId, needsReaderFile, route.kind]);
+  }, [featureDetailNeedFetch, featureId, readerVersion]);
 
   useEffect(() => {
     const needsForSaved =
@@ -506,6 +830,10 @@ export function App() {
   useEffect(() => {
     if (route.kind === 'home') {
       document.title = 'Shaken Workbench · 精选';
+    } else if (route.kind === 'event') {
+      document.title = activeEvent
+        ? `${activeEvent.title} · Shaken Workbench`
+        : '事件专题 · Shaken Workbench';
     } else if (route.kind === 'feature') {
       document.title = activeFeature
         ? `${activeFeature.title} · Shaken Workbench`
@@ -531,11 +859,12 @@ export function App() {
     } else {
       document.title = '晨间简报 · Shaken Workbench';
     }
-  }, [activeFeature, activeStory, isBriefingDetail, issue, route.kind]);
+  }, [activeEvent, activeFeature, activeStory, isBriefingDetail, issue, resolvedCalendarDate, route.kind]);
 
   const navigate = useCallback(
     (href: string, method: 'push' | 'replace', state: object | null = null) => {
       cancelActiveBookFlip();
+      cancelEventAnchorRestoreRef.current?.();
       pendingFlipRef.current = null;
       const url = currentUrl(href);
       if (method === 'replace') window.history.replaceState(state, '', url);
@@ -545,12 +874,31 @@ export function App() {
     [],
   );
 
+  useEffect(() => {
+    if (route.kind !== 'feature' || !mappedFeatureEventId) return;
+    const currentState =
+      window.history.state && typeof window.history.state === 'object'
+        ? (window.history.state as Record<string, unknown>)
+        : {};
+    const hasReturnTarget = Boolean(
+      currentState.workbenchDetail ||
+        currentState.workbenchFeature ||
+        currentState.workbenchFromEvent ||
+        currentState.workbenchEventEntry,
+    );
+    navigate(eventHref(mappedFeatureEventId), 'replace', {
+      ...currentState,
+      ...(hasReturnTarget ? { workbenchEventEntry: true } : {}),
+    });
+  }, [route.kind, mappedFeatureEventId, navigate]);
+
   // History & hash synchronization with exact list-position restoration
   useEffect(() => {
     const oldMode = window.history.scrollRestoration;
     window.history.scrollRestoration = 'manual';
     const onNavigation = () => {
       cancelActiveBookFlip();
+      cancelEventAnchorRestoreRef.current?.();
       pendingFlipRef.current = null;
       const next = readRoute();
       const isListRoute =
@@ -559,6 +907,25 @@ export function App() {
         ? (window.history.state?.workbenchList as ListPosition | undefined)
         : undefined;
       restoreRef.current = position ?? null;
+
+      if (next.kind === 'event' && next.id) {
+        const evPos = window.history.state?.workbenchEventPosition as EventViewPosition | undefined;
+        if (evPos && evPos.eventId === next.id) {
+          eventRestoreRef.current = evPos;
+          setEventViewState((prev) => ({
+            ...prev,
+            [evPos.eventId]: {
+              order: evPos.order ?? 'desc',
+              developmentsExpanded: Boolean(evPos.developmentsExpanded),
+            },
+          }));
+        } else {
+          eventRestoreRef.current = null;
+        }
+      } else {
+        eventRestoreRef.current = null;
+      }
+
       setRoute(next);
     };
     window.addEventListener('popstate', onNavigation);
@@ -567,7 +934,120 @@ export function App() {
       window.history.scrollRestoration = oldMode;
       window.removeEventListener('popstate', onNavigation);
       window.removeEventListener('hashchange', onNavigation);
+      cancelEventAnchorRestoreRef.current?.();
     };
+  }, []);
+
+  const startEventAnchorRestore = useCallback((eventPos: EventViewPosition) => {
+    cancelEventAnchorRestoreRef.current?.();
+    cancelEventAnchorRestoreRef.current = null;
+
+    const anchor = eventPos.anchor;
+    if (!anchor || !Number.isFinite(anchor.viewportTop)) {
+      window.scrollTo(0, eventPos.top);
+      const links = getMatchingAnchors(document.getElementById('main') ?? document, eventPos.href);
+      (links[0] ?? document.getElementById('main'))?.focus({ preventScroll: true });
+      return;
+    }
+
+    let cancelled = false;
+    let focused = false;
+    let rafId1 = 0;
+    let rafId2 = 0;
+    let timeoutId = 0;
+    let observer: ResizeObserver | null = null;
+    let lastProgrammaticScrollTs = 0;
+    let lastProgrammaticScrollY = window.scrollY;
+
+    const cleanup = () => {
+      if (cancelled) return;
+      cancelled = true;
+      if (rafId1) window.cancelAnimationFrame(rafId1);
+      if (rafId2) window.cancelAnimationFrame(rafId2);
+      if (timeoutId) window.clearTimeout(timeoutId);
+      observer?.disconnect();
+      window.removeEventListener('wheel', onUserIntent);
+      window.removeEventListener('touchstart', onUserIntent);
+      window.removeEventListener('keydown', onUserKeyDown);
+      window.removeEventListener('scroll', onScroll);
+      if (cancelEventAnchorRestoreRef.current === cleanup) {
+        cancelEventAnchorRestoreRef.current = null;
+      }
+    };
+
+    const onUserIntent = () => {
+      cleanup();
+    };
+
+    const onUserKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === 'ArrowUp' ||
+        e.key === 'ArrowDown' ||
+        e.key === 'PageUp' ||
+        e.key === 'PageDown' ||
+        e.key === 'Home' ||
+        e.key === 'End' ||
+        e.key === ' '
+      ) {
+        cleanup();
+      }
+    };
+
+    const onScroll = () => {
+      if (
+        performance.now() - lastProgrammaticScrollTs > 120 &&
+        Math.abs(window.scrollY - lastProgrammaticScrollY) > 2
+      ) {
+        cleanup();
+      }
+    };
+
+    const align = () => {
+      if (cancelled) return false;
+      const link = findEventRestoreLink(eventPos);
+      if (!link) return false;
+      const rect = link.getBoundingClientRect();
+      const delta = rect.top - anchor.viewportTop;
+      if (Math.abs(delta) > 1) {
+        const targetTop = Math.max(0, window.scrollY + delta);
+        lastProgrammaticScrollTs = performance.now();
+        window.scrollTo(0, targetTop);
+        lastProgrammaticScrollY = window.scrollY;
+      }
+      if (!focused) {
+        link.focus({ preventScroll: true });
+        focused = true;
+      }
+      return true;
+    };
+
+    if (!align()) {
+      window.scrollTo(0, eventPos.top);
+      document.getElementById('main')?.focus({ preventScroll: true });
+    }
+
+    cancelEventAnchorRestoreRef.current = cleanup;
+    window.addEventListener('wheel', onUserIntent, { passive: true });
+    window.addEventListener('touchstart', onUserIntent, { passive: true });
+    window.addEventListener('keydown', onUserKeyDown, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    rafId1 = window.requestAnimationFrame(() => {
+      align();
+      rafId2 = window.requestAnimationFrame(() => {
+        align();
+      });
+    });
+
+    const mainEl = document.getElementById('main');
+    if (mainEl && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => {
+        align();
+      });
+      observer.observe(mainEl);
+    }
+
+    timeoutId = window.setTimeout(cleanup, 3000);
   }, []);
 
   useLayoutEffect(() => {
@@ -576,6 +1056,12 @@ export function App() {
     if (route.kind === 'broker' && issue?.date && !(issue.date in brokersByDate)) return;
     if (isBriefingDetail && !readyDetail) return;
     if (route.kind === 'home' && featuresLoading) return;
+    if (
+      route.kind === 'event' &&
+      ((eventDetailPending && !activeEvent) || (primaryArticlePending && !activePrimaryArticle))
+    ) {
+      return;
+    }
     if (
       route.kind === 'feature' &&
       (featuresLoading || historicalFeaturePending || companyLinkedPending || featureDetailPending) &&
@@ -592,9 +1078,21 @@ export function App() {
     }
 
     const pageKey = route.kind === 'home' || route.kind === 'saved' || route.kind === 'models'
-      ? route.kind : [route.kind, route.kind === 'feature' ? '' : editionId ?? '', route.id ?? ''].join('/');
+      ? route.kind : [route.kind, route.kind === 'feature' || route.kind === 'event' ? '' : editionId ?? '', route.id ?? ''].join('/');
     if (previousPageRef.current === pageKey) return;
     previousPageRef.current = pageKey;
+
+    if (route.kind === 'event') {
+      const eventPos = eventRestoreRef.current;
+      eventRestoreRef.current = null;
+      if (eventPos && eventPos.eventId === route.id) {
+        startEventAnchorRestore(eventPos);
+        return;
+      }
+      window.scrollTo(0, 0);
+      document.getElementById('event-detail-heading')?.focus({ preventScroll: true });
+      return;
+    }
 
     const position = restoreRef.current;
     restoreRef.current = null;
@@ -621,7 +1119,7 @@ export function App() {
       pendingFlipRef.current = null;
       if (sheetRef.current) void runCenterCreaseBookFlip(pending.snapshot, sheetRef.current, pending.direction);
     }
-  }, [activeFeature, brokersByDate, bundle, companyLinkedPending, editionId, featureDetailPending, featuresLoading, historicalFeaturePending, isBriefingDetail, isMissingEditionArchive, issue?.date, marketsByDate, readingByDate, readyDetail, resolvedCalendarDate, route.id, route.kind]);
+  }, [activeEvent, activeFeature, activePrimaryArticle, activeStory, brokersByDate, bundle, companyLinkedPending, editionId, eventDetailPending, featureDetailPending, featuresLoading, historicalFeaturePending, isBriefingDetail, isMissingEditionArchive, issue?.date, marketsByDate, primaryArticlePending, readingByDate, readyDetail, resolvedCalendarDate, route.id, route.kind]);
 
   // Initial parallel async loads: Workbench Features + Daily Briefing Index + Boards
   useEffect(() => {
@@ -636,6 +1134,20 @@ export function App() {
       .catch(() => {
         if (!controller.signal.aborted) setFeaturesLoading(false);
       });
+
+    void readEventIndex(controller.signal)
+      .then((idx) => {
+        if (!controller.signal.aborted && idx) setEventIndex(idx);
+      })
+      .catch(() => {});
+
+    void readReaderFingerprint(controller.signal)
+      .then((fp) => {
+        if (!controller.signal.aborted && fp && readerFingerprintRef.current === null) {
+          applyReaderFingerprint(fp);
+        }
+      })
+      .catch(() => {});
 
     void readEditionIndex(controller.signal)
       .then((list) => {
@@ -815,10 +1327,22 @@ export function App() {
           researchIndex: currentResearchIndex,
         } = activeContextRef.current;
 
-        const featuresPromise = readWorkbenchFeatures().then((f) => {
-          if (f) setFeaturesData(f);
-          setFeaturesLoading(false);
-        });
+        const featuresPromise = Promise.all([
+          readWorkbenchFeatures().then((f) => {
+            if (f) setFeaturesData(f);
+            setFeaturesLoading(false);
+          }),
+          readEventIndex()
+            .then((idx) => {
+              if (idx) setEventIndex(idx);
+            })
+            .catch(() => {}),
+          readReaderFingerprint()
+            .then((fp) => {
+              if (fp) applyReaderFingerprint(fp);
+            })
+            .catch(() => {}),
+        ]);
 
         const [nextResearchSnap, nextIndexResult] = await Promise.all([
           readResearchIndexSnapshot().catch(() => null),
@@ -950,7 +1474,7 @@ export function App() {
         refreshing.current = false;
       }
     },
-    [showToast],
+    [applyReaderFingerprint, showToast],
   );
 
   useEffect(() => {
@@ -1019,7 +1543,7 @@ export function App() {
       route.kind === 'feature' ||
       route.kind === 'broker' ||
       route.kind === 'market-news';
-    if (!fromDetail) {
+    if (!fromDetail && route.kind !== 'event') {
       const position: ListPosition = { routeKind: route.kind, edition: editionId, top: window.scrollY, href };
       window.history.replaceState({ ...window.history.state, workbenchList: position }, '');
     }
@@ -1029,6 +1553,126 @@ export function App() {
         : true,
     });
     setSearchOpen(false);
+  };
+
+  const captureEventAnchor = (href: string): EventAnchorHint | undefined => {
+    const clicked = lastEventClickRef.current;
+    lastEventClickRef.current = null;
+    const main = document.getElementById('main') ?? document;
+
+    let anchorEl: HTMLAnchorElement | null = null;
+    if (
+      clicked &&
+      performance.now() - clicked.ts < 1000 &&
+      clicked.element.isConnected &&
+      isVisibleMatchingAnchor(clicked.element, href)
+    ) {
+      anchorEl = clicked.element;
+    } else if (
+      isVisibleMatchingAnchor(document.activeElement, href) &&
+      main.contains(document.activeElement)
+    ) {
+      anchorEl = document.activeElement;
+    } else {
+      const candidates = getMatchingAnchors(main, href);
+      anchorEl =
+        candidates.find((item) => {
+          const rect = item.getBoundingClientRect();
+          return rect.bottom > 0 && rect.top < window.innerHeight;
+        }) ?? candidates[0] ?? null;
+    }
+
+    if (!anchorEl) return undefined;
+    const rect = anchorEl.getBoundingClientRect();
+    if (!Number.isFinite(rect.top)) return undefined;
+    const { regionId, root } = getAnchorRegion(anchorEl);
+    const regionLinks = getMatchingAnchors(root, href);
+    const matchIndex = regionLinks.indexOf(anchorEl);
+    return {
+      viewportTop: rect.top,
+      ...(regionId ? { regionId } : {}),
+      ...(matchIndex >= 0 ? { matchIndex } : {}),
+    };
+  };
+
+  const captureEventViewPosition = (href: string): EventViewPosition | null => {
+    if (route.kind !== 'event' || !activeEventId) return null;
+    const curState = eventViewState[activeEventId] ?? {
+      order: 'desc' as EventOrderValue,
+      developmentsExpanded: false,
+    };
+    const anchor = captureEventAnchor(href);
+    return {
+      eventId: activeEventId,
+      top: window.scrollY,
+      href,
+      order: curState.order,
+      developmentsExpanded: curState.developmentsExpanded,
+      ...(anchor ? { anchor } : {}),
+    };
+  };
+
+  const openEventDetail = (targetEventId: string) => {
+    const href = eventHref(targetEventId);
+    const eventPos = captureEventViewPosition(href);
+    if (eventPos && activeEventId) {
+      window.history.replaceState({ ...window.history.state, workbenchEventPosition: eventPos }, '');
+      navigate(href, 'push', { workbenchEventEntry: true, fromEventId: activeEventId });
+      setSearchOpen(false);
+      return;
+    }
+
+    const fromDetail =
+      isBriefingDetail ||
+      route.kind === 'feature' ||
+      route.kind === 'broker' ||
+      route.kind === 'market-news';
+    if (!fromDetail) {
+      const position: ListPosition = { routeKind: route.kind, edition: editionId, top: window.scrollY, href };
+      window.history.replaceState({ ...window.history.state, workbenchList: position }, '');
+    }
+    navigate(href, 'push', {
+      workbenchEventEntry: true,
+      fromRouteKind: route.kind,
+      fromEdition: editionId,
+    });
+    setSearchOpen(false);
+  };
+
+  const openArticleFromEvent = (articleId: string) => {
+    const href = featureHref(articleId);
+    const eventPos = captureEventViewPosition(href);
+    if (eventPos && activeEventId) {
+      window.history.replaceState({ ...window.history.state, workbenchEventPosition: eventPos }, '');
+      navigate(href, 'push', {
+        workbenchFromEvent: { eventId: activeEventId },
+        workbenchDetail: true,
+      });
+      setSearchOpen(false);
+      return;
+    }
+    pushDetailWithReturn(href);
+  };
+
+  const openFeaturedEntry = (ev: WorkbenchFeatureEvent) => {
+    const mappedEventId = resolveFeatureEventId(eventIndex, ev);
+    if (mappedEventId) {
+      openEventDetail(mappedEventId);
+      return;
+    }
+    pushDetailWithReturn(featuredReadingHref(ev));
+  };
+
+  const openBriefingStoryEntry = (story: Story, id: string, update = false) => {
+    const isLatestFormal = Boolean(latestId && id === latestId && !id.startsWith('preview-'));
+    if (isLatestFormal && !update) {
+      const mappedEventId = resolveStoryEventId(eventIndex, issue?.date, story, id);
+      if (mappedEventId) {
+        openEventDetail(mappedEventId);
+        return;
+      }
+    }
+    pushDetailWithReturn(storyHref(id, story, update));
   };
 
   const openFeatureDetail = (featureId: string) => {
@@ -1064,8 +1708,24 @@ export function App() {
     openCanonicalStory(item.date, item.id);
   };
 
+  const backFromEvent = () => {
+    if (window.history.state?.workbenchEventEntry) {
+      window.history.back();
+      return;
+    }
+    if (activeEventId?.startsWith('briefing-')) {
+      navigate(editionHref(lastViewedEditionRef.current), 'replace');
+      return;
+    }
+    navigate(homeHref(), 'replace');
+  };
+
   const backFromFeature = () => {
-    if (window.history.state?.workbenchDetail || window.history.state?.workbenchFeature) {
+    if (
+      window.history.state?.workbenchFromEvent ||
+      window.history.state?.workbenchDetail ||
+      window.history.state?.workbenchFeature
+    ) {
       window.history.back();
       return;
     }
@@ -1165,7 +1825,12 @@ export function App() {
   const savedHistoricalLinks = [...savedFeatureIds].filter((id) => !findFeatureEvent(savedFeatures, id)).flatMap((id) => {
     const original = aihotFeaturedOriginal(id);
     if (original) return [{ id, label: '在 AIHOT 查看已收藏条目', href: original }];
-    return historicalFeaturedStoryId(id) ? [{ id, label: '查看已收藏的本站专题', href: featureHref(id) }] : [];
+    if (!historicalFeaturedStoryId(id)) return [];
+    const mappedEventId = resolveHistoricalTopicEventId(eventIndex, id);
+    if (mappedEventId) {
+      return [{ id, label: '查看已收藏的本站专题', href: eventHref(mappedEventId), eventId: mappedEventId }];
+    }
+    return [{ id, label: '查看已收藏的本站专题', href: featureHref(id) }];
   });
 
   useEffect(() => {
@@ -1225,6 +1890,7 @@ export function App() {
         setShortcutOpen((open) => !open);
       } else if (!searchOpen && event.key === 'Escape') {
         if (isBriefingDetail) backFromStory();
+        else if (route.kind === 'event') backFromEvent();
         else if (route.kind === 'feature') backFromFeature();
         else if (route.kind === 'broker') backFromBroker();
         else if (route.kind === 'market-news') backFromMarketNews();
@@ -1245,18 +1911,38 @@ export function App() {
         route.kind === 'edition' &&
         /^[jk]$/i.test(event.key)
       ) {
-        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('main .turn-sheet .reading-row a[href^="#story/"]'))
-          .filter(link => link.getClientRects().length > 0);
+        const links = Array.from(
+          document.querySelectorAll<HTMLAnchorElement>(
+            'main .turn-sheet .reading-row a[href^="#story/"], main .turn-sheet .reading-row a[href^="#event/"]',
+          ),
+        ).filter((link) => link.getClientRects().length > 0);
         if (links.length) {
           event.preventDefault();
           const current = links.indexOf(document.activeElement as HTMLAnchorElement);
           const delta = event.key.toLowerCase() === 'j' ? 1 : -1;
           links[Math.max(0, Math.min(links.length - 1, current + delta))].focus();
         }
+      } else if (!searchOpen && route.kind === 'event' && activeEvent) {
+        if (event.key.toLowerCase() === 's') {
+          const matchedFeature = findFeatureEvent(allWorkbenchFeatures, activeEvent.id) ?? {
+            id: activeEvent.id,
+            title: activeEvent.title,
+          };
+          toggleSaveFeature(matchedFeature);
+        }
+        if (event.key.toLowerCase() === 't') {
+          (
+            document.getElementById('event-developments') ??
+            document.getElementById('event-heat')
+          )?.scrollIntoView();
+        }
       } else if (!searchOpen && route.kind === 'feature' && activeFeature) {
         if (event.key.toLowerCase() === 's') toggleSaveFeature(activeFeature);
         if (event.key.toLowerCase() === 't') {
-          (document.getElementById('feature-evidence') ?? document.getElementById('feature-timeline'))?.scrollIntoView();
+          (
+            document.getElementById('feature-developments') ??
+            document.getElementById('feature-evidence')
+          )?.scrollIntoView();
         }
       } else if (!searchOpen && (activeStory || target?.closest('.reading-row'))) {
         const id = target?.closest('.reading-row')?.id.replace(/^(story|update)-/, '');
@@ -1310,6 +1996,7 @@ export function App() {
         currentEditionId={lastViewedEditionRef.current}
         reading={
           isBriefingDetail ||
+          route.kind === 'event' ||
           route.kind === 'feature' ||
           route.kind === 'broker' ||
           route.kind === 'market-news'
@@ -1350,13 +2037,14 @@ export function App() {
         {sharedOverlays}
         <WorkbenchHome
           data={featuresData}
+          eventIndex={eventIndex}
           loading={featuresLoading}
           filters={featuredFilters}
           onFilterChange={setFeaturedFilters}
           savedFeatureIds={savedFeatureIds}
           readFeatureIds={readFeatureIds}
           onToggleSaveFeature={toggleSaveFeature}
-          onOpenFeature={(ev) => pushDetailWithReturn(featuredReadingHref(ev))}
+          onOpenFeature={openFeaturedEntry}
           onOpenBriefing={() => navigate(editionHref(lastViewedEditionRef.current), 'push')}
           onRefresh={() => void refresh(true)}
         />
@@ -1365,9 +2053,134 @@ export function App() {
   }
 
   // =========================================================================
+  // VIEW 1.5: Independent Shareable Event Topic (#event/<eventId>)
+  // =========================================================================
+  if (route.kind === 'event') {
+    const curState = (activeEventId && eventViewState[activeEventId]) || {
+      order: 'desc' as EventOrderValue,
+      developmentsExpanded: false,
+    };
+    const saveableEvent = activeEvent
+      ? findFeatureEvent(allWorkbenchFeatures, activeEvent.id) ?? {
+          id: activeEvent.id,
+          title: activeEvent.title,
+        }
+      : undefined;
+    const fallbackOrigin = aihotFeaturedOriginal(activeEventId);
+    return (
+      <>
+        {skipLink}
+        {sharedOverlays}
+        {activeEvent && saveableEvent ? (
+          <div
+            style={{ display: 'contents' }}
+            onClickCapture={(e) => {
+              const anchor = e.target instanceof Element ? e.target.closest('a[href]') : null;
+              if (anchor instanceof HTMLAnchorElement) {
+                lastEventClickRef.current = {
+                  element: anchor,
+                  href: anchor.getAttribute('href') ?? '',
+                  ts: performance.now(),
+                };
+              }
+            }}
+          >
+            <EventDetail
+            event={activeEvent}
+            primaryArticle={activePrimaryArticle}
+            primaryArticleStatus={primaryArticleStatus}
+            onRetryPrimaryArticle={
+              activePrimaryArticleId
+                ? () =>
+                    setFeatureDetails((prev) => {
+                      const next = { ...prev };
+                      delete next[activePrimaryArticleId];
+                      return next;
+                    })
+                : undefined
+            }
+            allEvents={[...allWorkbenchFeatures, ...Object.values(archivedFeatures).filter((event) => event !== null)]}
+            eventIndex={eventIndex}
+            saved={hasFeatureMark(savedFeatureIds, saveableEvent)}
+            order={curState.order}
+            developmentsExpanded={curState.developmentsExpanded}
+            onOrderChange={(nextOrder) => {
+              if (!activeEventId) return;
+              setEventViewState((prev) => ({
+                ...prev,
+                [activeEventId]: {
+                  order: nextOrder,
+                  developmentsExpanded: prev[activeEventId]?.developmentsExpanded ?? false,
+                },
+              }));
+            }}
+            onDevelopmentsExpandedChange={(nextExpanded) => {
+              if (!activeEventId) return;
+              setEventViewState((prev) => ({
+                ...prev,
+                [activeEventId]: {
+                  order: prev[activeEventId]?.order ?? 'desc',
+                  developmentsExpanded: nextExpanded,
+                },
+              }));
+            }}
+            onBack={backFromEvent}
+            onHome={() => navigate(homeHref(), 'push')}
+            onToggleSave={() => toggleSaveFeature(saveableEvent)}
+            onCopyLink={() => void copyShareUrl(eventHref(activeEvent.id))}
+            onOpenArticle={openArticleFromEvent}
+            onOpenEvent={openEventDetail}
+          />
+          </div>
+        ) : (
+          <div className="wb-shell">
+            <main id="main" className="reading-status" tabIndex={-1}>
+              <h1 id="event-detail-heading" tabIndex={-1}>
+                {eventDetailPending
+                  ? '正在载入事件专题…'
+                  : eventDetailFailed
+                    ? '暂时无法载入该事件专题'
+                    : '未找到该事件专题'}
+              </h1>
+              {!eventDetailPending && (
+                <div className="flex flex-wrap justify-center gap-3">
+                  {activeEventId && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEventDetails((prev) => {
+                          const next = { ...prev };
+                          delete next[activeEventId];
+                          return next;
+                        })
+                      }
+                    >
+                      <RotateCw size={16} />
+                      重试载入
+                    </button>
+                  )}
+                  <button type="button" onClick={backFromEvent}>
+                    {activeEventId?.startsWith('briefing-') ? '返回日报' : '返回精选'}
+                  </button>
+                  {fallbackOrigin && (
+                    <a href={fallbackOrigin} target="_blank" rel="noopener noreferrer">
+                      查看原来源
+                    </a>
+                  )}
+                </div>
+              )}
+            </main>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  // =========================================================================
   // VIEW 2: Independent Shareable Featured Detail (#feature/<id>)
   // =========================================================================
   if (route.kind === 'feature') {
+    const featureBackLabel = window.history.state?.workbenchFromEvent ? '返回事件专题' : '返回';
     return (
       <>
         {skipLink}
@@ -1376,12 +2189,15 @@ export function App() {
           <FeatureDetail
             event={activeFeature}
             allEvents={[...allWorkbenchFeatures, ...Object.values(archivedFeatures).filter((event) => event !== null)]}
+            eventIndex={eventIndex}
             saved={hasFeatureMark(savedFeatureIds, activeFeature)}
+            backLabel={featureBackLabel}
             onBack={backFromFeature}
             onHome={() => navigate(homeHref(), 'push')}
             onToggleSave={() => toggleSaveFeature(activeFeature)}
             onCopyLink={() => void copyShareUrl(featureHref(activeFeature.id))}
             onOpenFeature={(id) => openFeatureDetail(id)}
+            onOpenEvent={openEventDetail}
             onOpenCanonicalStory={openCanonicalStory}
           />
         ) : (
@@ -1414,7 +2230,9 @@ export function App() {
                         重试载入
                       </button>
                     )}
-                    <button type="button" onClick={backFromFeature}>返回精选</button>
+                    <button type="button" onClick={backFromFeature}>
+                      {featureBackLabel === '返回事件专题' ? '返回事件专题' : '返回精选'}
+                    </button>
                     {(cardFeature?.originalUrl || cardFeature?.sourceUrl || aihotFeaturedOriginal(route.id)) && (
                       <a
                         href={cardFeature?.originalUrl || cardFeature?.sourceUrl || aihotFeaturedOriginal(route.id)}
@@ -1463,8 +2281,10 @@ export function App() {
           pendingStoryCount={Math.max(0, savedIds.size - knownSavedStories.length)}
           readIds={readIds}
           skippedIds={skippedIds}
+          eventIndex={eventIndex}
           getSources={getSources}
           onOpenFeature={(ev) => openFeatureDetail(ev.id)}
+          onOpenEvent={openEventDetail}
           onOpenStory={openStoryDetail}
           onGoHome={() => navigate(homeHref(), 'push')}
           onGoBriefing={() => navigate(editionHref(lastViewedEditionRef.current), 'push')}
@@ -1863,6 +2683,7 @@ export function App() {
   );
   const frontPageStories = selectDailyFrontPageStories(issue, currentBrokerExcluded, 10);
   const readCount = frontPageStories.filter((story) => hasStoryMark(readIds, story)).length;
+  const isLatestFormalEdition = Boolean(latestId && issue.id === latestId && !issue.preview);
 
   return (
     <>
@@ -1951,6 +2772,7 @@ export function App() {
           ) : (
             <DailyBriefingPaper
               issue={issue}
+              eventIndex={isLatestFormalEdition ? eventIndex : null}
               previousEdition={previousEdition}
               nextEdition={nextEdition}
               sheetRef={sheetRef}
@@ -1959,7 +2781,7 @@ export function App() {
               skippedIds={skippedIds}
               getSources={getSources}
               onTurnEdition={turnEdition}
-              onOpenStory={openStoryDetail}
+              onOpenStory={isLatestFormalEdition ? openBriefingStoryEntry : openStoryDetail}
             />
           )}
         </main>

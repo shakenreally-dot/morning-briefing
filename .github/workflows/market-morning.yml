@@ -23,7 +23,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 65
     environment: github-pages
     steps:
       - uses: actions/checkout@v4

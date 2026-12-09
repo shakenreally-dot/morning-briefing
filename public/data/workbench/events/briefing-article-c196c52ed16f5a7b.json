@@ -1,0 +1,27 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-08",
+      "kind": "development",
+      "locator": "More than 100 states pledge to uphold rules of war at Jordan conference",
+      "text": "当日公开报道：133国在约旦会议通过人道宣言，承诺维护国际战争法",
+      "url": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss"
+    }
+  ],
+  "id": "briefing-article-c196c52ed16f5a7b",
+  "overview": "133个国家在约旦会议上通过《战争中维护人性宣言》，承诺维护国际人道法，缅甸和以色列未签署。",
+  "reports": [
+    {
+      "articleId": "source-730f93dd8ac8f64e5547",
+      "id": "source-730f93dd8ac8f64e5547",
+      "originalTitle": "More than 100 states pledge to uphold rules of war at Jordan conference",
+      "publishedAt": "2026-12-07T23:28:00Z",
+      "sourceName": "半岛电视台 · Global & Conflict",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
+      "summary": "More than 100 states pledge to uphold rules of war at Jordan conference",
+      "title": "133国在约旦会议通过人道宣言，承诺维护国际战争法"
+    }
+  ],
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss",
+  "title": "133国在约旦会议通过人道宣言，承诺维护国际战争法"
+}

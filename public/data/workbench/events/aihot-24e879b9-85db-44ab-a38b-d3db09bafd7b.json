@@ -1,0 +1,404 @@
+{
+  "id": "aihot-24e879b9-85db-44ab-a38b-d3db09bafd7b",
+  "overview": "SGLang 团队宣布 Paged Experts 已合入 SGLang 主干，通过 --enable-paged-experts 开关启用。该功能让 MoE 模型的专家权重只在 GPU 保留一部分，其余放到主机内存或 NVMe，计算仍在 GPU 上完成，因此模型总权重可超出单卡显存。\n\n目前的使用条件受限：只支持单 GPU，尚不支持投机解码、张量并行或专家并行；使用 NVMe 磁盘层还需 x86-64 主机，以及每个专家对应一个张量的 safetensors 检查点。",
+  "reports": [
+    {
+      "articleId": "aihot-item-chrgc1dl45ystu00s2tfrddnj",
+      "id": "chrgc1dl45ystu00s2tfrddnj",
+      "originalUrl": "https://www.lmsys.org/blog/2026-12-02-paged-experts",
+      "publishedAt": "2026-12-01T16:00:00.000Z",
+      "sourceName": "LMSYS Blog",
+      "sourceUrl": "https://aihot.news/items/chrgc1dl45ystu00s2tfrddnj",
+      "summary": "SGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。",
+      "title": "SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理"
+    }
+  ],
+  "sourceObservedAt": 1796797593.6025462,
+  "sourceUrl": "https://aihot.news/story/24e879b9-85db-44ab-a38b-d3db09bafd7b",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f-4k8SEBAFgM",
+        "firstReportAt": "2026-12-01T16:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "chrgc1dl45ystu00s2tfrddnj",
+          "publishedAt": "2026-12-01T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-lmsys-blog",
+            "name": "LMSYS Blog"
+          },
+          "summary": "SGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。",
+          "title": "SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理"
+        },
+        "title": "SGLang 发布 Paged Experts 功能"
+      }
+    ],
+    "digest": "SGLang 团队宣布 Paged Experts 已合入 SGLang 主干，通过 --enable-paged-experts 开关启用。该功能让 MoE 模型的专家权重只在 GPU 保留一部分，其余放到主机内存或 NVMe，计算仍在 GPU 上完成，因此模型总权重可超出单卡显存。\n\n目前的使用条件受限：只支持单 GPU，尚不支持投机解码、张量并行或专家并行；使用 NVMe 磁盘层还需 x86-64 主机，以及每个专家对应一个张量的 safetensors 检查点。",
+    "digestUpdatedAt": "2026-12-02T20:57:08.335Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-01T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 4.3,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 13,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.6,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.3,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.9,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.6,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.3,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.9,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.6,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.6,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.2,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.8,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理",
+    "latestAt": "2026-12-01T16:00:00.000Z",
+    "latestReport": {
+      "id": "chrgc1dl45ystu00s2tfrddnj"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "chrgc1dl45ystu00s2tfrddnj",
+        "publishedAt": "2026-12-01T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-lmsys-blog",
+          "name": "LMSYS Blog"
+        },
+        "summary": "SGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。",
+        "title": "SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理"
+      }
+    ],
+    "publicId": "24e879b9-85db-44ab-a38b-d3db09bafd7b",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "chrgc1dl45ystu00s2tfrddnj",
+        "publishedAt": "2026-12-01T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-lmsys-blog",
+          "name": "LMSYS Blog"
+        },
+        "summary": "SGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。",
+        "title": "SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理"
+      }
+    ],
+    "title": "SGLang 合入 Paged Experts，MoE 模型可超出单卡显存推理",
+    "topics": [
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "部署工程",
+        "slug": "engineering"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "SGLang 合入 Paged Experts，MoE 模型可超出单卡显存推理"
+}

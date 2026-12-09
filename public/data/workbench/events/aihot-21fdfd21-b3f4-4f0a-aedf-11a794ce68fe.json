@@ -1,0 +1,406 @@
+{
+  "id": "aihot-21fdfd21-b3f4-4f0a-aedf-11a794ce68fe",
+  "overview": "Anthropic 员工 Ado Kukic 演示了 Claude Code 的 /goal 命令：用户设定一个条件后，Claude Code 会持续工作直到该条件成立，无需反复输入“keep going”。每轮结束后，由一个更小的第二模型检查进度，并返回 not yet、met 或 impossible。\n\nKukic 称，该命令底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续时都会附带理由，引导下一轮工作。\n\n相关用法见 Claude Code 文档 code.claude.com/docs/en/goal。上述效果来自 Kukic 的演示与说明。",
+  "reports": [
+    {
+      "articleId": "aihot-item-esdmdcb323qh4itvayb0zzlpp",
+      "id": "esdmdcb323qh4itvayb0zzlpp",
+      "originalUrl": "https://x.com/adocomplete/status/2129653467438624817",
+      "publishedAt": "2026-12-06T19:05:28.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp",
+      "summary": "Ado Kukic 演示 Claude Code 的 /goal 底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续都附带引导下一轮的理由。",
+      "title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成"
+    },
+    {
+      "articleId": "aihot-item-kcmlmmpibq6qyf2cc8rhhzewf",
+      "id": "kcmlmmpibq6qyf2cc8rhhzewf",
+      "originalUrl": "https://x.com/adocomplete/status/2129653468969459816",
+      "publishedAt": "2026-12-06T19:05:28.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/kcmlmmpibq6qyf2cc8rhhzewf",
+      "summary": "阅读文档：\nhttps://code.claude.com/docs/en/goal",
+      "title": "Claude Code 文档阅读指引"
+    },
+    {
+      "articleId": "aihot-item-p0bqok16y409u61nj4jwm0fz2",
+      "id": "p0bqok16y409u61nj4jwm0fz2",
+      "originalUrl": "https://x.com/adocomplete/status/2129653465832165764",
+      "publishedAt": "2026-12-06T19:05:27.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/p0bqok16y409u61nj4jwm0fz2",
+      "summary": "Ado 演示 Claude Code 的 /goal 命令：设定条件后 Claude Code 会持续工作直到条件满足，无需反复输入 keep going。每轮结束后由一个更小的第二模型检查进度，返回 not yet、met 或 impossible。",
+      "title": "Ado 演示 Claude Code 的 /goal 命令用法"
+    }
+  ],
+  "sourceObservedAt": 1796797588.938299,
+  "sourceUrl": "https://aihot.news/story/21fdfd21-b3f4-4f0a-aedf-11a794ce68fe",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fVX5O2FOTlSM",
+        "firstReportAt": "2026-12-06T19:05:27.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "esdmdcb323qh4itvayb0zzlpp",
+          "publishedAt": "2026-12-06T19:05:28.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-adocomplete",
+            "name": "Ado Kukic"
+          },
+          "summary": "Ado Kukic 演示 Claude Code 的 /goal 底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续都附带引导下一轮的理由。",
+          "title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成"
+        },
+        "title": "Claude Code 文档阅读指引"
+      }
+    ],
+    "digest": "Anthropic 员工 Ado Kukic 演示了 Claude Code 的 /goal 命令：用户设定一个条件后，Claude Code 会持续工作直到该条件成立，无需反复输入“keep going”。每轮结束后，由一个更小的第二模型检查进度，并返回 not yet、met 或 impossible。\n\nKukic 称，该命令底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续时都会附带理由，引导下一轮工作。\n\n相关用法见 Claude Code 文档 code.claude.com/docs/en/goal。上述效果来自 Kukic 的演示与说明。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 员工 Ado Kukic 演示了 Claude Code 的 /goal 命令：用户设定一个条件后，Claude Code 会持续工作直到该条件成立，无需反复输入“keep going”。每轮结束后，由一个更小的第二模型检查进度，并返回 not yet、met 或 impossible。\n\nKukic 称，该命令底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续时都会附带理由，引导下一轮工作。\n\n相关用法见 Claude Code 文档 code.claude.com/docs/en/goal。上述效果来自 Kukic 的演示与说明。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-06T19:23:29.835Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-06T19:05:27.000Z",
+    "heat": [
+      {
+        "heat": 9.7,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成",
+    "latestAt": "2026-12-06T19:05:28.000Z",
+    "latestReport": {
+      "id": "esdmdcb323qh4itvayb0zzlpp"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "21fdfd21-b3f4-4f0a-aedf-11a794ce68fe",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 1,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "esdmdcb323qh4itvayb0zzlpp",
+        "publishedAt": "2026-12-06T19:05:28.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Ado Kukic 演示 Claude Code 的 /goal 底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续都附带引导下一轮的理由。",
+        "title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成"
+      },
+      {
+        "id": "kcmlmmpibq6qyf2cc8rhhzewf",
+        "publishedAt": "2026-12-06T19:05:28.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "阅读文档：\nhttps://code.claude.com/docs/en/goal",
+        "title": "Claude Code 文档阅读指引"
+      },
+      {
+        "id": "p0bqok16y409u61nj4jwm0fz2",
+        "publishedAt": "2026-12-06T19:05:27.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Ado 演示 Claude Code 的 /goal 命令：设定条件后 Claude Code 会持续工作直到条件满足，无需反复输入 keep going。每轮结束后由一个更小的第二模型检查进度，返回 not yet、met 或 impossible。",
+        "title": "Ado 演示 Claude Code 的 /goal 命令用法"
+      }
+    ],
+    "title": "Claude Code 新增 /goal 命令：自动持续工作至条件达成",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Claude Code 新增 /goal 命令：自动持续工作至条件达成"
+}
