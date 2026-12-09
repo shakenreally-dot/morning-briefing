@@ -1356,6 +1356,34 @@
       "sourceUrl": "https://finance.sina.com.cn/jryx/insurance/2026-12-09/doc-inkcnwpp6369278.shtml",
       "inputHash": "a6b8d1d5006a9586d1c0",
       "readStatus": "pending-model"
+    },
+    "489b6a1eb29f95e4": {
+      "method": "editor-reviewed",
+      "byline": "国家统计局",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "国家统计局 12 月 9 日公布，11 月居民消费价格指数（CPI）同比上涨 0.6%、环比下降 0.2%。核心 CPI 同比上涨 0.8%，涨幅与上月持平。食品价格同比下降 3.7%，服务价格同比上涨 1.0%。工业生产者出厂价格指数（PPI）同比上涨 5.3%，涨幅比上月回落 0.4 个百分点，环比由上月上涨 0.7% 转为下降 0.3%。其中生产资料价格同比上涨 6.8%，生活资料价格同比下降 0.4%，两者环比均下降 0.3%。",
+      "guideSources": [
+        {
+          "name": "国家统计局 · CPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+          "locator": "首两段、2026年11月份居民消费价格主要数据"
+        },
+        {
+          "name": "国家统计局 · PPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+          "locator": "首段、工业生产者价格同比及环比变动情况"
+        },
+        {
+          "name": "国家统计局城市司 · 董莉娟",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+          "locator": "首段及 PPI 环比、同比解读"
+        }
+      ],
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+      "sourceName": "国家统计局",
+      "paragraphs": [],
+      "inputHash": "7f5bb4dd17c44b197858"
     }
   }
 }
