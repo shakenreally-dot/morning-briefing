@@ -475,6 +475,55 @@ class DailyReadingTests(unittest.TestCase):
         self.assertEqual(withdrawn["sourceUrl"], SOURCE)
         self.assertNotIn("bodyBlocks", withdrawn)
 
+    def test_dots_keeps_reviewed_and_historical_reading_and_projects_new_items(self):
+        from workbench_features import AihotCache
+
+        item = "https://aihot.news/items/exact"
+        citation = {"url": item}
+        self.save_issue([story(sid, curation=citation) for sid in ("reviewed", "unchecked", "new")])
+        source = {"name": "AIHOT", "url": item}
+        body = {"kind": "paragraph", "text": "第三方正文", "sources": [source]}
+        caption = {"kind": "image", "photo": {"caption": "第三方图片", "src": SOURCE}}
+        guide_block = {"kind": "paragraph", "text": "上游导读", "inline": [{"tag": "img", "photo": caption["photo"]}]}
+        upstream = {
+            "byline": "上游署名", "sourceName": "原刊", "detailUrl": item, "originalUrl": SOURCE,
+            "bodyBlocks": [body, caption], "licenseName": "AIHOT 站内正文授权",
+            "licenseEvidenceUrl": item, "licenseEvidenceLocator": "正文 · AI 翻译",
+            "aihotPage": {"title": "上游标题", "sections": [
+                {"kind": "guide", "heading": "AI 导读", "blocks": [guide_block, caption]},
+                {"kind": "body", "heading": "正文 · AI 翻译", "blocks": [body, caption]},
+                {"kind": "gallery", "blocks": [caption]},
+                {"kind": "quoted-post", "disclosure": {"blocks": [body]}},
+            ]},
+        }
+        reviewed = {
+            "bodyType": "brief", "method": "editor-reviewed", "bodyProvider": "aihot", "rightsReviewed": True,
+            "detailUrl": item, "sourceUrl": SOURCE, "byline": "人工核对的署名", "guide": "人工核对的导读",
+            "guideSources": [source], "paragraphs": [],
+        }
+        unchecked = reading.aihot_reading(upstream)
+        before = {"reviewed": reviewed, "unchecked": unchecked}
+        reading.write_json(self.path, {"date": DAY, "articles": before})
+        cache = AihotCache(self.public / "cache.json")
+        with (patch.dict("os.environ", {"NEWSROOM_EDITOR": "dots"}),
+              patch("workbench_features.read_published_item", return_value=upstream)):
+            historic = reading.build(DAY, self.public, now=START + timedelta(days=1), detail_cache=cache)["articles"]
+            self.assertEqual({key: historic[key] for key in before}, before)
+            current = reading.build(DAY, self.public, now=START, detail_cache=cache)["articles"]
+            self.assertEqual(current["reviewed"], reviewed)
+            for key in ("unchecked", "new"):
+                self.assertEqual(current[key]["guide"], "上游导读")
+                self.assertEqual(current[key]["bodyType"], "brief")
+                self.assertEqual(current[key]["paragraphs"], [])
+                self.assertEqual(current[key]["aihotPage"]["sections"], [
+                    {"kind": "guide", "heading": "AI 导读", "blocks": [{"kind": "paragraph", "text": "上游导读"}]},
+                ])
+                self.assertNotIn("第三方", json.dumps(current[key], ensure_ascii=False))
+            cache.entries["/items/exact"] = {"restricted": True}
+            with patch("workbench_features.read_published_item", return_value={}):
+                withdrawn = reading.build(DAY, self.public, now=START, detail_cache=cache)["articles"]
+            self.assertEqual(withdrawn["reviewed"]["readingKind"], "aihot-unavailable")
+
     def test_clean_checkout_reads_public_api_and_rechecks_exact_original(self):
         from workbench_features import AihotCache
 

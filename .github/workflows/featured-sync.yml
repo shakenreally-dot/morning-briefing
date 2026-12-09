@@ -5,6 +5,9 @@ on:
     - cron: '7,37 * * * *'
   workflow_dispatch:
 
+env:
+  NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
+
 permissions:
   contents: read
   pages: write

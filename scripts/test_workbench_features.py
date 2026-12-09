@@ -525,6 +525,44 @@ class FeaturePublicationTest(unittest.TestCase):
             publish_readers(folder)
             self.assertFalse(reader.exists())
 
+    def test_dots_pages_publication_protects_fresh_and_fallback_readers(self):
+        from feature_readers import publish_readers
+
+        upstream = "https://aihot.news/items/item-a"
+        copy = {"kind": "paragraph", "text": "第三方正文"}
+        photo = {"kind": "image", "photo": {"caption": "未经授权图注"}}
+        event = {
+            "id": "aihot-item-item-a", "origin": "aihot", "format": "article",
+            "title": "精选标题", "summary": "AIHOT 日报导读", "sourceUrl": upstream, "detailUrl": upstream,
+            "readerSourceVersion": "same-version", "readerObservedAt": NOW.timestamp(), "updatedAt": DATE,
+            "bodyBlocks": [copy], "overview": "第三方正文", "media": photo, "captionBlocks": [photo],
+            "aihotPage": {"title": "精选标题", "sections": [
+                {"kind": "guide", "heading": "AI 导读", "blocks": [{"kind": "paragraph", "text": "本站导读"}]},
+                {"kind": "reason", "heading": "推荐理由", "blocks": [{"kind": "paragraph", "text": "本站推荐理由"}]},
+                {"kind": "guide", "heading": "摘要", "blocks": [copy]},
+                {"kind": "body", "blocks": [copy, photo]},
+                {"kind": "gallery", "blocks": [photo]},
+            ]},
+        }
+        snapshot = {"events": [event], "aihotStatus": "available", "updatedAt": DATE}
+        for fallback in (False, True):
+            with (self.subTest(fallback=fallback), TemporaryDirectory() as scratch,
+                  patch.dict("os.environ", {"NEWSROOM_EDITOR": "dots"}),
+                  patch.object(publication, "ARCHIVE", Path(scratch)),
+                  patch.object(publication, "build", return_value=None if fallback else json.loads(stable_json(snapshot))),
+                  patch.object(publication, "fetch", return_value=stable_json(snapshot))):
+                folder = Path(scratch) / "workbench"
+                publication.refresh_workbench_features(Path(scratch) / "cache.json", False)
+                publish_readers(folder)
+                for name in ("features.json", "feature-cards.json", "feature-details/aihot-item-item-a.json"):
+                    body = (folder / name).read_text()
+                    self.assertNotIn("第三方正文", body)
+                    self.assertNotIn("未经授权图注", body)
+                reader = json.loads((folder / "feature-details/aihot-item-item-a.json").read_bytes())
+                self.assertEqual(reader["overview"], "本站导读")
+                self.assertEqual(reader["reason"], "本站推荐理由")
+                self.assertEqual([part["kind"] for part in reader["aihotPage"]["sections"]], ["guide", "reason"])
+
     def test_current_high_value_updates_keep_sources_and_deep_links(self):
         feed = build(DATA, None, date(2026, 12, 8))
         rows = [entry for entry in feed["events"] if entry.get("intraday") and entry["canonical"]["date"] == "2026-12-08"]
