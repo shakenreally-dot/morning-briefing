@@ -1,9 +1,9 @@
-"""Bind a verified close snapshot to its newspaper edition, once."""
+"""Bind a verified close snapshot to its newspaper edition."""
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
 import json
-from os import link
+from os import link, replace
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from zoneinfo import ZoneInfo
@@ -16,13 +16,13 @@ CLOSE = {
 MARKET_MORNING = time(9)
 
 
-def bind_market(data, edition, snapshot, provenance, *, historic=False):
+def bind_market(data, edition, snapshot, provenance, *, historic=False, fill_missing_cn=False):
     if edition.get('preview') or not isinstance(snapshot, dict) or not isinstance(snapshot.get('markets'), list):
         return False
     day = date.fromisoformat(edition['date'])
     target = day - timedelta(days=1)
     destination = data / 'workbench/markets' / (day.isoformat() + '.json')
-    if destination.exists() or snapshot.get('asOfDate') != target.isoformat():
+    if snapshot.get('asOfDate') != target.isoformat() or destination.is_file() != fill_missing_cn:
         return False
     try:
         captured = datetime.fromisoformat(snapshot['generatedAt'])
@@ -65,6 +65,24 @@ def bind_market(data, edition, snapshot, provenance, *, historic=False):
         return False
     payload = dict(snapshot, markets=verified, editionDate=day.isoformat(), archivedFrom=provenance,
                    missingMarkets=sorted(CLOSE.keys() - seen))
+    if fill_missing_cn:
+        if seen != {'cn'} or verified[0]['status'] != 'open':
+            return False
+        try:
+            original = destination.read_bytes()
+            existing = json.loads(original)
+        except (OSError, ValueError):
+            return False
+        if not isinstance(existing, dict):
+            return False
+        existing_markets = existing.get('markets')
+        missing = existing.get('missingMarkets')
+        if (existing.get('editionDate') != day.isoformat() or existing.get('asOfDate') != target.isoformat()
+                or not isinstance(existing_markets, list) or not isinstance(missing, list) or 'cn' not in missing
+                or any(not isinstance(market, dict) or market.get('key') == 'cn' for market in existing_markets)):
+            return False
+        payload = dict(existing, markets=[verified[0], *existing_markets],
+                       missingMarkets=[key for key in missing if key != 'cn'])
     destination.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile('w', dir=destination.parent, encoding='utf-8',delete=False) as temp:
         pending = Path(temp.name)
@@ -72,8 +90,13 @@ def bind_market(data, edition, snapshot, provenance, *, historic=False):
         temp.write('\n')
     try:
         pending.chmod(0o644)
-        link(pending, destination)
-    except FileExistsError:
+        if fill_missing_cn:
+            if destination.read_bytes() != original:
+                return False
+            replace(pending, destination)
+        else:
+            link(pending, destination)
+    except (FileExistsError, FileNotFoundError):
         return False
     finally:
         pending.unlink(missing_ok=True)
