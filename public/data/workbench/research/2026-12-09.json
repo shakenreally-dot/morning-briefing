@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-09",
+  "events": [
+    {
+      "id": "b1cc16b721d8d83e",
+      "title": "东方金诚：美联储决议前金价或偏强震荡",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-09T00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "东方金诚预计，本周金价在美联储决议与美国通胀数据落地前偏强震荡，波动可能加大。美国非农就业走弱，但失业率回落，制造业和服务业景气指标仍有韧性，机构认为这组数据支持加息，同时降低大幅加息的可能。通胀若高于预期，偏鹰的政策路径可能压制金价，若数据温和，加息预期降温可能支持金价修复。",
+      "authority": {
+        "label": "东方金诚研报（东方财富刊载）",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=HPPmJW%2BU1hYiMXq0KjfGR7Sye7W8p67eZ40mcRUp%2Bgo%3D",
+        "keyword": "本周（12月7日当周）金价预计偏强震荡、波动加大，核心变量是12月美联储议息会议"
+      },
+      "timeline": [],
+      "section": "A3",
+      "newsJudgment": {
+        "kind": "research",
+        "impact": 1,
+        "reason": "机构研究稿归入股市页。",
+        "required": false
+      },
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "东方金诚",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报"
+      },
+      "research": {
+        "judgment": "东方金诚预计，本周金价在美联储决议与美国通胀数据落地前偏强震荡，波动可能加大。",
+        "reasons": [
+          "美国非农就业走弱，但失业率回落，制造业和服务业景气指标仍有韧性，机构认为这组数据支持加息，同时降低大幅加息的可能。",
+          "通胀若高于预期，偏鹰的政策路径可能压制金价，若数据温和，加息预期降温可能支持金价修复。"
+        ],
+        "evidenceType": "一手研报",
+        "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=HPPmJW%2BU1hYiMXq0KjfGR7Sye7W8p67eZ40mcRUp%2Bgo%3D",
+        "evidenceLocator": "本周（12月7日当周）金价预计偏强震荡、波动加大，核心变量是12月美联储议息会议",
+        "reasonLocators": [
+          "11月非农就业走弱，但失业率有所回落，ISM制造业和服务业PMI仍保持强劲",
+          "若通胀超预期，偏鹰路径将重新压制金价；若数据温和，加息预期降温则有望支撑修复"
+        ],
+        "reportUrl": "https://pdf.dfcfw.com/pdf/H3_AP202612091832502893_1.pdf?1796806306000.pdf"
+      }
+    },
+    {
+      "id": "5299542d572f2450",
+      "title": "美国银行：国内铝、锂、钢加工利润仍承压",
+      "topic": "研报",
+      "region": "海外",
+      "role": "媒体转述",
+      "published": "2026-12-08T12:22+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "据智通财经转述，美国银行周报显示，部分金属报价上扬，国内铝厂、锂盐厂和钢厂的加工收益仍承压。锂辉石原料涨价挤压矿石提锂的加工收益，盐湖卤水路线仍有正利润。钢材库存下降一定程度限制了成品跌价，但钢材售价下降与铁矿石上涨同步压缩钢厂即期利润。",
+      "authority": {
+        "label": "智通财经",
+        "url": "https://www.zhitongcaijing.com/content/detail/1534676.html",
+        "keyword": "国内吨铝利润收窄，锂辉石提锂仍处亏损，钢厂也未因库存下降而摆脱即期亏损"
+      },
+      "timeline": [],
+      "section": "A3",
+      "newsJudgment": {
+        "kind": "research",
+        "impact": 1,
+        "reason": "机构研究稿归入股市页。",
+        "required": false
+      },
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "美国银行",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引"
+      },
+      "research": {
+        "judgment": "据智通财经转述，美国银行周报显示，部分金属报价上扬，国内铝厂、锂盐厂和钢厂的加工收益仍承压。",
+        "reasons": [
+          "锂辉石原料涨价挤压矿石提锂的加工收益，盐湖卤水路线仍有正利润。",
+          "钢材库存下降一定程度限制了成品跌价，但钢材售价下降与铁矿石上涨同步压缩钢厂即期利润。"
+        ],
+        "evidenceType": "媒体转述",
+        "evidenceUrl": "https://www.zhitongcaijing.com/content/detail/1534676.html",
+        "evidenceLocator": "国内吨铝利润收窄，锂辉石提锂仍处亏损，钢厂也未因库存下降而摆脱即期亏损",
+        "reasonLocators": [
+          "锂辉石原料涨价使矿石提锂每吨加工亏损2,057元，盐湖卤水路线仍有正利润",
+          "钢材去库限制了价格跌幅，但成品降价、铁矿石上涨，钢厂即期利润仍承压"
+        ]
+      }
+    }
+  ],
+  "pendingReview": 0,
+  "matchedSources": 2
+}

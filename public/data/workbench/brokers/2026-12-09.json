@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-09",
+  "updatedAt": "2026-12-09T09:06:11+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "judgment": "中信证券判断，国内科技板块有望迎来月度级反弹，关注国产算力与物理 AI。",
+      "reason": "该机构认为，前期深度调整已释放部分悲观情绪，11 月 27 日国常会要求加大稳市力度后，资金承接有所改善。",
+      "publishedAt": "2026-12-09T08:37+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2556835",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：把握反弹窗口，聚焦国产链与物理AI",
+      "sourceSection": "把握反弹窗口，聚焦国产链与物理AI",
+      "judgmentLocator": "国内科技板块有望迎来月度级别反弹窗口",
+      "reasonLocator": "11月27日，国务院常务会议要求“国家队”稳市加力、资金承接改善",
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "verified",
+      "judgment": "中金公司把入住率拐点作为观察酒店行业周期的指标，并认为板块整体行情常在下行末段至复苏初期启动。",
+      "reason": "在其归纳的复苏路径中，入住量改善先于房价上涨，入住率因此是观察需求修复的较早信号。",
+      "publishedAt": "2026-12-09T08:37+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2556835",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：把握反弹窗口，聚焦国产链与物理AI",
+      "sourceSection": "酒店行业经历不一样的复苏，一样的成长",
+      "judgmentLocator": "板块β启动常出现在下行末期至复苏前期",
+      "reasonLocator": "量先价后，OCC拐点是择时核心指标",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "judgment": "中信建投解读政治局会议时认为，扩大内需与就业优先并重，促进投资企稳也是明确方向。",
+      "reason": "报告指出，会议提出促进投资止跌回稳，并列出中央财政投资、政策性金融工具与民间投资的发力空间。",
+      "publishedAt": "2026-12-09",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850160174679/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会纪要",
+      "sourceSection": "晨会纪要",
+      "judgmentLocator": "扩大内需与就业优先并重",
+      "reasonLocator": "促进投资止跌回稳，关注中央财政投资、政策性金融工具及民间投资发力空间",
+      "wechatAccount": "中信建投证券研究",
+      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+    },
+    {
+      "name": "华泰证券",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "verified",
+      "judgment": "国泰海通判断，通用 DRAM 报价相对坚挺，NAND 报价的上涨势头边际走弱。",
+      "reason": "其援引的 TrendForce 预测下调了 NAND 价格展望，理由是全球消费类产品出货预期持续下修、中国企业级 SSD 订单预期下降。",
+      "publishedAt": "2026-12-09T08:50+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1535307.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | 量子计算与AI存储提速 战略金属与磷化铟景气延续",
+      "sourceSection": "DRAM供需偏紧延续、NAND四季度起边际转弱，HBM成2027年ASP核心驱动",
+      "judgmentLocator": "DRAM/NAND合约价趋势分化",
+      "reasonLocator": "全球消费类产品出货持续下修、中国市场企业级SSD订单下调",
+      "wechatAccount": "国泰海通证券研究",
+      "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
+    }
+  ]
+}
