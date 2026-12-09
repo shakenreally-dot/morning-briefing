@@ -3,6 +3,78 @@
   "generatedAt": "2026-12-09T09:22+08:00",
   "markets": [
     {
+      "key": "cn",
+      "label": "A股",
+      "english": "A-SHARES",
+      "status": "open",
+      "tradingDate": "2026-12-08",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "sectors": [],
+      "news": [
+        {
+          "tag": "午市数据",
+          "title": "逾5,100只个股午盘上涨，科创50涨3.07%",
+          "summary": "12月8日午盘，沪指涨0.90%，创业板指涨1.96%，科创50涨3.07%，半导体板块走强。财联社统计，全市场逾5,100只个股上涨。",
+          "sourceLabel": "财联社",
+          "sourceUrl": "https://m.cls.cn/detail/2555796",
+          "publishedAt": "2026-12-08T11:32:13+08:00"
+        },
+        {
+          "tag": "收盘数据",
+          "title": "沪指午后涨幅扩大，创业板涨幅收窄",
+          "summary": "沪指涨幅由午盘0.90%扩大至收盘1.08%，创业板指涨幅由1.96%收窄至1.51%。沪深两市全天成交约1.56万亿元，较前一交易日少166亿元。",
+          "sourceLabel": "财联社",
+          "sourceUrl": "https://m.cls.cn/detail/2556092",
+          "publishedAt": "2026-12-08T15:01:40+08:00"
+        },
+        {
+          "tag": "媒体收盘分析",
+          "title": "大飞机板块走强，收盘分析关注C919交付",
+          "summary": "12月8日民用大飞机板块走强。智通财经黄晓冬在收盘分析中提出，后续可观察C919的实际交付节奏，以及配套企业能否把订单转化为收入。",
+          "sourceLabel": "智通财经 · 黄晓冬",
+          "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1534928.html",
+          "publishedAt": "2026-12-08T15:22:25+08:00"
+        }
+      ],
+      "missingIndices": [],
+      "sourceNote": "行情来源：腾讯证券未复权指数日线",
+      "indices": [
+        {
+          "name": "上证指数",
+          "symbol": "000001.SH",
+          "close": "3,639.59",
+          "change": "+38.97",
+          "pct": 1.08,
+          "tradingDate": "2026-12-08"
+        },
+        {
+          "name": "深证成指",
+          "symbol": "399001.SZ",
+          "close": "10,768.18",
+          "change": "+168.94",
+          "pct": 1.59,
+          "tradingDate": "2026-12-08"
+        },
+        {
+          "name": "创业板指",
+          "symbol": "399006.SZ",
+          "close": "2,335.84",
+          "change": "+34.77",
+          "pct": 1.51,
+          "tradingDate": "2026-12-08"
+        },
+        {
+          "name": "科创 50",
+          "symbol": "000688.SH",
+          "close": "1,366.16",
+          "change": "+37.79",
+          "pct": 2.84,
+          "tradingDate": "2026-12-08"
+        }
+      ]
+    },
+    {
       "key": "us",
       "label": "美股",
       "english": "US EQUITIES",
@@ -96,7 +168,6 @@
     }
   ],
   "missingMarkets": [
-    "cn",
     "hk"
   ],
   "editionDate": "2026-12-09",
