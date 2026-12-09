@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 import json
+import os
 import re
 from urllib.parse import parse_qs, urljoin, urlsplit
 from xml.etree import ElementTree
@@ -587,6 +588,45 @@ def published_detail(raw: bytes) -> dict:
             if from_page == canonical + "/original":
                 result["upstreamOriginalUrl"] = from_page
     return stable_publication_metadata(result)
+
+
+
+def dots_editorial_mode() -> bool:
+    return os.getenv("NEWSROOM_EDITOR", "").strip().lower() == "dots"
+
+
+def aihot_editorial_fields(detail: dict) -> dict:
+    """Keep AIHOT's editorial copy and attribution from an unreviewed item."""
+    result = {key: detail[key] for key in ("detailUrl", "originalUrl", "sourceName", "byline", "publishedAt")
+              if isinstance(detail.get(key), str) and detail[key]}
+    page = detail.get("aihotPage") or {}
+    if not isinstance(page, dict):
+        return result
+    clean_page = {key: page[key] for key in ("title", "byline", "publishedAt", "publicationText")
+                  if isinstance(page.get(key), str) and page[key]}
+    source = page.get("source") or {}
+    if isinstance(source, dict):
+        clean_page["source"] = {key: source[key] for key in ("name", "url")
+                                if isinstance(source.get(key), str) and source[key]}
+    sections = []
+    for section in page.get("sections", []):
+        kind = section.get("kind")
+        heading = {"guide": "AI 导读", "reason": "推荐理由"}.get(kind)
+        if heading is None or section.get("heading") != heading:
+            continue
+        blocks = [{"kind": "paragraph", "text": block["text"]} for block in section.get("blocks", [])
+                  if block.get("kind") == "paragraph" and isinstance(block.get("text"), str) and block["text"]]
+        if blocks:
+            sections.append({"kind": kind, "heading": heading, "blocks": blocks})
+            result[kind] = "\n\n".join(block["text"] for block in blocks)
+    if clean_page.get("title"):
+        result["aihotPage"] = {**clean_page, "sections": sections}
+    if result.get("guide") and result.get("detailUrl"):
+        result["guideByline"] = "AIHOT · AI 导读"
+        result["guideSources"] = [{"name": "AIHOT", "url": result["detailUrl"], "locator": "AI 导读"}]
+    if result.get("detailUrl"):
+        result["readingKind"] = "aihot-guide"
+    return result
 
 
 def attributed_details(detail, original_name="") -> dict:

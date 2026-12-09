@@ -25,8 +25,8 @@ from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 from aihot_feed import (
-    ITEM_DETAIL_VERSION, aihot_item_path, attach_group_reports, attributed_details, current_item_schema,
-    detail_block_text, group_reports, homepage_marks, published_detail, stable_publication_metadata,
+    ITEM_DETAIL_VERSION, aihot_editorial_fields, aihot_item_path, attach_group_reports, attributed_details, current_item_schema,
+    detail_block_text, dots_editorial_mode, group_reports, homepage_marks, published_detail, stable_publication_metadata,
 )
 from aihot_route_data import published_route_data
 from event_editor import match_story, story_sources
@@ -674,6 +674,26 @@ def _replace_reader(event: dict, route: str, content: dict) -> None:
             event["readingKind"] = "aihot-unavailable"
 
 
+
+def protect_feature_readers(snapshot: dict) -> dict:
+    """Apply the Dots rights boundary to fresh readers and restored snapshots."""
+    if not dots_editorial_mode():
+        return snapshot
+    events = []
+    for event in snapshot["events"]:
+        route = _reader_route(event)
+        if not route.startswith("/items/"):
+            events.append(event)
+            continue
+        reader = {} if event.get("readerWithdrawn") else aihot_editorial_fields(event)
+        cleaned = dict(event)
+        for key in ("paragraphs", "photos", "captionBlocks", "storyDetail"):
+            cleaned.pop(key, None)
+        _replace_reader(cleaned, route, reader)
+        events.append(cleaned)
+    return {**snapshot, "events": events}
+
+
 def restore_aihot_readers(cache, snapshot: dict, previous: dict) -> None:
     """Keep a live reader or the newest observed reader of the current upstream entry."""
     earlier = {event.get("id"): event for event in maps(previous.get("events"))}
@@ -723,6 +743,7 @@ def restore_aihot_readers(cache, snapshot: dict, previous: dict) -> None:
             _replace_reader(event, route, chosen)
         if chosen and observed_at:
             event["readerObservedAt"] = observed_at
+    snapshot.update(protect_feature_readers(snapshot))
 
 
 def read_published_item(cache, url, original_name="") -> dict:
@@ -1118,6 +1139,7 @@ def intraday_articles(data: Path, existing: list[dict], as_of: date | None = Non
 
 
 def with_intraday(data: Path, payload: dict, as_of: date | None = None) -> dict:
+    payload = protect_feature_readers(payload)
     events = [item for item in payload["events"]
               if not item.get("intraday") and not (item.get("format") == "article"
                                                    and (item.get("canonical") or {}).get("kind") == "update")]

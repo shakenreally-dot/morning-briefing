@@ -4,7 +4,8 @@ For a licensed reprint, add an editor-reviewed article under the story id in
 public/data/workbench/reading/YYYY-MM-DD.json. Record the original author and
 publisher, the article URL and its permitted text. The license URL and locator
 must establish reuse rights for this particular article. AIHOT items also reuse
-the provider's marked, authorized reader page, retaining attribution and block order.
+the provider's editorial fields in Dots mode. A reviewed AIHOT full-text entry
+requires rightsReviewed and a license that applies to the original article.
 """
 from __future__ import annotations
 
@@ -22,7 +23,9 @@ from tempfile import NamedTemporaryFile
 from unicodedata import normalize
 from urllib.parse import urlparse
 
-from aihot_feed import AIHOT, aihot_item_path, detail_block_text, stable_publication_metadata
+from aihot_feed import (
+    AIHOT, aihot_editorial_fields, aihot_item_path, detail_block_text, dots_editorial_mode, stable_publication_metadata,
+)
 from daily_pipeline import SHANGHAI, PageMarkup, call_llm_json, detect_llm_config, http_get, load_dotenv
 
 PUBLIC_DATA = Path(__file__).resolve().parents[1] / "public" / "data"
@@ -239,6 +242,19 @@ def aihot_reference_only(item_url, story):
     return {"detailUrl": item_url, "sourceUrl": original or item_url, "bodyProvider": "aihot",
             "bodyType": "brief", "method": "editor-reviewed", "readingKind": "aihot-unavailable",
             "guide": "", "guideSources": [], "byline": "AIHOT", "paragraphs": []}
+
+
+
+def reviewed_aihot_article(article: dict, item_url: str, original: str) -> bool:
+    if article.get("method") != "editor-reviewed" or article.get("sourceUrl") != original:
+        return False
+    if article.get("bodyProvider") != "aihot":
+        return article["bodyType"] in {"brief", "licensed"}
+    if article.get("detailUrl") != item_url or article.get("rightsReviewed") is not True:
+        return False
+    return article["bodyType"] == "brief" or (
+        article["bodyType"] == "licensed" and article.get("licenseName") != "AIHOT 站内正文授权"
+    )
 
 
 def version(story: dict) -> str:
@@ -631,6 +647,8 @@ def build(day: str, public: Path = PUBLIC_DATA, config=None, *, refresh: bool = 
     retry_state = saved.get("modelRetry") or {}
     failures = retry_state.get("failures", 0)
     clock = now or datetime.now(timezone.utc)
+    dots = dots_editorial_mode()
+    historical = day < clock.astimezone(SHANGHAI).date().isoformat()
     retry_after = provider_retry_after(retry_state.get("retryAfter"))
     cooling_down = retry_after is not None and clock < retry_after
     retry_reset = refresh and not updates_only and not cooling_down
@@ -669,20 +687,34 @@ def build(day: str, public: Path = PUBLIC_DATA, config=None, *, refresh: bool = 
             old = None
         item_url, expected = aihot_story_link(story, originals, old)
         if item_url:
+            original = expected or (story.get("authority") or {}).get("url")
+            if dots and historical and old:
+                articles[sid] = old
+                continue
+            reviewed = dots and old and reviewed_aihot_article(old, item_url, original)
             if detail_cache is not None:
                 if item_url not in details:
                     publisher = story.get("authority") or {}
                     details[item_url] = read_published_item(detail_cache, item_url, publisher.get("label", ""))
                 detail = details[item_url]
-                if detail and (not expected or detail.get("originalUrl") == expected) and (upstream := aihot_reading(detail)):
+                record = detail_cache.entries.get(aihot_item_path(item_url), {})
+                if reviewed and (old.get("bodyProvider") != "aihot" or not (record.get("gone") or record.get("restricted"))):
+                    articles[sid] = old
+                    continue
+                if dots and detail:
+                    detail = aihot_editorial_fields(detail)
+                    if not detail.get("guide") and not detail.get("aihotPage"):
+                        detail = {}
+                required_original = original if dots else expected
+                if detail and (not required_original or detail.get("originalUrl") == required_original) and (upstream := aihot_reading(detail)):
                     articles[sid] = {**upstream, "inputHash": version(story)}
                     continue
-                record = detail_cache.entries.get(aihot_item_path(item_url), {})
                 unavailable = not record.get("gone") and (record.get("failures")
                               or detail_cache.now < detail_cache.state.get("pauseUntil", 0))
             else:
                 unavailable = True
-            if unavailable and old and old.get("bodyProvider") == "aihot" and old.get("detailUrl") == item_url:
+            if ((reviewed and detail_cache is None)
+                    or (not dots and unavailable and old and old.get("bodyProvider") == "aihot" and old.get("detailUrl") == item_url)):
                 articles[sid] = old
             else:
                 articles[sid] = aihot_reference_only(item_url, story)
