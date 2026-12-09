@@ -618,7 +618,7 @@
   padding: 1px 6px;
   border: 1px solid var(--rule-hairline);
   border-radius: 3px;
-  background: var(--paper-soft);
+  background: rgba(245, 240, 232, 0.85);
   color: var(--ink-muted);
   font-size: 11px;
 }
@@ -649,7 +649,7 @@
 .wb-folio-read {
   display: inline-grid;
   place-items: center;
-  color: var(--accent-coral-deep);
+  color: var(--accent-coral);
 }
 .wb-folio-bookmark {
   display: inline-grid;
@@ -698,8 +698,8 @@
   gap: 7px;
   margin-top: 11px;
   padding: 7px 10px;
-  border-left: 2px solid var(--accent-coral-deep);
-  background: var(--paper-soft);
+  border-left: 2px solid var(--accent-coral);
+  background: rgba(245, 240, 232, 0.72);
   color: var(--ink-strong);
   font: 400 12.5px/1.6 var(--font-ui);
   overflow-wrap: anywhere;
