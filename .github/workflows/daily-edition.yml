@@ -1,11 +1,6 @@
 name: Daily Morning Brief Broadsheet
 
 on:
-  schedule:
-    # 09:10 Beijing follows the 08:00 AIHOT digest and the 09:00 market collection.
-    - cron: '10,45 1 * * *'
-    - cron: '47 4 * * *'
-    - cron: '53 9 * * *'
   workflow_dispatch:
     inputs:
       window_hours:
@@ -36,7 +31,7 @@ concurrency:
 
 jobs:
   publish-edition:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.NEWSROOM_EDITOR == 'github-legacy'
     runs-on: ubuntu-latest
     timeout-minutes: 80
     environment:
@@ -132,12 +127,6 @@ jobs:
           TARGET_DATE: ${{ steps.plan.outputs.target }}
           EDITION_STATE: ${{ steps.plan.outputs.state }}
         run: |
-          for file in features leaderboard companies; do
-            if ! git check-ignore -q -- "public/data/workbench/$file.json"; then
-              echo '::error::Generated AIHOT content must stay outside the Git archive.'
-              exit 1
-            fi
-          done
           if test "$EDITION_STATE" = wait; then
             for file in 'market' "workbench/markets/$TARGET_DATE"; do
               if test -f "public/data/$file.json"; then git add -- "public/data/$file.json"; fi
@@ -170,8 +159,6 @@ jobs:
         uses: ./.github/actions/publish-pages
         with:
           target: ${{ steps.sync.outputs.target }}
-          features-prepared: 'true'
-          readers-prepared: 'true'
 
       - name: Report publication failure
         if: failure()
