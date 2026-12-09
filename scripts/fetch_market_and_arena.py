@@ -25,6 +25,13 @@ from market_archive import CLOSE, MARKET_MORNING, bind_current_market, bind_mark
 APP_ROOT = Path(__file__).resolve().parent.parent
 DATA_OUT = APP_ROOT / "public" / "data"
 SHANGHAI = ZoneInfo("Asia/Shanghai")
+A_SHARE_HISTORY_SOURCE = "行情来源：腾讯证券未复权指数日线"
+A_SHARE_INDICES = [
+    ("sh000001", "上证指数", "000001.SH"),
+    ("sz399001", "深证成指", "399001.SZ"),
+    ("sz399006", "创业板指", "399006.SZ"),
+    ("sh000688", "科创 50", "000688.SH"),
+]
 UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -72,6 +79,56 @@ def parse_tencent_quotes(codes: list[str]) -> dict[str, dict]:
             "date": iso_date,
         }
     return out
+
+
+def fetch_a_share_history(target: date, collected_at: datetime) -> dict[str, dict]:
+    """Read completed, unadjusted daily bars from the live quote vendor."""
+    _, closing_time = CLOSE["cn"]
+    if target.weekday() >= 5 or collected_at < datetime.combine(target, closing_time, SHANGHAI):
+        return {}
+    start = target - timedelta(days=14)
+    quotes = {}
+    previous_days = set()
+    for code, _, _ in A_SHARE_INDICES:
+        url = f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,{start},{target},15,"
+        try:
+            payload = json.loads(fetch_text(url, timeout=6))
+            rows = payload["data"][code]["day"]
+            if payload["code"] != 0 or not isinstance(rows, list) or len(rows) < 2:
+                return {}
+            bars = {}
+            for day_text, opening, close, high, low, volume, *_ in rows:
+                day = date.fromisoformat(day_text)
+                opening, close, high, low, volume = map(float, (opening, close, high, low, volume))
+                if (day_text != day.isoformat() or not start <= day <= target or day in bars
+                        or day.weekday() >= 5 or not all(isfinite(value) for value in (opening, close, high, low, volume))
+                        or not 0 < low <= min(opening, close) <= max(opening, close) <= high or volume <= 0):
+                    return {}
+                bars[day] = close
+            if target not in bars:
+                return {}
+            previous = max(day for day in bars if day < target)
+        except (OSError, KeyError, TypeError, ValueError, OverflowError):
+            return {}
+        previous_days.add(previous)
+        close, previous_close = bars[target], bars[previous]
+        change = close - previous_close
+        pct = change / previous_close * 100
+        if not all(isfinite(value) for value in (change, pct)):
+            return {}
+        quotes[code] = dict(close=close, change=change, pct=pct, date=target.isoformat())
+    return quotes if len(previous_days) == 1 else {}
+
+
+def make_index(row: dict, display_name: str, symbol: str, target_iso: str) -> dict:
+    return {
+        "name": display_name,
+        "symbol": symbol,
+        "close": f"{row['close']:,.2f}",
+        "change": f"{row['change']:+,.2f}",
+        "pct": round(row["pct"], 2),
+        "tradingDate": target_iso,
+    }
 
 
 def eastmoney_session_rows(url: str, target: date, market: str) -> list[dict]:
@@ -219,16 +276,6 @@ def build_market_data(target_day: date) -> dict:
         ]
     )
 
-    def make_index(row: dict, display_name: str, symbol: str) -> dict:
-        return {
-            "name": display_name,
-            "symbol": symbol,
-            "close": f"{row['close']:,.2f}",
-            "change": f"{row['change']:+,.2f}",
-            "pct": round(row["pct"], 2),
-            "tradingDate": target_iso,
-        }
-
     def market_status(key: str, sample_codes: list[str]) -> tuple[str, str, str]:
         days = [q[code]["date"] for code in sample_codes if code in q]
         zone, close_time = CLOSE[key]
@@ -242,14 +289,18 @@ def build_market_data(target_day: date) -> dict:
         return "missing", "", ""
 
     index_specs = {
-        "cn": [("sh000001", "上证指数", "000001.SH"), ("sz399001", "深证成指", "399001.SZ"),
-               ("sz399006", "创业板指", "399006.SZ"), ("sh000688", "科创 50", "000688.SH")],
+        "cn": A_SHARE_INDICES,
         "us": [("usIXIC", "纳斯达克", "IXIC"), ("usINX", "标普 500", "SPX"),
                ("usDJI", "道琼斯", "DJI"), ("usNDX", "纳斯达克 100", "NDX")],
         "hk": [("hkHSI", "恒生指数", "HSI"), ("hkHSTECH", "恒生科技", "HSTECH"),
                ("hkHSCEI", "恒生国企", "HSCEI"), ("eastmoneyHSCI", "恒生综合", "HSCI")],
     }
-    a_status, a_date, a_closed = market_status("cn", [code for code, _, _ in index_specs["cn"]])
+    a_codes = [code for code, _, _ in A_SHARE_INDICES]
+    a_status, a_date, a_closed = market_status("cn", a_codes)
+    a_history = fetch_a_share_history(target_day, collected_at) if a_status == "missing" else {}
+    if a_history:
+        q.update(a_history)
+        a_status, a_date, a_closed = market_status("cn", a_codes)
     us_status, us_date, us_closed = market_status("us", [code for code, _, _ in index_specs["us"]])
     hk_status, hk_date, hk_closed = market_status("hk", [code for code, _, _ in index_specs["hk"]])
     if hk_status == "open":
@@ -364,7 +415,10 @@ def build_market_data(target_day: date) -> dict:
             "closedReason": a_closed,
             "sectors": a_sectors,
             "news": a_news,
-            "sourceNote": "行情来源：腾讯证券、东方财富行业板块收盘统计",
+            "sourceNote": (
+                A_SHARE_HISTORY_SOURCE + ("、东方财富行业板块收盘统计" if a_sectors else "")
+                if a_history else "行情来源：腾讯证券、东方财富行业板块收盘统计"
+            ),
         },
         {
             "key": "us",
@@ -397,7 +451,7 @@ def build_market_data(target_day: date) -> dict:
     ]
     for market in markets:
         specs = index_specs[market["key"]]
-        market["indices"] = [make_index(q[code], name, symbol) for code, name, symbol in specs
+        market["indices"] = [make_index(q[code], name, symbol, target_iso) for code, name, symbol in specs
                              if market["status"] == "open" and q.get(code, {}).get("date") == target_iso]
         if market["status"] == "open":
             found = {quote["symbol"] for quote in market["indices"]}
@@ -511,9 +565,6 @@ def archive_market_day(data: Path, day: date, now: datetime) -> None:
         print(f"{day} 不在北京时间当日收盘采集窗口，保留现有行情")
         return
     archive = data / "workbench/markets" / f"{day}.json"
-    if archive.is_file():
-        print(f"{day} 收盘行情已经归档")
-        return
     edition_path = data / "issues" / f"{day}.json"
     if edition_path.is_file():
         edition = json.loads(edition_path.read_text(encoding="utf-8"))
@@ -523,8 +574,33 @@ def archive_market_day(data: Path, day: date, now: datetime) -> None:
         cutoff = datetime.combine(day, MARKET_MORNING, SHANGHAI)
         edition = {"date": day.isoformat(), "cutoff": cutoff.isoformat()}
     provenance = "股市工作流的当日收盘行情采集文件（market.json）"
-    if bind_current_market(data, edition, provenance=provenance):
-        print(f"{day} 已归档仓库中可核验的同日收盘行情")
+    if archive.is_file() or bind_current_market(data, edition, provenance=provenance):
+        target = day - timedelta(days=1)
+        try:
+            existing = json.loads(archive.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            existing = None
+        missing = existing.get("missingMarkets") if isinstance(existing, dict) else None
+        if not isinstance(missing, list) or "cn" not in missing:
+            print(f"{day} 收盘行情已归档，A 股无需补档")
+            return
+        quotes = fetch_a_share_history(target, now)
+        if not quotes:
+            print(f"::warning::{day} 无法核验 {target} A 股完整日线，保留已有归档")
+            return
+        target_iso = target.isoformat()
+        recovered = {
+            "key": "cn", "label": "A股", "english": "A-SHARES", "status": "open",
+            "tradingDate": target_iso, "sessionNote": "正常交易日", "closedReason": "",
+            "sectors": [], "news": [], "missingIndices": [],
+            "sourceNote": A_SHARE_HISTORY_SOURCE,
+            "indices": [make_index(quotes[code], name, symbol, target_iso) for code, name, symbol in A_SHARE_INDICES],
+        }
+        snapshot = {"asOfDate": target_iso, "generatedAt": now.isoformat(timespec="minutes"), "markets": [recovered]}
+        if bind_market(data, edition, snapshot, provenance, fill_missing_cn=True):
+            print(f"{day} 已补档 {target} A 股收盘行情")
+        else:
+            print(f"::warning::{day} A 股补档未通过归档验证，保留已有归档")
         return
 
     market = build_market_data(day - timedelta(days=1))

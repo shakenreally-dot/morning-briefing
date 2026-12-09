@@ -59,6 +59,92 @@ class MarketFeedTest(unittest.TestCase):
             self.assertEqual(path.read_text(), previous)
             self.assertFalse((data / publication.MARKET_ARCHIVE).exists())
 
+    def test_partial_archive_refills_only_a_share_through_the_native_job(self):
+        day = date(2026, 12, 9)
+        now = datetime.fromisoformat('2026-12-09T09:30:00+08:00')
+        snapshot = snapshot_for_day()
+        us = {**snapshot['markets'][0], 'key': 'us', 'indices': [{'symbol': 'IXIC'}]}
+        hk = {**snapshot['markets'][0], 'key': 'hk', 'indices': [{'symbol': 'HSI'}]}
+        partial = {**snapshot, 'editionDate': day.isoformat(), 'markets': [us, hk], 'missingMarkets': ['cn']}
+        bars = [['2026-12-07', '99', '100', '101', '98', '10'],
+                ['2026-12-08', '102', '101.5', '103', '100', '10']]
+
+        def history(url, **kwargs):
+            code = url.split('param=')[1].split(',')[0]
+            return json.dumps({'code': 0, 'data': {code: {'day': bars}}})
+
+        with (TemporaryDirectory() as directory, patch.object(feed, 'fetch_text', side_effect=history) as fetch,
+              patch.object(feed, 'parse_tencent_quotes') as live):
+            data = Path(directory)
+            fallback = data / 'market.json'
+            fallback.write_bytes(b'unchanged fallback')
+            archive = data / f'{publication.MARKET_ARCHIVE}/{day}.json'
+            archive.parent.mkdir(parents=True)
+            archive.write_text(json.dumps(partial))
+            feed.archive_market_day(data, day, now)
+            publication.verify_market_snapshot(archive, day.isoformat())
+            first_result = archive.read_bytes()
+            actual = json.loads(first_result)
+            self.assertEqual(actual['markets'][1:], [us, hk])
+            self.assertEqual(actual['missingMarkets'], [])
+            self.assertEqual((actual['generatedAt'], fallback.read_bytes()),
+                             (partial['generatedAt'], b'unchanged fallback'))
+            cn = actual['markets'][0]
+            self.assertEqual((cn['key'], cn['tradingDate'], cn['sourceNote']),
+                             ('cn', '2026-12-08', feed.A_SHARE_HISTORY_SOURCE))
+            self.assertEqual([index['symbol'] for index in cn['indices']],
+                             ['000001.SH', '399001.SZ', '399006.SZ', '000688.SH'])
+            self.assertEqual([(row['close'], row['change'], row['pct']) for row in cn['indices']],
+                             [('101.50', '+1.50', 1.5)] * 4)
+
+            feed.archive_market_day(data, day, now)
+            self.assertEqual(archive.read_bytes(), first_result)
+            self.assertEqual(fetch.call_count, 4)
+            live.assert_not_called()
+
+    def test_partial_archive_ignores_missing_invalid_or_mismatched_a_share_history(self):
+        day = date(2026, 12, 9)
+        now = datetime.fromisoformat('2026-12-09T09:30:00+08:00')
+        snapshot = snapshot_for_day()
+        us = {**snapshot['markets'][0], 'key': 'us', 'indices': [{'symbol': 'IXIC'}]}
+        partial = {**snapshot, 'editionDate': day.isoformat(), 'markets': [us], 'missingMarkets': ['cn', 'hk']}
+        prior = ['2026-12-07', '99', '100', '101', '98', '10']
+        target = ['2026-12-08', '102', '101.5', '103', '100', '10']
+        cases = {
+            'missing index bars': [],
+            'stale or closed session': [prior],
+            'future date': [prior, ['2026-12-09', *target[1:]]],
+            'zero-volume bar': [prior, [*target[:-1], '0']],
+            'duplicate date': [prior, target, target],
+            'inconsistent previous session': [['2026-12-04', *prior[1:]], target],
+            'adjusted only': None,
+        }
+        with TemporaryDirectory() as directory:
+            data = Path(directory)
+            archive = data / f'{publication.MARKET_ARCHIVE}/{day}.json'
+            archive.parent.mkdir(parents=True)
+            archive.write_text(json.dumps(partial))
+            original = archive.read_bytes()
+            for label, star_bars in cases.items():
+                with self.subTest(label=label):
+                    def history(url, **kwargs):
+                        code = url.split('param=')[1].split(',')[0]
+                        bars = star_bars if code == 'sh000688' else [prior, target]
+                        dataset = {'day': bars} if bars is not None else {'qfqday': [prior, target]}
+                        return json.dumps({'code': 0, 'data': {code: dataset}})
+
+                    with patch.object(feed, 'fetch_text', side_effect=history):
+                        feed.archive_market_day(data, day, now)
+                    self.assertEqual(archive.read_bytes(), original)
+
+            with patch.object(feed, 'fetch_text') as fetch:
+                self.assertEqual(feed.fetch_a_share_history(date(2026, 12, 6), now), {})
+                self.assertEqual(feed.fetch_a_share_history(day, now), {})
+                archive.write_bytes(b'[]')
+                feed.archive_market_day(data, day, now)
+                self.assertEqual(archive.read_bytes(), b'[]')
+                fetch.assert_not_called()
+
     def test_pages_verification_requires_same_day_market_archive_even_before_the_edition(self):
         with TemporaryDirectory() as directory:
             data = Path(directory)
@@ -110,7 +196,8 @@ class MarketFeedTest(unittest.TestCase):
 
     def test_missing_weekday_is_not_classified_as_an_exchange_closure(self):
         quotes = {'usIXIC': quote('2026-12-04'), 'hkHSI': quote('2026-12-04')}
-        with patch.object(feed, 'parse_tencent_quotes', return_value=quotes):
+        with (patch.object(feed, 'parse_tencent_quotes', return_value=quotes),
+              patch.object(feed, 'fetch_a_share_history', return_value={})):
             weekday = feed.build_market_data(date(2026, 12, 3))
             weekend = feed.build_market_data(date(2026, 12, 6))
         self.assertEqual(weekday['markets'], [])
