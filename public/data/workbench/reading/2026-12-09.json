@@ -1,0 +1,336 @@
+{
+  "date": "2026-12-09",
+  "articles": {
+    "5f652b6e416eaa91": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "aihot-guide",
+      "bodyProvider": "aihot",
+      "guideByline": "AIHOT · AI 导读",
+      "guide": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+      "brief": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst",
+          "locator": "AI 导读"
+        }
+      ],
+      "reason": "原文列出了 Nano Banana 3 在 Google Pics 中的图层拆分、一键改物等具体能力，读者可据此评估其对图像编辑流程的影响。",
+      "byline": "Google",
+      "publishedAt": "2026-12-08T21:07:07.000Z",
+      "sourceName": "Google",
+      "sourceUrl": "https://x.com/Google/status/2130408856610054484",
+      "originalUrl": "https://x.com/Google/status/2130408856610054484",
+      "detailUrl": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst",
+      "aihotPage": {
+        "title": "Nano Banana 3 开始在 Google Pics 推出",
+        "publishedAt": "2026-12-08T21:07:07.000Z",
+        "publicationText": "2026-12-09 05:07",
+        "byline": "Google",
+        "source": {
+          "name": "Google",
+          "url": "https://x.com/Google/status/2130408856610054484"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+                "links": [
+                  {
+                    "text": "Google",
+                    "url": "https://aihot.news/topics/google"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文列出了 Nano Banana 3 在 Google Pics 中的图层拆分、一键改物等具体能力，读者可据此评估其对图像编辑流程的影响。"
+              }
+            ]
+          },
+          {
+            "kind": "topics",
+            "links": [
+              {
+                "text": "在 AIHOT 阅读",
+                "url": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst"
+              }
+            ]
+          }
+        ]
+      },
+      "paragraphs": [],
+      "rightsReviewed": true
+    },
+    "ee5b4389da1c1bca": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "aihot-guide",
+      "bodyProvider": "aihot",
+      "guideByline": "AIHOT · AI 导读",
+      "guide": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。",
+      "brief": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。",
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
+          "locator": "AI 导读"
+        }
+      ],
+      "reason": "Mustafa Suleyman 提出以 perplexity 上限和 FLOPs 度量在法律中划定安全前沿，并附具体治理提案，可了解前沿 AI 监管的可行路径。",
+      "byline": "Mustafa Suleyman · Microsoft AI",
+      "publishedAt": "2026-12-08T15:31:12.000Z",
+      "sourceName": "Microsoft AI：官方博客",
+      "sourceUrl": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/",
+      "originalUrl": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/",
+      "detailUrl": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
+      "aihotPage": {
+        "title": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
+        "publishedAt": "2026-12-08T15:31:12.000Z",
+        "publicationText": "2026-12-08 23:31",
+        "byline": "Mustafa Suleyman · Microsoft AI",
+        "source": {
+          "name": "Microsoft AI：官方博客",
+          "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。",
+                "links": [
+                  {
+                    "text": "Microsoft AI",
+                    "url": "https://aihot.news/topics/microsoft"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Mustafa Suleyman 提出以 perplexity 上限和 FLOPs 度量在法律中划定安全前沿，并附具体治理提案，可了解前沿 AI 监管的可行路径。"
+              }
+            ]
+          },
+          {
+            "kind": "topics",
+            "links": [
+              {
+                "text": "在 AIHOT 阅读",
+                "url": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4"
+              }
+            ]
+          }
+        ]
+      },
+      "paragraphs": [],
+      "rightsReviewed": true
+    },
+    "fa8309bb4723067f": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "aihot-guide",
+      "bodyProvider": "aihot",
+      "guideByline": "AIHOT · AI 导读",
+      "guide": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。",
+      "brief": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。",
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q",
+          "locator": "AI 导读"
+        }
+      ],
+      "reason": "官方给出各推理档位的得分与每任务成本对比，读者可据此衡量 Muse Ember 1.1 在效率前沿上的实际位置。",
+      "byline": "Meta AI Research",
+      "publishedAt": "2026-12-08",
+      "sourceName": "Meta AI：Research Blog",
+      "sourceUrl": "https://research.meta.ai/blog/muse-ember-1-1",
+      "originalUrl": "https://research.meta.ai/blog/muse-ember-1-1",
+      "detailUrl": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q",
+      "aihotPage": {
+        "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
+        "publishedAt": "2026-12-08",
+        "publicationText": "2026-12-08",
+        "byline": "Meta AI Research",
+        "source": {
+          "name": "Meta AI：Research Blog",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。",
+                "links": [
+                  {
+                    "text": "Meta",
+                    "url": "https://aihot.news/topics/meta"
+                  },
+                  {
+                    "text": "Muse Ember 1.1",
+                    "url": "https://aihot.news/leaderboard/muse-ember-1-1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "官方给出各推理档位的得分与每任务成本对比，读者可据此衡量 Muse Ember 1.1 在效率前沿上的实际位置。"
+              }
+            ]
+          },
+          {
+            "kind": "topics",
+            "links": [
+              {
+                "text": "在 AIHOT 阅读",
+                "url": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q"
+              }
+            ]
+          }
+        ]
+      },
+      "paragraphs": [],
+      "rightsReviewed": true
+    },
+    "3c79f0689f19d0c3": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "美国证券交易委员会",
+      "sourceName": "美国证券交易委员会",
+      "publishedAt": "2026-12-08",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+      "brief": "美国证交会 12 月 8 日提出修改经纪交易商的资本及客户资产保护规则，明确现有规定如何适用于代币化证券，并为客户持有的非证券类加密资产增设保护规则。方案仍处于征求意见阶段，意见期自《联邦公报》刊登提案之日起算 60 天。",
+      "guide": "美国证交会 12 月 8 日提出修改经纪交易商的资本及客户资产保护规则，明确现有规定如何适用于代币化证券，并为客户持有的非证券类加密资产增设保护规则。方案仍处于征求意见阶段，意见期自《联邦公报》刊登提案之日起算 60 天。",
+      "guideSources": [
+        {
+          "name": "美国证券交易委员会",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+          "locator": "公告 2026-126 及案号 S7-2026-41"
+        },
+        {
+          "name": "美国证券交易委员会",
+          "url": "https://www.sec.gov/rules-regulations/2026/12/s7-2026-41",
+          "locator": "公告 2026-126 及案号 S7-2026-41"
+        }
+      ],
+      "paragraphs": []
+    },
+    "44bc0dfa00f59c9d": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "美国证券交易委员会",
+      "sourceName": "美国证券交易委员会",
+      "publishedAt": "2026-12-08",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+      "brief": "美国证交会 12 月 8 日公布一系列跨境证券执法行动，涉及 26 人及 8 家实体。案件包括涉嫌操纵在美交易的股票，以及承销、审计和上市公司披露方面的涉嫌违规。相关行动由证交会跨境工作组协调，部分案件已达成和解，其中有的仍待法院批准。",
+      "guide": "美国证交会 12 月 8 日公布一系列跨境证券执法行动，涉及 26 人及 8 家实体。案件包括涉嫌操纵在美交易的股票，以及承销、审计和上市公司披露方面的涉嫌违规。相关行动由证交会跨境工作组协调，部分案件已达成和解，其中有的仍待法院批准。",
+      "guideSources": [
+        {
+          "name": "美国证券交易委员会",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+          "locator": "公告 2026-125"
+        }
+      ],
+      "paragraphs": []
+    },
+    "4c270c4154bde32b": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "中国人民银行",
+      "sourceName": "中国人民银行",
+      "publishedAt": "2026-12-08",
+      "sourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120819273095979/index.html",
+      "brief": "上海票据交易所 12 月 8 日召开座谈会，讨论“十五五”期间票据市场基础设施建设。中国人民银行副行长邹澜提出加强票据业务规范和风险防范，提升交易基础设施效率，改善票据对中小微企业的融资服务。",
+      "guide": "上海票据交易所 12 月 8 日召开座谈会，讨论“十五五”期间票据市场基础设施建设。中国人民银行副行长邹澜提出加强票据业务规范和风险防范，提升交易基础设施效率，改善票据对中小微企业的融资服务。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120819273095979/index.html",
+          "locator": "12 月 8 日座谈会及邹澜讲话"
+        },
+        {
+          "name": "新华财经",
+          "url": "https://www.cnfin.com/hb-lb/detail/20261208/4506295_1.html",
+          "locator": "12 月 8 日座谈会及邹澜讲话"
+        }
+      ],
+      "paragraphs": []
+    },
+    "b1cc16b721d8d83e": {
+      "method": "verified-research",
+      "byline": "晨间简报编辑部",
+      "evidenceType": "一手研报",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "东方金诚的判断是美联储决议前金价或偏强震荡，主要依据之一是美国非农就业走弱，但失业率回落，制造业和服务业景气指标仍有韧性，机构认为这组数据支持加息，同时降低大幅加息的可能。",
+      "guideSources": [
+        {
+          "name": "东方金诚研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=HPPmJW%2BU1hYiMXq0KjfGR7Sye7W8p67eZ40mcRUp%2Bgo%3D",
+          "locator": "本周（12月7日当周）金价预计偏强震荡、波动加大，核心变量是12月美联储议息会议"
+        },
+        {
+          "name": "东方金诚研报（东方财富刊载）",
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=HPPmJW%2BU1hYiMXq0KjfGR7Sye7W8p67eZ40mcRUp%2Bgo%3D",
+          "locator": "11月非农就业走弱，但失业率有所回落，ISM制造业和服务业PMI仍保持强劲"
+        }
+      ],
+      "sourceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=HPPmJW%2BU1hYiMXq0KjfGR7Sye7W8p67eZ40mcRUp%2Bgo%3D",
+      "paragraphs": []
+    },
+    "5299542d572f2450": {
+      "method": "verified-research",
+      "byline": "晨间简报编辑部",
+      "evidenceType": "媒体转述",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "美国银行的判断是国内铝、锂、钢加工利润仍承压，主要依据之一是锂辉石原料涨价挤压矿石提锂的加工收益，盐湖卤水路线仍有正利润。",
+      "guideSources": [
+        {
+          "name": "智通财经",
+          "url": "https://www.zhitongcaijing.com/content/detail/1534676.html",
+          "locator": "国内吨铝利润收窄，锂辉石提锂仍处亏损，钢厂也未因库存下降而摆脱即期亏损"
+        },
+        {
+          "name": "智通财经",
+          "url": "https://www.zhitongcaijing.com/content/detail/1534676.html",
+          "locator": "锂辉石原料涨价使矿石提锂每吨加工亏损2,057元，盐湖卤水路线仍有正利润"
+        }
+      ],
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1534676.html",
+      "paragraphs": []
+    }
+  }
+}
