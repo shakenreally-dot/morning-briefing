@@ -164,6 +164,14 @@ export interface Story {
   timeline: TimelineEntry[];
   evidenceTimeline?: EvidenceTimelineEntry[];
   newsJudgment?: NewsJudgment;
+  editionReview?: {
+    role: 'front' | 'supplement' | 'archive';
+    score: number;
+    eventDate: string;
+    sourcePublished: string;
+    reason: string;
+    factors: { reach: number; change: number; relevance: number; evidence: number };
+  };
   replay?: { label: string; asOf: string };
   media?: StoryMedia;
   photos?: StoryMedia[];

@@ -6,8 +6,524 @@
   "since": "2026-12-07T21:10+08:00",
   "publish": "2026-12-09T10:00+08:00",
   "issueNumber": "第 013 期",
-  "storyCount": 6,
+  "storyCount": 12,
   "events": [
+    {
+      "id": "aafb1a9689864183",
+      "title": "欧盟首次认定云服务守门人，AWS 与 Azure 须在六个月内合规",
+      "topic": "财经",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T16:05+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.8,
+      "importance": 5,
+      "summary": "欧盟委员会 12 月 8 日首次在《数字市场法》下认定云计算服务守门人，涵盖亚马逊 AWS 和微软 Azure。两家公司须在六个月内落实相关义务。委员会在调查中发现，两家公司长期占据领先地位，客户对其生态依赖较深，专有技术增加了迁移难度。",
+      "authority": {
+        "label": "欧盟委员会",
+        "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+        "keyword": "The investigation / Next steps for AWS and Azure"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 5,
+        "reason": "首批云服务守门人认定，既有竞争义务落到两大平台的核心基础设施。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "eventId": "aafb1a9689864183",
+      "sources": [
+        {
+          "label": "欧盟委员会",
+          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+          "angle": "The investigation / Next steps for AWS and Azure",
+          "publishedAt": "2026-12-08T16:05+08:00"
+        },
+        {
+          "label": "路透社｜Foo Yun Chee",
+          "url": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
+          "angle": "12月8日布鲁塞尔电，首段报道正式指定"
+        },
+        {
+          "label": "华尔街日报｜Edith Hancock",
+          "url": "https://www.wsj.com/tech/microsoft-amazon-get-tighter-eu-scrutiny-over-cloud-software-1c1b9449",
+          "angle": "12月8日独立报道，正文开头说明正式指定"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "media": {
+        "kind": "photo",
+        "src": "./media/013-cloud-dma-timeline.png",
+        "width": 1000,
+        "height": 620,
+        "aspect": "landscape",
+        "caption": "本站制图｜AWS 与 Azure 的《数字市场法》调查、认定与六个月合规期图表。",
+        "credit": "晨间简报 · 本站制图",
+        "alt": "AWS 与 Azure 的 DMA 认定时间图表",
+        "matchedHeadline": "AWS 与 Azure 《数字市场法》守门人",
+        "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+        "sourceLocator": "The investigation / Next steps for AWS and Azure",
+        "rightsUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+        "rightsLabel": "本站原创图表",
+        "rightsLocator": "按欧委会公告的公开日期和期限绘制",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "首批云服务守门人认定，既有竞争义务落到两大平台的核心基础设施。",
+        "score": 96
+      },
+      "frontPageRank": 1
+    },
+    {
+      "id": "eda531872d1441f9",
+      "title": "中国 11 月货物进出口同比增长 27.8%，人民币计价出口增长 23.4%",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-08T12:13+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.75,
+      "importance": 5,
+      "summary": "海关总署 12 月 8 日公布 11 月货物贸易数据。按人民币计，当月进出口同比增长 27.8%，其中出口增长 23.4%、进口增长 34.3%。美元计价出口同比增长 30.2%，与人民币口径不同。前 11 个月进出口总额为 49.8 万亿元。",
+      "authority": {
+        "label": "海关总署",
+        "url": "https://www.customs.gov.cn/customs/2026-12/08/article_2026120810181574368.html",
+        "keyword": "2026 年 11 月全国进出口总值表（美元值）"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 5,
+        "reason": "海关例行发布但增幅显著，人民币与美元口径分别列明。",
+        "required": false
+      },
+      "eventId": "eda531872d1441f9",
+      "sources": [
+        {
+          "label": "海关总署",
+          "url": "https://www.customs.gov.cn/customs/2026-12/08/article_2026120810181574368.html",
+          "angle": "2026 年 11 月全国进出口总值表（美元值）",
+          "publishedAt": "2026-12-08T12:13+08:00"
+        },
+        {
+          "label": "新华社 · 潘洁",
+          "url": "https://www.xinhuanet.com/20261208/9c10a20045fb4281bae394b733e90068/c.html",
+          "angle": "海关总署发布的数据及人民币口径"
+        },
+        {
+          "label": "华尔街日报 · World News",
+          "url": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews",
+          "publishedAt": "2026-12-08T12:13+08:00",
+          "angle": "China’s Export Machine Roared On in November"
+        },
+        {
+          "label": "联合早报",
+          "url": "https://www.zaobao.com.sg/news/china/story20261208-10121222",
+          "publishedAt": "2026-12-08T11:28+08:00",
+          "angle": "海关数据的美元口径及与上月比较"
+        },
+        {
+          "label": "美联社",
+          "url": "https://apnews.com/article/china-trade-data-surplus-november-a857088a5a5533e859197b230ee71812",
+          "angle": "高科技货物的出口和贸易伙伴的反应"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "summaryEdited": true,
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "海关例行发布但增幅显著，人民币与美元口径分别列明。",
+        "score": 95
+      },
+      "frontPageRank": 2
+    },
+    {
+      "id": "0c6c7c38dd918386",
+      "title": "澳大利亚储备银行一致维持现金利率在 4.85%",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T11:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.45,
+      "importance": 4,
+      "summary": "澳大利亚储备银行货币政策委员会 12 月 8 日一致决定把现金利率目标维持在 4.85%。委员会指出，澳大利亚通胀仍偏高、劳动力需求继续降温，预计通胀在 2027 年大部分时间仍超过 3%，因此目前宜暂时维持限制性金融条件。",
+      "authority": {
+        "label": "澳大利亚储备银行",
+        "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+        "keyword": "公告 2026-33 · Decision"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "正式利率决定，现金利率与限制性指引均有一手依据。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "eventId": "0c6c7c38dd918386",
+      "sources": [
+        {
+          "label": "澳大利亚储备银行",
+          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+          "angle": "公告 2026-33 · Decision",
+          "publishedAt": "2026-12-08T11:30+08:00"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08T14:30+11:00",
+        "reason": "正式利率决定，现金利率与限制性指引均有一手依据。",
+        "score": 89
+      },
+      "frontPageRank": 3
+    },
+    {
+      "id": "bc6025967d0f52e6",
+      "title": "Google DeepMind 发布 Nano Banana 3，增强图像局部编辑与控制",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-08T22:20:38+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.25,
+      "importance": 4,
+      "summary": "Google DeepMind 12 月 8 日发布图像模型 Nano Banana 3，重点是对指定对象和局部细节进行更精确的编辑，并改善图像多轮修改的一致性。工作台已单独保留后续 Google Pics 接入的原稿。",
+      "authority": {
+        "label": "Google DeepMind",
+        "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+        "keyword": "Nano Banana 3 模型发布说明"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "昨日发布的是模型；今天清晨的 Google Pics 分发另作同事件的补充。",
+        "required": false
+      },
+      "sources": [
+        {
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "angle": "Nano Banana 3 模型发布说明",
+          "publishedAt": "2026-12-08T22:20:38+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/ird94foverpioc7i9ypcc8lop",
+          "angle": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/ird94foverpioc7i9ypcc8lop",
+        "angle": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-09",
+        "issueDate": "2026-12-09",
+        "generatedAt": "2026-12-09T00:00:18.580Z",
+        "summary": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑：可通过点击或提示词隔离单个物体编辑，把平面图拆成背景、物体、文字等图层，并支持透明背景、hex 精确取色、SVG 可编辑文本和场景自适应效果。"
+      },
+      "eventId": "bc6025967d0f52e6",
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "summaryEdited": true,
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "昨日发布的是模型；今天清晨的 Google Pics 分发另作同事件的补充。",
+        "score": 85
+      },
+      "frontPageRank": 4
+    },
+    {
+      "id": "3c79f0689f19d0c3",
+      "title": "美国证交会提议更新经纪交易商的加密资产财务责任规则",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T22:06+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.95,
+      "importance": 4,
+      "summary": "美国证交会 12 月 8 日提出修改经纪交易商的资本及客户资产保护规则，明确现有规定如何适用于代币化证券，并为客户持有的非证券类加密资产增设保护规则。方案仍处于征求意见阶段，意见期自《联邦公报》刊登提案之日起算 60 天。",
+      "authority": {
+        "label": "美国证券交易委员会",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+        "keyword": "美国证交会提议更新经纪交易商的加密资产财务责任规则"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "拟修订托管与净资本规则，影响经纪商业务，仍处征求意见阶段。",
+        "required": false
+      },
+      "issueDate": "2026-12-09",
+      "summaryEdited": true,
+      "sources": [
+        {
+          "label": "美国证券交易委员会",
+          "url": "https://www.sec.gov/rules-regulations/2026/12/s7-2026-41",
+          "angle": "公告 2026-126 及案号 S7-2026-41"
+        },
+        {
+          "label": "美国证券交易委员会",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+          "publishedAt": "2026-12-08T22:06+08:00",
+          "angle": "美国证交会提议更新经纪交易商的加密资产财务责任规则"
+        }
+      ],
+      "eventId": "3c79f0689f19d0c3",
+      "relatedEvents": [],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08T22:06+08:00",
+        "reason": "拟修订托管与净资本规则，影响经纪商业务，仍处征求意见阶段。",
+        "score": 79
+      },
+      "frontPageRank": 5
+    },
+    {
+      "id": "b1f7f3bd6f85452e",
+      "title": "国际航协预计 2027 年全球航司净利润降至 139 亿美元",
+      "topic": "财经",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T16:47+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.95,
+      "importance": 4,
+      "summary": "国际航空运输协会 12 月 8 日发布行业展望，预计 2027 年全球航司净利润从 2026 年估计的 216 亿美元降至 139 亿美元，净利率降至 1.1%。协会预计行业收入仍会增长，但运营成本上升更快。",
+      "authority": {
+        "label": "国际航空运输协会",
+        "url": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+        "keyword": "媒体公告 56 · 2027 年净利润及净利率"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "全球航司最新行业展望，明确区分预测与实绩。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "eventId": "b1f7f3bd6f85452e",
+      "sources": [
+        {
+          "label": "国际航空运输协会",
+          "url": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+          "angle": "媒体公告 56 · 2027 年净利润及净利率",
+          "publishedAt": "2026-12-08T16:47+08:00"
+        },
+        {
+          "label": "路透社｜Olivia Le Poidevin、Joanna Plucinska",
+          "url": "https://www.reuters.com/business/aerospace-defense/global-airline-profits-tumble-soaring-jet-fuel-costs-iata-says-2026-12-08/",
+          "angle": "12月8日独立报道，开篇载明两年净利润预测"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "全球航司最新行业展望，明确区分预测与实绩。",
+        "score": 79
+      },
+      "frontPageRank": 6
+    },
+    {
+      "id": "e939512eeb36ef72",
+      "title": "NASA 公布罗曼空间望远镜首批七组观测图像",
+      "topic": "政治",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-08T08:26+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.85,
+      "importance": 3,
+      "summary": "NASA 在旧金山美国地球物理学大会公开罗曼空间望远镜首批七组图像，发布会按北京时间为 12 月 8 日。图像包括猎户座星云、银河系核心和遥远星系团，日冕仪试验同时演示了抑制恒星眩光的能力。",
+      "authority": {
+        "label": "NASA",
+        "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+        "keyword": "首批图像及仪器试验"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "NASA 首次发布实测图像并展示日冕仪，旧金山发布会换算北京时间为 12 月 8 日。",
+        "required": false
+      },
+      "eventId": "e939512eeb36ef72",
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+          "angle": "首批图像及仪器试验",
+          "publishedAt": "2026-12-08T08:26+08:00"
+        },
+        {
+          "label": "NASA+ 官方发布会视频",
+          "url": "https://plus.nasa.gov/scheduled-video/first-images-from-nasas-nancy-grace-roman-space-telescope/",
+          "angle": "First Images from NASA’s Nancy Grace Roman Space Telescope"
+        },
+        {
+          "label": "半岛电视台 · Global & Conflict",
+          "url": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+          "publishedAt": "2026-12-08T08:26+08:00",
+          "angle": "NASA发布罗马太空望远镜首批图像"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-08",
+          "text": "当日公开报道：NASA 公布罗曼空间望远镜首批七组观测图像",
+          "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+          "locator": "首批图像及仪器试验",
+          "kind": "development"
+        }
+      ],
+      "summaryEdited": true,
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-07",
+        "reason": "NASA 首次发布实测图像并展示日冕仪，旧金山发布会换算北京时间为 12 月 8 日。",
+        "score": 77
+      },
+      "frontPageRank": 7
+    },
+    {
+      "id": "44bc0dfa00f59c9d",
+      "title": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T20:10+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.4,
+      "importance": 3,
+      "summary": "美国证交会 12 月 8 日公布一系列跨境证券执法行动，涉及 26 人及 8 家实体。案件包括涉嫌操纵在美交易的股票，以及承销、审计和上市公司披露方面的涉嫌违规。相关行动由证交会跨境工作组协调，部分案件已达成和解，其中有的仍待法院批准。",
+      "authority": {
+        "label": "美国证券交易委员会",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+        "keyword": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "跨境执法具现实增量，覆盖范围小于结构性监管。",
+        "required": false
+      },
+      "issueDate": "2026-12-09",
+      "summaryEdited": true,
+      "eventId": "44bc0dfa00f59c9d",
+      "sources": [
+        {
+          "label": "美国证券交易委员会",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+          "publishedAt": "2026-12-08T20:10+08:00",
+          "angle": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体"
+        }
+      ],
+      "relatedEvents": [],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08T20:10+08:00",
+        "reason": "跨境执法具现实增量，覆盖范围小于结构性监管。",
+        "score": 68
+      },
+      "frontPageRank": 8
+    },
     {
       "id": "5f652b6e416eaa91",
       "title": "Nano Banana 3 开始在 Google Pics 推出",
@@ -16,8 +532,8 @@
       "role": "媒体报道",
       "published": "2026-12-09T05:07:07+08:00",
       "exact_time": true,
-      "priority": 2,
-      "score": 5.0,
+      "priority": 0,
+      "score": 3.85,
       "importance": 3,
       "summary": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
       "authority": {
@@ -30,7 +546,7 @@
       "newsJudgment": {
         "kind": "news",
         "impact": 3,
-        "reason": "按编审确认的影响、新进展和来源排序。",
+        "reason": "北京时间 12 月 9 日上午的 Google Pics 分发，与昨日模型发布有关但不参加昨日主榜。",
         "required": false
       },
       "curation": {
@@ -63,63 +579,21 @@
           "angle": "Nano Banana 3 开始在 Google Pics 推出"
         }
       ],
-      "frontPageRank": 1,
       "eventId": "5f652b6e416eaa91",
-      "relatedEvents": []
-    },
-    {
-      "id": "ee5b4389da1c1bca",
-      "title": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
-      "topic": "AI",
-      "region": "海外",
-      "role": "媒体报道",
-      "published": "2026-12-08T23:31:12+08:00",
-      "exact_time": true,
-      "priority": 0,
-      "score": 5.0,
-      "importance": 3,
-      "summary": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。",
-      "authority": {
-        "label": "Microsoft AI：官方博客",
-        "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/",
-        "keyword": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿"
-      },
-      "timeline": [],
-      "section": "B1",
-      "newsJudgment": {
-        "kind": "news",
-        "impact": 3,
-        "reason": "按编审确认的影响、新进展和来源排序。",
-        "required": false
-      },
-      "summaryEdited": true,
-      "curation": {
-        "label": "AIHOT",
-        "url": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
-        "angle": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
-        "dateBasis": "publisher",
-        "issueUrl": "https://aihot.news/daily/2026-12-09",
-        "issueDate": "2026-12-09",
-        "generatedAt": "2026-12-09T00:00:18.580Z",
-        "summary": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。"
-      },
-      "sources": [
-        {
-          "label": "AIHOT",
-          "url": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
-          "angle": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿"
+      "relatedEvents": [],
+      "editionReview": {
+        "role": "supplement",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
         },
-        {
-          "label": "Microsoft AI：官方博客",
-          "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/",
-          "publishedAt": "2026-12-08T23:31:12+08:00",
-          "angle": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿"
-        }
-      ],
-      "frontPageRank": 2,
-      "issueDate": "2026-12-09",
-      "eventId": "ee5b4389da1c1bca",
-      "relatedEvents": []
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T01:00:00+08:00",
+        "reason": "北京时间 12 月 9 日上午的 Google Pics 分发，与昨日模型发布有关但不参加昨日主榜。",
+        "score": 77
+      }
     },
     {
       "id": "fa8309bb4723067f",
@@ -130,7 +604,7 @@
       "published": "2026-12-08T00:00:00+08:00",
       "exact_time": false,
       "priority": 0,
-      "score": 5.0,
+      "score": 3.55,
       "importance": 3,
       "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。",
       "authority": {
@@ -143,7 +617,7 @@
       "newsJudgment": {
         "kind": "news",
         "impact": 3,
-        "reason": "按编审确认的影响、新进展和来源排序。",
+        "reason": "官方博客仅标日期，未能确认首发落在北京时间 12 月 8 日。",
         "required": false
       },
       "summaryEdited": true,
@@ -170,93 +644,88 @@
           "angle": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
         }
       ],
-      "frontPageRank": 3,
       "issueDate": "2026-12-09",
       "eventId": "fa8309bb4723067f",
-      "relatedEvents": []
+      "relatedEvents": [],
+      "editionReview": {
+        "role": "archive",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 3
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "官方博客仅标日期，未能确认首发落在北京时间 12 月 8 日。",
+        "score": 71
+      }
     },
     {
-      "id": "3c79f0689f19d0c3",
-      "title": "美国证交会提议更新经纪交易商的加密资产财务责任规则",
-      "topic": "金融",
+      "id": "ee5b4389da1c1bca",
+      "title": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
+      "topic": "AI",
       "region": "海外",
-      "role": "机构发布",
-      "published": "2026-12-08T22:06+08:00",
+      "role": "媒体报道",
+      "published": "2026-12-08T23:31:12+08:00",
       "exact_time": true,
       "priority": 0,
-      "score": 4.0,
+      "score": 3.1,
       "importance": 3,
-      "summary": "美国证交会 12 月 8 日提出修改经纪交易商的资本及客户资产保护规则，明确现有规定如何适用于代币化证券，并为客户持有的非证券类加密资产增设保护规则。方案仍处于征求意见阶段，意见期自《联邦公报》刊登提案之日起算 60 天。",
+      "summary": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。",
       "authority": {
-        "label": "美国证券交易委员会",
-        "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
-        "keyword": "美国证交会提议更新经纪交易商的加密资产财务责任规则"
+        "label": "Microsoft AI：官方博客",
+        "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/",
+        "keyword": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿"
       },
       "timeline": [],
-      "section": "A2",
+      "section": "B1",
       "newsJudgment": {
         "kind": "news",
         "impact": 3,
-        "reason": "按编审确认的影响、新进展和来源排序。",
+        "reason": "可核验的公开倡议，没有新法规或监管动作。",
         "required": false
       },
-      "issueDate": "2026-12-09",
       "summaryEdited": true,
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
+        "angle": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-09",
+        "issueDate": "2026-12-09",
+        "generatedAt": "2026-12-09T00:00:18.580Z",
+        "summary": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。"
+      },
       "sources": [
         {
-          "label": "美国证券交易委员会",
-          "url": "https://www.sec.gov/rules-regulations/2026/12/s7-2026-41",
-          "angle": "公告 2026-126 及案号 S7-2026-41"
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
+          "angle": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿"
         },
         {
-          "label": "美国证券交易委员会",
-          "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
-          "publishedAt": "2026-12-08T22:06+08:00",
-          "angle": "美国证交会提议更新经纪交易商的加密资产财务责任规则"
+          "label": "Microsoft AI：官方博客",
+          "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/",
+          "publishedAt": "2026-12-08T23:31:12+08:00",
+          "angle": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿"
         }
       ],
-      "frontPageRank": 4,
-      "eventId": "3c79f0689f19d0c3",
-      "relatedEvents": []
-    },
-    {
-      "id": "44bc0dfa00f59c9d",
-      "title": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体",
-      "topic": "金融",
-      "region": "海外",
-      "role": "机构发布",
-      "published": "2026-12-08T20:10+08:00",
-      "exact_time": true,
-      "priority": 0,
-      "score": 4.0,
-      "importance": 3,
-      "summary": "美国证交会 12 月 8 日公布一系列跨境证券执法行动，涉及 26 人及 8 家实体。案件包括涉嫌操纵在美交易的股票，以及承销、审计和上市公司披露方面的涉嫌违规。相关行动由证交会跨境工作组协调，部分案件已达成和解，其中有的仍待法院批准。",
-      "authority": {
-        "label": "美国证券交易委员会",
-        "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
-        "keyword": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体"
-      },
-      "timeline": [],
-      "section": "A2",
-      "newsJudgment": {
-        "kind": "news",
-        "impact": 3,
-        "reason": "按编审确认的影响、新进展和来源排序。",
-        "required": false
-      },
       "issueDate": "2026-12-09",
-      "summaryEdited": true,
-      "frontPageRank": 5,
-      "eventId": "44bc0dfa00f59c9d",
-      "sources": [
-        {
-          "label": "美国证券交易委员会",
-          "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
-          "publishedAt": "2026-12-08T20:10+08:00",
-          "angle": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体"
-        }
-      ],
-      "relatedEvents": []
+      "eventId": "ee5b4389da1c1bca",
+      "relatedEvents": [],
+      "editionReview": {
+        "role": "archive",
+        "factors": {
+          "reach": 3,
+          "change": 1,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08T23:31:12+08:00",
+        "reason": "可核验的公开倡议，没有新法规或监管动作。",
+        "score": 62
+      }
     },
     {
       "id": "4c270c4154bde32b",
@@ -267,7 +736,7 @@
       "published": "2026-12-08T00:00:00+08:00",
       "exact_time": false,
       "priority": 0,
-      "score": 4.0,
+      "score": 2.8,
       "importance": 3,
       "summary": "上海票据交易所 12 月 8 日召开座谈会，讨论“十五五”期间票据市场基础设施建设。中国人民银行副行长邹澜提出加强票据业务规范和风险防范，提升交易基础设施效率，改善票据对中小微企业的融资服务。",
       "authority": {
@@ -280,7 +749,7 @@
       "newsJudgment": {
         "kind": "news",
         "impact": 3,
-        "reason": "按编审确认的影响、新进展和来源排序。",
+        "reason": "座谈会确有其事，报道未载新增落地规则。",
         "required": false
       },
       "issueDate": "2026-12-09",
@@ -298,18 +767,32 @@
           "angle": "上海票据交易所召开“十五五”票据市场基础设施座谈会"
         }
       ],
-      "frontPageRank": 6,
       "eventId": "4c270c4154bde32b",
-      "relatedEvents": []
+      "relatedEvents": [],
+      "editionReview": {
+        "role": "archive",
+        "factors": {
+          "reach": 2,
+          "change": 2,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "座谈会确有其事，报道未载新增落地规则。",
+        "score": 56
+      }
     }
   ],
   "frontPageIds": [
-    "5f652b6e416eaa91",
-    "ee5b4389da1c1bca",
-    "fa8309bb4723067f",
+    "aafb1a9689864183",
+    "eda531872d1441f9",
+    "0c6c7c38dd918386",
+    "bc6025967d0f52e6",
     "3c79f0689f19d0c3",
-    "44bc0dfa00f59c9d",
-    "4c270c4154bde32b"
+    "b1f7f3bd6f85452e",
+    "e939512eeb36ef72",
+    "44bc0dfa00f59c9d"
   ],
   "sources": [
     {

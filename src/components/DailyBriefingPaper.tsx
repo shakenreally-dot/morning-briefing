@@ -151,6 +151,7 @@ export function DailyBriefingPaper({
     };
   }, [issue, excludedStoryIds]);
 
+  const supplements = issue.events.filter((story) => story.editionReview?.role === 'supplement');
   const leadPhoto = selectEditorialPhoto(lead?.media, 'lead');
   const leadPhotoAvailable = Boolean(leadPhoto && leadPhoto.src !== failedLeadPhoto);
   const leadPhotoIsSmall = leadPhoto?.editorialValue?.placement === 'small';
@@ -358,6 +359,19 @@ export function DailyBriefingPaper({
             getSources={getSources}
             onOpenStory={onOpenStory}
           />
+        )}
+        {supplements.length > 0 && (
+          <section aria-label="当日补充" className="mt-7 border-t border-[var(--rule-ink)] pt-4">
+            <h2 className="press-feed-heading font-serif-headline">当日补充</h2>
+            <BriefingStoryGrid
+              stories={supplements}
+              editionId={issue.id}
+              readIds={readIds}
+              skippedIds={skippedIds}
+              getSources={getSources}
+              onOpenStory={onOpenStory}
+            />
+          </section>
         )}
       </PageTurner>
     </div>

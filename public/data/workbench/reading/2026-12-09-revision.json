@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-09",
+  "articles": {
+    "5f652b6e416eaa91": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "aihot-guide",
+      "bodyProvider": "aihot",
+      "guideByline": "AIHOT · AI 导读",
+      "guide": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+      "brief": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst",
+          "locator": "AI 导读"
+        }
+      ],
+      "reason": "原文列出了 Nano Banana 3 在 Google Pics 中的图层拆分、一键改物等具体能力，读者可据此评估其对图像编辑流程的影响。",
+      "byline": "Google",
+      "publishedAt": "2026-12-08T21:07:07.000Z",
+      "sourceName": "Google",
+      "sourceUrl": "https://x.com/Google/status/2130408856610054484",
+      "originalUrl": "https://x.com/Google/status/2130408856610054484",
+      "detailUrl": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst",
+      "aihotPage": {
+        "title": "Nano Banana 3 开始在 Google Pics 推出",
+        "publishedAt": "2026-12-08T21:07:07.000Z",
+        "publicationText": "2026-12-09 05:07",
+        "byline": "Google",
+        "source": {
+          "name": "Google",
+          "url": "https://x.com/Google/status/2130408856610054484"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+                "links": [
+                  {
+                    "text": "Google",
+                    "url": "https://aihot.news/topics/google"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文列出了 Nano Banana 3 在 Google Pics 中的图层拆分、一键改物等具体能力，读者可据此评估其对图像编辑流程的影响。"
+              }
+            ]
+          },
+          {
+            "kind": "topics",
+            "links": [
+              {
+                "text": "在 AIHOT 阅读",
+                "url": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst"
+              }
+            ]
+          },
+          {
+            "kind": "source",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "text": "Google Workspace 原公告节引："
+                  },
+                  {
+                    "tag": "q",
+                    "text": "Starting today, we’re beginning to upgrade Google Pics to Nano Banana 3"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "tag": "a",
+                    "text": "查看官方演示与推出日期",
+                    "url": "https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "x-embed",
+            "links": [
+              {
+                "text": "查看 Google 官方原帖",
+                "url": "https://x.com/Google/status/2130408856610054484"
+              }
+            ]
+          }
+        ]
+      },
+      "paragraphs": [],
+      "rightsReviewed": true
+    },
+    "bc6025967d0f52e6": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "Google DeepMind",
+      "publishedAt": "2026-12-08",
+      "sourceName": "Google DeepMind",
+      "sourceUrl": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "guide": "Google DeepMind 12 月 8 日发布图像模型 Nano Banana 3，重点是对指定对象和局部细节进行更精确的编辑，并改善图像多轮修改的一致性。工作台已单独保留后续 Google Pics 接入的原稿。",
+      "guideSources": [
+        {
+          "name": "Google DeepMind",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "locator": "Nano Banana 3 模型发布说明"
+        }
+      ],
+      "paragraphs": []
+    },
+    "aafb1a9689864183": {
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "readingKind": "中文节译",
+      "byline": "欧盟委员会竞争总司、通信网络及技术总司",
+      "publishedAt": "2026-12-08",
+      "sourceName": "欧盟委员会竞争总司、通信网络及技术总司",
+      "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+      "guide": "欧盟委员会 12 月 8 日首次在《数字市场法》下认定云计算服务守门人，涵盖亚马逊 AWS 和微软 Azure。两家公司须在六个月内落实相关义务。委员会在调查中发现，两家公司长期占据领先地位，客户对其生态依赖较深，专有技术增加了迁移难度。",
+      "guideSources": [
+        {
+          "name": "欧盟委员会",
+          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+          "locator": "The investigation / Next steps for AWS and Azure"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "2025 年 11 月 18 日，委员会启动两项独立调查。调查期间，委员会听取了被调查公司、云服务客户、其他提供商、独立软件供应商及其他市场参与者的意见。",
+          "sources": [
+            {
+              "name": "欧盟委员会",
+              "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+              "locator": "The investigation / Next steps for AWS and Azure"
+            }
+          ]
+        },
+        {
+          "text": "委员会于 2026 年 6 月 25 日向亚马逊和微软通报初步意见。今天的决定确认，两家企业是欧盟最大的云服务供应商。规模和服务广度使企业强烈依赖其生态，尤其是专有技术使迁移至其他供应商变得困难。",
+          "sources": [
+            {
+              "name": "欧盟委员会",
+              "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+              "locator": "The investigation / Next steps for AWS and Azure"
+            }
+          ]
+        },
+        {
+          "text": "亚马逊和微软有六个月时间确保 AWS 和 Azure 符合《数字市场法》的相关义务。委员会将继续与两家企业对话，推动这些义务有效落实。",
+          "sources": [
+            {
+              "name": "欧盟委员会",
+              "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+              "locator": "The investigation / Next steps for AWS and Azure"
+            }
+          ]
+        }
+      ],
+      "licenseName": "CC BY 4.0",
+      "licenseEvidenceUrl": "https://commission.europa.eu/legal-notice_en",
+      "licenseEvidenceLocator": "欧盟委员会所有材料的默认再利用许可；此处为委员会自发公告中文节译，已标明翻译。",
+      "translationByline": "晨间简报 · 中文节译",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "2025 年 11 月 18 日，委员会启动两项独立调查。调查期间，委员会听取了被调查公司、云服务客户、其他提供商、独立软件供应商及其他市场参与者的意见。",
+          "sources": [
+            {
+              "name": "欧盟委员会",
+              "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+              "locator": "The investigation / Next steps for AWS and Azure"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "委员会于 2026 年 6 月 25 日向亚马逊和微软通报初步意见。今天的决定确认，两家企业是欧盟最大的云服务供应商。规模和服务广度使企业强烈依赖其生态，尤其是专有技术使迁移至其他供应商变得困难。",
+          "sources": [
+            {
+              "name": "欧盟委员会",
+              "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+              "locator": "The investigation / Next steps for AWS and Azure"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "亚马逊和微软有六个月时间确保 AWS 和 Azure 符合《数字市场法》的相关义务。委员会将继续与两家企业对话，推动这些义务有效落实。",
+          "sources": [
+            {
+              "name": "欧盟委员会",
+              "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+              "locator": "The investigation / Next steps for AWS and Azure"
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/013-cloud-dma-timeline.png",
+            "width": 1000,
+            "height": 620,
+            "aspect": "landscape",
+            "caption": "本站制图｜AWS 与 Azure 的《数字市场法》调查、认定与六个月合规期图表。",
+            "credit": "晨间简报 · 本站制图",
+            "alt": "AWS 与 Azure 的 DMA 认定时间图表",
+            "matchedHeadline": "AWS 与 Azure 《数字市场法》守门人",
+            "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+            "sourceLocator": "The investigation / Next steps for AWS and Azure",
+            "rightsUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+            "rightsLabel": "本站原创图表",
+            "rightsLocator": "按欧委会公告的公开日期和期限绘制"
+          },
+          "sources": [
+            {
+              "name": "欧盟委员会",
+              "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+              "locator": "The investigation / Next steps for AWS and Azure"
+            }
+          ]
+        }
+      ]
+    },
+    "eda531872d1441f9": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "海关总署",
+      "publishedAt": "2026-12-08",
+      "sourceName": "海关总署",
+      "sourceUrl": "https://www.customs.gov.cn/customs/2026-12/08/article_2026120810181574368.html",
+      "guide": "海关总署 12 月 8 日公布 11 月货物贸易数据。按人民币计，当月进出口同比增长 27.8%，其中出口增长 23.4%、进口增长 34.3%。美元计价出口同比增长 30.2%，与人民币口径不同。前 11 个月进出口总额为 49.8 万亿元。",
+      "guideSources": [
+        {
+          "name": "海关总署",
+          "url": "https://www.customs.gov.cn/customs/2026-12/08/article_2026120810181574368.html",
+          "locator": "2026 年 11 月全国进出口总值表（美元值）"
+        },
+        {
+          "name": "新华社 · 潘洁",
+          "url": "https://www.xinhuanet.com/20261208/9c10a20045fb4281bae394b733e90068/c.html",
+          "locator": "海关总署发布的数据及人民币口径"
+        }
+      ],
+      "paragraphs": []
+    },
+    "0c6c7c38dd918386": {
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "readingKind": "中文节译",
+      "byline": "澳大利亚储备银行货币政策委员会",
+      "publishedAt": "2026-12-08T14:30+11:00",
+      "sourceName": "澳大利亚储备银行货币政策委员会",
+      "sourceUrl": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+      "guide": "澳大利亚储备银行货币政策委员会 12 月 8 日一致决定把现金利率目标维持在 4.85%。委员会指出，澳大利亚通胀仍偏高、劳动力需求继续降温，预计通胀在 2027 年大部分时间仍超过 3%，因此目前宜暂时维持限制性金融条件。",
+      "guideSources": [
+        {
+          "name": "澳大利亚储备银行",
+          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+          "locator": "公告 2026-33 · Decision"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "委员会在当天的会议上决定，将现金利率目标维持在 4.85%。",
+          "sources": [
+            {
+              "name": "澳大利亚储备银行",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "公告 2026-33 · Decision"
+            }
+          ]
+        },
+        {
+          "text": "上次会议以来的数据证实，通胀依然偏高、影响广泛，劳动力需求继续降温。虽然油价有所回落，国内燃料价格仍高，成本已传导至其他商品和服务。预计通胀要到明年晚些时候才会回到目标区间，2027 年大部分时间仍将高于 3%。",
+          "sources": [
+            {
+              "name": "澳大利亚储备银行",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "公告 2026-33 · Decision"
+            }
+          ]
+        },
+        {
+          "text": "委员会注意到，通胀过高已持续一段时间。鉴于当前通胀前景，委员会认为金融条件宜暂时保持限制性，以推动通胀回到目标水平。本次决议获一致通过。",
+          "sources": [
+            {
+              "name": "澳大利亚储备银行",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "公告 2026-33 · Decision"
+            }
+          ]
+        }
+      ],
+      "licenseName": "CC BY 4.0",
+      "licenseEvidenceUrl": "https://www.rba.gov.au/copyright/",
+      "licenseEvidenceLocator": "RBA 使用条款第 4 节及公告 2026-33；Source: Reserve Bank of Australia 2026；已标明中文翻译。",
+      "translationByline": "晨间简报 · 中文节译",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "委员会在当天的会议上决定，将现金利率目标维持在 4.85%。",
+          "sources": [
+            {
+              "name": "澳大利亚储备银行",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "公告 2026-33 · Decision"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "上次会议以来的数据证实，通胀依然偏高、影响广泛，劳动力需求继续降温。虽然油价有所回落，国内燃料价格仍高，成本已传导至其他商品和服务。预计通胀要到明年晚些时候才会回到目标区间，2027 年大部分时间仍将高于 3%。",
+          "sources": [
+            {
+              "name": "澳大利亚储备银行",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "公告 2026-33 · Decision"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "委员会注意到，通胀过高已持续一段时间。鉴于当前通胀前景，委员会认为金融条件宜暂时保持限制性，以推动通胀回到目标水平。本次决议获一致通过。",
+          "sources": [
+            {
+              "name": "澳大利亚储备银行",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "locator": "公告 2026-33 · Decision"
+            }
+          ]
+        }
+      ]
+    },
+    "b1f7f3bd6f85452e": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "国际航空运输协会",
+      "publishedAt": "2026-12-08",
+      "sourceName": "国际航空运输协会",
+      "sourceUrl": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+      "guide": "国际航空运输协会 12 月 8 日发布行业展望，预计 2027 年全球航司净利润从 2026 年估计的 216 亿美元降至 139 亿美元，净利率降至 1.1%。协会预计行业收入仍会增长，但运营成本上升更快。",
+      "guideSources": [
+        {
+          "name": "国际航空运输协会",
+          "url": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+          "locator": "媒体公告 56 · 2027 年净利润及净利率"
+        }
+      ],
+      "paragraphs": []
+    },
+    "e939512eeb36ef72": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "NASA 总部",
+      "publishedAt": "2026-12-07",
+      "sourceName": "NASA 总部",
+      "sourceUrl": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+      "guide": "NASA 在旧金山美国地球物理学大会公开罗曼空间望远镜首批七组图像，发布会按北京时间为 12 月 8 日。图像包括猎户座星云、银河系核心和遥远星系团，日冕仪试验同时演示了抑制恒星眩光的能力。",
+      "guideSources": [
+        {
+          "name": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+          "locator": "首批图像及仪器试验"
+        },
+        {
+          "name": "NASA+ 官方发布会视频",
+          "url": "https://plus.nasa.gov/scheduled-video/first-images-from-nasas-nancy-grace-roman-space-telescope/",
+          "locator": "First Images from NASA’s Nancy Grace Roman Space Telescope"
+        }
+      ],
+      "paragraphs": []
+    }
+  }
+}

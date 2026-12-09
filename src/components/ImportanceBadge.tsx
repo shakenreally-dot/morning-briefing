@@ -5,7 +5,7 @@ export function getImportanceTier(story: Story): ImportanceTier {
     if (story.importance >= 5) return 3;
     if (story.importance >= 4) {
       // Promote top Front Page leads (rank 1-2) to Tier 3 重磅 so headline hierarchy stays crisp
-      if (typeof story.frontPageRank === 'number' && story.frontPageRank <= 2) return 3;
+      if (!story.editionReview && typeof story.frontPageRank === 'number' && story.frontPageRank <= 2) return 3;
       return 2;
     }
     return 1;

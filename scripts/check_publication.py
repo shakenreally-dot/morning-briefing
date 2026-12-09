@@ -257,6 +257,16 @@ def verify_workbench_archive() -> None:
     edition_path = ARCHIVE / "editorial" / f"{latest}.json"
     edition = json.loads((edition_path if edition_path.exists() else ARCHIVE / issue_path(latest)).read_bytes())
     articles = reading.get("articles") or {}
+    revision_path = workbench / "reading" / f"{latest}-revision.json"
+    if revision_path.is_file():
+        from daily_reading import valid_article
+
+        revision = json.loads(revision_path.read_bytes())
+        extra = revision.get("articles")
+        if (revision.get("date") != latest or not isinstance(extra, dict)
+                or not all(valid_article(article) for article in extra.values())):
+            raise PublicationError("当期阅读修订有无效版本")
+        articles = {**articles, **extra}
     if (reading.get("date") != latest
             or any(story["id"] not in articles and story.get("eventId") not in articles
                    for story in edition["events"])):
@@ -334,11 +344,13 @@ def verify_public_issues(site: str, local: dict, remote: dict, target: str) -> l
             return issue_id
         if online != (ARCHIVE / issue_path(issue_id)).read_bytes():
             return issue_id
-        for folder in ("editorial", "updates", "workbench/brokers", "workbench/reading", "workbench/research", MARKET_ARCHIVE):
-            relative = f"{folder}/{issue_id}.json"
+        folders = ("editorial", "updates", "workbench/brokers", "workbench/reading", "workbench/research", MARKET_ARCHIVE)
+        paths = [f"{folder}/{issue_id}.json" for folder in folders]
+        paths.append(f"workbench/reading/{issue_id}-revision.json")
+        for relative in paths:
             path = ARCHIVE / relative
             if path.is_file() and fetch(site, f"data/{relative}") != path.read_bytes():
-                return f"{issue_id}/{folder}"
+                return relative
         return None
 
     matched = [issue_id for issue_id in recent if issue_id not in pending]

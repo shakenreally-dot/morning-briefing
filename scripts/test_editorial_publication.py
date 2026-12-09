@@ -61,6 +61,23 @@ class EditorialPublicationTest(unittest.TestCase):
         self.assertIn("6bc9227e24e3d41f", by_id)
         self.assertGreater(len(issue["events"]), len(front))
 
+    def test_revised_issue_ranks_yesterday_and_keeps_original_story_links(self):
+        raw = load(DATA / "issues/2026-12-09.json")
+        edition = load(DATA / "editorial/2026-12-09.json")
+        self.assertEqual(raw["issueNumber"], edition["issueNumber"])
+        self.assertEqual(raw["cutoff"], edition["cutoff"])
+        stories = {story["id"]: story for story in edition["events"]}
+        self.assertTrue({story["id"] for story in raw["events"]} <= stories.keys())
+        front = edition["frontPageIds"]
+        self.assertEqual(front, front_page_ids(reversed(edition["events"])))
+        self.assertLessEqual(len(front), 10)
+        self.assertEqual(5, stories[front[0]]["importance"])
+        self.assertEqual({3, 4, 5}, {stories[sid]["importance"] for sid in front})
+        self.assertEqual({"2026-12-08"}, {stories[sid]["editionReview"]["eventDate"] for sid in front})
+        self.assertEqual("supplement", stories["5f652b6e416eaa91"]["editionReview"]["role"])
+        self.assertNotIn("5f652b6e416eaa91", front)
+        self.assertEqual("large", stories[front[0]]["media"]["editorialValue"]["placement"])
+
     def test_preview_or_future_front_page_skips_research_without_padded_stories(self):
         research = {"id": "report", "section": "A3", "importance": 5}
         news = {"id": "news", "section": "B1", "importance": 3}

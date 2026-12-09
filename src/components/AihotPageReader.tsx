@@ -12,6 +12,64 @@ import type {
 import { featureHref, findFeatureEvent, safeLink } from '../utils/reading';
 import '../styles/aihot-reader.css';
 
+
+type XWidgets = {
+  widgets: { createTweet: (id: string, element: HTMLElement, options: { dnt: boolean }) => Promise<unknown> };
+};
+
+let xWidgets: Promise<XWidgets> | undefined;
+
+function loadXWidgets(): Promise<XWidgets> {
+  const target = window as Window & { twttr?: XWidgets };
+  if (target.twttr?.widgets) return Promise.resolve(target.twttr);
+  if (xWidgets) return xWidgets;
+  xWidgets = new Promise<XWidgets>((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://platform.twitter.com/widgets.js';
+    script.async = true;
+    script.onload = () => {
+      if (target.twttr?.widgets) resolve(target.twttr);
+      else reject(new Error('X widgets unavailable'));
+    };
+    script.onerror = () => { script.remove(); reject(new Error('X widgets unavailable')); };
+    document.head.append(script);
+  }).catch((error: unknown) => {
+    xWidgets = undefined;
+    throw error;
+  });
+  return xWidgets;
+}
+
+function OfficialXPost({ url, text }: { url: string; text: string }) {
+  const post = /^https:\/\/(?:x\.com|twitter\.com)\/[A-Za-z0-9_]+\/status\/(\d{8,25})$/.exec(url);
+  const id = post?.[1];
+  const container = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const element = container.current;
+    if (!enabled || !id || !element) return;
+    let active = true;
+    loadXWidgets().then(async ({ widgets }) => {
+      if (active && !await widgets.createTweet(id, element, { dnt: true })) setFailed(true);
+    }).catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [enabled, id]);
+  if (!id) return null;
+  return (
+    <section className="my-5" aria-label="来源方嵌入">
+      {!enabled && (
+        <button type="button" onClick={() => setEnabled(true)} className="mr-3 underline">
+          加载 X 原帖与媒体
+        </button>
+      )}
+      <a href={url} target="_blank" rel="noopener noreferrer" className="underline">{text}</a>
+      {failed && <p role="status">播放器暂不可用，可通过原帖查看。</p>}
+      <div ref={container} />
+    </section>
+  );
+}
+
 function followInternal(e: MouseEvent<HTMLAnchorElement>, action: () => void) {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
@@ -884,6 +942,11 @@ export function AihotPageReader({
                   </div>
                 </section>
               );
+            }
+
+            if (section.kind === 'x-embed') {
+              const link = section.links?.[0];
+              return link ? <OfficialXPost key={skey} url={link.url} text={link.text} /> : null;
             }
 
             if (section.kind === 'source') {
