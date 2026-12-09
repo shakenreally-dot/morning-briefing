@@ -19,7 +19,10 @@ def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
     withdrawn = {row['id'] for row in snapshot['events'] if row.get('readerWithdrawn')}
     published_files = set()
     cards = []
-    archive = archive_load(archive_path or folder.resolve().parents[2]/'data/source-articles.json.gz')
+    resolved = folder.resolve()
+    if archive_path is None and resolved.parts[-3:] == ("public", "data", "workbench"):
+        archive_path = resolved.parents[2] / "data/source-articles.json.gz"
+    archive = archive_load(archive_path) if archive_path is not None else {}
     withdrawn.update(key for key,row in archive.items() if row.get('readerWithdrawn'))
     for event in snapshot["events"]:
         event_id = event["id"]
