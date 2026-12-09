@@ -1,8 +1,5 @@
 name: Collect daily market closes, broker meetings and institutional research
 on:
-  schedule:
-    # 09:00 Asia/Shanghai, including weekends.
-    - cron: '0 1 * * *'
   workflow_dispatch:
 
 env:
@@ -21,7 +18,7 @@ concurrency:
 
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.NEWSROOM_EDITOR == 'github-legacy'
     runs-on: ubuntu-latest
     timeout-minutes: 65
     environment: github-pages

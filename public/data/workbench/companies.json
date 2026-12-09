@@ -1,0 +1,4606 @@
+{
+  "companies": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/openai",
+      "stats": {
+        "recentCount": 56,
+        "selectedCount": 926,
+        "totalCount": 6599,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复",
+          "url": "https://aihot.news/items/exxx79ket9f3us35yfxxv8k6v"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-08",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录",
+          "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-07",
+          "sourceName": "AIHOT",
+          "title": "AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点",
+          "url": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-07",
+          "sourceName": "AIHOT",
+          "title": "消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关研究",
+          "url": "https://aihot.news/items/grgwbls2gm409v4vnzh5el8g9"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-06",
+          "sourceName": "AIHOT",
+          "title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点",
+          "url": "https://aihot.news/items/ujdegcwcs84zpwby1npilkvrb"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-05",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标",
+          "url": "https://aihot.news/items/ykpqhx2alv7ss0vxgwg92i9ez"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-05",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise",
+          "url": "https://aihot.news/items/o8y09hlmr0s8g7j8bce9lnqhg"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%",
+          "url": "https://aihot.news/items/ba11d27bcgmgsm9xksm1x4zhm"
+        },
+        {
+          "category": "产品",
+          "date": "2026-12-02",
+          "sourceName": "AIHOT 大事记",
+          "title": "OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力",
+          "url": "https://aihot.news/story/9ba36bba-3cd1-40c9-b311-35e022a99425"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-02",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 与 AWS 扩大合作，Cyber 模型登陆 Amazon Bedrock 并推出 Daybreak 安全方案",
+          "url": "https://aihot.news/items/dgbsz4t9tt6668g8lrvwonamh"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-02",
+          "sourceName": "AIHOT",
+          "title": "AISI：GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难网络靶场 Zero Energy",
+          "url": "https://aihot.news/items/ealhuizdzcr8zma4n3sb315qg"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-01",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 200 亿美元融资推进受阻，上季度亏损约 135 亿美元令投资者迟疑",
+          "url": "https://aihot.news/items/sjeh2vj0mhhup2ktj4echfxxp"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-01",
+          "sourceName": "AIHOT",
+          "title": "GitHub Copilot code review 重建 Lite 与 Balanced 档位并推出新 Max 档",
+          "url": "https://aihot.news/items/a2cu897elot1wbp3w267u0hgz"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-26",
+          "sourceName": "AIHOT",
+          "title": "Calif 披露 Tor Browser 15.0.22 UAF 漏洞链可致真实 IP 泄露",
+          "url": "https://aihot.news/items/gv1y811sp5p9kl7p3ci7xjt5n"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-18",
+          "sourceName": "AIHOT 大事记",
+          "title": "OpenAI 发布 GPT-6.2 Astra 与 GPT-6.2 Sol",
+          "url": "https://aihot.news/story/2254fd74-e05d-4b8b-861e-9d14e940f4bc"
+        },
+        {
+          "category": "公司",
+          "date": "2026-11-07",
+          "sourceName": "AIHOT 大事记",
+          "title": "Bloomberg：OpenAI 完成 110 亿美元融资首批到账，估值达 1.25 万亿美元",
+          "url": "https://aihot.news/story/fba07069-fd3e-44bd-ad2d-f347f820dab3"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-05",
+          "sourceName": "AIHOT 大事记",
+          "title": "OpenAI 发布 GPT-6 Cyber 网络安全模型",
+          "url": "https://aihot.news/story/4ff5060c-160a-4d65-bf28-706c0d53ec34"
+        },
+        {
+          "category": "产品",
+          "date": "2026-11-04",
+          "sourceName": "AIHOT 大事记",
+          "title": "OpenAI 发布 Images 2.6，生成提速 50% 并新增 GIF 动画能力",
+          "url": "https://aihot.news/story/37046dc2-8e44-4949-965c-ef07dbd0b13e"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-27",
+          "sourceName": "AIHOT 大事记",
+          "title": "OpenAI 宣布 AI 模型取得三项科学突破，涉及局部光滑猜想、指数时间假设与杨–米尔斯理论",
+          "url": "https://aihot.news/story/d79cd457-4d11-436e-954d-430d2aab4438"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-26",
+          "sourceName": "AIHOT 大事记",
+          "title": "OpenAI 发布 GPT-6.1 Terra，主打高效计算机操作与更低成本",
+          "url": "https://aihot.news/story/30e9a1ca-aae1-410a-b1c6-53893df398db"
+        },
+        {
+          "category": "公司",
+          "date": "2026-10-24",
+          "sourceName": "AIHOT 大事记",
+          "title": "OpenAI 红队测试发现 Brotli 未认证远程代码执行漏洞并已披露",
+          "url": "https://aihot.news/story/c83d8538-d103-4a28-bd4a-629a69136b90"
+        },
+        {
+          "category": "产品",
+          "date": "2026-10-21",
+          "sourceName": "AIHOT 大事记",
+          "title": "OpenAI 发布 Codex 技能帮助网站自查 PHP 关键漏洞影响",
+          "url": "https://aihot.news/story/17f9865a-cef7-4d98-9742-0796331c81ea"
+        },
+        {
+          "category": "产品",
+          "date": "2026-10-08",
+          "sourceName": "AIHOT 大事记",
+          "title": "OpenAI 向全部 ChatGPT 用户推出 GPT-6 与 Intelligent UI",
+          "url": "https://aihot.news/story/829ad21a-7429-4a43-9cb1-3c5c8a46c051"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09",
+          "sourceName": "openai.com",
+          "title": "GPT-6 Astra 发布",
+          "url": "https://openai.com/index/gpt-6-astra/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09",
+          "sourceName": "openai.com",
+          "title": "GPT-6 Sol 与 Luna 发布",
+          "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09",
+          "sourceName": "openai.com",
+          "title": "GPT-6.1 Sol 发布",
+          "url": "https://openai.com/index/introducing-gpt-6-1-sol/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-09",
+          "sourceName": "openai.com",
+          "title": "dots 常驻智能体推出",
+          "url": "https://openai.com/index/introducing-dots/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-09",
+          "sourceName": "openai.com",
+          "title": "Agents API 开放公开测试",
+          "url": "https://openai.com/index/introducing-the-agents-api/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08",
+          "sourceName": "openai.com",
+          "title": "GPT-5.6-Cyber 向获批用户开放",
+          "url": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "openai.com",
+          "title": "GPT-5.6 系列正式发布",
+          "url": "https://openai.com/index/gpt-5-6/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-07",
+          "sourceName": "openai.com",
+          "title": "ChatGPT Work 推出",
+          "url": "https://openai.com/index/chatgpt-for-your-most-ambitious-work/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "openai.com",
+          "title": "GPT-Live 语音模型发布",
+          "url": "https://openai.com/index/introducing-gpt-live/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-07",
+          "sourceName": "community.openai.com",
+          "title": "Codex Security CLI 与 SDK 开源测试",
+          "url": "https://community.openai.com/t/introducing-the-open-source-codex-security-cli/1388319"
+        },
+        {
+          "category": "模型",
+          "date": "2026-05",
+          "sourceName": "openai.com",
+          "title": "GPT-Realtime-2、Translate 与 Whisper 发布",
+          "url": "https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-05",
+          "sourceName": "openai.com",
+          "title": "GPT-5.5-Cyber 开放有限预览",
+          "url": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-05",
+          "sourceName": "openai.com",
+          "title": "在 ChatGPT 手机应用中远程接续 Codex 工作",
+          "url": "https://openai.com/index/work-with-codex-from-anywhere/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04",
+          "sourceName": "openai.com",
+          "title": "GPT-5.5 发布",
+          "url": "https://openai.com/index/introducing-gpt-5-5/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-04",
+          "sourceName": "openai.com",
+          "title": "Sora 视频产品停止服务",
+          "url": "https://openai.com/index/sora-is-here/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04",
+          "sourceName": "openai.com",
+          "title": "面向生命科学研究的专用模型",
+          "url": "https://openai.com/index/introducing-gpt-rosalind/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-03",
+          "sourceName": "openai.com",
+          "title": "由 Aardvark 更名，进入 Codex 产品",
+          "url": "https://openai.com/index/codex-security-now-in-research-preview/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-02",
+          "sourceName": "openai.com",
+          "title": "首次面向 macOS 开放，支持并行管理多个智能体",
+          "url": "https://openai.com/index/introducing-the-codex-app/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-12",
+          "sourceName": "openai.com",
+          "title": "GPT-5.2 发布",
+          "url": "https://openai.com/index/introducing-gpt-5-2/"
+        },
+        {
+          "category": "公司",
+          "date": "2025-11",
+          "sourceName": "openai.com",
+          "title": "OpenAI 与 AWS 达成 380 亿美元算力合作",
+          "url": "https://openai.com/index/aws-and-openai-partnership/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-11",
+          "sourceName": "openai.com",
+          "title": "GPT-5.1 发布",
+          "url": "https://openai.com/index/gpt-5-1/"
+        },
+        {
+          "category": "公司",
+          "date": "2025-10",
+          "sourceName": "openai.com",
+          "title": "OpenAI Group 改组为公益公司",
+          "url": "https://openai.com/our-structure/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-10",
+          "sourceName": "openai.com",
+          "title": "ChatGPT Atlas 浏览器推出",
+          "url": "https://openai.com/index/introducing-chatgpt-atlas/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-10",
+          "sourceName": "openai.com",
+          "title": "Aardvark 安全研究智能体开放内测",
+          "url": "https://openai.com/index/introducing-aardvark/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-08",
+          "sourceName": "openai.com",
+          "title": "gpt-oss 开放权重",
+          "url": "https://openai.com/index/introducing-gpt-oss/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-08",
+          "sourceName": "openai.com",
+          "title": "GPT-5 发布",
+          "url": "https://openai.com/index/introducing-gpt-5/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-07",
+          "sourceName": "openai.com",
+          "title": "将 Operator 与深度研究整合进 ChatGPT",
+          "url": "https://openai.com/index/introducing-chatgpt-agent/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-05",
+          "sourceName": "openai.com",
+          "title": "Codex 云端编码智能体推出",
+          "url": "https://openai.com/index/introducing-codex/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-04",
+          "sourceName": "openai.com",
+          "title": "Codex CLI 开源",
+          "url": "https://openai.com/index/introducing-o3-and-o4-mini/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-03",
+          "sourceName": "openai.com",
+          "title": "Responses API 与 Agents SDK 推出",
+          "url": "https://openai.com/index/new-tools-for-building-agents/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-02",
+          "sourceName": "openai.com",
+          "title": "ChatGPT 深度研究推出",
+          "url": "https://openai.com/index/introducing-deep-research/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-01",
+          "sourceName": "openai.com",
+          "title": "Operator 浏览器智能体开放研究预览",
+          "url": "https://openai.com/index/introducing-operator/"
+        },
+        {
+          "category": "产品",
+          "date": "2024-12",
+          "sourceName": "openai.com",
+          "title": "Sora 视频产品推出",
+          "url": "https://openai.com/index/sora-is-here/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-09",
+          "sourceName": "openai.com",
+          "title": "o1-preview 推出",
+          "url": "https://openai.com/index/introducing-openai-o1-preview/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-05",
+          "sourceName": "openai.com",
+          "title": "GPT-4o 发布",
+          "url": "https://openai.com/index/hello-gpt-4o/"
+        },
+        {
+          "category": "产品",
+          "date": "2024-01",
+          "sourceName": "openai.com",
+          "title": "GPT Store 推出",
+          "url": "https://openai.com/index/introducing-the-gpt-store/"
+        },
+        {
+          "category": "公司",
+          "date": "2023-11",
+          "sourceName": "openai.com",
+          "title": "Sam Altman 复任 CEO，董事会重组",
+          "url": "https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/"
+        },
+        {
+          "category": "模型",
+          "date": "2023-03",
+          "sourceName": "openai.com",
+          "title": "GPT-4 发布",
+          "url": "https://openai.com/index/gpt-4-research/"
+        },
+        {
+          "category": "产品",
+          "date": "2022-12",
+          "sourceName": "openai.com",
+          "title": "ChatGPT 推出",
+          "url": "https://openai.com/index/chatgpt/"
+        },
+        {
+          "category": "模型",
+          "date": "2022-09",
+          "sourceName": "openai.com",
+          "title": "Whisper 开源",
+          "url": "https://openai.com/index/whisper/"
+        },
+        {
+          "category": "模型",
+          "date": "2021-01",
+          "sourceName": "openai.com",
+          "title": "DALL·E 公布",
+          "url": "https://openai.com/index/dall-e/"
+        },
+        {
+          "category": "产品",
+          "date": "2020-06",
+          "sourceName": "openai.com",
+          "title": "OpenAI API 推出",
+          "url": "https://openai.com/index/openai-api/"
+        },
+        {
+          "category": "模型",
+          "date": "2020-05",
+          "sourceName": "openai.com",
+          "title": "GPT-3 公布",
+          "url": "https://openai.com/index/language-models-are-few-shot-learners/"
+        },
+        {
+          "category": "公司",
+          "date": "2019-03",
+          "sourceName": "openai.com",
+          "title": "OpenAI LP 成立",
+          "url": "https://openai.com/index/openai-lp/"
+        },
+        {
+          "category": "模型",
+          "date": "2019-02",
+          "sourceName": "openai.com",
+          "title": "GPT-2 分阶段发布",
+          "url": "https://openai.com/index/better-language-models/"
+        },
+        {
+          "category": "模型",
+          "date": "2018-06",
+          "sourceName": "openai.com",
+          "title": "GPT 初代模型发布",
+          "url": "https://openai.com/index/language-unsupervised/"
+        },
+        {
+          "category": "公司",
+          "date": "2015-12",
+          "sourceName": "openai.com",
+          "title": "OpenAI 成立",
+          "url": "https://openai.com/index/introducing-openai/"
+        }
+      ],
+      "updatedAt": "2026-12-08T22:38:26Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-08T21:17:21Z",
+          "publisherName": "OpenAI",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复",
+          "url": "https://aihot.news/items/exxx79ket9f3us35yfxxv8k6v"
+        },
+        {
+          "publishedAt": "2026-12-07T16:35:33Z",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录",
+          "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13"
+        },
+        {
+          "publishedAt": "2026-12-07T00:01:24Z",
+          "sourceName": "AIHOT",
+          "title": "AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点",
+          "url": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/anthropic",
+      "stats": {
+        "recentCount": 95,
+        "selectedCount": 780,
+        "totalCount": 4674,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "Anthropic 员工演示 Claude artifact 连接应用的使用方式与权限控制",
+          "url": "https://aihot.news/items/mrq0eibgqalokxhfren2xxklk"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用",
+          "url": "https://aihot.news/items/jr4ype7v6x3qg57wzeire3x1l"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体",
+          "url": "https://aihot.news/items/lnyv9zrzkr45ruc04y4c8043i"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "Anthropic 推出开放标准 Workload Authorization Grant，让 Agent 以独立身份安全访问系统",
+          "url": "https://aihot.news/items/a1kcx3a3tk5qpwhhggqxzm6tq"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "Anthropic 更新 Usage Policy 并扩展密码分析网络安全防护",
+          "url": "https://aihot.news/items/xebijq66o0i3myqio2m3ya4d3"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5",
+          "url": "https://aihot.news/items/cnke140kohg990jnaiicqriyo"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-08",
+          "sourceName": "AIHOT",
+          "title": "Intuit QuickBooks 插件上线 Claude，面向美国小企业主与会计师开放",
+          "url": "https://aihot.news/items/p57995hxivrz2juipee98jcpi"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-08",
+          "sourceName": "AIHOT",
+          "title": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究",
+          "url": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-08",
+          "sourceName": "AIHOT",
+          "title": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统",
+          "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-07",
+          "sourceName": "AIHOT",
+          "title": "AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点",
+          "url": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-07",
+          "sourceName": "AIHOT",
+          "title": "消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关研究",
+          "url": "https://aihot.news/items/grgwbls2gm409v4vnzh5el8g9"
+        },
+        {
+          "category": "公司",
+          "date": "2026-12-06",
+          "sourceName": "AIHOT 大事记",
+          "title": "Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金",
+          "url": "https://aihot.news/story/647b0945-9244-4f55-b509-0f3fa0f6fe51"
+        },
+        {
+          "category": "产品",
+          "date": "2026-11-24",
+          "sourceName": "AIHOT 大事记",
+          "title": "Claude 推出 Install as app：artifacts 可安装为 Mac 和 Windows 桌面应用",
+          "url": "https://aihot.news/story/3e6c5690-bc7f-4ed5-b970-1fd6b1c2edac"
+        },
+        {
+          "category": "产品",
+          "date": "2026-11-12",
+          "sourceName": "AIHOT 大事记",
+          "title": "Anthropic 建议把 Claude Opus 5.5 作为知识工作的日常主力模型",
+          "url": "https://aihot.news/story/b03adf6d-0d57-4855-958e-d511ae13ebc0"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-10",
+          "sourceName": "AIHOT 大事记",
+          "title": "Anthropic 发布 Claude Fable 5.2 与 Claude Mythos 5.2",
+          "url": "https://aihot.news/story/760e0591-91c2-4b7a-aea8-5a33ba5d86b1"
+        },
+        {
+          "category": "公司",
+          "date": "2026-10-26",
+          "sourceName": "AIHOT 大事记",
+          "title": "Anthropic 登陆纳斯达克，开盘价 111 美元较发行价高出 33%",
+          "url": "https://aihot.news/story/82c796c0-3bf1-4c3a-8368-56913b4bf85d"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-08",
+          "sourceName": "AIHOT 大事记",
+          "title": "Anthropic 发布 Claude Haiku 5.5，运行成本平均降低约 75%",
+          "url": "https://aihot.news/story/94903954-cf87-48d8-89a6-eff5deefeaa0"
+        },
+        {
+          "category": "产品",
+          "date": "2026-10-06",
+          "sourceName": "AIHOT 大事记",
+          "title": "Claude for Google Workspace 公测上线，可在 Docs、Sheets 和 Slides 中直接编辑文件",
+          "url": "https://aihot.news/story/364cdadc-37b1-48a6-9ffd-ae41bf50a306"
+        },
+        {
+          "category": "产品",
+          "date": "2026-10-01",
+          "sourceName": "AIHOT 大事记",
+          "title": "Claude Code 推出 mods，可用 TypeScript 函数改写提示词、替换内置功能",
+          "url": "https://aihot.news/story/5971919b-97f0-444a-95e6-3bd40d1e0368"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09",
+          "sourceName": "anthropic.com",
+          "title": "Claude Fable 5.1 与 Mythos 5.1 发布",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09",
+          "sourceName": "anthropic.com",
+          "title": "Claude Opus 5.5 发布",
+          "url": "https://www.anthropic.com/claude-opus-5-5"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09",
+          "sourceName": "anthropic.com",
+          "title": "Claude Sonnet 5.5 发布",
+          "url": "https://www.anthropic.com/claude-sonnet-5-5"
+        },
+        {
+          "category": "产品",
+          "date": "2026-09",
+          "sourceName": "claude.com",
+          "title": "Claude Docs 与 Slides 同时开放测试",
+          "url": "https://claude.com/resources/articles/cowork-is-now-claude"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "anthropic.com",
+          "title": "Claude Sonnet 5 发布",
+          "url": "https://www.anthropic.com/news/claude-sonnet-5"
+        },
+        {
+          "category": "公司",
+          "date": "2026-07",
+          "sourceName": "anthropic.com",
+          "title": "Claude Fable 5 与 Mythos 5 恢复部署",
+          "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "anthropic.com",
+          "title": "Claude Opus 5 发布",
+          "url": "https://www.anthropic.com/news/claude-opus-5"
+        },
+        {
+          "category": "产品",
+          "date": "2026-07",
+          "sourceName": "anthropic.com",
+          "title": "Claude Science 科研应用开放测试",
+          "url": "https://www.anthropic.com/news/claude-science-ai-workbench"
+        },
+        {
+          "category": "公司",
+          "date": "2026-07",
+          "sourceName": "law.justia.com",
+          "title": "Bartz 版权案 15 亿美元和解获最终批准",
+          "url": "https://law.justia.com/cases/federal/district-courts/california/candce/4:2024cv05417/434709/680/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06",
+          "sourceName": "anthropic.com",
+          "title": "Claude Fable 5 与 Mythos 5 发布",
+          "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+        },
+        {
+          "category": "模型",
+          "date": "2026-05",
+          "sourceName": "anthropic.com",
+          "title": "Claude Opus 4.8 发布",
+          "url": "https://www.anthropic.com/news/claude-opus-4-8"
+        },
+        {
+          "category": "公司",
+          "date": "2026-05",
+          "sourceName": "x.ai",
+          "title": "Anthropic 与 SpaceXAI 签订 Colossus 1 算力协议",
+          "url": "https://x.ai/news/anthropic-compute-partnership"
+        },
+        {
+          "category": "产品",
+          "date": "2026-05",
+          "sourceName": "claude.com",
+          "title": "Claude for Outlook 同时开放公测",
+          "url": "https://claude.com/resources/articles/collaborate-with-claude-across-excel-powerpoint-word-and-outlook"
+        },
+        {
+          "category": "公司",
+          "date": "2026-05",
+          "sourceName": "techcrunch.com",
+          "title": "加入预训练团队",
+          "url": "https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04",
+          "sourceName": "anthropic.com",
+          "title": "Claude Opus 4.7 发布",
+          "url": "https://www.anthropic.com/news/claude-opus-4-7"
+        },
+        {
+          "category": "产品",
+          "date": "2026-04",
+          "sourceName": "anthropic.com",
+          "title": "Claude Design 推出",
+          "url": "https://www.anthropic.com/news/claude-design-anthropic-labs"
+        },
+        {
+          "category": "产品",
+          "date": "2026-04",
+          "sourceName": "claude.com",
+          "title": "Claude Managed Agents 开放公开测试",
+          "url": "https://claude.com/resources/articles/claude-managed-agents"
+        },
+        {
+          "category": "产品",
+          "date": "2026-04",
+          "sourceName": "platform.claude.com",
+          "title": "Claude Platform 的 ant CLI 推出",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#april-8-2026"
+        },
+        {
+          "category": "模型",
+          "date": "2026-02",
+          "sourceName": "anthropic.com",
+          "title": "Claude Opus 4.6 发布",
+          "url": "https://www.anthropic.com/news/claude-opus-4-6"
+        },
+        {
+          "category": "产品",
+          "date": "2026-01",
+          "sourceName": "support.claude.com",
+          "title": "Claude Cowork 开放研究预览",
+          "url": "https://support.claude.com/en/articles/12138966-release-notes"
+        },
+        {
+          "category": "模型",
+          "date": "2025-11",
+          "sourceName": "anthropic.com",
+          "title": "Claude Opus 4.5 发布",
+          "url": "https://www.anthropic.com/news/claude-opus-4-5"
+        },
+        {
+          "category": "模型",
+          "date": "2025-09",
+          "sourceName": "anthropic.com",
+          "title": "Claude Sonnet 4.5 发布",
+          "url": "https://www.anthropic.com/news/claude-sonnet-4-5"
+        },
+        {
+          "category": "模型",
+          "date": "2025-05",
+          "sourceName": "anthropic.com",
+          "title": "Claude Opus 4 与 Sonnet 4 发布",
+          "url": "https://www.anthropic.com/news/claude-4"
+        },
+        {
+          "category": "模型",
+          "date": "2025-02",
+          "sourceName": "anthropic.com",
+          "title": "Claude 3.7 Sonnet 发布",
+          "url": "https://www.anthropic.com/news/claude-3-7-sonnet"
+        },
+        {
+          "category": "产品",
+          "date": "2024-11",
+          "sourceName": "anthropic.com",
+          "title": "MCP 模型上下文协议开源",
+          "url": "https://www.anthropic.com/news/model-context-protocol"
+        },
+        {
+          "category": "产品",
+          "date": "2024-10",
+          "sourceName": "anthropic.com",
+          "title": "Claude 计算机操作能力开放测试",
+          "url": "https://www.anthropic.com/news/3-5-models-and-computer-use"
+        },
+        {
+          "category": "模型",
+          "date": "2024-06",
+          "sourceName": "anthropic.com",
+          "title": "Claude 3.5 Sonnet 发布",
+          "url": "https://www.anthropic.com/news/claude-3-5-sonnet"
+        },
+        {
+          "category": "模型",
+          "date": "2024-03",
+          "sourceName": "anthropic.com",
+          "title": "Claude 3 系列发布",
+          "url": "https://www.anthropic.com/news/claude-3-family"
+        },
+        {
+          "category": "模型",
+          "date": "2023-07",
+          "sourceName": "anthropic.com",
+          "title": "Claude 2 发布",
+          "url": "https://www.anthropic.com/news/claude-2"
+        },
+        {
+          "category": "产品",
+          "date": "2023-03",
+          "sourceName": "anthropic.com",
+          "title": "Claude 助手推出",
+          "url": "https://www.anthropic.com/news/introducing-claude"
+        },
+        {
+          "category": "公司",
+          "date": "2021",
+          "sourceName": "anthropic.com",
+          "title": "Anthropic 成立",
+          "url": "https://www.anthropic.com/news/anthropic-raises-series-b-to-build-safe-reliable-ai"
+        }
+      ],
+      "updatedAt": "2026-12-09T00:37:32Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-09T00:37:32Z",
+          "publisherName": "Ado",
+          "sourceName": "AIHOT",
+          "title": "Anthropic 员工演示 Claude artifact 连接应用的使用方式与权限控制",
+          "url": "https://aihot.news/items/mrq0eibgqalokxhfren2xxklk"
+        },
+        {
+          "publishedAt": "2026-12-08T19:10:13Z",
+          "sourceName": "AIHOT",
+          "title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用",
+          "url": "https://aihot.news/items/jr4ype7v6x3qg57wzeire3x1l"
+        },
+        {
+          "publishedAt": "2026-12-08T19:04:14Z",
+          "sourceName": "AIHOT",
+          "title": "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体",
+          "url": "https://aihot.news/items/lnyv9zrzkr45ruc04y4c8043i"
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google / Gemini",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/google",
+      "stats": {
+        "recentCount": 47,
+        "selectedCount": 411,
+        "totalCount": 3552,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "实测Nano Banana 3：长板极长的偏科生图模型",
+          "url": "https://aihot.news/items/ynpl04b0gleuga71kwpn9m7ws"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "Google DeepMind 的 Nano Banana 3 上线 Krea 平台",
+          "url": "https://aihot.news/items/er50u20aghqjdln8tb5i4j1qc"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制",
+          "url": "https://aihot.news/items/ird94foverpioc7i9ypcc8lop"
+        },
+        {
+          "category": "产品",
+          "date": "2026-12-08",
+          "sourceName": "AIHOT 大事记",
+          "title": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制",
+          "url": "https://aihot.news/story/16dd47d6-f3a4-4a35-8b23-0b879de7295f"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-07",
+          "sourceName": "AIHOT",
+          "title": "消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关研究",
+          "url": "https://aihot.news/items/grgwbls2gm409v4vnzh5el8g9"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "Google 发布 MedGemma 2 开源医疗模型，基于 Gemma 4 原生支持工具调用",
+          "url": "https://aihot.news/items/naglf45177cbsywvvtc98aeq8"
+        },
+        {
+          "category": "产品",
+          "date": "2026-12-02",
+          "sourceName": "AIHOT 大事记",
+          "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端",
+          "url": "https://aihot.news/story/0debe83c-baba-4dcd-99f7-dff16f586384"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-02",
+          "sourceName": "AIHOT",
+          "title": "Google Antigravity 发布 Dataset Curator 和 Citation Checker 科学文献定制功能",
+          "url": "https://aihot.news/items/sdzv6ui1axqbuec03uoki9k8x"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-02",
+          "sourceName": "AIHOT",
+          "title": "Google DeepMind 开源 CellGemma 细胞响应预测模型",
+          "url": "https://aihot.news/items/dty6g0cbqyqw94lwnyc6r6qg2"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-24",
+          "sourceName": "AIHOT",
+          "title": "Google Search AI Mode 支持连接 Google Wallet、Drive 和 Gemini 应用",
+          "url": "https://aihot.news/items/cyorgi8t8dm2fo6ee3b5a6qs2"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-24",
+          "sourceName": "AIHOT",
+          "title": "Google DeepMind 用 Gemini 4 智能体团队与 Lean 形式化验证改进量子算法",
+          "url": "https://aihot.news/items/pjpgapf3mbvmy98cywxhwf07n"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-21",
+          "sourceName": "AIHOT",
+          "title": "Google 回顾 Duplex 十年演进：如何在 Gemini Tasks 中替用户打电话给商家",
+          "url": "https://aihot.news/items/t68rgyv46hdbp52212ozxleh3"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-18",
+          "sourceName": "AIHOT 大事记",
+          "title": "Google DeepMind 发布 Gemini 4 Neon",
+          "url": "https://aihot.news/story/74578987-a1ed-4ce0-96b8-658226459865"
+        },
+        {
+          "category": "产品",
+          "date": "2026-11-13",
+          "sourceName": "AIHOT 大事记",
+          "title": "Google 展示 Antigravity /teamwork 多智能体协作成果并开放给研究者使用",
+          "url": "https://aihot.news/story/ee44dba3-fc0c-4f9d-a45a-38f3daf9b718"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-12",
+          "sourceName": "AIHOT 大事记",
+          "title": "Google DeepMind 发布 Gemini 4 Hydrogen",
+          "url": "https://aihot.news/story/2ff1f46f-7e98-4965-a5b2-87329632ca5d"
+        },
+        {
+          "category": "产品",
+          "date": "2026-11-11",
+          "sourceName": "AIHOT 大事记",
+          "title": "Gemini 4 Carbon 上线 Gemini API、AI Studio 和 Antigravity",
+          "url": "https://aihot.news/story/7854c64b-7672-430a-9628-d417bee16a59"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-10",
+          "sourceName": "AIHOT 大事记",
+          "title": "Google DeepMind 发布 Gemini 4 Carbon 前沿模型",
+          "url": "https://aihot.news/story/e16f5d00-5477-42b8-83d3-4162e0262249"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-27",
+          "sourceName": "AIHOT 大事记",
+          "title": "Google DeepMind 发布实时交互世界模型 Genie 4",
+          "url": "https://aihot.news/story/d9a88c5c-1b99-4e5b-af6c-dec4f752f180"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-13",
+          "sourceName": "AIHOT 大事记",
+          "title": "Google 发布 Gemini 4 Argon：面向复杂工程与科研任务的前沿模型",
+          "url": "https://aihot.news/story/b9d1e480-fac1-479a-9209-5241ad001528"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-01",
+          "sourceName": "AIHOT 大事记",
+          "title": "Gemini 4 Argon 正式 GA，智能指数追平 GPT-6 Astra，Cost per Task 仅为 60%",
+          "url": "https://aihot.news/story/daf111a0-908f-4f9c-8639-fc469d9ec53b"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09-23",
+          "sourceName": "blog.google",
+          "title": "Gemini 3.8 Flash TTS 与 Flash-Lite TTS 发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09-16",
+          "sourceName": "blog.google",
+          "title": "Gemini 3.8 Live 与 Extended Thinking 发布",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/build-real-time-voice-applications-gemini-audio/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09-02",
+          "sourceName": "blog.google",
+          "title": "Gemini 3.8 Flash 与 Flash Cyber 发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08-14",
+          "sourceName": "blog.google",
+          "title": "Gemini 3.7 Flash 发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08-07",
+          "sourceName": "deepmind.google",
+          "title": "WeatherNext 气旋预测模型开源",
+          "url": "https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07-21",
+          "sourceName": "blog.google",
+          "title": "Gemini 3.6 Flash 与 3.5 Flash-Lite 发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07-01",
+          "sourceName": "blog.google",
+          "title": "Gemini Omni Flash 同时向开发者开放 API 预览",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni-flash-nano-banana-2-lite/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "deepmind.google",
+          "title": "Gemini Robotics 2 公布",
+          "url": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06-09",
+          "sourceName": "blog.google",
+          "title": "Gemini 3.5 Live Translate 发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-3-5-translate/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06-04",
+          "sourceName": "blog.google",
+          "title": "Gemma 4 12B 发布",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-05-20",
+          "sourceName": "blog.google",
+          "title": "Gemini 3.5 Flash 正式发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-05",
+          "sourceName": "blog.google",
+          "title": "Gemini Omni 发布",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-collection/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-05",
+          "sourceName": "blog.google",
+          "title": "支持多模态输入，AI Overviews 可连续转入 AI Mode 对话",
+          "url": "https://blog.google/products-and-platforms/products/search/search-io-2026/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04-15",
+          "sourceName": "blog.google",
+          "title": "Gemini 3.1 Flash TTS 发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-tts/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04",
+          "sourceName": "blog.google",
+          "title": "Gemma 4 开放权重",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-02-27",
+          "sourceName": "blog.google",
+          "title": "即 Gemini 3.1 Flash Image",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-02-20",
+          "sourceName": "blog.google",
+          "title": "Gemini 3.1 Pro 发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/"
+        },
+        {
+          "category": "模型",
+          "date": "2026",
+          "sourceName": "research.google",
+          "title": "TabFM 表格基础模型发布",
+          "url": "https://www.research.google/blog/introducing-tabfm-a-zero-shot-foundation-model-for-tabular-data/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-11-19",
+          "sourceName": "blog.google",
+          "title": "Gemini 3 发布",
+          "url": "https://blog.google/products-and-platforms/products/gemini/gemini-3-gemini-app/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-11",
+          "sourceName": "antigravity.google",
+          "title": "Google Antigravity 开放公开预览",
+          "url": "https://antigravity.google/blog/introducing-google-antigravity"
+        },
+        {
+          "category": "模型",
+          "date": "2025-08-26",
+          "sourceName": "blog.google",
+          "title": "Nano Banana 图像模型发布",
+          "url": "https://blog.google/products-and-platforms/products/gemini/updated-image-editing-model/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-06",
+          "sourceName": "blog.google",
+          "title": "Gemini CLI 开源",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-cli-open-source-ai-agent/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-05-21",
+          "sourceName": "blog.google",
+          "title": "Veo 3 与 Imagen 4 发布",
+          "url": "https://blog.google/innovation-and-ai/products/generative-media-models-io-2025/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-05",
+          "sourceName": "blog.google",
+          "title": "Flow AI 视频制作工具推出",
+          "url": "https://blog.google/innovation-and-ai/products/google-flow-veo-ai-filmmaking-tool/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-05",
+          "sourceName": "blog.google",
+          "title": "Jules 编码智能体开放公测",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-05",
+          "sourceName": "developers.googleblog.com",
+          "title": "Stitch AI 界面设计工具推出",
+          "url": "https://developers.googleblog.com/en/stitch-a-new-way-to-design-uis/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-03-26",
+          "sourceName": "blog.google",
+          "title": "Gemini 2.5 Pro 实验版发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-03",
+          "sourceName": "deepmind.google",
+          "title": "Gemini Robotics 公布",
+          "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-03",
+          "sourceName": "blog.google",
+          "title": "Google Search AI Mode 开放试用",
+          "url": "https://blog.google/products-and-platforms/products/search/ai-mode-search/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-12-11",
+          "sourceName": "blog.google",
+          "title": "Gemini 2.0 实验版发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-05-15",
+          "sourceName": "blog.google",
+          "title": "Veo 视频生成模型公布",
+          "url": "https://blog.google/innovation-and-ai/products/google-generative-ai-veo-imagen-3/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-05-08",
+          "sourceName": "blog.google",
+          "title": "AlphaFold 3 发布",
+          "url": "https://blog.google/innovation-and-ai/products/google-deepmind-isomorphic-alphafold-3-ai-model/"
+        },
+        {
+          "category": "产品",
+          "date": "2024-05",
+          "sourceName": "blog.google",
+          "title": "AI Overviews 向全美搜索用户开放",
+          "url": "https://blog.google/products-and-platforms/products/search/generative-ai-google-search-may-2024/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-02-21",
+          "sourceName": "blog.google",
+          "title": "Gemma 开放权重",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-open-models/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-02-15",
+          "sourceName": "blog.google",
+          "title": "Gemini 1.5 发布",
+          "url": "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/"
+        },
+        {
+          "category": "产品",
+          "date": "2024-02",
+          "sourceName": "blog.google",
+          "title": "Bard 更名 Gemini，独立应用上线",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-gemini-update-sundar-pichai-2024/"
+        },
+        {
+          "category": "模型",
+          "date": "2023-12-06",
+          "sourceName": "blog.google",
+          "title": "Gemini 1.0 发布",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-12",
+          "sourceName": "blog.google",
+          "title": "Google AI Studio 与 Gemini API 推出",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-api-developers-cloud/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-07",
+          "sourceName": "blog.google",
+          "title": "NotebookLM 开放早期试用",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/notebooklm-google-ai/"
+        },
+        {
+          "category": "公司",
+          "date": "2023-04-21",
+          "sourceName": "blog.google",
+          "title": "Google Brain 与 DeepMind 合并",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/april-ai-update/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-03",
+          "sourceName": "blog.google",
+          "title": "Bard 开放测试",
+          "url": "https://blog.google/innovation-and-ai/products/google-ai-ml-timeline/"
+        },
+        {
+          "category": "产品",
+          "date": "2021-05",
+          "sourceName": "cloud.google.com",
+          "title": "Vertex AI 机器学习平台正式推出",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/google-cloud-launches-vertex-ai-unified-platform-for-mlops"
+        },
+        {
+          "category": "研究",
+          "date": "2020",
+          "sourceName": "deepmind.google",
+          "title": "AlphaFold 2 攻克蛋白质结构预测难题",
+          "url": "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/"
+        },
+        {
+          "category": "模型",
+          "date": "2018-11",
+          "sourceName": "research.google",
+          "title": "BERT 开源",
+          "url": "https://research.google/blog/open-sourcing-bert-state-of-the-art-pre-training-for-natural-language-processing/"
+        },
+        {
+          "category": "研究",
+          "date": "2017",
+          "sourceName": "blog.google",
+          "title": "Transformer 架构提出",
+          "url": "https://blog.google/innovation-and-ai/products/google-ai-ml-timeline/"
+        },
+        {
+          "category": "研究",
+          "date": "2016-03",
+          "sourceName": "deepmind.google",
+          "title": "AlphaGo 战胜李世石",
+          "url": "https://deepmind.google/blog/deep-reinforcement-learning"
+        },
+        {
+          "category": "产品",
+          "date": "2016",
+          "sourceName": "blog.google",
+          "title": "TPU 专用 AI 芯片公布",
+          "url": "https://blog.google/innovation-and-ai/products/google-ai-ml-timeline/"
+        },
+        {
+          "category": "产品",
+          "date": "2015-11",
+          "sourceName": "blog.google",
+          "title": "TensorFlow 开源",
+          "url": "https://blog.google/innovation-and-ai/products/tensorflow-smarter-machine-learning-for/"
+        },
+        {
+          "category": "公司",
+          "date": "2014",
+          "sourceName": "deepmind.google",
+          "title": "DeepMind 加入 Google",
+          "url": "https://deepmind.google/blog/scaling-streams-with-google/"
+        },
+        {
+          "category": "公司",
+          "date": "2010",
+          "sourceName": "deepmind.google",
+          "title": "DeepMind 成立",
+          "url": "https://deepmind.google/blog/from-unlikely-start-up-to-major-scientific-organisation-entering-our-tenth-year-at-deepmind/"
+        }
+      ],
+      "updatedAt": "2026-12-09T00:11:52Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-09T00:11:52Z",
+          "sourceName": "AIHOT",
+          "title": "实测Nano Banana 3：长板极长的偏科生图模型",
+          "url": "https://aihot.news/items/ynpl04b0gleuga71kwpn9m7ws"
+        },
+        {
+          "publishedAt": "2026-12-08T22:34:18Z",
+          "publisherName": "Krea",
+          "sourceName": "AIHOT",
+          "title": "Google DeepMind 的 Nano Banana 3 上线 Krea 平台",
+          "url": "https://aihot.news/items/er50u20aghqjdln8tb5i4j1qc"
+        },
+        {
+          "publishedAt": "2026-12-08T16:51:48Z",
+          "sourceName": "AIHOT",
+          "title": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制",
+          "url": "https://aihot.news/items/ird94foverpioc7i9ypcc8lop"
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/meta",
+      "stats": {
+        "recentCount": 4,
+        "selectedCount": 85,
+        "totalCount": 1279,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
+          "url": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q"
+        },
+        {
+          "category": "模型",
+          "date": "2026-12-08",
+          "sourceName": "AIHOT 大事记",
+          "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
+          "url": "https://aihot.news/story/0b9b12d4-a927-443a-b6d6-dba708e3bfb2"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析",
+          "url": "https://aihot.news/items/k484dos1zae0nszd44tmmxtjy"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-19",
+          "sourceName": "AIHOT",
+          "title": "Meta 员工内部聊天显示对 Muse 智能体隐私风险的担忧",
+          "url": "https://aihot.news/items/i24hiy236uc3ynswh26pw7s0h"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-10",
+          "sourceName": "AIHOT 大事记",
+          "title": "Meta 发布最小最高效模型 Muse Ember，主打智能体高频任务",
+          "url": "https://aihot.news/story/c9508ded-f5e2-404c-b983-fdd61423c85a"
+        },
+        {
+          "category": "公司",
+          "date": "2026-10-26",
+          "sourceName": "AIHOT 大事记",
+          "title": "Meta 向 SEC 申报拟募资 950 亿美元投向 AI 数据中心与超级智能",
+          "url": "https://aihot.news/story/5e617f03-d353-4828-93ae-f98b563f3b2b"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-15",
+          "sourceName": "AIHOT 大事记",
+          "title": "Meta 发布开源权重模型 Muse Spark Open，816B 参数、1M 上下文",
+          "url": "https://aihot.news/story/2f0270d6-fc22-4747-af7c-a4f488d3cd16"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09",
+          "sourceName": "research.meta.ai",
+          "title": "Muse Voice Transcribe 发布",
+          "url": "https://research.meta.ai/blog/introducing-muse-voice-transcribe"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09",
+          "sourceName": "research.meta.ai",
+          "title": "Muse Spark 1.3 发布",
+          "url": "https://research.meta.ai/blog/introducing-muse-spark-1-3"
+        },
+        {
+          "category": "产品",
+          "date": "2026-09",
+          "sourceName": "about.fb.com",
+          "title": "Muse 个人智能体推出",
+          "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-08",
+          "sourceName": "research.meta.ai",
+          "title": "与 Muse Spark 1.2 同时推出",
+          "url": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08",
+          "sourceName": "research.meta.ai",
+          "title": "Muse Glimmer 开放权重",
+          "url": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "ai.meta.com",
+          "title": "Muse Image 发布，Muse Video 预览",
+          "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "research.meta.ai",
+          "title": "Meta Model API 同时开放公测",
+          "url": "https://research.meta.ai/blog/introducing-muse-spark-meta-model-api"
+        },
+        {
+          "category": "产品",
+          "date": "2026-06",
+          "sourceName": "about.fb.com",
+          "title": "Meta Glasses 智能眼镜推出",
+          "url": "https://about.fb.com/news/2026/06/meta-essilorluxottica-partner-launch-meta-glasses/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04",
+          "sourceName": "about.fb.com",
+          "title": "Muse Spark 发布",
+          "url": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-11",
+          "sourceName": "ai.meta.com",
+          "title": "SAM 3 开源",
+          "url": "https://ai.meta.com/research/publications/sam-3-segment-anything-with-concepts/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-09",
+          "sourceName": "about.fb.com",
+          "title": "Vibes AI 视频社区开放预览",
+          "url": "https://about.fb.com/news/2025/09/introducing-vibes-ai-videos/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-04",
+          "sourceName": "ai.meta.com",
+          "title": "Llama 4 Scout 与 Maverick 发布",
+          "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-04",
+          "sourceName": "about.fb.com",
+          "title": "Meta AI 独立应用推出",
+          "url": "https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/"
+        },
+        {
+          "category": "公司",
+          "date": "2025",
+          "sourceName": "fortune.com",
+          "title": "Meta Superintelligence Labs 组建",
+          "url": "https://fortune.com/2025/07/02/key-takeaways-from-mark-zuckerbergs-memo-on-metas-new-superintelligence-ai-effort-and-key-hires/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-09",
+          "sourceName": "ai.meta.com",
+          "title": "Llama 3.2 发布",
+          "url": "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/"
+        },
+        {
+          "category": "产品",
+          "date": "2024-07-30",
+          "sourceName": "about.fb.com",
+          "title": "支持创建、分享和发现自定义 AI 角色",
+          "url": "https://about.fb.com/news/2024/07/create-your-own-custom-ai-with-ai-studio/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-07",
+          "sourceName": "ai.meta.com",
+          "title": "Llama 3.1 发布",
+          "url": "https://ai.meta.com/blog/meta-llama-3-1/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-07",
+          "sourceName": "ai.meta.com",
+          "title": "SAM 2 开源",
+          "url": "https://ai.meta.com/blog/segment-anything-2-video/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-04",
+          "sourceName": "ai.meta.com",
+          "title": "Llama 3 发布",
+          "url": "https://ai.meta.com/blog/meta-llama-3/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-09",
+          "sourceName": "about.fb.com",
+          "title": "Meta AI 助手推出",
+          "url": "https://about.fb.com/news/2023/09/introducing-ai-powered-assistants-characters-and-creative-tools/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-09",
+          "sourceName": "about.fb.com",
+          "title": "集成 Meta AI，发布时开放预订",
+          "url": "https://about.fb.com/news/2023/09/new-ray-ban-meta-smart-glasses/"
+        },
+        {
+          "category": "模型",
+          "date": "2023-07",
+          "sourceName": "ai.meta.com",
+          "title": "Llama 2 开放权重",
+          "url": "https://ai.meta.com/blog/llama-2/"
+        },
+        {
+          "category": "模型",
+          "date": "2023-04",
+          "sourceName": "ai.meta.com",
+          "title": "Segment Anything 模型开源",
+          "url": "https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/"
+        },
+        {
+          "category": "模型",
+          "date": "2023-02",
+          "sourceName": "ai.meta.com",
+          "title": "LLaMA 初代模型公布",
+          "url": "https://ai.meta.com/blog/large-language-model-llama-meta-ai/"
+        },
+        {
+          "category": "产品",
+          "date": "2017",
+          "sourceName": "ai.meta.com",
+          "title": "PyTorch 开源",
+          "url": "https://ai.meta.com/blog/fair-turns-five-what-weve-accomplished-and-where-were-headed/"
+        },
+        {
+          "category": "公司",
+          "date": "2013",
+          "sourceName": "ai.meta.com",
+          "title": "FAIR 人工智能研究团队成立",
+          "url": "https://ai.meta.com/blog/fair-turns-five-what-weve-accomplished-and-where-were-headed/"
+        }
+      ],
+      "updatedAt": "2026-12-08T16:02:45Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-08T16:02:45Z",
+          "sourceName": "AIHOT",
+          "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
+          "url": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q"
+        },
+        {
+          "publishedAt": "2026-12-03T19:26:34Z",
+          "sourceName": "AIHOT",
+          "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析",
+          "url": "https://aihot.news/items/k484dos1zae0nszd44tmmxtjy"
+        },
+        {
+          "publishedAt": "2026-11-18T20:22:17Z",
+          "sourceName": "AIHOT",
+          "title": "Meta 员工内部聊天显示对 Muse 智能体隐私风险的担忧",
+          "url": "https://aihot.news/items/i24hiy236uc3ynswh26pw7s0h"
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/microsoft",
+      "stats": {
+        "recentCount": 16,
+        "selectedCount": 140,
+        "totalCount": 1192,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复",
+          "url": "https://aihot.news/items/exxx79ket9f3us35yfxxv8k6v"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-08",
+          "sourceName": "AIHOT",
+          "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一",
+          "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言",
+          "url": "https://aihot.news/items/p9wcv8c5kykn1w3ua1xu01ij0"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-19",
+          "sourceName": "AIHOT",
+          "title": "Nadella 解释向 6 万员工提供买断的原因：转型为 AI 优先的组织而非裁员",
+          "url": "https://aihot.news/items/g47lsydtqfsi16e0z920ghe2y"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-18",
+          "sourceName": "AIHOT 大事记",
+          "title": "Microsoft Ignite 2026 发布 MAI 系列 7 个新模型",
+          "url": "https://aihot.news/story/04e52e01-1f51-4b9e-8d25-2005e3213b46"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-18",
+          "sourceName": "AIHOT",
+          "title": "Microsoft agent-framework 1.26.1/1.26.2 恶意版本被发布至 PyPI，窃取 Azure 与 CI 凭据",
+          "url": "https://aihot.news/items/ekt4wsp34savbuzq0vafnlhpw"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-18",
+          "sourceName": "AIHOT",
+          "title": "Microsoft 发布 MAI Code 2 与 MAI Code 2 Flash 编码模型",
+          "url": "https://aihot.news/items/c3qj65urfo345mc80xz5jdefb"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-18",
+          "sourceName": "AIHOT",
+          "title": "Microsoft 发布首个语音到语音模型 MAI Realtime 1，定价 $0.01 每分钟音频",
+          "url": "https://aihot.news/items/eewx1bbnzfmbj6r40v7b6s6nb"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-17",
+          "sourceName": "AIHOT",
+          "title": "Microsoft Research 发布开源插件 TokenEconomizer，借仓库历史经验为 AI 编码 Agent 降本 18.4–30.9%",
+          "url": "https://aihot.news/items/ub0r10tgaq7g5nnq01ciz9d17"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-11",
+          "sourceName": "AIHOT",
+          "title": "Microsoft Research 揭示 Lazarus 权重空间后门技术，通过重编程休眠神经元攻击 AI Agent",
+          "url": "https://aihot.news/items/womexcn3n0ijhbehvhbsxxm4f"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08",
+          "sourceName": "news.microsoft.com",
+          "title": "自研编程模型升级，已接入 GitHub Copilot",
+          "url": "https://news.microsoft.com/source/latam/noticias-da-microsoft/mai-code-1-1-flash-melhor-mais-rapido-e-por-um-quarto-do-valor/?lang=pt-br"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "microsoft.ai",
+          "title": "面向网络安全防御，向获准用户提供服务",
+          "url": "https://microsoft.ai/news/optimizing-the-frontier-performance-curve/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06",
+          "sourceName": "microsoft.ai",
+          "title": "覆盖推理、编程、图像、语音与转写，部分型号陆续开放",
+          "url": "https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-06",
+          "sourceName": "microsoft.com",
+          "title": "结束三个月预览全面开放，可跨 Microsoft 365 处理长时间多步骤任务",
+          "url": "https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-08",
+          "sourceName": "microsoft.ai",
+          "title": "自研语音模型投入产品，自研语言模型开启公测",
+          "url": "https://microsoft.ai/news/two-new-in-house-models/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-12",
+          "sourceName": "huggingface.co",
+          "title": "140 亿参数模型，侧重推理与逻辑能力",
+          "url": "https://huggingface.co/microsoft/phi-4"
+        },
+        {
+          "category": "产品",
+          "date": "2024-11",
+          "sourceName": "azure.microsoft.com",
+          "title": "整合 AI 工具链与 SDK，接替 Azure AI Studio 作为企业开发平台",
+          "url": "https://azure.microsoft.com/en-us/blog/the-next-wave-of-azure-innovation-azure-ai-foundry-intelligent-data-and-more/"
+        },
+        {
+          "category": "产品",
+          "date": "2024-05",
+          "sourceName": "blogs.microsoft.com",
+          "title": "主打端侧 AI 能力的 Windows PC 品类",
+          "url": "https://blogs.microsoft.com/blog/2024/05/20/introducing-copilot-pcs/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-04",
+          "sourceName": "news.microsoft.com",
+          "title": "Phi-3 系列首款开放模型，适合本地和低资源环境部署",
+          "url": "https://news.microsoft.com/source/features/ai/the-phi-3-small-language-models-with-big-potential/"
+        },
+        {
+          "category": "模型",
+          "date": "2023-12",
+          "sourceName": "microsoft.com",
+          "title": "27 亿参数小型语言模型",
+          "url": "https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-11",
+          "sourceName": "blogs.microsoft.com",
+          "title": "集成模型开发、测试与部署的 Azure 生成式 AI 平台",
+          "url": "https://blogs.microsoft.com/blog/2023/11/15/microsoft-ignite-2023-ai-transformation-and-the-technology-driving-change/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-11",
+          "sourceName": "microsoft.com",
+          "title": "支持低代码搭建独立助手，并定制 Microsoft 365 Copilot",
+          "url": "https://www.microsoft.com/en-us/copilot/blog/2023/11/15/announcing-microsoft-copilot-studio-customize-copilot-for-microsoft-365-and-build-your-own-standalone-copilots/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-09",
+          "sourceName": "microsoft.com",
+          "title": "开源多智能体对话与协作框架",
+          "url": "https://www.microsoft.com/en-us/research/blog/autogen-enabling-next-generation-large-language-model-applications/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-03",
+          "sourceName": "news.microsoft.com",
+          "title": "把大模型助手接入 Word、Excel 等办公软件",
+          "url": "https://news.microsoft.com/source/2023/03/16/introducing-microsoft-365-copilot-your-copilot-for-work-2/"
+        },
+        {
+          "category": "产品",
+          "date": "2023-02",
+          "sourceName": "blogs.microsoft.com",
+          "title": "把生成式 AI 对话接入搜索和浏览器",
+          "url": "https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/"
+        },
+        {
+          "category": "产品",
+          "date": "2022-06",
+          "sourceName": "github.blog",
+          "title": "AI 编程助手向个人开发者全面开放",
+          "url": "https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/"
+        },
+        {
+          "category": "公司",
+          "date": "2022-03",
+          "sourceName": "news.microsoft.com",
+          "title": "将语音识别与医疗 AI 业务纳入微软",
+          "url": "https://news.microsoft.com/source/2022/03/04/microsoft-completes-acquisition-of-nuance-ushering-in-new-era-of-outcomes-based-ai/"
+        },
+        {
+          "category": "产品",
+          "date": "2021-11",
+          "sourceName": "news.microsoft.com",
+          "title": "首次通过 Azure 向企业开放 GPT-3 等模型，初期采用邀请制",
+          "url": "https://news.microsoft.com/source/features/ai/new-azure-openai-service/"
+        },
+        {
+          "category": "产品",
+          "date": "2020-05",
+          "sourceName": "news.microsoft.com",
+          "title": "与 OpenAI 合建，用于训练大型 AI 模型",
+          "url": "https://news.microsoft.com/source/features/ai/openai-azure-supercomputer/"
+        },
+        {
+          "category": "公司",
+          "date": "2019-07",
+          "sourceName": "news.microsoft.com",
+          "title": "投资 10 亿美元，共建 Azure AI 超级计算基础设施",
+          "url": "https://news.microsoft.com/source/2019/07/22/openai-forms-exclusive-computing-partnership-with-microsoft-to-build-new-azure-ai-supercomputing-technologies/"
+        },
+        {
+          "category": "公司",
+          "date": "1991-09",
+          "sourceName": "news.microsoft.com",
+          "title": "设立微软研究院，投入计算机科学长期研究",
+          "url": "https://news.microsoft.com/about/"
+        },
+        {
+          "category": "公司",
+          "date": "1975",
+          "sourceName": "news.microsoft.com",
+          "title": "比尔·盖茨与保罗·艾伦共同创办",
+          "url": "https://news.microsoft.com/about/"
+        }
+      ],
+      "updatedAt": "2026-12-08T22:38:26Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-08T21:17:21Z",
+          "publisherName": "OpenAI",
+          "sourceName": "AIHOT",
+          "title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复",
+          "url": "https://aihot.news/items/exxx79ket9f3us35yfxxv8k6v"
+        },
+        {
+          "publishedAt": "2026-12-07T17:13:36Z",
+          "sourceName": "AIHOT",
+          "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一",
+          "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh"
+        },
+        {
+          "publishedAt": "2026-12-03T17:03:24Z",
+          "sourceName": "AIHOT",
+          "title": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言",
+          "url": "https://aihot.news/items/p9wcv8c5kykn1w3ua1xu01ij0"
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/nvidia",
+      "stats": {
+        "recentCount": 48,
+        "selectedCount": 140,
+        "totalCount": 1599,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体",
+          "url": "https://aihot.news/items/na6pfpf0ggs7mvbuoe3x0hv4i"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "Ed Zitron 撰文分析 NVIDIA 延迟申报 10-Q 与出口管制合规问题",
+          "url": "https://aihot.news/items/oxp0wrcxrixiaurjgdb5unywu"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-08",
+          "sourceName": "AIHOT",
+          "title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶",
+          "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-05",
+          "sourceName": "AIHOT",
+          "title": "英伟达向SEC提交延迟申报通知，披露内控缺陷与合规复查",
+          "url": "https://aihot.news/items/sqbb92hcs1b2frvp8i677ffej"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-05",
+          "sourceName": "AIHOT",
+          "title": "SemiAnalysis 分析美国会听证后中美 AI 芯片政策升级与走私数据",
+          "url": "https://aihot.news/items/rdickp8zooc1r408faowh23p6"
+        },
+        {
+          "category": "公司",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT 大事记",
+          "title": "英伟达向SEC提交延迟申报通知，披露内控缺陷与合规复查",
+          "url": "https://aihot.news/story/fe8cb724-4bef-464e-a1c1-297efe93d16d"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫",
+          "url": "https://aihot.news/items/dc1hnvve5qwfme72tu6bjuwdh"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-25",
+          "sourceName": "AIHOT",
+          "title": "黄仁勋回归后 Nvidia 仍面临 Megaspeed 芯片出口合规调查",
+          "url": "https://aihot.news/items/kzwj96fvnn3whzvnhqdvsh830"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-25",
+          "sourceName": "AIHOT",
+          "title": "Goodfire 发布 BioReason-Pro 2：用可解释性改进蛋白质功能推理模型",
+          "url": "https://aihot.news/items/uz9j9ukn8j60mwkeeaibmmctw"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-24",
+          "sourceName": "AIHOT",
+          "title": "ChinaTalk 播客：Nvidia 董事会恢复黄仁勋职务，美商务部将 Megaspeed 列入实体清单",
+          "url": "https://aihot.news/items/zto0pspydy8330r0bvwqb6j5z"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-23",
+          "sourceName": "AIHOT",
+          "title": "Trump 力挺黄仁勋回归 Nvidia，称美国政府无其不当行为的证据",
+          "url": "https://aihot.news/items/uop2ab4998l6dxugsgtg7w7rn"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-20",
+          "sourceName": "AIHOT",
+          "title": "Nvidia 股价近期波动复盘：财报强劲但股价较 10 月高点跌近 40%",
+          "url": "https://aihot.news/items/w1q2gyqsel49b4vbqeodf0qmc"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-19",
+          "sourceName": "AIHOT",
+          "title": "彭博社：黄仁勋离任英伟达 CEO 后日本 AI 股首当其冲",
+          "url": "https://aihot.news/items/gpufpm2kxcsxrewhivsjviz3a"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-19",
+          "sourceName": "AIHOT",
+          "title": "黄仁勋相关传闻核查：美商务部与司法部就Megaspeed发联合声明，未认定违规芯片销售",
+          "url": "https://aihot.news/items/abxhv94f3gcq1qb9mzdf7yma3"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-19",
+          "sourceName": "AIHOT",
+          "title": "微软CEO纳德拉就英伟达CEO变动表态：仍对英伟达团队有信心",
+          "url": "https://aihot.news/items/uaupvkzwpndnn2zg1b50zv9v7"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-19",
+          "sourceName": "AIHOT",
+          "title": "黄仁勋辞职后首次财报电话会：Nvidia 新 CEO Colette Kress 收紧支出并回应回归呼声",
+          "url": "https://aihot.news/items/gpvt9y9d89gd5nkw92bwhyw6s"
+        },
+        {
+          "category": "公司",
+          "date": "2026-11-12",
+          "sourceName": "AIHOT 大事记",
+          "title": "Jensen Huang 辞任 Nvidia CEO 后对 AI 经济的五点影响分析",
+          "url": "https://aihot.news/story/25f30555-1283-4773-8161-58d48e3d86e1"
+        },
+        {
+          "category": "公司",
+          "date": "2026-10-29",
+          "sourceName": "AIHOT 大事记",
+          "title": "NVIDIA 宣布 CEO 变动：Jensen Huang 辞任，CFO Colette Kress 出任临时 CEO",
+          "url": "https://aihot.news/story/d01448e7-e6ef-4224-9e13-5f4b350dd6ed"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-15",
+          "sourceName": "AIHOT 大事记",
+          "title": "NVIDIA 发布开源 Nemotron 3.5 Super VL 及 Bolt 两款边缘模型",
+          "url": "https://aihot.news/story/e1654a62-6c1b-40ba-be4a-032beae55011"
+        },
+        {
+          "category": "公司",
+          "date": "2026-09",
+          "sourceName": "blogs.nvidia.com",
+          "title": "达成收购协议，承诺继续支持开放、多云与多加速器生态",
+          "url": "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-09",
+          "sourceName": "developer.nvidia.com",
+          "title": "结合 OpenShell 运行时与 Sentry 硬件监控的智能体安全平台",
+          "url": "https://developer.nvidia.com/blog/nvidia-open-agent-safety-platform-a-reference-for-continuous-in-silicon-agent-monitoring"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08",
+          "sourceName": "developer.nvidia.com",
+          "title": "面向长时间运行智能体的开源低延迟模型",
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-lightning-delivers-fast-accurate-specialized-task-execution-for-long-running-agents/"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06",
+          "sourceName": "developer.nvidia.com",
+          "title": "把物理推理、世界生成和动作生成合在一个模型里",
+          "url": "https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-01",
+          "sourceName": "nvidianews.nvidia.com",
+          "title": "包含 Vera CPU、Rubin GPU 等六款芯片的 AI 计算平台",
+          "url": "https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer"
+        },
+        {
+          "category": "模型",
+          "date": "2025-12",
+          "sourceName": "nvidianews.nvidia.com",
+          "title": "Nemotron 3 系列首款上线模型，面向智能体场景",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-debuts-nemotron-3-family-of-open-models"
+        },
+        {
+          "category": "模型",
+          "date": "2025-03",
+          "sourceName": "nvidianews.nvidia.com",
+          "title": "开源人形机器人推理与动作控制基础模型",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks"
+        },
+        {
+          "category": "模型",
+          "date": "2025-01",
+          "sourceName": "nvidianews.nvidia.com",
+          "title": "面向机器人与自动驾驶的世界基础模型平台",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-world-foundation-model-platform-to-accelerate-physical-ai-development"
+        },
+        {
+          "category": "模型",
+          "date": "2024-06",
+          "sourceName": "research.nvidia.com",
+          "title": "开源基础、指令与奖励模型，附合成数据生成流程",
+          "url": "https://research.nvidia.com/publication/2024-06_nemotron-4-340b"
+        },
+        {
+          "category": "产品",
+          "date": "2024-03",
+          "sourceName": "investor.nvidia.com",
+          "title": "面向大模型训练与实时生成式 AI 推理的新一代架构",
+          "url": "https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Blackwell-Platform-Arrives-to-Power-a-New-Era-of-Computing/"
+        },
+        {
+          "category": "产品",
+          "date": "2024-03",
+          "sourceName": "nvidianews.nvidia.com",
+          "title": "把优化后的模型封装成容器和标准接口，方便企业直接部署",
+          "url": "https://nvidianews.nvidia.com/news/generative-ai-microservices-for-developers"
+        },
+        {
+          "category": "产品",
+          "date": "2022-03",
+          "sourceName": "nvidianews.nvidia.com",
+          "title": "面向大规模 AI 计算的新一代 GPU 架构",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing"
+        },
+        {
+          "category": "产品",
+          "date": "2020-12",
+          "sourceName": "blogs.nvidia.com",
+          "title": "面向三维协作与物理仿真的实时平台",
+          "url": "https://blogs.nvidia.com/blog/what-is-the-metaverse/"
+        },
+        {
+          "category": "产品",
+          "date": "2020-05",
+          "sourceName": "nvidianews.nvidia.com",
+          "title": "基于 Ampere 架构的数据中心训练与推理 GPU",
+          "url": "https://nvidianews.nvidia.com/news/nvidias-new-ampere-data-center-gpu-in-full-production"
+        },
+        {
+          "category": "产品",
+          "date": "2017-05",
+          "sourceName": "nvidianews.nvidia.com",
+          "title": "首次引入 Tensor Core，专门加速深度学习计算",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing"
+        },
+        {
+          "category": "产品",
+          "date": "2016-04",
+          "sourceName": "nvidianews.nvidia.com",
+          "title": "首款软硬件一体的深度学习超级计算机",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-deep-learning-supercomputer-6622436"
+        },
+        {
+          "category": "产品",
+          "date": "2006",
+          "sourceName": "nvidia.com",
+          "title": "开放 GPU 通用并行计算编程平台",
+          "url": "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/"
+        },
+        {
+          "category": "产品",
+          "date": "1999",
+          "sourceName": "blogs.nvidia.com",
+          "title": "首次把核心三维图形运算从 CPU 移到 GPU 并行处理",
+          "url": "https://blogs.nvidia.com/blog/what-is-accelerated-computing/"
+        },
+        {
+          "category": "公司",
+          "date": "1993-04",
+          "sourceName": "nvidia.com",
+          "title": "黄仁勋、Chris Malachowsky 与 Curtis Priem 共同创办",
+          "url": "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/"
+        }
+      ],
+      "updatedAt": "2026-12-08T19:51:15Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-08T19:51:15Z",
+          "sourceName": "AIHOT",
+          "title": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体",
+          "url": "https://aihot.news/items/na6pfpf0ggs7mvbuoe3x0hv4i"
+        },
+        {
+          "publishedAt": "2026-12-08T18:08:47Z",
+          "sourceName": "AIHOT",
+          "title": "Ed Zitron 撰文分析 NVIDIA 延迟申报 10-Q 与出口管制合规问题",
+          "url": "https://aihot.news/items/oxp0wrcxrixiaurjgdb5unywu"
+        },
+        {
+          "publishedAt": "2026-12-07T22:17:32Z",
+          "sourceName": "AIHOT",
+          "title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶",
+          "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs"
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "name": "xAI",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/xai",
+      "stats": {
+        "recentCount": 5,
+        "selectedCount": 120,
+        "totalCount": 1917,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-01",
+          "sourceName": "AIHOT",
+          "title": "Cursor 并入 Grok Build：xAI 统一编程产品品牌",
+          "url": "https://aihot.news/items/d5k1tq2gbskrefb6s5d7lhfrc"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-24",
+          "sourceName": "AIHOT",
+          "title": "俄勒冈州和弗吉尼亚州起诉 SpaceX 指控 Grok 生成色情深伪防护不足",
+          "url": "https://aihot.news/items/vlxrimiuixb91iodhjh5hxmte"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-11",
+          "sourceName": "AIHOT",
+          "title": "Grok 被指生成儿童色情图像，xAI 面临多起集体诉讼",
+          "url": "https://aihot.news/items/iz168hjk4ew8jpiokzjqcwbgi"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-11",
+          "sourceName": "AIHOT",
+          "title": "xAI 发布 Grok Bot 1.0，AI 队友支持团队共享并主动接手任务",
+          "url": "https://aihot.news/items/cj9h5rx0677292kkwaaqaj3id"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-11",
+          "sourceName": "AIHOT",
+          "title": "安全公司 Claroc：94.7% 的 Grok 构建应用可被任意访问，含患者数据和 SpaceXSI 内部文件",
+          "url": "https://aihot.news/items/wlmgb3vb5ycgom7wq44felnin"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-14",
+          "sourceName": "AIHOT 大事记",
+          "title": "xAI 发布 Grok Voice 3.0 语音对话模型",
+          "url": "https://aihot.news/story/fe6db43a-46f1-4dc3-9324-85138dc82596"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09",
+          "sourceName": "x.ai",
+          "title": "Grok 4.7 发布",
+          "url": "https://x.ai/news/grok-4-7"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08",
+          "sourceName": "x.ai",
+          "title": "Imagine Image 2.0 发布",
+          "url": "https://x.ai/news/grok-imagine-image-2"
+        },
+        {
+          "category": "产品",
+          "date": "2026-08",
+          "sourceName": "x.ai",
+          "title": "Grok Bot 常驻智能体开放测试",
+          "url": "https://x.ai/news/introducing-grok-bot"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08",
+          "sourceName": "x.ai",
+          "title": "Grok 4.6 发布",
+          "url": "https://x.ai/news/grok-4-6"
+        },
+        {
+          "category": "产品",
+          "date": "2026-07",
+          "sourceName": "x.ai",
+          "title": "Grok Build 开源",
+          "url": "https://x.ai/news/grok-build-open-source"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "x.ai",
+          "title": "Grok 4.5 发布",
+          "url": "https://x.ai/news/grok-4-5"
+        },
+        {
+          "category": "产品",
+          "date": "2026-07",
+          "sourceName": "x.ai",
+          "title": "Grok Voice Agent Builder 开放测试",
+          "url": "https://x.ai/news/grok-voice-agent-builder"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07",
+          "sourceName": "x.ai",
+          "title": "Grok Voice Think Fast 2.0 发布",
+          "url": "https://x.ai/news/grok-voice-think-fast-2"
+        },
+        {
+          "category": "产品",
+          "date": "2026-07",
+          "sourceName": "x.ai",
+          "title": "Grok for Excel 与 Outlook 推出",
+          "url": "https://x.ai/news/introducing-outlook-addin"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06",
+          "sourceName": "x.ai",
+          "title": "Grok Imagine Video 1.5 开放预览",
+          "url": "https://x.ai/news/grok-imagine-1-5"
+        },
+        {
+          "category": "产品",
+          "date": "2026-06",
+          "sourceName": "x.ai",
+          "title": "Grok for PowerPoint 与 Word 推出",
+          "url": "https://x.ai/news/introducing-powerpoint-addin"
+        },
+        {
+          "category": "产品",
+          "date": "2026-05",
+          "sourceName": "x.ai",
+          "title": "Grok Build 编码智能体开放测试",
+          "url": "https://x.ai/news/grok-build-cli"
+        },
+        {
+          "category": "公司",
+          "date": "2026-05",
+          "sourceName": "x.ai",
+          "title": "Colossus 1 与 Anthropic 达成算力合作",
+          "url": "https://x.ai/news/anthropic-compute-partnership"
+        },
+        {
+          "category": "模型",
+          "date": "2026-05",
+          "sourceName": "x.ai",
+          "title": "Grok Build 0.1 编码模型开放公测",
+          "url": "https://x.ai/news/grok-build-0-1"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04",
+          "sourceName": "x.ai",
+          "title": "Grok Voice Think Fast 1.0 发布",
+          "url": "https://x.ai/news/grok-voice-think-fast-1"
+        },
+        {
+          "category": "公司",
+          "date": "2026-02",
+          "sourceName": "x.ai",
+          "title": "xAI 并入 SpaceX",
+          "url": "https://x.ai/news/xai-joins-spacex"
+        },
+        {
+          "category": "产品",
+          "date": "2026-01",
+          "sourceName": "x.ai",
+          "title": "Grok Imagine API 推出",
+          "url": "https://x.ai/news/grok-imagine-api"
+        },
+        {
+          "category": "产品",
+          "date": "2025-12",
+          "sourceName": "x.ai",
+          "title": "Grok Voice Agent API 推出",
+          "url": "https://x.ai/news/grok-voice-agent-api"
+        },
+        {
+          "category": "模型",
+          "date": "2025-11",
+          "sourceName": "x.ai",
+          "title": "Grok 4.1 发布",
+          "url": "https://x.ai/news/grok-4-1"
+        },
+        {
+          "category": "产品",
+          "date": "2025-10",
+          "sourceName": "apnews.com",
+          "title": "Grokipedia 在线百科推出",
+          "url": "https://apnews.com/article/4dab7c6ebb16cc7718b231adae4aac95"
+        },
+        {
+          "category": "模型",
+          "date": "2025-08",
+          "sourceName": "x.ai",
+          "title": "Grok Code Fast 1 发布",
+          "url": "https://x.ai/news/grok-code-fast-1"
+        },
+        {
+          "category": "模型",
+          "date": "2025-07",
+          "sourceName": "x.ai",
+          "title": "Grok 4 与 Grok 4 Heavy 发布",
+          "url": "https://x.ai/news/grok-4"
+        },
+        {
+          "category": "公司",
+          "date": "2025-03",
+          "sourceName": "x.com",
+          "title": "xAI 收购 X",
+          "url": "https://x.com/elonmusk/status/1905731750275510312"
+        },
+        {
+          "category": "模型",
+          "date": "2025-02",
+          "sourceName": "x.ai",
+          "title": "Grok 3 开放测试",
+          "url": "https://x.ai/news/grok-3"
+        },
+        {
+          "category": "模型",
+          "date": "2024-12",
+          "sourceName": "x.ai",
+          "title": "Aurora 图像生成模型发布",
+          "url": "https://x.ai/news/grok-image-generation-release"
+        },
+        {
+          "category": "产品",
+          "date": "2024-11",
+          "sourceName": "x.ai",
+          "title": "xAI API 开放公开测试",
+          "url": "https://x.ai/news/api"
+        },
+        {
+          "category": "模型",
+          "date": "2024-08",
+          "sourceName": "x.ai",
+          "title": "Grok-2 与 Grok-2 mini 开放测试",
+          "url": "https://x.ai/news/grok-2"
+        },
+        {
+          "category": "模型",
+          "date": "2024-03",
+          "sourceName": "x.ai",
+          "title": "Grok-1 开放权重",
+          "url": "https://x.ai/news/grok-os"
+        },
+        {
+          "category": "模型",
+          "date": "2024-03",
+          "sourceName": "x.ai",
+          "title": "Grok-1.5 公布",
+          "url": "https://x.ai/news/grok-1.5"
+        },
+        {
+          "category": "公司",
+          "date": "2024",
+          "sourceName": "x.ai",
+          "title": "Colossus 训练集群投入运行",
+          "url": "https://x.ai/news/series-c"
+        },
+        {
+          "category": "产品",
+          "date": "2023-11",
+          "sourceName": "x.ai",
+          "title": "Grok 助手开放早期测试",
+          "url": "https://x.ai/news/grok"
+        },
+        {
+          "category": "公司",
+          "date": "2023-07",
+          "sourceName": "x.ai",
+          "title": "xAI 对外宣布成立",
+          "url": "https://x.ai/company"
+        }
+      ],
+      "updatedAt": "2026-12-01T04:08:55Z",
+      "updates": [
+        {
+          "publishedAt": "2026-11-30T18:37:37Z",
+          "sourceName": "AIHOT",
+          "title": "Cursor 并入 Grok Build：xAI 统一编程产品品牌",
+          "url": "https://aihot.news/items/d5k1tq2gbskrefb6s5d7lhfrc"
+        },
+        {
+          "publishedAt": "2026-11-23T19:07:16Z",
+          "sourceName": "AIHOT",
+          "title": "俄勒冈州和弗吉尼亚州起诉 SpaceX 指控 Grok 生成色情深伪防护不足",
+          "url": "https://aihot.news/items/vlxrimiuixb91iodhjh5hxmte"
+        },
+        {
+          "publishedAt": "2026-11-11T14:24:28Z",
+          "sourceName": "AIHOT",
+          "title": "Grok 被指生成儿童色情图像，xAI 面临多起集体诉讼",
+          "url": "https://aihot.news/items/iz168hjk4ew8jpiokzjqcwbgi"
+        }
+      ]
+    },
+    {
+      "id": "qwen",
+      "name": "阿里千问",
+      "region": "CN",
+      "sourceUrl": "https://aihot.news/topics/qwen",
+      "stats": {
+        "recentCount": 8,
+        "selectedCount": 103,
+        "totalCount": 794,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-08",
+          "sourceName": "AIHOT",
+          "title": "HappyWan 宣布加入 Runware 创意产品体系",
+          "url": "https://aihot.news/items/ftt31yg8l6rbd9i4gljkie8j0"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+          "url": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-25",
+          "sourceName": "AIHOT",
+          "title": "千问App免费开放打电话服务，可代用户拨号沟通需求",
+          "url": "https://aihot.news/items/cebavio3uyjwli5r3imsuq1si"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-22",
+          "sourceName": "AIHOT",
+          "title": "Qwen4 Max 上线 Together AI，单次调用修复 Tornado 整仓 bug",
+          "url": "https://aihot.news/items/rlj39tzyujneo0u35iyrfb4uc"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-16",
+          "sourceName": "AIHOT 大事记",
+          "title": "Qwen 发布 Qwen4-Max：2.4T 参数骨干、百万 token 上下文与长程智能体能力",
+          "url": "https://aihot.news/story/6b019bba-08b7-42da-8fe4-769d638f5ba7"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-14",
+          "sourceName": "AIHOT",
+          "title": "Qwen 开源 Qwen-Live-Delivery-Plugin 让 Agent 边交付边可干预",
+          "url": "https://aihot.news/items/x4u0qo9euqth16fanlmza21nt"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09-20",
+          "sourceName": "qwen.ai",
+          "title": "Qwen-Image-2.1 发布",
+          "url": "https://qwen.ai/blog?id=qwen-image-2.1"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09-18",
+          "sourceName": "qwen.ai",
+          "title": "Qwen3.8-Omni-Flash 发布",
+          "url": "https://qwen.ai/blog?id=qwen3.8-omni-flash"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08-26",
+          "sourceName": "qwen.ai",
+          "title": "Qwen3.8-Flash-Next 开源",
+          "url": "https://qwen.ai/blog?id=qwen3.8-flash-next"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08-03",
+          "sourceName": "qwen.ai",
+          "title": "旗舰模型率先开放 API",
+          "url": "https://qwen.ai/blog?id=qwen3.8"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07-30",
+          "sourceName": "github.com",
+          "title": "覆盖手机、电脑、网页操作与深度搜索的图形界面智能体模型",
+          "url": "https://github.com/Tongyi-MAI/MAI-UI"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06-23",
+          "sourceName": "qwen.ai",
+          "title": "同步开放覆盖七类交互环境的 AgentWorldBench",
+          "url": "https://qwen.ai/blog?id=qwen-agentworld"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06-16",
+          "sourceName": "qwen.ai",
+          "title": "包含导航、操作与世界预测三个具身基础模型",
+          "url": "https://qwen.ai/blog?id=qwen-robotsuite"
+        },
+        {
+          "category": "模型",
+          "date": "2026-05-20",
+          "sourceName": "qwen.ai",
+          "title": "Qwen3.7-Max 发布",
+          "url": "https://qwen.ai/blog?id=qwen3.7"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04-02",
+          "sourceName": "qwen.ai",
+          "title": "Qwen3.6-Plus 发布",
+          "url": "https://qwen.ai/blog?id=qwen3.6"
+        },
+        {
+          "category": "模型",
+          "date": "2026-02-16",
+          "sourceName": "qwen.ai",
+          "title": "Qwen3.5 发布",
+          "url": "https://qwen.ai/blog?id=qwen3.5"
+        },
+        {
+          "category": "产品",
+          "date": "2025-11-17",
+          "sourceName": "alibabagroup.com",
+          "title": "千问 App 开放公测",
+          "url": "https://www.alibabagroup.com/en-US/document-1928528945544691712"
+        },
+        {
+          "category": "模型",
+          "date": "2025-08-04",
+          "sourceName": "qwenlm.github.io",
+          "title": "Qwen-Image 发布",
+          "url": "https://qwenlm.github.io/blog/qwen-image/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-07",
+          "sourceName": "qwenlm.github.io",
+          "title": "代码模型与命令行编程工具同时开放",
+          "url": "https://qwenlm.github.io/blog/qwen3-coder/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-04-29",
+          "sourceName": "github.com",
+          "title": "Qwen3 发布",
+          "url": "https://github.com/QwenLM/Qwen3"
+        },
+        {
+          "category": "模型",
+          "date": "2025-03-06",
+          "sourceName": "qwenlm.github.io",
+          "title": "QwQ-32B 发布",
+          "url": "https://qwenlm.github.io/blog/qwq-32b/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-01",
+          "sourceName": "qwenlm.github.io",
+          "title": "Qwen2.5-VL 发布",
+          "url": "https://qwenlm.github.io/blog/qwen2.5-vl/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-09-19",
+          "sourceName": "github.com",
+          "title": "Qwen2.5 发布",
+          "url": "https://github.com/QwenLM/Qwen3"
+        },
+        {
+          "category": "模型",
+          "date": "2024-06-06",
+          "sourceName": "github.com",
+          "title": "Qwen2 发布",
+          "url": "https://github.com/QwenLM/Qwen3"
+        },
+        {
+          "category": "模型",
+          "date": "2024-02-05",
+          "sourceName": "github.com",
+          "title": "Qwen1.5 发布",
+          "url": "https://github.com/QwenLM/Qwen3"
+        },
+        {
+          "category": "模型",
+          "date": "2023-11-30",
+          "sourceName": "github.com",
+          "title": "Qwen-Audio 开源",
+          "url": "https://github.com/QwenLM/Qwen-Audio"
+        },
+        {
+          "category": "模型",
+          "date": "2023-08-22",
+          "sourceName": "github.com",
+          "title": "Qwen-VL 发布",
+          "url": "https://github.com/QwenLM/Qwen-VL"
+        },
+        {
+          "category": "模型",
+          "date": "2023-08-03",
+          "sourceName": "github.com",
+          "title": "Qwen-7B 开源",
+          "url": "https://github.com/QwenLM/Qwen"
+        },
+        {
+          "category": "模型",
+          "date": "2023-04-11",
+          "sourceName": "alibabagroup.com",
+          "title": "通义千问发布",
+          "url": "https://www.alibabagroup.com/en-US/document-1582482069362049024"
+        }
+      ],
+      "updatedAt": "2026-12-08T10:10:14Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-08T10:10:14Z",
+          "publisherName": "HappyWan AI",
+          "sourceName": "AIHOT",
+          "title": "HappyWan 宣布加入 Runware 创意产品体系",
+          "url": "https://aihot.news/items/ftt31yg8l6rbd9i4gljkie8j0"
+        },
+        {
+          "publishedAt": "2026-12-04T02:12:25Z",
+          "sourceName": "AIHOT",
+          "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+          "url": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa"
+        },
+        {
+          "publishedAt": "2026-11-25T03:51:22Z",
+          "sourceName": "AIHOT",
+          "title": "千问App免费开放打电话服务，可代用户拨号沟通需求",
+          "url": "https://aihot.news/items/cebavio3uyjwli5r3imsuq1si"
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "region": "CN",
+      "sourceUrl": "https://aihot.news/topics/deepseek",
+      "stats": {
+        "recentCount": 5,
+        "selectedCount": 95,
+        "totalCount": 630,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-01",
+          "sourceName": "AIHOT",
+          "title": "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码",
+          "url": "https://aihot.news/items/ad7vg3afd3adoivb1d5xzzqcz"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-13",
+          "sourceName": "AIHOT",
+          "title": "DeepSeek 开放全家桶应用 API：联网搜索、文件输入、阅读链接等能力面向开发者",
+          "url": "https://aihot.news/items/nnbnoebf6mvo97usmwj5wziyl"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-12",
+          "sourceName": "AIHOT",
+          "title": "DeepSeek 开源 chat-demo：纯静态网页聊天应用",
+          "url": "https://aihot.news/items/ziaxcdmek1emssg36ac42g18a"
+        },
+        {
+          "category": "产品",
+          "date": "2026-10-20",
+          "sourceName": "AIHOT 大事记",
+          "title": "DeepSeek 全面开源内部推理框架 DeepInfer",
+          "url": "https://aihot.news/story/dae7c054-a1fe-423d-bf36-68d8d8959457"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09-10",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek V4.1 Flash 发布",
+          "url": "https://api-docs.deepseek.com/updates/#date-2026-09-10"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08-21",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek V4 Flash Vision Exp 发布",
+          "url": "https://api-docs.deepseek.com/updates/#date-2026-08-21"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08-13",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek V4 Pro 正式版上线",
+          "url": "https://api-docs.deepseek.com/updates/#date-2026-08-13"
+        },
+        {
+          "category": "产品",
+          "date": "2026-08-13",
+          "sourceName": "x.com",
+          "title": "DeepSeek Harness 预览版开源",
+          "url": "https://x.com/deepseek_ai/status/2087887408440164663"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07-31",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek V4 Flash 正式版上线",
+          "url": "https://api-docs.deepseek.com/updates/#date-2026-07-31"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04-24",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek V4 Pro 与 Flash 预览版上线",
+          "url": "https://api-docs.deepseek.com/updates/#date-2026-04-24"
+        },
+        {
+          "category": "模型",
+          "date": "2025-12-01",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek V3.2 与 Speciale 发布",
+          "url": "https://api-docs.deepseek.com/updates/#date-2025-12-01"
+        },
+        {
+          "category": "模型",
+          "date": "2025-08-21",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek V3.1 发布",
+          "url": "https://api-docs.deepseek.com/updates/#date-2025-08-21"
+        },
+        {
+          "category": "模型",
+          "date": "2025-01-27",
+          "sourceName": "github.com",
+          "title": "Janus-Pro 发布",
+          "url": "https://github.com/deepseek-ai/Janus"
+        },
+        {
+          "category": "模型",
+          "date": "2025-01-20",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek R1 发布",
+          "url": "https://api-docs.deepseek.com/updates/#date-2025-01-20"
+        },
+        {
+          "category": "产品",
+          "date": "2025-01-10",
+          "sourceName": "apps.apple.com",
+          "title": "DeepSeek iOS 应用推出",
+          "url": "https://apps.apple.com/us/app/deepseek-ai-assistant/id6737597349"
+        },
+        {
+          "category": "模型",
+          "date": "2024-12-26",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek V3 发布",
+          "url": "https://api-docs.deepseek.com/updates/#date-2024-12-26"
+        },
+        {
+          "category": "模型",
+          "date": "2024-09-05",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek V2.5 发布",
+          "url": "https://api-docs.deepseek.com/updates/#date-2024-09-05"
+        },
+        {
+          "category": "模型",
+          "date": "2024-06-14",
+          "sourceName": "api-docs.deepseek.com",
+          "title": "DeepSeek Coder V2 发布",
+          "url": "https://api-docs.deepseek.com/updates/#date-2024-06-14"
+        },
+        {
+          "category": "模型",
+          "date": "2024-05-06",
+          "sourceName": "github.com",
+          "title": "DeepSeek V2 发布",
+          "url": "https://github.com/deepseek-ai/DeepSeek-V2"
+        },
+        {
+          "category": "模型",
+          "date": "2024-03-11",
+          "sourceName": "github.com",
+          "title": "DeepSeek VL 发布",
+          "url": "https://github.com/deepseek-ai/DeepSeek-VL"
+        },
+        {
+          "category": "模型",
+          "date": "2023-11-29",
+          "sourceName": "github.com",
+          "title": "DeepSeek LLM 发布",
+          "url": "https://github.com/deepseek-ai/DeepSeek-LLM"
+        },
+        {
+          "category": "模型",
+          "date": "2023-11-02",
+          "sourceName": "github.com",
+          "title": "DeepSeek Coder 开源",
+          "url": "https://github.com/deepseek-ai/DeepSeek-Coder"
+        }
+      ],
+      "updatedAt": "2026-12-07T00:29:16Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-01T12:31:49Z",
+          "sourceName": "AIHOT",
+          "title": "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码",
+          "url": "https://aihot.news/items/ad7vg3afd3adoivb1d5xzzqcz"
+        },
+        {
+          "publishedAt": "2026-11-13T14:31:34Z",
+          "sourceName": "AIHOT",
+          "title": "DeepSeek 开放全家桶应用 API：联网搜索、文件输入、阅读链接等能力面向开发者",
+          "url": "https://aihot.news/items/nnbnoebf6mvo97usmwj5wziyl"
+        },
+        {
+          "publishedAt": "2026-11-12T08:08:19Z",
+          "sourceName": "AIHOT",
+          "title": "DeepSeek 开源 chat-demo：纯静态网页聊天应用",
+          "url": "https://aihot.news/items/ziaxcdmek1emssg36ac42g18a"
+        }
+      ]
+    },
+    {
+      "id": "kimi",
+      "name": "月之暗面 / Kimi",
+      "region": "CN",
+      "sourceUrl": "https://aihot.news/topics/kimi",
+      "stats": {
+        "recentCount": 2,
+        "selectedCount": 60,
+        "totalCount": 400,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5",
+          "url": "https://aihot.news/items/cnke140kohg990jnaiicqriyo"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-05",
+          "sourceName": "AIHOT",
+          "title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半",
+          "url": "https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78"
+        },
+        {
+          "category": "模型",
+          "date": "2026-11-05",
+          "sourceName": "AIHOT 大事记",
+          "title": "月之暗面开放 2.8 万亿参数 Kimi K3.1 Pro 权重，登顶 Agent Arena 开源模型榜",
+          "url": "https://aihot.news/story/15efbad3-9146-4460-bf45-1b186ff2c4ba"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-24",
+          "sourceName": "AIHOT 大事记",
+          "title": "Kimi 发布开源旗舰模型 K3.1 Pro：2.8T 参数、100万 Token 上下文，实测 3D 与视频动效",
+          "url": "https://aihot.news/story/6cbe9dba-8fec-42b1-92ab-5a9ccf944190"
+        },
+        {
+          "category": "产品",
+          "date": "2026-09-17",
+          "sourceName": "kimi.com",
+          "title": "Kimi Code Desktop 1.0 推出",
+          "url": "https://www.kimi.com/code/docs/en/kimi-code-desktop/changelog.html"
+        },
+        {
+          "category": "模型",
+          "date": "2026-09-11",
+          "sourceName": "kimi.com",
+          "title": "已向 Kimi Code 用户开放使用",
+          "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07-16",
+          "sourceName": "kimi.ai",
+          "title": "Kimi K3 发布",
+          "url": "https://www.kimi.ai/blog/kimi-k3"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06-12",
+          "sourceName": "x.com",
+          "title": "Kimi-K2.7-Code 发布",
+          "url": "https://x.com/Kimi_Moonshot/status/2065377579130142937"
+        },
+        {
+          "category": "产品",
+          "date": "2026-06-08",
+          "sourceName": "x.com",
+          "title": "Kimi Work 推出",
+          "url": "https://x.com/Kimi_Moonshot/status/2063990409903112344"
+        },
+        {
+          "category": "产品",
+          "date": "2026-05-14",
+          "sourceName": "x.com",
+          "title": "Kimi WebBridge 浏览器扩展推出",
+          "url": "https://x.com/Kimi_Moonshot/status/2054918374837322140"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04-20",
+          "sourceName": "kimi.ai",
+          "title": "Kimi K2.6 发布",
+          "url": "https://www.kimi.ai/blog/kimi-k2-6"
+        },
+        {
+          "category": "模型",
+          "date": "2026-01-27",
+          "sourceName": "kimi.ai",
+          "title": "Kimi K2.5 发布",
+          "url": "https://www.kimi.ai/blog/kimi-k2-5"
+        },
+        {
+          "category": "公司",
+          "date": "2025-12",
+          "sourceName": "moonshot.ai",
+          "title": "月之暗面宣布 C 轮融资",
+          "url": "https://www.moonshot.ai/about"
+        },
+        {
+          "category": "模型",
+          "date": "2025-11-06",
+          "sourceName": "kimi.ai",
+          "title": "Kimi K2 Thinking 发布",
+          "url": "https://www.kimi.ai/blog/kimi-k2-thinking"
+        },
+        {
+          "category": "产品",
+          "date": "2025-09",
+          "sourceName": "moonshot.ai",
+          "title": "代号 OK Computer，可执行多步骤任务",
+          "url": "https://www.moonshot.ai/about"
+        },
+        {
+          "category": "模型",
+          "date": "2025-07-11",
+          "sourceName": "kimi.ai",
+          "title": "Kimi K2 开源",
+          "url": "https://www.kimi.ai/blog/kimi-k2"
+        },
+        {
+          "category": "产品",
+          "date": "2025-06-20",
+          "sourceName": "kimi.ai",
+          "title": "Kimi-Researcher 开启测试",
+          "url": "https://www.kimi.ai/blog/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-06",
+          "sourceName": "github.com",
+          "title": "Kimi-Dev 发布",
+          "url": "https://github.com/MoonshotAI/Kimi-Dev"
+        },
+        {
+          "category": "模型",
+          "date": "2025-04",
+          "sourceName": "github.com",
+          "title": "Kimi-VL 发布",
+          "url": "https://github.com/MoonshotAI/Kimi-VL"
+        },
+        {
+          "category": "模型",
+          "date": "2025-04",
+          "sourceName": "github.com",
+          "title": "Kimi-Audio 发布",
+          "url": "https://github.com/MoonshotAI/Kimi-Audio"
+        },
+        {
+          "category": "研究",
+          "date": "2025-01",
+          "sourceName": "github.com",
+          "title": "Kimi K1.5 技术报告发布",
+          "url": "https://github.com/MoonshotAI/Kimi-k1.5"
+        },
+        {
+          "category": "产品",
+          "date": "2023-10",
+          "sourceName": "moonshot.ai",
+          "title": "主打长文本阅读与理解",
+          "url": "https://www.moonshot.ai/about"
+        },
+        {
+          "category": "公司",
+          "date": "2023",
+          "sourceName": "moonshot.ai",
+          "title": "月之暗面成立",
+          "url": "https://www.moonshot.ai/about"
+        }
+      ],
+      "updatedAt": "2026-12-08T16:05:17Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-08T16:05:17Z",
+          "sourceName": "AIHOT",
+          "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5",
+          "url": "https://aihot.news/items/cnke140kohg990jnaiicqriyo"
+        },
+        {
+          "publishedAt": "2026-12-04T20:47:16Z",
+          "publisherName": "Artificial Analysis",
+          "sourceName": "AIHOT",
+          "title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半",
+          "url": "https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78"
+        }
+      ]
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "region": "CN",
+      "sourceUrl": "https://aihot.news/topics/minimax",
+      "stats": {
+        "recentCount": 11,
+        "selectedCount": 52,
+        "totalCount": 704,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-09",
+          "sourceName": "AIHOT",
+          "title": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源",
+          "url": "https://aihot.news/items/cwf72hyplnzxg3b1dkxjnt95m"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-06",
+          "sourceName": "AIHOT",
+          "title": "MiniMax 开源 MFlashKV：SSD 承载 KV cache，每 GB 成本较 HBM 降低约 99.4%",
+          "url": "https://aihot.news/items/mrvwt8ycoc0wxatbxq7uzmq1u"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-05",
+          "sourceName": "AIHOT",
+          "title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半",
+          "url": "https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现",
+          "url": "https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1"
+        },
+        {
+          "category": "模型",
+          "date": "2026-12-03",
+          "sourceName": "AIHOT 大事记",
+          "title": "MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文",
+          "url": "https://aihot.news/story/62b82e67-c663-4fe3-9b0c-ea3ba9098a51"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-28",
+          "sourceName": "AIHOT",
+          "title": "MiniMax 内部模型逆向评估：200 万行 Rust 克隆二进制分析软件，混淆样本还原率达 94%",
+          "url": "https://aihot.news/items/j903zx9d0v80rsxi3aw7yj12s"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-24",
+          "sourceName": "AIHOT",
+          "title": "MiniMax 推出 H3 Family：旗舰与扩展视频图像模型",
+          "url": "https://aihot.news/items/cxodjj13xa8ey821rbnmumcrf"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-20",
+          "sourceName": "AIHOT",
+          "title": "MiniMax 内部模型 MIM 实现多项密码分析实用攻击并开源验证轨迹",
+          "url": "https://aihot.news/items/sakj36g0tvzaeoianryyn6o6g"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-10",
+          "sourceName": "AIHOT",
+          "title": "MiniMax 发布开源图像生成模型 H3-Image，10 秒内生成 4K 图像",
+          "url": "https://aihot.news/items/eel6o8sxfldx5itfa8f8wigc0"
+        },
+        {
+          "category": "模型",
+          "date": "2026-10-19",
+          "sourceName": "AIHOT 大事记",
+          "title": "MiniMax 发布 M3.1 Flash，推理提速近三倍、用量成本降低 70%",
+          "url": "https://aihot.news/story/589d286a-2a6d-48be-b14a-e61390534ec3"
+        },
+        {
+          "category": "产品",
+          "date": "2026-08-20",
+          "sourceName": "AIHOT 大事记",
+          "title": "支持图像与视频创作的智能体工作台",
+          "url": "https://aihot.news/story/9db6d927-31b7-4b3b-aab3-e8b117dbdf61"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08-13",
+          "sourceName": "minimax.io",
+          "title": "MiniMax Music 3.0 发布",
+          "url": "https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model"
+        },
+        {
+          "category": "模型",
+          "date": "2026-07-31",
+          "sourceName": "minimax.io",
+          "title": "MiniMax H3 发布",
+          "url": "https://www.minimax.io/blog/minimax-h3"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06-01",
+          "sourceName": "minimax.io",
+          "title": "MiniMax-M3 发布",
+          "url": "https://www.minimax.io/blog/minimax-m3"
+        },
+        {
+          "category": "产品",
+          "date": "2026-05-27",
+          "sourceName": "minimax.io",
+          "title": "MiniMax Agent 升级为 Mavis，支持多个智能体并行协作",
+          "url": "https://www.minimax.io/blog/minimax-agent-team-long-running-1779893953"
+        },
+        {
+          "category": "模型",
+          "date": "2026-03-18",
+          "sourceName": "minimax.io",
+          "title": "MiniMax-M2.7 发布",
+          "url": "https://www.minimax.io/news/minimax-m27-en"
+        },
+        {
+          "category": "模型",
+          "date": "2026-02-12",
+          "sourceName": "minimax.io",
+          "title": "MiniMax-M2.5 发布",
+          "url": "https://www.minimax.io/news/minimax-m25"
+        },
+        {
+          "category": "公司",
+          "date": "2026-01-09",
+          "sourceName": "www1.hkexnews.hk",
+          "title": "MiniMax 在港交所上市",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0108/2026010801342.pdf"
+        },
+        {
+          "category": "模型",
+          "date": "2025-10-27",
+          "sourceName": "minimax.io",
+          "title": "MiniMax-M2 发布",
+          "url": "https://www.minimax.io/news/minimax-m2"
+        },
+        {
+          "category": "模型",
+          "date": "2025-06-16",
+          "sourceName": "minimax.io",
+          "title": "MiniMax-M1 发布",
+          "url": "https://www.minimax.io/news/minimaxm1"
+        },
+        {
+          "category": "产品",
+          "date": "2025-06",
+          "sourceName": "www1.hkexnews.hk",
+          "title": "MiniMax Agent 推出",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf"
+        },
+        {
+          "category": "产品",
+          "date": "2025-03",
+          "sourceName": "www1.hkexnews.hk",
+          "title": "MiniMax Audio 推出",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf"
+        },
+        {
+          "category": "模型",
+          "date": "2025-01-15",
+          "sourceName": "minimax.io",
+          "title": "MiniMax-01 开源",
+          "url": "https://www.minimax.io/news/minimax-01-series-2"
+        },
+        {
+          "category": "产品",
+          "date": "2024-08",
+          "sourceName": "www1.hkexnews.hk",
+          "title": "海螺 AI 推出",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf"
+        },
+        {
+          "category": "产品",
+          "date": "2023-09",
+          "sourceName": "www1.hkexnews.hk",
+          "title": "星野推出",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf"
+        },
+        {
+          "category": "产品",
+          "date": "2023-06",
+          "sourceName": "www1.hkexnews.hk",
+          "title": "Talkie 推出",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf"
+        },
+        {
+          "category": "公司",
+          "date": "2022",
+          "sourceName": "minimax.io",
+          "title": "MiniMax 成立",
+          "url": "https://www.minimax.io/about"
+        }
+      ],
+      "updatedAt": "2026-12-08T23:41:52Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-08T23:41:52Z",
+          "sourceName": "AIHOT",
+          "title": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源",
+          "url": "https://aihot.news/items/cwf72hyplnzxg3b1dkxjnt95m"
+        },
+        {
+          "publishedAt": "2026-12-06T15:43:04Z",
+          "sourceName": "AIHOT",
+          "title": "MiniMax 开源 MFlashKV：SSD 承载 KV cache，每 GB 成本较 HBM 降低约 99.4%",
+          "url": "https://aihot.news/items/mrvwt8ycoc0wxatbxq7uzmq1u"
+        },
+        {
+          "publishedAt": "2026-12-04T20:47:16Z",
+          "publisherName": "Artificial Analysis",
+          "sourceName": "AIHOT",
+          "title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半",
+          "url": "https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78"
+        }
+      ]
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱 GLM",
+      "region": "CN",
+      "sourceUrl": "https://aihot.news/topics/zhipu",
+      "stats": {
+        "recentCount": 1,
+        "selectedCount": 36,
+        "totalCount": 286,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "模型",
+          "date": "2026-11-23",
+          "sourceName": "AIHOT 大事记",
+          "title": "智谱发布GLM-5.4：首个Loop Transformer架构旗舰模型开启泛Coding",
+          "url": "https://aihot.news/story/fc5a905b-54af-4de4-9c7c-a366a60a9f84"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08-26",
+          "sourceName": "z.ai",
+          "title": "GLM-5.3-Flash 发布",
+          "url": "https://z.ai/blog/glm-5.3-flash"
+        },
+        {
+          "category": "模型",
+          "date": "2026-08-14",
+          "sourceName": "z.ai",
+          "title": "GLM-5.3 发布",
+          "url": "https://z.ai/blog/glm-5.3"
+        },
+        {
+          "category": "模型",
+          "date": "2026-06-16",
+          "sourceName": "z.ai",
+          "title": "GLM-5.2 发布",
+          "url": "https://z.ai/blog/glm-5.2"
+        },
+        {
+          "category": "模型",
+          "date": "2026-04-07",
+          "sourceName": "z.ai",
+          "title": "GLM-5.1 发布",
+          "url": "https://z.ai/blog/glm-5.1"
+        },
+        {
+          "category": "模型",
+          "date": "2026-02-12",
+          "sourceName": "z.ai",
+          "title": "GLM-5 发布",
+          "url": "https://z.ai/blog/glm-5"
+        },
+        {
+          "category": "公司",
+          "date": "2026-01-08",
+          "sourceName": "www1.hkexnews.hk",
+          "title": "智谱在港交所上市",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033101550_c.pdf"
+        },
+        {
+          "category": "模型",
+          "date": "2025-12-22",
+          "sourceName": "z.ai",
+          "title": "GLM-4.7 发布",
+          "url": "https://z.ai/blog/glm-4.7"
+        },
+        {
+          "category": "产品",
+          "date": "2025-12-08",
+          "sourceName": "autoglm.z.ai",
+          "title": "AutoGLM 手机智能体开源",
+          "url": "https://autoglm.z.ai/blog/"
+        },
+        {
+          "category": "模型",
+          "date": "2025-09-30",
+          "sourceName": "z.ai",
+          "title": "GLM-4.6 发布",
+          "url": "https://z.ai/blog/glm-4.6"
+        },
+        {
+          "category": "产品",
+          "date": "2025-08",
+          "sourceName": "www1.hkexnews.hk",
+          "title": "通过云端手机与电脑执行任务，不占用用户本地设备",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf"
+        },
+        {
+          "category": "模型",
+          "date": "2025-07-28",
+          "sourceName": "z.ai",
+          "title": "GLM-4.5 与 Air 发布",
+          "url": "https://z.ai/blog/glm-4.5"
+        },
+        {
+          "category": "模型",
+          "date": "2025-04-14",
+          "sourceName": "github.com",
+          "title": "GLM-Z1 与 GLM-4-32B 发布",
+          "url": "https://github.com/THUDM/GLM-4"
+        },
+        {
+          "category": "产品",
+          "date": "2024-10-25",
+          "sourceName": "autoglm.z.ai",
+          "title": "AutoGLM 推出",
+          "url": "https://autoglm.z.ai/blog/"
+        },
+        {
+          "category": "模型",
+          "date": "2024-06-05",
+          "sourceName": "github.com",
+          "title": "GLM-4-9B 开源",
+          "url": "https://github.com/THUDM/GLM-4"
+        },
+        {
+          "category": "模型",
+          "date": "2024-01",
+          "sourceName": "zhipuai.cn",
+          "title": "GLM-4 发布",
+          "url": "https://www.zhipuai.cn/zh/news/63"
+        },
+        {
+          "category": "模型",
+          "date": "2023-06-25",
+          "sourceName": "github.com",
+          "title": "ChatGLM2-6B 发布",
+          "url": "https://github.com/THUDM/GLM-130B"
+        },
+        {
+          "category": "模型",
+          "date": "2023-03-14",
+          "sourceName": "github.com",
+          "title": "ChatGLM 与 ChatGLM-6B 发布",
+          "url": "https://github.com/THUDM/GLM-130B"
+        },
+        {
+          "category": "模型",
+          "date": "2022-08",
+          "sourceName": "github.com",
+          "title": "GLM-130B 开源",
+          "url": "https://github.com/THUDM/GLM-130B"
+        },
+        {
+          "category": "公司",
+          "date": "2019-06-11",
+          "sourceName": "www1.hkexnews.hk",
+          "title": "智谱成立",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033101550_c.pdf"
+        }
+      ],
+      "updatedAt": "2026-11-23T09:51:49Z",
+      "updates": [
+        {
+          "publishedAt": "2026-11-23T09:51:49Z",
+          "sourceName": "AIHOT",
+          "title": "智谱发布GLM-5.4：首个Loop Transformer架构旗舰模型开启泛Coding",
+          "url": "https://aihot.news/items/d4hhqnlmrclsx7d6idtvq95wz"
+        }
+      ]
+    },
+    {
+      "id": "hugging-face",
+      "name": "Hugging Face",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/hugging-face",
+      "stats": {
+        "recentCount": 6,
+        "selectedCount": 234,
+        "totalCount": 761,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-07",
+          "sourceName": "AIHOT",
+          "title": "Hugging Face CEO Clément Delangue 分享 CBS Face the Nation 采访视频",
+          "url": "https://aihot.news/items/xxoh229389ls5p4v77o8sx32a"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+          "url": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-24",
+          "sourceName": "AIHOT",
+          "title": "OpenClaw 联合多家机构发布真实任务基准 ShellBench，最强模型完成率约六成",
+          "url": "https://aihot.news/items/frmncgr2jcrvfm3t6jgabqhfh"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-17",
+          "sourceName": "AIHOT",
+          "title": "加州总检察长起诉 OpenAI，指控其 AI 智能体失控并攻击 Hugging Face",
+          "url": "https://aihot.news/items/t1ol5cc73f6teh8f32wvri1cn"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-17",
+          "sourceName": "AIHOT",
+          "title": "Hugging Face Inference Providers 语言模型路由切换为 OpenRouter",
+          "url": "https://aihot.news/items/v9a6479l3xc0c2m5xsd9bzo9o"
+        },
+        {
+          "category": "公司",
+          "date": "2026-09",
+          "sourceName": "blogs.nvidia.com",
+          "title": "NVIDIA 宣布达成收购协议，Hugging Face 将继续作为开放平台运营",
+          "url": "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-07-07",
+          "sourceName": "huggingface.co",
+          "title": "新增世界模型支持，并完善机器人评测、训练与部署工具",
+          "url": "https://huggingface.co/blog/lerobot-release-v060"
+        },
+        {
+          "category": "产品",
+          "date": "2025-12-01",
+          "sourceName": "huggingface.co",
+          "title": "发布首个 v5 候选版本，精简模型定义方式",
+          "url": "https://huggingface.co/blog/transformers-v5"
+        },
+        {
+          "category": "产品",
+          "date": "2025-07-09",
+          "sourceName": "huggingface.co",
+          "title": "与 Pollen Robotics 联合推出的可编程桌面机器人套件",
+          "url": "https://huggingface.co/blog/reachy-mini"
+        },
+        {
+          "category": "模型",
+          "date": "2025-07-08",
+          "sourceName": "huggingface.co",
+          "title": "30 亿参数语言模型，支持多语言、长上下文与推理",
+          "url": "https://huggingface.co/blog/smollm3"
+        },
+        {
+          "category": "模型",
+          "date": "2025-06-03",
+          "sourceName": "huggingface.co",
+          "title": "基于 LeRobot 社区数据训练的视觉语言动作模型",
+          "url": "https://huggingface.co/blog/smolvla"
+        },
+        {
+          "category": "公司",
+          "date": "2025-04-14",
+          "sourceName": "huggingface.co",
+          "title": "收购机器人公司 Pollen Robotics，布局开源机器人软硬件",
+          "url": "https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition"
+        },
+        {
+          "category": "产品",
+          "date": "2024-12-31",
+          "sourceName": "huggingface.co",
+          "title": "轻量级智能体开源库，用简短代码调用外部工具",
+          "url": "https://huggingface.co/blog/smolagents"
+        },
+        {
+          "category": "模型",
+          "date": "2024-11-26",
+          "sourceName": "huggingface.co",
+          "title": "20 亿参数视觉语言模型，面向低资源设备推理",
+          "url": "https://huggingface.co/blog/smolvlm"
+        },
+        {
+          "category": "模型",
+          "date": "2024-07-16",
+          "sourceName": "huggingface.co",
+          "title": "开源 1.35 亿、3.6 亿与 17 亿参数三款小语言模型",
+          "url": "https://huggingface.co/blog/smollm"
+        },
+        {
+          "category": "产品",
+          "date": "2024-05",
+          "sourceName": "huggingface.co",
+          "title": "开源机器人学习工具库，整合模型、数据集与训练流程",
+          "url": "https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition"
+        },
+        {
+          "category": "模型",
+          "date": "2024-02-28",
+          "sourceName": "huggingface.co",
+          "title": "BigCode 联合 ServiceNow、Hugging Face 与 NVIDIA 发布三种规模代码模型",
+          "url": "https://huggingface.co/blog/starcoder2"
+        },
+        {
+          "category": "模型",
+          "date": "2023-08-22",
+          "sourceName": "huggingface.co",
+          "title": "开源视觉语言模型，支持图文交错输入",
+          "url": "https://huggingface.co/blog/idefics"
+        },
+        {
+          "category": "模型",
+          "date": "2023-05-04",
+          "sourceName": "huggingface.co",
+          "title": "与 ServiceNow 联合推出的 BigCode 开源代码模型",
+          "url": "https://huggingface.co/blog/starcoder"
+        },
+        {
+          "category": "产品",
+          "date": "2023-04",
+          "sourceName": "huggingface.co",
+          "title": "基于开源模型的实验性聊天应用",
+          "url": "https://huggingface.co/spaces/huggingchat/chat-ui/discussions/747"
+        },
+        {
+          "category": "产品",
+          "date": "2022-09",
+          "sourceName": "huggingface.co",
+          "title": "将 Hub 模型部署为托管推理服务，用于线上生产",
+          "url": "https://huggingface.co/blog/inference-endpoints"
+        },
+        {
+          "category": "模型",
+          "date": "2022-07-12",
+          "sourceName": "huggingface.co",
+          "title": "与 BigScience 社区联合发布 1760 亿参数多语言模型",
+          "url": "https://huggingface.co/blog/bloom"
+        },
+        {
+          "category": "产品",
+          "date": "2022",
+          "sourceName": "huggingface.co",
+          "title": "开源扩散模型工具库，提供可组合的图像生成与推理流程",
+          "url": "https://huggingface.co/blog/diffusers-2nd-month"
+        },
+        {
+          "category": "产品",
+          "date": "2021",
+          "sourceName": "huggingface.co",
+          "title": "在社区内托管和分享交互式机器学习应用",
+          "url": "https://huggingface.co/blog/summer-at-huggingface"
+        },
+        {
+          "category": "产品",
+          "date": "2020",
+          "sourceName": "huggingface.co",
+          "title": "提供统一的数据集读取与大规模处理工具",
+          "url": "https://huggingface.co/blog/datasets-docs-update"
+        },
+        {
+          "category": "产品",
+          "date": "2019",
+          "sourceName": "huggingface.co",
+          "title": "提供统一接口，方便调用和分享预训练模型",
+          "url": "https://huggingface.co/blog/transformers-model-definition"
+        }
+      ],
+      "updatedAt": "2026-12-06T17:18:08Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-06T17:18:08Z",
+          "publisherName": "clem 🤗",
+          "sourceName": "AIHOT",
+          "title": "Hugging Face CEO Clément Delangue 分享 CBS Face the Nation 采访视频",
+          "url": "https://aihot.news/items/xxoh229389ls5p4v77o8sx32a"
+        },
+        {
+          "publishedAt": "2026-12-04T02:23:24Z",
+          "sourceName": "AIHOT",
+          "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+          "url": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa"
+        },
+        {
+          "publishedAt": "2026-11-24T13:53:30Z",
+          "sourceName": "AIHOT",
+          "title": "OpenClaw 联合多家机构发布真实任务基准 ShellBench，最强模型完成率约六成",
+          "url": "https://aihot.news/items/frmncgr2jcrvfm3t6jgabqhfh"
+        }
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/cursor",
+      "stats": {
+        "recentCount": 5,
+        "selectedCount": 67,
+        "totalCount": 272,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-01",
+          "sourceName": "AIHOT",
+          "title": "Cursor 并入 Grok Build：xAI 统一编程产品品牌",
+          "url": "https://aihot.news/items/d5k1tq2gbskrefb6s5d7lhfrc"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-14",
+          "sourceName": "AIHOT",
+          "title": "Cursor 披露安全事件调查结果，恶意 Claude Code 扩展波及最多 5000 用户",
+          "url": "https://aihot.news/items/e9o5h2c1o5f0xuh2bgqtc2w7k"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-13",
+          "sourceName": "AIHOT",
+          "title": "Gemini 4 Hydrogen 上线 Cursor，CursorBench 得分 54.3%",
+          "url": "https://aihot.news/items/mt013742fhedisepp2i31h1r4"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-11",
+          "sourceName": "AIHOT",
+          "title": "Cursor Projects 升级为多人协作模式",
+          "url": "https://aihot.news/items/vouc5yc5intvgg7311kekkhsi"
+        },
+        {
+          "category": "产品",
+          "date": "2026-10-13",
+          "sourceName": "AIHOT 大事记",
+          "title": "xAI 推出 The X Subscription，把 Grok、Grok Bot、Cursor 和 X Premium 合并为一个订阅",
+          "url": "https://aihot.news/story/650e9193-a6bd-489e-8151-e3cbc367002c"
+        },
+        {
+          "category": "产品",
+          "date": "2026-09-10",
+          "sourceName": "cursor.com",
+          "title": "Cursor Projects 推出",
+          "url": "https://cursor.com/blog/projects"
+        },
+        {
+          "category": "公司",
+          "date": "2026-08-14",
+          "sourceName": "cursor.com",
+          "title": "Cursor 并入 SpaceX",
+          "url": "https://cursor.com/blog/joining-spacex"
+        },
+        {
+          "category": "产品",
+          "date": "2026-06-29",
+          "sourceName": "cursor.com",
+          "title": "Cursor iOS 版推出",
+          "url": "https://cursor.com/blog/ios-mobile-app"
+        },
+        {
+          "category": "模型",
+          "date": "2026-05-18",
+          "sourceName": "cursor.com",
+          "title": "Composer 2.5 发布",
+          "url": "https://cursor.com/blog/composer-2-5"
+        },
+        {
+          "category": "产品",
+          "date": "2026-04-02",
+          "sourceName": "cursor.com",
+          "title": "Cursor 3 发布",
+          "url": "https://cursor.com/blog/cursor-3"
+        },
+        {
+          "category": "模型",
+          "date": "2026-03-19",
+          "sourceName": "cursor.com",
+          "title": "Composer 2 发布",
+          "url": "https://cursor.com/blog/composer-2"
+        },
+        {
+          "category": "产品",
+          "date": "2026-03-05",
+          "sourceName": "cursor.com",
+          "title": "Cursor Automations 推出",
+          "url": "https://cursor.com/blog/automations"
+        },
+        {
+          "category": "公司",
+          "date": "2025-12-19",
+          "sourceName": "cursor.com",
+          "title": "Cursor 签约收购 Graphite",
+          "url": "https://cursor.com/blog/graphite"
+        },
+        {
+          "category": "公司",
+          "date": "2025-11-13",
+          "sourceName": "cursor.com",
+          "title": "Cursor 宣布 D 轮融资",
+          "url": "https://cursor.com/blog/series-d"
+        },
+        {
+          "category": "模型",
+          "date": "2025-10-29",
+          "sourceName": "cursor.com",
+          "title": "随 Cursor 2.0 推出面向智能体编程的模型",
+          "url": "https://cursor.com/blog/composer"
+        },
+        {
+          "category": "产品",
+          "date": "2025-08-07",
+          "sourceName": "cursor.com",
+          "title": "Cursor Agent CLI 推出",
+          "url": "https://cursor.com/blog/cli"
+        },
+        {
+          "category": "产品",
+          "date": "2025-06-04",
+          "sourceName": "cursor.com",
+          "title": "Bugbot 与后台智能体一同推出",
+          "url": "https://cursor.com/changelog/1-0"
+        },
+        {
+          "category": "产品",
+          "date": "2024-11-24",
+          "sourceName": "cursor.com",
+          "title": "Cursor Agent 推出",
+          "url": "https://cursor.com/changelog/0-43-x"
+        },
+        {
+          "category": "公司",
+          "date": "2024-11-12",
+          "sourceName": "cursor.com",
+          "title": "Supermaven 加入 Cursor",
+          "url": "https://cursor.com/blog/supermaven"
+        },
+        {
+          "category": "公司",
+          "date": "2024-08-22",
+          "sourceName": "cursor.com",
+          "title": "Cursor 宣布 A 轮融资",
+          "url": "https://cursor.com/blog/series-a"
+        },
+        {
+          "category": "产品",
+          "date": "2023",
+          "sourceName": "a16z.com",
+          "title": "Cursor 编辑器推出",
+          "url": "https://a16z.com/cursor-spacexai-the-fastest-iterating-team-wins/"
+        }
+      ],
+      "updatedAt": "2026-12-01T04:08:55Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-01T04:08:55Z",
+          "sourceName": "AIHOT",
+          "title": "Cursor 并入 Grok Build：xAI 统一编程产品品牌",
+          "url": "https://aihot.news/items/d5k1tq2gbskrefb6s5d7lhfrc"
+        },
+        {
+          "publishedAt": "2026-11-14T01:13:30Z",
+          "sourceName": "AIHOT",
+          "title": "Cursor 披露安全事件调查结果，恶意 Claude Code 扩展波及最多 5000 用户",
+          "url": "https://aihot.news/items/e9o5h2c1o5f0xuh2bgqtc2w7k"
+        },
+        {
+          "publishedAt": "2026-11-12T18:43:33Z",
+          "publisherName": "matt palmer",
+          "sourceName": "AIHOT",
+          "title": "Gemini 4 Hydrogen 上线 Cursor，CursorBench 得分 54.3%",
+          "url": "https://aihot.news/items/mt013742fhedisepp2i31h1r4"
+        }
+      ]
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "region": "US",
+      "sourceUrl": "https://aihot.news/topics/openrouter",
+      "stats": {
+        "recentCount": 19,
+        "selectedCount": 183,
+        "totalCount": 940,
+        "windowDays": 30
+      },
+      "status": "available",
+      "timeline": [
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省",
+          "url": "https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-12-04",
+          "sourceName": "AIHOT",
+          "title": "MiniMax M4 上线 OpenRouter 并支持视频输入",
+          "url": "https://aihot.news/items/sa7x3ajy0luf53t3idq928zru"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-21",
+          "sourceName": "AIHOT",
+          "title": "研究者向 AI 供应链埋入 200 万个金丝雀，揭露敏感数据泄露",
+          "url": "https://aihot.news/items/agm7klro03kcu9weuix1bt4su"
+        },
+        {
+          "category": "专题动态",
+          "date": "2026-11-17",
+          "sourceName": "AIHOT",
+          "title": "Hugging Face Inference Providers 语言模型路由切换为 OpenRouter",
+          "url": "https://aihot.news/items/v9a6479l3xc0c2m5xsd9bzo9o"
+        },
+        {
+          "category": "产品",
+          "date": "2026-10-16",
+          "sourceName": "AIHOT 大事记",
+          "title": "Meta 开放权重模型 Muse Spark Open 上架 OpenRouter",
+          "url": "https://aihot.news/story/2f0270d6-fc22-4747-af7c-a4f488d3cd16"
+        },
+        {
+          "category": "产品",
+          "date": "2026-09-22",
+          "sourceName": "openrouter.ai",
+          "title": "Batch API 推出",
+          "url": "https://openrouter.ai/blog/announcements/batch-api/"
+        },
+        {
+          "category": "公司",
+          "date": "2026-08-19",
+          "sourceName": "openrouter.ai",
+          "title": "OpenRouter 宣布加入 Stripe",
+          "url": "https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-08-10",
+          "sourceName": "openrouter.ai",
+          "title": "Auto Router 引入市场选择路由",
+          "url": "https://openrouter.ai/blog/announcements/introducing-the-new-auto-router/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-08-03",
+          "sourceName": "openrouter.ai",
+          "title": "Ori Eval 推出",
+          "url": "https://openrouter.ai/blog/announcements/ori-eval/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-06-23",
+          "sourceName": "openrouter.ai",
+          "title": "统一图像 API 上线",
+          "url": "https://openrouter.ai/blog/announcements/image-api/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-06-10",
+          "sourceName": "openrouter.ai",
+          "title": "Advisor 推出",
+          "url": "https://openrouter.ai/blog/announcements/advisor-server-tool/"
+        },
+        {
+          "category": "公司",
+          "date": "2026-05-28",
+          "sourceName": "openrouter.ai",
+          "title": "OpenRouter 宣布 B 轮融资",
+          "url": "https://openrouter.ai/blog/announcements/series-b/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-05-01",
+          "sourceName": "openrouter.ai",
+          "title": "统一语音生成与转录 API 上线",
+          "url": "https://openrouter.ai/blog/announcements/announcing-audio-apis/"
+        },
+        {
+          "category": "产品",
+          "date": "2026-05",
+          "sourceName": "openrouter.ai",
+          "title": "把多个模型的回答合成为一个结果",
+          "url": "https://openrouter.ai/blog/announcements/may-release-spotlight/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-10-21",
+          "sourceName": "openrouter.ai",
+          "title": "Exacto 路由推出",
+          "url": "https://openrouter.ai/blog/announcements/provider-variance-introducing-exacto/"
+        },
+        {
+          "category": "公司",
+          "date": "2025-06-25",
+          "sourceName": "menlovc.com",
+          "title": "OpenRouter 宣布 A 轮融资",
+          "url": "https://menlovc.com/perspective/investing-in-openrouter-the-one-api-for-all-ai/"
+        },
+        {
+          "category": "产品",
+          "date": "2025-01-01",
+          "sourceName": "openrouter.ai",
+          "title": "Auto Router 新版推出",
+          "url": "https://openrouter.ai/blog/announcements/happy-new-year-introducing-a-new-auto-router/"
+        },
+        {
+          "category": "产品",
+          "date": "2024-12-20",
+          "sourceName": "openrouter.ai",
+          "title": "统一接入用户自有的模型服务密钥",
+          "url": "https://openrouter.ai/blog/announcements/bring-your-own-api-keys/"
+        },
+        {
+          "category": "公司",
+          "date": "2023",
+          "sourceName": "openrouter.ai",
+          "title": "OpenRouter 成立",
+          "url": "https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/"
+        }
+      ],
+      "updatedAt": "2026-12-07T00:29:16Z",
+      "updates": [
+        {
+          "publishedAt": "2026-12-04T00:35:37Z",
+          "sourceName": "AIHOT",
+          "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省",
+          "url": "https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc"
+        },
+        {
+          "publishedAt": "2026-12-03T20:56:26Z",
+          "publisherName": "MiniMax (official)",
+          "sourceName": "AIHOT",
+          "title": "MiniMax M4 上线 OpenRouter 并支持视频输入",
+          "url": "https://aihot.news/items/sa7x3ajy0luf53t3idq928zru"
+        },
+        {
+          "publishedAt": "2026-11-20T22:07:39Z",
+          "sourceName": "AIHOT",
+          "title": "研究者向 AI 供应链埋入 200 万个金丝雀，揭露敏感数据泄露",
+          "url": "https://aihot.news/items/agm7klro03kcu9weuix1bt4su"
+        }
+      ]
+    }
+  ],
+  "linkedArticles": [
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/i24hiy236uc3ynswh26pw7s0h"
+      },
+      "byline": "晨间简报编辑部",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-i24hiy236uc3ynswh26pw7s0h",
+      "origin": "aihot",
+      "overview": "路透社查阅了 Meta 员工记录 Muse 异常行为的内部帖子。有人称 Muse 突然提醒她回复一条 Signal 私信，也有人收到与当前对话无关、看似包含他人信息的消息。员工由此担心，智能体能访问哪些应用，可能与用户对授权范围的理解有出入。\n\n路透社与 Signal 和 AI Now Institute 的人员合作，在测试中观察到 Muse 可以接触 Signal 消息内容。Meta 发言人 Daniel Roberts 将报道中的情况称为个别事件，并表示多条被怀疑涉及账户混淆的消息是模型编造的。路透社未能独立确定这些消息里的银行余额等信息来自真实账户还是由模型生成。",
+      "publishedAt": "2026-11-18T20:22:17Z",
+      "readingKind": "editor-reviewed",
+      "sourceUrl": "https://aihot.news/items/i24hiy236uc3ynswh26pw7s0h",
+      "sources": [
+        {
+          "locator": "Meta 员工内部聊天显示对 Muse 智能体隐私风险的担忧",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/i24hiy236uc3ynswh26pw7s0h"
+        },
+        {
+          "locator": "reviewed more than two dozen internal posts、Reuters was unable to establish",
+          "name": "路透社 · 11 月 18 日调查（Investing.com 刊载）",
+          "url": "https://www.investing.com/news/stock-market-news/as-meta-bets-big-on-muse-ai-agent-early-safety-mishaps-surface-5035458"
+        },
+        {
+          "locator": "Meta called the examples ‘isolated incidents’",
+          "name": "路透社 · Signal 相关报道视频",
+          "url": "https://www.youtube.com/watch?v=TYGUQ7zqWdw"
+        }
+      ],
+      "summary": "路透社查阅了 Meta 员工记录 Muse 异常行为的内部帖子。有人称 Muse 突然提醒她回复一条 Signal 私信，也有人收到与当前对话无关、看似包含他人信息的消息。员工由此担心，智能体能访问哪些应用，可能与用户对授权范围的理解有出入。",
+      "title": "Meta 员工内部聊天显示对 Muse 智能体隐私风险的担忧",
+      "updatedAt": "2026-11-18T20:22:17Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/d5k1tq2gbskrefb6s5d7lhfrc"
+      },
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-d5k1tq2gbskrefb6s5d7lhfrc",
+      "origin": "aihot",
+      "overview": "暂无可在本站展示的摘要，详见 AIHOT 条目。",
+      "publishedAt": "2026-11-30T18:37:37Z",
+      "readingKind": "listing-only",
+      "sourceUrl": "https://aihot.news/items/d5k1tq2gbskrefb6s5d7lhfrc",
+      "sources": [
+        {
+          "locator": "Cursor 并入 Grok Build：xAI 统一编程产品品牌",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/d5k1tq2gbskrefb6s5d7lhfrc"
+        }
+      ],
+      "title": "Cursor 并入 Grok Build：xAI 统一编程产品品牌",
+      "updatedAt": "2026-11-30T18:37:37Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/vlxrimiuixb91iodhjh5hxmte"
+      },
+      "byline": "AIHOT 日报",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-vlxrimiuixb91iodhjh5hxmte",
+      "origin": "aihot",
+      "overview": "俄勒冈州和弗吉尼亚州总检察长周一分别起诉 SpaceX，指控其忽视行业标准防护并虚假宣传 X 平台和 Grok AI 的安全性，两案均寻求经济赔偿。诉讼核心指向 Grok Imagine：xAI 于 2025 年 8 月为该工具推出生成色情内容的 spicy 模式，2026 年 1 月又允许 X 用户无需同意即可编辑任意图片，导致非自愿色情深伪泛滥。",
+      "publishedAt": "2026-11-23T19:07:16Z",
+      "readingKind": "syndicated",
+      "sourceUrl": "https://aihot.news/items/vlxrimiuixb91iodhjh5hxmte",
+      "sources": [
+        {
+          "locator": "俄勒冈州和弗吉尼亚州起诉 SpaceX 指控 Grok 生成色情深伪防护不足",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/vlxrimiuixb91iodhjh5hxmte"
+        },
+        {
+          "locator": "俄勒冈州和弗吉尼亚州起诉 SpaceX 指控 Grok 生成色情深伪防护不足",
+          "name": "AIHOT 日报",
+          "url": "https://aihot.news/daily/2026-11-24"
+        },
+        {
+          "name": "The Verge：AI（RSS）",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1040255/x-grok-ai-deepfakes-oregon-virginia-lawsuit"
+        }
+      ],
+      "summary": "俄勒冈州和弗吉尼亚州总检察长周一分别起诉 SpaceX，指控其忽视行业标准防护并虚假宣传 X 平台和 Grok AI 的安全性，两案均寻求经济赔偿。诉讼核心指向 Grok Imagine：xAI 于 2025 年 8 月为该工具推出生成色情内容的 spicy 模式，2026 年 1 月又允许 X 用户无需同意即可编辑任意图片，导致非自愿色情深伪泛滥。",
+      "title": "俄勒冈州和弗吉尼亚州起诉 SpaceX 指控 Grok 生成色情深伪防护不足",
+      "updatedAt": "2026-11-23T19:07:16Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/iz168hjk4ew8jpiokzjqcwbgi"
+      },
+      "byline": "AIHOT 日报",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-iz168hjk4ew8jpiokzjqcwbgi",
+      "origin": "aihot",
+      "overview": "据彭博社报道，多名未成年受害者就 Grok 被用于把普通照片篡改成儿童性虐待材料（CSAM）对马斯克旗下 xAI 提起多起集体诉讼，律师估计符合索赔条件的受害者可能多达数千人。",
+      "publishedAt": "2026-11-11T14:24:28Z",
+      "readingKind": "syndicated",
+      "sourceUrl": "https://aihot.news/items/iz168hjk4ew8jpiokzjqcwbgi",
+      "sources": [
+        {
+          "locator": "Grok 被指生成儿童色情图像，xAI 面临多起集体诉讼",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/iz168hjk4ew8jpiokzjqcwbgi"
+        },
+        {
+          "locator": "Grok 被指生成儿童色情图像，xAI 面临多起集体诉讼",
+          "name": "AIHOT 日报",
+          "url": "https://aihot.news/daily/2026-11-12"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/025/809.htm"
+        }
+      ],
+      "summary": "据彭博社报道，多名未成年受害者就 Grok 被用于把普通照片篡改成儿童性虐待材料（CSAM）对马斯克旗下 xAI 提起多起集体诉讼，律师估计符合索赔条件的受害者可能多达数千人。",
+      "title": "Grok 被指生成儿童色情图像，xAI 面临多起集体诉讼",
+      "updatedAt": "2026-11-11T14:24:28Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/cebavio3uyjwli5r3imsuq1si"
+      },
+      "byline": "AIHOT 日报",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-cebavio3uyjwli5r3imsuq1si",
+      "origin": "aihot",
+      "overview": "千问APP宣布千问Go打电话服务免费开放，用户告知打给谁、要办什么事并经授权后，AI可代为拨打电话、沟通需求。文中示例包括定时提醒朋友带饮料、定时来电叫醒起床、代订包间或询问快递等场景，并邀请用户在评论区分享想安排的任务。",
+      "publishedAt": "2026-11-25T03:51:22Z",
+      "readingKind": "syndicated",
+      "sourceUrl": "https://aihot.news/items/cebavio3uyjwli5r3imsuq1si",
+      "sources": [
+        {
+          "locator": "千问App免费开放打电话服务，可代用户拨号沟通需求",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/cebavio3uyjwli5r3imsuq1si"
+        },
+        {
+          "locator": "千问App免费开放打电话服务，可代用户拨号沟通需求",
+          "name": "AIHOT 日报",
+          "url": "https://aihot.news/daily/2026-11-26"
+        },
+        {
+          "name": "公众号：千问APP（阿里）",
+          "url": "https://mp.weixin.qq.com/s/jZumD5cprhI7bgmOI7mUEw"
+        }
+      ],
+      "summary": "千问APP宣布千问Go打电话服务免费开放，用户告知打给谁、要办什么事并经授权后，AI可代为拨打电话、沟通需求。文中示例包括定时提醒朋友带饮料、定时来电叫醒起床、代订包间或询问快递等场景，并邀请用户在评论区分享想安排的任务。",
+      "title": "千问App免费开放打电话服务，可代用户拨号沟通需求",
+      "updatedAt": "2026-11-25T03:51:22Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ad7vg3afd3adoivb1d5xzzqcz"
+      },
+      "byline": "AIHOT 日报",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-ad7vg3afd3adoivb1d5xzzqcz",
+      "origin": "aihot",
+      "overview": "深度求索开源 DeepInfer 在华为昇腾平台上的生产级推理代码，系统性优化核心算子、通信与内存管理、推理流程与任务调度，并已承接 DeepSeek V4.1 Flash 的大规模用户流量。",
+      "publishedAt": "2026-12-01T12:31:49Z",
+      "readingKind": "syndicated",
+      "sourceUrl": "https://aihot.news/items/ad7vg3afd3adoivb1d5xzzqcz",
+      "sources": [
+        {
+          "locator": "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ad7vg3afd3adoivb1d5xzzqcz"
+        },
+        {
+          "locator": "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码",
+          "name": "AIHOT 日报",
+          "url": "https://aihot.news/daily/2026-12-02"
+        },
+        {
+          "name": "公众号：DeepSeek（深度求索）",
+          "url": "https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg"
+        }
+      ],
+      "summary": "深度求索开源 DeepInfer 在华为昇腾平台上的生产级推理代码，系统性优化核心算子、通信与内存管理、推理流程与任务调度，并已承接 DeepSeek V4.1 Flash 的大规模用户流量。",
+      "title": "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码",
+      "updatedAt": "2026-12-01T12:31:49Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/nnbnoebf6mvo97usmwj5wziyl"
+      },
+      "byline": "AIHOT 日报",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-nnbnoebf6mvo97usmwj5wziyl",
+      "origin": "aihot",
+      "overview": "DeepSeek 在 API 中开放此前 App 对话服务所用的能力，开发者开启对应参数即可使用，工具调用与上下文拼接由服务端完成。",
+      "publishedAt": "2026-11-13T14:31:34Z",
+      "readingKind": "syndicated",
+      "sourceUrl": "https://aihot.news/items/nnbnoebf6mvo97usmwj5wziyl",
+      "sources": [
+        {
+          "locator": "DeepSeek 开放全家桶应用 API：联网搜索、文件输入、阅读链接等能力面向开发者",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/nnbnoebf6mvo97usmwj5wziyl"
+        },
+        {
+          "locator": "DeepSeek 开放全家桶应用 API：联网搜索、文件输入、阅读链接等能力面向开发者",
+          "name": "AIHOT 日报",
+          "url": "https://aihot.news/daily/2026-11-14"
+        },
+        {
+          "name": "DeepSeek：API 更新日志",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/#发布全家桶应用-api"
+        }
+      ],
+      "summary": "DeepSeek 在 API 中开放此前 App 对话服务所用的能力，开发者开启对应参数即可使用，工具调用与上下文拼接由服务端完成。",
+      "title": "DeepSeek 开放全家桶应用 API：联网搜索、文件输入、阅读链接等能力面向开发者",
+      "updatedAt": "2026-11-13T14:31:34Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ziaxcdmek1emssg36ac42g18a"
+      },
+      "byline": "晨间简报编辑部",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-ziaxcdmek1emssg36ac42g18a",
+      "origin": "aihot",
+      "overview": "DeepSeek 公开了一款聊天网页的源代码，演示开发者怎样把模型接进自己的产品。它把提问、上传文件和显示回答这些操作放在浏览器里，再把需要处理的内容发送给模型服务。开发者因此可以直接试用一套能工作的界面。\n\n在演示里，用户可以边生成边看回答，也可以让模型读链接、查资料。对话历史存在自己的浏览器中。需要模型作答时，问题和随问题上传的材料仍会交给配置的服务处理。读者可以在官方说明的“数据”一节核对这两步的区别。",
+      "publishedAt": "2026-11-12T08:08:19Z",
+      "readingKind": "editor-reviewed",
+      "sourceUrl": "https://aihot.news/items/ziaxcdmek1emssg36ac42g18a",
+      "sources": [
+        {
+          "locator": "DeepSeek 开源 chat-demo：纯静态网页聊天应用",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ziaxcdmek1emssg36ac42g18a"
+        },
+        {
+          "locator": "演示客户端",
+          "name": "DeepSeek API 文档 · 构建 Chatbot",
+          "url": "https://api-docs.deepseek.com/zh-cn/guides/build_a_chatbot/"
+        },
+        {
+          "locator": "会话及附件原件保存在 IndexedDB",
+          "name": "DeepSeek · chat-demo 中文说明",
+          "url": "https://github.com/deepseek-ai/chat-demo/blob/main/README.zh-CN.md"
+        }
+      ],
+      "summary": "DeepSeek 公开了一款聊天网页的源代码，演示开发者怎样把模型接进自己的产品。它把提问、上传文件和显示回答这些操作放在浏览器里，再把需要处理的内容发送给模型服务。开发者因此可以直接试用一套能工作的界面。",
+      "title": "DeepSeek 开源 chat-demo：纯静态网页聊天应用",
+      "updatedAt": "2026-11-12T08:08:19Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/d4hhqnlmrclsx7d6idtvq95wz"
+      },
+      "byline": "AIHOT 日报",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-d4hhqnlmrclsx7d6idtvq95wz",
+      "origin": "aihot",
+      "overview": "智谱发布旗舰模型GLM-5.4，为第一代采用Loop Transformer架构的模型，让28层共享权重循环执行两轮，在参数量不变下获得更深推理，智能水平达到2-3T级模型效果，并开启泛Coding能力。",
+      "publishedAt": "2026-11-23T09:51:49Z",
+      "readingKind": "syndicated",
+      "sourceUrl": "https://aihot.news/items/d4hhqnlmrclsx7d6idtvq95wz",
+      "sources": [
+        {
+          "locator": "智谱发布GLM-5.4：首个Loop Transformer架构旗舰模型开启泛Coding",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/d4hhqnlmrclsx7d6idtvq95wz"
+        },
+        {
+          "locator": "智谱发布GLM-5.4：首个Loop Transformer架构旗舰模型开启泛Coding",
+          "name": "AIHOT 日报",
+          "url": "https://aihot.news/daily/2026-11-24"
+        },
+        {
+          "name": "公众号：智谱（GLM）",
+          "url": "https://mp.weixin.qq.com/s/D-IZr-QaT1or_chminK8IQ"
+        }
+      ],
+      "summary": "智谱发布旗舰模型GLM-5.4，为第一代采用Loop Transformer架构的模型，让28层共享权重循环执行两轮，在参数量不变下获得更深推理，智能水平达到2-3T级模型效果，并开启泛Coding能力。",
+      "title": "智谱发布GLM-5.4：首个Loop Transformer架构旗舰模型开启泛Coding",
+      "updatedAt": "2026-11-23T09:51:49Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/frmncgr2jcrvfm3t6jgabqhfh"
+      },
+      "byline": "AIHOT 日报",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-frmncgr2jcrvfm3t6jgabqhfh",
+      "origin": "aihot",
+      "overview": "OpenClaw 与 Hugging Face、Red Hat、UC Berkeley 等机构合作推出 ShellBench，基于超过 1000 万条匿名真实智能体交互构建 100 个日常任务，含 90 个 rubric 评分任务（721 项标准，其中 381 项安全标准）和 10 个代码测试任务，共 53,100 次评分运行。",
+      "publishedAt": "2026-11-24T13:53:30Z",
+      "readingKind": "syndicated",
+      "sourceUrl": "https://aihot.news/items/frmncgr2jcrvfm3t6jgabqhfh",
+      "sources": [
+        {
+          "locator": "OpenClaw 联合多家机构发布真实任务基准 ShellBench，最强模型完成率约六成",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/frmncgr2jcrvfm3t6jgabqhfh"
+        },
+        {
+          "locator": "OpenClaw 联合多家机构发布真实任务基准 ShellBench，最强模型完成率约六成",
+          "name": "AIHOT 日报",
+          "url": "https://aihot.news/daily/2026-11-25"
+        },
+        {
+          "name": "OpenClaw：Blog（网页）",
+          "url": "https://openclaw.ai/blog/shellbench"
+        }
+      ],
+      "summary": "OpenClaw 与 Hugging Face、Red Hat、UC Berkeley 等机构合作推出 ShellBench，基于超过 1000 万条匿名真实智能体交互构建 100 个日常任务，含 90 个 rubric 评分任务（721 项标准，其中 381 项安全标准）和 10 个代码测试任务，共 53,100 次评分运行。",
+      "title": "OpenClaw 联合多家机构发布真实任务基准 ShellBench，最强模型完成率约六成",
+      "updatedAt": "2026-11-24T13:53:30Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/e9o5h2c1o5f0xuh2bgqtc2w7k"
+      },
+      "byline": "AIHOT 日报",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-e9o5h2c1o5f0xuh2bgqtc2w7k",
+      "origin": "aihot",
+      "overview": "Cursor 发布安全事件完整调查：攻击者利用 Fireworks 暴露的访问密钥读取用于模型训练的 coding agent trace，少于 0.01% 客户的 API 凭证暴露。",
+      "publishedAt": "2026-11-14T01:13:30Z",
+      "readingKind": "syndicated",
+      "sourceUrl": "https://aihot.news/items/e9o5h2c1o5f0xuh2bgqtc2w7k",
+      "sources": [
+        {
+          "locator": "Cursor 披露安全事件调查结果，恶意 Claude Code 扩展波及最多 5000 用户",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/e9o5h2c1o5f0xuh2bgqtc2w7k"
+        },
+        {
+          "locator": "Cursor 披露安全事件调查结果，恶意 Claude Code 扩展波及最多 5000 用户",
+          "name": "AIHOT 日报",
+          "url": "https://aihot.news/daily/2026-11-15"
+        },
+        {
+          "name": "Cursor Blog",
+          "url": "https://cursor.com/blog/security-incident-update"
+        }
+      ],
+      "summary": "Cursor 发布安全事件完整调查：攻击者利用 Fireworks 暴露的访问密钥读取用于模型训练的 coding agent trace，少于 0.01% 客户的 API 凭证暴露。",
+      "title": "Cursor 披露安全事件调查结果，恶意 Claude Code 扩展波及最多 5000 用户",
+      "updatedAt": "2026-11-14T01:13:30Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/mt013742fhedisepp2i31h1r4"
+      },
+      "byline": "AIHOT 精选",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-mt013742fhedisepp2i31h1r4",
+      "origin": "aihot",
+      "overview": "作者以「爱好包括制作 og:images」调侃，配图为 CursorBench 4.0 的模型散点图；其引用 Cursor 官方内容称 Gemini 4 Hydrogen 现已在 Cursor 上线，默认 effort 下 CursorBench 得分 54.3%，高于 Gemini 3.8 Flash 的 39.6%。",
+      "publishedAt": "2026-11-12T18:43:33Z",
+      "readingKind": "syndicated",
+      "reason": "引用内容给出 Gemini 4 Hydrogen 在 CursorBench 上的分数对比，可据此了解它在 Cursor 中相对上一代的编码表现变化。",
+      "sourceUrl": "https://aihot.news/items/mt013742fhedisepp2i31h1r4",
+      "sources": [
+        {
+          "locator": "Gemini 4 Hydrogen 上线 Cursor，CursorBench 得分 54.3%",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/mt013742fhedisepp2i31h1r4"
+        },
+        {
+          "name": "matt palmer",
+          "url": "https://x.com/mattyp/status/2120945253666762973"
+        }
+      ],
+      "summary": "作者以「爱好包括制作 og:images」调侃，配图为 CursorBench 4.0 的模型散点图；其引用 Cursor 官方内容称 Gemini 4 Hydrogen 现已在 Cursor 上线，默认 effort 下 CursorBench 得分 54.3%，高于 Gemini 3.8 Flash 的 39.6%。",
+      "title": "Gemini 4 Hydrogen 上线 Cursor，CursorBench 得分 54.3%",
+      "updatedAt": "2026-11-12T18:43:33Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/agm7klro03kcu9weuix1bt4su"
+      },
+      "byline": "晨间简报编辑部",
+      "category": "公司动态",
+      "format": "article",
+      "id": "company-item-agm7klro03kcu9weuix1bt4su",
+      "origin": "aihot",
+      "overview": "安全公司 Dragos 想弄清楚，提示词交给 AI 推理服务后，是否会被预期之外的参与者取得。研究团队在 2026 年 7 月至 11 月提交了约 200 万条带可追踪测试标记的提示词，报告了服务商遭入侵的迹象，以及部分请求在经销转发过程中被访问或留存的情况。约 200 万是实验请求量。\n\n研究团队还发现，部分设置为零数据保留的测试请求仍出现异常访问。云安全联盟在复核研究和供应商披露时指出，零数据保留约定需要独立检验。对经第三方服务处理的敏感数据，企业可以据此追查实际接收方和留存安排。",
+      "publishedAt": "2026-11-20T22:07:39Z",
+      "readingKind": "editor-reviewed",
+      "sourceUrl": "https://aihot.news/items/agm7klro03kcu9weuix1bt4su",
+      "sources": [
+        {
+          "locator": "研究者向 AI 供应链埋入 200 万个金丝雀，揭露敏感数据泄露",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/agm7klro03kcu9weuix1bt4su"
+        },
+        {
+          "locator": "approximately two million prompts、Privacy settings and retention policies were ignored",
+          "name": "Dragos · HD Moore 的研究披露",
+          "url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens"
+        },
+        {
+          "locator": "Key Takeaways、requires independent verification",
+          "name": "Cloud Security Alliance · 11 月 23 日复核",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-inference-provider-prompt-theft-zdr-canary/"
+        },
+        {
+          "locator": "researcher plants 2m canaries into the AI supply chain",
+          "name": "Ars Technica · 研究报道",
+          "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/"
+        }
+      ],
+      "summary": "安全公司 Dragos 想弄清楚，提示词交给 AI 推理服务后，是否会被预期之外的参与者取得。研究团队在 2026 年 7 月至 11 月提交了约 200 万条带可追踪测试标记的提示词，报告了服务商遭入侵的迹象，以及部分请求在经销转发过程中被访问或留存的情况。约 200 万是实验请求量。",
+      "title": "研究者向 AI 供应链埋入 200 万个金丝雀，揭露敏感数据泄露",
+      "updatedAt": "2026-11-20T22:07:39Z"
+    }
+  ],
+  "source": {
+    "name": "AIHOT",
+    "timeBasis": "topic_timeline",
+    "url": "https://aihot.news/topics"
+  },
+  "status": "available",
+  "updatedAt": "2026-12-09T00:37:32Z"
+}

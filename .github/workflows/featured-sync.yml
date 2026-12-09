@@ -1,8 +1,5 @@
 name: Sync AIHOT featured news
 on:
-  schedule:
-    # Offset from upstream's five-minute hot-topic refresh.
-    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 env:
@@ -20,7 +17,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.NEWSROOM_EDITOR == 'github-legacy'
     runs-on: ubuntu-latest
     timeout-minutes: 65
     environment: github-pages
@@ -77,6 +74,3 @@ jobs:
       - name: Publish the changed selection or newly available readers
         if: steps.features.outputs.changed == 'true' || steps.compare.outputs.changed == 'true'
         uses: ./.github/actions/publish-pages
-        with:
-          features-prepared: 'true'
-          readers-prepared: 'true'

@@ -1,10 +1,6 @@
 name: Hourly newsroom updates
 
 on:
-  schedule:
-    # Asia/Shanghai 07:19–21:19 each hour, plus the final 22:00 check.
-    - cron: '19 23,0-13 * * *'
-    - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       audit_only:
@@ -28,7 +24,7 @@ concurrency:
 
 jobs:
   audit:
-    if: github.event_name == 'workflow_dispatch' && inputs.audit_only
+    if: github.event_name == 'workflow_dispatch' && inputs.audit_only && vars.NEWSROOM_EDITOR == 'github-legacy'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -45,7 +41,7 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: python3 scripts/test_intraday_review.py --live-model
   update:
-    if: github.ref == 'refs/heads/main' && !inputs.audit_only && vars.NEWSROOM_EDITOR != 'dots'
+    if: github.ref == 'refs/heads/main' && !inputs.audit_only && vars.NEWSROOM_EDITOR == 'github-legacy'
     runs-on: ubuntu-latest
     timeout-minutes: 65
     environment:

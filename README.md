@@ -8,7 +8,7 @@
   - 融合 `claude` 暖奶油纸底（`#faf9f5`）、陶土强调（`#cc785c`）、深炭报底（`#181715`）与实体大报双线、垂直栏线与中缝 3D 书本无缝翻页；
   - 报纸标题使用衬线字体。详情正文使用系统无衬线字体，段落间留白。
   - 日报按新闻评分选取最多十篇，头条计入总数。完整的盘中补录保存在归档，高分条目进入精选的当日时间轴。股市页按日展示收盘行情、五家券商晨会及机构观点。模型榜每类展示五个模型，保留原榜入口。
-  - `npm run refresh-features` 从本站档案与 AIHOT 公开接口刷新工作台精选。AIHOT 的滚动内容随 Pages 构建发布，Git 仅保存采编程序及本站档案。
+  - 云端小噜核对并提交精选、模型榜和公司新闻快照。GitHub Pages 从已入库数据构建工作台。
   - 内置已读标记与今日进度、键盘翻报（`←/→`、`J/K`、`T`、`S`、`R`、`/`、`?`）、站内全文检索与往期多期归档。
 - **自动采编与出版管线（`scripts/`）**：
   - 信源配置包括 AIHOT 正式日报、财经报道、研究机构、公司官方发布、监管披露与国际新闻。[信源目录](config/sources.json)
@@ -19,15 +19,15 @@
 
 ## 云端采编
 
-北京时间每天 09:00 的 `market-morning.yml` 归档已核验的 A 股、美股、港股收盘行情，同时采集五家券商晨会和投行、机构观点。行情采集独立于模型和当日原刊，日报流程会补查尚未归档的当日行情。获取不到符合交易日和收盘时刻的数据时，保留已有快照。新浪财经晨报库提供公开刊载的机构原稿，财联社、智通财经提供分机构的晨会转述。机构观点先从东方财富研报中心、新浪财经和财经媒体固定栏目取得文章，再核实发布日期、机构判断、独立依据和可定位原文。
+小噜的行情与机构采编任务负责归档 A 股、美股、港股收盘行情、五家券商晨会和机构观点。行情缺少可核实的交易日或收盘数据时保留上一份已核快照。
 
 `daily-edition.yml` 首轮为 09:10。采集前检查 AIHOT 同日正式日报的日期和生成时间，上游迟发会在后续班次补查。财经、AI 与国际新闻在同一期汇编。`featured-sync.yml` 每小时第 7 和 37 分检查精选的新增、修改、撤选和热点换位。云端排队和构建均需要时间。可从 [Actions](https://github.com/shakenreally-dot/morning-briefing/actions) 查看实际启动与发布结果。
 
 ### Dots 云端编辑任务
 
-小噜已用云端 GPT 完成真实新闻查证、编订、分支合并与公开页面验证。2026 年 12 月 8 日北京时间 14:27，七个云端计划登记并启用后，仓库 Actions 变量 `NEWSROOM_EDITOR` 切换为 `dots`。这个模式让 GitHub 继续采集、检查和部署。日报等待 GPT 的同日稿，盘中编辑交给 dot，Python 采集器停止调用模型 API。变量未启用时，原采编工作流继续运行。
+小噜在云端分派模型，负责信息采集、翻译、选图、合刊及日常维护。GitHub Actions 在主分支收到采编提交后，仅从归档构建、校验并部署站点。旧 GitHub 采编工作流已取消定时触发，仅供明确启用 `github-legacy` 模式时手动调用。
 
-在小噜的云端环境取最新 `main`。小噜优先调用 [AIHOT 官方只读 MCP](https://aihot.news/agent?tab=mcp) 读取当日 AI 日报、近期精选和来源链接。宿主插件暂时不可用时，用 AIHOT 公开 REST 接口取同一批数据。GitHub Actions 的采编脚本直接使用 REST 和 RSS，云端采编不依赖本机。MCP 仅帮助发现和核对条目，新闻正文、原图和视频继续沿出版方原页采集。补刊与巡查以小噜「已安排」中的实际时刻和启停状态为准。单篇试跑要分别核对小噜回执、进入 `main` 的提交、Pages 部署版本与公开阅读页。
+在小噜的云端环境取最新 `main`。优先调用 [AIHOT 官方只读 MCP](https://aihot.news/agent?tab=mcp) 发现当日 AI 日报与精选，插件不可用时走公开 REST 接口。全文、译文和媒体沿原发布页核对。运行时无需本机。补刊与巡查时刻以小噜「已安排」为准。
 
 - 晨会从 `python3 scripts/broker_mornings.py --date YYYY-MM-DD --show-sources` 检索。云端编辑用中文写清机构判断和理由，提交含 `name, sourceUrl, judgment, reason, judgmentQuote, reasonQuote` 的 JSON 数组，用同一命令的 `--review 文件` 校验入档。
 - 精选巡查先运行 `python3 scripts/check_publication.py features --require-live`，再用 `python3 scripts/workbench_features.py --export-reading-queue logs/featured-review.json` 列出尚待同步的原详情 URL，逐一核对 AIHOT 原页。单篇的标题、来源、发表时间、导读、推荐理由、正文或已有译文、图片及图注按原顺序呈现。热点专题读取上游完整报道和进展。AIHOT 单篇只有导读时，保持该页原有区块，沿原文入口获取出版方全文，在同一个站内阅读页按来源接续展示。重建精选快照后，通过 `#feature/aihot-item-<ID>` 核对署名、原文链接和图注。 若采集器只收到空壳，云端编辑可以正常浏览器打开公开条目并核对正文。把当轮确认的页面 HTML 放在本轮私有目录，运行 `python3 scripts/aihot_reader_seed.py --cache logs/workbench-aihot-cache.json --item-glob "本轮私有目录/*.html"` 生成部署数据。补录须与实时精选的条目及原文链接相符；已撤下、无法核验的文章以实际上游状态为准。
@@ -36,7 +36,7 @@
 - 日报先运行 `python3 scripts/aihot_daily_source.py --date YYYY-MM-DD --cutoff 带时区的本轮合刊时点`，核对上游同日刊和生成时间。若本期尚未入库，在云端临时 checkout 设置 `NEWSROOM_EDITOR=dots`，用 `python3 scripts/daily_pipeline.py --issue-date YYYY-MM-DD --cutoff-at 带时区的实际截稿时间 --skip-llm` 收集素材。实际截稿时间取本轮合刊时点和 AIHOT 生成时间中较晚的一个。编订层使用 `data/editorial-copy.json`，按来源写清「谁、发生了什么、前因和进展」，首页留三四行摘要，讲明事件本身，避免把本站采编过程写进摘要。按既定配图评分选择原图、说明图或注明日期的资料照，运行 `python3 scripts/edition_photos.py --date YYYY-MM-DD` 补查入选稿及同一事件其他来源的图片。AIHOT 稿沿用原页导读。其他稿件以记者口吻写一段导读，交代背景与进展并附来源。原文、译文及其配图按原顺序接在导读之后。运行 `python3 scripts/editorial_archive.py --from-date YYYY-MM-DD` 和 `python3 scripts/daily_reading.py --date YYYY-MM-DD`，确认日期匹配的晨会与站内阅读齐备，核对编订版和详情并随原刊、目录及归档共同提交。晨会文件缺失时可先用 `python3 scripts/broker_mornings.py --date YYYY-MM-DD --offline` 生成待核验槽位。同日已有原刊时，只更新编订层、站内阅读与出刊后进展。
 - 盘中用 `scripts/intraday.py --as-of 时点 --export-review 私有材料.json` 生成待核材料。云端 GPT 按材料中的初审和独立复核要求生成 `{"asOf":"同一时点","votes":{"原文URL":{"first":{},"second":{}}}}`，再用 `--as-of 时点 --review 复核稿.json` 重取来源、核对引句并合入。私有材料保存在忽略目录 `logs/`，只提交已编订的结果。按原文链接和事件 ID 去重，转载追加来源，只有实质性新进展才新增时间线。每次提交前先同步远端，重跑受影响日期的校验。能够从公开页面打开对应条目并读到新稿，才算发表完成。
 
-合刊时运行 `bash scripts/refresh_event_readers.sh YYYY-MM-DD`。日报主版和补充稿逐条绑定可以同页打开的出版方全文及符合刊用规则的来源图片。英文完整译成中文，保留原稿顺序与署名。刊图可以来自同一事件引用的另一家媒体，并明确标出对应报道和摄影者。缺少合格原图时可留白。专题聚合实际事件进展；逐篇报道仍可从来源入口打开。发布前运行 `python3 scripts/check_event_readers.py --require-daily-fulltext`，核对日报摘要、同页全文和配图出处。有稿仅具摘要时，校验会列出标题并暂停当次发布。精选巡查会补采暂时取不到的稿件。
+小噜合刊时把核对过的中文全文写入 `data/source-articles.json.gz`，把当轮确认的精选、公司更新和模型榜写入 `public/data/workbench/{features,companies,leaderboard}.json`，一起提交日报、媒体以及事件数据。执行 `npm run build:archive` 从这些档案生成阅读页，再执行 `python3 scripts/check_event_readers.py --require-daily-fulltext` 校验日报主版和补充稿。刊图可来自同事件所引用的另一家媒体，须保留摄影署名和报道出处；缺少合格原图可以留白。新一轮云端采编沿用已核实稿件，补采等待全文的来源。
 
 ## 常用命令
 
@@ -70,4 +70,4 @@ bash scripts/install_launchd.sh --uninstall
 1. 在本项目目录执行 `git init && git add . && git commit -m "init"` 并推送到你的 GitHub 仓库；
 2. 在仓库 `Settings → Pages` 中将 Source 设为 **GitHub Actions**；
 3. 在 `Settings → Secrets and variables → Actions` 添加 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`（如 DeepSeek / OpenAI / OpenRouter 等任意 OpenAI-compatible 接口）；
-4. [晨报工作流](.github/workflows/daily-edition.yml) 多次核验当日定稿与公开正文，缺刊时采编，仓库已有刊期时可补部署。[日间工作流](.github/workflows/intraday.yml) 按小时检查，最后一轮截止北京时间 22:00。有变动时才发布。两条工作流共用 Pages 发布队列。
+4. 云端小噜将已核实的编订版、来源全文、原图、精选和行情提交到 `main`。[Pages 工作流](.github/workflows/deploy-pages.yml) 自动校验和部署。部署需要重试时，手动运行同一 Pages 工作流。
