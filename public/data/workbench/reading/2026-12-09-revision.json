@@ -263,92 +263,22 @@
       "paragraphs": []
     },
     "0c6c7c38dd918386": {
-      "bodyType": "licensed",
+      "bodyType": "brief",
       "method": "editor-reviewed",
-      "readingKind": "中文节译",
+      "readingKind": "记者导读",
       "byline": "澳大利亚储备银行货币政策委员会",
       "publishedAt": "2026-12-08T14:30+11:00",
       "sourceName": "澳大利亚储备银行货币政策委员会",
       "sourceUrl": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-      "guide": "澳大利亚储备银行货币政策委员会 12 月 8 日一致决定把现金利率目标维持在 4.85%。委员会指出，澳大利亚通胀仍偏高、劳动力需求继续降温，预计通胀在 2027 年大部分时间仍超过 3%，因此目前宜暂时维持限制性金融条件。",
+      "guide": "12月8日，澳大利亚储备银行货币政策委员会一致决定，将现金利率目标维持在4.85%。委员会指出，年内加息已抑制国内经济活动，但燃料成本向其他商品和服务传导，通胀仍偏高。",
       "guideSources": [
         {
-          "name": "澳大利亚储备银行",
+          "name": "澳大利亚储备银行货币政策委员会",
           "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-          "locator": "公告 2026-33 · Decision"
+          "locator": "声明开头第1、4段；Decision 第1段及末段"
         }
       ],
-      "paragraphs": [
-        {
-          "text": "委员会在当天的会议上决定，将现金利率目标维持在 4.85%。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "公告 2026-33 · Decision"
-            }
-          ]
-        },
-        {
-          "text": "上次会议以来的数据证实，通胀依然偏高、影响广泛，劳动力需求继续降温。虽然油价有所回落，国内燃料价格仍高，成本已传导至其他商品和服务。预计通胀要到明年晚些时候才会回到目标区间，2027 年大部分时间仍将高于 3%。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "公告 2026-33 · Decision"
-            }
-          ]
-        },
-        {
-          "text": "委员会注意到，通胀过高已持续一段时间。鉴于当前通胀前景，委员会认为金融条件宜暂时保持限制性，以推动通胀回到目标水平。本次决议获一致通过。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "公告 2026-33 · Decision"
-            }
-          ]
-        }
-      ],
-      "licenseName": "CC BY 4.0",
-      "licenseEvidenceUrl": "https://www.rba.gov.au/copyright/",
-      "licenseEvidenceLocator": "RBA 使用条款第 4 节及公告 2026-33；Source: Reserve Bank of Australia 2026；已标明中文翻译。",
-      "translationByline": "晨间简报 · 中文节译",
-      "bodyBlocks": [
-        {
-          "kind": "paragraph",
-          "text": "委员会在当天的会议上决定，将现金利率目标维持在 4.85%。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "公告 2026-33 · Decision"
-            }
-          ]
-        },
-        {
-          "kind": "paragraph",
-          "text": "上次会议以来的数据证实，通胀依然偏高、影响广泛，劳动力需求继续降温。虽然油价有所回落，国内燃料价格仍高，成本已传导至其他商品和服务。预计通胀要到明年晚些时候才会回到目标区间，2027 年大部分时间仍将高于 3%。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "公告 2026-33 · Decision"
-            }
-          ]
-        },
-        {
-          "kind": "paragraph",
-          "text": "委员会注意到，通胀过高已持续一段时间。鉴于当前通胀前景，委员会认为金融条件宜暂时保持限制性，以推动通胀回到目标水平。本次决议获一致通过。",
-          "sources": [
-            {
-              "name": "澳大利亚储备银行",
-              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
-              "locator": "公告 2026-33 · Decision"
-            }
-          ]
-        }
-      ]
+      "paragraphs": []
     },
     "b1f7f3bd6f85452e": {
       "bodyType": "brief",
