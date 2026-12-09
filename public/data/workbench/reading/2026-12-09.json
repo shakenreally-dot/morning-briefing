@@ -1356,6 +1356,260 @@
       "sourceUrl": "https://finance.sina.com.cn/jryx/insurance/2026-12-09/doc-inkcnwpp6369278.shtml",
       "inputHash": "a6b8d1d5006a9586d1c0",
       "readStatus": "pending-model"
+    },
+    "489b6a1eb29f95e4": {
+      "method": "editor-reviewed",
+      "byline": "国家统计局",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "国家统计局 12 月 9 日公布，11 月居民消费价格指数（CPI）同比上涨 0.6%、环比下降 0.2%。核心 CPI 同比上涨 0.8%，涨幅与上月持平。食品价格同比下降 3.7%，服务价格同比上涨 1.0%。工业生产者出厂价格指数（PPI）同比上涨 5.3%，涨幅比上月回落 0.4 个百分点，环比由上月上涨 0.7% 转为下降 0.3%。其中生产资料价格同比上涨 6.8%，生活资料价格同比下降 0.4%，两者环比均下降 0.3%。",
+      "guideSources": [
+        {
+          "name": "国家统计局 · CPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+          "locator": "首两段、2026年11月份居民消费价格主要数据"
+        },
+        {
+          "name": "国家统计局 · PPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+          "locator": "首段、工业生产者价格同比及环比变动情况"
+        },
+        {
+          "name": "国家统计局城市司 · 董莉娟",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+          "locator": "首段及 PPI 环比、同比解读"
+        }
+      ],
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+      "sourceName": "国家统计局",
+      "paragraphs": [],
+      "inputHash": "7f5bb4dd17c44b197858"
+    },
+    "a46a1d8253cc2e50": {
+      "method": "editor-reviewed",
+      "byline": "Jasper Ward、David Shepardson",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "美国国会拨款委员会公布临时拨款草案和两项全年拨款案。众议院拨款委员会称，草案拟把多数联邦机构的拨款延至2027年3月19日。两项全年拨款案分别涉及军事建设与退伍军人事务，以及国会部门。草案仍须经国会表决。",
+      "guideSources": [
+        {
+          "name": "美国参议院拨款委员会",
+          "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+          "locator": "临时拨款草案及两项全年拨款案"
+        },
+        {
+          "name": "美国众议院拨款委员会",
+          "url": "https://appropriations.house.gov/news/press-releases/committee-releases-bipartisan-measure-keep-government-open-enact-two-full-year",
+          "locator": "多数机构拨款拟延至2027年3月19日"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/us/senate-releases-text-temporary-spending-bill-avert-december-12-us-government-2026-12-09/",
+          "locator": "北京10:47的同日公开报道"
+        }
+      ],
+      "sourceUrl": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+      "sourceName": "美国参议院拨款委员会",
+      "publishedAt": "2026-12-09T10:47:08+08:00",
+      "paragraphs": [],
+      "inputHash": "a46a1d8253cc2e503dbd"
+    },
+    "022d34e97e9e1dde": {
+      "method": "editor-reviewed",
+      "byline": "黄心怡",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "据《科创板日报》记者黄心怡报道，阿里巴巴在 ATH 内设立企业 AI 事业部，由陈宇森统筹，整合千问办公、钉钉、Qoder 和瓴羊团队及相关企业软件产品。新部门将面向企业客户提供统一的 AI 解决方案。",
+      "guideSources": [
+        {
+          "name": "科创板日报 · 黄心怡",
+          "url": "https://api3.cls.cn/share/article/2557055?app=stib&os=ios&sv=815",
+          "locator": "11:44 电报首段，设立及整合范围"
+        },
+        {
+          "name": "财联社电报",
+          "url": "https://m.cls.cn/telegraph?id=1233295",
+          "locator": "12 月 9 日 11:44 记者署名条目"
+        }
+      ],
+      "sourceUrl": "https://api3.cls.cn/share/article/2557055?app=stib&os=ios&sv=815",
+      "sourceName": "科创板日报",
+      "publishedAt": "2026-12-09T11:44:43+08:00",
+      "paragraphs": [],
+      "inputHash": "022d34e97e9e1dde99b0"
+    },
+    "c0d08e365ecff5be": {
+      "method": "editor-reviewed",
+      "byline": "Jayshree P Upadhyay、Abinaya V",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "据路透社报道，印度证券上诉法庭在简街就市场操纵指控提出的上诉中，口头要求印度证券交易委员会向简街提供更多文件。法庭未说明提交时限或具体文件，截稿时书面裁定尚未公布。简街否认相关指控。",
+      "guideSources": [
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/legal/government/indian-court-orders-markets-regulator-share-documents-with-jane-street-2026-12-09/",
+          "locator": "正文首段"
+        },
+        {
+          "name": "印度证券交易委员会",
+          "url": "https://www.sebi.gov.in/enforcement/orders/jul-2025/interim-order-in-the-matter-of-index-manipulation-by-jane-street-group_95040.html",
+          "locator": "2025年临时命令，案件背景"
+        }
+      ],
+      "sourceUrl": "https://www.reuters.com/legal/government/indian-court-orders-markets-regulator-share-documents-with-jane-street-2026-12-09/",
+      "sourceName": "路透社",
+      "publishedAt": "2026-12-09T13:58:03+08:00",
+      "paragraphs": [],
+      "inputHash": "c0d08e365ecff5be4510"
+    },
+    "29da31652b743a82": {
+      "method": "editor-reviewed",
+      "byline": "中国科学院",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "中国科学院通报，位于广东惠州的强流重离子加速器装置通过国家验收，正式投入运行，并面向全球科研用户开放机时申请。装置此前已投入试运行。",
+      "guideSources": [
+        {
+          "name": "中国科学院",
+          "url": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+          "locator": "国家验收、正式投入运行及机时开放公告"
+        },
+        {
+          "name": "新华社 · 人民网转载",
+          "url": "https://finance.people.com.cn/n1/2026/1209/c1004-40848442.html",
+          "locator": "14:03公开转载，首段确认验收及运行"
+        }
+      ],
+      "sourceUrl": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+      "sourceName": "中国科学院",
+      "publishedAt": "2026-12-09T14:03:00+08:00",
+      "paragraphs": [],
+      "inputHash": "29da31652b743a826580"
+    },
+    "a55e16eab1e11a4a": {
+      "method": "editor-reviewed",
+      "byline": "德国联邦统计局",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "德国联邦统计局公布的初步数据显示，经日历和季节调整后，德国10月货物出口环比下降2.1%，降幅大于路透调查预期的0.1%。同期进口环比增长0.4%，货物贸易顺差为119亿欧元。",
+      "guideSources": [
+        {
+          "name": "德国联邦统计局",
+          "url": "https://www.destatis.de/EN/Press/2026/12/PE26_427_51.html",
+          "locator": "2026年第427号统计公报"
+        },
+        {
+          "name": "路透社 · Basile Day",
+          "url": "https://www.reuters.com/world/china/german-exports-fall-more-than-expected-october-2026-12-09/",
+          "locator": "统计结果和调查预期"
+        },
+        {
+          "name": "德国联邦统计局 · 发布日历",
+          "url": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview-Rebrush/_inhalt.html",
+          "locator": "12月9日第427号外贸公报，通常08:00 CET发布"
+        }
+      ],
+      "sourceUrl": "https://www.destatis.de/EN/Press/2026/12/PE26_427_51.html",
+      "sourceName": "德国联邦统计局",
+      "publishedAt": "2026-12-09T15:00+08:00",
+      "paragraphs": [],
+      "inputHash": "a55e16eab1e11a4afb86"
+    },
+    "70ac799ec6fece8e": {
+      "method": "editor-reviewed",
+      "byline": "Inti Landauro",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "法国财政部长罗兰·莱斯屈尔在法国公共电台 France Inter 的采访中表示，法国政府预计 2026 年 GDP 增长 0.2%，低于此前预测的 0.5%；2027 年增长预期由 1.0% 下调至 0.5%。他预计 2026 年政府预算赤字将相当于 GDP 的 5.4%。",
+      "guideSources": [
+        {
+          "name": "路透社 · Inti Landauro",
+          "url": "https://www.reuters.com/world/frances-gdp-growth-likely-02-2026-05-2027-finance-minister-says-2026-12-09/",
+          "locator": "首两段，法国财长接受 France Inter 采访并给出新预期"
+        },
+        {
+          "name": "路透社 · 9 月前值",
+          "url": "https://www.reuters.com/world/france-trims-growth-forecast-says-finance-minister-2026-09-11/",
+          "locator": "比对上一次公开的两年增速预期"
+        }
+      ],
+      "sourceUrl": "https://www.reuters.com/world/frances-gdp-growth-likely-02-2026-05-2027-finance-minister-says-2026-12-09/",
+      "sourceName": "路透社",
+      "publishedAt": "2026-12-09T15:09:58+08:00",
+      "paragraphs": [],
+      "inputHash": "70ac799ec6fece8eb110"
+    },
+    "df06f166b95ad097": {
+      "method": "editor-reviewed",
+      "byline": "日本海上保安厅",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "日本海上保安厅援引日本防卫省通报，朝鲜发射了疑似弹道导弹的飞行物。韩国联合参谋本部称，朝鲜向东部海域发射不明飞行物。",
+      "guideSources": [
+        {
+          "name": "日本海上保安厅",
+          "url": "https://www6.kaiho.mlit.go.jp/kinkyu/0000_20261209163124810_JA_101_EME.html",
+          "locator": "12月9日16:31日本时间紧急通报"
+        },
+        {
+          "name": "韩联社 · Kim Seung-yeon",
+          "url": "https://m-en.yna.co.kr/view/AEN20261209008900315?section=national%2Fdefense",
+          "locator": "援引韩国军方关于发射方向的快讯"
+        }
+      ],
+      "sourceUrl": "https://www6.kaiho.mlit.go.jp/kinkyu/0000_20261209163124810_JA_101_EME.html",
+      "sourceName": "日本海上保安厅",
+      "publishedAt": "2026-12-09T15:31:00+08:00",
+      "paragraphs": [],
+      "inputHash": "df06f166b95ad0977e44"
+    },
+    "a1e41d27603bfdf8": {
+      "method": "editor-reviewed",
+      "byline": "台湾财政部门统计处",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "台湾财政部门公布，11月出口额为927.3亿美元，居历年单月第二，同比增长44.8%，环比下降4.2%。进口额为768.4亿美元，创历年单月新高，同比增长59.9%，环比增长11.5%。数据为美元计价的海关初步统计。",
+      "publishedAt": "2026-12-09T16:00:00+08:00",
+      "paragraphs": [],
+      "inputHash": "a1e41d27603bfdf8dd3f",
+      "guideSources": [
+        {
+          "name": "台湾财政部门统计处",
+          "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+          "locator": "第一节出口、第二节进口"
+        },
+        {
+          "name": "台湾财政部门发布日程",
+          "url": "https://www.mof.gov.tw/eng/singlehtml/6642?cntId=e41af67bfe1842d5a608c77c8fbeacd5",
+          "locator": "12月9日16:00发布安排"
+        }
+      ],
+      "sourceUrl": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+      "sourceName": "台湾财政部门统计处"
+    },
+    "2afd1cb51d2ccb62": {
+      "method": "editor-reviewed",
+      "byline": "路透社",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "路透社报道，印度政府支持的矿企 KABIL 恢复与俄罗斯国家原子能集团就马里锂矿勘探项目的接触。KABIL 董事长证实双方已有讨论，俄方发言人证实正与包括印度方面在内的潜在伙伴谈判。目前尚无具体协议。",
+      "guideSources": [
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/india/india-revives-talks-with-russias-rosatom-lithium-project-mali-people-say-2026-12-09/",
+          "locator": "开头及 KABIL 董事长、Rosatom 发言人的直接回应"
+        },
+        {
+          "name": "路透社 · 2月背景",
+          "url": "https://www.reuters.com/world/india/india-pulls-out-of-russian-backed-mali-lithium-project-over-security-risks-sources-say-2026-02-12/",
+          "locator": "比对项目此前暂停的报道"
+        }
+      ],
+      "sourceUrl": "https://www.reuters.com/world/india/india-revives-talks-with-russias-rosatom-lithium-project-mali-people-say-2026-12-09/",
+      "sourceName": "路透社",
+      "publishedAt": "2026-12-09T16:10:58+08:00",
+      "paragraphs": [],
+      "inputHash": "2afd1cb51d2ccb625883"
     }
   }
 }
