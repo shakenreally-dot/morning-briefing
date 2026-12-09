@@ -1,0 +1,104 @@
+{
+  "asOfDate": "2026-12-08",
+  "generatedAt": "2026-12-09T09:22+08:00",
+  "markets": [
+    {
+      "key": "us",
+      "label": "美股",
+      "english": "US EQUITIES",
+      "status": "open",
+      "tradingDate": "2026-12-08",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "sectors": [
+        {
+          "name": "通讯服务",
+          "code": "XLC",
+          "pct": 1.69
+        },
+        {
+          "name": "信息技术",
+          "code": "XLK",
+          "pct": 1.48
+        },
+        {
+          "name": "能源板块",
+          "code": "XLE",
+          "pct": 0.27
+        },
+        {
+          "name": "金融板块",
+          "code": "XLF",
+          "pct": 0.21
+        },
+        {
+          "name": "中概金龙",
+          "code": "HXC",
+          "pct": 0.06
+        },
+        {
+          "name": "工业制造",
+          "code": "XLI",
+          "pct": -0.08
+        },
+        {
+          "name": "半导体",
+          "code": "SMH",
+          "pct": -0.1
+        }
+      ],
+      "news": [
+        {
+          "tag": "盘面快讯",
+          "title": "标普2026全球财险50强出炉：5家中资险企上榜 人保位列全球第六",
+          "summary": "12月9日金融一线消息，标普全球市场情报（S&amp;P Global Market Intelligence）近日发布2026年全球Top50财产险公司榜单。该榜单依据各公司2025年财产与意外伤害险保费及保...",
+          "sourceLabel": "新浪财经",
+          "sourceUrl": "https://finance.sina.com.cn/jryx/insurance/2026-12-09/doc-inkcnwpp6369278.shtml",
+          "publishedAt": "2026-12-08T20:22-05:00"
+        }
+      ],
+      "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价",
+      "indices": [
+        {
+          "name": "纳斯达克",
+          "symbol": "IXIC",
+          "close": "24,026.10",
+          "change": "+200.06",
+          "pct": 0.84,
+          "tradingDate": "2026-12-08"
+        },
+        {
+          "name": "标普 500",
+          "symbol": "SPX",
+          "close": "7,257.08",
+          "change": "+34.54",
+          "pct": 0.48,
+          "tradingDate": "2026-12-08"
+        },
+        {
+          "name": "道琼斯",
+          "symbol": "DJI",
+          "close": "50,738.80",
+          "change": "+318.19",
+          "pct": 0.63,
+          "tradingDate": "2026-12-08"
+        },
+        {
+          "name": "纳斯达克 100",
+          "symbol": "NDX",
+          "close": "26,691.38",
+          "change": "+237.20",
+          "pct": 0.9,
+          "tradingDate": "2026-12-08"
+        }
+      ],
+      "missingIndices": []
+    }
+  ],
+  "missingMarkets": [
+    "cn",
+    "hk"
+  ],
+  "editionDate": "2026-12-09",
+  "archivedFrom": "股市工作流的当日收盘行情采集文件（market.json）"
+}
