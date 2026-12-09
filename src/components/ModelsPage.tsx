@@ -487,8 +487,8 @@ export function ModelsPage({
   );
 
   useEffect(() => {
-    if (companies) {
-      onLinkedArticlesLoaded?.(companies.linkedArticles ?? []);
+    if (companies !== undefined) {
+      onLinkedArticlesLoaded?.(companies?.linkedArticles ?? []);
     }
   }, [companies, onLinkedArticlesLoaded]);
 
