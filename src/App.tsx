@@ -164,7 +164,11 @@ export function App() {
   const [featureDetails, setFeatureDetails] = useState<
     Record<string, { status: 'loading' | 'ready' | 'error'; data?: WorkbenchFeatureEvent }>
   >({});
+  const [featureDetailRetry, setFeatureDetailRetry] = useState(0);
+  const featureDetailsRef = useRef(featureDetails);
+  featureDetailsRef.current = featureDetails;
   const [companyLinkedArticles, setCompanyLinkedArticles] = useState<WorkbenchFeatureEvent[] | null>(null);
+  const [companyLinkedFailedVisit, setCompanyLinkedFailedVisit] = useState<string | null>(null);
 
   // Daily Briefing & 9:00 Research Snapshot state
   const [index, setIndex] = useState<IssueMeta[]>([]);
@@ -187,6 +191,7 @@ export function App() {
 
   // Shared UI & marks state
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchSelectTick, setSearchSelectTick] = useState(0);
   const [shortcutOpen, setShortcutOpen] = useState(false);
   const [toast, setToast] = useState<string>();
   const [readIds, setReadIds] = useState(() => loadMarks(READ_STORAGE));
@@ -389,11 +394,30 @@ export function App() {
   const cardFeature = featureId
     ? recentFeature ?? companyLinkedFeature ?? archivedFeatures[featureId] ?? undefined
     : undefined;
+  const companyLinkedVisitKey =
+    route.kind === 'saved'
+      ? 'saved'
+      : route.kind === 'feature' && featureId
+        ? `feature:${featureId}`
+        : null;
+  const companyLinkedFailed =
+    companyLinkedFailedVisit !== null && companyLinkedFailedVisit === companyLinkedVisitKey;
+  const hasSavedCompanyFeature = useMemo(
+    () => [...savedFeatureIds].some((id) => isCompanyLinkedFeatureId(id)),
+    [savedFeatureIds],
+  );
   const companyLinkedPending = Boolean(
     featureId &&
       !recentFeature &&
       isCompanyLinkedFeatureId(featureId) &&
-      companyLinkedArticles === null,
+      companyLinkedArticles === null &&
+      !companyLinkedFailed,
+  );
+  const companyLinkedSavedPending = Boolean(
+    route.kind === 'saved' &&
+      hasSavedCompanyFeature &&
+      companyLinkedArticles === null &&
+      !companyLinkedFailed,
   );
   const historicalFeaturePending = Boolean(
     featureId &&
@@ -423,46 +447,57 @@ export function App() {
 
   useEffect(() => {
     if (route.kind !== 'feature' || !featureId || !needsReaderFile) return;
-    if (detailEntry?.status === 'ready' || detailEntry?.status === 'error') return;
+    const currentStatus = featureDetailsRef.current[featureId]?.status;
+    if (currentStatus === 'ready' || currentStatus === 'error') return;
     const controller = new AbortController();
+    const requestedId = featureId;
     setFeatureDetails((prev) =>
-      prev[featureId]?.status === 'ready' ? prev : { ...prev, [featureId]: { status: 'loading' } },
+      prev[requestedId]?.status === 'ready' || prev[requestedId]?.status === 'loading'
+        ? prev
+        : { ...prev, [requestedId]: { status: 'loading' } },
     );
-    void readFeatureDetail(featureId, controller.signal)
+    void readFeatureDetail(requestedId, controller.signal)
       .then((detail) => {
         if (controller.signal.aborted) return;
         setFeatureDetails((prev) => ({
           ...prev,
-          [featureId]: detail ? { status: 'ready', data: detail } : { status: 'error' },
+          [requestedId]: detail ? { status: 'ready', data: detail } : { status: 'error' },
         }));
       })
       .catch(() => {
         if (controller.signal.aborted) return;
-        setFeatureDetails((prev) => ({ ...prev, [featureId]: { status: 'error' } }));
+        setFeatureDetails((prev) => ({ ...prev, [requestedId]: { status: 'error' } }));
       });
     return () => controller.abort();
-  }, [detailEntry?.status, featureId, needsReaderFile, route.kind]);
+  }, [featureDetailRetry, featureId, needsReaderFile, route.kind]);
 
   useEffect(() => {
-    const needsForSaved =
-      route.kind === 'saved' &&
-      companyLinkedArticles === null &&
-      [...savedFeatureIds].some((id) => isCompanyLinkedFeatureId(id));
-    if (!companyLinkedPending && !needsForSaved) return;
+    if (companyLinkedFailedVisit !== null && companyLinkedFailedVisit !== companyLinkedVisitKey) {
+      setCompanyLinkedFailedVisit(null);
+    }
+  }, [companyLinkedFailedVisit, companyLinkedVisitKey]);
+
+  useEffect(() => {
+    if (!companyLinkedPending && !companyLinkedSavedPending) return;
     const controller = new AbortController();
+    const visitKey = companyLinkedVisitKey;
     void readModelCompanies(controller.signal)
       .then((data) => {
-        if (!controller.signal.aborted) {
-          setCompanyLinkedArticles(data?.linkedArticles ?? []);
+        if (controller.signal.aborted) return;
+        if (data) {
+          setCompanyLinkedArticles(data.linkedArticles ?? []);
+          setCompanyLinkedFailedVisit(null);
+        } else {
+          setCompanyLinkedFailedVisit(visitKey);
         }
       })
       .catch(() => {
         if (!controller.signal.aborted) {
-          setCompanyLinkedArticles([]);
+          setCompanyLinkedFailedVisit(visitKey);
         }
       });
     return () => controller.abort();
-  }, [companyLinkedArticles, companyLinkedPending, route.kind, savedFeatureIds]);
+  }, [companyLinkedPending, companyLinkedSavedPending, companyLinkedVisitKey]);
 
   useEffect(() => {
     if (!featureId || featuresLoading || !historicalFeaturePending || !index.length) return;
@@ -507,8 +542,9 @@ export function App() {
     if (route.kind === 'home') {
       document.title = 'Shaken Workbench · 精选';
     } else if (route.kind === 'feature') {
-      document.title = activeFeature
-        ? `${activeFeature.title} · Shaken Workbench`
+      const featureTitle = activeFeature?.title ?? cardFeature?.title;
+      document.title = featureTitle
+        ? `${featureTitle} · Shaken Workbench`
         : '精选详情 · Shaken Workbench';
     } else if (route.kind === 'market') {
       document.title = issue ? `股市 · ${issue.date} · Shaken Workbench` : '股市 · Shaken Workbench';
@@ -531,7 +567,7 @@ export function App() {
     } else {
       document.title = '晨间简报 · Shaken Workbench';
     }
-  }, [activeFeature, activeStory, isBriefingDetail, issue, route.kind]);
+  }, [activeFeature, activeStory, cardFeature, isBriefingDetail, issue, route.kind]);
 
   const navigate = useCallback(
     (href: string, method: 'push' | 'replace', state: object | null = null) => {
@@ -581,6 +617,10 @@ export function App() {
       (featuresLoading || historicalFeaturePending || companyLinkedPending || featureDetailPending) &&
       !activeFeature
     ) {
+      const pendingHeading = document.getElementById('feature-detail-heading');
+      if (pendingHeading && !document.getElementById('main')?.contains(document.activeElement)) {
+        pendingHeading.focus({ preventScroll: true });
+      }
       return;
     }
     if (
@@ -621,7 +661,7 @@ export function App() {
       pendingFlipRef.current = null;
       if (sheetRef.current) void runCenterCreaseBookFlip(pending.snapshot, sheetRef.current, pending.direction);
     }
-  }, [activeFeature, brokersByDate, bundle, companyLinkedPending, editionId, featureDetailPending, featuresLoading, historicalFeaturePending, isBriefingDetail, isMissingEditionArchive, issue?.date, marketsByDate, readingByDate, readyDetail, resolvedCalendarDate, route.id, route.kind]);
+  }, [activeFeature, brokersByDate, bundle, companyLinkedPending, editionId, featureDetailPending, featuresLoading, historicalFeaturePending, isBriefingDetail, isMissingEditionArchive, issue?.date, marketsByDate, readingByDate, readyDetail, resolvedCalendarDate, route.id, route.kind, searchSelectTick]);
 
   // Initial parallel async loads: Workbench Features + Daily Briefing Index + Boards
   useEffect(() => {
@@ -717,51 +757,48 @@ export function App() {
     return () => controller.abort();
   }, [issueDate, marketsByDate, route.kind]);
 
+  const hasBrokerForDate = Boolean(issueDate && issueDate in brokersByDate);
+  const hasResearchForDate = Boolean(issueDate && issueDate in researchByDate);
+  const hasReadingForDate = Boolean(issueDate && issueDate in readingByDate);
+
   useEffect(() => {
-    if (!issueDate) return;
+    if (!issueDate || hasBrokerForDate) return;
     const controller = new AbortController();
-
-    if (!(issueDate in brokersByDate)) {
-      void readBrokerBriefs(issueDate, controller.signal)
-        .then((data) => {
-          if (controller.signal.aborted) return;
-          setBrokersByDate((prev) => ({ ...prev, [issueDate]: data }));
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setBrokersByDate((prev) => ({ ...prev, [issueDate]: null }));
-          }
-        });
-    }
-
-    if (!(issueDate in researchByDate)) {
-      void readResearchSnapshot(issueDate, controller.signal)
-        .then((data) => {
-          if (controller.signal.aborted) return;
-          setResearchByDate((prev) => ({ ...prev, [issueDate]: data }));
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setResearchByDate((prev) => ({ ...prev, [issueDate]: null }));
-          }
-        });
-    }
-
-    if (!(issueDate in readingByDate)) {
-      void readEditionReading(issueDate, controller.signal)
-        .then((data) => {
-          if (controller.signal.aborted) return;
-          setReadingByDate((prev) => ({ ...prev, [issueDate]: data }));
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setReadingByDate((prev) => ({ ...prev, [issueDate]: null }));
-          }
-        });
-    }
-
+    void readBrokerBriefs(issueDate, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) setBrokersByDate((prev) => ({ ...prev, [issueDate]: data }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setBrokersByDate((prev) => ({ ...prev, [issueDate]: null }));
+      });
     return () => controller.abort();
-  }, [brokersByDate, issueDate, readingByDate, researchByDate]);
+  }, [hasBrokerForDate, issueDate]);
+
+  useEffect(() => {
+    if (!issueDate || hasResearchForDate) return;
+    const controller = new AbortController();
+    void readResearchSnapshot(issueDate, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) setResearchByDate((prev) => ({ ...prev, [issueDate]: data }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setResearchByDate((prev) => ({ ...prev, [issueDate]: null }));
+      });
+    return () => controller.abort();
+  }, [hasResearchForDate, issueDate]);
+
+  useEffect(() => {
+    if (!issueDate || hasReadingForDate) return;
+    const controller = new AbortController();
+    void readEditionReading(issueDate, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) setReadingByDate((prev) => ({ ...prev, [issueDate]: data }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setReadingByDate((prev) => ({ ...prev, [issueDate]: null }));
+      });
+    return () => controller.abort();
+  }, [hasReadingForDate, issueDate]);
 
   // Redirect promoted intraday updates or hourly stories to canonical URL
   useEffect(() => {
@@ -1014,6 +1051,10 @@ export function App() {
   }
 
   const pushDetailWithReturn = (href: string) => {
+    if (searchOpen) {
+      previousPageRef.current = '';
+      setSearchSelectTick((n) => n + 1);
+    }
     const fromDetail =
       isBriefingDetail ||
       route.kind === 'feature' ||
@@ -1048,7 +1089,7 @@ export function App() {
   };
 
   const handleCompanyLinkedArticlesLoaded = useCallback((articles: WorkbenchFeatureEvent[]) => {
-    setCompanyLinkedArticles(articles);
+    setCompanyLinkedArticles((prev) => (articles.length > 0 || prev === null ? articles : prev));
   }, []);
 
   const openCanonicalStory = (date: string, id: string, isUpdate = false) => {
@@ -1156,13 +1197,22 @@ export function App() {
   }, [bundles, index, savedHistory, savedIds, updates]);
 
   const savedFeatures = useMemo(() => {
-    const recent = allWorkbenchFeatures.filter((ev) => hasFeatureMark(savedFeatureIds, ev));
-    const archived = Object.values(archivedFeatures).filter((event): event is WorkbenchFeatureEvent =>
-      Boolean(event && hasFeatureMark(savedFeatureIds, event) && !recent.some(({ id }) => event.id === id)),
-    );
-    return [...recent, ...archived];
-  }, [allWorkbenchFeatures, archivedFeatures, savedFeatureIds]);
+    const byId = new Map<string, WorkbenchFeatureEvent>();
+    const candidates: Array<WorkbenchFeatureEvent | null | undefined> = [
+      ...allWorkbenchFeatures,
+      ...(companyLinkedArticles ?? []),
+      ...Object.values(archivedFeatures),
+    ];
+    for (const event of candidates) {
+      if (!event || byId.has(event.id)) continue;
+      if (hasFeatureMark(savedFeatureIds, event)) {
+        byId.set(event.id, event);
+      }
+    }
+    return [...byId.values()];
+  }, [allWorkbenchFeatures, archivedFeatures, companyLinkedArticles, savedFeatureIds]);
   const savedHistoricalLinks = [...savedFeatureIds].filter((id) => !findFeatureEvent(savedFeatures, id)).flatMap((id) => {
+    if (isCompanyLinkedFeatureId(id) && companyLinkedSavedPending) return [];
     const original = aihotFeaturedOriginal(id);
     if (original) return [{ id, label: '在 AIHOT 查看已收藏条目', href: original }];
     return historicalFeaturedStoryId(id) ? [{ id, label: '查看已收藏的本站专题', href: featureHref(id) }] : [];
@@ -1322,7 +1372,7 @@ export function App() {
         events={[...(issue?.events ?? []), ...(issueUpdates?.events ?? [])]}
         features={allWorkbenchFeatures}
         onClose={() => setSearchOpen(false)}
-        onSelectFeature={(id) => openFeatureDetail(id)}
+        onSelectFeature={(ev) => pushDetailWithReturn(featuredReadingHref(ev))}
         onSelectResult={(_, id) => {
           if (!issue) return;
           const found = findStory(issue.events, id);
@@ -1368,6 +1418,8 @@ export function App() {
   // VIEW 2: Independent Shareable Featured Detail (#feature/<id>)
   // =========================================================================
   if (route.kind === 'feature') {
+    const isFeatureLoading =
+      featuresLoading || historicalFeaturePending || companyLinkedPending || featureDetailPending;
     return (
       <>
         {skipLink}
@@ -1375,7 +1427,11 @@ export function App() {
         {activeFeature ? (
           <FeatureDetail
             event={activeFeature}
-            allEvents={[...allWorkbenchFeatures, ...Object.values(archivedFeatures).filter((event) => event !== null)]}
+            allEvents={[
+              ...allWorkbenchFeatures,
+              ...(companyLinkedArticles ?? []),
+              ...Object.values(archivedFeatures).filter((event) => event !== null),
+            ]}
             saved={hasFeatureMark(savedFeatureIds, activeFeature)}
             onBack={backFromFeature}
             onHome={() => navigate(homeHref(), 'push')}
@@ -1385,47 +1441,84 @@ export function App() {
             onOpenCanonicalStory={openCanonicalStory}
           />
         ) : (
-          <div className="wb-shell">
+          <div className="wb-shell wb-feature-detail">
+            <header className="wb-masthead wb-detail-topbar">
+              <div className="wb-masthead-row wb-top-safe-left">
+                <button
+                  type="button"
+                  onClick={backFromFeature}
+                  className="font-ui inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--accent-coral-deep)] hover:underline"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  返回
+                </button>
+                <a
+                  href={homeHref()}
+                  onClick={(e) => {
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    navigate(homeHref(), 'push');
+                  }}
+                  className="font-serif-headline font-semibold text-[var(--ink-primary)] hover:underline"
+                >
+                  Shaken Workbench
+                </a>
+                <span aria-hidden="true" />
+              </div>
+            </header>
             <main id="main" className="reading-status" tabIndex={-1}>
-              <h1>
-                {featuresLoading || historicalFeaturePending || companyLinkedPending || featureDetailPending
-                  ? '正在载入精选…'
+              <h1 id="feature-detail-heading" tabIndex={-1}>
+                {isFeatureLoading
+                  ? cardFeature?.title ?? '正在载入精选…'
                   : featureDetailFailed
                     ? '暂时无法载入完整正文'
                     : '未找到该条精选'}
               </h1>
-              {!featuresLoading &&
-                !historicalFeaturePending &&
-                !companyLinkedPending &&
-                !featureDetailPending && (
-                  <div className="flex flex-wrap justify-center gap-3">
-                    {featureDetailFailed && featureId && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setFeatureDetails((prev) => {
-                            const next = { ...prev };
-                            delete next[featureId];
-                            return next;
-                          })
-                        }
-                      >
-                        <RotateCw size={16} />
-                        重试载入
-                      </button>
-                    )}
-                    <button type="button" onClick={backFromFeature}>返回精选</button>
-                    {(cardFeature?.originalUrl || cardFeature?.sourceUrl || aihotFeaturedOriginal(route.id)) && (
-                      <a
-                        href={cardFeature?.originalUrl || cardFeature?.sourceUrl || aihotFeaturedOriginal(route.id)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        前往原站阅读
-                      </a>
-                    )}
-                  </div>
+              {isFeatureLoading ? (
+                <p role="status" className="font-ui text-[13.5px] text-[var(--ink-muted)]">
+                  {cardFeature ? '正在载入完整正文…' : '正在读取详情内容…'}
+                </p>
+              ) : (
+                cardFeature &&
+                featureDetailFailed && (
+                  <p className="font-ui max-w-xl text-[13.5px] text-[var(--ink-muted)]">
+                    {cardFeature.title}
+                  </p>
+                )
+              )}
+              <div className="flex flex-wrap justify-center gap-3">
+                {!isFeatureLoading && featureDetailFailed && featureId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      previousPageRef.current = '';
+                      if (companyLinkedFailed) setCompanyLinkedFailedVisit(null);
+                      setFeatureDetails((prev) => {
+                        const next = { ...prev };
+                        delete next[featureId];
+                        return next;
+                      });
+                      setFeatureDetailRetry((n) => n + 1);
+                    }}
+                  >
+                    <RotateCw size={16} />
+                    重试载入
+                  </button>
                 )}
+                <button type="button" onClick={backFromFeature}>
+                  {isCompanyLinkedFeatureId(featureId) ? '返回模型榜' : '返回精选'}
+                </button>
+                {!isFeatureLoading &&
+                  (cardFeature?.originalUrl || cardFeature?.sourceUrl || aihotFeaturedOriginal(route.id)) && (
+                    <a
+                      href={cardFeature?.originalUrl || cardFeature?.sourceUrl || aihotFeaturedOriginal(route.id)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      前往原站阅读
+                    </a>
+                  )}
+              </div>
             </main>
           </div>
         )}
@@ -1444,6 +1537,7 @@ export function App() {
         <ModelsPage
           features={allWorkbenchFeatures}
           onOpenFeature={(ev) => pushDetailWithReturn(featuredReadingHref(ev))}
+          onLinkedArticlesLoaded={handleCompanyLinkedArticlesLoaded}
           onBack={backFromModels}
         />
       </>
@@ -1461,6 +1555,7 @@ export function App() {
           archivedLinks={savedHistoricalLinks}
           savedStories={knownSavedStories}
           pendingStoryCount={Math.max(0, savedIds.size - knownSavedStories.length)}
+          pendingCompanySaved={companyLinkedSavedPending}
           readIds={readIds}
           skippedIds={skippedIds}
           getSources={getSources}

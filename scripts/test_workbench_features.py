@@ -507,10 +507,10 @@ class FeaturePublicationTest(unittest.TestCase):
             folder = Path(scratch)
             absolute = {"kind": "time", "inline": [{"text": "2026-12-07 11:00"}]}
             relative = {"kind": "span", "inline": [{"text": "· 6 小时前"}]}
-            full = {"id": "article-a", "overview": "可搜索的正文", "aihotPage": {
+            full = {"id": "article-a", "overview": "可搜索的正文", "guide": ["完整导读"], "aihotPage": {
                 "sections": [{"kind": "guide"}], "publicationParts": [absolute, relative],
             }}
-            short = {"id": "article-b", "title": "只在卡片显示"}
+            short = {"id": "article-b", "title": "只在卡片显示", "guide": ["旧版单文件导读"]}
             snapshot = {"events": [full, short], "updatedAt": DATE}
             atomic_json(folder / "features.json", snapshot)
             publish_readers(folder)

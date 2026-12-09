@@ -17,6 +17,7 @@ interface SavedCollectionViewProps {
   archivedLinks: { id: string; label: string; href: string }[];
   savedStories: StoryItem[];
   pendingStoryCount: number;
+  pendingCompanySaved?: boolean;
   readIds: Set<string>;
   skippedIds: Set<string>;
   getSources: (item: StoryItem) => StorySource[];
@@ -37,6 +38,7 @@ export function SavedCollectionView({
   archivedLinks,
   savedStories,
   pendingStoryCount,
+  pendingCompanySaved = false,
   readIds,
   skippedIds,
   getSources,
@@ -92,11 +94,13 @@ export function SavedCollectionView({
             </h1>
           </div>
           <span className="font-ui text-[12px] text-[var(--ink-muted)]">
-            共 {totalCount} 篇本地收藏
+            {pendingCompanySaved && totalCount === 0
+              ? '正在读取收藏篇目…'
+              : `共 ${totalCount} 篇本地收藏`}
           </span>
         </div>
 
-        {totalCount === 0 && pendingStoryCount === 0 ? (
+        {totalCount === 0 && pendingStoryCount === 0 && !pendingCompanySaved ? (
           <section className="mx-auto max-w-xl border border-[var(--rule-hairline)] bg-[var(--paper-soft)]/70 px-6 py-10 text-center">
             <Bookmark className="mx-auto h-6 w-6 text-[var(--ink-soft)]" />
             <h2 className="font-serif-headline mt-3 text-[1.15rem] font-semibold text-[var(--ink-strong)]">
@@ -126,6 +130,14 @@ export function SavedCollectionView({
           </section>
         ) : (
           <div className="space-y-9">
+            {pendingCompanySaved && (
+              <p
+                role="status"
+                className="font-ui border border-[var(--rule-hairline)] bg-[var(--paper-soft)]/70 px-4 py-3 text-[13px] text-[var(--ink-muted)]"
+              >
+                正在读取公司动态收藏…
+              </p>
+            )}
             {(savedFeatures.length > 0 || archivedLinks.length > 0) && (
               <section aria-labelledby="saved-features-heading">
                 <div className="mb-2 flex items-baseline justify-between border-b border-[var(--rule-ink)] pb-2">

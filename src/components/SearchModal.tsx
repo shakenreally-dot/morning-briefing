@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import type { SectionCode, Story, WorkbenchFeatureEvent } from '../types/news';
 import { getBriefingSectionMeta, mapStoryToBriefingSection } from '../utils/edition';
 import { buildConciseAbstract } from '../utils/prose';
+import { featuredReadingHref } from '../utils/reading';
 import { ImportanceBadge } from './ImportanceBadge';
 
 interface SearchModalProps {
@@ -11,15 +12,26 @@ interface SearchModalProps {
   features?: WorkbenchFeatureEvent[];
   onClose: () => void;
   onSelectResult: (section: SectionCode, storyId: string) => void;
-  onSelectFeature?: (featureId: string) => void;
+  onSelectFeature?: (event: WorkbenchFeatureEvent) => void;
+}
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function getFocusableElements(container: HTMLElement | null): HTMLElement[] {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (el) => el.getClientRects().length > 0 && !el.hasAttribute('inert'),
+  );
 }
 
 function highlightText(text: string, query: string) {
-  if (!query.trim()) return text;
-  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const trimmed = query.trim();
+  if (!trimmed) return text;
+  const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const parts = text.split(new RegExp(`(${escaped})`, 'gi'));
   return parts.map((part, i) =>
-    part.toLowerCase() === query.toLowerCase() ? (
+    part.toLowerCase() === trimmed.toLowerCase() ? (
       <mark key={i} className="search-hl">
         {part}
       </mark>
@@ -39,26 +51,74 @@ export function SearchModal({
 }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const selectedResultRef = useRef(false);
+  const wasOpenRef = useRef(false);
 
-  useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 20);
-    } else {
+  useLayoutEffect(() => {
+    if (open && !wasOpenRef.current) {
+      selectedResultRef.current = false;
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      inputRef.current?.focus();
+    } else if (!open && wasOpenRef.current) {
       setQuery('');
+      const restoreTarget = previousFocusRef.current;
+      const shouldRestore = !selectedResultRef.current;
+      previousFocusRef.current = null;
+      selectedResultRef.current = false;
+      if (shouldRestore && restoreTarget?.isConnected) {
+        restoreTarget.focus({ preventScroll: true });
+      }
     }
+    wasOpenRef.current = open;
   }, [open]);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         e.stopPropagation();
         onClose();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusableElements(dialogRef.current);
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        if (!active || !dialogRef.current?.contains(active)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        } else if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [open, onClose]);
+
+  const handleFeatureLinkClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    ev: WorkbenchFeatureEvent,
+  ) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    selectedResultRef.current = true;
+    onSelectFeature?.(ev);
+    onClose();
+  };
 
   const featureResults = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -122,6 +182,7 @@ export function SearchModal({
       aria-label="站内关键词检索"
     >
       <div
+        ref={dialogRef}
         className="w-full max-w-2xl border border-[var(--rule-ink)] bg-[var(--paper-canvas)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -138,7 +199,10 @@ export function SearchModal({
           {query && (
             <button
               type="button"
-              onClick={() => setQuery('')}
+              onClick={() => {
+                setQuery('');
+                inputRef.current?.focus();
+              }}
               className="font-ui shrink-0 whitespace-nowrap rounded-[4px] px-1.5 py-0.5 text-[12px] text-[var(--ink-soft)] hover:bg-[var(--paper-soft)] hover:text-[var(--ink-primary)]"
             >
               清空
@@ -163,19 +227,16 @@ export function SearchModal({
 
           {totalHits === 0 ? (
             <div className="py-10 text-center text-[14px] text-[var(--ink-muted)]">
-              未检索到包含「{query}」的内容。
+              未检索到包含「{query.trim()}」的内容。
             </div>
           ) : (
             <>
               {onSelectFeature &&
                 featureResults.map((ev) => (
-                  <button
+                  <a
                     key={`feature-${ev.id}`}
-                    type="button"
-                    onClick={() => {
-                      onSelectFeature(ev.id);
-                      onClose();
-                    }}
+                    href={featuredReadingHref(ev)}
+                    onClick={(e) => handleFeatureLinkClick(e, ev)}
                     className="group flex w-full items-start justify-between gap-4 py-3 text-left transition-colors hover:bg-[var(--paper-soft)]/70"
                   >
                     <div className="min-w-0 flex-1">
@@ -197,7 +258,7 @@ export function SearchModal({
                       )}
                     </div>
                     <ArrowRight className="mt-5 h-4 w-4 shrink-0 text-[var(--ink-soft)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-coral)]" />
-                  </button>
+                  </a>
                 ))}
 
               {storyResults.map((story) => {
@@ -211,6 +272,7 @@ export function SearchModal({
                     key={story.id}
                     type="button"
                     onClick={() => {
+                      selectedResultRef.current = true;
                       onSelectResult(targetSection, story.id);
                       onClose();
                     }}
