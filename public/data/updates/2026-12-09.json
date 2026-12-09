@@ -1,7 +1,59 @@
 {
   "date": "2026-12-09",
-  "updatedAt": "2026-12-09T09:50:33+08:00",
+  "updatedAt": "2026-12-09T10:19+08:00",
   "events": [
+    {
+      "id": "489b6a1eb29f95e4",
+      "title": "11 月 CPI 同比上涨 0.6%，PPI 同比涨幅回落至 5.3%",
+      "topic": "财经",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-09T09:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 5,
+      "summary": "国家统计局 12 月 9 日公布，11 月居民消费价格指数（CPI）同比上涨 0.6%、环比下降 0.2%。核心 CPI 同比上涨 0.8%，涨幅与上月持平。食品价格同比下降 3.7%，服务价格同比上涨 1.0%。工业生产者出厂价格指数（PPI）同比上涨 5.3%，涨幅比上月回落 0.4 个百分点，环比由上月上涨 0.7% 转为下降 0.3%。其中生产资料价格同比上涨 6.8%，生活资料价格同比下降 0.4%，两者环比均下降 0.3%。",
+      "authority": {
+        "label": "国家统计局 · 数据发布",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+        "keyword": "首两段、2026年11月份居民消费价格主要数据"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "统计局发布全国月度价格数据，居民消费和工业出厂价格环比均转降。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T10:19+08:00",
+      "sources": [
+        {
+          "label": "国家统计局 · CPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+          "publishedAt": "2026-12-09T09:30+08:00",
+          "angle": "首两段、2026年11月份居民消费价格主要数据"
+        },
+        {
+          "label": "国家统计局 · PPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+          "publishedAt": "2026-12-09T09:30+08:00",
+          "angle": "首段、工业生产者价格同比及环比变动情况"
+        },
+        {
+          "label": "国家统计局城市司 · 董莉娟",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+          "publishedAt": "2026-12-09T09:30+08:00",
+          "angle": "首段及 PPI 环比、同比解读"
+        }
+      ],
+      "eventId": "489b6a1eb29f95e4",
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
     {
       "id": "01ea6df8a2829858",
       "title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复",
