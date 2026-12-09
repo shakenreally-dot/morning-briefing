@@ -983,6 +983,610 @@
       "relatedEvents": [],
       "issueDate": "2026-12-09",
       "updateKind": "supplement"
+    },
+    {
+      "id": "489b6a1eb29f95e4",
+      "title": "11 月 CPI 同比上涨 0.6%，PPI 同比涨幅回落至 5.3%",
+      "topic": "财经",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-09T09:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 5,
+      "summary": "国家统计局 12 月 9 日公布，11 月居民消费价格指数（CPI）同比上涨 0.6%、环比下降 0.2%。核心 CPI 同比上涨 0.8%，涨幅与上月持平。食品价格同比下降 3.7%，服务价格同比上涨 1.0%。工业生产者出厂价格指数（PPI）同比上涨 5.3%，涨幅比上月回落 0.4 个百分点，环比由上月上涨 0.7% 转为下降 0.3%。其中生产资料价格同比上涨 6.8%，生活资料价格同比下降 0.4%，两者环比均下降 0.3%。",
+      "authority": {
+        "label": "国家统计局 · 数据发布",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+        "keyword": "首两段、2026年11月份居民消费价格主要数据"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "统计局发布全国月度价格数据，居民消费和工业出厂价格环比均转降。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T10:19+08:00",
+      "sources": [
+        {
+          "label": "国家统计局 · CPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+          "publishedAt": "2026-12-09T09:30+08:00",
+          "angle": "首两段、2026年11月份居民消费价格主要数据"
+        },
+        {
+          "label": "国家统计局 · PPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+          "publishedAt": "2026-12-09T09:30+08:00",
+          "angle": "首段、工业生产者价格同比及环比变动情况"
+        },
+        {
+          "label": "国家统计局城市司 · 董莉娟",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+          "publishedAt": "2026-12-09T09:30+08:00",
+          "angle": "首段及 PPI 环比、同比解读"
+        }
+      ],
+      "eventId": "489b6a1eb29f95e4",
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "a46a1d8253cc2e50",
+      "title": "美国国会公布临时拨款草案，拟延长多数机构经费",
+      "topic": "财经",
+      "region": "北美",
+      "role": "媒体报道",
+      "published": "2026-12-09T10:47:08+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "summary": "美国国会拨款委员会公布临时拨款草案和两项全年拨款案。众议院拨款委员会称，草案拟把多数联邦机构的拨款延至2027年3月19日。两项全年拨款案分别涉及军事建设与退伍军人事务，以及国会部门。草案仍须经国会表决。",
+      "authority": {
+        "label": "美国参议院拨款委员会",
+        "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+        "keyword": "临时拨款及两项全年拨款案"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "联邦拨款谈判推进至公布草案，拨款仍待国会通过。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T11:19+08:00",
+      "sources": [
+        {
+          "label": "美国参议院拨款委员会",
+          "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+          "angle": "临时拨款草案及两项全年拨款案"
+        },
+        {
+          "label": "美国众议院拨款委员会",
+          "url": "https://appropriations.house.gov/news/press-releases/committee-releases-bipartisan-measure-keep-government-open-enact-two-full-year",
+          "angle": "多数机构拨款拟延至2027年3月19日"
+        },
+        {
+          "label": "路透社",
+          "url": "https://www.reuters.com/world/us/senate-releases-text-temporary-spending-bill-avert-december-12-us-government-2026-12-09/",
+          "angle": "北京10:47的同日公开报道",
+          "publishedAt": "2026-12-09T10:47:08+08:00"
+        }
+      ],
+      "eventId": "a46a1d8253cc2e50",
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "022d34e97e9e1dde",
+      "eventId": "022d34e97e9e1dde",
+      "title": "科创板日报：阿里巴巴设立企业 AI 事业部，整合钉钉等团队",
+      "summary": "据《科创板日报》记者黄心怡报道，阿里巴巴在 ATH 内设立企业 AI 事业部，由陈宇森统筹，整合千问办公、钉钉、Qoder 和瓴羊团队及相关企业软件产品。新部门将面向企业客户提供统一的 AI 解决方案。",
+      "topic": "AI",
+      "region": "国内",
+      "role": "媒体报道",
+      "published": "2026-12-09T11:44:43+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "authority": {
+        "label": "科创板日报 · 黄心怡",
+        "url": "https://api3.cls.cn/share/article/2557055?app=stib&os=ios&sv=815",
+        "keyword": "11:44 电报首段，设立及整合范围"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "企业软件与 AI 应用的跨团队组织整合，进展来自记者署名报道。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T12:19+08:00",
+      "sources": [
+        {
+          "label": "科创板日报 · 黄心怡",
+          "url": "https://api3.cls.cn/share/article/2557055?app=stib&os=ios&sv=815",
+          "publishedAt": "2026-12-09T11:44:43+08:00",
+          "angle": "核对报道首段、发稿时间与署名"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "c0d08e365ecff5be",
+      "eventId": "c0d08e365ecff5be",
+      "title": "印度证券上诉法庭要求监管机构向简街补充披露文件",
+      "summary": "据路透社报道，印度证券上诉法庭在简街就市场操纵指控提出的上诉中，口头要求印度证券交易委员会向简街提供更多文件。法庭未说明提交时限或具体文件，截稿时书面裁定尚未公布。简街否认相关指控。",
+      "topic": "财经",
+      "region": "亚洲",
+      "role": "媒体报道",
+      "published": "2026-12-09T13:58:03+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "authority": {
+        "label": "路透社",
+        "url": "https://www.reuters.com/legal/government/indian-court-orders-markets-regulator-share-documents-with-jane-street-2026-12-09/",
+        "keyword": "印度证券上诉法庭要求监管机构向简街补充披露文件"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "印度证券上诉法庭要求监管机构向简街补充披露文件",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T14:19+08:00",
+      "sources": [
+        {
+          "label": "路透社",
+          "url": "https://www.reuters.com/legal/government/indian-court-orders-markets-regulator-share-documents-with-jane-street-2026-12-09/",
+          "publishedAt": "2026-12-09T13:58:03+08:00",
+          "angle": "正文首段"
+        },
+        {
+          "label": "印度证券交易委员会",
+          "url": "https://www.sebi.gov.in/enforcement/orders/jul-2025/interim-order-in-the-matter-of-index-manipulation-by-jane-street-group_95040.html",
+          "angle": "2025年临时命令，案件背景"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "29da31652b743a82",
+      "eventId": "29da31652b743a82",
+      "title": "惠州强流重离子加速器通过国家验收，正式投入运行",
+      "summary": "中国科学院通报，位于广东惠州的强流重离子加速器装置通过国家验收，正式投入运行，并面向全球科研用户开放机时申请。装置此前已投入试运行。",
+      "topic": "科技",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-09T14:03:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "authority": {
+        "label": "中国科学院",
+        "url": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+        "keyword": "惠州强流重离子加速器通过国家验收，正式投入运行"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "惠州强流重离子加速器通过国家验收，正式投入运行",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T14:19+08:00",
+      "sources": [
+        {
+          "label": "中国科学院",
+          "url": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+          "angle": "国家验收、正式投入运行及机时开放公告"
+        },
+        {
+          "label": "新华社 · 人民网转载",
+          "url": "https://finance.people.com.cn/n1/2026/1209/c1004-40848442.html",
+          "angle": "14:03公开转载，首段确认验收及运行",
+          "publishedAt": "2026-12-09T14:03:00+08:00"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "a55e16eab1e11a4a",
+      "eventId": "a55e16eab1e11a4a",
+      "title": "德国10月货物出口环比下降2.1%，降幅大于预期",
+      "summary": "德国联邦统计局公布的初步数据显示，经日历和季节调整后，德国10月货物出口环比下降2.1%，降幅大于路透调查预期的0.1%。同期进口环比增长0.4%，货物贸易顺差为119亿欧元。",
+      "topic": "财经",
+      "region": "欧洲",
+      "role": "机构发布",
+      "published": "2026-12-09T15:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "authority": {
+        "label": "德国联邦统计局",
+        "url": "https://www.destatis.de/EN/Press/2026/12/PE26_427_51.html",
+        "keyword": "第427号公报"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "德国货物出口降幅明显超过调查预期。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T15:19+08:00",
+      "sources": [
+        {
+          "label": "德国联邦统计局",
+          "url": "https://www.destatis.de/EN/Press/2026/12/PE26_427_51.html",
+          "angle": "2026年第427号统计公报",
+          "publishedAt": "2026-12-09T15:00+08:00"
+        },
+        {
+          "label": "路透社 · Basile Day",
+          "url": "https://www.reuters.com/world/china/german-exports-fall-more-than-expected-october-2026-12-09/",
+          "publishedAt": "2026-12-09T15:07:36+08:00",
+          "angle": "统计结果和调查预期"
+        },
+        {
+          "label": "德国联邦统计局 · 发布日历",
+          "url": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview-Rebrush/_inhalt.html",
+          "angle": "12月9日第427号外贸公报，通常08:00 CET发布"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "70ac799ec6fece8e",
+      "eventId": "70ac799ec6fece8e",
+      "title": "法国财长下调今明两年经济增长预期",
+      "summary": "法国财政部长罗兰·莱斯屈尔在法国公共电台 France Inter 的采访中表示，法国政府预计 2026 年 GDP 增长 0.2%，低于此前预测的 0.5%；2027 年增长预期由 1.0% 下调至 0.5%。他预计 2026 年政府预算赤字将相当于 GDP 的 5.4%。",
+      "topic": "财经",
+      "region": "欧洲",
+      "role": "媒体报道",
+      "published": "2026-12-09T15:09:58+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "authority": {
+        "label": "路透社 · Inti Landauro",
+        "url": "https://www.reuters.com/world/frances-gdp-growth-likely-02-2026-05-2027-finance-minister-says-2026-12-09/",
+        "keyword": "法国财长下调增长预期"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "法国政府同步下修两年增长预测，财长披露赤字率新判断。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T15:19+08:00",
+      "sources": [
+        {
+          "label": "路透社 · Inti Landauro",
+          "url": "https://www.reuters.com/world/frances-gdp-growth-likely-02-2026-05-2027-finance-minister-says-2026-12-09/",
+          "publishedAt": "2026-12-09T15:09:58+08:00",
+          "angle": "首两段，法国财长接受 France Inter 采访并给出新预期"
+        },
+        {
+          "label": "路透社 · 9 月前值",
+          "url": "https://www.reuters.com/world/france-trims-growth-forecast-says-finance-minister-2026-09-11/",
+          "angle": "比对上一次公开的两年增速预期"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "a233fb2b39d69d06",
+      "eventId": "a233fb2b39d69d06",
+      "title": "文远知行发布自动驾驶仿真模型 GENESIS 2.0",
+      "summary": "文远知行发布自动驾驶仿真模型 GENESIS 2.0。上一版主要从道路数据重建场景，新版可生成可控的分支情境，并在闭环仿真中检验系统如何应对场景变化。公司称，新工具可缩短其机器人出租车在新城市的验证和部署周期。",
+      "topic": "科技",
+      "region": "国内",
+      "section": "B1",
+      "role": "机构发布",
+      "published": "2026-12-09T15:25:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "authority": {
+        "label": "文远知行",
+        "url": "https://www.weride.ai/posts/nuowgwezmoda8nt8phubcvn2",
+        "keyword": "文远知行发布自动驾驶仿真模型 GENESIS 2.0"
+      },
+      "timeline": [],
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "文远知行发布自动驾驶仿真模型 GENESIS 2.0",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T17:19+08:00",
+      "sources": [
+        {
+          "label": "文远知行",
+          "url": "https://www.weride.ai/posts/nuowgwezmoda8nt8phubcvn2",
+          "publishedAt": "2026-12-09T15:25:00+08:00",
+          "angle": "当日公开发布或报道"
+        },
+        {
+          "label": "文远知行 · GlobeNewswire 新闻稿",
+          "url": "https://www.globenewswire.com/news-release/2026/12/09/3417972/0/en/weride-unveils-genesis-2-0-advancing-world-models-from-reconstructing-reality-to-generating-new-experiences.html",
+          "angle": "公司自署稿，02:25 美东时间公开"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "df06f166b95ad097",
+      "eventId": "df06f166b95ad097",
+      "title": "朝鲜发射不明飞行物，日本称疑似弹道导弹",
+      "summary": "日本海上保安厅援引日本防卫省通报，朝鲜发射了疑似弹道导弹的飞行物。韩国联合参谋本部称，朝鲜向东部海域发射不明飞行物。",
+      "topic": "国际",
+      "region": "亚太",
+      "role": "机构发布",
+      "published": "2026-12-09T15:31:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "authority": {
+        "label": "日本海上保安厅",
+        "url": "https://www6.kaiho.mlit.go.jp/kinkyu/0000_20261209163124810_JA_101_EME.html",
+        "keyword": "朝鲜发射不明飞行物，日本称疑似弹道导弹"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "日韩分别通报同一次新发射。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T16:19+08:00",
+      "sources": [
+        {
+          "label": "日本海上保安厅",
+          "url": "https://www6.kaiho.mlit.go.jp/kinkyu/0000_20261209163124810_JA_101_EME.html",
+          "publishedAt": "2026-12-09T15:31:00+08:00",
+          "angle": "12月9日16:31日本时间紧急通报"
+        },
+        {
+          "label": "韩联社 · Kim Seung-yeon",
+          "url": "https://m-en.yna.co.kr/view/AEN20261209008900315?section=national%2Fdefense",
+          "publishedAt": "2026-12-09T15:35:00+08:00",
+          "angle": "援引韩国军方关于发射方向的快讯"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "a1e41d27603bfdf8",
+      "eventId": "a1e41d27603bfdf8",
+      "title": "台湾11月出口927.3亿美元，同比增长44.8%",
+      "summary": "台湾财政部门公布，11月出口额为927.3亿美元，居历年单月第二，同比增长44.8%，环比下降4.2%。进口额为768.4亿美元，创历年单月新高，同比增长59.9%，环比增长11.5%。数据为美元计价的海关初步统计。",
+      "topic": "财经",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-09T16:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "authority": {
+        "label": "台湾财政部门统计处",
+        "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+        "keyword": "台湾11月出口927.3亿美元，同比增长44.8%"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "当月贸易统计给出出口增速、环比及进口历史新高。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T16:19+08:00",
+      "sources": [
+        {
+          "label": "台湾财政部门统计处",
+          "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+          "publishedAt": "2026-12-09T16:00:00+08:00",
+          "angle": "第一节出口、第二节进口"
+        },
+        {
+          "label": "台湾财政部门发布日程",
+          "url": "https://www.mof.gov.tw/eng/singlehtml/6642?cntId=e41af67bfe1842d5a608c77c8fbeacd5",
+          "angle": "12月9日16:00发布安排"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "2afd1cb51d2ccb62",
+      "eventId": "2afd1cb51d2ccb62",
+      "title": "印度矿企恢复与俄方接触，讨论马里锂矿勘探",
+      "summary": "路透社报道，印度政府支持的矿企 KABIL 恢复与俄罗斯国家原子能集团就马里锂矿勘探项目的接触。KABIL 董事长证实双方已有讨论，俄方发言人证实正与包括印度方面在内的潜在伙伴谈判。目前尚无具体协议。",
+      "topic": "财经",
+      "region": "全球",
+      "role": "媒体报道",
+      "published": "2026-12-09T16:10:58+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "authority": {
+        "label": "路透社",
+        "url": "https://www.reuters.com/world/india/india-revives-talks-with-russias-rosatom-lithium-project-mali-people-say-2026-12-09/",
+        "keyword": "印度矿企恢复与俄方接触，讨论马里锂矿勘探"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "年初暂停的海外锂矿勘探接触恢复，仍处于早期谈判。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T16:19+08:00",
+      "sources": [
+        {
+          "label": "路透社",
+          "url": "https://www.reuters.com/world/india/india-revives-talks-with-russias-rosatom-lithium-project-mali-people-say-2026-12-09/",
+          "publishedAt": "2026-12-09T16:10:58+08:00",
+          "angle": "开头及 KABIL 董事长、Rosatom 发言人的直接回应"
+        },
+        {
+          "label": "路透社 · 2月背景",
+          "url": "https://www.reuters.com/world/india/india-pulls-out-of-russian-backed-mali-lithium-project-over-security-risks-sources-say-2026-02-12/",
+          "angle": "比对项目此前暂停的报道"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "d6dd99137314d9b3",
+      "eventId": "d6dd99137314d9b3",
+      "title": "Cboe 与 Ondo 签署备忘录，拟探索代币化证券",
+      "summary": "Cboe 和 Ondo Finance 宣布签署谅解备忘录，拟研究把在 Cboe 上市或交易的股票和 ETF 以代币形式提供给美国以外的合资格投资者。双方还将研究在美国境内设立交易场所及授权使用指数数据的可能性，实际产品仍须达成正式协议并获得适用的监管批准。",
+      "topic": "财经",
+      "region": "美国",
+      "section": "A2",
+      "role": "机构发布",
+      "published": "2026-12-09T16:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "authority": {
+        "label": "Cboe Global Markets",
+        "url": "https://ir.cboe.com/news/news-details/2026/Cboe-and-Ondo-Finance-to-Explore-Expanding-Global-Access-to-Tokenized-Securities/default.aspx",
+        "keyword": "Cboe 与 Ondo 签署备忘录，拟探索代币化证券"
+      },
+      "timeline": [],
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "Cboe 与 Ondo 签署备忘录，拟探索代币化证券",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T17:19+08:00",
+      "sources": [
+        {
+          "label": "Cboe Global Markets",
+          "url": "https://ir.cboe.com/news/news-details/2026/Cboe-and-Ondo-Finance-to-Explore-Expanding-Global-Access-to-Tokenized-Securities/default.aspx",
+          "publishedAt": "2026-12-09T16:30:00+08:00",
+          "angle": "当日公开发布或报道"
+        },
+        {
+          "label": "Cboe Global Markets · PR Newswire",
+          "url": "https://www.prnewswire.com/news-releases/cboe-and-ondo-finance-to-explore-expanding-global-access-to-tokenized-securities-302961674.html",
+          "angle": "公司自署稿及备忘录条款，03:30 美东时间公开"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "879258735b3194c8",
+      "eventId": "879258735b3194c8",
+      "title": "欧盟普通法院驳回 Meta 对行为广告限制的诉讼",
+      "summary": "欧盟普通法院驳回 Meta Platforms Ireland 对欧洲数据保护委员会 2023 年一项决定的诉讼。该决定要求爱尔兰监管机构禁止 Meta 在欧洲经济区以履行合同所必需或合法利益为依据，将 Facebook 和 Instagram 用户个人数据用于行为广告。",
+      "topic": "国际",
+      "region": "欧洲",
+      "section": "A2",
+      "role": "媒体报道",
+      "published": "2026-12-09T16:53:24+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "authority": {
+        "label": "路透社",
+        "url": "https://www.reuters.com/business/media-telecom/eu-court-dismisses-meta-challenge-against-eu-ban-targeted-advertising-2026-12-09/",
+        "keyword": "欧盟普通法院驳回 Meta 对行为广告限制的诉讼"
+      },
+      "timeline": [],
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "欧盟普通法院驳回 Meta 对行为广告限制的诉讼",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-09T17:19+08:00",
+      "sources": [
+        {
+          "label": "路透社",
+          "url": "https://www.reuters.com/business/media-telecom/eu-court-dismisses-meta-challenge-against-eu-ban-targeted-advertising-2026-12-09/",
+          "publishedAt": "2026-12-09T16:53:24+08:00",
+          "angle": "当日公开发布或报道"
+        },
+        {
+          "label": "欧盟普通法院 · T-8/24 案卷",
+          "url": "https://infocuria.curia.europa.eu/tabs/affair?lang=en&publishedId=T-8%2F24",
+          "angle": "案号与宣判记录"
+        },
+        {
+          "label": "欧洲数据保护委员会",
+          "url": "https://www.edpb.europa.eu/documents/edpb-binding-decisions/urgent-binding-decision-012023-requested-by-the-norwegian-sa-for_en",
+          "angle": "2023 年第 01 号紧急约束性决定"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-09",
+      "updateKind": "breaking"
     }
   ],
   "sourceAdditions": {}
