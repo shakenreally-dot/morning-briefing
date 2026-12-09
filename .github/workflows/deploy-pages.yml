@@ -5,6 +5,9 @@ on:
     branches: ['main']
   workflow_dispatch:
 
+env:
+  NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
+
 permissions:
   contents: read
   pages: write

@@ -5,6 +5,9 @@ on:
     - cron: '0 1 * * *'
   workflow_dispatch:
 
+env:
+  NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
+
 permissions:
   actions: read
   contents: write
@@ -42,7 +45,6 @@ jobs:
             echo '::warning::Market refresh incomplete; retaining available data.'
       - name: Collect the five broker morning meetings
         env:
-          NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
@@ -53,7 +55,6 @@ jobs:
           fi
       - name: Collect research reports and bank views from fixed publishers
         env:
-          NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
