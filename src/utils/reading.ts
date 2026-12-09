@@ -1210,12 +1210,14 @@ export async function readEditionReading(
   signal?: AbortSignal,
 ): Promise<ReadingEditionData | null> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-  const data = await readJson<ReadingEditionData>(
-    'workbench/reading/' + encodeURIComponent(date) + '.json',
-    signal,
-  );
+  const filename = encodeURIComponent(date) + '.json';
+  const [data, revision] = await Promise.all([
+    readJson<ReadingEditionData>('workbench/reading/' + filename, signal),
+    readJson<ReadingEditionData>('workbench/reading/' + encodeURIComponent(date) + '-revision.json', signal),
+  ]);
   if (!data || typeof data.articles !== 'object' || data.articles === null) return null;
-  return data;
+  if (revision?.date !== date || typeof revision.articles !== 'object' || revision.articles === null) return data;
+  return { ...data, articles: { ...data.articles, ...revision.articles } };
 }
 
 export function loadMarks(key: string): Set<string> {
