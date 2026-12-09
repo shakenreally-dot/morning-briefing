@@ -79,7 +79,17 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
                     reports.append(report(origin,native['sourceName'],native['title'],published=native.get('publishedAt')))
             event['reports'] = reports
             choice = {}
-            if selected := primary_article(story,event,article):
+            prior = (dated.get('articles') or {}).get(sid) or (original.get('articles') or {}).get(sid) or {}
+            selected = None
+            if prior.get('sourceLinkOnly') is True:
+                original_url = prior.get('sourceUrl')
+                for report_row in reports:
+                    if original_url and url_key(report_row['sourceUrl']) == url_key(original_url):
+                        guide = article(report_row['articleId'])
+                        if guide.get('sourceLinkOnly') and url_key(guide['originalUrl']) == url_key(original_url):
+                            choice['primaryArticleId'] = report_row['articleId']
+                            break
+            elif selected := primary_article(story,event,article):
                 choice['primaryArticleId'] = selected['id']
             photo = story.get('media')
             if source_photo(story,photo) and (photo.get('editorialValue') or {}).get('placement') in {'small','large'}:
@@ -87,7 +97,6 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
             rank = (day,sid in section,-(story.get('frontPageRank') or 1000))
             if tid not in event_choices or rank > event_choices[tid][0]:
                 event_choices[tid] = (rank,path,event,choice)
-            prior = (dated.get('articles') or {}).get(sid) or (original.get('articles') or {}).get(sid) or {}
             row = {k:v for k,v in prior.items() if k not in {'primaryArticleId','primaryMedia'}}
             row.update(choice)
             if selected and (row.get('fullTextStatus')!='complete' or row.get('bodyBlocks')!=selected['bodyBlocks']
@@ -109,7 +118,7 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
                 row.setdefault('guide',story.get('summary',''))
                 row.setdefault('guideSources',[ref for ref in ({
                     'name':s.get('label') or s.get('name'), 'url':s.get('url')} for s in story.get('sources') or []) if ref['url']])
-            if not selected and prior.get('primaryArticleId'):
+            if not selected and prior.get('primaryArticleId') and not prior.get('sourceLinkOnly'):
                 for k in ('bodyBlocks','originalBodyBlocks','aihotPage','byline','translationByline','licenseEvidenceUrl','licenseEvidenceLocator'):
                     row.pop(k,None)
                 row.update(fullTextStatus='unavailable',fullTextReason='本期引用稿的可读全文尚待核实。',bodyType='brief',paragraphs=[])
