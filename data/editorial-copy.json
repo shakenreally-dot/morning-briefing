@@ -291,48 +291,342 @@
       "summary": "据CNBC的听证会直播报道，黄仁勋在美国参议院银行委员会接受有关芯片出口管制、个人关系与英伟达接班安排的质询。CNBC报道，议员问及英伟达如何防止先进芯片违反美国出口规定流向中国。报道还称，众议院议员此前曾对黄仁勋进行近12小时的闭门问询，英伟达总法律顾问随后也接受了问询。对于爱丽丝·黄是否为中国情报人员的怀疑，黄仁勋作证时表示，他不认为她是中国的情报资产；他同时承认两人存在婚外关系。报道中的间谍身份仍是怀疑，不能将议员的质询当作已证实的结论。CNBC将此次听证放在其管理层变动的背景下：黄仁勋于11月23日恢复首席执行官职务，距他因承认婚外关系而被免职相隔11天。"
     }
   ],
-  "2026-12-09": [
-    {
-      "reports": [
-        "5f652b6e416eaa91"
-      ],
-      "title": "Nano Banana 3 开始在 Google Pics 推出",
-      "summary": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。"
-    },
-    {
-      "reports": [
-        "ee5b4389da1c1bca"
-      ],
-      "title": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
-      "summary": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。"
-    },
-    {
-      "reports": [
-        "fa8309bb4723067f"
-      ],
-      "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
-      "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。"
-    },
-    {
-      "reports": [
-        "3c79f0689f19d0c3"
-      ],
-      "title": "美国证交会提议更新经纪交易商的加密资产财务责任规则",
-      "summary": "美国证交会 12 月 8 日提出修改经纪交易商的资本及客户资产保护规则，明确现有规定如何适用于代币化证券，并为客户持有的非证券类加密资产增设保护规则。方案仍处于征求意见阶段，意见期自《联邦公报》刊登提案之日起算 60 天。"
-    },
-    {
-      "reports": [
-        "44bc0dfa00f59c9d"
-      ],
-      "title": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体",
-      "summary": "美国证交会 12 月 8 日公布一系列跨境证券执法行动，涉及 26 人及 8 家实体。案件包括涉嫌操纵在美交易的股票，以及承销、审计和上市公司披露方面的涉嫌违规。相关行动由证交会跨境工作组协调，部分案件已达成和解，其中有的仍待法院批准。"
-    },
-    {
-      "reports": [
-        "4c270c4154bde32b"
-      ],
-      "title": "上海票据交易所召开“十五五”票据市场基础设施座谈会",
-      "summary": "上海票据交易所 12 月 8 日召开座谈会，讨论“十五五”期间票据市场基础设施建设。中国人民银行副行长邹澜提出加强票据业务规范和风险防范，提升交易基础设施效率，改善票据对中小微企业的融资服务。"
+  "2026-12-09": {
+    "copy": [
+      {
+        "reports": [
+          "5f652b6e416eaa91"
+        ],
+        "title": "Nano Banana 3 开始在 Google Pics 推出",
+        "summary": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。"
+      },
+      {
+        "reports": [
+          "ee5b4389da1c1bca"
+        ],
+        "title": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
+        "summary": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。"
+      },
+      {
+        "reports": [
+          "fa8309bb4723067f"
+        ],
+        "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
+        "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。"
+      },
+      {
+        "reports": [
+          "3c79f0689f19d0c3"
+        ],
+        "title": "美国证交会提议更新经纪交易商的加密资产财务责任规则",
+        "summary": "美国证交会 12 月 8 日提出修改经纪交易商的资本及客户资产保护规则，明确现有规定如何适用于代币化证券，并为客户持有的非证券类加密资产增设保护规则。方案仍处于征求意见阶段，意见期自《联邦公报》刊登提案之日起算 60 天。"
+      },
+      {
+        "reports": [
+          "44bc0dfa00f59c9d"
+        ],
+        "title": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体",
+        "summary": "美国证交会 12 月 8 日公布一系列跨境证券执法行动，涉及 26 人及 8 家实体。案件包括涉嫌操纵在美交易的股票，以及承销、审计和上市公司披露方面的涉嫌违规。相关行动由证交会跨境工作组协调，部分案件已达成和解，其中有的仍待法院批准。"
+      },
+      {
+        "reports": [
+          "4c270c4154bde32b"
+        ],
+        "title": "上海票据交易所召开“十五五”票据市场基础设施座谈会",
+        "summary": "上海票据交易所 12 月 8 日召开座谈会，讨论“十五五”期间票据市场基础设施建设。中国人民银行副行长邹澜提出加强票据业务规范和风险防范，提升交易基础设施效率，改善票据对中小微企业的融资服务。"
+      },
+      {
+        "reports": [
+          "aafb1a9689864183"
+        ],
+        "title": "欧盟首次认定云服务守门人，AWS 与 Azure 须在六个月内合规",
+        "summary": "欧盟委员会 12 月 8 日首次在《数字市场法》下认定云计算服务守门人，涵盖亚马逊 AWS 和微软 Azure。两家公司须在六个月内落实相关义务。委员会在调查中发现，两家公司长期占据领先地位，客户对其生态依赖较深，专有技术增加了迁移难度。",
+        "authority": {
+          "label": "欧盟委员会",
+          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+          "keyword": "The investigation / Next steps for AWS and Azure"
+        },
+        "sources": [
+          {
+            "label": "欧盟委员会",
+            "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+            "angle": "The investigation / Next steps for AWS and Azure"
+          }
+        ],
+        "media": {
+          "kind": "photo",
+          "src": "./media/013-cloud-dma-timeline.png",
+          "width": 1000,
+          "height": 620,
+          "aspect": "landscape",
+          "caption": "本站制图｜AWS 与 Azure 的《数字市场法》调查、认定与六个月合规期图表。",
+          "credit": "晨间简报 · 本站制图",
+          "alt": "AWS 与 Azure 的 DMA 认定时间图表",
+          "matchedHeadline": "AWS 与 Azure 《数字市场法》守门人",
+          "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+          "sourceLocator": "The investigation / Next steps for AWS and Azure",
+          "rightsUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+          "rightsLabel": "本站原创图表",
+          "rightsLocator": "按欧委会公告的公开日期和期限绘制"
+        }
+      },
+      {
+        "reports": [
+          "eda531872d1441f9"
+        ],
+        "title": "中国 11 月货物进出口同比增长 27.8%，人民币计价出口增长 23.4%",
+        "summary": "海关总署 12 月 8 日公布 11 月货物贸易数据。按人民币计，当月进出口同比增长 27.8%，其中出口增长 23.4%、进口增长 34.3%。美元计价出口同比增长 30.2%，与人民币口径不同。前 11 个月进出口总额为 49.8 万亿元。",
+        "authority": {
+          "label": "海关总署",
+          "url": "https://www.customs.gov.cn/customs/2026-12/08/article_2026120810181574368.html",
+          "keyword": "2026 年 11 月全国进出口总值表（美元值）"
+        },
+        "sources": [
+          {
+            "label": "海关总署",
+            "url": "https://www.customs.gov.cn/customs/2026-12/08/article_2026120810181574368.html",
+            "angle": "2026 年 11 月全国进出口总值表（美元值）"
+          },
+          {
+            "label": "新华社 · 潘洁",
+            "url": "https://www.xinhuanet.com/20261208/9c10a20045fb4281bae394b733e90068/c.html",
+            "angle": "海关总署发布的数据及人民币口径"
+          }
+        ]
+      },
+      {
+        "reports": [
+          "0c6c7c38dd918386"
+        ],
+        "title": "澳大利亚储备银行一致维持现金利率在 4.85%",
+        "summary": "澳大利亚储备银行货币政策委员会 12 月 8 日一致决定把现金利率目标维持在 4.85%。委员会指出，澳大利亚通胀仍偏高、劳动力需求继续降温，预计通胀在 2027 年大部分时间仍超过 3%，因此目前宜暂时维持限制性金融条件。",
+        "authority": {
+          "label": "澳大利亚储备银行",
+          "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+          "keyword": "公告 2026-33 · Decision"
+        },
+        "sources": [
+          {
+            "label": "澳大利亚储备银行",
+            "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+            "angle": "公告 2026-33 · Decision"
+          }
+        ]
+      },
+      {
+        "reports": [
+          "bc6025967d0f52e6"
+        ],
+        "title": "Google DeepMind 发布 Nano Banana 3，增强图像局部编辑与控制",
+        "summary": "Google DeepMind 12 月 8 日发布图像模型 Nano Banana 3，重点是对指定对象和局部细节进行更精确的编辑，并改善图像多轮修改的一致性。工作台已单独保留后续 Google Pics 接入的原稿。",
+        "authority": {
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+          "keyword": "Nano Banana 3 模型发布说明"
+        },
+        "sources": [
+          {
+            "label": "Google DeepMind",
+            "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+            "angle": "Nano Banana 3 模型发布说明"
+          }
+        ]
+      },
+      {
+        "reports": [
+          "b1f7f3bd6f85452e"
+        ],
+        "title": "国际航协预计 2027 年全球航司净利润降至 139 亿美元",
+        "summary": "国际航空运输协会 12 月 8 日发布行业展望，预计 2027 年全球航司净利润从 2026 年估计的 216 亿美元降至 139 亿美元，净利率降至 1.1%。协会预计行业收入仍会增长，但运营成本上升更快。",
+        "authority": {
+          "label": "国际航空运输协会",
+          "url": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+          "keyword": "媒体公告 56 · 2027 年净利润及净利率"
+        },
+        "sources": [
+          {
+            "label": "国际航空运输协会",
+            "url": "https://www.iata.org/en/pressroom/2026-releases/08-12-airline-margins-will-be-squeezed-in-2027/",
+            "angle": "媒体公告 56 · 2027 年净利润及净利率"
+          }
+        ]
+      },
+      {
+        "reports": [
+          "e939512eeb36ef72"
+        ],
+        "title": "NASA 公布罗曼空间望远镜首批七组观测图像",
+        "summary": "NASA 在旧金山美国地球物理学大会公开罗曼空间望远镜首批七组图像，发布会按北京时间为 12 月 8 日。图像包括猎户座星云、银河系核心和遥远星系团，日冕仪试验同时演示了抑制恒星眩光的能力。",
+        "authority": {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+          "keyword": "首批图像及仪器试验"
+        },
+        "sources": [
+          {
+            "label": "NASA",
+            "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+            "angle": "首批图像及仪器试验"
+          },
+          {
+            "label": "NASA+ 官方发布会视频",
+            "url": "https://plus.nasa.gov/scheduled-video/first-images-from-nasas-nancy-grace-roman-space-telescope/",
+            "angle": "First Images from NASA’s Nancy Grace Roman Space Telescope"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "aafb1a9689864183": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "首批云服务守门人认定，既有竞争义务落到两大平台的核心基础设施。",
+        "archiveDate": "2026-12-08"
+      },
+      "eda531872d1441f9": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "海关例行发布但增幅显著，人民币与美元口径分别列明。",
+        "archiveDate": "2026-12-08"
+      },
+      "0c6c7c38dd918386": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08T14:30+11:00",
+        "reason": "正式利率决定，现金利率与限制性指引均有一手依据。",
+        "archiveDate": "2026-12-08"
+      },
+      "bc6025967d0f52e6": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "昨日发布的是模型；今天清晨的 Google Pics 分发另作同事件的补充。",
+        "archiveDate": "2026-12-09"
+      },
+      "3c79f0689f19d0c3": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08T22:06+08:00",
+        "reason": "拟修订托管与净资本规则，影响经纪商业务，仍处征求意见阶段。"
+      },
+      "44bc0dfa00f59c9d": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08T20:10+08:00",
+        "reason": "跨境执法具现实增量，覆盖范围小于结构性监管。"
+      },
+      "b1f7f3bd6f85452e": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "全球航司最新行业展望，明确区分预测与实绩。",
+        "archiveDate": "2026-12-08"
+      },
+      "e939512eeb36ef72": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-07",
+        "reason": "NASA 首次发布实测图像并展示日冕仪，旧金山发布会换算北京时间为 12 月 8 日。",
+        "archiveDate": "2026-12-08"
+      },
+      "5f652b6e416eaa91": {
+        "role": "supplement",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T01:00:00+08:00",
+        "reason": "北京时间 12 月 9 日上午的 Google Pics 分发，与昨日模型发布有关但不参加昨日主榜。"
+      },
+      "ee5b4389da1c1bca": {
+        "role": "archive",
+        "factors": {
+          "reach": 3,
+          "change": 1,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08T23:31:12+08:00",
+        "reason": "可核验的公开倡议，没有新法规或监管动作。"
+      },
+      "fa8309bb4723067f": {
+        "role": "archive",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 3
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "官方博客仅标日期，未能确认首发落在北京时间 12 月 8 日。"
+      },
+      "4c270c4154bde32b": {
+        "role": "archive",
+        "factors": {
+          "reach": 2,
+          "change": 2,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-08",
+        "sourcePublished": "2026-12-08",
+        "reason": "座谈会确有其事，报道未载新增落地规则。"
+      }
     }
-  ]
+  }
 }
