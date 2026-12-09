@@ -1,0 +1,1905 @@
+{
+  "id": "2026-12-09",
+  "date": "2026-12-09",
+  "preview": false,
+  "cutoff": "2026-12-09T09:10+08:00",
+  "since": "2026-12-07T21:10+08:00",
+  "publish": "2026-12-09T10:00+08:00",
+  "issueNumber": "第 013 期",
+  "storyCount": 6,
+  "events": [
+    {
+      "id": "5f652b6e416eaa91",
+      "title": "Nano Banana 3 开始在 Google Pics 推出",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-09T05:07:07+08:00",
+      "exact_time": true,
+      "priority": 2,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。",
+      "authority": {
+        "label": "Google",
+        "url": "https://x.com/Google/status/2130408856610054484",
+        "keyword": "Nano Banana 3 开始在 Google Pics 推出"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst",
+        "angle": "Nano Banana 3 开始在 Google Pics 推出",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-09",
+        "issueDate": "2026-12-09",
+        "generatedAt": "2026-12-09T00:00:18.580Z",
+        "summary": "Google 宣布 Nano Banana 3 开始在 Google Pics 中推出。新能力包括将图像拆分为图层、一键移除或替换物体、混合参考图，以及从 Inspiration Gallery 中混搭创意，画面细节更清晰。"
+      },
+      "issueDate": "2026-12-09",
+      "summaryEdited": true,
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst",
+          "angle": "Nano Banana 3 开始在 Google Pics 推出"
+        },
+        {
+          "label": "Google Workspace Updates",
+          "url": "https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html",
+          "angle": "Google Pics 上线公告"
+        },
+        {
+          "label": "Google",
+          "url": "https://x.com/Google/status/2130408856610054484",
+          "publishedAt": "2026-12-09T05:07:07+08:00",
+          "angle": "Nano Banana 3 开始在 Google Pics 推出"
+        }
+      ],
+      "frontPageRank": 1,
+      "eventId": "5f652b6e416eaa91",
+      "relatedEvents": []
+    },
+    {
+      "id": "ee5b4389da1c1bca",
+      "title": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-08T23:31:12+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。",
+      "authority": {
+        "label": "Microsoft AI：官方博客",
+        "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/",
+        "keyword": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
+        "angle": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-09",
+        "issueDate": "2026-12-09",
+        "generatedAt": "2026-12-09T00:00:18.580Z",
+        "summary": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。"
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
+          "angle": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿"
+        },
+        {
+          "label": "Microsoft AI：官方博客",
+          "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/",
+          "publishedAt": "2026-12-08T23:31:12+08:00",
+          "angle": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿"
+        }
+      ],
+      "frontPageRank": 2,
+      "issueDate": "2026-12-09",
+      "eventId": "ee5b4389da1c1bca",
+      "relatedEvents": []
+    },
+    {
+      "id": "fa8309bb4723067f",
+      "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
+      "topic": "AI",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-08T00:00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 3,
+      "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。",
+      "authority": {
+        "label": "Meta AI：Research Blog",
+        "url": "https://research.meta.ai/blog/muse-ember-1-1",
+        "keyword": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q",
+        "angle": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-09",
+        "issueDate": "2026-12-09",
+        "generatedAt": "2026-12-09T00:00:18.580Z",
+        "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。"
+      },
+      "sources": [
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q",
+          "angle": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
+        },
+        {
+          "label": "Meta AI：Research Blog",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1",
+          "publishedAt": "2026-12-08T00:00:00+08:00",
+          "angle": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
+        }
+      ],
+      "frontPageRank": 3,
+      "issueDate": "2026-12-09",
+      "eventId": "fa8309bb4723067f",
+      "relatedEvents": []
+    },
+    {
+      "id": "3c79f0689f19d0c3",
+      "title": "美国证交会提议更新经纪交易商的加密资产财务责任规则",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T22:06+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "美国证交会 12 月 8 日提出修改经纪交易商的资本及客户资产保护规则，明确现有规定如何适用于代币化证券，并为客户持有的非证券类加密资产增设保护规则。方案仍处于征求意见阶段，意见期自《联邦公报》刊登提案之日起算 60 天。",
+      "authority": {
+        "label": "美国证券交易委员会",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+        "keyword": "美国证交会提议更新经纪交易商的加密资产财务责任规则"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-09",
+      "summaryEdited": true,
+      "sources": [
+        {
+          "label": "美国证券交易委员会",
+          "url": "https://www.sec.gov/rules-regulations/2026/12/s7-2026-41",
+          "angle": "公告 2026-126 及案号 S7-2026-41"
+        },
+        {
+          "label": "美国证券交易委员会",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+          "publishedAt": "2026-12-08T22:06+08:00",
+          "angle": "美国证交会提议更新经纪交易商的加密资产财务责任规则"
+        }
+      ],
+      "frontPageRank": 4,
+      "eventId": "3c79f0689f19d0c3",
+      "relatedEvents": []
+    },
+    {
+      "id": "44bc0dfa00f59c9d",
+      "title": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体",
+      "topic": "金融",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-08T20:10+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "美国证交会 12 月 8 日公布一系列跨境证券执法行动，涉及 26 人及 8 家实体。案件包括涉嫌操纵在美交易的股票，以及承销、审计和上市公司披露方面的涉嫌违规。相关行动由证交会跨境工作组协调，部分案件已达成和解，其中有的仍待法院批准。",
+      "authority": {
+        "label": "美国证券交易委员会",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+        "keyword": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-09",
+      "summaryEdited": true,
+      "frontPageRank": 5,
+      "eventId": "44bc0dfa00f59c9d",
+      "sources": [
+        {
+          "label": "美国证券交易委员会",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+          "publishedAt": "2026-12-08T20:10+08:00",
+          "angle": "美国证交会就跨境证券执法行动指控 26 人及 8 家实体"
+        }
+      ],
+      "relatedEvents": []
+    },
+    {
+      "id": "4c270c4154bde32b",
+      "title": "上海票据交易所召开“十五五”票据市场基础设施座谈会",
+      "topic": "金融",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-08T00:00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 3,
+      "summary": "上海票据交易所 12 月 8 日召开座谈会，讨论“十五五”期间票据市场基础设施建设。中国人民银行副行长邹澜提出加强票据业务规范和风险防范，提升交易基础设施效率，改善票据对中小微企业的融资服务。",
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120819273095979/index.html",
+        "keyword": "上海票据交易所召开“十五五”票据市场基础设施座谈会"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "issueDate": "2026-12-09",
+      "summaryEdited": true,
+      "sources": [
+        {
+          "label": "新华财经",
+          "url": "https://www.cnfin.com/hb-lb/detail/20261208/4506295_1.html",
+          "angle": "12 月 8 日座谈会及邹澜讲话"
+        },
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120819273095979/index.html",
+          "publishedAt": "2026-12-08T00:00:00+08:00",
+          "angle": "上海票据交易所召开“十五五”票据市场基础设施座谈会"
+        }
+      ],
+      "frontPageRank": 6,
+      "eventId": "4c270c4154bde32b",
+      "relatedEvents": []
+    }
+  ],
+  "frontPageIds": [
+    "5f652b6e416eaa91",
+    "ee5b4389da1c1bca",
+    "fa8309bb4723067f",
+    "3c79f0689f19d0c3",
+    "44bc0dfa00f59c9d",
+    "4c270c4154bde32b"
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.pbc.gov.cn/rmyh/105208/2026120809421671802/index.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120708542411321/index.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120709010223644/index.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 68,
+      "inWindow": 6
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 9,
+      "inWindow": 0
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 18,
+      "inWindow": 0
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 15,
+      "inWindow": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 15,
+      "inWindow": 1
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 4
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 30,
+      "inWindow": 4
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.wsj.com/finance/stocks/nikkei-falls-1-3-as-chip-metals-stocks-weigh-e6028dc9?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/nvidias-auditor-pwc-now-holds-the-real-power-over-jensen-huang-2eb072e6?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/stocks/the-ai-drag-on-the-stock-market-is-even-worse-than-it-looks-03976bb0?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/currencies/aussie-dollar-down-but-not-out-as-rba-looms-f47bd335?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/economy/central-banking/u-s-treasury-yields-little-changed-as-market-ponders-feds-rate-path-beyond-expected-hike-2eca4ee6?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/stocks/u-s-stocks-up-ahead-of-fed-decision-d6270cb5?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/stocks/markets-waver-as-fed-decision-looms-c8ae5913?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/commodities-futures/gold-falls-as-investors-await-fed-policy-signals-9c6d9877?mod=rss_markets_main",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 61,
+      "inWindow": 32
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/23ee2406-025d-46ac-ac42-c2b889a20a54?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/1dd6e999-c515-4a8b-ba9e-88f9a15ce81f?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/50dc4c18-37f0-4edd-8f92-aa1c8bceb2be?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/d685539d-a0af-450b-81c4-1d7772bfd4d0?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/e471ce12-2bb0-43f9-aeee-5b2509a45fd9?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/4f5ecd17-c590-4bcc-9d8f-7762ee707d30",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/edb12fca-f58b-43ff-a5d4-6df387aa4862",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/1de27eed-6335-4d67-b388-5a53fda9e10b?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 25
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnwnr2723837.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnwnr2723774.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnwpp6342796.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnwpp6342778.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnwnr2723695.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnwnu5640578.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnwnw2417700.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnwpp6342015.shtml",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 18,
+      "inWindow": 17
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 4,
+      "sampleDropped": [
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwBdDB3rtdfYGq8kR%2FoKdK2w%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwGbJFcT8RhA6dbWj1FjF2f0%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwMC3Z%2BkZ1bxYjlJTYoTDQRs%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwCpJlLq9faGhFRuqLl3swkU%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwD%2FrD7TDJFRUBmeC%2FfH4cTA%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=%2FvNFQwabmj9Ynv2fvkiGwDd94VVPfZJwhlzBOvAaCKg%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG5wbe8uWDYLYA%2FXaZxOmbKs%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUG2d4idkeQzbulZci2dzbJ0k%3D",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 13,
+      "inWindow": 13
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9iQmh1Mzgyb1U4UHBreGp5aWZIMnprOERFaXNWQXpUX0drRHVoM3BCOXlrazRMU1dpMnR6OVZQSmQtUjA0bUNmRjVpRjdhNkJ2N3FRREJDcHRaRXFXS2pHRGhwdzc2M2pjSVNz?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9EYUF4ejlTOFR2czl2bU1lOC05anpwZktYMkVGN1JQOFBkRUY5RGhYQU5jM2tLcE5xTTFHRGoyNXhwbTdSN29FemFtVlFfdHltQnMtX0F0Q0QzeXo4Yk5XbEJrLUI4bEFl?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5Xd3h3U29kbVRUXzFrTjhVWVNJRTBPaVBDcERjNjlHRlA2bGNqSWVISTNJd1FkUXdmU04tWkRnRGs0aVh4OEo5cGtQTm9fNGNxSnVLRXV5Q1NyUUY3bjBobU1PQVM3RFVGdnV1MmVB?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9WTjhTZXc0M195aGFDbmE5TGtXU09fckRrdF9PRHZHSHhjU0kwcTl4MzRDN1R3dUtibFIwZ3gxc3l4aHNBdkw5U3I5ZTNmazFLaXI4a2xWYmd0dHBGQkhSSw?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5XT0pVYWdZRmVDTFdmS0tnMmtwa3cyTm1PZHB2RURYYkdiRGZ6REVWX1pJeE9hLXZCcGpybkVyYlFJMzI5YjNPUnQzQ19yMGtaNXpRRUdLRWRqcFItRVE?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1iUVoyUTFUVEtqSnkzTm9Cblc2V0MzTS14LVNUNm1GLUU1T3NydVYtbnN5bm9WNjZ3djBVSWlwQndWTzI5aUQwcnRGaXhDTUh0?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5XRmx6a21WRk44NWhVX0VlSFdZMGpoQWpZMkpGMi0tbjNMMFRydVBuLWIxMVBTdDd4VHZDZjc0YlJjWEp3RGN2MldYQzlab1VaS2RkN2Mzaw?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBHUVpZLW8zazRXMWxjNkR0QmM2WEtBcWo1d0RtZ0NVN2puUl9kTjh6ZjRISHRtTjNPTS1HNWE5ck1PYS1Qb3k1aDEzQjl2cEpKZTJhZklNSzczYXhZb3BuY291Wkhha2FF?oc=5",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 21,
+      "inWindow": 21
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 4,
+      "sampleDropped": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9DMUc2OHJDRW1kbDJJN1F4RDlIRzZERXBSckxRU1Q4ZjBYdjlCSjFoeHNGVDlJeHZ5emhvSS1hazNfckF5U28wYWR2TE40dHJzR3NNNHlMZFRuM0FhNmdTdjd1UF9wemkxN3Q2b3o5bHk?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9RMXgwejhKSC02bUlhclZ3NXdkSmQzZk5TMWFJbTFVNld3YXZqMTBrTEVaajFPb0Y4enVOSDctbzloUlFTTU5WQUFlaU12SVBSNjNVMGV4UVhIMkNtY3c?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5sNFNnM0ltbWtBOWxsMTY5dVBtMF9MOUxFd0xzVUkyYjNOOWdFbG9zRE9JTWF1S3RKWlBHTTZNbF9VbDZ0MFdPdHY4REpJWDNFVFdIUVNLUEE0VnRLWlI0QU1YRVExb1Z5Nmdr?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1sRXFRVDVFN0E2S1d2SjVndFBBLTJxblVEb2pYV09VMV9HWGM3OVdUZ3FXSjdnelZvUEJhUEpfNFI2aVk1VEFlU1VuZ2I2UklsdzlKX1ZNVUJpX1Qyb0tEZFdVNUtLRjNqWkE?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBkTDR2bExMWUpKWFNXTHRJeXp5cFJUQmlXakJmMldaUHQ3V1FDOG1zNWdNTkt4dTBJUTJSdmUtbE5wbFNveUZ0ZkNtZm0?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9NMTVCUVF0S2Nrb2J0aTQ2bVUxWVF6TXJqY2NNRk16LVV2bHphVVA5ODhNRlo4LWZpWGJlMEhQa0JNWWFYNEVlZjdGc3B5NllmNFk1MnJPU1A0R0VsbmN1OUlR?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFA2N0FacE5HLUlIY0hteXRFdjRmNUxMd1NDQjlfWi1qSHo4VmVycVVMQ241ZnNEdkhxeFhQZ1NONHctYWphWDV5dUNBSTA?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5rUUdNMHNzS1dFSzRUbHNNclZkTWpLc2JHaEkydFFPTTIzNkVSOGdKLWNzSEJ0ZlZiOHVkTU5RX0xJazlVVHlfTG92ZlM2MXlsY3FaWnZjWHRnQnMxWWc?oc=5",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 15,
+      "inWindow": 15
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 82,
+      "inWindow": 0
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [],
+      "inspected": 3,
+      "inWindow": 3
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [],
+      "inspected": 1450,
+      "inWindow": 3
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 26,
+      "inWindow": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 20,
+      "inWindow": 3
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "4"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 20,
+      "inWindow": 3
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 25,
+      "inWindow": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 44,
+      "inWindow": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 930,
+      "inWindow": 2
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://techcrunch.com/2026/12/08/interesting-fact-nvidia-took-enrons-place-on-the-sp-500/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 20,
+      "inWindow": 20
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.cnbc.com/2026/12/09/us-china-tech-industrial-policy.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/amazon-delivery-robot-test-austin.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/amazon-kai-cenat-creator-deal.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/nvidia-chip-sellers-us-data-centers.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/nvidia-is-bouncing-but-analyst-says-shares-are-stuck-in-the-penalty-box.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/state-department-cybersecurity-hack.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 30,
+      "inWindow": 22
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/92b75645-63b1-42e2-8896-c9a772fdc241?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/d685539d-a0af-450b-81c4-1d7772bfd4d0?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/3360bdb0-c8b5-430a-9c7e-aea6decdcaae?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/3934371e-5af1-456f-9e84-25d351251ac6?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/084a131b-ddaf-4cc2-9105-fc43d66080fc?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/fb100afd-afd8-42b1-9ae1-ba568141cebf?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/6b35d157-2a75-4bb1-86e8-e770089f04b0?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/63d8a610-73f7-4934-b3be-3595be68b04b?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 15
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.cnbc.com/2026/12/08/steven-cheung-trump-white-house.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/bessent-iran-depression-economy-war.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/uncle-nearest-whiskey-fraud-fawn-weaver.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/trump-nvidia-stock-investments-jensen-huang.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/progressive-ocasio-cortez-launches-bid-to-succeed-schumer-in-us-senate.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/us-navy-iran-war-death-toll-suicide-.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/farm-bill-congress-groceries-ethanol.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/trump-ukraine-aid-government-shut-down.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 30,
+      "inWindow": 21
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "402"
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.npr.org/2026/12/08/nx-s1-6069485/how-aoc-exploded-the-possibility-of-who-can-be-in-politics",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/08/nx-s1-6069461/alexandria-ocasio-cortez-announces-plans-for-2028-senate-bid",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/08/nx-s1-6069289/eeoc-data-discrimination-employment",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/08/nx-s1-6069286/alexandria-ocasio-cortez-to-run-for-senate",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/08/g-s1-158048/up-first-newsltter-tiktok-trump-arch-scotus-nvra-kennedy-center-honors",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/08/nx-s1-6068144/trump-administration-wants-to-use-tiktok-settlement-money-to-fund-d-c-arch",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/08/nx-s1-6068099/don-beyer-trump-arch-congress",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/08/nx-s1-6065568/supreme-court-rnc-mi-familia-vota-republican",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 10,
+      "inWindow": 10
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.wsj.com/opinion/trumps-mystery-chip-policy-d0759bf4?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/i-went-to-the-high-arctic-as-russias-war-with-ukraine-hits-the-region-09b4bad2?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/opinion/c-suites-dont-set-the-laws-ae3321c3?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/americas/canadas-antitrust-watchdog-eyes-gfl-deal-for-secure-waste-2de467d1?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/whats-at-stake-for-ukraine-in-trumps-battle-with-democrats-e337a74c?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/middle-east/iran-will-soon-be-unable-to-sell-any-oil-because-of-blockade-u-s-officials-say-068b6884?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/europe/a-german-state-has-a-far-right-government-for-the-first-time-since-world-war-ii-aabdf360?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/buyside/personal-finance/banking/best-high-yield-savings-account?mod=rss_worldnews",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 73,
+      "inWindow": 29
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/c739a143-9906-4bbd-baaa-51e7e7b027a1?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/f060f5eb-465c-4a1e-b752-f9dde645e8d2?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/b91adad7-1ab5-43fd-909b-de193e12491c?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/37086e32-a3ba-4c95-96b4-7b2fee6cec4e?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/908eaa19-36c4-443a-9bbb-63083a7e97bf?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/daf05628-7ab1-489d-8631-186ffdc69aa9?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/6d1b4fe4-9dad-47b7-a66e-1ac8a6633c17?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/1dd6e999-c515-4a8b-ba9e-88f9a15ce81f?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 25
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/c6n839em4570o?at_medium=RSS&at_campaign=rss",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 31,
+      "inWindow": 3
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.aljazeera.com/sports/2026/12/8/slavia-prague-stun-bayern-munich-in-5-3-champions-league-win-in-germany?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/8/senate-votes-on-us-iran-nuclear-deal?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/sports/2026/12/8/raphinha-hands-barcelona-champions-league-win-over-man-city?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/8/national-guard-patrols-added-to-nyc-subway-after-chinese-man-fatally-beaten?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/8/pro-palestine-activist-smashes-windows-at-factory-supplying-arms-to-israel?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/8/whos-the-ceo-allegedly-working-to-divert-nvidia-ai-chips-to-china?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/8/beijing-residents-react-to-nyc-subway-killing-of-chinese-immigrant?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/8/why-france-is-betting-billions-on-nuclear-power-amid-europes-energy-crisis?traffic_source=rss",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 25
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [
+        {
+          "url": "https://www.mfa.gov.cn/fyrbt_673021/jzhsl_673025/202612/t20261207_12074540.shtml",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 8,
+      "inWindow": 2
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.news.cn/world/20261209/1495093af4814f7aa4f1ff68b697e6b9/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261209/c1faa2ac26044137b29d8e414835295a/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261209/c2875127b11f4ffdba41546fab1cfeac/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261209/4ea6cb01881d4e168b46fe33f6d11298/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261209/bfe9fded7b2346b5b909701adefe8f78/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261209/6ff9b024169c408e8e40c818ca1460b1/c.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 23,
+      "inWindow": 8
+    },
+    {
+      "id": "minimax-models",
+      "name": "MiniMax",
+      "section": "官方模型发布日志",
+      "url": "https://platform.minimax.io/docs/release-notes/models.md",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 21,
+      "inWindow": 0
+    },
+    {
+      "id": "aihot-daily",
+      "name": "AIHOT",
+      "section": "AI 日报",
+      "url": "https://aihot.news/daily",
+      "digestOmissions": [],
+      "status": "正常",
+      "count": 12,
+      "sampleDropped": [
+        {
+          "url": "https://x.com/HappyWanAI/status/2130236993410048103",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://research.meta.ai/blog/muse-ember-1-1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://x.com/rohanpaul_ai/status/2130142830475788675",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://worldlabs.ai/blog/atlas-paper",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://claude.com/blog/claude-tag-generally-available-in-slack",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://claude.com/blog/intuit-quickbooks-in-claude",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://mp.weixin.qq.com/s/1Ba9eTDe6_FeLZMoarSNqQ",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 22,
+      "inWindow": 22
+    },
+    {
+      "id": "aihot-originals",
+      "name": "AIHOT",
+      "section": "精选线索 · 原发布方核验",
+      "url": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=50",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 0,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-nvidia",
+      "name": "英伟达",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 52,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-apple",
+      "name": "苹果",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 91,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-tesla",
+      "name": "特斯拉",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001318605.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 120,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-msft",
+      "name": "微软",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 51,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-alibaba",
+      "name": "阿里巴巴",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001577552.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 12,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-amazon",
+      "name": "亚马逊",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001018724.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 53,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-alphabet",
+      "name": "Alphabet",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 28,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-meta",
+      "name": "Meta",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "cn-company-filings",
+      "name": "上市公司公告",
+      "section": "A 股重点公司",
+      "url": "https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=100&page_index=1&ann_type=A&stock_list=300750,600519,688981,002594,601318,600036,000858,300059,688256",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "section": "科技快讯",
+      "url": "https://www.ithome.com/rss/",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "meta-ai",
+      "name": "Meta AI",
+      "section": "官方发布",
+      "url": "https://ai.meta.com/blog/",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "mistral-news",
+      "name": "Mistral AI",
+      "section": "官方发布",
+      "url": "https://mistral.ai/news/",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "kimi-official",
+      "name": "月之暗面",
+      "section": "Kimi 研究博客",
+      "url": "https://www.kimi.com/blog",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "source": "pbc",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026120819273095979/index.html",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "pbc",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120808504175049/index.html",
+      "stage": "event-edit-or-history",
+      "kind": "news"
+    },
+    {
+      "source": "pbc",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120809000518357/index.html",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "ecb",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "sec",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "sec",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-markets",
+      "url": "https://www.cnbc.com/2026/12/09/us-china-tech-industrial-policy.html",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-markets",
+      "url": "https://www.cnbc.com/2026/12/07/kalshi-wants-scotus-to-punt-on-sports-prediction-markets-case.html",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-markets",
+      "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-markets",
+      "url": "https://www.wsj.com/pro/bankruptcy/buyer-of-bankrupt-hospitals-lands-in-bankruptcy-itself-7256e0a1?mod=rss_markets_main",
+      "stage": "prior-url",
+      "kind": "company-event"
+    },
+    {
+      "source": "wsj-markets",
+      "url": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main",
+      "stage": "prior-url",
+      "kind": "company-event"
+    },
+    {
+      "source": "wsj-markets",
+      "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "ft-markets",
+      "url": "https://www.ft.com/content/f060f5eb-465c-4a1e-b752-f9dde645e8d2?syn-25a6b1a6=1",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "ft-markets",
+      "url": "https://www.ft.com/content/908eaa19-36c4-443a-9bbb-63083a7e97bf?syn-25a6b1a6=1",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "sina-finance",
+      "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-09/doc-inkcnwnr2731560.shtml",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "sina-finance",
+      "url": "https://finance.sina.com.cn/money/fund/etf/2026-12-09/doc-inkcnwpp6347774.shtml",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "sina-finance",
+      "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-09/doc-inkcnwpp6342931.shtml",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=HPPmJW%2BU1hYiMXq0KjfGR7Sye7W8p67eZ40mcRUp%2Bgo%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDgM%2BTe85hvMGiYmJL%2FtgYGc%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDkj9nHnlANgBpNoCX3%2F5%2F2M%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-brokers-us",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1QY0Fsc2M3WFdPR05EYWNxM1NRR0hSeDNTUnM0U2tDY05zVTBPYWRjU1pncVZ2Q2VybHM4Q0FRZ21JeWFYb0RZaHh4akZIaWhORDY1eGRoZlc1VVRHbTFKaWZQbUIwdkhwZGh3?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-brokers-us",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE10YTQ4Sk56QUplQ3ZkQ2VIU1BVZ3g5Ymt1czhNYXV1d3dBUzlKTXowWW1EWlRiQkFWOFdPelBJc2xjWDNIbnYtWmF4TlVaZno2aHVMcmtIM0JaSFdvNkFKUHhBQnBSOXB3cHFv?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-brokers-us",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nTjJRMWtQWVdtUUI4QkxuZDRPLUlrTlJ6Z2lnVENHWGl3MUlfdWtacUFLWms4U1hGcDZUSXBLMGhBSVlSc2s2NnBickE5Nk1VN2VBU0hlcnRHUV9OQWYxOVlXTEttVlhNbktSWA?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB6WDJiei1OQWVUbFNEcngtNFExdUt6dDJsS1lveGk1bl8xQ280SzlGMmRfMGthc0pVZC13eXpMSjJPTWFPa0tSakRHT1ZjQXJTRWcwZUR3?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA3eGNseFZfMWFlbXUxbTZ2anBDMVZYNmx3OU5pTjEzYmx2dUVoZjRic0FGOHV1T285YTU2NXlrNXZ6aE9KeEtUNHpPdFVMN2ppNlpJQW1hdF9US1cwNE1xX2F0aw?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPX2pnTi1aM3R1US1iNmVYaWhpcHk1M1hIZWpZMnlsMXo1VlN6YlN5dFg3T3Y5elBuVjFwem56RlNvVFk2a0dUMzdWZEgzNGU2TmxlSUZpUEFKWDNydFlvODVzWXptcEU4anluUnJMNVRVb29VSUd2T2tMS0NuWmlVbmFBOA?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1zNjJfc0xFNnBBY1kyWGgtWW9nenZFM2FyRHpjVzZxRkxnaHBqS0VBclhyTTFZcndzT3dneURTbWpSbEtRSEpYOHVCUWVtM3JfSkJ1Q0N5eWhVQUJrdGc?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-morning-brief",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9Wb2xyWFdLWG9KSkZzSTR3OUhVVTY2Rno2R1FDUk8tZHhYbFVubTV6WE95MnBCRkhhWU1zd3R3VW1tMEpCV0p6Q0lFVGhUT3B6cTk3LWxmNXpvS003MmgyQkh3?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-morning-brief",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNHFlN2d4WnJWTTFaSnJOOHZaeU5KSG1CNnBlbEFqb1p0REdRemhaSHZjcll3R3Bldl9adXlUNElnY3lCbVZCLVlramhyMjlWR1V5RFVLLWxLVWFxVnR4dnBWX2hHX2FhUG13UzBpRDVyUlRxYUY3REdxQ1ozOV9NV09FRWxONG1MemJ5NGdlU29EX1BtRnFhb2NCZTlEVVFoMnJZYTRWUm9YRnUtWFZCQm8zaTI4Z2kzSUdn?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-morning-brief",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBQREdOdGVfMzlHazdaUmZUOVhPZTE5eGJnc3lYYy1kVEN0UXRlNUZlYTdCcXhFbXhGWDVYc202V1RLSnRkZzI4ZA?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "openai",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "openai",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "openai",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "google-ai",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "google-ai",
+      "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "nvidia",
+      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "nvidia",
+      "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+      "stage": "prior-url",
+      "kind": "news"
+    },
+    {
+      "source": "huggingface",
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "huggingface",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-tech",
+      "url": "https://www.cnbc.com/2026/12/09/samsung-modexus-data-center-ai-cooling-.html",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-tech",
+      "url": "https://www.cnbc.com/2026/12/08/marvell-ceo-defends-lumentum-deal-despite-steep-stock-sell-off.html",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-tech",
+      "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "ft-us-politics",
+      "url": "https://www.ft.com/content/66aef22d-8994-4120-be03-9e99f1e5f94d?syn-25a6b1a6=1",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "ft-us-politics",
+      "url": "https://www.ft.com/content/1fa0453e-6c7c-4057-a78b-6ae33618f001?syn-25a6b1a6=1",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "ft-us-politics",
+      "url": "https://www.ft.com/content/c739a143-9906-4bbd-baaa-51e7e7b027a1?syn-25a6b1a6=1",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-politics",
+      "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-politics",
+      "url": "https://www.cnbc.com/2026/12/08/gop-stock-trading-ban-democrats.html",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-politics",
+      "url": "https://www.cnbc.com/2026/12/08/government-shutdown-congress.html",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "npr-politics",
+      "url": "https://www.npr.org/2026/12/08/nx-s1-6068032/supreme-court-majority-seems-headed-toward-dismembering-another-federal-voting-law",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "npr-politics",
+      "url": "https://www.npr.org/2026/12/08/nx-s1-6068640/ex-head-of-usaid-responds-to-trump-administration-posting-agencys-internal-documents",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-world",
+      "url": "https://www.wsj.com/world/china/robot-soldiers-satellites-help-china-push-boundaries-of-military-tech-955800b4?mod=rss_worldnews",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-world",
+      "url": "https://www.wsj.com/world/asia/u-s-accuses-chinese-executive-of-helping-megaspeed-divert-nvidia-chips-a3c366c1?mod=rss_worldnews",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-world",
+      "url": "https://www.wsj.com/opinion/government-funding-shutdown-ukraine-russia-iran-donald-trump-d439a21a?mod=rss_worldnews",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "ft-world",
+      "url": "https://www.ft.com/content/66aef22d-8994-4120-be03-9e99f1e5f94d?syn-25a6b1a6=1",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "ft-world",
+      "url": "https://www.ft.com/content/1fa0453e-6c7c-4057-a78b-6ae33618f001?syn-25a6b1a6=1",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "ft-world",
+      "url": "https://www.ft.com/content/91a5f66e-bc0c-4995-a20d-938c441cd510?syn-25a6b1a6=1",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "bbc-middle-east",
+      "url": "https://www.bbc.co.uk/news/articles/c6kgremdd4rdo?at_medium=RSS&at_campaign=rss",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "bbc-middle-east",
+      "url": "https://www.bbc.co.uk/news/articles/cmkgv00kdye3o?at_medium=RSS&at_campaign=rss",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "aljazeera-world",
+      "url": "https://www.aljazeera.com/news/2026/12/9/ports-gold-and-power-inside-the-uaes-expanding-role-in-africa?traffic_source=rss",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "aljazeera-world",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/9/iran-war-live-us-tightens-sanctions-houthi-missile-hits-tower-in-riyadh?traffic_source=rss",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "mfa",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/jzhsl_673025/202612/t20261208_12075139.shtml",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "xinhua",
+      "url": "https://www.news.cn/world/20261209/b729ab2db48141238245e537db008500/c.html",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "xinhua",
+      "url": "https://www.news.cn/world/20261209/1dd608c98a4249a580ca2c5506b7d737/c.html",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://x.com/OpenAI/status/2130429982266843333",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://x.com/Google/status/2130408856610054484",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://www.wheresyoured.at/the-great-siliconspiracy/",
+      "stage": "editor-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://mp.weixin.qq.com/s/u0Ov3dewRsz2dicW7Ts7Dw",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/",
+      "stage": "published",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
+      "stage": "evidence-or-shortlist",
+      "kind": "news"
+    }
+  ]
+}
