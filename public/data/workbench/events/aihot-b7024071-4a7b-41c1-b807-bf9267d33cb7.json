@@ -1,0 +1,513 @@
+{
+  "id": "aihot-b7024071-4a7b-41c1-b807-bf9267d33cb7",
+  "overview": "蚂蚁 inclusionAI（百灵）在 Hugging Face 开源原生多模态混合专家模型 Ling-3.2-flash：总参数 560B，每个 token 激活 25B，支持文本、图像和视频输入，上下文窗口为 1M token。\n\ninclusionAI 称，该模型在 Artificial Analysis Intelligence Index v5.0.2 上得分 33，比上一代 Ling-3.1-flash-1019 的 30 分高 3 分；在 Terminal-Bench-Science 上的通过率为 19.1%，上一代为 4.3%。上述参数、能力与跑分均来自发布方说明，尚无第三方评测或独立验证结果。\n\n蚂蚁百灵称，vLLM 与 SGLang 均在发布首日（Day-0）支持该模型。在 vLLM 中，开发者可对视频提问、对比多个片段，并在同一提示词中混合图像与视频输入；SGLang 借助 MTP 和 DSpark，报告在 H200 上单用户解码速度提升近 2 倍。",
+  "reports": [
+    {
+      "articleId": "aihot-item-dvjjd0e0kln93745c9b90ba8t",
+      "id": "dvjjd0e0kln93745c9b90ba8t",
+      "originalUrl": "https://x.com/AntLingAGI/status/2130301188612702403",
+      "publishedAt": "2026-12-08T13:59:17.000Z",
+      "sourceName": "蚂蚁百灵",
+      "sourceUrl": "https://aihot.news/items/dvjjd0e0kln93745c9b90ba8t",
+      "summary": "感谢 @NielsRogge 的推荐！Ling-3.2-flash 在 Terminal-Bench-Science 上的通过率达到 19.1%，相比 Ling-3.1-flash-1019 的 4.3% 有显著提升。我们很期待看到研究者和工程师们如何将开放权重应用到自己的工作流中。",
+      "title": "Ling-3.2-flash 科学基准通过率升至19.1%"
+    },
+    {
+      "articleId": "aihot-item-z2yu8skae17d7sewg1mq8rd8v",
+      "id": "z2yu8skae17d7sewg1mq8rd8v",
+      "originalUrl": "https://x.com/AntLingAGI/status/2130300834886144093",
+      "publishedAt": "2026-12-08T13:57:52.000Z",
+      "sourceName": "蚂蚁百灵",
+      "sourceUrl": "https://aihot.news/items/z2yu8skae17d7sewg1mq8rd8v",
+      "summary": "非常感谢 @sgl_project 团队对 Ling-3.2-flash 的 day-zero 支持！借助 MTP 和 DSpark，SGLang 报告在 H200 上单用户解码速度提升近 2 倍。如果你在自托管该模型，搭建指南见下方帖子。",
+      "title": "蚂蚁百灵致谢 SGLang 支持 Ling-3.2-flash"
+    },
+    {
+      "articleId": "aihot-item-n2ylo7r4gkiy81jef7t2z2zlc",
+      "id": "n2ylo7r4gkiy81jef7t2z2zlc",
+      "originalUrl": "https://x.com/AntLingAGI/status/2130118984880304261",
+      "publishedAt": "2026-12-08T01:55:16.000Z",
+      "sourceName": "蚂蚁百灵",
+      "sourceUrl": "https://aihot.news/items/n2ylo7r4gkiy81jef7t2z2zlc",
+      "summary": "蚂蚁百灵官方致谢 vLLM 对 Ling-3.2-flash 的 Day-0 支持，开发者可在 vLLM 中用该模型对视频提问、对比多个片段，并在同一提示词中混合图像与视频输入。底层集成包含 YaRN scaling、图像与视频的视觉数据并行，以及与参考实现对齐的 FP32 vision RoPE，且保留帧时间戳和输入顺序。",
+      "title": "Ling-3.2-flash 获得 vLLM Day-0 支持，可混合图像与视频输入"
+    },
+    {
+      "articleId": "aihot-item-z2t73byvtylpl830uom6uk14p",
+      "id": "z2t73byvtylpl830uom6uk14p",
+      "originalUrl": "https://x.com/AntLingAGI/status/2129983905034100982",
+      "publishedAt": "2026-12-07T16:58:30.000Z",
+      "sourceName": "蚂蚁百灵",
+      "sourceUrl": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+      "summary": "蚂蚁百灵开源 Ling-3.2-flash，原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，支持 1M token 上下文窗口。该模型在 Artificial Analysis Intelligence Index v5.0.2 得分 33，较 Ling-3.1-flash-1019 的 30 分提升 3 分。",
+      "title": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型"
+    },
+    {
+      "articleId": "aihot-item-v3xtz9h7qlwdcy3e00hhrr9q9",
+      "id": "v3xtz9h7qlwdcy3e00hhrr9q9",
+      "originalUrl": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "publishedAt": "2026-12-07T02:55:30.000Z",
+      "sourceName": "蚂蚁 inclusionAI：HuggingFace 新模型",
+      "sourceUrl": "https://aihot.news/items/v3xtz9h7qlwdcy3e00hhrr9q9",
+      "summary": "蚂蚁 inclusionAI 在 Hugging Face 发布原生多模态混合专家模型 Ling-3.2-flash，总参数 560B、每 token 激活 25B，支持文本、图像和视频输入，上下文窗口 1M token。",
+      "title": "蚂蚁 inclusionAI 发布原生多模态 MoE 模型 Ling-3.2-flash，560B 总参数 25B 激活"
+    }
+  ],
+  "sourceObservedAt": 1796797830.072231,
+  "sourceUrl": "https://aihot.news/story/b7024071-4a7b-41c1-b807-bf9267d33cb7",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fd2QQODr4qlw",
+        "firstReportAt": "2026-12-08T13:59:17.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "dvjjd0e0kln93745c9b90ba8t",
+          "publishedAt": "2026-12-08T13:59:17.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-antling-agi",
+            "name": "蚂蚁百灵"
+          },
+          "summary": "感谢 @NielsRogge 的推荐！Ling-3.2-flash 在 Terminal-Bench-Science 上的通过率达到 19.1%，相比 Ling-3.1-flash-1019 的 4.3% 有显著提升。我们很期待看到研究者和工程师们如何将开放权重应用到自己的工作流中。",
+          "title": "Ling-3.2-flash 科学基准通过率升至19.1%"
+        },
+        "title": "Ling-3.2-flash在Terminal-Bench-Science得分提升"
+      },
+      {
+        "factId": "fjsGSWUb7sxQ",
+        "firstReportAt": "2026-12-08T13:57:52.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "z2yu8skae17d7sewg1mq8rd8v",
+          "publishedAt": "2026-12-08T13:57:52.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-antling-agi",
+            "name": "蚂蚁百灵"
+          },
+          "summary": "非常感谢 @sgl_project 团队对 Ling-3.2-flash 的 day-zero 支持！借助 MTP 和 DSpark，SGLang 报告在 H200 上单用户解码速度提升近 2 倍。如果你在自托管该模型，搭建指南见下方帖子。",
+          "title": "蚂蚁百灵致谢 SGLang 支持 Ling-3.2-flash"
+        },
+        "title": "SGLang支持Ling-3.2-flash模型"
+      },
+      {
+        "factId": "fcCnXgTgwbHU",
+        "firstReportAt": "2026-12-08T01:55:16.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "n2ylo7r4gkiy81jef7t2z2zlc",
+          "publishedAt": "2026-12-08T01:55:16.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-antling-agi",
+            "name": "蚂蚁百灵"
+          },
+          "summary": "蚂蚁百灵官方致谢 vLLM 对 Ling-3.2-flash 的 Day-0 支持，开发者可在 vLLM 中用该模型对视频提问、对比多个片段，并在同一提示词中混合图像与视频输入。底层集成包含 YaRN scaling、图像与视频的视觉数据并行，以及与参考实现对齐的 FP32 vision RoPE，且保留帧时间戳和输入顺序。",
+          "title": "Ling-3.2-flash 获得 vLLM Day-0 支持，可混合图像与视频输入"
+        },
+        "title": "vLLM 支持 Ling-3.2-flash 模型"
+      },
+      {
+        "factId": "fTLKogktSoWE",
+        "firstReportAt": "2026-12-07T02:55:30.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "z2t73byvtylpl830uom6uk14p",
+          "publishedAt": "2026-12-07T16:58:30.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-antling-agi",
+            "name": "蚂蚁百灵"
+          },
+          "summary": "蚂蚁百灵开源 Ling-3.2-flash，原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，支持 1M token 上下文窗口。该模型在 Artificial Analysis Intelligence Index v5.0.2 得分 33，较 Ling-3.1-flash-1019 的 30 分提升 3 分。",
+          "title": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型"
+        },
+        "title": "inclusionAI发布Ling-3.2-flash模型"
+      }
+    ],
+    "digest": "蚂蚁 inclusionAI（百灵）在 Hugging Face 开源原生多模态混合专家模型 Ling-3.2-flash：总参数 560B，每个 token 激活 25B，支持文本、图像和视频输入，上下文窗口为 1M token。\n\ninclusionAI 称，该模型在 Artificial Analysis Intelligence Index v5.0.2 上得分 33，比上一代 Ling-3.1-flash-1019 的 30 分高 3 分；在 Terminal-Bench-Science 上的通过率为 19.1%，上一代为 4.3%。上述参数、能力与跑分均来自发布方说明，尚无第三方评测或独立验证结果。\n\n蚂蚁百灵称，vLLM 与 SGLang 均在发布首日（Day-0）支持该模型。在 vLLM 中，开发者可对视频提问、对比多个片段，并在同一提示词中混合图像与视频输入；SGLang 借助 MTP 和 DSpark，报告在 H200 上单用户解码速度提升近 2 倍。",
+    "digestInline": [
+      {
+        "text": "蚂蚁 inclusionAI（百灵）在 "
+      },
+      {
+        "children": [
+          {
+            "text": "Hugging Face"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/hugging-face"
+      },
+      {
+        "text": " 开源原生多模态混合专家模型 "
+      },
+      {
+        "children": [
+          {
+            "text": "Ling-3.2-flash"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/ling-3-2-flash"
+      },
+      {
+        "text": "：总参数 560B，每个 token 激活 25B，支持文本、图像和视频输入，上下文窗口为 1M token。\n\ninclusionAI 称，该模型在 Artificial Analysis Intelligence Index v5.0.2 上得分 33，比上一代 "
+      },
+      {
+        "children": [
+          {
+            "text": "Ling-3.1-flash-1019"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/ling-3-1-flash-1019"
+      },
+      {
+        "text": " 的 30 分高 3 分；在 Terminal-Bench-Science 上的通过率为 19.1%，上一代为 4.3%。上述参数、能力与跑分均来自发布方说明，尚无第三方评测或独立验证结果。\n\n蚂蚁百灵称，vLLM 与 SGLang 均在发布首日（Day-0）支持该模型。在 vLLM 中，开发者可对视频提问、对比多个片段，并在同一提示词中混合图像与视频输入；SGLang 借助 MTP 和 DSpark，报告在 H200 上单用户解码速度提升近 2 倍。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T14:20:04.468Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-07T02:55:30.000Z",
+    "heat": [
+      {
+        "heat": 10,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 19.4,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.8,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.3,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.8,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.3,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.8,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.3,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.1,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.6,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.1,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.6,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.1,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.7,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.2,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.8,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.4,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.6,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.2,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.8,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.3,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.9,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.4,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.6,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.2,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.9,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.5,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.1,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.8,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.5,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.8,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.5,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.2,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.9,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 2
+      }
+    ],
+    "latest": "Ling-3.2-flash 科学基准通过率升至19.1%",
+    "latestAt": "2026-12-08T13:59:17.000Z",
+    "latestReport": {
+      "id": "dvjjd0e0kln93745c9b90ba8t"
+    },
+    "mentions": [
+      {
+        "href": "/topics/hugging-face",
+        "names": [
+          "Hugging Face"
+        ]
+      },
+      {
+        "href": "/leaderboard/ling-3-2-flash",
+        "names": [
+          "Ling-3.2-flash"
+        ]
+      },
+      {
+        "href": "/leaderboard/ling-3-1-flash-1019",
+        "names": [
+          "Ling 3.1 Flash 1019"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "v3xtz9h7qlwdcy3e00hhrr9q9",
+        "publishedAt": "2026-12-07T02:55:30.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "json-inclusion-ai-hf",
+          "name": "蚂蚁 inclusionAI：HuggingFace 新模型"
+        },
+        "summary": "蚂蚁 inclusionAI 在 Hugging Face 发布原生多模态混合专家模型 Ling-3.2-flash，总参数 560B、每 token 激活 25B，支持文本、图像和视频输入，上下文窗口 1M token。",
+        "title": "蚂蚁 inclusionAI 发布原生多模态 MoE 模型 Ling-3.2-flash，560B 总参数 25B 激活"
+      }
+    ],
+    "publicId": "b7024071-4a7b-41c1-b807-bf9267d33cb7",
+    "related": [],
+    "reportCount": 5,
+    "sourceCount": 2,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "dvjjd0e0kln93745c9b90ba8t",
+        "publishedAt": "2026-12-08T13:59:17.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-antling-agi",
+          "name": "蚂蚁百灵"
+        },
+        "summary": "感谢 @NielsRogge 的推荐！Ling-3.2-flash 在 Terminal-Bench-Science 上的通过率达到 19.1%，相比 Ling-3.1-flash-1019 的 4.3% 有显著提升。我们很期待看到研究者和工程师们如何将开放权重应用到自己的工作流中。",
+        "title": "Ling-3.2-flash 科学基准通过率升至19.1%"
+      },
+      {
+        "id": "z2yu8skae17d7sewg1mq8rd8v",
+        "publishedAt": "2026-12-08T13:57:52.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-antling-agi",
+          "name": "蚂蚁百灵"
+        },
+        "summary": "非常感谢 @sgl_project 团队对 Ling-3.2-flash 的 day-zero 支持！借助 MTP 和 DSpark，SGLang 报告在 H200 上单用户解码速度提升近 2 倍。如果你在自托管该模型，搭建指南见下方帖子。",
+        "title": "蚂蚁百灵致谢 SGLang 支持 Ling-3.2-flash"
+      },
+      {
+        "id": "n2ylo7r4gkiy81jef7t2z2zlc",
+        "publishedAt": "2026-12-08T01:55:16.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-antling-agi",
+          "name": "蚂蚁百灵"
+        },
+        "summary": "蚂蚁百灵官方致谢 vLLM 对 Ling-3.2-flash 的 Day-0 支持，开发者可在 vLLM 中用该模型对视频提问、对比多个片段，并在同一提示词中混合图像与视频输入。底层集成包含 YaRN scaling、图像与视频的视觉数据并行，以及与参考实现对齐的 FP32 vision RoPE，且保留帧时间戳和输入顺序。",
+        "title": "Ling-3.2-flash 获得 vLLM Day-0 支持，可混合图像与视频输入"
+      },
+      {
+        "id": "z2t73byvtylpl830uom6uk14p",
+        "publishedAt": "2026-12-07T16:58:30.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-antling-agi",
+          "name": "蚂蚁百灵"
+        },
+        "summary": "蚂蚁百灵开源 Ling-3.2-flash，原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，支持 1M token 上下文窗口。该模型在 Artificial Analysis Intelligence Index v5.0.2 得分 33，较 Ling-3.1-flash-1019 的 30 分提升 3 分。",
+        "title": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型"
+      },
+      {
+        "id": "v3xtz9h7qlwdcy3e00hhrr9q9",
+        "publishedAt": "2026-12-07T02:55:30.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "json-inclusion-ai-hf",
+          "name": "蚂蚁 inclusionAI：HuggingFace 新模型"
+        },
+        "summary": "蚂蚁 inclusionAI 在 Hugging Face 发布原生多模态混合专家模型 Ling-3.2-flash，总参数 560B、每 token 激活 25B，支持文本、图像和视频输入，上下文窗口 1M token。",
+        "title": "蚂蚁 inclusionAI 发布原生多模态 MoE 模型 Ling-3.2-flash，560B 总参数 25B 激活"
+      }
+    ],
+    "title": "蚂蚁开源 Ling-3.2-flash，vLLM、SGLang 首日支持",
+    "topics": [
+      {
+        "name": "多模态",
+        "slug": "multimodal"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      },
+      {
+        "name": "部署工程",
+        "slug": "engineering"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 2,
+      "rank": null,
+      "recentReports24h": 2
+    }
+  },
+  "title": "蚂蚁开源 Ling-3.2-flash，vLLM、SGLang 首日支持"
+}

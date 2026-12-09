@@ -388,6 +388,9 @@ def verify_site(site: str, target: str, revision: str) -> str:
     page = fetch(site, "")
     if page is None or "<title>Shaken Workbench" not in page.decode():
         raise PublicationError("公开首页无法读取")
+    reader_status = ARCHIVE / "workbench/reader-status.json"
+    if reader_status.is_file() and fetch(site, "data/workbench/reader-status.json") != reader_status.read_bytes():
+        raise PublicationError("正式站的新闻详情与正文版本尚未同步")
     market_path = max((ARCHIVE / MARKET_ARCHIVE).glob("????-??-??.json"), default=None)
     latest_market = [market_path.relative_to(ARCHIVE).as_posix()] if market_path else []
     for relative in (*ROLLING_PATHS, MARKET_BOARD, *latest_market, "workbench/research/index.json"):

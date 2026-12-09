@@ -1,0 +1,88 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-08",
+      "kind": "development",
+      "locator": "China’s Export Machine Roared On in November",
+      "text": "海关总署公布11月进出口数据，多家媒体报道出口增幅及年内累计顺差。",
+      "url": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews"
+    }
+  ],
+  "id": "briefing-article-eda531872d1441f9",
+  "overview": "海关总署 12 月 8 日公布 11 月货物贸易数据。按人民币计，当月进出口同比增长 27.8%，其中出口增长 23.4%、进口增长 34.3%。美元计价出口同比增长 30.2%，与人民币口径不同。前 11 个月进出口总额为 49.8 万亿元。",
+  "primaryArticleId": "source-32c50be3e1ef2f18db3f",
+  "primaryMedia": {
+    "alt": "资料照：2026年11月25日，山东烟台港国际集装箱码头的集装箱。",
+    "aspect": "landscape",
+    "caption": "资料照：2026年11月25日，山东烟台港国际集装箱码头的集装箱。",
+    "captionReviewed": true,
+    "credit": "法新社，经《联合早报》刊载",
+    "editorialValue": {
+      "information": 1,
+      "placement": "small",
+      "quality": 2,
+      "reason": "资料图用于说明机构、人物或历史地点，拍摄信息见原图说明。",
+      "relevance": 2
+    },
+    "height": 740,
+    "imageUrl": "https://cassette.sphdigital.com.sg/image/zaobao/76e29dff8dcad8c328a8624972251091c69cbac8cf33c0bfddd9e8fb5c29ce5d?f=webp&o=zbimg&oloc=se",
+    "kind": "photo",
+    "matchedHeadline": "中国11月出口同比增30.2% 首11个月贸易顺差创新高",
+    "rightsLabel": "来源协议授权",
+    "rightsUrl": "https://www.zaobao.com.sg/news/china/story20261208-10121222",
+    "sourceLocator": "图为中国山东省烟台港国际集装箱码头的集装箱，摄于11月25日。",
+    "sourceUrl": "https://www.zaobao.com.sg/news/china/story20261208-10121222",
+    "src": "./media/news/yantai-port-containers.webp",
+    "width": 1140
+  },
+  "reports": [
+    {
+      "articleId": "source-2abe71df61b75bb29294",
+      "id": "source-2abe71df61b75bb29294",
+      "publishedAt": "2026-12-08T04:13:00Z",
+      "sourceName": "华尔街日报 · World News",
+      "sourceUrl": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews",
+      "summary": "China’s Export Machine Roared On in November",
+      "title": "中国11月出口同比增长30.2%，前11个月贸易顺差达1.16万亿美元"
+    },
+    {
+      "articleId": "source-23309e4bae014eab201a",
+      "id": "source-23309e4bae014eab201a",
+      "publishedAt": "2026-12-08T12:13+08:00",
+      "sourceName": "海关总署",
+      "sourceUrl": "https://www.customs.gov.cn/customs/2026-12/08/article_2026120810181574368.html",
+      "summary": "2026 年 11 月全国进出口总值表（美元值）",
+      "title": "中国 11 月货物进出口同比增长 27.8%，人民币计价出口增长 23.4%"
+    },
+    {
+      "articleId": "source-038d83f55e622066bccf",
+      "id": "source-038d83f55e622066bccf",
+      "originalTitle": "中国11月出口同比增30.2% 首11个月贸易顺差创新高",
+      "publishedAt": "2026-12-08T03:28:00Z",
+      "sourceName": "联合早报",
+      "sourceUrl": "https://www.zaobao.com.sg/news/china/story20261208-10121222",
+      "summary": "海关数据的美元口径及与上月比较",
+      "title": "中国11月出口同比增30.2% 首11个月贸易顺差创新高"
+    },
+    {
+      "articleId": "source-36c138a4dfb6dda65a2b",
+      "id": "source-36c138a4dfb6dda65a2b",
+      "originalTitle": "China’s trade surplus is on track for a record year as November exports soar",
+      "sourceName": "美联社",
+      "sourceUrl": "https://apnews.com/article/china-trade-data-surplus-november-a857088a5a5533e859197b230ee71812",
+      "summary": "高科技货物的出口和贸易伙伴的反应",
+      "title": "China’s trade surplus is on track for a record year as November exports soar"
+    },
+    {
+      "articleId": "source-32c50be3e1ef2f18db3f",
+      "id": "source-32c50be3e1ef2f18db3f",
+      "originalTitle": "前11个月我国货物贸易进出口增长20.8%-新华网",
+      "sourceName": "新华社 · 潘洁",
+      "sourceUrl": "https://www.xinhuanet.com/20261208/9c10a20045fb4281bae394b733e90068/c.html",
+      "summary": "海关总署发布的数据及人民币口径",
+      "title": "前11个月我国货物贸易进出口增长20.8%-新华网"
+    }
+  ],
+  "sourceUrl": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews",
+  "title": "中国 11 月货物进出口同比增长 27.8%，人民币计价出口增长 23.4%"
+}

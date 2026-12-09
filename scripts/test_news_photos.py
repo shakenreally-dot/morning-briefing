@@ -100,12 +100,49 @@ class NewsPhotoTest(TestCase):
             "DoorDash app on phone at a launch event with invited customers and staff talking about the partnership at a reception in 2017")
         self.assertIsNone(primary_photos(archived, ARTICLE, "外卖配送合作上线", "记者", published="2026-12-08")[0])
 
-    def test_new_story_can_reuse_a_dated_subject_photo_once_per_edition(self):
+    def test_archival_photo_requires_cited_source_and_appears_once(self):
         rows = [{"id": "new-id", "title": "美联储会议讨论利率"},
                 {"id": "next-id", "title": "Federal Reserve meets"},
                 {"id": "unrelated", "title": "欧洲银行讨论宏观增长"}]
+        attach_archive_covers(rows)
+        self.assertTrue(all("media" not in r for r in rows))
+        source="https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg"
+        for row in rows:
+            row["sources"]=[{"label":"图片来源","url":source}]
         attach_archive_covers(rows)
         self.assertEqual(rows[0]["media"]["editorialValue"]["placement"], "small")
         self.assertIn("2011", rows[0]["media"]["caption"])
         self.assertNotIn("media", rows[1])
         self.assertNotIn("media", rows[2])
+
+    def test_partner_gallery_with_adjacent_captions_keeps_credits_and_srcset_commas(self):
+        html = """
+          <main><article><figure><img src="/img/roman.jpg" width="1200" height="675"
+               srcset="/img/roman.jpg?resize=960,540 960w, /img/roman.jpg?resize=1280,720 1280w">
+          </figure><figcaption><div>Roman telescope shows new galaxies.</div>
+          <div>Credit: team A, team B</div></figcaption></article></main>
+        """
+        self.assertEqual(primary_photos(html, ARTICLE, "Roman telescope", "Space desk"), (None, []))
+        cover, _ = primary_photos(html, ARTICLE, "Roman telescope", "Space desk", partner=True)
+        self.assertEqual(cover["credit"], "team A, team B")
+        self.assertEqual(cover["src"], "https://publisher.example/img/roman.jpg?resize=960,540")
+        self.assertEqual(cover["editorialValue"]["placement"], "large")
+
+    def test_edition_follows_other_sources_when_primary_has_no_photo(self):
+        from edition_photos import source_cover
+        photo_markup = """
+          <main><figure><img src="/photos/ferry.jpg" width="900" height="600">
+          <figcaption>Harbor ferry terminal during peak hours</figcaption></figure></main>
+        """
+        calls = []
+        def fetch(url, timeout):
+            calls.append(url)
+            return "" if url == ARTICLE else photo_markup
+
+        secondary = "https://agency.example/report"
+        story = {"id": "harbor", "title": "Harbor ferry terminal", "authority": {"url": ARTICLE},
+                 "sources": [{"url": ARTICLE}, {"label": "Agency", "url": secondary}]}
+        cover = source_cover(story, fetch)
+        self.assertEqual(calls, [ARTICLE, secondary])
+        self.assertEqual(cover["sourceUrl"], secondary)
+        self.assertEqual(cover["editorialValue"]["placement"], "large")

@@ -1,0 +1,1396 @@
+{
+  "id": "aihot-0debe83c-baba-4dcd-99f7-dff16f586384",
+  "overview": "Google发布Gemini 4 Live和Gemini 4 Live Translate两款实时音频模型，已在Google AI Studio和Gemini API上线。Gemini 4 Live把快速默认对话与可选的后台深度思考放在同一端点，并新增主动视频能力，可观看摄像头或屏幕、只在有帮助时开口。Sundar Pichai称其首音频时间比Gemini 3.8 Live快3倍以上（0.39秒）；Artificial Analysis实测High思考级别在Tau Voice 2.0客服语音智能体评测得79.6%，高于Gemini 3.8 Live Extended Thinking的65.1%，但该机构称其排名第四。Translate支持70多种语言，启动等待时间缩短约一半。\n\n语音方面，Gemini 4 Live默认保留即时声音复刻，并可通过speechConfig选用超过2000种预设音色；通过Voices API创建的语音不受支持。自定义声音复刻仅面向Gemini API的Tier 3项目，且不支持设计音色。Token定价与Gemini 3.8 Live一致，付费层级速率限制更高。\n\n落地范围上，Google称企业版将通过API在Gemini for business中推出，时间尚未确定；能力同步扩展至Gemini Live、Search Live、Google Translate、Google Meet和Antigravity，并将于12月10日登陆智能眼镜，实时翻译先在美韩上线。在Google Meet中，符合条件的Google AI订阅用户和Workspace客户可在多语言通话中获得延迟更低、更准确的语音翻译。",
+  "reports": [
+    {
+      "articleId": "aihot-item-p2c4o5vjuuylmnxj5e02spmn7",
+      "id": "p2c4o5vjuuylmnxj5e02spmn7",
+      "originalUrl": "https://x.com/GoogleAI/status/2128874428620505359",
+      "publishedAt": "2026-12-04T15:29:51.000Z",
+      "sourceName": "Google AI",
+      "sourceUrl": "https://aihot.news/items/p2c4o5vjuuylmnxj5e02spmn7",
+      "summary": "Google 本周发布基于 Gemma 4 构建的开放模型 CellGemma，可预测人体细胞对药物的反应；同时推出面向医疗健康的最先进开放模型 MedGemma 2。",
+      "title": "Google 发布 CellGemma、MedGemma 2 等多款新模型"
+    },
+    {
+      "articleId": "aihot-item-infmtlxv8vjd70cwu05cmbcwy",
+      "id": "infmtlxv8vjd70cwu05cmbcwy",
+      "originalUrl": "https://x.com/GoogleAIStudio/status/2128267464538489146",
+      "publishedAt": "2026-12-02T23:17:59.000Z",
+      "sourceName": "Google AI Studio",
+      "sourceUrl": "https://aihot.news/items/infmtlxv8vjd70cwu05cmbcwy",
+      "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两个实时音频模型。Gemini 4 Live 首音频时间比 Gemini 3.8 Live 快 3 倍以上，降至 0.39 秒，Tau Voice v2 得分 79.6%，并新增可调节 thinking levels、自定义语音复刻和 proactive video。",
+      "title": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 实时语音模型"
+    },
+    {
+      "articleId": "aihot-item-zienpfexuzavpgoxjf47l0lei",
+      "id": "zienpfexuzavpgoxjf47l0lei",
+      "originalUrl": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/",
+      "publishedAt": "2026-12-02T19:43:05.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/zienpfexuzavpgoxjf47l0lei",
+      "summary": "Google 发布实时音频模型 Gemini 4 Live 和 Gemini 4 Live Translate。Gemini 4 Live 首次响应时间 0.39 秒，比 Gemini 3.8 Live 快三倍以上，支持可调推理级别和主动视频功能，在 Artificial Analysis 的 Tau-Voice 2.0 客服基准得分 79.6%，排名第四。",
+      "title": "Google 发布实时音频模型 Gemini 4 Live 和 Gemini 4 Live Translate"
+    },
+    {
+      "articleId": "aihot-item-qpk4hveray97ml7ogl8hp7kbo",
+      "id": "qpk4hveray97ml7ogl8hp7kbo",
+      "originalUrl": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+      "publishedAt": "2026-12-02T19:21:36.000Z",
+      "sourceName": "Ars Technica：AI",
+      "sourceUrl": "https://aihot.news/items/qpk4hveray97ml7ogl8hp7kbo",
+      "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两款语音模型。Gemini 4 Live Translate 在 S2S AutoMQM 翻译基准得 0.64，高于 Gemini 3.5 的 0.54，略低于 Qwen 3.8 的 0.66，但延迟约少一半；Gemini 4 Live 首音频延迟 0.39 秒。",
+      "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，语音响应速度显著提升"
+    },
+    {
+      "articleId": "aihot-item-a6u1jvq1nz9vi5uxe8gfqu5yg",
+      "id": "a6u1jvq1nz9vi5uxe8gfqu5yg",
+      "originalUrl": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+      "publishedAt": "2026-12-02T19:01:43.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/a6u1jvq1nz9vi5uxe8gfqu5yg",
+      "summary": "Google 推出语音模型 Gemini 4 Live，称响应速度比上一代快 3 倍，并向开发者开放主动视频功能，可分析摄像头画面或屏幕并在变化时主动提醒。Aira 已在测试该功能为视障用户描述周围环境。",
+      "title": "Google 发布 Gemini 4 Live：语音响应快 3 倍并支持主动视频"
+    },
+    {
+      "articleId": "aihot-item-xmsff0yzsyez4em45cp9d15w3",
+      "id": "xmsff0yzsyez4em45cp9d15w3",
+      "originalUrl": "https://www.ithome.com/1/036/051.htm",
+      "publishedAt": "2026-12-02T17:36:54.900Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/xmsff0yzsyez4em45cp9d15w3",
+      "summary": "谷歌发布 Gemini 4 Live 与 Gemini 4 Live Translate 两款模型，大幅压低实时交互延迟。",
+      "title": "谷歌发布 Gemini 4 Live / Gemini 4 Live Translate：初始延迟降至 0.39 秒，新增 2000+ 预设语音"
+    },
+    {
+      "articleId": "aihot-item-uzrjeflwvop9qixv3d8qr395l",
+      "id": "uzrjeflwvop9qixv3d8qr395l",
+      "originalUrl": "https://x.com/OfficialLoganK/status/2128178214879330393",
+      "publishedAt": "2026-12-02T17:23:20.000Z",
+      "sourceName": "Logan Kilpatrick",
+      "sourceUrl": "https://aihot.news/items/uzrjeflwvop9qixv3d8qr395l",
+      "summary": "有了这些新模型，能做的事情多太多了，感觉语音 AI 时代已经全面到来！\n\n阅读更多：https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "title": "Gemini 4 Live 语音 AI 时代全面到来"
+    },
+    {
+      "articleId": "aihot-item-uncrcag8ourqa04u8zi0b26t7",
+      "id": "uncrcag8ourqa04u8zi0b26t7",
+      "originalUrl": "https://x.com/ArtificialAnlys/status/2128177998482588033",
+      "publishedAt": "2026-12-02T17:22:29.000Z",
+      "sourceName": "Artificial Analysis",
+      "sourceUrl": "https://aihot.news/items/uncrcag8ourqa04u8zi0b26t7",
+      "summary": "Artificial Analysis 实测 Google 刚发布的 Gemini 4 Live：High 思考级别在 𝜏-Voice 2.0 客服语音智能体评测得分 79.6%，从 Gemini 3.8 Live Extended Thinking 的 65.1% 提升，出声延迟 0.39 秒，快于所有得分更高的模型。",
+      "title": "Artificial Analysis 发布 Gemini 4 Live 语音基准实测结果"
+    },
+    {
+      "articleId": "aihot-item-henjmues9ibe9gn2vx60q9gon",
+      "id": "henjmues9ibe9gn2vx60q9gon",
+      "originalUrl": "https://x.com/GoogleAIStudio/status/2128177327402029451",
+      "publishedAt": "2026-12-02T17:19:49.000Z",
+      "sourceName": "Google AI Studio",
+      "sourceUrl": "https://aihot.news/items/henjmues9ibe9gn2vx60q9gon",
+      "summary": "Google AI Studio 推出 Gemini 4 Live Translate，实时翻译初始启动时间在 70 多种语言中近乎减半，整体翻译准确率更高，并新增自动回声消除让扬声器和可穿戴设备播放更清晰。可在 AI Studio 和 Gemini API 中试用。",
+      "title": "Gemini 4 Live Translate 发布，70 多种语言实时翻译启动时间近乎减半"
+    },
+    {
+      "articleId": "aihot-item-cre3y9xq83fjr3gg6s8sths3h",
+      "id": "cre3y9xq83fjr3gg6s8sths3h",
+      "originalUrl": "https://x.com/GoogleAIStudio/status/2128177324956721495",
+      "publishedAt": "2026-12-02T17:19:48.000Z",
+      "sourceName": "Google AI Studio",
+      "sourceUrl": "https://aihot.news/items/cre3y9xq83fjr3gg6s8sths3h",
+      "summary": "Google AI Studio 推出 Gemini Audio 家族两款新模型。其中 Gemini 4 Live 相比 Gemini 3.8 Live 将首音频输出时间缩短 3 倍以上，并可选高思考档位以提升多步推理和任务完成的可靠性，现已在 AI Studio 和 Gemini API 开放使用。",
+      "title": "Google AI Studio 发布 Gemini Audio 家族两款新模型，Gemini 4 Live 首音频延迟缩短逾 3 倍"
+    },
+    {
+      "articleId": "aihot-item-i1cqv0twc0zr777dtiz9c5hni",
+      "id": "i1cqv0twc0zr777dtiz9c5hni",
+      "originalUrl": "https://x.com/OfficialLoganK/status/2128177250336166383",
+      "publishedAt": "2026-12-02T17:19:30.000Z",
+      "sourceName": "Logan Kilpatrick",
+      "sourceUrl": "https://aihot.news/items/i1cqv0twc0zr777dtiz9c5hni",
+      "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate，已可在 Gemini API 中使用。新功能面向实时对话式 AI，提供 2,000 个预设语音、time to first audio 提速 3 倍、自定义语音复刻、proactive video 和更快的翻译；附图显示 Gemini 4 Live（High）在 AA Time to First Audio 测试中为 0.39 秒。",
+      "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate"
+    },
+    {
+      "articleId": "aihot-item-ze7tgef3xb7g2teay00o60cwk",
+      "id": "ze7tgef3xb7g2teay00o60cwk",
+      "originalUrl": "https://x.com/_philschmid/status/2128176418383413616",
+      "publishedAt": "2026-12-02T17:16:12.000Z",
+      "sourceName": "Philipp Schmid",
+      "sourceUrl": "https://aihot.news/items/ze7tgef3xb7g2teay00o60cwk",
+      "summary": "Philipp Schmid 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开放使用。首音频时间提速 3 倍至 0.39s，翻译速度提升 2 倍，新增 Proactive Video、后台思考和实时工具更新，支持 70+ 语言、2000+ 声音并具备回声消除，现已在 AI Studio 和 Gemini API 提供。",
+      "title": "Gemini 4 Live 与 Gemini 4 Live Translate 上线"
+    },
+    {
+      "articleId": "aihot-item-ubu8f35tq1clz0ejtx6su14jv",
+      "id": "ubu8f35tq1clz0ejtx6su14jv",
+      "originalUrl": "https://x.com/GoogleAI/status/2128176366466093527",
+      "publishedAt": "2026-12-02T17:16:00.000Z",
+      "sourceName": "Google AI",
+      "sourceUrl": "https://aihot.news/items/ubu8f35tq1clz0ejtx6su14jv",
+      "summary": "Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。",
+      "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端"
+    },
+    {
+      "articleId": "aihot-item-vofexou62capyj5vclzwz21e1",
+      "id": "vofexou62capyj5vclzwz21e1",
+      "originalUrl": "https://x.com/GoogleAI/status/2128176364498854233",
+      "publishedAt": "2026-12-02T17:15:59.000Z",
+      "sourceName": "Google AI",
+      "sourceUrl": "https://aihot.news/items/vofexou62capyj5vclzwz21e1",
+      "summary": "Google 介绍 Gemini 4 Live Translate 的升级：初始翻译等待时间缩短约一半，改进回声处理让手机和可穿戴设备上的免提收听与面对面翻译更顺畅。日常措辞优化提升了 70+ 语言的准确度，英译印地语的口语化表达有明显进步，并提供 2K+ 声音与地区口音。演示中该模型将芝加哥河游船导游的英文实时译成自然印地语，直接传入耳机。",
+      "title": "Gemini 4 Live Translate 升级：更快启动与更自然翻译"
+    },
+    {
+      "articleId": "aihot-item-lw3henvsto144xlz1p7lecdvk",
+      "id": "lw3henvsto144xlz1p7lecdvk",
+      "originalUrl": "https://x.com/GoogleAI/status/2128176362045497701",
+      "publishedAt": "2026-12-02T17:15:58.000Z",
+      "sourceName": "Google AI",
+      "sourceUrl": "https://aihot.news/items/lw3henvsto144xlz1p7lecdvk",
+      "summary": "Google AI 介绍 Gemini 4 Live 的能力：响应速度提升 3 倍以上，可在后台处理复杂任务同时保持对话自然；Search Live 实时视觉结果将语音查询转为多模态对话；提供 2K+ 语音和地区口音。",
+      "title": "Google 发布 Gemini 4 Live：响应快 3 倍、支持 2K+ 语音与主动视频"
+    },
+    {
+      "articleId": "aihot-item-oxj0hgchr3hv1id8bi3vt19kh",
+      "id": "oxj0hgchr3hv1id8bi3vt19kh",
+      "originalUrl": "https://x.com/GoogleAI/status/2128176360392663172",
+      "publishedAt": "2026-12-02T17:15:58.000Z",
+      "sourceName": "Google AI",
+      "sourceUrl": "https://aihot.news/items/oxj0hgchr3hv1id8bi3vt19kh",
+      "summary": "Google AI 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两款原生音频模型，主打更快速度、更高质量和更自然的多语言对话。模型还支持实时视听体验，能看到用户所处环境并作出响应。",
+      "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate 原生音频模型"
+    },
+    {
+      "articleId": "aihot-item-dk5zmcyz797fsb6rmpphyatbe",
+      "id": "dk5zmcyz797fsb6rmpphyatbe",
+      "originalUrl": "https://x.com/Google/status/2128176094507344188",
+      "publishedAt": "2026-12-02T17:14:55.000Z",
+      "sourceName": "Google",
+      "sourceUrl": "https://aihot.news/items/dk5zmcyz797fsb6rmpphyatbe",
+      "summary": "Google 宣布 Gemini 4 Live Translate 在 70 多种语言中将实时语音翻译开始前的等待时间缩短约一半，翻译措辞也更贴近自然的日常表达。",
+      "title": "Gemini 4 Live Translate 将语音翻译启动等待时间缩短约一半，覆盖 70 多种语言"
+    },
+    {
+      "articleId": "aihot-item-g9ejb3c7l8jmirote517q8arw",
+      "id": "g9ejb3c7l8jmirote517q8arw",
+      "originalUrl": "https://x.com/Google/status/2128176096277328194",
+      "publishedAt": "2026-12-02T17:14:55.000Z",
+      "sourceName": "Google",
+      "sourceUrl": "https://aihot.news/items/g9ejb3c7l8jmirote517q8arw",
+      "summary": "Google 宣布自今日起在 Gemini Live、Search Live、Google Translate、Google Meet、Google AI Studio、Gemini Live API 和 Antigravity 推出新能力。搭载 Gemini 的智能眼镜将于 12 月 10 日获得该能力，面向企业的 Gemini 将随后通过 API 提供。",
+      "title": "Google 宣布新能力自今日起陆续登陆 Gemini Live、Search Live、Google Translate 等产品"
+    },
+    {
+      "articleId": "aihot-item-tt514rq9yw45rcg589t6la6s7",
+      "id": "tt514rq9yw45rcg589t6la6s7",
+      "originalUrl": "https://x.com/Google/status/2128176092053913631",
+      "publishedAt": "2026-12-02T17:14:54.000Z",
+      "sourceName": "Google",
+      "sourceUrl": "https://aihot.news/items/tt514rq9yw45rcg589t6la6s7",
+      "summary": "Google 推出 Gemini 4 Live，响应速度比 Gemini 3.8 Live 快 3 倍以上，并支持可调节思考级别来处理复杂多步任务。",
+      "title": "Google 发布 Gemini 4 Live，响应速度较 Gemini 3.8 Live 提升 3 倍以上"
+    },
+    {
+      "articleId": "aihot-item-xzwutv7o7905czafl2bdhu4b5",
+      "id": "xzwutv7o7905czafl2bdhu4b5",
+      "originalUrl": "https://x.com/Google/status/2128176089730257358",
+      "publishedAt": "2026-12-02T17:14:54.000Z",
+      "sourceName": "Google",
+      "sourceUrl": "https://aihot.news/items/xzwutv7o7905czafl2bdhu4b5",
+      "summary": "Google 推出 Gemini 4 Live 和 Gemini 4 Live Translate 两款最新 Gemini Audio 模型，主打更快的实时对话、实时视觉辅助，以及覆盖 70+ 种语言的更流畅语音翻译。",
+      "title": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 音频模型"
+    },
+    {
+      "articleId": "aihot-item-gwk1ar4t815fqgxf0o12dktom",
+      "id": "gwk1ar4t815fqgxf0o12dktom",
+      "originalUrl": "https://x.com/sundarpichai/status/2128176062148608336",
+      "publishedAt": "2026-12-02T17:14:47.000Z",
+      "sourceName": "Sundar Pichai",
+      "sourceUrl": "https://aihot.news/items/gwk1ar4t815fqgxf0o12dktom",
+      "summary": "Sundar Pichai 宣布 Gemini Live 语音能力当天起在 Google AI Studio 和 Gemini Live API 上线，Gemini for business 即将跟进，同时扩展到 Gemini Live、Google Translate 和 Meet，并将于 12 月 10 日登陆智能眼镜。开发者可在 Google AI Studio 中从 2,000+ 预设语音中选择。",
+      "title": "Google 在 AI Studio 与 Gemini Live API 推出 Gemini Live 语音能力"
+    },
+    {
+      "articleId": "aihot-item-qe1h2axs2q4os9buh0mqmyyyb",
+      "id": "qe1h2axs2q4os9buh0mqmyyyb",
+      "originalUrl": "https://x.com/GoogleDeepMind/status/2128176062198661539",
+      "publishedAt": "2026-12-02T17:14:47.000Z",
+      "sourceName": "Google DeepMind",
+      "sourceUrl": "https://aihot.news/items/qe1h2axs2q4os9buh0mqmyyyb",
+      "summary": "Google DeepMind 推出 Gemini 4 Live 两项语音能力：Gemini 4 Live Translate 翻译启动时间降至 2 秒以内（约为此前等待时间的一半），并大幅提升印地语口语翻译；Gemini 4 Live 支持主动视频，可观看摄像头或屏幕并只在有帮助时开口。",
+      "title": "Google DeepMind 推出 Gemini 4 Live Translate 与主动视频功能"
+    },
+    {
+      "articleId": "aihot-item-nhpb7ft3g2kqmeayzn00iy90m",
+      "id": "nhpb7ft3g2kqmeayzn00iy90m",
+      "originalUrl": "https://x.com/sundarpichai/status/2128176058906399018",
+      "publishedAt": "2026-12-02T17:14:46.000Z",
+      "sourceName": "Sundar Pichai",
+      "sourceUrl": "https://aihot.news/items/nhpb7ft3g2kqmeayzn00iy90m",
+      "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate。Gemini 4 Live 比 Gemini 3.8 Live 快 3 倍以上（TTFA 0.39s），在高思考模式下多步任务在 Tau Voice v2 达到 79.6%。Gemini 4 Live Translate 支持 70+ 种语言，初始等待时间近乎减半，可自然处理英语到印地语等复杂语言对。",
+      "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate"
+    },
+    {
+      "articleId": "aihot-item-yl24aunowe5pjj0hbt9dnhy00",
+      "id": "yl24aunowe5pjj0hbt9dnhy00",
+      "originalUrl": "https://x.com/GoogleDeepMind/status/2128176059686248660",
+      "publishedAt": "2026-12-02T17:14:46.000Z",
+      "sourceName": "Google DeepMind",
+      "sourceUrl": "https://aihot.news/items/yl24aunowe5pjj0hbt9dnhy00",
+      "summary": "Google DeepMind 发布两个新的 Gemini Audio 模型：Gemini 4 Live 面向快速自然的语音对话，并可为复杂任务开启可选思考能力；Gemini 4 Live Translate 提供 70+ 种语言的口语翻译，速度更快、更准确。",
+      "title": "Google DeepMind 发布 Gemini 4 Live 与 Gemini 4 Live Translate 两个音频模型"
+    },
+    {
+      "articleId": "aihot-item-gdk4b2oqygql7644on6938r23",
+      "id": "gdk4b2oqygql7644on6938r23",
+      "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "publishedAt": "2026-12-02T17:00:00.000Z",
+      "sourceName": "Google Blog：AI",
+      "sourceUrl": "https://aihot.news/items/gdk4b2oqygql7644on6938r23",
+      "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两款实时音频模型。",
+      "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate 实时音频模型"
+    },
+    {
+      "articleId": "aihot-item-d2yhzcd1luc7baq84nsxefbni",
+      "id": "d2yhzcd1luc7baq84nsxefbni",
+      "originalUrl": "https://ai.google.dev/gemini-api/docs/changelog#12-02-2026",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "sourceName": "Gemini API：更新日志",
+      "sourceUrl": "https://aihot.news/items/d2yhzcd1luc7baq84nsxefbni",
+      "summary": "Google 在 Gemini Live API 上发布 Gemini 4 Live（gemini-4-live）和 Gemini 4 Live Translate（gemini-4-live-translate）。",
+      "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate"
+    }
+  ],
+  "sourceObservedAt": 1796797808.522713,
+  "sourceUrl": "https://aihot.news/story/0debe83c-baba-4dcd-99f7-dff16f586384",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fiPSCgyTEP64",
+        "firstReportAt": "2026-12-02T17:22:29.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "uncrcag8ourqa04u8zi0b26t7",
+          "publishedAt": "2026-12-02T17:22:29.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-artificialanlys",
+            "name": "Artificial Analysis"
+          },
+          "summary": "Artificial Analysis 实测 Google 刚发布的 Gemini 4 Live：High 思考级别在 𝜏-Voice 2.0 客服语音智能体评测得分 79.6%，从 Gemini 3.8 Live Extended Thinking 的 65.1% 提升，出声延迟 0.39 秒，快于所有得分更高的模型。",
+          "title": "Artificial Analysis 发布 Gemini 4 Live 语音基准实测结果"
+        },
+        "title": "Artificial Analysis公布Gemini 4 Live多项评测成绩"
+      },
+      {
+        "factId": "fdDzi2lq7AzM",
+        "firstReportAt": "2026-12-02T17:14:47.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "g9ejb3c7l8jmirote517q8arw",
+          "publishedAt": "2026-12-02T17:14:55.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-google",
+            "name": "Google"
+          },
+          "summary": "Google 宣布自今日起在 Gemini Live、Search Live、Google Translate、Google Meet、Google AI Studio、Gemini Live API 和 Antigravity 推出新能力。搭载 Gemini 的智能眼镜将于 12 月 10 日获得该能力，面向企业的 Gemini 将随后通过 API 提供。",
+          "title": "Google 宣布新能力自今日起陆续登陆 Gemini Live、Search Live、Google Translate 等产品"
+        },
+        "title": "Gemini Live API及多平台语音功能上线"
+      },
+      {
+        "factId": "fZA40DbGaT4Y",
+        "firstReportAt": "2026-12-02T00:00:00.000Z",
+        "reportCount": 22,
+        "representative": {
+          "id": "ubu8f35tq1clz0ejtx6su14jv",
+          "publishedAt": "2026-12-02T17:16:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-google-ai",
+            "name": "Google AI"
+          },
+          "summary": "Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。",
+          "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端"
+        },
+        "title": "Gemini API发布Gemini 4 Live及Translate模型"
+      }
+    ],
+    "digest": "Google发布Gemini 4 Live和Gemini 4 Live Translate两款实时音频模型，已在Google AI Studio和Gemini API上线。Gemini 4 Live把快速默认对话与可选的后台深度思考放在同一端点，并新增主动视频能力，可观看摄像头或屏幕、只在有帮助时开口。Sundar Pichai称其首音频时间比Gemini 3.8 Live快3倍以上（0.39秒）；Artificial Analysis实测High思考级别在Tau Voice 2.0客服语音智能体评测得79.6%，高于Gemini 3.8 Live Extended Thinking的65.1%，但该机构称其排名第四。Translate支持70多种语言，启动等待时间缩短约一半。\n\n语音方面，Gemini 4 Live默认保留即时声音复刻，并可通过speechConfig选用超过2000种预设音色；通过Voices API创建的语音不受支持。自定义声音复刻仅面向Gemini API的Tier 3项目，且不支持设计音色。Token定价与Gemini 3.8 Live一致，付费层级速率限制更高。\n\n落地范围上，Google称企业版将通过API在Gemini for business中推出，时间尚未确定；能力同步扩展至Gemini Live、Search Live、Google Translate、Google Meet和Antigravity，并将于12月10日登陆智能眼镜，实时翻译先在美韩上线。在Google Meet中，符合条件的Google AI订阅用户和Workspace客户可在多语言通话中获得延迟更低、更准确的语音翻译。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Google"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/google"
+      },
+      {
+        "text": "发布Gemini 4 Live和Gemini 4 Live Translate两款实时音频模型，已在Google AI Studio和Gemini API上线。Gemini 4 Live把快速默认对话与可选的后台深度思考放在同一端点，并新增主动视频能力，可观看摄像头或屏幕、只在有帮助时开口。Sundar Pichai称其首音频时间比Gemini 3.8 Live快3倍以上（0.39秒）；Artificial Analysis实测High思考级别在Tau Voice 2.0客服语音智能体评测得79.6%，高于Gemini 3.8 Live Extended Thinking的65.1%，但该机构称其排名第四。Translate支持70多种语言，启动等待时间缩短约一半。\n\n语音方面，Gemini 4 Live默认保留即时声音复刻，并可通过speechConfig选用超过2000种预设音色；通过Voices API创建的语音不受支持。自定义声音复刻仅面向Gemini API的Tier 3项目，且不支持设计音色。Token定价与Gemini 3.8 Live一致，付费层级速率限制更高。\n\n落地范围上，Google称企业版将通过API在Gemini for business中推出，时间尚未确定；能力同步扩展至Gemini Live、Search Live、Google Translate、Google Meet和Antigravity，并将于12月10日登陆智能眼镜，实时翻译先在美韩上线。在Google Meet中，符合条件的Google AI订阅用户和Workspace客户可在多语言通话中获得延迟更低、更准确的语音翻译。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-02T23:22:15.347Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-02T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 133.4,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 139.9,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 175.2,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 170.3,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 165.4,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 180.2,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 186.5,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 181.2,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 176,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 190.7,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 207.3,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 230.9,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 225.8,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 219.4,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 213.2,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 217.1,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 210.9,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 204.9,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 199.1,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 193.4,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 187.9,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 182.6,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 187.3,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 192,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 186.5,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 181.2,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 176,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 171,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 166.2,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 161.4,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 154.3,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 149.9,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 145.7,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 141.5,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 137.5,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 133.6,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 129.8,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 126.1,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 122.5,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 119,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 115.6,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 112.3,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 109.1,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 106,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 113,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 109.8,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 104.2,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 101.2,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 76.1,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 69.1,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 57.3,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 55.6,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 54,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 47.6,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 43.8,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 42.6,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 41.4,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 35.3,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 26.9,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 18.8,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 15.8,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.3,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.9,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.6,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.3,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.7,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.4,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.1,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.2,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 实时语音模型",
+    "latestAt": "2026-12-02T23:17:59.000Z",
+    "latestReport": {
+      "id": "infmtlxv8vjd70cwu05cmbcwy"
+    },
+    "mentions": [
+      {
+        "href": "/topics/google",
+        "names": [
+          "Google",
+          "Gemini"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "gdk4b2oqygql7644on6938r23",
+        "publishedAt": "2026-12-02T17:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-google-blog-models-research",
+          "name": "Google Blog：AI"
+        },
+        "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两款实时音频模型。",
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate 实时音频模型"
+      },
+      {
+        "id": "d2yhzcd1luc7baq84nsxefbni",
+        "publishedAt": "2026-12-02T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-gemini-api-changelog",
+          "name": "Gemini API：更新日志"
+        },
+        "summary": "Google 在 Gemini Live API 上发布 Gemini 4 Live（gemini-4-live）和 Gemini 4 Live Translate（gemini-4-live-translate）。",
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate"
+      }
+    ],
+    "publicId": "0debe83c-baba-4dcd-99f7-dff16f586384",
+    "related": [],
+    "reportCount": 26,
+    "sourceCount": 14,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "p2c4o5vjuuylmnxj5e02spmn7",
+        "publishedAt": "2026-12-04T15:29:51.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google-ai",
+          "name": "Google AI"
+        },
+        "summary": "Google 本周发布基于 Gemma 4 构建的开放模型 CellGemma，可预测人体细胞对药物的反应；同时推出面向医疗健康的最先进开放模型 MedGemma 2。",
+        "title": "Google 发布 CellGemma、MedGemma 2 等多款新模型"
+      },
+      {
+        "id": "infmtlxv8vjd70cwu05cmbcwy",
+        "publishedAt": "2026-12-02T23:17:59.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-googleaistudio",
+          "name": "Google AI Studio"
+        },
+        "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两个实时音频模型。Gemini 4 Live 首音频时间比 Gemini 3.8 Live 快 3 倍以上，降至 0.39 秒，Tau Voice v2 得分 79.6%，并新增可调节 thinking levels、自定义语音复刻和 proactive video。",
+        "title": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 实时语音模型"
+      },
+      {
+        "id": "zienpfexuzavpgoxjf47l0lei",
+        "publishedAt": "2026-12-02T19:43:05.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Google 发布实时音频模型 Gemini 4 Live 和 Gemini 4 Live Translate。Gemini 4 Live 首次响应时间 0.39 秒，比 Gemini 3.8 Live 快三倍以上，支持可调推理级别和主动视频功能，在 Artificial Analysis 的 Tau-Voice 2.0 客服基准得分 79.6%，排名第四。",
+        "title": "Google 发布实时音频模型 Gemini 4 Live 和 Gemini 4 Live Translate"
+      },
+      {
+        "id": "qpk4hveray97ml7ogl8hp7kbo",
+        "publishedAt": "2026-12-02T19:21:36.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-arstechnica-ai",
+          "name": "Ars Technica：AI"
+        },
+        "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两款语音模型。Gemini 4 Live Translate 在 S2S AutoMQM 翻译基准得 0.64，高于 Gemini 3.5 的 0.54，略低于 Qwen 3.8 的 0.66，但延迟约少一半；Gemini 4 Live 首音频延迟 0.39 秒。",
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，语音响应速度显著提升"
+      },
+      {
+        "id": "a6u1jvq1nz9vi5uxe8gfqu5yg",
+        "publishedAt": "2026-12-02T19:01:43.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "Google 推出语音模型 Gemini 4 Live，称响应速度比上一代快 3 倍，并向开发者开放主动视频功能，可分析摄像头画面或屏幕并在变化时主动提醒。Aira 已在测试该功能为视障用户描述周围环境。",
+        "title": "Google 发布 Gemini 4 Live：语音响应快 3 倍并支持主动视频"
+      },
+      {
+        "id": "xmsff0yzsyez4em45cp9d15w3",
+        "publishedAt": "2026-12-02T17:36:54.900Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "谷歌发布 Gemini 4 Live 与 Gemini 4 Live Translate 两款模型，大幅压低实时交互延迟。",
+        "title": "谷歌发布 Gemini 4 Live / Gemini 4 Live Translate：初始延迟降至 0.39 秒，新增 2000+ 预设语音"
+      },
+      {
+        "id": "uzrjeflwvop9qixv3d8qr395l",
+        "publishedAt": "2026-12-02T17:23:20.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-officiallogank",
+          "name": "Logan Kilpatrick"
+        },
+        "summary": "有了这些新模型，能做的事情多太多了，感觉语音 AI 时代已经全面到来！\n\n阅读更多：https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "title": "Gemini 4 Live 语音 AI 时代全面到来"
+      },
+      {
+        "id": "uncrcag8ourqa04u8zi0b26t7",
+        "publishedAt": "2026-12-02T17:22:29.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-artificialanlys",
+          "name": "Artificial Analysis"
+        },
+        "summary": "Artificial Analysis 实测 Google 刚发布的 Gemini 4 Live：High 思考级别在 𝜏-Voice 2.0 客服语音智能体评测得分 79.6%，从 Gemini 3.8 Live Extended Thinking 的 65.1% 提升，出声延迟 0.39 秒，快于所有得分更高的模型。",
+        "title": "Artificial Analysis 发布 Gemini 4 Live 语音基准实测结果"
+      },
+      {
+        "id": "henjmues9ibe9gn2vx60q9gon",
+        "publishedAt": "2026-12-02T17:19:49.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-googleaistudio",
+          "name": "Google AI Studio"
+        },
+        "summary": "Google AI Studio 推出 Gemini 4 Live Translate，实时翻译初始启动时间在 70 多种语言中近乎减半，整体翻译准确率更高，并新增自动回声消除让扬声器和可穿戴设备播放更清晰。可在 AI Studio 和 Gemini API 中试用。",
+        "title": "Gemini 4 Live Translate 发布，70 多种语言实时翻译启动时间近乎减半"
+      },
+      {
+        "id": "cre3y9xq83fjr3gg6s8sths3h",
+        "publishedAt": "2026-12-02T17:19:48.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-googleaistudio",
+          "name": "Google AI Studio"
+        },
+        "summary": "Google AI Studio 推出 Gemini Audio 家族两款新模型。其中 Gemini 4 Live 相比 Gemini 3.8 Live 将首音频输出时间缩短 3 倍以上，并可选高思考档位以提升多步推理和任务完成的可靠性，现已在 AI Studio 和 Gemini API 开放使用。",
+        "title": "Google AI Studio 发布 Gemini Audio 家族两款新模型，Gemini 4 Live 首音频延迟缩短逾 3 倍"
+      },
+      {
+        "id": "i1cqv0twc0zr777dtiz9c5hni",
+        "publishedAt": "2026-12-02T17:19:30.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-officiallogank",
+          "name": "Logan Kilpatrick"
+        },
+        "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate，已可在 Gemini API 中使用。新功能面向实时对话式 AI，提供 2,000 个预设语音、time to first audio 提速 3 倍、自定义语音复刻、proactive video 和更快的翻译；附图显示 Gemini 4 Live（High）在 AA Time to First Audio 测试中为 0.39 秒。",
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate"
+      },
+      {
+        "id": "ze7tgef3xb7g2teay00o60cwk",
+        "publishedAt": "2026-12-02T17:16:12.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-philipp-schmid",
+          "name": "Philipp Schmid"
+        },
+        "summary": "Philipp Schmid 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开放使用。首音频时间提速 3 倍至 0.39s，翻译速度提升 2 倍，新增 Proactive Video、后台思考和实时工具更新，支持 70+ 语言、2000+ 声音并具备回声消除，现已在 AI Studio 和 Gemini API 提供。",
+        "title": "Gemini 4 Live 与 Gemini 4 Live Translate 上线"
+      },
+      {
+        "id": "ubu8f35tq1clz0ejtx6su14jv",
+        "publishedAt": "2026-12-02T17:16:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google-ai",
+          "name": "Google AI"
+        },
+        "summary": "Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。",
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端"
+      },
+      {
+        "id": "vofexou62capyj5vclzwz21e1",
+        "publishedAt": "2026-12-02T17:15:59.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google-ai",
+          "name": "Google AI"
+        },
+        "summary": "Google 介绍 Gemini 4 Live Translate 的升级：初始翻译等待时间缩短约一半，改进回声处理让手机和可穿戴设备上的免提收听与面对面翻译更顺畅。日常措辞优化提升了 70+ 语言的准确度，英译印地语的口语化表达有明显进步，并提供 2K+ 声音与地区口音。演示中该模型将芝加哥河游船导游的英文实时译成自然印地语，直接传入耳机。",
+        "title": "Gemini 4 Live Translate 升级：更快启动与更自然翻译"
+      },
+      {
+        "id": "lw3henvsto144xlz1p7lecdvk",
+        "publishedAt": "2026-12-02T17:15:58.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google-ai",
+          "name": "Google AI"
+        },
+        "summary": "Google AI 介绍 Gemini 4 Live 的能力：响应速度提升 3 倍以上，可在后台处理复杂任务同时保持对话自然；Search Live 实时视觉结果将语音查询转为多模态对话；提供 2K+ 语音和地区口音。",
+        "title": "Google 发布 Gemini 4 Live：响应快 3 倍、支持 2K+ 语音与主动视频"
+      },
+      {
+        "id": "oxj0hgchr3hv1id8bi3vt19kh",
+        "publishedAt": "2026-12-02T17:15:58.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google-ai",
+          "name": "Google AI"
+        },
+        "summary": "Google AI 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两款原生音频模型，主打更快速度、更高质量和更自然的多语言对话。模型还支持实时视听体验，能看到用户所处环境并作出响应。",
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate 原生音频模型"
+      },
+      {
+        "id": "dk5zmcyz797fsb6rmpphyatbe",
+        "publishedAt": "2026-12-02T17:14:55.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google",
+          "name": "Google"
+        },
+        "summary": "Google 宣布 Gemini 4 Live Translate 在 70 多种语言中将实时语音翻译开始前的等待时间缩短约一半，翻译措辞也更贴近自然的日常表达。",
+        "title": "Gemini 4 Live Translate 将语音翻译启动等待时间缩短约一半，覆盖 70 多种语言"
+      },
+      {
+        "id": "g9ejb3c7l8jmirote517q8arw",
+        "publishedAt": "2026-12-02T17:14:55.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google",
+          "name": "Google"
+        },
+        "summary": "Google 宣布自今日起在 Gemini Live、Search Live、Google Translate、Google Meet、Google AI Studio、Gemini Live API 和 Antigravity 推出新能力。搭载 Gemini 的智能眼镜将于 12 月 10 日获得该能力，面向企业的 Gemini 将随后通过 API 提供。",
+        "title": "Google 宣布新能力自今日起陆续登陆 Gemini Live、Search Live、Google Translate 等产品"
+      },
+      {
+        "id": "tt514rq9yw45rcg589t6la6s7",
+        "publishedAt": "2026-12-02T17:14:54.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google",
+          "name": "Google"
+        },
+        "summary": "Google 推出 Gemini 4 Live，响应速度比 Gemini 3.8 Live 快 3 倍以上，并支持可调节思考级别来处理复杂多步任务。",
+        "title": "Google 发布 Gemini 4 Live，响应速度较 Gemini 3.8 Live 提升 3 倍以上"
+      },
+      {
+        "id": "xzwutv7o7905czafl2bdhu4b5",
+        "publishedAt": "2026-12-02T17:14:54.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-google",
+          "name": "Google"
+        },
+        "summary": "Google 推出 Gemini 4 Live 和 Gemini 4 Live Translate 两款最新 Gemini Audio 模型，主打更快的实时对话、实时视觉辅助，以及覆盖 70+ 种语言的更流畅语音翻译。",
+        "title": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 音频模型"
+      },
+      {
+        "id": "gwk1ar4t815fqgxf0o12dktom",
+        "publishedAt": "2026-12-02T17:14:47.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-sundarpichai",
+          "name": "Sundar Pichai"
+        },
+        "summary": "Sundar Pichai 宣布 Gemini Live 语音能力当天起在 Google AI Studio 和 Gemini Live API 上线，Gemini for business 即将跟进，同时扩展到 Gemini Live、Google Translate 和 Meet，并将于 12 月 10 日登陆智能眼镜。开发者可在 Google AI Studio 中从 2,000+ 预设语音中选择。",
+        "title": "Google 在 AI Studio 与 Gemini Live API 推出 Gemini Live 语音能力"
+      },
+      {
+        "id": "qe1h2axs2q4os9buh0mqmyyyb",
+        "publishedAt": "2026-12-02T17:14:47.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-deepmind",
+          "name": "Google DeepMind"
+        },
+        "summary": "Google DeepMind 推出 Gemini 4 Live 两项语音能力：Gemini 4 Live Translate 翻译启动时间降至 2 秒以内（约为此前等待时间的一半），并大幅提升印地语口语翻译；Gemini 4 Live 支持主动视频，可观看摄像头或屏幕并只在有帮助时开口。",
+        "title": "Google DeepMind 推出 Gemini 4 Live Translate 与主动视频功能"
+      },
+      {
+        "id": "nhpb7ft3g2kqmeayzn00iy90m",
+        "publishedAt": "2026-12-02T17:14:46.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-sundarpichai",
+          "name": "Sundar Pichai"
+        },
+        "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate。Gemini 4 Live 比 Gemini 3.8 Live 快 3 倍以上（TTFA 0.39s），在高思考模式下多步任务在 Tau Voice v2 达到 79.6%。Gemini 4 Live Translate 支持 70+ 种语言，初始等待时间近乎减半，可自然处理英语到印地语等复杂语言对。",
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate"
+      },
+      {
+        "id": "yl24aunowe5pjj0hbt9dnhy00",
+        "publishedAt": "2026-12-02T17:14:46.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-deepmind",
+          "name": "Google DeepMind"
+        },
+        "summary": "Google DeepMind 发布两个新的 Gemini Audio 模型：Gemini 4 Live 面向快速自然的语音对话，并可为复杂任务开启可选思考能力；Gemini 4 Live Translate 提供 70+ 种语言的口语翻译，速度更快、更准确。",
+        "title": "Google DeepMind 发布 Gemini 4 Live 与 Gemini 4 Live Translate 两个音频模型"
+      },
+      {
+        "id": "gdk4b2oqygql7644on6938r23",
+        "publishedAt": "2026-12-02T17:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-google-blog-models-research",
+          "name": "Google Blog：AI"
+        },
+        "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两款实时音频模型。",
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate 实时音频模型"
+      },
+      {
+        "id": "d2yhzcd1luc7baq84nsxefbni",
+        "publishedAt": "2026-12-02T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-gemini-api-changelog",
+          "name": "Gemini API：更新日志"
+        },
+        "summary": "Google 在 Gemini Live API 上发布 Gemini 4 Live（gemini-4-live）和 Gemini 4 Live Translate（gemini-4-live-translate）。",
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate"
+      }
+    ],
+    "title": "Google发布Gemini 4 Live与实时翻译模型",
+    "topics": [
+      {
+        "name": "Google / Gemini",
+        "slug": "google"
+      },
+      {
+        "name": "语音与音频",
+        "slug": "voice"
+      },
+      {
+        "name": "多模态",
+        "slug": "multimodal"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Google发布Gemini 4 Live与实时翻译模型"
+}

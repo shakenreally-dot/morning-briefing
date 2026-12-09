@@ -1,0 +1,242 @@
+{
+  "id": "aihot-e3838dee-419c-471a-90f0-2ed357a10a15",
+  "overview": "Anthropic 宣布 Claude Tag 在 Slack 结束公开测试、正式可用。Team 和 Enterprise 套餐用户在已添加 Claude 的频道中 @Claude 即可交付任务，Claude 会在该消息串中发布检查清单、持续更新并分享结果；使用前需由 Claude 组织 Owner 完成设置。\n\nAnthropic 称，将 Claude 加入 Slack 不按席位收费；频道和群聊中的使用按用量计费，并受可用支出上限约束。但通过关联账号发起的一对一私信按该用户的席位计费，不受上述上限约束。\n\n该功能不向启用零数据保留、客户管理加密密钥或 Claude Code 与 Cowork 的 HIPAA 配置的组织开放，也不支持数据驻留。参与该产品交付的 Noah Zweben 在 LinkedIn 称 Claude Tag 现已正式 GA，并称 Tag 比以往更便宜、更易管理。",
+  "reports": [
+    {
+      "articleId": "aihot-item-hz2rkc06eth9sspi6owc4fwc3",
+      "id": "hz2rkc06eth9sspi6owc4fwc3",
+      "originalUrl": "https://x.com/noahzweben/status/2130399307849498656",
+      "publishedAt": "2026-12-08T20:29:10.000Z",
+      "sourceName": "Noah Zweben",
+      "sourceUrl": "https://aihot.news/items/hz2rkc06eth9sspi6owc4fwc3",
+      "summary": "Claude Tag 现已正式 GA！\n能参与交付这个产品是我职业生涯的高光时刻，未来还有更多。目前，Tag 比以往更便宜、更易管理！\n\nhttps://www.linkedin.com/feed/update/urn:li:activity:7536142748328972324",
+      "title": "Claude Tag 正式 GA"
+    },
+    {
+      "articleId": "aihot-item-jr4ype7v6x3qg57wzeire3x1l",
+      "id": "jr4ype7v6x3qg57wzeire3x1l",
+      "originalUrl": "https://claude.com/blog/claude-tag-generally-available-in-slack",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sourceName": "Claude：Blog",
+      "sourceUrl": "https://aihot.news/items/jr4ype7v6x3qg57wzeire3x1l",
+      "summary": "Anthropic 宣布 Claude Tag 在 Slack 正式可用，用户可在频道和群聊中 @Claude 交付工作。",
+      "title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用"
+    },
+    {
+      "articleId": "aihot-item-mfbvju41dfyan0t2q7ctlulqz",
+      "id": "mfbvju41dfyan0t2q7ctlulqz",
+      "originalUrl": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sourceName": "Claude 应用发布说明",
+      "sourceUrl": "https://aihot.news/items/mfbvju41dfyan0t2q7ctlulqz",
+      "summary": "Claude Tag in Slack 结束公开测试正式可用，Team 和 Enterprise 套餐用户在已添加 Claude 的频道中 @Claude 即可把任务交给它。Claude 会在该消息串中发布检查清单、持续更新并分享结果，需由 Claude 组织 Owner 先行完成设置。",
+      "title": "Claude Tag in Slack 正式可用，Team 和 Enterprise 版可 @Claude 派活"
+    }
+  ],
+  "sourceObservedAt": 1796797762.30851,
+  "sourceUrl": "https://aihot.news/story/e3838dee-419c-471a-90f0-2ed357a10a15",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fpTzFq3d2WSk",
+        "firstReportAt": "2026-12-08T00:00:00.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "jr4ype7v6x3qg57wzeire3x1l",
+          "publishedAt": "2026-12-08T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-claude-blog",
+            "name": "Claude：Blog"
+          },
+          "summary": "Anthropic 宣布 Claude Tag 在 Slack 正式可用，用户可在频道和群聊中 @Claude 交付工作。",
+          "title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用"
+        },
+        "title": "Claude Tag在Slack正式可用"
+      }
+    ],
+    "digest": "Anthropic 宣布 Claude Tag 在 Slack 结束公开测试、正式可用。Team 和 Enterprise 套餐用户在已添加 Claude 的频道中 @Claude 即可交付任务，Claude 会在该消息串中发布检查清单、持续更新并分享结果；使用前需由 Claude 组织 Owner 完成设置。\n\nAnthropic 称，将 Claude 加入 Slack 不按席位收费；频道和群聊中的使用按用量计费，并受可用支出上限约束。但通过关联账号发起的一对一私信按该用户的席位计费，不受上述上限约束。\n\n该功能不向启用零数据保留、客户管理加密密钥或 Claude Code 与 Cowork 的 HIPAA 配置的组织开放，也不支持数据驻留。参与该产品交付的 Noah Zweben 在 LinkedIn 称 Claude Tag 现已正式 GA，并称 Tag 比以往更便宜、更易管理。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 宣布 Claude Tag 在 Slack 结束公开测试、正式可用。Team 和 Enterprise 套餐用户在已添加 Claude 的频道中 @Claude 即可交付任务，Claude 会在该消息串中发布检查清单、持续更新并分享结果；使用前需由 Claude 组织 Owner 完成设置。\n\nAnthropic 称，将 Claude 加入 Slack 不按席位收费；频道和群聊中的使用按用量计费，并受可用支出上限约束。但通过关联账号发起的一对一私信按该用户的席位计费，不受上述上限约束。\n\n该功能不向启用零数据保留、客户管理加密密钥或 Claude Code 与 Cowork 的 HIPAA 配置的组织开放，也不支持数据驻留。参与该产品交付的 Noah Zweben 在 LinkedIn 称 Claude Tag 现已正式 GA，并称 Tag 比以往更便宜、更易管理。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T20:40:08.615Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 21.1,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.9,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.2,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.5,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.8,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.2,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.6,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.9,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.3,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.8,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.2,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 3
+      }
+    ],
+    "latest": "Claude Tag 正式 GA",
+    "latestAt": "2026-12-08T20:29:10.000Z",
+    "latestReport": {
+      "id": "hz2rkc06eth9sspi6owc4fwc3"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "jr4ype7v6x3qg57wzeire3x1l",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-blog",
+          "name": "Claude：Blog"
+        },
+        "summary": "Anthropic 宣布 Claude Tag 在 Slack 正式可用，用户可在频道和群聊中 @Claude 交付工作。",
+        "title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用"
+      },
+      {
+        "id": "mfbvju41dfyan0t2q7ctlulqz",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-release-notes",
+          "name": "Claude 应用发布说明"
+        },
+        "summary": "Claude Tag in Slack 结束公开测试正式可用，Team 和 Enterprise 套餐用户在已添加 Claude 的频道中 @Claude 即可把任务交给它。Claude 会在该消息串中发布检查清单、持续更新并分享结果，需由 Claude 组织 Owner 先行完成设置。",
+        "title": "Claude Tag in Slack 正式可用，Team 和 Enterprise 版可 @Claude 派活"
+      }
+    ],
+    "publicId": "e3838dee-419c-471a-90f0-2ed357a10a15",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "hz2rkc06eth9sspi6owc4fwc3",
+        "publishedAt": "2026-12-08T20:29:10.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-noahzweben",
+          "name": "Noah Zweben"
+        },
+        "summary": "Claude Tag 现已正式 GA！\n能参与交付这个产品是我职业生涯的高光时刻，未来还有更多。目前，Tag 比以往更便宜、更易管理！\n\nhttps://www.linkedin.com/feed/update/urn:li:activity:7536142748328972324",
+        "title": "Claude Tag 正式 GA"
+      },
+      {
+        "id": "jr4ype7v6x3qg57wzeire3x1l",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-blog",
+          "name": "Claude：Blog"
+        },
+        "summary": "Anthropic 宣布 Claude Tag 在 Slack 正式可用，用户可在频道和群聊中 @Claude 交付工作。",
+        "title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用"
+      },
+      {
+        "id": "mfbvju41dfyan0t2q7ctlulqz",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-claude-release-notes",
+          "name": "Claude 应用发布说明"
+        },
+        "summary": "Claude Tag in Slack 结束公开测试正式可用，Team 和 Enterprise 套餐用户在已添加 Claude 的频道中 @Claude 即可把任务交给它。Claude 会在该消息串中发布检查清单、持续更新并分享结果，需由 Claude 组织 Owner 先行完成设置。",
+        "title": "Claude Tag in Slack 正式可用，Team 和 Enterprise 版可 @Claude 派活"
+      }
+    ],
+    "title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 3,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用"
+}

@@ -1,14 +1,36 @@
-import { useId, useMemo, useState, type MouseEvent } from 'react';
-import { ArrowUpRight, Calendar, ChevronRight, Clock, FileText, Users } from 'lucide-react';
+import { useId, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
+import { ArrowUpRight, Calendar, ChevronDown, ChevronRight, ChevronUp, Clock } from 'lucide-react';
 import type {
   AihotHeatPoint,
   AihotStoryDetail,
-  AihotStoryReportView,
+  StoryMedia,
+  WorkbenchEventIndex,
   WorkbenchFeatureEvent,
 } from '../types/news';
 import { extractBeijingDay, formatBeijingClock, formatFlexibleTime } from '../utils/edition';
-import { featureHref, findFeatureEvent, safeLink } from '../utils/reading';
+import { eventHref, featureHref, findFeatureEvent, isValidFeatureId, safeLink } from '../utils/reading';
+import { StickyEventNav, type StickyEventNavItem } from './StickyEventNav';
+import { renderInlineNodes } from './AihotPageReader';
+import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 import '../styles/aihot-reader.css';
+
+export function hasUsableHeatData(heat?: AihotHeatPoint[] | null): boolean {
+  if (!Array.isArray(heat) || heat.length < 3) return false;
+  let valid = 0;
+  for (const pt of heat) {
+    if (
+      pt &&
+      typeof pt.hour === 'string' &&
+      Number.isFinite(Date.parse(pt.hour)) &&
+      typeof pt.heat === 'number' &&
+      Number.isFinite(pt.heat)
+    ) {
+      valid++;
+      if (valid >= 3) return true;
+    }
+  }
+  return false;
+}
 
 const HOUR_MS = 3600 * 1000;
 const BEIJING_OFFSET_MS = 8 * HOUR_MS;
@@ -392,96 +414,57 @@ function StoryHeatChart({ points: all }: { points: AihotHeatPoint[] }) {
   );
 }
 
-function TimelineReportRow({
-  report,
-  allEvents,
-  onOpenFeature,
-}: {
-  report: AihotStoryReportView;
-  allEvents: WorkbenchFeatureEvent[];
-  onOpenFeature: (id: string) => void;
-}) {
-  const [expanded, setExpanded] = useState(false);
-  const matched =
-    findFeatureEvent(allEvents, `aihot-item-${report.id}`) ??
-    findFeatureEvent(allEvents, `company-item-${report.id}`);
-  const externalHref = `https://aihot.news/items/${encodeURIComponent(report.id)}`;
-  const clock = formatBeijingClock(report.publishedAt, true);
-  const summary = report.summary?.trim() ?? '';
-  const isLongSummary = summary.length > 90 || summary.includes('\n');
-
-  return (
-    <li className="aihot-timeline-row">
-      <time
-        dateTime={report.publishedAt}
-        className="text-[12px] leading-[20px] text-[var(--aihot-ink-4)]"
-        style={{ fontFamily: 'var(--aihot-font-mono)' }}
-      >
-        {clock || formatMonthDay(extractBeijingDay(report.publishedAt))}
-      </time>
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-1.5 text-[12px] leading-[20px] text-[var(--aihot-ink-4)]">
-          <span>{report.source.name}</span>
-          {report.selected && <span className="aihot-badge-selected">精选</span>}
-        </div>
-        {matched ? (
-          <a
-            href={featureHref(matched.id)}
-            onClick={(e) => followInternal(e, () => onOpenFeature(matched.id))}
-            className="mt-1 block text-[15.5px] font-[650] leading-[1.6] text-[var(--aihot-ink)] no-underline hover:text-[var(--aihot-accent)]"
-          >
-            {report.title}
-          </a>
-        ) : (
-          <a
-            href={externalHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 block text-[15.5px] font-[650] leading-[1.6] text-[var(--aihot-ink)] no-underline hover:text-[var(--aihot-accent)]"
-          >
-            {report.title}
-          </a>
-        )}
-        {summary && (
-          <>
-            <p className={`aihot-timeline-summary${expanded || !isLongSummary ? '' : ' is-clamped'}`}>
-              {summary}
-            </p>
-            {isLongSummary && (
-              <button
-                type="button"
-                aria-expanded={expanded}
-                onClick={() => setExpanded((prev) => !prev)}
-                className="mt-1 border-0 bg-transparent p-0 text-[12.5px] text-[#526f72] hover:text-[var(--aihot-accent)] cursor-pointer"
-              >
-                {expanded ? '收起摘要' : '展开摘要'}
-              </button>
-            )}
-          </>
-        )}
-      </div>
-    </li>
-  );
-}
-
 interface AihotStoryReaderProps {
   story: AihotStoryDetail;
   headingId?: string;
   allEvents: WorkbenchFeatureEvent[];
+  reportArticleMap?: Map<string, string>;
+  reportSourceMap?: Map<string, string>;
+  eventIndex?: WorkbenchEventIndex | null;
   onOpenFeature: (id: string) => void;
+  onOpenEvent?: (eventId: string) => void;
   originalUrl?: string;
+  order?: 'desc' | 'asc';
+  onOrderChange?: (order: 'desc' | 'asc') => void;
+  developmentsExpanded?: boolean;
+  onDevelopmentsExpandedChange?: (expanded: boolean) => void;
+  warmPaperTheme?: boolean;
+  primaryContent?: ReactNode;
+  primaryMedia?: StoryMedia;
 }
 
 export function AihotStoryReader({
   story,
   headingId = 'feature-detail-heading',
   allEvents,
+  reportArticleMap,
+  reportSourceMap,
+  eventIndex,
   onOpenFeature,
+  onOpenEvent,
   originalUrl,
+  order: controlledOrder,
+  onOrderChange,
+  developmentsExpanded: controlledDevExpanded,
+  onDevelopmentsExpandedChange,
+  warmPaperTheme = false,
+  primaryContent,
+  primaryMedia,
 }: AihotStoryReaderProps) {
-  const [filter, setFilter] = useState<'all' | 'official' | 'selected'>('all');
-  const [order, setOrder] = useState<'desc' | 'asc'>('desc');
-  const [activeTab, setActiveTab] = useState<'overview' | 'reports' | 'heat'>('overview');
+  const [internalOrder, setInternalOrder] = useState<'desc' | 'asc'>('desc');
+  const [internalDevExpanded, setInternalDevExpanded] = useState(false);
+
+  const order = controlledOrder ?? internalOrder;
+  const setOrder = (next: 'desc' | 'asc') => {
+    setInternalOrder(next);
+    onOrderChange?.(next);
+  };
+
+  const devExpanded = controlledDevExpanded ?? internalDevExpanded;
+  const setDevExpanded = (next: boolean) => {
+    setInternalDevExpanded(next);
+    onDevelopmentsExpandedChange?.(next);
+  };
 
   const statusMeta =
     story.status === 'active'
@@ -490,54 +473,14 @@ export function AihotStoryReader({
         ? { label: '观察中', tone: 'tone-amber' }
         : { label: '历史事件', tone: 'tone-neutral' };
 
-  const observed = Boolean(
-    story.status !== 'settled' ||
-      story.heat.length > 0 ||
-      (story.whyHot && (story.whyHot.participants48h > 0 || story.whyHot.rank != null)),
+  const hasHeat = useMemo(() => hasUsableHeatData(story.heat), [story.heat]);
+  const hasWhyHot = Boolean(
+    story.whyHot &&
+      (story.whyHot.participants48h > 0 ||
+        story.whyHot.newParticipants6h > 0 ||
+        story.whyHot.recentReports24h > 0 ||
+        story.whyHot.rank != null),
   );
-
-  const counts = useMemo(
-    () => ({
-      all: story.timeline.length,
-      official: story.timeline.filter((r) => r.source.firstParty).length,
-      selected: story.timeline.filter((r) => r.selected).length,
-    }),
-    [story.timeline],
-  );
-  const effectiveFilter = counts[filter] > 0 ? filter : 'all';
-
-  const filters = useMemo(
-    () =>
-      [
-        { key: 'all' as const, label: '全部报道', count: counts.all },
-        { key: 'official' as const, label: '官方一手', count: counts.official },
-        { key: 'selected' as const, label: '精选报道', count: counts.selected },
-      ].filter((f) => f.key === 'all' || f.count > 0),
-    [counts],
-  );
-
-  const dayGroups = useMemo(() => {
-    const list = story.timeline.filter((r) =>
-      effectiveFilter === 'official'
-        ? Boolean(r.source.firstParty)
-        : effectiveFilter === 'selected'
-          ? Boolean(r.selected)
-          : true,
-    );
-    const sorted = [...list].sort((a, b) =>
-      order === 'desc'
-        ? Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
-        : Date.parse(a.publishedAt) - Date.parse(b.publishedAt),
-    );
-    const byDay = new Map<string, AihotStoryReportView[]>();
-    for (const r of sorted) {
-      const day = extractBeijingDay(r.publishedAt);
-      const arr = byDay.get(day) ?? [];
-      arr.push(r);
-      byDay.set(day, arr);
-    }
-    return [...byDay.entries()].map(([day, rows]) => ({ day, rows }));
-  }, [story.timeline, effectiveFilter, order]);
 
   const developments = useMemo(
     () =>
@@ -548,44 +491,86 @@ export function AihotStoryReader({
       ),
     [story.developments, order],
   );
+  const hasMultipleDevelopments = developments.length > 1;
 
-  const overview = story.digest
-    ? {
-        label: 'AI 综述',
-        text: story.digest,
-        note: story.digestUpdatedAt
-          ? `AI 根据报道生成 · ${formatRelativeOrDate(story.digestUpdatedAt)}更新`
-          : 'AI 根据报道生成',
-      }
-    : story.summary
-      ? { label: '事件摘要', text: story.summary, note: null }
-      : story.excerpt
-        ? { label: '报道摘要', text: story.excerpt.text, note: `摘自 ${story.excerpt.sourceName}` }
-        : null;
+  const hasPrimaryContent = Boolean(primaryContent);
+  const navItems = useMemo<StickyEventNavItem[]>(() => {
+    const list: StickyEventNavItem[] = [
+      hasPrimaryContent
+        ? {
+            key: 'body',
+            label: '正文',
+            sectionId: 'event-body',
+            headingId,
+          }
+        : {
+            key: 'overview',
+            label: '事件概览',
+            sectionId: 'event-overview',
+            headingId: 'event-overview-heading',
+          },
+    ];
+    if (hasMultipleDevelopments) {
+      list.push({
+        key: 'developments',
+        label: '事件进展',
+        sectionId: 'event-developments',
+        headingId: 'event-developments-heading',
+      });
+    }
+    if (hasHeat) {
+      list.push({
+        key: 'heat',
+        label: '热度走势',
+        sectionId: 'event-heat',
+        headingId: 'event-heat-heading',
+      });
+    }
+    return list;
+  }, [hasHeat, hasMultipleDevelopments, hasPrimaryContent, headingId]);
 
-  const jumpTo = (section: 'overview' | 'reports' | 'heat') => {
-    setActiveTab(section);
-    const id =
-      section === 'overview'
-        ? 'event-overview'
-        : section === 'reports'
-          ? 'event-reports'
-          : 'event-heat';
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const hasDigestInline = Array.isArray(story.digestInline) && story.digestInline.length > 0;
+  const overview =
+    story.digest || hasDigestInline
+      ? {
+          label: 'AI 综述',
+          text: story.digest ?? '',
+          inlineNodes: hasDigestInline ? story.digestInline : undefined,
+          note: story.digestUpdatedAt
+            ? `AI 根据报道生成 · ${formatRelativeOrDate(story.digestUpdatedAt)}更新`
+            : 'AI 根据报道生成',
+        }
+      : story.summary
+        ? { label: '事件摘要', text: story.summary, inlineNodes: undefined, note: null }
+        : story.excerpt
+          ? {
+              label: '报道摘要',
+              text: story.excerpt.text,
+              inlineNodes: undefined,
+              note: `摘自 ${story.excerpt.sourceName}`,
+            }
+          : null;
 
   const storyOriginHref =
     safeLink(originalUrl) || `https://aihot.news/story/${encodeURIComponent(story.publicId)}`;
 
+  const hasOfficialReports = Boolean(story.officialReports && story.officialReports.length > 0);
+  const hasTopics = Boolean(story.topics && story.topics.length > 0);
+  const hasAsideContent = Boolean(hasWhyHot || hasOfficialReports || hasTopics);
+
+  const fallbackLeadPhoto = !hasPrimaryContent ? selectEditorialPhoto(primaryMedia, 'detail') : undefined;
+
   const renderItemLink = (itemId: string, text: string, className: string, withChevron = false) => {
+    const mappedArticleId = reportArticleMap?.get(itemId);
     const matched =
       findFeatureEvent(allEvents, `aihot-item-${itemId}`) ??
       findFeatureEvent(allEvents, `company-item-${itemId}`);
-    if (matched) {
+    const targetArticleId = mappedArticleId || matched?.id;
+    if (targetArticleId) {
       return (
         <a
-          href={featureHref(matched.id)}
-          onClick={(e) => followInternal(e, () => onOpenFeature(matched.id))}
+          href={featureHref(targetArticleId)}
+          onClick={(e) => followInternal(e, () => onOpenFeature(targetArticleId))}
           className={className}
         >
           {text}
@@ -593,9 +578,10 @@ export function AihotStoryReader({
         </a>
       );
     }
+    const directSourceHref = safeLink(reportSourceMap?.get(itemId));
     return (
       <a
-        href={`https://aihot.news/items/${encodeURIComponent(itemId)}`}
+        href={directSourceHref || `https://aihot.news/items/${encodeURIComponent(itemId)}`}
         target="_blank"
         rel="noopener noreferrer"
         className={className}
@@ -606,252 +592,214 @@ export function AihotStoryReader({
     );
   };
 
+  const latestDevPreview = story.developments?.[0];
+
   return (
-    <div className="aihot-reader-root">
-      <div className="aihot-story-wrap">
-        <header className="aihot-story-header">
-          <div className="aihot-story-kicker">
-            {story.status !== 'settled' && <span>热点事件</span>}
-            <span className={`aihot-status-badge ${statusMeta.tone}`}>{statusMeta.label}</span>
-          </div>
+    <div className={`aihot-reader-root${warmPaperTheme ? ' wb-event-surface' : ''}`}>
+      <div className={`aihot-story-wrap${hasAsideContent ? '' : ' is-single-col'}`}>
+        {!hasPrimaryContent && (
+          <header className="aihot-story-header">
+            <div className="aihot-story-kicker">
+              {story.status !== 'settled' && <span>热点事件</span>}
+              <span className={`aihot-status-badge ${statusMeta.tone}`}>{statusMeta.label}</span>
+            </div>
 
-          <h1 id={headingId} tabIndex={-1} className="aihot-story-title">
-            {story.title}
-          </h1>
+            <h1 id={headingId} tabIndex={-1} className="aihot-story-title">
+              {story.title}
+            </h1>
 
-          <div className="aihot-story-stats">
-            <span className="aihot-story-stat">
-              <FileText size={15} className="text-[var(--aihot-ink-4)]" aria-hidden="true" />
-              <b>{story.reportCount}</b> 篇报道
-            </span>
-            <span className="aihot-story-stat">
-              <Users size={15} className="text-[var(--aihot-ink-4)]" aria-hidden="true" />
-              <b>{story.sourceCount}</b> 个报道来源
-            </span>
-            {story.firstReportAt && (
-              <span className="aihot-story-stat">
-                <Calendar size={15} className="text-[var(--aihot-ink-4)]" aria-hidden="true" />
-                <b>
-                  <time dateTime={story.firstReportAt}>
-                    {formatMonthDay(extractBeijingDay(story.firstReportAt))}
-                  </time>
-                </b>
-                首报
-              </span>
-            )}
-            {story.latestAt && (
-              <span className="aihot-story-stat">
-                <Clock size={15} className="text-[var(--aihot-ink-4)]" aria-hidden="true" />
-                <span>{formatRelativeOrDate(story.latestAt)}更新</span>
-              </span>
-            )}
-            <a
-              href={storyOriginHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-[var(--aihot-accent)] hover:underline"
-            >
-              <span>AIHOT 原专题</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-        </header>
-
-        <nav className="aihot-story-nav" aria-label="事件内容导航">
-          <button
-            type="button"
-            className={activeTab === 'overview' ? 'is-active' : undefined}
-            onClick={() => jumpTo('overview')}
-          >
-            事件概览
-          </button>
-          <button
-            type="button"
-            className={activeTab === 'reports' ? 'is-active' : undefined}
-            onClick={() => jumpTo('reports')}
-          >
-            报道时间线 <span className="text-[11.5px] opacity-75">{story.reportCount}</span>
-          </button>
-          {observed && (
-            <button
-              type="button"
-              className={activeTab === 'heat' ? 'is-active' : undefined}
-              onClick={() => jumpTo('heat')}
-            >
-              热度走势
-            </button>
-          )}
-        </nav>
-
-        <div className="aihot-story-grid">
-          <div className="aihot-story-col">
-            {/* Overview */}
-            <section id="event-overview" className="aihot-card">
-              <div className="aihot-card-head">
-                <h2 className="aihot-card-title">先了解这件事</h2>
-                {overview?.label && <span className="aihot-card-right">{overview.label}</span>}
-              </div>
-              {overview ? (
-                <>
-                  <p className="aihot-story-digest">{overview.text}</p>
-                  {overview.note && (
-                    <p className="mt-2 text-[12px] text-[var(--aihot-ink-4)]">{overview.note}</p>
-                  )}
-                </>
-              ) : (
-                <p className="mt-3 text-[13.5px] text-[var(--aihot-ink-4)]">
-                  暂时还没有综述，先看下面的报道时间线。
-                </p>
+            <div className="aihot-story-stats">
+              {story.firstReportAt && (
+                <span className="aihot-story-stat">
+                  <Calendar size={15} className="text-[var(--aihot-ink-4)]" aria-hidden="true" />
+                  <b>
+                    <time dateTime={story.firstReportAt}>
+                      {formatMonthDay(extractBeijingDay(story.firstReportAt))}
+                    </time>
+                  </b>
+                  首报
+                </span>
               )}
+              {story.latestAt && (
+                <span className="aihot-story-stat">
+                  <Clock size={15} className="text-[var(--aihot-ink-4)]" aria-hidden="true" />
+                  <span>{formatRelativeOrDate(story.latestAt)}更新</span>
+                </span>
+              )}
+              <a
+                href={storyOriginHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[var(--aihot-accent)] hover:underline"
+              >
+                <span>AIHOT 原专题</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </header>
+        )}
 
-              {story.latest && (
-                <div className="aihot-story-latest">
-                  <div className="flex items-center gap-2.5 text-[12px]">
-                    <span className="font-semibold text-[var(--aihot-ink)]">最新进展</span>
-                    {story.latestAt && (
-                      <span className="text-[var(--aihot-ink-4)]">
-                        {formatMonthDayTime(story.latestAt)}
-                      </span>
+        <StickyEventNav items={navItems} />
+
+        <div className={`aihot-story-grid${hasAsideContent ? '' : ' is-single-col'}`}>
+          <div className="aihot-story-col">
+            {hasPrimaryContent ? (
+              <section id="event-body" className="wb-event-primary-section">
+                {primaryContent}
+              </section>
+            ) : (
+              <section id="event-overview" className="aihot-card" aria-labelledby="event-overview-heading">
+                <div className="aihot-card-head">
+                  <h2 id="event-overview-heading" tabIndex={-1} className="aihot-card-title">
+                    事件概览
+                  </h2>
+                  {overview?.label && <span className="aihot-card-right">{overview.label}</span>}
+                </div>
+                {fallbackLeadPhoto && (
+                  <div className="mt-4">
+                    <SafeStoryPhoto
+                      photo={fallbackLeadPhoto}
+                      className={
+                        fallbackLeadPhoto.aspect === 'portrait' ||
+                        fallbackLeadPhoto.editorialValue?.placement === 'small'
+                          ? 'max-w-sm'
+                          : ''
+                      }
+                      priority
+                    />
+                  </div>
+                )}
+                {overview ? (
+                  <>
+                    <p className="aihot-story-digest">
+                      {overview.inlineNodes
+                        ? renderInlineNodes(overview.inlineNodes, 'digest', { allEvents, onOpenFeature })
+                        : overview.text}
+                    </p>
+                    {overview.note && (
+                      <p className="mt-2 text-[12px] text-[var(--aihot-ink-4)]">{overview.note}</p>
+                    )}
+                  </>
+                ) : (
+                  <p className="mt-3 text-[13.5px] text-[var(--aihot-ink-4)]">
+                    暂未提供事件综述，请查看下方进展或前往原来源阅读。
+                  </p>
+                )}
+
+                {story.latest && (
+                  <div className="aihot-story-latest">
+                    <div className="flex items-center gap-2.5 text-[12px]">
+                      <span className="font-semibold text-[var(--aihot-ink)]">最新进展</span>
+                      {story.latestAt && (
+                        <span className="text-[var(--aihot-ink-4)]">
+                          {formatMonthDayTime(story.latestAt)}
+                        </span>
+                      )}
+                    </div>
+                    {story.latestReport?.id ? (
+                      renderItemLink(
+                        story.latestReport.id,
+                        story.latest,
+                        'mt-1.5 inline-block text-[14px] leading-[1.7] text-[var(--aihot-ink-2)] no-underline hover:text-[var(--aihot-accent)]',
+                        true,
+                      )
+                    ) : (
+                      <p className="mt-1.5 text-[14px] leading-[1.7] text-[var(--aihot-ink-2)]">
+                        {story.latest}
+                      </p>
                     )}
                   </div>
-                  {story.latestReport?.id ? (
-                    renderItemLink(
-                      story.latestReport.id,
-                      story.latest,
-                      'mt-1.5 inline-block text-[14px] leading-[1.7] text-[var(--aihot-ink-2)] no-underline hover:text-[var(--aihot-accent)]',
-                      true,
-                    )
-                  ) : (
-                    <p className="mt-1.5 text-[14px] leading-[1.7] text-[var(--aihot-ink-2)]">
-                      {story.latest}
-                    </p>
-                  )}
-                </div>
-              )}
-            </section>
+                )}
+              </section>
+            )}
 
-            {/* Developments (all groups) */}
-            {developments.length > 1 && (
-              <section className="aihot-card" aria-labelledby="story-dev-heading">
+            {/* Verified Developments — only shown when > 1 verified developments exist, collapsed by default */}
+            {hasMultipleDevelopments && (
+              <section
+                id="event-developments"
+                className="aihot-card"
+                aria-labelledby="event-developments-heading"
+              >
                 <div className="aihot-card-head">
                   <div>
-                    <h2 id="story-dev-heading" className="aihot-card-title">
+                    <h2 id="event-developments-heading" tabIndex={-1} className="aihot-card-title">
                       事件进展
                     </h2>
                     <p className="aihot-card-sub">{developments.length} 个进展</p>
                   </div>
-                  <select
-                    className="aihot-select"
-                    value={order}
-                    onChange={(e) => setOrder(e.target.value as 'desc' | 'asc')}
-                    aria-label="事件进展排序"
-                  >
-                    <option value="desc">最新在前</option>
-                    <option value="asc">最早在前</option>
-                  </select>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {devExpanded && (
+                      <select
+                        className="aihot-select"
+                        value={order}
+                        onChange={(e) => setOrder(e.target.value as 'desc' | 'asc')}
+                        aria-label="事件进展排序"
+                      >
+                        <option value="desc">最新在前</option>
+                        <option value="asc">最早在前</option>
+                      </select>
+                    )}
+                    <button
+                      type="button"
+                      aria-expanded={devExpanded}
+                      onClick={() => setDevExpanded(!devExpanded)}
+                      className="wb-dev-toggle-btn"
+                    >
+                      <span>{devExpanded ? '收起进展' : `展开全部 ${developments.length} 个进展`}</span>
+                      {devExpanded ? (
+                        <ChevronUp size={14} aria-hidden="true" />
+                      ) : (
+                        <ChevronDown size={14} aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
-                <ol className="aihot-dev-list">
-                  {developments.map((d) => {
-                    const isLatest = d.factId === story.developments[0]?.factId;
-                    return (
-                      <li key={d.factId} className="aihot-dev-item">
-                        <span
-                          className={`aihot-dev-dot${isLatest ? ' is-latest' : ''}`}
-                          aria-hidden="true"
-                        />
-                        <div className="text-[12px] text-[var(--aihot-ink-4)]">
-                          {formatMonthDayTime(d.firstReportAt)} · {d.reportCount} 篇报道
-                        </div>
-                        {renderItemLink(
-                          d.representative.id,
-                          d.title,
-                          'mt-0.5 block text-[15px] font-semibold leading-snug text-[var(--aihot-ink)] no-underline hover:text-[var(--aihot-accent)]',
-                        )}
-                        <div className="mt-0.5 truncate text-[12.5px] text-[var(--aihot-ink-4)]">
-                          {d.representative.source.name}：{d.representative.title}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
+                {!devExpanded && latestDevPreview && (
+                  <div className="wb-dev-collapsed-preview">
+                    <span className="wb-dev-collapsed-badge">最新</span>
+                    <span className="text-[12px] text-[var(--aihot-ink-4)]">
+                      {formatMonthDayTime(latestDevPreview.firstReportAt)}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-[var(--aihot-ink-2)]">
+                      {latestDevPreview.title}
+                    </span>
+                  </div>
+                )}
+
+                {devExpanded && (
+                  <ol className="aihot-dev-list">
+                    {developments.map((d) => {
+                      const isLatest = d.factId === story.developments[0]?.factId;
+                      return (
+                        <li key={d.factId} className="aihot-dev-item">
+                          <span
+                            className={`aihot-dev-dot${isLatest ? ' is-latest' : ''}`}
+                            aria-hidden="true"
+                          />
+                          <div className="text-[12px] text-[var(--aihot-ink-4)]">
+                            {formatMonthDayTime(d.firstReportAt)}
+                          </div>
+                          {renderItemLink(
+                            d.representative.id,
+                            d.title,
+                            'mt-0.5 block text-[15px] font-semibold leading-snug text-[var(--aihot-ink)] no-underline hover:text-[var(--aihot-accent)]',
+                          )}
+                          <div className="mt-0.5 truncate text-[12.5px] text-[var(--aihot-ink-4)]">
+                            {d.representative.source.name}：{d.representative.title}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
               </section>
             )}
 
-            {/* Full Coverage Timeline (untruncated) */}
-            <section id="event-reports" className="aihot-card" aria-labelledby="story-reports-heading">
-              <div className="aihot-card-head">
-                <div>
-                  <h2 id="story-reports-heading" className="aihot-card-title">
-                    报道时间线
-                  </h2>
-                  <p className="aihot-card-sub">沿着报道，了解事件的不同侧面。</p>
-                </div>
-                <select
-                  className="aihot-select"
-                  value={order}
-                  onChange={(e) => setOrder(e.target.value as 'desc' | 'asc')}
-                  aria-label="报道时间线排序"
-                >
-                  <option value="desc">最新在前</option>
-                  <option value="asc">最早在前</option>
-                </select>
-              </div>
-
-              {filters.length > 1 && (
-                <div className="aihot-variant-tabs mt-3.5" role="tablist" aria-label="报道筛选">
-                  {filters.map((f) => (
-                    <button
-                      key={f.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={effectiveFilter === f.key}
-                      onClick={() => setFilter(f.key)}
-                      className={`aihot-variant-tab border-0 bg-transparent cursor-pointer${
-                        effectiveFilter === f.key ? ' is-current' : ''
-                      }`}
-                    >
-                      {f.label} ({f.count})
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <div className="mt-2">
-                {dayGroups.length === 0 ? (
-                  <p className="py-10 text-center text-[13px] text-[var(--aihot-ink-4)]">
-                    这个筛选下没有报道。
-                  </p>
-                ) : (
-                  dayGroups.map(({ day, rows }) => (
-                    <div key={day}>
-                      <div className="aihot-timeline-day">{formatMonthDay(day)}</div>
-                      <ol className="m-0 list-none p-0">
-                        {rows.map((r) => (
-                          <TimelineReportRow
-                            key={r.id}
-                            report={r}
-                            allEvents={allEvents}
-                            onOpenFeature={onOpenFeature}
-                          />
-                        ))}
-                      </ol>
-                    </div>
-                  ))
-                )}
-              </div>
-
-              {story.reportCount > story.timeline.length && (
-                <p className="pt-3 text-center text-[12px] text-[var(--aihot-ink-4)]">
-                  显示最近 {story.timeline.length} 篇，共 {story.reportCount} 篇报道。
-                </p>
-              )}
-            </section>
-
-            {/* Heat Chart */}
-            {observed && (
-              <section id="event-heat" className="aihot-card" aria-labelledby="story-heat-heading">
-                <h2 id="story-heat-heading" className="aihot-card-title">
+            {/* Heat Chart — strictly rendered only when real usable heat samples exist */}
+            {hasHeat && (
+              <section id="event-heat" className="aihot-card" aria-labelledby="event-heat-heading">
+                <h2 id="event-heat-heading" tabIndex={-1} className="aihot-card-title">
                   本事件热度走势
                 </h2>
                 <StoryHeatChart points={story.heat ?? []} />
@@ -866,19 +814,34 @@ export function AihotStoryReader({
                 </h2>
                 <ul className="mt-2 divide-y divide-[var(--aihot-line-soft)] list-none p-0">
                   {story.related.map((rel) => {
-                    const matched = findFeatureEvent(allEvents, `aihot-${rel.publicId}`);
-                    const href = matched
-                      ? featureHref(matched.id)
-                      : `https://aihot.news/story/${encodeURIComponent(rel.publicId)}`;
+                    const candidateId = `aihot-${rel.publicId}`;
+                    const mappedEventId = eventIndex?.features?.[candidateId];
+                    const hasMappedEvent = Boolean(
+                      mappedEventId && isValidFeatureId(mappedEventId) && onOpenEvent,
+                    );
+                    const matched = !hasMappedEvent
+                      ? findFeatureEvent(allEvents, candidateId)
+                      : undefined;
+                    const href = hasMappedEvent
+                      ? eventHref(mappedEventId!)
+                      : matched
+                        ? featureHref(matched.id)
+                        : `https://aihot.news/story/${encodeURIComponent(rel.publicId)}`;
+                    const handleClick = hasMappedEvent
+                      ? (e: MouseEvent<HTMLAnchorElement>) =>
+                          followInternal(e, () => onOpenEvent!(mappedEventId!))
+                      : matched
+                        ? (e: MouseEvent<HTMLAnchorElement>) =>
+                            followInternal(e, () => onOpenFeature(matched.id))
+                        : undefined;
+                    const isInternal = Boolean(handleClick);
                     return (
                       <li key={rel.publicId}>
                         <a
                           href={href}
-                          onClick={
-                            matched ? (e) => followInternal(e, () => onOpenFeature(matched.id)) : undefined
-                          }
-                          target={matched ? undefined : '_blank'}
-                          rel={matched ? undefined : 'noopener noreferrer'}
+                          onClick={handleClick}
+                          target={isInternal ? undefined : '_blank'}
+                          rel={isInternal ? undefined : 'noopener noreferrer'}
                           className="group flex items-baseline gap-3 py-3 no-underline"
                         >
                           {rel.relation === 'storyline' && (
@@ -903,113 +866,88 @@ export function AihotStoryReader({
             )}
           </div>
 
-          <aside className="aihot-story-aside" aria-label="事件信息">
-            {observed && story.whyHot && (
-              <section className="aihot-rail-card">
-                <h2 className="aihot-rail-card-title">为什么热</h2>
-                <p className="mt-2 text-[12.5px] leading-[1.75] text-[var(--aihot-ink-3)]">
-                  过去 48 小时，有{' '}
-                  <b className="font-semibold text-[var(--aihot-ink)]">
-                    {story.whyHot.participants48h}
-                  </b>{' '}
-                  个账号或机构报道、讨论了这件事，最近 6 小时新增{' '}
-                  <b className="font-semibold text-[var(--aihot-ink)]">
-                    {story.whyHot.newParticipants6h}
-                  </b>{' '}
-                  个。
-                </p>
-                {story.whyHot.observationComplete === false && (
-                  <p className="mt-2 text-[12px] leading-relaxed text-[var(--aihot-ink-4)]">
-                    部分来源近期更新不完整，实际讨论范围可能更大。
+          {hasAsideContent && (
+            <aside className="aihot-story-aside" aria-label="事件信息">
+              {hasWhyHot && story.whyHot && (
+                <section className="aihot-rail-card">
+                  <h2 className="aihot-rail-card-title">为什么热</h2>
+                  <p className="mt-2 text-[12.5px] leading-[1.75] text-[var(--aihot-ink-3)]">
+                    过去 48 小时，有{' '}
+                    <b className="font-semibold text-[var(--aihot-ink)]">
+                      {story.whyHot.participants48h}
+                    </b>{' '}
+                    个账号或机构报道、讨论了这件事，最近 6 小时新增{' '}
+                    <b className="font-semibold text-[var(--aihot-ink)]">
+                      {story.whyHot.newParticipants6h}
+                    </b>{' '}
+                    个。
                   </p>
-                )}
-                <p className="mt-2 text-[12px] text-[var(--aihot-ink-4)]">
-                  <span>{story.whyHot.recentReports24h}</span> 篇近期报道
-                  {story.whyHot.rank ? (
-                    <>
-                      <span className="mx-1">·</span>
-                      <span className="text-[var(--aihot-accent)]">
-                        热点榜第 {story.whyHot.rank} 名
-                      </span>
-                    </>
-                  ) : null}
-                </p>
-              </section>
-            )}
+                  {story.whyHot.observationComplete === false && (
+                    <p className="mt-2 text-[12px] leading-relaxed text-[var(--aihot-ink-4)]">
+                      部分来源近期更新不完整，实际讨论范围可能更大。
+                    </p>
+                  )}
+                  <p className="mt-2 text-[12px] text-[var(--aihot-ink-4)]">
+                    <span>{story.whyHot.recentReports24h}</span> 篇近期报道
+                    {story.whyHot.rank ? (
+                      <>
+                        <span className="mx-1">·</span>
+                        <span className="text-[var(--aihot-accent)]">
+                          热点榜第 {story.whyHot.rank} 名
+                        </span>
+                      </>
+                    ) : null}
+                  </p>
+                </section>
+              )}
 
-            {story.officialReports && story.officialReports.length > 0 && (
-              <section className="aihot-rail-card">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="aihot-rail-card-title">官方一手</h2>
-                  <span className="text-[11.5px] text-[var(--aihot-ink-4)]">
-                    {counts.official || story.officialReports.length} 篇
-                  </span>
-                </div>
-                <p className="mt-1 text-[12px] text-[var(--aihot-ink-4)]">直接了解当事方的说法</p>
-                <ul className="mt-1 divide-y divide-[var(--aihot-line-soft)] list-none p-0">
-                  {story.officialReports.slice(0, 5).map((r) => (
-                    <li key={r.id} className="py-3">
-                      <div className="truncate text-[11.5px] text-[var(--aihot-ink-4)]">
-                        {r.source.name}
-                      </div>
-                      {renderItemLink(
-                        r.id,
-                        r.title,
-                        'mt-1 block text-[13.5px] font-semibold leading-[1.6] text-[var(--aihot-ink)] no-underline hover:text-[var(--aihot-accent)]',
-                        true,
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {story.topics && story.topics.length > 0 && (
-              <section className="aihot-rail-card">
-                <h2 className="aihot-rail-card-title">主题</h2>
-                <div className="aihot-topics-list mt-2.5">
-                  {story.topics.map((topic) => (
-                    <a
-                      key={topic.slug}
-                      href={`https://aihot.news/topics/${encodeURIComponent(topic.slug)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="aihot-chip"
-                    >
-                      {topic.name}
-                    </a>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            <section className="aihot-rail-card">
-              <h2 className="aihot-rail-card-title">事件记录</h2>
-              <dl className="mt-2.5 space-y-2 text-[12.5px]">
-                {story.firstReportAt && (
-                  <div className="flex justify-between gap-3">
-                    <dt className="text-[var(--aihot-ink-4)]">最早报道</dt>
-                    <dd className="text-[var(--aihot-ink-2)]">
-                      <time dateTime={story.firstReportAt}>
-                        {formatMonthDayTime(story.firstReportAt)}
-                      </time>
-                    </dd>
+              {hasOfficialReports && (
+                <section className="aihot-rail-card">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h2 className="aihot-rail-card-title">官方一手</h2>
+                    <span className="text-[11.5px] text-[var(--aihot-ink-4)]">
+                      {story.officialReports.length} 篇
+                    </span>
                   </div>
-                )}
-                {story.latestAt && (
-                  <div className="flex justify-between gap-3">
-                    <dt className="text-[var(--aihot-ink-4)]">最近更新</dt>
-                    <dd className="text-[var(--aihot-ink-2)]">
-                      <time dateTime={story.latestAt}>{formatMonthDayTime(story.latestAt)}</time>
-                    </dd>
+                  <p className="mt-1 text-[12px] text-[var(--aihot-ink-4)]">直接了解当事方的说法</p>
+                  <ul className="mt-1 divide-y divide-[var(--aihot-line-soft)] list-none p-0">
+                    {story.officialReports.slice(0, 5).map((r) => (
+                      <li key={r.id} className="py-3">
+                        <div className="truncate text-[11.5px] text-[var(--aihot-ink-4)]">
+                          {r.source.name}
+                        </div>
+                        {renderItemLink(
+                          r.id,
+                          r.title,
+                          'mt-1 block text-[13.5px] font-semibold leading-[1.6] text-[var(--aihot-ink)] no-underline hover:text-[var(--aihot-accent)]',
+                          true,
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {hasTopics && (
+                <section className="aihot-rail-card">
+                  <h2 className="aihot-rail-card-title">主题</h2>
+                  <div className="aihot-topics-list mt-2.5">
+                    {story.topics.map((topic) => (
+                      <a
+                        key={topic.slug}
+                        href={`https://aihot.news/topics/${encodeURIComponent(topic.slug)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="aihot-chip"
+                      >
+                        {topic.name}
+                      </a>
+                    ))}
                   </div>
-                )}
-              </dl>
-              <p className="mt-3 border-t border-[var(--aihot-line-soft)] pt-3 text-[12px] leading-relaxed text-[var(--aihot-ink-4)]">
-                同一事件的报道集中在这里，新的进展会继续补充。
-              </p>
-            </section>
-          </aside>
+                </section>
+              )}
+            </aside>
+          )}
         </div>
       </div>
     </div>

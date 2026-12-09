@@ -431,10 +431,25 @@ export interface AihotListEntry {
 }
 
 export interface AihotBlock {
-  kind: 'paragraph' | 'heading' | 'quote' | 'list' | 'image' | 'table' | 'code' | 'separator' | string;
+  kind:
+    | 'paragraph'
+    | 'heading'
+    | 'quote'
+    | 'list'
+    | 'image'
+    | 'video'
+    | 'audio'
+    | 'table'
+    | 'code'
+    | 'separator'
+    | string;
   id?: string;
   level?: number;
   text?: string;
+  url?: string;
+  poster?: string;
+  sourceUrl?: string;
+  embed?: boolean;
   inline?: AihotInlineNode[];
   links?: AihotLinkRef[];
   blocks?: AihotBlock[];
@@ -464,11 +479,17 @@ export interface AihotBodyVariant {
   current?: boolean;
 }
 
+export interface AihotSectionDisclosure {
+  heading?: string;
+  blocks?: AihotBlock[];
+}
+
 export interface AihotSection {
   kind:
     | 'subtitle'
     | 'guide'
     | 'reason'
+    | 'same-event'
     | 'related-reports'
     | 'body'
     | 'gallery'
@@ -477,6 +498,7 @@ export interface AihotSection {
     | 'topics'
     | 'related-story'
     | string;
+  title?: string;
   heading?: string;
   headingInline?: AihotInlineNode[];
   blocks?: AihotBlock[];
@@ -486,7 +508,7 @@ export interface AihotSection {
   fallbackUrl?: string;
   variants?: AihotBodyVariant[];
   notices?: AihotBlock[];
-  disclosure?: string;
+  disclosure?: string | AihotSectionDisclosure;
 }
 
 export interface AihotPublicationPart {
@@ -544,6 +566,7 @@ export interface AihotStoryDetail {
   latest?: string | null;
   latestReport?: { id: string } | null;
   digest?: string | null;
+  digestInline?: AihotInlineNode[] | null;
   digestUpdatedAt?: string | null;
   summary?: string | null;
   excerpt?: { text: string; sourceName: string } | null;
@@ -588,6 +611,8 @@ export interface WorkbenchFeatureEvent {
   byline?: string;
   translationByline?: string;
   readingKind?: string;
+  fullTextStatus?: 'complete' | 'unavailable' | string;
+  fullTextReason?: string;
   licenseName?: string;
   licenseEvidenceUrl?: string;
   licenseEvidenceLocator?: string;
@@ -637,6 +662,37 @@ export interface WorkbenchFeaturesData {
   aihotStatus?: 'available' | 'unavailable';
   events: WorkbenchFeatureEvent[];
   hotEvents?: WorkbenchFeatureEvent[];
+}
+
+export interface WorkbenchEventIndex {
+  features: Record<string, string>;
+  issues: Record<string, Record<string, string>>;
+}
+
+export interface WorkbenchEventReport {
+  id: string;
+  title: string;
+  sourceName: string;
+  sourceUrl?: string;
+  originalUrl?: string;
+  publishedAt?: string;
+  summary?: string;
+  articleId?: string;
+  edition?: string;
+  storyId?: string;
+}
+
+export interface WorkbenchEventDetail {
+  id: string;
+  title: string;
+  overview?: string;
+  sourceUrl?: string;
+  primaryArticleId?: string;
+  primaryMedia?: StoryMedia;
+  storyDetail?: AihotStoryDetail;
+  timeline?: WorkbenchTimelineItem[];
+  evidenceTimeline?: EvidenceTimelineEntry[];
+  reports: WorkbenchEventReport[];
 }
 
 export const FIXED_BROKER_NAMES = [
@@ -727,6 +783,8 @@ export interface ResearchSnapshotData {
 export type ReadingBodyType = 'synthesis' | 'licensed' | 'brief' | 'limited';
 
 export interface ReadingArticle {
+  primaryArticleId?: string;
+  primaryMedia?: StoryMedia;
   guide?: string | string[];
   guideByline?: string;
   guideSources?: ReadingSourceRef[];
@@ -735,6 +793,8 @@ export interface ReadingArticle {
   readingKind?: string;
   bodyBlocks?: AihotBlock[];
   bodyLanguage?: string;
+  fullTextStatus?: 'complete' | 'unavailable' | string;
+  fullTextReason?: string;
   aihotPage?: AihotPage;
   paragraphs?: Array<ReadingParagraph | string>;
   summary?: string;

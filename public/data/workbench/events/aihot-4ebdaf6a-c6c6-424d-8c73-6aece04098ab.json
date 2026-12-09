@@ -1,0 +1,737 @@
+{
+  "id": "aihot-4ebdaf6a-c6c6-424d-8c73-6aece04098ab",
+  "overview": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。该产品源自研究预览项目 Project HydraFusion。\n\n此前 Artificial Analysis 的 Coding Agent Index v2.1 中，Copilot Fusion（max）以 60 分居首，领先 Gemini 4 Neon（59）和 Claude Fable 5.2、Devin Fusion（均 58）。微软 CEO Satya Nadella 引用评测称，其在 Claude Code CLI 中每任务成本 4.13 美元，单任务成本最多低 67%，Token 用量 7.7M 约为 Claude Opus 5.5（max）15.9M 的一半，并通过多模型家族编排请求；这些成本与 Token 对比仅针对这两款产品。\n\nGitHub 说明，Copilot Fusion 调用的每个模型按其标准费率计费，2026 年 12 月 31 日前付费 Copilot 计划可享这些模型费用 30% 折扣；管理员可控制其可调用的模型，并可将其设为默认。",
+  "reports": [
+    {
+      "articleId": "aihot-item-hn1zhutmbcpt8d4me3s1155nh",
+      "id": "hn1zhutmbcpt8d4me3s1155nh",
+      "originalUrl": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "publishedAt": "2026-12-07T16:54:29.000Z",
+      "sourceName": "GitHub Blog",
+      "sourceUrl": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+      "summary": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。",
+      "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一"
+    },
+    {
+      "articleId": "aihot-item-irucqeu1dgjaxbuaz8s7hfq9c",
+      "id": "irucqeu1dgjaxbuaz8s7hfq9c",
+      "originalUrl": "https://x.com/satyanadella/status/2128913324612219128",
+      "publishedAt": "2026-12-04T18:04:24.000Z",
+      "sourceName": "Satya Nadella",
+      "sourceUrl": "https://aihot.news/items/irucqeu1dgjaxbuaz8s7hfq9c",
+      "summary": "Satya Nadella 宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数，在受测编码智能体中质量最高，单任务成本最多低 67%。引用的评测显示其在 Claude Code CLI 中得分 60、每任务成本 $4.13，Token 用量 7.7M 约为 Claude Opus 5.5（max）15.9M 的一半，并通过多模型家族编排请求。",
+      "title": "纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数"
+    },
+    {
+      "articleId": "aihot-item-ip6s5nb8mcckt4xw1idj2i4jn",
+      "id": "ip6s5nb8mcckt4xw1idj2i4jn",
+      "originalUrl": "https://x.com/ArtificialAnlys/status/2128897423720202341",
+      "publishedAt": "2026-12-04T17:01:13.000Z",
+      "sourceName": "Artificial Analysis",
+      "sourceUrl": "https://aihot.news/items/ip6s5nb8mcckt4xw1idj2i4jn",
+      "summary": "Artificial Analysis 发布 Coding Agent Index v2.1，GitHub Copilot 的 Copilot Fusion（max）以 60 分居首，领先 Gemini 4 Neon（59）与 Claude Fable 5.2、Devin Fusion（均 58）。",
+      "title": "Artificial Analysis 编码智能体指数：GitHub Copilot Copilot Fusion 以 60 分居首"
+    }
+  ],
+  "sourceObservedAt": 1796797728.915762,
+  "sourceUrl": "https://aihot.news/story/4ebdaf6a-c6c6-424d-8c73-6aece04098ab",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fT48FaD6eiqY",
+        "firstReportAt": "2026-12-07T16:54:29.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "hn1zhutmbcpt8d4me3s1155nh",
+          "publishedAt": "2026-12-07T16:54:29.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-github-blog",
+            "name": "GitHub Blog"
+          },
+          "summary": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。",
+          "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一"
+        },
+        "title": "GitHub Copilot Fusion 正式可用"
+      },
+      {
+        "factId": "fqGV9LpjUf-c",
+        "firstReportAt": "2026-12-04T17:01:13.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "irucqeu1dgjaxbuaz8s7hfq9c",
+          "publishedAt": "2026-12-04T18:04:24.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-satyanadella",
+            "name": "Satya Nadella"
+          },
+          "summary": "Satya Nadella 宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数，在受测编码智能体中质量最高，单任务成本最多低 67%。引用的评测显示其在 Claude Code CLI 中得分 60、每任务成本 $4.13，Token 用量 7.7M 约为 Claude Opus 5.5（max）15.9M 的一半，并通过多模型家族编排请求。",
+          "title": "纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数"
+        },
+        "title": "Artificial Analysis发布Coding Agent Index榜单"
+      }
+    ],
+    "digest": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。该产品源自研究预览项目 Project HydraFusion。\n\n此前 Artificial Analysis 的 Coding Agent Index v2.1 中，Copilot Fusion（max）以 60 分居首，领先 Gemini 4 Neon（59）和 Claude Fable 5.2、Devin Fusion（均 58）。微软 CEO Satya Nadella 引用评测称，其在 Claude Code CLI 中每任务成本 4.13 美元，单任务成本最多低 67%，Token 用量 7.7M 约为 Claude Opus 5.5（max）15.9M 的一半，并通过多模型家族编排请求；这些成本与 Token 对比仅针对这两款产品。\n\nGitHub 说明，Copilot Fusion 调用的每个模型按其标准费率计费，2026 年 12 月 31 日前付费 Copilot 计划可享这些模型费用 30% 折扣；管理员可控制其可调用的模型，并可将其设为默认。",
+    "digestInline": [
+      {
+        "text": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 "
+      },
+      {
+        "children": [
+          {
+            "text": "Copilot"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/microsoft"
+      },
+      {
+        "text": " 计划开放，提供 Standard、High、Max 三档努力等级。该产品源自研究预览项目 Project HydraFusion。\n\n此前 Artificial Analysis 的 Coding Agent Index v2.1 中，Copilot Fusion（max）以 60 分居首，领先 "
+      },
+      {
+        "children": [
+          {
+            "text": "Gemini 4 Neon"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/gemini-4-neon"
+      },
+      {
+        "text": "（59）和 "
+      },
+      {
+        "children": [
+          {
+            "text": "Claude Fable 5.2"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/claude-fable-5-2"
+      },
+      {
+        "text": "、Devin Fusion（均 58）。微软 CEO Satya Nadella 引用评测称，其在 Claude Code CLI 中每任务成本 4.13 美元，单任务成本最多低 67%，Token 用量 7.7M 约为 Claude Opus 5.5（max）15.9M 的一半，并通过多模型家族编排请求；这些成本与 Token 对比仅针对这两款产品。\n\nGitHub 说明，Copilot Fusion 调用的每个模型按其标准费率计费，2026 年 12 月 31 日前付费 Copilot 计划可享这些模型费用 30% 折扣；管理员可控制其可调用的模型，并可将其设为默认。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-07T17:21:50.241Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T17:01:13.000Z",
+    "heat": [
+      {
+        "heat": 9.7,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 19.2,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.6,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.1,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.6,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.1,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.6,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.1,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.7,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 15.2,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.8,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.4,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.6,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.2,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.8,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.4,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.1,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.4,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.8,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.5,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.2,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.9,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.6,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.6,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.2,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.9,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.6,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 17.4,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 26.8,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 26,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.3,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.6,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.9,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.2,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.5,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.9,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.3,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.7,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.1,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.5,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.9,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.4,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.9,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.4,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.9,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.4,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.9,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.5,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.6,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.2,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.8,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.4,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.6,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.3,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.9,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.6,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.3,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.6,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.3,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 3
+      }
+    ],
+    "latest": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一",
+    "latestAt": "2026-12-07T16:54:29.000Z",
+    "latestReport": {
+      "id": "hn1zhutmbcpt8d4me3s1155nh"
+    },
+    "mentions": [
+      {
+        "href": "/topics/microsoft",
+        "names": [
+          "Copilot",
+          "微软"
+        ]
+      },
+      {
+        "href": "/leaderboard/gemini-4-neon",
+        "names": [
+          "Gemini 4 Neon"
+        ]
+      },
+      {
+        "href": "/leaderboard/claude-fable-5-2",
+        "names": [
+          "Claude Fable 5.2"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Claude"
+        ]
+      },
+      {
+        "href": "/leaderboard/claude-opus-5-5",
+        "names": [
+          "Claude Opus 5.5"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "hn1zhutmbcpt8d4me3s1155nh",
+        "publishedAt": "2026-12-07T16:54:29.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-github-blog",
+          "name": "GitHub Blog"
+        },
+        "summary": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。",
+        "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一"
+      }
+    ],
+    "publicId": "4ebdaf6a-c6c6-424d-8c73-6aece04098ab",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "hn1zhutmbcpt8d4me3s1155nh",
+        "publishedAt": "2026-12-07T16:54:29.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-github-blog",
+          "name": "GitHub Blog"
+        },
+        "summary": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。",
+        "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一"
+      },
+      {
+        "id": "irucqeu1dgjaxbuaz8s7hfq9c",
+        "publishedAt": "2026-12-04T18:04:24.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-satyanadella",
+          "name": "Satya Nadella"
+        },
+        "summary": "Satya Nadella 宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数，在受测编码智能体中质量最高，单任务成本最多低 67%。引用的评测显示其在 Claude Code CLI 中得分 60、每任务成本 $4.13，Token 用量 7.7M 约为 Claude Opus 5.5（max）15.9M 的一半，并通过多模型家族编排请求。",
+        "title": "纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数"
+      },
+      {
+        "id": "ip6s5nb8mcckt4xw1idj2i4jn",
+        "publishedAt": "2026-12-04T17:01:13.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-artificialanlys",
+          "name": "Artificial Analysis"
+        },
+        "summary": "Artificial Analysis 发布 Coding Agent Index v2.1，GitHub Copilot 的 Copilot Fusion（max）以 60 分居首，领先 Gemini 4 Neon（59）与 Claude Fable 5.2、Devin Fusion（均 58）。",
+        "title": "Artificial Analysis 编码智能体指数：GitHub Copilot Copilot Fusion 以 60 分居首"
+      }
+    ],
+    "title": "Copilot Fusion 登顶编码智能体指数并正式发布",
+    "topics": [
+      {
+        "name": "Microsoft / Copilot",
+        "slug": "microsoft"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 3,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Copilot Fusion 登顶编码智能体指数并正式发布"
+}

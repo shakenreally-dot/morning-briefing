@@ -1,0 +1,279 @@
+{
+  "id": "aihot-56f8f4e4-955e-4b3d-9a6d-00088b720908",
+  "overview": "Anthropic 员工 Levent Alpöge（@__alpoge__）称，他与一位暂未公开姓名的同事在广义黎曼猜想（GRH）进展公布数天后，重度调用 Claude，在数论领域取得 8 项新成果，包括数域上一致、一阶最优的 abc 猜想及 Szpiro 猜想，以及有效 Roth、有效 Mordell、Vojta、全混合 Shimura 簇的有效 Zilber-Pink 等。他称关键是找到了正确的定义，已放出仅含陈述的压缩包 alpo.ge/statements_only.tar.gz，正式材料即将发布。\n\nabc 猜想由 Joseph Oesterlé 和 David Masser 于 1985 年提出，41 年未解。上述成果目前仅为 Alpöge 一方的说法，尚未经同行验证；他也坦言，部分结果 Scholze 及合作者可能早已先做到。",
+  "reports": [
+    {
+      "articleId": "aihot-item-xxzguqhtset5tlre42trieo6v",
+      "id": "xxzguqhtset5tlre42trieo6v",
+      "originalUrl": "https://www.ithome.com/1/039/071.htm",
+      "publishedAt": "2026-12-09T03:12:15.227Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/xxzguqhtset5tlre42trieo6v",
+      "summary": "IT之家报道，Anthropic 员工 Levent Alpöge 于 12 月 8 日在 X 发文，称与一位暂未公开姓名的同事在 GRH 进展公布数天后，重度调用 Claude 在数论领域取得 8 项新成果。",
+      "title": "Anthropic 员工称借助 Claude 在数论领域取得 8 项成果，含 abc 猜想等"
+    },
+    {
+      "articleId": "aihot-item-vyidfimzzdlvaggg5j3inpio8",
+      "id": "vyidfimzzdlvaggg5j3inpio8",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2130142830475788675",
+      "publishedAt": "2026-12-08T03:30:01.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/vyidfimzzdlvaggg5j3inpio8",
+      "summary": "引用数学家 @__alpoge__ 的帖子：其与一位暂匿名的同事在 grh 证明数日后，大量借助 Claude 得到 abc 猜想（数域上、一致、一阶最优、Szpiro 等）等多项结果，还包括有效 Roth、有效 Mordell、Vojta、全混合 Shimura 簇的有效 Zilber-Pink 等清单。关键是找到了正确的定义；正文指出 abc 猜想由 Joseph Oesterlé 和 David Masser 于 1985 年提出，41 年未解，位于数论中心。作者称已放出仅含陈述的 alpo.ge/statements_only.tar.gz，正式材料即将发布，并坦言部分成果 Scholze 及合作者可能早已先做到。",
+      "title": "Anthropic 数学家称借助 Claude 攻克 41 年未解的 abc 猜想"
+    }
+  ],
+  "sourceObservedAt": 1796797819.0606754,
+  "sourceUrl": "https://aihot.news/story/56f8f4e4-955e-4b3d-9a6d-00088b720908",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fzMFPpNsEbCc",
+        "firstReportAt": "2026-12-08T03:30:01.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "vyidfimzzdlvaggg5j3inpio8",
+          "publishedAt": "2026-12-08T03:30:01.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-rohanpaulai",
+            "name": "Rohan Paul"
+          },
+          "summary": "引用数学家 @__alpoge__ 的帖子：其与一位暂匿名的同事在 grh 证明数日后，大量借助 Claude 得到 abc 猜想（数域上、一致、一阶最优、Szpiro 等）等多项结果，还包括有效 Roth、有效 Mordell、Vojta、全混合 Shimura 簇的有效 Zilber-Pink 等清单。关键是找到了正确的定义；正文指出 abc 猜想由 Joseph Oesterlé 和 David Masser 于 1985 年提出，41 年未解，位于数论中心。作者称已放出仅含陈述的 alpo.ge/statements_only.tar.gz，正式材料即将发布，并坦言部分成果 Scholze 及合作者可能早已先做到。",
+          "title": "Anthropic 数学家称借助 Claude 攻克 41 年未解的 abc 猜想"
+        },
+        "title": "数学家称利用Claude证明abc猜想"
+      }
+    ],
+    "digest": "Anthropic 员工 Levent Alpöge（@__alpoge__）称，他与一位暂未公开姓名的同事在广义黎曼猜想（GRH）进展公布数天后，重度调用 Claude，在数论领域取得 8 项新成果，包括数域上一致、一阶最优的 abc 猜想及 Szpiro 猜想，以及有效 Roth、有效 Mordell、Vojta、全混合 Shimura 簇的有效 Zilber-Pink 等。他称关键是找到了正确的定义，已放出仅含陈述的压缩包 alpo.ge/statements_only.tar.gz，正式材料即将发布。\n\nabc 猜想由 Joseph Oesterlé 和 David Masser 于 1985 年提出，41 年未解。上述成果目前仅为 Alpöge 一方的说法，尚未经同行验证；他也坦言，部分结果 Scholze 及合作者可能早已先做到。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 员工 Levent Alpöge（@__alpoge__）称，他与一位暂未公开姓名的同事在广义黎曼猜想（GRH）进展公布数天后，重度调用 Claude，在数论领域取得 8 项新成果，包括数域上一致、一阶最优的 abc 猜想及 Szpiro 猜想，以及有效 Roth、有效 Mordell、Vojta、全混合 Shimura 簇的有效 Zilber-Pink 等。他称关键是找到了正确的定义，已放出仅含陈述的压缩包 alpo.ge/statements_only.tar.gz，正式材料即将发布。\n\nabc 猜想由 Joseph Oesterlé 和 David Masser 于 1985 年提出，41 年未解。上述成果目前仅为 Alpöge 一方的说法，尚未经同行验证；他也坦言，部分结果 Scholze 及合作者可能早已先做到。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-09T03:54:13.077Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T03:30:01.000Z",
+    "heat": [
+      {
+        "heat": 75.8,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 83.5,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 100.7,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 97.8,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 95,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 92.3,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 89.7,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 87.1,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 84.6,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 92,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 89.4,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 86.9,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 84.4,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 82,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 89.5,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 86.9,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 84.5,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 82.1,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 79.7,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 77.5,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 75.3,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 73.1,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 71,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 69,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 86.6,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 84.1,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 81.7,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 15
+      }
+    ],
+    "latest": "Anthropic 员工称借助 Claude 在数论领域取得 8 项成果，含 abc 猜想等",
+    "latestAt": "2026-12-09T03:12:15.227Z",
+    "latestReport": {
+      "id": "xxzguqhtset5tlre42trieo6v"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "56f8f4e4-955e-4b3d-9a6d-00088b720908",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 2,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "xxzguqhtset5tlre42trieo6v",
+        "publishedAt": "2026-12-09T03:12:15.227Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "IT之家报道，Anthropic 员工 Levent Alpöge 于 12 月 8 日在 X 发文，称与一位暂未公开姓名的同事在 GRH 进展公布数天后，重度调用 Claude 在数论领域取得 8 项新成果。",
+        "title": "Anthropic 员工称借助 Claude 在数论领域取得 8 项成果，含 abc 猜想等"
+      },
+      {
+        "id": "vyidfimzzdlvaggg5j3inpio8",
+        "publishedAt": "2026-12-08T03:30:01.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "引用数学家 @__alpoge__ 的帖子：其与一位暂匿名的同事在 grh 证明数日后，大量借助 Claude 得到 abc 猜想（数域上、一致、一阶最优、Szpiro 等）等多项结果，还包括有效 Roth、有效 Mordell、Vojta、全混合 Shimura 簇的有效 Zilber-Pink 等清单。关键是找到了正确的定义；正文指出 abc 猜想由 Joseph Oesterlé 和 David Masser 于 1985 年提出，41 年未解，位于数论中心。作者称已放出仅含陈述的 alpo.ge/statements_only.tar.gz，正式材料即将发布，并坦言部分成果 Scholze 及合作者可能早已先做到。",
+        "title": "Anthropic 数学家称借助 Claude 攻克 41 年未解的 abc 猜想"
+      }
+    ],
+    "title": "Anthropic员工称借Claude证明abc猜想等8项成果",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 2,
+      "observationComplete": true,
+      "participants48h": 15,
+      "rank": 8,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Anthropic员工称借Claude证明abc猜想等8项成果"
+}

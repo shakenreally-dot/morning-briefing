@@ -1,0 +1,373 @@
+{
+  "id": "aihot-ddf852d1-e031-4e71-ad47-c080731c00a3",
+  "overview": "BAIR 发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写代码并全面超越作者原代码。任务覆盖机器学习系统、高性能计算、数据库、密码学和机器人等 13 个计算机领域。\n\nBAIR 称，全部 48 项任务、评测器和评判器已在 GitHub 公开。完成一次 Claude Opus 5.5 的全量 48 项评测，约需 1000 美元 API 费用、300 美元 GPU 时间和 100 美元 CPU 时间。",
+  "reports": [
+    {
+      "articleId": "aihot-item-aluxkmd4dbekjysemas39mie5",
+      "id": "aluxkmd4dbekjysemas39mie5",
+      "originalUrl": "http://bair.berkeley.edu/blog//2026/12/02/fcs2/",
+      "publishedAt": "2026-12-02T09:00:00.000Z",
+      "sourceName": "BAIR：Berkeley AI Research Blog",
+      "sourceUrl": "https://aihot.news/items/aluxkmd4dbekjysemas39mie5",
+      "summary": "BAIR 团队发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写并全面超越作者原代码。",
+      "title": "BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码"
+    }
+  ],
+  "sourceObservedAt": 1796797587.711233,
+  "sourceUrl": "https://aihot.news/story/ddf852d1-e031-4e71-ad47-c080731c00a3",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fu9IFgp8OmlY",
+        "firstReportAt": "2026-12-02T09:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "aluxkmd4dbekjysemas39mie5",
+          "publishedAt": "2026-12-02T09:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-bair-blog",
+            "name": "BAIR：Berkeley AI Research Blog"
+          },
+          "summary": "BAIR 团队发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写并全面超越作者原代码。",
+          "title": "BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码"
+        },
+        "title": "FrontierCS 2 基准发布"
+      }
+    ],
+    "digest": "BAIR 发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写代码并全面超越作者原代码。任务覆盖机器学习系统、高性能计算、数据库、密码学和机器人等 13 个计算机领域。\n\nBAIR 称，全部 48 项任务、评测器和评判器已在 GitHub 公开。完成一次 Claude Opus 5.5 的全量 48 项评测，约需 1000 美元 API 费用、300 美元 GPU 时间和 100 美元 CPU 时间。",
+    "digestInline": [
+      {
+        "text": "BAIR 发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写代码并全面超越作者原代码。任务覆盖机器学习系统、高性能计算、数据库、密码学和机器人等 13 个计算机领域。\n\nBAIR 称，全部 48 项任务、评测器和评判器已在 GitHub 公开。完成一次 "
+      },
+      {
+        "children": [
+          {
+            "text": "Claude Opus 5.5"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/claude-opus-5-5"
+      },
+      {
+        "text": " 的全量 48 项评测，约需 1000 美元 API 费用、300 美元 GPU 时间和 100 美元 CPU 时间。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T01:32:57.793Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-02T09:00:00.000Z",
+    "heat": [
+      {
+        "heat": 10,
+        "hour": "2026-12-02T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-02T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-02T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-02T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-02T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-02T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-02T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-02T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-02T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码",
+    "latestAt": "2026-12-02T09:00:00.000Z",
+    "latestReport": {
+      "id": "aluxkmd4dbekjysemas39mie5"
+    },
+    "mentions": [
+      {
+        "href": "/leaderboard/claude-opus-5-5",
+        "names": [
+          "Claude Opus 5.5"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "aluxkmd4dbekjysemas39mie5",
+        "publishedAt": "2026-12-02T09:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-bair-blog",
+          "name": "BAIR：Berkeley AI Research Blog"
+        },
+        "summary": "BAIR 团队发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写并全面超越作者原代码。",
+        "title": "BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码"
+      }
+    ],
+    "publicId": "ddf852d1-e031-4e71-ad47-c080731c00a3",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "aluxkmd4dbekjysemas39mie5",
+        "publishedAt": "2026-12-02T09:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-bair-blog",
+          "name": "BAIR：Berkeley AI Research Blog"
+        },
+        "summary": "BAIR 团队发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写并全面超越作者原代码。",
+        "title": "BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码"
+      }
+    ],
+    "title": "BAIR 发布 FrontierCS 2 基准，48 项任务要求超越论文原代码",
+    "topics": [
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "BAIR 发布 FrontierCS 2 基准，48 项任务要求超越论文原代码"
+}

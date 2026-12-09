@@ -6,6 +6,7 @@ import type {
   IssueMeta,
   Story,
   StorySource,
+  WorkbenchEventIndex,
 } from '../types/news';
 import {
   formatStoryTime,
@@ -14,7 +15,7 @@ import {
   selectDailyFrontPageStories,
 } from '../utils/edition';
 import { buildConciseAbstract } from '../utils/prose';
-import { countMedia, hasStoryMark, storyHref } from '../utils/reading';
+import { briefingStoryEntryHref, countMedia, hasStoryMark } from '../utils/reading';
 import { NewspaperColumns } from './NewspaperColumns';
 import { resolveBrokerLedger } from './BrokerMorningPanel';
 import { ImportanceBadge } from './ImportanceBadge';
@@ -24,6 +25,7 @@ import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 
 interface DailyBriefingPaperProps {
   issue: IssueData;
+  eventIndex?: WorkbenchEventIndex | null;
   sheetRef: React.RefObject<HTMLDivElement | null>;
   previousEdition?: IssueMeta;
   nextEdition?: IssueMeta;
@@ -86,6 +88,8 @@ function StoryRowMeta({
 function BriefingStoryGrid({
   stories,
   editionId,
+  issueDate,
+  eventIndex,
   readIds,
   skippedIds,
   getSources,
@@ -93,6 +97,8 @@ function BriefingStoryGrid({
 }: {
   stories: Story[];
   editionId: string;
+  issueDate: string;
+  eventIndex?: WorkbenchEventIndex | null;
   readIds: Set<string>;
   skippedIds: Set<string>;
   getSources: (item: StoryItem) => StorySource[];
@@ -101,7 +107,7 @@ function BriefingStoryGrid({
   return (
     <NewspaperColumns>
       {stories.map((story) => {
-        const href = storyHref(editionId, story);
+        const href = briefingStoryEntryHref(editionId, issueDate, story, eventIndex);
         const seen = hasStoryMark(readIds, story);
         const muted = hasStoryMark(skippedIds, story);
         const preview = buildConciseAbstract(story.research?.judgment || story.summary, {
@@ -127,6 +133,7 @@ function BriefingStoryGrid({
 
 export function DailyBriefingPaper({
   issue,
+  eventIndex,
   sheetRef,
   previousEdition,
   nextEdition,
@@ -199,7 +206,7 @@ export function DailyBriefingPaper({
 
                 <h2 className="font-serif-headline mt-2.5 text-[1.95rem] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[2.5rem] lg:text-[2.95rem] break-words">
                   <a
-                    href={storyHref(issue.id, lead)}
+                    href={briefingStoryEntryHref(issue.id, issue.date, lead, eventIndex)}
                     onClick={(e) => followLink(e, () => onOpenStory(lead, issue.id))}
                     className="wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)]"
                   >
@@ -302,7 +309,7 @@ export function DailyBriefingPaper({
                     )}
                     <h3 className="font-serif-headline mt-2 text-[1.12rem] font-semibold leading-[1.36] break-words">
                       <a
-                        href={storyHref(issue.id, story)}
+                        href={briefingStoryEntryHref(issue.id, issue.date, story, eventIndex)}
                         onClick={(e) => followLink(e, () => onOpenStory(story, issue.id))}
                         className={`wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)] ${
                           seen ? 'text-[var(--ink-muted)]' : 'text-[var(--ink-primary)]'
@@ -354,6 +361,8 @@ export function DailyBriefingPaper({
           <BriefingStoryGrid
             stories={stories}
             editionId={issue.id}
+            issueDate={issue.date}
+            eventIndex={eventIndex}
             readIds={readIds}
             skippedIds={skippedIds}
             getSources={getSources}
@@ -366,6 +375,8 @@ export function DailyBriefingPaper({
             <BriefingStoryGrid
               stories={supplements}
               editionId={issue.id}
+              issueDate={issue.date}
+              eventIndex={eventIndex}
               readIds={readIds}
               skippedIds={skippedIds}
               getSources={getSources}

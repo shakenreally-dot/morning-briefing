@@ -1,0 +1,184 @@
+{
+  "id": "aihot-f6b33272-b305-4edc-93cc-af58c73cf9a1",
+  "overview": "斯坦福 HAI 与 RegLab 团队发布研究，用 LLM 流水线分析近 10 万份服务条款等文件，识别出超过 1,500 份含基准测试限制条款的文件；在 2019-26 年子样本中，此类条款占比增长约 70%。研究称，这类条款可能让开展评测的研究者面临被起诉的风险。\n\n该研究同时包含实证与法律分析，结论来自对条款文本的自动识别与统计，并非对具体诉讼结果的认定。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ycl4uow5p8ffdmk355y87739a",
+      "id": "ycl4uow5p8ffdmk355y87739a",
+      "originalUrl": "https://hai.stanford.edu/news/benchmarking-is-central-to-ai-but-you-might-be-sued-for-it",
+      "publishedAt": "2026-12-07T16:00:00.000Z",
+      "sourceName": "Stanford HAI News",
+      "sourceUrl": "https://aihot.news/items/ycl4uow5p8ffdmk355y87739a",
+      "summary": "Stanford RegLab 团队发布研究，用 LLM 流水线分析近 100,000 份服务条款，识别出超过 1,500 份含基准测试限制条款的文件；在 2019-26 年的子样本中，此类条款的占比增长约 70%。",
+      "title": "Stanford 研究发现基准测试限制条款增长约70%，研究者可能因评测被起诉"
+    }
+  ],
+  "sourceObservedAt": 1796797837.6909683,
+  "sourceUrl": "https://aihot.news/story/f6b33272-b305-4edc-93cc-af58c73cf9a1",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fppsWvcZLN8I",
+        "firstReportAt": "2026-12-07T16:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ycl4uow5p8ffdmk355y87739a",
+          "publishedAt": "2026-12-07T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "hot-web-stanford",
+            "name": "Stanford HAI News"
+          },
+          "summary": "Stanford RegLab 团队发布研究，用 LLM 流水线分析近 100,000 份服务条款，识别出超过 1,500 份含基准测试限制条款的文件；在 2019-26 年的子样本中，此类条款的占比增长约 70%。",
+          "title": "Stanford 研究发现基准测试限制条款增长约70%，研究者可能因评测被起诉"
+        },
+        "title": "斯坦福团队发布基准测试限制条款研究报告"
+      }
+    ],
+    "digest": "斯坦福 HAI 与 RegLab 团队发布研究，用 LLM 流水线分析近 10 万份服务条款等文件，识别出超过 1,500 份含基准测试限制条款的文件；在 2019-26 年子样本中，此类条款占比增长约 70%。研究称，这类条款可能让开展评测的研究者面临被起诉的风险。\n\n该研究同时包含实证与法律分析，结论来自对条款文本的自动识别与统计，并非对具体诉讼结果的认定。",
+    "digestUpdatedAt": "2026-12-08T15:54:00.151Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-07T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 5,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Stanford 研究发现基准测试限制条款增长约70%，研究者可能因评测被起诉",
+    "latestAt": "2026-12-07T16:00:00.000Z",
+    "latestReport": {
+      "id": "ycl4uow5p8ffdmk355y87739a"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "ycl4uow5p8ffdmk355y87739a",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "hot-web-stanford",
+          "name": "Stanford HAI News"
+        },
+        "summary": "Stanford RegLab 团队发布研究，用 LLM 流水线分析近 100,000 份服务条款，识别出超过 1,500 份含基准测试限制条款的文件；在 2019-26 年的子样本中，此类条款的占比增长约 70%。",
+        "title": "Stanford 研究发现基准测试限制条款增长约70%，研究者可能因评测被起诉"
+      }
+    ],
+    "publicId": "f6b33272-b305-4edc-93cc-af58c73cf9a1",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ycl4uow5p8ffdmk355y87739a",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "hot-web-stanford",
+          "name": "Stanford HAI News"
+        },
+        "summary": "Stanford RegLab 团队发布研究，用 LLM 流水线分析近 100,000 份服务条款，识别出超过 1,500 份含基准测试限制条款的文件；在 2019-26 年的子样本中，此类条款的占比增长约 70%。",
+        "title": "Stanford 研究发现基准测试限制条款增长约70%，研究者可能因评测被起诉"
+      }
+    ],
+    "title": "斯坦福研究：基准测试限制条款增约七成",
+    "topics": [
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "政策监管",
+        "slug": "policy"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "斯坦福研究：基准测试限制条款增约七成"
+}

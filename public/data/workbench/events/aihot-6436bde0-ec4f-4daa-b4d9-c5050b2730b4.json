@@ -1,0 +1,842 @@
+{
+  "id": "aihot-6436bde0-ec4f-4daa-b4d9-c5050b2730b4",
+  "overview": "微软发布语音识别模型 MAI Transcribe 2.5，已通过 Microsoft Foundry、OpenRouter 和 Vercel AI Gateway 提供录制音频转写，定价为每小时音频 0.10 美元；微软称这是标准价，并非发布促销价。Vercel 称，AI Gateway 按供应商价格原价计费，不对推理收取平台费，自带密钥（BYOK）请求同样适用。\n\n微软称，该模型覆盖 65 种语言（上一代为 60 种），支持每请求最多 10,000 个关键词偏置，一小时音频可在 6 秒内转写完成，词错率比 MAI Transcribe 2 降低 23%，复杂会议场景的词级说话人分离错误率低 66%。微软 AI CEO Mustafa Suleyman 称，该模型在 FLEURS 64 种语言基准（平均词错误率 4.5%）和 David AI 排行榜上排名第一，在嘈杂、带口音的 WildASR 上错误率最低，速度比 Gemini 3.5 Transcribe 快 3.7 倍。\n\n第三方评测机构 Artificial Analysis 称，该模型在 AA-WER Index 上词错率为 1.95%，是其测试中最准确的语音转文字 API 之一。上述语言覆盖、关键词上限、转写速度和榜单排名均为微软、Vercel 与 Artificial Analysis 的说法。",
+  "reports": [
+    {
+      "articleId": "aihot-item-db13dchskna25mgfjmt821vho",
+      "id": "db13dchskna25mgfjmt821vho",
+      "originalUrl": "https://www.ithome.com/1/036/925.htm",
+      "publishedAt": "2026-12-04T06:59:21.830Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/db13dchskna25mgfjmt821vho",
+      "summary": "微软于 12 月 3 日发布语音识别模型 MAI Transcribe 2.5，称转录 1 小时音频不到 6 秒，定价每小时音频 0.10 美元，已上线 Microsoft Foundry、OpenRouter、Microsoft Labs 及 Vercel 等平台。",
+      "title": "微软发布 MAI Transcribe 2.5，1 小时音频不到 6 秒转完"
+    },
+    {
+      "articleId": "aihot-item-iennpqzwmhgrgqzblwyt24nce",
+      "id": "iennpqzwmhgrgqzblwyt24nce",
+      "originalUrl": "https://x.com/MicrosoftAI/status/2128538754704953632",
+      "publishedAt": "2026-12-03T17:16:00.000Z",
+      "sourceName": "Microsoft AI",
+      "sourceUrl": "https://aihot.news/items/iennpqzwmhgrgqzblwyt24nce",
+      "summary": "@withdavidai @ArtificialAnlys MAI Transcribe 2.5 现已在 Microsoft Foundry、@OpenRouterAI 和 @vercel 上线，价格为每音频小时 $0.10。这是我们的标准价格，不是发布促销价。立即开始：https://msft.it/6014xuu9E",
+      "title": "MAI Transcribe 2.5 登陆 Foundry 等平台"
+    },
+    {
+      "articleId": "aihot-item-qi8mmeaq583v5iq9a9bz96fom",
+      "id": "qi8mmeaq583v5iq9a9bz96fom",
+      "originalUrl": "https://x.com/MicrosoftAI/status/2128538752876237152",
+      "publishedAt": "2026-12-03T17:15:59.000Z",
+      "sourceName": "Microsoft AI",
+      "sourceUrl": "https://aihot.news/items/qi8mmeaq583v5iq9a9bz96fom",
+      "summary": "@withdavidai @ArtificialAnlys 相比 MAI Transcribe 2 有哪些新变化：词错率降低 23%，每次请求最多支持 10,000 个关键词（比大多数竞品多 10 倍），支持 65 种语言（此前为 60 种），并改进了词级时间戳。",
+      "title": "MAI Transcribe 2 升级：词错率降 23%"
+    },
+    {
+      "articleId": "aihot-item-vq336gvjbo0d6mqh1ng5pbsvw",
+      "id": "vq336gvjbo0d6mqh1ng5pbsvw",
+      "originalUrl": "https://x.com/MicrosoftAI/status/2128538749340393910",
+      "publishedAt": "2026-12-03T17:15:58.000Z",
+      "sourceName": "Microsoft AI",
+      "sourceUrl": "https://aihot.news/items/vq336gvjbo0d6mqh1ng5pbsvw",
+      "summary": "也很快。它位于 @ArtificialAnlys 准确率-延迟帕累托前沿上，运行速度比 Gemini 3.5 Transcribe 快 3.7 倍，比 Scribe v3 快 7.5 倍，比 GPT-Transcribe 快 8.7 倍。",
+      "title": "Microsoft 语音模型速度领先对比"
+    },
+    {
+      "articleId": "aihot-item-hw1erk5ntxbs9ee0bj6lojznn",
+      "id": "hw1erk5ntxbs9ee0bj6lojznn",
+      "originalUrl": "https://x.com/MicrosoftAI/status/2128538744739213553",
+      "publishedAt": "2026-12-03T17:15:57.000Z",
+      "sourceName": "Microsoft AI",
+      "sourceUrl": "https://aihot.news/items/hw1erk5ntxbs9ee0bj6lojznn",
+      "summary": "@withdavidai 专为嘈杂的真实世界音频打造：在干净基准上看似近乎完美的模型，面对噪声和口音仍可能吃力。在旨在暴露这些失败的 WildASR 上，MAI Transcribe 2.5 在所有测试模型中错误率最低。",
+      "title": "MAI Transcribe 2.5 在 WildASR 错误率最低"
+    },
+    {
+      "articleId": "aihot-item-u52y0j078bkmgg6lpv1ypc7qa",
+      "id": "u52y0j078bkmgg6lpv1ypc7qa",
+      "originalUrl": "https://x.com/MicrosoftAI/status/2128538739890680181",
+      "publishedAt": "2026-12-03T17:15:56.000Z",
+      "sourceName": "Microsoft AI",
+      "sourceUrl": "https://aihot.news/items/u52y0j078bkmgg6lpv1ypc7qa",
+      "summary": "@withdavidai 知道谁说了什么：在 @withdavidai 排行榜上，它在说话人归属转录准确率（cpWER）上排名第一，并且是说话人分离准确率（DER）排名第一的专有模型。在复杂会议场景中，其词级说话人分离错误率比 MAI Transcribe 2 低 66%。",
+      "title": "MAI 转录模型在说话人识别榜单登顶"
+    },
+    {
+      "articleId": "aihot-item-jhrso4obmkxbdk6dd7jks37hg",
+      "id": "jhrso4obmkxbdk6dd7jks37hg",
+      "originalUrl": "https://x.com/MicrosoftAI/status/2128538733951455595",
+      "publishedAt": "2026-12-03T17:15:55.000Z",
+      "sourceName": "Microsoft AI",
+      "sourceUrl": "https://aihot.news/items/jhrso4obmkxbdk6dd7jks37hg",
+      "summary": "跨语言最准确：在 @withdavidai 的独立排行榜上排名第 1，基于 21 种语言的真实、无脚本对话。并在覆盖 64 种语言的 FLEURS 上排名第 1（平均词错误率 4.5%），领先于 Scribe v3、Gemini 3.5 Transcribe 和 GPT-Transcribe。",
+      "title": "Microsoft 语音识别多语言榜单登顶"
+    },
+    {
+      "articleId": "aihot-item-hrl2tapdxay86wqlo5ushtsh8",
+      "id": "hrl2tapdxay86wqlo5ushtsh8",
+      "originalUrl": "https://x.com/MicrosoftAI/status/2128538723214135318",
+      "publishedAt": "2026-12-03T17:15:52.000Z",
+      "sourceName": "Microsoft AI",
+      "sourceUrl": "https://aihot.news/items/hrl2tapdxay86wqlo5ushtsh8",
+      "summary": "Microsoft AI 官方宣布 MAI Transcribe 2.5 升级，多语言转写更准确、说话人分离更好，1 小时音频可在 6 秒内处理完，支持最多 10,000 个关键词，价格维持 $0.10/小时不变。官方附上了对比视频和链接。",
+      "title": "Microsoft 发布 MAI Transcribe 2.5 多语言转写模型升级"
+    },
+    {
+      "articleId": "aihot-item-steg61y0z4s3yej22yoygitnf",
+      "id": "steg61y0z4s3yej22yoygitnf",
+      "originalUrl": "https://x.com/OpenRouter/status/2128536743968473448",
+      "publishedAt": "2026-12-03T17:08:00.000Z",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://aihot.news/items/steg61y0z4s3yej22yoygitnf",
+      "summary": "它在各方面都优于 MAI-Transcribe 2：速度提升 2 倍，支持 65 种语言并具备自动检测和语码转换能力，说话人分离错误减少 66%，提供词级时间戳，以及干净或逐字转录。\n\n试用：https://openrouter.ai/microsoft/mai-transcribe-2.5\nMicrosoft 博客：https://microsoft.ai/news/mai-transcribe-2-5",
+      "title": "MAI-Transcribe 2.5 全面升级"
+    },
+    {
+      "articleId": "aihot-item-jnoz1a78v6v36cbl91j7ieghe",
+      "id": "jnoz1a78v6v36cbl91j7ieghe",
+      "originalUrl": "https://x.com/OpenRouter/status/2128536731867869624",
+      "publishedAt": "2026-12-03T17:07:57.000Z",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://aihot.news/items/jnoz1a78v6v36cbl91j7ieghe",
+      "summary": "Microsoft AI 最新语音转写模型 MAI-Transcribe 2.5 已上线 OpenRouter。该模型 6 秒即可转写一小时音频，支持最多 10,000 个关键词偏置以处理产品名、行话和专有名词，定价为每小时音频 $0.10。",
+      "title": "Microsoft AI 语音转写模型 MAI-Transcribe 2.5 上线 OpenRouter"
+    },
+    {
+      "articleId": "aihot-item-x34nlw8e6fzhdtkn001m4kotj",
+      "id": "x34nlw8e6fzhdtkn001m4kotj",
+      "originalUrl": "https://x.com/ArtificialAnlys/status/2128536294901051665",
+      "publishedAt": "2026-12-03T17:06:13.000Z",
+      "sourceName": "Artificial Analysis",
+      "sourceUrl": "https://aihot.news/items/x34nlw8e6fzhdtkn001m4kotj",
+      "summary": "Artificial Analysis 评测称 Microsoft AI 新发布的非流式语音转文本模型 MAI-Transcribe-2.5 是其所测最准确的 Speech to Text API 之一，在 AA-WER Index 上词错率为 1.95%。价格为每小时音频 $0.10（每 1,000 分钟 $1.67），与 MAI-Transcribe-2 相同。",
+      "title": "Microsoft AI 发布 MAI-Transcribe-2.5 语音转文本模型，词错率 1.95%"
+    },
+    {
+      "articleId": "aihot-item-p9wcv8c5kykn1w3ua1xu01ij0",
+      "id": "p9wcv8c5kykn1w3ua1xu01ij0",
+      "originalUrl": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "publishedAt": "2026-12-03T17:02:08.000Z",
+      "sourceName": "Microsoft AI：官方博客",
+      "sourceUrl": "https://aihot.news/items/p9wcv8c5kykn1w3ua1xu01ij0",
+      "summary": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，支持 65 种语言、最多 10,000 个关键词偏置，价格 $0.10 每小时音频，一小时音频可在 6 秒内转写完成。",
+      "title": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言"
+    },
+    {
+      "articleId": "aihot-item-wzem719juf44ohnrt3jdz4pxo",
+      "id": "wzem719juf44ohnrt3jdz4pxo",
+      "originalUrl": "https://x.com/mustafasuleyman/status/2128534512808456242",
+      "publishedAt": "2026-12-03T16:59:08.000Z",
+      "sourceName": "Mustafa Suleyman",
+      "sourceUrl": "https://aihot.news/items/wzem719juf44ohnrt3jdz4pxo",
+      "summary": "Microsoft AI CEO Mustafa Suleyman 宣布推出 MAI Transcribe 2.5，称其在 FLEURS 64 种语言和 David AI 排行榜上排名第一，嘈杂和带口音音频表现第一。",
+      "title": "Microsoft 发布 MAI Transcribe 2.5 转写模型"
+    },
+    {
+      "articleId": "aihot-item-u9swrdsw6n6zkbesvy6wimthe",
+      "id": "u9swrdsw6n6zkbesvy6wimthe",
+      "originalUrl": "https://vercel.com/changelog/mai-transcribe-2-5-now-available-on-ai-gateway",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sourceName": "Vercel AI 动态",
+      "sourceUrl": "https://aihot.news/items/u9swrdsw6n6zkbesvy6wimthe",
+      "summary": "Vercel 宣布 Microsoft AI 的 MAI-Transcribe-2.5 已上线 AI Gateway，用于录制音频转写，一小时音频可在 6 秒内处理完成，支持 65 种语言、说话人分离和每请求最多 10,000 个自定义关键词。",
+      "title": "Vercel AI Gateway 上线 Microsoft MAI-Transcribe-2.5 语音转写模型"
+    }
+  ],
+  "sourceObservedAt": 1796797733.0978322,
+  "sourceUrl": "https://aihot.news/story/6436bde0-ec4f-4daa-b4d9-c5050b2730b4",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f614tZ00Z1F8",
+        "firstReportAt": "2026-12-03T17:15:55.000Z",
+        "reportCount": 4,
+        "representative": {
+          "id": "jhrso4obmkxbdk6dd7jks37hg",
+          "publishedAt": "2026-12-03T17:15:55.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-microsoftai",
+            "name": "Microsoft AI"
+          },
+          "summary": "跨语言最准确：在 @withdavidai 的独立排行榜上排名第 1，基于 21 种语言的真实、无脚本对话。并在覆盖 64 种语言的 FLEURS 上排名第 1（平均词错误率 4.5%），领先于 Scribe v3、Gemini 3.5 Transcribe 和 GPT-Transcribe。",
+          "title": "Microsoft 语音识别多语言榜单登顶"
+        },
+        "title": "微软AI模型在准确率-延迟前沿表现优异"
+      },
+      {
+        "factId": "fZ3k3l397QMM",
+        "firstReportAt": "2026-12-03T17:07:57.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "jnoz1a78v6v36cbl91j7ieghe",
+          "publishedAt": "2026-12-03T17:07:57.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-openrouter",
+            "name": "OpenRouter"
+          },
+          "summary": "Microsoft AI 最新语音转写模型 MAI-Transcribe 2.5 已上线 OpenRouter。该模型 6 秒即可转写一小时音频，支持最多 10,000 个关键词偏置以处理产品名、行话和专有名词，定价为每小时音频 $0.10。",
+          "title": "Microsoft AI 语音转写模型 MAI-Transcribe 2.5 上线 OpenRouter"
+        },
+        "title": "OpenRouter上架MAI-Transcribe 2.5模型"
+      },
+      {
+        "factId": "fmskmZOA4iGg",
+        "firstReportAt": "2026-12-03T17:06:13.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "x34nlw8e6fzhdtkn001m4kotj",
+          "publishedAt": "2026-12-03T17:06:13.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-artificialanlys",
+            "name": "Artificial Analysis"
+          },
+          "summary": "Artificial Analysis 评测称 Microsoft AI 新发布的非流式语音转文本模型 MAI-Transcribe-2.5 是其所测最准确的 Speech to Text API 之一，在 AA-WER Index 上词错率为 1.95%。价格为每小时音频 $0.10（每 1,000 分钟 $1.67），与 MAI-Transcribe-2 相同。",
+          "title": "Microsoft AI 发布 MAI-Transcribe-2.5 语音转文本模型，词错率 1.95%"
+        },
+        "title": "Artificial Analysis公布MAI-Transcribe-2.5语音转文字模型评测结果"
+      },
+      {
+        "factId": "f9kvTqTtOTlg",
+        "firstReportAt": "2026-12-03T16:59:08.000Z",
+        "reportCount": 6,
+        "representative": {
+          "id": "p9wcv8c5kykn1w3ua1xu01ij0",
+          "publishedAt": "2026-12-03T17:02:08.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-microsoft-ai-blog",
+            "name": "Microsoft AI：官方博客"
+          },
+          "summary": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，支持 65 种语言、最多 10,000 个关键词偏置，价格 $0.10 每小时音频，一小时音频可在 6 秒内转写完成。",
+          "title": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言"
+        },
+        "title": "微软发布 MAI Transcribe 2.5 语音识别模型"
+      },
+      {
+        "factId": "fKlKIY1AFKZk",
+        "firstReportAt": "2026-12-03T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "u9swrdsw6n6zkbesvy6wimthe",
+          "publishedAt": "2026-12-03T00:00:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "rss-vercel-ai-blog",
+            "name": "Vercel AI 动态"
+          },
+          "summary": "Vercel 宣布 Microsoft AI 的 MAI-Transcribe-2.5 已上线 AI Gateway，用于录制音频转写，一小时音频可在 6 秒内处理完成，支持 65 种语言、说话人分离和每请求最多 10,000 个自定义关键词。",
+          "title": "Vercel AI Gateway 上线 Microsoft MAI-Transcribe-2.5 语音转写模型"
+        },
+        "title": "MAI-Transcribe-2.5 上线 AI Gateway"
+      }
+    ],
+    "digest": "微软发布语音识别模型 MAI Transcribe 2.5，已通过 Microsoft Foundry、OpenRouter 和 Vercel AI Gateway 提供录制音频转写，定价为每小时音频 0.10 美元；微软称这是标准价，并非发布促销价。Vercel 称，AI Gateway 按供应商价格原价计费，不对推理收取平台费，自带密钥（BYOK）请求同样适用。\n\n微软称，该模型覆盖 65 种语言（上一代为 60 种），支持每请求最多 10,000 个关键词偏置，一小时音频可在 6 秒内转写完成，词错率比 MAI Transcribe 2 降低 23%，复杂会议场景的词级说话人分离错误率低 66%。微软 AI CEO Mustafa Suleyman 称，该模型在 FLEURS 64 种语言基准（平均词错误率 4.5%）和 David AI 排行榜上排名第一，在嘈杂、带口音的 WildASR 上错误率最低，速度比 Gemini 3.5 Transcribe 快 3.7 倍。\n\n第三方评测机构 Artificial Analysis 称，该模型在 AA-WER Index 上词错率为 1.95%，是其测试中最准确的语音转文字 API 之一。上述语言覆盖、关键词上限、转写速度和榜单排名均为微软、Vercel 与 Artificial Analysis 的说法。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "微软"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/microsoft"
+      },
+      {
+        "text": "发布语音识别模型 MAI Transcribe 2.5，已通过 Microsoft Foundry、"
+      },
+      {
+        "children": [
+          {
+            "text": "OpenRouter"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openrouter"
+      },
+      {
+        "text": " 和 Vercel AI Gateway 提供录制音频转写，定价为每小时音频 0.10 美元；微软称这是标准价，并非发布促销价。Vercel 称，AI Gateway 按供应商价格原价计费，不对推理收取平台费，自带密钥（BYOK）请求同样适用。\n\n微软称，该模型覆盖 65 种语言（上一代为 60 种），支持每请求最多 10,000 个关键词偏置，一小时音频可在 6 秒内转写完成，词错率比 MAI Transcribe 2 降低 23%，复杂会议场景的词级说话人分离错误率低 66%。微软 AI CEO Mustafa Suleyman 称，该模型在 FLEURS 64 种语言基准（平均词错误率 4.5%）和 David AI 排行榜上排名第一，在嘈杂、带口音的 WildASR 上错误率最低，速度比 Gemini 3.5 Transcribe 快 3.7 倍。\n\n第三方评测机构 Artificial Analysis 称，该模型在 AA-WER Index 上词错率为 1.95%，是其测试中最准确的语音转文字 API 之一。上述语言覆盖、关键词上限、转写速度和榜单排名均为微软、Vercel 与 Artificial Analysis 的说法。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T07:32:40.906Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-03T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 45,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 53.5,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 52,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 50.5,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 49.1,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 47.7,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 46.3,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 45,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 43.7,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 42.5,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 41.3,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.1,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 39,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 77.8,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 75.6,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 73.4,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 71.3,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 69.3,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 67.3,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 65.4,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 63.6,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 61.7,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 60,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 58.3,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 56.6,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 55,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 53.4,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 51.9,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 50.4,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 49,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 45.1,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 43.8,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 42.6,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 41.4,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 40.2,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 39,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 37.9,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 36.9,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 35.8,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 34.8,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 33.8,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 32.8,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 31.9,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 31,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 30.1,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 29.3,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 28.4,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 27.6,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 17.1,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 14.1,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 13.7,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 13.3,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.9,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.6,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.2,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.9,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.5,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.2,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 10.9,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 10.6,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 10.3,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 4
+      }
+    ],
+    "latest": "微软发布 MAI Transcribe 2.5，1 小时音频不到 6 秒转完",
+    "latestAt": "2026-12-04T06:59:21.830Z",
+    "latestReport": {
+      "id": "db13dchskna25mgfjmt821vho"
+    },
+    "mentions": [
+      {
+        "href": "/topics/microsoft",
+        "names": [
+          "微软",
+          "Microsoft"
+        ]
+      },
+      {
+        "href": "/topics/openrouter",
+        "names": [
+          "OpenRouter"
+        ]
+      },
+      {
+        "href": "/topics/google",
+        "names": [
+          "Gemini"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "p9wcv8c5kykn1w3ua1xu01ij0",
+        "publishedAt": "2026-12-03T17:02:08.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-microsoft-ai-blog",
+          "name": "Microsoft AI：官方博客"
+        },
+        "summary": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，支持 65 种语言、最多 10,000 个关键词偏置，价格 $0.10 每小时音频，一小时音频可在 6 秒内转写完成。",
+        "title": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言"
+      },
+      {
+        "id": "u9swrdsw6n6zkbesvy6wimthe",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "Vercel 宣布 Microsoft AI 的 MAI-Transcribe-2.5 已上线 AI Gateway，用于录制音频转写，一小时音频可在 6 秒内处理完成，支持 65 种语言、说话人分离和每请求最多 10,000 个自定义关键词。",
+        "title": "Vercel AI Gateway 上线 Microsoft MAI-Transcribe-2.5 语音转写模型"
+      }
+    ],
+    "publicId": "6436bde0-ec4f-4daa-b4d9-c5050b2730b4",
+    "related": [],
+    "reportCount": 14,
+    "sourceCount": 7,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "db13dchskna25mgfjmt821vho",
+        "publishedAt": "2026-12-04T06:59:21.830Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "微软于 12 月 3 日发布语音识别模型 MAI Transcribe 2.5，称转录 1 小时音频不到 6 秒，定价每小时音频 0.10 美元，已上线 Microsoft Foundry、OpenRouter、Microsoft Labs 及 Vercel 等平台。",
+        "title": "微软发布 MAI Transcribe 2.5，1 小时音频不到 6 秒转完"
+      },
+      {
+        "id": "iennpqzwmhgrgqzblwyt24nce",
+        "publishedAt": "2026-12-03T17:16:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-microsoftai",
+          "name": "Microsoft AI"
+        },
+        "summary": "@withdavidai @ArtificialAnlys MAI Transcribe 2.5 现已在 Microsoft Foundry、@OpenRouterAI 和 @vercel 上线，价格为每音频小时 $0.10。这是我们的标准价格，不是发布促销价。立即开始：https://msft.it/6014xuu9E",
+        "title": "MAI Transcribe 2.5 登陆 Foundry 等平台"
+      },
+      {
+        "id": "qi8mmeaq583v5iq9a9bz96fom",
+        "publishedAt": "2026-12-03T17:15:59.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-microsoftai",
+          "name": "Microsoft AI"
+        },
+        "summary": "@withdavidai @ArtificialAnlys 相比 MAI Transcribe 2 有哪些新变化：词错率降低 23%，每次请求最多支持 10,000 个关键词（比大多数竞品多 10 倍），支持 65 种语言（此前为 60 种），并改进了词级时间戳。",
+        "title": "MAI Transcribe 2 升级：词错率降 23%"
+      },
+      {
+        "id": "vq336gvjbo0d6mqh1ng5pbsvw",
+        "publishedAt": "2026-12-03T17:15:58.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-microsoftai",
+          "name": "Microsoft AI"
+        },
+        "summary": "也很快。它位于 @ArtificialAnlys 准确率-延迟帕累托前沿上，运行速度比 Gemini 3.5 Transcribe 快 3.7 倍，比 Scribe v3 快 7.5 倍，比 GPT-Transcribe 快 8.7 倍。",
+        "title": "Microsoft 语音模型速度领先对比"
+      },
+      {
+        "id": "hw1erk5ntxbs9ee0bj6lojznn",
+        "publishedAt": "2026-12-03T17:15:57.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-microsoftai",
+          "name": "Microsoft AI"
+        },
+        "summary": "@withdavidai 专为嘈杂的真实世界音频打造：在干净基准上看似近乎完美的模型，面对噪声和口音仍可能吃力。在旨在暴露这些失败的 WildASR 上，MAI Transcribe 2.5 在所有测试模型中错误率最低。",
+        "title": "MAI Transcribe 2.5 在 WildASR 错误率最低"
+      },
+      {
+        "id": "u52y0j078bkmgg6lpv1ypc7qa",
+        "publishedAt": "2026-12-03T17:15:56.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-microsoftai",
+          "name": "Microsoft AI"
+        },
+        "summary": "@withdavidai 知道谁说了什么：在 @withdavidai 排行榜上，它在说话人归属转录准确率（cpWER）上排名第一，并且是说话人分离准确率（DER）排名第一的专有模型。在复杂会议场景中，其词级说话人分离错误率比 MAI Transcribe 2 低 66%。",
+        "title": "MAI 转录模型在说话人识别榜单登顶"
+      },
+      {
+        "id": "jhrso4obmkxbdk6dd7jks37hg",
+        "publishedAt": "2026-12-03T17:15:55.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-microsoftai",
+          "name": "Microsoft AI"
+        },
+        "summary": "跨语言最准确：在 @withdavidai 的独立排行榜上排名第 1，基于 21 种语言的真实、无脚本对话。并在覆盖 64 种语言的 FLEURS 上排名第 1（平均词错误率 4.5%），领先于 Scribe v3、Gemini 3.5 Transcribe 和 GPT-Transcribe。",
+        "title": "Microsoft 语音识别多语言榜单登顶"
+      },
+      {
+        "id": "hrl2tapdxay86wqlo5ushtsh8",
+        "publishedAt": "2026-12-03T17:15:52.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-microsoftai",
+          "name": "Microsoft AI"
+        },
+        "summary": "Microsoft AI 官方宣布 MAI Transcribe 2.5 升级，多语言转写更准确、说话人分离更好，1 小时音频可在 6 秒内处理完，支持最多 10,000 个关键词，价格维持 $0.10/小时不变。官方附上了对比视频和链接。",
+        "title": "Microsoft 发布 MAI Transcribe 2.5 多语言转写模型升级"
+      },
+      {
+        "id": "steg61y0z4s3yej22yoygitnf",
+        "publishedAt": "2026-12-03T17:08:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openrouter",
+          "name": "OpenRouter"
+        },
+        "summary": "它在各方面都优于 MAI-Transcribe 2：速度提升 2 倍，支持 65 种语言并具备自动检测和语码转换能力，说话人分离错误减少 66%，提供词级时间戳，以及干净或逐字转录。\n\n试用：https://openrouter.ai/microsoft/mai-transcribe-2.5\nMicrosoft 博客：https://microsoft.ai/news/mai-transcribe-2-5",
+        "title": "MAI-Transcribe 2.5 全面升级"
+      },
+      {
+        "id": "jnoz1a78v6v36cbl91j7ieghe",
+        "publishedAt": "2026-12-03T17:07:57.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openrouter",
+          "name": "OpenRouter"
+        },
+        "summary": "Microsoft AI 最新语音转写模型 MAI-Transcribe 2.5 已上线 OpenRouter。该模型 6 秒即可转写一小时音频，支持最多 10,000 个关键词偏置以处理产品名、行话和专有名词，定价为每小时音频 $0.10。",
+        "title": "Microsoft AI 语音转写模型 MAI-Transcribe 2.5 上线 OpenRouter"
+      },
+      {
+        "id": "x34nlw8e6fzhdtkn001m4kotj",
+        "publishedAt": "2026-12-03T17:06:13.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-artificialanlys",
+          "name": "Artificial Analysis"
+        },
+        "summary": "Artificial Analysis 评测称 Microsoft AI 新发布的非流式语音转文本模型 MAI-Transcribe-2.5 是其所测最准确的 Speech to Text API 之一，在 AA-WER Index 上词错率为 1.95%。价格为每小时音频 $0.10（每 1,000 分钟 $1.67），与 MAI-Transcribe-2 相同。",
+        "title": "Microsoft AI 发布 MAI-Transcribe-2.5 语音转文本模型，词错率 1.95%"
+      },
+      {
+        "id": "p9wcv8c5kykn1w3ua1xu01ij0",
+        "publishedAt": "2026-12-03T17:02:08.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-microsoft-ai-blog",
+          "name": "Microsoft AI：官方博客"
+        },
+        "summary": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，支持 65 种语言、最多 10,000 个关键词偏置，价格 $0.10 每小时音频，一小时音频可在 6 秒内转写完成。",
+        "title": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言"
+      },
+      {
+        "id": "wzem719juf44ohnrt3jdz4pxo",
+        "publishedAt": "2026-12-03T16:59:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-mustafasuleyman",
+          "name": "Mustafa Suleyman"
+        },
+        "summary": "Microsoft AI CEO Mustafa Suleyman 宣布推出 MAI Transcribe 2.5，称其在 FLEURS 64 种语言和 David AI 排行榜上排名第一，嘈杂和带口音音频表现第一。",
+        "title": "Microsoft 发布 MAI Transcribe 2.5 转写模型"
+      },
+      {
+        "id": "u9swrdsw6n6zkbesvy6wimthe",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "Vercel 宣布 Microsoft AI 的 MAI-Transcribe-2.5 已上线 AI Gateway，用于录制音频转写，一小时音频可在 6 秒内处理完成，支持 65 种语言、说话人分离和每请求最多 10,000 个自定义关键词。",
+        "title": "Vercel AI Gateway 上线 Microsoft MAI-Transcribe-2.5 语音转写模型"
+      }
+    ],
+    "title": "微软发布 MAI Transcribe 2.5，多平台上线",
+    "topics": [
+      {
+        "name": "语音与音频",
+        "slug": "voice"
+      },
+      {
+        "name": "Microsoft / Copilot",
+        "slug": "microsoft"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "OpenRouter",
+        "slug": "openrouter"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "微软发布 MAI Transcribe 2.5，多平台上线"
+}

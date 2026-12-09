@@ -1,0 +1,1291 @@
+{
+  "id": "aihot-7725a22c-7e48-4d81-a01f-683363dd2322",
+  "overview": "OpenAI 由 Sam Altman 和 Greg Brockman 联署发文，提出两条超级智能管控原则：对超级智能相对人类的智能水平设可演进的上限，以及跨越能力阈值前须先证明具备足够防护措施。OpenAI 称 perplexity 结合其他评估是建立能力阈值标准最有希望的基础，并宣布将公开其 perplexity 进展；文章呼吁各前沿实验室共同制定共享安全标准。TechCrunch 指出，该文发表于 Anthropic CEO Dario Amodei 提出 AI 前沿限速立法提案数小时后，但未提及政府参与，也未给出任何执行机制。\n\nAnthropic 联合创始人兼首席科学官 Jared Kaplan 随后回应 OpenAI 首席科学家 Jakub Pachocki 以预训练损失作为前沿限速度量的倡议，公开 Claude 历代预训练损失曲线与内部 AECI 数据，并指出损失指标存在三个缺陷，认为单靠损失曲线难以遏制前沿 AI 风险。Pachocki 公开致谢，称将继续共同推进共享安全标准。\n\nRohan Paul 援引数据称，2026 年两家实验室的损失曲线均大幅下弯：OpenAI 约 12 个月内从约 90% 降到 77%，Anthropic 从约 84% 降到 75.5%，与 METR 关于损失下降速度加快 4 到 10 倍的估计相符。Sam Altman 另在 a16z 视频中称，社会应限制模型智能相对人类的上限，以便人类仍能理解并控制 AI；他还表示对开启完全 RSI 后人们不会出事信心不高，主张对 RSI 推进的速度和范围设共同限制。",
+  "reports": [
+    {
+      "articleId": "aihot-item-l44mowv9iw24yreaq48n5veh6",
+      "id": "l44mowv9iw24yreaq48n5veh6",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2129666841899634727",
+      "publishedAt": "2026-12-06T19:58:37.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/l44mowv9iw24yreaq48n5veh6",
+      "summary": "Sam Altman 表示，对“按下完全 RSI（递归自我改进）按钮后人们不会出事”的信心区间并不高。他认为需要对 RSI 允许推进的速度和范围设立共同限制。完整视频发布在 a16z YouTube 频道。",
+      "title": "Sam Altman 称对开启完全 RSI 不太有信心，主张设立共同限制"
+    },
+    {
+      "articleId": "aihot-item-efhr65y9a6a3i9tvdcvu2od8i",
+      "id": "efhr65y9a6a3i9tvdcvu2od8i",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2129663768758235355",
+      "publishedAt": "2026-12-06T19:46:24.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/efhr65y9a6a3i9tvdcvu2od8i",
+      "summary": "Sam Altman 希望对 AI 比人类聪明多少设定限制\n\n“我们之所以开始讨论这个问题，我认为我们会希望社会对模型的智能相对于人类能有多高设定一个限制，是为了我们仍然能够理解正在发生的事情，并对未来做出良好的预测。我们无法完全理解的事物，可能也更难被我们控制。”\n\n----\n完整视频见“a16z”YouTube 频道，（链接在评论中）",
+      "title": "Sam Altman 呼吁限制 AI 智能上限"
+    },
+    {
+      "articleId": "aihot-item-uqi9bwlonzckluinxe3930ix5",
+      "id": "uqi9bwlonzckluinxe3930ix5",
+      "originalUrl": "https://x.com/merettm/status/2129282439050830031",
+      "publishedAt": "2026-12-05T18:31:08.000Z",
+      "sourceName": "Jakub Pachocki",
+      "sourceUrl": "https://aihot.news/items/uqi9bwlonzckluinxe3930ix5",
+      "summary": "感谢Jared和@AnthropicAI这篇深思熟虑的文章。让我们继续努力，共同推进共享的安全标准。",
+      "title": "OpenAI与Anthropic共推安全标准"
+    },
+    {
+      "articleId": "aihot-item-bhh552tnu5iws1tktb2ondtpg",
+      "id": "bhh552tnu5iws1tktb2ondtpg",
+      "originalUrl": "https://the-decoder.com/rival-ai-labs-anthropic-and-openai-are-working-together-to-figure-out-when-new-models-become-too-powerful-too-fast/",
+      "publishedAt": "2026-12-05T13:32:45.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/bhh552tnu5iws1tktb2ondtpg",
+      "summary": "Anthropic 继 OpenAI 之后首次公开其内部预训练损失曲线，由联合创始人兼首席科学家 Jared Kaplan 在博客文章中发布，两家实验室正讨论为越来越强大的 AI 模型设定共同限制。该指标衡量模型对预训练中未见过的代码的下一个 token 的预测能力，Anthropic 同时警告不要仅用这一指标衡量进展。",
+      "title": "Anthropic 首次公开预训练损失曲线，提醒勿单独用它衡量模型能力"
+    },
+    {
+      "articleId": "aihot-item-tpcry5pb2jm4nu8knltu1jm7y",
+      "id": "tpcry5pb2jm4nu8knltu1jm7y",
+      "originalUrl": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
+      "publishedAt": "2026-12-05T02:53:58.000Z",
+      "sourceName": "Latent Space",
+      "sourceUrl": "https://aihot.news/items/tpcry5pb2jm4nu8knltu1jm7y",
+      "summary": "Anthropic 公布从 Claude 1 到三款未发布内部模型的预训练损失曲线，成为继 OpenAI 和 MAI 之后又一家公开该指标的实验室。由于 Anthropic 使用自家代码库而非 OpenAI 测试集，两条曲线无法直接同尺度比较，但双方称\"足够接近\"。",
+      "title": "Anthropic 公布从 Claude 1 到三款未发布内部模型的预训练损失曲线"
+    },
+    {
+      "articleId": "aihot-item-usq146fq9wsf3i1cayb71sb34",
+      "id": "usq146fq9wsf3i1cayb71sb34",
+      "originalUrl": "https://www.ithome.com/1/037/338.htm",
+      "publishedAt": "2026-12-05T00:00:51.187Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/usq146fq9wsf3i1cayb71sb34",
+      "summary": "当地时间 12 月 4 日，Anthropic 联合创始人兼首席科学官 Jared Kaplan 公开 Claude 历代预训练损失曲线，回应 OpenAI 首席科学家 Jakub Pachocki 将预训练损失作为行业速度上限的倡议，并认可其分享内部训练数据的做法。",
+      "title": "Anthropic 回应 OpenAI 预训练损失限速倡议：单靠损失曲线难以遏制前沿 AI 风险"
+    },
+    {
+      "articleId": "aihot-item-dmsk2sqi98genljd8j8b1m5q9",
+      "id": "dmsk2sqi98genljd8j8b1m5q9",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2128958960090882067",
+      "publishedAt": "2026-12-04T21:05:44.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/dmsk2sqi98genljd8j8b1m5q9",
+      "summary": "Anthropic 公开其预训练 loss 曲线，继 OpenAI 的 merettm 之后由首席科学官 Jared Kaplan 分享，并附上 loss 作为前沿节奏衡量指标利弊的讨论链接。作者指出 2026 年两条曲线大幅下弯，OpenAI 约 12 个月内从约 90% 降到 77%，Anthropic 从约 84% 降到 75.5%，符合 METR 关于 loss 现在下降速度快 4 到 10 倍的估计，也解释了 loss 限制争论为何在此时出现。",
+      "title": "Anthropic 公开预训练 loss 曲线，2026 年两家实验室 loss 陡降"
+    },
+    {
+      "articleId": "aihot-item-bhbfh9z62hy6gnf9crpexnfig",
+      "id": "bhbfh9z62hy6gnf9crpexnfig",
+      "originalUrl": "https://x.com/AnthropicAI/status/2128932614069444731",
+      "publishedAt": "2026-12-04T19:21:03.000Z",
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://aihot.news/items/bhbfh9z62hy6gnf9crpexnfig",
+      "summary": "OpenAI 的 @merettm 最近分享了他们模型的预训练损失趋势。现在，我们的首席科学官 Jared Kaplan 来分享我们的。\n\nJared 还讨论了用损失来衡量前沿进展节奏的优缺点：https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "title": "Anthropic 分享模型预训练损失趋势"
+    },
+    {
+      "articleId": "aihot-item-gy26m1p5q53urk3m8f1sef2oy",
+      "id": "gy26m1p5q53urk3m8f1sef2oy",
+      "originalUrl": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "publishedAt": "2026-12-03T16:00:00.000Z",
+      "sourceName": "Anthropic：Research",
+      "sourceUrl": "https://aihot.news/items/gy26m1p5q53urk3m8f1sef2oy",
+      "summary": "Anthropic 联合创始人 Jared Kaplan 回应 OpenAI 首席科学家 Jakub Pachocki 以预训练损失作为前沿限速度量的提案，并公开 Anthropic 自家的预训练损失曲线与内部 AECI 数据。",
+      "title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷"
+    },
+    {
+      "articleId": "aihot-item-e8bxffb0wu0rlxllo1g0army2",
+      "id": "e8bxffb0wu0rlxllo1g0army2",
+      "originalUrl": "https://www.ithome.com/1/034/759.htm",
+      "publishedAt": "2026-11-30T22:45:15.250Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/e8bxffb0wu0rlxllo1g0army2",
+      "summary": "在 Dario Amodei 提出前沿 AI 发展节奏立法方案数小时后，OpenAI 的 Sam Altman 与 Greg Brockman 发布基调相近的博客，提议针对超级智能设置动态智能上限，并要求企业按能力阈值证明安全保障。",
+      "title": "继 Anthropic 之后，OpenAI 奥尔特曼与布罗克曼呼吁为超级智能设动态上限"
+    },
+    {
+      "articleId": "aihot-item-xm9vq3vv0n0qtm81dp3pp6ch5",
+      "id": "xm9vq3vv0n0qtm81dp3pp6ch5",
+      "originalUrl": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+      "publishedAt": "2026-11-30T21:17:40.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/xm9vq3vv0n0qtm81dp3pp6ch5",
+      "summary": "在 Anthropic CEO Dario Amodei 发布 AI 前沿限速立法提案数小时后，OpenAI CEO Sam Altman 与总裁 Greg Brockman 发博文提出应随安全、安保与对齐技术信心的提升而动态调整超智能相对人类的能力上限，但未提及政府参与，也未给出任何执行机制。",
+      "title": "OpenAI 发文呼应 Anthropic 的 AI 限速主张，但缺少执行细节"
+    },
+    {
+      "articleId": "aihot-item-yr6yq8wn1emu0c1st93kz86f8",
+      "id": "yr6yq8wn1emu0c1st93kz86f8",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2127493733784678567",
+      "publishedAt": "2026-11-30T20:03:27.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/yr6yq8wn1emu0c1st93kz86f8",
+      "summary": "OpenAI 发文提议对超级智能相对人类的智能水平设置可随时间演进的限制，理由是即使 AI 完全对齐，远超人类理解的存在也可能超出控制。文章提出两条原则，包括跨过能力阈值需证明已有足够保障措施，并表示目前认为 perplexity 作为最接近模型 IQ 的近似、配合其他评估，是建立共享能力阈值标准最有希望的依据，首个阈值的_criteria 应聚焦可监控性。",
+      "title": "OpenAI 提议为超级智能相对人类的智能水平设限"
+    },
+    {
+      "articleId": "aihot-item-jtfes48bw14lpdepsjibd3ym2",
+      "id": "jtfes48bw14lpdepsjibd3ym2",
+      "originalUrl": "https://the-decoder.com/openai-would-rather-have-no-superintelligence-than-one-that-takes-control-from-humanity/",
+      "publishedAt": "2026-11-30T19:38:08.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/jtfes48bw14lpdepsjibd3ym2",
+      "summary": "OpenAI 由 Sam Altman 和 Greg Brockman 联署发文，呼吁为超级智能开发建立共享标准，提出两项核心原则：对超越人类智能的程度设置可调整上限，以及跨过能力阈值需证明具备足够防护措施。",
+      "title": "OpenAI 提议共享超级智能开发标准，宁可不建也不失控"
+    },
+    {
+      "articleId": "aihot-item-w447fc8x15ybxyh745b5h0ajy",
+      "id": "w447fc8x15ybxyh745b5h0ajy",
+      "originalUrl": "https://x.com/sama/status/2127475421830852976",
+      "publishedAt": "2026-11-30T18:50:41.000Z",
+      "sourceName": "Sam Altman",
+      "sourceUrl": "https://aihot.news/items/w447fc8x15ybxyh745b5h0ajy",
+      "summary": "Sam Altman 提出需要对超级智能相对于人类的智能水平设置限制，随着安全措施可信度和人类能力提升，限制可逐步放宽。",
+      "title": "Sam Altman 提出应限制超级智能相对人类的智能上限"
+    },
+    {
+      "articleId": "aihot-item-ghmz5rqim6r7rb5azoncsog40",
+      "id": "ghmz5rqim6r7rb5azoncsog40",
+      "originalUrl": "https://x.com/OpenAI/status/2127474840118702200",
+      "publishedAt": "2026-11-30T18:48:23.000Z",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://aihot.news/items/ghmz5rqim6r7rb5azoncsog40",
+      "summary": "人类必须掌控未来。\n\n我们相信 AI 应当拓展人类潜能，而非削弱人的能动性。这一信念既是我们持续构建更智能 AI 的理由，也是我们为超级智能设定边界的理由。\n\n我们提出两项原则，以帮助规划这条道路：\n\nhttps://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "title": "OpenAI 提出超级智能管控两原则"
+    },
+    {
+      "articleId": "aihot-item-qdmhsk2dec03w36xo2kcm44ks",
+      "id": "qdmhsk2dec03w36xo2kcm44ks",
+      "originalUrl": "https://x.com/gdb/status/2127474022829216009",
+      "publishedAt": "2026-11-30T18:45:08.000Z",
+      "sourceName": "Greg Brockman",
+      "sourceUrl": "https://aihot.news/items/qdmhsk2dec03w36xo2kcm44ks",
+      "summary": "OpenAI 总裁 Greg Brockman 表示，随着 AI 模型变强，业界对安全、安保与对齐需要共享标准的共识正在增长。他额外提出一项标准：应对超级智能相对人类的智能程度设演进式限制，认为如何确定超级智能应超越人类智能多少是本时代最重大的问题之一，并称 AI 应最大化人类赋能、确保人类掌控未来，这也是既继续开发更强 AI 又对超级智能设深思限制的理由。",
+      "title": "OpenAI 的 Greg Brockman 提议对超级智能相对人类的智能程度设定演进式上限"
+    },
+    {
+      "articleId": "aihot-item-yyd2gojnyx854l0x6zjzmgrq4",
+      "id": "yyd2gojnyx854l0x6zjzmgrq4",
+      "originalUrl": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "sourceName": "OpenAI 官网动态",
+      "sourceUrl": "https://aihot.news/items/yyd2gojnyx854l0x6zjzmgrq4",
+      "summary": "OpenAI 发文阐述核心立场，即 AI 应最大化人类赋能、确保人类掌控未来，并呼吁各前沿实验室共同制定超级智能的共享安全标准。文章提出两条原则：对超级智能相对人类智能的水平设可演进的上限，以及跨越能力阈值需先证明具备足够防护措施；OpenAI 认为 perplexity 结合其他评估是建立能力阈值标准的最有希望的基础，并宣布将公开其 perplexity 进展。",
+      "title": "OpenAI 提出超级智能控制原则：人必须掌握未来"
+    }
+  ],
+  "sourceObservedAt": 1796797738.2199438,
+  "sourceUrl": "https://aihot.news/story/7725a22c-7e48-4d81-a01f-683363dd2322",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fmHoYxkvk9r0",
+        "firstReportAt": "2026-12-06T19:46:24.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "l44mowv9iw24yreaq48n5veh6",
+          "publishedAt": "2026-12-06T19:58:37.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-rohanpaulai",
+            "name": "Rohan Paul"
+          },
+          "summary": "Sam Altman 表示，对“按下完全 RSI（递归自我改进）按钮后人们不会出事”的信心区间并不高。他认为需要对 RSI 允许推进的速度和范围设立共同限制。完整视频发布在 a16z YouTube 频道。",
+          "title": "Sam Altman 称对开启完全 RSI 不太有信心，主张设立共同限制"
+        },
+        "title": "Sam Altman 呼吁限制 AI 智能上限"
+      },
+      {
+        "factId": "fSMj6WuXIfqk",
+        "firstReportAt": "2026-12-05T18:31:08.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "uqi9bwlonzckluinxe3930ix5",
+          "publishedAt": "2026-12-05T18:31:08.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-jakub-pachocki",
+            "name": "Jakub Pachocki"
+          },
+          "summary": "感谢Jared和@AnthropicAI这篇深思熟虑的文章。让我们继续努力，共同推进共享的安全标准。",
+          "title": "OpenAI与Anthropic共推安全标准"
+        },
+        "title": "OpenAI首席科学家回应Anthropic关于前沿模型能力度量的讨论"
+      },
+      {
+        "factId": "ftZMRDjtkP8E",
+        "firstReportAt": "2026-12-03T16:00:00.000Z",
+        "reportCount": 5,
+        "representative": {
+          "id": "gy26m1p5q53urk3m8f1sef2oy",
+          "publishedAt": "2026-12-03T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-anthropic-research",
+            "name": "Anthropic：Research"
+          },
+          "summary": "Anthropic 联合创始人 Jared Kaplan 回应 OpenAI 首席科学家 Jakub Pachocki 以预训练损失作为前沿限速度量的提案，并公开 Anthropic 自家的预训练损失曲线与内部 AECI 数据。",
+          "title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷"
+        },
+        "title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷"
+      },
+      {
+        "factId": "fKbqfyuV8iHA",
+        "firstReportAt": "2026-11-30T18:50:41.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "w447fc8x15ybxyh745b5h0ajy",
+          "publishedAt": "2026-11-30T18:50:41.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-sama",
+            "name": "Sam Altman"
+          },
+          "summary": "Sam Altman 提出需要对超级智能相对于人类的智能水平设置限制，随着安全措施可信度和人类能力提升，限制可逐步放宽。",
+          "title": "Sam Altman 提出应限制超级智能相对人类的智能上限"
+        },
+        "title": "Sam Altman 提出应限制超级智能相对人类的智能上限"
+      },
+      {
+        "factId": "fL2ZRFRz0IIY",
+        "firstReportAt": "2026-11-30T18:45:08.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "qdmhsk2dec03w36xo2kcm44ks",
+          "publishedAt": "2026-11-30T18:45:08.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-gdb",
+            "name": "Greg Brockman"
+          },
+          "summary": "OpenAI 总裁 Greg Brockman 表示，随着 AI 模型变强，业界对安全、安保与对齐需要共享标准的共识正在增长。他额外提出一项标准：应对超级智能相对人类的智能程度设演进式限制，认为如何确定超级智能应超越人类智能多少是本时代最重大的问题之一，并称 AI 应最大化人类赋能、确保人类掌控未来，这也是既继续开发更强 AI 又对超级智能设深思限制的理由。",
+          "title": "OpenAI 的 Greg Brockman 提议对超级智能相对人类的智能程度设定演进式上限"
+        },
+        "title": "OpenAI 的 Greg Brockman 提议对超级智能相对人类的智能程度设定演进式上限"
+      },
+      {
+        "factId": "frTfV6VgfGOA",
+        "firstReportAt": "2026-11-30T00:00:00.000Z",
+        "reportCount": 5,
+        "representative": {
+          "id": "yyd2gojnyx854l0x6zjzmgrq4",
+          "publishedAt": "2026-11-30T00:00:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "rss-openai-news",
+            "name": "OpenAI 官网动态"
+          },
+          "summary": "OpenAI 发文阐述核心立场，即 AI 应最大化人类赋能、确保人类掌控未来，并呼吁各前沿实验室共同制定超级智能的共享安全标准。文章提出两条原则：对超级智能相对人类智能的水平设可演进的上限，以及跨越能力阈值需先证明具备足够防护措施；OpenAI 认为 perplexity 结合其他评估是建立能力阈值标准的最有希望的基础，并宣布将公开其 perplexity 进展。",
+          "title": "OpenAI 提出超级智能控制原则：人必须掌握未来"
+        },
+        "title": "OpenAI 提出超级智能管控两原则"
+      }
+    ],
+    "digest": "OpenAI 由 Sam Altman 和 Greg Brockman 联署发文，提出两条超级智能管控原则：对超级智能相对人类的智能水平设可演进的上限，以及跨越能力阈值前须先证明具备足够防护措施。OpenAI 称 perplexity 结合其他评估是建立能力阈值标准最有希望的基础，并宣布将公开其 perplexity 进展；文章呼吁各前沿实验室共同制定共享安全标准。TechCrunch 指出，该文发表于 Anthropic CEO Dario Amodei 提出 AI 前沿限速立法提案数小时后，但未提及政府参与，也未给出任何执行机制。\n\nAnthropic 联合创始人兼首席科学官 Jared Kaplan 随后回应 OpenAI 首席科学家 Jakub Pachocki 以预训练损失作为前沿限速度量的倡议，公开 Claude 历代预训练损失曲线与内部 AECI 数据，并指出损失指标存在三个缺陷，认为单靠损失曲线难以遏制前沿 AI 风险。Pachocki 公开致谢，称将继续共同推进共享安全标准。\n\nRohan Paul 援引数据称，2026 年两家实验室的损失曲线均大幅下弯：OpenAI 约 12 个月内从约 90% 降到 77%，Anthropic 从约 84% 降到 75.5%，与 METR 关于损失下降速度加快 4 到 10 倍的估计相符。Sam Altman 另在 a16z 视频中称，社会应限制模型智能相对人类的上限，以便人类仍能理解并控制 AI；他还表示对开启完全 RSI 后人们不会出事信心不高，主张对 RSI 推进的速度和范围设共同限制。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": " 由 Sam Altman 和 Greg Brockman 联署发文，提出两条超级智能管控原则：对超级智能相对人类的智能水平设可演进的上限，以及跨越能力阈值前须先证明具备足够防护措施。OpenAI 称 perplexity 结合其他评估是建立能力阈值标准最有希望的基础，并宣布将公开其 perplexity 进展；文章呼吁各前沿实验室共同制定共享安全标准。TechCrunch 指出，该文发表于 Anthropic CEO Dario Amodei 提出 AI 前沿限速立法提案数小时后，但未提及政府参与，也未给出任何执行机制。\n\n"
+      },
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 联合创始人兼首席科学官 Jared Kaplan 随后回应 OpenAI 首席科学家 Jakub Pachocki 以预训练损失作为前沿限速度量的倡议，公开 Claude 历代预训练损失曲线与内部 AECI 数据，并指出损失指标存在三个缺陷，认为单靠损失曲线难以遏制前沿 AI 风险。Pachocki 公开致谢，称将继续共同推进共享安全标准。\n\nRohan Paul 援引数据称，2026 年两家实验室的损失曲线均大幅下弯：OpenAI 约 12 个月内从约 90% 降到 77%，Anthropic 从约 84% 降到 75.5%，与 METR 关于损失下降速度加快 4 到 10 倍的估计相符。Sam Altman 另在 a16z 视频中称，社会应限制模型智能相对人类的上限，以便人类仍能理解并控制 AI；他还表示对开启完全 RSI 后人们不会出事信心不高，主张对 RSI 推进的速度和范围设共同限制。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-06T20:23:00.666Z",
+    "excerpt": null,
+    "firstReportAt": "2026-11-30T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 84.6,
+        "hour": "2026-12-02T07:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 82.2,
+        "hour": "2026-12-02T08:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 79.8,
+        "hour": "2026-12-02T09:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 77.6,
+        "hour": "2026-12-02T10:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 75.4,
+        "hour": "2026-12-02T11:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 73.2,
+        "hour": "2026-12-02T12:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 71.1,
+        "hour": "2026-12-02T13:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 69.1,
+        "hour": "2026-12-02T14:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 67.1,
+        "hour": "2026-12-02T15:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 65.2,
+        "hour": "2026-12-02T16:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 63.4,
+        "hour": "2026-12-02T17:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 61.6,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 47.3,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 28.8,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 23.1,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 20,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 12,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 59.3,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 87.3,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 94.5,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 101.7,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 109,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 155.2,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 150.7,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 156.4,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 18
+      },
+      {
+        "heat": 151.9,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 18
+      },
+      {
+        "heat": 147.6,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 18
+      },
+      {
+        "heat": 143.4,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 18
+      },
+      {
+        "heat": 139.3,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 18
+      },
+      {
+        "heat": 145.1,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 141,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 146.9,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 172.3,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 167.4,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 162.6,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 167.9,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 163.1,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 158.5,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 154,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 149.6,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 165.1,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 160.4,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 155.9,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 151.4,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 147.1,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 152.7,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 27
+      },
+      {
+        "heat": 158.1,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 153.6,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 149.2,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 145,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 140.9,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 136.8,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 132.9,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 129.2,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 125.5,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 121.9,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 118.4,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 115.1,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 111.8,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 108.6,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 105.5,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 102.5,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 109.5,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 113.8,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 110.6,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 105,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 25
+      },
+      {
+        "heat": 92.1,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 89.5,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 87,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 79.5,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 65,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 63.1,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 58.8,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 57.2,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 55.5,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 63.7,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 61.9,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 57.7,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 56.1,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 52,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 43.1,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 41.9,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 40.7,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 37.1,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 36,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 33,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 27.1,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 26.4,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 25.6,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 24.9,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 24.2,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 21,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 18,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 17.5,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 17,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.5,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.6,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.1,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.7,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.3,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 13.9,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 13.5,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 13.1,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.7,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.4,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Sam Altman 称对开启完全 RSI 不太有信心，主张设立共同限制",
+    "latestAt": "2026-12-06T19:58:37.000Z",
+    "latestReport": {
+      "id": "l44mowv9iw24yreaq48n5veh6"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "gy26m1p5q53urk3m8f1sef2oy",
+        "publishedAt": "2026-12-03T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-research",
+          "name": "Anthropic：Research"
+        },
+        "summary": "Anthropic 联合创始人 Jared Kaplan 回应 OpenAI 首席科学家 Jakub Pachocki 以预训练损失作为前沿限速度量的提案，并公开 Anthropic 自家的预训练损失曲线与内部 AECI 数据。",
+        "title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷"
+      },
+      {
+        "id": "yyd2gojnyx854l0x6zjzmgrq4",
+        "publishedAt": "2026-11-30T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openai-news",
+          "name": "OpenAI 官网动态"
+        },
+        "summary": "OpenAI 发文阐述核心立场，即 AI 应最大化人类赋能、确保人类掌控未来，并呼吁各前沿实验室共同制定超级智能的共享安全标准。文章提出两条原则：对超级智能相对人类智能的水平设可演进的上限，以及跨越能力阈值需先证明具备足够防护措施；OpenAI 认为 perplexity 结合其他评估是建立能力阈值标准的最有希望的基础，并宣布将公开其 perplexity 进展。",
+        "title": "OpenAI 提出超级智能控制原则：人必须掌握未来"
+      }
+    ],
+    "publicId": "7725a22c-7e48-4d81-a01f-683363dd2322",
+    "related": [
+      {
+        "publicId": "c5ab5cf5-6316-4ad6-9d74-f0b378a2b064",
+        "relation": "related",
+        "title": "OpenAI 提议以困惑度设安全上限，Anthropic 质疑"
+      }
+    ],
+    "reportCount": 17,
+    "sourceCount": 12,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "l44mowv9iw24yreaq48n5veh6",
+        "publishedAt": "2026-12-06T19:58:37.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Sam Altman 表示，对“按下完全 RSI（递归自我改进）按钮后人们不会出事”的信心区间并不高。他认为需要对 RSI 允许推进的速度和范围设立共同限制。完整视频发布在 a16z YouTube 频道。",
+        "title": "Sam Altman 称对开启完全 RSI 不太有信心，主张设立共同限制"
+      },
+      {
+        "id": "efhr65y9a6a3i9tvdcvu2od8i",
+        "publishedAt": "2026-12-06T19:46:24.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Sam Altman 希望对 AI 比人类聪明多少设定限制\n\n“我们之所以开始讨论这个问题，我认为我们会希望社会对模型的智能相对于人类能有多高设定一个限制，是为了我们仍然能够理解正在发生的事情，并对未来做出良好的预测。我们无法完全理解的事物，可能也更难被我们控制。”\n\n----\n完整视频见“a16z”YouTube 频道，（链接在评论中）",
+        "title": "Sam Altman 呼吁限制 AI 智能上限"
+      },
+      {
+        "id": "uqi9bwlonzckluinxe3930ix5",
+        "publishedAt": "2026-12-05T18:31:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-jakub-pachocki",
+          "name": "Jakub Pachocki"
+        },
+        "summary": "感谢Jared和@AnthropicAI这篇深思熟虑的文章。让我们继续努力，共同推进共享的安全标准。",
+        "title": "OpenAI与Anthropic共推安全标准"
+      },
+      {
+        "id": "bhh552tnu5iws1tktb2ondtpg",
+        "publishedAt": "2026-12-05T13:32:45.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Anthropic 继 OpenAI 之后首次公开其内部预训练损失曲线，由联合创始人兼首席科学家 Jared Kaplan 在博客文章中发布，两家实验室正讨论为越来越强大的 AI 模型设定共同限制。该指标衡量模型对预训练中未见过的代码的下一个 token 的预测能力，Anthropic 同时警告不要仅用这一指标衡量进展。",
+        "title": "Anthropic 首次公开预训练损失曲线，提醒勿单独用它衡量模型能力"
+      },
+      {
+        "id": "tpcry5pb2jm4nu8knltu1jm7y",
+        "publishedAt": "2026-12-05T02:53:58.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "hot-rss-latent",
+          "name": "Latent Space"
+        },
+        "summary": "Anthropic 公布从 Claude 1 到三款未发布内部模型的预训练损失曲线，成为继 OpenAI 和 MAI 之后又一家公开该指标的实验室。由于 Anthropic 使用自家代码库而非 OpenAI 测试集，两条曲线无法直接同尺度比较，但双方称\"足够接近\"。",
+        "title": "Anthropic 公布从 Claude 1 到三款未发布内部模型的预训练损失曲线"
+      },
+      {
+        "id": "usq146fq9wsf3i1cayb71sb34",
+        "publishedAt": "2026-12-05T00:00:51.187Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "当地时间 12 月 4 日，Anthropic 联合创始人兼首席科学官 Jared Kaplan 公开 Claude 历代预训练损失曲线，回应 OpenAI 首席科学家 Jakub Pachocki 将预训练损失作为行业速度上限的倡议，并认可其分享内部训练数据的做法。",
+        "title": "Anthropic 回应 OpenAI 预训练损失限速倡议：单靠损失曲线难以遏制前沿 AI 风险"
+      },
+      {
+        "id": "dmsk2sqi98genljd8j8b1m5q9",
+        "publishedAt": "2026-12-04T21:05:44.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Anthropic 公开其预训练 loss 曲线，继 OpenAI 的 merettm 之后由首席科学官 Jared Kaplan 分享，并附上 loss 作为前沿节奏衡量指标利弊的讨论链接。作者指出 2026 年两条曲线大幅下弯，OpenAI 约 12 个月内从约 90% 降到 77%，Anthropic 从约 84% 降到 75.5%，符合 METR 关于 loss 现在下降速度快 4 到 10 倍的估计，也解释了 loss 限制争论为何在此时出现。",
+        "title": "Anthropic 公开预训练 loss 曲线，2026 年两家实验室 loss 陡降"
+      },
+      {
+        "id": "bhbfh9z62hy6gnf9crpexnfig",
+        "publishedAt": "2026-12-04T19:21:03.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-anthropic",
+          "name": "Anthropic"
+        },
+        "summary": "OpenAI 的 @merettm 最近分享了他们模型的预训练损失趋势。现在，我们的首席科学官 Jared Kaplan 来分享我们的。\n\nJared 还讨论了用损失来衡量前沿进展节奏的优缺点：https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "title": "Anthropic 分享模型预训练损失趋势"
+      },
+      {
+        "id": "gy26m1p5q53urk3m8f1sef2oy",
+        "publishedAt": "2026-12-03T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-research",
+          "name": "Anthropic：Research"
+        },
+        "summary": "Anthropic 联合创始人 Jared Kaplan 回应 OpenAI 首席科学家 Jakub Pachocki 以预训练损失作为前沿限速度量的提案，并公开 Anthropic 自家的预训练损失曲线与内部 AECI 数据。",
+        "title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷"
+      },
+      {
+        "id": "e8bxffb0wu0rlxllo1g0army2",
+        "publishedAt": "2026-11-30T22:45:15.250Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "在 Dario Amodei 提出前沿 AI 发展节奏立法方案数小时后，OpenAI 的 Sam Altman 与 Greg Brockman 发布基调相近的博客，提议针对超级智能设置动态智能上限，并要求企业按能力阈值证明安全保障。",
+        "title": "继 Anthropic 之后，OpenAI 奥尔特曼与布罗克曼呼吁为超级智能设动态上限"
+      },
+      {
+        "id": "xm9vq3vv0n0qtm81dp3pp6ch5",
+        "publishedAt": "2026-11-30T21:17:40.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "在 Anthropic CEO Dario Amodei 发布 AI 前沿限速立法提案数小时后，OpenAI CEO Sam Altman 与总裁 Greg Brockman 发博文提出应随安全、安保与对齐技术信心的提升而动态调整超智能相对人类的能力上限，但未提及政府参与，也未给出任何执行机制。",
+        "title": "OpenAI 发文呼应 Anthropic 的 AI 限速主张，但缺少执行细节"
+      },
+      {
+        "id": "yr6yq8wn1emu0c1st93kz86f8",
+        "publishedAt": "2026-11-30T20:03:27.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "OpenAI 发文提议对超级智能相对人类的智能水平设置可随时间演进的限制，理由是即使 AI 完全对齐，远超人类理解的存在也可能超出控制。文章提出两条原则，包括跨过能力阈值需证明已有足够保障措施，并表示目前认为 perplexity 作为最接近模型 IQ 的近似、配合其他评估，是建立共享能力阈值标准最有希望的依据，首个阈值的_criteria 应聚焦可监控性。",
+        "title": "OpenAI 提议为超级智能相对人类的智能水平设限"
+      },
+      {
+        "id": "jtfes48bw14lpdepsjibd3ym2",
+        "publishedAt": "2026-11-30T19:38:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "OpenAI 由 Sam Altman 和 Greg Brockman 联署发文，呼吁为超级智能开发建立共享标准，提出两项核心原则：对超越人类智能的程度设置可调整上限，以及跨过能力阈值需证明具备足够防护措施。",
+        "title": "OpenAI 提议共享超级智能开发标准，宁可不建也不失控"
+      },
+      {
+        "id": "w447fc8x15ybxyh745b5h0ajy",
+        "publishedAt": "2026-11-30T18:50:41.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-sama",
+          "name": "Sam Altman"
+        },
+        "summary": "Sam Altman 提出需要对超级智能相对于人类的智能水平设置限制，随着安全措施可信度和人类能力提升，限制可逐步放宽。",
+        "title": "Sam Altman 提出应限制超级智能相对人类的智能上限"
+      },
+      {
+        "id": "ghmz5rqim6r7rb5azoncsog40",
+        "publishedAt": "2026-11-30T18:48:23.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openai",
+          "name": "OpenAI"
+        },
+        "summary": "人类必须掌控未来。\n\n我们相信 AI 应当拓展人类潜能，而非削弱人的能动性。这一信念既是我们持续构建更智能 AI 的理由，也是我们为超级智能设定边界的理由。\n\n我们提出两项原则，以帮助规划这条道路：\n\nhttps://openai.com/index/people-must-remain-in-control-of-the-future/",
+        "title": "OpenAI 提出超级智能管控两原则"
+      },
+      {
+        "id": "qdmhsk2dec03w36xo2kcm44ks",
+        "publishedAt": "2026-11-30T18:45:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-gdb",
+          "name": "Greg Brockman"
+        },
+        "summary": "OpenAI 总裁 Greg Brockman 表示，随着 AI 模型变强，业界对安全、安保与对齐需要共享标准的共识正在增长。他额外提出一项标准：应对超级智能相对人类的智能程度设演进式限制，认为如何确定超级智能应超越人类智能多少是本时代最重大的问题之一，并称 AI 应最大化人类赋能、确保人类掌控未来，这也是既继续开发更强 AI 又对超级智能设深思限制的理由。",
+        "title": "OpenAI 的 Greg Brockman 提议对超级智能相对人类的智能程度设定演进式上限"
+      },
+      {
+        "id": "yyd2gojnyx854l0x6zjzmgrq4",
+        "publishedAt": "2026-11-30T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openai-news",
+          "name": "OpenAI 官网动态"
+        },
+        "summary": "OpenAI 发文阐述核心立场，即 AI 应最大化人类赋能、确保人类掌控未来，并呼吁各前沿实验室共同制定超级智能的共享安全标准。文章提出两条原则：对超级智能相对人类智能的水平设可演进的上限，以及跨越能力阈值需先证明具备足够防护措施；OpenAI 认为 perplexity 结合其他评估是建立能力阈值标准的最有希望的基础，并宣布将公开其 perplexity 进展。",
+        "title": "OpenAI 提出超级智能控制原则：人必须掌握未来"
+      }
+    ],
+    "title": "OpenAI 与 Anthropic 就超级智能限速指标交锋",
+    "topics": [
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "大佬观点",
+        "slug": "opinions"
+      },
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "OpenAI 与 Anthropic 就超级智能限速指标交锋"
+}

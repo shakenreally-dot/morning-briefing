@@ -1,8 +1,9 @@
-import { Fragment, type MouseEvent } from 'react';
+import { Fragment, useMemo, type MouseEvent } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Link2, List } from 'lucide-react';
 import type {
   ReadingParagraph,
   WorkbenchCanonicalRef,
+  WorkbenchEventIndex,
   WorkbenchFeatureEvent,
   WorkbenchRelatedItem,
 } from '../types/news';
@@ -13,6 +14,7 @@ import {
   segmentNaturalParagraphs,
 } from '../utils/prose';
 import {
+  buildVerifiedTimelineDevelopments,
   collectFeatureSources,
   dedupeWorkbenchSources,
   featureHref,
@@ -29,12 +31,15 @@ import { AihotStoryReader } from './AihotStoryReader';
 interface FeatureDetailProps {
   event: WorkbenchFeatureEvent;
   allEvents: WorkbenchFeatureEvent[];
+  eventIndex?: WorkbenchEventIndex | null;
   saved: boolean;
+  backLabel?: string;
   onBack: () => void;
   onHome: () => void;
   onToggleSave: () => void;
   onCopyLink: () => void;
   onOpenFeature: (id: string) => void;
+  onOpenEvent?: (eventId: string) => void;
   onOpenCanonicalStory: (date: string, id: string, isUpdate?: boolean) => void;
 }
 
@@ -123,12 +128,15 @@ function aihotUrl(value?: string, storyOnly = false): string | undefined {
 export function FeatureDetail({
   event,
   allEvents,
+  eventIndex,
   saved,
+  backLabel = '返回',
   onBack,
   onHome,
   onToggleSave,
   onCopyLink,
   onOpenFeature,
+  onOpenEvent,
   onOpenCanonicalStory,
 }: FeatureDetailProps) {
   const article = event.format === 'article';
@@ -179,7 +187,7 @@ export function FeatureDetail({
               className="font-ui inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--accent-coral-deep)] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              返回
+              {backLabel}
             </button>
             <a
               href={homeHref()}
@@ -219,15 +227,24 @@ export function FeatureDetail({
             page={event.aihotPage}
             headingId="feature-detail-heading"
             allEvents={allEvents}
+            eventIndex={eventIndex}
             onOpenFeature={onOpenFeature}
+            onOpenEvent={onOpenEvent}
             originalUrl={mobileOriginal}
+            aihotEntryUrl={aihotEntryUrl}
+            fullTextStatus={event.fullTextStatus}
+            fullTextReason={event.fullTextReason}
+            sourceName={event.sourceName}
+            byline={event.byline}
+            translationByline={event.translationByline}
+            supplementBodyBlocks={event.bodyBlocks}
           />
         </main>
 
         <nav className="wb-mobile-reader-tools" aria-label="精选阅读工具">
           <button type="button" onClick={onBack}>
             <ArrowLeft size={17} aria-hidden="true" />
-            返回
+            {backLabel === '返回事件专题' ? '返回专题' : backLabel}
           </button>
           <button type="button" onClick={onToggleSave} aria-pressed={saved}>
             <Bookmark size={17} aria-hidden="true" />
@@ -261,7 +278,7 @@ export function FeatureDetail({
               className="font-ui inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--accent-coral-deep)] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              返回
+              {backLabel}
             </button>
             <a
               href={homeHref()}
@@ -301,15 +318,18 @@ export function FeatureDetail({
             story={event.storyDetail}
             headingId="feature-detail-heading"
             allEvents={allEvents}
+            eventIndex={eventIndex}
             onOpenFeature={onOpenFeature}
+            onOpenEvent={onOpenEvent}
             originalUrl={storyOrigin}
+            warmPaperTheme
           />
         </main>
 
         <nav className="wb-mobile-reader-tools" aria-label="专题阅读工具">
           <button type="button" onClick={onBack}>
             <ArrowLeft size={17} aria-hidden="true" />
-            返回
+            {backLabel === '返回事件专题' ? '返回专题' : backLabel}
           </button>
           <button type="button" onClick={onToggleSave} aria-pressed={saved}>
             <Bookmark size={17} aria-hidden="true" />
@@ -330,11 +350,16 @@ export function FeatureDetail({
     );
   }
   const canonical = validBriefing(event.canonical) ? event.canonical : undefined;
-  const timeline = event.timeline ?? [];
-  const coverInTimeline =
-    isAihot &&
-    event.media?.src &&
-    timeline.some((row) => (row.media?.src || row.media?.url) === event.media?.src);
+  const verifiedDevelopments = useMemo(
+    () => (article ? [] : buildVerifiedTimelineDevelopments(event.timeline, event.evidenceTimeline)),
+    [article, event.timeline, event.evidenceTimeline],
+  );
+  const sortedDevelopments = useMemo(
+    () => [...verifiedDevelopments].sort((a, b) => b.sortTime - a.sortTime),
+    [verifiedDevelopments],
+  );
+  const hasDevelopments = !article && sortedDevelopments.length > 1;
+  const hasArticleEvidence = Boolean(article && event.evidenceTimeline?.length);
   const sources = collectFeatureSources(event).filter((source) => !isAihot || !aihotUrl(source.url));
   const timelineLabel = formatFlexibleTime(
     event.exactTime === false ? event.timelineAt?.slice(0, 10) : event.timelineAt,
@@ -348,10 +373,6 @@ export function FeatureDetail({
   const timelineBasisText =
     event.timeBasis === 'timeline' || event.timeBasis === 'discovered' ? '收录' : '发表';
   const mainPhoto = selectEditorialPhoto(event.media, 'detail');
-  const timelineHeading = event.evidenceTimeline?.length
-    ? 'feature-evidence-heading'
-    : 'feature-timeline-heading';
-  const hasTimeline = Boolean(timeline.length || event.evidenceTimeline?.length);
   const reason = event.reason?.trim();
   const hasReason =
     Boolean(reason) &&
@@ -380,7 +401,8 @@ export function FeatureDetail({
       compiledParagraphs.length > 0 ||
       sections.length > 0 ||
       hasReason ||
-      hasTimeline ||
+      hasDevelopments ||
+      hasArticleEvidence ||
       event.keyPoints?.length,
   );
 
@@ -424,7 +446,7 @@ export function FeatureDetail({
             className="font-ui inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--accent-coral-deep)] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            返回
+            {backLabel}
           </button>
           <a
             href={homeHref()}
@@ -527,13 +549,13 @@ export function FeatureDetail({
               </a>
             )}
           </div>
-          {!article && hasTimeline && (
+          {!article && hasDevelopments && (
             <nav className="wb-feature-jump" aria-label="专题阅读位置">
               <button type="button" onClick={() => jump('feature-overview-heading')}>
                 概览
               </button>
-              <button type="button" onClick={() => jump(timelineHeading)}>
-                时间线
+              <button type="button" onClick={() => jump('feature-developments-heading')}>
+                查看进展
               </button>
               {sources.length > 0 && (
                 <button type="button" onClick={() => jump('feature-sources-heading')}>
@@ -546,7 +568,7 @@ export function FeatureDetail({
 
         <div className="reading-detail-grid mt-6">
           <article className="reading-detail-prose space-y-7" aria-labelledby="feature-detail-heading">
-            {mainPhoto && !coverInTimeline && !coverInBodyBlocks && (
+            {mainPhoto && !coverInBodyBlocks && (
               <SafeStoryPhoto
                 photo={mainPhoto}
                 className={
@@ -615,9 +637,15 @@ export function FeatureDetail({
 
             {bodyBlocks.length > 0 ? (
               <section aria-labelledby="feature-overview-heading">
+                <h2 id="feature-overview-heading" tabIndex={-1} className="reading-section-title">
+                  {event.translationByline ? '完整中文译文' : '出版方原文'}
+                </h2>
                 <div className="reading-body-header">
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    {event.byline && (
+                    {event.sourceName && (
+                      <span className="font-semibold text-[var(--ink-primary)]">{event.sourceName}</span>
+                    )}
+                    {event.byline && event.byline !== event.sourceName && (
                       <span className="font-semibold text-[var(--ink-primary)]">{event.byline}</span>
                     )}
                     {event.translationByline && (
@@ -760,9 +788,12 @@ export function FeatureDetail({
               </section>
             )}
 
-            {!hasAnySubstantiveBody && (
+            {(!hasAnySubstantiveBody || (event.fullTextStatus === 'unavailable' && bodyBlocks.length === 0)) && (
               <div className="reading-limited-banner" role="note">
-                <p>当前档案仅收录标题与来源线索，暂缺可供展开的正文或综述内容。</p>
+                <p>
+                  {event.fullTextReason?.trim() ||
+                    '当前档案仅收录摘要与来源线索，暂未获取原发布方完整正文。'}
+                </p>
                 {originalUrl && (
                   <a
                     href={originalUrl}
@@ -777,120 +808,81 @@ export function FeatureDetail({
               </div>
             )}
 
-            <EvidenceTimeline entries={event.evidenceTimeline} id="feature-evidence" />
+            {article && <EvidenceTimeline entries={event.evidenceTimeline} id="feature-evidence" />}
 
-            {timeline.length > 0 && (
-              <section id="feature-timeline" aria-labelledby="feature-timeline-heading">
-                <h2 id="feature-timeline-heading" tabIndex={-1} className="reading-section-title">
-                  {isAihot || event.evidenceTimeline?.length ? '报道时间线' : '事件时间线'}
+            {hasDevelopments && (
+              <section id="feature-developments" aria-labelledby="feature-developments-heading">
+                <h2 id="feature-developments-heading" tabIndex={-1} className="reading-section-title">
+                  事件进展
                 </h2>
-                <div className="timeline-rail">
-                  <span className="timeline-rail-line" aria-hidden="true" />
-                  <ol className="space-y-6 pl-5">
-                    {timeline.map((entry, index) => {
-                      const timestamp = entry.at?.trim() || entry.date;
-                      const timeLabel = formatFlexibleTime(timestamp);
-                      const entrySources = dedupeWorkbenchSources(entry.sources);
-                      const sourceUrl = safeLink(entry.sourceUrl);
-                      const candidate = { ...entry.media, src: entry.media?.src || entry.media?.url };
-                      const media = selectEditorialPhoto(candidate, 'detail');
-                      const entryCanonical = validBriefing(entry.canonical) ? entry.canonical : undefined;
-                      const showSourceUrl = sourceUrl && !entrySources.some((source) => source.url === sourceUrl);
-                      const entryParas = segmentNaturalParagraphs(
-                        entry.summary?.trim() || entry.text,
-                        { title: entry.title },
-                      );
-
-                      return (
-                        <li key={index} className="relative min-w-0">
-                          <span
-                            className="absolute -left-[19px] top-[7px] h-2 w-2 rounded-full border-2 border-[var(--accent-coral)] bg-[var(--paper-canvas)]"
-                            aria-hidden="true"
-                          />
-                          {timeLabel && (
-                            <time
-                              dateTime={timestamp}
-                              className="font-ui block text-[12px] font-semibold text-[var(--accent-coral-deep)]"
-                            >
-                              {timeLabel}
-                            </time>
-                          )}
-                          {entry.title && (
-                            <h3 className="font-serif-headline mt-1 text-[1.1rem] font-semibold leading-snug text-[var(--ink-primary)]">
-                              {entry.title}
-                            </h3>
-                          )}
-                          {entryParas.length > 0 && (
-                            <div className="reading-prose mt-2">
-                              {entryParas.map((paragraph, paragraphIndex) => (
-                                <p key={paragraphIndex} className="reading-para-block">
-                                  {paragraph}
-                                </p>
-                              ))}
-                            </div>
-                          )}
-                          {media && (
-                            <SafeStoryPhoto
-                              photo={media}
-                              className={media.editorialValue?.placement === 'large' ? 'mt-3' : 'mt-3 max-w-sm'}
-                            />
-                          )}
-                          {(entrySources.length > 0 || showSourceUrl || entryCanonical) && (
-                            <div className="mt-2.5 flex flex-wrap gap-1.5">
-                              {entrySources.map((source) => (
-                                <a
-                                  key={source.url}
-                                  href={source.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="reading-para-source-link"
-                                  title={source.locator || source.angle}
-                                >
-                                  {aihotUrl(source.url) && isAihot ? 'AIHOT 条目' : source.name}
-                                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                                </a>
-                              ))}
-                              {showSourceUrl && (
-                                <a
-                                  href={sourceUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="reading-para-source-link"
-                                >
-                                  {aihotUrl(sourceUrl) ? 'AIHOT 条目' : '报道原文'}
-                                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                                </a>
-                              )}
-                              {entryCanonical && (
-                                <a
-                                  href={storyHref(
-                                    entryCanonical.date,
-                                    entryCanonical,
-                                    entryCanonical.kind === 'update',
-                                  )}
-                                  onClick={(e) =>
-                                    followLink(e, () =>
-                                      onOpenCanonicalStory(
-                                        entryCanonical.date,
-                                        entryCanonical.id,
-                                        entryCanonical.kind === 'update',
-                                      ),
-                                    )
-                                  }
-                                  className="reading-para-source-link"
-                                >
-                                  {entryCanonical.kind === 'update' ? '日间更新' : '晨间简报'} ·{' '}
-                                  {entryCanonical.date}
-                                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                                </a>
-                              )}
-                            </div>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </div>
+                <ol className="aihot-dev-list">
+                  {sortedDevelopments.map((item, index) => {
+                    const devCanonical =
+                      item.canonical && validBriefing(item.canonical) ? item.canonical : undefined;
+                    return (
+                      <li key={item.key} className="aihot-dev-item">
+                        <span
+                          className={`aihot-dev-dot${index === 0 ? ' is-latest' : ''}`}
+                          aria-hidden="true"
+                        />
+                        <time
+                          dateTime={item.timeRaw}
+                          className="block text-[12px] text-[var(--aihot-ink-4)]"
+                        >
+                          {item.displayDate}
+                        </time>
+                        <div className="mt-0.5 text-[15px] font-semibold leading-snug text-[var(--ink-primary)]">
+                          {item.title}
+                        </div>
+                        {item.summary && (
+                          <p className="mt-1 text-[13.5px] leading-[1.68] text-[var(--ink-strong)]">
+                            {item.summary}
+                          </p>
+                        )}
+                        {(item.sources.length > 0 || devCanonical) && (
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                            {item.sources.map((source) => (
+                              <a
+                                key={source.url}
+                                href={source.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="reading-para-source-link"
+                                title={source.locator || source.angle}
+                              >
+                                {aihotUrl(source.url) && isAihot ? 'AIHOT 条目' : source.name}
+                                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                              </a>
+                            ))}
+                            {devCanonical && (
+                              <a
+                                href={storyHref(
+                                  devCanonical.date,
+                                  devCanonical,
+                                  devCanonical.kind === 'update',
+                                )}
+                                onClick={(e) =>
+                                  followLink(e, () =>
+                                    onOpenCanonicalStory(
+                                      devCanonical.date,
+                                      devCanonical.id,
+                                      devCanonical.kind === 'update',
+                                    ),
+                                  )
+                                }
+                                className="reading-para-source-link"
+                              >
+                                {devCanonical.kind === 'update' ? '日间更新' : '晨间简报'} ·{' '}
+                                {devCanonical.date}
+                                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
               </section>
             )}
 
@@ -964,16 +956,16 @@ export function FeatureDetail({
       <nav className="wb-mobile-reader-tools" aria-label="精选阅读工具">
         <button type="button" onClick={onBack}>
           <ArrowLeft size={17} aria-hidden="true" />
-          返回
+          {backLabel === '返回事件专题' ? '返回专题' : backLabel}
         </button>
         <button type="button" onClick={onToggleSave} aria-pressed={saved}>
           <Bookmark size={17} aria-hidden="true" />
           {saved ? '已收藏' : '收藏'}
         </button>
-        {hasTimeline && (
-          <button type="button" onClick={() => jump(timelineHeading)}>
+        {hasDevelopments && (
+          <button type="button" onClick={() => jump('feature-developments-heading')}>
             <List size={17} aria-hidden="true" />
-            时间线
+            查看进展
           </button>
         )}
         <button type="button" onClick={onCopyLink}>

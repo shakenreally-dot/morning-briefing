@@ -1,0 +1,550 @@
+{
+  "id": "aihot-ac57339b-ffc9-4cda-b209-0fe83929b254",
+  "overview": "OpenAI for Government 宣布与加州州政府达成全州协议，向加州州和地方政府员工提供 AI 工具，覆盖约 4000 万居民的服务机构。符合条件的州和地方政府机构可免每用户月度平台费使用 ChatGPT Enterprise，用量享 50% 折扣，且无最低席位数或消费承诺。\n\n机构接入需通过加州的 OpenAI 清单提交 Form 20A。该合作属于加州 OneGov 2.0 计划的一部分。",
+  "reports": [
+    {
+      "articleId": "aihot-item-o8y09hlmr0s8g7j8bce9lnqhg",
+      "id": "o8y09hlmr0s8g7j8bce9lnqhg",
+      "originalUrl": "https://openai.com/index/expanding-ai-access-california-government",
+      "publishedAt": "2026-12-04T16:00:00.000Z",
+      "sourceName": "OpenAI 官网动态",
+      "sourceUrl": "https://aihot.news/items/o8y09hlmr0s8g7j8bce9lnqhg",
+      "summary": "OpenAI for Government 宣布与加州州政府达成全州协议，向州和地方政府的约 4000 万居民服务机构开放 AI 工具。符合条件的机构可免每用户月度平台费使用 ChatGPT Enterprise，用量享 50% 折扣，无最低席位数或消费承诺，接入需通过加州的 OpenAI 清单提交 Form 20A；该合作属于 OneGov 2.0 计划的一部分。",
+      "title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise"
+    }
+  ],
+  "sourceObservedAt": 1796797751.5130253,
+  "sourceUrl": "https://aihot.news/story/ac57339b-ffc9-4cda-b209-0fe83929b254",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fTcb5CYBqB3s",
+        "firstReportAt": "2026-12-04T16:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "o8y09hlmr0s8g7j8bce9lnqhg",
+          "publishedAt": "2026-12-04T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-openai-news",
+            "name": "OpenAI 官网动态"
+          },
+          "summary": "OpenAI for Government 宣布与加州州政府达成全州协议，向州和地方政府的约 4000 万居民服务机构开放 AI 工具。符合条件的机构可免每用户月度平台费使用 ChatGPT Enterprise，用量享 50% 折扣，无最低席位数或消费承诺，接入需通过加州的 OpenAI 清单提交 Form 20A；该合作属于 OneGov 2.0 计划的一部分。",
+          "title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise"
+        },
+        "title": "OpenAI与加州政府达成合作提供AI工具"
+      }
+    ],
+    "digest": "OpenAI for Government 宣布与加州州政府达成全州协议，向加州州和地方政府员工提供 AI 工具，覆盖约 4000 万居民的服务机构。符合条件的州和地方政府机构可免每用户月度平台费使用 ChatGPT Enterprise，用量享 50% 折扣，且无最低席位数或消费承诺。\n\n机构接入需通过加州的 OpenAI 清单提交 Form 20A。该合作属于加州 OneGov 2.0 计划的一部分。",
+    "digestInline": [
+      {
+        "text": "OpenAI for Government 宣布与加州州政府达成全州协议，向加州州和地方政府员工提供 AI 工具，覆盖约 4000 万居民的服务机构。符合条件的州和地方政府机构可免每用户月度平台费使用 ChatGPT Enterprise，用量享 50% 折扣，且无最低席位数或消费承诺。\n\n机构接入需通过加州的 "
+      },
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": " 清单提交 Form 20A。该合作属于加州 OneGov 2.0 计划的一部分。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T16:26:00.953Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 19.7,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 29,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 28.2,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 27.4,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 26.6,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.8,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.1,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.4,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.7,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.4,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.7,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.1,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.5,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.9,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.3,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.8,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.3,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.7,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.2,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.7,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.3,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.8,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.4,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.9,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.5,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.1,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.7,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.3,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.9,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.5,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.2,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.8,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.5,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.2,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.9,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.5,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.2,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.8,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise",
+    "latestAt": "2026-12-04T16:00:00.000Z",
+    "latestReport": {
+      "id": "o8y09hlmr0s8g7j8bce9lnqhg"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI",
+          "ChatGPT"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "o8y09hlmr0s8g7j8bce9lnqhg",
+        "publishedAt": "2026-12-04T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openai-news",
+          "name": "OpenAI 官网动态"
+        },
+        "summary": "OpenAI for Government 宣布与加州州政府达成全州协议，向州和地方政府的约 4000 万居民服务机构开放 AI 工具。符合条件的机构可免每用户月度平台费使用 ChatGPT Enterprise，用量享 50% 折扣，无最低席位数或消费承诺，接入需通过加州的 OpenAI 清单提交 Form 20A；该合作属于 OneGov 2.0 计划的一部分。",
+        "title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise"
+      }
+    ],
+    "publicId": "ac57339b-ffc9-4cda-b209-0fe83929b254",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "o8y09hlmr0s8g7j8bce9lnqhg",
+        "publishedAt": "2026-12-04T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openai-news",
+          "name": "OpenAI 官网动态"
+        },
+        "summary": "OpenAI for Government 宣布与加州州政府达成全州协议，向州和地方政府的约 4000 万居民服务机构开放 AI 工具。符合条件的机构可免每用户月度平台费使用 ChatGPT Enterprise，用量享 50% 折扣，无最低席位数或消费承诺，接入需通过加州的 OpenAI 清单提交 Form 20A；该合作属于 OneGov 2.0 计划的一部分。",
+        "title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise"
+      }
+    ],
+    "title": "OpenAI与加州政府合作向政府员工提供ChatGPT Enterprise",
+    "topics": [
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "OpenAI与加州政府合作向政府员工提供ChatGPT Enterprise"
+}

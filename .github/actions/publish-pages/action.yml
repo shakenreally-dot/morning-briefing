@@ -9,6 +9,10 @@ inputs:
     description: Reuse the rolling feed already compiled in this job
     required: false
     default: 'false'
+  readers-prepared:
+    description: Reuse the event topics and source readers prepared for this edition
+    required: false
+    default: 'false'
 
 runs:
   using: composite
@@ -24,6 +28,12 @@ runs:
         || hashFiles('public/data/workbench/leaderboard.json') == ''
         || hashFiles('public/data/workbench/companies.json') == ''
       uses: ./.github/actions/workbench-features
+
+    - name: Enrich this publication with current event topics and source readers
+      if: inputs.readers-prepared != 'true'
+      uses: ./.github/actions/event-readers
+      with:
+        target: ${{ inputs.target }}
 
     - name: Set up Node.js 22
       uses: actions/setup-node@v4
@@ -42,6 +52,7 @@ runs:
         python3 -m unittest discover -s scripts -p 'test_*.py'
         npm ci
         npm run build
+        python3 scripts/check_event_readers.py --require-daily-fulltext
         revision="$(git rev-parse HEAD)"
         printf '%s\n' "$revision" > dist/deploy-version.txt
         printf 'revision=%s\n' "$revision" >> "$GITHUB_OUTPUT"
@@ -108,3 +119,14 @@ runs:
         TARGET: ${{ inputs.target }}
         REVISION: ${{ steps.build.outputs.revision }}
       run: python3 scripts/check_publication.py verify --target "$TARGET" --revision "$REVISION"
+
+    - name: Preserve verified readers for subsequent rolling builds
+      shell: bash
+      run: python3 scripts/reader_snapshot.py save
+
+    - name: Cache the verified reader snapshot
+      uses: actions/cache/save@v4
+      continue-on-error: true
+      with:
+        path: logs/published-readers
+        key: published-readers-v1-${{ github.run_id }}-${{ github.run_attempt }}

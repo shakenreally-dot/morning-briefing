@@ -1,0 +1,1828 @@
+{
+  "id": "aihot-647b0945-9244-4f55-b509-0f3fa0f6fe51",
+  "overview": "Anthropic 数学家莱文特·阿尔波格 2026 年 11 月 20 日宣称与 Claude 合作证明了黎曼猜想及广义黎曼猜想，当时只公开约 1700 万行 Lean 代码、没有论文。Lean 与 Mathlib 社区随后发表声明确认证明正确：数十人独立运行得到相同结果，验证程序被设计为不会接受有缺陷的证明。菲尔兹奖得主詹姆斯·梅纳德称相信证明正确，依据是它已通过形式化验证并经独立核实，但表示证明需被理解才可能获认可。\n\n阿尔波格在《Stupid things I did》中坚持证明在数学上有效，但承认发布过程有多处失误：关于工作长度的说法只是玩笑；未清理就公开的代码虽通过形式化验证，却充满冗余步骤、难以阅读；他还指出编译成功本身不能证明代码陈述的是正确定理且没有隐藏假设。Anthropic 研究员 Luke Sernau 与同事及 Claude 随后发布 grh-lean 项目，将 1740 万行证明重写为约 7.6 万行紧凑版和约 30 万行可读版。\n\n功劳归属仍有分歧。阿尔波格称 Claude 在最后阶段远超自己并提出关键步骤；Gary Marcus 则强调这不是 AI 独立完成，而是数学家数月深度协作的成果。克雷数学研究所所长 Martin Bridson 向 BBC 表示，该所尚未裁定阿尔波格能否领取 100 万美元奖金，因为评奖规则早于 AI 出现；规则要求成果发表、等待两年并获领域广泛接受，在此之前谁获奖（阿尔波格、Anthropic、两者或均无）都只是猜测。该所最新表态称，仅靠形式化验证不足以获奖，数学家还须真正理解证明并获得广泛接受。",
+  "reports": [
+    {
+      "articleId": "aihot-item-metwf0piokxlc93t9bje8fymd",
+      "id": "metwf0piokxlc93t9bje8fymd",
+      "originalUrl": "https://www.oreilly.com/radar/theorems-proofs-and-primes/",
+      "publishedAt": "2026-12-08T16:54:39.000Z",
+      "sourceName": "O'Reilly Radar",
+      "sourceUrl": "https://aihot.news/items/metwf0piokxlc93t9bje8fymd",
+      "summary": "O'Reilly 的 Mike Loukides 撰文分析 Claude 生成 1700 万行 Lean 4 代码证明黎曼假设后的数学未来，指出数学家更关心证明背后的跨领域联系而非证明本身。",
+      "title": "当 AI 自动证明定理：从黎曼假设看数学未来"
+    },
+    {
+      "articleId": "aihot-item-is5kvohl0trevkcn7y0exjn48",
+      "id": "is5kvohl0trevkcn7y0exjn48",
+      "originalUrl": "https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/",
+      "publishedAt": "2026-12-06T13:00:23.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/is5kvohl0trevkcn7y0exjn48",
+      "summary": "Clay 数学研究所称 Anthropic 数学家 Levent Alpöge 经形式化验证的黎曼猜想证明是具有巨大历史意义的时刻，但仅靠形式化验证不足以获得 100 万美元千禧年大奖，还须数学家真正理解证明并获得广泛接受。",
+      "title": "Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金"
+    },
+    {
+      "articleId": "aihot-item-ujnsr16lvk6e18kvzcg0y4c5t",
+      "id": "ujnsr16lvk6e18kvzcg0y4c5t",
+      "originalUrl": "https://www.ithome.com/1/037/599.htm",
+      "publishedAt": "2026-12-06T01:39:17.867Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/ujnsr16lvk6e18kvzcg0y4c5t",
+      "summary": "Anthropic 数学家 Levent Alpöge 上个月借助 Claude 给出黎曼猜想的证明，克雷数学研究所所长 Martin Bridson 表示仍在讨论成果归属，尚未有定论。研究所称在数学家提炼出足够的“人类可理解的知识”之前不会发放 100 万美元奖金；阿尔珀厄尚未表态是否申领。",
+      "title": "Anthropic 数学家借 Claude 攻克黎曼猜想，克雷研究所暂难定百万美元奖金归属"
+    },
+    {
+      "articleId": "aihot-item-zp40slt7owsasyrt8lwce67zq",
+      "id": "zp40slt7owsasyrt8lwce67zq",
+      "originalUrl": "https://the-decoder.com/pre-ai-prize-rules-leave-the-clay-mathematics-institute-unsure-who-gets-1-million-for-the-riemann-proof/",
+      "publishedAt": "2026-12-02T18:09:49.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/zp40slt7owsasyrt8lwce67zq",
+      "summary": "据 BBC 报道，Anthropic 数学家 Levent Alpöge 在 11 月表示他借助 Claude 解出黎曼猜想，自己提供初始想法、AI 完成大部分细节，但克雷研究所尚未裁定他能否领取 100 万美元奖金。",
+      "title": "克雷研究所暂难裁定黎曼猜想百万美元奖金归属，AI 深度参与证明成关键障碍"
+    },
+    {
+      "articleId": "aihot-item-sab8kw8ah16qs4iim737y6ld1",
+      "id": "sab8kw8ah16qs4iim737y6ld1",
+      "originalUrl": "https://www.ithome.com/1/032/611.htm",
+      "publishedAt": "2026-11-26T03:01:11.990Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/sab8kw8ah16qs4iim737y6ld1",
+      "summary": "Anthropic 研究员 Luke Sernau 与同事及 Claude 发布 grh-lean 项目，将此前 1740 万行的黎曼猜想与广义黎曼猜想 Lean 形式化证明重写为约 7.6 万行的紧凑版和约 30 万行的可读版，代码量削减 99.56%。",
+      "title": "Anthropic 研究员 Luke Sernau 与 Claude 将黎曼猜想 Lean 证明从 1740 万行精简至 7.6 万行"
+    },
+    {
+      "articleId": "aihot-item-tzssrt9q63wijtlvql0tu0mpl",
+      "id": "tzssrt9q63wijtlvql0tu0mpl",
+      "originalUrl": "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
+      "publishedAt": "2026-11-25T22:23:41.000Z",
+      "sourceName": "Latent Space",
+      "sourceUrl": "https://aihot.news/items/tzssrt9q63wijtlvql0tu0mpl",
+      "summary": "Latent Space 发布 2026-11-25 的 AINews 周报，汇总近期 AI 辅助数学研究进展：OpenAI 论文声称方阵乘法指数 ω 恰为 9/4，与 10 月上界匹配；Anthropic 同日发布 VP ≠ VNP 证明；Google Cogentic 在 GitHub 静默放出 6 篇论文，并用未具名的 Gemini 4 模型。",
+      "title": "Latent Space AINews：OpenAI 与 Anthropic 的 AI 数学证明成果密集落地"
+    },
+    {
+      "articleId": "aihot-item-ciu4h2la1j8mtgjd50btpo32w",
+      "id": "ciu4h2la1j8mtgjd50btpo32w",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2125661110259106232",
+      "publishedAt": "2026-11-25T18:41:16.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/ciu4h2la1j8mtgjd50btpo32w",
+      "summary": "作者转发介绍 Living Brain，一个面向 AI 智能体的持久记忆层：在黎曼猜想证明进入 Lean 三天后，它找出可解决的开放问题，帮助智能体证明 17 项结果。",
+      "title": "AI 智能体记忆层 Living Brain 帮助智能体证明 17 项数学结果"
+    },
+    {
+      "articleId": "aihot-item-ervufyg7j8jzllqjxg3gd6zvf",
+      "id": "ervufyg7j8jzllqjxg3gd6zvf",
+      "originalUrl": "https://www.understandingai.org/p/an-anthropic-mathematician-just-solved",
+      "publishedAt": "2026-11-24T21:43:33.000Z",
+      "sourceName": "Timothy B. Lee：Understanding AI",
+      "sourceUrl": "https://aihot.news/items/ervufyg7j8jzllqjxg3gd6zvf",
+      "summary": "Anthropic 数学家 Levent Alpöge 与 NYU 教授 Tristan Buckmaster 于 11 月 20 日宣布找到强于 OpenAI 9 月版本的 Navier-Stokes 解；同日 Alpöge 宣布与 Claude 合作发现黎曼猜想证明，以 Lean 语言写成 1700 万行代码，独立数学家用多个 Lean 验证器确认各步骤有效。",
+      "title": "Anthropic 数学家 Alpöge 与 Claude 合作给出黎曼猜想 Lean 证明"
+    },
+    {
+      "articleId": "aihot-item-q5724s3b5rhxtsqp4jnj9pq7s",
+      "id": "q5724s3b5rhxtsqp4jnj9pq7s",
+      "originalUrl": "https://arstechnica.com/ai/2026/11/whats-going-on-with-the-riemann-hypothesis/",
+      "publishedAt": "2026-11-24T20:34:53.000Z",
+      "sourceName": "Ars Technica：AI",
+      "sourceUrl": "https://aihot.news/items/q5724s3b5rhxtsqp4jnj9pq7s",
+      "summary": "媒体解读数学家 Levent Alpöge 宣布借助 Anthropic 的 Claude 给出黎曼猜想证明一事，数学界仍在消化该证明。证明以两种形式发布，其中 Lean 形式已被快速验证，逻辑描述则可能成为数学界获益的关键。文章指出 AI 目前只能解决人类已认定重要的问题，尚无自行提出重要问题的迹象，且 AI 证明缺乏可迁移的新思路，数学家已在公开信中表达对这一趋势的担忧。",
+      "title": "Anthropic 研究员 Levent Alpöge 借助 Claude 宣布证明黎曼猜想，数学界关注 AI 证明影响"
+    },
+    {
+      "articleId": "aihot-item-csmlyui2j3y4cqpeim3eqe6rs",
+      "id": "csmlyui2j3y4cqpeim3eqe6rs",
+      "originalUrl": "https://the-decoder.com/anthropic-researcher-stands-by-his-ai-assisted-riemann-proof-but-owns-up-to-stupid-things-in-the-rollout/",
+      "publishedAt": "2026-11-24T14:28:41.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/csmlyui2j3y4cqpeim3eqe6rs",
+      "summary": "Anthropic 研究员 Levent Alpöge 发文《Stupid things I did》，坚持其 AI 辅助的广义黎曼假设证明在数学上有效，但承认发布过程犯了多个错误。他表示关于工作长度的说法只是玩笑，未清理就直接公开的 Lean 代码虽通过形式化验证，却充满冗余中间步骤和不必要引理、难以阅读；他还指出编译成功本身并不能证明代码陈述的是正确定理且没有隐藏假设。",
+      "title": "Anthropic 研究员 Levent Alpöge 坚持 AI 辅助黎曼假设证明有效，但承认发布过程多处失误"
+    },
+    {
+      "articleId": "aihot-item-cmp47ofzxdxbuy4c7peji2ncz",
+      "id": "cmp47ofzxdxbuy4c7peji2ncz",
+      "originalUrl": "https://the-decoder.com/metas-alexandr-wang-warns-the-ai-industry-isnt-ready-for-whats-coming-after-riemann-breakthrough/",
+      "publishedAt": "2026-11-23T13:59:36.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/cmp47ofzxdxbuy4c7peji2ncz",
+      "summary": "Meta 首席 AI 官 Alexandr Wang 称，AI 模型在 Riemann 猜想上给出证明草图，说明原始智能已不再是瓶颈，超智能近在眼前。他认为当前模型只缺领域知识和实际基础设施，很快就能在几乎所有领域超越人类，包括自动化 AI 研究本身。他警告行业把超智能视为必然、只关注安全，却忽视了确保 AI 增强而非控制社会这一更大议题。",
+      "title": "Meta 首席 AI 官 Alexandr Wang：Riemann 突破后，AI 行业还没准备好迎接超智能"
+    },
+    {
+      "articleId": "aihot-item-se6kyzulklfw7rruyo86r3c46",
+      "id": "se6kyzulklfw7rruyo86r3c46",
+      "originalUrl": "https://garymarcus.substack.com/p/levent-alpoge-has-solved-the-riemann",
+      "publishedAt": "2026-11-22T18:37:02.000Z",
+      "sourceName": "Gary Marcus：The Road to AI We Can Trust",
+      "sourceUrl": "https://aihot.news/items/se6kyzulklfw7rruyo86r3c46",
+      "summary": "Gary Marcus 分析 Levent Alpöge 在 Claude 协助下疑似证明黎曼猜想一事，指出并非 AI 独立完成，而是这位数学家数月深度协作的成果。",
+      "title": "Gary Marcus 评 Levent Alpöge 借助 Claude 证明黎曼猜想：不是 AI 独立完成，也难以泛化"
+    },
+    {
+      "articleId": "aihot-item-ikpixx0j7414se1f6lww2csek",
+      "id": "ikpixx0j7414se1f6lww2csek",
+      "originalUrl": "https://the-decoder.com/lean-and-mathlib-community-officially-confirms-levent-alpoges-proof-of-the-riemann-hypothesis-is-correct/",
+      "publishedAt": "2026-11-22T11:08:31.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/ikpixx0j7414se1f6lww2csek",
+      "summary": "Lean 与 Mathlib 社区发表声明，确认斯坦福数学家 Levent Alpöge 的黎曼猜想证明正确。Alpöge 于 2026 年 11 月 20 日以 1700 万行 Lean 代码发布该证明，数十人独立运行得到相同结果，且验证程序被设计为可证明不会接受有缺陷的证明。",
+      "title": "Lean 与 Mathlib 社区确认 Levent Alpöge 黎曼猜想证明正确"
+    },
+    {
+      "articleId": "aihot-item-p9h5xzsooms0foxeakoivy7qt",
+      "id": "p9h5xzsooms0foxeakoivy7qt",
+      "originalUrl": "https://www.ithome.com/1/030/677.htm",
+      "publishedAt": "2026-11-22T09:35:58.183Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/p9h5xzsooms0foxeakoivy7qt",
+      "summary": "2022 年菲尔兹奖得主、牛津大学数学教授詹姆斯·梅纳德（James Maynard）在采访中表示，他认为 Anthropic 数学家莱文特·阿尔珀格（Levent Alpöge）与 Claude 合作完成的黎曼猜想证明是正确的，依据是该证明已通过 Lean 库形式化验证并经独立核实，且阿尔珀格过往有可靠记录。",
+      "title": "菲尔兹奖得主梅纳德谈 Claude 合作证明黎曼猜想：相信证明正确，但需被理解才可能获认可"
+    },
+    {
+      "articleId": "aihot-item-sur1rc2t4erze02ozroefugff",
+      "id": "sur1rc2t4erze02ozroefugff",
+      "originalUrl": "https://www.exponentialview.co/p/ev-611",
+      "publishedAt": "2026-11-22T04:59:51.000Z",
+      "sourceName": "Azeem Azhar：Exponential View",
+      "sourceUrl": "https://aihot.news/items/sur1rc2t4erze02ozroefugff",
+      "summary": "Azeem Azhar 在第 611 期通讯中分析三个主题：Rockstar 5000 名员工手工打造 GTA VI，首日含预订销售额达 $3.79 billion。",
+      "title": "Exponential View #611：人工稀缺、Anthropic 上市分析与黎曼猜想证明之争"
+    },
+    {
+      "articleId": "aihot-item-dkuj083l2zugx0h11b2yx9nkm",
+      "id": "dkuj083l2zugx0h11b2yx9nkm",
+      "originalUrl": "https://x.com/SaitoWu/status/2124304802477982189",
+      "publishedAt": "2026-11-22T00:51:47.000Z",
+      "sourceName": "Saito 硬地骇客",
+      "sourceUrl": "https://aihot.news/items/dkuj083l2zugx0h11b2yx9nkm",
+      "summary": "以后黎曼猜想的证明，大家谈论更多的会是 Levent Alpöge 还是 Claude？",
+      "title": "黎曼猜想证明该归功于谁"
+    },
+    {
+      "articleId": "aihot-item-h0ti6sx4gk0mij86ymdl4szv3",
+      "id": "h0ti6sx4gk0mij86ymdl4szv3",
+      "originalUrl": "https://x.com/elonmusk/status/2124213680422387741",
+      "publishedAt": "2026-11-21T18:49:42.000Z",
+      "sourceName": "Elon Musk",
+      "sourceUrl": "https://aihot.news/items/h0ti6sx4gk0mij86ymdl4szv3",
+      "summary": "对黎曼证明（目前为止）有用性的简单解释是：它消除了其他依赖于此的数学定理的条件性。\n\n当然，这也是超级智能取得的又一件令人震撼的成就……\n\nhttps://x.com/i/grok/share/bGVnYWN5_2b134790-72b8-47d6-b182-afb9b775bd6a",
+      "title": "Grok 谈黎曼猜想的证明意义"
+    },
+    {
+      "articleId": "aihot-item-tje8i8y21ttk7jjmqet5bpxuq",
+      "id": "tje8i8y21ttk7jjmqet5bpxuq",
+      "originalUrl": "https://the-decoder.com/hours-after-anthropic-claims-a-claude-proof-of-the-riemann-hypothesis-stanford-releases-an-all-human-competing-draft/",
+      "publishedAt": "2026-11-21T11:19:49.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/tje8i8y21ttk7jjmqet5bpxuq",
+      "summary": "Anthropic 数学家 Levent Alpöge 周五宣布与 Claude 合作得到黎曼猜想及广义黎曼猜想的证明，证明以 Lean 语言分 14 个数据包发布，打印将超 25 万页。",
+      "title": "Anthropic 数学家称与 Claude 完成黎曼猜想证明，斯坦福数小时后发布纯人类竞争草稿"
+    },
+    {
+      "articleId": "aihot-item-gpib9pwvar2m6yp9lsd5111ri",
+      "id": "gpib9pwvar2m6yp9lsd5111ri",
+      "originalUrl": "https://x.com/elonmusk/status/2124046857659650295",
+      "publishedAt": "2026-11-21T07:46:48.000Z",
+      "sourceName": "Elon Musk",
+      "sourceUrl": "https://aihot.news/items/gpib9pwvar2m6yp9lsd5111ri",
+      "summary": "即使黎曼猜想最终尚未被完全解决，也很快就会了\n https://x.com/i/grok/share/bGVnYWN5_883c4778-e70d-4d39-b95d-c807591b80b0",
+      "title": "Grok 谈黎曼猜想即将被解决"
+    },
+    {
+      "articleId": "aihot-item-h9u457be00wxrafjnehfbd9xl",
+      "id": "h9u457be00wxrafjnehfbd9xl",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2124040149830926708",
+      "publishedAt": "2026-11-21T07:20:09.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/h9u457be00wxrafjnehfbd9xl",
+      "summary": "Rohan Paul 引用转发称，Anthropic 数学家 Alpöge 表示他与 Claude 合作证明了 167 年未解的黎曼猜想，用时约六周，并把整个论证形式化为可机器检验的代码。作者同时附上陶哲轩上月访谈视频，陶哲轩当时表示现有 AI 无法攻克该问题，可能要到 2050 年前后由人类与 AI 结合才能取得进一步进展。",
+      "title": "Rohan Paul 对照陶哲轩上月言论转发 Anthropic 数学家声称与 Claude 证明黎曼猜想的消息"
+    },
+    {
+      "articleId": "aihot-item-m3euloe30yztem02vuvbps0hs",
+      "id": "m3euloe30yztem02vuvbps0hs",
+      "originalUrl": "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
+      "publishedAt": "2026-11-21T05:02:13.000Z",
+      "sourceName": "Latent Space",
+      "sourceUrl": "https://aihot.news/items/m3euloe30yztem02vuvbps0hs",
+      "summary": "Latent Space 汇总报道，Anthropic 数学家 Levent Alpöge 声称在与 Claude 合作下证明黎曼猜想，方法还覆盖广义黎曼猜想（GRH），仅发布 Lean 代码，散文版约 250,000 页；Elliot Glazer 确认形式化陈述为 GRH，并将 Lean 出错概率估计远低于 1%。",
+      "title": "Anthropic 数学家 Levent Alpöge 声称与 Claude 合作证明黎曼猜想，同日现独立人类证明"
+    },
+    {
+      "articleId": "aihot-item-iwtvrbj2ir0p8tr7ioqedaxwo",
+      "id": "iwtvrbj2ir0p8tr7ioqedaxwo",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2123934024628596896",
+      "publishedAt": "2026-11-21T00:18:26.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/iwtvrbj2ir0p8tr7ioqedaxwo",
+      "summary": "作者引用 @rohanpaul_ai 转述的消息称，Anthropic 数学 Alpöge 与 Claude 经约六周工作并形式化为机器可检验代码，宣称证明了 167 年未解的黎曼假设；作者补充 Peter Thiel 2024 年的说法，即 3 到 5 年内 AI 将能解开全美数学奥赛题，对数学研究者冲击更大。",
+      "title": "Rohan Paul 引述 Thiel 2024 年预言回应 Claude 协助证明黎曼假设的说法"
+    },
+    {
+      "articleId": "aihot-item-gt179blsp9ok1jlaq3dxf521f",
+      "id": "gt179blsp9ok1jlaq3dxf521f",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2123909356483940512",
+      "publishedAt": "2026-11-20T22:40:25.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/gt179blsp9ok1jlaq3dxf521f",
+      "summary": "Anthropic 数学家 Alpöge 宣布他与 Claude 合作证明了黎曼假设，称 Claude 提出关键步骤令他惊叹，工作历时约六周，并将整个论证形式化为机器可检验的代码。作者引用 Brian Greene 的说法，该证明约 25 万页，目前没有人类能够完全理解。",
+      "title": "Anthropic 数学家 Alpöge 称与 Claude 合作证明黎曼假设"
+    },
+    {
+      "articleId": "aihot-item-hsbh8rxnbqfw9pzhqq5rw4ihe",
+      "id": "hsbh8rxnbqfw9pzhqq5rw4ihe",
+      "originalUrl": "https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/",
+      "publishedAt": "2026-11-20T19:32:08.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/hsbh8rxnbqfw9pzhqq5rw4ihe",
+      "summary": "Anthropic 数学家 Levent Alpöge 宣布找到黎曼猜想的 Lean 可编译证明，该猜想提出于 1859 年，是千禧年大奖难题之一。他在文章中描述了与 Claude 协作完成论证的经历，数学界正通过 Zulip 讨论审查这一形式化结果。",
+      "title": "Anthropic 数学家 Levent Alpöge 公布黎曼猜想的 Lean 可编译证明，Stanford 博士后同期发布纯人工证明"
+    },
+    {
+      "articleId": "aihot-item-jfvlkn07rmizh1b1tc1li2gjx",
+      "id": "jfvlkn07rmizh1b1tc1li2gjx",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2123833283863789602",
+      "publishedAt": "2026-11-20T17:38:08.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/jfvlkn07rmizh1b1tc1li2gjx",
+      "summary": "Rohan Paul 转述：Anthropic 数学家 Alpöge 自称与 Claude 合作证明了有 167 年历史的黎曼猜想，方法是把两个作用于简化“玩具”版本的想法引向真问题，由 Claude 接手他未掌握的高级领域并提出关键步骤，全程约六周，并把论证形式化为机器可检验的代码。Alpöge 称 Claude 的一个想法会让同行数学家“从椅子上摔下来”，并表示该方法还可推广到广义黎曼猜想。",
+      "title": "Anthropic 数学家 Alpöge 称与 Claude 合作证明了黎曼猜想"
+    },
+    {
+      "articleId": "aihot-item-vu6fw8wmrs3xcln4u9gwzf1f4",
+      "id": "vu6fw8wmrs3xcln4u9gwzf1f4",
+      "originalUrl": "https://mp.weixin.qq.com/s/8Zi3nfwddzFy6cZsK2_KxA",
+      "publishedAt": "2026-11-20T16:54:55.000Z",
+      "sourceName": "公众号：数字生命卡兹克",
+      "sourceUrl": "https://aihot.news/items/vu6fw8wmrs3xcln4u9gwzf1f4",
+      "summary": "Anthropic数学家Levent Alpöge在其个人网站宣布与Claude共同给出黎曼猜想证明，未发论文，只放出175187个Lean文件、共1737万行代码。",
+      "title": "Anthropic数学家Alpöge宣布与Claude共同证明黎曼猜想，放出1737万行Lean代码"
+    },
+    {
+      "articleId": "aihot-item-zd0je1l7flwl146g4067qfk36",
+      "id": "zd0je1l7flwl146g4067qfk36",
+      "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1010051/anthropic-riemann-hypothesis-millennium-prize-problem",
+      "publishedAt": "2026-11-20T16:34:13.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/zd0je1l7flwl146g4067qfk36",
+      "summary": "Anthropic 数学家 Levent Alpöge 在个人网站声称与 Claude 合作证明了黎曼假设，并表示方法可推广至广义黎曼假设，证明以 Lean 形式化。",
+      "title": "Anthropic 数学家 Levent Alpöge 称借助 Claude 证明了黎曼假设"
+    },
+    {
+      "articleId": "aihot-item-ho0o6xob2p10mu52ghd7vyl81",
+      "id": "ho0o6xob2p10mu52ghd7vyl81",
+      "originalUrl": "https://simonwillison.net/2026/Nov/20/levent-alpoge/",
+      "publishedAt": "2026-11-20T16:30:48.000Z",
+      "sourceName": "Simon Willison 博客",
+      "sourceUrl": "https://aihot.news/items/ho0o6xob2p10mu52ghd7vyl81",
+      "summary": "Simon Willison 转述数学家 Levent Alpöge 的自述：他称与 Claude 合作发现了黎曼猜想（Riemann Hypothesis）的证明，且方法可推广到广义与扩展黎曼猜想，并已无假设地形式化论证。他形容过程中 Claude 在最后阶段远超自己，并将这一经历视为科学领域更大变革的开端，原文链接 alpo.ge/remark.pdf。",
+      "title": "数学家 Levent Alpöge 自称与 Claude 合作发现黎曼猜想证明"
+    },
+    {
+      "articleId": "aihot-item-dwqvqargdgum4wu55gtbk6hxx",
+      "id": "dwqvqargdgum4wu55gtbk6hxx",
+      "originalUrl": "https://x.com/fchollet/status/2123804181941424178",
+      "publishedAt": "2026-11-20T15:42:30.000Z",
+      "sourceName": "Francois Chollet",
+      "sourceUrl": "https://aihot.news/items/dwqvqargdgum4wu55gtbk6hxx",
+      "summary": "François Chollet 转发 Scientific American 的报道并评论 What a time to be alive。报道称一位 Anthropic 数学家声称用该公司 AI 解决了黎曼猜想，这一数学界最著名的未解难题，并附上原文链接。",
+      "title": "François Chollet 转发 Anthropic 数学家称用 AI 证明黎曼猜想的报道"
+    },
+    {
+      "articleId": "aihot-item-px9zx0q62ir3bw68722mfdqui",
+      "id": "px9zx0q62ir3bw68722mfdqui",
+      "originalUrl": "https://www.ithome.com/1/030/278.htm",
+      "publishedAt": "2026-11-20T15:37:46.650Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/px9zx0q62ir3bw68722mfdqui",
+      "summary": "Anthropic 数学家莱文特·阿尔波格当地时间 20 日在个人网站宣称，与 AI 模型 Claude 合作找到黎曼猜想的证明，并编写为 Lean 代码以待逐步验证。他称证明还覆盖范围更广的广义黎曼猜想，若获确认，大量以此为前提的数学结论将随之得到证实，论文原文见 https://alpo.ge/remark.pdf。",
+      "title": "Anthropic 数学家阿尔波格宣称与 Claude 合作完成黎曼猜想证明"
+    }
+  ],
+  "sourceObservedAt": 1796797734.0232205,
+  "sourceUrl": "https://aihot.news/story/647b0945-9244-4f55-b509-0f3fa0f6fe51",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fA4O2peK5rss",
+        "firstReportAt": "2026-12-08T16:54:39.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "metwf0piokxlc93t9bje8fymd",
+          "publishedAt": "2026-12-08T16:54:39.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "hot-rss-oreilly",
+            "name": "O'Reilly Radar"
+          },
+          "summary": "O'Reilly 的 Mike Loukides 撰文分析 Claude 生成 1700 万行 Lean 4 代码证明黎曼假设后的数学未来，指出数学家更关心证明背后的跨领域联系而非证明本身。",
+          "title": "当 AI 自动证明定理：从黎曼假设看数学未来"
+        },
+        "title": "当 AI 自动证明定理：从黎曼假设看数学未来"
+      },
+      {
+        "factId": "f6gD4oR8GAYU",
+        "firstReportAt": "2026-12-02T18:09:49.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "is5kvohl0trevkcn7y0exjn48",
+          "publishedAt": "2026-12-06T13:00:23.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "rss-the-decoder",
+            "name": "The Decoder：AI News"
+          },
+          "summary": "Clay 数学研究所称 Anthropic 数学家 Levent Alpöge 经形式化验证的黎曼猜想证明是具有巨大历史意义的时刻，但仅靠形式化验证不足以获得 100 万美元千禧年大奖，还须数学家真正理解证明并获得广泛接受。",
+          "title": "Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金"
+        },
+        "title": "Clay数学研究所因AI参与证明而不确定黎曼猜想奖金归属"
+      },
+      {
+        "factId": "fhF25AY0HgJQ",
+        "firstReportAt": "2026-11-26T03:01:11.990Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "sab8kw8ah16qs4iim737y6ld1",
+          "publishedAt": "2026-11-26T03:01:11.990Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
+            "name": "IT之家·人工智能"
+          },
+          "summary": "Anthropic 研究员 Luke Sernau 与同事及 Claude 发布 grh-lean 项目，将此前 1740 万行的黎曼猜想与广义黎曼猜想 Lean 形式化证明重写为约 7.6 万行的紧凑版和约 30 万行的可读版，代码量削减 99.56%。",
+          "title": "Anthropic 研究员 Luke Sernau 与 Claude 将黎曼猜想 Lean 证明从 1740 万行精简至 7.6 万行"
+        },
+        "title": "Anthropic研究员发布黎曼猜想证明精简版"
+      },
+      {
+        "factId": "fXK-2EWJHJok",
+        "firstReportAt": "2026-11-25T18:41:16.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ciu4h2la1j8mtgjd50btpo32w",
+          "publishedAt": "2026-11-25T18:41:16.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-rohanpaulai",
+            "name": "Rohan Paul"
+          },
+          "summary": "作者转发介绍 Living Brain，一个面向 AI 智能体的持久记忆层：在黎曼猜想证明进入 Lean 三天后，它找出可解决的开放问题，帮助智能体证明 17 项结果。",
+          "title": "AI 智能体记忆层 Living Brain 帮助智能体证明 17 项数学结果"
+        },
+        "title": "Living Brain发布AI代理持久记忆层"
+      },
+      {
+        "factId": "fJtc3DdwysCg",
+        "firstReportAt": "2026-11-24T14:28:41.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "csmlyui2j3y4cqpeim3eqe6rs",
+          "publishedAt": "2026-11-24T14:28:41.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-the-decoder",
+            "name": "The Decoder：AI News"
+          },
+          "summary": "Anthropic 研究员 Levent Alpöge 发文《Stupid things I did》，坚持其 AI 辅助的广义黎曼假设证明在数学上有效，但承认发布过程犯了多个错误。他表示关于工作长度的说法只是玩笑，未清理就直接公开的 Lean 代码虽通过形式化验证，却充满冗余中间步骤和不必要引理、难以阅读；他还指出编译成功本身并不能证明代码陈述的是正确定理且没有隐藏假设。",
+          "title": "Anthropic 研究员 Levent Alpöge 坚持 AI 辅助黎曼假设证明有效，但承认发布过程多处失误"
+        },
+        "title": "Anthropic 研究员 Levent Alpöge 坚持 AI 辅助黎曼假设证明有效，但承认发布过程多处失误"
+      },
+      {
+        "factId": "fcj7NXZYYvvA",
+        "firstReportAt": "2026-11-23T13:59:36.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "cmp47ofzxdxbuy4c7peji2ncz",
+          "publishedAt": "2026-11-23T13:59:36.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-the-decoder",
+            "name": "The Decoder：AI News"
+          },
+          "summary": "Meta 首席 AI 官 Alexandr Wang 称，AI 模型在 Riemann 猜想上给出证明草图，说明原始智能已不再是瓶颈，超智能近在眼前。他认为当前模型只缺领域知识和实际基础设施，很快就能在几乎所有领域超越人类，包括自动化 AI 研究本身。他警告行业把超智能视为必然、只关注安全，却忽视了确保 AI 增强而非控制社会这一更大议题。",
+          "title": "Meta 首席 AI 官 Alexandr Wang：Riemann 突破后，AI 行业还没准备好迎接超智能"
+        },
+        "title": "Meta 首席 AI 官 Alexandr Wang：Riemann 突破后，AI 行业还没准备好迎接超智能"
+      },
+      {
+        "factId": "fMhh6TAv2DVk",
+        "firstReportAt": "2026-11-22T18:37:02.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "se6kyzulklfw7rruyo86r3c46",
+          "publishedAt": "2026-11-22T18:37:02.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-gary-marcus",
+            "name": "Gary Marcus：The Road to AI We Can Trust"
+          },
+          "summary": "Gary Marcus 分析 Levent Alpöge 在 Claude 协助下疑似证明黎曼猜想一事，指出并非 AI 独立完成，而是这位数学家数月深度协作的成果。",
+          "title": "Gary Marcus 评 Levent Alpöge 借助 Claude 证明黎曼猜想：不是 AI 独立完成，也难以泛化"
+        },
+        "title": "Gary Marcus 评 Levent Alpöge 借助 Claude 证明黎曼猜想：不是 AI 独立完成，也难以泛化"
+      },
+      {
+        "factId": "fHx-FLB8qtLo",
+        "firstReportAt": "2026-11-22T11:08:31.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ikpixx0j7414se1f6lww2csek",
+          "publishedAt": "2026-11-22T11:08:31.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "rss-the-decoder",
+            "name": "The Decoder：AI News"
+          },
+          "summary": "Lean 与 Mathlib 社区发表声明，确认斯坦福数学家 Levent Alpöge 的黎曼猜想证明正确。Alpöge 于 2026 年 11 月 20 日以 1700 万行 Lean 代码发布该证明，数十人独立运行得到相同结果，且验证程序被设计为可证明不会接受有缺陷的证明。",
+          "title": "Lean 与 Mathlib 社区确认 Levent Alpöge 黎曼猜想证明正确"
+        },
+        "title": "Lean社区确认黎曼猜想证明正确"
+      },
+      {
+        "factId": "fCaYQYGBBdWI",
+        "firstReportAt": "2026-11-22T09:35:58.183Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "p9h5xzsooms0foxeakoivy7qt",
+          "publishedAt": "2026-11-22T09:35:58.183Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
+            "name": "IT之家·人工智能"
+          },
+          "summary": "2022 年菲尔兹奖得主、牛津大学数学教授詹姆斯·梅纳德（James Maynard）在采访中表示，他认为 Anthropic 数学家莱文特·阿尔珀格（Levent Alpöge）与 Claude 合作完成的黎曼猜想证明是正确的，依据是该证明已通过 Lean 库形式化验证并经独立核实，且阿尔珀格过往有可靠记录。",
+          "title": "菲尔兹奖得主梅纳德谈 Claude 合作证明黎曼猜想：相信证明正确，但需被理解才可能获认可"
+        },
+        "title": "菲尔兹奖得主梅纳德谈AI证明黎曼猜想"
+      },
+      {
+        "factId": "fJPRj6Ermev0",
+        "firstReportAt": "2026-11-22T00:51:47.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "dkuj083l2zugx0h11b2yx9nkm",
+          "publishedAt": "2026-11-22T00:51:47.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-saitowu",
+            "name": "Saito 硬地骇客"
+          },
+          "summary": "以后黎曼猜想的证明，大家谈论更多的会是 Levent Alpöge 还是 Claude？",
+          "title": "黎曼猜想证明该归功于谁"
+        },
+        "title": "黎曼猜想证明该归功于谁"
+      },
+      {
+        "factId": "fW6u4UF8Zh0o",
+        "firstReportAt": "2026-11-21T18:49:42.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "h0ti6sx4gk0mij86ymdl4szv3",
+          "publishedAt": "2026-11-21T18:49:42.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-elonmusk",
+            "name": "Elon Musk"
+          },
+          "summary": "对黎曼证明（目前为止）有用性的简单解释是：它消除了其他依赖于此的数学定理的条件性。\n\n当然，这也是超级智能取得的又一件令人震撼的成就……\n\nhttps://x.com/i/grok/share/bGVnYWN5_2b134790-72b8-47d6-b182-afb9b775bd6a",
+          "title": "Grok 谈黎曼猜想的证明意义"
+        },
+        "title": "Grok 谈黎曼猜想的证明意义"
+      },
+      {
+        "factId": "fW2_LlRFFBS4",
+        "firstReportAt": "2026-11-21T07:46:48.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "gpib9pwvar2m6yp9lsd5111ri",
+          "publishedAt": "2026-11-21T07:46:48.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-elonmusk",
+            "name": "Elon Musk"
+          },
+          "summary": "即使黎曼猜想最终尚未被完全解决，也很快就会了\n https://x.com/i/grok/share/bGVnYWN5_883c4778-e70d-4d39-b95d-c807591b80b0",
+          "title": "Grok 谈黎曼猜想即将被解决"
+        },
+        "title": "Grok 谈黎曼猜想即将被解决"
+      },
+      {
+        "factId": "fxP8H9Ni1iAo",
+        "firstReportAt": "2026-11-20T15:42:30.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "dwqvqargdgum4wu55gtbk6hxx",
+          "publishedAt": "2026-11-20T15:42:30.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-francois-chollet",
+            "name": "Francois Chollet"
+          },
+          "summary": "François Chollet 转发 Scientific American 的报道并评论 What a time to be alive。报道称一位 Anthropic 数学家声称用该公司 AI 解决了黎曼猜想，这一数学界最著名的未解难题，并附上原文链接。",
+          "title": "François Chollet 转发 Anthropic 数学家称用 AI 证明黎曼猜想的报道"
+        },
+        "title": "François Chollet 转发 Anthropic 数学家称用 AI 证明黎曼猜想的报道"
+      },
+      {
+        "factId": "fPsbc48CaZW8",
+        "firstReportAt": "2026-11-20T15:37:46.650Z",
+        "reportCount": 10,
+        "representative": {
+          "id": "vu6fw8wmrs3xcln4u9gwzf1f4",
+          "publishedAt": "2026-11-20T16:54:55.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "mp-account-kazike-digital-life",
+            "name": "公众号：数字生命卡兹克"
+          },
+          "summary": "Anthropic数学家Levent Alpöge在其个人网站宣布与Claude共同给出黎曼猜想证明，未发论文，只放出175187个Lean文件、共1737万行代码。",
+          "title": "Anthropic数学家Alpöge宣布与Claude共同证明黎曼猜想，放出1737万行Lean代码"
+        },
+        "title": "Anthropic数学家宣称与Claude合作证明黎曼猜想"
+      }
+    ],
+    "digest": "Anthropic 数学家莱文特·阿尔波格 2026 年 11 月 20 日宣称与 Claude 合作证明了黎曼猜想及广义黎曼猜想，当时只公开约 1700 万行 Lean 代码、没有论文。Lean 与 Mathlib 社区随后发表声明确认证明正确：数十人独立运行得到相同结果，验证程序被设计为不会接受有缺陷的证明。菲尔兹奖得主詹姆斯·梅纳德称相信证明正确，依据是它已通过形式化验证并经独立核实，但表示证明需被理解才可能获认可。\n\n阿尔波格在《Stupid things I did》中坚持证明在数学上有效，但承认发布过程有多处失误：关于工作长度的说法只是玩笑；未清理就公开的代码虽通过形式化验证，却充满冗余步骤、难以阅读；他还指出编译成功本身不能证明代码陈述的是正确定理且没有隐藏假设。Anthropic 研究员 Luke Sernau 与同事及 Claude 随后发布 grh-lean 项目，将 1740 万行证明重写为约 7.6 万行紧凑版和约 30 万行可读版。\n\n功劳归属仍有分歧。阿尔波格称 Claude 在最后阶段远超自己并提出关键步骤；Gary Marcus 则强调这不是 AI 独立完成，而是数学家数月深度协作的成果。克雷数学研究所所长 Martin Bridson 向 BBC 表示，该所尚未裁定阿尔波格能否领取 100 万美元奖金，因为评奖规则早于 AI 出现；规则要求成果发表、等待两年并获领域广泛接受，在此之前谁获奖（阿尔波格、Anthropic、两者或均无）都只是猜测。该所最新表态称，仅靠形式化验证不足以获奖，数学家还须真正理解证明并获得广泛接受。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 数学家莱文特·阿尔波格 2026 年 11 月 20 日宣称与 Claude 合作证明了黎曼猜想及广义黎曼猜想，当时只公开约 1700 万行 Lean 代码、没有论文。Lean 与 Mathlib 社区随后发表声明确认证明正确：数十人独立运行得到相同结果，验证程序被设计为不会接受有缺陷的证明。菲尔兹奖得主詹姆斯·梅纳德称相信证明正确，依据是它已通过形式化验证并经独立核实，但表示证明需被理解才可能获认可。\n\n阿尔波格在《Stupid things I did》中坚持证明在数学上有效，但承认发布过程有多处失误：关于工作长度的说法只是玩笑；未清理就公开的代码虽通过形式化验证，却充满冗余步骤、难以阅读；他还指出编译成功本身不能证明代码陈述的是正确定理且没有隐藏假设。Anthropic 研究员 Luke Sernau 与同事及 Claude 随后发布 grh-lean 项目，将 1740 万行证明重写为约 7.6 万行紧凑版和约 30 万行可读版。\n\n功劳归属仍有分歧。阿尔波格称 Claude 在最后阶段远超自己并提出关键步骤；Gary Marcus 则强调这不是 AI 独立完成，而是数学家数月深度协作的成果。克雷数学研究所所长 Martin Bridson 向 BBC 表示，该所尚未裁定阿尔波格能否领取 100 万美元奖金，因为评奖规则早于 AI 出现；规则要求成果发表、等待两年并获领域广泛接受，在此之前谁获奖（阿尔波格、Anthropic、两者或均无）都只是猜测。该所最新表态称，仅靠形式化验证不足以获奖，数学家还须真正理解证明并获得广泛接受。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T17:29:31.580Z",
+    "excerpt": null,
+    "firstReportAt": "2026-11-20T15:37:46.650Z",
+    "heat": [
+      {
+        "heat": 7.8,
+        "hour": "2026-12-02T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-02T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-02T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-02T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-02T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 16.6,
+        "hour": "2026-12-02T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 26.1,
+        "hour": "2026-12-02T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.3,
+        "hour": "2026-12-02T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.6,
+        "hour": "2026-12-02T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.9,
+        "hour": "2026-12-02T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.2,
+        "hour": "2026-12-02T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.6,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 31.7,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 30.8,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 29.9,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 29.1,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 28.2,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 27.4,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 26.7,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 25.9,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 25.2,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 24.4,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 23.7,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 23.1,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 22.4,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 21.8,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 21.2,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 20.6,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 20,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 19.4,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 18.8,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 18.3,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 17.8,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 17.3,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.8,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.3,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.8,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.4,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.5,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.3,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.7,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.4,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.1,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.8,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.1,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.8,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.4,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.8,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.5,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 14.6,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.2,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.8,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.4,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.6,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.3,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.9,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.6,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.3,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.9,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.6,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.3,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 39.2,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 38.1,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 37,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 35.9,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 34.9,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 33.9,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 32.9,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 32,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 31.1,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 27.8,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 27,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 26.2,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 35.2,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 34.2,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 33.2,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 32.3,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 31.3,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 30.5,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 29.6,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 28.7,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 27.9,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 27.1,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 26.4,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 25.6,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 24.9,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 24.2,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 23.5,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 22.8,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 22.2,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 21.5,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 20.9,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 20.3,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 19.7,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 16.8,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.3,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.8,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.4,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.9,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.5,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.1,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 13.7,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 13.3,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.9,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.6,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.2,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.8,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.5,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.2,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "当 AI 自动证明定理：从黎曼假设看数学未来",
+    "latestAt": "2026-12-08T16:54:39.000Z",
+    "latestReport": {
+      "id": "metwf0piokxlc93t9bje8fymd"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "647b0945-9244-4f55-b509-0f3fa0f6fe51",
+    "related": [
+      {
+        "publicId": "8a650b1b-9bce-4626-b369-8f83778bd688",
+        "relation": "related",
+        "title": "Artificial Analysis发布千禧年数学难题基准"
+      }
+    ],
+    "reportCount": 30,
+    "sourceCount": 16,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "metwf0piokxlc93t9bje8fymd",
+        "publishedAt": "2026-12-08T16:54:39.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "hot-rss-oreilly",
+          "name": "O'Reilly Radar"
+        },
+        "summary": "O'Reilly 的 Mike Loukides 撰文分析 Claude 生成 1700 万行 Lean 4 代码证明黎曼假设后的数学未来，指出数学家更关心证明背后的跨领域联系而非证明本身。",
+        "title": "当 AI 自动证明定理：从黎曼假设看数学未来"
+      },
+      {
+        "id": "is5kvohl0trevkcn7y0exjn48",
+        "publishedAt": "2026-12-06T13:00:23.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Clay 数学研究所称 Anthropic 数学家 Levent Alpöge 经形式化验证的黎曼猜想证明是具有巨大历史意义的时刻，但仅靠形式化验证不足以获得 100 万美元千禧年大奖，还须数学家真正理解证明并获得广泛接受。",
+        "title": "Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金"
+      },
+      {
+        "id": "ujnsr16lvk6e18kvzcg0y4c5t",
+        "publishedAt": "2026-12-06T01:39:17.867Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "Anthropic 数学家 Levent Alpöge 上个月借助 Claude 给出黎曼猜想的证明，克雷数学研究所所长 Martin Bridson 表示仍在讨论成果归属，尚未有定论。研究所称在数学家提炼出足够的“人类可理解的知识”之前不会发放 100 万美元奖金；阿尔珀厄尚未表态是否申领。",
+        "title": "Anthropic 数学家借 Claude 攻克黎曼猜想，克雷研究所暂难定百万美元奖金归属"
+      },
+      {
+        "id": "zp40slt7owsasyrt8lwce67zq",
+        "publishedAt": "2026-12-02T18:09:49.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "据 BBC 报道，Anthropic 数学家 Levent Alpöge 在 11 月表示他借助 Claude 解出黎曼猜想，自己提供初始想法、AI 完成大部分细节，但克雷研究所尚未裁定他能否领取 100 万美元奖金。",
+        "title": "克雷研究所暂难裁定黎曼猜想百万美元奖金归属，AI 深度参与证明成关键障碍"
+      },
+      {
+        "id": "sab8kw8ah16qs4iim737y6ld1",
+        "publishedAt": "2026-11-26T03:01:11.990Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "Anthropic 研究员 Luke Sernau 与同事及 Claude 发布 grh-lean 项目，将此前 1740 万行的黎曼猜想与广义黎曼猜想 Lean 形式化证明重写为约 7.6 万行的紧凑版和约 30 万行的可读版，代码量削减 99.56%。",
+        "title": "Anthropic 研究员 Luke Sernau 与 Claude 将黎曼猜想 Lean 证明从 1740 万行精简至 7.6 万行"
+      },
+      {
+        "id": "tzssrt9q63wijtlvql0tu0mpl",
+        "publishedAt": "2026-11-25T22:23:41.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "hot-rss-latent",
+          "name": "Latent Space"
+        },
+        "summary": "Latent Space 发布 2026-11-25 的 AINews 周报，汇总近期 AI 辅助数学研究进展：OpenAI 论文声称方阵乘法指数 ω 恰为 9/4，与 10 月上界匹配；Anthropic 同日发布 VP ≠ VNP 证明；Google Cogentic 在 GitHub 静默放出 6 篇论文，并用未具名的 Gemini 4 模型。",
+        "title": "Latent Space AINews：OpenAI 与 Anthropic 的 AI 数学证明成果密集落地"
+      },
+      {
+        "id": "ciu4h2la1j8mtgjd50btpo32w",
+        "publishedAt": "2026-11-25T18:41:16.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "作者转发介绍 Living Brain，一个面向 AI 智能体的持久记忆层：在黎曼猜想证明进入 Lean 三天后，它找出可解决的开放问题，帮助智能体证明 17 项结果。",
+        "title": "AI 智能体记忆层 Living Brain 帮助智能体证明 17 项数学结果"
+      },
+      {
+        "id": "ervufyg7j8jzllqjxg3gd6zvf",
+        "publishedAt": "2026-11-24T21:43:33.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-understanding-ai",
+          "name": "Timothy B. Lee：Understanding AI"
+        },
+        "summary": "Anthropic 数学家 Levent Alpöge 与 NYU 教授 Tristan Buckmaster 于 11 月 20 日宣布找到强于 OpenAI 9 月版本的 Navier-Stokes 解；同日 Alpöge 宣布与 Claude 合作发现黎曼猜想证明，以 Lean 语言写成 1700 万行代码，独立数学家用多个 Lean 验证器确认各步骤有效。",
+        "title": "Anthropic 数学家 Alpöge 与 Claude 合作给出黎曼猜想 Lean 证明"
+      },
+      {
+        "id": "q5724s3b5rhxtsqp4jnj9pq7s",
+        "publishedAt": "2026-11-24T20:34:53.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-arstechnica-ai",
+          "name": "Ars Technica：AI"
+        },
+        "summary": "媒体解读数学家 Levent Alpöge 宣布借助 Anthropic 的 Claude 给出黎曼猜想证明一事，数学界仍在消化该证明。证明以两种形式发布，其中 Lean 形式已被快速验证，逻辑描述则可能成为数学界获益的关键。文章指出 AI 目前只能解决人类已认定重要的问题，尚无自行提出重要问题的迹象，且 AI 证明缺乏可迁移的新思路，数学家已在公开信中表达对这一趋势的担忧。",
+        "title": "Anthropic 研究员 Levent Alpöge 借助 Claude 宣布证明黎曼猜想，数学界关注 AI 证明影响"
+      },
+      {
+        "id": "csmlyui2j3y4cqpeim3eqe6rs",
+        "publishedAt": "2026-11-24T14:28:41.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Anthropic 研究员 Levent Alpöge 发文《Stupid things I did》，坚持其 AI 辅助的广义黎曼假设证明在数学上有效，但承认发布过程犯了多个错误。他表示关于工作长度的说法只是玩笑，未清理就直接公开的 Lean 代码虽通过形式化验证，却充满冗余中间步骤和不必要引理、难以阅读；他还指出编译成功本身并不能证明代码陈述的是正确定理且没有隐藏假设。",
+        "title": "Anthropic 研究员 Levent Alpöge 坚持 AI 辅助黎曼假设证明有效，但承认发布过程多处失误"
+      },
+      {
+        "id": "cmp47ofzxdxbuy4c7peji2ncz",
+        "publishedAt": "2026-11-23T13:59:36.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Meta 首席 AI 官 Alexandr Wang 称，AI 模型在 Riemann 猜想上给出证明草图，说明原始智能已不再是瓶颈，超智能近在眼前。他认为当前模型只缺领域知识和实际基础设施，很快就能在几乎所有领域超越人类，包括自动化 AI 研究本身。他警告行业把超智能视为必然、只关注安全，却忽视了确保 AI 增强而非控制社会这一更大议题。",
+        "title": "Meta 首席 AI 官 Alexandr Wang：Riemann 突破后，AI 行业还没准备好迎接超智能"
+      },
+      {
+        "id": "se6kyzulklfw7rruyo86r3c46",
+        "publishedAt": "2026-11-22T18:37:02.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-gary-marcus",
+          "name": "Gary Marcus：The Road to AI We Can Trust"
+        },
+        "summary": "Gary Marcus 分析 Levent Alpöge 在 Claude 协助下疑似证明黎曼猜想一事，指出并非 AI 独立完成，而是这位数学家数月深度协作的成果。",
+        "title": "Gary Marcus 评 Levent Alpöge 借助 Claude 证明黎曼猜想：不是 AI 独立完成，也难以泛化"
+      },
+      {
+        "id": "ikpixx0j7414se1f6lww2csek",
+        "publishedAt": "2026-11-22T11:08:31.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Lean 与 Mathlib 社区发表声明，确认斯坦福数学家 Levent Alpöge 的黎曼猜想证明正确。Alpöge 于 2026 年 11 月 20 日以 1700 万行 Lean 代码发布该证明，数十人独立运行得到相同结果，且验证程序被设计为可证明不会接受有缺陷的证明。",
+        "title": "Lean 与 Mathlib 社区确认 Levent Alpöge 黎曼猜想证明正确"
+      },
+      {
+        "id": "p9h5xzsooms0foxeakoivy7qt",
+        "publishedAt": "2026-11-22T09:35:58.183Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "2022 年菲尔兹奖得主、牛津大学数学教授詹姆斯·梅纳德（James Maynard）在采访中表示，他认为 Anthropic 数学家莱文特·阿尔珀格（Levent Alpöge）与 Claude 合作完成的黎曼猜想证明是正确的，依据是该证明已通过 Lean 库形式化验证并经独立核实，且阿尔珀格过往有可靠记录。",
+        "title": "菲尔兹奖得主梅纳德谈 Claude 合作证明黎曼猜想：相信证明正确，但需被理解才可能获认可"
+      },
+      {
+        "id": "sur1rc2t4erze02ozroefugff",
+        "publishedAt": "2026-11-22T04:59:51.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-exponential-view",
+          "name": "Azeem Azhar：Exponential View"
+        },
+        "summary": "Azeem Azhar 在第 611 期通讯中分析三个主题：Rockstar 5000 名员工手工打造 GTA VI，首日含预订销售额达 $3.79 billion。",
+        "title": "Exponential View #611：人工稀缺、Anthropic 上市分析与黎曼猜想证明之争"
+      },
+      {
+        "id": "dkuj083l2zugx0h11b2yx9nkm",
+        "publishedAt": "2026-11-22T00:51:47.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-saitowu",
+          "name": "Saito 硬地骇客"
+        },
+        "summary": "以后黎曼猜想的证明，大家谈论更多的会是 Levent Alpöge 还是 Claude？",
+        "title": "黎曼猜想证明该归功于谁"
+      },
+      {
+        "id": "h0ti6sx4gk0mij86ymdl4szv3",
+        "publishedAt": "2026-11-21T18:49:42.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-elonmusk",
+          "name": "Elon Musk"
+        },
+        "summary": "对黎曼证明（目前为止）有用性的简单解释是：它消除了其他依赖于此的数学定理的条件性。\n\n当然，这也是超级智能取得的又一件令人震撼的成就……\n\nhttps://x.com/i/grok/share/bGVnYWN5_2b134790-72b8-47d6-b182-afb9b775bd6a",
+        "title": "Grok 谈黎曼猜想的证明意义"
+      },
+      {
+        "id": "tje8i8y21ttk7jjmqet5bpxuq",
+        "publishedAt": "2026-11-21T11:19:49.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Anthropic 数学家 Levent Alpöge 周五宣布与 Claude 合作得到黎曼猜想及广义黎曼猜想的证明，证明以 Lean 语言分 14 个数据包发布，打印将超 25 万页。",
+        "title": "Anthropic 数学家称与 Claude 完成黎曼猜想证明，斯坦福数小时后发布纯人类竞争草稿"
+      },
+      {
+        "id": "gpib9pwvar2m6yp9lsd5111ri",
+        "publishedAt": "2026-11-21T07:46:48.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-elonmusk",
+          "name": "Elon Musk"
+        },
+        "summary": "即使黎曼猜想最终尚未被完全解决，也很快就会了\n https://x.com/i/grok/share/bGVnYWN5_883c4778-e70d-4d39-b95d-c807591b80b0",
+        "title": "Grok 谈黎曼猜想即将被解决"
+      },
+      {
+        "id": "h9u457be00wxrafjnehfbd9xl",
+        "publishedAt": "2026-11-21T07:20:09.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Rohan Paul 引用转发称，Anthropic 数学家 Alpöge 表示他与 Claude 合作证明了 167 年未解的黎曼猜想，用时约六周，并把整个论证形式化为可机器检验的代码。作者同时附上陶哲轩上月访谈视频，陶哲轩当时表示现有 AI 无法攻克该问题，可能要到 2050 年前后由人类与 AI 结合才能取得进一步进展。",
+        "title": "Rohan Paul 对照陶哲轩上月言论转发 Anthropic 数学家声称与 Claude 证明黎曼猜想的消息"
+      },
+      {
+        "id": "m3euloe30yztem02vuvbps0hs",
+        "publishedAt": "2026-11-21T05:02:13.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "hot-rss-latent",
+          "name": "Latent Space"
+        },
+        "summary": "Latent Space 汇总报道，Anthropic 数学家 Levent Alpöge 声称在与 Claude 合作下证明黎曼猜想，方法还覆盖广义黎曼猜想（GRH），仅发布 Lean 代码，散文版约 250,000 页；Elliot Glazer 确认形式化陈述为 GRH，并将 Lean 出错概率估计远低于 1%。",
+        "title": "Anthropic 数学家 Levent Alpöge 声称与 Claude 合作证明黎曼猜想，同日现独立人类证明"
+      },
+      {
+        "id": "iwtvrbj2ir0p8tr7ioqedaxwo",
+        "publishedAt": "2026-11-21T00:18:26.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "作者引用 @rohanpaul_ai 转述的消息称，Anthropic 数学 Alpöge 与 Claude 经约六周工作并形式化为机器可检验代码，宣称证明了 167 年未解的黎曼假设；作者补充 Peter Thiel 2024 年的说法，即 3 到 5 年内 AI 将能解开全美数学奥赛题，对数学研究者冲击更大。",
+        "title": "Rohan Paul 引述 Thiel 2024 年预言回应 Claude 协助证明黎曼假设的说法"
+      },
+      {
+        "id": "gt179blsp9ok1jlaq3dxf521f",
+        "publishedAt": "2026-11-20T22:40:25.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Anthropic 数学家 Alpöge 宣布他与 Claude 合作证明了黎曼假设，称 Claude 提出关键步骤令他惊叹，工作历时约六周，并将整个论证形式化为机器可检验的代码。作者引用 Brian Greene 的说法，该证明约 25 万页，目前没有人类能够完全理解。",
+        "title": "Anthropic 数学家 Alpöge 称与 Claude 合作证明黎曼假设"
+      },
+      {
+        "id": "hsbh8rxnbqfw9pzhqq5rw4ihe",
+        "publishedAt": "2026-11-20T19:32:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "Anthropic 数学家 Levent Alpöge 宣布找到黎曼猜想的 Lean 可编译证明，该猜想提出于 1859 年，是千禧年大奖难题之一。他在文章中描述了与 Claude 协作完成论证的经历，数学界正通过 Zulip 讨论审查这一形式化结果。",
+        "title": "Anthropic 数学家 Levent Alpöge 公布黎曼猜想的 Lean 可编译证明，Stanford 博士后同期发布纯人工证明"
+      },
+      {
+        "id": "jfvlkn07rmizh1b1tc1li2gjx",
+        "publishedAt": "2026-11-20T17:38:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Rohan Paul 转述：Anthropic 数学家 Alpöge 自称与 Claude 合作证明了有 167 年历史的黎曼猜想，方法是把两个作用于简化“玩具”版本的想法引向真问题，由 Claude 接手他未掌握的高级领域并提出关键步骤，全程约六周，并把论证形式化为机器可检验的代码。Alpöge 称 Claude 的一个想法会让同行数学家“从椅子上摔下来”，并表示该方法还可推广到广义黎曼猜想。",
+        "title": "Anthropic 数学家 Alpöge 称与 Claude 合作证明了黎曼猜想"
+      },
+      {
+        "id": "vu6fw8wmrs3xcln4u9gwzf1f4",
+        "publishedAt": "2026-11-20T16:54:55.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-kazike-digital-life",
+          "name": "公众号：数字生命卡兹克"
+        },
+        "summary": "Anthropic数学家Levent Alpöge在其个人网站宣布与Claude共同给出黎曼猜想证明，未发论文，只放出175187个Lean文件、共1737万行代码。",
+        "title": "Anthropic数学家Alpöge宣布与Claude共同证明黎曼猜想，放出1737万行Lean代码"
+      },
+      {
+        "id": "zd0je1l7flwl146g4067qfk36",
+        "publishedAt": "2026-11-20T16:34:13.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "Anthropic 数学家 Levent Alpöge 在个人网站声称与 Claude 合作证明了黎曼假设，并表示方法可推广至广义黎曼假设，证明以 Lean 形式化。",
+        "title": "Anthropic 数学家 Levent Alpöge 称借助 Claude 证明了黎曼假设"
+      },
+      {
+        "id": "ho0o6xob2p10mu52ghd7vyl81",
+        "publishedAt": "2026-11-20T16:30:48.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-simon-willison",
+          "name": "Simon Willison 博客"
+        },
+        "summary": "Simon Willison 转述数学家 Levent Alpöge 的自述：他称与 Claude 合作发现了黎曼猜想（Riemann Hypothesis）的证明，且方法可推广到广义与扩展黎曼猜想，并已无假设地形式化论证。他形容过程中 Claude 在最后阶段远超自己，并将这一经历视为科学领域更大变革的开端，原文链接 alpo.ge/remark.pdf。",
+        "title": "数学家 Levent Alpöge 自称与 Claude 合作发现黎曼猜想证明"
+      },
+      {
+        "id": "dwqvqargdgum4wu55gtbk6hxx",
+        "publishedAt": "2026-11-20T15:42:30.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-francois-chollet",
+          "name": "Francois Chollet"
+        },
+        "summary": "François Chollet 转发 Scientific American 的报道并评论 What a time to be alive。报道称一位 Anthropic 数学家声称用该公司 AI 解决了黎曼猜想，这一数学界最著名的未解难题，并附上原文链接。",
+        "title": "François Chollet 转发 Anthropic 数学家称用 AI 证明黎曼猜想的报道"
+      },
+      {
+        "id": "px9zx0q62ir3bw68722mfdqui",
+        "publishedAt": "2026-11-20T15:37:46.650Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "Anthropic 数学家莱文特·阿尔波格当地时间 20 日在个人网站宣称，与 AI 模型 Claude 合作找到黎曼猜想的证明，并编写为 Lean 代码以待逐步验证。他称证明还覆盖范围更广的广义黎曼猜想，若获确认，大量以此为前提的数学结论将随之得到证实，论文原文见 https://alpo.ge/remark.pdf。",
+        "title": "Anthropic 数学家阿尔波格宣称与 Claude 合作完成黎曼猜想证明"
+      }
+    ],
+    "title": "Lean 社区确认黎曼猜想证明，百万奖金归属未定",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      },
+      {
+        "name": "大佬观点",
+        "slug": "opinions"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "xAI / Grok",
+        "slug": "xai"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Lean 社区确认黎曼猜想证明，百万奖金归属未定"
+}

@@ -817,7 +817,8 @@ def fetch_article_detail(item: dict) -> dict:
                     item["curation"]["dateBasis"] = "publisher"
                     item["section_name"] = "AI 日报"
                 item["exact_time"] = True
-        cover, figures = primary_photos(html, item["url"], item["title"], item["source"], published=item["published"])
+        cover, figures = primary_photos(html, item["url"], item["title"], item["source"],
+                                       published=item["published"], partner=True)
         if cover:
             item["media"] = cover
         if figures:

@@ -1,0 +1,184 @@
+{
+  "id": "aihot-f2544455-409b-41c8-b5e4-4eb89701e858",
+  "overview": "Factory 发布企业智能指数 FEII v1.0，并公布首个模型排行榜。该指数包含 61 个经审核的企业级软件工程任务，分为五个套件，在 Factory harness 上评测模型的任务通过率与每任务 credits 消耗之间的平衡。\n\nFEII 的评测侧重企业软件工程场景，Factory 称任务均经审核筛选。目前公布的仅是首个模型排行榜，各模型的具体得分与排名以 Factory 发布内容为准。",
+  "reports": [
+    {
+      "articleId": "aihot-item-um0w20znu53rsuvwpwr7c75mb",
+      "id": "um0w20znu53rsuvwpwr7c75mb",
+      "originalUrl": "https://factory.com/news/factory-enterprise-intelligence-index",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sourceName": "Factory 研究 / 产品",
+      "sourceUrl": "https://aihot.news/items/um0w20znu53rsuvwpwr7c75mb",
+      "summary": "Factory 发布 Factory Enterprise Intelligence Index（FEII）v1.0，包含 61 个经审核的企业级软件工程任务，涵盖五个套件，并在 Factory harness 上评测通过率与每任务 credits 的平衡。",
+      "title": "Factory 发布企业智能体基准 FEII v1.0 并公布首个模型排行榜"
+    }
+  ],
+  "sourceObservedAt": 1796797836.5061114,
+  "sourceUrl": "https://aihot.news/story/f2544455-409b-41c8-b5e4-4eb89701e858",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fja15KqIDPoA",
+        "firstReportAt": "2026-12-08T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "um0w20znu53rsuvwpwr7c75mb",
+          "publishedAt": "2026-12-08T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-factory-news",
+            "name": "Factory 研究 / 产品"
+          },
+          "summary": "Factory 发布 Factory Enterprise Intelligence Index（FEII）v1.0，包含 61 个经审核的企业级软件工程任务，涵盖五个套件，并在 Factory harness 上评测通过率与每任务 credits 的平衡。",
+          "title": "Factory 发布企业智能体基准 FEII v1.0 并公布首个模型排行榜"
+        },
+        "title": "Factory发布企业智能指数FEII"
+      }
+    ],
+    "digest": "Factory 发布企业智能指数 FEII v1.0，并公布首个模型排行榜。该指数包含 61 个经审核的企业级软件工程任务，分为五个套件，在 Factory harness 上评测模型的任务通过率与每任务 credits 消耗之间的平衡。\n\nFEII 的评测侧重企业软件工程场景，Factory 称任务均经审核筛选。目前公布的仅是首个模型排行榜，各模型的具体得分与排名以 Factory 发布内容为准。",
+    "digestUpdatedAt": "2026-12-08T15:50:00.340Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 6.3,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Factory 发布企业智能体基准 FEII v1.0 并公布首个模型排行榜",
+    "latestAt": "2026-12-08T00:00:00.000Z",
+    "latestReport": {
+      "id": "um0w20znu53rsuvwpwr7c75mb"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "um0w20znu53rsuvwpwr7c75mb",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-factory-news",
+          "name": "Factory 研究 / 产品"
+        },
+        "summary": "Factory 发布 Factory Enterprise Intelligence Index（FEII）v1.0，包含 61 个经审核的企业级软件工程任务，涵盖五个套件，并在 Factory harness 上评测通过率与每任务 credits 的平衡。",
+        "title": "Factory 发布企业智能体基准 FEII v1.0 并公布首个模型排行榜"
+      }
+    ],
+    "publicId": "f2544455-409b-41c8-b5e4-4eb89701e858",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "um0w20znu53rsuvwpwr7c75mb",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-factory-news",
+          "name": "Factory 研究 / 产品"
+        },
+        "summary": "Factory 发布 Factory Enterprise Intelligence Index（FEII）v1.0，包含 61 个经审核的企业级软件工程任务，涵盖五个套件，并在 Factory harness 上评测通过率与每任务 credits 的平衡。",
+        "title": "Factory 发布企业智能体基准 FEII v1.0 并公布首个模型排行榜"
+      }
+    ],
+    "title": "Factory发布企业智能指数FEII并公布首个模型榜",
+    "topics": [
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Factory发布企业智能指数FEII并公布首个模型榜"
+}

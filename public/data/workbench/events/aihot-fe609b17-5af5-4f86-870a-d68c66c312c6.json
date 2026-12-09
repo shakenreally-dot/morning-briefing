@@ -1,0 +1,490 @@
+{
+  "id": "aihot-fe609b17-5af5-4f86-870a-d68c66c312c6",
+  "overview": "Mistral 宣布在其产品和推理层提供 AI 生成内容标记与检测能力，用户可在 mistral.ai/verify 检查文本或文件是否由 AI 生成。标记采用水印与 C2PA 元数据两种独立技术，并配套发布 Keyrings 无失真水印采样器和 TextOrca 检测器；Mistral 称 TextOrca 无需校准即可给出保守 p 值，检测效果优于现有检测器。\n\n适用范围上，Vibe 中所有 Mistral 及第三方模型的输出标记默认开启，但 OCR 模型和语音转写模型除外；Studio 和 API 中标记默认关闭、由用户控制。Mistral Private Cloud 的部署仍在推进中，具体安排需联系客户团队。",
+  "reports": [
+    {
+      "articleId": "aihot-item-do0t73atov47k1fyak9sw9agz",
+      "id": "do0t73atov47k1fyak9sw9agz",
+      "originalUrl": "https://x.com/MistralAI/status/2128416994567348586",
+      "publishedAt": "2026-12-03T09:12:10.000Z",
+      "sourceName": "Mistral AI",
+      "sourceUrl": "https://aihot.news/items/do0t73atov47k1fyak9sw9agz",
+      "summary": "Mistral 宣布在其产品和推理层全面提供 AI 输出标记与检测能力。标记在 Vibe 中默认开启，在 Studio 和 API 中由用户控制；用户可在 mistral.ai/verify 检查文本或文件是否由 AI 生成，详情见其博客 https://mistral.ai/news/content-authenticity/。",
+      "title": "Mistral 推出 AI 内容标记与检测，开放 mistral.ai/verify 验证入口"
+    },
+    {
+      "articleId": "aihot-item-a30pxz49me1r67px8jdomvi6l",
+      "id": "a30pxz49me1r67px8jdomvi6l",
+      "originalUrl": "https://mistral.ai/news/keyrings-textorca-watermark/",
+      "publishedAt": "2026-12-02T10:46:44.258Z",
+      "sourceName": "Mistral AI：News",
+      "sourceUrl": "https://aihot.news/items/a30pxz49me1r67px8jdomvi6l",
+      "summary": "Mistral 发布 Keyrings 无失真 LLM 文本水印采样器和 TextOrca 检测器：Keyrings 用 Gumbel-max 采样加 L 组隐藏密钥保持输出多样性，TextOrca 用概率分箱权重给出闭式保守 p 值，无需校准。",
+      "title": "Mistral 发布 Keyrings 无失真水印与 TextOrca 检测器"
+    },
+    {
+      "articleId": "aihot-item-v1m0m6kqoatp2d26k1lba56kr",
+      "id": "v1m0m6kqoatp2d26k1lba56kr",
+      "originalUrl": "https://mistral.ai/news/content-authenticity/",
+      "publishedAt": "2026-12-02T10:43:32.758Z",
+      "sourceName": "Mistral AI：News",
+      "sourceUrl": "https://aihot.news/items/v1m0m6kqoatp2d26k1lba56kr",
+      "summary": "Mistral 宣布在其产品与推理层提供生成内容标记和检测能力，采用水印与元数据两种相互独立的技术：水印是在模型生成 token 中嵌入不可感知的统计信号，元数据则遵循 C2PA 标准并包含数字签名和时间戳。",
+      "title": "Mistral 发布 AI 生成内容标记与检测工具，支持水印和 C2PA 元数据"
+    }
+  ],
+  "sourceObservedAt": 1796797838.430096,
+  "sourceUrl": "https://aihot.news/story/fe609b17-5af5-4f86-870a-d68c66c312c6",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fwqFkfZq2-1A",
+        "firstReportAt": "2026-12-02T10:43:32.758Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "v1m0m6kqoatp2d26k1lba56kr",
+          "publishedAt": "2026-12-02T10:43:32.758Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-mistral-news",
+            "name": "Mistral AI：News"
+          },
+          "summary": "Mistral 宣布在其产品与推理层提供生成内容标记和检测能力，采用水印与元数据两种相互独立的技术：水印是在模型生成 token 中嵌入不可感知的统计信号，元数据则遵循 C2PA 标准并包含数字签名和时间戳。",
+          "title": "Mistral 发布 AI 生成内容标记与检测工具，支持水印和 C2PA 元数据"
+        },
+        "title": "Mistral发布生成内容标记与检测工具"
+      }
+    ],
+    "digest": "Mistral 宣布在其产品和推理层提供 AI 生成内容标记与检测能力，用户可在 mistral.ai/verify 检查文本或文件是否由 AI 生成。标记采用水印与 C2PA 元数据两种独立技术，并配套发布 Keyrings 无失真水印采样器和 TextOrca 检测器；Mistral 称 TextOrca 无需校准即可给出保守 p 值，检测效果优于现有检测器。\n\n适用范围上，Vibe 中所有 Mistral 及第三方模型的输出标记默认开启，但 OCR 模型和语音转写模型除外；Studio 和 API 中标记默认关闭、由用户控制。Mistral Private Cloud 的部署仍在推进中，具体安排需联系客户团队。",
+    "digestUpdatedAt": "2026-12-03T18:48:09.288Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-02T10:43:32.758Z",
+    "heat": [
+      {
+        "heat": 8.4,
+        "hour": "2026-12-02T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.6,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 14.9,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.5,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 14.1,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.7,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 13.3,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.9,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.5,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.2,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.8,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.5,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.2,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.8,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.5,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.2,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.9,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Mistral 推出 AI 内容标记与检测，开放 mistral.ai/verify 验证入口",
+    "latestAt": "2026-12-03T09:12:10.000Z",
+    "latestReport": {
+      "id": "do0t73atov47k1fyak9sw9agz"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "a30pxz49me1r67px8jdomvi6l",
+        "publishedAt": "2026-12-02T10:46:44.258Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-mistral-news",
+          "name": "Mistral AI：News"
+        },
+        "summary": "Mistral 发布 Keyrings 无失真 LLM 文本水印采样器和 TextOrca 检测器：Keyrings 用 Gumbel-max 采样加 L 组隐藏密钥保持输出多样性，TextOrca 用概率分箱权重给出闭式保守 p 值，无需校准。",
+        "title": "Mistral 发布 Keyrings 无失真水印与 TextOrca 检测器"
+      },
+      {
+        "id": "v1m0m6kqoatp2d26k1lba56kr",
+        "publishedAt": "2026-12-02T10:43:32.758Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-mistral-news",
+          "name": "Mistral AI：News"
+        },
+        "summary": "Mistral 宣布在其产品与推理层提供生成内容标记和检测能力，采用水印与元数据两种相互独立的技术：水印是在模型生成 token 中嵌入不可感知的统计信号，元数据则遵循 C2PA 标准并包含数字签名和时间戳。",
+        "title": "Mistral 发布 AI 生成内容标记与检测工具，支持水印和 C2PA 元数据"
+      }
+    ],
+    "publicId": "fe609b17-5af5-4f86-870a-d68c66c312c6",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 2,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "do0t73atov47k1fyak9sw9agz",
+        "publishedAt": "2026-12-03T09:12:10.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-mistralai",
+          "name": "Mistral AI"
+        },
+        "summary": "Mistral 宣布在其产品和推理层全面提供 AI 输出标记与检测能力。标记在 Vibe 中默认开启，在 Studio 和 API 中由用户控制；用户可在 mistral.ai/verify 检查文本或文件是否由 AI 生成，详情见其博客 https://mistral.ai/news/content-authenticity/。",
+        "title": "Mistral 推出 AI 内容标记与检测，开放 mistral.ai/verify 验证入口"
+      },
+      {
+        "id": "a30pxz49me1r67px8jdomvi6l",
+        "publishedAt": "2026-12-02T10:46:44.258Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-mistral-news",
+          "name": "Mistral AI：News"
+        },
+        "summary": "Mistral 发布 Keyrings 无失真 LLM 文本水印采样器和 TextOrca 检测器：Keyrings 用 Gumbel-max 采样加 L 组隐藏密钥保持输出多样性，TextOrca 用概率分箱权重给出闭式保守 p 值，无需校准。",
+        "title": "Mistral 发布 Keyrings 无失真水印与 TextOrca 检测器"
+      },
+      {
+        "id": "v1m0m6kqoatp2d26k1lba56kr",
+        "publishedAt": "2026-12-02T10:43:32.758Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-mistral-news",
+          "name": "Mistral AI：News"
+        },
+        "summary": "Mistral 宣布在其产品与推理层提供生成内容标记和检测能力，采用水印与元数据两种相互独立的技术：水印是在模型生成 token 中嵌入不可感知的统计信号，元数据则遵循 C2PA 标准并包含数字签名和时间戳。",
+        "title": "Mistral 发布 AI 生成内容标记与检测工具，支持水印和 C2PA 元数据"
+      }
+    ],
+    "title": "Mistral上线AI生成内容标记与检测工具",
+    "topics": [
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Mistral上线AI生成内容标记与检测工具"
+}

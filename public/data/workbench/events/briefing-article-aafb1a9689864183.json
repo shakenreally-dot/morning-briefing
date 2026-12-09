@@ -1,0 +1,68 @@
+{
+  "id": "briefing-article-aafb1a9689864183",
+  "overview": "欧盟委员会 12 月 8 日首次在《数字市场法》下认定云计算服务守门人，涵盖亚马逊 AWS 和微软 Azure。两家公司须在六个月内落实相关义务。委员会在调查中发现，两家公司长期占据领先地位，客户对其生态依赖较深，专有技术增加了迁移难度。",
+  "primaryArticleId": "source-614ca6a674591bf8a3a8",
+  "primaryMedia": {
+    "alt": "拉斯维加斯 AWS re:Invent 会场悬挂的 AWS 标志。",
+    "aspect": "landscape",
+    "caption": "资料图：2026 年 11 月 30 日，AWS re:Invent 大会现场的 AWS 标志，美国拉斯维加斯。",
+    "captionReviewed": true,
+    "credit": "Noah Berger 为 AWS 拍摄，AWS 供图，经路透社发布",
+    "editorialValue": {
+      "information": 1,
+      "placement": "small",
+      "quality": 2,
+      "reason": "资料图用于说明机构、人物或历史地点，拍摄信息见原图说明。",
+      "relevance": 2
+    },
+    "height": 1280,
+    "imageUrl": "https://www.reuters.com/resizer/v2/ST7EV47F35IQ7LFXGUMSSABBA4.jpg?auth=14f677dbfbdffd02c42861eeda0120c22b87cfa3b3ff81dd281aed4ecacc6c18&width=1920&quality=80",
+    "kind": "photo",
+    "matchedHeadline": "欧盟首次认定云服务守门人，AWS 与 Azure 须在六个月内合规",
+    "rightsLabel": "来源协议授权",
+    "rightsLocator": "路透社原报道首图，署名 REUTERS/Noah Berger for AWS/Handout via REUTERS/File Photo。",
+    "rightsUrl": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
+    "sourceLocator": "A logo is displayed at AWS re:Invent 2026, a conference hosted by Amazon Web Services, in Las Vegas, Nevada, US, November 30, 2026.",
+    "sourceUrl": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
+    "src": "./media/news/aws-reinvent-2026-las-vegas.jpg",
+    "width": 1920
+  },
+  "reports": [
+    {
+      "articleId": "source-aafb1a96898641836175",
+      "id": "source-aafb1a96898641836175",
+      "originalTitle": "Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act",
+      "publishedAt": "2026-12-08T08:05:00Z",
+      "sourceName": "欧盟委员会",
+      "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+      "summary": "机构原始发布",
+      "title": "欧盟首次在云计算领域指定守门人，AWS 和 Azure 须在六个月内合规"
+    },
+    {
+      "articleId": "source-24ae1a3bf51c57c6aa66",
+      "id": "source-24ae1a3bf51c57c6aa66",
+      "originalTitle": "Amazon, Microsoft ordered to comply with EU’s Big Tech gatekeeper rules",
+      "sourceName": "路透社｜Foo Yun Chee",
+      "sourceUrl": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
+      "summary": "12月8日布鲁塞尔电，首段报道正式指定",
+      "title": "Amazon, Microsoft ordered to comply with EU’s Big Tech gatekeeper rules"
+    },
+    {
+      "articleId": "source-1da2fc2e07582cbe278f",
+      "id": "source-1da2fc2e07582cbe278f",
+      "sourceName": "华尔街日报｜Edith Hancock",
+      "sourceUrl": "https://www.wsj.com/tech/microsoft-amazon-get-tighter-eu-scrutiny-over-cloud-software-1c1b9449",
+      "summary": "12月8日独立报道，正文开头说明正式指定",
+      "title": "华尔街日报｜Edith Hancock · 相关报道"
+    },
+    {
+      "articleId": "source-614ca6a674591bf8a3a8",
+      "id": "source-614ca6a674591bf8a3a8",
+      "sourceName": "欧盟委员会 · 正式新闻稿",
+      "sourceUrl": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2704",
+      "title": "欧盟委员会依据《数字市场法》将亚马逊和微软的云服务认定为守门人服务"
+    }
+  ],
+  "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+  "title": "欧盟首次认定云服务守门人，AWS 与 Azure 须在六个月内合规"
+}

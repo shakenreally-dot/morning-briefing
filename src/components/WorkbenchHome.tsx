@@ -1,8 +1,12 @@
-import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Bookmark, Check, Flame, RefreshCw, Search, X } from 'lucide-react';
 import { WorkbenchWordmark } from './WorkbenchWordmark';
 import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
-import type { WorkbenchFeatureEvent, WorkbenchFeaturesData } from '../types/news';
+import type {
+  WorkbenchEventIndex,
+  WorkbenchFeatureEvent,
+  WorkbenchFeaturesData,
+} from '../types/news';
 import {
   extractBeijingDay,
   formatBeijingClock,
@@ -13,7 +17,7 @@ import { buildConciseAbstract } from '../utils/prose';
 import {
   collectFeatureSources,
   editionHref,
-  featuredReadingHref,
+  featuredEntryHref,
   hasFeatureMark,
   isAihotFeature,
 } from '../utils/reading';
@@ -26,6 +30,7 @@ export interface FeaturedFilters {
 
 interface WorkbenchHomeProps {
   data: WorkbenchFeaturesData | null;
+  eventIndex?: WorkbenchEventIndex | null;
   loading: boolean;
   filters: FeaturedFilters;
   onFilterChange: (filters: FeaturedFilters) => void;
@@ -212,6 +217,7 @@ function collectHotRanking(data: WorkbenchFeaturesData | null): WorkbenchFeature
 
 export function WorkbenchHome({
   data,
+  eventIndex,
   loading,
   filters,
   onFilterChange,
@@ -223,6 +229,7 @@ export function WorkbenchHome({
   onRefresh,
 }: WorkbenchHomeProps) {
   const search = useRef<HTMLInputElement | null>(null);
+  const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
 
   // Strict AIHOT curated timeline (format=article only; hot format=event aggregates never mixed in)
   const curatedTimeline = useMemo(() => collectCuratedTimeline(data), [data]);
@@ -410,7 +417,7 @@ export function WorkbenchHome({
                 return (
                   <li key={event.id}>
                     <a
-                      href={featuredReadingHref(event)}
+                      href={featuredEntryHref(event, eventIndex)}
                       onClick={(click) => followLink(click, () => onOpenFeature(event))}
                       className="wb-hot-item"
                     >
@@ -509,7 +516,7 @@ export function WorkbenchHome({
 
                           <div className={`wb-tl-cards${isMulti ? ' is-multi' : ' is-single'}`}>
                             {slot.items.map((event) => {
-                              const href = featuredReadingHref(event);
+                              const href = featuredEntryHref(event, eventIndex);
                               const reason = event.reason?.trim();
                               const showReason =
                                 Boolean(reason) &&
@@ -522,7 +529,8 @@ export function WorkbenchHome({
                               const primarySource = sources[0]?.name || event.attribution?.name;
                               const topic = topicOf(event);
                               const isSpecial = event.format === 'event';
-                              const photo = selectEditorialPhoto(event.media, 'feed');
+                              const rawPhoto = selectEditorialPhoto(event.media, 'feed');
+                              const photo = rawPhoto && !failedPhotos.has(rawPhoto.src) ? rawPhoto : undefined;
                               const saved = hasFeatureMark(savedFeatureIds, event);
                               const isRead = readFeatureIds ? hasFeatureMark(readFeatureIds, event) : false;
                               const summaryText = buildConciseAbstract(event.summary, {
@@ -600,6 +608,16 @@ export function WorkbenchHome({
                                         photo={photo}
                                         className="wb-folio-photo"
                                         aspectClassName="aspect-[4/3]"
+                                        onAvailabilityChange={(available) => {
+                                          if (!available) {
+                                            setFailedPhotos((prev) => {
+                                              if (prev.has(photo.src)) return prev;
+                                              const next = new Set(prev);
+                                              next.add(photo.src);
+                                              return next;
+                                            });
+                                          }
+                                        }}
                                       />
                                     )}
                                   </div>

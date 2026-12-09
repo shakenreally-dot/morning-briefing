@@ -1,6 +1,7 @@
 import type {
   BrokerBriefsData,
   EditionUpdates,
+  EvidenceTimelineEntry,
   IssueData,
   IssueMeta,
   MarketKey,
@@ -12,16 +13,23 @@ import type {
   Story,
   StoryMedia,
   StorySource,
+  WorkbenchCanonicalRef,
+  WorkbenchEventDetail,
+  WorkbenchEventIndex,
+  WorkbenchEventReport,
   WorkbenchFeatureEvent,
   WorkbenchFeaturesData,
   WorkbenchSource,
+  WorkbenchTimelineItem,
   WorkbenchTimelineMedia,
 } from '../types/news';
+import { extractBeijingDay, formatBeijingClock, formatFlexibleTime } from './edition';
 import { normalizeCompareText } from './prose';
 
 export interface ReadingRoute {
   kind:
     | 'home'
+    | 'event'
     | 'feature'
     | 'edition'
     | 'story'
@@ -119,6 +127,10 @@ export function readRoute(): ReadingRoute {
         return { kind: 'home' };
       }
 
+      if (kind === 'event' && first && validFeatureId.test(first) && !second) {
+        return { kind: 'event', id: first };
+      }
+
       if ((kind === 'feature' || kind === 'featured') && first && validFeatureId.test(first) && !second) {
         return { kind: 'feature', id: first };
       }
@@ -205,6 +217,127 @@ export function homeHref(): string {
 
 export function featureHref(id: string): string {
   return '#feature/' + encodeURIComponent(id);
+}
+
+export function eventHref(id: string): string {
+  return '#event/' + encodeURIComponent(id);
+}
+
+export function resolveFeatureEventId(
+  eventIndex: WorkbenchEventIndex | null | undefined,
+  event: Pick<WorkbenchFeatureEvent, 'id' | 'aliases' | 'canonical'>,
+): string | undefined {
+  if (!eventIndex) return undefined;
+  const featureMap = eventIndex.features;
+  if (featureMap) {
+    const keys = [event.id, ...(event.aliases ?? [])];
+    for (const key of keys) {
+      const mapped = featureMap[key];
+      if (typeof mapped === 'string' && validFeatureId.test(mapped)) return mapped;
+    }
+  }
+  const ref = event.canonical;
+  if (ref && /^\d{4}-\d{2}-\d{2}$/.test(ref.date) && validId.test(ref.id)) {
+    const mapped = eventIndex.issues?.[ref.date]?.[ref.id];
+    if (typeof mapped === 'string' && validFeatureId.test(mapped)) return mapped;
+  }
+  return undefined;
+}
+
+export function isExplicitFeatureTopic(
+  event: Pick<
+    WorkbenchFeatureEvent,
+    'id' | 'format' | 'aihotPage' | 'storyDetail' | 'timeline' | 'evidenceTimeline'
+  >,
+): boolean {
+  if (event.format === 'article' || event.aihotPage) return false;
+  if (
+    event.id.startsWith('briefing-article-') ||
+    event.id.startsWith('aihot-item-') ||
+    isCompanyLinkedFeatureId(event.id)
+  ) {
+    return false;
+  }
+  if (event.format === 'event' || event.storyDetail) return true;
+  return (event.timeline?.length ?? 0) > 1 || (event.evidenceTimeline?.length ?? 0) > 1;
+}
+
+export function resolveExplicitTopicEventId(
+  eventIndex: WorkbenchEventIndex | null | undefined,
+  event: Pick<
+    WorkbenchFeatureEvent,
+    'id' | 'aliases' | 'canonical' | 'format' | 'aihotPage' | 'storyDetail' | 'timeline' | 'evidenceTimeline'
+  >,
+): string | undefined {
+  if (!isExplicitFeatureTopic(event)) return undefined;
+  return resolveFeatureEventId(eventIndex, event);
+}
+
+export function resolveHistoricalTopicEventId(
+  eventIndex: WorkbenchEventIndex | null | undefined,
+  featureId: string | undefined,
+): string | undefined {
+  if (!eventIndex?.features || !featureId) return undefined;
+  if (
+    featureId.startsWith('briefing-article-') ||
+    featureId.startsWith('aihot-item-') ||
+    isCompanyLinkedFeatureId(featureId)
+  ) {
+    return undefined;
+  }
+  if (!historicalFeaturedStoryId(featureId)) return undefined;
+  const mapped = eventIndex.features[featureId];
+  return typeof mapped === 'string' && validFeatureId.test(mapped) ? mapped : undefined;
+}
+
+export function resolveStoryEventId(
+  eventIndex: WorkbenchEventIndex | null | undefined,
+  issueDate: string | undefined,
+  story: Pick<Story, 'id' | 'aliases' | 'eventId'>,
+  editionId?: string,
+): string | undefined {
+  if (!eventIndex) return undefined;
+  const dateKey =
+    (issueDate && /^\d{4}-\d{2}-\d{2}$/.test(issueDate) ? issueDate : undefined) ??
+    (editionId ? extractIssueCalendarDate(editionId) || undefined : undefined);
+  const issueMap = dateKey ? eventIndex.issues?.[dateKey] : undefined;
+  const keys = [story.id, ...(story.aliases ?? []), ...(story.eventId ? [story.eventId] : [])];
+  if (issueMap) {
+    for (const key of keys) {
+      const mapped = issueMap[key];
+      if (typeof mapped === 'string' && validFeatureId.test(mapped)) return mapped;
+    }
+  }
+  const featureMap = eventIndex.features;
+  if (featureMap) {
+    for (const key of keys) {
+      const candidates = [key, `briefing-article-${key}`, `briefing-${key}`];
+      for (const candidate of candidates) {
+        const mapped = featureMap[candidate];
+        if (typeof mapped === 'string' && validFeatureId.test(mapped)) return mapped;
+      }
+    }
+  }
+  return undefined;
+}
+
+export function featuredEntryHref(
+  event: WorkbenchFeatureEvent,
+  eventIndex?: WorkbenchEventIndex | null,
+): string {
+  const eventId = resolveFeatureEventId(eventIndex, event);
+  return eventId ? eventHref(eventId) : featuredReadingHref(event);
+}
+
+export function briefingStoryEntryHref(
+  editionId: string,
+  issueDate: string | undefined,
+  story: Pick<Story, 'id' | 'aliases' | 'eventId'>,
+  eventIndex?: WorkbenchEventIndex | null,
+  update = false,
+): string {
+  const eventId = resolveStoryEventId(eventIndex, issueDate, story, editionId);
+  return eventId ? eventHref(eventId) : storyHref(editionId, story, update);
 }
 
 export function featuredReadingHref(event: WorkbenchFeatureEvent): string {
@@ -379,6 +512,17 @@ export function safeLink(value?: string): string | undefined {
   try {
     const url = new URL(value.trim());
     if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
+export function safeHttpsLink(value?: string): string | undefined {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol === 'https:') return url.href;
   } catch {
     return undefined;
   }
@@ -778,6 +922,102 @@ export async function readFeatureDetail(
     return null;
   }
   return data.aihotPage ? data : attachFeaturePhotos(data, photos);
+}
+
+export async function readEventIndex(signal?: AbortSignal): Promise<WorkbenchEventIndex | null> {
+  const data = await readJson<WorkbenchEventIndex>('workbench/event-index.json', signal);
+  if (!data || typeof data !== 'object') return null;
+  const features: Record<string, string> = {};
+  if (data.features && typeof data.features === 'object') {
+    for (const [k, v] of Object.entries(data.features)) {
+      if (typeof v === 'string' && validFeatureId.test(v)) features[k] = v;
+    }
+  }
+  const issues: Record<string, Record<string, string>> = {};
+  if (data.issues && typeof data.issues === 'object') {
+    for (const [date, map] of Object.entries(data.issues)) {
+      if (!map || typeof map !== 'object') continue;
+      const sanitized: Record<string, string> = {};
+      for (const [storyId, eventId] of Object.entries(map)) {
+        if (typeof eventId === 'string' && validFeatureId.test(eventId)) {
+          sanitized[storyId] = eventId;
+        }
+      }
+      issues[date] = sanitized;
+    }
+  }
+  return { features, issues };
+}
+
+export async function readReaderFingerprint(signal?: AbortSignal): Promise<string | null> {
+  const data = await readJson<{ fingerprint?: unknown }>('workbench/reader-status.json', signal);
+  if (!data || typeof data !== 'object' || typeof data.fingerprint !== 'string') return null;
+  const fingerprint = data.fingerprint.trim();
+  return fingerprint.length > 0 ? fingerprint : null;
+}
+
+export async function readEventDetail(
+  eventId: string,
+  signal?: AbortSignal,
+): Promise<WorkbenchEventDetail | null> {
+  if (!validFeatureId.test(eventId)) return null;
+  const data = await readJson<WorkbenchEventDetail>(
+    'workbench/events/' + encodeURIComponent(eventId) + '.json',
+    signal,
+  );
+  if (!data || typeof data !== 'object' || typeof data.title !== 'string') return null;
+  const reports: WorkbenchEventReport[] = Array.isArray(data.reports)
+    ? data.reports.filter(
+        (r): r is WorkbenchEventReport =>
+          Boolean(r && typeof r === 'object' && typeof r.id === 'string' && typeof r.title === 'string'),
+      )
+    : [];
+  const primaryArticleId =
+    typeof data.primaryArticleId === 'string' && validFeatureId.test(data.primaryArticleId.trim())
+      ? data.primaryArticleId.trim()
+      : undefined;
+  const primaryMedia =
+    data.primaryMedia &&
+    typeof data.primaryMedia === 'object' &&
+    typeof data.primaryMedia.src === 'string' &&
+    data.primaryMedia.src.trim().length > 0
+      ? data.primaryMedia
+      : undefined;
+  const timeline: WorkbenchTimelineItem[] = Array.isArray(data.timeline)
+    ? data.timeline.filter(
+        (item): item is WorkbenchTimelineItem =>
+          Boolean(
+            item &&
+              typeof item === 'object' &&
+              (typeof item.title === 'string' ||
+                typeof item.summary === 'string' ||
+                typeof item.text === 'string'),
+          ),
+      )
+    : [];
+  const evidenceTimeline: EvidenceTimelineEntry[] = Array.isArray(data.evidenceTimeline)
+    ? data.evidenceTimeline.filter(
+        (item): item is EvidenceTimelineEntry =>
+          Boolean(
+            item &&
+              typeof item === 'object' &&
+              typeof item.date === 'string' &&
+              typeof item.text === 'string',
+          ),
+      )
+    : [];
+  return {
+    id: typeof data.id === 'string' && data.id ? data.id : eventId,
+    title: data.title,
+    overview: typeof data.overview === 'string' ? data.overview : undefined,
+    sourceUrl: typeof data.sourceUrl === 'string' ? data.sourceUrl : undefined,
+    primaryArticleId,
+    primaryMedia,
+    storyDetail: data.storyDetail && typeof data.storyDetail === 'object' ? data.storyDetail : undefined,
+    timeline: timeline.length > 0 ? timeline : undefined,
+    evidenceTimeline: evidenceTimeline.length > 0 ? evidenceTimeline : undefined,
+    reports,
+  };
 }
 
 export async function readBrokerBriefs(
@@ -1215,9 +1455,19 @@ export async function readEditionReading(
     readJson<ReadingEditionData>('workbench/reading/' + filename, signal),
     readJson<ReadingEditionData>('workbench/reading/' + encodeURIComponent(date) + '-revision.json', signal),
   ]);
-  if (!data || typeof data.articles !== 'object' || data.articles === null) return null;
-  if (revision?.date !== date || typeof revision.articles !== 'object' || revision.articles === null) return data;
-  return { ...data, articles: { ...data.articles, ...revision.articles } };
+  const hasBase = Boolean(data && typeof data.articles === 'object' && data.articles !== null);
+  const hasRevision = Boolean(
+    revision &&
+      (revision.date === undefined || revision.date === date) &&
+      typeof revision.articles === 'object' &&
+      revision.articles !== null,
+  );
+  if (!hasBase && !hasRevision) return null;
+  if (!hasBase && hasRevision) {
+    return { ...revision!, date, articles: { ...revision!.articles } };
+  }
+  if (!hasRevision) return data!;
+  return { ...data!, articles: { ...data!.articles, ...revision!.articles } };
 }
 
 export function loadMarks(key: string): Set<string> {
@@ -1235,4 +1485,175 @@ export function saveMarks(key: string, marks: Set<string>) {
   } catch {
     // State remains available for this reading session.
   }
+}
+
+export interface VerifiedTimelineDevelopment {
+  key: string;
+  timeRaw: string;
+  calendarDay: string;
+  sortTime: number;
+  displayDate: string;
+  title: string;
+  summary?: string;
+  canonicalKey?: string;
+  canonical?: WorkbenchCanonicalRef;
+  titleKey: string;
+  summaryKey: string;
+  sources: NormalizedWorkbenchSource[];
+}
+
+function formatTimelineMonthDay(dayIso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dayIso);
+  if (!m) return dayIso;
+  return `${Number(m[2])}月${Number(m[3])}日`;
+}
+
+function formatTimelineDateLabel(timeRaw: string, calendarDay: string): string {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(timeRaw)) {
+    return formatTimelineMonthDay(timeRaw);
+  }
+  const day = extractBeijingDay(timeRaw) || calendarDay;
+  const clock = timeRaw.includes('T') ? formatBeijingClock(timeRaw, true) : '';
+  if (day) {
+    return clock ? `${formatTimelineMonthDay(day)} ${clock}` : formatTimelineMonthDay(day);
+  }
+  return formatFlexibleTime(timeRaw);
+}
+
+/**
+ * Build deduplicated, source-verified event developments from timeline and optional evidence entries.
+ */
+export function buildVerifiedTimelineDevelopments(
+  timeline?: WorkbenchTimelineItem[],
+  evidenceTimeline?: EvidenceTimelineEntry[],
+): VerifiedTimelineDevelopment[] {
+  const collected: VerifiedTimelineDevelopment[] = [];
+
+  if (Array.isArray(timeline)) {
+    for (let i = 0; i < timeline.length; i++) {
+      const item = timeline[i];
+      if (!item || typeof item !== 'object') continue;
+
+      const sources = dedupeWorkbenchSources([
+        ...(item.sources ?? []),
+        ...(item.sourceUrl ? [{ url: item.sourceUrl }] : []),
+      ]);
+      if (sources.length === 0) continue;
+
+      const timeRaw =
+        item.at?.trim() ||
+        item.date?.trim() ||
+        item.canonical?.date?.trim() ||
+        '';
+      if (!timeRaw) continue;
+
+      const parsedTs = /^\d{4}-\d{2}-\d{2}$/.test(timeRaw)
+        ? Date.parse(`${timeRaw}T00:00:00+08:00`)
+        : Date.parse(timeRaw);
+      const sortTime = Number.isFinite(parsedTs) ? parsedTs : i;
+
+      const calendarDay =
+        extractBeijingDay(timeRaw) ||
+        (item.canonical?.date && /^\d{4}-\d{2}-\d{2}$/.test(item.canonical.date)
+          ? item.canonical.date
+          : timeRaw.slice(0, 10));
+
+      const rawTitle = item.title?.trim() || '';
+      const rawSummary = item.summary?.trim() || item.text?.trim() || '';
+      const title = rawTitle || rawSummary;
+      if (!title) continue;
+
+      const titleKey = normalizeCompareText(title);
+      const summaryText =
+        rawSummary && normalizeCompareText(rawSummary) !== titleKey ? rawSummary : undefined;
+      const summaryKey = normalizeCompareText(summaryText ?? title);
+      const canonical =
+        item.canonical &&
+        /^\d{4}-\d{2}-\d{2}$/.test(item.canonical.date) &&
+        /^[\w-]{1,100}$/.test(item.canonical.id)
+          ? item.canonical
+          : undefined;
+      const canonicalKey = canonical ? `${canonical.date}:${canonical.id}` : undefined;
+
+      const existing = collected.find(
+        (entry) =>
+          (canonicalKey && entry.canonicalKey === canonicalKey) ||
+          (titleKey.length > 0 && entry.titleKey === titleKey) ||
+          (calendarDay.length > 0 &&
+            entry.calendarDay === calendarDay &&
+            summaryKey.length > 0 &&
+            entry.summaryKey === summaryKey),
+      );
+
+      if (existing) {
+        existing.sources = dedupeWorkbenchSources([...existing.sources, ...sources]);
+        if (!existing.summary && summaryText) {
+          existing.summary = summaryText;
+          existing.summaryKey = summaryKey;
+        }
+        if (!existing.canonical && canonical) {
+          existing.canonical = canonical;
+          existing.canonicalKey = canonicalKey;
+        }
+        continue;
+      }
+
+      collected.push({
+        key: canonicalKey || `${calendarDay}-${i}`,
+        timeRaw,
+        calendarDay,
+        sortTime,
+        displayDate: formatTimelineDateLabel(timeRaw, calendarDay),
+        title,
+        summary: summaryText,
+        canonicalKey,
+        canonical,
+        titleKey,
+        summaryKey,
+        sources,
+      });
+    }
+  }
+
+  if (Array.isArray(evidenceTimeline)) {
+    for (let i = 0; i < evidenceTimeline.length; i++) {
+      const entry = evidenceTimeline[i];
+      if (!entry || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) continue;
+      const text = entry.text?.trim();
+      const locator = entry.locator?.trim();
+      const url = safeLink(entry.url);
+      if (!text || !locator || !url) continue;
+
+      const sources = dedupeWorkbenchSources([{ name: locator, url }]);
+      if (sources.length === 0) continue;
+
+      const titleKey = normalizeCompareText(text);
+      const existing = collected.find(
+        (item) =>
+          item.calendarDay === entry.date &&
+          ((titleKey.length > 0 && item.titleKey === titleKey) ||
+            (titleKey.length > 0 && item.summaryKey === titleKey)),
+      );
+
+      if (existing) {
+        existing.sources = dedupeWorkbenchSources([...existing.sources, ...sources]);
+        continue;
+      }
+
+      const parsedTs = Date.parse(`${entry.date}T00:00:00+08:00`);
+      collected.push({
+        key: `evidence-${entry.date}-${i}`,
+        timeRaw: entry.date,
+        calendarDay: entry.date,
+        sortTime: Number.isFinite(parsedTs) ? parsedTs : i,
+        displayDate: formatTimelineDateLabel(entry.date, entry.date),
+        title: text,
+        titleKey,
+        summaryKey: titleKey,
+        sources,
+      });
+    }
+  }
+
+  return collected;
 }

@@ -76,7 +76,10 @@ class EditorialPublicationTest(unittest.TestCase):
         self.assertEqual({"2026-12-08"}, {stories[sid]["editionReview"]["eventDate"] for sid in front})
         self.assertEqual("supplement", stories["5f652b6e416eaa91"]["editionReview"]["role"])
         self.assertNotIn("5f652b6e416eaa91", front)
-        self.assertEqual("large", stories[front[0]]["media"]["editorialValue"]["placement"])
+        lead_photo=stories[front[0]]["media"]
+        self.assertEqual("small",lead_photo["editorialValue"]["placement"])
+        self.assertIn("Noah Berger",lead_photo["credit"])
+        self.assertIn("reuters.com",lead_photo["sourceUrl"])
 
     def test_preview_or_future_front_page_skips_research_without_padded_stories(self):
         research = {"id": "report", "section": "A3", "importance": 5}

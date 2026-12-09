@@ -43,6 +43,12 @@
           "publishedAt": "2026-12-08T16:05+08:00"
         },
         {
+          "label": "欧盟委员会 · 正式新闻稿",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2704",
+          "title": "欧盟委员会依据《数字市场法》将亚马逊和微软的云服务认定为守门人服务",
+          "keyword": "IP/26/2704 · 8 December 2026 · Background / Quote(s)"
+        },
+        {
           "label": "路透社｜Foo Yun Chee",
           "url": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
           "angle": "12月8日布鲁塞尔电，首段报道正式指定"
@@ -57,25 +63,27 @@
       "issueDate": "2026-12-09",
       "media": {
         "kind": "photo",
-        "src": "./media/013-cloud-dma-timeline.png",
-        "width": 1000,
-        "height": 620,
+        "src": "./media/news/aws-reinvent-2026-las-vegas.jpg",
+        "imageUrl": "https://www.reuters.com/resizer/v2/ST7EV47F35IQ7LFXGUMSSABBA4.jpg?auth=14f677dbfbdffd02c42861eeda0120c22b87cfa3b3ff81dd281aed4ecacc6c18&width=1920&quality=80",
+        "width": 1920,
+        "height": 1280,
         "aspect": "landscape",
-        "caption": "本站制图｜AWS 与 Azure 的《数字市场法》调查、认定与六个月合规期图表。",
-        "credit": "晨间简报 · 本站制图",
-        "alt": "AWS 与 Azure 的 DMA 认定时间图表",
-        "matchedHeadline": "AWS 与 Azure 《数字市场法》守门人",
-        "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
-        "sourceLocator": "The investigation / Next steps for AWS and Azure",
-        "rightsUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
-        "rightsLabel": "本站原创图表",
-        "rightsLocator": "按欧委会公告的公开日期和期限绘制",
+        "caption": "资料图：2026 年 11 月 30 日，AWS re:Invent 大会现场的 AWS 标志，美国拉斯维加斯。",
+        "credit": "Noah Berger 为 AWS 拍摄，AWS 供图，经路透社发布",
+        "alt": "拉斯维加斯 AWS re:Invent 会场悬挂的 AWS 标志。",
+        "sourceUrl": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
+        "sourceLocator": "A logo is displayed at AWS re:Invent 2026, a conference hosted by Amazon Web Services, in Las Vegas, Nevada, US, November 30, 2026.",
+        "rightsUrl": "https://www.reuters.com/world/amazon-microsoft-ordered-comply-with-eus-big-tech-gatekeeper-rules-2026-12-08/",
+        "rightsLabel": "来源协议授权",
+        "rightsLocator": "路透社原报道首图，署名 REUTERS/Noah Berger for AWS/Handout via REUTERS/File Photo。",
+        "captionReviewed": true,
+        "matchedHeadline": "欧盟首次认定云服务守门人，AWS 与 Azure 须在六个月内合规",
         "editorialValue": {
           "relevance": 2,
-          "information": 2,
+          "information": 1,
           "quality": 2,
-          "placement": "large",
-          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+          "placement": "small",
+          "reason": "资料图用于说明机构、人物或历史地点，拍摄信息见原图说明。"
         }
       },
       "editionReview": {
@@ -91,7 +99,8 @@
         "reason": "首批云服务守门人认定，既有竞争义务落到两大平台的核心基础设施。",
         "score": 96
       },
-      "frontPageRank": 1
+      "frontPageRank": 1,
+      "primarySourceUrl": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2704"
     },
     {
       "id": "eda531872d1441f9",
@@ -152,6 +161,30 @@
       "relatedEvents": [],
       "issueDate": "2026-12-09",
       "summaryEdited": true,
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/yantai-port-containers.webp",
+        "imageUrl": "https://cassette.sphdigital.com.sg/image/zaobao/76e29dff8dcad8c328a8624972251091c69cbac8cf33c0bfddd9e8fb5c29ce5d?f=webp&o=zbimg&oloc=se",
+        "width": 1140,
+        "height": 740,
+        "aspect": "landscape",
+        "caption": "资料照：2026年11月25日，山东烟台港国际集装箱码头的集装箱。",
+        "alt": "资料照：2026年11月25日，山东烟台港国际集装箱码头的集装箱。",
+        "credit": "法新社，经《联合早报》刊载",
+        "sourceUrl": "https://www.zaobao.com.sg/news/china/story20261208-10121222",
+        "sourceLocator": "图为中国山东省烟台港国际集装箱码头的集装箱，摄于11月25日。",
+        "rightsUrl": "https://www.zaobao.com.sg/news/china/story20261208-10121222",
+        "rightsLabel": "来源协议授权",
+        "matchedHeadline": "中国11月出口同比增30.2% 首11个月贸易顺差创新高",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 1,
+          "quality": 2,
+          "placement": "small",
+          "reason": "资料图用于说明机构、人物或历史地点，拍摄信息见原图说明。"
+        },
+        "captionReviewed": true
+      },
       "editionReview": {
         "role": "front",
         "factors": {
@@ -230,7 +263,7 @@
       "priority": 0,
       "score": 4.25,
       "importance": 4,
-      "summary": "Google DeepMind 12 月 8 日发布图像模型 Nano Banana 3，重点是对指定对象和局部细节进行更精确的编辑，并改善图像多轮修改的一致性。工作台已单独保留后续 Google Pics 接入的原稿。",
+      "summary": "Google DeepMind 12 月 8 日发布图像模型 Nano Banana 3，重点是对指定对象和局部细节进行更精确的编辑，并改善图像多轮修改的一致性。用户可以选中画面里的单个物体进行修改，也可以把主体从背景中提取出来，生成透明底贴纸。",
       "authority": {
         "label": "Google DeepMind",
         "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
@@ -271,6 +304,30 @@
       "relatedEvents": [],
       "issueDate": "2026-12-09",
       "summaryEdited": true,
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/nano-banana-transparent-stickers.webp",
+        "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/04_-_Transparent_stickers.width-1200.format-webp.webp",
+        "width": 1200,
+        "height": 494,
+        "aspect": "landscape",
+        "caption": "Google DeepMind 用贴纸示例演示 Nano Banana 3 的透明背景输出。",
+        "alt": "Google DeepMind 用贴纸示例演示 Nano Banana 3 的透明背景输出。",
+        "credit": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+        "sourceLocator": "Stickers with transparent backgrounds",
+        "rightsUrl": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+        "rightsLabel": "来源协议授权",
+        "matchedHeadline": "Nano Banana 3 brings precise creative control to your images",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        },
+        "captionReviewed": true
+      },
       "editionReview": {
         "role": "front",
         "factors": {
@@ -385,6 +442,30 @@
       ],
       "relatedEvents": [],
       "issueDate": "2026-12-09",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/european-jet-fuel-spot.jpg",
+        "imageUrl": "https://www.reuters.com/graphics/AUTOMATED-20261207/JET-FUEL-365D/zgpoxaoarvd/index.html_2.jpg",
+        "width": 800,
+        "height": 499,
+        "aspect": "landscape",
+        "caption": "2026 年欧洲航空燃油现货价格走势，单位为美元／吨。",
+        "alt": "欧洲航空燃油每吨现货价格折线图。",
+        "credit": "路透社制图 · LSEG 数据",
+        "sourceUrl": "https://www.reuters.com/business/aerospace-defense/global-airline-profits-tumble-soaring-jet-fuel-costs-iata-says-2026-12-08/",
+        "sourceLocator": "European jet fuel spot price · USD per tonne · Source: LSEG",
+        "rightsUrl": "https://www.reuters.com/graphics/AUTOMATED-20261207/JET-FUEL-365D/zgpoxaoarvd/index.html",
+        "rightsLabel": "来源协议授权",
+        "matchedHeadline": "Airline profits set for extended slide on record jet fuel costs, IATA says",
+        "captionReviewed": true,
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      },
       "editionReview": {
         "role": "front",
         "factors": {
@@ -457,6 +538,30 @@
         }
       ],
       "summaryEdited": true,
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/roman-first-light.jpg",
+        "imageUrl": "https://www.nasa.gov/wp-content/uploads/2026/12/roman-first-7.jpg?w=1200",
+        "width": 1200,
+        "height": 675,
+        "aspect": "landscape",
+        "caption": "NASA 罗曼空间望远镜首次公布的观测图像拼图。",
+        "alt": "NASA 罗曼空间望远镜首次公布的观测图像拼图。",
+        "credit": "NASA、Caltech/IPAC、STScI；图像处理：Robert Hurt、Alyssa Pagan、Joseph DePasquale、Dario Fadda、Vihang Mehta、Maxime Rizzo、Garreth Ruane、Joon Seo",
+        "sourceUrl": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+        "sourceLocator": "A collage of the first images from NASA’s Nancy Grace Roman Space Telescope.",
+        "rightsUrl": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+        "rightsLabel": "来源协议授权",
+        "matchedHeadline": "NASA Releases First Images From Nancy Grace Roman Space Telescope - NASA",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        },
+        "captionReviewed": true
+      },
       "editionReview": {
         "role": "front",
         "factors": {
@@ -593,6 +698,32 @@
         "sourcePublished": "2026-12-09T01:00:00+08:00",
         "reason": "北京时间 12 月 9 日上午的 Google Pics 分发，与昨日模型发布有关但不参加昨日主榜。",
         "score": 77
+      },
+      "primarySourceUrl": "https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html",
+      "media": {
+        "src": "./media/news/google-pics-text-layer.webp",
+        "caption": "Google Pics 邀请函的文字图层编辑演示。画面截自 Google 官方动图。",
+        "alt": "Google Pics 中被选中的邀请函文字图层。",
+        "credit": "Google Workspace Updates",
+        "width": 1200,
+        "height": 750,
+        "sourceUrl": "https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html",
+        "rightsUrl": "https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html",
+        "rightsLabel": "来源协议授权",
+        "sourceLocator": "Editing a text layer in an invitation from the Google Pics inspiration gallery",
+        "kind": "photo",
+        "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9XS4cEMmEYve3q5-D_cmxvx-eaARiVuA2ASAxUGZdIMYSt9FdWxI34og0XlYGNJlDjiJ-i3fGPzAinhPESppm7qKyp5h_ejn-5VYvAGQvu4bGwofQIn_dVUn4p4zYu61YKw9-y8uas7iZGnV5huIa3LQIQ1jkwfgPWXgWPNCVKWw2XnVv3XL4mJwnvNU/s1600/Google%20Pics%20upgrades%20to%20Nano%20Banana%203%20with%20layer%20editing,%20one-click%20image%20tools,%20and%20visual%20inspiration%20-%207122.gif",
+        "aspect": "landscape",
+        "rightsLocator": "Google Workspace Updates 原始演示动图；日报配图取其中一帧。",
+        "captionReviewed": true,
+        "matchedHeadline": "Google Pics：使用 Nano Banana 3 编辑图层",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
       }
     },
     {

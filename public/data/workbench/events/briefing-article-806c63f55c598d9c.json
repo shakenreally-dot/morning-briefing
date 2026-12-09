@@ -1,0 +1,36 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-08",
+      "kind": "development",
+      "locator": "US state department hack shuts down payment system",
+      "text": "当日公开报道：美国国务院遭黑客攻击导致支付系统瘫痪",
+      "url": "https://www.ft.com/content/381f2744-0869-4a33-9f81-0eb82ed26235?syn-25a6b1a6=1"
+    }
+  ],
+  "id": "briefing-article-806c63f55c598d9c",
+  "overview": "美国多个政府网络近几周遭入侵，国务院支付系统被迫关闭，事件仍在调查中。",
+  "reports": [
+    {
+      "articleId": "source-1745eb1e3985c252e97c",
+      "id": "source-1745eb1e3985c252e97c",
+      "originalTitle": "U.S. State Department payment system hacked, shut down: NBC",
+      "publishedAt": "2026-12-08T02:33:00Z",
+      "sourceName": "CNBC · Technology",
+      "sourceUrl": "https://www.cnbc.com/2026/12/08/state-department-cybersecurity-hack.html",
+      "summary": "A State Department payment system that handles overseas payments for American diplomats was shut down after a",
+      "title": "U.S. State Department payment system hacked, shut down: NBC"
+    },
+    {
+      "articleId": "source-165e7ff117a6446450f8",
+      "id": "source-165e7ff117a6446450f8",
+      "publishedAt": "2026-12-08T00:53:00Z",
+      "sourceName": "金融时报 FT · World",
+      "sourceUrl": "https://www.ft.com/content/381f2744-0869-4a33-9f81-0eb82ed26235?syn-25a6b1a6=1",
+      "summary": "美国国务院遭黑客攻击导致支付系统瘫痪",
+      "title": "美国国务院遭黑客攻击导致支付系统瘫痪"
+    }
+  ],
+  "sourceUrl": "https://www.ft.com/content/381f2744-0869-4a33-9f81-0eb82ed26235?syn-25a6b1a6=1",
+  "title": "美国国务院遭黑客攻击导致支付系统瘫痪"
+}

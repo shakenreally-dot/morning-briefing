@@ -1,0 +1,406 @@
+{
+  "id": "aihot-f77ed703-66af-435c-b481-1036c785dd5b",
+  "overview": "OpenRouter 按 2026 年 10 月 4 日至 11 月 2 日经其平台的 token 用量，对 CLI 编码智能体排名：Claude Code 以 44.69T token（占 22.3%，环比增长 74%）居专用编码智能体首位，通用智能体 Hermes Agent 以 52.54T 总量最多。\n\nOpenRouter 称，在相同模型下比较各智能体的单次会话成本中位数，更换模型比更换智能体更能节省成本。\n\n该排名只统计经 OpenRouter 的流量，通过 Anthropic 订阅使用的 Claude Code 和运行自有模型的 Cursor 不计入。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ih2qaor2jm39ytx1whcloy0cc",
+      "id": "ih2qaor2jm39ytx1whcloy0cc",
+      "originalUrl": "https://openrouter.ai/blog/insights/ai-coding-agents/",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "sourceName": "OpenRouter：Announcements",
+      "sourceUrl": "https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc",
+      "summary": "OpenRouter 依据 2026 年 10 月 4 日至 11 月 2 日的 token 用量排名其平台上的 CLI 编码智能体，Claude Code 以 44.69T token（占 22.3%，环比 +74%）居专用编码智能体首位，通用智能体 Hermes Agent 以 52.54T 总量最多。",
+      "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省"
+    }
+  ],
+  "sourceObservedAt": 1796797767.289007,
+  "sourceUrl": "https://aihot.news/story/f77ed703-66af-435c-b481-1036c785dd5b",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fC91Hup6nI2Y",
+        "firstReportAt": "2026-12-04T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ih2qaor2jm39ytx1whcloy0cc",
+          "publishedAt": "2026-12-04T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-openrouter-announcements",
+            "name": "OpenRouter：Announcements"
+          },
+          "summary": "OpenRouter 依据 2026 年 10 月 4 日至 11 月 2 日的 token 用量排名其平台上的 CLI 编码智能体，Claude Code 以 44.69T token（占 22.3%，环比 +74%）居专用编码智能体首位，通用智能体 Hermes Agent 以 52.54T 总量最多。",
+          "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省"
+        },
+        "title": "OpenRouter发布AI编码代理使用与成本排名"
+      }
+    ],
+    "digest": "OpenRouter 按 2026 年 10 月 4 日至 11 月 2 日经其平台的 token 用量，对 CLI 编码智能体排名：Claude Code 以 44.69T token（占 22.3%，环比增长 74%）居专用编码智能体首位，通用智能体 Hermes Agent 以 52.54T 总量最多。\n\nOpenRouter 称，在相同模型下比较各智能体的单次会话成本中位数，更换模型比更换智能体更能节省成本。\n\n该排名只统计经 OpenRouter 的流量，通过 Anthropic 订阅使用的 Claude Code 和运行自有模型的 Cursor 不计入。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "OpenRouter"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openrouter"
+      },
+      {
+        "text": " 按 2026 年 10 月 4 日至 11 月 2 日经其平台的 token 用量，对 CLI 编码智能体排名：Claude Code 以 44.69T token（占 22.3%，环比增长 74%）居专用编码智能体首位，通用智能体 Hermes Agent 以 52.54T 总量最多。\n\nOpenRouter 称，在相同模型下比较各智能体的单次会话成本中位数，更换模型比更换智能体更能节省成本。\n\n该排名只统计经 OpenRouter 的流量，通过 "
+      },
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 订阅使用的 Claude Code 和运行自有模型的 "
+      },
+      {
+        "children": [
+          {
+            "text": "Cursor"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/cursor"
+      },
+      {
+        "text": " 不计入。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T00:37:24.852Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 9.7,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省",
+    "latestAt": "2026-12-04T00:00:00.000Z",
+    "latestReport": {
+      "id": "ih2qaor2jm39ytx1whcloy0cc"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openrouter",
+        "names": [
+          "OpenRouter"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Claude",
+          "Anthropic"
+        ]
+      },
+      {
+        "href": "/topics/cursor",
+        "names": [
+          "Cursor"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "ih2qaor2jm39ytx1whcloy0cc",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openrouter-announcements",
+          "name": "OpenRouter：Announcements"
+        },
+        "summary": "OpenRouter 依据 2026 年 10 月 4 日至 11 月 2 日的 token 用量排名其平台上的 CLI 编码智能体，Claude Code 以 44.69T token（占 22.3%，环比 +74%）居专用编码智能体首位，通用智能体 Hermes Agent 以 52.54T 总量最多。",
+        "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省"
+      }
+    ],
+    "publicId": "f77ed703-66af-435c-b481-1036c785dd5b",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ih2qaor2jm39ytx1whcloy0cc",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openrouter-announcements",
+          "name": "OpenRouter：Announcements"
+        },
+        "summary": "OpenRouter 依据 2026 年 10 月 4 日至 11 月 2 日的 token 用量排名其平台上的 CLI 编码智能体，Claude Code 以 44.69T token（占 22.3%，环比 +74%）居专用编码智能体首位，通用智能体 Hermes Agent 以 52.54T 总量最多。",
+        "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省"
+      }
+    ],
+    "title": "OpenRouter发布AI编码代理用量与成本排名",
+    "topics": [
+      {
+        "name": "OpenRouter",
+        "slug": "openrouter"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "OpenRouter发布AI编码代理用量与成本排名"
+}

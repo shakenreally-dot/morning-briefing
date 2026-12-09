@@ -34,13 +34,16 @@ if [ -n "$edition_date" ]; then
   python3 scripts/broker_mornings.py --date "$edition_date"
 fi
 npm run refresh-features
+if [[ -n "$edition_date" ]]; then
+  bash scripts/refresh_event_readers.sh "$edition_date"
+fi
 
 # 3. Build static broadsheet bundle to dist/
 npm run build
 
 # 4. Optional auto-push to remote git repo (triggers Cloudflare Pages / GitHub Pages)
 if [ "${AUTO_GIT_PUSH:-0}" = "1" ] && [ -d .git ]; then
-  git add public/data public/media
+  git add public/data public/media data/source-articles.json.gz
   if ! git diff --cached --quiet; then
     git commit -m "edition: auto-publish $(date '+%Y-%m-%d')"
     git push

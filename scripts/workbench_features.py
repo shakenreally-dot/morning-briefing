@@ -482,6 +482,8 @@ def aihot_articles(cache: AihotCache, events: list[dict]) -> list[dict]:
         }
         if published:
             entry["publishedAt"] = stamp(published)
+        if original := hyperlink((row.get("links") or {}).get("original")):
+            entry["originalUrl"] = original
         if isinstance(row.get("score"), (float, int)):
             entry["score"] = row["score"]
         if linked:

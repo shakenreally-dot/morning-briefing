@@ -233,7 +233,17 @@ def inline_of(node, canonical, pictures=None):
 def picture_blocks(node, canonical, original, publisher):
     figure_caption = next((item for item in node.walk() if item.tag == "figcaption"), None)
     caption = clean_detail_text(figure_caption.text()) if figure_caption else ""
-    for image in (item for item in (node, *node.walk()) if item.tag == "img"):
+    for image in (item for item in (node, *node.walk()) if item.tag in {"img","video","iframe"}):
+        if image.tag in {"video","iframe"}:
+            source = image.attrs.get("src") or image.attrs.get("data-src") or next(
+                (child.attrs.get("src") for child in image.elements() if child.tag=="source" and child.attrs.get("src")), "")
+            if url := detail_url(source,canonical):
+                video = {"kind":"video","url":url,"sourceUrl":original or canonical,
+                         "embed":image.tag=="iframe","text":caption or image.attrs.get("title","")}
+                if poster := detail_url(image.attrs.get("poster"),canonical):
+                    video["poster"] = poster
+                yield video
+            continue
         src = detail_url(image.attrs.get("src") or image.attrs.get("data-src"), canonical)
         if not src:
             continue
@@ -296,7 +306,7 @@ def nested_blocks(container, canonical, original, publisher):
     blocks = []
     pending = []
     for child in container.children:
-        if isinstance(child, Element) and child.tag in {*BLOCK_KINDS, "hr", "div", "figure", "img", "table", "ol", "ul"}:
+        if isinstance(child, Element) and child.tag in {*BLOCK_KINDS, "hr", "div", "figure", "img", "video", "iframe", "table", "ol", "ul"}:
             if pending and (text := clean_detail_text(Element("span", children=pending).text())):
                 blocks.append({"kind": "paragraph", "text": text, "inline": inline_of(Element("span", children=pending), canonical)})
             pending = []
@@ -312,7 +322,7 @@ def prose_blocks(container, canonical, original, publisher):
     for node in container.elements():
         if node.tag in HIDDEN_TAGS:
             continue
-        if node.tag in {"figure", "img"}:
+        if node.tag in {"figure", "img", "video", "iframe"}:
             yield from picture_blocks(node, canonical, original, publisher)
             continue
         if node.tag == "table":

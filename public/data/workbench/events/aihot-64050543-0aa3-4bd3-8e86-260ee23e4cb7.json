@@ -1,0 +1,196 @@
+{
+  "id": "aihot-64050543-0aa3-4bd3-8e86-260ee23e4cb7",
+  "overview": "Anthropic 开发者关系员工 Ado Kukic 在 Advent of Claude 2026 第 8 天演示了 Claude 的 Connected Artifacts：Artifact 可以读取并写入用户已连接到 Claude 的应用数据，生成可点击的实时小工具，而不是截图。例如要求展示当天日历和任务追踪内容时，得到的是可交互页面。\n\n首次使用时，Claude 会列出将要调用的应用和工具并请求批准，用户可以单独关闭某个工具，例如让看板只能读取 Asana 而不能修改；自定义 connector 也支持。该功能面向 Pro、Max、Ultra、Team 和 Enterprise 用户，在网页端和桌面端可用；仅通过链接访问的访客无法使用其中的连接部分。\n\n上述用法和权限控制由 Kukic 演示介绍，实际效果尚未经独立验证。",
+  "reports": [
+    {
+      "articleId": "aihot-item-bi4senzoq83cyfkifwd0jy74q",
+      "id": "bi4senzoq83cyfkifwd0jy74q",
+      "originalUrl": "https://x.com/adocomplete/status/2130461711794946120",
+      "publishedAt": "2026-12-09T00:37:08.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/bi4senzoq83cyfkifwd0jy74q",
+      "summary": "将你的应用连接到 artifact：\n\nhttps://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "title": "Claude 应用连接 artifact 指南"
+    },
+    {
+      "articleId": "aihot-item-er2d25hzq93tatwgobhjd88ky",
+      "id": "er2d25hzq93tatwgobhjd88ky",
+      "originalUrl": "https://x.com/adocomplete/status/2130461708561027292",
+      "publishedAt": "2026-12-09T00:37:08.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/er2d25hzq93tatwgobhjd88ky",
+      "summary": "Anthropic 的 Ado Kukic 在 Advent of Claude 2026 第 8 天演示 Claude 的 Connected Artifacts 功能：Artifact 可以读取和写入用户已连接到 Claude 的应用数据。例如要求一个展示今天日历和任务追踪内容的页面，得到的是可点击的实时小工具，而不是一张截图。",
+      "title": "Ado 演示 Claude 的 Connected Artifacts：可读写已连接应用数据的交互式 Artifact"
+    },
+    {
+      "articleId": "aihot-item-mrq0eibgqalokxhfren2xxklk",
+      "id": "mrq0eibgqalokxhfren2xxklk",
+      "originalUrl": "https://x.com/adocomplete/status/2130461710423392506",
+      "publishedAt": "2026-12-09T00:37:08.000Z",
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/mrq0eibgqalokxhfren2xxklk",
+      "summary": "Anthropic 开发者关系员工 Ado 演示 Claude artifact 如何连接外部应用：首次使用时 Claude 会列出将调用的应用和工具并请求批准，可单独关闭某个工具，让看板只能读 Asana 而不能修改，自定义 connector 也支持。",
+      "title": "Anthropic 员工演示 Claude artifact 连接应用的使用方式与权限控制"
+    }
+  ],
+  "sourceObservedAt": 1796797731.9041142,
+  "sourceUrl": "https://aihot.news/story/64050543-0aa3-4bd3-8e86-260ee23e4cb7",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "faATfTEB_gwU",
+        "firstReportAt": "2026-12-09T00:37:08.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "mrq0eibgqalokxhfren2xxklk",
+          "publishedAt": "2026-12-09T00:37:08.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-adocomplete",
+            "name": "Ado Kukic"
+          },
+          "summary": "Anthropic 开发者关系员工 Ado 演示 Claude artifact 如何连接外部应用：首次使用时 Claude 会列出将调用的应用和工具并请求批准，可单独关闭某个工具，让看板只能读 Asana 而不能修改，自定义 connector 也支持。",
+          "title": "Anthropic 员工演示 Claude artifact 连接应用的使用方式与权限控制"
+        },
+        "title": "Advent of Claude Day 8: Connected Artifacts"
+      }
+    ],
+    "digest": "Anthropic 开发者关系员工 Ado Kukic 在 Advent of Claude 2026 第 8 天演示了 Claude 的 Connected Artifacts：Artifact 可以读取并写入用户已连接到 Claude 的应用数据，生成可点击的实时小工具，而不是截图。例如要求展示当天日历和任务追踪内容时，得到的是可交互页面。\n\n首次使用时，Claude 会列出将要调用的应用和工具并请求批准，用户可以单独关闭某个工具，例如让看板只能读取 Asana 而不能修改；自定义 connector 也支持。该功能面向 Pro、Max、Ultra、Team 和 Enterprise 用户，在网页端和桌面端可用；仅通过链接访问的访客无法使用其中的连接部分。\n\n上述用法和权限控制由 Kukic 演示介绍，实际效果尚未经独立验证。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 开发者关系员工 Ado Kukic 在 Advent of Claude 2026 第 8 天演示了 Claude 的 Connected Artifacts：Artifact 可以读取并写入用户已连接到 Claude 的应用数据，生成可点击的实时小工具，而不是截图。例如要求展示当天日历和任务追踪内容时，得到的是可交互页面。\n\n首次使用时，Claude 会列出将要调用的应用和工具并请求批准，用户可以单独关闭某个工具，例如让看板只能读取 Asana 而不能修改；自定义 connector 也支持。该功能面向 Pro、Max、Ultra、Team 和 Enterprise 用户，在网页端和桌面端可用；仅通过链接访问的访客无法使用其中的连接部分。\n\n上述用法和权限控制由 Kukic 演示介绍，实际效果尚未经独立验证。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-09T00:39:24.629Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-09T00:37:08.000Z",
+    "heat": [
+      {
+        "heat": 9.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.6,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Claude 应用连接 artifact 指南",
+    "latestAt": "2026-12-09T00:37:08.000Z",
+    "latestReport": {
+      "id": "bi4senzoq83cyfkifwd0jy74q"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "64050543-0aa3-4bd3-8e86-260ee23e4cb7",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "bi4senzoq83cyfkifwd0jy74q",
+        "publishedAt": "2026-12-09T00:37:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "将你的应用连接到 artifact：\n\nhttps://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+        "title": "Claude 应用连接 artifact 指南"
+      },
+      {
+        "id": "er2d25hzq93tatwgobhjd88ky",
+        "publishedAt": "2026-12-09T00:37:08.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Anthropic 的 Ado Kukic 在 Advent of Claude 2026 第 8 天演示 Claude 的 Connected Artifacts 功能：Artifact 可以读取和写入用户已连接到 Claude 的应用数据。例如要求一个展示今天日历和任务追踪内容的页面，得到的是可点击的实时小工具，而不是一张截图。",
+        "title": "Ado 演示 Claude 的 Connected Artifacts：可读写已连接应用数据的交互式 Artifact"
+      },
+      {
+        "id": "mrq0eibgqalokxhfren2xxklk",
+        "publishedAt": "2026-12-09T00:37:08.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-adocomplete",
+          "name": "Ado Kukic"
+        },
+        "summary": "Anthropic 开发者关系员工 Ado 演示 Claude artifact 如何连接外部应用：首次使用时 Claude 会列出将调用的应用和工具并请求批准，可单独关闭某个工具，让看板只能读 Asana 而不能修改，自定义 connector 也支持。",
+        "title": "Anthropic 员工演示 Claude artifact 连接应用的使用方式与权限控制"
+      }
+    ],
+    "title": "Claude 推出 Connected Artifacts，可读写已连接应用",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 1,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 3
+    }
+  },
+  "title": "Claude 推出 Connected Artifacts，可读写已连接应用"
+}

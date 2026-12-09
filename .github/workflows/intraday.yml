@@ -47,7 +47,7 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main' && !inputs.audit_only && vars.NEWSROOM_EDITOR != 'dots'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 65
     environment:
       name: github-pages
       url: https://shakenreally-dot.github.io/morning-briefing/

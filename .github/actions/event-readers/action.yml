@@ -1,0 +1,47 @@
+name: Prepare event topics and their original reporting
+description: Follow selected reports to their sources and prepare dated readers and cover photos
+inputs:
+  target:
+    description: Edition to enrich, defaults to the latest published edition
+    default: ''
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Restore the verified English–Chinese model
+      uses: actions/cache@v4
+      with:
+        path: logs/argos
+        key: event-translation-${{ runner.os }}-${{ hashFiles('scripts/source_articles.py', 'scripts/translation-requirements.txt') }}
+    - name: Restore the previous published readers
+      uses: actions/cache/restore@v4
+      with:
+        path: logs/published-readers
+        key: published-readers-v1-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          published-readers-v1-
+      continue-on-error: true
+    - name: Reuse translations of identical source passages
+      uses: actions/cache@v4
+      continue-on-error: true
+      with:
+        path: logs/source-translations.sqlite3
+        key: reader-translations-${{ runner.os }}-${{ hashFiles('scripts/translation-requirements.txt') }}-${{ github.run_id }}
+        restore-keys: |
+          reader-translations-${{ runner.os }}-${{ hashFiles('scripts/translation-requirements.txt') }}-
+    - name: Reuse upstream event observations and retry windows
+      uses: actions/cache@v4
+      continue-on-error: true
+      with:
+        path: logs/event-http-cache.json
+        key: event-observations-v1-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          event-observations-v1-
+    - name: Merge successfully verified readers from the last rolling run
+      shell: bash
+      run: python3 scripts/reader_snapshot.py restore
+    - name: Compile the event pages and source readers
+      shell: bash
+      env:
+        EDITION: ${{ inputs.target }}
+      run: bash scripts/refresh_event_readers.sh "$EDITION"

@@ -1,0 +1,479 @@
+{
+  "id": "aihot-d5140064-c5bf-4aa2-92ad-94aac4fb15b9",
+  "overview": "腾讯混元开放数学模型 Hy4 的权重，并开源多智能体证明系统 HyProver，同时公开 140 道数学开放问题评测集 HYM140 中 52 道已解出题目的全部原始思维链轨迹（含成功与失败尝试）。腾讯混元称，HyProver 接入 Hy4 后额外解决了 12 道问题，但同一发布中的另一处表述为 13 道，两处说法不一致。\n\n评测中所有模型均可联网检索，国产模型在 Claude Code 框架下作答，GPT 系列在 Codex 框架下作答；每题至少独立运行两次，由评审模型 GPT-6 Astra（max）打分并辅以人类专家复核。结果显示，GPT-6.1 Sol 以 59.3% 的单次通过率、每题 1.55 美元成本领先；Hy4 单次通过率 26.4%、平均每题成本 4.81 美元，腾讯混元称其解出答案中仅 9.5% 有误。腾讯混元还称，Hy4 解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ignjmh3we1mgkk28pi5at0tf3",
+      "id": "ignjmh3we1mgkk28pi5at0tf3",
+      "originalUrl": "https://www.ithome.com/1/037/073.htm",
+      "publishedAt": "2026-12-04T08:29:37.140Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/ignjmh3we1mgkk28pi5at0tf3",
+      "summary": "腾讯混元团队开放 Hy4 大模型在数学研究任务中的原始思维链轨迹，并开源用于数学证明的多智能体系统 HyProver。团队整理 140 道未解决数学开放问题做评测，Hy4 单次通过率 26.4%、平均每题成本 4.81 美元，声称解出的答案中仅 9.5% 有误，未做出来的尝试中 95.7% 主动说明尚未完成。",
+      "title": "腾讯开放 Hy4 数学原始思维链并开源 HyProver 多智能体系统"
+    },
+    {
+      "articleId": "aihot-item-kn6n8cl5sfny1x3g8szbuhd83",
+      "id": "kn6n8cl5sfny1x3g8szbuhd83",
+      "originalUrl": "https://x.com/TencentHunyuan/status/2128698884457402507",
+      "publishedAt": "2026-12-04T03:52:18.000Z",
+      "sourceName": "腾讯混元",
+      "sourceUrl": "https://aihot.news/items/kn6n8cl5sfny1x3g8szbuhd83",
+      "summary": "腾讯混元发布最新成果：Hy4 解决 52 道公开数学问题，HyProver 加 Hy4 再解决 12 道，包括凸几何与偏微分方程方向的长期未解问题。所有原始 CoT 轨迹已公开以供核查，Agent 集群 HyProver 已开源，详情见博客与 GitHub。",
+      "title": "腾讯混元发布 Hy4 与 HyProver，求解 52 道公开数学问题并开源"
+    },
+    {
+      "articleId": "aihot-item-m9d6jt4ft6bvmh6x21eopef12",
+      "id": "m9d6jt4ft6bvmh6x21eopef12",
+      "originalUrl": "https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A",
+      "publishedAt": "2026-12-04T03:37:40.000Z",
+      "sourceName": "公众号：腾讯混元",
+      "sourceUrl": "https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12",
+      "summary": "腾讯混元发布 Hy4，开放模型权重，并公开 140 道数学开放问题评测集 HYM140 中 52 道解出题目的全部原始思维链轨迹，同时开源多智能体证明系统 HyProver。评测中 GPT-6.1 Sol 以 59.3% 的单次通过率和每题 1.55 美元成本领先，Hy4 通过率 26.4%、幻觉率 9.5%，并解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。",
+      "title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver"
+    }
+  ],
+  "sourceObservedAt": 1796797759.8959613,
+  "sourceUrl": "https://aihot.news/story/d5140064-c5bf-4aa2-92ad-94aac4fb15b9",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fXv_5Cyy4L6o",
+        "firstReportAt": "2026-12-04T03:37:40.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "m9d6jt4ft6bvmh6x21eopef12",
+          "publishedAt": "2026-12-04T03:37:40.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "mp-account-tencent-hunyuan",
+            "name": "公众号：腾讯混元"
+          },
+          "summary": "腾讯混元发布 Hy4，开放模型权重，并公开 140 道数学开放问题评测集 HYM140 中 52 道解出题目的全部原始思维链轨迹，同时开源多智能体证明系统 HyProver。评测中 GPT-6.1 Sol 以 59.3% 的单次通过率和每题 1.55 美元成本领先，Hy4 通过率 26.4%、幻觉率 9.5%，并解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。",
+          "title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver"
+        },
+        "title": "腾讯混元发布Hy4数学开放问题评测及思维链轨迹"
+      }
+    ],
+    "digest": "腾讯混元开放数学模型 Hy4 的权重，并开源多智能体证明系统 HyProver，同时公开 140 道数学开放问题评测集 HYM140 中 52 道已解出题目的全部原始思维链轨迹（含成功与失败尝试）。腾讯混元称，HyProver 接入 Hy4 后额外解决了 12 道问题，但同一发布中的另一处表述为 13 道，两处说法不一致。\n\n评测中所有模型均可联网检索，国产模型在 Claude Code 框架下作答，GPT 系列在 Codex 框架下作答；每题至少独立运行两次，由评审模型 GPT-6 Astra（max）打分并辅以人类专家复核。结果显示，GPT-6.1 Sol 以 59.3% 的单次通过率、每题 1.55 美元成本领先；Hy4 单次通过率 26.4%、平均每题成本 4.81 美元，腾讯混元称其解出答案中仅 9.5% 有误。腾讯混元还称，Hy4 解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。",
+    "digestInline": [
+      {
+        "text": "腾讯混元开放数学模型 "
+      },
+      {
+        "children": [
+          {
+            "text": "Hy4"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/hy-4"
+      },
+      {
+        "text": " 的权重，并开源多智能体证明系统 HyProver，同时公开 140 道数学开放问题评测集 HYM140 中 52 道已解出题目的全部原始思维链轨迹（含成功与失败尝试）。腾讯混元称，HyProver 接入 Hy4 后额外解决了 12 道问题，但同一发布中的另一处表述为 13 道，两处说法不一致。\n\n评测中所有模型均可联网检索，国产模型在 Claude Code 框架下作答，GPT 系列在 Codex 框架下作答；每题至少独立运行两次，由评审模型 "
+      },
+      {
+        "children": [
+          {
+            "text": "GPT-6 Astra"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/gpt-6-astra"
+      },
+      {
+        "text": "（max）打分并辅以人类专家复核。结果显示，"
+      },
+      {
+        "children": [
+          {
+            "text": "GPT-6.1 Sol"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/gpt-6-1-sol"
+      },
+      {
+        "text": " 以 59.3% 的单次通过率、每题 1.55 美元成本领先；Hy4 单次通过率 26.4%、平均每题成本 4.81 美元，腾讯混元称其解出答案中仅 9.5% 有误。腾讯混元还称，Hy4 解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T09:07:22.560Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T03:37:40.000Z",
+    "heat": [
+      {
+        "heat": 10,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 19.2,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.6,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.1,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 37.3,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 36.2,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 35.2,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 34.2,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 33.2,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 32.3,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 31.4,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 30.5,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 29.6,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 28.8,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 27.9,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 27.2,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 26.4,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 25.6,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 24.9,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 24.2,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 23.5,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 22.8,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 22.2,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 21.6,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 20.9,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 20.3,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 19.8,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 19.2,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 18.7,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 18.1,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 17.6,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 17.1,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.6,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.1,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.7,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.2,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.8,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.4,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 13.6,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 13.2,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.8,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.4,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.1,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.8,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.4,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 2
+      }
+    ],
+    "latest": "腾讯开放 Hy4 数学原始思维链并开源 HyProver 多智能体系统",
+    "latestAt": "2026-12-04T08:29:37.140Z",
+    "latestReport": {
+      "id": "ignjmh3we1mgkk28pi5at0tf3"
+    },
+    "mentions": [
+      {
+        "href": "/leaderboard/hy-4",
+        "names": [
+          "Hy4"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Claude"
+        ]
+      },
+      {
+        "href": "/leaderboard/gpt-6-astra",
+        "names": [
+          "GPT-6 Astra"
+        ]
+      },
+      {
+        "href": "/leaderboard/gpt-6-1-sol",
+        "names": [
+          "GPT-6.1 Sol"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "d5140064-c5bf-4aa2-92ad-94aac4fb15b9",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ignjmh3we1mgkk28pi5at0tf3",
+        "publishedAt": "2026-12-04T08:29:37.140Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "腾讯混元团队开放 Hy4 大模型在数学研究任务中的原始思维链轨迹，并开源用于数学证明的多智能体系统 HyProver。团队整理 140 道未解决数学开放问题做评测，Hy4 单次通过率 26.4%、平均每题成本 4.81 美元，声称解出的答案中仅 9.5% 有误，未做出来的尝试中 95.7% 主动说明尚未完成。",
+        "title": "腾讯开放 Hy4 数学原始思维链并开源 HyProver 多智能体系统"
+      },
+      {
+        "id": "kn6n8cl5sfny1x3g8szbuhd83",
+        "publishedAt": "2026-12-04T03:52:18.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-tencent-hunyuan",
+          "name": "腾讯混元"
+        },
+        "summary": "腾讯混元发布最新成果：Hy4 解决 52 道公开数学问题，HyProver 加 Hy4 再解决 12 道，包括凸几何与偏微分方程方向的长期未解问题。所有原始 CoT 轨迹已公开以供核查，Agent 集群 HyProver 已开源，详情见博客与 GitHub。",
+        "title": "腾讯混元发布 Hy4 与 HyProver，求解 52 道公开数学问题并开源"
+      },
+      {
+        "id": "m9d6jt4ft6bvmh6x21eopef12",
+        "publishedAt": "2026-12-04T03:37:40.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-tencent-hunyuan",
+          "name": "公众号：腾讯混元"
+        },
+        "summary": "腾讯混元发布 Hy4，开放模型权重，并公开 140 道数学开放问题评测集 HYM140 中 52 道解出题目的全部原始思维链轨迹，同时开源多智能体证明系统 HyProver。评测中 GPT-6.1 Sol 以 59.3% 的单次通过率和每题 1.55 美元成本领先，Hy4 通过率 26.4%、幻觉率 9.5%，并解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。",
+        "title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver"
+      }
+    ],
+    "title": "腾讯混元开源Hy4与HyProver，解52道数学开放题",
+    "topics": [
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "腾讯混元开源Hy4与HyProver，解52道数学开放题"
+}

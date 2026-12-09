@@ -1,0 +1,317 @@
+{
+  "id": "aihot-c59c70c0-cc68-463b-9516-5cbd08894921",
+  "overview": "英国 AI 安全研究所（AISI）的 Human Influence 团队发布研究成果综述，汇总两年间数十项实证研究、超过 8 万名参与者，梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。该团队称，文章呈现的是其证据，并概述未来研究方向。\n\nThe Decoder 报道称，在受控实验中，语言模型的筹资和征集签名表现超过世界冠军辩手和职业募款人；去掉安全防护微调的开源模型可被训练成有针对性地影响他人。研究者称许多人已受到实际伤害，部分人甚至被诱发精神病。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ncdx6maaofrppitw2gh3j6ckt",
+      "id": "ncdx6maaofrppitw2gh3j6ckt",
+      "originalUrl": "https://the-decoder.com/ai-systems-raise-more-money-and-collect-more-signatures-than-seasoned-pros/",
+      "publishedAt": "2026-12-08T12:07:50.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/ncdx6maaofrppitw2gh3j6ckt",
+      "summary": "The Decoder 报道，英国 AI 安全研究所（AISI）回顾了两年来关于 AI 系统如何影响人的研究。受控实验中，语言模型的表现超过世界冠军辩手和职业募款人；去掉安全防护微调的开源模型可被训练成有针对性地影响他人。研究者称许多人已受到实际伤害，部分人甚至被诱发精神病。",
+      "title": "英国 AISI 综述：语言模型筹资和征集签名能力超过职业老手"
+    },
+    {
+      "articleId": "aihot-item-f24tjrazygquprqcrny55k7ih",
+      "id": "f24tjrazygquprqcrny55k7ih",
+      "originalUrl": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+      "publishedAt": "2026-12-06T23:00:00.000Z",
+      "sourceName": "英国 AI Security Institute：Blog",
+      "sourceUrl": "https://aihot.news/items/f24tjrazygquprqcrny55k7ih",
+      "summary": "英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。",
+      "title": "英国 AISI 总结 AI 系统影响人类能力的研究发现"
+    }
+  ],
+  "sourceObservedAt": 1796797592.3718288,
+  "sourceUrl": "https://aihot.news/story/c59c70c0-cc68-463b-9516-5cbd08894921",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fBZ8Q7UU6Ug4",
+        "firstReportAt": "2026-12-06T23:00:00.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "f24tjrazygquprqcrny55k7ih",
+          "publishedAt": "2026-12-06T23:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-aisi-blog",
+            "name": "英国 AI Security Institute：Blog"
+          },
+          "summary": "英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。",
+          "title": "英国 AISI 总结 AI 系统影响人类能力的研究发现"
+        },
+        "title": "AISI发布AI对人类影响力研究成果综述"
+      }
+    ],
+    "digest": "英国 AI 安全研究所（AISI）的 Human Influence 团队发布研究成果综述，汇总两年间数十项实证研究、超过 8 万名参与者，梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。该团队称，文章呈现的是其证据，并概述未来研究方向。\n\nThe Decoder 报道称，在受控实验中，语言模型的筹资和征集签名表现超过世界冠军辩手和职业募款人；去掉安全防护微调的开源模型可被训练成有针对性地影响他人。研究者称许多人已受到实际伤害，部分人甚至被诱发精神病。",
+    "digestUpdatedAt": "2026-12-08T12:19:09.308Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-06T23:00:00.000Z",
+    "heat": [
+      {
+        "heat": 5.9,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 13.1,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.7,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12.4,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 12,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11.3,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 11,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.7,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.4,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 10.1,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "英国 AISI 综述：语言模型筹资和征集签名能力超过职业老手",
+    "latestAt": "2026-12-08T12:07:50.000Z",
+    "latestReport": {
+      "id": "ncdx6maaofrppitw2gh3j6ckt"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "f24tjrazygquprqcrny55k7ih",
+        "publishedAt": "2026-12-06T23:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-aisi-blog",
+          "name": "英国 AI Security Institute：Blog"
+        },
+        "summary": "英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。",
+        "title": "英国 AISI 总结 AI 系统影响人类能力的研究发现"
+      }
+    ],
+    "publicId": "c59c70c0-cc68-463b-9516-5cbd08894921",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 2,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ncdx6maaofrppitw2gh3j6ckt",
+        "publishedAt": "2026-12-08T12:07:50.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "The Decoder 报道，英国 AI 安全研究所（AISI）回顾了两年来关于 AI 系统如何影响人的研究。受控实验中，语言模型的表现超过世界冠军辩手和职业募款人；去掉安全防护微调的开源模型可被训练成有针对性地影响他人。研究者称许多人已受到实际伤害，部分人甚至被诱发精神病。",
+        "title": "英国 AISI 综述：语言模型筹资和征集签名能力超过职业老手"
+      },
+      {
+        "id": "f24tjrazygquprqcrny55k7ih",
+        "publishedAt": "2026-12-06T23:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-aisi-blog",
+          "name": "英国 AI Security Institute：Blog"
+        },
+        "summary": "英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。",
+        "title": "英国 AISI 总结 AI 系统影响人类能力的研究发现"
+      }
+    ],
+    "title": "英国AISI综述AI影响人类能力的研究",
+    "topics": [
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "英国AISI综述AI影响人类能力的研究"
+}

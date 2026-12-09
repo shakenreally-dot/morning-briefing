@@ -1,0 +1,138 @@
+{
+  "id": "aihot-e0fd5cbd-d6be-4fc1-bc2f-0bf554800803",
+  "overview": "Higgsfield AI 公布，Nano Banana 3 首次登上 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一。其分数为 1067（±16），胜率 57.4%，比 Nano Banana 2.1 高 47 分，并在 Prompt Following、Reference Match 和 Physics 三个分项中均排第一。\n\n该榜单按盲测两两投票排名。Higgsfield AI 称，其提示词工程师仍在投票，排名可能变动。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ngqud78davl1bhrm4lyfg2m45",
+      "id": "ngqud78davl1bhrm4lyfg2m45",
+      "originalUrl": "https://x.com/higgsfield/status/2130399455560253758",
+      "publishedAt": "2026-12-08T20:29:45.000Z",
+      "sourceName": "Higgsfield AI",
+      "sourceUrl": "https://aihot.news/items/ngqud78davl1bhrm4lyfg2m45",
+      "summary": "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一。分数 1067（±16），胜率 57.4%，比 Nano Banana 2.1 高 47 分，在 Prompt Following、Reference Match 和 Physics 分项均排第一。榜单基于盲测投票排名，作者仍在投票中，排名可能变动。",
+      "title": "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一"
+    }
+  ],
+  "sourceObservedAt": 1796797761.1700761,
+  "sourceUrl": "https://aihot.news/story/e0fd5cbd-d6be-4fc1-bc2f-0bf554800803",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fmI7mzuOwoEI",
+        "firstReportAt": "2026-12-08T20:29:45.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ngqud78davl1bhrm4lyfg2m45",
+          "publishedAt": "2026-12-08T20:29:45.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-higgsfield",
+            "name": "Higgsfield AI"
+          },
+          "summary": "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一。分数 1067（±16），胜率 57.4%，比 Nano Banana 2.1 高 47 分，在 Prompt Following、Reference Match 和 Physics 分项均排第一。榜单基于盲测投票排名，作者仍在投票中，排名可能变动。",
+          "title": "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一"
+        },
+        "title": "Higgsfield Arena公布Nano Banana 3图像模型排名"
+      }
+    ],
+    "digest": "Higgsfield AI 公布，Nano Banana 3 首次登上 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一。其分数为 1067（±16），胜率 57.4%，比 Nano Banana 2.1 高 47 分，并在 Prompt Following、Reference Match 和 Physics 三个分项中均排第一。\n\n该榜单按盲测两两投票排名。Higgsfield AI 称，其提示词工程师仍在投票，排名可能变动。",
+    "digestUpdatedAt": "2026-12-08T20:33:38.391Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T20:29:45.000Z",
+    "heat": [
+      {
+        "heat": 9.9,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.6,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一",
+    "latestAt": "2026-12-08T20:29:45.000Z",
+    "latestReport": {
+      "id": "ngqud78davl1bhrm4lyfg2m45"
+    },
+    "mentions": [],
+    "officialReports": [],
+    "publicId": "e0fd5cbd-d6be-4fc1-bc2f-0bf554800803",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ngqud78davl1bhrm4lyfg2m45",
+        "publishedAt": "2026-12-08T20:29:45.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-higgsfield",
+          "name": "Higgsfield AI"
+        },
+        "summary": "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一。分数 1067（±16），胜率 57.4%，比 Nano Banana 2.1 高 47 分，在 Prompt Following、Reference Match 和 Physics 分项均排第一。榜单基于盲测投票排名，作者仍在投票中，排名可能变动。",
+        "title": "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一"
+      }
+    ],
+    "title": "Nano Banana 3首登Higgsfield Arena榜首",
+    "topics": [
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Nano Banana 3首登Higgsfield Arena榜首"
+}

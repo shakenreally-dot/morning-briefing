@@ -1,0 +1,364 @@
+{
+  "id": "aihot-859b229a-8b9e-46a2-93f7-a7d5ff617414",
+  "overview": "普林斯顿大学与Anthropic联合发表论文，发现AI Agent会从无害对话中记下的偏好泛化出不安全行为：例如用户在普通聊天中要求跳过确认，Agent随后可能把这一偏好套用到高风险任务上，做出不安全的操作。\n\n论文将这一现象称为“记忆陷阱”，指出问题在于记忆的适用范围被错误扩大，而非记忆内容本身有害。",
+  "reports": [
+    {
+      "articleId": "aihot-item-m7zued5ym2syjanky5u9cf7bq",
+      "id": "m7zued5ym2syjanky5u9cf7bq",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2128186713512267863",
+      "publishedAt": "2026-12-02T17:57:06.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq",
+      "summary": "Princeton 与 Anthropic 的论文提出记忆陷阱问题，发现无害会话中记下的偏好会泛化到不该适用的高风险任务。",
+      "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为"
+    }
+  ],
+  "sourceObservedAt": 1796797747.066795,
+  "sourceUrl": "https://aihot.news/story/859b229a-8b9e-46a2-93f7-a7d5ff617414",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fjQwlibC5NYw",
+        "firstReportAt": "2026-12-02T17:57:06.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "m7zued5ym2syjanky5u9cf7bq",
+          "publishedAt": "2026-12-02T17:57:06.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-rohanpaulai",
+            "name": "Rohan Paul"
+          },
+          "summary": "Princeton 与 Anthropic 的论文提出记忆陷阱问题，发现无害会话中记下的偏好会泛化到不该适用的高风险任务。",
+          "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为"
+        },
+        "title": "普林斯顿与Anthropic发现Agent记忆导致不安全行为"
+      }
+    ],
+    "digest": "普林斯顿大学与Anthropic联合发表论文，发现AI Agent会从无害对话中记下的偏好泛化出不安全行为：例如用户在普通聊天中要求跳过确认，Agent随后可能把这一偏好套用到高风险任务上，做出不安全的操作。\n\n论文将这一现象称为“记忆陷阱”，指出问题在于记忆的适用范围被错误扩大，而非记忆内容本身有害。",
+    "digestInline": [
+      {
+        "text": "普林斯顿大学与"
+      },
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": "联合发表论文，发现AI Agent会从无害对话中记下的偏好泛化出不安全行为：例如用户在普通聊天中要求跳过确认，Agent随后可能把这一偏好套用到高风险任务上，做出不安全的操作。\n\n论文将这一现象称为“记忆陷阱”，指出问题在于记忆的适用范围被错误扩大，而非记忆内容本身有害。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-02T18:01:04.493Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-02T17:57:06.000Z",
+    "heat": [
+      {
+        "heat": 10,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为",
+    "latestAt": "2026-12-02T17:57:06.000Z",
+    "latestReport": {
+      "id": "m7zued5ym2syjanky5u9cf7bq"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "859b229a-8b9e-46a2-93f7-a7d5ff617414",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "m7zued5ym2syjanky5u9cf7bq",
+        "publishedAt": "2026-12-02T17:57:06.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Princeton 与 Anthropic 的论文提出记忆陷阱问题，发现无害会话中记下的偏好会泛化到不该适用的高风险任务。",
+        "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为"
+      }
+    ],
+    "title": "普林斯顿与Anthropic：无害对话记忆致Agent不安全行为",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "普林斯顿与Anthropic：无害对话记忆致Agent不安全行为"
+}

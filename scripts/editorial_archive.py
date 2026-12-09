@@ -159,6 +159,8 @@ def rebuild(data=DATA, from_date=None):
             match.update(title=correction["title"], summary=correction["summary"], summaryEdited=True)
             if correction.get("media"):
                 match["media"] = dict(correction["media"])
+            if correction.get("primarySourceUrl"):
+                match["primarySourceUrl"] = correction["primarySourceUrl"]
             if correction.get("authority"):
                 match["authority"] = correction["authority"]
             if correction.get("sources"):

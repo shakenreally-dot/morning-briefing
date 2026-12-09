@@ -1,0 +1,162 @@
+{
+  "id": "aihot-9a011fcd-1a79-4f35-a12e-c4e6a634b73f",
+  "overview": "MiniMax 发布 Agent 产品 MiniMax Code，并公开技术报告、开源核心代码。据 MiniMax 称，在覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 个综合任务上盲测 8 款主流 Harness，MiniMax Code 得分 57.59%，与最高分 Claude Code 的 58.18% 统计上无显著差异；同等质量下单任务 Token 消耗减少 57.1%，加权成本降低 55.1%。上述对比与降耗数据均来自 MiniMax 的发布说明。",
+  "reports": [
+    {
+      "articleId": "aihot-item-cwf72hyplnzxg3b1dkxjnt95m",
+      "id": "cwf72hyplnzxg3b1dkxjnt95m",
+      "originalUrl": "https://mp.weixin.qq.com/s/0L9RHlKzCfA6CMpDa7LLLw",
+      "publishedAt": "2026-12-08T23:30:00.000Z",
+      "sourceName": "公众号：MiniMax",
+      "sourceUrl": "https://aihot.news/items/cwf72hyplnzxg3b1dkxjnt95m",
+      "summary": "MiniMax 发布 Agent 产品 MiniMax Code，在覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 个综合任务上盲测 8 款主流 Harness，得分 57.59% 与最高分 Claude Code（58.18%）统计无显著差异，单任务 Token 减少 57.1%，加权成本降低 55.1%。",
+      "title": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源"
+    }
+  ],
+  "sourceObservedAt": 1796797584.8288827,
+  "sourceUrl": "https://aihot.news/story/9a011fcd-1a79-4f35-a12e-c4e6a634b73f",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f_0-GYCjEvdU",
+        "firstReportAt": "2026-12-08T23:30:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "cwf72hyplnzxg3b1dkxjnt95m",
+          "publishedAt": "2026-12-08T23:30:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "mp-account-minimax-hailuo",
+            "name": "公众号：MiniMax"
+          },
+          "summary": "MiniMax 发布 Agent 产品 MiniMax Code，在覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 个综合任务上盲测 8 款主流 Harness，得分 57.59% 与最高分 Claude Code（58.18%）统计无显著差异，单任务 Token 减少 57.1%，加权成本降低 55.1%。",
+          "title": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源"
+        },
+        "title": "MiniMax发布Code技术报告并开源核心代码"
+      }
+    ],
+    "digest": "MiniMax 发布 Agent 产品 MiniMax Code，并公开技术报告、开源核心代码。据 MiniMax 称，在覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 个综合任务上盲测 8 款主流 Harness，MiniMax Code 得分 57.59%，与最高分 Claude Code 的 58.18% 统计上无显著差异；同等质量下单任务 Token 消耗减少 57.1%，加权成本降低 55.1%。上述对比与降耗数据均来自 MiniMax 的发布说明。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "MiniMax"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/minimax"
+      },
+      {
+        "text": " 发布 Agent 产品 MiniMax Code，并公开技术报告、开源核心代码。据 MiniMax 称，在覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 个综合任务上盲测 8 款主流 Harness，MiniMax Code 得分 57.59%，与最高分 Claude Code 的 58.18% 统计上无显著差异；同等质量下单任务 Token 消耗减少 57.1%，加权成本降低 55.1%。上述对比与降耗数据均来自 MiniMax 的发布说明。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T23:43:41.822Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T23:30:00.000Z",
+    "heat": [
+      {
+        "heat": 9.9,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 19.4,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.8,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 28.3,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 27.4,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 27.1,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 26.3,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 3
+      }
+    ],
+    "latest": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源",
+    "latestAt": "2026-12-08T23:30:00.000Z",
+    "latestReport": {
+      "id": "cwf72hyplnzxg3b1dkxjnt95m"
+    },
+    "mentions": [
+      {
+        "href": "/topics/minimax",
+        "names": [
+          "MiniMax"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "9a011fcd-1a79-4f35-a12e-c4e6a634b73f",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "cwf72hyplnzxg3b1dkxjnt95m",
+        "publishedAt": "2026-12-08T23:30:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-minimax-hailuo",
+          "name": "公众号：MiniMax"
+        },
+        "summary": "MiniMax 发布 Agent 产品 MiniMax Code，在覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 个综合任务上盲测 8 款主流 Harness，得分 57.59% 与最高分 Claude Code（58.18%）统计无显著差异，单任务 Token 减少 57.1%，加权成本降低 55.1%。",
+        "title": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源"
+      }
+    ],
+    "title": "MiniMax发布Code技术报告并开源核心代码",
+    "topics": [
+      {
+        "name": "MiniMax",
+        "slug": "minimax"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 1,
+      "observationComplete": true,
+      "participants48h": 3,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "MiniMax发布Code技术报告并开源核心代码"
+}

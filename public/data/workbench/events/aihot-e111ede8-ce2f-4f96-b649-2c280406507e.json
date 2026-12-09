@@ -1,0 +1,1372 @@
+{
+  "id": "aihot-e111ede8-ce2f-4f96-b649-2c280406507e",
+  "overview": "英伟达CEO黄仁勋在复任后出席美国参议院银行委员会听证会，就芯片出口合规接受约三小时两党质询。据众议院外交事务委员会民主党首席成员Gregory Meeks透露，黄仁勋在超过11小时的闭门问询中宣誓承认部分英伟达AI芯片被转运至中国，与此前否认立场不同；他在公开听证中称英伟达销售完全遵守出口管制，但供应链经电脑厂商、数据中心和云服务商多环节流转，难以全程追踪，并否认知情出售。\n\n参议员Elizabeth Warren指其“向国会撒谎”构成重罪，共和党参议员Tim Scott等称将追查国家安全是否受损，有议员要求其辞职并承诺长期调查。黄仁勋还首次确认与正受联邦调查的Megaspeed前CEO Alice Huang存在关系，并回应参议员Dave McCormick质询，称追踪最终用户非常困难。特朗普随后表态称未看到任何犯罪行为。\n\n英伟达已新设安全与治理高管职位，并要求所有非美国新云客户使用其Fleet Intelligence开源监控程序追踪GPU部署后活动。黄仁勋称单靠企业无法阻止走私，需行业与政府合作。",
+  "reports": [
+    {
+      "articleId": "aihot-item-b82yaxa8q4e6zno34sk7g3jt4",
+      "id": "b82yaxa8q4e6zno34sk7g3jt4",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2129687520787276230",
+      "publishedAt": "2026-12-06T21:20:47.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/b82yaxa8q4e6zno34sk7g3jt4",
+      "summary": "Jensen 应该在下一次主题演讲开场放这个。😅\n\nSNL 重现了黄仁勋听证会，参议员 Elizabeth Warren 和 John Kennedy 出镜",
+      "title": "SNL 重现黄仁勋听证会"
+    },
+    {
+      "articleId": "aihot-item-c2ky93vxjzzj3jfaipftftnn9",
+      "id": "c2ky93vxjzzj3jfaipftftnn9",
+      "originalUrl": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/",
+      "publishedAt": "2026-12-06T21:03:40.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/c2ky93vxjzzj3jfaipftftnn9",
+      "summary": "SNL 本期开场小品恶搞了 Nvidia CEO 黄仁勋的美国参议院听证会，Bowen Yang 回归饰演黄仁勋，开场即称“我是唯一能经营这家公司的人，但我完全不知道这公司怎么运作”。Kate McKinnon 回归饰演参议员 Elizabeth Warren，称这场听证会是她的“GTA VI”。",
+      "title": "SNL 恶搞黄仁勋参议院听证会，调侃其“两党混合双打”"
+    },
+    {
+      "articleId": "aihot-item-rdickp8zooc1r408faowh23p6",
+      "id": "rdickp8zooc1r408faowh23p6",
+      "originalUrl": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things",
+      "publishedAt": "2026-12-04T22:19:30.000Z",
+      "sourceName": "SemiAnalysis",
+      "sourceUrl": "https://aihot.news/items/rdickp8zooc1r408faowh23p6",
+      "summary": "SemiAnalysis 长文分析美国对华 AI 芯片政策升级，指出贸易统计显示经马来西亚、印尼中转的 AI 芯片走私规模巨大，中国自中国台湾地区进口服务器价值报为台湾地区出口的 75 倍，隐含 ASP 达 35 万至 45 万美元。",
+      "title": "SemiAnalysis 分析美国会听证后中美 AI 芯片政策升级与走私数据"
+    },
+    {
+      "articleId": "aihot-item-gz3snu88kydpabme2kydoaeu8",
+      "id": "gz3snu88kydpabme2kydoaeu8",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2128922418324648232",
+      "publishedAt": "2026-12-04T18:40:32.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/gz3snu88kydpabme2kydoaeu8",
+      "summary": "特朗普就黄仁勋前一日听证会证词表态，称美国领先中国的原因之一是英伟达，而英伟达“全靠黄仁勋”，没有他可能就不会有这家公司。他还称英伟达是全球最强大重要的公司之一，没有对的领导者可能很快垮掉，并表示未看到任何会让黄仁勋离开公司的事，也没看到任何犯罪行为。",
+      "title": "特朗普回应黄仁勋听证会证词，盛赞英伟达"
+    },
+    {
+      "articleId": "aihot-item-radl3opvrx1840x8r3qn39ev3",
+      "id": "radl3opvrx1840x8r3qn39ev3",
+      "originalUrl": "https://www.bigtechnology.com/p/jensen-huangs-washington-disaster",
+      "publishedAt": "2026-12-04T16:01:22.000Z",
+      "sourceName": "Big Technology",
+      "sourceUrl": "https://aihot.news/items/radl3opvrx1840x8r3qn39ev3",
+      "summary": "Nvidia CEO黄仁勋周四在美参议院听证会上就芯片规避美国出口管制流入中国等问题接受两党质询，并承认与Megaspeed高管Alice Huang存在关系。议员指责其失去可信度、应辞职，并承诺展开长期调查；美商务部长Lutnick也将在本月内接受参议院质询。黄仁勋反对出口管制的影响力可能就此终结。",
+      "title": "黄仁勋出席美参议院听证会接受质询，Nvidia面临华盛顿持续审查"
+    },
+    {
+      "articleId": "aihot-item-dc1hnvve5qwfme72tu6bjuwdh",
+      "id": "dc1hnvve5qwfme72tu6bjuwdh",
+      "originalUrl": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
+      "publishedAt": "2026-12-04T00:35:52.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/dc1hnvve5qwfme72tu6bjuwdh",
+      "summary": "Nvidia CEO 黄仁勋在参议院银行委员会接受约三小时质询，议员指责其为利润牺牲国家安全，他承认芯片走私存在但否认知情出售，并首次确认与前 Megaspeed CEO Alice Huang 的关系，后者公司因涉嫌向中国转移 AI 芯片正受联邦调查。",
+      "title": "Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫"
+    },
+    {
+      "articleId": "aihot-item-zgr3yfk1zvu07b7w7fsus0066",
+      "id": "zgr3yfk1zvu07b7w7fsus0066",
+      "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
+      "publishedAt": "2026-12-03T23:15:00.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/zgr3yfk1zvu07b7w7fsus0066",
+      "summary": "The Verge 专栏评论黄仁勋在参议院银行委员会的听证表现，认为其证词自相矛盾、准备不足，与此前外界称其不可或缺的形象相悖。文中提到 Elizabeth Warren 指其“向国会撒谎”构成重罪，共和党参议员 Tim Scott 等也表态将追查国家安全是否受损，Nvidia 总法律顾问 Tim Teter 此前的作证又进一步暴露了黄仁勋证词的漏洞。",
+      "title": "The Verge 评论黄仁勋参议院听证会表现，称其证词漏洞百出"
+    },
+    {
+      "articleId": "aihot-item-gl2ieyvr192ou0prqoc6djvn9",
+      "id": "gl2ieyvr192ou0prqoc6djvn9",
+      "originalUrl": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
+      "publishedAt": "2026-12-03T19:52:11.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/gl2ieyvr192ou0prqoc6djvn9",
+      "summary": "英伟达CEO黄仁勋周四出席美国参议院银行委员会听证会，就公司芯片出口合规问题接受质询。黄仁勋表示，英伟达在销售芯片时完全遵守出口管制，但供应链庞大复杂，芯片经电脑厂商、数据中心及云服务商等多环节流转后难以全程追踪，存在泄漏环节。他同时指出，英伟达已新设安全与治理高管职位，并要求所有非美国新云客户使用其Fleet Intelligence开源监控程序，以追踪GPU部署后的活动。黄仁勋强调，单靠企业无法阻止走私，需要行业与政府合作。",
+      "title": "英伟达CEO黄仁勋在参议院听证会上将芯片走私归因于供应链漏洞"
+    },
+    {
+      "articleId": "aihot-item-ln3k4hbczo61u49dzl696ordu",
+      "id": "ln3k4hbczo61u49dzl696ordu",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2128555998428467426",
+      "publishedAt": "2026-12-03T18:24:31.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/ln3k4hbczo61u49dzl696ordu",
+      "summary": "美国参议员 Dave McCormick 质询 Nvidia CEO Jensen Huang，如何确保被列入美国实体清单的中国企业不能通过新加坡和马来西亚的云服务远程获取其 GPU。Huang 回应称追踪最终用户是非常困难的问题，但表示相信 Nvidia 了解客户的客户。",
+      "title": "美参议员质询 Jensen Huang 如何防止中国实体清单企业借新加坡和马来西亚云服务远程获取 Nvidia GPU"
+    },
+    {
+      "articleId": "aihot-item-j2km2xb7nzi2ywb5nwbezhjau",
+      "id": "j2km2xb7nzi2ywb5nwbezhjau",
+      "originalUrl": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/",
+      "publishedAt": "2026-12-03T15:48:02.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/j2km2xb7nzi2ywb5nwbezhjau",
+      "summary": "美国参议员Elizabeth Warren在参议院银行委员会就Nvidia CEO黄仁勋举行的听证会上发表开场讲话，就该公司对华芯片销售、出口管制游说及政治捐款等事项提出质疑，认为相关商业行为可能影响美国国家安全。",
+      "title": "美参议员沃伦在听证会上就Nvidia对华芯片销售提出质疑"
+    },
+    {
+      "articleId": "aihot-item-t7eheikwqqtiujdmozlfgzrvd",
+      "id": "t7eheikwqqtiujdmozlfgzrvd",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2127993154502885536",
+      "publishedAt": "2026-12-02T05:07:58.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/t7eheikwqqtiujdmozlfgzrvd",
+      "summary": "Bloomberg 报道，黄仁勋宣誓承认部分 Nvidia AI 芯片被转移至中国，此前的否认立场出现转变。据众议院外交事务委员会民主党首席成员 Gregory Meeks 透露，该承认是在一场超过 11 小时的闭门问询中作出的。",
+      "title": "Bloomberg 报道黄仁勋宣誓承认部分 Nvidia AI 芯片流入中国"
+    },
+    {
+      "articleId": "aihot-item-a0u9ynr7qrpgcy4p7ojgfnwi9",
+      "id": "a0u9ynr7qrpgcy4p7ojgfnwi9",
+      "originalUrl": "https://www.recodechinaai.com/p/jensens-return-bytedances-agent-push",
+      "publishedAt": "2026-11-27T13:09:07.000Z",
+      "sourceName": "Recode China AI",
+      "sourceUrl": "https://aihot.news/items/a0u9ynr7qrpgcy4p7ojgfnwi9",
+      "summary": "英伟达于 11 月 23 日重新任命黄仁勋为总裁、CEO 及董事会成员，但未改变对华出口规则。字节豆包 11 月 24 日开启个人智能体 Xiaodou 邀请制公测，可主动提醒并代用户打电话。苹果因 AI 角色向未成年人发送性化信息在全球下架 MiniMax 的 Talkie 应用。",
+      "title": "黄仁勋回归英伟达、字节豆包推智能体、MiniMax 遭安全质疑：中国 AI 周报"
+    },
+    {
+      "articleId": "aihot-item-hctyhcelnaw0unmigvswei0ih",
+      "id": "hctyhcelnaw0unmigvswei0ih",
+      "originalUrl": "https://x.com/indigox/status/2125103931818995931",
+      "publishedAt": "2026-11-24T05:47:14.000Z",
+      "sourceName": "indigo",
+      "sourceUrl": "https://aihot.news/items/hctyhcelnaw0unmigvswei0ih",
+      "summary": "有分析认为，黄仁勋复职后，美国国会审查与出口管制收紧将成为后续关注主线。12月起共和党国会将举行闭门访谈、法务问询与参议院银行委员会公开听证；明年1月新国会宣誓后，民主党将接手审查。出口管制方面，美国商务部已将Megaspeed及关联7个实体列入实体清单，管制逻辑从单一算力门槛转向全链路封堵，预计FY27 NDAA纳入芯片条款概率为55%。英伟达FY27 Q3营收1158亿美元，Q4指引1300亿美元，中国及香港客户仍贡献约110.5亿美元非数据中心收入。",
+      "title": "英伟达黄仁勋复职引发美国国会审查与出口管制收紧预期"
+    },
+    {
+      "articleId": "aihot-item-lfqgyg1q425angg2smahjv8pz",
+      "id": "lfqgyg1q425angg2smahjv8pz",
+      "originalUrl": "https://techcrunch.com/2026/11/23/jensen-huang-scheduled-to-testify-next-week-in-senate-following-reinstatement-as-nvidia-ceo/",
+      "publishedAt": "2026-11-23T18:12:22.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/lfqgyg1q425angg2smahjv8pz",
+      "summary": "黄仁勋定于12月3日出席美国参议院银行委员会听证会，该委员会主管AI芯片等敏感技术的出口管制政策。此前他因个人事务辞任英伟达CEO，不到两周后复任。在复任之前，黄仁勋已同意于12月1日出席美国众议院外交事务委员会及情报委员会相关听证会。",
+      "title": "黄仁勋复任英伟达CEO后定于12月3日出席参议院银行委员会听证会"
+    }
+  ],
+  "sourceObservedAt": 1796797597.9238071,
+  "sourceUrl": "https://aihot.news/story/e111ede8-ce2f-4f96-b649-2c280406507e",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fbD95mmsO8AE",
+        "firstReportAt": "2026-12-06T21:03:40.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "c2ky93vxjzzj3jfaipftftnn9",
+          "publishedAt": "2026-12-06T21:03:40.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-techcrunch-ai",
+            "name": "TechCrunch：AI"
+          },
+          "summary": "SNL 本期开场小品恶搞了 Nvidia CEO 黄仁勋的美国参议院听证会，Bowen Yang 回归饰演黄仁勋，开场即称“我是唯一能经营这家公司的人，但我完全不知道这公司怎么运作”。Kate McKinnon 回归饰演参议员 Elizabeth Warren，称这场听证会是她的“GTA VI”。",
+          "title": "SNL 恶搞黄仁勋参议院听证会，调侃其“两党混合双打”"
+        },
+        "title": "SNL重演黄仁勋听证会"
+      },
+      {
+        "factId": "fUINvgWR7jVc",
+        "firstReportAt": "2026-12-04T18:40:32.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "gz3snu88kydpabme2kydoaeu8",
+          "publishedAt": "2026-12-04T18:40:32.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-rohanpaulai",
+            "name": "Rohan Paul"
+          },
+          "summary": "特朗普就黄仁勋前一日听证会证词表态，称美国领先中国的原因之一是英伟达，而英伟达“全靠黄仁勋”，没有他可能就不会有这家公司。他还称英伟达是全球最强大重要的公司之一，没有对的领导者可能很快垮掉，并表示未看到任何会让黄仁勋离开公司的事，也没看到任何犯罪行为。",
+          "title": "特朗普回应黄仁勋听证会证词，盛赞英伟达"
+        },
+        "title": "特朗普回应黄仁勋证词"
+      },
+      {
+        "factId": "frn50Ce69H14",
+        "firstReportAt": "2026-12-03T23:15:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "zgr3yfk1zvu07b7w7fsus0066",
+          "publishedAt": "2026-12-03T23:15:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-the-verge-ai",
+            "name": "The Verge：AI"
+          },
+          "summary": "The Verge 专栏评论黄仁勋在参议院银行委员会的听证表现，认为其证词自相矛盾、准备不足，与此前外界称其不可或缺的形象相悖。文中提到 Elizabeth Warren 指其“向国会撒谎”构成重罪，共和党参议员 Tim Scott 等也表态将追查国家安全是否受损，Nvidia 总法律顾问 Tim Teter 此前的作证又进一步暴露了黄仁勋证词的漏洞。",
+          "title": "The Verge 评论黄仁勋参议院听证会表现，称其证词漏洞百出"
+        },
+        "title": "黄仁勋在参议院听证会作证"
+      },
+      {
+        "factId": "fDXdIstlPHnk",
+        "firstReportAt": "2026-12-03T18:24:31.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ln3k4hbczo61u49dzl696ordu",
+          "publishedAt": "2026-12-03T18:24:31.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-rohanpaulai",
+            "name": "Rohan Paul"
+          },
+          "summary": "美国参议员 Dave McCormick 质询 Nvidia CEO Jensen Huang，如何确保被列入美国实体清单的中国企业不能通过新加坡和马来西亚的云服务远程获取其 GPU。Huang 回应称追踪最终用户是非常困难的问题，但表示相信 Nvidia 了解客户的客户。",
+          "title": "美参议员质询 Jensen Huang 如何防止中国实体清单企业借新加坡和马来西亚云服务远程获取 Nvidia GPU"
+        },
+        "title": "美参议员质询 Jensen Huang 如何防止中国实体清单企业借新加坡和马来西亚云服务远程获取 Nvidia GPU"
+      },
+      {
+        "factId": "flzG8XaQd3-I",
+        "firstReportAt": "2026-12-03T15:48:02.000Z",
+        "reportCount": 4,
+        "representative": {
+          "id": "dc1hnvve5qwfme72tu6bjuwdh",
+          "publishedAt": "2026-12-04T00:35:52.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "rss-techcrunch-ai",
+            "name": "TechCrunch：AI"
+          },
+          "summary": "Nvidia CEO 黄仁勋在参议院银行委员会接受约三小时质询，议员指责其为利润牺牲国家安全，他承认芯片走私存在但否认知情出售，并首次确认与前 Megaspeed CEO Alice Huang 的关系，后者公司因涉嫌向中国转移 AI 芯片正受联邦调查。",
+          "title": "Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫"
+        },
+        "title": "沃伦在听证会上批评黄仁勋涉华芯片销售"
+      },
+      {
+        "factId": "fLzaulMCbF2A",
+        "firstReportAt": "2026-12-02T05:07:58.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "t7eheikwqqtiujdmozlfgzrvd",
+          "publishedAt": "2026-12-02T05:07:58.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-rohanpaulai",
+            "name": "Rohan Paul"
+          },
+          "summary": "Bloomberg 报道，黄仁勋宣誓承认部分 Nvidia AI 芯片被转移至中国，此前的否认立场出现转变。据众议院外交事务委员会民主党首席成员 Gregory Meeks 透露，该承认是在一场超过 11 小时的闭门问询中作出的。",
+          "title": "Bloomberg 报道黄仁勋宣誓承认部分 Nvidia AI 芯片流入中国"
+        },
+        "title": "黄仁勋承认部分英伟达AI芯片被转运至中国"
+      },
+      {
+        "factId": "f8TsuuZqk1hE",
+        "firstReportAt": "2026-11-24T05:47:14.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "hctyhcelnaw0unmigvswei0ih",
+          "publishedAt": "2026-11-24T05:47:14.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-indigox",
+            "name": "indigo"
+          },
+          "summary": "有分析认为，黄仁勋复职后，美国国会审查与出口管制收紧将成为后续关注主线。12月起共和党国会将举行闭门访谈、法务问询与参议院银行委员会公开听证；明年1月新国会宣誓后，民主党将接手审查。出口管制方面，美国商务部已将Megaspeed及关联7个实体列入实体清单，管制逻辑从单一算力门槛转向全链路封堵，预计FY27 NDAA纳入芯片条款概率为55%。英伟达FY27 Q3营收1158亿美元，Q4指引1300亿美元，中国及香港客户仍贡献约110.5亿美元非数据中心收入。",
+          "title": "英伟达黄仁勋复职引发美国国会审查与出口管制收紧预期"
+        },
+        "title": "黄仁勋复职引发美国国会审查与出口管制收紧预期"
+      },
+      {
+        "factId": "fjMEZDLjpwKE",
+        "firstReportAt": "2026-11-23T18:12:22.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "lfqgyg1q425angg2smahjv8pz",
+          "publishedAt": "2026-11-23T18:12:22.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-techcrunch-ai",
+            "name": "TechCrunch：AI"
+          },
+          "summary": "黄仁勋定于12月3日出席美国参议院银行委员会听证会，该委员会主管AI芯片等敏感技术的出口管制政策。此前他因个人事务辞任英伟达CEO，不到两周后复任。在复任之前，黄仁勋已同意于12月1日出席美国众议院外交事务委员会及情报委员会相关听证会。",
+          "title": "黄仁勋复任英伟达CEO后定于12月3日出席参议院银行委员会听证会"
+        },
+        "title": "黄仁勋定于12月3日出席参议院听证会"
+      }
+    ],
+    "digest": "英伟达CEO黄仁勋在复任后出席美国参议院银行委员会听证会，就芯片出口合规接受约三小时两党质询。据众议院外交事务委员会民主党首席成员Gregory Meeks透露，黄仁勋在超过11小时的闭门问询中宣誓承认部分英伟达AI芯片被转运至中国，与此前否认立场不同；他在公开听证中称英伟达销售完全遵守出口管制，但供应链经电脑厂商、数据中心和云服务商多环节流转，难以全程追踪，并否认知情出售。\n\n参议员Elizabeth Warren指其“向国会撒谎”构成重罪，共和党参议员Tim Scott等称将追查国家安全是否受损，有议员要求其辞职并承诺长期调查。黄仁勋还首次确认与正受联邦调查的Megaspeed前CEO Alice Huang存在关系，并回应参议员Dave McCormick质询，称追踪最终用户非常困难。特朗普随后表态称未看到任何犯罪行为。\n\n英伟达已新设安全与治理高管职位，并要求所有非美国新云客户使用其Fleet Intelligence开源监控程序追踪GPU部署后活动。黄仁勋称单靠企业无法阻止走私，需行业与政府合作。",
+    "digestInline": [
+      {
+        "text": "英伟达CEO黄仁勋在复任后出席美国参议院银行委员会听证会，就芯片出口合规接受约三小时两党质询。据众议院外交事务委员会民主党首席成员Gregory Meeks透露，黄仁勋在超过11小时的闭门问询中宣誓承认部分英伟达AI芯片被转运至中国，与此前否认立场不同；他在公开听证中称"
+      },
+      {
+        "children": [
+          {
+            "text": "英伟达"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/nvidia"
+      },
+      {
+        "text": "销售完全遵守出口管制，但供应链经电脑厂商、数据中心和云服务商多环节流转，难以全程追踪，并否认知情出售。\n\n参议员Elizabeth Warren指其“向国会撒谎”构成重罪，共和党参议员Tim Scott等称将追查国家安全是否受损，有议员要求其辞职并承诺长期调查。黄仁勋还首次确认与正受联邦调查的Megaspeed前CEO Alice Huang存在关系，并回应参议员Dave McCormick质询，称追踪最终用户非常困难。特朗普随后表态称未看到任何犯罪行为。\n\n英伟达已新设安全与治理高管职位，并要求所有非美国新云客户使用其Fleet Intelligence开源监控程序追踪GPU部署后活动。黄仁勋称单靠企业无法阻止走私，需行业与政府合作。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-07T21:20:14.407Z",
+    "excerpt": null,
+    "firstReportAt": "2026-11-23T18:12:22.000Z",
+    "heat": [
+      {
+        "heat": 93.5,
+        "hour": "2026-12-02T07:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 90.9,
+        "hour": "2026-12-02T08:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 107.9,
+        "hour": "2026-12-02T09:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 104.9,
+        "hour": "2026-12-02T10:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 143.1,
+        "hour": "2026-12-02T11:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 139.7,
+        "hour": "2026-12-02T12:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 135.7,
+        "hour": "2026-12-02T13:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 151.6,
+        "hour": "2026-12-02T14:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 157.2,
+        "hour": "2026-12-02T15:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 162.6,
+        "hour": "2026-12-02T16:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 158,
+        "hour": "2026-12-02T17:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 155.2,
+        "hour": "2026-12-02T18:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 150.9,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 146.6,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 142.4,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 148.2,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 144,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 137.4,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 141,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 137,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 133.1,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 127.8,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 124.2,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 120.6,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 122.1,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 118.6,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 120.7,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 125.6,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 131.8,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 133.5,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 139.6,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 145.6,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 143.1,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 168.6,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 25
+      },
+      {
+        "heat": 184.5,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 185.3,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 197.9,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 27
+      },
+      {
+        "heat": 206,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 219.3,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 233.7,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 245.4,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 263.1,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 266.6,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 263.8,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 266.8,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 260.9,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 253.5,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 246.2,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 237.6,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 242.9,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 231.2,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 33
+      },
+      {
+        "heat": 227.8,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 33
+      },
+      {
+        "heat": 224.3,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 33
+      },
+      {
+        "heat": 216.5,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 210.3,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 202.4,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 199.6,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 205.6,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 204.3,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 205.8,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 204.9,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 199.1,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 198.1,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 194.8,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 189.2,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 183.8,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 185.5,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 180.5,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 175.4,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 180.3,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 176.5,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 171.4,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 170.4,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 165.5,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 160.8,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 156.3,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 151.8,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 147.5,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 143.3,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 139.2,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 135.2,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 128.9,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 132.7,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 128.9,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 122.8,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 116.8,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 106.1,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 25
+      },
+      {
+        "heat": 103.1,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 25
+      },
+      {
+        "heat": 95.2,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 82.6,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 75.3,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 70.7,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 66.2,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 64.4,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 62.5,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 60.7,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 59,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 54.9,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 53.3,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 51.8,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 50.3,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 48.9,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 47.5,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 46.2,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 52.3,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 52.6,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 59.7,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 55.6,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 52.1,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 50.6,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 66.5,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 81.7,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 86.4,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 83.9,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 81.6,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 76.7,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 74.6,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 70,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 68,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 66,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 64.1,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 62.3,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 60.5,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 58.8,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 57.1,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 55.5,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 53.9,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 52.4,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 50.9,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 49.5,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 48.1,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 46.7,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 45.4,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 44.1,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 48.3,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 47,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 45.6,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 44.3,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 52.9,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 51.4,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 49.9,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 48.5,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 47.1,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 45.8,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 44.5,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 43.2,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 42,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 40.8,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 39.6,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 38.5,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 37.4,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 36.3,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 32.8,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 31.9,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 28.5,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 27.7,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 24.4,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 23.7,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 18.1,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 12.7,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.9,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.6,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.5,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 2
+      }
+    ],
+    "latest": "SNL 重现黄仁勋听证会",
+    "latestAt": "2026-12-06T21:20:47.000Z",
+    "latestReport": {
+      "id": "b82yaxa8q4e6zno34sk7g3jt4"
+    },
+    "mentions": [
+      {
+        "href": "/topics/nvidia",
+        "names": [
+          "英伟达"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "e111ede8-ce2f-4f96-b649-2c280406507e",
+    "related": [],
+    "reportCount": 14,
+    "sourceCount": 7,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "b82yaxa8q4e6zno34sk7g3jt4",
+        "publishedAt": "2026-12-06T21:20:47.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Jensen 应该在下一次主题演讲开场放这个。😅\n\nSNL 重现了黄仁勋听证会，参议员 Elizabeth Warren 和 John Kennedy 出镜",
+        "title": "SNL 重现黄仁勋听证会"
+      },
+      {
+        "id": "c2ky93vxjzzj3jfaipftftnn9",
+        "publishedAt": "2026-12-06T21:03:40.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "SNL 本期开场小品恶搞了 Nvidia CEO 黄仁勋的美国参议院听证会，Bowen Yang 回归饰演黄仁勋，开场即称“我是唯一能经营这家公司的人，但我完全不知道这公司怎么运作”。Kate McKinnon 回归饰演参议员 Elizabeth Warren，称这场听证会是她的“GTA VI”。",
+        "title": "SNL 恶搞黄仁勋参议院听证会，调侃其“两党混合双打”"
+      },
+      {
+        "id": "rdickp8zooc1r408faowh23p6",
+        "publishedAt": "2026-12-04T22:19:30.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-semianalysis-newsletter",
+          "name": "SemiAnalysis"
+        },
+        "summary": "SemiAnalysis 长文分析美国对华 AI 芯片政策升级，指出贸易统计显示经马来西亚、印尼中转的 AI 芯片走私规模巨大，中国自中国台湾地区进口服务器价值报为台湾地区出口的 75 倍，隐含 ASP 达 35 万至 45 万美元。",
+        "title": "SemiAnalysis 分析美国会听证后中美 AI 芯片政策升级与走私数据"
+      },
+      {
+        "id": "gz3snu88kydpabme2kydoaeu8",
+        "publishedAt": "2026-12-04T18:40:32.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "特朗普就黄仁勋前一日听证会证词表态，称美国领先中国的原因之一是英伟达，而英伟达“全靠黄仁勋”，没有他可能就不会有这家公司。他还称英伟达是全球最强大重要的公司之一，没有对的领导者可能很快垮掉，并表示未看到任何会让黄仁勋离开公司的事，也没看到任何犯罪行为。",
+        "title": "特朗普回应黄仁勋听证会证词，盛赞英伟达"
+      },
+      {
+        "id": "radl3opvrx1840x8r3qn39ev3",
+        "publishedAt": "2026-12-04T16:01:22.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "hot-rss-bigtechnology",
+          "name": "Big Technology"
+        },
+        "summary": "Nvidia CEO黄仁勋周四在美参议院听证会上就芯片规避美国出口管制流入中国等问题接受两党质询，并承认与Megaspeed高管Alice Huang存在关系。议员指责其失去可信度、应辞职，并承诺展开长期调查；美商务部长Lutnick也将在本月内接受参议院质询。黄仁勋反对出口管制的影响力可能就此终结。",
+        "title": "黄仁勋出席美参议院听证会接受质询，Nvidia面临华盛顿持续审查"
+      },
+      {
+        "id": "dc1hnvve5qwfme72tu6bjuwdh",
+        "publishedAt": "2026-12-04T00:35:52.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "Nvidia CEO 黄仁勋在参议院银行委员会接受约三小时质询，议员指责其为利润牺牲国家安全，他承认芯片走私存在但否认知情出售，并首次确认与前 Megaspeed CEO Alice Huang 的关系，后者公司因涉嫌向中国转移 AI 芯片正受联邦调查。",
+        "title": "Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫"
+      },
+      {
+        "id": "zgr3yfk1zvu07b7w7fsus0066",
+        "publishedAt": "2026-12-03T23:15:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "The Verge 专栏评论黄仁勋在参议院银行委员会的听证表现，认为其证词自相矛盾、准备不足，与此前外界称其不可或缺的形象相悖。文中提到 Elizabeth Warren 指其“向国会撒谎”构成重罪，共和党参议员 Tim Scott 等也表态将追查国家安全是否受损，Nvidia 总法律顾问 Tim Teter 此前的作证又进一步暴露了黄仁勋证词的漏洞。",
+        "title": "The Verge 评论黄仁勋参议院听证会表现，称其证词漏洞百出"
+      },
+      {
+        "id": "gl2ieyvr192ou0prqoc6djvn9",
+        "publishedAt": "2026-12-03T19:52:11.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "英伟达CEO黄仁勋周四出席美国参议院银行委员会听证会，就公司芯片出口合规问题接受质询。黄仁勋表示，英伟达在销售芯片时完全遵守出口管制，但供应链庞大复杂，芯片经电脑厂商、数据中心及云服务商等多环节流转后难以全程追踪，存在泄漏环节。他同时指出，英伟达已新设安全与治理高管职位，并要求所有非美国新云客户使用其Fleet Intelligence开源监控程序，以追踪GPU部署后的活动。黄仁勋强调，单靠企业无法阻止走私，需要行业与政府合作。",
+        "title": "英伟达CEO黄仁勋在参议院听证会上将芯片走私归因于供应链漏洞"
+      },
+      {
+        "id": "ln3k4hbczo61u49dzl696ordu",
+        "publishedAt": "2026-12-03T18:24:31.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "美国参议员 Dave McCormick 质询 Nvidia CEO Jensen Huang，如何确保被列入美国实体清单的中国企业不能通过新加坡和马来西亚的云服务远程获取其 GPU。Huang 回应称追踪最终用户是非常困难的问题，但表示相信 Nvidia 了解客户的客户。",
+        "title": "美参议员质询 Jensen Huang 如何防止中国实体清单企业借新加坡和马来西亚云服务远程获取 Nvidia GPU"
+      },
+      {
+        "id": "j2km2xb7nzi2ywb5nwbezhjau",
+        "publishedAt": "2026-12-03T15:48:02.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "美国参议员Elizabeth Warren在参议院银行委员会就Nvidia CEO黄仁勋举行的听证会上发表开场讲话，就该公司对华芯片销售、出口管制游说及政治捐款等事项提出质疑，认为相关商业行为可能影响美国国家安全。",
+        "title": "美参议员沃伦在听证会上就Nvidia对华芯片销售提出质疑"
+      },
+      {
+        "id": "t7eheikwqqtiujdmozlfgzrvd",
+        "publishedAt": "2026-12-02T05:07:58.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Bloomberg 报道，黄仁勋宣誓承认部分 Nvidia AI 芯片被转移至中国，此前的否认立场出现转变。据众议院外交事务委员会民主党首席成员 Gregory Meeks 透露，该承认是在一场超过 11 小时的闭门问询中作出的。",
+        "title": "Bloomberg 报道黄仁勋宣誓承认部分 Nvidia AI 芯片流入中国"
+      },
+      {
+        "id": "a0u9ynr7qrpgcy4p7ojgfnwi9",
+        "publishedAt": "2026-11-27T13:09:07.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-recode-china-ai",
+          "name": "Recode China AI"
+        },
+        "summary": "英伟达于 11 月 23 日重新任命黄仁勋为总裁、CEO 及董事会成员，但未改变对华出口规则。字节豆包 11 月 24 日开启个人智能体 Xiaodou 邀请制公测，可主动提醒并代用户打电话。苹果因 AI 角色向未成年人发送性化信息在全球下架 MiniMax 的 Talkie 应用。",
+        "title": "黄仁勋回归英伟达、字节豆包推智能体、MiniMax 遭安全质疑：中国 AI 周报"
+      },
+      {
+        "id": "hctyhcelnaw0unmigvswei0ih",
+        "publishedAt": "2026-11-24T05:47:14.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-indigox",
+          "name": "indigo"
+        },
+        "summary": "有分析认为，黄仁勋复职后，美国国会审查与出口管制收紧将成为后续关注主线。12月起共和党国会将举行闭门访谈、法务问询与参议院银行委员会公开听证；明年1月新国会宣誓后，民主党将接手审查。出口管制方面，美国商务部已将Megaspeed及关联7个实体列入实体清单，管制逻辑从单一算力门槛转向全链路封堵，预计FY27 NDAA纳入芯片条款概率为55%。英伟达FY27 Q3营收1158亿美元，Q4指引1300亿美元，中国及香港客户仍贡献约110.5亿美元非数据中心收入。",
+        "title": "英伟达黄仁勋复职引发美国国会审查与出口管制收紧预期"
+      },
+      {
+        "id": "lfqgyg1q425angg2smahjv8pz",
+        "publishedAt": "2026-11-23T18:12:22.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "黄仁勋定于12月3日出席美国参议院银行委员会听证会，该委员会主管AI芯片等敏感技术的出口管制政策。此前他因个人事务辞任英伟达CEO，不到两周后复任。在复任之前，黄仁勋已同意于12月1日出席美国众议院外交事务委员会及情报委员会相关听证会。",
+        "title": "黄仁勋复任英伟达CEO后定于12月3日出席参议院银行委员会听证会"
+      }
+    ],
+    "title": "黄仁勋复任后赴国会作证，承认芯片转运中国",
+    "topics": [
+      {
+        "name": "NVIDIA 英伟达",
+        "slug": "nvidia"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "政策监管",
+        "slug": "policy"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 2,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "黄仁勋复任后赴国会作证，承认芯片转运中国"
+}

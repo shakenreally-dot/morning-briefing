@@ -1,0 +1,275 @@
+{
+  "id": "aihot-bf45ccc4-6aa4-4c3e-9bfe-751c8986fa5e",
+  "overview": "Preferred Networks（PFN）于2026年12月8日开放翻译专用大模型 PLaMo 3 Translate 8B 的 API，开发者无需自备 GPU，即可通过 PFN 服务器为网站、应用、游戏等提供 53 种语言的自动翻译。\n\nPFN 称，该 API 价格可低至海外常用翻译 API 的 1/30 以下：输入每百万 token 66 日元（含税），输出每百万 token 275 日元（含税）。2026年12月8日至2027年1月31日期间，在每分钟约 8 万字、每天约 200 万字的限制内可免费使用。PFN 还表示，无论免费还是付费，都不会将用户的输入输出数据用于训练。\n\n“低至海外 API 1/30 以下”是 PFN 的对比说法，报道未给出具体对比对象和测算依据。",
+  "reports": [
+    {
+      "articleId": "aihot-item-hknqa4a6he7eogo0c6113vbmf",
+      "id": "hknqa4a6he7eogo0c6113vbmf",
+      "originalUrl": "https://www.preferred.jp/ja/news/pr2026208",
+      "publishedAt": "2026-12-07T16:00:00.000Z",
+      "sourceName": "Preferred Networks：AI 研究与产品",
+      "sourceUrl": "https://aihot.news/items/hknqa4a6he7eogo0c6113vbmf",
+      "summary": "Preferred Networks 于当日开放翻译特化型 LLM PLaMo 3 Translate 8B 的 API，开发者无需自备 GPU 即可通过 PLaMo 服务器对网站、应用、游戏等实现 53 种语言的高质量自动翻译。",
+      "title": "Preferred Networks 推出翻译专用 LLM PLaMo 3 Translate 8B API，价格低至海外翻译 API 的 1/30 以下"
+    },
+    {
+      "articleId": "aihot-item-u7ew86t3nf0wbuvd419oiha9u",
+      "id": "u7ew86t3nf0wbuvd419oiha9u",
+      "originalUrl": "https://www.preferred.jp/ja/news/pr20261208",
+      "publishedAt": "2026-12-07T16:00:00.000Z",
+      "sourceName": "Preferred Networks：AI 研究与产品",
+      "sourceUrl": "https://aihot.news/items/u7ew86t3nf0wbuvd419oiha9u",
+      "summary": "Preferred Networks 开始提供 PLaMo 3 Translate 8B 翻译特化 LLM 的 API，支持53种语言，输入100万 token 66日元、输出100万 token 275日元，价格在常用海外翻译API的1/30以下，并到2027年1月31日提供每日约200万字的免费额度。",
+      "title": "Preferred Networks 推出 PLaMo 3 Translate 8B 翻译API，价格低至海外API的1/30"
+    }
+  ],
+  "sourceObservedAt": 1796797756.6185882,
+  "sourceUrl": "https://aihot.news/story/bf45ccc4-6aa4-4c3e-9bfe-751c8986fa5e",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "feBwR1CMV-kg",
+        "firstReportAt": "2026-12-07T16:00:00.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "hknqa4a6he7eogo0c6113vbmf",
+          "publishedAt": "2026-12-07T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-preferred-news",
+            "name": "Preferred Networks：AI 研究与产品"
+          },
+          "summary": "Preferred Networks 于当日开放翻译特化型 LLM PLaMo 3 Translate 8B 的 API，开发者无需自备 GPU 即可通过 PLaMo 服务器对网站、应用、游戏等实现 53 种语言的高质量自动翻译。",
+          "title": "Preferred Networks 推出翻译专用 LLM PLaMo 3 Translate 8B API，价格低至海外翻译 API 的 1/30 以下"
+        },
+        "title": "PFN提供PLaMo 3 Translate API"
+      }
+    ],
+    "digest": "Preferred Networks（PFN）于2026年12月8日开放翻译专用大模型 PLaMo 3 Translate 8B 的 API，开发者无需自备 GPU，即可通过 PFN 服务器为网站、应用、游戏等提供 53 种语言的自动翻译。\n\nPFN 称，该 API 价格可低至海外常用翻译 API 的 1/30 以下：输入每百万 token 66 日元（含税），输出每百万 token 275 日元（含税）。2026年12月8日至2027年1月31日期间，在每分钟约 8 万字、每天约 200 万字的限制内可免费使用。PFN 还表示，无论免费还是付费，都不会将用户的输入输出数据用于训练。\n\n“低至海外 API 1/30 以下”是 PFN 的对比说法，报道未给出具体对比对象和测算依据。",
+    "digestUpdatedAt": "2026-12-08T02:15:42.606Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-07T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 7.3,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Preferred Networks 推出翻译专用 LLM PLaMo 3 Translate 8B API，价格低至海外翻译 API 的 1/30 以下",
+    "latestAt": "2026-12-07T16:00:00.000Z",
+    "latestReport": {
+      "id": "hknqa4a6he7eogo0c6113vbmf"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "hknqa4a6he7eogo0c6113vbmf",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-preferred-news",
+          "name": "Preferred Networks：AI 研究与产品"
+        },
+        "summary": "Preferred Networks 于当日开放翻译特化型 LLM PLaMo 3 Translate 8B 的 API，开发者无需自备 GPU 即可通过 PLaMo 服务器对网站、应用、游戏等实现 53 种语言的高质量自动翻译。",
+        "title": "Preferred Networks 推出翻译专用 LLM PLaMo 3 Translate 8B API，价格低至海外翻译 API 的 1/30 以下"
+      },
+      {
+        "id": "u7ew86t3nf0wbuvd419oiha9u",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-preferred-news",
+          "name": "Preferred Networks：AI 研究与产品"
+        },
+        "summary": "Preferred Networks 开始提供 PLaMo 3 Translate 8B 翻译特化 LLM 的 API，支持53种语言，输入100万 token 66日元、输出100万 token 275日元，价格在常用海外翻译API的1/30以下，并到2027年1月31日提供每日约200万字的免费额度。",
+        "title": "Preferred Networks 推出 PLaMo 3 Translate 8B 翻译API，价格低至海外API的1/30"
+      }
+    ],
+    "publicId": "bf45ccc4-6aa4-4c3e-9bfe-751c8986fa5e",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 1,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "hknqa4a6he7eogo0c6113vbmf",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-preferred-news",
+          "name": "Preferred Networks：AI 研究与产品"
+        },
+        "summary": "Preferred Networks 于当日开放翻译特化型 LLM PLaMo 3 Translate 8B 的 API，开发者无需自备 GPU 即可通过 PLaMo 服务器对网站、应用、游戏等实现 53 种语言的高质量自动翻译。",
+        "title": "Preferred Networks 推出翻译专用 LLM PLaMo 3 Translate 8B API，价格低至海外翻译 API 的 1/30 以下"
+      },
+      {
+        "id": "u7ew86t3nf0wbuvd419oiha9u",
+        "publishedAt": "2026-12-07T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-preferred-news",
+          "name": "Preferred Networks：AI 研究与产品"
+        },
+        "summary": "Preferred Networks 开始提供 PLaMo 3 Translate 8B 翻译特化 LLM 的 API，支持53种语言，输入100万 token 66日元、输出100万 token 275日元，价格在常用海外翻译API的1/30以下，并到2027年1月31日提供每日约200万字的免费额度。",
+        "title": "Preferred Networks 推出 PLaMo 3 Translate 8B 翻译API，价格低至海外API的1/30"
+      }
+    ],
+    "title": "PFN开放PLaMo 3 Translate翻译API",
+    "topics": [
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "PFN开放PLaMo 3 Translate翻译API"
+}

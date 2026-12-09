@@ -1,0 +1,186 @@
+{
+  "id": "aihot-cd0f3a2c-3b2c-47b0-8435-a077c774c20b",
+  "overview": "Anthropic工程师Mohamed Hegazy称，Claude Code和Claude应用的合并PR数量在23周内增长超过12倍，周合并量从3,099升至38,876，约每45天翻倍。为让代码审查跟上这一增速，Anthropic分享了用Claude Approvals和PR Steward实现审查自动化的工程实践，重点是如何判断哪些改动需要人工介入。\n\nHegazy同时表示，这次复盘也包含哪些做法没有奏效，但报道未给出具体效果数据。",
+  "reports": [
+    {
+      "articleId": "aihot-item-mubutyih473hx06juaj7ii87n",
+      "id": "mubutyih473hx06juaj7ii87n",
+      "originalUrl": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "sourceName": "Anthropic：Claude.dev 开发者博客",
+      "sourceUrl": "https://aihot.news/items/mubutyih473hx06juaj7ii87n",
+      "summary": "Anthropic 工程师 Mohamed Hegazy 介绍其合并 PR 数量 23 周增长超过 12 倍（周合并量从 3,099 升至 38,876）、Claude Code 和 Claude 应用 PR 约每 45 天翻倍后，代码审查体系如何跟上。",
+      "title": "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上"
+    }
+  ],
+  "sourceObservedAt": 1796797757.2291486,
+  "sourceUrl": "https://aihot.news/story/cd0f3a2c-3b2c-47b0-8435-a077c774c20b",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fqc_LT0rcFsQ",
+        "firstReportAt": "2026-12-08T12:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "mubutyih473hx06juaj7ii87n",
+          "publishedAt": "2026-12-08T12:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-claude-dev",
+            "name": "Anthropic：Claude.dev 开发者博客"
+          },
+          "summary": "Anthropic 工程师 Mohamed Hegazy 介绍其合并 PR 数量 23 周增长超过 12 倍（周合并量从 3,099 升至 38,876）、Claude Code 和 Claude 应用 PR 约每 45 天翻倍后，代码审查体系如何跟上。",
+          "title": "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上"
+        },
+        "title": "Anthropic分享Claude Code代码审查自动化实践"
+      }
+    ],
+    "digest": "Anthropic工程师Mohamed Hegazy称，Claude Code和Claude应用的合并PR数量在23周内增长超过12倍，周合并量从3,099升至38,876，约每45天翻倍。为让代码审查跟上这一增速，Anthropic分享了用Claude Approvals和PR Steward实现审查自动化的工程实践，重点是如何判断哪些改动需要人工介入。\n\nHegazy同时表示，这次复盘也包含哪些做法没有奏效，但报道未给出具体效果数据。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": "工程师Mohamed Hegazy称，Claude Code和Claude应用的合并PR数量在23周内增长超过12倍，周合并量从3,099升至38,876，约每45天翻倍。为让代码审查跟上这一增速，Anthropic分享了用Claude Approvals和PR Steward实现审查自动化的工程实践，重点是如何判断哪些改动需要人工介入。\n\nHegazy同时表示，这次复盘也包含哪些做法没有奏效，但报道未给出具体效果数据。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T19:44:30.800Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-08T12:00:00.000Z",
+    "heat": [
+      {
+        "heat": 7.9,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上",
+    "latestAt": "2026-12-08T12:00:00.000Z",
+    "latestReport": {
+      "id": "mubutyih473hx06juaj7ii87n"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "mubutyih473hx06juaj7ii87n",
+        "publishedAt": "2026-12-08T12:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-claude-dev",
+          "name": "Anthropic：Claude.dev 开发者博客"
+        },
+        "summary": "Anthropic 工程师 Mohamed Hegazy 介绍其合并 PR 数量 23 周增长超过 12 倍（周合并量从 3,099 升至 38,876）、Claude Code 和 Claude 应用 PR 约每 45 天翻倍后，代码审查体系如何跟上。",
+        "title": "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上"
+      }
+    ],
+    "publicId": "cd0f3a2c-3b2c-47b0-8435-a077c774c20b",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "mubutyih473hx06juaj7ii87n",
+        "publishedAt": "2026-12-08T12:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-claude-dev",
+          "name": "Anthropic：Claude.dev 开发者博客"
+        },
+        "summary": "Anthropic 工程师 Mohamed Hegazy 介绍其合并 PR 数量 23 周增长超过 12 倍（周合并量从 3,099 升至 38,876）、Claude Code 和 Claude 应用 PR 约每 45 天翻倍后，代码审查体系如何跟上。",
+        "title": "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上"
+      }
+    ],
+    "title": "Anthropic分享Claude Code审查自动化实践",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Anthropic分享Claude Code审查自动化实践"
+}

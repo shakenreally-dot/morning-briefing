@@ -1,0 +1,401 @@
+{
+  "id": "aihot-45c92f0e-c8af-42d7-b1b3-52724eedd233",
+  "overview": "Comfy 官方发布 Comfy Desktop 1.2，将这一桌面客户端从安装工具升级为 ComfyUI 生态的统一入口：用户无需打开节点图，即可直接运行现成 App 得到结果。App 可在自己的 GPU 或 Comfy Cloud 上运行；基于开源模型的 App 在本地运行免费，使用合作方模型的 App 则消耗积分。\n\n随后，Comfy Agent 正式登陆本地 ComfyUI Desktop，与 Comfy Cloud 版一致，可使用自己的 GPU、模型和自定义节点。Comfy 称，在本地运行工作流免费，但与 Agent 聊天会消耗 Comfy Credits，因为其 AI 模型通过 Comfy 在线运行；Fast 模式和 LLM 选择器目前仅在云端提供，预计约一周后登陆桌面版。",
+  "reports": [
+    {
+      "articleId": "aihot-item-xt73x4j0koi73h7h0za1i4rah",
+      "id": "xt73x4j0koi73h7h0za1i4rah",
+      "originalUrl": "https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop",
+      "publishedAt": "2026-12-04T16:35:14.000Z",
+      "sourceName": "Comfy Blog",
+      "sourceUrl": "https://aihot.news/items/xt73x4j0koi73h7h0za1i4rah",
+      "summary": "Comfy 官方宣布 Comfy Agent 正式登陆本地 ComfyUI Desktop，与 Comfy Cloud 版一致，可用自己的 GPU、模型和自定义节点，本地运行工作流免费，聊天经 Comfy 在线模型计积分。",
+      "title": "Comfy Agent 现已在本地 ComfyUI Desktop 可用"
+    },
+    {
+      "articleId": "aihot-item-c1xqqhhbrmy8l2tic2dthkrns",
+      "id": "c1xqqhhbrmy8l2tic2dthkrns",
+      "originalUrl": "https://blog.comfy.org/p/comfy-desktop-becomes-your-front",
+      "publishedAt": "2026-11-23T22:52:54.000Z",
+      "sourceName": "Comfy Blog",
+      "sourceUrl": "https://aihot.news/items/c1xqqhhbrmy8l2tic2dthkrns",
+      "summary": "ComfyUI 官方发布 Comfy Desktop 1.2 更新，把它从安装工具升级为 ComfyUI 生态的统一入口。",
+      "title": "Comfy Desktop 1.2 更新：App 免节点运行 ComfyUI 工作流"
+    }
+  ],
+  "sourceObservedAt": 1796797815.8814127,
+  "sourceUrl": "https://aihot.news/story/45c92f0e-c8af-42d7-b1b3-52724eedd233",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fT_jDzIt0ZvM",
+        "firstReportAt": "2026-12-04T16:35:14.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "xt73x4j0koi73h7h0za1i4rah",
+          "publishedAt": "2026-12-04T16:35:14.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-comfy-blog",
+            "name": "Comfy Blog"
+          },
+          "summary": "Comfy 官方宣布 Comfy Agent 正式登陆本地 ComfyUI Desktop，与 Comfy Cloud 版一致，可用自己的 GPU、模型和自定义节点，本地运行工作流免费，聊天经 Comfy 在线模型计积分。",
+          "title": "Comfy Agent 现已在本地 ComfyUI Desktop 可用"
+        },
+        "title": "Comfy Agent 在 Desktop 版本中可用"
+      },
+      {
+        "factId": "fE4MSEQyU54g",
+        "firstReportAt": "2026-11-23T22:52:54.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "c1xqqhhbrmy8l2tic2dthkrns",
+          "publishedAt": "2026-11-23T22:52:54.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "rss-comfy-blog",
+            "name": "Comfy Blog"
+          },
+          "summary": "ComfyUI 官方发布 Comfy Desktop 1.2 更新，把它从安装工具升级为 ComfyUI 生态的统一入口。",
+          "title": "Comfy Desktop 1.2 更新：App 免节点运行 ComfyUI 工作流"
+        },
+        "title": "Comfy Desktop 1.2 版本发布"
+      }
+    ],
+    "digest": "Comfy 官方发布 Comfy Desktop 1.2，将这一桌面客户端从安装工具升级为 ComfyUI 生态的统一入口：用户无需打开节点图，即可直接运行现成 App 得到结果。App 可在自己的 GPU 或 Comfy Cloud 上运行；基于开源模型的 App 在本地运行免费，使用合作方模型的 App 则消耗积分。\n\n随后，Comfy Agent 正式登陆本地 ComfyUI Desktop，与 Comfy Cloud 版一致，可使用自己的 GPU、模型和自定义节点。Comfy 称，在本地运行工作流免费，但与 Agent 聊天会消耗 Comfy Credits，因为其 AI 模型通过 Comfy 在线运行；Fast 模式和 LLM 选择器目前仅在云端提供，预计约一周后登陆桌面版。",
+    "digestUpdatedAt": "2026-12-07T16:48:50.026Z",
+    "excerpt": null,
+    "firstReportAt": "2026-11-23T22:52:54.000Z",
+    "heat": [
+      {
+        "heat": 9.9,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.6,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.3,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.1,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.8,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.8,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.8,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.6,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.4,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.2,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.9,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.7,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.4,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.8,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.4,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Comfy Agent 现已在本地 ComfyUI Desktop 可用",
+    "latestAt": "2026-12-04T16:35:14.000Z",
+    "latestReport": {
+      "id": "xt73x4j0koi73h7h0za1i4rah"
+    },
+    "mentions": [],
+    "officialReports": [
+      {
+        "id": "xt73x4j0koi73h7h0za1i4rah",
+        "publishedAt": "2026-12-04T16:35:14.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-comfy-blog",
+          "name": "Comfy Blog"
+        },
+        "summary": "Comfy 官方宣布 Comfy Agent 正式登陆本地 ComfyUI Desktop，与 Comfy Cloud 版一致，可用自己的 GPU、模型和自定义节点，本地运行工作流免费，聊天经 Comfy 在线模型计积分。",
+        "title": "Comfy Agent 现已在本地 ComfyUI Desktop 可用"
+      },
+      {
+        "id": "c1xqqhhbrmy8l2tic2dthkrns",
+        "publishedAt": "2026-11-23T22:52:54.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-comfy-blog",
+          "name": "Comfy Blog"
+        },
+        "summary": "ComfyUI 官方发布 Comfy Desktop 1.2 更新，把它从安装工具升级为 ComfyUI 生态的统一入口。",
+        "title": "Comfy Desktop 1.2 更新：App 免节点运行 ComfyUI 工作流"
+      }
+    ],
+    "publicId": "45c92f0e-c8af-42d7-b1b3-52724eedd233",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "xt73x4j0koi73h7h0za1i4rah",
+        "publishedAt": "2026-12-04T16:35:14.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-comfy-blog",
+          "name": "Comfy Blog"
+        },
+        "summary": "Comfy 官方宣布 Comfy Agent 正式登陆本地 ComfyUI Desktop，与 Comfy Cloud 版一致，可用自己的 GPU、模型和自定义节点，本地运行工作流免费，聊天经 Comfy 在线模型计积分。",
+        "title": "Comfy Agent 现已在本地 ComfyUI Desktop 可用"
+      },
+      {
+        "id": "c1xqqhhbrmy8l2tic2dthkrns",
+        "publishedAt": "2026-11-23T22:52:54.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-comfy-blog",
+          "name": "Comfy Blog"
+        },
+        "summary": "ComfyUI 官方发布 Comfy Desktop 1.2 更新，把它从安装工具升级为 ComfyUI 生态的统一入口。",
+        "title": "Comfy Desktop 1.2 更新：App 免节点运行 ComfyUI 工作流"
+      }
+    ],
+    "title": "Comfy Desktop 1.2 发布，Comfy Agent 登陆本地版",
+    "topics": [
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "图像生成",
+        "slug": "image-gen"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Comfy Desktop 1.2 发布，Comfy Agent 登陆本地版"
+}

@@ -1,0 +1,299 @@
+{
+  "id": "aihot-bfb9c98c-0e62-4a40-ad2d-852cb07fbb5d",
+  "overview": "Fireworks AI 分析 25 个模型在 8 项 SII 基准上的表现后称，仅依赖 GPT-6 Astra 一个默认模型代价很高：在 1,259 个基准任务中，其他模型能补上它未完成的 255 个任务；在它已完成的任务中，93% 可由其他模型以更低单次推理成本完成。该结论针对以单一模型作为默认选择的部署方式，衡量多模型组合在任务覆盖和单次推理成本上的差异。\n\n随后 Fireworks AI 将 SII 扩展至 87 家伙伴、20 个领域、134 项评测，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，用于展示开源模型在真实工作中的表现。",
+  "reports": [
+    {
+      "articleId": "aihot-item-se5rte1whdam0v3yy699kskjz",
+      "id": "se5rte1whdam0v3yy699kskjz",
+      "originalUrl": "https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/",
+      "publishedAt": "2026-12-02T16:00:00.000Z",
+      "sourceName": "Fireworks AI",
+      "sourceUrl": "https://aihot.news/items/se5rte1whdam0v3yy699kskjz",
+      "summary": "Fireworks AI 宣布 Specialized Intelligence Index 扩展，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，使 Index 达到 87 家伙伴、20 个领域、134 项评测。",
+      "title": "Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现"
+    },
+    {
+      "articleId": "aihot-item-oqjpbcn20nynurnnuvd70dlm7",
+      "id": "oqjpbcn20nynurnnuvd70dlm7",
+      "originalUrl": "https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/",
+      "publishedAt": "2026-11-23T16:00:00.000Z",
+      "sourceName": "Fireworks AI",
+      "sourceUrl": "https://aihot.news/items/oqjpbcn20nynurnnuvd70dlm7",
+      "summary": "Fireworks AI 分析 1,259 个 SII 基准任务后指出，仅用 GPT-6 Astra 一个默认模型代价很高：其他模型能补上它未完成的 255 个任务，且在它完成的任务中 93% 可由其他模型以更低单次推理成本完成。",
+      "title": "Fireworks AI 分析 GPT-6 Astra 等 25 个模型在 8 项 SII 基准上的隐藏成本"
+    }
+  ],
+  "sourceObservedAt": 1796797831.2463682,
+  "sourceUrl": "https://aihot.news/story/bfb9c98c-0e62-4a40-ad2d-852cb07fbb5d",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fiipLSvkqOmc",
+        "firstReportAt": "2026-12-02T16:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "se5rte1whdam0v3yy699kskjz",
+          "publishedAt": "2026-12-02T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-fireworks-blog",
+            "name": "Fireworks AI"
+          },
+          "summary": "Fireworks AI 宣布 Specialized Intelligence Index 扩展，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，使 Index 达到 87 家伙伴、20 个领域、134 项评测。",
+          "title": "Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现"
+        },
+        "title": "Fireworks AI发布SII指数新增68项基准"
+      },
+      {
+        "factId": "fAnNeHPkmobY",
+        "firstReportAt": "2026-11-23T16:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "oqjpbcn20nynurnnuvd70dlm7",
+          "publishedAt": "2026-11-23T16:00:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "web-fireworks-blog",
+            "name": "Fireworks AI"
+          },
+          "summary": "Fireworks AI 分析 1,259 个 SII 基准任务后指出，仅用 GPT-6 Astra 一个默认模型代价很高：其他模型能补上它未完成的 255 个任务，且在它完成的任务中 93% 可由其他模型以更低单次推理成本完成。",
+          "title": "Fireworks AI 分析 GPT-6 Astra 等 25 个模型在 8 项 SII 基准上的隐藏成本"
+        },
+        "title": "Fireworks AI发布关于默认AI模型隐性成本的研究"
+      }
+    ],
+    "digest": "Fireworks AI 分析 25 个模型在 8 项 SII 基准上的表现后称，仅依赖 GPT-6 Astra 一个默认模型代价很高：在 1,259 个基准任务中，其他模型能补上它未完成的 255 个任务；在它已完成的任务中，93% 可由其他模型以更低单次推理成本完成。该结论针对以单一模型作为默认选择的部署方式，衡量多模型组合在任务覆盖和单次推理成本上的差异。\n\n随后 Fireworks AI 将 SII 扩展至 87 家伙伴、20 个领域、134 项评测，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，用于展示开源模型在真实工作中的表现。",
+    "digestInline": [
+      {
+        "text": "Fireworks AI 分析 25 个模型在 8 项 SII 基准上的表现后称，仅依赖 "
+      },
+      {
+        "children": [
+          {
+            "text": "GPT-6 Astra"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/gpt-6-astra"
+      },
+      {
+        "text": " 一个默认模型代价很高：在 1,259 个基准任务中，其他模型能补上它未完成的 255 个任务；在它已完成的任务中，93% 可由其他模型以更低单次推理成本完成。该结论针对以单一模型作为默认选择的部署方式，衡量多模型组合在任务覆盖和单次推理成本上的差异。\n\n随后 Fireworks AI 将 SII 扩展至 87 家伙伴、20 个领域、134 项评测，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，用于展示开源模型在真实工作中的表现。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-03T17:18:27.287Z",
+    "excerpt": null,
+    "firstReportAt": "2026-11-23T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 4.7,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现",
+    "latestAt": "2026-12-02T16:00:00.000Z",
+    "latestReport": {
+      "id": "se5rte1whdam0v3yy699kskjz"
+    },
+    "mentions": [
+      {
+        "href": "/leaderboard/gpt-6-astra",
+        "names": [
+          "GPT-6 Astra"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "se5rte1whdam0v3yy699kskjz",
+        "publishedAt": "2026-12-02T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-fireworks-blog",
+          "name": "Fireworks AI"
+        },
+        "summary": "Fireworks AI 宣布 Specialized Intelligence Index 扩展，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，使 Index 达到 87 家伙伴、20 个领域、134 项评测。",
+        "title": "Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现"
+      },
+      {
+        "id": "oqjpbcn20nynurnnuvd70dlm7",
+        "publishedAt": "2026-11-23T16:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-fireworks-blog",
+          "name": "Fireworks AI"
+        },
+        "summary": "Fireworks AI 分析 1,259 个 SII 基准任务后指出，仅用 GPT-6 Astra 一个默认模型代价很高：其他模型能补上它未完成的 255 个任务，且在它完成的任务中 93% 可由其他模型以更低单次推理成本完成。",
+        "title": "Fireworks AI 分析 GPT-6 Astra 等 25 个模型在 8 项 SII 基准上的隐藏成本"
+      }
+    ],
+    "publicId": "bfb9c98c-0e62-4a40-ad2d-852cb07fbb5d",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "se5rte1whdam0v3yy699kskjz",
+        "publishedAt": "2026-12-02T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-fireworks-blog",
+          "name": "Fireworks AI"
+        },
+        "summary": "Fireworks AI 宣布 Specialized Intelligence Index 扩展，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，使 Index 达到 87 家伙伴、20 个领域、134 项评测。",
+        "title": "Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现"
+      },
+      {
+        "id": "oqjpbcn20nynurnnuvd70dlm7",
+        "publishedAt": "2026-11-23T16:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "web-fireworks-blog",
+          "name": "Fireworks AI"
+        },
+        "summary": "Fireworks AI 分析 1,259 个 SII 基准任务后指出，仅用 GPT-6 Astra 一个默认模型代价很高：其他模型能补上它未完成的 255 个任务，且在它完成的任务中 93% 可由其他模型以更低单次推理成本完成。",
+        "title": "Fireworks AI 分析 GPT-6 Astra 等 25 个模型在 8 项 SII 基准上的隐藏成本"
+      }
+    ],
+    "title": "Fireworks AI 研究：单用默认模型隐性成本高",
+    "topics": [
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Fireworks AI 研究：单用默认模型隐性成本高"
+}

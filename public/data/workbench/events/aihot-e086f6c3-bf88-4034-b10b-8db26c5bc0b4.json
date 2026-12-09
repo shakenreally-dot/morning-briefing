@@ -1,0 +1,1099 @@
+{
+  "id": "aihot-e086f6c3-bf88-4034-b10b-8db26c5bc0b4",
+  "overview": "阿里千问团队开源 Qwen4 系列首个开放权重模型 Qwen4-35B-A3B，采用 Apache 2.0 协议，权重上架 Hugging Face 和 ModelScope，全球开发者、科研机构和企业可免费下载、部署和商用。模型为原生多模态 MoE，支持文本、图像、视频输入和 1M token 上下文。\n\nvLLM 团队与 Inferact 宣布 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 以及阿里 T-Head 众武 PPU；Hugging Face 也提供首日支持。千问称其 API 已在 qwen_cloud 上线；Vercel 宣布该模型上线 AI Gateway，称按供应商定价不加价、推理不收平台费（含 BYOK 请求）。\n\n关于参数规模，千问称总参数 35B、激活 3B；Hugging Face 博客则称约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数。千问称其性能超过稠密模型 Qwen3.8-27B，并以约 1/3 的体积比肩 Qwen3.8-Flash-Next；IT之家称其部分能力可媲美千亿参数的 Qwen3.8-Flash。Artificial Analysis 评测给出 Intelligence Index 25 分，称其为 150B 参数以下最智能模型，领先同尺寸 Inkling 2 Mini 5 分；千问官方转发该结论，并称每任务成本 0.55 美元，约为 Qwen3.8-27B 的 1/6。该评测同时列出阿里云定价：每百万输入/输出 token 0.06/0.36 美元，缓存命中 0.003 美元。",
+  "reports": [
+    {
+      "articleId": "aihot-item-b0bl9ja0ztww1ksswl1acm6ok",
+      "id": "b0bl9ja0ztww1ksswl1acm6ok",
+      "originalUrl": "https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/",
+      "publishedAt": "2026-12-04T10:50:28.000Z",
+      "sourceName": "MarkTechPost",
+      "sourceUrl": "https://aihot.news/items/b0bl9ja0ztww1ksswl1acm6ok",
+      "summary": "阿里千问团队发布 Qwen4 系列首个开放权重模型 Qwen4-35B-A3B，权重以 Apache 2.0 协议上架 Hugging Face 和 ModelScope。",
+      "title": "阿里千问发布 Qwen4-35B-A3B：Apache 2.0 开源 MoE 模型，原生 1M 上下文"
+    },
+    {
+      "articleId": "aihot-item-pwpvvszg89w6wn9ks491qqls8",
+      "id": "pwpvvszg89w6wn9ks491qqls8",
+      "originalUrl": "https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/",
+      "publishedAt": "2026-12-04T10:17:36.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/pwpvvszg89w6wn9ks491qqls8",
+      "summary": "Qwen 发布开源模型 Qwen4-35B-A3B，总参数 35B、每步激活 3B，支持最高 100 万 token 输入，与旗舰 Qwen4-Max 共享架构。",
+      "title": "Qwen 发布开源 Qwen4-35B-A3B，单任务成本 $0.55 约为上代 1/6"
+    },
+    {
+      "articleId": "aihot-item-nd9c2jktrnbqzcybrwsp9wqhz",
+      "id": "nd9c2jktrnbqzcybrwsp9wqhz",
+      "originalUrl": "https://x.com/Alibaba_Qwen/status/2128689014370918506",
+      "publishedAt": "2026-12-04T03:13:04.000Z",
+      "sourceName": "通义千问 / Qwen",
+      "sourceUrl": "https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz",
+      "summary": "Qwen 官方转发 Artificial Analysis 对 Qwen4-35B-A3B 的评测，称其为 150B 参数以下最智能的模型。该模型是 Qwen4 家族首个小尺寸开放权重 MoE 模型，Apache 2.0 协议，35B 总参数、3B 激活，含 20B n-gram embedding 和 2B MTP，总计 57B。Intelligence Index 得分 25，领先同尺寸的 Inkling 2 Mini（20）5 分；每任务成本 $0.55，约为 Qwen3.8 27B（$3.53）的 1/6；上下文窗口 1M tokens，定价 $0.06/$0.36 per 1M input/output tokens，缓存命中 $0.003。",
+      "title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型"
+    },
+    {
+      "articleId": "aihot-item-zl7b8e2p6ngjymzr8k0im09si",
+      "id": "zl7b8e2p6ngjymzr8k0im09si",
+      "originalUrl": "https://x.com/ArtificialAnlys/status/2128682939198374000",
+      "publishedAt": "2026-12-04T02:48:56.000Z",
+      "sourceName": "Artificial Analysis",
+      "sourceUrl": "https://aihot.news/items/zl7b8e2p6ngjymzr8k0im09si",
+      "summary": "Artificial Analysis 评测阿里 Qwen 团队以 Apache 2.0 开源的 Qwen4 35B A3B，Intelligence Index 得 25 分，领先同尺寸模型 5 分，是活跃参数低于 5B 中最智能的模型。",
+      "title": "Qwen4 35B A3B 发布，Artificial Analysis 评其为 150B 参数以下最智能模型"
+    },
+    {
+      "articleId": "aihot-item-huhupmos0odnls2rmw8yo5nqm",
+      "id": "huhupmos0odnls2rmw8yo5nqm",
+      "originalUrl": "https://www.ithome.com/1/036/777.htm",
+      "publishedAt": "2026-12-04T02:22:49.883Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/huhupmos0odnls2rmw8yo5nqm",
+      "summary": "阿里千问宣布正式开源 Qwen4-35B-A3B，采用 Qwen4 新一代架构，原生多模态，支持百万上下文，每次推理仅激活 3B，部分能力可媲美千亿参数的 Qwen3.8-Flash，并在大多数评测中超过 Inkling2 Mini 和稠密模型 Qwen3.8-27B 等同规模热门模型。",
+      "title": "阿里开源 Qwen4-35B-A3B：每次推理仅激活 3B，部分能力可媲美 Qwen3.8-Flash"
+    },
+    {
+      "articleId": "aihot-item-zf8bkaxdai491m5466ewcq7im",
+      "id": "zf8bkaxdai491m5466ewcq7im",
+      "originalUrl": "https://x.com/Alibaba_Qwen/status/2128675557479256090",
+      "publishedAt": "2026-12-04T02:19:36.000Z",
+      "sourceName": "通义千问 / Qwen",
+      "sourceUrl": "https://aihot.news/items/zf8bkaxdai491m5466ewcq7im",
+      "summary": "通义千问宣布 Qwen4-35B-A3B 的 API 已在 qwen_cloud 上线，可通过 https://www.qwencloud.com/models/qwen4-35b-a3b 试用。",
+      "title": "Qwen4-35B-A3B API 上线阿里云百炼（qwen_cloud）"
+    },
+    {
+      "articleId": "aihot-item-sz4i59unumt3siiaaoke40oq7",
+      "id": "sz4i59unumt3siiaaoke40oq7",
+      "originalUrl": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
+      "publishedAt": "2026-12-04T02:06:17.000Z",
+      "sourceName": "通义千问 / Qwen",
+      "sourceUrl": "https://aihot.news/items/sz4i59unumt3siiaaoke40oq7",
+      "summary": "通义千问发布开源模型 Qwen4-35B-A3B，采用 Apache 2.0 协议。该模型为原生多模态 MoE 架构，总参数 35B、激活 3B，原生支持 1M token 上下文，性能超过稠密模型 Qwen3.8-27B，并以约 1/3 的体积比肩 Qwen3.8-Flash-Next。",
+      "title": "千问发布开源模型 Qwen4-35B-A3B，Apache 2.0 协议，支持 1M token 上下文"
+    },
+    {
+      "articleId": "aihot-item-qstci8ya2akqdfr6xtc3nynqa",
+      "id": "qstci8ya2akqdfr6xtc3nynqa",
+      "originalUrl": "https://huggingface.co/blog/qwen4",
+      "publishedAt": "2026-12-04T00:00:00.782Z",
+      "sourceName": "Hugging Face 官方团队博客",
+      "sourceUrl": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa",
+      "summary": "阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数，支持文本、图像、视频输入和 1M token 上下文窗口，采用 Apache-2.0 许可。",
+      "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文"
+    },
+    {
+      "articleId": "aihot-item-bqy7fgy3szg6ibqtwh6df2eap",
+      "id": "bqy7fgy3szg6ibqtwh6df2eap",
+      "originalUrl": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "sourceName": "vLLM 官方博客",
+      "sourceUrl": "https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap",
+      "summary": "Qwen 发布 Qwen4 系列首个开源模型 Qwen4-35B-A3B，vLLM 实现 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 和阿里 T-Head 众武 PPU。",
+      "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持"
+    },
+    {
+      "articleId": "aihot-item-w7rqyypxxou47lun0p8myy5mg",
+      "id": "w7rqyypxxou47lun0p8myy5mg",
+      "originalUrl": "https://vercel.com/changelog/qwen4-35b-a3b-now-available-on-ai-gateway",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sourceName": "Vercel AI 动态",
+      "sourceUrl": "https://aihot.news/items/w7rqyypxxou47lun0p8myy5mg",
+      "summary": "Vercel 宣布阿里巴巴的 Qwen4-35B-A3B 上线 AI Gateway，这是 Qwen4 系列首个开源权重模型，采用 Apache 2.0 协议，为 MoE 架构，总参数 35B、每 token 约 3B 激活。",
+      "title": "千问 Qwen4-35B-A3B 开源模型上线 Vercel AI Gateway"
+    }
+  ],
+  "sourceObservedAt": 1796797586.1919792,
+  "sourceUrl": "https://aihot.news/story/e086f6c3-bf88-4034-b10b-8db26c5bc0b4",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fOdkijNr-eaI",
+        "firstReportAt": "2026-12-04T02:48:56.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "nd9c2jktrnbqzcybrwsp9wqhz",
+          "publishedAt": "2026-12-04T03:13:04.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-alibaba-qwen",
+            "name": "通义千问 / Qwen"
+          },
+          "summary": "Qwen 官方转发 Artificial Analysis 对 Qwen4-35B-A3B 的评测，称其为 150B 参数以下最智能的模型。该模型是 Qwen4 家族首个小尺寸开放权重 MoE 模型，Apache 2.0 协议，35B 总参数、3B 激活，含 20B n-gram embedding 和 2B MTP，总计 57B。Intelligence Index 得分 25，领先同尺寸的 Inkling 2 Mini（20）5 分；每任务成本 $0.55，约为 Qwen3.8 27B（$3.53）的 1/6；上下文窗口 1M tokens，定价 $0.06/$0.36 per 1M input/output tokens，缓存命中 $0.003。",
+          "title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型"
+        },
+        "title": "Qwen4-35B-A3B在150B以下模型中智能度最高"
+      },
+      {
+        "factId": "fIwXs40_t3NM",
+        "firstReportAt": "2026-12-04T02:19:36.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "zf8bkaxdai491m5466ewcq7im",
+          "publishedAt": "2026-12-04T02:19:36.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-alibaba-qwen",
+            "name": "通义千问 / Qwen"
+          },
+          "summary": "通义千问宣布 Qwen4-35B-A3B 的 API 已在 qwen_cloud 上线，可通过 https://www.qwencloud.com/models/qwen4-35b-a3b 试用。",
+          "title": "Qwen4-35B-A3B API 上线阿里云百炼（qwen_cloud）"
+        },
+        "title": "Qwen4-35B-A3B API上线"
+      },
+      {
+        "factId": "fPz5uf5j0ZvI",
+        "firstReportAt": "2026-12-04T00:00:00.782Z",
+        "reportCount": 5,
+        "representative": {
+          "id": "qstci8ya2akqdfr6xtc3nynqa",
+          "publishedAt": "2026-12-04T00:00:00.782Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "json-huggingface-official-blog",
+            "name": "Hugging Face 官方团队博客"
+          },
+          "summary": "阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数，支持文本、图像、视频输入和 1M token 上下文窗口，采用 Apache-2.0 许可。",
+          "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文"
+        },
+        "title": "Qwen4-35B-A3B 开源发布"
+      },
+      {
+        "factId": "fGFXJgXnRLjg",
+        "firstReportAt": "2026-12-04T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "bqy7fgy3szg6ibqtwh6df2eap",
+          "publishedAt": "2026-12-04T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-vllm-blog",
+            "name": "vLLM 官方博客"
+          },
+          "summary": "Qwen 发布 Qwen4 系列首个开源模型 Qwen4-35B-A3B，vLLM 实现 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 和阿里 T-Head 众武 PPU。",
+          "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持"
+        },
+        "title": "vLLM 宣布支持 Qwen4-35B-A3B"
+      },
+      {
+        "factId": "fvjOhLM_81VQ",
+        "firstReportAt": "2026-12-03T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "w7rqyypxxou47lun0p8myy5mg",
+          "publishedAt": "2026-12-03T00:00:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "rss-vercel-ai-blog",
+            "name": "Vercel AI 动态"
+          },
+          "summary": "Vercel 宣布阿里巴巴的 Qwen4-35B-A3B 上线 AI Gateway，这是 Qwen4 系列首个开源权重模型，采用 Apache 2.0 协议，为 MoE 架构，总参数 35B、每 token 约 3B 激活。",
+          "title": "千问 Qwen4-35B-A3B 开源模型上线 Vercel AI Gateway"
+        },
+        "title": "Qwen4-35B-A3B上架Vercel AI Gateway"
+      }
+    ],
+    "digest": "阿里千问团队开源 Qwen4 系列首个开放权重模型 Qwen4-35B-A3B，采用 Apache 2.0 协议，权重上架 Hugging Face 和 ModelScope，全球开发者、科研机构和企业可免费下载、部署和商用。模型为原生多模态 MoE，支持文本、图像、视频输入和 1M token 上下文。\n\nvLLM 团队与 Inferact 宣布 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 以及阿里 T-Head 众武 PPU；Hugging Face 也提供首日支持。千问称其 API 已在 qwen_cloud 上线；Vercel 宣布该模型上线 AI Gateway，称按供应商定价不加价、推理不收平台费（含 BYOK 请求）。\n\n关于参数规模，千问称总参数 35B、激活 3B；Hugging Face 博客则称约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数。千问称其性能超过稠密模型 Qwen3.8-27B，并以约 1/3 的体积比肩 Qwen3.8-Flash-Next；IT之家称其部分能力可媲美千亿参数的 Qwen3.8-Flash。Artificial Analysis 评测给出 Intelligence Index 25 分，称其为 150B 参数以下最智能模型，领先同尺寸 Inkling 2 Mini 5 分；千问官方转发该结论，并称每任务成本 0.55 美元，约为 Qwen3.8-27B 的 1/6。该评测同时列出阿里云定价：每百万输入/输出 token 0.06/0.36 美元，缓存命中 0.003 美元。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "阿里"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/qwen"
+      },
+      {
+        "text": "千问团队开源 Qwen4 系列首个开放权重模型 "
+      },
+      {
+        "children": [
+          {
+            "text": "Qwen4-35B-A3B"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/qwen-4-35-b-a-3-b"
+      },
+      {
+        "text": "，采用 Apache 2.0 协议，权重上架 "
+      },
+      {
+        "children": [
+          {
+            "text": "Hugging Face"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/hugging-face"
+      },
+      {
+        "text": " 和 ModelScope，全球开发者、科研机构和企业可免费下载、部署和商用。模型为原生多模态 MoE，支持文本、图像、视频输入和 1M token 上下文。\n\nvLLM 团队与 Inferact 宣布 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 以及阿里 T-Head 众武 PPU；Hugging Face 也提供首日支持。千问称其 API 已在 qwen_cloud 上线；Vercel 宣布该模型上线 AI Gateway，称按供应商定价不加价、推理不收平台费（含 BYOK 请求）。\n\n关于参数规模，千问称总参数 35B、激活 3B；Hugging Face 博客则称约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数。千问称其性能超过稠密模型 Qwen3.8-27B，并以约 1/3 的体积比肩 Qwen3.8-Flash-Next；IT之家称其部分能力可媲美千亿参数的 Qwen3.8-Flash。Artificial Analysis 评测给出 Intelligence Index 25 分，称其为 150B 参数以下最智能模型，领先同尺寸 Inkling 2 Mini 5 分；千问官方转发该结论，并称每任务成本 0.55 美元，约为 Qwen3.8-27B 的 1/6。该评测同时列出阿里云定价：每百万输入/输出 token 0.06/0.36 美元，缓存命中 0.003 美元。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-04T11:04:26.600Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-03T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 101.7,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 138.5,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 145.1,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 151,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 186.1,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 181.5,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 186.3,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 181,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 195.6,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 190,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 194.3,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 25
+      },
+      {
+        "heat": 198.6,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 202.7,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 27
+      },
+      {
+        "heat": 206.7,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 220.7,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 224.1,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 217.7,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 211.5,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 205.5,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 199.6,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 194,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 185.9,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 180.7,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 175.5,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 30
+      },
+      {
+        "heat": 180.2,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 175.1,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 170.1,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 165.3,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 160.6,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 156,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 151.6,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 147.3,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 153,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 148.6,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 144.4,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 150,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 33
+      },
+      {
+        "heat": 155.7,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 151.3,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 147,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 142.8,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 138.7,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 134.8,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 130.9,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 127.2,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 123.6,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 34
+      },
+      {
+        "heat": 117.6,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 33
+      },
+      {
+        "heat": 111.8,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 108.6,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 90.7,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 26
+      },
+      {
+        "heat": 78.4,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 71.2,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 66.7,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 58.7,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 54.5,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 50.5,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 49,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 42.7,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 41.5,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 37.9,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 34.3,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 30.9,
+        "hour": "2026-12-06T15:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 27.6,
+        "hour": "2026-12-06T16:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 21.8,
+        "hour": "2026-12-06T17:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 18.8,
+        "hour": "2026-12-06T18:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 18.3,
+        "hour": "2026-12-06T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 17.7,
+        "hour": "2026-12-06T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 17.2,
+        "hour": "2026-12-06T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.7,
+        "hour": "2026-12-06T22:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 16.3,
+        "hour": "2026-12-06T23:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.8,
+        "hour": "2026-12-07T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 15.4,
+        "hour": "2026-12-07T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 14.9,
+        "hour": "2026-12-07T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 12.1,
+        "hour": "2026-12-07T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-07T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.4,
+        "hour": "2026-12-07T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-07T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.7,
+        "hour": "2026-12-07T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.4,
+        "hour": "2026-12-07T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 10.1,
+        "hour": "2026-12-07T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 9.9,
+        "hour": "2026-12-07T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-07T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-07T12:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-07T13:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-07T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-07T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "阿里千问发布 Qwen4-35B-A3B：Apache 2.0 开源 MoE 模型，原生 1M 上下文",
+    "latestAt": "2026-12-04T10:50:28.000Z",
+    "latestReport": {
+      "id": "b0bl9ja0ztww1ksswl1acm6ok"
+    },
+    "mentions": [
+      {
+        "href": "/topics/qwen",
+        "names": [
+          "阿里",
+          "Qwen",
+          "阿里云"
+        ]
+      },
+      {
+        "href": "/leaderboard/qwen-4-35-b-a-3-b",
+        "names": [
+          "Qwen4 35B A3B"
+        ]
+      },
+      {
+        "href": "/topics/hugging-face",
+        "names": [
+          "Hugging Face"
+        ]
+      },
+      {
+        "href": "/topics/nvidia",
+        "names": [
+          "NVIDIA"
+        ]
+      },
+      {
+        "href": "/leaderboard/qwen-3-8-27-b",
+        "names": [
+          "Qwen3.8-27B"
+        ]
+      },
+      {
+        "href": "/leaderboard/qwen-3-8-flash-next",
+        "names": [
+          "Qwen3.8 Flash Next"
+        ]
+      },
+      {
+        "href": "/leaderboard/inkling-2-mini",
+        "names": [
+          "Inkling 2 Mini"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "qstci8ya2akqdfr6xtc3nynqa",
+        "publishedAt": "2026-12-04T00:00:00.782Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "json-huggingface-official-blog",
+          "name": "Hugging Face 官方团队博客"
+        },
+        "summary": "阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数，支持文本、图像、视频输入和 1M token 上下文窗口，采用 Apache-2.0 许可。",
+        "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文"
+      },
+      {
+        "id": "bqy7fgy3szg6ibqtwh6df2eap",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vllm-blog",
+          "name": "vLLM 官方博客"
+        },
+        "summary": "Qwen 发布 Qwen4 系列首个开源模型 Qwen4-35B-A3B，vLLM 实现 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 和阿里 T-Head 众武 PPU。",
+        "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持"
+      },
+      {
+        "id": "w7rqyypxxou47lun0p8myy5mg",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "Vercel 宣布阿里巴巴的 Qwen4-35B-A3B 上线 AI Gateway，这是 Qwen4 系列首个开源权重模型，采用 Apache 2.0 协议，为 MoE 架构，总参数 35B、每 token 约 3B 激活。",
+        "title": "千问 Qwen4-35B-A3B 开源模型上线 Vercel AI Gateway"
+      }
+    ],
+    "publicId": "e086f6c3-bf88-4034-b10b-8db26c5bc0b4",
+    "related": [
+      {
+        "publicId": "7882e1a7-b951-42a5-836a-b1daa4650856",
+        "relation": "related",
+        "title": "Unsloth 发布 Qwen4-35B-A3B 量化版，18GB 内存可跑"
+      },
+      {
+        "publicId": "e7007dbc-33f5-4219-92df-4ba1c4cc12f8",
+        "relation": "related",
+        "title": "Qwen4-35B-A3B 模型上线 Ollama 平台"
+      },
+      {
+        "publicId": "12129901-c73c-40d5-81e3-924bf94c2ca9",
+        "relation": "related",
+        "title": "Qwen4-35B-A3B 首登 Agent Arena 开源第 11"
+      },
+      {
+        "publicId": "717c052e-2a18-45ba-9ff2-ab286c7fbc3f",
+        "relation": "related",
+        "title": "SGLang 支持 Qwen4-35B-A3B 本地运行"
+      },
+      {
+        "publicId": "f423bbd4-07ad-4418-8abe-e5e342af58c9",
+        "relation": "related",
+        "title": "Lightseek TokenSpeed 首日支持千问4 35B A3B"
+      }
+    ],
+    "reportCount": 10,
+    "sourceCount": 8,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "b0bl9ja0ztww1ksswl1acm6ok",
+        "publishedAt": "2026-12-04T10:50:28.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-marktechpost",
+          "name": "MarkTechPost"
+        },
+        "summary": "阿里千问团队发布 Qwen4 系列首个开放权重模型 Qwen4-35B-A3B，权重以 Apache 2.0 协议上架 Hugging Face 和 ModelScope。",
+        "title": "阿里千问发布 Qwen4-35B-A3B：Apache 2.0 开源 MoE 模型，原生 1M 上下文"
+      },
+      {
+        "id": "pwpvvszg89w6wn9ks491qqls8",
+        "publishedAt": "2026-12-04T10:17:36.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "Qwen 发布开源模型 Qwen4-35B-A3B，总参数 35B、每步激活 3B，支持最高 100 万 token 输入，与旗舰 Qwen4-Max 共享架构。",
+        "title": "Qwen 发布开源 Qwen4-35B-A3B，单任务成本 $0.55 约为上代 1/6"
+      },
+      {
+        "id": "nd9c2jktrnbqzcybrwsp9wqhz",
+        "publishedAt": "2026-12-04T03:13:04.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-alibaba-qwen",
+          "name": "通义千问 / Qwen"
+        },
+        "summary": "Qwen 官方转发 Artificial Analysis 对 Qwen4-35B-A3B 的评测，称其为 150B 参数以下最智能的模型。该模型是 Qwen4 家族首个小尺寸开放权重 MoE 模型，Apache 2.0 协议，35B 总参数、3B 激活，含 20B n-gram embedding 和 2B MTP，总计 57B。Intelligence Index 得分 25，领先同尺寸的 Inkling 2 Mini（20）5 分；每任务成本 $0.55，约为 Qwen3.8 27B（$3.53）的 1/6；上下文窗口 1M tokens，定价 $0.06/$0.36 per 1M input/output tokens，缓存命中 $0.003。",
+        "title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型"
+      },
+      {
+        "id": "zl7b8e2p6ngjymzr8k0im09si",
+        "publishedAt": "2026-12-04T02:48:56.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-artificialanlys",
+          "name": "Artificial Analysis"
+        },
+        "summary": "Artificial Analysis 评测阿里 Qwen 团队以 Apache 2.0 开源的 Qwen4 35B A3B，Intelligence Index 得 25 分，领先同尺寸模型 5 分，是活跃参数低于 5B 中最智能的模型。",
+        "title": "Qwen4 35B A3B 发布，Artificial Analysis 评其为 150B 参数以下最智能模型"
+      },
+      {
+        "id": "huhupmos0odnls2rmw8yo5nqm",
+        "publishedAt": "2026-12-04T02:22:49.883Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "阿里千问宣布正式开源 Qwen4-35B-A3B，采用 Qwen4 新一代架构，原生多模态，支持百万上下文，每次推理仅激活 3B，部分能力可媲美千亿参数的 Qwen3.8-Flash，并在大多数评测中超过 Inkling2 Mini 和稠密模型 Qwen3.8-27B 等同规模热门模型。",
+        "title": "阿里开源 Qwen4-35B-A3B：每次推理仅激活 3B，部分能力可媲美 Qwen3.8-Flash"
+      },
+      {
+        "id": "zf8bkaxdai491m5466ewcq7im",
+        "publishedAt": "2026-12-04T02:19:36.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-alibaba-qwen",
+          "name": "通义千问 / Qwen"
+        },
+        "summary": "通义千问宣布 Qwen4-35B-A3B 的 API 已在 qwen_cloud 上线，可通过 https://www.qwencloud.com/models/qwen4-35b-a3b 试用。",
+        "title": "Qwen4-35B-A3B API 上线阿里云百炼（qwen_cloud）"
+      },
+      {
+        "id": "sz4i59unumt3siiaaoke40oq7",
+        "publishedAt": "2026-12-04T02:06:17.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-alibaba-qwen",
+          "name": "通义千问 / Qwen"
+        },
+        "summary": "通义千问发布开源模型 Qwen4-35B-A3B，采用 Apache 2.0 协议。该模型为原生多模态 MoE 架构，总参数 35B、激活 3B，原生支持 1M token 上下文，性能超过稠密模型 Qwen3.8-27B，并以约 1/3 的体积比肩 Qwen3.8-Flash-Next。",
+        "title": "千问发布开源模型 Qwen4-35B-A3B，Apache 2.0 协议，支持 1M token 上下文"
+      },
+      {
+        "id": "qstci8ya2akqdfr6xtc3nynqa",
+        "publishedAt": "2026-12-04T00:00:00.782Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "json-huggingface-official-blog",
+          "name": "Hugging Face 官方团队博客"
+        },
+        "summary": "阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数，支持文本、图像、视频输入和 1M token 上下文窗口，采用 Apache-2.0 许可。",
+        "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文"
+      },
+      {
+        "id": "bqy7fgy3szg6ibqtwh6df2eap",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vllm-blog",
+          "name": "vLLM 官方博客"
+        },
+        "summary": "Qwen 发布 Qwen4 系列首个开源模型 Qwen4-35B-A3B，vLLM 实现 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 和阿里 T-Head 众武 PPU。",
+        "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持"
+      },
+      {
+        "id": "w7rqyypxxou47lun0p8myy5mg",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "Vercel 宣布阿里巴巴的 Qwen4-35B-A3B 上线 AI Gateway，这是 Qwen4 系列首个开源权重模型，采用 Apache 2.0 协议，为 MoE 架构，总参数 35B、每 token 约 3B 激活。",
+        "title": "千问 Qwen4-35B-A3B 开源模型上线 Vercel AI Gateway"
+      }
+    ],
+    "title": "千问开源 Qwen4-35B-A3B，vLLM 首日支持",
+    "topics": [
+      {
+        "name": "千问 Qwen",
+        "slug": "qwen"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "多模态",
+        "slug": "multimodal"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "千问开源 Qwen4-35B-A3B，vLLM 首日支持"
+}

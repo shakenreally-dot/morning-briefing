@@ -1,0 +1,437 @@
+{
+  "id": "aihot-933dab62-2348-461a-9edc-c412bf464a73",
+  "overview": "Anthropic公布一项随机对照试验：从960名尚未使用编码智能体的美加定量社会科学研究者中随机抽取400人，免费提供两个月Claude Max账户使用Claude Code，另560人为对照组，随访六个月。Anthropic首席经济学家Peter McCrory称，受试组比对照组多启动14%的项目，但六个月内论文数量未增加，AI评分也未更高；早期采用者论文产出多27%、评分高4%。\n\n获权限者在数据清洗、分析和稳健性检验中更多使用AI，但在数据收集、提出假设或设计研究方面与早期采用者相比没有更多使用AI。研究团队推测，早期采用者更多把AI用于查找数据、撰写论文等研究瓶颈，并称要让AI更大幅度加速研究，科学家可能需要使用AI智能体，而不只是把编程任务交出去。\n\n该研究由两位共同作者以MIT研究项目起步，另一位作者促成与Anthropic的合作，Anthropic为研究提供账号和token。",
+  "reports": [
+    {
+      "articleId": "aihot-item-yvjdosiqv4kcbli4j6tid8pgz",
+      "id": "yvjdosiqv4kcbli4j6tid8pgz",
+      "originalUrl": "https://www.ithome.com/1/038/324.htm",
+      "publishedAt": "2026-12-07T23:38:07.260Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/yvjdosiqv4kcbli4j6tid8pgz",
+      "summary": "Anthropic 于当地时间 12 月 7 日公布一项随机对照试验结果，研究编程智能体能否加速社会科学研究。3 月启动的实验纳入 1208 名美加定量社会科学研究人员，排除 248 名已有使用者后，从 960 人中随机抽取 400 人提供两个月 Claude Max 账户使用 Claude Code，560 人为对照组。",
+      "title": "Anthropic 随机对照试验：AI 编程智能体推动新研究启动但未提升论文产出"
+    },
+    {
+      "articleId": "aihot-item-jmppcvjj0vduyzsxfauu1uiba",
+      "id": "jmppcvjj0vduyzsxfauu1uiba",
+      "originalUrl": "https://x.com/PeterMcCrory/status/2130060536482242862",
+      "publishedAt": "2026-12-07T22:03:01.000Z",
+      "sourceName": "Peter McCrory",
+      "sourceUrl": "https://aihot.news/items/jmppcvjj0vduyzsxfauu1uiba",
+      "summary": "为什么会有这种差异？可能是因为早期采用者更多将 AI 用于研究中的常见瓶颈，比如查找数据和撰写论文。\n\n要让 AI 更大幅度地加速研究，科学家可能需要使用 AI 智能体，而不只是把编程任务交出去。",
+      "title": "Anthropic 谈 AI 加速科研的差异"
+    },
+    {
+      "articleId": "aihot-item-qdv6vhmv8v0b9whkbef3j0jew",
+      "id": "qdv6vhmv8v0b9whkbef3j0jew",
+      "originalUrl": "https://x.com/PeterMcCrory/status/2130060532732584107",
+      "publishedAt": "2026-12-07T22:03:00.000Z",
+      "sourceName": "Peter McCrory",
+      "sourceUrl": "https://aihot.news/items/qdv6vhmv8v0b9whkbef3j0jew",
+      "summary": "获得 Claude Code 的研究人员在研究中更多地使用了 AI，尤其是在数据清洗、分析和稳健性检验方面。\n\n但与早期采用者相比，他们在数据收集、提出假设或设计研究方面并没有更多地使用 AI。",
+      "title": "Anthropic：Claude Code 提升研究者 AI 使用"
+    },
+    {
+      "articleId": "aihot-item-znybg75e2ggtf2io80c9esqq7",
+      "id": "znybg75e2ggtf2io80c9esqq7",
+      "originalUrl": "https://x.com/PeterMcCrory/status/2130060534699696189",
+      "publishedAt": "2026-12-07T22:03:00.000Z",
+      "sourceName": "Peter McCrory",
+      "sourceUrl": "https://aihot.news/items/znybg75e2ggtf2io80c9esqq7",
+      "summary": "Anthropic 首席经济学家 Peter McCrory 发布研究：获得 Claude Code 的研究者比对照组多启动 14% 的项目，但六个月内论文数量未增加，AI 评分也未更高。早期采用者则不同，论文产出多 27%，评分也高 4%（图中为受试组项目 +14%、论文 +4%，早期采用者项目 +24%）。",
+      "title": "Anthropic 研究：获 Claude Code 的研究者多开 14% 项目但六个月内论文未见增多"
+    },
+    {
+      "articleId": "aihot-item-f9lkq1z47dvegjr3b0w0pempp",
+      "id": "f9lkq1z47dvegjr3b0w0pempp",
+      "originalUrl": "https://x.com/PeterMcCrory/status/2130060531394572326",
+      "publishedAt": "2026-12-07T22:02:59.000Z",
+      "sourceName": "Peter McCrory",
+      "sourceUrl": "https://aihot.news/items/f9lkq1z47dvegjr3b0w0pempp",
+      "summary": "编程智能体正在如何改变社会科学研究？\n\n今年 3 月，我们向 400 位尚未使用编程智能体的社会科学家免费提供了两个月的 Claude Code。\n\n随后，我们将他们与一个对照组以及一组早期采用者进行了比较。\n\nhttps://www.anthropic.com/research/social-science-rct",
+      "title": "Anthropic 研究编程智能体如何改变社科研究"
+    },
+    {
+      "articleId": "aihot-item-n9ivcfclfbz7ucgt379yy4qzi",
+      "id": "n9ivcfclfbz7ucgt379yy4qzi",
+      "originalUrl": "https://www.anthropic.com/research/social-science-rct",
+      "publishedAt": "2026-12-06T16:00:00.000Z",
+      "sourceName": "Anthropic：Research",
+      "sourceUrl": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi",
+      "summary": "Anthropic 发布随机对照试验结果，向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，随访六个月。",
+      "title": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究"
+    }
+  ],
+  "sourceObservedAt": 1796797747.7059603,
+  "sourceUrl": "https://aihot.news/story/933dab62-2348-461a-9edc-c412bf464a73",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fWPkpRhptVzI",
+        "firstReportAt": "2026-12-07T22:03:01.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "jmppcvjj0vduyzsxfauu1uiba",
+          "publishedAt": "2026-12-07T22:03:01.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-petermccrory",
+            "name": "Peter McCrory"
+          },
+          "summary": "为什么会有这种差异？可能是因为早期采用者更多将 AI 用于研究中的常见瓶颈，比如查找数据和撰写论文。\n\n要让 AI 更大幅度地加速研究，科学家可能需要使用 AI 智能体，而不只是把编程任务交出去。",
+          "title": "Anthropic 谈 AI 加速科研的差异"
+        },
+        "title": "Anthropic 谈 AI 加速科研的差异"
+      },
+      {
+        "factId": "fI5bbIvA0GA4",
+        "firstReportAt": "2026-12-06T16:00:00.000Z",
+        "reportCount": 5,
+        "representative": {
+          "id": "n9ivcfclfbz7ucgt379yy4qzi",
+          "publishedAt": "2026-12-06T16:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-anthropic-research",
+            "name": "Anthropic：Research"
+          },
+          "summary": "Anthropic 发布随机对照试验结果，向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，随访六个月。",
+          "title": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究"
+        },
+        "title": "Anthropic发布社会科学编码代理RCT研究"
+      }
+    ],
+    "digest": "Anthropic公布一项随机对照试验：从960名尚未使用编码智能体的美加定量社会科学研究者中随机抽取400人，免费提供两个月Claude Max账户使用Claude Code，另560人为对照组，随访六个月。Anthropic首席经济学家Peter McCrory称，受试组比对照组多启动14%的项目，但六个月内论文数量未增加，AI评分也未更高；早期采用者论文产出多27%、评分高4%。\n\n获权限者在数据清洗、分析和稳健性检验中更多使用AI，但在数据收集、提出假设或设计研究方面与早期采用者相比没有更多使用AI。研究团队推测，早期采用者更多把AI用于查找数据、撰写论文等研究瓶颈，并称要让AI更大幅度加速研究，科学家可能需要使用AI智能体，而不只是把编程任务交出去。\n\n该研究由两位共同作者以MIT研究项目起步，另一位作者促成与Anthropic的合作，Anthropic为研究提供账号和token。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": "公布一项随机对照试验：从960名尚未使用编码智能体的美加定量社会科学研究者中随机抽取400人，免费提供两个月Claude Max账户使用Claude Code，另560人为对照组，随访六个月。Anthropic首席经济学家Peter McCrory称，受试组比对照组多启动14%的项目，但六个月内论文数量未增加，AI评分也未更高；早期采用者论文产出多27%、评分高4%。\n\n获权限者在数据清洗、分析和稳健性检验中更多使用AI，但在数据收集、提出假设或设计研究方面与早期采用者相比没有更多使用AI。研究团队推测，早期采用者更多把AI用于查找数据、撰写论文等研究瓶颈，并称要让AI更大幅度加速研究，科学家可能需要使用AI智能体，而不只是把编程任务交出去。\n\n该研究由两位共同作者以MIT研究项目起步，另一位作者促成与Anthropic的合作，Anthropic为研究提供账号和token。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T00:06:14.918Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-06T16:00:00.000Z",
+    "heat": [
+      {
+        "heat": 4.3,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 14,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 19.3,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 38.5,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 37.4,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 36.4,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 35.3,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 44.1,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.8,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 41.6,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 40.4,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 39.2,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 38.1,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 37,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 36,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 33,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 32.1,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 31.2,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 30.3,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 29.4,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 28.6,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 27.8,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 27,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 26.2,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 25.4,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 24.7,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 24,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 23.3,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 22.7,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 22,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 21.4,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 20.8,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 5
+      }
+    ],
+    "latest": "Anthropic 随机对照试验：AI 编程智能体推动新研究启动但未提升论文产出",
+    "latestAt": "2026-12-07T23:38:07.260Z",
+    "latestReport": {
+      "id": "yvjdosiqv4kcbli4j6tid8pgz"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "n9ivcfclfbz7ucgt379yy4qzi",
+        "publishedAt": "2026-12-06T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-research",
+          "name": "Anthropic：Research"
+        },
+        "summary": "Anthropic 发布随机对照试验结果，向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，随访六个月。",
+        "title": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究"
+      }
+    ],
+    "publicId": "933dab62-2348-461a-9edc-c412bf464a73",
+    "related": [],
+    "reportCount": 6,
+    "sourceCount": 3,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "yvjdosiqv4kcbli4j6tid8pgz",
+        "publishedAt": "2026-12-07T23:38:07.260Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "Anthropic 于当地时间 12 月 7 日公布一项随机对照试验结果，研究编程智能体能否加速社会科学研究。3 月启动的实验纳入 1208 名美加定量社会科学研究人员，排除 248 名已有使用者后，从 960 人中随机抽取 400 人提供两个月 Claude Max 账户使用 Claude Code，560 人为对照组。",
+        "title": "Anthropic 随机对照试验：AI 编程智能体推动新研究启动但未提升论文产出"
+      },
+      {
+        "id": "jmppcvjj0vduyzsxfauu1uiba",
+        "publishedAt": "2026-12-07T22:03:01.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-petermccrory",
+          "name": "Peter McCrory"
+        },
+        "summary": "为什么会有这种差异？可能是因为早期采用者更多将 AI 用于研究中的常见瓶颈，比如查找数据和撰写论文。\n\n要让 AI 更大幅度地加速研究，科学家可能需要使用 AI 智能体，而不只是把编程任务交出去。",
+        "title": "Anthropic 谈 AI 加速科研的差异"
+      },
+      {
+        "id": "qdv6vhmv8v0b9whkbef3j0jew",
+        "publishedAt": "2026-12-07T22:03:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-petermccrory",
+          "name": "Peter McCrory"
+        },
+        "summary": "获得 Claude Code 的研究人员在研究中更多地使用了 AI，尤其是在数据清洗、分析和稳健性检验方面。\n\n但与早期采用者相比，他们在数据收集、提出假设或设计研究方面并没有更多地使用 AI。",
+        "title": "Anthropic：Claude Code 提升研究者 AI 使用"
+      },
+      {
+        "id": "znybg75e2ggtf2io80c9esqq7",
+        "publishedAt": "2026-12-07T22:03:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-petermccrory",
+          "name": "Peter McCrory"
+        },
+        "summary": "Anthropic 首席经济学家 Peter McCrory 发布研究：获得 Claude Code 的研究者比对照组多启动 14% 的项目，但六个月内论文数量未增加，AI 评分也未更高。早期采用者则不同，论文产出多 27%，评分也高 4%（图中为受试组项目 +14%、论文 +4%，早期采用者项目 +24%）。",
+        "title": "Anthropic 研究：获 Claude Code 的研究者多开 14% 项目但六个月内论文未见增多"
+      },
+      {
+        "id": "f9lkq1z47dvegjr3b0w0pempp",
+        "publishedAt": "2026-12-07T22:02:59.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-petermccrory",
+          "name": "Peter McCrory"
+        },
+        "summary": "编程智能体正在如何改变社会科学研究？\n\n今年 3 月，我们向 400 位尚未使用编程智能体的社会科学家免费提供了两个月的 Claude Code。\n\n随后，我们将他们与一个对照组以及一组早期采用者进行了比较。\n\nhttps://www.anthropic.com/research/social-science-rct",
+        "title": "Anthropic 研究编程智能体如何改变社科研究"
+      },
+      {
+        "id": "n9ivcfclfbz7ucgt379yy4qzi",
+        "publishedAt": "2026-12-06T16:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-anthropic-research",
+          "name": "Anthropic：Research"
+        },
+        "summary": "Anthropic 发布随机对照试验结果，向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，随访六个月。",
+        "title": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究"
+      }
+    ],
+    "title": "Anthropic随机试验：Claude Code未提升短期论文产出",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "大佬观点",
+        "slug": "opinions"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 5,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Anthropic随机试验：Claude Code未提升短期论文产出"
+}

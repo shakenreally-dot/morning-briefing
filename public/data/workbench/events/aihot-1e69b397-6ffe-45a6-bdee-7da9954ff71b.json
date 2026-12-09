@@ -1,0 +1,395 @@
+{
+  "id": "aihot-1e69b397-6ffe-45a6-bdee-7da9954ff71b",
+  "overview": "加州众议员 Rebecca Bauer-Kahan 提出 Assure Act 法案，拟向 OpenAI、Anthropic 等大型 AI 开发商派驻州指定的审计员，并授权州应急机构暂停开发商模型的训练或发布。据《华尔街日报》报道，审计员须至少每 90 天以及在重大发布前报告安全实践。\n\nAnthropic 首席执行官 Dario Amodei 称，本周开始出现州级 AI 安全法案，加州公布了 Assure Act 和 Keep Human Control of AI Act 等法案；他表示 Anthropic 尚未正式表态，但大体乐见其成。他欢迎其中下调前沿模型算力门槛、使其足以覆盖 Claude Opus 5.5 的条款。据其说法，多份新法案拟将门槛降低 10 倍至 10^25，但仅适用于年支出或收入超过一定金额的公司，其中一份法案设定的门槛为每年 10 亿美元。\n\n该法案目前处于提案阶段，报道未说明其立法进度或是否已生效。",
+  "reports": [
+    {
+      "articleId": "aihot-item-a4urtd12glgd5vwv28ojo5zvk",
+      "id": "a4urtd12glgd5vwv28ojo5zvk",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2130432722728628565",
+      "publishedAt": "2026-12-08T22:41:57.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/a4urtd12glgd5vwv28ojo5zvk",
+      "summary": "Anthropic CEO Dario Amodei 就加州新公布的 ASSURE Act、Keep Human Control of AI Act 等法案表态，总体欢迎但尚未正式站队。",
+      "title": "Dario Amodei 欢迎加州法案下调前沿模型算力门槛以覆盖 Claude Opus 5.5"
+    },
+    {
+      "articleId": "aihot-item-cthj7e8tq1iptqw0imktxrv1x",
+      "id": "cthj7e8tq1iptqw0imktxrv1x",
+      "originalUrl": "https://x.com/DarioAmodei/status/2130409054237298715",
+      "publishedAt": "2026-12-08T21:07:54.000Z",
+      "sourceName": "Dario Amodei",
+      "sourceUrl": "https://aihot.news/items/cthj7e8tq1iptqw0imktxrv1x",
+      "summary": "Dario Amodei 表示本周开始出现州级 AI 安全法案，加州公布了 ASSURE Act 和 Keep Human Control of AI Act 等法案，Anthropic 尚未表态但大体乐见其成。",
+      "title": "Dario Amodei 回应加州 AI 安全法案并给出初步看法"
+    },
+    {
+      "articleId": "aihot-item-jdmus6hzopkw1pieu1xmo2yqh",
+      "id": "jdmus6hzopkw1pieu1xmo2yqh",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2130045971539374316",
+      "publishedAt": "2026-12-07T21:05:08.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/jdmus6hzopkw1pieu1xmo2yqh",
+      "summary": "WSJ 报道，加州一项新法案将向 OpenAI、Anthropic 等大型 AI 开发商派驻州指定的审计员。该 Assure Act 由众议员 Rebecca Bauer-Kahan 提出，授权州官员紧急暂停模型训练、使用或发布，审计员至少每 90 天并在重大发布前报告安全实践。",
+      "title": "WSJ：加州 Assure Act 拟向 OpenAI、Anthropic 等公司派驻州审计员"
+    }
+  ],
+  "sourceObservedAt": 1796797594.2176254,
+  "sourceUrl": "https://aihot.news/story/1e69b397-6ffe-45a6-bdee-7da9954ff71b",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fAlc2Ln33XW0",
+        "firstReportAt": "2026-12-08T21:07:54.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "cthj7e8tq1iptqw0imktxrv1x",
+          "publishedAt": "2026-12-08T21:07:54.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-dario",
+            "name": "Dario Amodei"
+          },
+          "summary": "Dario Amodei 表示本周开始出现州级 AI 安全法案，加州公布了 ASSURE Act 和 Keep Human Control of AI Act 等法案，Anthropic 尚未表态但大体乐见其成。",
+          "title": "Dario Amodei 回应加州 AI 安全法案并给出初步看法"
+        },
+        "title": "Dario Amodei 回应加州 AI 安全法案并给出初步看法"
+      },
+      {
+        "factId": "fnl55qe4AFp8",
+        "firstReportAt": "2026-12-07T21:05:08.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "jdmus6hzopkw1pieu1xmo2yqh",
+          "publishedAt": "2026-12-07T21:05:08.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-rohanpaulai",
+            "name": "Rohan Paul"
+          },
+          "summary": "WSJ 报道，加州一项新法案将向 OpenAI、Anthropic 等大型 AI 开发商派驻州指定的审计员。该 Assure Act 由众议员 Rebecca Bauer-Kahan 提出，授权州官员紧急暂停模型训练、使用或发布，审计员至少每 90 天并在重大发布前报告安全实践。",
+          "title": "WSJ：加州 Assure Act 拟向 OpenAI、Anthropic 等公司派驻州审计员"
+        },
+        "title": "加州拟推Assure Act监管大型AI开发商"
+      }
+    ],
+    "digest": "加州众议员 Rebecca Bauer-Kahan 提出 Assure Act 法案，拟向 OpenAI、Anthropic 等大型 AI 开发商派驻州指定的审计员，并授权州应急机构暂停开发商模型的训练或发布。据《华尔街日报》报道，审计员须至少每 90 天以及在重大发布前报告安全实践。\n\nAnthropic 首席执行官 Dario Amodei 称，本周开始出现州级 AI 安全法案，加州公布了 Assure Act 和 Keep Human Control of AI Act 等法案；他表示 Anthropic 尚未正式表态，但大体乐见其成。他欢迎其中下调前沿模型算力门槛、使其足以覆盖 Claude Opus 5.5 的条款。据其说法，多份新法案拟将门槛降低 10 倍至 10^25，但仅适用于年支出或收入超过一定金额的公司，其中一份法案设定的门槛为每年 10 亿美元。\n\n该法案目前处于提案阶段，报道未说明其立法进度或是否已生效。",
+    "digestInline": [
+      {
+        "text": "加州众议员 Rebecca Bauer-Kahan 提出 Assure Act 法案，拟向 "
+      },
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": "、"
+      },
+      {
+        "children": [
+          {
+            "text": "Anthropic"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/anthropic"
+      },
+      {
+        "text": " 等大型 AI 开发商派驻州指定的审计员，并授权州应急机构暂停开发商模型的训练或发布。据《华尔街日报》报道，审计员须至少每 90 天以及在重大发布前报告安全实践。\n\nAnthropic 首席执行官 Dario Amodei 称，本周开始出现州级 AI 安全法案，加州公布了 Assure Act 和 Keep Human Control of AI Act 等法案；他表示 Anthropic 尚未正式表态，但大体乐见其成。他欢迎其中下调前沿模型算力门槛、使其足以覆盖 "
+      },
+      {
+        "children": [
+          {
+            "text": "Claude Opus 5.5"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/claude-opus-5-5"
+      },
+      {
+        "text": " 的条款。据其说法，多份新法案拟将门槛降低 10 倍至 10^25，但仅适用于年支出或收入超过一定金额的公司，其中一份法案设定的门槛为每年 10 亿美元。\n\n该法案目前处于提案阶段，报道未说明其立法进度或是否已生效。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-08T23:08:07.768Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-07T21:05:08.000Z",
+    "heat": [
+      {
+        "heat": 27.7,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 26.9,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 36.1,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 35.1,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 34.1,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 33.1,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 32.2,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 31.3,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 30.4,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 29.5,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 28.7,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 27.8,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 27.1,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 26.3,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 25.5,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 24.8,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 24.1,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 23.4,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 22.7,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 22.1,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 21.5,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 20.9,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 20.3,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 19.7,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 38.7,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 58,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 56.4,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 54.8,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 53.2,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 51.7,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 50.2,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 48.8,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 47.4,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 7
+      }
+    ],
+    "latest": "Dario Amodei 欢迎加州法案下调前沿模型算力门槛以覆盖 Claude Opus 5.5",
+    "latestAt": "2026-12-08T22:41:57.000Z",
+    "latestReport": {
+      "id": "a4urtd12glgd5vwv28ojo5zvk"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic"
+        ]
+      },
+      {
+        "href": "/leaderboard/claude-opus-5-5",
+        "names": [
+          "Claude Opus 5.5"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "1e69b397-6ffe-45a6-bdee-7da9954ff71b",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 2,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "a4urtd12glgd5vwv28ojo5zvk",
+        "publishedAt": "2026-12-08T22:41:57.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Anthropic CEO Dario Amodei 就加州新公布的 ASSURE Act、Keep Human Control of AI Act 等法案表态，总体欢迎但尚未正式站队。",
+        "title": "Dario Amodei 欢迎加州法案下调前沿模型算力门槛以覆盖 Claude Opus 5.5"
+      },
+      {
+        "id": "cthj7e8tq1iptqw0imktxrv1x",
+        "publishedAt": "2026-12-08T21:07:54.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-dario",
+          "name": "Dario Amodei"
+        },
+        "summary": "Dario Amodei 表示本周开始出现州级 AI 安全法案，加州公布了 ASSURE Act 和 Keep Human Control of AI Act 等法案，Anthropic 尚未表态但大体乐见其成。",
+        "title": "Dario Amodei 回应加州 AI 安全法案并给出初步看法"
+      },
+      {
+        "id": "jdmus6hzopkw1pieu1xmo2yqh",
+        "publishedAt": "2026-12-07T21:05:08.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "WSJ 报道，加州一项新法案将向 OpenAI、Anthropic 等大型 AI 开发商派驻州指定的审计员。该 Assure Act 由众议员 Rebecca Bauer-Kahan 提出，授权州官员紧急暂停模型训练、使用或发布，审计员至少每 90 天并在重大发布前报告安全实践。",
+        "title": "WSJ：加州 Assure Act 拟向 OpenAI、Anthropic 等公司派驻州审计员"
+      }
+    ],
+    "title": "加州拟推Assure Act，向大型AI开发商派驻审计员",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "政策监管",
+        "slug": "policy"
+      },
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "大佬观点",
+        "slug": "opinions"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 7,
+      "rank": null,
+      "recentReports24h": 2
+    }
+  },
+  "title": "加州拟推Assure Act，向大型AI开发商派驻审计员"
+}

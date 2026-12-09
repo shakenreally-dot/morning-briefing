@@ -1,0 +1,705 @@
+{
+  "id": "aihot-65becb73-f664-4c4e-88d6-38e30101f14f",
+  "overview": "MiniMax 与 OpenRouter 先后宣布，MiniMax M4 已上线 OpenRouter，并支持视频输入。MiniMax 方面补充，视觉编码器每次对最多八帧采样帧做 cross-frame attention。\n\n据 OpenRouter 介绍，该模型是 MiniMax 的旗舰开放权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，上下文长度 1M，面向复杂软件工程、长时程自主任务、computer use 和专业知识工作等智能体场景。用户可通过 openrouter.ai/minimax/minimax-m4 访问。",
+  "reports": [
+    {
+      "articleId": "aihot-item-jv1v1qbaezsp0pwply2oafj1x",
+      "id": "jv1v1qbaezsp0pwply2oafj1x",
+      "originalUrl": "https://www.recodechinaai.com/p/deepseek-draws-safety-red-lines-minimaxs",
+      "publishedAt": "2026-12-06T13:46:26.000Z",
+      "sourceName": "Recode China AI",
+      "sourceUrl": "https://aihot.news/items/jv1v1qbaezsp0pwply2oafj1x",
+      "summary": "DeepSeek 12 月 3 日发布《系统性风险管理政策》，规定在网络安全、生化威胁、有害操纵和自主失控四类风险达到前沿能力时需额外评估后才开放权重，但约 26 小时内该政策被从官网撤下。",
+      "title": "DeepSeek 撤回安全报告、MiniMax 发布 M4，中国企业转向国产芯片"
+    },
+    {
+      "articleId": "aihot-item-sa7x3ajy0luf53t3idq928zru",
+      "id": "sa7x3ajy0luf53t3idq928zru",
+      "originalUrl": "https://x.com/MiniMax_AI/status/2128587377556013236",
+      "publishedAt": "2026-12-03T20:29:12.000Z",
+      "sourceName": "MiniMax",
+      "sourceUrl": "https://aihot.news/items/sa7x3ajy0luf53t3idq928zru",
+      "summary": "MiniMax 官方宣布 MiniMax M4 已上线 OpenRouter，并支持视频输入。作者补充说明视觉编码器每次对最多八帧采样帧做 cross-frame attention。引用的 OpenRouter 内容称该模型为旗舰开源权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，上下文 1M，面向复杂软件工程、长程任务、computer use 和专业知识工作等智能体场景。",
+      "title": "MiniMax M4 上线 OpenRouter 并支持视频输入"
+    },
+    {
+      "articleId": "aihot-item-w6c7a1wqo5z9vob515esib1ic",
+      "id": "w6c7a1wqo5z9vob515esib1ic",
+      "originalUrl": "https://x.com/OpenRouter/status/2128553546211799266",
+      "publishedAt": "2026-12-03T18:14:46.000Z",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://aihot.news/items/w6c7a1wqo5z9vob515esib1ic",
+      "summary": "OpenRouter 宣布 MiniMax M4 上线 OpenRouter。模型为 MiniMax 旗舰开放权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，1M 上下文。面向复杂软件工程、长时程自主任务、computer use 和专业知识工作等智能体场景，入口为 https://openrouter.ai/minimax/minimax-m4。",
+      "title": "MiniMax M4 多模态推理模型上线 OpenRouter"
+    }
+  ],
+  "sourceObservedAt": 1796797819.807338,
+  "sourceUrl": "https://aihot.news/story/65becb73-f664-4c4e-88d6-38e30101f14f",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fWsk3nop8OJ8",
+        "firstReportAt": "2026-12-03T18:14:46.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "sa7x3ajy0luf53t3idq928zru",
+          "publishedAt": "2026-12-03T20:29:12.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-minimax",
+            "name": "MiniMax"
+          },
+          "summary": "MiniMax 官方宣布 MiniMax M4 已上线 OpenRouter，并支持视频输入。作者补充说明视觉编码器每次对最多八帧采样帧做 cross-frame attention。引用的 OpenRouter 内容称该模型为旗舰开源权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，上下文 1M，面向复杂软件工程、长程任务、computer use 和专业知识工作等智能体场景。",
+          "title": "MiniMax M4 上线 OpenRouter 并支持视频输入"
+        },
+        "title": "MiniMax M4模型上线OpenRouter平台"
+      }
+    ],
+    "digest": "MiniMax 与 OpenRouter 先后宣布，MiniMax M4 已上线 OpenRouter，并支持视频输入。MiniMax 方面补充，视觉编码器每次对最多八帧采样帧做 cross-frame attention。\n\n据 OpenRouter 介绍，该模型是 MiniMax 的旗舰开放权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，上下文长度 1M，面向复杂软件工程、长时程自主任务、computer use 和专业知识工作等智能体场景。用户可通过 openrouter.ai/minimax/minimax-m4 访问。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "MiniMax"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/minimax"
+      },
+      {
+        "text": " 与 "
+      },
+      {
+        "children": [
+          {
+            "text": "OpenRouter"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openrouter"
+      },
+      {
+        "text": " 先后宣布，"
+      },
+      {
+        "children": [
+          {
+            "text": "MiniMax M4"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/minimax-m-4"
+      },
+      {
+        "text": " 已上线 OpenRouter，并支持视频输入。MiniMax 方面补充，视觉编码器每次对最多八帧采样帧做 cross-frame attention。\n\n据 OpenRouter 介绍，该模型是 MiniMax 的旗舰开放权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，上下文长度 1M，面向复杂软件工程、长时程自主任务、computer use 和专业知识工作等智能体场景。用户可通过 openrouter.ai/minimax/minimax-m4 访问。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-03T20:57:58.286Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-03T18:14:46.000Z",
+    "heat": [
+      {
+        "heat": 9.8,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 19.1,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.5,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.5,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 36.7,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 35.7,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 34.7,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 33.7,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 42.5,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 41.3,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 40.1,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 39,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 37.9,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 36.8,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 35.7,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 34.7,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 33.7,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 32.8,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 31.8,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 30.9,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 30.1,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 29.2,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 28.4,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 27.6,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 26.8,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 26,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 25.3,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 24.6,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 23.9,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 23.2,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 22.5,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 21.9,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 21.2,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 20.6,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 20.1,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 19.5,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 18.9,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 18.4,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 17.9,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 17.4,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 16.9,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 16.4,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 15.9,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 15.5,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 15,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 14.6,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 11.7,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 11.4,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.5,
+        "hour": "2026-12-07T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-07T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.1,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.9,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.7,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.5,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.3,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6.1,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 6,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.2,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.8,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "MiniMax M4 上线 OpenRouter 并支持视频输入",
+    "latestAt": "2026-12-03T20:29:12.000Z",
+    "latestReport": {
+      "id": "sa7x3ajy0luf53t3idq928zru"
+    },
+    "mentions": [
+      {
+        "href": "/topics/minimax",
+        "names": [
+          "MiniMax"
+        ]
+      },
+      {
+        "href": "/topics/openrouter",
+        "names": [
+          "OpenRouter"
+        ]
+      },
+      {
+        "href": "/leaderboard/minimax-m-4",
+        "names": [
+          "MiniMax-M4"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "65becb73-f664-4c4e-88d6-38e30101f14f",
+    "related": [
+      {
+        "publicId": "41007f5e-7f4d-429c-8c88-8005da4a625e",
+        "relation": "related",
+        "title": "MiniMax-M4 上线 Command Code GOAT，规格与开源说法待确认"
+      },
+      {
+        "publicId": "62b82e67-c663-4fe3-9b0c-ea3ba9098a51",
+        "relation": "related",
+        "title": "MiniMax M4 发布：参数口径 3T 与 2.74T 并存"
+      }
+    ],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "jv1v1qbaezsp0pwply2oafj1x",
+        "publishedAt": "2026-12-06T13:46:26.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-recode-china-ai",
+          "name": "Recode China AI"
+        },
+        "summary": "DeepSeek 12 月 3 日发布《系统性风险管理政策》，规定在网络安全、生化威胁、有害操纵和自主失控四类风险达到前沿能力时需额外评估后才开放权重，但约 26 小时内该政策被从官网撤下。",
+        "title": "DeepSeek 撤回安全报告、MiniMax 发布 M4，中国企业转向国产芯片"
+      },
+      {
+        "id": "sa7x3ajy0luf53t3idq928zru",
+        "publishedAt": "2026-12-03T20:29:12.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-minimax",
+          "name": "MiniMax"
+        },
+        "summary": "MiniMax 官方宣布 MiniMax M4 已上线 OpenRouter，并支持视频输入。作者补充说明视觉编码器每次对最多八帧采样帧做 cross-frame attention。引用的 OpenRouter 内容称该模型为旗舰开源权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，上下文 1M，面向复杂软件工程、长程任务、computer use 和专业知识工作等智能体场景。",
+        "title": "MiniMax M4 上线 OpenRouter 并支持视频输入"
+      },
+      {
+        "id": "w6c7a1wqo5z9vob515esib1ic",
+        "publishedAt": "2026-12-03T18:14:46.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openrouter",
+          "name": "OpenRouter"
+        },
+        "summary": "OpenRouter 宣布 MiniMax M4 上线 OpenRouter。模型为 MiniMax 旗舰开放权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，1M 上下文。面向复杂软件工程、长时程自主任务、computer use 和专业知识工作等智能体场景，入口为 https://openrouter.ai/minimax/minimax-m4。",
+        "title": "MiniMax M4 多模态推理模型上线 OpenRouter"
+      }
+    ],
+    "title": "MiniMax M4 多模态模型上线 OpenRouter",
+    "topics": [
+      {
+        "name": "MiniMax",
+        "slug": "minimax"
+      },
+      {
+        "name": "OpenRouter",
+        "slug": "openrouter"
+      },
+      {
+        "name": "多模态",
+        "slug": "multimodal"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "MCP 与工具调用",
+        "slug": "mcp"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "MiniMax M4 多模态模型上线 OpenRouter"
+}

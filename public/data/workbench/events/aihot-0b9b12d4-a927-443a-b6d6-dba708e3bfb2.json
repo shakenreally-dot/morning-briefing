@@ -1,0 +1,569 @@
+{
+  "id": "aihot-0b9b12d4-a927-443a-b6d6-dba708e3bfb2",
+  "overview": "Vercel 以 stealth 预览形式免费上线的 Tinsel Alpha，实为 Meta 的 Muse Ember 1.1。Vercel 称该模型现以 meta/muse-ember-1.1 上线 AI Gateway，12 月 15 日前免费，之后自动转为标准计费；Meta 同时在 Muse Code 和 Meta Model API 开放，免费至 12 月 15 日，之后定价为每百万输入 token 0.07 美元、每百万输出 token 0.35 美元，比 Muse Ember 1.0 低 30%，长提示不额外加价。\n\nMeta 称 Muse Ember 1.1 是其最小、最高效的模型，面向工具调用、编码子任务、路由、信息抽取和长文档解析等重复性任务，每任务成本约为 1.0 的一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 0.077 美元。\n\n隐私支持与早先说法不同：Vercel 最初称 Tinsel Alpha 不支持 Zero Data Retention，新版 Vercel 报道则称 Muse Ember 1.1 支持 Zero Data Retention 和 No Prompt Training，免费期内同样适用。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ytdqaiky99c5e4p01z5z8v2g5",
+      "id": "ytdqaiky99c5e4p01z5z8v2g5",
+      "originalUrl": "https://www.ithome.com/1/038/977.htm",
+      "publishedAt": "2026-12-09T00:27:37.873Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/ytdqaiky99c5e4p01z5z8v2g5",
+      "summary": "Meta 推出专为日常商业任务设计的 AI 模型 Muse Ember 1.1，在处理合同审查、代码编写和智能体支持等工作流上有所改进，能更轻松处理较长输入。该模型已在 Muse Code 和 Meta Model API 上线，输入输出价格比 11 月发布的初始版本降低 30%，12 月 15 日前可免费使用。",
+      "title": "Meta 发布 Muse Ember 1.1 模型：商业任务能力提升，成本降低 30%"
+    },
+    {
+      "articleId": "aihot-item-u9h076qcb2v0mwxdedyo39wms",
+      "id": "u9h076qcb2v0mwxdedyo39wms",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2130414115290239322",
+      "publishedAt": "2026-12-08T21:28:00.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/u9h076qcb2v0mwxdedyo39wms",
+      "summary": "Rohan Paul 转引 Meta 官方公告：Muse Ember 1.1 现已可用，在更低成本下取得更高智能得分，推动 Pareto 前沿外移，一周内在 Meta Model API 免费。价格方面，256K 上下文下每生成 token 成本约等于 1.0 在 48K 时的水平，缓存输入读取降价 50%，新输入和输出 token 降价 30%，并取消长上下文溢价。",
+      "title": "Meta Muse Ember 1.1 发布：智能更高且成本降低 43%，API 免费一周"
+    },
+    {
+      "articleId": "aihot-item-y97af5a4yapz5ntsanrisat48",
+      "id": "y97af5a4yapz5ntsanrisat48",
+      "originalUrl": "https://x.com/arena/status/2130340229139791924",
+      "publishedAt": "2026-12-08T16:34:25.000Z",
+      "sourceName": "Arena",
+      "sourceUrl": "https://aihot.news/items/y97af5a4yapz5ntsanrisat48",
+      "summary": "Meta 发布其最小、最高效模型的更新版 Muse Ember 1.1，官方称在智能体、编码和多模态评测上更强，每任务成本约为 Muse Ember 1.0 的一半，适合作为子智能体配合 Muse Wonder 使用。",
+      "title": "Meta 发布 Muse Ember 1.1，Arena 3D 榜首秀 #22、单任务成本 $0.03"
+    },
+    {
+      "articleId": "aihot-item-ci0gsl7opraheornmn3z8a7dw",
+      "id": "ci0gsl7opraheornmn3z8a7dw",
+      "originalUrl": "https://x.com/AIatMeta/status/2130332900449001661",
+      "publishedAt": "2026-12-08T16:05:17.000Z",
+      "sourceName": "AI at Meta",
+      "sourceUrl": "https://aihot.news/items/ci0gsl7opraheornmn3z8a7dw",
+      "summary": "Meta 发布最小最高效模型 Muse Ember 1.1，在智能体、编程和多模态评测上性能更强，每任务成本约为 Muse Ember 1.0 的一半。它适合作为子智能体，由更大的 Muse Wonder 负责规划、Muse Ember 执行重复任务。",
+      "title": "Meta 发布 Muse Ember 1.1 小模型，成本减半"
+    },
+    {
+      "articleId": "aihot-item-pyc263yu3v4s3427en4oml4ge",
+      "id": "pyc263yu3v4s3427en4oml4ge",
+      "originalUrl": "https://x.com/finkd/status/2130331586524819547",
+      "publishedAt": "2026-12-08T16:00:04.000Z",
+      "sourceName": "Mark Zuckerberg",
+      "sourceUrl": "https://aihot.news/items/pyc263yu3v4s3427en4oml4ge",
+      "summary": "Mark Zuckerberg 宣布 Muse Ember 1.1 现已可用，称其在性价比上推进 Pareto 前沿，未来一周在 Meta Model API 上免费。他转发的原发布称 Muse Ember 是其最小的模型，面向 Agent 全天重复的 token 密集任务，如工具调用、编码子任务、路由、信息抽取和长文档解析，已在 Meta Model API 和 Muse Code 中开放。",
+      "title": "Meta 发布 Muse Ember 1.1，Meta Model API 限时免费一周"
+    },
+    {
+      "articleId": "aihot-item-t4ph7ttikklrnxeku0mdrsh6q",
+      "id": "t4ph7ttikklrnxeku0mdrsh6q",
+      "originalUrl": "https://research.meta.ai/blog/muse-ember-1-1",
+      "publishedAt": "2026-12-08T07:00:00.000Z",
+      "sourceName": "Meta AI：Research Blog",
+      "sourceUrl": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q",
+      "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。",
+      "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
+    },
+    {
+      "articleId": "aihot-item-y2wijvmjz6dy7o2op2ux06jdk",
+      "id": "y2wijvmjz6dy7o2op2ux06jdk",
+      "originalUrl": "https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sourceName": "Vercel AI 动态",
+      "sourceUrl": "https://aihot.news/items/y2wijvmjz6dy7o2op2ux06jdk",
+      "summary": "Meta 的 Muse Ember 1.1（此前以 stealth/tinsel-alpha 形式提供）现已上线 Vercel AI Gateway，模型名 meta/muse-ember-1.1，12 月 15 日（周二）前免费，之后自动转为标准计费。",
+      "title": "Muse Ember 1.1 上线 Vercel AI Gateway，12 月 15 日前免费"
+    },
+    {
+      "articleId": "aihot-item-wxsf83rd7ytkiktlodhvx9egr",
+      "id": "wxsf83rd7ytkiktlodhvx9egr",
+      "originalUrl": "https://vercel.com/changelog/tinsel-alpha-is-now-available-in-stealth-for-free-on-ai-gateway",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "sourceName": "Vercel AI 动态",
+      "sourceUrl": "https://aihot.news/items/wxsf83rd7ytkiktlodhvx9egr",
+      "summary": "Tinsel Alpha 现已在 AI Gateway 上线 stealth 预览，预览期免费使用。这是一款面向可扩展编码与智能体工作流的小型模型，侧重重复性编码子任务和工具调用，同时支持文档摘要与信息提取，但不支持 Zero Data Retention。",
+      "title": "Tinsel Alpha 以 stealth 预览形式免费上线 AI Gateway"
+    }
+  ],
+  "sourceObservedAt": 1796797713.450416,
+  "sourceUrl": "https://aihot.news/story/0b9b12d4-a927-443a-b6d6-dba708e3bfb2",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fgWcDOvQ0DhA",
+        "firstReportAt": "2026-12-08T07:00:00.000Z",
+        "reportCount": 6,
+        "representative": {
+          "id": "t4ph7ttikklrnxeku0mdrsh6q",
+          "publishedAt": "2026-12-08T07:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-meta-research",
+            "name": "Meta AI：Research Blog"
+          },
+          "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。",
+          "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
+        },
+        "title": "Meta 发布 Muse Ember 1.1 模型"
+      },
+      {
+        "factId": "f9rMZJt44YHY",
+        "firstReportAt": "2026-12-08T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "y2wijvmjz6dy7o2op2ux06jdk",
+          "publishedAt": "2026-12-08T00:00:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "rss-vercel-ai-blog",
+            "name": "Vercel AI 动态"
+          },
+          "summary": "Meta 的 Muse Ember 1.1（此前以 stealth/tinsel-alpha 形式提供）现已上线 Vercel AI Gateway，模型名 meta/muse-ember-1.1，12 月 15 日（周二）前免费，之后自动转为标准计费。",
+          "title": "Muse Ember 1.1 上线 Vercel AI Gateway，12 月 15 日前免费"
+        },
+        "title": "Muse Ember 1.1 在 AI Gateway 免费上线"
+      },
+      {
+        "factId": "fUUKnQB6Fqw4",
+        "firstReportAt": "2026-12-04T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "wxsf83rd7ytkiktlodhvx9egr",
+          "publishedAt": "2026-12-04T00:00:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "rss-vercel-ai-blog",
+            "name": "Vercel AI 动态"
+          },
+          "summary": "Tinsel Alpha 现已在 AI Gateway 上线 stealth 预览，预览期免费使用。这是一款面向可扩展编码与智能体工作流的小型模型，侧重重复性编码子任务和工具调用，同时支持文档摘要与信息提取，但不支持 Zero Data Retention。",
+          "title": "Tinsel Alpha 以 stealth 预览形式免费上线 AI Gateway"
+        },
+        "title": "Tinsel Alpha模型在AI Gateway开启免费预览"
+      }
+    ],
+    "digest": "Vercel 以 stealth 预览形式免费上线的 Tinsel Alpha，实为 Meta 的 Muse Ember 1.1。Vercel 称该模型现以 meta/muse-ember-1.1 上线 AI Gateway，12 月 15 日前免费，之后自动转为标准计费；Meta 同时在 Muse Code 和 Meta Model API 开放，免费至 12 月 15 日，之后定价为每百万输入 token 0.07 美元、每百万输出 token 0.35 美元，比 Muse Ember 1.0 低 30%，长提示不额外加价。\n\nMeta 称 Muse Ember 1.1 是其最小、最高效的模型，面向工具调用、编码子任务、路由、信息抽取和长文档解析等重复性任务，每任务成本约为 1.0 的一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 0.077 美元。\n\n隐私支持与早先说法不同：Vercel 最初称 Tinsel Alpha 不支持 Zero Data Retention，新版 Vercel 报道则称 Muse Ember 1.1 支持 Zero Data Retention 和 No Prompt Training，免费期内同样适用。",
+    "digestInline": [
+      {
+        "text": "Vercel 以 stealth 预览形式免费上线的 Tinsel Alpha，实为 "
+      },
+      {
+        "children": [
+          {
+            "text": "Meta"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/meta"
+      },
+      {
+        "text": " 的 "
+      },
+      {
+        "children": [
+          {
+            "text": "Muse Ember 1.1"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/muse-ember-1-1"
+      },
+      {
+        "text": "。Vercel 称该模型现以 meta/muse-ember-1.1 上线 AI Gateway，12 月 15 日前免费，之后自动转为标准计费；Meta 同时在 Muse Code 和 Meta Model API 开放，免费至 12 月 15 日，之后定价为每百万输入 token 0.07 美元、每百万输出 token 0.35 美元，比 Muse Ember 1.0 低 30%，长提示不额外加价。\n\nMeta 称 Muse Ember 1.1 是其最小、最高效的模型，面向工具调用、编码子任务、路由、信息抽取和长文档解析等重复性任务，每任务成本约为 1.0 的一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 0.077 美元。\n\n隐私支持与早先说法不同：Vercel 最初称 Tinsel Alpha 不支持 Zero Data Retention，新版 Vercel 报道则称 Muse Ember 1.1 支持 Zero Data Retention 和 No Prompt Training，免费期内同样适用。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-09T00:51:51.700Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-04T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 4.5,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 143.6,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 139.5,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 135.5,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 15
+      },
+      {
+        "heat": 141.5,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 137.4,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 143.4,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 139.3,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 145.3,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 18
+      },
+      {
+        "heat": 160.9,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 156.3,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 151.8,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 147.5,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 146.3,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 142.2,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 20
+      }
+    ],
+    "latest": "Meta 发布 Muse Ember 1.1 模型：商业任务能力提升，成本降低 30%",
+    "latestAt": "2026-12-09T00:27:37.873Z",
+    "latestReport": {
+      "id": "ytdqaiky99c5e4p01z5z8v2g5"
+    },
+    "mentions": [
+      {
+        "href": "/topics/meta",
+        "names": [
+          "Meta"
+        ]
+      },
+      {
+        "href": "/leaderboard/muse-ember-1-1",
+        "names": [
+          "Muse Ember 1.1"
+        ]
+      },
+      {
+        "href": "/leaderboard/muse-ember",
+        "names": [
+          "Muse Ember"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "t4ph7ttikklrnxeku0mdrsh6q",
+        "publishedAt": "2026-12-08T07:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-meta-research",
+          "name": "Meta AI：Research Blog"
+        },
+        "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。",
+        "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
+      },
+      {
+        "id": "y2wijvmjz6dy7o2op2ux06jdk",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "Meta 的 Muse Ember 1.1（此前以 stealth/tinsel-alpha 形式提供）现已上线 Vercel AI Gateway，模型名 meta/muse-ember-1.1，12 月 15 日（周二）前免费，之后自动转为标准计费。",
+        "title": "Muse Ember 1.1 上线 Vercel AI Gateway，12 月 15 日前免费"
+      },
+      {
+        "id": "wxsf83rd7ytkiktlodhvx9egr",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "Tinsel Alpha 现已在 AI Gateway 上线 stealth 预览，预览期免费使用。这是一款面向可扩展编码与智能体工作流的小型模型，侧重重复性编码子任务和工具调用，同时支持文档摘要与信息提取，但不支持 Zero Data Retention。",
+        "title": "Tinsel Alpha 以 stealth 预览形式免费上线 AI Gateway"
+      }
+    ],
+    "publicId": "0b9b12d4-a927-443a-b6d6-dba708e3bfb2",
+    "related": [
+      {
+        "publicId": "5b7bdfd9-0407-4b33-8041-e2ccefed66b9",
+        "relation": "related",
+        "title": "Meta 发布 Muse Ember 1.1，成本约降一半"
+      },
+      {
+        "publicId": "d17a13cf-3149-4e37-9021-17b2d3a14a80",
+        "relation": "related",
+        "title": "OpenCode上线Meta Muse Ember 1.1模型"
+      },
+      {
+        "publicId": "b7df7c61-0ce6-468f-bc53-766e60e027b9",
+        "relation": "related",
+        "title": "Arena公布Muse Ember 1.1的3D生成及WebDev评分"
+      }
+    ],
+    "reportCount": 8,
+    "sourceCount": 7,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ytdqaiky99c5e4p01z5z8v2g5",
+        "publishedAt": "2026-12-09T00:27:37.873Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "Meta 推出专为日常商业任务设计的 AI 模型 Muse Ember 1.1，在处理合同审查、代码编写和智能体支持等工作流上有所改进，能更轻松处理较长输入。该模型已在 Muse Code 和 Meta Model API 上线，输入输出价格比 11 月发布的初始版本降低 30%，12 月 15 日前可免费使用。",
+        "title": "Meta 发布 Muse Ember 1.1 模型：商业任务能力提升，成本降低 30%"
+      },
+      {
+        "id": "u9h076qcb2v0mwxdedyo39wms",
+        "publishedAt": "2026-12-08T21:28:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Rohan Paul 转引 Meta 官方公告：Muse Ember 1.1 现已可用，在更低成本下取得更高智能得分，推动 Pareto 前沿外移，一周内在 Meta Model API 免费。价格方面，256K 上下文下每生成 token 成本约等于 1.0 在 48K 时的水平，缓存输入读取降价 50%，新输入和输出 token 降价 30%，并取消长上下文溢价。",
+        "title": "Meta Muse Ember 1.1 发布：智能更高且成本降低 43%，API 免费一周"
+      },
+      {
+        "id": "y97af5a4yapz5ntsanrisat48",
+        "publishedAt": "2026-12-08T16:34:25.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-lmarenaai",
+          "name": "Arena"
+        },
+        "summary": "Meta 发布其最小、最高效模型的更新版 Muse Ember 1.1，官方称在智能体、编码和多模态评测上更强，每任务成本约为 Muse Ember 1.0 的一半，适合作为子智能体配合 Muse Wonder 使用。",
+        "title": "Meta 发布 Muse Ember 1.1，Arena 3D 榜首秀 #22、单任务成本 $0.03"
+      },
+      {
+        "id": "ci0gsl7opraheornmn3z8a7dw",
+        "publishedAt": "2026-12-08T16:05:17.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-meta-ai",
+          "name": "AI at Meta"
+        },
+        "summary": "Meta 发布最小最高效模型 Muse Ember 1.1，在智能体、编程和多模态评测上性能更强，每任务成本约为 Muse Ember 1.0 的一半。它适合作为子智能体，由更大的 Muse Wonder 负责规划、Muse Ember 执行重复任务。",
+        "title": "Meta 发布 Muse Ember 1.1 小模型，成本减半"
+      },
+      {
+        "id": "pyc263yu3v4s3427en4oml4ge",
+        "publishedAt": "2026-12-08T16:00:04.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-finkd",
+          "name": "Mark Zuckerberg"
+        },
+        "summary": "Mark Zuckerberg 宣布 Muse Ember 1.1 现已可用，称其在性价比上推进 Pareto 前沿，未来一周在 Meta Model API 上免费。他转发的原发布称 Muse Ember 是其最小的模型，面向 Agent 全天重复的 token 密集任务，如工具调用、编码子任务、路由、信息抽取和长文档解析，已在 Meta Model API 和 Muse Code 中开放。",
+        "title": "Meta 发布 Muse Ember 1.1，Meta Model API 限时免费一周"
+      },
+      {
+        "id": "t4ph7ttikklrnxeku0mdrsh6q",
+        "publishedAt": "2026-12-08T07:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-meta-research",
+          "name": "Meta AI：Research Blog"
+        },
+        "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。",
+        "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
+      },
+      {
+        "id": "y2wijvmjz6dy7o2op2ux06jdk",
+        "publishedAt": "2026-12-08T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "Meta 的 Muse Ember 1.1（此前以 stealth/tinsel-alpha 形式提供）现已上线 Vercel AI Gateway，模型名 meta/muse-ember-1.1，12 月 15 日（周二）前免费，之后自动转为标准计费。",
+        "title": "Muse Ember 1.1 上线 Vercel AI Gateway，12 月 15 日前免费"
+      },
+      {
+        "id": "wxsf83rd7ytkiktlodhvx9egr",
+        "publishedAt": "2026-12-04T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "Tinsel Alpha 现已在 AI Gateway 上线 stealth 预览，预览期免费使用。这是一款面向可扩展编码与智能体工作流的小型模型，侧重重复性编码子任务和工具调用，同时支持文档摘要与信息提取，但不支持 Zero Data Retention。",
+        "title": "Tinsel Alpha 以 stealth 预览形式免费上线 AI Gateway"
+      }
+    ],
+    "title": "Tinsel Alpha 揭晓为 Meta Muse Ember 1.1",
+    "topics": [
+      {
+        "name": "Meta / Llama",
+        "slug": "meta"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "评测基准",
+        "slug": "benchmarks"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 20,
+      "rank": 3,
+      "recentReports24h": 6
+    }
+  },
+  "title": "Tinsel Alpha 揭晓为 Meta Muse Ember 1.1"
+}

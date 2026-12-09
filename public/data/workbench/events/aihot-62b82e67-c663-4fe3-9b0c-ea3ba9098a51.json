@@ -1,0 +1,1087 @@
+{
+  "id": "aihot-62b82e67-c663-4fe3-9b0c-ea3ba9098a51",
+  "overview": "MiniMax 发布旗舰模型 M4，并已上线 MiniMax Code、MiniMax API、Vercel AI Gateway 和百度智能云词元所模型市场。官方技术报告与博客给出的规格是总参数 2.74 万亿、每 token 激活 660 亿、100 万 token 上下文，原生多模态 MoE；Vercel 上线公告和 IT之家报道则写作总参数 3T，与官方口径不一致。\n\nAPI 定价为每百万输入 token 0.8 美元、输出 3.1 美元、缓存输入 0.05 美元，官方称 100 TPS。开源权重尚未放出：官方称将在内部与第三方安全评估完成后数周内开源，许可证未披露。公开版模型降低了网络安全能力，另设面向受审核机构的 Cyber 版。\n\nArena 公布 M4 以 1194 分位列 Agent Arena Index 开源模型第一并进入帕累托前沿。MiniMax 称其在编码、芯片设计、Computer Use 等任务上处于中国及开源模型智能前沿，并称可在大型代码库中连续数小时推进复杂工程任务；这些均为厂商说法。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ptvp5g5pw93tiempppkpubq5l",
+      "id": "ptvp5g5pw93tiempppkpubq5l",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2129992094152606099",
+      "publishedAt": "2026-12-07T17:31:03.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/ptvp5g5pw93tiempppkpubq5l",
+      "summary": "MiniMax 发布 M4，总参数 2.74T、每 token 激活 66B、1M 上下文窗口，通过 MiniMax Sparse Attention 2（MSA2）与 MFlashKV 把 KV cache 从 HBM 卸载到 SSD。",
+      "title": "MiniMax 发布 M4：2.74T 参数 MoE 模型，KV cache 卸载到 SSD 降低 HBM 依赖"
+    },
+    {
+      "articleId": "aihot-item-jv1v1qbaezsp0pwply2oafj1x",
+      "id": "jv1v1qbaezsp0pwply2oafj1x",
+      "originalUrl": "https://www.recodechinaai.com/p/deepseek-draws-safety-red-lines-minimaxs",
+      "publishedAt": "2026-12-06T13:46:26.000Z",
+      "sourceName": "Recode China AI",
+      "sourceUrl": "https://aihot.news/items/jv1v1qbaezsp0pwply2oafj1x",
+      "summary": "DeepSeek 12 月 3 日发布《系统性风险管理政策》，规定在网络安全、生化威胁、有害操纵和自主失控四类风险达到前沿能力时需额外评估后才开放权重，但约 26 小时内该政策被从官网撤下。",
+      "title": "DeepSeek 撤回安全报告、MiniMax 发布 M4，中国企业转向国产芯片"
+    },
+    {
+      "articleId": "aihot-item-xb05l37fklt2f8rrt4mmujl2z",
+      "id": "xb05l37fklt2f8rrt4mmujl2z",
+      "originalUrl": "https://x.com/arena/status/2129006551189049395",
+      "publishedAt": "2026-12-05T00:14:51.000Z",
+      "sourceName": "Arena",
+      "sourceUrl": "https://aihot.news/items/xb05l37fklt2f8rrt4mmujl2z",
+      "summary": "Arena 本周 Agent Arena Index 迎来新的开源模型第一：MiniMax-M4 以 1194 分位列总榜第 17。",
+      "title": "Arena 周报：开源权重模型 Agent 排名逼近闭源"
+    },
+    {
+      "articleId": "aihot-item-sm2glat3zobhmxyl9zky0864z",
+      "id": "sm2glat3zobhmxyl9zky0864z",
+      "originalUrl": "https://mp.weixin.qq.com/s/-qMo-Qzl9U4tqNAq4FxvqA",
+      "publishedAt": "2026-12-04T14:13:47.000Z",
+      "sourceName": "公众号：百度智能云",
+      "sourceUrl": "https://aihot.news/items/sm2glat3zobhmxyl9zky0864z",
+      "summary": "MiniMax 新一代旗舰模型 MiniMax M4 正式上线词元所模型市场，这是一款原生多模态模型，拥有 2.74 万亿参数、单 Token 激活 660 亿参数，支持百万 Token 上下文。词元所已与 MiniMax 合作提供原厂供应资源，开发者可通过统一 API 两步接入调用。",
+      "title": "MiniMax M4 上线词元所模型市场，2.74 万亿参数原生多模态"
+    },
+    {
+      "articleId": "aihot-item-ggjutsnq1o0mtfu2i441hgt6i",
+      "id": "ggjutsnq1o0mtfu2i441hgt6i",
+      "originalUrl": "https://www.minimax.io/blog/m4",
+      "publishedAt": "2026-12-04T12:00:00.000Z",
+      "sourceName": "MiniMax：Blog",
+      "sourceUrl": "https://aihot.news/items/ggjutsnq1o0mtfu2i441hgt6i",
+      "summary": "MiniMax 发布 MiniMax M4，总参数 2.74 万亿、每 token 激活 660 亿、上下文窗口 100 万 token，官方称其在编码、领域知识、RSI、芯片设计等多个任务上处于中国和开源模型的智能前沿。",
+      "title": "MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文"
+    },
+    {
+      "articleId": "aihot-item-ymyi4kedjud7ia58xc4w3j0ys",
+      "id": "ymyi4kedjud7ia58xc4w3j0ys",
+      "originalUrl": "https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/",
+      "publishedAt": "2026-12-04T05:28:03.000Z",
+      "sourceName": "MarkTechPost",
+      "sourceUrl": "https://aihot.news/items/ymyi4kedjud7ia58xc4w3j0ys",
+      "summary": "MiniMax 发布开源权重 MoE 模型 MiniMax M4，总参数 2.74T、每 token 激活 66B、上下文 1M token，原生多模态。",
+      "title": "MiniMax 发布 2.74T 参数开源权重 MoE 模型 M4，针对有限 HBM 硬件设计"
+    },
+    {
+      "articleId": "aihot-item-em6b1yd61997wqc22emkxgdiw",
+      "id": "em6b1yd61997wqc22emkxgdiw",
+      "originalUrl": "https://x.com/MiniMax_AI/status/2128599744457167252",
+      "publishedAt": "2026-12-03T21:18:21.000Z",
+      "sourceName": "MiniMax",
+      "sourceUrl": "https://aihot.news/items/em6b1yd61997wqc22emkxgdiw",
+      "summary": "M4 已在 @vercel AI Gateway 上线。\n\n在 1M tokens 的上下文下，M4 每次查询从 65,536 个 KV 块中选择 128 个进行稀疏注意力计算。这大约只占上下文的 0.2%，从而减少每个解码步骤的计算量。",
+      "title": "MiniMax M4 上线 Vercel AI Gateway"
+    },
+    {
+      "articleId": "aihot-item-f6i6mdlzgyj5wy8t7rvjlgznc",
+      "id": "f6i6mdlzgyj5wy8t7rvjlgznc",
+      "originalUrl": "https://x.com/arena/status/2128529127036825702",
+      "publishedAt": "2026-12-03T16:37:44.000Z",
+      "sourceName": "Arena",
+      "sourceUrl": "https://aihot.news/items/f6i6mdlzgyj5wy8t7rvjlgznc",
+      "summary": "MiniMax-M4 刚刚登上 Agent Arena 指数中的帕累托前沿！",
+      "title": "MiniMax-M4 登顶 Agent Arena 帕累托前沿"
+    },
+    {
+      "articleId": "aihot-item-saag3o3l8q84bt8oeyx7dmoio",
+      "id": "saag3o3l8q84bt8oeyx7dmoio",
+      "originalUrl": "https://x.com/arena/status/2128512601227452723",
+      "publishedAt": "2026-12-03T15:32:04.000Z",
+      "sourceName": "Arena",
+      "sourceUrl": "https://aihot.news/items/saag3o3l8q84bt8oeyx7dmoio",
+      "summary": "Arena 宣布 MiniMax-M4 以 1194 分成为 Agent Arena Index 开源模型第一，使 MiniMax 成为第一开源实验室。",
+      "title": "MiniMax-M4 以 1194 分登顶 Agent Arena Index 开源模型第一"
+    },
+    {
+      "articleId": "aihot-item-zwx1n950au90kz4icmcb3lixq",
+      "id": "zwx1n950au90kz4icmcb3lixq",
+      "originalUrl": "https://mp.weixin.qq.com/s/W7QO62j4ltKKipv5VIgD9w",
+      "publishedAt": "2026-12-03T15:25:58.000Z",
+      "sourceName": "公众号：MiniMax",
+      "sourceUrl": "https://aihot.news/items/zwx1n950au90kz4icmcb3lixq",
+      "summary": "MiniMax 发布 MiniMax M4，拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文，称其在编程、芯片设计、Computer Use 等任务上处于国内及开源模型智能前沿。",
+      "title": "MiniMax 发布 M4：2.74 万亿参数原生多模态模型"
+    },
+    {
+      "articleId": "aihot-item-jp28qww70zm6cd92jvsxehoz9",
+      "id": "jp28qww70zm6cd92jvsxehoz9",
+      "originalUrl": "https://x.com/MiniMax_AI/status/2128508504067436763",
+      "publishedAt": "2026-12-03T15:15:47.000Z",
+      "sourceName": "MiniMax",
+      "sourceUrl": "https://aihot.news/items/jp28qww70zm6cd92jvsxehoz9",
+      "summary": "MiniMax 发布 MiniMax M4 模型，2.74T 参数、66B 激活、1M 上下文窗口，宣称新架构降低 HBM 依赖，可在多种硬件生态上释放更多算力。定价为 $0.8/M 输入、$3.1/M 输出，100 TPS，能力覆盖软件工程、芯片设计、AI 自我改进和创意工作流等方向，开源权重随后放出。",
+      "title": "MiniMax 发布 M4：2.74T 参数、66B 激活、1M 上下文，开源权重即将放出"
+    },
+    {
+      "articleId": "aihot-item-w8d64c7q1ts379spsjs4fl6v6",
+      "id": "w8d64c7q1ts379spsjs4fl6v6",
+      "originalUrl": "https://www.ithome.com/1/036/619.htm",
+      "publishedAt": "2026-12-03T13:43:02.070Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/w8d64c7q1ts379spsjs4fl6v6",
+      "summary": "MiniMax 发布旗舰模型 M4，首发上线 MiniMax Code。模型拥有 3T 总参数、支持 1M 上下文，经大规模强化学习后长程编码能力提升，官方称可在大型代码库中连续数小时稳定推进复杂工程任务，并提出 Coding to Everything 拓展能力，可将设计稿还原为交互网页、生成 3D 游戏和可编辑三维模型。MiniMax Code 对 M4 原生适配并提升 Token 效率。",
+      "title": "MiniMax 旗舰模型 M4 发布：3T 总参数、1M 上下文，首发上线 MiniMax Code"
+    },
+    {
+      "articleId": "aihot-item-lh39lmgejvzjio6dieq32pkd2",
+      "id": "lh39lmgejvzjio6dieq32pkd2",
+      "originalUrl": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "publishedAt": "2026-12-03T07:05:26.000Z",
+      "sourceName": "MiniMax GitHub",
+      "sourceUrl": "https://aihot.news/items/lh39lmgejvzjio6dieq32pkd2",
+      "summary": "MiniMax 发布开源权重多模态 MoE 模型 MiniMax-M4，总参数 2.74T，每 token 激活 66B，支持 1M token 上下文窗口，权重即将开放。",
+      "title": "MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文"
+    },
+    {
+      "articleId": "aihot-item-nob2e41js4qck22eq9m94dqm4",
+      "id": "nob2e41js4qck22eq9m94dqm4",
+      "originalUrl": "https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sourceName": "Vercel AI 动态",
+      "sourceUrl": "https://aihot.news/items/nob2e41js4qck22eq9m94dqm4",
+      "summary": "MiniMax M4 现已在 Vercel AI Gateway 开放使用，模型名为 minimax/minimax-m4。该模型是 MiniMax 新旗舰，为开源权重多模态推理模型，总参数 3T、仅激活少量参数，支持工具调用、文本和图像输入、1M-token 上下文窗口，推理常开且可调低推理档位降低延迟，新图像编码和注意力设计降低 token 与内存开销。",
+      "title": "MiniMax M4 旗舰模型上线 Vercel AI Gateway"
+    }
+  ],
+  "sourceObservedAt": 1796797731.3277106,
+  "sourceUrl": "https://aihot.news/story/62b82e67-c663-4fe3-9b0c-ea3ba9098a51",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fGm_Ji-NUjpE",
+        "firstReportAt": "2026-12-03T15:32:04.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "f6i6mdlzgyj5wy8t7rvjlgznc",
+          "publishedAt": "2026-12-03T16:37:44.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-lmarenaai",
+            "name": "Arena"
+          },
+          "summary": "MiniMax-M4 刚刚登上 Agent Arena 指数中的帕累托前沿！",
+          "title": "MiniMax-M4 登顶 Agent Arena 帕累托前沿"
+        },
+        "title": "Arena公布MiniMax-M4在Agent Arena Index中排名第一"
+      },
+      {
+        "factId": "fZcvnL4L9VPQ",
+        "firstReportAt": "2026-12-03T13:43:02.070Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "w8d64c7q1ts379spsjs4fl6v6",
+          "publishedAt": "2026-12-03T13:43:02.070Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
+            "name": "IT之家·人工智能"
+          },
+          "summary": "MiniMax 发布旗舰模型 M4，首发上线 MiniMax Code。模型拥有 3T 总参数、支持 1M 上下文，经大规模强化学习后长程编码能力提升，官方称可在大型代码库中连续数小时稳定推进复杂工程任务，并提出 Coding to Everything 拓展能力，可将设计稿还原为交互网页、生成 3D 游戏和可编辑三维模型。MiniMax Code 对 M4 原生适配并提升 Token 效率。",
+          "title": "MiniMax 旗舰模型 M4 发布：3T 总参数、1M 上下文，首发上线 MiniMax Code"
+        },
+        "title": "MiniMax 发布旗舰模型 M4"
+      },
+      {
+        "factId": "fTY6h1_mYO3c",
+        "firstReportAt": "2026-12-03T07:05:26.000Z",
+        "reportCount": 7,
+        "representative": {
+          "id": "ggjutsnq1o0mtfu2i441hgt6i",
+          "publishedAt": "2026-12-04T12:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "web-minimax-news",
+            "name": "MiniMax：Blog"
+          },
+          "summary": "MiniMax 发布 MiniMax M4，总参数 2.74 万亿、每 token 激活 660 亿、上下文窗口 100 万 token，官方称其在编码、领域知识、RSI、芯片设计等多个任务上处于中国和开源模型的智能前沿。",
+          "title": "MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文"
+        },
+        "title": "MiniMax发布M4模型技术报告"
+      },
+      {
+        "factId": "fy8sQ056zNik",
+        "firstReportAt": "2026-12-03T00:00:00.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "nob2e41js4qck22eq9m94dqm4",
+          "publishedAt": "2026-12-03T00:00:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "rss-vercel-ai-blog",
+            "name": "Vercel AI 动态"
+          },
+          "summary": "MiniMax M4 现已在 Vercel AI Gateway 开放使用，模型名为 minimax/minimax-m4。该模型是 MiniMax 新旗舰，为开源权重多模态推理模型，总参数 3T、仅激活少量参数，支持工具调用、文本和图像输入、1M-token 上下文窗口，推理常开且可调低推理档位降低延迟，新图像编码和注意力设计降低 token 与内存开销。",
+          "title": "MiniMax M4 旗舰模型上线 Vercel AI Gateway"
+        },
+        "title": "MiniMax M4 上线 AI Gateway"
+      }
+    ],
+    "digest": "MiniMax 发布旗舰模型 M4，并已上线 MiniMax Code、MiniMax API、Vercel AI Gateway 和百度智能云词元所模型市场。官方技术报告与博客给出的规格是总参数 2.74 万亿、每 token 激活 660 亿、100 万 token 上下文，原生多模态 MoE；Vercel 上线公告和 IT之家报道则写作总参数 3T，与官方口径不一致。\n\nAPI 定价为每百万输入 token 0.8 美元、输出 3.1 美元、缓存输入 0.05 美元，官方称 100 TPS。开源权重尚未放出：官方称将在内部与第三方安全评估完成后数周内开源，许可证未披露。公开版模型降低了网络安全能力，另设面向受审核机构的 Cyber 版。\n\nArena 公布 M4 以 1194 分位列 Agent Arena Index 开源模型第一并进入帕累托前沿。MiniMax 称其在编码、芯片设计、Computer Use 等任务上处于中国及开源模型智能前沿，并称可在大型代码库中连续数小时推进复杂工程任务；这些均为厂商说法。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "MiniMax"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/minimax"
+      },
+      {
+        "text": " 发布旗舰模型 M4，并已上线 MiniMax Code、MiniMax API、Vercel AI Gateway 和百度智能云词元所模型市场。官方技术报告与博客给出的规格是总参数 2.74 万亿、每 token 激活 660 亿、100 万 token 上下文，原生多模态 MoE；Vercel 上线公告和 IT之家报道则写作总参数 3T，与官方口径不一致。\n\nAPI 定价为每百万输入 token 0.8 美元、输出 3.1 美元、缓存输入 0.05 美元，官方称 100 TPS。开源权重尚未放出：官方称将在内部与第三方安全评估完成后数周内开源，许可证未披露。公开版模型降低了网络安全能力，另设面向受审核机构的 Cyber 版。\n\nArena 公布 M4 以 1194 分位列 Agent Arena Index 开源模型第一并进入帕累托前沿。MiniMax 称其在编码、芯片设计、Computer Use 等任务上处于中国及开源模型智能前沿，并称可在大型代码库中连续数小时推进复杂工程任务；这些均为厂商说法。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-07T17:41:50.252Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-03T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 100,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 149.2,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 184.7,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 20
+      },
+      {
+        "heat": 189.2,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 183.8,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 21
+      },
+      {
+        "heat": 188.5,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 183.1,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 179.4,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 22
+      },
+      {
+        "heat": 184.3,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 23
+      },
+      {
+        "heat": 199,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 25
+      },
+      {
+        "heat": 193.3,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 25
+      },
+      {
+        "heat": 187.8,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 25
+      },
+      {
+        "heat": 202.1,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 27
+      },
+      {
+        "heat": 216,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 29
+      },
+      {
+        "heat": 229.5,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 232.8,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 32
+      },
+      {
+        "heat": 255.8,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 262.2,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 254.7,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 247.5,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 240.4,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 237,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 230.3,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 223.7,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 227.1,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 220.7,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 214.4,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 208.3,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 202.4,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 196.6,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 191,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 185.6,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 180.3,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 37
+      },
+      {
+        "heat": 172.6,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 167.7,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 163,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 158.3,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 153.8,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 149.4,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 145.2,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 141,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 36
+      },
+      {
+        "heat": 134.6,
+        "hour": "2026-12-05T08:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 130.7,
+        "hour": "2026-12-05T09:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 127,
+        "hour": "2026-12-05T10:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 123.4,
+        "hour": "2026-12-05T11:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 119.9,
+        "hour": "2026-12-05T12:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 116.5,
+        "hour": "2026-12-05T13:00:00.000Z",
+        "participants": 35
+      },
+      {
+        "heat": 103.3,
+        "hour": "2026-12-05T14:00:00.000Z",
+        "participants": 31
+      },
+      {
+        "heat": 92.9,
+        "hour": "2026-12-05T15:00:00.000Z",
+        "participants": 28
+      },
+      {
+        "heat": 80.4,
+        "hour": "2026-12-05T16:00:00.000Z",
+        "participants": 24
+      },
+      {
+        "heat": 65.8,
+        "hour": "2026-12-05T17:00:00.000Z",
+        "participants": 19
+      },
+      {
+        "heat": 61.5,
+        "hour": "2026-12-05T18:00:00.000Z",
+        "participants": 18
+      },
+      {
+        "heat": 59.7,
+        "hour": "2026-12-05T19:00:00.000Z",
+        "participants": 18
+      },
+      {
+        "heat": 55.5,
+        "hour": "2026-12-05T20:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 54,
+        "hour": "2026-12-05T21:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 52.4,
+        "hour": "2026-12-05T22:00:00.000Z",
+        "participants": 17
+      },
+      {
+        "heat": 48.4,
+        "hour": "2026-12-05T23:00:00.000Z",
+        "participants": 16
+      },
+      {
+        "heat": 42.1,
+        "hour": "2026-12-06T00:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 40.9,
+        "hour": "2026-12-06T01:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 39.7,
+        "hour": "2026-12-06T02:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 33.7,
+        "hour": "2026-12-06T03:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 27.8,
+        "hour": "2026-12-06T04:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 22.1,
+        "hour": "2026-12-06T05:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 19,
+        "hour": "2026-12-06T06:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-06T07:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 5.8,
+        "hour": "2026-12-06T08:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.6,
+        "hour": "2026-12-06T09:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.5,
+        "hour": "2026-12-06T10:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-06T11:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-06T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-06T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-06T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 25.7,
+        "hour": "2026-12-07T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25,
+        "hour": "2026-12-07T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.3,
+        "hour": "2026-12-07T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.6,
+        "hour": "2026-12-07T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.9,
+        "hour": "2026-12-07T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.3,
+        "hour": "2026-12-07T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21.6,
+        "hour": "2026-12-08T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 21,
+        "hour": "2026-12-08T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 20.4,
+        "hour": "2026-12-08T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.8,
+        "hour": "2026-12-08T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 19.3,
+        "hour": "2026-12-08T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.7,
+        "hour": "2026-12-08T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 18.2,
+        "hour": "2026-12-08T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.7,
+        "hour": "2026-12-08T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 17.2,
+        "hour": "2026-12-08T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.7,
+        "hour": "2026-12-08T09:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 16.2,
+        "hour": "2026-12-08T10:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.7,
+        "hour": "2026-12-08T11:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 15.3,
+        "hour": "2026-12-08T12:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.9,
+        "hour": "2026-12-08T13:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14.4,
+        "hour": "2026-12-08T14:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 14,
+        "hour": "2026-12-08T15:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.6,
+        "hour": "2026-12-08T16:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 13.2,
+        "hour": "2026-12-08T17:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.9,
+        "hour": "2026-12-08T18:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.5,
+        "hour": "2026-12-08T19:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 12.1,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.8,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.5,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 11.1,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.3,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 8.1,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.6,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.4,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7.2,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 7,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 2
+      }
+    ],
+    "latest": "MiniMax 发布 M4：2.74T 参数 MoE 模型，KV cache 卸载到 SSD 降低 HBM 依赖",
+    "latestAt": "2026-12-07T17:31:03.000Z",
+    "latestReport": {
+      "id": "ptvp5g5pw93tiempppkpubq5l"
+    },
+    "mentions": [
+      {
+        "href": "/topics/minimax",
+        "names": [
+          "MiniMax"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "ggjutsnq1o0mtfu2i441hgt6i",
+        "publishedAt": "2026-12-04T12:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-minimax-news",
+          "name": "MiniMax：Blog"
+        },
+        "summary": "MiniMax 发布 MiniMax M4，总参数 2.74 万亿、每 token 激活 660 亿、上下文窗口 100 万 token，官方称其在编码、领域知识、RSI、芯片设计等多个任务上处于中国和开源模型的智能前沿。",
+        "title": "MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文"
+      },
+      {
+        "id": "lh39lmgejvzjio6dieq32pkd2",
+        "publishedAt": "2026-12-03T07:05:26.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "json-minimax-github",
+          "name": "MiniMax GitHub"
+        },
+        "summary": "MiniMax 发布开源权重多模态 MoE 模型 MiniMax-M4，总参数 2.74T，每 token 激活 66B，支持 1M token 上下文窗口，权重即将开放。",
+        "title": "MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文"
+      },
+      {
+        "id": "nob2e41js4qck22eq9m94dqm4",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "MiniMax M4 现已在 Vercel AI Gateway 开放使用，模型名为 minimax/minimax-m4。该模型是 MiniMax 新旗舰，为开源权重多模态推理模型，总参数 3T、仅激活少量参数，支持工具调用、文本和图像输入、1M-token 上下文窗口，推理常开且可调低推理档位降低延迟，新图像编码和注意力设计降低 token 与内存开销。",
+        "title": "MiniMax M4 旗舰模型上线 Vercel AI Gateway"
+      }
+    ],
+    "publicId": "62b82e67-c663-4fe3-9b0c-ea3ba9098a51",
+    "related": [
+      {
+        "publicId": "41007f5e-7f4d-429c-8c88-8005da4a625e",
+        "relation": "related",
+        "title": "MiniMax-M4 上线 Command Code GOAT，规格与开源说法待确认"
+      },
+      {
+        "publicId": "80b05e6b-91df-4e59-9242-f968a6dbc5b1",
+        "relation": "related",
+        "title": "MiniMax发布M4：智能指数追平Kimi K3.1 Pro"
+      },
+      {
+        "publicId": "6aee7ad5-bc18-4d79-a78a-03cb81430b61",
+        "relation": "related",
+        "title": "MiniMax闫俊杰称M4重回前沿，内部评分仅50分"
+      },
+      {
+        "publicId": "00823491-6786-4ea8-9d3c-11d3cc4fad6a",
+        "relation": "related",
+        "title": "MiniMax开源MFlashKV：KV缓存卸载SSD，吞吐提升39%"
+      },
+      {
+        "publicId": "65becb73-f664-4c4e-88d6-38e30101f14f",
+        "relation": "related",
+        "title": "MiniMax M4 多模态模型上线 OpenRouter"
+      },
+      {
+        "publicId": "0a74e83d-4568-42e9-b2ca-cce09c91cc14",
+        "relation": "related",
+        "title": "MiniMax M4 上线 OpenCode Go"
+      },
+      {
+        "publicId": "2176c23f-08ad-4c64-b092-f37246243ae4",
+        "relation": "related",
+        "title": "OpenClaw 上线 MiniMax M4 模型"
+      }
+    ],
+    "reportCount": 14,
+    "sourceCount": 11,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ptvp5g5pw93tiempppkpubq5l",
+        "publishedAt": "2026-12-07T17:31:03.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "MiniMax 发布 M4，总参数 2.74T、每 token 激活 66B、1M 上下文窗口，通过 MiniMax Sparse Attention 2（MSA2）与 MFlashKV 把 KV cache 从 HBM 卸载到 SSD。",
+        "title": "MiniMax 发布 M4：2.74T 参数 MoE 模型，KV cache 卸载到 SSD 降低 HBM 依赖"
+      },
+      {
+        "id": "jv1v1qbaezsp0pwply2oafj1x",
+        "publishedAt": "2026-12-06T13:46:26.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-recode-china-ai",
+          "name": "Recode China AI"
+        },
+        "summary": "DeepSeek 12 月 3 日发布《系统性风险管理政策》，规定在网络安全、生化威胁、有害操纵和自主失控四类风险达到前沿能力时需额外评估后才开放权重，但约 26 小时内该政策被从官网撤下。",
+        "title": "DeepSeek 撤回安全报告、MiniMax 发布 M4，中国企业转向国产芯片"
+      },
+      {
+        "id": "xb05l37fklt2f8rrt4mmujl2z",
+        "publishedAt": "2026-12-05T00:14:51.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-lmarenaai",
+          "name": "Arena"
+        },
+        "summary": "Arena 本周 Agent Arena Index 迎来新的开源模型第一：MiniMax-M4 以 1194 分位列总榜第 17。",
+        "title": "Arena 周报：开源权重模型 Agent 排名逼近闭源"
+      },
+      {
+        "id": "sm2glat3zobhmxyl9zky0864z",
+        "publishedAt": "2026-12-04T14:13:47.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-baidu-cloud",
+          "name": "公众号：百度智能云"
+        },
+        "summary": "MiniMax 新一代旗舰模型 MiniMax M4 正式上线词元所模型市场，这是一款原生多模态模型，拥有 2.74 万亿参数、单 Token 激活 660 亿参数，支持百万 Token 上下文。词元所已与 MiniMax 合作提供原厂供应资源，开发者可通过统一 API 两步接入调用。",
+        "title": "MiniMax M4 上线词元所模型市场，2.74 万亿参数原生多模态"
+      },
+      {
+        "id": "ggjutsnq1o0mtfu2i441hgt6i",
+        "publishedAt": "2026-12-04T12:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "web-minimax-news",
+          "name": "MiniMax：Blog"
+        },
+        "summary": "MiniMax 发布 MiniMax M4，总参数 2.74 万亿、每 token 激活 660 亿、上下文窗口 100 万 token，官方称其在编码、领域知识、RSI、芯片设计等多个任务上处于中国和开源模型的智能前沿。",
+        "title": "MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文"
+      },
+      {
+        "id": "ymyi4kedjud7ia58xc4w3j0ys",
+        "publishedAt": "2026-12-04T05:28:03.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-marktechpost",
+          "name": "MarkTechPost"
+        },
+        "summary": "MiniMax 发布开源权重 MoE 模型 MiniMax M4，总参数 2.74T、每 token 激活 66B、上下文 1M token，原生多模态。",
+        "title": "MiniMax 发布 2.74T 参数开源权重 MoE 模型 M4，针对有限 HBM 硬件设计"
+      },
+      {
+        "id": "em6b1yd61997wqc22emkxgdiw",
+        "publishedAt": "2026-12-03T21:18:21.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-minimax",
+          "name": "MiniMax"
+        },
+        "summary": "M4 已在 @vercel AI Gateway 上线。\n\n在 1M tokens 的上下文下，M4 每次查询从 65,536 个 KV 块中选择 128 个进行稀疏注意力计算。这大约只占上下文的 0.2%，从而减少每个解码步骤的计算量。",
+        "title": "MiniMax M4 上线 Vercel AI Gateway"
+      },
+      {
+        "id": "f6i6mdlzgyj5wy8t7rvjlgznc",
+        "publishedAt": "2026-12-03T16:37:44.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-lmarenaai",
+          "name": "Arena"
+        },
+        "summary": "MiniMax-M4 刚刚登上 Agent Arena 指数中的帕累托前沿！",
+        "title": "MiniMax-M4 登顶 Agent Arena 帕累托前沿"
+      },
+      {
+        "id": "saag3o3l8q84bt8oeyx7dmoio",
+        "publishedAt": "2026-12-03T15:32:04.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-lmarenaai",
+          "name": "Arena"
+        },
+        "summary": "Arena 宣布 MiniMax-M4 以 1194 分成为 Agent Arena Index 开源模型第一，使 MiniMax 成为第一开源实验室。",
+        "title": "MiniMax-M4 以 1194 分登顶 Agent Arena Index 开源模型第一"
+      },
+      {
+        "id": "zwx1n950au90kz4icmcb3lixq",
+        "publishedAt": "2026-12-03T15:25:58.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "mp-account-minimax-hailuo",
+          "name": "公众号：MiniMax"
+        },
+        "summary": "MiniMax 发布 MiniMax M4，拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文，称其在编程、芯片设计、Computer Use 等任务上处于国内及开源模型智能前沿。",
+        "title": "MiniMax 发布 M4：2.74 万亿参数原生多模态模型"
+      },
+      {
+        "id": "jp28qww70zm6cd92jvsxehoz9",
+        "publishedAt": "2026-12-03T15:15:47.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-minimax",
+          "name": "MiniMax"
+        },
+        "summary": "MiniMax 发布 MiniMax M4 模型，2.74T 参数、66B 激活、1M 上下文窗口，宣称新架构降低 HBM 依赖，可在多种硬件生态上释放更多算力。定价为 $0.8/M 输入、$3.1/M 输出，100 TPS，能力覆盖软件工程、芯片设计、AI 自我改进和创意工作流等方向，开源权重随后放出。",
+        "title": "MiniMax 发布 M4：2.74T 参数、66B 激活、1M 上下文，开源权重即将放出"
+      },
+      {
+        "id": "w8d64c7q1ts379spsjs4fl6v6",
+        "publishedAt": "2026-12-03T13:43:02.070Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "MiniMax 发布旗舰模型 M4，首发上线 MiniMax Code。模型拥有 3T 总参数、支持 1M 上下文，经大规模强化学习后长程编码能力提升，官方称可在大型代码库中连续数小时稳定推进复杂工程任务，并提出 Coding to Everything 拓展能力，可将设计稿还原为交互网页、生成 3D 游戏和可编辑三维模型。MiniMax Code 对 M4 原生适配并提升 Token 效率。",
+        "title": "MiniMax 旗舰模型 M4 发布：3T 总参数、1M 上下文，首发上线 MiniMax Code"
+      },
+      {
+        "id": "lh39lmgejvzjio6dieq32pkd2",
+        "publishedAt": "2026-12-03T07:05:26.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "json-minimax-github",
+          "name": "MiniMax GitHub"
+        },
+        "summary": "MiniMax 发布开源权重多模态 MoE 模型 MiniMax-M4，总参数 2.74T，每 token 激活 66B，支持 1M token 上下文窗口，权重即将开放。",
+        "title": "MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文"
+      },
+      {
+        "id": "nob2e41js4qck22eq9m94dqm4",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "rss-vercel-ai-blog",
+          "name": "Vercel AI 动态"
+        },
+        "summary": "MiniMax M4 现已在 Vercel AI Gateway 开放使用，模型名为 minimax/minimax-m4。该模型是 MiniMax 新旗舰，为开源权重多模态推理模型，总参数 3T、仅激活少量参数，支持工具调用、文本和图像输入、1M-token 上下文窗口，推理常开且可调低推理档位降低延迟，新图像编码和注意力设计降低 token 与内存开销。",
+        "title": "MiniMax M4 旗舰模型上线 Vercel AI Gateway"
+      }
+    ],
+    "title": "MiniMax M4 发布：参数口径 3T 与 2.74T 并存",
+    "topics": [
+      {
+        "name": "MiniMax",
+        "slug": "minimax"
+      },
+      {
+        "name": "模型发布",
+        "slug": "model-releases"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      },
+      {
+        "name": "多模态",
+        "slug": "multimodal"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 2,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "MiniMax M4 发布：参数口径 3T 与 2.74T 并存"
+}

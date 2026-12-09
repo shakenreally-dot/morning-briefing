@@ -53,7 +53,12 @@ import { DataGraphicCard } from './DataGraphicCard';
 import { ImportanceBadge } from './ImportanceBadge';
 import { EvidenceTimeline } from './EvidenceTimeline';
 import { photosByParagraph, SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
-import { AihotPageReader, OrderedBodyBlocks } from './AihotPageReader';
+import {
+  AihotPageReader,
+  collectBlockImageKeys,
+  isMediaDuplicateOfKeys,
+  OrderedBodyBlocks,
+} from './AihotPageReader';
 
 export type ReadingView = 'paper' | 'saved' | 'archive';
 export type OpenStory = (story: Story, edition: string, update?: boolean) => void;
@@ -553,6 +558,13 @@ export function StoryDetail({
           allEvents={allFeatures}
           onOpenFeature={onOpenFeature ?? (() => {})}
           originalUrl={aihotOriginal}
+          fullTextStatus={readingArticle.fullTextStatus}
+          fullTextReason={readingArticle.fullTextReason}
+          sourceName={readingArticle.sourceName}
+          byline={readingArticle.byline}
+          translationByline={readingArticle.translationByline}
+          supplementBodyBlocks={readingArticle.bodyBlocks}
+          leadMedia={readingArticle.primaryMedia ?? story.media}
         />
 
         <nav className="wb-mobile-reader-tools" aria-label="报道阅读工具">
@@ -579,7 +591,9 @@ export function StoryDetail({
     );
   }
 
-  const mainPhoto = selectEditorialPhoto(story.media, 'detail');
+  const mainPhoto =
+    selectEditorialPhoto(readingArticle?.primaryMedia, 'detail') ??
+    selectEditorialPhoto(story.media, 'detail');
   const research = story.research;
   const researchMeta = story.researchMeta;
   const evidenceUrl = safeLink(research?.evidenceUrl);
@@ -614,19 +628,19 @@ export function StoryDetail({
     : readingArticle?.readingKind || (bodyType === 'limited' || isHumanEdited ? '编订导读' : '记者导读');
   const guideParagraphs = normalizeGuideParagraphs(readingArticle?.guide);
   const guideSources = dedupeWorkbenchSources(readingArticle?.guideSources);
+  const hasLicensedFullText = isLicensed || readingArticle?.fullTextStatus === 'complete';
   const licensedBodyBlocks =
-    isLicensed && Array.isArray(readingArticle?.bodyBlocks) && readingArticle.bodyBlocks.length > 0
+    hasLicensedFullText && Array.isArray(readingArticle?.bodyBlocks) && readingArticle.bodyBlocks.length > 0
       ? readingArticle.bodyBlocks
       : [];
-  const readingParagraphs = isLicensed && licensedBodyBlocks.length === 0
+  const readingParagraphs = hasLicensedFullText && licensedBodyBlocks.length === 0
     ? normalizeReadingParagraphs(readingArticle?.paragraphs)
     : [];
   const effectiveCompiledParagraphs = readingParagraphs;
   const coverInBodyBlocks =
-    Boolean(mainPhoto?.src) &&
-    licensedBodyBlocks.some(
-      (b) => b.kind === 'image' && (b.photo?.src || b.photo?.url) === mainPhoto?.src,
-    );
+    Boolean(mainPhoto) &&
+    licensedBodyBlocks.length > 0 &&
+    isMediaDuplicateOfKeys(mainPhoto, collectBlockImageKeys(licensedBodyBlocks));
 
   // For brief / historical synthesis / limited / missing reading articles:
   // Never project synthesis paragraphs as a second body or republish full crawled third-party text.

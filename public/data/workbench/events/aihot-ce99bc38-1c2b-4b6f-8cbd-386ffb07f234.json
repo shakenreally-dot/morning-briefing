@@ -1,0 +1,212 @@
+{
+  "id": "aihot-ce99bc38-1c2b-4b6f-8cbd-386ffb07f234",
+  "overview": "OpenRouter 用 20 个技能库在 Claude Sonnet 5.5、GPT-6 Luna 和 DeepSeek V4.1 Flash 上测试 Claude Skills 的按需加载机制，180 次运行中，按需加载比把全部技能放进 system prompt 减少 91% 到 94% 输入 token。\n\nOpenRouter 同时说明了使用条件：在 Claude Code 中，可在技能 frontmatter 加 disable-model-invocation: true 把某个技能移出该加载阶段；自定义技能需要开启代码执行。\n\n该测试覆盖三种模型和三种加载方式（无技能、全量放入提示、按需加载），结论仅针对这一技能库与模型组合下的输入 token 消耗。",
+  "reports": [
+    {
+      "articleId": "aihot-item-blpi5hbslnf3730uzue2zkhhi",
+      "id": "blpi5hbslnf3730uzue2zkhhi",
+      "originalUrl": "https://openrouter.ai/blog/insights/what-are-claude-skills/",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "sourceName": "OpenRouter：Announcements",
+      "sourceUrl": "https://aihot.news/items/blpi5hbslnf3730uzue2zkhhi",
+      "summary": "OpenRouter 用 20 个技能库在 Claude Sonnet 5.5、GPT-6 Luna 和 DeepSeek V4.1 Flash 上测试 Claude Skills 的按需加载机制，180 次运行中按需加载比把全部技能放进 system prompt 减少 91% 到 94% 输入 token。",
+      "title": "OpenRouter 实测 Claude Skills：按需加载如何在三个阶段节省 token"
+    }
+  ],
+  "sourceObservedAt": 1796797623.4679542,
+  "sourceUrl": "https://aihot.news/story/ce99bc38-1c2b-4b6f-8cbd-386ffb07f234",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fsYa_cPkdgfo",
+        "firstReportAt": "2026-12-09T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "blpi5hbslnf3730uzue2zkhhi",
+          "publishedAt": "2026-12-09T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-openrouter-announcements",
+            "name": "OpenRouter：Announcements"
+          },
+          "summary": "OpenRouter 用 20 个技能库在 Claude Sonnet 5.5、GPT-6 Luna 和 DeepSeek V4.1 Flash 上测试 Claude Skills 的按需加载机制，180 次运行中按需加载比把全部技能放进 system prompt 减少 91% 到 94% 输入 token。",
+          "title": "OpenRouter 实测 Claude Skills：按需加载如何在三个阶段节省 token"
+        },
+        "title": "OpenRouter发布Claude Skills机制详解与跨模型测试指南"
+      }
+    ],
+    "digest": "OpenRouter 用 20 个技能库在 Claude Sonnet 5.5、GPT-6 Luna 和 DeepSeek V4.1 Flash 上测试 Claude Skills 的按需加载机制，180 次运行中，按需加载比把全部技能放进 system prompt 减少 91% 到 94% 输入 token。\n\nOpenRouter 同时说明了使用条件：在 Claude Code 中，可在技能 frontmatter 加 disable-model-invocation: true 把某个技能移出该加载阶段；自定义技能需要开启代码执行。\n\n该测试覆盖三种模型和三种加载方式（无技能、全量放入提示、按需加载），结论仅针对这一技能库与模型组合下的输入 token 消耗。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "OpenRouter"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openrouter"
+      },
+      {
+        "text": " 用 20 个技能库在 "
+      },
+      {
+        "children": [
+          {
+            "text": "Claude Sonnet 5.5"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/claude-sonnet-5-5"
+      },
+      {
+        "text": "、"
+      },
+      {
+        "children": [
+          {
+            "text": "GPT-6 Luna"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/gpt-6-luna"
+      },
+      {
+        "text": " 和 DeepSeek V4.1 Flash 上测试 Claude Skills 的按需加载机制，180 次运行中，按需加载比把全部技能放进 system prompt 减少 91% 到 94% 输入 token。\n\nOpenRouter 同时说明了使用条件：在 Claude Code 中，可在技能 frontmatter 加 disable-model-invocation: true 把某个技能移出该加载阶段；自定义技能需要开启代码执行。\n\n该测试覆盖三种模型和三种加载方式（无技能、全量放入提示、按需加载），结论仅针对这一技能库与模型组合下的输入 token 消耗。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-09T00:31:42.375Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-09T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 9.7,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "OpenRouter 实测 Claude Skills：按需加载如何在三个阶段节省 token",
+    "latestAt": "2026-12-09T00:00:00.000Z",
+    "latestReport": {
+      "id": "blpi5hbslnf3730uzue2zkhhi"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openrouter",
+        "names": [
+          "OpenRouter"
+        ]
+      },
+      {
+        "href": "/leaderboard/claude-sonnet-5-5",
+        "names": [
+          "Claude Sonnet 5.5"
+        ]
+      },
+      {
+        "href": "/leaderboard/gpt-6-luna",
+        "names": [
+          "GPT-6 Luna"
+        ]
+      },
+      {
+        "href": "/leaderboard/deepseek-v-4-1-flash",
+        "names": [
+          "DeepSeek V4.1 Flash"
+        ]
+      },
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "blpi5hbslnf3730uzue2zkhhi",
+        "publishedAt": "2026-12-09T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openrouter-announcements",
+          "name": "OpenRouter：Announcements"
+        },
+        "summary": "OpenRouter 用 20 个技能库在 Claude Sonnet 5.5、GPT-6 Luna 和 DeepSeek V4.1 Flash 上测试 Claude Skills 的按需加载机制，180 次运行中按需加载比把全部技能放进 system prompt 减少 91% 到 94% 输入 token。",
+        "title": "OpenRouter 实测 Claude Skills：按需加载如何在三个阶段节省 token"
+      }
+    ],
+    "publicId": "ce99bc38-1c2b-4b6f-8cbd-386ffb07f234",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "blpi5hbslnf3730uzue2zkhhi",
+        "publishedAt": "2026-12-09T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-openrouter-announcements",
+          "name": "OpenRouter：Announcements"
+        },
+        "summary": "OpenRouter 用 20 个技能库在 Claude Sonnet 5.5、GPT-6 Luna 和 DeepSeek V4.1 Flash 上测试 Claude Skills 的按需加载机制，180 次运行中按需加载比把全部技能放进 system prompt 减少 91% 到 94% 输入 token。",
+        "title": "OpenRouter 实测 Claude Skills：按需加载如何在三个阶段节省 token"
+      }
+    ],
+    "title": "OpenRouter实测Claude Skills按需加载省token",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "OpenRouter",
+        "slug": "openrouter"
+      },
+      {
+        "name": "MCP 与工具调用",
+        "slug": "mcp"
+      },
+      {
+        "name": "教程实践",
+        "slug": "tutorials"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "OpenRouter实测Claude Skills按需加载省token"
+}

@@ -50,7 +50,8 @@ class PublicationPhotos(HTMLParser):
         self.figures = []
         self.images = []
         self.figure = None
-        self.caption = False
+        self.caption_target = None
+        self.adjacent_figure = None
         self.content = 0
         self.excluded = 0
         self.paragraph = None
@@ -59,6 +60,9 @@ class PublicationPhotos(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = {key: value or "" for key, value in attrs}
+        if tag == "figcaption":
+            self.caption_target = self.figure or self.adjacent_figure
+        self.adjacent_figure = None
         if tag in {"article", "main"}:
             self.content += 1
         if tag in {"aside", "nav", "footer", "script", "style", "noscript"}:
@@ -78,8 +82,6 @@ class PublicationPhotos(HTMLParser):
         if self.figure:
             if tag in {"img", "source"}:
                 self.figure["images"].append(attrs)
-            elif tag == "figcaption":
-                self.caption = True
             elif tag in {"a", "link"} and (
                 "license" in attrs.get("rel", "").split() or attrs.get("itemprop") == "license"
             ):
@@ -88,8 +90,10 @@ class PublicationPhotos(HTMLParser):
     def handle_data(self, value):
         if self.excluded:
             return
-        if self.caption and self.figure:
-            self.figure["caption"].append(value)
+        if self.caption_target is not None:
+            self.caption_target["caption"].append(value)
+        elif value.strip():
+            self.adjacent_figure = None
         if self.paragraph is not None:
             self.paragraph.append(value)
 
@@ -99,10 +103,13 @@ class PublicationPhotos(HTMLParser):
         if tag in {"aside", "nav", "footer", "script", "style", "noscript"}:
             self.excluded = max(0, self.excluded - 1)
         if tag == "figcaption":
-            self.caption = False
+            self.caption_target = None
         if tag == "figure" and self.figure:
             self.figures.append(self.figure)
+            self.adjacent_figure = self.figure
             self.figure = None
+        else:
+            self.adjacent_figure = None
         if tag == "p" and self.paragraph is not None:
             text = clean_text(" ".join(self.paragraph))
             if len(text) >= 24:
@@ -132,13 +139,12 @@ def image_key(url: str) -> str:
 
 def small_photo(attrs: dict, source: str) -> str:
     options = []
-    for token in (attrs.get("srcset") or attrs.get("data-srcset") or "").split(","):
-        parts = token.split()
-        if len(parts) == 2 and re.fullmatch(r"\d{2,4}w", parts[1]):
-            width = int(parts[1][:-1])
-            url = publisher_photo_url(parts[0], source)
-            if url and 480 <= width <= 1280:
-                options.append((width, url))
+    srcset = attrs.get("srcset") or attrs.get("data-srcset") or ""
+    for match in re.finditer(r"(?:^|,\s*)(\S+)\s+(\d{2,4})w(?:\s*(?=,|$))", srcset):
+        width = int(match[2])
+        url = publisher_photo_url(match[1], source)
+        if url and 480 <= width <= 1280:
+            options.append((width, url))
     if options:
         return min(options, key=lambda option: abs(option[0] - 960))[1]
     return publisher_photo_url(attrs.get("data-src") or attrs.get("src") or "", source)
@@ -195,7 +201,35 @@ def context_conflict(title, description, published):
     return ""
 
 
+STAFF_GRAPHIC = re.compile(r'本站(?:制作|制图|绘制|自制)|自制(?:图表|配图|摘要图)|晨间简报.{0,6}(?:制图|制作)|shakenbench.{0,10}(?:graphic|制图)', re.I)
+
+
+def is_staff_graphic(photo):
+    return bool(photo.get('origin') in {'generated','editorial-graphic','self-produced'} or
+                any(STAFF_GRAPHIC.search(str(photo.get(k) or '')) for k in
+                    ('credit','caption','sourceLocator','rightsLabel','rightsLocator')))
+
+
+def source_photo(story, photo):
+    """Require the artwork's provenance to lead back to a report cited by this story."""
+    from workbench_features import url_key
+    if not isinstance(photo,dict) or is_staff_graphic(photo) or not linked(photo.get('sourceUrl')):
+        return False
+    src=photo.get('src') or ''
+    if not linked(src) and not (src.startswith('./media/news/') and linked(photo.get('imageUrl'))):
+        return False
+    if not all(photo.get(field) for field in ('credit','caption','sourceLocator')):
+        return False
+    refs = [story.get('authority') or {}, *(story.get('sources') or [])]
+    citations = {url_key(ref['url']) for ref in refs if linked(ref.get('url'))}
+    if linked(story.get('originalUrl')):
+        citations.add(url_key(story['originalUrl']))
+    return url_key(photo.get('publisherArticleUrl') or photo['sourceUrl']) in citations
+
+
 def image_evaluation(photo: dict, title: str, *, width=0, height=0, reviewed=False, published=None, context="") -> dict:
+    if is_staff_graphic(photo):
+        return {"relevance":0, "information":0, "quality":0, "placement":"omit", "reason":"日报配图须出自新闻来源渠道。"}
     caption = clean_text(photo.get("caption") or "")
     description = caption + " " + (photo.get("alt") or "")
     if not (linked(photo.get("sourceUrl") or "") and photo.get("credit") and photo.get("sourceLocator") and
@@ -213,7 +247,7 @@ def image_evaluation(photo: dict, title: str, *, width=0, height=0, reviewed=Fal
     matches = topical_terms(title) & topical_terms(description)
     relevance = 2 if reviewed or len(matches) >= 2 else int(bool(matches))
     archive = explicit_archive or bool(re.search(r"总部|portrait|headquarters",visual_context,re.I))
-    informative = bool(re.search(r"图表|同比|营收|利润|走势|发布会|现场|财报|人群|会场|升空|起飞|奠基|动土|演示|chart|revenue|profit|launch|conference|shows|during|passengers|terminal",description,re.I))
+    informative = bool(re.search(r"图表|同比|营收|利润|走势|发布会|现场|财报|人群|会场|观测图像|星云|升空|起飞|奠基|动土|演示|chart|revenue|profit|launch|conference|shows|during|passengers|terminal",description,re.I))
     information = 1 if archive else (2 if informative else int(bool(caption)))
     try:
         width, height = int(width or 0), int(height or 0)
@@ -229,6 +263,10 @@ def image_evaluation(photo: dict, title: str, *, width=0, height=0, reviewed=Fal
 
 def assess_archived_images(story):
     """Apply the same gate to stored images. Old captions that simply repeat an article title cannot prove a scene."""
+    if story.get("media") and not source_photo(story,story["media"]):
+        story.pop("media")
+    if story.get("photos"):
+        story["photos"] = [p for p in story["photos"] if source_photo(story,p)]
     images = [photo for photo in [story.get("media"), *(story.get("photos") or [])] if photo]
     for photo in images:
         original = photo.get("editorialValue") or {}
@@ -236,12 +274,17 @@ def assess_archived_images(story):
         width = photo.get("width") or (800 if original.get("quality") == 2 else 0)
         # A translated headline must not erase a publisher-caption match verified on the original.
         title = photo.get("matchedHeadline") or (story.get("authority") or {}).get("keyword") or story["title"]
-        photo["editorialValue"] = image_evaluation(photo, title, published=story.get("published"), width=width,
+        photo["editorialValue"] = image_evaluation(photo, title, reviewed=photo.get("captionReviewed") is True,
+                                                   published=story.get("published"), width=width,
                                                    height=photo.get("height"))
+    if story.get("media") and story["media"]["editorialValue"]["placement"]=="omit":
+        story.pop("media")
+    if story.get("photos"):
+        story["photos"] = [p for p in story["photos"] if p["editorialValue"]["placement"]!="omit"]
 
 
-def primary_photos(markup: str, source: str, title: str, publisher: str, *, published=None) -> tuple[dict | None, list[dict]]:
-    """Choose expressly published article previews and scoped reusable figures."""
+def primary_photos(markup: str, source: str, title: str, publisher: str, *, published=None, partner=False) -> tuple[dict | None, list[dict]]:
+    """Choose publisher previews and captioned figures covered by a license or source agreement."""
     parsed = PublicationPhotos(markup)
     meta = parsed.meta
     og_src = publisher_photo_url(meta.get("og:image:secure_url") or meta.get("og:image") or "", source)
@@ -252,11 +295,17 @@ def primary_photos(markup: str, source: str, title: str, publisher: str, *, publ
     dimensions = {}
     descriptions = {}
     for figure in parsed.figures:
-        caption = short_caption(" ".join(figure["caption"]))
-        if not caption or NON_PHOTO.search(caption):
+        raw_caption = clean_text(" ".join(figure["caption"]))
+        parts = re.split(r"\bCredits?\s*:\s*", raw_caption, maxsplit=1, flags=re.I)
+        caption_text = parts[0]
+        credit = parts[1] if len(parts) == 2 else ""
+        caption = short_caption(caption_text)
+        if not caption or caption.startswith("©") or NON_PHOTO.search(caption):
             continue
         rights_url = urljoin(source, figure["license"]) if figure["license"] else ""
         rights = reuse_label(rights_url) if linked(rights_url) else ""
+        if partner and not rights:
+            rights_url, rights = source, "来源协议授权"
         for attrs in figure["images"]:
             src = small_photo(attrs, source)
             direct = publisher_photo_url(attrs.get("data-src") or attrs.get("src") or "", source)
@@ -269,7 +318,7 @@ def primary_photos(markup: str, source: str, title: str, publisher: str, *, publ
             if rights:
                 photo = {
                     "kind": "photo", "src": src, "caption": caption, "alt": description,
-                    "credit": attrs.get("data-credit") or publisher, "sourceUrl": source, "sourceLocator": caption[:160],
+                    "credit": credit or attrs.get("data-credit") or publisher, "sourceUrl": source, "sourceLocator": caption_text[:160],
                     "rightsUrl": rights_url, "rightsLabel": rights,
                 }
                 if figure["nearby"]:
@@ -371,13 +420,15 @@ def listed_photos(public: Path = PUBLIC) -> list[dict]:
 def attach_archive_covers(stories: list[dict], public: Path = PUBLIC) -> None:
     """Match a dated, rights-cleared file photo only to its explicitly reviewed subjects."""
     photos = [p for p in listed_photos(public) if p.get("archiveSubjects")]
+    for story in stories:
+        assess_archived_images(story)
     used = {s["media"]["src"] for s in stories if s.get("media")}
     for story in stories:
         if (story.get("media") or {}).get("editorialValue", {}).get("placement") in {"small", "large"}:
             continue
         title = story["title"].casefold()
         for photo in photos:
-            if photo["src"] in used or not any(
+            if not source_photo(story,photo) or photo["src"] in used or not any(
                 subject.casefold() in title if re.search(r"[\u3400-\u9fff]", subject)
                 else re.search(r"\b" + re.escape(subject.casefold()) + r"\b", title)
                 for subject in photo["archiveSubjects"]
@@ -389,7 +440,7 @@ def attach_archive_covers(stories: list[dict], public: Path = PUBLIC) -> None:
             if score["placement"] != "small":
                 continue
             story["media"] = {k: v for k, v in photo.items()
-                              if k not in {"placements", "archiveSubjects", "imageUrl"}}
+                              if k not in {"placements", "archiveSubjects"}}
             story["media"]["editorialValue"] = score
             used.add(photo["src"])
             break

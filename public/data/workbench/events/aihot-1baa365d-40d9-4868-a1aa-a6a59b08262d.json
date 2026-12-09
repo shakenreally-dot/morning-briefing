@@ -1,0 +1,245 @@
+{
+  "id": "aihot-1baa365d-40d9-4868-a1aa-a6a59b08262d",
+  "overview": "Meta 发布 AI 辅助密码分析结果，称在 AEGIS-128L 的弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。\n\nMeta 表示，攻击对象是按密码安全边际评估惯例刻意减少轮数的弱化版本，完整强度的 AEGIS-128L 仍然安全，无需停用。Meta 还称，由于各模型承担不同任务，这不构成对 AI 模型的基准测试。\n\n上述结论来自 Meta 自行发布的研究，尚未见独立验证。",
+  "reports": [
+    {
+      "articleId": "aihot-item-k484dos1zae0nszd44tmmxtjy",
+      "id": "k484dos1zae0nszd44tmmxtjy",
+      "originalUrl": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
+      "publishedAt": "2026-12-02T18:00:15.000Z",
+      "sourceName": "Meta Engineering Blog",
+      "sourceUrl": "https://aihot.news/items/k484dos1zae0nszd44tmmxtjy",
+      "summary": "Meta 发布 AI 辅助密码分析结果，在 AEGIS-128L 弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。",
+      "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析"
+    }
+  ],
+  "sourceObservedAt": 1796797715.1523933,
+  "sourceUrl": "https://aihot.news/story/1baa365d-40d9-4868-a1aa-a6a59b08262d",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f0C2f8kCpGto",
+        "firstReportAt": "2026-12-02T18:00:15.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "k484dos1zae0nszd44tmmxtjy",
+          "publishedAt": "2026-12-02T18:00:15.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-meta-engineering",
+            "name": "Meta Engineering Blog"
+          },
+          "summary": "Meta 发布 AI 辅助密码分析结果，在 AEGIS-128L 弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。",
+          "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析"
+        },
+        "title": "Meta发布AI辅助密码分析AEGIS-128L的研究成果"
+      }
+    ],
+    "digest": "Meta 发布 AI 辅助密码分析结果，称在 AEGIS-128L 的弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。\n\nMeta 表示，攻击对象是按密码安全边际评估惯例刻意减少轮数的弱化版本，完整强度的 AEGIS-128L 仍然安全，无需停用。Meta 还称，由于各模型承担不同任务，这不构成对 AI 模型的基准测试。\n\n上述结论来自 Meta 自行发布的研究，尚未见独立验证。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "Meta"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/meta"
+      },
+      {
+        "text": " 发布 AI 辅助密码分析结果，称在 AEGIS-128L 的弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。\n\nMeta 表示，攻击对象是按密码安全边际评估惯例刻意减少轮数的弱化版本，完整强度的 AEGIS-128L 仍然安全，无需停用。Meta 还称，由于各模型承担不同任务，这不构成对 AI 模型的基准测试。\n\n上述结论来自 Meta 自行发布的研究，尚未见独立验证。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-03T19:28:16.065Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-02T18:00:15.000Z",
+    "heat": [
+      {
+        "heat": 4.7,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析",
+    "latestAt": "2026-12-02T18:00:15.000Z",
+    "latestReport": {
+      "id": "k484dos1zae0nszd44tmmxtjy"
+    },
+    "mentions": [
+      {
+        "href": "/topics/meta",
+        "names": [
+          "Meta"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "k484dos1zae0nszd44tmmxtjy",
+        "publishedAt": "2026-12-02T18:00:15.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-meta-engineering",
+          "name": "Meta Engineering Blog"
+        },
+        "summary": "Meta 发布 AI 辅助密码分析结果，在 AEGIS-128L 弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。",
+        "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析"
+      }
+    ],
+    "publicId": "1baa365d-40d9-4868-a1aa-a6a59b08262d",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "settled",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "k484dos1zae0nszd44tmmxtjy",
+        "publishedAt": "2026-12-02T18:00:15.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-meta-engineering",
+          "name": "Meta Engineering Blog"
+        },
+        "summary": "Meta 发布 AI 辅助密码分析结果，在 AEGIS-128L 弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。",
+        "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析"
+      }
+    ],
+    "title": "Meta用AI推进AEGIS-128L弱化版密码分析",
+    "topics": [
+      {
+        "name": "Meta / Llama",
+        "slug": "meta"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 0,
+      "rank": null,
+      "recentReports24h": 0
+    }
+  },
+  "title": "Meta用AI推进AEGIS-128L弱化版密码分析"
+}

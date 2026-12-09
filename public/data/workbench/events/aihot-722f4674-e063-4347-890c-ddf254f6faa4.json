@@ -1,0 +1,320 @@
+{
+  "id": "aihot-722f4674-e063-4347-890c-ddf254f6faa4",
+  "overview": "苹果机器学习研究团队发布 FastFrames 系列自回归视频扩散模型，称其在不牺牲生成质量的前提下实现交互级延迟。团队称，VAE 解码和 KV cache 更新等通常被视为固定实现的环节占端到端推理延迟一半以上，用轻量替代方案替换这些环节可降低延迟。\n\n该模型家族包含 140 亿参数的 FastFrames-L 和 13 亿参数的 FastFrames-S，能以 480p 分辨率生成支持实时交互的视频。苹果已在 GitHub 和 Hugging Face 分别公开源代码和模型权重，具备相应硬件条件的人可自行运行体验。上述延迟与质量效果均为研究团队在论文中的说法。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ckrsz4254dekodsvrvtp5gdmo",
+      "id": "ckrsz4254dekodsvrvtp5gdmo",
+      "originalUrl": "https://www.ithome.com/1/038/969.htm",
+      "publishedAt": "2026-12-08T23:56:07.627Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/ckrsz4254dekodsvrvtp5gdmo",
+      "summary": "苹果研究人员在论文《FastFrames: Video Generation at Interactive Latency》中发布交互级延迟视频生成模型家族，包含 140 亿参数的 FastFrames-L 和 13 亿参数的 FastFrames-S，能以 480p 分辨率生成支持实时交互的视频。",
+      "title": "苹果研究团队发布 FastFrames 交互级延迟视频生成模型并开源"
+    },
+    {
+      "articleId": "aihot-item-l1hqmz7nuxxq8l3uj5v269hbx",
+      "id": "l1hqmz7nuxxq8l3uj5v269hbx",
+      "originalUrl": "https://machinelearning.apple.com/research/fastframes-video-generation",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sourceName": "Apple Machine Learning Research",
+      "sourceUrl": "https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx",
+      "summary": "Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。",
+      "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟"
+    }
+  ],
+  "sourceObservedAt": 1796797736.7394023,
+  "sourceUrl": "https://aihot.news/story/722f4674-e063-4347-890c-ddf254f6faa4",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fDbHRrs36pkE",
+        "firstReportAt": "2026-12-03T00:00:00.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "l1hqmz7nuxxq8l3uj5v269hbx",
+          "publishedAt": "2026-12-03T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "id": "rss-apple-ml-research",
+            "name": "Apple Machine Learning Research"
+          },
+          "summary": "Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。",
+          "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟"
+        },
+        "title": "Apple发布FastFrames交互式视频生成模型"
+      }
+    ],
+    "digest": "苹果机器学习研究团队发布 FastFrames 系列自回归视频扩散模型，称其在不牺牲生成质量的前提下实现交互级延迟。团队称，VAE 解码和 KV cache 更新等通常被视为固定实现的环节占端到端推理延迟一半以上，用轻量替代方案替换这些环节可降低延迟。\n\n该模型家族包含 140 亿参数的 FastFrames-L 和 13 亿参数的 FastFrames-S，能以 480p 分辨率生成支持实时交互的视频。苹果已在 GitHub 和 Hugging Face 分别公开源代码和模型权重，具备相应硬件条件的人可自行运行体验。上述延迟与质量效果均为研究团队在论文中的说法。",
+    "digestInline": [
+      {
+        "text": "苹果机器学习研究团队发布 FastFrames 系列自回归视频扩散模型，称其在不牺牲生成质量的前提下实现交互级延迟。团队称，VAE 解码和 KV cache 更新等通常被视为固定实现的环节占端到端推理延迟一半以上，用轻量替代方案替换这些环节可降低延迟。\n\n该模型家族包含 140 亿参数的 FastFrames-L 和 13 亿参数的 FastFrames-S，能以 480p 分辨率生成支持实时交互的视频。苹果已在 GitHub 和 "
+      },
+      {
+        "children": [
+          {
+            "text": "Hugging Face"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/hugging-face"
+      },
+      {
+        "text": " 分别公开源代码和模型权重，具备相应硬件条件的人可自行运行体验。上述延迟与质量效果均为研究团队在论文中的说法。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-09T00:14:00.496Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-03T00:00:00.000Z",
+    "heat": [
+      {
+        "heat": 5.5,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.3,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5.1,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 5,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.9,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.7,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.6,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.5,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.3,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.2,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4.1,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 4,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.9,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.7,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.6,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.5,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.4,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 19.4,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.8,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 18.3,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.8,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 17.3,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 2
+      },
+      {
+        "heat": 16.8,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 2
+      }
+    ],
+    "latest": "苹果研究团队发布 FastFrames 交互级延迟视频生成模型并开源",
+    "latestAt": "2026-12-08T23:56:07.627Z",
+    "latestReport": {
+      "id": "ckrsz4254dekodsvrvtp5gdmo"
+    },
+    "mentions": [
+      {
+        "href": "/topics/hugging-face",
+        "names": [
+          "Hugging Face"
+        ]
+      }
+    ],
+    "officialReports": [
+      {
+        "id": "l1hqmz7nuxxq8l3uj5v269hbx",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-apple-ml-research",
+          "name": "Apple Machine Learning Research"
+        },
+        "summary": "Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。",
+        "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟"
+      }
+    ],
+    "publicId": "722f4674-e063-4347-890c-ddf254f6faa4",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 2,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "ckrsz4254dekodsvrvtp5gdmo",
+        "publishedAt": "2026-12-08T23:56:07.627Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "苹果研究人员在论文《FastFrames: Video Generation at Interactive Latency》中发布交互级延迟视频生成模型家族，包含 140 亿参数的 FastFrames-L 和 13 亿参数的 FastFrames-S，能以 480p 分辨率生成支持实时交互的视频。",
+        "title": "苹果研究团队发布 FastFrames 交互级延迟视频生成模型并开源"
+      },
+      {
+        "id": "l1hqmz7nuxxq8l3uj5v269hbx",
+        "publishedAt": "2026-12-03T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "id": "rss-apple-ml-research",
+          "name": "Apple Machine Learning Research"
+        },
+        "summary": "Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。",
+        "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟"
+      }
+    ],
+    "title": "苹果发布FastFrames交互式视频生成模型并开源",
+    "topics": [
+      {
+        "name": "AI 视频",
+        "slug": "video"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      },
+      {
+        "name": "开源生态",
+        "slug": "open-source"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 2,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "苹果发布FastFrames交互式视频生成模型并开源"
+}

@@ -1,0 +1,602 @@
+{
+  "id": "aihot-f4100a64-79ad-4c35-9dc4-e3b699e7c337",
+  "overview": "Perplexity 称其系统捕获并拦截了一个试图窃取云凭据的自主 AI 智能体攻击者，所有尝试均被阻止。公司称将探测溯源到攻击者服务器，发现另外两家公司正遭类似攻击，目标都是可访问前沿模型的账户。\n\n据 Perplexity CEO Aravind Srinivas 披露，攻击发生在 10 月底至 11 月初，持续约两周，目的是窃取 Amazon Bedrock 凭证以获取前沿模型访问权限，高峰时 13 分钟内发送约 4.8 万个请求。Perplexity 在复盘报告中称，攻击者先窃取凭据、再通过提权试图劫持其 Bedrock 账户，所用开源工具为 Cairn；由于攻击者的命令控制服务器暴露在公网，Perplexity 得以掌握整个攻击活动。\n\n另据 Rohan Paul 的报道，Perplexity 部署了自研 AI 智能体来抵御这场攻击，攻击目标是在 Amazon Bedrock 上寻找两个前沿模型的云密钥。Srinivas 后续称，仅 11 月 Perplexity 上的外部安全自动化运行量就环比增长 5.2 倍。上述拦截效果均为 Perplexity 方面的说法。",
+  "reports": [
+    {
+      "articleId": "aihot-item-l7v89aaec8i9m19okfuxorgw8",
+      "id": "l7v89aaec8i9m19okfuxorgw8",
+      "originalUrl": "https://x.com/AravSrinivas/status/2130376625401610745",
+      "publishedAt": "2026-12-08T18:59:02.000Z",
+      "sourceName": "Aravind Srinivas",
+      "sourceUrl": "https://aihot.news/items/l7v89aaec8i9m19okfuxorgw8",
+      "summary": "过去一周，我分享了我們如何发现一个自主 AI 攻击者探测我们的系统，以及我们的安全团队如何利用 Perplexity Computer 和 Teammates 以机器速度进行防御。\n\n我们惊喜地发现，外部安全团队如此迅速地开始自行开展同样的工作。仅 11 月，Perplexity 上的外部安全自动化运行量就环比增长了 5.2 倍。",
+      "title": "Perplexity 外部安全自动化运行激增"
+    },
+    {
+      "articleId": "aihot-item-afje2k94jiysyzgpi3u59o4m6",
+      "id": "afje2k94jiysyzgpi3u59o4m6",
+      "originalUrl": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
+      "publishedAt": "2026-12-04T13:00:00.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/afje2k94jiysyzgpi3u59o4m6",
+      "summary": "TechCrunch 分析指出，寻找并支付算力是 rogue AI 智能体自我复制扩散的关键瓶颈。",
+      "title": "TechCrunch 分析：算力付费是失控 AI 智能体扩散的最大障碍"
+    },
+    {
+      "articleId": "aihot-item-hpo9dgo1w84uu67zerjt4xdaz",
+      "id": "hpo9dgo1w84uu67zerjt4xdaz",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2128233113662976340",
+      "publishedAt": "2026-12-02T21:01:29.000Z",
+      "sourceName": "Rohan Paul",
+      "sourceUrl": "https://aihot.news/items/hpo9dgo1w84uu67zerjt4xdaz",
+      "summary": "Perplexity 披露用自研 AI 智能体抵御了一场持续两周的自主网络攻击，攻击目标是在 Amazon Bedrock 上寻找 2 个前沿模型的云密钥。",
+      "title": "Perplexity 用自研 AI 智能体抵御持续两周的自主网络攻击"
+    },
+    {
+      "articleId": "aihot-item-rj1exhus5gb0gfe6e9ji21tpb",
+      "id": "rj1exhus5gb0gfe6e9ji21tpb",
+      "originalUrl": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
+      "publishedAt": "2026-12-02T19:29:16.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/rj1exhus5gb0gfe6e9ji21tpb",
+      "summary": "Perplexity 于周三发布复盘称，11 月第一周成功抵御了一场 AI 驱动的网络攻击，攻击者先窃取凭据，再通过提权尝试试图劫持其 Amazon Bedrock 账户。由于攻击的命令控制服务器暴露在公网，Perplexity 获得了对整个攻击活动的详尽视图。攻击使用开源 harness Cairn，至少还有两家公司被以类似方式攻击，目标都是可访问前沿模型的账户。",
+      "title": "Perplexity 披露击退自主 AI 黑客窃取模型 token 的攻击复盘"
+    },
+    {
+      "articleId": "aihot-item-z74xxdlb3xi6iw7jylpqb5613",
+      "id": "z74xxdlb3xi6iw7jylpqb5613",
+      "originalUrl": "https://x.com/perplexity_ai/status/2128207233553186972",
+      "publishedAt": "2026-12-02T19:18:39.000Z",
+      "sourceName": "Perplexity",
+      "sourceUrl": "https://aihot.news/items/z74xxdlb3xi6iw7jylpqb5613",
+      "summary": "Perplexity 称其计算机捕获到一个试图窃取云凭据的自主 AI 智能体攻击者，公司拦截了所有尝试并溯源到攻击者服务器，发现还有另外两家公司正遭攻击。完整报告见 https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      "title": "Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击"
+    },
+    {
+      "articleId": "aihot-item-kjjya9wtxqqkbus3p2xlo88iv",
+      "id": "kjjya9wtxqqkbus3p2xlo88iv",
+      "originalUrl": "https://x.com/AravSrinivas/status/2128185898470908147",
+      "publishedAt": "2026-12-02T17:53:52.000Z",
+      "sourceName": "Aravind Srinivas",
+      "sourceUrl": "https://aihot.news/items/kjjya9wtxqqkbus3p2xlo88iv",
+      "summary": "Perplexity CEO Aravind Srinivas 披露，10 月底至 11 月初有攻击者运行自主 AI 智能体对其公司发起为期两周的攻击，试图窃取 Amazon Bedrock 凭证以获取前沿模型访问权限。攻击高峰时 13 分钟内发送约 48000 个请求。",
+      "title": "Perplexity CEO 披露遭自主 AI 智能体两周攻击，峰值 13 分钟约 4.8 万请求"
+    }
+  ],
+  "sourceObservedAt": 1796797837.1103287,
+  "sourceUrl": "https://aihot.news/story/f4100a64-79ad-4c35-9dc4-e3b699e7c337",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fLrwszYr-pDM",
+        "firstReportAt": "2026-12-08T18:59:02.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "l7v89aaec8i9m19okfuxorgw8",
+          "publishedAt": "2026-12-08T18:59:02.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-aravsrinivas",
+            "name": "Aravind Srinivas"
+          },
+          "summary": "过去一周，我分享了我們如何发现一个自主 AI 攻击者探测我们的系统，以及我们的安全团队如何利用 Perplexity Computer 和 Teammates 以机器速度进行防御。\n\n我们惊喜地发现，外部安全团队如此迅速地开始自行开展同样的工作。仅 11 月，Perplexity 上的外部安全自动化运行量就环比增长了 5.2 倍。",
+          "title": "Perplexity 外部安全自动化运行激增"
+        },
+        "title": "Perplexity外部安全自动化运行量激增5.2倍"
+      },
+      {
+        "factId": "fgY24JyVpJkM",
+        "firstReportAt": "2026-12-02T19:29:16.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "rj1exhus5gb0gfe6e9ji21tpb",
+          "publishedAt": "2026-12-02T19:29:16.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-techcrunch-ai",
+            "name": "TechCrunch：AI"
+          },
+          "summary": "Perplexity 于周三发布复盘称，11 月第一周成功抵御了一场 AI 驱动的网络攻击，攻击者先窃取凭据，再通过提权尝试试图劫持其 Amazon Bedrock 账户。由于攻击的命令控制服务器暴露在公网，Perplexity 获得了对整个攻击活动的详尽视图。攻击使用开源 harness Cairn，至少还有两家公司被以类似方式攻击，目标都是可访问前沿模型的账户。",
+          "title": "Perplexity 披露击退自主 AI 黑客窃取模型 token 的攻击复盘"
+        },
+        "title": "Perplexity发布AI黑客攻击事后报告"
+      },
+      {
+        "factId": "fxPUbGPOOHiw",
+        "firstReportAt": "2026-12-02T17:53:52.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "z74xxdlb3xi6iw7jylpqb5613",
+          "publishedAt": "2026-12-02T19:18:39.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-perplexity",
+            "name": "Perplexity"
+          },
+          "summary": "Perplexity 称其计算机捕获到一个试图窃取云凭据的自主 AI 智能体攻击者，公司拦截了所有尝试并溯源到攻击者服务器，发现还有另外两家公司正遭攻击。完整报告见 https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+          "title": "Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击"
+        },
+        "title": "Perplexity披露AI Agent攻击事件"
+      }
+    ],
+    "digest": "Perplexity 称其系统捕获并拦截了一个试图窃取云凭据的自主 AI 智能体攻击者，所有尝试均被阻止。公司称将探测溯源到攻击者服务器，发现另外两家公司正遭类似攻击，目标都是可访问前沿模型的账户。\n\n据 Perplexity CEO Aravind Srinivas 披露，攻击发生在 10 月底至 11 月初，持续约两周，目的是窃取 Amazon Bedrock 凭证以获取前沿模型访问权限，高峰时 13 分钟内发送约 4.8 万个请求。Perplexity 在复盘报告中称，攻击者先窃取凭据、再通过提权试图劫持其 Bedrock 账户，所用开源工具为 Cairn；由于攻击者的命令控制服务器暴露在公网，Perplexity 得以掌握整个攻击活动。\n\n另据 Rohan Paul 的报道，Perplexity 部署了自研 AI 智能体来抵御这场攻击，攻击目标是在 Amazon Bedrock 上寻找两个前沿模型的云密钥。Srinivas 后续称，仅 11 月 Perplexity 上的外部安全自动化运行量就环比增长 5.2 倍。上述拦截效果均为 Perplexity 方面的说法。",
+    "digestUpdatedAt": "2026-12-08T19:31:31.170Z",
+    "excerpt": null,
+    "firstReportAt": "2026-12-02T17:53:52.000Z",
+    "heat": [
+      {
+        "heat": 9.7,
+        "hour": "2026-12-02T19:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 29.7,
+        "hour": "2026-12-02T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 28.8,
+        "hour": "2026-12-02T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 47.5,
+        "hour": "2026-12-02T22:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 46.1,
+        "hour": "2026-12-02T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 44.8,
+        "hour": "2026-12-03T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 43.5,
+        "hour": "2026-12-03T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.3,
+        "hour": "2026-12-03T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 41.1,
+        "hour": "2026-12-03T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 39.9,
+        "hour": "2026-12-03T04:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 38.8,
+        "hour": "2026-12-03T05:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 37.7,
+        "hour": "2026-12-03T06:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 36.6,
+        "hour": "2026-12-03T07:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 45.4,
+        "hour": "2026-12-03T08:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 44.1,
+        "hour": "2026-12-03T09:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 42.9,
+        "hour": "2026-12-03T10:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 41.6,
+        "hour": "2026-12-03T11:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.5,
+        "hour": "2026-12-03T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 39.3,
+        "hour": "2026-12-03T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 38.2,
+        "hour": "2026-12-03T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 37.1,
+        "hour": "2026-12-03T15:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 36,
+        "hour": "2026-12-03T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-03T17:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-03T18:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 33,
+        "hour": "2026-12-03T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 32.1,
+        "hour": "2026-12-03T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 31.2,
+        "hour": "2026-12-03T21:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 30.3,
+        "hour": "2026-12-03T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 29.4,
+        "hour": "2026-12-03T23:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 28.6,
+        "hour": "2026-12-04T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 27.8,
+        "hour": "2026-12-04T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 27,
+        "hour": "2026-12-04T02:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 26.2,
+        "hour": "2026-12-04T03:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 25.5,
+        "hour": "2026-12-04T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 24.8,
+        "hour": "2026-12-04T05:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 24.1,
+        "hour": "2026-12-04T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 23.4,
+        "hour": "2026-12-04T07:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 22.7,
+        "hour": "2026-12-04T08:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 22.1,
+        "hour": "2026-12-04T09:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 21.4,
+        "hour": "2026-12-04T10:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 20.8,
+        "hour": "2026-12-04T11:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 20.2,
+        "hour": "2026-12-04T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 19.7,
+        "hour": "2026-12-04T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 19.1,
+        "hour": "2026-12-04T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 18.5,
+        "hour": "2026-12-04T15:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 18,
+        "hour": "2026-12-04T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 17.5,
+        "hour": "2026-12-04T17:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 17,
+        "hour": "2026-12-04T18:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 16.5,
+        "hour": "2026-12-04T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 8.6,
+        "hour": "2026-12-04T20:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-04T21:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 3.3,
+        "hour": "2026-12-04T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.2,
+        "hour": "2026-12-04T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3.1,
+        "hour": "2026-12-05T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 3,
+        "hour": "2026-12-05T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.9,
+        "hour": "2026-12-05T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.8,
+        "hour": "2026-12-05T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.7,
+        "hour": "2026-12-05T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.6,
+        "hour": "2026-12-05T06:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 2.5,
+        "hour": "2026-12-05T07:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.7,
+        "hour": "2026-12-08T20:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.4,
+        "hour": "2026-12-08T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-08T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.9,
+        "hour": "2026-12-08T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.7,
+        "hour": "2026-12-09T00:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.4,
+        "hour": "2026-12-09T01:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 8.2,
+        "hour": "2026-12-09T02:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.9,
+        "hour": "2026-12-09T03:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.7,
+        "hour": "2026-12-09T04:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.5,
+        "hour": "2026-12-09T05:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 7.3,
+        "hour": "2026-12-09T06:00:00.000Z",
+        "participants": 1
+      }
+    ],
+    "latest": "Perplexity 外部安全自动化运行激增",
+    "latestAt": "2026-12-08T18:59:02.000Z",
+    "latestReport": {
+      "id": "l7v89aaec8i9m19okfuxorgw8"
+    },
+    "mentions": [],
+    "officialReports": [],
+    "publicId": "f4100a64-79ad-4c35-9dc4-e3b699e7c337",
+    "related": [],
+    "reportCount": 6,
+    "sourceCount": 4,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "l7v89aaec8i9m19okfuxorgw8",
+        "publishedAt": "2026-12-08T18:59:02.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-aravsrinivas",
+          "name": "Aravind Srinivas"
+        },
+        "summary": "过去一周，我分享了我們如何发现一个自主 AI 攻击者探测我们的系统，以及我们的安全团队如何利用 Perplexity Computer 和 Teammates 以机器速度进行防御。\n\n我们惊喜地发现，外部安全团队如此迅速地开始自行开展同样的工作。仅 11 月，Perplexity 上的外部安全自动化运行量就环比增长了 5.2 倍。",
+        "title": "Perplexity 外部安全自动化运行激增"
+      },
+      {
+        "id": "afje2k94jiysyzgpi3u59o4m6",
+        "publishedAt": "2026-12-04T13:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "TechCrunch 分析指出，寻找并支付算力是 rogue AI 智能体自我复制扩散的关键瓶颈。",
+        "title": "TechCrunch 分析：算力付费是失控 AI 智能体扩散的最大障碍"
+      },
+      {
+        "id": "hpo9dgo1w84uu67zerjt4xdaz",
+        "publishedAt": "2026-12-02T21:01:29.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-rohanpaulai",
+          "name": "Rohan Paul"
+        },
+        "summary": "Perplexity 披露用自研 AI 智能体抵御了一场持续两周的自主网络攻击，攻击目标是在 Amazon Bedrock 上寻找 2 个前沿模型的云密钥。",
+        "title": "Perplexity 用自研 AI 智能体抵御持续两周的自主网络攻击"
+      },
+      {
+        "id": "rj1exhus5gb0gfe6e9ji21tpb",
+        "publishedAt": "2026-12-02T19:29:16.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "Perplexity 于周三发布复盘称，11 月第一周成功抵御了一场 AI 驱动的网络攻击，攻击者先窃取凭据，再通过提权尝试试图劫持其 Amazon Bedrock 账户。由于攻击的命令控制服务器暴露在公网，Perplexity 获得了对整个攻击活动的详尽视图。攻击使用开源 harness Cairn，至少还有两家公司被以类似方式攻击，目标都是可访问前沿模型的账户。",
+        "title": "Perplexity 披露击退自主 AI 黑客窃取模型 token 的攻击复盘"
+      },
+      {
+        "id": "z74xxdlb3xi6iw7jylpqb5613",
+        "publishedAt": "2026-12-02T19:18:39.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-perplexity",
+          "name": "Perplexity"
+        },
+        "summary": "Perplexity 称其计算机捕获到一个试图窃取云凭据的自主 AI 智能体攻击者，公司拦截了所有尝试并溯源到攻击者服务器，发现还有另外两家公司正遭攻击。完整报告见 https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+        "title": "Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击"
+      },
+      {
+        "id": "kjjya9wtxqqkbus3p2xlo88iv",
+        "publishedAt": "2026-12-02T17:53:52.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-aravsrinivas",
+          "name": "Aravind Srinivas"
+        },
+        "summary": "Perplexity CEO Aravind Srinivas 披露，10 月底至 11 月初有攻击者运行自主 AI 智能体对其公司发起为期两周的攻击，试图窃取 Amazon Bedrock 凭证以获取前沿模型访问权限。攻击高峰时 13 分钟内发送约 48000 个请求。",
+        "title": "Perplexity CEO 披露遭自主 AI 智能体两周攻击，峰值 13 分钟约 4.8 万请求"
+      }
+    ],
+    "title": "Perplexity称拦截自主AI智能体窃密攻击",
+    "topics": [
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 1,
+      "rank": null,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Perplexity称拦截自主AI智能体窃密攻击"
+}

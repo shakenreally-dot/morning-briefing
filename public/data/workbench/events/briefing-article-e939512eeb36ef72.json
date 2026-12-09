@@ -1,0 +1,71 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-08",
+      "kind": "development",
+      "locator": "NASA reveals breathtaking first images from Roman Space Telescope",
+      "text": "当日公开报道：NASA发布罗马太空望远镜首批图像",
+      "url": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss"
+    }
+  ],
+  "id": "briefing-article-e939512eeb36ef72",
+  "overview": "NASA 在旧金山美国地球物理学大会公开罗曼空间望远镜首批七组图像，发布会按北京时间为 12 月 8 日。图像包括猎户座星云、银河系核心和遥远星系团，日冕仪试验同时演示了抑制恒星眩光的能力。",
+  "primaryArticleId": "source-11057ae7aacfc673926a",
+  "primaryMedia": {
+    "alt": "NASA 罗曼空间望远镜首次公布的观测图像拼图。",
+    "aspect": "landscape",
+    "caption": "NASA 罗曼空间望远镜首次公布的观测图像拼图。",
+    "captionReviewed": true,
+    "credit": "NASA、Caltech/IPAC、STScI；图像处理：Robert Hurt、Alyssa Pagan、Joseph DePasquale、Dario Fadda、Vihang Mehta、Maxime Rizzo、Garreth Ruane、Joon Seo",
+    "editorialValue": {
+      "information": 2,
+      "placement": "large",
+      "quality": 2,
+      "reason": "图片与报道对象匹配，可补充现场或数据信息。",
+      "relevance": 2
+    },
+    "height": 675,
+    "imageUrl": "https://www.nasa.gov/wp-content/uploads/2026/12/roman-first-7.jpg?w=1200",
+    "kind": "photo",
+    "matchedHeadline": "NASA Releases First Images From Nancy Grace Roman Space Telescope - NASA",
+    "rightsLabel": "来源协议授权",
+    "rightsUrl": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+    "sourceLocator": "A collage of the first images from NASA’s Nancy Grace Roman Space Telescope.",
+    "sourceUrl": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+    "src": "./media/news/roman-first-light.jpg",
+    "width": 1200
+  },
+  "reports": [
+    {
+      "articleId": "source-606f6c3767fba88b3713",
+      "id": "source-606f6c3767fba88b3713",
+      "originalTitle": "‘Nothing short of magical’: NASA reveals first images from Roman telescope",
+      "publishedAt": "2026-12-08T00:26:00Z",
+      "sourceName": "半岛电视台 · Global & Conflict",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+      "summary": "NASA发布罗马太空望远镜首批图像",
+      "title": "NASA发布罗马太空望远镜首批图像"
+    },
+    {
+      "articleId": "source-11057ae7aacfc673926a",
+      "id": "source-11057ae7aacfc673926a",
+      "originalTitle": "NASA Releases First Images From Nancy Grace Roman Space Telescope - NASA",
+      "publishedAt": "2026-12-08T08:26+08:00",
+      "sourceName": "NASA",
+      "sourceUrl": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+      "summary": "首批图像及仪器试验",
+      "title": "NASA 公布罗曼空间望远镜首批七组观测图像"
+    },
+    {
+      "articleId": "source-af9af7cb1aa5d6132abe",
+      "id": "source-af9af7cb1aa5d6132abe",
+      "originalTitle": "First Images from NASA’s Nancy Grace Roman Space Telescope",
+      "sourceName": "NASA+ 官方发布会视频",
+      "sourceUrl": "https://plus.nasa.gov/scheduled-video/first-images-from-nasas-nancy-grace-roman-space-telescope/",
+      "summary": "First Images from NASA’s Nancy Grace Roman Space Telescope",
+      "title": "First Images from NASA’s Nancy Grace Roman Space Telescope"
+    }
+  ],
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+  "title": "NASA 公布罗曼空间望远镜首批七组观测图像"
+}
