@@ -52,6 +52,59 @@ def replay_additions(edition, history, replay):
     return result
 
 
+
+def include_review_articles(data, edition, stories, review):
+    known = {story["id"] for story in stories}
+    batches = {}
+    for story_id, item in review.items():
+        if story_id in known:
+            continue
+        day = item.get("archiveDate")
+        if not day or date.fromisoformat(day) > date.fromisoformat(edition["date"]):
+            raise ValueError(f"{story_id} 缺少已归档的盘中出处")
+        if day not in batches:
+            batches[day] = load(data / "updates" / f"{day}.json")["events"]
+        existing = next(story for story in batches[day] if story["id"] == story_id)
+        # A dated reading brief provides the reuse decision for this edition.
+        story = {key: value for key, value in existing.items() if key not in {
+            "updateKind", "addedAt", "media", "photos", "publisherExcerpt", "evidenceTimeline",
+        }}
+        stories.append(story)
+
+
+def rank_reviewed_edition(edition, stories, review):
+    target_day = (date.fromisoformat(edition["date"]) - timedelta(days=1)).isoformat()
+    if {story["id"] for story in stories} != set(review):
+        raise ValueError(f"{edition['id']} 重评分稿件与编订档案不一致")
+    for story in stories:
+        item = review[story["id"]]
+        role = item["role"]
+        factors = [item["factors"][name] for name in ("reach", "change", "relevance", "evidence")]
+        if not all(type(value) is int and 0 <= value <= 5 for value in factors):
+            raise ValueError(f"{story['id']} 评分超出 0–5")
+        score = sum(value * weight for value, weight in zip(factors, (7, 5, 4, 4)))
+        if role not in {"front", "supplement", "archive"} or (
+            role == "front" and (item["eventDate"] != target_day or factors[-1] < 4 or score < 65)
+        ):
+            raise ValueError(f"{story['id']} 未通过事件日、证据或入选分数门槛")
+        date.fromisoformat(item["eventDate"])
+        datetime.fromisoformat(item["sourcePublished"])
+        level = 5 if score >= 92 and factors[0] == 5 else 4 if score >= 78 else 3
+        story["editionReview"] = {key: item[key] for key in ("role", "factors", "eventDate", "sourcePublished", "reason")}
+        story["editionReview"]["score"] = score
+        story.update(importance=level, score=score / 20, priority=0)
+        story["newsJudgment"] = {**(story.get("newsJudgment") or {}), "impact": level, "reason": item["reason"]}
+        story.pop("frontPageRank", None)
+    front = front_page_ids(stories)
+    if len(front) != sum(item["role"] == "front" for item in review.values()):
+        raise ValueError(f"{edition['id']} 主榜超限或包含重复事件")
+    rank = {story_id: position for position, story_id in enumerate(front, 1)}
+    for story in stories:
+        if story["id"] in rank:
+            story["frontPageRank"] = rank[story["id"]]
+    return sorted(stories, key=lambda story: (rank.get(story["id"], 99), -story["editionReview"]["score"]))
+
+
 def rebuild(data=DATA, from_date=None):
     verified = load(data / "research-editions.json")
     copy_edits = load(data.parent.parent / "data/editorial-copy.json")
@@ -92,9 +145,13 @@ def rebuild(data=DATA, from_date=None):
                 story["timeline"] = []
             stories.append(story)
         stories.extend(replay_additions(edition, history, replay))
+        settings = copy_edits.get(key, [])
+        review = settings.get("review") if isinstance(settings, dict) else None
+        if review:
+            include_review_articles(data, edition, stories, review)
         edited = edit_events(stories, history, issue_date=edition["date"], suppress_history=False)
         # Apply a reviewed headline/summary only after grouping independently selected the reports.
-        for correction in copy_edits.get(key, []):
+        for correction in settings.get("copy", []) if isinstance(settings, dict) else settings:
             contributors = set(correction["reports"])
             match = next((s for s in edited if contributors <= {s["id"], *s.get("aliases", [])}), None)
             if match is None:
@@ -116,6 +173,8 @@ def rebuild(data=DATA, from_date=None):
                 story["evidenceTimeline"].append(report_node(story))
                 story["evidenceTimeline"] = evidence_timeline(story, [*history, *edited])
         attach_archive_covers(edited, data.parent)
+        if review:
+            edited = rank_reviewed_edition(edition, edited, review)
         edition.update(storyCount=len(edited), events=edited, frontPageIds=front_page_ids(edited))
         check_edition(edition)
         path = directory / (key + ".json")

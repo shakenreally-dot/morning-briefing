@@ -155,7 +155,11 @@ def front_page_ids(stories):
     from event_editor import match_story
 
     ranked = sorted(stories, key=lambda story: story['id'])
-    ranked.sort(key=impact_key, reverse=True)
+    if any(story.get("editionReview") for story in ranked):
+        ranked = [story for story in ranked if (story.get("editionReview") or {}).get("role") == "front"]
+        ranked.sort(key=lambda story: story["editionReview"]["score"], reverse=True)
+    else:
+        ranked.sort(key=impact_key, reverse=True)
     selected, identities = [], set()
     for story in ranked:
         if story.get('section') == 'A3':
