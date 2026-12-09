@@ -4,6 +4,7 @@ import hashlib
 from pathlib import Path
 import json
 import re
+from urllib.parse import urlsplit
 
 from news_photos import source_photo
 
@@ -41,6 +42,16 @@ def require_local_media(value, public):
                 require_local_media(entry, public)
 
 
+def valid_source_link(article):
+    from feature_readers import SOURCE_CONTENT
+    raw = article.get("originalUrl")
+    url = urlsplit(raw) if isinstance(raw, str) else None
+    return (article.get("sourceLinkOnly") is True and article.get("fullTextStatus") == "unavailable"
+            and url is not None and url.scheme == "https" and bool(url.hostname and url.path.strip("/"))
+            and url.username is None and bool((article.get("sourceName") or "").strip())
+            and not any(article.get(field) for field in SOURCE_CONTENT - {"guideSources", "guideLinks"}))
+
+
 def verify(data=DATA, *, date=None, require_daily_fulltext=False, write_status=False):
     desk = data / "workbench"
     issue_dates = [x["date"] for x in load(data / "issues.json") if not x.get("preview")]
@@ -63,6 +74,7 @@ def verify(data=DATA, *, date=None, require_daily_fulltext=False, write_status=F
         require_local_media(stories[sid].get("media"), data.parent)
 
     missing = set()
+    approved_links = {}
     articles = {}
     loaded_topics = {}
     versions = {"edition": content_digest({sid: stories[sid] for sid in front}),
@@ -81,16 +93,21 @@ def verify(data=DATA, *, date=None, require_daily_fulltext=False, write_status=F
                 if article.get("id") != rid:
                     raise ValueError(f"{topic_id} 的报道文件与入口不符：{rid}")
                 articles[rid] = article.get("fullTextStatus")
+                if article.get("sourceLinkOnly"):
+                    if not valid_source_link(article):
+                        raise ValueError(f"{rid} 缺少直达原文或夹带未获授权正文和媒体")
+                    approved_links[rid] = article
                 if articles[rid] == "complete":
                     if not article.get("bodyBlocks"):
                         raise ValueError(f"{rid} 标注全文但没有正文")
                     if not article.get("sourceName") or not re.match(r"https?://[^/]+", article.get("originalUrl") or ""):
                         raise ValueError(f"{rid} 全文没有可核对的出版方与原文地址")
                     require_local_media(article["bodyBlocks"], data.parent)
-            if articles[rid] != "complete":
+            if articles[rid] != "complete" and rid not in approved_links:
                 missing.add(rid)
     daily_missing = []
     with_photos = 0
+    with_guide = 0
     revision = desk / "reading" / f"{latest}-revision.json"
     dated = load(revision).get("articles", {}) if revision.is_file() else {}
     for sid in front:
@@ -100,7 +117,15 @@ def verify(data=DATA, *, date=None, require_daily_fulltext=False, write_status=F
         reader = reader or topic
         reports = {report["articleId"] for report in topic["reports"]}
         primary = reader.get("primaryArticleId")
-        if primary not in reports or articles.get(primary) != "complete":
+        decision = dated.get(sid) or {}
+        if decision.get("sourceLinkOnly") is True:
+            link = approved_links.get(primary, {})
+            authority = story.get("authority", {}).get("url")
+            if (primary not in reports or not authority or decision.get("sourceUrl") != authority
+                    or link.get("originalUrl") != authority or not (link.get("guide") or "").strip()):
+                raise ValueError(f"{sid} 缺少明确核权的导读和原文入口")
+            with_guide += 1
+        elif primary not in reports or articles.get(primary) != "complete":
             daily_missing.append(story["title"])
         cover = story.get("media") or {}
         covers_card = (cover.get("editorialValue") or {}).get("placement") in {"small", "large"}
@@ -110,9 +135,10 @@ def verify(data=DATA, *, date=None, require_daily_fulltext=False, write_status=F
             if require_daily_fulltext:
                 raise ValueError(f"{story['title']} 的日报配图缺少出版方出处或未带入详情")
         with_photos += covers_card
-    print(f"{latest} 日报含补充卡共 {len(front)} 篇，{len(front) - len(daily_missing)} 篇可同页阅读来源全文，合格配图 {with_photos} 篇；"
+    print(f"{latest} 日报含补充卡共 {len(front)} 篇，{len(front) - len(daily_missing) - with_guide} 篇可同页阅读来源全文，"
+          f"{with_guide} 篇按核权决定仅发布导读与原文入口，合格配图 {with_photos} 篇；"
           f"日报与精选入口直达 {len(topics)} 个专题，关联 {len(articles)} 篇报道，"
-          f"{len(articles) - len(missing)} 篇有全文，{len(missing)} 篇待补。")
+          f"{len(articles) - len(missing) - len(approved_links)} 篇有全文，{len(approved_links)} 篇仅链接，{len(missing)} 篇待补。")
     if daily_missing:
         issue = "以下日报新闻的同页来源全文尚未接通：" + "、".join(daily_missing)
         if require_daily_fulltext:
