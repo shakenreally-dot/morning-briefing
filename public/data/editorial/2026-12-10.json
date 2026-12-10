@@ -225,6 +225,7 @@
       "issueDate": "2026-12-10",
       "eventId": "489b6a1eb29f95e4",
       "relatedEvents": [],
+      "useEditionReader": true,
       "frontPageRank": 3
     },
     {
@@ -402,6 +403,7 @@
       "issueDate": "2026-12-10",
       "eventId": "a1e41d27603bfdf8",
       "relatedEvents": [],
+      "useEditionReader": true,
       "frontPageRank": 6
     },
     {

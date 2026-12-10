@@ -63,6 +63,10 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
             is_card = sid in section or (story.get('editionReview') or {}).get('role')=='supplement'
             if not is_card or sid not in group:
                 continue
+            edition_reader = (dated.get('articles') or {}).get(sid, {})
+            # An explicitly dated reader does not change this event's shared publisher reports.
+            if story.get('useEditionReader') is True and edition_reader.get('editionLocalBody') is True:
+                continue
             tid = group[sid]
             if not SAFE_ID.fullmatch(tid):
                 continue
