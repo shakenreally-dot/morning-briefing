@@ -2937,6 +2937,75 @@
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
       "paragraphs": [],
       "sourceLinkOnly": true
+    },
+    "0a635518a8975686": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "byline": "WV MetroNews（刊载 Nscale 声明）",
+      "readingKind": "记者导读",
+      "guide": "Nscale 表示，已开始放缓西弗吉尼亚州 Monarch 数据中心的施工，预计在落实项目融资前分阶段暂停。公司发言人告诉路透社，预计 2027 年第一季度完成融资，之后复工。Nscale 的招股书披露，园区与 Anthropic 的算力服务协议最高约 446 亿美元，实际付款取决于交付及服务可用性。Nscale 与 Anyscale 也另行宣布终止收购协议，改为战略合作。",
+      "guideSources": [
+        {
+          "name": "WV MetroNews（刊载 Nscale 项目声明）",
+          "url": "https://wvmetronews.com/2026/12/09/nscale-temporarily-pausing-construction-at-sprawling-monarch-compute-campus-as-company-seeks-to-finalize-financing-for-data-centers/",
+          "locator": "当地时间 12 月 9 日 17:00；公司说明将分阶段放缓施工",
+          "publishedAt": "2026-12-10T06:00:00+08:00"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+          "locator": "首段、施工暂停方式与 Nscale 发言人关于融资和复工的说法"
+        },
+        {
+          "name": "Nscale Limited · SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
+          "locator": "Anthropic Services Agreements：最高 446 亿美元及付款条件"
+        },
+        {
+          "name": "Nscale 与 Anyscale 联合公告",
+          "url": "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement",
+          "locator": "双方终止收购并改为战略合作，首两段"
+        }
+      ],
+      "sourceUrl": "https://wvmetronews.com/2026/12/09/nscale-temporarily-pausing-construction-at-sprawling-monarch-compute-campus-as-company-seeks-to-finalize-financing-for-data-centers/",
+      "paragraphs": [],
+      "sourceLinkOnly": true,
+      "inputHash": "e20a95b23329be685c48"
+    },
+    "2651467d00b769c1": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "byline": "美国众议院书记官办公室",
+      "readingKind": "记者导读",
+      "guide": "美国众议院以 296 票赞成、126 票反对通过 H.R. 11235，拟限制国会议员、总统、副总统和联邦最高法院大法官买入个股。按议案文本，受约束人员出售股票前通常须提前 7 至 14 天公开通知。众议院已通过，仍待参议院处理。",
+      "guideSources": [
+        {
+          "name": "美国众议院书记官办公室",
+          "url": "https://clerk.house.gov/Votes/2026346",
+          "locator": "第 346 号记名表决，296 票对 126 票",
+          "publishedAt": "2026-12-10T06:49:49+08:00"
+        },
+        {
+          "name": "美国众议院书记官办公室 · 议程记录",
+          "url": "https://clerk.house.gov/FloorSummary/ViewFloorActions",
+          "locator": "2026 年 12 月 9 日 17:49:49 ET，H.R. 11235",
+          "publishedAt": "2026-12-10T06:49:49+08:00"
+        },
+        {
+          "name": "美国政府出版局 · H.R. 11235",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm",
+          "locator": "第 2 节，拟增订条款 §13152"
+        },
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/0f800dc2e57cda07fa98c65b73d61bdb",
+          "locator": "首段及对两个不同法案表决结果的区分"
+        }
+      ],
+      "sourceUrl": "https://clerk.house.gov/Votes/2026346",
+      "paragraphs": [],
+      "sourceLinkOnly": true,
+      "inputHash": "586293b237bc090792f6"
     }
   }
 }
