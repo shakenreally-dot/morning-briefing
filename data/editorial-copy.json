@@ -795,7 +795,8 @@
         ],
         "title": "11 月 CPI 同比上涨 0.6%，PPI 同比涨幅回落至 5.3%",
         "summary": "国家统计局 12 月 9 日公布，11 月 CPI 同比上涨 0.6%、环比下降 0.2%，核心 CPI 同比上涨 0.8%。PPI 同比上涨 5.3%，涨幅较上月回落 0.4 个百分点，环比由上月上涨 0.7% 转为下降 0.3%。",
-        "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html"
+        "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+        "useEditionReader": true
       },
       {
         "reports": [
@@ -828,7 +829,8 @@
         ],
         "title": "台湾11月出口927.3亿美元，同比增长44.8%",
         "summary": "台湾财政部门公布，11月出口额为927.3亿美元，居历年单月第二，同比增长44.8%，环比下降4.2%。进口额为768.4亿美元，创历年单月新高，同比增长59.9%，环比增长11.5%。数据为美元计价的海关初步统计。",
-        "primarySourceUrl": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169"
+        "primarySourceUrl": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+        "useEditionReader": true
       },
       {
         "reports": [
