@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-10",
+  "updatedAt": "2026-12-10T08:59:54+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "judgment": "中信证券认为，此次美联储点阵图比预期更偏鹰派，抗通胀仍是决策重点。",
+      "reason": "美联储同时上调了次年增长和通胀预测。该机构认为，紧缩预期能否缓和仍取决于通胀黏性是否减弱，并将美国即将公布的 CPI 视为检验。",
+      "publishedAt": "2026-12-10T08:33+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1535803.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | 美联储加息偏鹰 A股开门红可期 AI算力成主线",
+      "sourceSection": "美联储12月如期加息25bps，点阵图鹰派超预期，重心仍倾向抗通胀",
+      "judgmentLocator": "点阵图鹰派程度超预期，决策重心仍明确倾向抗通胀",
+      "reasonLocator": "紧缩预期的减弱需以通胀粘性减弱为前提",
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "中信建投证券研究",
+      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+    },
+    {
+      "name": "华泰证券",
+      "status": "verified",
+      "judgment": "华泰证券认为，乳制品产业政策将推动行业结构升级，具备深加工能力和出海布局的企业有望先受益。",
+      "reason": "该机构指出，五部门的指导意见同时支持供给高端化、国产替代和对外开放，为企业提升加工能力和开拓海外市场提供政策支持。",
+      "publishedAt": "2026-12-10T08:12+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2558046",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：量子纠错迎关键突破，量子计算工程化有望加速",
+      "sourceSection": "乳制品国产替代与出海布局双主线迎政策利好",
+      "judgmentLocator": "行业发展逻辑由规模扩张转向结构升级",
+      "reasonLocator": "供给侧高端化、国产替代、开放出海指引",
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "国泰海通证券研究",
+      "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
+    }
+  ]
+}
