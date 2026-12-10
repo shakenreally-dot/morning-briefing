@@ -332,10 +332,11 @@ export function featuredEntryHref(
 export function briefingStoryEntryHref(
   editionId: string,
   issueDate: string | undefined,
-  story: Pick<Story, 'id' | 'aliases' | 'eventId'>,
+  story: Pick<Story, 'id' | 'aliases' | 'eventId' | 'useEditionReader'>,
   eventIndex?: WorkbenchEventIndex | null,
   update = false,
 ): string {
+  if (story.useEditionReader) return storyHref(editionId, story, update);
   const eventId = resolveStoryEventId(eventIndex, issueDate, story, editionId);
   return eventId ? eventHref(eventId) : storyHref(editionId, story, update);
 }
