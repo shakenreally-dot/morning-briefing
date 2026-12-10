@@ -1665,7 +1665,7 @@ export function App() {
 
   const openBriefingStoryEntry = (story: Story, id: string, update = false) => {
     const isLatestFormal = Boolean(latestId && id === latestId && !id.startsWith('preview-'));
-    if (isLatestFormal && !update) {
+    if (isLatestFormal && !update && !story.useEditionReader) {
       const mappedEventId = resolveStoryEventId(eventIndex, issue?.date, story, id);
       if (mappedEventId) {
         openEventDetail(mappedEventId);
