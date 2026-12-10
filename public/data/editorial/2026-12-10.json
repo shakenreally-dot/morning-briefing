@@ -59,6 +59,32 @@
       "issueDate": "2026-12-10",
       "eventId": "d44a820ea42c4f10",
       "relatedEvents": [],
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-10-diversifyeu-p071231-00-08.jpg",
+        "imageUrl": "https://ec.europa.eu/avservices/repository/photo/07/12/31/P-071231_00-08_02-HIGH-342949.jpg",
+        "width": 1200,
+        "height": 800,
+        "aspect": "landscape",
+        "caption": "2026 年 12 月 9 日，布鲁塞尔 DiversifyEU 发布会。左为 Stéphane Séjourné，右为 Maroš Šefčovič。",
+        "alt": "DiversifyEU 发布会现场，两位欧委会官员在讲台发言。",
+        "credit": "Xavier Lejeune / © European Union, 2026, licensed under CC BY 4.0",
+        "sourceUrl": "https://audiovisual.ec.europa.eu/media/photo/P-071231/00-08",
+        "publisherArticleUrl": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+        "sourceLocator": "欧委会视听服务单件 P-071231/00-08：官方图注、日期、摄影者",
+        "rightsUrl": "https://audiovisual.ec.europa.eu/en/conditions-of-use",
+        "rightsLabel": "CC BY 4.0",
+        "rightsLocator": "单件摄影署名 Xavier Lejeune，来源 EC - Audiovisual Service；通用条款及单件版权栏未列额外限制。保留官方原照片。",
+        "captionReviewed": true,
+        "matchedHeadline": "欧委会提出 DiversifyEU，拟强化战略供应链和贸易反制工具",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      },
       "frontPageRank": 1
     },
     {
@@ -133,6 +159,7 @@
       "issueDate": "2026-12-10",
       "eventId": "3e0755fc39deac5b",
       "relatedEvents": [],
+      "useEditionReader": true,
       "frontPageRank": 2
     },
     {
@@ -630,6 +657,7 @@
       "issueDate": "2026-12-10",
       "eventId": "db9f3e34b6a28288",
       "relatedEvents": [],
+      "useEditionReader": true,
       "frontPageRank": 10
     }
   ],
