@@ -73,18 +73,24 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
             if event.get('id')!=tid:
                 continue
             reports = event.get('reports') or []
+            prior = (dated.get('articles') or {}).get(sid) or (original.get('articles') or {}).get(sid) or {}
             for origin in (story.get('primarySourceUrl'),(story.get('authority') or {}).get('url')):
                 if not origin or not any(r.get('originalUrl') and url_key(r['originalUrl'])==url_key(origin) for r in reports):
                     continue
                 from event_topics import article_id, report
                 native = article(article_id(origin))
-                if (native.get('fullTextStatus')=='complete' and native.get('bodyBlocks') and
-                        native.get('sourceUrl') and url_key(native['sourceUrl'])==url_key(origin) and
-                        not any(r['articleId']==native['id'] for r in reports)):
+                approved_link = (
+                    prior.get('sourceLinkOnly') is True and native.get('sourceLinkOnly') is True
+                    and prior.get('sourceUrl') and url_key(prior['sourceUrl']) == url_key(origin)
+                    and native.get('originalUrl') and url_key(native['originalUrl']) == url_key(origin)
+                )
+                verified_body = native.get('fullTextStatus') == 'complete' and native.get('bodyBlocks')
+                if ((verified_body or approved_link)
+                        and native.get('sourceUrl') and url_key(native['sourceUrl']) == url_key(origin)
+                        and not any(r['articleId'] == native['id'] for r in reports)):
                     reports.append(report(origin,native['sourceName'],native['title'],published=native.get('publishedAt')))
             event['reports'] = reports
             choice = {}
-            prior = (dated.get('articles') or {}).get(sid) or (original.get('articles') or {}).get(sid) or {}
             selected = None
             if prior.get('sourceLinkOnly') is True:
                 original_url = prior.get('sourceUrl')
