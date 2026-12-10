@@ -545,7 +545,32 @@
           "locator": "11 月地表气温通报；路透 11:02:08 已报道正式结果",
           "kind": "development"
         }
-      ]
+      ],
+      "media": {
+        "kind": "photo",
+        "src": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
+        "imageUrl": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
+        "width": 1600,
+        "height": 1248,
+        "aspect": "landscape",
+        "caption": "1940 年 1 月至 2026 年 11 月全球月均地表气温距平，以 1850–1900 年为基准。2026 年为黑线，2023、2024、2025 年分别为深红、橙、黄线，其余年份为灰线。数据来源：ERA5。",
+        "alt": "哥白尼气候变化服务局原始图表，比较 1940 年以来各年的全球月均地表气温距平。",
+        "credit": "C3S / ECMWF",
+        "sourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+        "sourceLocator": "Global temperature in November 2026，图 2 原始 PNG 与图注",
+        "rightsUrl": "https://climate.copernicus.eu/disclaimer-and-privacy",
+        "rightsLabel": "哥白尼站点注明来源后允许转载",
+        "rightsLocator": "站点公开内容可在注明来源后转载，单件如有另行限制从其规定。图 2 标注数据 ERA5、制图 C3S / ECMWF，未列第三方署名或额外限制。",
+        "captionReviewed": true,
+        "matchedHeadline": "哥白尼通报：11月全球均温首度比工业化前同期高出2摄氏度以上",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      }
     },
     {
       "id": "b097c1f6fc14fe93",
