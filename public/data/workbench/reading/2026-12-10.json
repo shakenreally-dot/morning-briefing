@@ -3006,6 +3006,117 @@
       "paragraphs": [],
       "sourceLinkOnly": true,
       "inputHash": "586293b237bc090792f6"
+    },
+    "68e1bd1904d35154": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "byline": "中国科学院国家天文台",
+      "readingKind": "记者导读",
+      "guide": "国家天文台、北京师范大学等机构的研究团队利用郭守敬望远镜和盖亚空间望远镜的巡天数据，重建银河系三维尘埃消光图，在太阳邻域识别出30个突破银盘的开放超泡。团队结合年轻星团的运动回溯，认为此前观测到的拉德克利夫波来自多个超泡在视线上的叠加，波状外形由它们不同的开口方向共同形成。研究发表于《自然》。",
+      "guideSources": [
+        {
+          "name": "中国科学院国家天文台",
+          "url": "https://nao.cas.cn/news/gd/202612/t20261210_8323550.html",
+          "locator": "国家天文台研究公告；12:55:07 已见公开报道",
+          "publishedAt": "2026-12-10T12:55:07+08:00"
+        },
+        {
+          "name": "Nature · 王涛、苑海波等",
+          "url": "https://www.nature.com/articles/s41586-026-11364-z",
+          "locator": "摘要、图3与作者信息"
+        },
+        {
+          "name": "新浪财经 7×24",
+          "url": "https://finance.sina.com.cn/7x24/",
+          "locator": "12:55:07 公开报道；报道时间不作为论文首发时刻"
+        }
+      ],
+      "sourceUrl": "https://nao.cas.cn/news/gd/202612/t20261210_8323550.html",
+      "paragraphs": [],
+      "sourceLinkOnly": true,
+      "inputHash": "d8099b1fac728ed37acc"
+    },
+    "b4c1e21277d78ad3": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "byline": "财联社",
+      "readingKind": "记者导读",
+      "guide": "截至12月10日午间收盘，沪指涨1.05%，深证成指涨2.34%，创业板指涨3.28%，科创50涨逾4%。财联社统计，沪深两市上午成交约1.09万亿元，较上一交易日同一时段多1857亿元，全市场超过5100只个股上涨。半导体设备板块领涨，多只设备股涨停。",
+      "guideSources": [
+        {
+          "name": "财联社",
+          "url": "https://api3.cls.cn/share/article/2558304?os=ios&sv=8.4.4",
+          "locator": "11:33:26 原稿，午间收盘与半日成交比较",
+          "publishedAt": "2026-12-10T11:33:26+08:00"
+        },
+        {
+          "name": "财联社盘面直播",
+          "url": "https://api3.cls.cn/share/subject/1103?os=ios&sv=839",
+          "locator": "上午成交量与半导体设备板块走势"
+        }
+      ],
+      "sourceUrl": "https://api3.cls.cn/share/article/2558304?os=ios&sv=8.4.4",
+      "paragraphs": [],
+      "sourceLinkOnly": true,
+      "inputHash": "ec1ce8d3a81426ffb3b8"
+    },
+    "e204c178bfd62e07": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "byline": "哥白尼气候变化服务局",
+      "readingKind": "记者导读",
+      "guide": "哥白尼气候变化服务局公布，11月全球平均地表气温为14.53摄氏度，比1850至1900年工业化前同期的估算均值高2.05摄氏度，是观测记录中首个升温超过2摄氏度的月份。单月异常值和长期气候升温采用不同的统计尺度。路透社援引该机构数据称，今年追平或超过最热年份纪录的概率已超过70%。",
+      "guideSources": [
+        {
+          "name": "哥白尼气候变化服务局",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+          "locator": "11 月地表气温通报；路透 11:02:08 已报道正式结果",
+          "publishedAt": "2026-12-10T11:02:08+08:00"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/sustainability/cop/this-year-could-be-hottest-yet-november-warming-exceeds-2-degrees-eu-climate-2026-12-10/",
+          "locator": "北京时间11:02:08发表；年度概率与气候服务局回应"
+        },
+        {
+          "name": "新华社",
+          "url": "https://news.ifeng.com/c/8yjsAaPGEtg",
+          "locator": "11:40:37；通报数值和单月与长周期口径"
+        }
+      ],
+      "sourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+      "paragraphs": [],
+      "sourceLinkOnly": true,
+      "inputHash": "ad09bd3af48359b4e8d8"
+    },
+    "b097c1f6fc14fe93": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "byline": "巴西联邦参议院",
+      "readingKind": "记者导读",
+      "guide": "巴西参议院通过流媒体监管法案，议案将交总统审议。通过的版本要求部分服务提高巴西作品在片库中的占比，并设立用于巴西视听产业的行业缴款。巴西媒体 Tela Viva 对通过文本的梳理显示，点播及网络电视服务与视频分享平台适用不同缴款档次。总统仍可签署或否决相关条款。",
+      "guideSources": [
+        {
+          "name": "巴西联邦参议院",
+          "url": "https://www12.senado.leg.br/noticias/senado-agora/",
+          "locator": "12月9日20:23 巴西利亚时间官方通过简报",
+          "publishedAt": "2026-12-10T07:23:00+08:00"
+        },
+        {
+          "name": "巴西联邦参议院 · 议案卷宗",
+          "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171663",
+          "locator": "参议员当日审议报告和议案沿革"
+        },
+        {
+          "name": "Tela Viva · Fernando Lauterjung",
+          "url": "https://telaviva.com.br/09/12/2026/senado-aprova-regulacao-do-streaming-com-texto-colado-e-projeto-vai-a-sancao-presidencial/",
+          "locator": "第一个小节及缴款比较；通过后等待总统审议"
+        }
+      ],
+      "sourceUrl": "https://www12.senado.leg.br/noticias/senado-agora/",
+      "paragraphs": [],
+      "sourceLinkOnly": true,
+      "inputHash": "9634d87f027475d308d8"
     }
   }
 }
