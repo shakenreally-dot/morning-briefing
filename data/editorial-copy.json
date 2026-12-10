@@ -761,7 +761,33 @@
         ],
         "title": "欧委会提出 DiversifyEU，拟强化战略供应链和贸易反制工具",
         "summary": "欧盟委员会公布 DiversifyEU 方案，拟通过供应来源多元化、加快贸易救济调查和 ReadyEU 快速应对工具，降低战略供应链集中带来的风险。有关立法提案仍须欧洲议会与欧盟理事会审议。",
-        "primarySourceUrl": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en"
+        "primarySourceUrl": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+        "media": {
+          "kind": "photo",
+          "src": "./media/news/2026-12-10-diversifyeu-p071231-00-08.jpg",
+          "imageUrl": "https://ec.europa.eu/avservices/repository/photo/07/12/31/P-071231_00-08_02-HIGH-342949.jpg",
+          "width": 1200,
+          "height": 800,
+          "aspect": "landscape",
+          "caption": "2026 年 12 月 9 日，布鲁塞尔 DiversifyEU 发布会。左为 Stéphane Séjourné，右为 Maroš Šefčovič。",
+          "alt": "DiversifyEU 发布会现场，两位欧委会官员在讲台发言。",
+          "credit": "Xavier Lejeune / © European Union, 2026, licensed under CC BY 4.0",
+          "sourceUrl": "https://audiovisual.ec.europa.eu/media/photo/P-071231/00-08",
+          "publisherArticleUrl": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+          "sourceLocator": "欧委会视听服务单件 P-071231/00-08：官方图注、日期、摄影者",
+          "rightsUrl": "https://audiovisual.ec.europa.eu/en/conditions-of-use",
+          "rightsLabel": "CC BY 4.0",
+          "rightsLocator": "单件摄影署名 Xavier Lejeune，来源 EC - Audiovisual Service；通用条款及单件版权栏未列额外限制。保留官方原照片。",
+          "captionReviewed": true,
+          "matchedHeadline": "欧委会提出 DiversifyEU，拟强化战略供应链和贸易反制工具",
+          "editorialValue": {
+            "relevance": 2,
+            "information": 2,
+            "quality": 2,
+            "placement": "large",
+            "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+          }
+        }
       },
       {
         "reports": [
@@ -777,7 +803,8 @@
         ],
         "title": "Google 宣布 Gemini agent for business 今日起全球推出",
         "summary": "Sundar Pichai 宣布 Gemini agent for business 于当日开始全球推出。其引用帖介绍：该工作通用智能体可回答问题、处理知识工作、生成图像媒体并编写运行代码，可在 Web、移动端、CLI、Google Workspace 等入口调用，将推出个人与团队两种形式的 minis，开始接入 Gmail、Docs、Sheets 等 Workspace 应用，支持 Gemini 4 Neon 并动态路由 Gemini 4 Argon 和 Gemini 4 Hydrogen，管理员可选用 Claude Opus 5.5 与 Claude Sonnet 5.5，OpenAI 模型下周起陆续开放，并配有管理控制台、微 VM 沙箱、Agent Gateway 与 Model Armor 等治理与安全机制。",
-        "primarySourceUrl": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+        "primarySourceUrl": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+        "useEditionReader": true
       },
       {
         "reports": [
@@ -825,7 +852,8 @@
         ],
         "title": "Google Quantum AI 与 MIT 达成首个现场部署商用量子计算机协议",
         "summary": "麻省理工学院与 Google Quantum AI 宣布，MIT 的量子系统实验室将安装一台 Google 量子计算机，预计随实验室在 2028 年开放。这是 Google 首次将其量子计算机部署到大学实验室。",
-        "primarySourceUrl": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209"
+        "primarySourceUrl": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
+        "useEditionReader": true
       },
       {
         "reports": [
