@@ -752,5 +752,211 @@
         "reason": "座谈会确有其事，报道未载新增落地规则。"
       }
     }
+  },
+  "2026-12-10": {
+    "copy": [
+      {
+        "reports": [
+          "d44a820ea42c4f10"
+        ],
+        "title": "欧委会提出 DiversifyEU，拟强化战略供应链和贸易反制工具",
+        "summary": "欧盟委员会公布 DiversifyEU 方案，拟通过供应来源多元化、加快贸易救济调查和 ReadyEU 快速应对工具，降低战略供应链集中带来的风险。有关立法提案仍须欧洲议会与欧盟理事会审议。",
+        "primarySourceUrl": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en"
+      },
+      {
+        "reports": [
+          "489b6a1eb29f95e4"
+        ],
+        "title": "11 月 CPI 同比上涨 0.6%，PPI 同比涨幅回落至 5.3%",
+        "summary": "国家统计局 12 月 9 日公布，11 月 CPI 同比上涨 0.6%、环比下降 0.2%，核心 CPI 同比上涨 0.8%。PPI 同比上涨 5.3%，涨幅较上月回落 0.4 个百分点，环比由上月上涨 0.7% 转为下降 0.3%。",
+        "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html"
+      },
+      {
+        "reports": [
+          "3e0755fc39deac5b"
+        ],
+        "title": "Google 宣布 Gemini agent for business 今日起全球推出",
+        "summary": "Sundar Pichai 宣布 Gemini agent for business 于当日开始全球推出。其引用帖介绍：该工作通用智能体可回答问题、处理知识工作、生成图像媒体并编写运行代码，可在 Web、移动端、CLI、Google Workspace 等入口调用，将推出个人与团队两种形式的 minis，开始接入 Gmail、Docs、Sheets 等 Workspace 应用，支持 Gemini 4 Neon 并动态路由 Gemini 4 Argon 和 Gemini 4 Hydrogen，管理员可选用 Claude Opus 5.5 与 Claude Sonnet 5.5，OpenAI 模型下周起陆续开放，并配有管理控制台、微 VM 沙箱、Agent Gateway 与 Model Armor 等治理与安全机制。",
+        "primarySourceUrl": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+      },
+      {
+        "reports": [
+          "879258735b3194c8"
+        ],
+        "title": "欧盟普通法院驳回 Meta 对行为广告限制的诉讼",
+        "summary": "欧盟普通法院驳回 Meta Platforms Ireland 对欧洲数据保护委员会 2023 年一项决定的诉讼。该决定要求爱尔兰监管机构禁止 Meta 在欧洲经济区以履行合同所必需或合法利益为依据，将 Facebook 和 Instagram 用户个人数据用于行为广告。",
+        "primarySourceUrl": "https://curia.europa.eu/site/jcms/p1_1000090477"
+      },
+      {
+        "reports": [
+          "d3115ca514f8e489"
+        ],
+        "title": "加拿大央行加息 25 个基点至 2.75%",
+        "summary": "加拿大央行 12 月 9 日把隔夜利率目标提高 25 个基点至 2.75%。这是连续第二次加息，决策者认为经济较前期预想更强，并将继续观察较高生产和进口成本向消费价格的传导。",
+        "primarySourceUrl": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+      },
+      {
+        "reports": [
+          "a1e41d27603bfdf8"
+        ],
+        "title": "台湾11月出口927.3亿美元，同比增长44.8%",
+        "summary": "台湾财政部门公布，11月出口额为927.3亿美元，居历年单月第二，同比增长44.8%，环比下降4.2%。进口额为768.4亿美元，创历年单月新高，同比增长59.9%，环比增长11.5%。数据为美元计价的海关初步统计。",
+        "primarySourceUrl": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169"
+      },
+      {
+        "reports": [
+          "a46a1d8253cc2e50"
+        ],
+        "title": "美国国会公布临时拨款草案，拟延长多数机构经费",
+        "summary": "美国国会拨款委员会公布临时拨款草案和两项全年拨款案。众议院拨款委员会称，草案拟把多数联邦机构的拨款延至2027年3月19日。两项全年拨款案分别涉及军事建设与退伍军人事务，以及国会部门。草案仍须经国会表决。",
+        "primarySourceUrl": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills"
+      },
+      {
+        "reports": [
+          "c36efeb531b324a0"
+        ],
+        "title": "新西兰官方现金利率升至 3%，央行预计通胀明年年中回归目标",
+        "summary": "新西兰央行 12 月 9 日把官方现金利率上调 25 个基点至 3%。决策委员会认为能源成本仍在推高近期通胀，并预计通胀到 2027 年年中回到目标区间。",
+        "primarySourceUrl": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
+      },
+      {
+        "reports": [
+          "db9f3e34b6a28288"
+        ],
+        "title": "Google Quantum AI 与 MIT 达成首个现场部署商用量子计算机协议",
+        "summary": "麻省理工学院与 Google Quantum AI 宣布，MIT 的量子系统实验室将安装一台 Google 量子计算机，预计随实验室在 2028 年开放。这是 Google 首次将其量子计算机部署到大学实验室。",
+        "primarySourceUrl": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209"
+      },
+      {
+        "reports": [
+          "29da31652b743a82"
+        ],
+        "title": "惠州强流重离子加速器通过国家验收，正式投入运行",
+        "summary": "中国科学院通报，位于广东惠州的强流重离子加速器装置通过国家验收，正式投入运行，并面向全球科研用户开放机时申请。装置此前已投入试运行。",
+        "primarySourceUrl": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml"
+      }
+    ],
+    "review": {
+      "d44a820ea42c4f10": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09",
+        "reason": "首次提出覆盖多个行业的经济安全立法工具包。一手公告确认当日，具体发布时间仅采用日期标记。"
+      },
+      "489b6a1eb29f95e4": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T09:30+08:00",
+        "reason": "一手定时发布。全国消费和工业价格同批公布，合并为一个事件。"
+      },
+      "3e0755fc39deac5b": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T22:30:00+08:00",
+        "reason": "全球分阶段开放是前期预览后的实质进展。官网公告先于跨过北京午夜的社交帖。"
+      },
+      "879258735b3194c8": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T16:53:24+08:00",
+        "reason": "有欧盟法院正式判决，行为广告监管适用范围明确。"
+      },
+      "d3115ca514f8e489": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T22:45:00+08:00",
+        "reason": "主要央行实际调整利率 25 个基点，有正式公告和政策利率记录。"
+      },
+      "a1e41d27603bfdf8": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T16:00:00+08:00",
+        "reason": "发布时间为 16:00，贸易与供应链相关性高，一手统计确认。"
+      },
+      "a46a1d8253cc2e50": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T10:47:08+08:00",
+        "reason": "一手拨款草案确认，多数机构经费期限有明确变化，尚待表决。"
+      },
+      "c36efeb531b324a0": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T09:00:00+08:00",
+        "reason": "另一项已生效的央行决议。区域影响及读者相关性低于加拿大利率决定。"
+      },
+      "db9f3e34b6a28288": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T19:30:00+08:00",
+        "reason": "双方一手发布，首次校内合作部署是明确里程碑。2028 年为预计开放时间。"
+      },
+      "29da31652b743a82": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T14:03:00+08:00",
+        "reason": "已有试运行，本次国家验收后正式投入使用并开放机时，有可核的新进展。"
+      }
+    }
   }
 }
