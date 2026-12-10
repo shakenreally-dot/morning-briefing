@@ -57,6 +57,27 @@ class DailyEventReadersTest(unittest.TestCase):
             self.assertNotIn('primaryArticleId',read(event))
             self.assertNotIn('bodyBlocks',read(desk/'reading/2026-12-09-revision.json')['articles']['second'])
 
+    def test_edition_reader_keeps_aihot_guide_when_verified_publisher_body_changes(self):
+        with TemporaryDirectory() as tmp:
+            data=Path(tmp)/'public/data'; desk=data/'workbench'
+            sid='first'; day='2026-12-10'; topic='topic'
+            aihot_url='https://aihot.news/items/editorial-material'
+            page={'title':'AIHOT 标题','sections':[{'kind':'guide','blocks':[{'kind':'paragraph','text':'AIHOT 原导读'}]}]}
+            prior={'guide':'AIHOT 原导读','aihotPage':page,'bodyProvider':'aihot','detailUrl':aihot_url}
+            dated=desk/'reading'/(day+'.json')
+            atomic_json(dated,{'articles':{sid:prior}})
+            atomic_json(data/'editorial'/(day+'.json'),{'frontPageIds':[sid],'events':[
+                {'id':sid,'title':'AIHOT 标题','authority':{'url':S1},'sources':[],'useEditionReader':True}]})
+            atomic_json(desk/'events'/(topic+'.json'),{'id':topic,'reports':[{'articleId':'a','sourceUrl':S1}]})
+            body=[{'kind':'paragraph','text':'出版方核验正文'}]
+            atomic_json(desk/'feature-details/a.json',{'id':'a','sourceUrl':S1,'originalUrl':S1,
+                'sourceName':'出版方','fullTextStatus':'complete','bodyBlocks':body})
+            project_daily_readers(data,{'issues':{day:{sid:topic}}})
+            a=json.loads((desk/'reading'/(day+'-revision.json')).read_bytes())['articles'][sid]
+            self.assertEqual(a['bodyBlocks'],body)
+            self.assertEqual(a['aihotPage'],page)
+            self.assertEqual(a['detailUrl'],aihot_url)
+
     def test_featured_timeline_uses_cited_development_instead_of_first_report(self):
         with TemporaryDirectory() as tmp:
             data=Path(tmp)/'public/data'; desk=data/'workbench'; tid='briefing-news'
