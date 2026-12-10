@@ -2,19 +2,19 @@
   "date": "2026-12-10",
   "articles": {
     "d44a820ea42c4f10": {
-      "bodyType": "brief",
+      "bodyType": "licensed",
       "method": "editor-reviewed",
-      "readingKind": "记者导读",
-      "byline": "欧盟委员会",
-      "sourceName": "欧盟委员会",
+      "readingKind": "中文节译",
+      "byline": "欧盟委员会驻塞浦路斯代表处",
+      "sourceName": "欧盟委员会驻塞浦路斯代表处",
       "publishedAt": "2026-12-09",
       "sourceUrl": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
       "guide": "欧盟委员会公布 DiversifyEU 方案，拟通过供应来源多元化、加快贸易救济调查和 ReadyEU 快速应对工具，降低战略供应链集中带来的风险。有关立法提案仍须欧洲议会与欧盟理事会审议。",
       "guideSources": [
         {
-          "name": "欧盟委员会",
+          "name": "欧盟委员会驻塞浦路斯代表处",
           "url": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
-          "locator": "DiversifyEU 三项措施及 Next steps"
+          "locator": "正式公告首段"
         },
         {
           "name": "欧盟委员会贸易总司",
@@ -27,7 +27,38 @@
           "locator": "方案与首批拟关注品类"
         }
       ],
-      "paragraphs": []
+      "paragraphs": [
+        {
+          "text": "欧盟委员会今天通过 DiversifyEU 一揽子方案。这项综合方案旨在通过推动供应链来源多元化、减少战略行业的依赖，并为欧盟配备必要的应对工具，以加强欧盟的经济安全。",
+          "sources": [
+            {
+              "name": "欧盟委员会驻塞浦路斯代表处",
+              "url": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+              "locator": "正式公告首段"
+            }
+          ]
+        }
+      ],
+      "originalUrl": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+      "licenseName": "CC BY 4.0",
+      "licenseEvidenceUrl": "https://commission.europa.eu/legal-notice_en",
+      "licenseEvidenceLocator": "欧盟委员会版权声明，适用于该代表处在 europa.eu 自发公告的委员会文字；本刊为中文节译。",
+      "translationByline": "晨间简报 · 中文节译",
+      "bodyLanguage": "zh",
+      "rightsReviewed": true,
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "欧盟委员会今天通过 DiversifyEU 一揽子方案。这项综合方案旨在通过推动供应链来源多元化、减少战略行业的依赖，并为欧盟配备必要的应对工具，以加强欧盟的经济安全。",
+          "sources": [
+            {
+              "name": "欧盟委员会驻塞浦路斯代表处",
+              "url": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+              "locator": "正式公告首段"
+            }
+          ]
+        }
+      ]
     },
     "3e0755fc39deac5b": {
       "detailUrl": "https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
@@ -74,6 +105,21 @@
           "name": "AIHOT",
           "url": "https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
           "locator": "AI 导读"
+        },
+        {
+          "name": "Google · Sundar Pichai",
+          "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+          "locator": "全球扩展及企业模型选项"
+        },
+        {
+          "name": "Google Cloud · Thomas Kurian",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+          "locator": "Phased global rollout"
+        },
+        {
+          "name": "Sundar Pichai · X",
+          "url": "https://x.com/sundarpichai/status/2130707563381694577",
+          "locator": "AIHOT 对应原帖"
         }
       ],
       "readingKind": "aihot-guide",
@@ -83,7 +129,8 @@
       "sourceUrl": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
       "paragraphs": [],
       "rightsReviewed": true,
-      "publishedAt": "2026-12-09T22:30:00+08:00"
+      "publishedAt": "2026-12-09T22:30:00+08:00",
+      "sourceLinkOnly": true
     },
     "489b6a1eb29f95e4": {
       "bodyType": "brief",
@@ -111,7 +158,8 @@
           "locator": "首段及 PPI 环比、同比解读"
         }
       ],
-      "paragraphs": []
+      "paragraphs": [],
+      "sourceLinkOnly": true
     },
     "879258735b3194c8": {
       "bodyType": "brief",
@@ -134,18 +182,24 @@
           "locator": "12 月 9 日独立核对"
         }
       ],
-      "paragraphs": []
+      "paragraphs": [],
+      "sourceLinkOnly": true
     },
     "d3115ca514f8e489": {
-      "bodyType": "brief",
+      "bodyType": "licensed",
       "method": "editor-reviewed",
-      "readingKind": "记者导读",
+      "readingKind": "中文节译",
       "byline": "加拿大央行",
       "sourceName": "加拿大央行",
       "publishedAt": "2026-12-09T22:45:00+08:00",
-      "sourceUrl": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+      "sourceUrl": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
       "guide": "加拿大央行 12 月 9 日把隔夜利率目标提高 25 个基点至 2.75%。这是连续第二次加息，决策者认为经济较前期预想更强，并将继续观察较高生产和进口成本向消费价格的传导。",
       "guideSources": [
+        {
+          "name": "加拿大央行",
+          "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+          "locator": "正式公告首段"
+        },
         {
           "name": "加拿大央行",
           "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
@@ -157,7 +211,38 @@
           "locator": "政策利率历史"
         }
       ],
-      "paragraphs": []
+      "paragraphs": [
+        {
+          "text": "加拿大央行今天将隔夜利率目标上调 25 个基点至 2.75%。",
+          "sources": [
+            {
+              "name": "加拿大央行",
+              "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+              "locator": "正式公告首段"
+            }
+          ]
+        }
+      ],
+      "originalUrl": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "licenseName": "加拿大央行网站转载条款",
+      "licenseEvidenceUrl": "https://www.bankofcanada.ca/terms/",
+      "licenseEvidenceLocator": "Terms of Use §1、§2；仅使用央行自发利率公告文字，中文节译并标明改动。",
+      "translationByline": "晨间简报 · 中文节译",
+      "bodyLanguage": "zh",
+      "rightsReviewed": true,
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "加拿大央行今天将隔夜利率目标上调 25 个基点至 2.75%。",
+          "sources": [
+            {
+              "name": "加拿大央行",
+              "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+              "locator": "正式公告首段"
+            }
+          ]
+        }
+      ]
     },
     "a1e41d27603bfdf8": {
       "bodyType": "brief",
@@ -180,7 +265,8 @@
           "locator": "12月9日16:00发布安排"
         }
       ],
-      "paragraphs": []
+      "paragraphs": [],
+      "sourceLinkOnly": true
     },
     "c36efeb531b324a0": {
       "bodyType": "brief",
@@ -198,7 +284,8 @@
           "locator": "OCR 决议及通胀展望"
         }
       ],
-      "paragraphs": []
+      "paragraphs": [],
+      "sourceLinkOnly": true
     },
     "29da31652b743a82": {
       "bodyType": "brief",
@@ -221,7 +308,8 @@
           "locator": "14:03公开转载，首段确认验收及运行"
         }
       ],
-      "paragraphs": []
+      "paragraphs": [],
+      "sourceLinkOnly": true
     },
     "a46a1d8253cc2e50": {
       "bodyType": "brief",
@@ -249,7 +337,8 @@
           "locator": "北京10:47的同日公开报道"
         }
       ],
-      "paragraphs": []
+      "paragraphs": [],
+      "sourceLinkOnly": true
     },
     "db9f3e34b6a28288": {
       "detailUrl": "https://aihot.news/items/vdkrlobamygefwk8d1dlm00to",
@@ -285,16 +374,27 @@
           "name": "AIHOT",
           "url": "https://aihot.news/items/vdkrlobamygefwk8d1dlm00to",
           "locator": "AI 导读"
+        },
+        {
+          "name": "Google Quantum AI",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+          "locator": "MIT 现场部署协议"
+        },
+        {
+          "name": "MIT News · Abby Abazorius",
+          "url": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
+          "locator": "校内配置及预计 2028 年投入使用"
         }
       ],
       "readingKind": "aihot-guide",
       "bodyType": "brief",
       "method": "editor-reviewed",
       "bodyProvider": "aihot",
-      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+      "sourceUrl": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
       "paragraphs": [],
       "rightsReviewed": true,
-      "publishedAt": "2026-12-09T19:30:00+08:00"
+      "publishedAt": "2026-12-09T19:30:00+08:00",
+      "sourceLinkOnly": true
     },
     "4d601e8e151c723f": {
       "method": "verified-research",
