@@ -1,0 +1,1782 @@
+{
+  "id": "2026-12-10",
+  "date": "2026-12-10",
+  "preview": false,
+  "cutoff": "2026-12-10T09:10+08:00",
+  "since": "2026-12-08T21:10+08:00",
+  "publish": "2026-12-10T10:00+08:00",
+  "issueNumber": "第 014 期",
+  "storyCount": 10,
+  "events": [
+    {
+      "id": "d44a820ea42c4f10",
+      "title": "欧委会提出 DiversifyEU，拟强化战略供应链和贸易反制工具",
+      "topic": "财经",
+      "region": "海外",
+      "role": "官方发布",
+      "published": "2026-12-09T00:00:00+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 4.8,
+      "importance": 5,
+      "summary": "欧盟委员会公布 DiversifyEU 方案，拟通过供应来源多元化、加快贸易救济调查和 ReadyEU 快速应对工具，降低战略供应链集中带来的风险。有关立法提案仍须欧洲议会与欧盟理事会审议。",
+      "authority": {
+        "url": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+        "label": "欧盟委员会",
+        "keyword": "DiversifyEU 三项措施及 Next steps"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 5,
+        "reason": "首次提出覆盖多个行业的经济安全立法工具包。一手公告确认当日，具体发布时间仅采用日期标记。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+      "sources": [
+        {
+          "url": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+          "label": "欧盟委员会",
+          "keyword": "DiversifyEU 三项措施及 Next steps"
+        },
+        {
+          "url": "https://policy.trade.ec.europa.eu/economic-security_en",
+          "label": "欧盟委员会贸易总司",
+          "keyword": "DiversifyEU"
+        },
+        {
+          "url": "https://www.reuters.com/world/china/eu-propose-diversification-trade-strike-back-tools-protect-critical-supplies-2026-12-09/",
+          "label": "路透社",
+          "keyword": "方案与首批拟关注品类"
+        }
+      ],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09",
+        "reason": "首次提出覆盖多个行业的经济安全立法工具包。一手公告确认当日，具体发布时间仅采用日期标记。",
+        "score": 96
+      },
+      "frontPageRank": 1
+    },
+    {
+      "id": "3e0755fc39deac5b",
+      "title": "Google 宣布 Gemini agent for business 今日起全球推出",
+      "topic": "AI",
+      "region": "海外",
+      "role": "官方发布",
+      "published": "2026-12-09T22:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.75,
+      "importance": 5,
+      "summary": "Sundar Pichai 宣布 Gemini agent for business 于当日开始全球推出。其引用帖介绍：该工作通用智能体可回答问题、处理知识工作、生成图像媒体并编写运行代码，可在 Web、移动端、CLI、Google Workspace 等入口调用，将推出个人与团队两种形式的 minis，开始接入 Gmail、Docs、Sheets 等 Workspace 应用，支持 Gemini 4 Neon 并动态路由 Gemini 4 Argon 和 Gemini 4 Hydrogen，管理员可选用 Claude Opus 5.5 与 Claude Sonnet 5.5，OpenAI 模型下周起陆续开放，并配有管理控制台、微 VM 沙箱、Agent Gateway 与 Model Armor 等治理与安全机制。",
+      "authority": {
+        "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+        "label": "Google · Sundar Pichai",
+        "keyword": "全球扩展及企业模型选项"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 5,
+        "reason": "全球分阶段开放是前期预览后的实质进展。官网公告先于跨过北京午夜的社交帖。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "sources": [
+        {
+          "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+          "label": "Google · Sundar Pichai",
+          "keyword": "全球扩展及企业模型选项"
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+          "label": "Google Cloud · Thomas Kurian",
+          "keyword": "Phased global rollout"
+        },
+        {
+          "url": "https://x.com/sundarpichai/status/2130707563381694577",
+          "label": "Sundar Pichai · X",
+          "keyword": "AIHOT 对应原帖"
+        },
+        {
+          "url": "https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
+          "label": "AIHOT｜原详情",
+          "keyword": "Google 宣布 Gemini agent for business 今日起全球推出"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
+        "angle": "Google 宣布 Gemini agent for business 今日起全球推出",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-10",
+        "issueDate": "2026-12-10",
+        "generatedAt": "2026-12-10T00:00:22.491Z"
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T22:30:00+08:00",
+        "reason": "全球分阶段开放是前期预览后的实质进展。官网公告先于跨过北京午夜的社交帖。",
+        "score": 95
+      },
+      "frontPageRank": 2
+    },
+    {
+      "id": "489b6a1eb29f95e4",
+      "title": "11 月 CPI 同比上涨 0.6%，PPI 同比涨幅回落至 5.3%",
+      "topic": "财经",
+      "region": "国内",
+      "role": "官方发布",
+      "published": "2026-12-09T09:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.75,
+      "importance": 5,
+      "summary": "国家统计局 12 月 9 日公布，11 月 CPI 同比上涨 0.6%、环比下降 0.2%，核心 CPI 同比上涨 0.8%。PPI 同比上涨 5.3%，涨幅较上月回落 0.4 个百分点，环比由上月上涨 0.7% 转为下降 0.3%。",
+      "authority": {
+        "label": "国家统计局 · 数据发布",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+        "keyword": "首两段、2026年11月份居民消费价格主要数据"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 5,
+        "reason": "一手定时发布。全国消费和工业价格同批公布，合并为一个事件。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+      "sources": [
+        {
+          "label": "国家统计局 · 数据发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+          "keyword": "首两段、2026年11月份居民消费价格主要数据"
+        },
+        {
+          "label": "国家统计局 · PPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+          "publishedAt": "2026-12-09T09:30+08:00",
+          "angle": "首段、工业生产者价格同比及环比变动情况"
+        },
+        {
+          "label": "国家统计局城市司 · 董莉娟",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+          "publishedAt": "2026-12-09T09:30+08:00",
+          "angle": "首段及 PPI 环比、同比解读"
+        }
+      ],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T09:30+08:00",
+        "reason": "一手定时发布。全国消费和工业价格同批公布，合并为一个事件。",
+        "score": 95
+      },
+      "frontPageRank": 3
+    },
+    {
+      "id": "879258735b3194c8",
+      "title": "欧盟普通法院驳回 Meta 对行为广告限制的诉讼",
+      "topic": "国际",
+      "region": "欧洲",
+      "role": "官方发布",
+      "published": "2026-12-09T16:53:24+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.65,
+      "importance": 4,
+      "summary": "欧盟普通法院驳回 Meta Platforms Ireland 对欧洲数据保护委员会 2023 年一项决定的诉讼。该决定要求爱尔兰监管机构禁止 Meta 在欧洲经济区以履行合同所必需或合法利益为依据，将 Facebook 和 Instagram 用户个人数据用于行为广告。",
+      "authority": {
+        "url": "https://curia.europa.eu/site/jcms/p1_1000090477",
+        "label": "欧盟普通法院",
+        "keyword": "T-8/24 号案新闻稿"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "有欧盟法院正式判决，行为广告监管适用范围明确。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://curia.europa.eu/site/jcms/p1_1000090477",
+      "sources": [
+        {
+          "url": "https://curia.europa.eu/site/jcms/p1_1000090477",
+          "label": "欧盟普通法院",
+          "keyword": "T-8/24 号案新闻稿"
+        },
+        {
+          "url": "https://www.reuters.com/business/media-telecom/eu-court-dismisses-meta-challenge-against-eu-ban-targeted-advertising-2026-12-09/",
+          "label": "路透社",
+          "keyword": "12 月 9 日独立核对"
+        }
+      ],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T16:53:24+08:00",
+        "reason": "有欧盟法院正式判决，行为广告监管适用范围明确。",
+        "score": 93
+      },
+      "frontPageRank": 4
+    },
+    {
+      "id": "d3115ca514f8e489",
+      "title": "加拿大央行加息 25 个基点至 2.75%",
+      "topic": "财经",
+      "region": "海外",
+      "role": "官方发布",
+      "published": "2026-12-09T22:45:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.45,
+      "importance": 4,
+      "summary": "加拿大央行 12 月 9 日把隔夜利率目标提高 25 个基点至 2.75%。这是连续第二次加息，决策者认为经济较前期预想更强，并将继续观察较高生产和进口成本向消费价格的传导。",
+      "authority": {
+        "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+        "label": "加拿大央行",
+        "keyword": "政策利率及决议依据"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "monetary-policy",
+        "impact": 4,
+        "reason": "主要央行实际调整利率 25 个基点，有正式公告和政策利率记录。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+      "sources": [
+        {
+          "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+          "label": "加拿大央行",
+          "keyword": "政策利率及决议依据"
+        },
+        {
+          "url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/?page_moved=1",
+          "label": "加拿大央行",
+          "keyword": "政策利率历史"
+        }
+      ],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T22:45:00+08:00",
+        "reason": "主要央行实际调整利率 25 个基点，有正式公告和政策利率记录。",
+        "score": 89
+      },
+      "frontPageRank": 5
+    },
+    {
+      "id": "a1e41d27603bfdf8",
+      "title": "台湾11月出口927.3亿美元，同比增长44.8%",
+      "topic": "财经",
+      "region": "国内",
+      "role": "官方发布",
+      "published": "2026-12-09T16:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.4,
+      "importance": 4,
+      "summary": "台湾财政部门公布，11月出口额为927.3亿美元，居历年单月第二，同比增长44.8%，环比下降4.2%。进口额为768.4亿美元，创历年单月新高，同比增长59.9%，环比增长11.5%。数据为美元计价的海关初步统计。",
+      "authority": {
+        "label": "台湾财政部门统计处",
+        "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+        "keyword": "台湾11月出口927.3亿美元，同比增长44.8%"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "发布时间为 16:00，贸易与供应链相关性高，一手统计确认。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+      "sources": [
+        {
+          "label": "台湾财政部门统计处",
+          "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+          "keyword": "台湾11月出口927.3亿美元，同比增长44.8%"
+        },
+        {
+          "label": "台湾财政部门发布日程",
+          "url": "https://www.mof.gov.tw/eng/singlehtml/6642?cntId=e41af67bfe1842d5a608c77c8fbeacd5",
+          "angle": "12月9日16:00发布安排"
+        }
+      ],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T16:00:00+08:00",
+        "reason": "发布时间为 16:00，贸易与供应链相关性高，一手统计确认。",
+        "score": 88
+      },
+      "frontPageRank": 6
+    },
+    {
+      "id": "c36efeb531b324a0",
+      "title": "新西兰官方现金利率升至 3%，央行预计通胀明年年中回归目标",
+      "topic": "财经",
+      "region": "海外",
+      "role": "官方发布",
+      "published": "2026-12-09T09:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.25,
+      "importance": 4,
+      "summary": "新西兰央行 12 月 9 日把官方现金利率上调 25 个基点至 3%。决策委员会认为能源成本仍在推高近期通胀，并预计通胀到 2027 年年中回到目标区间。",
+      "authority": {
+        "url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+        "label": "新西兰储备银行",
+        "keyword": "OCR 决议及通胀展望"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "另一项已生效的央行决议。区域影响及读者相关性低于加拿大利率决定。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+      "sources": [
+        {
+          "url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+          "label": "新西兰储备银行",
+          "keyword": "OCR 决议及通胀展望"
+        }
+      ],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T09:00:00+08:00",
+        "reason": "另一项已生效的央行决议。区域影响及读者相关性低于加拿大利率决定。",
+        "score": 85
+      },
+      "frontPageRank": 7
+    },
+    {
+      "id": "29da31652b743a82",
+      "title": "惠州强流重离子加速器通过国家验收，正式投入运行",
+      "topic": "科技",
+      "region": "国内",
+      "role": "官方发布",
+      "published": "2026-12-09T14:03:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.2,
+      "importance": 4,
+      "summary": "中国科学院通报，位于广东惠州的强流重离子加速器装置通过国家验收，正式投入运行，并面向全球科研用户开放机时申请。装置此前已投入试运行。",
+      "authority": {
+        "label": "中国科学院",
+        "url": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+        "keyword": "惠州强流重离子加速器通过国家验收，正式投入运行"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "已有试运行，本次国家验收后正式投入使用并开放机时，有可核的新进展。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+      "sources": [
+        {
+          "label": "中国科学院",
+          "url": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+          "keyword": "惠州强流重离子加速器通过国家验收，正式投入运行"
+        },
+        {
+          "label": "新华社 · 人民网转载",
+          "url": "https://finance.people.com.cn/n1/2026/1209/c1004-40848442.html",
+          "angle": "14:03公开转载，首段确认验收及运行",
+          "publishedAt": "2026-12-09T14:03:00+08:00"
+        }
+      ],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T14:03:00+08:00",
+        "reason": "已有试运行，本次国家验收后正式投入使用并开放机时，有可核的新进展。",
+        "score": 84
+      },
+      "frontPageRank": 8
+    },
+    {
+      "id": "a46a1d8253cc2e50",
+      "title": "美国国会公布临时拨款草案，拟延长多数机构经费",
+      "topic": "财经",
+      "region": "北美",
+      "role": "官方发布",
+      "published": "2026-12-09T10:47:08+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.2,
+      "importance": 4,
+      "summary": "美国国会拨款委员会公布临时拨款草案和两项全年拨款案。众议院拨款委员会称，草案拟把多数联邦机构的拨款延至2027年3月19日。两项全年拨款案分别涉及军事建设与退伍军人事务，以及国会部门。草案仍须经国会表决。",
+      "authority": {
+        "label": "美国参议院拨款委员会",
+        "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+        "keyword": "临时拨款及两项全年拨款案"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "一手拨款草案确认，多数机构经费期限有明确变化，尚待表决。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+      "sources": [
+        {
+          "label": "美国参议院拨款委员会",
+          "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+          "keyword": "临时拨款及两项全年拨款案"
+        },
+        {
+          "label": "美国众议院拨款委员会",
+          "url": "https://appropriations.house.gov/news/press-releases/committee-releases-bipartisan-measure-keep-government-open-enact-two-full-year",
+          "angle": "多数机构拨款拟延至2027年3月19日"
+        },
+        {
+          "label": "路透社",
+          "url": "https://www.reuters.com/world/us/senate-releases-text-temporary-spending-bill-avert-december-12-us-government-2026-12-09/",
+          "angle": "北京10:47的同日公开报道",
+          "publishedAt": "2026-12-09T10:47:08+08:00"
+        }
+      ],
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T10:47:08+08:00",
+        "reason": "一手拨款草案确认，多数机构经费期限有明确变化，尚待表决。",
+        "score": 84
+      },
+      "frontPageRank": 9
+    },
+    {
+      "id": "db9f3e34b6a28288",
+      "title": "Google Quantum AI 与 MIT 达成首个现场部署商用量子计算机协议",
+      "topic": "AI",
+      "region": "海外",
+      "role": "官方发布",
+      "published": "2026-12-09T19:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.2,
+      "importance": 4,
+      "summary": "麻省理工学院与 Google Quantum AI 宣布，MIT 的量子系统实验室将安装一台 Google 量子计算机，预计随实验室在 2028 年开放。这是 Google 首次将其量子计算机部署到大学实验室。",
+      "authority": {
+        "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+        "label": "Google Quantum AI",
+        "keyword": "MIT 现场部署协议"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "双方一手发布，首次校内合作部署是明确里程碑。2028 年为预计开放时间。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "primarySourceUrl": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+          "label": "Google Quantum AI",
+          "keyword": "MIT 现场部署协议"
+        },
+        {
+          "url": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
+          "label": "MIT News · Abby Abazorius",
+          "keyword": "校内配置及预计 2028 年投入使用"
+        },
+        {
+          "url": "https://aihot.news/items/vdkrlobamygefwk8d1dlm00to",
+          "label": "AIHOT｜原详情",
+          "keyword": "Google Quantum AI 与 MIT 达成首个现场部署商用量子计算机协议"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT",
+        "url": "https://aihot.news/items/vdkrlobamygefwk8d1dlm00to",
+        "angle": "Google Quantum AI 与 MIT 达成首个现场部署商用量子计算机协议",
+        "dateBasis": "publisher",
+        "issueUrl": "https://aihot.news/daily/2026-12-10",
+        "issueDate": "2026-12-10",
+        "generatedAt": "2026-12-10T00:00:22.491Z"
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-09",
+        "sourcePublished": "2026-12-09T19:30:00+08:00",
+        "reason": "双方一手发布，首次校内合作部署是明确里程碑。2028 年为预计开放时间。",
+        "score": 84
+      },
+      "frontPageRank": 10
+    }
+  ],
+  "frontPageIds": [
+    "d44a820ea42c4f10",
+    "3e0755fc39deac5b",
+    "489b6a1eb29f95e4",
+    "879258735b3194c8",
+    "d3115ca514f8e489",
+    "a1e41d27603bfdf8",
+    "c36efeb531b324a0",
+    "29da31652b743a82",
+    "a46a1d8253cc2e50",
+    "db9f3e34b6a28288"
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026120808504175049/index.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120809000518357/index.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.pbc.gov.cn/rmyh/105208/2026120809421671802/index.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 68,
+      "inWindow": 6
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 9,
+      "inWindow": 2
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "503"
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 15,
+      "inWindow": 2
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 15,
+      "inWindow": 1
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 25,
+      "inWindow": 1
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.cnbc.com/2026/12/09/us-china-tech-industrial-policy.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/07/kalshi-wants-scotus-to-punt-on-sports-prediction-markets-case.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/sports-indexes-kalshi-cme-nba.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 30,
+      "inWindow": 6
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.wsj.com/politics/policy/fed-signals-a-longer-inflation-fight-with-another-rate-hike-cfb29070?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/stocks/feds-hawkish-message-sends-stocks-on-roller-coaster-ride-e19e5f9b?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/tech-media-telecom-roundup-market-talk-168191db?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/financial-services-roundup-market-talk-3e6a4ae0?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/auto-transport-roundup-market-talk-e53f8d57?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/energy-utilities-roundup-market-talk-c640c8db?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/basic-materials-roundup-market-talk-8c4e4899?mod=rss_markets_main",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 61,
+      "inWindow": 30
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/bee86882-cb78-49b4-8955-45af0e9ea78f?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/f92149cb-ffe5-499d-8135-fec8233b65f0?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/24157239-3d14-41c1-920e-e845786f4f5c?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/eb78c7a1-2c1e-4ca9-9e59-a1c64db8d0a5?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/2268b715-b715-41a8-9d78-bce3e77811af?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/8ad731f6-69cb-4303-882f-8212c6bd884a?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/186d74f5-6985-482a-9954-26703723ea21?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/dc396c66-984d-45df-a325-ece36195aad9?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 23
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-10/doc-inkcqznp6067380.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-10/doc-inkcqznr3774218.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-10/doc-inkcqznr3770545.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/money/fund/etf/2026-12-10/doc-inkcqznu6535653.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/marketresearch/2026-12-10/doc-inkcqznr3769988.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-10/doc-inkcqznr3765270.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-10/doc-inkcqznr3764135.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-10/doc-inkcqzns9753578.shtml",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 18,
+      "inWindow": 16
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 4,
+      "sampleDropped": [
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDgM%2BTe85hvMGiYmJL%2FtgYGc%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDkj9nHnlANgBpNoCX3%2F5%2F2M%3D",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDn7ZmNdV1jq2o0%2FMeUjLOXg%3D",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 7,
+      "inWindow": 7
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0xaUMtbFB3Wk4zTDNIWE45U1FjOXdPZEx0X1NDenE5RnRNSkRqN2x0NWxyMTA0TTNVc3dpMnVwTF83ZFVfYmRnbmIxMTJJRGRhbmw1ZmZ3amlCR3Fy?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9mT19DWFFPTVRzYVRtbVlXc1dVeXJSM2x0SjZUQTkwOEN1T0xYYmhGb3c3RUUwTWF1UE5CVGpwM0pxbWVkVk1wZnJfT0ZUWkJoSjlvYWNMaWtOdERjSV9sbG1zWEhUV3RJ?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB6N01RX0ExQTF1ZGpuVEZ1RVU3VGJNWU1jRXVQWWhLXzQ4aW1rcFY4cF9odmVDN1Jhc0tIRE94UEQ4N3JGOHZ5MWJkak1tY3oxZWNj?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5aNHhvZzkxV1RObDNRT2tHQldHZ0lrUXFXckhQVkpDbXp4cUtZOFp6MlR3cGpsNHZ5LW5XU1lrZ3NhMVpkSFhBV24xTTdocktZQ2hiMkY2Q1JOcDRNaUtMcGx4V0VXU1BhWTFv?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zWWVvR3gzODBNTEtCeTh0X3o3VFM0YTMwalBOX2lNZjNWMVhOREkwcU5HcnVhZzczTzVlRWtsTkxqdm1HUndMVXFjT1RxSFJadWVaOUl1bkpuVlRITzYwWW9XTzJRNEJR?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9HY0lGNW9CMUdqNTRUWHNuZEhWVDQycHhmUWl3YlI3ZXppc0xMVkdjN3B3eEIxNGE3ek5OWm8taFdIanpuSlFDWlY3LUhneVFSVUF4bzdIWU5ndU5GekxueDYwU2pfLVNI?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE82WVJkVkdYZzBXRnJvTjBrSHc5cHN6QU85aU5YS01DVE80R1JXYTNUMExjQXpMdC1WcEFDUDhYRVhVQUNJaFJTRGFYRW4tU2JFWGU2eExUN09FUTRoWUk2TGkzNEhhNWVN?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNMVh6c01YX0xkOTlnd19vMGFmdEZSQllCY2lnc1NUekltRHczbG03SE5nVmFDQ0dBSW5YVzFObXVHdDdXdno1LUs2RWxBb1Azc1o1VE1jd3ZwUXB2UEtTMzlGUVlZRGJRbnpRSXpJQlZCR25CMW15d1lCUG5iNjZjLWZTZHQtcnZsOVhDZ3UxSkgyaTQ3T3FrQzNpR29LaU0?oc=5",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 39,
+      "inWindow": 39
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 4,
+      "sampleDropped": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBDNFB3T2lzaWNVenY1WF9TZ0t1UktVb2tzdkFueUtpSDRXMVBVb1pUVjgwTGdfVmQwYUpjS1BQb2VBdnBuNkdOM2NXaGlVZWJhVDZJOFhxY2FvS204V0l5TUI4TTJNQQ?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9KRERObU1Md1dJV1E0ZUVBT2lHeUctWnNZSUt1dVRtcmVHTFNfRmt4YzlXSTZtUHpWTnZaWXFZdjUzajM3RFFhQlNPYmNVSTlJVXdsNVQ0NG51a3Q1aEE?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1wMmQ0VnFjNVpzWExveklPcTFaRFFGbVVmTEdiZjBLNF81UFNQeGtLZEVwaXU4NDdGa3c3R0VSX3pKT3hCV1Q5NW9lR2Y?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB1RXZGbU1yQU1reG4xb2lMSE5iQllQVXhXd1Y1QjBwdTA0aUdXWlRJeS1aTUZfYzh5aGhMQ0xRVFNWbXJrS3d1WThxMmtmY3RvUVZHVzFlQjFLc2ZkY20yZVNiQ1htNW45NkE?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBGNFU4TWRVcE93ZkhmM3pXcXUyckNjRUtCcUVrMG1ma2lNNm5LWVhMTmp6cGdBOE9XSm1md1dqUUZNR1NGYW1BbC1UMGlyR0s2Uk9xdjk4SVpHMWp1VlE?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBvSmtlbGlPaHVfcjZaWUdCSThIU2V3UFY3aVNHQW9UREVtdXhRSWliNFljZHp4dDgtenZiLXdBTTlLZlNCX0VvdmI5SXpIZGlhY1BBN3ExYTBhNlJjLVBFQ2ZwUjZtUktSekE?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1FVHkwS0hEaUNXaTVvUTNuajFkR2kzQi1hMzVoWnFQVEViMnE0MTY0Vi1tN3JsNURQT2JRZHVZZHJxMV9GQno5Z09HWk4zTm92N1NEcFBLaUk3YUg1U2c3VHNxclppR2sxN0dB?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA2V05DV2dkVWFINnVMcURrcjdoYTJyby10Rk8xY09yVUlFbHJxMjI4TURIUFJlTnJFbHMzZDN5Mlh0OVhlc1hGRUdmYjZ0MkRSWnJreGI3YTJRQTFhWXc?oc=5",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 13,
+      "inWindow": 13
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 82,
+      "inWindow": 0
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [],
+      "inspected": 3,
+      "inWindow": 3
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://openai.com/index/vulnerability-response-with-ai",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 1453,
+      "inWindow": 4
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 26,
+      "inWindow": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 20,
+      "inWindow": 4
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "4"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 20,
+      "inWindow": 1
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 25,
+      "inWindow": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 44,
+      "inWindow": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 20,
+      "inWindow": 20
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.cnbc.com/2026/12/09/spotify-layoff-workforce-job-cuts.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/nvidia-jensen-huang-governance-controls.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/palo-alto-post-quantum-cryptography.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/crypto-market-today.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/buy-this-early-mover-in-post-quantum-security-says-deutsche-bank.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/white-house-ai-security-meeting.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/wealthy-households-ai-cyberattacks.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 30,
+      "inWindow": 24
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/fe9d6b12-2ce1-49b2-86c6-b351903a84f6?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/b7038898-3d17-49fd-a619-8093cab65a36?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/2cca93a2-5ddb-4e68-82ec-17e6cc77cc3f?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/ac867f55-1e5e-44ae-8e6f-cef9e7520d0b?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/2c1aacb3-bc09-496a-b599-cbe311c941e0?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/c739a143-9906-4bbd-baaa-51e7e7b027a1?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/66aef22d-8994-4120-be03-9e99f1e5f94d?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/1fa0453e-6c7c-4057-a78b-6ae33618f001?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 16
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.cnbc.com/2026/12/09/trump-tariffs-canada-tourism-congress.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/house-intel-crawford-jensen-huang-chinese-espionage-nvidia.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/white-house-ai-security-meeting.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/iran-shutdown-flu-fuel-shortage.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/megaspeed-nvidia-china-spy-chip-diversion.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/israel-eisenkot-government-policy.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/09/iran-trump-war-oil-hormuz.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 30,
+      "inWindow": 23
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "402"
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.npr.org/2026/12/09/nx-s1-6070659/government-funding-congress-shutdown",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/09/g-s1-158286/up-first-newsletter-megaspeed-nvidia-third-country-removals-fed-rates-alexandria-ocasio-cortez",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/09/g-s1-158162/access-denaturalization-records-doj",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/09/nx-s1-6053937/supreme-court-third-country-deportation",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/09/nx-s1-6070439/house-panel-intelligence-havana-syndrome",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/08/nx-s1-6068032/supreme-court-majority-seems-headed-toward-dismembering-another-federal-voting-law",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.npr.org/2026/12/08/nx-s1-6068640/ex-head-of-usaid-responds-to-trump-administration-posting-agencys-internal-documents",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 10,
+      "inWindow": 10
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.wsj.com/opinion/its-true-canada-needs-to-beef-up-its-military-681e4b1f?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/opinion/spains-tax-turnaround-opportunity-50c8a4a5?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/china/chinas-censors-tackle-billionaire-romance-and-other-vulgar-microdrama-tropes-4c460036?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/us-news/law/fbi-director-patel-makes-unannounced-trip-to-russia-5e635299?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/opinion/irans-regime-isnt-dead-but-neither-is-it-resilient-91d20351?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/middle-east/shes-a-top-contender-to-lead-the-u-n-but-is-dogged-by-sudan-allegations-348a7372?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/world/europe/europe-readies-kill-switch-to-counter-chinese-imports-60854304?mod=rss_worldnews",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/opinion/trust-but-verify-should-apply-to-azerbaijan-2d436804?mod=rss_worldnews",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 71,
+      "inWindow": 27
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/f16b0234-29bb-4843-ba09-9f56c5de5822?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/a6b9b19d-57a2-457d-b068-905ec51b05cb?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/9e89dbbc-e6db-44ba-81f9-fdd5bbde9e6a?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/47b8021a-c71f-4108-bf00-c2b22c3c457f?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/15c39cff-b87a-4f08-8e9f-67baf2901f96?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/2f40b525-18aa-4d88-ac1d-256db114e4f2?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/bee86882-cb78-49b4-8955-45af0e9ea78f?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/fe9d6b12-2ce1-49b2-86c6-b351903a84f6?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 25
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o?at_medium=RSS&at_campaign=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 29,
+      "inWindow": 4
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/10/iran-war-live-rubio-says-economic-pressure-against-iran-will-continue?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/9/canada-pm-mark-carney-to-skip-modi-rally-in-toronto?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/sports/2026/12/9/porto-rally-to-stun-liverpool-in-2-1-champions-league-comeback-win?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/9/one-year-on-has-australias-social-media-ban-for-under-16s-worked?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/9/one-killed-in-drone-attack-that-colombian-president-says-targeted-him?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/france-deports-pro-palestine-swedish-academic?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/princess-dianas-revenge-dress-sells-for-7-2m-setting-a-world-record?traffic_source=rss",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.aljazeera.com/sports/2026/12/9/mbappe-breaks-messis-champions-league-record-as-real-madrid-beat-arsenal?traffic_source=rss",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 25
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [
+        {
+          "url": "https://www.mfa.gov.cn/fyrbt_673021/jzhsl_673025/202612/t20261208_12075139.shtml",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 8,
+      "inWindow": 2
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.news.cn/world/20261210/7057d90562be43bdad16f1cdf696d639/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261210/fbf1c6fd775e4a32be0b771c2c39d6b6/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261210/f7fc501f2c7247d797f37f6853326f57/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261210/0c1a6a05212349e9890005fcd8d54f29/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261210/a82e912758dd49f480084ab79d224f32/c.html",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.news.cn/world/20261210/d993da8c832e492db5d7ec69a122740c/c.html",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 23,
+      "inWindow": 8
+    },
+    {
+      "id": "minimax-models",
+      "name": "MiniMax",
+      "section": "官方模型发布日志",
+      "url": "https://platform.minimax.io/docs/release-notes/models.md",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 21,
+      "inWindow": 0
+    },
+    {
+      "id": "aihot-daily",
+      "name": "AIHOT",
+      "section": "AI 日报",
+      "url": "https://aihot.news/daily",
+      "digestOmissions": [
+        {
+          "title": "生数科技开源实时视频模型 Vidu S3，支持 1080p 实时输出",
+          "url": "https://aihot.news/items/p3u8aj0dbbidk6ou4ciu9idn5",
+          "reason": "原报道时间不在本刊窗口"
+        },
+        {
+          "title": "昆仑万维发布全音频一体化模型 SkyAudio 并开源 SkyAudio-EditBench",
+          "url": "https://aihot.news/items/ijluej81b5fb34yqhlncysagp",
+          "reason": "快讯仅有标题，未核到可用摘要"
+        }
+      ],
+      "status": "正常",
+      "count": 12,
+      "sampleDropped": [
+        {
+          "url": "https://mp.weixin.qq.com/s/rIGmwMCyaZc5GLcfFw7J0g",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://mp.weixin.qq.com/s/OUc5LkN6mSvR8eIYS0Zguw",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://openrouter.ai/blog/insights/what-are-claude-skills/",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://x.com/ChatGPT/status/2130424190591533396",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://bfl.ai/blog/flux-3-1-video",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://claude.com/blog/explore-artifacts",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.anthropic.com/research/multi-agent-governance",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://transluce.org/eu-ai-office-harmful-manipulation",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 20,
+      "inWindow": 20
+    },
+    {
+      "id": "aihot-originals",
+      "name": "AIHOT",
+      "section": "精选线索 · 原发布方核验",
+      "url": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=50",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 1,
+      "inWindow": 1
+    },
+    {
+      "id": "sec-nvidia",
+      "name": "英伟达",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 53,
+      "inWindow": 1
+    },
+    {
+      "id": "sec-apple",
+      "name": "苹果",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 91,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-tesla",
+      "name": "特斯拉",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001318605.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 120,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-msft",
+      "name": "微软",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 51,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-alibaba",
+      "name": "阿里巴巴",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001577552.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 12,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-amazon",
+      "name": "亚马逊",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001018724.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 53,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-alphabet",
+      "name": "Alphabet",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 28,
+      "inWindow": 0
+    },
+    {
+      "id": "sec-meta",
+      "name": "Meta",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 21,
+      "inWindow": 0
+    },
+    {
+      "id": "cn-company-filings",
+      "name": "上市公司公告",
+      "section": "A 股重点公司",
+      "url": "https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=100&page_index=1&ann_type=A&stock_list=300750,600519,688981,002594,601318,600036,000858,300059,688256",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 13,
+      "inWindow": 0
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "section": "科技快讯",
+      "url": "https://www.ithome.com/rss/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 60,
+      "inWindow": 0
+    },
+    {
+      "id": "meta-ai",
+      "name": "Meta AI",
+      "section": "官方发布",
+      "url": "https://ai.meta.com/blog/",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "400"
+    },
+    {
+      "id": "mistral-news",
+      "name": "Mistral AI",
+      "section": "官方发布",
+      "url": "https://mistral.ai/news/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 99,
+      "inWindow": 0
+    },
+    {
+      "id": "kimi-official",
+      "name": "月之暗面",
+      "section": "Kimi 研究博客",
+      "url": "https://www.kimi.com/blog",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 0,
+      "inWindow": 0
+    }
+  ],
+  "selectionAudit": [
+    {
+      "source": "欧盟委员会",
+      "url": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+      "stage": "dots-editor-reviewed"
+    },
+    {
+      "source": "Google · Sundar Pichai",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "stage": "dots-editor-reviewed"
+    },
+    {
+      "source": "国家统计局 · 数据发布",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+      "stage": "dots-editor-reviewed"
+    },
+    {
+      "source": "欧盟普通法院",
+      "url": "https://curia.europa.eu/site/jcms/p1_1000090477",
+      "stage": "dots-editor-reviewed"
+    },
+    {
+      "source": "加拿大央行",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+      "stage": "dots-editor-reviewed"
+    },
+    {
+      "source": "台湾财政部门统计处",
+      "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+      "stage": "dots-editor-reviewed"
+    },
+    {
+      "source": "新西兰储备银行",
+      "url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+      "stage": "dots-editor-reviewed"
+    },
+    {
+      "source": "中国科学院",
+      "url": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+      "stage": "dots-editor-reviewed"
+    },
+    {
+      "source": "美国参议院拨款委员会",
+      "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+      "stage": "dots-editor-reviewed"
+    },
+    {
+      "source": "Google Quantum AI",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+      "stage": "dots-editor-reviewed"
+    }
+  ]
+}
