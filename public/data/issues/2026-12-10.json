@@ -40,16 +40,6 @@
           "url": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
           "label": "欧盟委员会",
           "keyword": "DiversifyEU 三项措施及 Next steps"
-        },
-        {
-          "url": "https://policy.trade.ec.europa.eu/economic-security_en",
-          "label": "欧盟委员会贸易总司",
-          "keyword": "DiversifyEU"
-        },
-        {
-          "url": "https://www.reuters.com/world/china/eu-propose-diversification-trade-strike-back-tools-protect-critical-supplies-2026-12-09/",
-          "label": "路透社",
-          "keyword": "方案与首批拟关注品类"
         }
       ],
       "editionReview": {
@@ -268,7 +258,7 @@
       "importance": 4,
       "summary": "加拿大央行 12 月 9 日把隔夜利率目标提高 25 个基点至 2.75%。这是连续第二次加息，决策者认为经济较前期预想更强，并将继续观察较高生产和进口成本向消费价格的传导。",
       "authority": {
-        "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+        "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
         "label": "加拿大央行",
         "keyword": "政策利率及决议依据"
       },
@@ -281,17 +271,12 @@
         "required": false
       },
       "summaryEdited": true,
-      "primarySourceUrl": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+      "primarySourceUrl": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
       "sources": [
         {
-          "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+          "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
           "label": "加拿大央行",
           "keyword": "政策利率及决议依据"
-        },
-        {
-          "url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/?page_moved=1",
-          "label": "加拿大央行",
-          "keyword": "政策利率历史"
         }
       ],
       "editionReview": {
@@ -540,9 +525,9 @@
       "importance": 4,
       "summary": "麻省理工学院与 Google Quantum AI 宣布，MIT 的量子系统实验室将安装一台 Google 量子计算机，预计随实验室在 2028 年开放。这是 Google 首次将其量子计算机部署到大学实验室。",
       "authority": {
-        "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
-        "label": "Google Quantum AI",
-        "keyword": "MIT 现场部署协议"
+        "url": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
+        "label": "MIT News · Abby Abazorius",
+        "keyword": "校内配置及预计 2028 年投入使用"
       },
       "timeline": [],
       "section": "B1",
@@ -553,7 +538,7 @@
         "required": false
       },
       "summaryEdited": true,
-      "primarySourceUrl": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+      "primarySourceUrl": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
       "sources": [
         {
           "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
