@@ -34,7 +34,11 @@ const ALLOWED_VIDEO_EMBED_HOSTS = new Set([
 function isAllowedVideoEmbedHost(url: string): boolean {
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' && ALLOWED_VIDEO_EMBED_HOSTS.has(parsed.hostname.toLowerCase());
+    if (parsed.protocol !== 'https:') return false;
+    if (parsed.hostname === 'audiovisual.ec.europa.eu') {
+      return parsed.pathname === '/corporateplayer/index.html' && /^I-\d+$/.test(parsed.searchParams.get('video') ?? '');
+    }
+    return ALLOWED_VIDEO_EMBED_HOSTS.has(parsed.hostname.toLowerCase());
   } catch {
     return false;
   }
