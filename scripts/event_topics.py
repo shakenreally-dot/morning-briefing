@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from aihot_feed import ItemMarkup, aihot_item_path, inline_of
 from aihot_route_data import published_route_data
+from news_photos import source_photo
 from workbench_features import (
     AIHOT, DATA, ROOT, STALE_SECONDS, AihotCache, _published_story, atomic_json, hyperlink, maps, moment, read_json, url_key,
 )
@@ -444,6 +445,10 @@ def run(data, features, date, item_cache, story_cache, fetch=False):
                 identity = aliases.get(key, identity)
         resolved = resolve(row, identity, reports)
         index["features"][row["id"]] = resolved
+        media = row.get("media")
+        if (resolved == row["id"] and row.get("intraday") and source_photo(row, media)
+                and media.get("rightsLabel") and hyperlink(media.get("rightsUrl"))):
+            events[resolved]["primaryMedia"] = media
         for field in ("timeline", "evidenceTimeline"):
             if row.get("origin") == "briefing" and row.get(field):
                 events[resolved][field] = row[field]
