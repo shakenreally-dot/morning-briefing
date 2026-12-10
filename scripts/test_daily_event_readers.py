@@ -33,7 +33,17 @@ class DailyEventReadersTest(unittest.TestCase):
             save(event,{'id':'topic','reports':[{'articleId':'a','sourceUrl':S1},{'articleId':'b','sourceUrl':S2}]})
             index={'issues':group}
             project_daily_readers(data,index,dates={'2026-12-08'})
+            archived = desk/'reading/2026-12-08-revision.json'
+            frozen = archived.read_bytes()
+            # The new feed no longer lists the older issue's verified source.
+            save(event,{'id':'topic','reports':[{'articleId':'b','sourceUrl':S2}]})
+            (desk/'feature-details/a.json').unlink()
+            project_daily_readers(data,index,dates={'2026-12-09'})
+            self.assertEqual(archived.read_bytes(),frozen)
+            save(desk/'feature-details/a.json',a)
             project_daily_readers(data,index)
+            self.assertEqual(archived.read_bytes(),frozen)
+            self.assertIn('a',{r['articleId'] for r in read(event)['reports']})
             self.assertEqual(read(event)['primaryArticleId'],'b')
             for day,sid,expected in [('2026-12-08','first','a'),('2026-12-09','second','b')]:
                 dated=read(desk/'reading'/(day+'-revision.json'))['articles'][sid]

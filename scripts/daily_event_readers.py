@@ -38,11 +38,14 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
     # Different editions retain their own selection. The shared event defaults
     # to the most recent daily edition that actually displayed that story.
     event_choices = {}
+    projected_events = {}
     groups = index.get('issues') or {}
     if not groups:
         return
     latest = max(groups)
     for day, group in sorted(index.get('issues',{}).items()):
+        if dates is not None and day not in dates:
+            continue
         dated_file = desk/'reading'/(day+'-revision.json')
         dated = read_json(dated_file,{}) or {'date':day,'articles':{}}
         # Preserve older editions on their original release. Once an edition
@@ -64,7 +67,9 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
             if not SAFE_ID.fullmatch(tid):
                 continue
             path = desk/'events'/(tid+'.json')
-            event = read_json(path,{}) or {}
+            if tid not in projected_events:
+                projected_events[tid] = read_json(path,{}) or {}
+            event = projected_events[tid]
             if event.get('id')!=tid:
                 continue
             reports = event.get('reports') or []
@@ -89,8 +94,24 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
                         if guide.get('sourceLinkOnly') and url_key(guide['originalUrl']) == url_key(original_url):
                             choice['primaryArticleId'] = report_row['articleId']
                             break
-            elif selected := primary_article(story,event,article):
-                choice['primaryArticleId'] = selected['id']
+            else:
+                if day != latest and dates is None and prior.get('primaryArticleId'):
+                    existing = article(prior['primaryArticleId'])
+                    origin = prior.get('originalUrl') or prior.get('sourceUrl')
+                    if (origin and existing.get('id') == prior['primaryArticleId']
+                            and existing.get('fullTextStatus') == 'complete' and existing.get('bodyBlocks')
+                            and not existing.get('readerWithdrawn') and existing.get('originalUrl')
+                            and existing.get('sourceUrl') and existing.get('sourceName')
+                            and url_key(existing['originalUrl']) == url_key(origin)):
+                        selected = existing
+                        if not any(r['articleId'] == existing['id'] for r in reports):
+                            reports.append({'id': existing['id'], 'articleId': existing['id'],
+                                            'sourceUrl': existing['sourceUrl'], 'originalUrl': existing['originalUrl'],
+                                            'sourceName': existing['sourceName'],
+                                            'title': existing.get('title') or story['title']})
+                selected = selected or primary_article(story,event,article)
+                if selected:
+                    choice['primaryArticleId'] = selected['id']
             photo = story.get('media')
             if source_photo(story,photo) and (photo.get('editorialValue') or {}).get('placement') in {'small','large'}:
                 choice['primaryMedia'] = photo
