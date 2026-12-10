@@ -164,6 +164,7 @@ export interface Story {
   timeline: TimelineEntry[];
   evidenceTimeline?: EvidenceTimelineEntry[];
   newsJudgment?: NewsJudgment;
+  useEditionReader?: boolean;
   editionReview?: {
     role: 'front' | 'supplement' | 'archive';
     score: number;

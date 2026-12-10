@@ -124,6 +124,7 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
                              or url_key(selected['originalUrl']) != url_key(row.get('originalUrl') or row.get('sourceUrl') or '')):
                 # A secondary publisher supplied the actual article. Keep the daily
                 # guide attributed separately and replace stale full-text metadata.
+                own_page = row.get('aihotPage') if story.get('useEditionReader') else None
                 for k in ('byline','translationByline','originalBodyBlocks','aihotPage','licenseName','licenseEvidenceUrl',
                           'licenseEvidenceLocator','fullTextReason','readStatus','detailUrl','upstreamOriginalUrl','bodyProvider'):
                     row.pop(k,None)
@@ -136,6 +137,8 @@ def project_daily_readers(data: Path, index=None, *, dates=None):
                            rightsReviewed=True,method='editor-reviewed',
                            paragraphs=[{'text':b['text'],'sources':b.get('sources') or [ref]}
                                        for b in selected['bodyBlocks'] if b.get('text')])
+                if own_page:
+                    row.update(aihotPage=own_page, bodyProvider='aihot', detailUrl=prior.get('detailUrl'))
                 row.setdefault('guide',story.get('summary',''))
                 row.setdefault('guideSources',[ref for ref in ({
                     'name':s.get('label') or s.get('name'), 'url':s.get('url')} for s in story.get('sources') or []) if ref['url']])

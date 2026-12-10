@@ -558,6 +558,7 @@ export function StoryDetail({
           allEvents={allFeatures}
           onOpenFeature={onOpenFeature ?? (() => {})}
           originalUrl={aihotOriginal}
+          aihotEntryUrl={readingArticle.detailUrl}
           fullTextStatus={readingArticle.fullTextStatus}
           fullTextReason={readingArticle.fullTextReason}
           sourceName={readingArticle.sourceName}

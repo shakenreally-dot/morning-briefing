@@ -157,6 +157,8 @@ def rebuild(data=DATA, from_date=None):
             if match is None:
                 raise ValueError(f"{key} 已核对的来源未归在同一事件：{sorted(contributors)}")
             match.update(title=correction["title"], summary=correction["summary"], summaryEdited=True)
+            if correction.get("useEditionReader") is True:
+                match["useEditionReader"] = True
             if correction.get("media"):
                 match["media"] = dict(correction["media"])
             if correction.get("primarySourceUrl"):
