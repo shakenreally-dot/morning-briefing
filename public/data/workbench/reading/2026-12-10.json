@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-10",
+  "articles": {
+    "d44a820ea42c4f10": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "欧盟委员会",
+      "sourceName": "欧盟委员会",
+      "publishedAt": "2026-12-09",
+      "sourceUrl": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+      "guide": "欧盟委员会公布 DiversifyEU 方案，拟通过供应来源多元化、加快贸易救济调查和 ReadyEU 快速应对工具，降低战略供应链集中带来的风险。有关立法提案仍须欧洲议会与欧盟理事会审议。",
+      "guideSources": [
+        {
+          "name": "欧盟委员会",
+          "url": "https://cyprus.representation.ec.europa.eu/news/commission-proposes-comprehensive-package-make-eu-supply-chains-more-resilient-and-strengthen-its-2026-12-09_en",
+          "locator": "DiversifyEU 三项措施及 Next steps"
+        },
+        {
+          "name": "欧盟委员会贸易总司",
+          "url": "https://policy.trade.ec.europa.eu/economic-security_en",
+          "locator": "DiversifyEU"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/china/eu-propose-diversification-trade-strike-back-tools-protect-critical-supplies-2026-12-09/",
+          "locator": "方案与首批拟关注品类"
+        }
+      ],
+      "paragraphs": []
+    },
+    "3e0755fc39deac5b": {
+      "detailUrl": "https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
+      "originalUrl": "https://x.com/sundarpichai/status/2130707563381694577",
+      "sourceName": "Sundar Pichai",
+      "byline": "Sundar Pichai",
+      "guide": "Sundar Pichai 宣布 Gemini agent for business 于当日开始全球推出。其引用帖介绍：该工作通用智能体可回答问题、处理知识工作、生成图像媒体并编写运行代码，可在 Web、移动端、CLI、Google Workspace 等入口调用，将推出个人与团队两种形式的 minis，开始接入 Gmail、Docs、Sheets 等 Workspace 应用，支持 Gemini 4 Neon 并动态路由 Gemini 4 Argon 和 Gemini 4 Hydrogen，管理员可选用 Claude Opus 5.5 与 Claude Sonnet 5.5，OpenAI 模型下周起陆续开放，并配有管理控制台、微 VM 沙箱、Agent Gateway 与 Model Armor 等治理与安全机制。",
+      "reason": "Google 官宣 Gemini agent for business 当日全球开放，并给出多端调用、minis 与治理等新能力要点。",
+      "aihotPage": {
+        "title": "Google 宣布 Gemini agent for business 今日起全球推出",
+        "byline": "Sundar Pichai",
+        "publishedAt": "2026-12-09T16:54:04.000Z",
+        "publicationText": "2026-12-10 00:54",
+        "source": {
+          "name": "Sundar Pichai",
+          "url": "https://x.com/sundarpichai/status/2130707563381694577"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Sundar Pichai 宣布 Gemini agent for business 于当日开始全球推出。其引用帖介绍：该工作通用智能体可回答问题、处理知识工作、生成图像媒体并编写运行代码，可在 Web、移动端、CLI、Google Workspace 等入口调用，将推出个人与团队两种形式的 minis，开始接入 Gmail、Docs、Sheets 等 Workspace 应用，支持 Gemini 4 Neon 并动态路由 Gemini 4 Argon 和 Gemini 4 Hydrogen，管理员可选用 Claude Opus 5.5 与 Claude Sonnet 5.5，OpenAI 模型下周起陆续开放，并配有管理控制台、微 VM 沙箱、Agent Gateway 与 Model Armor 等治理与安全机制。"
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Google 官宣 Gemini agent for business 当日全球开放，并给出多端调用、minis 与治理等新能力要点。"
+              }
+            ]
+          }
+        ]
+      },
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
+          "locator": "AI 导读"
+        }
+      ],
+      "readingKind": "aihot-guide",
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "bodyProvider": "aihot",
+      "sourceUrl": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "paragraphs": [],
+      "rightsReviewed": true,
+      "publishedAt": "2026-12-09T22:30:00+08:00"
+    },
+    "489b6a1eb29f95e4": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "国家统计局",
+      "sourceName": "国家统计局 · 数据发布",
+      "publishedAt": "2026-12-09T09:30+08:00",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+      "guide": "国家统计局 12 月 9 日公布，11 月 CPI 同比上涨 0.6%、环比下降 0.2%，核心 CPI 同比上涨 0.8%。PPI 同比上涨 5.3%，涨幅较上月回落 0.4 个百分点，环比由上月上涨 0.7% 转为下降 0.3%。",
+      "guideSources": [
+        {
+          "name": "国家统计局 · 数据发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+          "locator": "首两段、2026年11月份居民消费价格主要数据"
+        },
+        {
+          "name": "国家统计局 · PPI 原始发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+          "locator": "首段、工业生产者价格同比及环比变动情况"
+        },
+        {
+          "name": "国家统计局城市司 · 董莉娟",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966047.html",
+          "locator": "首段及 PPI 环比、同比解读"
+        }
+      ],
+      "paragraphs": []
+    },
+    "879258735b3194c8": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "欧盟普通法院",
+      "sourceName": "欧盟普通法院",
+      "publishedAt": "2026-12-09T16:53:24+08:00",
+      "sourceUrl": "https://curia.europa.eu/site/jcms/p1_1000090477",
+      "guide": "欧盟普通法院驳回 Meta Platforms Ireland 对欧洲数据保护委员会 2023 年一项决定的诉讼。该决定要求爱尔兰监管机构禁止 Meta 在欧洲经济区以履行合同所必需或合法利益为依据，将 Facebook 和 Instagram 用户个人数据用于行为广告。",
+      "guideSources": [
+        {
+          "name": "欧盟普通法院",
+          "url": "https://curia.europa.eu/site/jcms/p1_1000090477",
+          "locator": "T-8/24 号案新闻稿"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/business/media-telecom/eu-court-dismisses-meta-challenge-against-eu-ban-targeted-advertising-2026-12-09/",
+          "locator": "12 月 9 日独立核对"
+        }
+      ],
+      "paragraphs": []
+    },
+    "d3115ca514f8e489": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "加拿大央行",
+      "sourceName": "加拿大央行",
+      "publishedAt": "2026-12-09T22:45:00+08:00",
+      "sourceUrl": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+      "guide": "加拿大央行 12 月 9 日把隔夜利率目标提高 25 个基点至 2.75%。这是连续第二次加息，决策者认为经济较前期预想更强，并将继续观察较高生产和进口成本向消费价格的传导。",
+      "guideSources": [
+        {
+          "name": "加拿大央行",
+          "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/",
+          "locator": "政策利率及决议依据"
+        },
+        {
+          "name": "加拿大央行",
+          "url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/?page_moved=1",
+          "locator": "政策利率历史"
+        }
+      ],
+      "paragraphs": []
+    },
+    "a1e41d27603bfdf8": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "台湾财政部门统计处",
+      "sourceName": "台湾财政部门统计处",
+      "publishedAt": "2026-12-09T16:00:00+08:00",
+      "sourceUrl": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+      "guide": "台湾财政部门公布，11月出口额为927.3亿美元，居历年单月第二，同比增长44.8%，环比下降4.2%。进口额为768.4亿美元，创历年单月新高，同比增长59.9%，环比增长11.5%。数据为美元计价的海关初步统计。",
+      "guideSources": [
+        {
+          "name": "台湾财政部门统计处",
+          "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+          "locator": "台湾11月出口927.3亿美元，同比增长44.8%"
+        },
+        {
+          "name": "台湾财政部门发布日程",
+          "url": "https://www.mof.gov.tw/eng/singlehtml/6642?cntId=e41af67bfe1842d5a608c77c8fbeacd5",
+          "locator": "12月9日16:00发布安排"
+        }
+      ],
+      "paragraphs": []
+    },
+    "c36efeb531b324a0": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "新西兰储备银行",
+      "sourceName": "新西兰储备银行",
+      "publishedAt": "2026-12-09T09:00:00+08:00",
+      "sourceUrl": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+      "guide": "新西兰央行 12 月 9 日把官方现金利率上调 25 个基点至 3%。决策委员会认为能源成本仍在推高近期通胀，并预计通胀到 2027 年年中回到目标区间。",
+      "guideSources": [
+        {
+          "name": "新西兰储备银行",
+          "url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+          "locator": "OCR 决议及通胀展望"
+        }
+      ],
+      "paragraphs": []
+    },
+    "29da31652b743a82": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "中国科学院",
+      "sourceName": "中国科学院",
+      "publishedAt": "2026-12-09T14:03:00+08:00",
+      "sourceUrl": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+      "guide": "中国科学院通报，位于广东惠州的强流重离子加速器装置通过国家验收，正式投入运行，并面向全球科研用户开放机时申请。装置此前已投入试运行。",
+      "guideSources": [
+        {
+          "name": "中国科学院",
+          "url": "https://www.cas.cn/sygz/202612/t20261209_5125998.shtml",
+          "locator": "惠州强流重离子加速器通过国家验收，正式投入运行"
+        },
+        {
+          "name": "新华社 · 人民网转载",
+          "url": "https://finance.people.com.cn/n1/2026/1209/c1004-40848442.html",
+          "locator": "14:03公开转载，首段确认验收及运行"
+        }
+      ],
+      "paragraphs": []
+    },
+    "a46a1d8253cc2e50": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "记者导读",
+      "byline": "美国参议院拨款委员会",
+      "sourceName": "美国参议院拨款委员会",
+      "publishedAt": "2026-12-09T10:47:08+08:00",
+      "sourceUrl": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+      "guide": "美国国会拨款委员会公布临时拨款草案和两项全年拨款案。众议院拨款委员会称，草案拟把多数联邦机构的拨款延至2027年3月19日。两项全年拨款案分别涉及军事建设与退伍军人事务，以及国会部门。草案仍须经国会表决。",
+      "guideSources": [
+        {
+          "name": "美国参议院拨款委员会",
+          "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+          "locator": "临时拨款及两项全年拨款案"
+        },
+        {
+          "name": "美国众议院拨款委员会",
+          "url": "https://appropriations.house.gov/news/press-releases/committee-releases-bipartisan-measure-keep-government-open-enact-two-full-year",
+          "locator": "多数机构拨款拟延至2027年3月19日"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/us/senate-releases-text-temporary-spending-bill-avert-december-12-us-government-2026-12-09/",
+          "locator": "北京10:47的同日公开报道"
+        }
+      ],
+      "paragraphs": []
+    },
+    "db9f3e34b6a28288": {
+      "detailUrl": "https://aihot.news/items/vdkrlobamygefwk8d1dlm00to",
+      "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+      "sourceName": "Google Blog：AI",
+      "byline": "Google Blog：AI",
+      "guide": "Google 宣布与 MIT 达成其首个商用现场部署量子计算多年期协议，MIT 将在新设的 Quantum Systems Laboratory 获得专用超导量子计算系统，由 Google Quantum AI 建设并持续运维，安装于明年开始。系统将用于量子物理探索、纠错与算法研究以及人才培养，并向波士顿及马萨诸塞地区的合格研究者开放，未来可随硬件路线升级。",
+      "aihotPage": {
+        "title": "Google Quantum AI 与 MIT 达成首个现场部署商用量子计算机协议",
+        "byline": "Google Blog：AI",
+        "publishedAt": "2026-12-09T11:30:00.000Z",
+        "publicationText": "2026-12-09 19:30",
+        "source": {
+          "name": "Google Blog：AI",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Google 宣布与 MIT 达成其首个商用现场部署量子计算多年期协议，MIT 将在新设的 Quantum Systems Laboratory 获得专用超导量子计算系统，由 Google Quantum AI 建设并持续运维，安装于明年开始。系统将用于量子物理探索、纠错与算法研究以及人才培养，并向波士顿及马萨诸塞地区的合格研究者开放，未来可随硬件路线升级。"
+              }
+            ]
+          }
+        ]
+      },
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/vdkrlobamygefwk8d1dlm00to",
+          "locator": "AI 导读"
+        }
+      ],
+      "readingKind": "aihot-guide",
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "bodyProvider": "aihot",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+      "paragraphs": [],
+      "rightsReviewed": true,
+      "publishedAt": "2026-12-09T19:30:00+08:00"
+    },
+    "4d601e8e151c723f": {
+      "method": "verified-research",
+      "byline": "晨间简报编辑部",
+      "evidenceType": "媒体转述",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "招商证券的判断是美联储加息已进入后半程，主要依据之一是招商证券指出，明年轮换进入投票名单的联储官员整体立场可能更温和，鹰派声音或有减弱。",
+      "guideSources": [
+        {
+          "name": "智通财经",
+          "url": "https://www.zhitongcaijing.com/content/detail/1535775.html",
+          "locator": "明年前3次会议美联储或快速兑现50BP加息幅度维持观望姿态"
+        },
+        {
+          "name": "智通财经",
+          "url": "https://www.zhitongcaijing.com/content/detail/1535775.html",
+          "locator": "其中前三位偏中性)，鹰派声音或有所削弱"
+        }
+      ],
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1535775.html",
+      "paragraphs": []
+    },
+    "d07d7ce7bc362b8d": {
+      "method": "verified-research",
+      "byline": "晨间简报编辑部",
+      "evidenceType": "媒体转述",
+      "bodyType": "brief",
+      "readingKind": "记者导读",
+      "guide": "高盛的判断是中国新能源车样本订单减少，经销商折扣扩大，主要依据之一是高盛将订单回落与改款车型上市初期的需求热度退去联系起来。",
+      "guideSources": [
+        {
+          "name": "智通财经",
+          "url": "https://www.zhitongcaijing.com/content/detail/1535341.html",
+          "locator": "关键品牌合计订单按周跌8%、同比跌24%"
+        },
+        {
+          "name": "智通财经",
+          "url": "https://www.zhitongcaijing.com/content/detail/1535341.html",
+          "locator": "反映改款车型上市初期热潮消退"
+        }
+      ],
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1535341.html",
+      "paragraphs": []
+    },
+    "market-close-cn-0": {
+      "guide": "人民财讯 · 许擎天梅刊发了《光刻机和银行逆势走强，零售与地产偏弱》。",
+      "guideSources": [
+        {
+          "name": "人民财讯 · 许擎天梅",
+          "url": "https://www.stcn.com/article/detail/4372880.html",
+          "locator": "光刻机和银行逆势走强，零售与地产偏弱"
+        }
+      ],
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "来源消息",
+      "limitation": "编订服务暂不可用，导读待核，可先查阅原报道。",
+      "sourceUrl": "https://www.stcn.com/article/detail/4372880.html",
+      "inputHash": "81d256a1263801b13203",
+      "readStatus": "pending-model"
+    },
+    "market-close-cn-1": {
+      "guide": "澎湃新闻 · 徐宏文刊发了《三大指数跌幅较午间收窄，沪深成交缩量》。",
+      "guideSources": [
+        {
+          "name": "澎湃新闻 · 徐宏文",
+          "url": "https://m.thepaper.cn/newsDetail_forward_34660387",
+          "locator": "三大指数跌幅较午间收窄，沪深成交缩量"
+        }
+      ],
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "来源消息",
+      "limitation": "编订服务暂不可用，导读待核，可先查阅原报道。",
+      "sourceUrl": "https://m.thepaper.cn/newsDetail_forward_34660387",
+      "inputHash": "5d1a7c2b17865ef5213e",
+      "readStatus": "pending-model"
+    },
+    "market-close-cn-2": {
+      "guide": "财联社刊发了《量子科技午后走强》。",
+      "guideSources": [
+        {
+          "name": "财联社",
+          "url": "https://m.cls.cn/detail/2557221",
+          "locator": "量子科技午后走强"
+        }
+      ],
+      "bodyType": "limited",
+      "paragraphs": [],
+      "byline": "来源消息",
+      "limitation": "编订服务暂不可用，导读待核，可先查阅原报道。",
+      "sourceUrl": "https://m.cls.cn/detail/2557221",
+      "inputHash": "d283e6b98f749799a8e4",
+      "readStatus": "pending-model"
+    }
+  }
+}
