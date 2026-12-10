@@ -1,0 +1,205 @@
+{
+  "asOfDate": "2026-12-09",
+  "generatedAt": "2026-12-10T09:00+08:00",
+  "markets": [
+    {
+      "key": "cn",
+      "label": "A股",
+      "english": "A-SHARES",
+      "status": "open",
+      "tradingDate": "2026-12-09",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "sectors": [],
+      "news": [
+        {
+          "tag": "午市观察",
+          "title": "光刻机和银行逆势走强，零售与地产偏弱",
+          "summary": "12月9日午盘，光刻机概念走强，银行板块逆势上涨，零售和房地产偏弱。人民财讯统计，全市场逾4,800只个股下跌。",
+          "sourceLabel": "人民财讯 · 许擎天梅",
+          "sourceUrl": "https://www.stcn.com/article/detail/4372880.html",
+          "publishedAt": "2026-12-09T11:36:00+08:00"
+        },
+        {
+          "tag": "收盘数据",
+          "title": "三大指数跌幅较午间收窄，沪深成交缩量",
+          "summary": "沪指、深成指、创业板指收盘分别跌0.12%、0.94%、1.35%，较午盘的0.57%、1.39%、1.81%均收窄。沪深两市成交1.4218万亿元，较上一交易日少1,359亿元。",
+          "sourceLabel": "澎湃新闻 · 徐宏文",
+          "sourceUrl": "https://m.thepaper.cn/newsDetail_forward_34660387",
+          "publishedAt": "2026-12-09T15:30:00+08:00"
+        },
+        {
+          "tag": "收盘观察",
+          "title": "量子科技午后走强",
+          "summary": "财联社收评显示，量子科技概念午后走强。全市场仍有逾4,400只个股下跌，量子科技走强是局部盘面变化。",
+          "sourceLabel": "财联社",
+          "sourceUrl": "https://m.cls.cn/detail/2557221",
+          "publishedAt": "2026-12-09T15:01:47+08:00"
+        }
+      ],
+      "sourceNote": "行情来源：腾讯证券、东方财富行业板块收盘统计",
+      "indices": [
+        {
+          "name": "上证指数",
+          "symbol": "000001.SH",
+          "close": "3,635.07",
+          "change": "-4.52",
+          "pct": -0.12,
+          "tradingDate": "2026-12-09"
+        },
+        {
+          "name": "深证成指",
+          "symbol": "399001.SZ",
+          "close": "10,667.45",
+          "change": "-100.73",
+          "pct": -0.94,
+          "tradingDate": "2026-12-09"
+        },
+        {
+          "name": "创业板指",
+          "symbol": "399006.SZ",
+          "close": "2,304.29",
+          "change": "-31.55",
+          "pct": -1.35,
+          "tradingDate": "2026-12-09"
+        },
+        {
+          "name": "科创 50",
+          "symbol": "000688.SH",
+          "close": "1,381.00",
+          "change": "+14.84",
+          "pct": 1.09,
+          "tradingDate": "2026-12-09"
+        }
+      ],
+      "missingIndices": []
+    },
+    {
+      "key": "us",
+      "label": "美股",
+      "english": "US EQUITIES",
+      "status": "open",
+      "tradingDate": "2026-12-09",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "sectors": [
+        {
+          "name": "半导体",
+          "code": "SMH",
+          "pct": 3.04
+        },
+        {
+          "name": "工业制造",
+          "code": "XLI",
+          "pct": 1.09
+        },
+        {
+          "name": "信息技术",
+          "code": "XLK",
+          "pct": 0.83
+        },
+        {
+          "name": "中概金龙",
+          "code": "HXC",
+          "pct": 0.69
+        },
+        {
+          "name": "能源板块",
+          "code": "XLE",
+          "pct": 0.26
+        },
+        {
+          "name": "金融板块",
+          "code": "XLF",
+          "pct": -0.3
+        },
+        {
+          "name": "通讯服务",
+          "code": "XLC",
+          "pct": -0.38
+        }
+      ],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券美股指数与 SPDR / VanEck 行业 ETF 收盘价",
+      "indices": [
+        {
+          "name": "纳斯达克",
+          "symbol": "IXIC",
+          "close": "24,063.38",
+          "change": "+37.28",
+          "pct": 0.16,
+          "tradingDate": "2026-12-09"
+        },
+        {
+          "name": "标普 500",
+          "symbol": "SPX",
+          "close": "7,258.07",
+          "change": "+0.99",
+          "pct": 0.01,
+          "tradingDate": "2026-12-09"
+        },
+        {
+          "name": "道琼斯",
+          "symbol": "DJI",
+          "close": "50,735.17",
+          "change": "-3.63",
+          "pct": -0.01,
+          "tradingDate": "2026-12-09"
+        },
+        {
+          "name": "纳斯达克 100",
+          "symbol": "NDX",
+          "close": "26,852.44",
+          "change": "+161.06",
+          "pct": 0.6,
+          "tradingDate": "2026-12-09"
+        }
+      ],
+      "missingIndices": []
+    },
+    {
+      "key": "hk",
+      "label": "港股",
+      "english": "HONG KONG",
+      "status": "open",
+      "tradingDate": "2026-12-09",
+      "sessionNote": "正常交易日",
+      "closedReason": "",
+      "sectors": [],
+      "news": [],
+      "sourceNote": "行情来源：腾讯证券、东方财富恒生行业分类指数收盘数据",
+      "indices": [
+        {
+          "name": "恒生指数",
+          "symbol": "HSI",
+          "close": "22,443.29",
+          "change": "-109.49",
+          "pct": -0.49,
+          "tradingDate": "2026-12-09"
+        },
+        {
+          "name": "恒生科技",
+          "symbol": "HSTECH",
+          "close": "3,523.02",
+          "change": "-25.73",
+          "pct": -0.73,
+          "tradingDate": "2026-12-09"
+        },
+        {
+          "name": "恒生国企",
+          "symbol": "HSCEI",
+          "close": "7,518.95",
+          "change": "-33.37",
+          "pct": -0.44,
+          "tradingDate": "2026-12-09"
+        }
+      ],
+      "missingIndices": [
+        "恒生综合"
+      ]
+    }
+  ],
+  "missingMarkets": [],
+  "editionDate": "2026-12-10",
+  "archivedFrom": "股市工作流的当日收盘行情采集文件（market.json）"
+}

@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-10",
+  "events": [
+    {
+      "id": "4d601e8e151c723f",
+      "title": "招商证券：美联储加息已进入后半程",
+      "topic": "研报",
+      "region": "国内",
+      "role": "媒体转述",
+      "published": "2026-12-10T07:41+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "招商证券预计，美联储加息已进入后半程，明年初或较快完成一轮加息，随后转入观望。招商证券指出，明年轮换进入投票名单的联储官员整体立场可能更温和，鹰派声音或有减弱。该机构还指出，美债长短端利差已较窄，历史上加息终点往往伴随收益率曲线接近倒挂或出现倒挂。",
+      "authority": {
+        "label": "智通财经",
+        "url": "https://www.zhitongcaijing.com/content/detail/1535775.html",
+        "keyword": "明年前3次会议美联储或快速兑现50BP加息幅度维持观望姿态"
+      },
+      "timeline": [],
+      "section": "A3",
+      "newsJudgment": {
+        "kind": "research",
+        "impact": 1,
+        "reason": "机构研究稿归入股市页。",
+        "required": false
+      },
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "招商证券",
+        "targetEconomy": "美国经济",
+        "sourceType": "媒体援引"
+      },
+      "research": {
+        "judgment": "招商证券预计，美联储加息已进入后半程，明年初或较快完成一轮加息，随后转入观望。",
+        "reasons": [
+          "招商证券指出，明年轮换进入投票名单的联储官员整体立场可能更温和，鹰派声音或有减弱。",
+          "该机构还指出，美债长短端利差已较窄，历史上加息终点往往伴随收益率曲线接近倒挂或出现倒挂。"
+        ],
+        "evidenceType": "媒体转述",
+        "evidenceUrl": "https://www.zhitongcaijing.com/content/detail/1535775.html",
+        "evidenceLocator": "明年前3次会议美联储或快速兑现50BP加息幅度维持观望姿态",
+        "reasonLocators": [
+          "其中前三位偏中性)，鹰派声音或有所削弱",
+          "每一次加息终点都对应美债曲线倒挂或非常接近倒挂"
+        ]
+      }
+    },
+    {
+      "id": "d07d7ce7bc362b8d",
+      "title": "高盛：中国新能源车样本订单减少，经销商折扣扩大",
+      "topic": "研报",
+      "region": "海外",
+      "role": "媒体转述",
+      "published": "2026-12-09T10:12+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "高盛研报显示，所追踪的中国新能源车主要品牌当周订单环比、同比均减少，新能源车经销商折扣扩大。高盛将订单回落与改款车型上市初期的需求热度退去联系起来。截至所追踪的一周末，新能源车经销商相对厂商建议零售价的平均折扣高于前一周。",
+      "authority": {
+        "label": "智通财经",
+        "url": "https://www.zhitongcaijing.com/content/detail/1535341.html",
+        "keyword": "关键品牌合计订单按周跌8%、同比跌24%"
+      },
+      "timeline": [],
+      "section": "A3",
+      "newsJudgment": {
+        "kind": "research",
+        "impact": 1,
+        "reason": "机构研究稿归入股市页。",
+        "required": false
+      },
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "高盛",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引"
+      },
+      "research": {
+        "judgment": "高盛研报显示，所追踪的中国新能源车主要品牌当周订单环比、同比均减少，新能源车经销商折扣扩大。",
+        "reasons": [
+          "高盛将订单回落与改款车型上市初期的需求热度退去联系起来。",
+          "截至所追踪的一周末，新能源车经销商相对厂商建议零售价的平均折扣高于前一周。"
+        ],
+        "evidenceType": "媒体转述",
+        "evidenceUrl": "https://www.zhitongcaijing.com/content/detail/1535341.html",
+        "evidenceLocator": "关键品牌合计订单按周跌8%、同比跌24%",
+        "reasonLocators": [
+          "反映改款车型上市初期热潮消退",
+          "平均折扣为7.82%，高于11月28日的7.40%"
+        ]
+      }
+    }
+  ],
+  "pendingReview": 0,
+  "matchedSources": 2
+}
