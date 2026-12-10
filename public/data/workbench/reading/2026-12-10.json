@@ -490,6 +490,143 @@
       "sourceUrl": "https://m.cls.cn/detail/2557221",
       "inputHash": "d283e6b98f749799a8e4",
       "readStatus": "pending-model"
+    },
+    "72c59fa7ed16728e": {
+      "bodyType": "brief",
+      "method": "newsroom-brief",
+      "byline": "晨间简报 · 已编订要点",
+      "readingKind": "记者导读",
+      "guide": "美国众议院以344票赞成、74票反对通过临时拨款案，通过第1689号决议对参议院此前提交的H.R. 1520修正案再作修改。众议院版本拟把多数联邦机构经费延至2027年3月19日，并为军事建设与退伍军人事务、国会部门提供全年拨款，文本仍待参议院审议。参议院另外以45票赞成、50票反对否决了启动审议另一套拨款方案所需的程序动议。",
+      "guideSources": [
+        {
+          "name": "美国众议院拨款委员会",
+          "url": "https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch",
+          "locator": "公告首段、拨款期限与全年拨款范围",
+          "publishedAt": "2026-12-09"
+        },
+        {
+          "name": "美国众议院书记官办公室",
+          "url": "https://clerk.house.gov/Votes/2026343",
+          "publishedAt": "2026-12-10T02:38:16+08:00"
+        },
+        {
+          "name": "美国参议院",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00300.htm",
+          "publishedAt": "2026-12-09"
+        }
+      ],
+      "sourceUrl": "https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch",
+      "paragraphs": [],
+      "sourceLinkOnly": true
+    },
+    "65886626ffe91bbb": {
+      "bodyType": "brief",
+      "method": "newsroom-brief",
+      "byline": "晨间简报 · 已编订要点",
+      "readingKind": "记者导读",
+      "guide": "美国众议院通过口头表决批准H.R. 8730修订案。按众议院议事记录，法案拟限制与外国对手有关的联网汽车及相关软硬件在美国进口、制造、销售、转售或进入州际商业流通。该法案完成众议院表决，尚未成为法律。",
+      "guideSources": [
+        {
+          "name": "美国国会",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730",
+          "locator": "H.R. 8730的众院表决及国会法案资料",
+          "publishedAt": "2026-12-09"
+        },
+        {
+          "name": "美国众议院书记官办公室",
+          "url": "https://clerk.house.gov/FloorSummary/ViewBills?date=12%2F09%2F2026",
+          "publishedAt": "2026-12-10T05:20:41+08:00"
+        },
+        {
+          "name": "美国政府出版局",
+          "url": "https://www.govinfo.gov/app/details/BILLS-119hr8730ih",
+          "publishedAt": "2026-05-11"
+        }
+      ],
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8730",
+      "paragraphs": [],
+      "sourceLinkOnly": true
+    },
+    "8855bc9babf29b29": {
+      "bodyType": "brief",
+      "method": "newsroom-brief",
+      "readingKind": "记者导读",
+      "byline": "晨间简报编辑部",
+      "sourceName": "美联储",
+      "publishedAt": "2026-12-10T03:00:00+08:00",
+      "guide": "美联储以12票赞成、0票反对将联邦基金利率目标区间上调25个基点，至4.00%—4.25%，并维持充足准备金政策。经济预测显示，官员对2027年底政策利率的预测中位数由9月的4.1%上调至4.6%，核心PCE通胀预测中位数由2.5%升至2.7%。这些预测取决于经济和政策判断。",
+      "guideSources": [
+        {
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "name": "美联储",
+          "locator": "FOMC声明首段：12比0表决及目标利率区间"
+        },
+        {
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+          "name": "美联储12月经济预测",
+          "locator": "表1的Federal funds rate和Core PCE inflation，包括9月对照行"
+        },
+        {
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
+          "name": "美联储9月经济预测",
+          "locator": "表1的2027年底联邦基金利率及核心PCE通胀中位数"
+        }
+      ],
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "sourceLinkOnly": true,
+      "paragraphs": []
+    },
+    "5083c8820f366750": {
+      "bodyType": "brief",
+      "method": "newsroom-brief",
+      "readingKind": "记者导读",
+      "byline": "晨间简报编辑部",
+      "sourceName": "博通",
+      "publishedAt": "2026-12-10T05:15:00+08:00",
+      "guide": "博通公布截至11月1日的2026财年第四季度财报，营收为354.42亿美元，同比增长97%。其中AI半导体收入223亿美元，同比增长245%。博通预计2027财年第一季度营收约387亿美元，其中AI半导体约260亿美元。董事会另授权公司在2027年底前最多回购200亿美元股票。",
+      "guideSources": [
+        {
+          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+          "name": "博通",
+          "locator": "Fourth Quarter Fiscal Year 2026 Financial Highlights及First Quarter Fiscal Year 2027 Business Outlook"
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html",
+          "name": "博通（经PR Newswire发行）",
+          "locator": "发行时间美国东部16:15，营收、AI分项与下一季指引"
+        },
+        {
+          "url": "https://www.reuters.com/business/broadcom-forecasts-first-quarter-revenue-above-estimates-ai-demand-2026-12-09/",
+          "name": "路透社",
+          "locator": "独立报道核对业绩及财报后电话会补充。文案仅采用发行人书面结果"
+        }
+      ],
+      "sourceUrl": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+      "sourceLinkOnly": true,
+      "paragraphs": []
+    },
+    "2473528e97407eec": {
+      "bodyType": "brief",
+      "method": "newsroom-brief",
+      "byline": "晨间简报 · 已编订要点",
+      "readingKind": "记者导读",
+      "guide": "英伟达向美国证券交易委员会补交截至10月25日的季度报告。公司披露财务报告内部控制存在重大缺陷，并称在执行补充核验程序后，认定这些缺陷未造成本季度或此前财务报表出现错报。",
+      "guideSources": [
+        {
+          "name": "NVIDIA Corporation · SEC EDGAR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+          "locator": "Part I, Item 4, Controls and Procedures",
+          "publishedAt": "2026-12-10T05:41:29+08:00"
+        },
+        {
+          "name": "美国证券交易委员会",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm",
+          "publishedAt": "2026-12-10T05:41:29+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "paragraphs": [],
+      "sourceLinkOnly": true
     }
   }
 }
