@@ -1,0 +1,109 @@
+{
+  "id": "aihot-3be7dc3b-7985-4436-a078-dcb742289db9",
+  "overview": "月之暗面在官方指南中介绍，Kimi Work 已接入逾 30 款办公插件，包括飞书、钉钉、腾讯会议、WPS 云文档和 Notion。用户分别安装并授权后，Kimi 可调用相应服务，例如汇总群聊和文档中的项目进度，或把邮件和日程整理成会前资料。\n\n技能录制目前仅在 macOS 版 Kimi Work 桌面端提供。用户可以亲自做一次重复流程，例如准备新员工入职资料，再让 Kimi 将操作整理为可复用的技能。各插件的支持平台和可访问内容取决于具体插件以及用户授予的权限。\n\n本轮新入库的精选专题。Kimi 学院网页于北京时间 12 月 9 日 23:23:32.537 发布同主题指南。AIHOT 将月之暗面官方公众号报道的发布时间记为 12 月 11 日 13:00:00，并于 13:11:51.705 首次收录该报道。",
+  "reports": [
+    {
+      "articleId": "aihot-item-blao6mew5nsvwcp3u79bj1eyr",
+      "fullTextStatus": "unavailable",
+      "id": "blao6mew5nsvwcp3u79bj1eyr",
+      "originalUrl": "https://mp.weixin.qq.com/s/pgfP5gkIJ6WELo2gz0QeDQ",
+      "publishedAt": "2026-12-11T05:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "月之暗面（Kimi）公众号",
+      "sourceUrl": "https://aihot.news/items/blao6mew5nsvwcp3u79bj1eyr",
+      "summary": "月之暗面在官方指南中介绍，Kimi Work 已接入逾 30 款办公插件，包括飞书、钉钉、腾讯会议、WPS 云文档和 Notion。用户分别安装并授权后，Kimi 可调用相应服务，例如汇总群聊和文档中的项目进度，或把邮件和日程整理成会前资料。",
+      "title": "月之暗面介绍 Kimi Work 办公插件与技能录制"
+    },
+    {
+      "articleId": "aihot-item-gwhvje6fq0d4x15w0i7wtwjrr",
+      "fullTextStatus": "unavailable",
+      "id": "gwhvje6fq0d4x15w0i7wtwjrr",
+      "originalUrl": "https://www.ithome.com/1/040/417.htm",
+      "publishedAt": "2026-12-11T05:34:35.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "IT之家",
+      "sourceUrl": "https://aihot.news/items/gwhvje6fq0d4x15w0i7wtwjrr",
+      "summary": "这篇报道复述同一轮产品更新，并指出技能录制目前仅在 macOS 桌面端提供。",
+      "title": "IT之家跟进报道 Kimi Work 的办公插件和技能录制"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/3be7dc3b-7985-4436-a078-dcb742289db9",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "kimi-work-office-plugins-and-record-to-skill",
+        "firstReportAt": "2026-12-11T05:00:00.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "blao6mew5nsvwcp3u79bj1eyr",
+          "originalUrl": "https://mp.weixin.qq.com/s/pgfP5gkIJ6WELo2gz0QeDQ",
+          "publishedAt": "2026-12-11T05:00:00.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": true,
+            "name": "月之暗面（Kimi）公众号"
+          },
+          "sourceLinkOnly": true,
+          "summary": "月之暗面在官方指南中介绍，Kimi Work 已接入逾 30 款办公插件，包括飞书、钉钉、腾讯会议、WPS 云文档和 Notion。用户分别安装并授权后，Kimi 可调用相应服务，例如汇总群聊和文档中的项目进度，或把邮件和日程整理成会前资料。",
+          "title": "月之暗面介绍 Kimi Work 办公插件与技能录制"
+        },
+        "title": "Kimi Work 接入逾 30 款办公插件，推出技能录制"
+      }
+    ],
+    "firstReportAt": "2026-12-11T05:00:00.000Z",
+    "heat": [],
+    "latest": "Kimi Work 接入逾 30 款办公插件，推出技能录制",
+    "latestAt": "2026-12-11T05:34:35.203Z",
+    "officialReports": [
+      {
+        "id": "blao6mew5nsvwcp3u79bj1eyr",
+        "originalUrl": "https://mp.weixin.qq.com/s/pgfP5gkIJ6WELo2gz0QeDQ",
+        "publishedAt": "2026-12-11T05:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "name": "月之暗面（Kimi）公众号"
+        },
+        "sourceLinkOnly": true,
+        "summary": "月之暗面在官方指南中介绍，Kimi Work 已接入逾 30 款办公插件，包括飞书、钉钉、腾讯会议、WPS 云文档和 Notion。用户分别安装并授权后，Kimi 可调用相应服务，例如汇总群聊和文档中的项目进度，或把邮件和日程整理成会前资料。",
+        "title": "月之暗面介绍 Kimi Work 办公插件与技能录制"
+      }
+    ],
+    "publicId": "3be7dc3b-7985-4436-a078-dcb742289db9",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 2,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "blao6mew5nsvwcp3u79bj1eyr",
+        "originalUrl": "https://mp.weixin.qq.com/s/pgfP5gkIJ6WELo2gz0QeDQ",
+        "publishedAt": "2026-12-11T05:00:00.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": true,
+          "name": "月之暗面（Kimi）公众号"
+        },
+        "sourceLinkOnly": true,
+        "summary": "月之暗面在官方指南中介绍，Kimi Work 已接入逾 30 款办公插件，包括飞书、钉钉、腾讯会议、WPS 云文档和 Notion。用户分别安装并授权后，Kimi 可调用相应服务，例如汇总群聊和文档中的项目进度，或把邮件和日程整理成会前资料。",
+        "title": "月之暗面介绍 Kimi Work 办公插件与技能录制"
+      },
+      {
+        "id": "gwhvje6fq0d4x15w0i7wtwjrr",
+        "originalUrl": "https://www.ithome.com/1/040/417.htm",
+        "publishedAt": "2026-12-11T05:34:35.000Z",
+        "source": {
+          "firstParty": false,
+          "name": "IT之家"
+        },
+        "sourceLinkOnly": true,
+        "summary": "这篇报道复述同一轮产品更新，并指出技能录制目前仅在 macOS 桌面端提供。",
+        "title": "IT之家跟进报道 Kimi Work 的办公插件和技能录制"
+      }
+    ],
+    "title": "Kimi Work 接入逾 30 款办公插件，推出技能录制",
+    "topics": [],
+    "summary": "月之暗面在官方指南中介绍，Kimi Work 已接入逾 30 款办公插件，包括飞书、钉钉、腾讯会议、WPS 云文档和 Notion。用户分别安装并授权后，Kimi 可调用相应服务，例如汇总群聊和文档中的项目进度，或把邮件和日程整理成会前资料。\n\n技能录制目前仅在 macOS 版 Kimi Work 桌面端提供。用户可以亲自做一次重复流程，例如准备新员工入职资料，再让 Kimi 将操作整理为可复用的技能。各插件的支持平台和可访问内容取决于具体插件以及用户授予的权限。\n\n本轮新入库的精选专题。Kimi 学院网页于北京时间 12 月 9 日 23:23:32.537 发布同主题指南。AIHOT 将月之暗面官方公众号报道的发布时间记为 12 月 11 日 13:00:00，并于 13:11:51.705 首次收录该报道。"
+  },
+  "title": "Kimi Work 接入逾 30 款办公插件，推出技能录制"
+}
