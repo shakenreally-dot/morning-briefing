@@ -1,7 +1,19 @@
 {
   "id": "aihot-7eacb15d-f56c-4902-aae6-bdaf2a42a739",
-  "overview": "Mistral AI 宣布，Z.ai 的新旗舰编码与智能体模型 GLM-5.4 在发布首日（Day 0）即上线 Mistral Cloud，用户可在 console.mistral.ai 试用。\n\n据 Mistral AI 介绍，GLM-5.4 是 Z.ai 基于 Loop Transformer 架构打造的首个模型，在不增加参数的情况下提升推理深度，并支持图像输入，智能体可基于 UI 截图和架构图工作；相关卡片标注上下文 1M、活跃参数 750B。\n\n定价方面，Mistral 称沿用 GLM-5.3 的同一 API 和定价：输入 $1.4/百万 tokens、缓存输入 $0.14/百万 tokens、输出 $4.4/百万 tokens；可用区域为 EU 区域端点，提供按需、承诺用量或专用容量三种接入方式。",
+  "overview": "Mistral AI 宣布，Z.ai 的新旗舰编码与智能体模型 GLM-5.4 在发布首日（Day 0）即上线 Mistral Cloud，用户可在 console.mistral.ai 试用。\n\n据 Mistral AI 介绍，GLM-5.4 是 Z.ai 基于 Loop Transformer 架构打造的首个模型，在不增加参数的情况下提升推理深度，并支持图像输入，智能体可基于 UI 截图和架构图工作；相关卡片标注上下文 1M、活跃参数 750B。\n\n定价方面，Mistral 称沿用 GLM-5.3 的同一 API 和定价：输入 $1.4/百万 tokens、缓存输入 $0.14/百万 tokens、输出 $4.4/百万 tokens；可用区域为 EU 区域端点，提供按需、承诺用量或专用容量三种接入方式。\n\nArtificial Analysis 对 GLM-5.4（Max）的 12 个 API 端点做了横向比较。按该机构的 Intelligence Index 任务口径，最快与最慢端点的任务耗时约差 7 倍，单任务成本最高约差 6 倍。评测页面把任务用时和单次任务成本分别列出，便于对照。\n\n该机构同时宣布把 GLM-5.4 纳入端点准确率指数，12 个端点的完整准确率结果当时仍待公布。评测主帖于北京时间 12 月 11 日 10:01:00 发出，AIHOT 于 10:07:02.222 首次收录。",
   "reports": [
+    {
+      "articleId": "aihot-item-do9h4dtwvlgw8uhhvbzkupndt",
+      "fullTextStatus": "unavailable",
+      "id": "do9h4dtwvlgw8uhhvbzkupndt",
+      "originalUrl": "https://x.com/ArtificialAnlys/status/2131207591149936657",
+      "publishedAt": "2026-12-11T02:01:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "Artificial Analysis",
+      "sourceUrl": "https://aihot.news/items/do9h4dtwvlgw8uhhvbzkupndt",
+      "summary": "Artificial Analysis 对 GLM-5.4（Max）的 12 个 API 端点做了横向比较。按该机构的 Intelligence Index 任务口径，最快与最慢端点的任务耗时约差 7 倍，单任务成本最高约差 6 倍。评测页面把任务用时和单次任务成本分别列出，便于对照。\n\n该机构同时宣布把 GLM-5.4 纳入端点准确率指数，12 个端点的完整准确率结果当时仍待公布。评测主帖于北京时间 12 月 11 日 10:01:00 发出，AIHOT 于 10:07:02.222 首次收录。",
+      "title": "第三方实测 GLM-5.4 的 12 个 API 端点"
+    },
     {
       "articleId": "aihot-item-dz60nfsry68c7ogozu5bvtuog",
       "id": "dz60nfsry68c7ogozu5bvtuog",
@@ -38,6 +50,27 @@
   "storyDetail": {
     "developments": [
       {
+        "factId": "do9h4dtwvlgw8uhhvbzkupndt",
+        "firstReportAt": "2026-12-11T02:01:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-11T02:07:02.222Z",
+          "id": "do9h4dtwvlgw8uhhvbzkupndt",
+          "originalUrl": "https://x.com/ArtificialAnlys/status/2131207591149936657",
+          "publishedAt": "2026-12-11T02:01:00.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": true,
+            "id": "x-account-artificialanlys",
+            "name": "Artificial Analysis"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Artificial Analysis 对 GLM-5.4（Max）的 12 个 API 端点做了横向比较。按该机构的 Intelligence Index 任务口径，最快与最慢端点的任务耗时约差 7 倍，单任务成本最高约差 6 倍。评测页面把任务用时和单次任务成本分别列出，便于对照。\n\n该机构同时宣布把 GLM-5.4 纳入端点准确率指数，12 个端点的完整准确率结果当时仍待公布。评测主帖于北京时间 12 月 11 日 10:01:00 发出，AIHOT 于 10:07:02.222 首次收录。",
+          "title": "第三方实测 GLM-5.4 的 12 个 API 端点"
+        },
+        "title": "第三方实测 GLM-5.4 的 12 个 API 端点"
+      },
+      {
         "factId": "fYLSnyp2SVMw",
         "firstReportAt": "2026-12-02T05:19:19.436Z",
         "reportCount": 3,
@@ -56,7 +89,7 @@
         "title": "Mistral Cloud上线GLM-5.4"
       }
     ],
-    "digest": "Mistral AI 宣布，Z.ai 的新旗舰编码与智能体模型 GLM-5.4 在发布首日（Day 0）即上线 Mistral Cloud，用户可在 console.mistral.ai 试用。\n\n据 Mistral AI 介绍，GLM-5.4 是 Z.ai 基于 Loop Transformer 架构打造的首个模型，在不增加参数的情况下提升推理深度，并支持图像输入，智能体可基于 UI 截图和架构图工作；相关卡片标注上下文 1M、活跃参数 750B。\n\n定价方面，Mistral 称沿用 GLM-5.3 的同一 API 和定价：输入 $1.4/百万 tokens、缓存输入 $0.14/百万 tokens、输出 $4.4/百万 tokens；可用区域为 EU 区域端点，提供按需、承诺用量或专用容量三种接入方式。",
+    "digest": "Mistral AI 宣布，Z.ai 的新旗舰编码与智能体模型 GLM-5.4 在发布首日（Day 0）即上线 Mistral Cloud，用户可在 console.mistral.ai 试用。\n\n据 Mistral AI 介绍，GLM-5.4 是 Z.ai 基于 Loop Transformer 架构打造的首个模型，在不增加参数的情况下提升推理深度，并支持图像输入，智能体可基于 UI 截图和架构图工作；相关卡片标注上下文 1M、活跃参数 750B。\n\n定价方面，Mistral 称沿用 GLM-5.3 的同一 API 和定价：输入 $1.4/百万 tokens、缓存输入 $0.14/百万 tokens、输出 $4.4/百万 tokens；可用区域为 EU 区域端点，提供按需、承诺用量或专用容量三种接入方式。\n\nArtificial Analysis 对 GLM-5.4（Max）的 12 个 API 端点做了横向比较。按该机构的 Intelligence Index 任务口径，最快与最慢端点的任务耗时约差 7 倍，单任务成本最高约差 6 倍。评测页面把任务用时和单次任务成本分别列出，便于对照。\n\n该机构同时宣布把 GLM-5.4 纳入端点准确率指数，12 个端点的完整准确率结果当时仍待公布。评测主帖于北京时间 12 月 11 日 10:01:00 发出，AIHOT 于 10:07:02.222 首次收录。",
     "digestInline": [
       {
         "text": "Mistral AI 宣布，"
@@ -96,9 +129,21 @@
       },
       {
         "text": " 的同一 API 和定价：输入 $1.4/百万 tokens、缓存输入 $0.14/百万 tokens、输出 $4.4/百万 tokens；可用区域为 EU 区域端点，提供按需、承诺用量或专用容量三种接入方式。"
+      },
+      {
+        "text": "\n\nArtificial Analysis 对 GLM-5.4（Max）的 12 个 API 端点做了横向比较。按该机构的 Intelligence Index 任务口径，最快与最慢端点的任务耗时约差 7 倍，单任务成本最高约差 6 倍。评测页面把任务用时和单次任务成本分别列出，便于对照。\n\n该机构同时宣布把 GLM-5.4 纳入端点准确率指数，12 个端点的完整准确率结果当时仍待公布。评测主帖于北京时间 12 月 11 日 10:01:00 发出，AIHOT 于 10:07:02.222 首次收录。\n"
+      },
+      {
+        "children": [
+          {
+            "text": "查看原始评测与图表"
+          }
+        ],
+        "tag": "a",
+        "url": "https://artificialanalysis.ai/models/glm-5-4/providers"
       }
     ],
-    "digestUpdatedAt": "2026-12-03T18:48:14.563Z",
+    "digestUpdatedAt": "2026-12-11T02:17:40.549Z",
     "excerpt": null,
     "firstReportAt": "2026-12-02T05:19:19.436Z",
     "heat": [
@@ -398,10 +443,10 @@
         "participants": 1
       }
     ],
-    "latest": "GLM-5.4 上线 Mistral Cloud，支持 1M 上下文与图像输入",
-    "latestAt": "2026-12-02T17:00:26.000Z",
+    "latest": "第三方实测 GLM-5.4 的 12 个 API 端点",
+    "latestAt": "2026-12-11T02:01:00.000Z",
     "latestReport": {
-      "id": "dz60nfsry68c7ogozu5bvtuog"
+      "id": "do9h4dtwvlgw8uhhvbzkupndt"
     },
     "mentions": [
       {
@@ -445,11 +490,26 @@
         "title": "智谱发布GLM-5.4循环架构模型，API已开放"
       }
     ],
-    "reportCount": 3,
-    "sourceCount": 2,
+    "reportCount": 4,
+    "sourceCount": 3,
     "status": "settled",
     "summary": null,
     "timeline": [
+      {
+        "discoveredAt": "2026-12-11T02:07:02.222Z",
+        "id": "do9h4dtwvlgw8uhhvbzkupndt",
+        "originalUrl": "https://x.com/ArtificialAnlys/status/2131207591149936657",
+        "publishedAt": "2026-12-11T02:01:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": true,
+          "id": "x-account-artificialanlys",
+          "name": "Artificial Analysis"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Artificial Analysis 对 GLM-5.4（Max）的 12 个 API 端点做了横向比较。按该机构的 Intelligence Index 任务口径，最快与最慢端点的任务耗时约差 7 倍，单任务成本最高约差 6 倍。评测页面把任务用时和单次任务成本分别列出，便于对照。\n\n该机构同时宣布把 GLM-5.4 纳入端点准确率指数，12 个端点的完整准确率结果当时仍待公布。评测主帖于北京时间 12 月 11 日 10:01:00 发出，AIHOT 于 10:07:02.222 首次收录。",
+        "title": "第三方实测 GLM-5.4 的 12 个 API 端点"
+      },
       {
         "id": "dz60nfsry68c7ogozu5bvtuog",
         "publishedAt": "2026-12-02T17:00:26.000Z",
