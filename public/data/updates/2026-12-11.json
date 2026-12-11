@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "updatedAt": "2026-12-11T13:00:00+08:00",
+  "updatedAt": "2026-12-11T17:00:00+08:00",
   "events": [
     {
       "id": "97f78ff5026d9e8d",
@@ -251,6 +251,116 @@
       "relatedEvents": [],
       "issueDate": "2026-12-11",
       "updateKind": "breaking"
+    },
+    {
+      "id": "339c3e458c0b3141",
+      "title": "A股低开后收窄跌幅，创业板指收跌0.96%，沪深全天成交放量",
+      "topic": "财经",
+      "region": "国内",
+      "role": "媒体报道",
+      "published": "2026-12-11T15:02:03+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.5,
+      "importance": 3,
+      "summary": "沪指、深成指和创业板指午后均较午盘收窄跌幅，创业板指一度翻红，收跌0.96%。沪深两市全天成交约1.71万亿元，较上一交易日多469亿元。财联社统计，收盘时全市场超过2900只个股上涨。",
+      "authority": {
+        "label": "财联社 · 收盘快讯",
+        "url": "https://api3.cls.cn/share/article/2559638?app=&os=CailianpressWeb&sv=831",
+        "keyword": "A股低开后收窄跌幅，创业板指收跌0.96%，沪深全天成交放量"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "required": false,
+        "reason": "终盘指数、成交和涨跌广度新增了午盘没有的结果，尾盘竞价放量为可核实细节。主要指数仍收跌，沪深成交额较上日约增2.8%，收录盘中时间线。"
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-11T17:00:00+08:00",
+      "sources": [
+        {
+          "label": "财联社 · 收盘快讯",
+          "url": "https://api3.cls.cn/share/article/2559638?app=&os=CailianpressWeb&sv=831",
+          "publishedAt": "2026-12-11T15:02:03+08:00",
+          "angle": "三大指数、成交与个股涨跌广度"
+        },
+        {
+          "label": "腾讯财经 · 指数行情",
+          "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006,sh000680,sh000688",
+          "angle": "12月11日五个指数当日开盘、收盘和涨跌幅。科创综指代码000680，科创50代码000688"
+        },
+        {
+          "label": "财联社 · 午评",
+          "url": "https://api3.cls.cn/share/article/2559453?app=&os=CailianpressWeb&sv=831",
+          "publishedAt": "2026-12-11T11:31:15+08:00",
+          "angle": "午盘三大指数涨跌及成交，用于对照"
+        },
+        {
+          "label": "财联社 · 尾盘集合竞价",
+          "url": "https://api3.cls.cn/share/article/2559649?app=&os=CailianpressWeb&sv=831",
+          "publishedAt": "2026-12-11T15:03:48+08:00",
+          "angle": "部分股票尾盘竞价双向异动"
+        },
+        {
+          "label": "上海证券交易所 · 指数样本调整公告",
+          "url": "https://www.sse.com.cn/market/sseindex/diclosure/c/c_20261127_10839235.shtml",
+          "angle": "11月27日公告，所列样本调整于12月11日收市后生效"
+        },
+        {
+          "label": "财联社枫林 · 每日收评",
+          "url": "https://api3.cls.cn/share/article/2559837?app=&os=CailianpressWeb&sv=831",
+          "publishedAt": "2026-12-11T16:44:41+08:00",
+          "angle": "午后表现及作者对市场承接、板块分化的解读"
+        },
+        {
+          "label": "财联社 · ETF收盘",
+          "url": "https://api3.cls.cn/share/article/2559641?app=&os=CailianpressWeb&sv=831",
+          "publishedAt": "2026-12-11T15:03:10+08:00",
+          "angle": "家电与中韩半导体ETF收盘数据"
+        },
+        {
+          "label": "财联社 · 收盘快讯原图",
+          "url": "https://image.cls.cn/images/20261211/bSZG15QDq8_1320x1871.jpg",
+          "angle": "财联社收盘行情图，原件外链，未获转载许可"
+        },
+        {
+          "label": "财联社 · 每日收评原图一",
+          "url": "https://image.cls.cn/images/20261211/w9TF4RtJkp_1347x612.png",
+          "angle": "财联社正文所附图表，原件外链，未获转载许可"
+        },
+        {
+          "label": "财联社 · ETF收盘原图",
+          "url": "https://xk-file01.cls.cn/write_draft/2026/etf_change_top5_20261211150116.png",
+          "angle": "财联社ETF收盘涨跌图表，原件外链，未获转载许可"
+        },
+        {
+          "label": "财联社 · 每日收评原图二",
+          "url": "https://image.cls.cn/images/20261211/YtcMZuliCn_1340x916.png",
+          "angle": "财联社正文所附图表，原件外链，未获转载许可"
+        },
+        {
+          "label": "财联社 · 每日收评原图三",
+          "url": "https://image.cls.cn/images/20261211/3hC4kM1776_1179x1437.jpg",
+          "angle": "财联社正文所附图表，原件外链，未获转载许可"
+        },
+        {
+          "label": "腾讯财经 · 创业板指分时",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=sz399006",
+          "angle": "12月11日14时38分报2339.50点，超过上一交易日收盘2339.31点"
+        }
+      ],
+      "eventId": "339c3e458c0b3141",
+      "relatedEvents": [
+        {
+          "id": "6dcf41e408534a00",
+          "title": "A股午盘普跌，创业板指跌2.14%，沪深半日成交少约1157亿元",
+          "date": "2026-12-11"
+        }
+      ],
+      "issueDate": "2026-12-11",
+      "updateKind": "development"
     }
   ],
   "sourceAdditions": {}
