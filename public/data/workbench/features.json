@@ -2,6 +2,92 @@
   "aihotStatus": "available",
   "events": [
     {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/blao6mew5nsvwcp3u79bj1eyr"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "月之暗面在官方指南中介绍，Kimi Work 已接入逾 30 款办公插件，包括飞书、钉钉、腾讯会议、WPS 云文档和 Notion。用户分别安装并授权后，Kimi 可调用相应服务，例如汇总群聊和文档中的项目进度，或把邮件和日程整理成会前资料。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "技能录制目前仅在 macOS 版 Kimi Work 桌面端提供。用户可以亲自做一次重复流程，例如准备新员工入职资料，再让 Kimi 将操作整理为可复用的技能。各插件的支持平台和可访问内容取决于具体插件以及用户授予的权限。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "本轮新入库的精选专题。Kimi 学院网页于北京时间 12 月 9 日 23:23:32.537 发布同主题指南。AIHOT 将月之暗面官方公众号报道的发布时间记为 12 月 11 日 13:00:00，并于 13:11:51.705 首次收录该报道。"
+        },
+        {
+          "inline": [
+            {
+              "tag": "a",
+              "text": "Kimi 官方指南",
+              "url": "https://www.kimi.com/academy/kimi-work-office-plugin-update"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "tag": "a",
+              "text": "官方配图：Kimi Work 插件中心的「效率与办公」分类",
+              "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/81107be77648ffcadd0eb4c31864828b.webp"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "tag": "a",
+              "text": "官方视频：录制新员工入职准备流程",
+              "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/e37d3446f2e58733d79bec7a05fe0690.mp4"
+            }
+          ],
+          "kind": "paragraph"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-11T05:11:51.705Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-blao6mew5nsvwcp3u79bj1eyr",
+      "origin": "aihot",
+      "originalUrl": "https://www.kimi.com/academy/kimi-work-office-plugin-update",
+      "publishedAt": "2026-12-11T05:00:00.000Z",
+      "reason": "本轮新入库的精选专题",
+      "relatedStory": {
+        "title": "Kimi Work 接入逾 30 款办公插件，推出技能录制",
+        "url": "https://aihot.news/story/3be7dc3b-7985-4436-a078-dcb742289db9"
+      },
+      "score": 70,
+      "sourceName": "月之暗面（Kimi）",
+      "sourceUrl": "https://aihot.news/items/blao6mew5nsvwcp3u79bj1eyr",
+      "sources": [
+        {
+          "name": "月之暗面（Kimi）官方指南",
+          "url": "https://www.kimi.com/academy/kimi-work-office-plugin-update"
+        },
+        {
+          "name": "月之暗面（Kimi）公众号",
+          "url": "https://mp.weixin.qq.com/s/pgfP5gkIJ6WELo2gz0QeDQ"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/blao6mew5nsvwcp3u79bj1eyr"
+        }
+      ],
+      "summary": "月之暗面在官方指南中介绍，Kimi Work 已接入逾 30 款办公插件，包括飞书、钉钉、腾讯会议、WPS 云文档和 Notion。用户分别安装并授权后，Kimi 可调用相应服务，例如汇总群聊和文档中的项目进度，或把邮件和日程整理成会前资料。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-11T05:11:51.705Z",
+      "title": "Kimi Work 接入逾 30 款办公插件，推出技能录制",
+      "updatedAt": "2026-12-11T05:11:51.705Z",
+      "upstreamCategory": "ai-products"
+    },
+    {
       "canonical": {
         "date": "2026-12-07",
         "id": "fe3b55afdcf8addb",
