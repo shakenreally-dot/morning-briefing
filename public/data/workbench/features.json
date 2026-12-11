@@ -14036,12 +14036,17 @@
       "id": "aihot-item-tld1hlnwle6eandegfrjdz0t3",
       "origin": "aihot",
       "originalUrl": "https://mistral.ai/news/glm-5-4/",
-      "overview": "Mistral 宣布 Z.ai 新旗舰编码与智能体模型 GLM-5.4 首日上线 Mistral Cloud，沿用 GLM-5.3 的同一 API 和定价，输入 $1.4/M tokens、输出 $4.4/M tokens。",
+      "overview": "Mistral 宣布 Z.ai 新旗舰编码与智能体模型 GLM-5.4 首日上线 Mistral Cloud，沿用 GLM-5.3 的同一 API 和定价，输入 $1.4/M tokens、输出 $4.4/M tokens。\n\nArtificial Analysis 对 GLM-5.4（Max）的 12 个 API 端点做了横向比较。按该机构的 Intelligence Index 任务口径，最快与最慢端点的任务耗时约差 7 倍，单任务成本最高约差 6 倍。评测页面把任务用时和单次任务成本分别列出，便于对照。\n\n该机构同时宣布把 GLM-5.4 纳入端点准确率指数，12 个端点的完整准确率结果当时仍待公布。评测主帖于北京时间 12 月 11 日 10:01:00 发出，AIHOT 于 10:07:02.222 首次收录。",
       "publishedAt": "2026-12-02T05:19:19Z",
       "readerObservedAt": 1796747757.553683,
       "readerSourceVersion": "2de44714b9c772b142365a0f9b008afaf988c7613d10091996a03a0fa92efdc8",
       "readingKind": "aihot-guide",
       "reason": "Mistral 官方公布 GLM-5.4 的接入方式、定价与能力清单，读者可据此评估在欧盟基础设施上用它构建编码和智能体应用的成本与合规选项。",
+      "relatedStory": {
+        "id": "aihot-7eacb15d-f56c-4902-aae6-bdaf2a42a739",
+        "title": "GLM-5.4 发布首日上线 Mistral Cloud",
+        "url": "https://aihot.news/story/7eacb15d-f56c-4902-aae6-bdaf2a42a739"
+      },
       "score": 68,
       "sourceName": "Mistral AI：News",
       "sourceUrl": "https://aihot.news/items/tld1hlnwle6eandegfrjdz0t3",
@@ -14053,13 +14058,17 @@
         {
           "name": "AIHOT",
           "url": "https://aihot.news/items/tld1hlnwle6eandegfrjdz0t3"
+        },
+        {
+          "name": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/models/glm-5-4/providers"
         }
       ],
-      "summary": "Mistral 宣布 Z.ai 新旗舰编码与智能体模型 GLM-5.4 首日上线 Mistral Cloud，沿用 GLM-5.3 的同一 API 和定价，输入 $1.4/M tokens、输出 $4.4/M tokens。",
+      "summary": "Artificial Analysis 对 GLM-5.4（Max）的 12 个 API 端点做了横向比较，单任务耗时约差 7 倍、成本约差 6 倍。",
       "timeBasis": "discovered",
-      "timelineAt": "2026-12-02T18:10:44Z",
+      "timelineAt": "2026-12-11T02:07:02.222Z",
       "title": "GLM-5.4 上线 Mistral Cloud，首日开放",
-      "updatedAt": "2026-12-02T18:10:44Z",
+      "updatedAt": "2026-12-11T02:07:02.222Z",
       "upstreamCategory": "ai-products"
     },
     {
@@ -15936,5 +15945,5 @@
       "updatedAt": "2026-12-09T16:37:21.348Z"
     }
   ],
-  "updatedAt": "2026-12-10T22:16:02.048Z"
+  "updatedAt": "2026-12-11T02:07:02.222Z"
 }
