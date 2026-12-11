@@ -144,7 +144,7 @@ def valid_article(article: dict) -> bool:
         return False
     paragraphs = article.get("paragraphs")
     kind = article.get("bodyType")
-    if (kind not in {"synthesis", "licensed", "brief", "limited"} or not article.get("byline")
+    if (kind not in {"synthesis", "licensed", "reported", "brief", "limited"} or not article.get("byline")
             or not isinstance(article.get("guide"), str) or not isinstance(paragraphs, list)):
         return False
     if kind == "limited":
@@ -159,6 +159,8 @@ def valid_article(article: dict) -> bool:
     if not all(isinstance(row, dict) and visible_text(row.get("text")) and valid_sources(row.get("sources"))
                for row in paragraphs):
         return False
+    if kind == "reported":
+        return article.get("method") == "editor-reviewed" and good_url(article.get("sourceUrl"))
     if kind == "licensed":
         original = article.get("sourceUrl")
         author = visible_text(article.get("byline"))

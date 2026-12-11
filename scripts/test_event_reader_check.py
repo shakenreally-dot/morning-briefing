@@ -110,6 +110,15 @@ class DailyReaderCheckTest(unittest.TestCase):
             self.assertEqual(original_files, {p: (data / p).read_bytes() for p in original_files})
             self.assertEqual(verify(data, date=prior, require_daily_fulltext=True)["pending"], 0)
             published = verify(data, date=current, require_daily_fulltext=True)
+            original_report = {
+                k: v for k, v in licensed.items() if k not in {
+                    "rightsReviewed", "licenseName", "licenseEvidenceUrl", "licenseEvidenceLocator",
+                }
+            }
+            original_report.update(bodyType="reported", byline="晨间简报编辑部")
+            put(current_path, {"date": current, "articles": {"one": original_report}})
+            self.assertNotEqual(verify(data, date=current, require_daily_fulltext=True)["fingerprint"],
+                                published["fingerprint"])
             put(current_path, {"date": current, "articles": {"one": {**licensed, "rightsReviewed": False}}})
             with self.assertRaisesRegex(ValueError, "本期独立正文缺少阅读入口、核权或原文"):
                 verify(data, date=current, require_daily_fulltext=True)
