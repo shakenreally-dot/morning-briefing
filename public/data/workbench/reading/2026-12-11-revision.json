@@ -1,0 +1,1185 @@
+{
+  "date": "2026-12-11",
+  "articles": {
+    "b4f81a5aba68658a": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+      "originalUrl": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+      "publishedAt": "2026-12-10T18:07:13+08:00",
+      "guide": "中央经济工作会议提出实施更加积极的财政政策，加大对地方转移支付力度，优化财政支出结构。会议要求因城施策控增量、去库存、优供给，并推动融资平台按时退出。",
+      "guideSources": [
+        {
+          "name": "新华社",
+          "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+          "locator": "12 月 10 日会议通稿，宏观政策和重点任务"
+        },
+        {
+          "name": "国家网信办转载新华社",
+          "url": "https://www.cac.gov.cn/2026-12/10/c_1798662496382709.htm",
+          "locator": "会议通稿全文"
+        },
+        {
+          "name": "新华社",
+          "url": "https://www3.xinhuanet.com/politics/20261207/926182fb39e54137b7fe30bed5f37653/c.html",
+          "locator": "12 月 7 日政治局会议通稿"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "12 月 7 日政治局会议先给出扩大内需和促进投资企稳的方向，12 月 10 日公布的中央经济工作会议通稿进一步说明财政如何执行。会议提出保持必要的财政赤字和支出规模，调整资金投向和支出结构，并加大对地方的转移支付。通稿未公布 2027 年赤字率、增长目标或转移支付金额。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+              "locator": "12 月 10 日会议通稿，宏观政策和重点任务"
+            },
+            {
+              "name": "国家网信办转载新华社",
+              "url": "https://www.cac.gov.cn/2026-12/10/c_1798662496382709.htm",
+              "locator": "会议通稿全文"
+            },
+            {
+              "name": "新华社",
+              "url": "https://www3.xinhuanet.com/politics/20261207/926182fb39e54137b7fe30bed5f37653/c.html",
+              "locator": "12 月 7 日政治局会议通稿"
+            }
+          ]
+        },
+        {
+          "text": "地方债务处置和地方财政支出被放在同一安排里。会议要求有序推进存量地方政府隐性债务化解，并推动地方融资平台按时退出。两项要求涉及已形成债务的处置和平台后续管理，具体落实还需看财政安排及各地执行进度。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+              "locator": "12 月 10 日会议通稿，宏观政策和重点任务"
+            },
+            {
+              "name": "国家网信办转载新华社",
+              "url": "https://www.cac.gov.cn/2026-12/10/c_1798662496382709.htm",
+              "locator": "会议通稿全文"
+            },
+            {
+              "name": "新华社",
+              "url": "https://www3.xinhuanet.com/politics/20261207/926182fb39e54137b7fe30bed5f37653/c.html",
+              "locator": "12 月 7 日政治局会议通稿"
+            }
+          ]
+        },
+        {
+          "text": "住房政策强调按城市分别操作。会议提出控制新增供应、消化库存和改善供应结构，支持收购存量商品房用于保障性住房等用途。城市库存和需求不同，通稿未给全国统一的去库存规模或时间表。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+              "locator": "12 月 10 日会议通稿，宏观政策和重点任务"
+            },
+            {
+              "name": "国家网信办转载新华社",
+              "url": "https://www.cac.gov.cn/2026-12/10/c_1798662496382709.htm",
+              "locator": "会议通稿全文"
+            },
+            {
+              "name": "新华社",
+              "url": "https://www3.xinhuanet.com/politics/20261207/926182fb39e54137b7fe30bed5f37653/c.html",
+              "locator": "12 月 7 日政治局会议通稿"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "12 月 7 日政治局会议先给出扩大内需和促进投资企稳的方向，12 月 10 日公布的中央经济工作会议通稿进一步说明财政如何执行。会议提出保持必要的财政赤字和支出规模，调整资金投向和支出结构，并加大对地方的转移支付。通稿未公布 2027 年赤字率、增长目标或转移支付金额。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+              "locator": "12 月 10 日会议通稿，宏观政策和重点任务"
+            },
+            {
+              "name": "国家网信办转载新华社",
+              "url": "https://www.cac.gov.cn/2026-12/10/c_1798662496382709.htm",
+              "locator": "会议通稿全文"
+            },
+            {
+              "name": "新华社",
+              "url": "https://www3.xinhuanet.com/politics/20261207/926182fb39e54137b7fe30bed5f37653/c.html",
+              "locator": "12 月 7 日政治局会议通稿"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "地方债务处置和地方财政支出被放在同一安排里。会议要求有序推进存量地方政府隐性债务化解，并推动地方融资平台按时退出。两项要求涉及已形成债务的处置和平台后续管理，具体落实还需看财政安排及各地执行进度。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+              "locator": "12 月 10 日会议通稿，宏观政策和重点任务"
+            },
+            {
+              "name": "国家网信办转载新华社",
+              "url": "https://www.cac.gov.cn/2026-12/10/c_1798662496382709.htm",
+              "locator": "会议通稿全文"
+            },
+            {
+              "name": "新华社",
+              "url": "https://www3.xinhuanet.com/politics/20261207/926182fb39e54137b7fe30bed5f37653/c.html",
+              "locator": "12 月 7 日政治局会议通稿"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "住房政策强调按城市分别操作。会议提出控制新增供应、消化库存和改善供应结构，支持收购存量商品房用于保障性住房等用途。城市库存和需求不同，通稿未给全国统一的去库存规模或时间表。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+              "locator": "12 月 10 日会议通稿，宏观政策和重点任务"
+            },
+            {
+              "name": "国家网信办转载新华社",
+              "url": "https://www.cac.gov.cn/2026-12/10/c_1798662496382709.htm",
+              "locator": "会议通稿全文"
+            },
+            {
+              "name": "新华社",
+              "url": "https://www3.xinhuanet.com/politics/20261207/926182fb39e54137b7fe30bed5f37653/c.html",
+              "locator": "12 月 7 日政治局会议通稿"
+            }
+          ]
+        }
+      ]
+    },
+    "59e89c00096f32ca": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "美国劳工统计局",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+      "originalUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+      "publishedAt": "2026-12-10T21:30:00+08:00",
+      "guide": "美国劳工统计局公布，11 月总体 CPI 经季调环比由升 0.4% 转为降 0.1%，核心环比由升 0.3% 放缓至 0.2%。11 月总体和核心分别同比上涨 3.7% 和 2.9%。",
+      "guideSources": [
+        {
+          "name": "美国劳工统计局",
+          "url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+          "locator": "USDL-26-1764，第 1 页、Chart 1 与分类数据"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "美国劳工统计局的月度数据把总体价格回落的主要来源指向能源。能源价格经季调环比由 10 月上涨 0.7% 转为 11 月下降 4.6%，汽油由上涨 1.0% 转为下降 8.6%。食品价格同期仍上涨 0.5%，其中居家食品涨 0.6%，外出餐饮涨 0.3%。",
+          "sources": [
+            {
+              "name": "美国劳工统计局",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+              "locator": "USDL-26-1764，第 1 页、Chart 1 与分类数据"
+            }
+          ]
+        },
+        {
+          "text": "剔除食品和能源后，核心 CPI 仍比上月高 0.2%。住房分项环比涨幅由 0.3% 升至 0.4%；二手汽车和服装等少数项目下降。总体指数转跌与核心价格继续上涨同时发生，能源价格抵消了其他主要分项的一部分涨幅。",
+          "sources": [
+            {
+              "name": "美国劳工统计局",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+              "locator": "USDL-26-1764，第 1 页、Chart 1 与分类数据"
+            }
+          ]
+        },
+        {
+          "text": "同比数据使用未经季节调整的指数。11 月能源同比上涨 13.9%，食品同比上涨 3.4%。2025 年联邦拨款中断造成部分基期数据缺失，缺少可比的 10 月同比读数，不能据此判断同比从 10 月加快或放缓。CPI 与美联储目标所对应的 PCE 价格指数采用不同口径。",
+          "sources": [
+            {
+              "name": "美国劳工统计局",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+              "locator": "USDL-26-1764，第 1 页、Chart 1 与分类数据"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "美国劳工统计局的月度数据把总体价格回落的主要来源指向能源。能源价格经季调环比由 10 月上涨 0.7% 转为 11 月下降 4.6%，汽油由上涨 1.0% 转为下降 8.6%。食品价格同期仍上涨 0.5%，其中居家食品涨 0.6%，外出餐饮涨 0.3%。",
+          "sources": [
+            {
+              "name": "美国劳工统计局",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+              "locator": "USDL-26-1764，第 1 页、Chart 1 与分类数据"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "剔除食品和能源后，核心 CPI 仍比上月高 0.2%。住房分项环比涨幅由 0.3% 升至 0.4%；二手汽车和服装等少数项目下降。总体指数转跌与核心价格继续上涨同时发生，能源价格抵消了其他主要分项的一部分涨幅。",
+          "sources": [
+            {
+              "name": "美国劳工统计局",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+              "locator": "USDL-26-1764，第 1 页、Chart 1 与分类数据"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "同比数据使用未经季节调整的指数。11 月能源同比上涨 13.9%，食品同比上涨 3.4%。2025 年联邦拨款中断造成部分基期数据缺失，缺少可比的 10 月同比读数，不能据此判断同比从 10 月加快或放缓。CPI 与美联储目标所对应的 PCE 价格指数采用不同口径。",
+          "sources": [
+            {
+              "name": "美国劳工统计局",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+              "locator": "USDL-26-1764，第 1 页、Chart 1 与分类数据"
+            }
+          ]
+        }
+      ],
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-11-bls-cpi-202611-chart1.png",
+        "imageUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf#page=1",
+        "width": 673,
+        "height": 241,
+        "aspect": "landscape",
+        "caption": "美国劳工统计局原图 Chart 1。图中为截至 2026 年 11 月美国总体 CPI 的经季节调整月环比变动。",
+        "alt": "美国总体 CPI 经季调月环比柱图，9 月涨 0.6%，10 月涨 0.4%，11 月降 0.1%。",
+        "credit": "美国劳工统计局（BLS）",
+        "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+        "sourceLocator": "USDL-26-1764，第 1 页，原始 Chart 1 图像",
+        "rightsUrl": "https://www.bls.gov/bls/linksite.htm#copyright",
+        "rightsLabel": "BLS 公有领域说明",
+        "rightsLocator": "BLS 原始统计公报 Chart 1，页内无第三方署名，提取原始嵌入图像，未使用标志和报头。",
+        "captionReviewed": true,
+        "matchedHeadline": "美国 11 月 CPI 环比降 0.1%，汽油价格降 8.6%",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 1,
+          "placement": "small",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      }
+    },
+    "8855bc9babf29b29": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "readingKind": "完整中文译文",
+      "fullTextStatus": "complete",
+      "byline": "联邦公开市场委员会（FOMC）",
+      "sourceName": "美联储",
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "originalUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "publishedAt": "2026-12-10T03:00:00+08:00",
+      "guide": "联邦公开市场委员会以 12 票赞成、0 票反对将目标区间升至 4.00%–4.25%。12 月经济预测把 2027 年底利率中位数从 4.1% 上调至 4.6%。",
+      "guideSources": [
+        {
+          "name": "美联储",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "locator": "FOMC 声明与 12 比 0 表决"
+        },
+        {
+          "name": "美联储 12 月经济预测",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+          "locator": "表 1 利率和核心 PCE 中位数"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "联邦公开市场委员会以 12 票赞成、0 票反对的表决结果，批准发布以下声明。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "为支持美联储履行双重使命，委员会决定将联邦基金利率目标区间上调 0.25 个百分点，至 4.00%–4.25%。委员会将继续执行在银行体系中保持充足准备金的政策。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "经济活动正在强劲扩张。不确定性依然偏高，部分源于地缘政治动态，但国内支出保持韧性。生产率增长强劲，资本投资势头良好。就业人数的增长跟上了劳动力规模的增长，失业率变化不大。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "通胀仍处于偏高水平。今天的政策行动将有助于推动通胀及时回到委员会设定的 2% 目标。委员会将实现价格稳定。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "媒体垂询可通过原件所列电子邮件联系，或致电 202-452-2955。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "2026 年 12 月 9 日发布的政策实施说明",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"
+            }
+          ],
+          "text": "2026 年 12 月 9 日发布的政策实施说明"
+        }
+      ],
+      "translationByline": "非官方中文译本 · 译者 OpenAI Codex（本站）",
+      "licenseName": "美国公有领域",
+      "licenseEvidenceUrl": "https://www.federalreserve.gov/disclaimer.htm",
+      "licenseEvidenceLocator": "Copyright/trademark。美联储官网发布的 FOMC 官方声明，未标注第三方权利。译文由本站译出。",
+      "rightsReviewed": true,
+      "paragraphs": [
+        {
+          "text": "联邦公开市场委员会以 12 票赞成、0 票反对的表决结果，批准发布以下声明。",
+          "sources": [
+            {
+              "name": "美联储",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "locator": "FOMC 声明与 12 比 0 表决"
+            },
+            {
+              "name": "美联储 12 月经济预测",
+              "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+              "locator": "表 1 利率和核心 PCE 中位数"
+            }
+          ]
+        },
+        {
+          "text": "为支持美联储履行双重使命，委员会决定将联邦基金利率目标区间上调 0.25 个百分点，至 4.00%–4.25%。委员会将继续执行在银行体系中保持充足准备金的政策。",
+          "sources": [
+            {
+              "name": "美联储",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "locator": "FOMC 声明与 12 比 0 表决"
+            },
+            {
+              "name": "美联储 12 月经济预测",
+              "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+              "locator": "表 1 利率和核心 PCE 中位数"
+            }
+          ]
+        },
+        {
+          "text": "经济活动正在强劲扩张。不确定性依然偏高，部分源于地缘政治动态，但国内支出保持韧性。生产率增长强劲，资本投资势头良好。就业人数的增长跟上了劳动力规模的增长，失业率变化不大。",
+          "sources": [
+            {
+              "name": "美联储",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "locator": "FOMC 声明与 12 比 0 表决"
+            },
+            {
+              "name": "美联储 12 月经济预测",
+              "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+              "locator": "表 1 利率和核心 PCE 中位数"
+            }
+          ]
+        },
+        {
+          "text": "通胀仍处于偏高水平。今天的政策行动将有助于推动通胀及时回到委员会设定的 2% 目标。委员会将实现价格稳定。",
+          "sources": [
+            {
+              "name": "美联储",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "locator": "FOMC 声明与 12 比 0 表决"
+            },
+            {
+              "name": "美联储 12 月经济预测",
+              "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+              "locator": "表 1 利率和核心 PCE 中位数"
+            }
+          ]
+        },
+        {
+          "text": "媒体垂询可通过原件所列电子邮件联系，或致电 202-452-2955。",
+          "sources": [
+            {
+              "name": "美联储",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "locator": "FOMC 声明与 12 比 0 表决"
+            },
+            {
+              "name": "美联储 12 月经济预测",
+              "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+              "locator": "表 1 利率和核心 PCE 中位数"
+            }
+          ]
+        },
+        {
+          "text": "2026 年 12 月 9 日发布的政策实施说明",
+          "sources": [
+            {
+              "name": "美联储",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "locator": "FOMC 声明与 12 比 0 表决"
+            },
+            {
+              "name": "美联储 12 月经济预测",
+              "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+              "locator": "表 1 利率和核心 PCE 中位数"
+            }
+          ]
+        }
+      ]
+    },
+    "475c0ea9020fc1de": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "欧盟理事会",
+      "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+      "originalUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+      "publishedAt": "2026-12-10",
+      "guide": "欧盟理事会与欧洲议会就数字欧元法律框架及现金可得性达成政治协议。数字欧元拟支持线上和离线基本付款，立法文本仍待正式批准。",
+      "guideSources": [
+        {
+          "name": "欧盟理事会",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+          "locator": "临时协议、限额、离线支付、后续表决"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "欧元区支付方案拟增加一种由欧洲央行支持的公共数字支付方式。临时协议提出消费者持有、收付数字欧元等基本服务免费，支付机构可以为增值服务收费。数字欧元将与银行账户和现有民间支付方式并行。",
+          "sources": [
+            {
+              "name": "欧盟理事会",
+              "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+              "locator": "临时协议、限额、离线支付、后续表决"
+            }
+          ]
+        },
+        {
+          "text": "用户可以持有多少数字欧元仍未确定。欧洲央行将提出安排，欧盟理事会据此确定总的上限，欧洲央行在该上限内设定统一限额。商户在数字欧元首次公共发行后有 18 个月接入实体收款点。",
+          "sources": [
+            {
+              "name": "欧盟理事会",
+              "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+              "locator": "临时协议、限额、离线支付、后续表决"
+            }
+          ]
+        },
+        {
+          "text": "现金条款要求成员国保障纸币和硬币的可获得性。除有限例外，商户应接受现金，成员国还要为大规模电子支付中断制定预案。理事会与议会仍须正式批准法律文本，欧洲央行将另行决定发行时间，试点预计在 2027 年开展。",
+          "sources": [
+            {
+              "name": "欧盟理事会",
+              "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+              "locator": "临时协议、限额、离线支付、后续表决"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "欧元区支付方案拟增加一种由欧洲央行支持的公共数字支付方式。临时协议提出消费者持有、收付数字欧元等基本服务免费，支付机构可以为增值服务收费。数字欧元将与银行账户和现有民间支付方式并行。",
+          "sources": [
+            {
+              "name": "欧盟理事会",
+              "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+              "locator": "临时协议、限额、离线支付、后续表决"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "用户可以持有多少数字欧元仍未确定。欧洲央行将提出安排，欧盟理事会据此确定总的上限，欧洲央行在该上限内设定统一限额。商户在数字欧元首次公共发行后有 18 个月接入实体收款点。",
+          "sources": [
+            {
+              "name": "欧盟理事会",
+              "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+              "locator": "临时协议、限额、离线支付、后续表决"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "现金条款要求成员国保障纸币和硬币的可获得性。除有限例外，商户应接受现金，成员国还要为大规模电子支付中断制定预案。理事会与议会仍须正式批准法律文本，欧洲央行将另行决定发行时间，试点预计在 2027 年开展。",
+          "sources": [
+            {
+              "name": "欧盟理事会",
+              "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+              "locator": "临时协议、限额、离线支付、后续表决"
+            }
+          ]
+        }
+      ]
+    },
+    "2283b6d49fd1a6e5": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "英国国家档案馆 · 上诉法院",
+      "sourceUrl": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+      "originalUrl": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+      "publishedAt": "2026-12-10T18:30:00+08:00",
+      "guide": "英国上诉法院一致驳回 Getty 的二次侵权上诉。裁决涉及从境外下载的模型权重以及这些权重是否构成侵权复制品。",
+      "guideSources": [
+        {
+          "name": "英国国家档案馆 · 上诉法院",
+          "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+          "locator": "[2026] EWCA Civ 1599，判决第 69–110、111–167 段"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+          "locator": "同日独立报道"
+        },
+        {
+          "name": "AIHOT｜原详情",
+          "url": "https://aihot.news/items/qptzuzx8wen36lzz4u79w4n72",
+          "locator": "该报道在 AIHOT 日报的索引"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "Getty 主张 Stability AI 向英国用户提供从境外下载的 Stable Diffusion 权重，构成英国版权法意义上的进口或分发侵权复制品。英国上诉法院在 12 月 10 日维持驳回结果，三名法官一致同意。",
+          "sources": [
+            {
+              "name": "英国国家档案馆 · 上诉法院",
+              "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+              "locator": "[2026] EWCA Civ 1599，判决第 69–110、111–167 段"
+            },
+            {
+              "name": "路透社",
+              "url": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+              "locator": "同日独立报道"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/qptzuzx8wen36lzz4u79w4n72",
+              "locator": "该报道在 AIHOT 日报的索引"
+            }
+          ]
+        },
+        {
+          "text": "法院对二次侵权规定给出两项独立理由。首先，被指控的电子下载本身属于无形信息，不是相关条款所称的有形物品。其次，Getty 接受本案权重中没有包含照片的全部或实质部分，法院因此认定权重本身不属于侵权复制品。",
+          "sources": [
+            {
+              "name": "英国国家档案馆 · 上诉法院",
+              "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+              "locator": "[2026] EWCA Civ 1599，判决第 69–110、111–167 段"
+            },
+            {
+              "name": "路透社",
+              "url": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+              "locator": "同日独立报道"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/qptzuzx8wen36lzz4u79w4n72",
+              "locator": "该报道在 AIHOT 日报的索引"
+            }
+          ]
+        },
+        {
+          "text": "争议对象是这批权重以及其在英国的提供方式。Getty 在一审阶段已放弃关于训练行为的直接版权诉求，训练所在地和训练阶段复制的合法性不在本次上诉结论之内。",
+          "sources": [
+            {
+              "name": "英国国家档案馆 · 上诉法院",
+              "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+              "locator": "[2026] EWCA Civ 1599，判决第 69–110、111–167 段"
+            },
+            {
+              "name": "路透社",
+              "url": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+              "locator": "同日独立报道"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/qptzuzx8wen36lzz4u79w4n72",
+              "locator": "该报道在 AIHOT 日报的索引"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Getty 主张 Stability AI 向英国用户提供从境外下载的 Stable Diffusion 权重，构成英国版权法意义上的进口或分发侵权复制品。英国上诉法院在 12 月 10 日维持驳回结果，三名法官一致同意。",
+          "sources": [
+            {
+              "name": "英国国家档案馆 · 上诉法院",
+              "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+              "locator": "[2026] EWCA Civ 1599，判决第 69–110、111–167 段"
+            },
+            {
+              "name": "路透社",
+              "url": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+              "locator": "同日独立报道"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/qptzuzx8wen36lzz4u79w4n72",
+              "locator": "该报道在 AIHOT 日报的索引"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "法院对二次侵权规定给出两项独立理由。首先，被指控的电子下载本身属于无形信息，不是相关条款所称的有形物品。其次，Getty 接受本案权重中没有包含照片的全部或实质部分，法院因此认定权重本身不属于侵权复制品。",
+          "sources": [
+            {
+              "name": "英国国家档案馆 · 上诉法院",
+              "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+              "locator": "[2026] EWCA Civ 1599，判决第 69–110、111–167 段"
+            },
+            {
+              "name": "路透社",
+              "url": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+              "locator": "同日独立报道"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/qptzuzx8wen36lzz4u79w4n72",
+              "locator": "该报道在 AIHOT 日报的索引"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "争议对象是这批权重以及其在英国的提供方式。Getty 在一审阶段已放弃关于训练行为的直接版权诉求，训练所在地和训练阶段复制的合法性不在本次上诉结论之内。",
+          "sources": [
+            {
+              "name": "英国国家档案馆 · 上诉法院",
+              "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+              "locator": "[2026] EWCA Civ 1599，判决第 69–110、111–167 段"
+            },
+            {
+              "name": "路透社",
+              "url": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+              "locator": "同日独立报道"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/qptzuzx8wen36lzz4u79w4n72",
+              "locator": "该报道在 AIHOT 日报的索引"
+            }
+          ]
+        }
+      ]
+    },
+    "ec2a9a0a2c9daf96": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "台积电",
+      "sourceUrl": "https://pr.tsmc.com/chinese/news/3361",
+      "originalUrl": "https://pr.tsmc.com/chinese/news/3361",
+      "publishedAt": "2026-12-10",
+      "guide": "台积电公布 11 月合并营收约新台币 5,619.07 亿元，同比增长 63.5%。1–11 月累计同比增 45.3%。",
+      "guideSources": [
+        {
+          "name": "台积电",
+          "url": "https://pr.tsmc.com/chinese/news/3361",
+          "locator": "11 月营收官方公告"
+        },
+        {
+          "name": "台积电投资者关系",
+          "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+          "locator": "2026 年逐月及累计营收表"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "台积电 11 月合并营收较去年同月增长 63.5%，较 10 月减少 4.3%。公司逐月表给出的 10 月营收为 5,868.90 亿新台币，11 月为 5,619.07 亿新台币，环比与同比反映分别相对的月份。",
+          "sources": [
+            {
+              "name": "台积电",
+              "url": "https://pr.tsmc.com/chinese/news/3361",
+              "locator": "11 月营收官方公告"
+            },
+            {
+              "name": "台积电投资者关系",
+              "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+              "locator": "2026 年逐月及累计营收表"
+            }
+          ]
+        },
+        {
+          "text": "1 至 11 月合计约 5.05 万亿新台币，较上年同期增长 45.3%。月报采用合并营收口径，尚未经审计，也没有披露主要客户或不同制程对营收增长的具体贡献。",
+          "sources": [
+            {
+              "name": "台积电",
+              "url": "https://pr.tsmc.com/chinese/news/3361",
+              "locator": "11 月营收官方公告"
+            },
+            {
+              "name": "台积电投资者关系",
+              "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+              "locator": "2026 年逐月及累计营收表"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "台积电 11 月合并营收较去年同月增长 63.5%，较 10 月减少 4.3%。公司逐月表给出的 10 月营收为 5,868.90 亿新台币，11 月为 5,619.07 亿新台币，环比与同比反映分别相对的月份。",
+          "sources": [
+            {
+              "name": "台积电",
+              "url": "https://pr.tsmc.com/chinese/news/3361",
+              "locator": "11 月营收官方公告"
+            },
+            {
+              "name": "台积电投资者关系",
+              "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+              "locator": "2026 年逐月及累计营收表"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "1 至 11 月合计约 5.05 万亿新台币，较上年同期增长 45.3%。月报采用合并营收口径，尚未经审计，也没有披露主要客户或不同制程对营收增长的具体贡献。",
+          "sources": [
+            {
+              "name": "台积电",
+              "url": "https://pr.tsmc.com/chinese/news/3361",
+              "locator": "11 月营收官方公告"
+            },
+            {
+              "name": "台积电投资者关系",
+              "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+              "locator": "2026 年逐月及累计营收表"
+            }
+          ]
+        }
+      ]
+    },
+    "1baf5074192c5018": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "工信部 · 装备工业一司",
+      "sourceUrl": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+      "originalUrl": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+      "publishedAt": "2026-12-10T17:56:00+08:00",
+      "guide": "中汽协公布，11 月内销 205.9 万辆、出口 103.2 万辆，总销量 309 万辆，同比降 9.9%。前 11 月整车出口已超过 1,000 万辆。",
+      "guideSources": [
+        {
+          "name": "工信部 · 装备工业一司",
+          "url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+          "locator": "汽车工业运行数据，注明来自中汽协"
+        },
+        {
+          "name": "中国工业新闻网",
+          "url": "https://www.cinn.cn/yc/2026-12-10/9k657ZgD.html",
+          "locator": "中汽协发布会：国内销量、出口和累计数据"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "工信部转发的中汽协口径显示，11 月整车出口 103.2 万辆，同比增 41.8%，其中新能源汽车出口 56.2 万辆、增 86.9%。前 11 月出口合计 1,030.3 万辆，同比增 62.4%。",
+          "sources": [
+            {
+              "name": "工信部 · 装备工业一司",
+              "url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+              "locator": "汽车工业运行数据，注明来自中汽协"
+            },
+            {
+              "name": "中国工业新闻网",
+              "url": "https://www.cinn.cn/yc/2026-12-10/9k657ZgD.html",
+              "locator": "中汽协发布会：国内销量、出口和累计数据"
+            }
+          ]
+        },
+        {
+          "text": "同月国内销量为 205.9 万辆，环比增 5.6%，同比降 23.8%。出口同比增长未抵消国内同比降幅，汽车总销量仍同比下降 9.9%。前 11 月累计销量为 2,937.6 万辆，同比降 5.6%。",
+          "sources": [
+            {
+              "name": "工信部 · 装备工业一司",
+              "url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+              "locator": "汽车工业运行数据，注明来自中汽协"
+            },
+            {
+              "name": "中国工业新闻网",
+              "url": "https://www.cinn.cn/yc/2026-12-10/9k657ZgD.html",
+              "locator": "中汽协发布会：国内销量、出口和累计数据"
+            }
+          ]
+        },
+        {
+          "text": "11 月新能源汽车总销量为 205 万辆，同比增长 12.5%，占汽车新车总销量的 66.4%。这里使用中汽协汽车工业产销统计，包含乘用车和商用车，与零售端的乘用车统计口径不同。",
+          "sources": [
+            {
+              "name": "工信部 · 装备工业一司",
+              "url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+              "locator": "汽车工业运行数据，注明来自中汽协"
+            },
+            {
+              "name": "中国工业新闻网",
+              "url": "https://www.cinn.cn/yc/2026-12-10/9k657ZgD.html",
+              "locator": "中汽协发布会：国内销量、出口和累计数据"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "工信部转发的中汽协口径显示，11 月整车出口 103.2 万辆，同比增 41.8%，其中新能源汽车出口 56.2 万辆、增 86.9%。前 11 月出口合计 1,030.3 万辆，同比增 62.4%。",
+          "sources": [
+            {
+              "name": "工信部 · 装备工业一司",
+              "url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+              "locator": "汽车工业运行数据，注明来自中汽协"
+            },
+            {
+              "name": "中国工业新闻网",
+              "url": "https://www.cinn.cn/yc/2026-12-10/9k657ZgD.html",
+              "locator": "中汽协发布会：国内销量、出口和累计数据"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "同月国内销量为 205.9 万辆，环比增 5.6%，同比降 23.8%。出口同比增长未抵消国内同比降幅，汽车总销量仍同比下降 9.9%。前 11 月累计销量为 2,937.6 万辆，同比降 5.6%。",
+          "sources": [
+            {
+              "name": "工信部 · 装备工业一司",
+              "url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+              "locator": "汽车工业运行数据，注明来自中汽协"
+            },
+            {
+              "name": "中国工业新闻网",
+              "url": "https://www.cinn.cn/yc/2026-12-10/9k657ZgD.html",
+              "locator": "中汽协发布会：国内销量、出口和累计数据"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "11 月新能源汽车总销量为 205 万辆，同比增长 12.5%，占汽车新车总销量的 66.4%。这里使用中汽协汽车工业产销统计，包含乘用车和商用车，与零售端的乘用车统计口径不同。",
+          "sources": [
+            {
+              "name": "工信部 · 装备工业一司",
+              "url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+              "locator": "汽车工业运行数据，注明来自中汽协"
+            },
+            {
+              "name": "中国工业新闻网",
+              "url": "https://www.cinn.cn/yc/2026-12-10/9k657ZgD.html",
+              "locator": "中汽协发布会：国内销量、出口和累计数据"
+            }
+          ]
+        }
+      ]
+    },
+    "5083c8820f366750": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "博通投资者关系",
+      "sourceUrl": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+      "originalUrl": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+      "publishedAt": "2026-12-10T05:15:00+08:00",
+      "guide": "博通第四财季总营收约 354.42 亿美元，其中 AI 半导体为 223 亿美元。公司预计新财年首季总营收约 387 亿美元。",
+      "guideSources": [
+        {
+          "name": "博通投资者关系",
+          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+          "locator": "财务亮点及下一季度指引"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "博通公布截至 11 月 1 日的季度业绩。其总营收同比增长 97%，AI 半导体收入同比增长 245%，已占当季总营收约六成。AI 半导体数字是公司披露的收入分项。",
+          "sources": [
+            {
+              "name": "博通投资者关系",
+              "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+              "locator": "财务亮点及下一季度指引"
+            }
+          ]
+        },
+        {
+          "text": "按公司指引，2027 财年首季营收预计约 387 亿美元，其中 AI 半导体约 260 亿美元。实际结果与下一季指引属于不同期间，首季金额仍可能随订单和交付变化。",
+          "sources": [
+            {
+              "name": "博通投资者关系",
+              "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+              "locator": "财务亮点及下一季度指引"
+            }
+          ]
+        },
+        {
+          "text": "董事会另授权公司在 2027 年底前最多回购 200 亿美元股票。该金额是授权上限，实际回购规模需要以后续报告为准。",
+          "sources": [
+            {
+              "name": "博通投资者关系",
+              "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+              "locator": "财务亮点及下一季度指引"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "博通公布截至 11 月 1 日的季度业绩。其总营收同比增长 97%，AI 半导体收入同比增长 245%，已占当季总营收约六成。AI 半导体数字是公司披露的收入分项。",
+          "sources": [
+            {
+              "name": "博通投资者关系",
+              "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+              "locator": "财务亮点及下一季度指引"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "按公司指引，2027 财年首季营收预计约 387 亿美元，其中 AI 半导体约 260 亿美元。实际结果与下一季指引属于不同期间，首季金额仍可能随订单和交付变化。",
+          "sources": [
+            {
+              "name": "博通投资者关系",
+              "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+              "locator": "财务亮点及下一季度指引"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "董事会另授权公司在 2027 年底前最多回购 200 亿美元股票。该金额是授权上限，实际回购规模需要以后续报告为准。",
+          "sources": [
+            {
+              "name": "博通投资者关系",
+              "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+              "locator": "财务亮点及下一季度指引"
+            }
+          ]
+        }
+      ]
+    },
+    "e204c178bfd62e07": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "哥白尼气候变化服务局",
+      "sourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+      "originalUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+      "publishedAt": "2026-12-10T11:02:08+08:00",
+      "guide": "哥白尼气候变化服务局公布，11 月全球平均地表气温为 14.53°C。按该机构数据，这是首个较工业化前同期高逾 2°C 的月份。",
+      "guideSources": [
+        {
+          "name": "哥白尼气候变化服务局",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+          "locator": "全球气温通报、图 2 和 ERA5 数据"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "哥白尼气候变化服务局将 2026 年 11 月的全球地表气温与 1850 至 1900 年同期估算值比较，得出高 2.05°C 的结果。本月平均地表气温为 14.53°C，使用的是该机构公布的 ERA5 数据。",
+          "sources": [
+            {
+              "name": "哥白尼气候变化服务局",
+              "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+              "locator": "全球气温通报、图 2 和 ERA5 数据"
+            }
+          ]
+        },
+        {
+          "text": "报告的图 2 用相同基准对比不同年份各月温度，黑线代表 2026 年。比较使用工业化前对应月份的估算平均值，不能拿单月绝对气温直接与其他季节相比。",
+          "sources": [
+            {
+              "name": "哥白尼气候变化服务局",
+              "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+              "locator": "全球气温通报、图 2 和 ERA5 数据"
+            }
+          ]
+        },
+        {
+          "text": "单月异常用于描述短期气温变化，长期全球升温水平需要跨多年平均。11 月数值本身也无法得出全年温度已经刷新纪录的结论。",
+          "sources": [
+            {
+              "name": "哥白尼气候变化服务局",
+              "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+              "locator": "全球气温通报、图 2 和 ERA5 数据"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "哥白尼气候变化服务局将 2026 年 11 月的全球地表气温与 1850 至 1900 年同期估算值比较，得出高 2.05°C 的结果。本月平均地表气温为 14.53°C，使用的是该机构公布的 ERA5 数据。",
+          "sources": [
+            {
+              "name": "哥白尼气候变化服务局",
+              "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+              "locator": "全球气温通报、图 2 和 ERA5 数据"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "报告的图 2 用相同基准对比不同年份各月温度，黑线代表 2026 年。比较使用工业化前对应月份的估算平均值，不能拿单月绝对气温直接与其他季节相比。",
+          "sources": [
+            {
+              "name": "哥白尼气候变化服务局",
+              "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+              "locator": "全球气温通报、图 2 和 ERA5 数据"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "单月异常用于描述短期气温变化，长期全球升温水平需要跨多年平均。11 月数值本身也无法得出全年温度已经刷新纪录的结论。",
+          "sources": [
+            {
+              "name": "哥白尼气候变化服务局",
+              "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+              "locator": "全球气温通报、图 2 和 ERA5 数据"
+            }
+          ]
+        }
+      ],
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
+        "imageUrl": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
+        "width": 1600,
+        "height": 1248,
+        "aspect": "landscape",
+        "caption": "1940 年 1 月至 2026 年 11 月全球月均地表气温距平，以 1850–1900 年为基准。2026 年为黑线，2023、2024、2025 年分别为深红、橙、黄线，其余年份为灰线。数据来源：ERA5。",
+        "alt": "哥白尼气候变化服务局原始图表，比较 1940 年以来各年的全球月均地表气温距平。",
+        "credit": "C3S / ECMWF",
+        "sourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+        "sourceLocator": "Global temperature in November 2026，图 2 原始 PNG 与图注",
+        "rightsUrl": "https://climate.copernicus.eu/disclaimer-and-privacy",
+        "rightsLabel": "哥白尼站点注明来源后允许转载",
+        "rightsLocator": "站点公开内容可在注明来源后转载，单件如有另行限制从其规定。图 2 标注数据 ERA5、制图 C3S / ECMWF，未列第三方署名或额外限制。",
+        "captionReviewed": true,
+        "matchedHeadline": "哥白尼通报：11月全球均温首度比工业化前同期高出2摄氏度以上",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      }
+    },
+    "24af17d4f6e9c01a": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "Google · Seth Odoom、Evan Otero",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "originalUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "publishedAt": "2026-12-10T06:30:00+08:00",
+      "guide": "Google 为 AI Ultra 个人订阅者开设第三方编程工具试点，七款工具可调用 Gemini 4，试点持续至 2027 年 1 月 9 日。",
+      "guideSources": [
+        {
+          "name": "Google · Seth Odoom、Evan Otero",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "locator": "试点适用工具、期限和独立额度"
+        },
+        {
+          "name": "AIHOT｜原详情",
+          "url": "https://aihot.news/items/jtlb30g27wqyt8d2ost34n8b6",
+          "locator": "原始报道与北京时间来源"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "首批支持 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi。Google 对参加试点的工具提供单独的月度用量，启用后不会扣减 Google Antigravity、Gemini 应用和 Google AI Studio 现有额度。",
+          "sources": [
+            {
+              "name": "Google · Seth Odoom、Evan Otero",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+              "locator": "试点适用工具、期限和独立额度"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/jtlb30g27wqyt8d2ost34n8b6",
+              "locator": "原始报道与北京时间来源"
+            }
+          ]
+        },
+        {
+          "text": "试点针对 Google AI Ultra 的个人订阅。Google 公告列的是可使用 Gemini 4 的工具范围，OpenClaw 本身的发布或功能升级不是这次进展。Google 仍把 Antigravity 作为其自营的深度使用入口。",
+          "sources": [
+            {
+              "name": "Google · Seth Odoom、Evan Otero",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+              "locator": "试点适用工具、期限和独立额度"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/jtlb30g27wqyt8d2ost34n8b6",
+              "locator": "原始报道与北京时间来源"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "首批支持 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 和 Pi。Google 对参加试点的工具提供单独的月度用量，启用后不会扣减 Google Antigravity、Gemini 应用和 Google AI Studio 现有额度。",
+          "sources": [
+            {
+              "name": "Google · Seth Odoom、Evan Otero",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+              "locator": "试点适用工具、期限和独立额度"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/jtlb30g27wqyt8d2ost34n8b6",
+              "locator": "原始报道与北京时间来源"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "试点针对 Google AI Ultra 的个人订阅。Google 公告列的是可使用 Gemini 4 的工具范围，OpenClaw 本身的发布或功能升级不是这次进展。Google 仍把 Antigravity 作为其自营的深度使用入口。",
+          "sources": [
+            {
+              "name": "Google · Seth Odoom、Evan Otero",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+              "locator": "试点适用工具、期限和独立额度"
+            },
+            {
+              "name": "AIHOT｜原详情",
+              "url": "https://aihot.news/items/jtlb30g27wqyt8d2ost34n8b6",
+              "locator": "原始报道与北京时间来源"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
