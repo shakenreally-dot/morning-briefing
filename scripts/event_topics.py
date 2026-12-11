@@ -103,8 +103,13 @@ def aihot_reports(detail):
             *(d.get("representative") for d in maps(detail["developments"])), detail.get("latestReport")]
     for row in rows:
         if isinstance(row, dict) and PUBLIC_ID.fullmatch(str(row.get("id", ""))) and row.get("title"):
-            yield report(AIHOT + "/items/" + row["id"], (row.get("source") or {}).get("name") or "AIHOT",
-                         row["title"], published=row.get("publishedAt"), summary=row.get("summary"))
+            original = hyperlink(row.get("originalUrl")) if row.get("sourceLinkOnly") is True else None
+            entry = report(AIHOT + "/items/" + row["id"], (row.get("source") or {}).get("name") or "AIHOT",
+                           row["title"], published=row.get("publishedAt"), summary=row.get("summary"),
+                           original=original)
+            if original:
+                entry.update(sourceLinkOnly=True, fullTextStatus="unavailable")
+            yield entry
 
 
 def api_event(payload, parent):
