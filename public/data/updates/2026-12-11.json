@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-11",
+  "updatedAt": "2026-12-11T13:00:00+08:00",
+  "events": [
+    {
+      "id": "97f78ff5026d9e8d",
+      "title": "宁波北仑两企业火灾已致3人死亡、33人受伤",
+      "topic": "国内",
+      "region": "国内",
+      "role": "媒体报道",
+      "published": "2026-12-11T12:57:18+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "summary": "新华社援引宁波市北仑区应急管理局消息称，当地两家企业起火后已确认3人死亡、33人受伤。伤者正在医院接受救治，火灾原因仍在调查。",
+      "authority": {
+        "label": "新华社 · 公开原件",
+        "url": "https://www.news.cn/20261211/783fadc442fd41dea4108d9c3a51fb04/c.html",
+        "keyword": "宁波电，记者方问禹、郑可意，第一段援引北仑区应急管理局"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "required": false,
+        "reason": "截稿前应急管理局首次通过权威报道确认死亡及受伤人数，是前一晚仅披露有人受伤后的实质更新。"
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-11T13:00+08:00",
+      "eventId": "97f78ff5026d9e8d",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/20261211/783fadc442fd41dea4108d9c3a51fb04/c.html",
+          "angle": "宁波电，记者方问禹、郑可意，第一段援引北仑区应急管理局",
+          "publishedAt": "2026-12-11T12:57:18+08:00"
+        },
+        {
+          "label": "人民财讯 · 公司早间公告转述",
+          "url": "https://finance.eastmoney.com/a/202612113953001077.html",
+          "angle": "早间公告披露相邻厂区起火与后续调查，未给伤亡统计",
+          "publishedAt": "2026-12-11T08:04:00+08:00"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-11",
+      "updateKind": "breaking",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-11",
+          "text": "当日公开报道：宁波北仑两企业火灾已致3人死亡、33人受伤",
+          "url": "https://www.news.cn/20261211/783fadc442fd41dea4108d9c3a51fb04/c.html",
+          "locator": "宁波电，记者方问禹、郑可意，第一段援引北仑区应急管理局",
+          "kind": "development"
+        }
+      ]
+    },
+    {
+      "id": "2dc171adf56ba869",
+      "title": "香港金管局与银联国际确定12月14日开通转数快扫码支付",
+      "topic": "财经",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-11T11:31:50+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "summary": "香港金管局与银联国际宣布，香港用户自12月14日起可使用参与机构的手机银行或电子钱包，扫描银联及合作网络商户的二维码，从账户经转数快即时付款。服务覆盖四十多个地区及逾一亿商户，首批有九家机构参与。",
+      "authority": {
+        "label": "香港金融管理局 · 公开原件",
+        "url": "https://www.hkma.gov.hk/chi/news-and-media/press-releases/2026/12/20261211-3/",
+        "keyword": "新闻稿正文，含服务日期、覆盖范围及首批参与机构；11:31:50为财联社转述发布时刻"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "required": false,
+        "reason": "年内互联计划有了确定的启用日期及初期参与机构，影响香港用户在本地和跨境的零售支付。"
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-11T13:00+08:00",
+      "eventId": "2dc171adf56ba869",
+      "sources": [
+        {
+          "label": "香港金融管理局",
+          "url": "https://www.hkma.gov.hk/chi/news-and-media/press-releases/2026/12/20261211-3/",
+          "angle": "新闻稿正文，含服务日期、覆盖范围及首批参与机构",
+          "publishedAt": "2026-12-11T11:31:50+08:00"
+        },
+        {
+          "label": "财联社 · 公告转述",
+          "url": "https://api3.cls.cn/share/article/2559455?os=ios&sv=847&app=",
+          "angle": "独立带时发布的转述"
+        },
+        {
+          "label": "香港金融管理局 · 附件一",
+          "url": "https://www.hkma.gov.hk/media/chi/doc/key-information/press-release/2026/20261211c3a1.pdf",
+          "angle": "可用地区名单"
+        },
+        {
+          "label": "香港金融管理局 · 附件二",
+          "url": "https://www.hkma.gov.hk/media/chi/doc/key-information/press-release/2026/20261211c3a1.pdf#page=3",
+          "angle": "首批参与机构名单"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-11",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "6dcf41e408534a00",
+      "title": "A股午盘普跌，创业板指跌2.14%，沪深半日成交少约1157亿元",
+      "topic": "财经",
+      "region": "国内",
+      "role": "媒体报道",
+      "published": "2026-12-11T11:31:15+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.0,
+      "importance": 3,
+      "summary": "截至午间收盘，上证指数、深证成指和创业板指分别下跌1.02%、1.91%和2.14%。财联社统计，沪深两市上午成交约9752亿元，比上一交易日同期少约1157亿元，全市场近3900只个股下跌。半导体产业链走弱，大消费和电力板块相对活跃。",
+      "authority": {
+        "label": "财联社 · 午盘行情",
+        "url": "https://api3.cls.cn/share/article/2559453?os=CailianpressWeb&sv=831",
+        "keyword": "正文成交统计、板块走势及末段三大指数"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "required": false,
+        "reason": "午间数据同时反映三大指数下跌、沪深缩量和市场广度，适合当天盘中归档。"
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-11T13:00+08:00",
+      "eventId": "6dcf41e408534a00",
+      "sources": [
+        {
+          "label": "财联社",
+          "url": "https://api3.cls.cn/share/article/2559453?os=CailianpressWeb&sv=831",
+          "angle": "三大指数、沪深成交与市场广度的午间统计",
+          "publishedAt": "2026-12-11T11:31:15+08:00"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-11",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "0d25fdb5a59a383e",
+      "title": "泰国下议院否决对总理阿努廷的不信任动议",
+      "topic": "国际",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-11T11:17:22+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "summary": "泰国国会下议院对针对总理阿努廷的不信任动议进行表决，动议未获通过。阿努廷继续担任总理。",
+      "authority": {
+        "label": "新华社 · 公开原件",
+        "url": "https://www.news.cn/20261211/f174a52f3c504a0486264a76a88285b5/c.html",
+        "keyword": "曼谷电，记者赵彩琳、常天童，正文第一段"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "required": false,
+        "reason": "投票给出任职结果，独立媒体的同步报道互证。"
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-11T13:00+08:00",
+      "eventId": "0d25fdb5a59a383e",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/20261211/f174a52f3c504a0486264a76a88285b5/c.html",
+          "angle": "曼谷电，记者赵彩琳、常天童，正文第一段",
+          "publishedAt": "2026-12-11T11:17:22+08:00"
+        },
+        {
+          "label": "路透社 · 议会表决报道",
+          "url": "https://www.reuters.com/world/asia-pacific/thailands-parliament-convenes-no-confidence-vote-against-pm-17-ministers-2026-12-11/",
+          "angle": "同日较早发布，对结果独立核对",
+          "publishedAt": "2026-12-11T11:14:58+08:00"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-11",
+      "updateKind": "breaking",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-11",
+          "text": "当日公开报道：泰国下议院否决对总理阿努廷的不信任动议",
+          "url": "https://www.news.cn/20261211/f174a52f3c504a0486264a76a88285b5/c.html",
+          "locator": "曼谷电，记者赵彩琳、常天童，正文第一段",
+          "kind": "development"
+        }
+      ]
+    },
+    {
+      "id": "660143a812280ca6",
+      "title": "国家统计局公布全年粮食产量，全国亩产首次超过400公斤",
+      "topic": "财经",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-11T09:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.5,
+      "importance": 4,
+      "summary": "国家统计局公布，2026年全国粮食总产量同比增长1.0%。全国平均亩产达到402.7公斤，首次突破400公斤。全国粮食播种面积同比增加0.2%，单位面积产量同比增加0.9%。",
+      "authority": {
+        "label": "国家统计局 · 公开原件",
+        "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+        "keyword": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "required": false,
+        "reason": "全国年度官方调查确认产量增长及亩产纪录，影响范围全国，来源为发布机构。"
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-11T13:00+08:00",
+      "eventId": "660143a812280ca6",
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+          "angle": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+          "publishedAt": "2026-12-11T09:30:00+08:00"
+        },
+        {
+          "label": "新华社 · 首次突破400公斤",
+          "url": "https://www.news.cn/20261211/a24664e32226459d90e4537f1473f164/c.html",
+          "angle": "提供每亩402.7公斤及纪录口径"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-11",
+      "updateKind": "breaking"
+    }
+  ],
+  "sourceAdditions": {}
+}
