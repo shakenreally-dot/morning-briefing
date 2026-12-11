@@ -781,7 +781,7 @@ export interface ResearchSnapshotData {
   events: Story[];
 }
 
-export type ReadingBodyType = 'synthesis' | 'licensed' | 'brief' | 'limited';
+export type ReadingBodyType = 'synthesis' | 'licensed' | 'reported' | 'brief' | 'limited';
 
 export interface ReadingArticle {
   primaryArticleId?: string;
