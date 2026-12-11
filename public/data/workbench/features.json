@@ -983,7 +983,7 @@
       "origin": "aihot",
       "overview": "Google DeepMind 发布图像模型 Nano Banana 3，称其为迄今最精准的图像模型，主打把平面图拆成背景、物体、文字等图层并补全遮挡内容，可通过点击、涂鸦或提示词隔离单个物体，支持透明背景、hex 精确取色、SVG 可编辑图层与文本，以及多轮编辑中的角色一致性。原生 1K/2K 生成，视产品不同可放大至 4K/8K。\n\n该模型当日起全球推出，覆盖 Gemini 应用、Google Search、Flow、Google AI Studio、Antigravity、Gemini API 及企业产品，并接入 Adobe、Figma、ComfyUI 等创意工具，第三方平台 fal、Higgsfield 也已上线。可用功能与限制因产品、国家和套餐而异，部分产品限 18 岁以上。\n\n收费范围存在差异：Gemini API 需付费层，AI Studio 需付费 API key 或 Pro/Ultra 订阅；Google Pics、Docs、Slides、Drive 及 Flow 的进阶功能面向 AI Pro、Ultra 等订阅用户。Gemini 官方则称该模型在 Gemini 应用中面向全球所有用户免费推出，但用量限制随套餐不同。API 定价与 Nano Banana 2.1 相同，起价 $0.034/1K，最高 $0.34/8K；所有生成图像带 SynthID 水印。",
       "publishedAt": "2026-12-08T00:00:00Z",
-      "readerObservedAt": 1796785386.49898,
+      "readerObservedAt": 1796954010.616135,
       "readerSourceVersion": "ecc08bdc515555574decc57332b1519451a77a9e1c3a35ad9bbeb5ce7e08a3c6",
       "reason": "",
       "related": [
@@ -1057,6 +1057,46 @@
       ],
       "storyDetail": {
         "developments": [
+          {
+            "factId": "kpzui8hgolllpag89jgrdy39s",
+            "firstReportAt": "2026-12-10T22:03:13.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "kpzui8hgolllpag89jgrdy39s",
+              "originalUrl": "https://x.com/fal/status/2131147751853543665",
+              "publishedAt": "2026-12-10T22:03:13.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-fal",
+                "name": "X：fal (@fal)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "fal 的官方账号宣布可在其平台免费试用 Nano Banana 3。此前该模型已在 fal 上线，这次变化在于可用的试用方式。",
+              "title": "fal 宣布免费试用 Nano Banana 3"
+            },
+            "title": "fal 宣布免费试用 Nano Banana 3"
+          },
+          {
+            "factId": "r8ot5ap1i9ni1qji1gkzhvqw8",
+            "firstReportAt": "2026-12-09T18:16:50.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "r8ot5ap1i9ni1qji1gkzhvqw8",
+              "originalUrl": "https://x.com/GeminiApp/status/2130728393855398019",
+              "publishedAt": "2026-12-09T18:16:50.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-geminiapp",
+                "name": "X：Gemini (@GeminiApp)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Google 的 Gemini 账号宣布免费开放该图像编辑功能。此节点记录免费使用范围的变化，Nano Banana 3 的首次发布仍以既有记录为准。",
+              "title": "Google 开放 Gemini 免费使用 Nano Banana 3 图像编辑"
+            },
+            "title": "Google 开放 Gemini 免费使用 Nano Banana 3 图像编辑"
+          },
           {
             "factId": "fMUlD96xssrY",
             "firstReportAt": "2026-12-09T01:34:16.000Z",
@@ -1257,70 +1297,99 @@
           }
         ],
         "digest": "Google DeepMind 发布图像模型 Nano Banana 3，称其为迄今最精准的图像模型，主打把平面图拆成背景、物体、文字等图层并补全遮挡内容，可通过点击、涂鸦或提示词隔离单个物体，支持透明背景、hex 精确取色、SVG 可编辑图层与文本，以及多轮编辑中的角色一致性。原生 1K/2K 生成，视产品不同可放大至 4K/8K。\n\n该模型当日起全球推出，覆盖 Gemini 应用、Google Search、Flow、Google AI Studio、Antigravity、Gemini API 及企业产品，并接入 Adobe、Figma、ComfyUI 等创意工具，第三方平台 fal、Higgsfield 也已上线。可用功能与限制因产品、国家和套餐而异，部分产品限 18 岁以上。\n\n收费范围存在差异：Gemini API 需付费层，AI Studio 需付费 API key 或 Pro/Ultra 订阅；Google Pics、Docs、Slides、Drive 及 Flow 的进阶功能面向 AI Pro、Ultra 等订阅用户。Gemini 官方则称该模型在 Gemini 应用中面向全球所有用户免费推出，但用量限制随套餐不同。API 定价与 Nano Banana 2.1 相同，起价 $0.034/1K，最高 $0.34/8K；所有生成图像带 SynthID 水印。",
+        "digestInline": [
+          {
+            "children": [
+              {
+                "text": "Google DeepMind"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/google"
+          },
+          {
+            "text": " 发布图像模型 Nano Banana 3，称其为迄今最精准的图像模型，主打把平面图拆成背景、物体、文字等图层并补全遮挡内容，可通过点击、涂鸦或提示词隔离单个物体，支持透明背景、hex 精确取色、SVG 可编辑图层与文本，以及多轮编辑中的角色一致性。原生 1K/2K 生成，视产品不同可放大至 4K/8K。\n\n该模型当日起全球推出，覆盖 Gemini 应用、Google Search、Flow、Google AI Studio、Antigravity、Gemini API 及企业产品，并接入 Adobe、Figma、ComfyUI 等创意工具，第三方平台 fal、Higgsfield 也已上线。可用功能与限制因产品、国家和套餐而异，部分产品限 18 岁以上。\n\n收费范围存在差异：Gemini API 需付费层，AI Studio 需付费 API key 或 Pro/Ultra 订阅；Google Pics、Docs、Slides、Drive 及 Flow 的进阶功能面向 AI Pro、Ultra 等订阅用户。Gemini 官方则称该模型在 Gemini 应用中面向全球所有用户免费推出，但用量限制随套餐不同。API 定价与 Nano Banana 2.1 相同，起价 $0.034/1K，最高 $0.34/8K；所有生成图像带 SynthID 水印。"
+          }
+        ],
         "digestUpdatedAt": "2026-12-09T02:12:45.299Z",
         "excerpt": null,
         "firstReportAt": "2026-12-08T00:00:00.000Z",
         "heat": [
           {
-            "heat": 102.4,
+            "heat": 112.1,
             "hour": "2026-12-08T17:00:00.000Z",
-            "participants": 11
+            "participants": 12
           },
           {
-            "heat": 345.2,
+            "heat": 354.6,
             "hour": "2026-12-08T18:00:00.000Z",
-            "participants": 36
+            "participants": 37
           },
           {
-            "heat": 387.2,
+            "heat": 396.3,
             "hour": "2026-12-08T19:00:00.000Z",
-            "participants": 41
+            "participants": 42
           },
           {
-            "heat": 395.9,
+            "heat": 404.8,
             "hour": "2026-12-08T20:00:00.000Z",
-            "participants": 43
-          },
-          {
-            "heat": 394.5,
-            "hour": "2026-12-08T21:00:00.000Z",
             "participants": 44
           },
           {
-            "heat": 405.4,
+            "heat": 403.2,
+            "hour": "2026-12-08T21:00:00.000Z",
+            "participants": 45
+          },
+          {
+            "heat": 413.8,
             "hour": "2026-12-08T22:00:00.000Z",
-            "participants": 46
+            "participants": 47
           },
           {
-            "heat": 425,
+            "heat": 433.2,
             "hour": "2026-12-08T23:00:00.000Z",
-            "participants": 49
+            "participants": 50
           },
           {
-            "heat": 444.6,
+            "heat": 452.5,
             "hour": "2026-12-09T00:00:00.000Z",
-            "participants": 52
+            "participants": 53
           },
           {
-            "heat": 463.2,
+            "heat": 480.7,
             "hour": "2026-12-09T01:00:00.000Z",
-            "participants": 55
+            "participants": 57
           },
           {
-            "heat": 460.5,
+            "heat": 487.5,
             "hour": "2026-12-09T02:00:00.000Z",
-            "participants": 56
+            "participants": 59
           },
           {
-            "heat": 476.8,
+            "heat": 512.8,
             "hour": "2026-12-09T03:00:00.000Z",
-            "participants": 59
+            "participants": 63
+          },
+          {
+            "heat": 519.6,
+            "hour": "2026-12-09T04:00:00.000Z",
+            "participants": 65
+          },
+          {
+            "heat": 516,
+            "hour": "2026-12-09T05:00:00.000Z",
+            "participants": 66
+          },
+          {
+            "heat": 511,
+            "hour": "2026-12-09T06:00:00.000Z",
+            "participants": 67
           }
         ],
-        "latest": "Higgsfield 上线 Nano Banana 3",
-        "latestAt": "2026-12-09T01:34:17.000Z",
+        "latest": "fal 宣布免费试用 Nano Banana 3",
+        "latestAt": "2026-12-10T22:03:13.000Z",
         "latestReport": {
-          "id": "l9r331su1l6igzyvup2whkwjp"
+          "id": "kpzui8hgolllpag89jgrdy39s"
         },
         "mentions": [
           {
@@ -1424,11 +1493,39 @@
             "title": "Nano Banana 3 在 Google Pics 推出"
           }
         ],
-        "reportCount": 51,
+        "reportCount": 53,
         "sourceCount": 25,
         "status": "active",
         "summary": null,
         "timeline": [
+          {
+            "id": "kpzui8hgolllpag89jgrdy39s",
+            "originalUrl": "https://x.com/fal/status/2131147751853543665",
+            "publishedAt": "2026-12-10T22:03:13.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-fal",
+              "name": "X：fal (@fal)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "fal 的官方账号宣布可在其平台免费试用 Nano Banana 3。此前该模型已在 fal 上线，这次变化在于可用的试用方式。",
+            "title": "fal 宣布免费试用 Nano Banana 3"
+          },
+          {
+            "id": "r8ot5ap1i9ni1qji1gkzhvqw8",
+            "originalUrl": "https://x.com/GeminiApp/status/2130728393855398019",
+            "publishedAt": "2026-12-09T18:16:50.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-geminiapp",
+              "name": "X：Gemini (@GeminiApp)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Google 的 Gemini 账号宣布免费开放该图像编辑功能。此节点记录免费使用范围的变化，Nano Banana 3 的首次发布仍以既有记录为准。",
+            "title": "Google 开放 Gemini 免费使用 Nano Banana 3 图像编辑"
+          },
           {
             "id": "l9r331su1l6igzyvup2whkwjp",
             "publishedAt": "2026-12-09T01:34:17.000Z",
@@ -2070,14 +2167,15 @@
           }
         ],
         "whyHot": {
-          "newParticipants6h": 15,
+          "newParticipants6h": 12,
           "observationComplete": true,
-          "participants48h": 59,
+          "participants48h": 67,
           "rank": 1,
           "recentReports24h": 49
         }
       },
       "summary": "Higgsfield 上线 Nano Banana 3",
+      "timeBasis": "timeline",
       "timeline": [
         {
           "at": "2026-12-08T00:00:00Z",
@@ -2238,10 +2336,43 @@
           ],
           "summary": "现在就在 Higgsfield 上试用 Nano Banana 3： https://higgsfield.ai/ai/image?model=nano-banana-3",
           "title": "Higgsfield 上线 Nano Banana 3"
+        },
+        {
+          "at": "2026-12-09T18:16:50.000Z",
+          "sourceUrl": "https://aihot.news/items/r8ot5ap1i9ni1qji1gkzhvqw8",
+          "sources": [
+            {
+              "name": "X：Gemini (@GeminiApp)",
+              "url": "https://x.com/GeminiApp/status/2130728393855398019"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/r8ot5ap1i9ni1qji1gkzhvqw8"
+            }
+          ],
+          "summary": "Google 的 Gemini 账号宣布免费开放该图像编辑功能。此节点记录免费使用范围的变化，Nano Banana 3 的首次发布仍以既有记录为准。",
+          "title": "Google 开放 Gemini 免费使用 Nano Banana 3 图像编辑"
+        },
+        {
+          "at": "2026-12-10T22:03:13.000Z",
+          "sourceUrl": "https://aihot.news/items/kpzui8hgolllpag89jgrdy39s",
+          "sources": [
+            {
+              "name": "X：fal (@fal)",
+              "url": "https://x.com/fal/status/2131147751853543665"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/kpzui8hgolllpag89jgrdy39s"
+            }
+          ],
+          "summary": "fal 的官方账号宣布可在其平台免费试用 Nano Banana 3。此前该模型已在 fal 上线，这次变化在于可用的试用方式。",
+          "title": "fal 宣布免费试用 Nano Banana 3"
         }
       ],
+      "timelineAt": "2026-12-10T22:03:13.000Z",
       "title": "Google 发布 Nano Banana 3，主打分层精准编辑",
-      "updatedAt": "2026-12-09T02:12:45Z",
+      "updatedAt": "2026-12-10T22:03:13.000Z",
       "upstreamCategory": null
     },
     {
@@ -14994,7 +15125,816 @@
       "timelineAt": "2026-12-07T02:47:00Z",
       "title": "美国称在阿曼湾使一艘试图突破伊朗封锁的商船失去动力",
       "updatedAt": "2026-12-07T02:47:00Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/bi697yn36snly72vv5nkkrir0"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "据 TechCrunch 报道，英伟达首席执行官黄仁勋向美国国会说明，该公司拟对部分云服务商采用不同的交付方式：由英伟达提供整套计算系统并保留所有权，客户负责运行系统。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "这项安排针对芯片转售与出口合规风险。它是听证中说明的商业及合规安排，与此前季度报告对调查及相关风险的披露是不同进展。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T22:05:01.656Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-bi697yn36snly72vv5nkkrir0",
+      "origin": "aihot",
+      "originalUrl": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
+      "publishedAt": "2026-12-10T21:20:03Z",
+      "reason": "原文梳理了黄仁勋向美国国会说明的端到端合规模式细节，包括保留所有权、披露终端用户和实地检查等具体措施。",
+      "score": 77,
+      "sourceName": "TechCrunch",
+      "sourceUrl": "https://aihot.news/items/bi697yn36snly72vv5nkkrir0",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/bi697yn36snly72vv5nkkrir0"
+        }
+      ],
+      "summary": "据 TechCrunch 报道，英伟达首席执行官黄仁勋向美国国会说明，该公司拟对部分云服务商采用不同的交付方式：由英伟达提供整套计算系统并保留所有权，客户负责运行系统。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T22:05:01.656Z",
+      "title": "黄仁勋向国会说明英伟达拟改变部分系统交付方式",
+      "updatedAt": "2026-12-10T22:05:01.656Z",
+      "upstreamCategory": "industry"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ivsgfez985dr835ighdekibw7"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "谷歌确认，与三星、Gentle Monster 和 Warby Parker 合作的 Gemini 智能眼镜进入零售阶段。这次公开消息确认了此前预告的上市安排。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "三星的发布资料称，两品牌系列在美国销售，Gentle Monster 系列也在韩国推出。美国 Warby Parker 系列起价 395 美元。产品实测和官方规格应分开看，厂商标注最长续航 9 小时的口径为混合使用。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T21:00:07.697Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-ivsgfez985dr835ighdekibw7",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/Google/status/2131128559779614918",
+      "publishedAt": "2026-12-10T20:46:57Z",
+      "reason": "官方宣布智能眼镜正式开售，读者可以了解合作品牌、两侧镜头隐私设计和内置 Gemini 的日常使用场景。",
+      "score": 65,
+      "sourceName": "Google",
+      "sourceUrl": "https://aihot.news/items/ivsgfez985dr835ighdekibw7",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://x.com/Google/status/2131128559779614918"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ivsgfez985dr835ighdekibw7"
+        }
+      ],
+      "summary": "谷歌确认，与三星、Gentle Monster 和 Warby Parker 合作的 Gemini 智能眼镜进入零售阶段。这次公开消息确认了此前预告的上市安排。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T21:00:07.697Z",
+      "title": "谷歌与三星合作的 Gemini 智能眼镜开始零售",
+      "updatedAt": "2026-12-10T21:00:07.697Z",
+      "upstreamCategory": "ai-products"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/d7upa2p6daocjk5gou0mtnuau"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "研究机构 Epoch AI 发表情景分析，估算如果 OpenAI 和 Anthropic 延续近期收入增速，2027 年收入规模可能达到数千亿美元量级。文章讨论的是把增长假设向前延伸后会得到什么结果。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "该情景高度依赖增速、基数与计量口径。它不是公司披露的财务指引，也未证明市场需求会以同样速度扩张。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T18:29:44.980Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-d7upa2p6daocjk5gou0mtnuau",
+      "origin": "aihot",
+      "originalUrl": "https://epochai.substack.com/p/what-happens-if-ai-revenue-growth",
+      "publishedAt": "2026-12-10T18:26:05Z",
+      "reason": "原文用解锁框架外推 OpenAI 与 Anthropic 的收入，给出 2027 年三档情景和算力可行性测算，可作对照市场预期的参考。",
+      "score": 63,
+      "sourceName": "Epoch AI",
+      "sourceUrl": "https://aihot.news/items/d7upa2p6daocjk5gou0mtnuau",
+      "sources": [
+        {
+          "name": "Epoch AI",
+          "url": "https://epochai.substack.com/p/what-happens-if-ai-revenue-growth"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/d7upa2p6daocjk5gou0mtnuau"
+        }
+      ],
+      "summary": "研究机构 Epoch AI 发表情景分析，估算如果 OpenAI 和 Anthropic 延续近期收入增速，2027 年收入规模可能达到数千亿美元量级。文章讨论的是把增长假设向前延伸后会得到什么结果。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T18:29:44.980Z",
+      "title": "Epoch AI 测算头部 AI 公司维持收入高增的情景",
+      "updatedAt": "2026-12-10T18:29:44.980Z",
+      "upstreamCategory": "opinion"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/wewrt2p0z437mwrvo6z7j2yvk"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Anthropic 更新公告，宣布主动式助手 Claude Duet 结束研究预览，符合地区条件的 Pro、Max、Ultra 和 Team 订阅用户可直接使用。此前的研究预览在 10 月启动。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Duet 可将用户需要跟进的工作集中呈现，也能在得到许可后代为推进。此次变化主要是开放条件和覆盖范围，企业方案与订阅用户的开放安排有所区别。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T18:20:15.333Z",
+      "exactTime": false,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-wewrt2p0z437mwrvo6z7j2yvk",
+      "origin": "aihot",
+      "originalUrl": "https://claude.com/resources/articles/claude-duet",
+      "publishedAt": "2026-12-10",
+      "reason": "官方说明移除等候名单后的四项改进与使用范围，读者可据此判断这款主动式智能体对日常工作流的适配度。",
+      "score": 77,
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://aihot.news/items/wewrt2p0z437mwrvo6z7j2yvk",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://claude.com/resources/articles/claude-duet"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/wewrt2p0z437mwrvo6z7j2yvk"
+        }
+      ],
+      "summary": "Anthropic 更新公告，宣布主动式助手 Claude Duet 结束研究预览，符合地区条件的 Pro、Max、Ultra 和 Team 订阅用户可直接使用。此前的研究预览在 10 月启动。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T18:20:15.333Z",
+      "title": "Claude Duet 结束研究预览，取消候补名单",
+      "updatedAt": "2026-12-10T18:20:15.333Z",
+      "upstreamCategory": "ai-products"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/nzxyrbu2dkgzh74kwba92j9f6"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "谷歌推出 Gemini Transcribe Live 1 和 Gemini Transcribe 1，分别面向流式转写和预先录制的音频。官方列出的语言覆盖分别为 88 种和 93 种。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "谷歌引用 Artificial Analysis 的测试称，实时版在该流式任务中的词错误率为 2.6%，录音版在对应非流式任务中的词错误率为 2.2%。两项测试的输入方式不同，数字适用于各自的测试口径。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T17:17:11.442Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-nzxyrbu2dkgzh74kwba92j9f6",
+      "origin": "aihot",
+      "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "publishedAt": "2026-12-10T17:00:00Z",
+      "reason": "原文给出了两个语音转写模型在 Voice Arena、Artificial Analysis 等外部基准上的具体指标和可用入口，便于对比前代并判断适用场景。",
+      "score": 65,
+      "sourceName": "Google",
+      "sourceUrl": "https://aihot.news/items/nzxyrbu2dkgzh74kwba92j9f6",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/nzxyrbu2dkgzh74kwba92j9f6"
+        }
+      ],
+      "summary": "谷歌推出 Gemini Transcribe Live 1 和 Gemini Transcribe 1，分别面向流式转写和预先录制的音频。官方列出的语言覆盖分别为 88 种和 93 种。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T17:17:11.442Z",
+      "title": "谷歌发布实时和录音转写两款 Gemini 模型",
+      "updatedAt": "2026-12-10T17:17:11.442Z",
+      "upstreamCategory": "ai-models"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/u32c7sy5p9ufvyag9coaf8kf2"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Anthropic Institute 公开一项访谈分析，研究团队称于 2026 年 10 月访问了 490,074 人，询问他们希望 AI 改善什么，以及 AI 对周围生活有何影响。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "报告称，在其样本中，北美、欧洲和东亚受访者更常要求提升安全性，非洲和拉美受访者更常要求改善获取条件。这些是特定访谈样本的发现，不能直接当作各地区总体民意比例。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T17:11:11.576Z",
+      "exactTime": false,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-u32c7sy5p9ufvyag9coaf8kf2",
+      "origin": "aihot",
+      "originalUrl": "https://institute.anthropic.com/your-thoughts-on-ai/",
+      "publishedAt": "2026-12-10",
+      "reason": "原文基于大规模访谈给出地区间诉求差异和自我与旁观经济评价的反差，可作了解公众对 AI 态度的参照。",
+      "score": 60,
+      "sourceName": "Anthropic Institute",
+      "sourceUrl": "https://aihot.news/items/u32c7sy5p9ufvyag9coaf8kf2",
+      "sources": [
+        {
+          "name": "Anthropic Institute",
+          "url": "https://institute.anthropic.com/your-thoughts-on-ai/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/u32c7sy5p9ufvyag9coaf8kf2"
+        }
+      ],
+      "summary": "Anthropic Institute 公开一项访谈分析，研究团队称于 2026 年 10 月访问了 490,074 人，询问他们希望 AI 改善什么，以及 AI 对周围生活有何影响。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T17:11:11.576Z",
+      "title": "Anthropic 公布近 49 万份 AI 用户访谈分析",
+      "updatedAt": "2026-12-10T17:11:11.576Z",
+      "upstreamCategory": "paper"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/g6suzqmloc8zite1r02479y1l"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "谷歌公布 Search Live 的显示方式更新。用户在语音对话中除了听取答复，也可以在屏幕上看到与问题相关的图像、说明和网页链接。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "语音和屏幕反馈在同一轮对话中出现，用户可以继续口头追问，也能打开链接核对来源。这次更新面向搜索中的 Live 体验。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T17:06:39.451Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-g6suzqmloc8zite1r02479y1l",
+      "origin": "aihot",
+      "originalUrl": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+      "publishedAt": "2026-12-09T17:00:00Z",
+      "reason": "官方介绍了 Search Live 的新视觉响应能力和使用入口，读者可以了解它如何与语音对话配合改变搜索方式。",
+      "score": 64,
+      "sourceName": "Google",
+      "sourceUrl": "https://aihot.news/items/g6suzqmloc8zite1r02479y1l",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/g6suzqmloc8zite1r02479y1l"
+        }
+      ],
+      "summary": "谷歌公布 Search Live 的显示方式更新。用户在语音对话中除了听取答复，也可以在屏幕上看到与问题相关的图像、说明和网页链接。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T17:06:39.451Z",
+      "title": "Google Search Live 在语音对话中加入图文反馈",
+      "updatedAt": "2026-12-10T17:06:39.451Z",
+      "upstreamCategory": "ai-products"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/omn45zpz0ko6addx7sl6in1p7"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Ai2 公布与 Google Cloud 合作训练下一代 Olmo 的早期结果。这款混合专家模型共有 726 亿参数，每个词元约激活 41 亿参数。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "团队称，本轮预训练在一组 3,072 块 TPU v4 上用了 17.8 天，处理 14 万亿个词元。Ai2 将计划公开发布的时间放在 2027 年初，公告发布时仍在进行后训练。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T14:51:46.138Z",
+      "exactTime": false,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-omn45zpz0ko6addx7sl6in1p7",
+      "origin": "aihot",
+      "originalUrl": "https://allenai.org/blog/google-cloud-neurips",
+      "publishedAt": "2026-12-10",
+      "reason": "原文公开了下一代 Olmo 的 MoE 架构细节和完整 TPU 训练数据，初评显示训练计算量减少约 70% 仍可比肩 Olmo 3 32B。",
+      "score": 61,
+      "sourceName": "Ai2",
+      "sourceUrl": "https://aihot.news/items/omn45zpz0ko6addx7sl6in1p7",
+      "sources": [
+        {
+          "name": "Ai2",
+          "url": "https://allenai.org/blog/google-cloud-neurips"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/omn45zpz0ko6addx7sl6in1p7"
+        }
+      ],
+      "summary": "Ai2 公布与 Google Cloud 合作训练下一代 Olmo 的早期结果。这款混合专家模型共有 726 亿参数，每个词元约激活 41 亿参数。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T14:51:46.138Z",
+      "title": "Ai2 披露下一代 Olmo 预训练进展",
+      "updatedAt": "2026-12-10T14:51:46.138Z",
+      "upstreamCategory": "paper"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/emlm6ixr984hix3hr7h0i1is1"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Waymo 介绍了瑞士再保险基于五个美国市场、累计约 2.21 亿英里无人驾驶里程所做的新一期评估。评估观察了 2019 年 1 月至 2026 年 3 月的第三方车险责任索赔。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "按报告使用的匹配口径，Waymo 的人身伤害责任索赔率比同邮区的人类驾驶基准低 95.2%，财产损害责任索赔率低 93.7%。这些数字衡量的是承担第三方责任的索赔，不能当作所有碰撞的事故率。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T14:30:17.331Z",
+      "exactTime": false,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-emlm6ixr984hix3hr7h0i1is1",
+      "origin": "aihot",
+      "originalUrl": "https://waymo.com/blog/2026/12/swissre220milestudy/",
+      "publishedAt": "2026-12-10",
+      "reason": "瑞士再保险基于 220.7 百万英里保险理赔数据给出分层人类基准对比，读者可以据此了解商业规模下自动驾驶安全优势的变化。",
+      "score": 73,
+      "sourceName": "Waymo",
+      "sourceUrl": "https://aihot.news/items/emlm6ixr984hix3hr7h0i1is1",
+      "sources": [
+        {
+          "name": "Waymo",
+          "url": "https://waymo.com/blog/2026/12/swissre220milestudy/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/emlm6ixr984hix3hr7h0i1is1"
+        }
+      ],
+      "summary": "Waymo 介绍了瑞士再保险基于五个美国市场、累计约 2.21 亿英里无人驾驶里程所做的新一期评估。评估观察了 2019 年 1 月至 2026 年 3 月的第三方车险责任索赔。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T14:30:17.331Z",
+      "title": "瑞士再保险公布第三次 Waymo 安全评估",
+      "updatedAt": "2026-12-10T14:30:17.331Z",
+      "upstreamCategory": "industry"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/qbbn1wjxlpfm0jjnj93abjkq2"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "英国政府 12 月 10 日发布消息，英国 AI 安全研究所公开了面向前沿 AI 开发的三份安全建议初稿。英国方面邀请开发者、政府和专家反馈，并计划在迈阿密二十国集团会议前推动讨论。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "草案属于自愿采用的技术实践建议。发布公告把它与此前的国际安全承诺联系起来，后续讨论仍会涉及各项建议在企业治理和跨境协调中的适用方式。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T12:05:42.019Z",
+      "exactTime": false,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-qbbn1wjxlpfm0jjnj93abjkq2",
+      "origin": "aihot",
+      "originalUrl": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice",
+      "publishedAt": "2026-12-10",
+      "reason": "英国 AISI 首次发布三份前沿 AI 技术最佳实践草案，覆盖监控、研发自动化透明和高风险活动风险文档，读者可据此了解官方要求的安全实践方向。",
+      "score": 61,
+      "sourceName": "英国政府 / AI Security Institute",
+      "sourceUrl": "https://aihot.news/items/qbbn1wjxlpfm0jjnj93abjkq2",
+      "sources": [
+        {
+          "name": "英国政府 / AI Security Institute",
+          "url": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/qbbn1wjxlpfm0jjnj93abjkq2"
+        }
+      ],
+      "summary": "英国政府 12 月 10 日发布消息，英国 AI 安全研究所公开了面向前沿 AI 开发的三份安全建议初稿。英国方面邀请开发者、政府和专家反馈，并计划在迈阿密二十国集团会议前推动讨论。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T12:05:42.019Z",
+      "title": "英国 AI 安全研究所发布三份前沿 AI 安全建议草案",
+      "updatedAt": "2026-12-10T12:05:42.019Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/v7vg05na8s61tukwvjvtihlzs"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Black Forest Labs 12 月 10 日宣布收购苏黎世机器人公司 mimic robotics，并将新团队纳入独立的机器人部门。公告网页的发布时间为北京时间 16:00，AIHOT 在 16:09 收录。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "新部门将面向制造厂商交付整套机器人系统，同时面向机器人开发企业提供模型。Black Forest Labs 说，两家公司此前合作的机器人已在奥迪测试和部署，这次交易把合作延伸到机器人硬件和实际生产环节。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T08:09:09.038Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-v7vg05na8s61tukwvjvtihlzs",
+      "origin": "aihot",
+      "originalUrl": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+      "publishedAt": "2026-12-10T08:00:00Z",
+      "reason": "收购方官方公告交代了团队构成、机器人业务定位和 FLUX-mimic 在实际部署与基准上的进展，读者可据此理解 Black Forest Labs 向物理世界延伸的路径。",
+      "score": 62,
+      "sourceName": "Black Forest Labs",
+      "sourceUrl": "https://aihot.news/items/v7vg05na8s61tukwvjvtihlzs",
+      "sources": [
+        {
+          "name": "Black Forest Labs",
+          "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/v7vg05na8s61tukwvjvtihlzs"
+        }
+      ],
+      "summary": "Black Forest Labs 12 月 10 日宣布收购苏黎世机器人公司 mimic robotics，并将新团队纳入独立的机器人部门。公告网页的发布时间为北京时间 16:00，AIHOT 在 16:09 收录。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T08:09:09.038Z",
+      "title": "Black Forest Labs 收购 mimic robotics，成立机器人部门",
+      "updatedAt": "2026-12-10T08:09:09.038Z",
+      "upstreamCategory": "industry"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/h0vjq2ogi3wrfrya4jbqn58gp"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "数字生命卡兹克公开了 Agent Cast Skill，用来在 Claude、GPT 和 Gemini 的原客户端之间分配任务。作者的方案保留各客户端的使用入口，并把结果带回发起任务的一端。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "这是一项创作者发布的组合工具。各助手的功能、权限和用户确认仍由各自客户端约束，实际体验也取决于客户端版本。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T00:01:45.075Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-h0vjq2ogi3wrfrya4jbqn58gp",
+      "origin": "aihot",
+      "originalUrl": "https://mp.weixin.qq.com/s/DJbTeSLYLn3qVMPA2O_5_g",
+      "publishedAt": "2026-12-09T23:56:00Z",
+      "reason": "作者开源了自用的 Agent Cast Skill，给出五种多模型协同场景和完整安装方式，可在不更换现有客户端的情况下复用。",
+      "score": 72,
+      "sourceName": "数字生命卡兹克",
+      "sourceUrl": "https://aihot.news/items/h0vjq2ogi3wrfrya4jbqn58gp",
+      "sources": [
+        {
+          "name": "数字生命卡兹克",
+          "url": "https://mp.weixin.qq.com/s/DJbTeSLYLn3qVMPA2O_5_g"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/h0vjq2ogi3wrfrya4jbqn58gp"
+        }
+      ],
+      "summary": "数字生命卡兹克公开了 Agent Cast Skill，用来在 Claude、GPT 和 Gemini 的原客户端之间分配任务。作者的方案保留各客户端的使用入口，并把结果带回发起任务的一端。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T00:01:45.075Z",
+      "title": "卡兹克公开 Agent Cast，尝试让三款助手跨客户端分工",
+      "updatedAt": "2026-12-10T00:01:45.075Z",
+      "upstreamCategory": "tip"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/wccql804om0qway3ngd09pfw7"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "英伟达向美国证监会提交 8-K，披露董事会通过了黄仁勋的薪酬调整，将其年度基本工资设为 1 美元。这一条来自高管薪酬申报，与同期补交的 10-Q 属于不同披露事项。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "8-K 记载的事项发生日为 12 月 7 日，AIHOT 记录的证券申报公开时间对应北京时间 12 月 10 日 05:39。1 美元仅指基本薪资，不能视为股权等在内的总报酬。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T04:06:58.889Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-wccql804om0qway3ngd09pfw7",
+      "origin": "aihot",
+      "originalUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+      "publishedAt": "2026-12-09T21:39:34Z",
+      "reason": "",
+      "sourceName": "英伟达向 SEC 提交的 8-K",
+      "sourceUrl": "https://aihot.news/items/wccql804om0qway3ngd09pfw7",
+      "sources": [
+        {
+          "name": "英伟达向 SEC 提交的 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/wccql804om0qway3ngd09pfw7"
+        }
+      ],
+      "summary": "英伟达向美国证监会提交 8-K，披露董事会通过了黄仁勋的薪酬调整，将其年度基本工资设为 1 美元。这一条来自高管薪酬申报，与同期补交的 10-Q 属于不同披露事项。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T04:06:58.889Z",
+      "title": "英伟达披露黄仁勋基本年薪调整为 1 美元",
+      "updatedAt": "2026-12-10T04:06:58.889Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/z0o1t3hzpysd8oz1g6moybqqi"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Midjourney 将图像模型 V9 设为默认版本。官方文档称，V9 提高了对文字和细小物体的渲染能力，提示词长度上限也较 V8.2 提升。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "V9 新增可选的 Thinking 模式，并提供输出长边最高 4096 像素的放大功能。Midjourney 的后续公告还向往期订阅者提供少量试用额度，属于同一次版本发布。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-09T20:22:16.075Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-z0o1t3hzpysd8oz1g6moybqqi",
+      "origin": "aihot",
+      "originalUrl": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+      "publishedAt": "2026-12-09T20:19:52.000Z",
+      "sourceName": "Midjourney",
+      "sourceUrl": "https://aihot.news/items/z0o1t3hzpysd8oz1g6moybqqi",
+      "sources": [
+        {
+          "name": "Midjourney",
+          "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/z0o1t3hzpysd8oz1g6moybqqi"
+        },
+        {
+          "name": "Midjourney · 发布资料",
+          "url": "https://x.com/midjourney/status/2130759354194518145"
+        }
+      ],
+      "summary": "Midjourney 将图像模型 V9 设为默认版本。官方文档称，V9 提高了对文字和细小物体的渲染能力，提示词长度上限也较 V8.2 提升。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-09T20:22:16.075Z",
+      "title": "Midjourney 把 V9 设为默认图像模型",
+      "updatedAt": "2026-12-09T20:22:16.075Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/bowfguwxcjfa0fi8p8gtyk86x"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Perplexity 宣布，一个共享 Project 现在可以同时邀请多位同事和多个 Teammates。参与者可围绕同一组项目资料和交付物协作。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Teammates 此前已可用于持续工作的安排。这一轮更新扩大的是同一项目的参与范围，让多人和多个助手一起跟进进度。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-09T17:10:23.160Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-bowfguwxcjfa0fi8p8gtyk86x",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/perplexity_ai/status/2130710815858950333",
+      "publishedAt": "2026-12-09T17:06:59.000Z",
+      "sourceName": "Perplexity",
+      "sourceUrl": "https://aihot.news/items/bowfguwxcjfa0fi8p8gtyk86x",
+      "sources": [
+        {
+          "name": "Perplexity",
+          "url": "https://x.com/perplexity_ai/status/2130710815858950333"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/bowfguwxcjfa0fi8p8gtyk86x"
+        },
+        {
+          "name": "Perplexity · 发布资料",
+          "url": "https://www.perplexity.ai/en-GB/hub/blog/category/news?page=1"
+        }
+      ],
+      "summary": "Perplexity 宣布，一个共享 Project 现在可以同时邀请多位同事和多个 Teammates。参与者可围绕同一组项目资料和交付物协作。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-09T17:10:23.160Z",
+      "title": "Perplexity 允许多人和多个 Teammates 共用一个项目",
+      "updatedAt": "2026-12-09T17:10:23.160Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Anthropic 经济学研究团队公开了一篇工作论文，用情景模型讨论 AI 能力增速能否继续加快。作者把研究资源、想法难度、研究自动化和环节瓶颈作为会改变结果的因素。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "论文给出的数值来自假设情景。它们依赖对能力指标和研究生产率的定义，不能当作新模型发布时间或对某一年能力的确定预测。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-10T22:16:02.048Z",
+      "exactTime": false,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-re03nlhbtsufdsbsxm12854u8",
+      "origin": "aihot",
+      "originalUrl": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "publishedAt": "2026-12-10",
+      "sourceName": "Anthropic 经济学研究团队",
+      "sourceUrl": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8",
+      "sources": [
+        {
+          "name": "Anthropic 经济学研究团队",
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8"
+        }
+      ],
+      "summary": "Anthropic 经济学研究团队公开了一篇工作论文，用情景模型讨论 AI 能力增速能否继续加快。作者把研究资源、想法难度、研究自动化和环节瓶颈作为会改变结果的因素。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-10T22:16:02.048Z",
+      "title": "Anthropic 经济学研究团队发表 AI 能力增速情景分析",
+      "updatedAt": "2026-12-10T22:16:02.048Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/xby3odad3k5le4uzkpcrow3ve"
+      },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "麻省理工学院研究团队报告了用睡眠时呼吸信号识别某些抗抑郁药使用情况的一项研究。研究使用非接触式传感器记录夜间呼吸，再用模型分析所记录的模式。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "这项工作讨论的是研究条件下的识别能力。它没有证明可以用一次居家测量代替临床评估，也不能据此决定是否开始、停止或调整用药。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
+      "category": "科技",
+      "discoveredAt": "2026-12-09T16:37:21.348Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "id": "aihot-item-xby3odad3k5le4uzkpcrow3ve",
+      "origin": "aihot",
+      "originalUrl": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209",
+      "publishedAt": "2026-12-09T16:25:00.000Z",
+      "sourceName": "MIT News",
+      "sourceUrl": "https://aihot.news/items/xby3odad3k5le4uzkpcrow3ve",
+      "sources": [
+        {
+          "name": "MIT News",
+          "url": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/xby3odad3k5le4uzkpcrow3ve"
+        }
+      ],
+      "summary": "麻省理工学院研究团队报告了用睡眠时呼吸信号识别某些抗抑郁药使用情况的一项研究。研究使用非接触式传感器记录夜间呼吸，再用模型分析所记录的模式。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-09T16:37:21.348Z",
+      "title": "MIT 团队研究用睡眠呼吸信号识别抗抑郁药使用",
+      "updatedAt": "2026-12-09T16:37:21.348Z"
     }
   ],
-  "updatedAt": "2026-12-09T02:12:45Z"
+  "updatedAt": "2026-12-10T22:16:02.048Z"
 }

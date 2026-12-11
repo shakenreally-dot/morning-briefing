@@ -638,7 +638,7 @@ export function FeatureDetail({
             {bodyBlocks.length > 0 ? (
               <section aria-labelledby="feature-overview-heading">
                 <h2 id="feature-overview-heading" tabIndex={-1} className="reading-section-title">
-                  {event.translationByline ? '完整中文译文' : '出版方原文'}
+                  {event.bodyType === 'reported' ? '本站独立报道' : event.translationByline ? '完整中文译文' : '出版方原文'}
                 </h2>
                 <div className="reading-body-header">
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">

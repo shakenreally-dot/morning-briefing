@@ -687,6 +687,22 @@ def protect_feature_readers(snapshot: dict) -> dict:
         if not route.startswith("/items/"):
             events.append(event)
             continue
+        if event.get("bodyType") == "reported" and not event.get("readerWithdrawn"):
+            blocks = event.get("bodyBlocks")
+            original = hyperlink(event.get("originalUrl"))
+            if (event.get("fullTextStatus") != "complete" or event.get("bodyLanguage") != "zh"
+                    or event.get("byline") != "Shaken Workbench 独立报道"
+                    or not plain(event.get("sourceName")) or not original
+                    or urlsplit(original).hostname in {"aihot.news", "www.aihot.news"}
+                    or not isinstance(blocks, list) or not blocks
+                    or any(not isinstance(block, dict) or set(block) != {"kind", "text"}
+                           or block["kind"] != "paragraph" or not plain(block["text"])
+                           for block in blocks)
+                    or any(event.get(key) for key in ("aihotPage", "originalBodyBlocks", "translationByline",
+                                                     "media", "photos", "captionBlocks"))):
+                raise ValueError(f"独立报道缺少署名或来源，或含未核权的材料：{event.get('id')}")
+            events.append(event)
+            continue
         reader = {} if event.get("readerWithdrawn") else aihot_editorial_fields(event)
         cleaned = dict(event)
         for key in ("paragraphs", "photos", "captionBlocks", "storyDetail"):

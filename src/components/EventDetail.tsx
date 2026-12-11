@@ -347,7 +347,9 @@ export function EventDetail({
         bodyBlocks.length > 0 ||
         compiledParagraphs.length > 0 ||
         Boolean(rawBodyText && isSubstantiveText(rawBodyText, articleTitle));
-      const bodyStatusLabel = translationByline ? '完整中文译文' : '出版方原文';
+      const bodyStatusLabel = primaryArticle.bodyType === 'reported'
+        ? '本站独立报道'
+        : translationByline ? '完整中文译文' : '出版方原文';
       const licenseHref = safeLink(primaryArticle.licenseEvidenceUrl);
       const showUnavailableNotice =
         (!hasCompleteBody && fallbackTextParagraphs.length === 0) ||
