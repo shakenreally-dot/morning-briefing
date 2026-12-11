@@ -1900,6 +1900,180 @@
       "originalUrl": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
       "publishedAt": "2026-12-11T09:30:00+08:00",
       "inputHash": "2c65c21e0e5dae16f19d"
+    },
+    "339c3e458c0b3141": {
+      "bodyType": "synthesis",
+      "method": "editor-reviewed",
+      "fullTextStatus": "complete",
+      "bodyLanguage": "zh",
+      "byline": "晨间简报编辑部",
+      "sourceName": "财联社",
+      "readingKind": "本站独立报道",
+      "guide": "沪指、深成指和创业板指午后均较午盘收窄跌幅，创业板指一度翻红，收跌0.96%。沪深两市全天成交约1.71万亿元，较上一交易日多469亿元。财联社统计，收盘时全市场超过2900只个股上涨。",
+      "guideSources": [
+        {
+          "name": "财联社 · 收盘快讯",
+          "url": "https://api3.cls.cn/share/article/2559638?app=&os=CailianpressWeb&sv=831",
+          "locator": "三大指数、成交与个股涨跌广度",
+          "publishedAt": "2026-12-11T15:02:03+08:00"
+        },
+        {
+          "name": "腾讯财经 · 指数行情",
+          "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006,sh000680,sh000688",
+          "locator": "12月11日五个指数当日开盘、收盘和涨跌幅。科创综指代码000680，科创50代码000688"
+        },
+        {
+          "name": "财联社 · 午评",
+          "url": "https://api3.cls.cn/share/article/2559453?app=&os=CailianpressWeb&sv=831",
+          "locator": "午盘三大指数涨跌及成交，用于对照",
+          "publishedAt": "2026-12-11T11:31:15+08:00"
+        },
+        {
+          "name": "财联社 · 尾盘集合竞价",
+          "url": "https://api3.cls.cn/share/article/2559649?app=&os=CailianpressWeb&sv=831",
+          "locator": "部分股票尾盘竞价双向异动",
+          "publishedAt": "2026-12-11T15:03:48+08:00"
+        },
+        {
+          "name": "上海证券交易所 · 指数样本调整公告",
+          "url": "https://www.sse.com.cn/market/sseindex/diclosure/c/c_20261127_10839235.shtml",
+          "locator": "11月27日公告，所列样本调整于12月11日收市后生效"
+        },
+        {
+          "name": "财联社枫林 · 每日收评",
+          "url": "https://api3.cls.cn/share/article/2559837?app=&os=CailianpressWeb&sv=831",
+          "locator": "午后表现及作者对市场承接、板块分化的解读",
+          "publishedAt": "2026-12-11T16:44:41+08:00"
+        },
+        {
+          "name": "财联社 · ETF收盘",
+          "url": "https://api3.cls.cn/share/article/2559641?app=&os=CailianpressWeb&sv=831",
+          "locator": "家电与中韩半导体ETF收盘数据",
+          "publishedAt": "2026-12-11T15:03:10+08:00"
+        },
+        {
+          "name": "财联社 · 收盘快讯原图",
+          "url": "https://image.cls.cn/images/20261211/bSZG15QDq8_1320x1871.jpg",
+          "locator": "财联社收盘行情图，原件外链，未获转载许可"
+        },
+        {
+          "name": "财联社 · 每日收评原图一",
+          "url": "https://image.cls.cn/images/20261211/w9TF4RtJkp_1347x612.png",
+          "locator": "财联社正文所附图表，原件外链，未获转载许可"
+        },
+        {
+          "name": "财联社 · ETF收盘原图",
+          "url": "https://xk-file01.cls.cn/write_draft/2026/etf_change_top5_20261211150116.png",
+          "locator": "财联社ETF收盘涨跌图表，原件外链，未获转载许可"
+        },
+        {
+          "name": "财联社 · 每日收评原图二",
+          "url": "https://image.cls.cn/images/20261211/YtcMZuliCn_1340x916.png",
+          "locator": "财联社正文所附图表，原件外链，未获转载许可"
+        },
+        {
+          "name": "财联社 · 每日收评原图三",
+          "url": "https://image.cls.cn/images/20261211/3hC4kM1776_1179x1437.jpg",
+          "locator": "财联社正文所附图表，原件外链，未获转载许可"
+        },
+        {
+          "name": "腾讯财经 · 创业板指分时",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=sz399006",
+          "locator": "12月11日14时38分报2339.50点，超过上一交易日收盘2339.31点"
+        }
+      ],
+      "sourceUrl": "https://api3.cls.cn/share/article/2559638?app=&os=CailianpressWeb&sv=831",
+      "originalUrl": "https://api3.cls.cn/share/article/2559638?app=&os=CailianpressWeb&sv=831",
+      "paragraphs": [
+        {
+          "text": "12月11日，沪深市场正常开市。腾讯财经记录，上证指数、深证成指和创业板指分别以3616.70点、10571.95点和2274.20点低开，15时分别收报3629.10点、10684.36点和2316.96点。上证指数跌0.65%，深证成指跌1.03%，创业板指跌0.96%。科创综指收报1532.21点，跌2.47%，科创50收报1347.97点，跌2.82%。",
+          "sources": [
+            {
+              "name": "财联社 · 收盘快讯",
+              "url": "https://api3.cls.cn/share/article/2559638?app=&os=CailianpressWeb&sv=831",
+              "locator": "三大指数、成交与个股涨跌广度",
+              "publishedAt": "2026-12-11T15:02:03+08:00"
+            },
+            {
+              "name": "腾讯财经 · 指数行情",
+              "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006,sh000680,sh000688",
+              "locator": "12月11日五个指数当日开盘、收盘和涨跌幅。科创综指代码000680，科创50代码000688"
+            }
+          ]
+        },
+        {
+          "text": "午盘时，沪指、深成指和创业板指分别下跌1.02%、1.91%和2.14%。创业板指早盘一度跌超3%，尾盘曾短暂转涨，最终较午盘收窄1.18个百分点。财联社统计，半日约9752亿元成交额较上一交易日同期少1157亿元，沪深两市全天约1.71万亿元成交额则较上一交易日多469亿元。财联社午间统计近3900只个股下跌，收盘时统计超2900只上涨。",
+          "sources": [
+            {
+              "name": "财联社 · 收盘快讯",
+              "url": "https://api3.cls.cn/share/article/2559638?app=&os=CailianpressWeb&sv=831",
+              "locator": "三大指数、成交与个股涨跌广度",
+              "publishedAt": "2026-12-11T15:02:03+08:00"
+            },
+            {
+              "name": "腾讯财经 · 指数行情",
+              "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006,sh000680,sh000688",
+              "locator": "12月11日五个指数当日开盘、收盘和涨跌幅。科创综指代码000680，科创50代码000688"
+            },
+            {
+              "name": "财联社 · 午评",
+              "url": "https://api3.cls.cn/share/article/2559453?app=&os=CailianpressWeb&sv=831",
+              "locator": "午盘三大指数涨跌及成交，用于对照",
+              "publishedAt": "2026-12-11T11:31:15+08:00"
+            },
+            {
+              "name": "腾讯财经 · 创业板指分时",
+              "url": "https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=sz399006",
+              "locator": "12月11日14时38分报2339.50点，超过上一交易日收盘2339.31点"
+            }
+          ]
+        },
+        {
+          "text": "收盘板块仍有分化。财联社报道，食品饮料、零售和旅游等消费方向走强，四川长虹、拓维信息等华为算力概念股跌停。ETF收盘数据也呈分化，家电ETF博时涨4.61%，中韩半导体ETF华泰柏瑞跌4.23%。",
+          "sources": [
+            {
+              "name": "财联社 · 收盘快讯",
+              "url": "https://api3.cls.cn/share/article/2559638?app=&os=CailianpressWeb&sv=831",
+              "locator": "三大指数、成交与个股涨跌广度",
+              "publishedAt": "2026-12-11T15:02:03+08:00"
+            },
+            {
+              "name": "财联社 · ETF收盘",
+              "url": "https://api3.cls.cn/share/article/2559641?app=&os=CailianpressWeb&sv=831",
+              "locator": "家电与中韩半导体ETF收盘数据",
+              "publishedAt": "2026-12-11T15:03:10+08:00"
+            }
+          ]
+        },
+        {
+          "text": "尾盘集合竞价出现双向异动。财联社报道，江河集团、宋城演艺等在竞价阶段快速拉升逾2%，太辰光、罗博特科等快速下跌逾1%。上交所与中证指数公司在11月27日已公告，上证50、上证180、上证380、科创50等指数样本调整在12月11日收市后生效。公开报道未核实这批竞价成交的委托来源。",
+          "sources": [
+            {
+              "name": "财联社 · 尾盘集合竞价",
+              "url": "https://api3.cls.cn/share/article/2559649?app=&os=CailianpressWeb&sv=831",
+              "locator": "部分股票尾盘竞价双向异动",
+              "publishedAt": "2026-12-11T15:03:48+08:00"
+            },
+            {
+              "name": "上海证券交易所 · 指数样本调整公告",
+              "url": "https://www.sse.com.cn/market/sseindex/diclosure/c/c_20261127_10839235.shtml",
+              "locator": "11月27日公告，所列样本调整于12月11日收市后生效"
+            }
+          ]
+        },
+        {
+          "text": "媒体观点｜财联社记者枫林在16时44分的收评中将指数跌幅收窄和温和放量解读为盘面仍有承接，并判断市场仍处震荡筑底阶段。文中对成长与消费板块轮动的判断属于作者分析。",
+          "sources": [
+            {
+              "name": "财联社枫林 · 每日收评",
+              "url": "https://api3.cls.cn/share/article/2559837?app=&os=CailianpressWeb&sv=831",
+              "locator": "午后表现及作者对市场承接、板块分化的解读",
+              "publishedAt": "2026-12-11T16:44:41+08:00"
+            }
+          ]
+        }
+      ],
+      "inputHash": "8235eb6070a4fed71705"
     }
   }
 }
