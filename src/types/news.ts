@@ -608,6 +608,7 @@ export interface WorkbenchFeatureEvent {
   body?: string;
   content?: string;
   bodyBlocks?: AihotBlock[];
+  bodyType?: 'reported' | 'licensed';
   bodyLanguage?: string;
   byline?: string;
   translationByline?: string;
