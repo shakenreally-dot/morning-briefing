@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "events": [
+    {
+      "id": "de0d6742727e9050",
+      "title": "国信证券：美元流动性趋紧或约束美联储继续加息",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-10T21:44+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "国信证券预计，美联储明年初可能先暂停加息，待观察前期紧缩效果后再行动，实际加息节奏或比点阵图更缓。该机构认为，美国短期货币市场和银行体系准备金均面临压力，资金偏紧可能限制连续加息。前期加息已抬高部分企业融资成本，后续政策需要观察收紧是否传导到实体经济。",
+      "authority": {
+        "label": "国信证券研报（东方财富刊载）",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=8WOExQOhNX31pMBE8VIuJA5qOn%2FKM9qgJZDNZzJm90Y%3D",
+        "keyword": "实际加息幅度大概率不会像点阵图指引得那么激进，走走停停仍是基准情形"
+      },
+      "timeline": [],
+      "section": "A3",
+      "newsJudgment": {
+        "kind": "research",
+        "impact": 1,
+        "reason": "机构研究稿归入股市页。",
+        "required": false
+      },
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "国信证券",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报"
+      },
+      "research": {
+        "judgment": "国信证券预计，美联储明年初可能先暂停加息，待观察前期紧缩效果后再行动，实际加息节奏或比点阵图更缓。",
+        "reasons": [
+          "该机构认为，美国短期货币市场和银行体系准备金均面临压力，资金偏紧可能限制连续加息。",
+          "前期加息已抬高部分企业融资成本，后续政策需要观察收紧是否传导到实体经济。"
+        ],
+        "evidenceType": "一手研报",
+        "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=8WOExQOhNX31pMBE8VIuJA5qOn%2FKM9qgJZDNZzJm90Y%3D",
+        "evidenceLocator": "实际加息幅度大概率不会像点阵图指引得那么激进，走走停停仍是基准情形",
+        "reasonLocators": [
+          "短期货币市场流动性与银行体系长期准备金均面临一定压力",
+          "前期加息已经推高部分企业的融资成本，接下来要看收紧能否传导到实体经济"
+        ],
+        "reportUrl": "https://pdf.dfcfw.com/pdf/H3_AP202612111832599363_1.pdf?1796977159000.pdf"
+      }
+    }
+  ],
+  "pendingReview": 0,
+  "matchedSources": 1
+}
