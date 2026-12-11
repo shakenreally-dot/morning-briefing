@@ -18,32 +18,6 @@
         {
           "kind": "paragraph",
           "text": "本轮新入库的精选专题。Kimi 学院网页于北京时间 12 月 9 日 23:23:32.537 发布同主题指南。AIHOT 将月之暗面官方公众号报道的发布时间记为 12 月 11 日 13:00:00，并于 13:11:51.705 首次收录该报道。"
-        },
-        {
-          "inline": [
-            {
-              "tag": "a",
-              "text": "Kimi 官方指南",
-              "url": "https://www.kimi.com/academy/kimi-work-office-plugin-update"
-            },
-            {
-              "text": " · "
-            },
-            {
-              "tag": "a",
-              "text": "官方配图：Kimi Work 插件中心的「效率与办公」分类",
-              "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/81107be77648ffcadd0eb4c31864828b.webp"
-            },
-            {
-              "text": " · "
-            },
-            {
-              "tag": "a",
-              "text": "官方视频：录制新员工入职准备流程",
-              "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/e37d3446f2e58733d79bec7a05fe0690.mp4"
-            }
-          ],
-          "kind": "paragraph"
         }
       ],
       "bodyLanguage": "zh",
@@ -54,10 +28,22 @@
       "exactTime": true,
       "format": "article",
       "fullTextStatus": "complete",
+      "guide": "官方指南展示了插件中心的效率与办公分类，并演示了如何录制新员工入职准备流程。",
+      "guideSources": [
+        {
+          "name": "官方配图：Kimi Work 插件中心的「效率与办公」分类",
+          "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/81107be77648ffcadd0eb4c31864828b.webp"
+        },
+        {
+          "name": "官方视频：录制新员工入职准备流程",
+          "url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/e37d3446f2e58733d79bec7a05fe0690.mp4"
+        }
+      ],
       "id": "aihot-item-blao6mew5nsvwcp3u79bj1eyr",
       "origin": "aihot",
       "originalUrl": "https://www.kimi.com/academy/kimi-work-office-plugin-update",
       "publishedAt": "2026-12-11T05:00:00.000Z",
+      "readingKind": "官方媒体入口",
       "reason": "本轮新入库的精选专题",
       "relatedStory": {
         "title": "Kimi Work 接入逾 30 款办公插件，推出技能录制",
