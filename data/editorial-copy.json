@@ -988,5 +988,271 @@
         "reason": "已有试运行，本次国家验收后正式投入使用并开放机时，有可核的新进展。"
       }
     }
+  },
+  "2026-12-11": {
+    "copy": [
+      {
+        "reports": [
+          "b4f81a5aba68658a"
+        ],
+        "title": "中央经济工作会议部署明年财政和房地产工作",
+        "summary": "中央经济工作会议提出实施更加积极的财政政策，加大对地方转移支付力度，优化财政支出结构。会议要求因城施策控增量、去库存、优供给，并推动融资平台按时退出。",
+        "primarySourceUrl": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+        "useEditionReader": true
+      },
+      {
+        "reports": [
+          "59e89c00096f32ca"
+        ],
+        "title": "美国 11 月 CPI 环比降 0.1%，汽油价格降 8.6%",
+        "summary": "美国劳工统计局公布，11 月总体 CPI 经季调环比由升 0.4% 转为降 0.1%，核心环比由升 0.3% 放缓至 0.2%。11 月总体和核心分别同比上涨 3.7% 和 2.9%。",
+        "primarySourceUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+        "useEditionReader": true,
+        "media": {
+          "kind": "photo",
+          "src": "./media/news/2026-12-11-bls-cpi-202611-chart1.png",
+          "imageUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf#page=1",
+          "width": 673,
+          "height": 241,
+          "aspect": "landscape",
+          "caption": "美国劳工统计局原图 Chart 1。图中为截至 2026 年 11 月美国总体 CPI 的经季节调整月环比变动。",
+          "alt": "美国总体 CPI 经季调月环比柱图，9 月涨 0.6%，10 月涨 0.4%，11 月降 0.1%。",
+          "credit": "美国劳工统计局（BLS）",
+          "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf",
+          "sourceLocator": "USDL-26-1764，第 1 页，原始 Chart 1 图像",
+          "rightsUrl": "https://www.bls.gov/bls/linksite.htm#copyright",
+          "rightsLabel": "BLS 公有领域说明",
+          "rightsLocator": "BLS 原始统计公报 Chart 1，页内无第三方署名，提取原始嵌入图像，未使用标志和报头。",
+          "captionReviewed": true,
+          "matchedHeadline": "美国 11 月 CPI 环比降 0.1%，汽油价格降 8.6%",
+          "editorialValue": {
+            "relevance": 2,
+            "information": 2,
+            "quality": 1,
+            "placement": "small",
+            "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+          }
+        }
+      },
+      {
+        "reports": [
+          "8855bc9babf29b29"
+        ],
+        "title": "美联储一致加息 25 个基点，上调 2027 年底利率预测",
+        "summary": "联邦公开市场委员会以 12 票赞成、0 票反对将目标区间升至 4.00%–4.25%。12 月经济预测把 2027 年底利率中位数从 4.1% 上调至 4.6%。",
+        "primarySourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "useEditionReader": true
+      },
+      {
+        "reports": [
+          "475c0ea9020fc1de"
+        ],
+        "title": "欧盟理事会与议会就数字欧元和现金保障达成临时协议",
+        "summary": "欧盟理事会与欧洲议会就数字欧元法律框架及现金可得性达成政治协议。数字欧元拟支持线上和离线基本付款，立法文本仍待正式批准。",
+        "primarySourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+        "useEditionReader": true
+      },
+      {
+        "reports": [
+          "2283b6d49fd1a6e5"
+        ],
+        "title": "英国上诉法院驳回 Getty 针对 Stable Diffusion 权重的上诉",
+        "summary": "英国上诉法院一致驳回 Getty 的二次侵权上诉。裁决涉及从境外下载的模型权重以及这些权重是否构成侵权复制品。",
+        "primarySourceUrl": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+        "useEditionReader": true
+      },
+      {
+        "reports": [
+          "ec2a9a0a2c9daf96"
+        ],
+        "title": "台积电 11 月营收同比增 63.5%，环比降 4.3%",
+        "summary": "台积电公布 11 月合并营收约新台币 5,619.07 亿元，同比增长 63.5%。1–11 月累计同比增 45.3%。",
+        "primarySourceUrl": "https://pr.tsmc.com/chinese/news/3361",
+        "useEditionReader": true
+      },
+      {
+        "reports": [
+          "1baf5074192c5018"
+        ],
+        "title": "中汽协 11 月汽车内销同比降 23.8%，出口增 41.8%",
+        "summary": "中汽协公布，11 月内销 205.9 万辆、出口 103.2 万辆，总销量 309 万辆，同比降 9.9%。前 11 月整车出口已超过 1,000 万辆。",
+        "primarySourceUrl": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_cb0183be256840ac9bcbba97ece8c751.html",
+        "useEditionReader": true
+      },
+      {
+        "reports": [
+          "5083c8820f366750"
+        ],
+        "title": "博通第四财季营收增 97%，AI 半导体收入达 223 亿美元",
+        "summary": "博通第四财季总营收约 354.42 亿美元，其中 AI 半导体为 223 亿美元。公司预计新财年首季总营收约 387 亿美元。",
+        "primarySourceUrl": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+        "useEditionReader": true
+      },
+      {
+        "reports": [
+          "e204c178bfd62e07"
+        ],
+        "title": "哥白尼称 11 月全球地表均温比工业化前同期高 2.05°C",
+        "summary": "哥白尼气候变化服务局公布，11 月全球平均地表气温为 14.53°C。按该机构数据，这是首个较工业化前同期高逾 2°C 的月份。",
+        "primarySourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+        "useEditionReader": true,
+        "media": {
+          "kind": "photo",
+          "src": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
+          "imageUrl": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
+          "width": 1600,
+          "height": 1248,
+          "aspect": "landscape",
+          "caption": "1940 年 1 月至 2026 年 11 月全球月均地表气温距平，以 1850–1900 年为基准。2026 年为黑线，2023、2024、2025 年分别为深红、橙、黄线，其余年份为灰线。数据来源：ERA5。",
+          "alt": "哥白尼气候变化服务局原始图表，比较 1940 年以来各年的全球月均地表气温距平。",
+          "credit": "C3S / ECMWF",
+          "sourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+          "sourceLocator": "Global temperature in November 2026，图 2 原始 PNG 与图注",
+          "rightsUrl": "https://climate.copernicus.eu/disclaimer-and-privacy",
+          "rightsLabel": "哥白尼站点注明来源后允许转载",
+          "rightsLocator": "站点公开内容可在注明来源后转载，单件如有另行限制从其规定。图 2 标注数据 ERA5、制图 C3S / ECMWF，未列第三方署名或额外限制。",
+          "captionReviewed": true,
+          "matchedHeadline": "哥白尼通报：11月全球均温首度比工业化前同期高出2摄氏度以上",
+          "editorialValue": {
+            "relevance": 2,
+            "information": 2,
+            "quality": 2,
+            "placement": "large",
+            "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+          }
+        }
+      },
+      {
+        "reports": [
+          "24af17d4f6e9c01a"
+        ],
+        "title": "Google AI Ultra 开放七款第三方编程工具试点",
+        "summary": "Google 为 AI Ultra 个人订阅者开设第三方编程工具试点，七款工具可调用 Gemini 4，试点持续至 2027 年 1 月 9 日。",
+        "primarySourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+        "useEditionReader": true
+      }
+    ],
+    "review": {
+      "b4f81a5aba68658a": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10T18:07:13+08:00",
+        "reason": "年度经济工作定调，对国内需求、地方财政和住房政策均有增量。"
+      },
+      "59e89c00096f32ca": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10T21:30:00+08:00",
+        "reason": "美国关键通胀指标由涨转跌且核心分项变化可核，覆盖广泛。"
+      },
+      "8855bc9babf29b29": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10T03:00:00+08:00",
+        "reason": "已经生效的利率决定和跨年预测影响广，延续昨天已核验的同事件。"
+      },
+      "475c0ea9020fc1de": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10",
+        "reason": "共同立法方正式达成协议，是同日补搜新增的制度进展。"
+      },
+      "2283b6d49fd1a6e5": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10T18:30:00+08:00",
+        "reason": "上诉判决为新进展，对版权与模型传播有直接意义。"
+      },
+      "ec2a9a0a2c9daf96": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10",
+        "reason": "官方月度数据提供芯片供应链需求的可比较读数。"
+      },
+      "1baf5074192c5018": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10T17:56:00+08:00",
+        "reason": "首次确认年内累计出口破千万，行业总量与内外销分化可核。"
+      },
+      "5083c8820f366750": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10T05:15:00+08:00",
+        "reason": "AI 芯片实际收入与新指引都出自同一公司公告。"
+      },
+      "e204c178bfd62e07": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10T11:02:08+08:00",
+        "reason": "正式数据确认记录级气温异常，复用昨日核定的同事件记录和原图。"
+      },
+      "24af17d4f6e9c01a": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-10",
+        "sourcePublished": "2026-12-10T06:30:00+08:00",
+        "reason": "限定期限的新订阅权益，对开发者有直接价值。"
+      }
+    }
   }
 }

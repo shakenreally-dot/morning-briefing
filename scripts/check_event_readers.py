@@ -123,13 +123,15 @@ def verify(data=DATA, *, date=None, require_daily_fulltext=False, write_status=F
 
             authority = story.get("authority", {}).get("url")
             blocks = decision.get("bodyBlocks")
+            kind = decision.get("bodyType")
             if (story.get("useEditionReader") is not True or decision.get("sourceLinkOnly")
-                    or decision.get("bodyType") != "licensed" or decision.get("fullTextStatus") != "complete"
-                    or decision.get("rightsReviewed") is not True or not blocks
+                    or kind not in {"licensed", "reported"} or decision.get("fullTextStatus") != "complete"
+                    or (kind == "licensed" and decision.get("rightsReviewed") is not True) or not blocks
                     or not authority or decision.get("sourceUrl") != authority
                     or decision.get("originalUrl") != authority or not valid_article(decision)):
                 raise ValueError(f"{sid} 本期独立正文缺少阅读入口、核权或原文")
             require_local_media(blocks, data.parent)
+            reader = decision
             versions["edition-reader-" + sid] = content_digest(decision)
         elif decision.get("sourceLinkOnly") is True:
             link = approved_links.get(primary, {})

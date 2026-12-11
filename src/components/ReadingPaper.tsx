@@ -813,7 +813,7 @@ export function StoryDetail({
 
           {/* Authorized ordered bodyBlocks (e.g. SEC public domain / licensed translation) */}
           {licensedBodyBlocks.length > 0 ? (
-            <section className="reading-section-block" aria-label="授权正文">
+            <section className="reading-section-block" aria-label={bodyType === 'reported' ? '原创报道正文' : '授权正文'}>
               <div className="reading-body-header">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   {readingArticle?.byline && (
