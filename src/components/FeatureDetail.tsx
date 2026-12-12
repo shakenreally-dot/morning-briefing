@@ -174,6 +174,8 @@ export function FeatureDetail({
     ? externalCandidates.map(safeLink).find((u) => Boolean(u && !aihotUrl(u))) ?? aihotEntryUrl
     : externalCandidates.map(safeLink).find(Boolean);
 
+  const originalIsAihot = isAihot && Boolean(aihotUrl(originalUrl));
+
   // Strict 1:1 AIHOT single-item page: aihotPage is the sole visible content inside main
   if (event.aihotPage) {
     const mobileOriginal = safeLink(event.aihotPage.source?.url || originalUrl || aihotEntryUrl);
@@ -530,7 +532,7 @@ export function FeatureDetail({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-medium text-[var(--accent-coral-deep)] hover:underline"
               >
-                {isAihot ? (article ? 'AIHOT 条目' : '打开 AIHOT 专题') : '阅读原文'}
+                {originalIsAihot ? (article ? 'AIHOT 条目' : '打开 AIHOT 专题') : '阅读原文'}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
@@ -801,7 +803,7 @@ export function FeatureDetail({
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex items-center gap-1 font-semibold text-[var(--accent-coral-deep)] hover:underline"
                   >
-                    <span>{isAihot ? '前往 AIHOT 查看原条目' : '查看原文'}</span>
+                    <span>{originalIsAihot ? '前往 AIHOT 查看原条目' : '查看原文'}</span>
                     <ArrowUpRight size={15} />
                   </a>
                 )}
@@ -975,7 +977,7 @@ export function FeatureDetail({
         {originalUrl && (
           <a href={originalUrl} target="_blank" rel="noreferrer">
             <ArrowUpRight size={17} aria-hidden="true" />
-            {isAihot ? 'AIHOT' : '原文'}
+            {originalIsAihot ? 'AIHOT' : '原文'}
           </a>
         )}
       </nav>
