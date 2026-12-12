@@ -236,7 +236,6 @@ export function WorkbenchHome({
 
   // Official AIHOT hot list (HotTopics displays top 5 official items; all hot items remain searchable)
   const hotEvents = useMemo(() => collectHotRanking(data), [data]);
-  const topHotEvents = useMemo(() => hotEvents.slice(0, 5), [hotEvents]);
 
   // Combined deduplicated pool used when searching so separated hot events are searchable without duplicates.
   const searchablePool = useMemo(() => {
@@ -397,20 +396,20 @@ export function WorkbenchHome({
           <p className="wb-feed-status" role="status">AIHOT 精选暂不可用。</p>
         )}
 
-        {!hasFilter && topHotEvents.length > 0 && (
+        {!hasFilter && hotEvents.length > 0 && (
           <section aria-labelledby="wb-hot-heading" className="wb-hot">
             <div className="wb-hot-head">
               <div className="wb-hot-title-wrap">
                 <Flame size={15} className="wb-hot-icon" aria-hidden="true" />
                 <h2 id="wb-hot-heading">当前热点</h2>
-                <span className="wb-hot-count">官方 {topHotEvents.length} 项</span>
+                <span className="wb-hot-count">官方 {hotEvents.length} 项</span>
               </div>
               <a href="https://aihot.news/hot" target="_blank" rel="noreferrer">
                 AIHOT 热点榜 <ArrowUpRight size={13} aria-hidden="true" />
               </a>
             </div>
             <ol className="wb-hot-list">
-              {topHotEvents.map((event) => {
+              {hotEvents.map((event) => {
                 const rankValue = Number.isInteger(event.hotRank) ? event.hotRank : event.rank;
                 const isTopThree = typeof rankValue === 'number' && rankValue <= 3;
                 const saved = hasFeatureMark(savedFeatureIds, event);
