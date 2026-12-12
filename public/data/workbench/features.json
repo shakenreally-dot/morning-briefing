@@ -16043,8 +16043,8 @@
       "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "overview": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。",
       "publishedAt": "2026-12-10T16:00:00.000Z",
-      "readerSourceVersion": "fbb009278ce171443634f4620201d371230dec709aa2f778548500f6a7f3d003",
-      "reportCount": 40,
+      "readerSourceVersion": "0f93aae698e5839c186543b2303200cdd20c0ab157679a1b8b11c1d2f436ba49",
+      "reportCount": 42,
       "sourceCount": 24,
       "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "sources": [
@@ -16059,6 +16059,24 @@
       ],
       "storyDetail": {
         "developments": [
+          {
+            "factId": "poebb6bm0hcue3hgggn2th2b8",
+            "firstReportAt": "2026-12-12T08:32:33.190Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-12T08:43:02.564Z",
+              "id": "poebb6bm0hcue3hgggn2th2b8",
+              "originalUrl": "https://www.ithome.com/1/040/972.htm",
+              "publishedAt": "2026-12-12T08:32:33.190Z",
+              "source": {
+                "name": "IT之家"
+              },
+              "sourceLinkOnly": true,
+              "summary": "据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。",
+              "title": "OpenAI 展示 Astra 按任务时限调整回答节奏"
+            },
+            "title": "OpenAI 展示 Astra 按任务时限调整回答节奏"
+          },
           {
             "factId": "r7fvv9qzg0g94mzh7n2cxmmjx",
             "firstReportAt": "2026-12-11T19:18:54.000Z",
@@ -16111,21 +16129,33 @@
             "title": "Artificial Analysis 公布 GPT-6.3 Astra 独立成本与能力测试"
           }
         ],
-        "digest": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。",
+        "digest": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。",
         "firstReportAt": "2026-12-10T16:00:00.000Z",
         "heat": [],
-        "latest": "OpenAI 发布旗舰模型 GPT-6.3 Astra",
-        "latestAt": "2026-12-12T02:30:38.000Z",
+        "latest": "据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。",
+        "latestAt": "2026-12-12T08:32:33.190Z",
         "latestReport": {
-          "id": "mz54uur4c8h4i2f5qi6j6zn5d"
+          "id": "poebb6bm0hcue3hgggn2th2b8"
         },
         "officialReports": [],
         "publicId": "efef26d9-76ad-48e2-970d-ed4dd1b520d2",
         "related": [],
-        "reportCount": 40,
+        "reportCount": 42,
         "sourceCount": 24,
         "status": "active",
         "timeline": [
+          {
+            "discoveredAt": "2026-12-12T08:43:02.564Z",
+            "id": "poebb6bm0hcue3hgggn2th2b8",
+            "originalUrl": "https://www.ithome.com/1/040/972.htm",
+            "publishedAt": "2026-12-12T08:32:33.190Z",
+            "source": {
+              "name": "IT之家"
+            },
+            "sourceLinkOnly": true,
+            "summary": "据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。",
+            "title": "OpenAI 展示 Astra 按任务时限调整回答节奏"
+          },
           {
             "discoveredAt": "2026-12-11T19:44:06.717Z",
             "id": "r7fvv9qzg0g94mzh7n2cxmmjx",
@@ -16180,10 +16210,26 @@
           ],
           "summary": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。",
           "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra"
+        },
+        {
+          "at": "2026-12-12T08:32:33.190Z",
+          "sourceUrl": "https://aihot.news/items/poebb6bm0hcue3hgggn2th2b8",
+          "sources": [
+            {
+              "name": "IT之家",
+              "url": "https://www.ithome.com/1/040/972.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/poebb6bm0hcue3hgggn2th2b8"
+            }
+          ],
+          "summary": "据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。",
+          "title": "OpenAI 展示 Astra 按任务时限调整回答节奏"
         }
       ],
       "title": "OpenAI发布GPT-6.3 Astra，付费套餐用量提升3倍",
-      "updatedAt": "2026-12-12T02:30:38.000Z"
+      "updatedAt": "2026-12-12T08:32:33.190Z"
     },
     {
       "attribution": {
@@ -19493,6 +19539,202 @@
       "summary": "黄仁勋披露英伟达每年评估 50 至 100 家公司的交易决策机制",
       "title": "美众议院就间谍风险与内控问题问询英伟达",
       "updatedAt": "2026-12-05T02:36:15.603Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/69e59faa-4e24-440e-aaa8-7af2e49a2906"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-69e59faa-4e24-440e-aaa8-7af2e49a2906",
+      "origin": "aihot",
+      "originalUrl": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "overview": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+      "publishedAt": "2026-12-09T16:00:00.000Z",
+      "readerSourceVersion": "a7e32820359831faede632e4ec4eeaca987ce73d15e72eef8c382c17da54b9c7",
+      "reportCount": 3,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/69e59faa-4e24-440e-aaa8-7af2e49a2906",
+      "sources": [
+        {
+          "name": "Anthropic 研究团队",
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "re03nlhbtsufdsbsxm12854u8",
+            "firstReportAt": "2026-12-09T16:00:00.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "re03nlhbtsufdsbsxm12854u8",
+              "originalUrl": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+              "publishedAt": "2026-12-09T16:00:00.000Z",
+              "source": {
+                "name": "Anthropic 研究团队"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+              "title": "Anthropic 研究团队发布 AI 能力增速情景分析"
+            },
+            "title": "Anthropic 研究团队发布 AI 能力增速情景分析"
+          }
+        ],
+        "digest": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+        "firstReportAt": "2026-12-09T16:00:00.000Z",
+        "heat": [],
+        "latest": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+        "latestAt": "2026-12-12T07:09:56.247Z",
+        "latestReport": {
+          "id": "re03nlhbtsufdsbsxm12854u8"
+        },
+        "officialReports": [],
+        "publicId": "69e59faa-4e24-440e-aaa8-7af2e49a2906",
+        "related": [],
+        "reportCount": 3,
+        "sourceCount": 2,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "re03nlhbtsufdsbsxm12854u8",
+            "originalUrl": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+            "publishedAt": "2026-12-09T16:00:00.000Z",
+            "source": {
+              "name": "Anthropic 研究团队"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+            "title": "Anthropic 研究团队发布 AI 能力增速情景分析"
+          }
+        ],
+        "title": "Anthropic推演AI能力加速：219组情景指向2028年",
+        "topics": []
+      },
+      "summary": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+      "timeline": [
+        {
+          "at": "2026-12-09T16:00:00.000Z",
+          "sourceUrl": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8",
+          "sources": [
+            {
+              "name": "Anthropic 研究团队",
+              "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8"
+            }
+          ],
+          "summary": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+          "title": "Anthropic 研究团队发布 AI 能力增速情景分析"
+        }
+      ],
+      "title": "Anthropic推演AI能力加速：219组情景指向2028年",
+      "updatedAt": "2026-12-12T07:09:56.247Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-3a02418e-e2da-45d1-a321-70e4b5457bfb",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/040/814.htm",
+      "overview": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+      "publishedAt": "2026-12-12T00:55:32.753Z",
+      "readerSourceVersion": "a23d14c7b76905c2d60b10e1811224e385d28d13d8faa76d94e93b5f8c1f534c",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb",
+      "sources": [
+        {
+          "name": "IT之家转述《财富》",
+          "url": "https://www.ithome.com/1/040/814.htm"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/xnm1wzk6fs79ltp092k6aykdn"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "xnm1wzk6fs79ltp092k6aykdn",
+            "firstReportAt": "2026-12-12T00:55:32.753Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "xnm1wzk6fs79ltp092k6aykdn",
+              "originalUrl": "https://www.ithome.com/1/040/814.htm",
+              "publishedAt": "2026-12-12T00:55:32.753Z",
+              "source": {
+                "name": "IT之家转述《财富》"
+              },
+              "sourceLinkOnly": true,
+              "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+              "title": "媒体称 OpenAI 首款消费硬件改在 2027 年亮相"
+            },
+            "title": "媒体称 OpenAI 首款消费硬件改在 2027 年亮相"
+          }
+        ],
+        "digest": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+        "firstReportAt": "2026-12-12T00:55:32.753Z",
+        "heat": [],
+        "latest": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+        "latestAt": "2026-12-12T00:55:32.753Z",
+        "latestReport": {
+          "id": "xnm1wzk6fs79ltp092k6aykdn"
+        },
+        "officialReports": [],
+        "publicId": "3a02418e-e2da-45d1-a321-70e4b5457bfb",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "xnm1wzk6fs79ltp092k6aykdn",
+            "originalUrl": "https://www.ithome.com/1/040/814.htm",
+            "publishedAt": "2026-12-12T00:55:32.753Z",
+            "source": {
+              "name": "IT之家转述《财富》"
+            },
+            "sourceLinkOnly": true,
+            "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+            "title": "媒体称 OpenAI 首款消费硬件改在 2027 年亮相"
+          }
+        ],
+        "title": "OpenAI 首款消费级硬件推迟至 2027 年",
+        "topics": []
+      },
+      "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+      "timeline": [
+        {
+          "at": "2026-12-12T00:55:32.753Z",
+          "sourceUrl": "https://aihot.news/items/xnm1wzk6fs79ltp092k6aykdn",
+          "sources": [
+            {
+              "name": "IT之家转述《财富》",
+              "url": "https://www.ithome.com/1/040/814.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/xnm1wzk6fs79ltp092k6aykdn"
+            }
+          ],
+          "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+          "title": "媒体称 OpenAI 首款消费硬件改在 2027 年亮相"
+        }
+      ],
+      "title": "OpenAI 首款消费级硬件推迟至 2027 年",
+      "updatedAt": "2026-12-12T00:55:32.753Z"
     }
   ],
   "hotEvents": [
@@ -19508,8 +19750,8 @@
       "origin": "aihot",
       "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "publishedAt": "2026-12-10T16:00:00.000Z",
-      "readerSourceVersion": "fbb009278ce171443634f4620201d371230dec709aa2f778548500f6a7f3d003",
-      "reportCount": 40,
+      "readerSourceVersion": "0f93aae698e5839c186543b2303200cdd20c0ab157679a1b8b11c1d2f436ba49",
+      "reportCount": 42,
       "sourceCount": 24,
       "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "sources": [
@@ -19524,7 +19766,7 @@
       ],
       "summary": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。",
       "title": "OpenAI发布GPT-6.3 Astra，付费套餐用量提升3倍",
-      "updatedAt": "2026-12-12T02:30:38.000Z"
+      "updatedAt": "2026-12-12T08:32:33.190Z"
     },
     {
       "attribution": {
@@ -19559,45 +19801,11 @@
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1"
-      },
-      "category": "科技",
-      "format": "event",
-      "hotRank": 3,
-      "id": "aihot-3aabd081-71a3-4091-8bdb-36fef02d65b1",
-      "origin": "aihot",
-      "originalUrl": "https://the-decoder.com/metr-finds-anthropic-may-have-crossed-its-own-ai-acceleration-warning-threshold-back-in-july/",
-      "publishedAt": "2026-11-04T16:00:00.000Z",
-      "readerSourceVersion": "c8cc68c32a3906274ca17a69852785f44ce7a9ee5e610b94baf138ec64304300",
-      "reportCount": 11,
-      "sourceCount": 9,
-      "sourceUrl": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1",
-      "sources": [
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1"
-        },
-        {
-          "name": "The Decoder：AI News（RSS）",
-          "url": "https://the-decoder.com/metr-finds-anthropic-may-have-crossed-its-own-ai-acceleration-warning-threshold-back-in-july/"
-        },
-        {
-          "name": "X：Anthropic (@AnthropicAI)",
-          "url": "https://x.com/AnthropicAI/status/2131186019987063040"
-        }
-      ],
-      "summary": "METR 复核了 Anthropic 8 月风险报告中关于自动化研发的评估。Anthropic 在 12 月更新报告，把通过 AI 研发引发灾难性后果的风险评为“uncertain”。",
-      "title": "METR评审后，Anthropic上调AI研发自动化风险评级",
-      "updatedAt": "2026-12-11T12:29:30.000Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
         "url": "https://aihot.news/story/3137e9e9-d273-43bc-989d-504a03c7abb7"
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 4,
+      "hotRank": 3,
       "id": "aihot-3137e9e9-d273-43bc-989d-504a03c7abb7",
       "origin": "aihot",
       "originalUrl": "https://x.com/OpenAIDevs/status/2131467777986945381",
@@ -19623,6 +19831,40 @@
       "summary": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。",
       "title": "OpenAI发布GPT-6.3 Astra旗舰模型",
       "updatedAt": "2026-12-11T23:50:05.000Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1"
+      },
+      "category": "科技",
+      "format": "event",
+      "hotRank": 4,
+      "id": "aihot-3aabd081-71a3-4091-8bdb-36fef02d65b1",
+      "origin": "aihot",
+      "originalUrl": "https://the-decoder.com/metr-finds-anthropic-may-have-crossed-its-own-ai-acceleration-warning-threshold-back-in-july/",
+      "publishedAt": "2026-11-04T16:00:00.000Z",
+      "readerSourceVersion": "c8cc68c32a3906274ca17a69852785f44ce7a9ee5e610b94baf138ec64304300",
+      "reportCount": 11,
+      "sourceCount": 9,
+      "sourceUrl": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1"
+        },
+        {
+          "name": "The Decoder：AI News（RSS）",
+          "url": "https://the-decoder.com/metr-finds-anthropic-may-have-crossed-its-own-ai-acceleration-warning-threshold-back-in-july/"
+        },
+        {
+          "name": "X：Anthropic (@AnthropicAI)",
+          "url": "https://x.com/AnthropicAI/status/2131186019987063040"
+        }
+      ],
+      "summary": "METR 复核了 Anthropic 8 月风险报告中关于自动化研发的评估。Anthropic 在 12 月更新报告，把通过 AI 研发引发灾难性后果的风险评为“uncertain”。",
+      "title": "METR评审后，Anthropic上调AI研发自动化风险评级",
+      "updatedAt": "2026-12-11T12:29:30.000Z"
     },
     {
       "attribution": {
@@ -19695,11 +19937,41 @@
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/5ceb4299-7448-4969-ba3e-fd08b45cd0c5"
+        "url": "https://aihot.news/story/69e59faa-4e24-440e-aaa8-7af2e49a2906"
       },
       "category": "科技",
       "format": "event",
       "hotRank": 7,
+      "id": "aihot-69e59faa-4e24-440e-aaa8-7af2e49a2906",
+      "origin": "aihot",
+      "originalUrl": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "publishedAt": "2026-12-09T16:00:00.000Z",
+      "readerSourceVersion": "a7e32820359831faede632e4ec4eeaca987ce73d15e72eef8c382c17da54b9c7",
+      "reportCount": 3,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/69e59faa-4e24-440e-aaa8-7af2e49a2906",
+      "sources": [
+        {
+          "name": "Anthropic 研究团队",
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8"
+        }
+      ],
+      "summary": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+      "title": "Anthropic推演AI能力加速：219组情景指向2028年",
+      "updatedAt": "2026-12-12T07:09:56.247Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/5ceb4299-7448-4969-ba3e-fd08b45cd0c5"
+      },
+      "category": "科技",
+      "format": "event",
+      "hotRank": 8,
       "id": "aihot-5ceb4299-7448-4969-ba3e-fd08b45cd0c5",
       "origin": "aihot",
       "originalUrl": "https://x.com/OpenAI/status/2131479599213351401",
@@ -19729,11 +20001,41 @@
     {
       "attribution": {
         "name": "AIHOT",
+        "url": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb"
+      },
+      "category": "科技",
+      "format": "event",
+      "hotRank": 9,
+      "id": "aihot-3a02418e-e2da-45d1-a321-70e4b5457bfb",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/040/814.htm",
+      "publishedAt": "2026-12-12T00:55:32.753Z",
+      "readerSourceVersion": "a23d14c7b76905c2d60b10e1811224e385d28d13d8faa76d94e93b5f8c1f534c",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb",
+      "sources": [
+        {
+          "name": "IT之家转述《财富》",
+          "url": "https://www.ithome.com/1/040/814.htm"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/xnm1wzk6fs79ltp092k6aykdn"
+        }
+      ],
+      "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+      "title": "OpenAI 首款消费级硬件推迟至 2027 年",
+      "updatedAt": "2026-12-12T00:55:32.753Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
         "url": "https://aihot.news/story/ca5446e0-6c82-45f3-8664-b5b711ce24d7"
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 8,
+      "hotRank": 10,
       "id": "aihot-ca5446e0-6c82-45f3-8664-b5b711ce24d7",
       "origin": "aihot",
       "originalUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
@@ -19755,71 +20057,7 @@
       "summary": "Google DeepMind 公布 AlphaFold Kinome，研究激酶与其底物之间的相互作用，用于理解细胞信号网络。",
       "title": "DeepMind 发布 AlphaFold Kinome 激酶信号预测模型",
       "updatedAt": "2026-12-11T11:54:57.900Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
-      },
-      "category": "科技",
-      "format": "event",
-      "hotRank": 9,
-      "id": "aihot-35ccf47c-0618-48fd-98a5-143cf9655609",
-      "origin": "aihot",
-      "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
-      "publishedAt": "2026-12-04T03:13:08.437Z",
-      "readerSourceVersion": "bd3e2388975fb16e49f83f61ebe58e689be6a2b2506ac4d373934737e302bfae",
-      "reportCount": 7,
-      "sourceCount": 4,
-      "sourceUrl": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609",
-      "sources": [
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
-        },
-        {
-          "name": "The Decoder：AI News（RSS）",
-          "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"
-        },
-        {
-          "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/040/813.htm"
-        }
-      ],
-      "summary": "《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化收入约为 500 亿美元，低于其内部预期。后续报道聚焦企业产品等业务的季度目标。",
-      "title": "OpenAI 第四季度营收未达内部目标",
-      "updatedAt": "2026-12-12T00:49:18.413Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/f8a4eca6-59a8-49c7-9e80-776e68b6c73d"
-      },
-      "category": "科技",
-      "format": "event",
-      "hotRank": 10,
-      "id": "aihot-f8a4eca6-59a8-49c7-9e80-776e68b6c73d",
-      "origin": "aihot",
-      "originalUrl": "https://www.ithome.com/1/040/818.htm",
-      "publishedAt": "2026-12-11T17:53:33.000Z",
-      "readerSourceVersion": "afbf24451f99933f5372c3cabb33642617d1f1f8c5f41ce6076bf41400d14a3e",
-      "reportCount": 3,
-      "sourceCount": 2,
-      "sourceUrl": "https://aihot.news/story/f8a4eca6-59a8-49c7-9e80-776e68b6c73d",
-      "sources": [
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/f8a4eca6-59a8-49c7-9e80-776e68b6c73d"
-        },
-        {
-          "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/040/818.htm"
-        }
-      ],
-      "summary": "据媒体报道，一名男子在技术支持对话中出现表达异常，ChatGPT 提醒他寻求急救。他随后到医院接受检查。",
-      "title": "ChatGPT 在技术对话中识别中风前兆",
-      "updatedAt": "2026-12-12T01:16:04.777Z"
     }
   ],
-  "updatedAt": "2026-12-12T02:30:38.000Z"
+  "updatedAt": "2026-12-12T08:32:33.190Z"
 }
