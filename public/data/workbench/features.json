@@ -17563,6 +17563,13 @@
       "discoveredAt": "2026-12-11T16:10:03.954Z",
       "format": "article",
       "fullTextStatus": "complete",
+      "guide": "官方演示展示了在连续生成中切换角色动作，以及同一角色在连续运行至 24 小时时的画面。",
+      "guideSources": [
+        {
+          "name": "商汤官方演示视频",
+          "url": "https://github.com/OpenSenseNova/SenseNova-Realita#-demo"
+        }
+      ],
       "id": "aihot-item-k92jvc1wndp9wnzmhunf10dic",
       "origin": "aihot",
       "originalUrl": "https://x.com/SenseTime_AI/status/2131413943986065633",
