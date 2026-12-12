@@ -1254,5 +1254,163 @@
         "reason": "限定期限的新订阅权益，对开发者有直接价值。"
       }
     }
+  },
+  "2026-12-12": {
+    "copy": [
+      {
+        "reports": [
+          "3695d261f61a092c"
+        ],
+        "title": "沪深北交易所细化房企发债规则，明确住宅项目募资用途",
+        "summary": "三家交易所同日细化房企公司债规则。住宅开发企业可发债偿还存量债券，新增募资投向住宅项目时，补充相关流动资金最高可占募集资金的 20%。",
+        "useEditionReader": true,
+        "primarySourceUrl": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml"
+      },
+      {
+        "reports": [
+          "6ff2bcf6a0536708"
+        ],
+        "title": "外交部确认习近平将赴迈阿密出席 G20 峰会",
+        "summary": "中国外交部 12 月 11 日宣布，习近平将于 12 月 13 日至 16 日赴美国迈阿密出席二十国集团领导人峰会。峰会当地时间 12 月 14 日至 15 日举行，议程包括增长、创新和能源。",
+        "useEditionReader": true,
+        "primarySourceUrl": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml"
+      },
+      {
+        "reports": [
+          "a6396fe416f970cb"
+        ],
+        "title": "国务院常务会议要求加快实施已明确的经济政策",
+        "summary": "12 月 11 日，李强主持召开国务院常务会议，部署落实中央经济工作会议任务。会议要求各部门细化工作清单，加快实施已明确的措施，并协调跨年度政策衔接。",
+        "useEditionReader": true,
+        "primarySourceUrl": "https://www.news.cn/politics/20261211/e0bff8480ddd4155947d66e6bad6dec3/c.html"
+      },
+      {
+        "reports": [
+          "ad24a2f95c467d54"
+        ],
+        "title": "内地与澳门跨境支付通定于 12 月 14 日上线",
+        "summary": "中国人民银行、澳门金融管理局 12 月 11 日宣布，内地与澳门的跨境支付通将于 12 月 14 日上线。首批 10 家内地银行和 12 家澳门银行参加，支持人民币、澳门元双向即时转账。",
+        "useEditionReader": true,
+        "primarySourceUrl": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo"
+      },
+      {
+        "reports": [
+          "660143a812280ca6"
+        ],
+        "title": "国家统计局公布全年粮食产量，全国亩产首次超过400公斤",
+        "summary": "国家统计局公布，2026年全国粮食总产量同比增长1.0%。全国平均亩产达到402.7公斤，首次突破400公斤。全国粮食播种面积同比增加0.2%，单位面积产量同比增加0.9%。",
+        "useEditionReader": true,
+        "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html"
+      },
+      {
+        "reports": [
+          "50ab45e5b866b62e"
+        ],
+        "title": "Meta 发布 PSIVal 基准，评测智能体长周期达成个人目标的能力",
+        "summary": "Meta 发布 PSIVal 基准，用 37 个动态模拟场景测量个人智能体在数周至数月内实现用户目标的能力。Muse Wonder Full 在该测试中平均通过率为 27.6%，按 API 标价估算单次运行成本为 23 美元。",
+        "useEditionReader": true,
+        "primarySourceUrl": "https://research.meta.ai/blog/psival"
+      },
+      {
+        "reports": [
+          "948589d09f9b140e"
+        ],
+        "title": "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型",
+        "summary": "Thinking Machines Lab 开放 Inkling 2 Mini Base 的预训练权重，供研究者观察后训练如何改变模型行为。官方模型卡标明模型有 264 亿参数、约 54 亿激活参数，权重采用 Apache 2.0 许可。",
+        "useEditionReader": true,
+        "primarySourceUrl": "https://thinkingmachines.ai/news/inkling-2-mini-base/"
+      }
+    ],
+    "review": {
+      "3695d261f61a092c": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-11",
+        "sourcePublished": "2026-12-11T17:20:00+08:00",
+        "reason": "全国三家交易所对住宅开发商公司债的募资用途、披露指标与分期偿还作出可执行规定；对地产再融资有直接影响。"
+      },
+      "6ff2bcf6a0536708": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-11",
+        "sourcePublished": "2026-12-11T15:00:00+08:00",
+        "reason": "中国确认出席主要国际经济合作论坛，影响范围较广；已核实的信息限于行程、讲话安排和议题。",
+        "score": 86
+      },
+      "a6396fe416f970cb": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-11",
+        "sourcePublished": "2026-12-11T18:51:05+08:00",
+        "reason": "全国性的政策执行安排有独立新闻价值。新增信息主要是部门分工与跨年度衔接，通稿未公布财政增量或新拨款金额。",
+        "score": 83
+      },
+      "ad24a2f95c467d54": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-11",
+        "sourcePublished": "2026-12-11T17:10:00+08:00",
+        "reason": "两地监管机构确认上线日期、首批参与机构和业务规则，具有可执行性，影响主要集中在内地与澳门有合规跨境转账需求的用户。",
+        "score": 82
+      },
+      "660143a812280ca6": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-11",
+        "sourcePublished": "2026-12-11T09:30:00+08:00",
+        "reason": "全国年度调查给出粮食总产量和亩产纪录，沿用 12 月 11 日盘中同一事件与已核权原公告，合刊只计一次。"
+      },
+      "50ab45e5b866b62e": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-11",
+        "sourcePublished": "2026-12-11T15:00:00+08:00",
+        "reason": "首发长期个人智能体基准，披露 37 个场景、多个模型的成本与可靠性。仅以 Meta 自家模型和自建模拟环境验证，目前不能外推到跨模型或真实使用表现。",
+        "score": 84
+      },
+      "948589d09f9b140e": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-11",
+        "sourcePublished": "2026-12-11T15:00:00+08:00",
+        "reason": "首次开放 Inkling 2 Mini 进行后训练所用的基础检查点。模型卡明确范围和参数，直接价值集中在模型研究和微调。",
+        "score": 82
+      }
+    }
   }
 }
