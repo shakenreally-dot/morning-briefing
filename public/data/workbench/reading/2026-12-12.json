@@ -1,0 +1,1559 @@
+{
+  "date": "2026-12-12",
+  "articles": {
+    "3695d261f61a092c": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "上海证券交易所",
+      "sourceUrl": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+      "originalUrl": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+      "publishedAt": "2026-12-11T17:20:00+08:00",
+      "guide": "偿还存量公司债和为住宅项目新增融资，适用不同的披露与用款要求。此次通知细化了新增发债的六项指标、项目条件和分期还本安排。",
+      "guideSources": [
+        {
+          "name": "上海证券交易所｜上证发〔2026〕114号",
+          "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+          "locator": "17:20 为目前可核实的最早媒体报道（界面新闻经东方财富转载）；上交所网页元数据所列 17:00:30 是页面生成时间；通知官方发布日期与实施日均为 12 月 11 日。"
+        },
+        {
+          "name": "深圳证券交易所",
+          "url": "https://www.szse.cn/lawrules/rule/bond/bonds/list/t20261211_624351.html",
+          "locator": "深证上〔2026〕1594号，12 月 11 日发布生效"
+        },
+        {
+          "name": "北京证券交易所",
+          "url": "https://www.bse.cn/fxrzzq_list/200030035.html",
+          "locator": "北证发〔2026〕80号，12 月 11 日发布生效"
+        },
+        {
+          "name": "界面新闻（东方财富转载）｜12 月 11 日 17:20 报道",
+          "url": "https://emwap.eastmoney.com/a/202612113953532620.html",
+          "locator": "界面新闻（东方财富转载）｜12 月 11 日 17:20 报道"
+        },
+        {
+          "name": "中国证监会｜8 月 28 日发布资本市场支持房地产发展新模式的意见",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7655025/content.shtml",
+          "locator": "中国证监会｜8 月 28 日发布资本市场支持房地产发展新模式的意见"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "上海、深圳和北京证券交易所 12 月 11 日分别发布房地产企业发行公司债券的通知，当日生效。住宅房地产开发企业可通过发债筹资偿还存量债券。证监会此前公布的意见已允许存量公司债滚动续发，此次交易所通知进一步规定了新增发债所需披露的信息、募集资金可以投向的项目，以及资金管理要求。",
+          "sources": [
+            {
+              "name": "上海证券交易所｜上证发〔2026〕114号",
+              "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+              "locator": "17:20 为目前可核实的最早媒体报道（界面新闻经东方财富转载）；上交所网页元数据所列 17:00:30 是页面生成时间；通知官方发布日期与实施日均为 12 月 11 日。"
+            },
+            {
+              "name": "深圳证券交易所",
+              "url": "https://www.szse.cn/lawrules/rule/bond/bonds/list/t20261211_624351.html",
+              "locator": "深证上〔2026〕1594号，12 月 11 日发布生效"
+            },
+            {
+              "name": "北京证券交易所",
+              "url": "https://www.bse.cn/fxrzzq_list/200030035.html",
+              "locator": "北证发〔2026〕80号，12 月 11 日发布生效"
+            }
+          ]
+        },
+        {
+          "text": "住宅开发企业拟新增发行公司债，须披露六项指标，包括最近一年的归母净利润，以及最近一年末的净资产、一二线城市房地产业务占比、扣除合同负债后的资产负债率、非标债务占有息债务的比例和现金短债比。交易所鼓励发行人结合自身情况设置增信措施。",
+          "sources": [
+            {
+              "name": "上海证券交易所｜上证发〔2026〕114号",
+              "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+              "locator": "17:20 为目前可核实的最早媒体报道（界面新闻经东方财富转载）；上交所网页元数据所列 17:00:30 是页面生成时间；通知官方发布日期与实施日均为 12 月 11 日。"
+            },
+            {
+              "name": "深圳证券交易所",
+              "url": "https://www.szse.cn/lawrules/rule/bond/bonds/list/t20261211_624351.html",
+              "locator": "深证上〔2026〕1594号，12 月 11 日发布生效"
+            },
+            {
+              "name": "北京证券交易所",
+              "url": "https://www.bse.cn/fxrzzq_list/200030035.html",
+              "locator": "北证发〔2026〕80号，12 月 11 日发布生效"
+            }
+          ]
+        },
+        {
+          "text": "新增募资可用于建造或收购住宅项目、偿还相关有息债务、补充项目流动资金，以及监管机构认可的其他用途。用于补充流动资金的部分以募集金额的 20% 为上限。期限在三年以上的新增债券须安排分期偿还，到期时未偿余额不得超过发行额的 50%。",
+          "sources": [
+            {
+              "name": "上海证券交易所｜上证发〔2026〕114号",
+              "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+              "locator": "17:20 为目前可核实的最早媒体报道（界面新闻经东方财富转载）；上交所网页元数据所列 17:00:30 是页面生成时间；通知官方发布日期与实施日均为 12 月 11 日。"
+            },
+            {
+              "name": "深圳证券交易所",
+              "url": "https://www.szse.cn/lawrules/rule/bond/bonds/list/t20261211_624351.html",
+              "locator": "深证上〔2026〕1594号，12 月 11 日发布生效"
+            },
+            {
+              "name": "北京证券交易所",
+              "url": "https://www.bse.cn/fxrzzq_list/200030035.html",
+              "locator": "北证发〔2026〕80号，12 月 11 日发布生效"
+            }
+          ]
+        },
+        {
+          "text": "住宅项目须具备土地、规划和施工等必要证照，所在城市的商品住宅去化周期须处于合理区间。融资规模受项目资金缺口约束，项目收益原则上应覆盖用于项目的债券本息，部分租赁住房有另行说明偿债资金缺口及安排的规定。发行人须以专户管理募集资金，并承诺资金不用于缴纳土地出让金。",
+          "sources": [
+            {
+              "name": "上海证券交易所｜上证发〔2026〕114号",
+              "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+              "locator": "17:20 为目前可核实的最早媒体报道（界面新闻经东方财富转载）；上交所网页元数据所列 17:00:30 是页面生成时间；通知官方发布日期与实施日均为 12 月 11 日。"
+            },
+            {
+              "name": "深圳证券交易所",
+              "url": "https://www.szse.cn/lawrules/rule/bond/bonds/list/t20261211_624351.html",
+              "locator": "深证上〔2026〕1594号，12 月 11 日发布生效"
+            },
+            {
+              "name": "北京证券交易所",
+              "url": "https://www.bse.cn/fxrzzq_list/200030035.html",
+              "locator": "北证发〔2026〕80号，12 月 11 日发布生效"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "上海、深圳和北京证券交易所 12 月 11 日分别发布房地产企业发行公司债券的通知，当日生效。住宅房地产开发企业可通过发债筹资偿还存量债券。证监会此前公布的意见已允许存量公司债滚动续发，此次交易所通知进一步规定了新增发债所需披露的信息、募集资金可以投向的项目，以及资金管理要求。",
+          "sources": [
+            {
+              "name": "上海证券交易所｜上证发〔2026〕114号",
+              "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+              "locator": "17:20 为目前可核实的最早媒体报道（界面新闻经东方财富转载）；上交所网页元数据所列 17:00:30 是页面生成时间；通知官方发布日期与实施日均为 12 月 11 日。"
+            },
+            {
+              "name": "深圳证券交易所",
+              "url": "https://www.szse.cn/lawrules/rule/bond/bonds/list/t20261211_624351.html",
+              "locator": "深证上〔2026〕1594号，12 月 11 日发布生效"
+            },
+            {
+              "name": "北京证券交易所",
+              "url": "https://www.bse.cn/fxrzzq_list/200030035.html",
+              "locator": "北证发〔2026〕80号，12 月 11 日发布生效"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "住宅开发企业拟新增发行公司债，须披露六项指标，包括最近一年的归母净利润，以及最近一年末的净资产、一二线城市房地产业务占比、扣除合同负债后的资产负债率、非标债务占有息债务的比例和现金短债比。交易所鼓励发行人结合自身情况设置增信措施。",
+          "sources": [
+            {
+              "name": "上海证券交易所｜上证发〔2026〕114号",
+              "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+              "locator": "17:20 为目前可核实的最早媒体报道（界面新闻经东方财富转载）；上交所网页元数据所列 17:00:30 是页面生成时间；通知官方发布日期与实施日均为 12 月 11 日。"
+            },
+            {
+              "name": "深圳证券交易所",
+              "url": "https://www.szse.cn/lawrules/rule/bond/bonds/list/t20261211_624351.html",
+              "locator": "深证上〔2026〕1594号，12 月 11 日发布生效"
+            },
+            {
+              "name": "北京证券交易所",
+              "url": "https://www.bse.cn/fxrzzq_list/200030035.html",
+              "locator": "北证发〔2026〕80号，12 月 11 日发布生效"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "新增募资可用于建造或收购住宅项目、偿还相关有息债务、补充项目流动资金，以及监管机构认可的其他用途。用于补充流动资金的部分以募集金额的 20% 为上限。期限在三年以上的新增债券须安排分期偿还，到期时未偿余额不得超过发行额的 50%。",
+          "sources": [
+            {
+              "name": "上海证券交易所｜上证发〔2026〕114号",
+              "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+              "locator": "17:20 为目前可核实的最早媒体报道（界面新闻经东方财富转载）；上交所网页元数据所列 17:00:30 是页面生成时间；通知官方发布日期与实施日均为 12 月 11 日。"
+            },
+            {
+              "name": "深圳证券交易所",
+              "url": "https://www.szse.cn/lawrules/rule/bond/bonds/list/t20261211_624351.html",
+              "locator": "深证上〔2026〕1594号，12 月 11 日发布生效"
+            },
+            {
+              "name": "北京证券交易所",
+              "url": "https://www.bse.cn/fxrzzq_list/200030035.html",
+              "locator": "北证发〔2026〕80号，12 月 11 日发布生效"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "住宅项目须具备土地、规划和施工等必要证照，所在城市的商品住宅去化周期须处于合理区间。融资规模受项目资金缺口约束，项目收益原则上应覆盖用于项目的债券本息，部分租赁住房有另行说明偿债资金缺口及安排的规定。发行人须以专户管理募集资金，并承诺资金不用于缴纳土地出让金。",
+          "sources": [
+            {
+              "name": "上海证券交易所｜上证发〔2026〕114号",
+              "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/review/c/c_20261211_10840546.shtml",
+              "locator": "17:20 为目前可核实的最早媒体报道（界面新闻经东方财富转载）；上交所网页元数据所列 17:00:30 是页面生成时间；通知官方发布日期与实施日均为 12 月 11 日。"
+            },
+            {
+              "name": "深圳证券交易所",
+              "url": "https://www.szse.cn/lawrules/rule/bond/bonds/list/t20261211_624351.html",
+              "locator": "深证上〔2026〕1594号，12 月 11 日发布生效"
+            },
+            {
+              "name": "北京证券交易所",
+              "url": "https://www.bse.cn/fxrzzq_list/200030035.html",
+              "locator": "北证发〔2026〕80号，12 月 11 日发布生效"
+            }
+          ]
+        }
+      ]
+    },
+    "6ff2bcf6a0536708": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "中国外交部",
+      "sourceUrl": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+      "originalUrl": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+      "publishedAt": "2026-12-11T15:00:00+08:00",
+      "guide": "中国外交部 12 月 11 日宣布，习近平将于 12 月 13 日至 16 日赴美国迈阿密出席二十国集团领导人峰会。峰会当地时间 12 月 14 日至 15 日举行，议程包括增长、创新和能源。",
+      "guideSources": [
+        {
+          "name": "中国外交部",
+          "url": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+          "locator": "12 月 11 日 15:00 行程公告"
+        },
+        {
+          "name": "中国外交部",
+          "url": "https://www.mfa.gov.cn/fyrbt_673021/202612/t20261211_12077954.shtml",
+          "locator": "18:20 例行记者会，峰会议题及经贸答问"
+        },
+        {
+          "name": "欧盟理事会",
+          "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
+          "locator": "峰会日程、增长、创新与能源议程"
+        },
+        {
+          "name": "央视网《新闻联播》",
+          "url": "https://tv.cctv.com/2026/12/11/VIDEkiq7oo2LvzhbsnBirAaA261211.shtml",
+          "locator": "官方点播，赴美出席 G20 消息"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "欧盟方面将由欧洲理事会主席安东尼奥·科斯塔和欧盟委员会主席乌尔苏拉·冯德莱恩出席。欧盟理事会公布的会程共有三场讨论，美国担任本届轮值主席国。中国公布的日期涵盖赴美行程，峰会会程按迈阿密当地时间排列。",
+          "sources": [
+            {
+              "name": "欧盟理事会",
+              "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
+              "locator": "峰会日程、增长、创新与能源议程"
+            },
+            {
+              "name": "中国外交部",
+              "url": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+              "locator": "12 月 11 日 15:00 行程公告"
+            }
+          ]
+        },
+        {
+          "text": "毛宁在当天晚些时候公布的记者会上说，习近平将就促进经济增长和繁荣阐述中方主张。被问及美方关于延长对华贸易休战的表态时，她建议向中方主管部门询问，并呼吁双方落实元首此前达成的共识。中国外交部当天两份发布均未给出单独会见安排或休战延长的确认。",
+          "sources": [
+            {
+              "name": "中国外交部",
+              "url": "https://www.mfa.gov.cn/fyrbt_673021/202612/t20261211_12077954.shtml",
+              "locator": "18:20 例行记者会，峰会议题及经贸答问"
+            },
+            {
+              "name": "中国外交部",
+              "url": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+              "locator": "12 月 11 日 15:00 行程公告"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "欧盟方面将由欧洲理事会主席安东尼奥·科斯塔和欧盟委员会主席乌尔苏拉·冯德莱恩出席。欧盟理事会公布的会程共有三场讨论，美国担任本届轮值主席国。中国公布的日期涵盖赴美行程，峰会会程按迈阿密当地时间排列。",
+          "sources": [
+            {
+              "name": "欧盟理事会",
+              "url": "https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/",
+              "locator": "峰会日程、增长、创新与能源议程"
+            },
+            {
+              "name": "中国外交部",
+              "url": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+              "locator": "12 月 11 日 15:00 行程公告"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "毛宁在当天晚些时候公布的记者会上说，习近平将就促进经济增长和繁荣阐述中方主张。被问及美方关于延长对华贸易休战的表态时，她建议向中方主管部门询问，并呼吁双方落实元首此前达成的共识。中国外交部当天两份发布均未给出单独会见安排或休战延长的确认。",
+          "sources": [
+            {
+              "name": "中国外交部",
+              "url": "https://www.mfa.gov.cn/fyrbt_673021/202612/t20261211_12077954.shtml",
+              "locator": "18:20 例行记者会，峰会议题及经贸答问"
+            },
+            {
+              "name": "中国外交部",
+              "url": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+              "locator": "12 月 11 日 15:00 行程公告"
+            }
+          ]
+        }
+      ]
+    },
+    "50ab45e5b866b62e": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "AIHOT 导读与原文入口",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable",
+      "sourceName": "Meta Superintelligence Labs",
+      "byline": "Meta Superintelligence Labs",
+      "sourceUrl": "https://research.meta.ai/blog/psival",
+      "originalUrl": "https://research.meta.ai/blog/psival",
+      "detailUrl": "https://aihot.news/items/vfk9lvfqxjhda0x7wfc7irga9",
+      "bodyProvider": "aihot",
+      "publishedAt": "2026-12-11T15:00:00+08:00",
+      "guide": "Meta Superintelligence Labs 发布 PSIVal 评测基准及 Muse 模型表现，用动态模拟环境衡量智能体在数周至数月内达成个人目标的能力，首版含 37 个场景，最强模型 Muse Wonder Full 通过率仅 27.6%，单次成本 $23。",
+      "reason": "Meta 公布了 PSIVal 在长周期动态环境中对个人智能体的评测结果，最强模型通过率也仅约四分之一，可作衡量长程智能体能力的参考。",
+      "paragraphs": [],
+      "guideSources": [
+        {
+          "name": "Meta Superintelligence Labs",
+          "url": "https://research.meta.ai/blog/psival",
+          "locator": "PSIVal v0.2.5 Evaluation Results；Dec 11 2026"
+        },
+        {
+          "name": "AIHOT｜原详情",
+          "url": "https://aihot.news/items/vfk9lvfqxjhda0x7wfc7irga9",
+          "locator": "原导读和推荐理由"
+        }
+      ],
+      "rightsLocator": "Meta Research 原页正文为可见英文第三方正文，AIHOT 也标作「正文 · 原文」。未见该页文章、媒体许可或可对外嵌入播放器。保留 AIHOT 自有标题、导读、推荐理由及 Meta 原文入口。",
+      "originalMediaLinks": [
+        {
+          "name": "PSIVal 原发布页图 1｜通过率与平均单次运行成本",
+          "url": "https://research.meta.ai/blog/psival#:~:text=Pass%20Rate%20vs.%20Cost%20per%20Rollout",
+          "locator": "Meta Superintelligence Labs；正文原生交互图，未找到再利用许可"
+        },
+        {
+          "name": "PSIVal 原发布页图 4｜一月内室温及每周算力耗尽时段",
+          "url": "https://research.meta.ai/blog/psival#results-and-discussion",
+          "locator": "Meta Superintelligence Labs；正文原生图表，未找到再利用许可"
+        },
+        {
+          "name": "PSIVal 原发布页头图｜抽象线路图",
+          "url": "https://research.meta.ai/articles/psival/hero/blog-header-light-v2.webp",
+          "locator": "Meta；抽象头图，信息关联低且未找到再利用许可"
+        },
+        {
+          "name": "PSIVal 原站播放器｜青少年足球管理演示",
+          "url": "https://research.meta.ai/blog/psival#grounded-in-real-life-three-scenarios-in-action",
+          "locator": "Meta Superintelligence Labs；在原站观看"
+        },
+        {
+          "name": "PSIVal 原站播放器｜模拟引擎演示",
+          "url": "https://research.meta.ai/blog/psival#measuring-utility-capability-and-behavior-in-one-currency",
+          "locator": "Meta Superintelligence Labs；在原站观看"
+        }
+      ],
+      "fullTextReason": "保留 AIHOT 的导读与推荐理由。出版方正文及媒体的再利用许可待核，原件可从来源链接打开。",
+      "rightsReviewed": true,
+      "aihotPage": {
+        "title": "Meta 发布 PSIVal 基准，评测智能体长周期达成个人目标的能力",
+        "byline": "Meta Superintelligence Labs",
+        "publicationText": "2026-12-11",
+        "source": {
+          "name": "Meta Superintelligence Labs",
+          "url": "https://research.meta.ai/blog/psival"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Meta Superintelligence Labs 发布 PSIVal 评测基准及 Muse 模型表现，用动态模拟环境衡量智能体在数周至数月内达成个人目标的能力，首版含 37 个场景，最强模型 Muse Wonder Full 通过率仅 27.6%，单次成本 $23。"
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Meta 公布了 PSIVal 在长周期动态环境中对个人智能体的评测结果，最强模型通过率也仅约四分之一，可作衡量长程智能体能力的参考。"
+              }
+            ]
+          },
+          {
+            "kind": "source",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "text": "PSIVal 原发布页图 1｜通过率与平均单次运行成本",
+                    "url": "https://research.meta.ai/blog/psival#:~:text=Pass%20Rate%20vs.%20Cost%20per%20Rollout",
+                    "tag": "a"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "text": "PSIVal 原发布页图 4｜一月内室温及每周算力耗尽时段",
+                    "url": "https://research.meta.ai/blog/psival#results-and-discussion",
+                    "tag": "a"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "text": "PSIVal 原发布页头图｜抽象线路图",
+                    "url": "https://research.meta.ai/articles/psival/hero/blog-header-light-v2.webp",
+                    "tag": "a"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "text": "PSIVal 原站播放器｜青少年足球管理演示",
+                    "url": "https://research.meta.ai/blog/psival#grounded-in-real-life-three-scenarios-in-action",
+                    "tag": "a"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "text": "PSIVal 原站播放器｜模拟引擎演示",
+                    "url": "https://research.meta.ai/blog/psival#measuring-utility-capability-and-behavior-in-one-currency",
+                    "tag": "a"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "660143a812280ca6": {
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "fullTextStatus": "complete",
+      "rightsReviewed": true,
+      "byline": "转自国家统计局网站（www.stats.gov.cn）",
+      "sourceName": "国家统计局",
+      "licenseName": "国家统计局《服务条款》允许按规定转载局方资料和使用发布数据",
+      "licenseEvidenceUrl": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+      "licenseEvidenceLocator": "原文及版权、非商业使用条款",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "根据对全国31个省（区、市）的调查，2026年全国粮食播种面积、单位面积产量和总产量分别如下："
+        },
+        {
+          "kind": "paragraph",
+          "text": "一、全国粮食播种面积119592千公顷（179388万亩），比2025年增加183千公顷（275万亩），增长0.2%。其中谷物[1]播种面积101401千公顷（152102万亩），比2025年增加782千公顷（1174万亩），增长0.8%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "二、全国粮食单位面积产量6040公斤/公顷（403公斤/亩），比2025年增加53.3公斤/公顷（3.6公斤/亩），增长0.9%。其中谷物单位面积产量6597公斤/公顷（440公斤/亩），比2025年增加35.7公斤/公顷（2.4公斤/亩），增长0.5%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "三、全国粮食总产量72235万吨（14447亿斤），比2025年增加747万吨（149亿斤），增长1.0%。其中谷物产量66896万吨（13379亿斤），比2025年增加876万吨（175亿斤），增长1.3%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "国家统计局"
+        },
+        {
+          "kind": "paragraph",
+          "text": "2026年12月11日"
+        },
+        {
+          "kind": "paragraph",
+          "text": "注：[1]谷物主要包括稻谷、小麦、玉米及谷子、高粱、大麦、燕麦和荞麦等。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "表1　2026年全国粮食播种面积、总产量及单位面积产量情况"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "",
+            "播种面积 （千公顷）",
+            "总产量 （万吨）",
+            "单位面积产量 （公斤/公顷）"
+          ],
+          "rows": [
+            [
+              "全年粮食",
+              "119592.2",
+              "72234.6",
+              "6040.1"
+            ],
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "一、分季节",
+              "",
+              "",
+              ""
+            ],
+            [
+              "1、夏粮",
+              "26532.4",
+              "15053.1",
+              "5673.5"
+            ],
+            [
+              "2、早稻",
+              "4744.3",
+              "2829.2",
+              "5963.4"
+            ],
+            [
+              "3、秋粮",
+              "88315.5",
+              "54352.3",
+              "6154.3"
+            ],
+            [
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "二、分品种",
+              "",
+              "",
+              ""
+            ],
+            [
+              "1、谷物",
+              "101401.3",
+              "66896.3",
+              "6597.2"
+            ],
+            [
+              "其中：稻谷",
+              "28957.8",
+              "20930.0",
+              "7227.8"
+            ],
+            [
+              "小麦",
+              "23403.9",
+              "14023.5",
+              "5992.0"
+            ],
+            [
+              "玉米",
+              "46085.9",
+              "30990.7",
+              "6724.6"
+            ],
+            [
+              "2、豆类",
+              "11208.8",
+              "2254.2",
+              "2011.1"
+            ],
+            [
+              "3、薯类",
+              "6982.1",
+              "3084.2",
+              "4417.2"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "注： 1.根据甘肃、宁夏、新疆等部分地区小麦实际产量对全国夏粮数据进行了修正。 2.此表中部分数据因四舍五入，分项数合计与全年数据略有差异。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "表2　2026年全国及各省（区、市）粮食产量"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "",
+            "播 种 面 积 （千公顷）",
+            "总 产 量 （万吨）",
+            "单位面积产量 （公斤/公顷）"
+          ],
+          "rows": [
+            [
+              "全国总计",
+              "119592.2",
+              "72234.6",
+              "6040.1"
+            ],
+            [
+              "北 京",
+              "98.0",
+              "62.6",
+              "6389.4"
+            ],
+            [
+              "天 津",
+              "417.4",
+              "285.6",
+              "6841.9"
+            ],
+            [
+              "河 北",
+              "6474.8",
+              "3966.4",
+              "6125.9"
+            ],
+            [
+              "山 西",
+              "3177.1",
+              "1503.5",
+              "4732.4"
+            ],
+            [
+              "内 蒙 古",
+              "7081.0",
+              "4289.8",
+              "6058.1"
+            ],
+            [
+              "辽 宁",
+              "3589.8",
+              "2526.7",
+              "7038.4"
+            ],
+            [
+              "吉 林",
+              "5879.4",
+              "4402.7",
+              "7488.4"
+            ],
+            [
+              "黑 龙 江",
+              "14766.4",
+              "8460.7",
+              "5729.7"
+            ],
+            [
+              "上 海",
+              "137.0",
+              "108.4",
+              "7911.3"
+            ],
+            [
+              "江 苏",
+              "5495.6",
+              "3853.8",
+              "7012.5"
+            ],
+            [
+              "浙 江",
+              "1064.8",
+              "661.9",
+              "6216.5"
+            ],
+            [
+              "安 徽",
+              "7379.3",
+              "4226.6",
+              "5727.7"
+            ],
+            [
+              "福 建",
+              "842.0",
+              "515.4",
+              "6121.0"
+            ],
+            [
+              "江 西",
+              "3776.6",
+              "2242.5",
+              "5937.9"
+            ],
+            [
+              "山 东",
+              "8432.5",
+              "5741.6",
+              "6808.9"
+            ],
+            [
+              "河 南",
+              "10780.7",
+              "6799.7",
+              "6307.3"
+            ],
+            [
+              "湖 北",
+              "4705.9",
+              "2802.8",
+              "5956.0"
+            ],
+            [
+              "湖 南",
+              "4767.4",
+              "3093.9",
+              "6489.7"
+            ],
+            [
+              "广 东",
+              "2237.7",
+              "1326.9",
+              "5929.9"
+            ],
+            [
+              "广 西",
+              "2849.6",
+              "1404.6",
+              "4928.9"
+            ],
+            [
+              "海 南",
+              "272.5",
+              "144.3",
+              "5293.9"
+            ],
+            [
+              "重 庆",
+              "2034.7",
+              "1124.2",
+              "5525.2"
+            ],
+            [
+              "四 川",
+              "6421.5",
+              "3688.6",
+              "5744.1"
+            ],
+            [
+              "贵 州",
+              "2773.8",
+              "1187.7",
+              "4282.0"
+            ],
+            [
+              "云 南",
+              "4213.6",
+              "2015.2",
+              "4782.6"
+            ],
+            [
+              "西 藏",
+              "202.8",
+              "116.1",
+              "5726.1"
+            ],
+            [
+              "陕 西",
+              "3036.9",
+              "1405.1",
+              "4626.9"
+            ],
+            [
+              "甘 肃",
+              "2719.5",
+              "1319.9",
+              "4853.3"
+            ],
+            [
+              "青 海",
+              "305.3",
+              "118.4",
+              "3877.5"
+            ],
+            [
+              "宁 夏",
+              "693.6",
+              "385.2",
+              "5554.1"
+            ],
+            [
+              "新 疆",
+              "2964.9",
+              "2453.6",
+              "8275.4"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "注：此表中部分数据因四舍五入，分省合计数与全国数略有差异。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "关于粮食产量调查制度和方法的说明"
+        },
+        {
+          "kind": "paragraph",
+          "text": "全国粮食总产量为31个省（区、市）夏粮、早稻和秋粮产量的总和。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "（一）调查方法"
+        },
+        {
+          "kind": "paragraph",
+          "text": "粮食产量统计调查采取主要品种抽样调查、小品种典型调查或全面统计相结合的方法统计。抽样调查的主要粮食品种有稻谷、小麦和玉米等，通过以省为总体抽选具有代表性的村和地块开展调查。粮食产量抽样调查由播种面积和单位面积产量抽样调查组成。播种面积调查利用遥感影像、采取空间抽样技术抽选调查样本，在调查时点对样本地块内所有农作物进行清查，推算主要粮食作物的播种面积。单位面积产量调查通过采用实割实测的方法，推算各主要粮食品种的单位面积产量。播种面积与单位面积产量相乘得到总产量。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "（二）调查样本"
+        },
+        {
+          "kind": "paragraph",
+          "text": "目前以省为总体的粮食产量抽样调查在国家调查县（市）中进行。全国共抽取近1万个样本村，每个样本村抽取3个面积约60亩的样方地块。在调查时节，由国家统计局各基层调查队调查人员和辅助调查员开展调查，对样方地块内及其压盖的所有自然地块开展播种面积抽样调查。各省级调查总队根据调查基础数据推算得出省级粮食播种面积。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "粮食单位面积产量抽样调查在国家调查县（市）抽取的面积调查地块中进行，全国共抽取5000多个样本村、近3万个自然地块，每个自然地块中再按照要求抽选3-5个10平方尺的小样方，通过对样方内粮食作物进行实割实测，推算得出全省各粮食作物平均单产水平。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "（三）测产方法"
+        },
+        {
+          "kind": "paragraph",
+          "text": "主要粮食品种单位面积产量调查采用实割实测的方法取得。按照《农林牧渔业统计报表制度》，在粮食作物收获前，各调查村中的基层调查员在播种面积调查样本的基础上对相应粮食品种种植地块逐块进行踏田估产、排队，抽选一定数量样本地块做出标记；待收获时各县级调查员或者辅助调查员在抽中样本地块上进行放样，割取样本，再通过脱粒、晾晒、测水杂、称重、核定割拉打损失等环节，计算出地块单产。国家统计局各调查总队根据抽中样本地块单产推算全省（区、市）平均单位面积产量。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "根据对全国31个省（区、市）的调查，2026年全国粮食播种面积、单位面积产量和总产量分别如下：",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "一、全国粮食播种面积119592千公顷（179388万亩），比2025年增加183千公顷（275万亩），增长0.2%。其中谷物[1]播种面积101401千公顷（152102万亩），比2025年增加782千公顷（1174万亩），增长0.8%。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "二、全国粮食单位面积产量6040公斤/公顷（403公斤/亩），比2025年增加53.3公斤/公顷（3.6公斤/亩），增长0.9%。其中谷物单位面积产量6597公斤/公顷（440公斤/亩），比2025年增加35.7公斤/公顷（2.4公斤/亩），增长0.5%。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "三、全国粮食总产量72235万吨（14447亿斤），比2025年增加747万吨（149亿斤），增长1.0%。其中谷物产量66896万吨（13379亿斤），比2025年增加876万吨（175亿斤），增长1.3%。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "国家统计局",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "2026年12月11日",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "注：[1]谷物主要包括稻谷、小麦、玉米及谷子、高粱、大麦、燕麦和荞麦等。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "表1　2026年全国粮食播种面积、总产量及单位面积产量情况",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "注： 1.根据甘肃、宁夏、新疆等部分地区小麦实际产量对全国夏粮数据进行了修正。 2.此表中部分数据因四舍五入，分项数合计与全年数据略有差异。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "表2　2026年全国及各省（区、市）粮食产量",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "注：此表中部分数据因四舍五入，分省合计数与全国数略有差异。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "关于粮食产量调查制度和方法的说明",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "全国粮食总产量为31个省（区、市）夏粮、早稻和秋粮产量的总和。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "（一）调查方法",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "粮食产量统计调查采取主要品种抽样调查、小品种典型调查或全面统计相结合的方法统计。抽样调查的主要粮食品种有稻谷、小麦和玉米等，通过以省为总体抽选具有代表性的村和地块开展调查。粮食产量抽样调查由播种面积和单位面积产量抽样调查组成。播种面积调查利用遥感影像、采取空间抽样技术抽选调查样本，在调查时点对样本地块内所有农作物进行清查，推算主要粮食作物的播种面积。单位面积产量调查通过采用实割实测的方法，推算各主要粮食品种的单位面积产量。播种面积与单位面积产量相乘得到总产量。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "（二）调查样本",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "目前以省为总体的粮食产量抽样调查在国家调查县（市）中进行。全国共抽取近1万个样本村，每个样本村抽取3个面积约60亩的样方地块。在调查时节，由国家统计局各基层调查队调查人员和辅助调查员开展调查，对样方地块内及其压盖的所有自然地块开展播种面积抽样调查。各省级调查总队根据调查基础数据推算得出省级粮食播种面积。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "粮食单位面积产量抽样调查在国家调查县（市）抽取的面积调查地块中进行，全国共抽取5000多个样本村、近3万个自然地块，每个自然地块中再按照要求抽选3-5个10平方尺的小样方，通过对样方内粮食作物进行实割实测，推算得出全省各粮食作物平均单产水平。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "（三）测产方法",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "主要粮食品种单位面积产量调查采用实割实测的方法取得。按照《农林牧渔业统计报表制度》，在粮食作物收获前，各调查村中的基层调查员在播种面积调查样本的基础上对相应粮食品种种植地块逐块进行踏田估产、排队，抽选一定数量样本地块做出标记；待收获时各县级调查员或者辅助调查员在抽中样本地块上进行放样，割取样本，再通过脱粒、晾晒、测水杂、称重、核定割拉打损失等环节，计算出地块单产。国家统计局各调查总队根据抽中样本地块单产推算全省（区、市）平均单位面积产量。",
+          "sources": [
+            {
+              "name": "国家统计局",
+              "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+              "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+              "publishedAt": "2026-12-11T09:30:00+08:00"
+            }
+          ]
+        }
+      ],
+      "method": "editor-reviewed",
+      "readingKind": "原文",
+      "guide": "国家统计局公布，2026年全国粮食总产量同比增长1.0%。全国平均亩产达到402.7公斤，首次突破400公斤。全国粮食播种面积同比增加0.2%，单位面积产量同比增加0.9%。",
+      "guideSources": [
+        {
+          "name": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+          "locator": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+          "publishedAt": "2026-12-11T09:30:00+08:00"
+        },
+        {
+          "name": "新华社 · 首次突破400公斤",
+          "url": "https://www.news.cn/20261211/a24664e32226459d90e4537f1473f164/c.html",
+          "locator": "提供每亩402.7公斤及纪录口径",
+          "publishedAt": "2026-12-11T11:25:24+08:00"
+        }
+      ],
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+      "originalUrl": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+      "publishedAt": "2026-12-11T09:30:00+08:00",
+      "inputHash": "2c65c21e0e5dae16f19d",
+      "editionLocalBody": true
+    },
+    "a6396fe416f970cb": {
+      "editionLocalBody": true,
+      "bodyType": "reported",
+      "method": "editor-reviewed",
+      "readingKind": "原创报道",
+      "fullTextStatus": "complete",
+      "byline": "晨间简报编辑部",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/politics/20261211/e0bff8480ddd4155947d66e6bad6dec3/c.html",
+      "originalUrl": "https://www.news.cn/politics/20261211/e0bff8480ddd4155947d66e6bad6dec3/c.html",
+      "publishedAt": "2026-12-11T18:51:05+08:00",
+      "guide": "12 月 11 日，李强主持召开国务院常务会议，部署落实中央经济工作会议任务。会议要求各部门细化工作清单，加快实施已明确的措施，并协调跨年度政策衔接。",
+      "guideSources": [
+        {
+          "name": "新华社",
+          "url": "https://www.news.cn/politics/20261211/e0bff8480ddd4155947d66e6bad6dec3/c.html",
+          "locator": "12 月 11 日常务会议通稿及各事项"
+        },
+        {
+          "name": "新华社",
+          "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+          "locator": "12 月 10 日中央经济工作会议通稿"
+        },
+        {
+          "name": "央视网《新闻联播》",
+          "url": "https://tv.cctv.com/2026/12/11/VIDEuJMRy5ZvIUx1PZfPalZ4261211.shtml",
+          "locator": "12 月 11 日官方点播，第五条国务院常务会议、第十四条第四项内地—澳门跨境支付通"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "中央经济工作会议前一天公布了下一年财政、内需和房地产等工作的方向。国务院常务会议随后要求牵头部门承担协调责任，相关部门共同处理跨领域事项，并尽量把具备条件的措施往前安排。两份通稿分别交代年度政策方向和执行步骤，12 月 11 日的通稿未列出新增支出金额或统一落实日期。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261211/e0bff8480ddd4155947d66e6bad6dec3/c.html",
+              "locator": "12 月 11 日常务会议通稿及各事项"
+            },
+            {
+              "name": "新华社",
+              "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+              "locator": "12 月 10 日中央经济工作会议通稿"
+            }
+          ]
+        },
+        {
+          "text": "会议还听取要素市场化配置综合改革试点进展，要求总结可推广的制度做法，并继续探索如何促进要素跨区域流动。会议审议通过一份行政法规修改和废止决定草案，涉及修改十二部行政法规的部分条款，并废止《建设项目环境保护管理条例》。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261211/e0bff8480ddd4155947d66e6bad6dec3/c.html",
+              "locator": "12 月 11 日常务会议通稿及各事项"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "中央经济工作会议前一天公布了下一年财政、内需和房地产等工作的方向。国务院常务会议随后要求牵头部门承担协调责任，相关部门共同处理跨领域事项，并尽量把具备条件的措施往前安排。两份通稿分别交代年度政策方向和执行步骤，12 月 11 日的通稿未列出新增支出金额或统一落实日期。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261211/e0bff8480ddd4155947d66e6bad6dec3/c.html",
+              "locator": "12 月 11 日常务会议通稿及各事项"
+            },
+            {
+              "name": "新华社",
+              "url": "https://www1.xinhuanet.com/politics/leaders/20261210/42d1d25494a24ccd9e37e8e6ffc1f057/c.html",
+              "locator": "12 月 10 日中央经济工作会议通稿"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "会议还听取要素市场化配置综合改革试点进展，要求总结可推广的制度做法，并继续探索如何促进要素跨区域流动。会议审议通过一份行政法规修改和废止决定草案，涉及修改十二部行政法规的部分条款，并废止《建设项目环境保护管理条例》。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261211/e0bff8480ddd4155947d66e6bad6dec3/c.html",
+              "locator": "12 月 11 日常务会议通稿及各事项"
+            }
+          ]
+        }
+      ]
+    },
+    "948589d09f9b140e": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "readingKind": "AIHOT 导读与原文入口",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable",
+      "sourceName": "Thinking Machines Lab",
+      "byline": "Thinking Machines Lab",
+      "sourceUrl": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+      "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+      "detailUrl": "https://aihot.news/items/cbntyjcnhbjj5174qxir719by",
+      "bodyProvider": "aihot",
+      "publishedAt": "2026-12-11T15:00:00+08:00",
+      "guide": "Thinking Machines Lab 发布 Inkling 2 Mini Base，即 Inkling 2 Mini 后训练之前的预训练基础检查点，权重以 Apache 2.0 许可在 Hugging Face 开放，也可在 Tinker 上采样或做 LoRA 微调。",
+      "reason": "原文说明该基础模型的架构参数、剪枝蒸馏背景与获取方式，研究者可直接用于角色训练和后训练实验。",
+      "paragraphs": [],
+      "guideSources": [
+        {
+          "name": "Thinking Machines Lab",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+          "locator": "Dec 11 首发；About Inkling 2 Mini Base；Apache 2.0"
+        },
+        {
+          "name": "AIHOT｜原详情",
+          "url": "https://aihot.news/items/cbntyjcnhbjj5174qxir719by",
+          "locator": "原导读和推荐理由"
+        }
+      ],
+      "rightsLocator": "Apache 2.0 是基础模型权重许可。Thinking Machines Lab 条款 3(a) 保留其他内容权利；博客、原生图和从其内容形成的 AIHOT 中文全文未找到可复制、改译或重发的许可。保留 AIHOT 自有标题、导读、推荐理由及首发直达。",
+      "originalMediaLinks": [
+        {
+          "name": "Inkling 官方文内图｜模型训练阶段",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/#fig:training-phases",
+          "locator": "Thinking Machines Lab；原生图、未找到再利用许可"
+        },
+        {
+          "name": "Inkling 官方文内图｜对话模板示例",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/#fig:chat-template",
+          "locator": "Thinking Machines Lab；原生图、未找到再利用许可"
+        }
+      ],
+      "fullTextReason": "保留 AIHOT 的导读与推荐理由。出版方正文及媒体的再利用许可待核，原件可从来源链接打开。",
+      "rightsReviewed": true,
+      "aihotPage": {
+        "title": "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型",
+        "byline": "Thinking Machines Lab",
+        "publicationText": "2026-12-11",
+        "source": {
+          "name": "Thinking Machines Lab",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Thinking Machines Lab 发布 Inkling 2 Mini Base，即 Inkling 2 Mini 后训练之前的预训练基础检查点，权重以 Apache 2.0 许可在 Hugging Face 开放，也可在 Tinker 上采样或做 LoRA 微调。"
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文说明该基础模型的架构参数、剪枝蒸馏背景与获取方式，研究者可直接用于角色训练和后训练实验。"
+              }
+            ]
+          },
+          {
+            "kind": "source",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "text": "Inkling 官方文内图｜模型训练阶段",
+                    "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/#fig:training-phases",
+                    "tag": "a"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "text": "Inkling 官方文内图｜对话模板示例",
+                    "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/#fig:chat-template",
+                    "tag": "a"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ad24a2f95c467d54": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "readingKind": "授权原文",
+      "fullTextStatus": "complete",
+      "byline": "澳门金融管理局供稿，澳门特别行政区政府新闻局新闻网站（2026 年 12 月 12 日取得）",
+      "sourceName": "澳门金融管理局",
+      "sourceUrl": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+      "originalUrl": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+      "publishedAt": "2026-12-11T17:30:00+08:00",
+      "guide": "中国人民银行、澳门金融管理局 12 月 11 日宣布，内地与澳门的跨境支付通将于 12 月 14 日上线。首批 10 家内地银行和 12 家澳门银行参加，支持人民币、澳门元双向即时转账。",
+      "guideSources": [
+        {
+          "name": "澳门金融管理局",
+          "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+          "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+        },
+        {
+          "name": "中国人民银行、澳门金融管理局",
+          "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKSpZ53",
+          "locator": "17:10 联合公告及首批机构名单"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "paragraphs": [
+        {
+          "text": "澳门金融管理局与中国人民银行今（11）日联合宣布，“快速支付系统”（FPS）第三期优化成果——“跨境支付通”（Payment Connect）服务将于下周一（2026年12月14日）正式推出，提供澳门与内地间澳门元及人民币的双向即时跨境转账，实现资金实时到账，有效节省交易时间与成本，为居民和企业的跨境资金管理带来更大便利。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "在中国人民银行支持下，澳门快速支付系统与内地网上支付跨行清算系统（IBPS）完成技术对接，实现两地支付基础设施的深度融合，推出“跨境支付通”服务。首阶段共有12间澳门银行与10间内地银行参与。客户可透过手机银行、网上银行等渠道进行跨境转账，服务支援个人对个人（P2P）、个人与企业（P2B、B2P）民生相关的跨境双向资金划转场景。资金实时到账，可向不同集团的银行、不同名的账户进行转账，且个人对个人转账豁免手续费。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "北向转账全天候运作，设每日及年度转账限额",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "其中，澳门客户由澳门转账至内地的“北向”场景，7x24全天候提供服务。每名用户透过每间参与银行每日累计转账上限为等值1万元人民币，每年上限为20万元人民币。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "操作要求方面，付款人需于澳门银行登记英文地址，收款人可透过内地银行账户号码或手机号码接收转账；如希望透过手机号码跨境收款，则收款人需先在内地银行开通有关功能。转账可以澳门元或人民币发起，而由于内地银行账户仅使用人民币结算，若以澳门元转账，系统会即时整合多间外汇报价行提供的汇率，自动向客户推荐最优惠汇率，让客户无需自行逐间比较价格或提前兑换，享受便捷、透明的跨境转账体验。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "南向转账朝七晚十一运作，纳个人年度购汇额度管理",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "至于内地客户由内地转账至澳门的“南向”场景，为配合内地金融系统的运作安排，服务时间为每日上午7时至晚上11时。转账额度纳入现行个人年度便利化外汇管理，每年上限为等值5万美元。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "操作要求方面，付款人需于内地银行登记英文姓名及地址，收款人如经澳门银行账户号码收款，或已曾登记使用手机号码及／或FPS ID作 “过数易”收款的服务，无需额外再作登记。付款人以人民币发起转账，可选择收款人接收人民币或澳门元。若选择澳门元，同样地，系统会推荐最优惠汇率，经付款人确认后，自动将相应金额存入指定账户。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "本地转账更完善，跨境汇款更便捷",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "金管局表示，“跨境支付通”与“过数易”人民币本地快速小额跨行转账服务的推出，标志着快速支付系统迈入协同发展的新阶段，两项服务在应用场景与功能上相得益彰。“过数易”人民币服务聚焦澳门本地跨行即时转账，满足日常小额支付、账单缴费及本地资金调拨需求；“跨境支付通”则打通跨境支付通道，具备双向流通、双币选择与智慧汇率匹配等特色，提升两地居民生活便利性，也为中小企业、跨境工作者及家庭提供更高效、灵活的资金管理渠道，进一步助力内地与澳门金融互联互通的深化落实。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "text": "为协助公众了解服务内容，金管局将于下周一（2026年12月14日）推出 “跨境支付通”专题网页（https://www.amcm.gov.mo/zh-hant/news-notice/Special_Coverage/Payment-Connect/Payment-Connect-Introduction），供公众查阅服务的图文包、常见问题集，以及参与机构名单，客方亦可向参与机构查询其所提供的服务类别及其他详情。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/2026-12-12-amcm-payment-connect-f26lkba7fr.jpg",
+            "imageUrl": "https://www.gcs.gov.mo/news/p/F26LKBA7fR/o",
+            "width": 4167,
+            "height": 5417,
+            "aspect": "portrait",
+            "caption": "跨境支付通即将推出，提供内地与澳门即时跨境转账服务",
+            "alt": "澳门金融管理局图解，列出内地与澳门双向服务及 2026 年 12 月 14 日上线日期",
+            "credit": "澳门金融管理局／澳门特别行政区政府新闻局新闻网站（2026 年 12 月 12 日取得）",
+            "sourceUrl": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+            "publisherArticleUrl": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+            "sourceLocator": "17:30 官方解读的 11 张附图之一，原图集第 1 件",
+            "rightsUrl": "https://www.gcs.gov.mo/terms/zh-hans",
+            "rightsLabel": "澳门政府新闻局新闻网站非商业转载条款",
+            "rightsLocator": "特区政府拥有网站图文版权，除第三方资料外可准确、原样、非商业使用，须署名并注明取得日期；图集由澳门金融管理局供稿，图面同一机构标志，无另署第三方。",
+            "captionReviewed": true,
+            "matchedHeadline": "内地与澳门跨境支付通定于 12 月 14 日上线",
+            "editorialValue": {
+              "relevance": 2,
+              "information": 1,
+              "quality": 2,
+              "placement": "small",
+              "reason": "总览图直接标出双向服务和上线日期，在移动屏幕上保留完整画面、标题和小字；官方原图保持原样。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "text": "澳门金融管理局与中国人民银行今（11）日联合宣布，“快速支付系统”（FPS）第三期优化成果——“跨境支付通”（Payment Connect）服务将于下周一（2026年12月14日）正式推出，提供澳门与内地间澳门元及人民币的双向即时跨境转账，实现资金实时到账，有效节省交易时间与成本，为居民和企业的跨境资金管理带来更大便利。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "在中国人民银行支持下，澳门快速支付系统与内地网上支付跨行清算系统（IBPS）完成技术对接，实现两地支付基础设施的深度融合，推出“跨境支付通”服务。首阶段共有12间澳门银行与10间内地银行参与。客户可透过手机银行、网上银行等渠道进行跨境转账，服务支援个人对个人（P2P）、个人与企业（P2B、B2P）民生相关的跨境双向资金划转场景。资金实时到账，可向不同集团的银行、不同名的账户进行转账，且个人对个人转账豁免手续费。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "北向转账全天候运作，设每日及年度转账限额",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "其中，澳门客户由澳门转账至内地的“北向”场景，7x24全天候提供服务。每名用户透过每间参与银行每日累计转账上限为等值1万元人民币，每年上限为20万元人民币。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "操作要求方面，付款人需于澳门银行登记英文地址，收款人可透过内地银行账户号码或手机号码接收转账；如希望透过手机号码跨境收款，则收款人需先在内地银行开通有关功能。转账可以澳门元或人民币发起，而由于内地银行账户仅使用人民币结算，若以澳门元转账，系统会即时整合多间外汇报价行提供的汇率，自动向客户推荐最优惠汇率，让客户无需自行逐间比较价格或提前兑换，享受便捷、透明的跨境转账体验。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "南向转账朝七晚十一运作，纳个人年度购汇额度管理",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "至于内地客户由内地转账至澳门的“南向”场景，为配合内地金融系统的运作安排，服务时间为每日上午7时至晚上11时。转账额度纳入现行个人年度便利化外汇管理，每年上限为等值5万美元。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "操作要求方面，付款人需于内地银行登记英文姓名及地址，收款人如经澳门银行账户号码收款，或已曾登记使用手机号码及／或FPS ID作 “过数易”收款的服务，无需额外再作登记。付款人以人民币发起转账，可选择收款人接收人民币或澳门元。若选择澳门元，同样地，系统会推荐最优惠汇率，经付款人确认后，自动将相应金额存入指定账户。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "本地转账更完善，跨境汇款更便捷",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "金管局表示，“跨境支付通”与“过数易”人民币本地快速小额跨行转账服务的推出，标志着快速支付系统迈入协同发展的新阶段，两项服务在应用场景与功能上相得益彰。“过数易”人民币服务聚焦澳门本地跨行即时转账，满足日常小额支付、账单缴费及本地资金调拨需求；“跨境支付通”则打通跨境支付通道，具备双向流通、双币选择与智慧汇率匹配等特色，提升两地居民生活便利性，也为中小企业、跨境工作者及家庭提供更高效、灵活的资金管理渠道，进一步助力内地与澳门金融互联互通的深化落实。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "为协助公众了解服务内容，金管局将于下周一（2026年12月14日）推出 “跨境支付通”专题网页（https://www.amcm.gov.mo/zh-hant/news-notice/Special_Coverage/Payment-Connect/Payment-Connect-Introduction），供公众查阅服务的图文包、常见问题集，以及参与机构名单，客方亦可向参与机构查询其所提供的服务类别及其他详情。",
+          "sources": [
+            {
+              "name": "澳门金融管理局",
+              "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N26LKIa7bo",
+              "locator": "12 月 11 日 17:30 原件，含双向服务细则和图集"
+            }
+          ]
+        }
+      ],
+      "licenseName": "澳门特别行政区政府新闻局非商业原样转载条款",
+      "licenseEvidenceUrl": "https://www.gcs.gov.mo/terms/zh-hans",
+      "licenseEvidenceLocator": "使用条款「再发布及复制」。澳门金融管理局原稿原样收录，2026 年 12 月 12 日取得。",
+      "rightsReviewed": true
+    }
+  }
+}
