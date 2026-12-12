@@ -1332,7 +1332,7 @@ export function AihotPageReader({
             if (section.kind === 'reason') {
               return (
                 <Fragment key={skey}>
-                  <section className="aihot-reason-section aihot-inline-only">
+                  <section className={hasRightRail ? 'aihot-reason-section aihot-inline-only' : 'aihot-reason-section'}>
                     {section.heading && <div className="aihot-reason-heading">{section.heading}</div>}
                     <div className="aihot-reason-body">
                       <OrderedBodyBlocks

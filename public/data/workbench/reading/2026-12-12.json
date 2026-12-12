@@ -1554,6 +1554,308 @@
       "licenseEvidenceUrl": "https://www.gcs.gov.mo/terms/zh-hans",
       "licenseEvidenceLocator": "使用条款「再发布及复制」。澳门金融管理局原稿原样收录，2026 年 12 月 12 日取得。",
       "rightsReviewed": true
+    },
+    "554e8cb653ae7ca3": {
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "rightsReviewed": true,
+      "fullTextStatus": "complete",
+      "licenseEvidenceUrl": "https://www.senate.gov/general/privacy.htm",
+      "licenseName": "美国参议院公开信息转载许可",
+      "licenseEvidenceLocator": "参议院隐私政策第2条及第305号记名表决记录",
+      "byline": "美国参议院 · 立法信息系统",
+      "translationByline": "中文译编：晨间简报编辑部",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "表决事项：同意众议院对参议院 H.R. 1520 修正案提出的修正案。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "表决日期：美国东部时间2026年12月11日20时41分。动议获通过，赞成82票、反对14票。"
+        }
+      ],
+      "method": "editor-reviewed",
+      "title": "美国参议院通过临时拨款案，法案送交总统签署",
+      "guide": "美国参议院以82票赞成、14票反对同意众议院对临时拨款法案的修正案。两院已就同一文本完成表决。法案将多数联邦机构的拨款延至次年三月十九日，并为立法部门、军事建设和退伍军人事务提供全财年拨款。法案已送交总统签署。",
+      "guideSources": [
+        {
+          "name": "美国参议院",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+          "locator": "第305号记名表决，12月11日20:41（美国东部时间）表决，21:11更新记录",
+          "publishedAt": "2026-12-12T10:11:00+08:00"
+        },
+        {
+          "name": "美国参议院新闻席 · 12月11日会议记录",
+          "url": "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+          "locator": "最终表决为82比14，区别于85比14的结束辩论表决"
+        },
+        {
+          "name": "美国众议院拨款委员会 · 法案文本及拨款范围",
+          "url": "https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch",
+          "locator": "多数机构经费延至2027年3月19日"
+        },
+        {
+          "name": "路透社 · 参议院表决",
+          "url": "https://www.reuters.com/legal/government/us-senate-poised-pass-spending-bill-avert-government-shutdown-2026-12-11/",
+          "locator": "报道最终通过及交总统签署"
+        }
+      ],
+      "sourceName": "美国参议院",
+      "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+      "originalUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+      "publishedAt": "2026-12-12T10:11:00+08:00",
+      "inputHash": "34066ecfb1239de66f0c",
+      "readingKind": "授权中译",
+      "paragraphs": [
+        {
+          "text": "表决事项：同意众议院对参议院 H.R. 1520 修正案提出的修正案。",
+          "sources": [
+            {
+              "name": "美国参议院",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "第305号记名表决，12月11日20:41（美国东部时间）表决，21:11更新记录",
+              "publishedAt": "2026-12-12T10:11:00+08:00"
+            }
+          ]
+        },
+        {
+          "text": "表决日期：美国东部时间2026年12月11日20时41分。动议获通过，赞成82票、反对14票。",
+          "sources": [
+            {
+              "name": "美国参议院",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "第305号记名表决，12月11日20:41（美国东部时间）表决，21:11更新记录",
+              "publishedAt": "2026-12-12T10:11:00+08:00"
+            }
+          ]
+        }
+      ]
+    },
+    "413a2d9e4866ce20": {
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "rightsReviewed": true,
+      "fullTextStatus": "complete",
+      "licenseEvidenceUrl": "https://www.newyorkfed.org/privacy/termsofuse",
+      "licenseName": "纽约联储《使用条款》允许复制、再分发与制作衍生作品",
+      "licenseEvidenceLocator": "Permissible Use、Conditions、Use Restrictions；仅使用纽约联储自有月度操作表的当期计划项",
+      "byline": "© 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org.",
+      "translationByline": "中文译编：晨间简报编辑部",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Treasury Securities Operational Details"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "期间",
+            "拟操作金额"
+          ],
+          "rows": [
+            [
+              "2026年12月14日至2027年1月14日",
+              "纽约联储公开市场操作台计划在这个月度区间开展约124亿美元再投资购买，以及另外约100亿美元储备管理购买。"
+            ]
+          ]
+        }
+      ],
+      "method": "editor-reviewed",
+      "title": "纽约联储公布新一轮美国国债购买安排",
+      "guide": "纽约联储公开了12月14日至次年1月14日的国债操作计划，列出约一百二十四亿美元的再投资购买，以及约一百亿美元的储备管理购买。相关交易结果将按实际操作公布。",
+      "guideSources": [
+        {
+          "name": "纽约联邦储备银行",
+          "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+          "locator": "月度操作金额与结果表，新周期首行；路透带时报道确认公开时点上界",
+          "publishedAt": "2026-12-12T04:49:03+08:00"
+        },
+        {
+          "name": "纽约联储 · 暂定操作日程",
+          "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details#current-schedule",
+          "locator": "官方分次操作时间表"
+        },
+        {
+          "name": "路透社 · 公布后报道",
+          "url": "https://www.reuters.com/business/ny-fed-restart-reserve-management-purchases-2026-12-11/",
+          "locator": "纽约联储计划公布后于北京时间04:49首发"
+        }
+      ],
+      "sourceName": "纽约联邦储备银行",
+      "sourceUrl": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+      "originalUrl": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+      "publishedAt": "2026-12-12T04:49:03+08:00",
+      "inputHash": "4941f3f5d125377f4deb",
+      "readingKind": "授权中译",
+      "paragraphs": [
+        {
+          "text": "Treasury Securities Operational Details",
+          "sources": [
+            {
+              "name": "纽约联邦储备银行",
+              "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+              "locator": "月度操作金额与结果表，新周期首行；路透带时报道确认公开时点上界",
+              "publishedAt": "2026-12-12T04:49:03+08:00"
+            }
+          ]
+        }
+      ]
+    },
+    "1a6b30badb691c99": {
+      "bodyType": "brief",
+      "bodyProvider": "aihot",
+      "detailUrl": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d",
+      "aihotPage": {
+        "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra",
+        "byline": "OpenAI 官网动态",
+        "publishedAt": "2026-12-12T03:00:00+08:00",
+        "publicationText": "2026-12-12 03:00",
+        "publicationParts": [
+          {
+            "kind": "span",
+            "text": "OpenAI 官网动态 · "
+          },
+          {
+            "kind": "time",
+            "text": "2026-12-12 03:00"
+          }
+        ],
+        "source": {
+          "name": "OpenAI 官网动态",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        "sections": [
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "OpenAI 发布新旗舰模型 GPT-6.3 Astra，面向编码、视觉设计、专业工程等工作，在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 和 Claude Fable 5.2，且每任务成本约为 Fable 的十分之一。"
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文给出多项基准分数与每任务成本对比，读者可以据此评估它在编码、专业工作和音视频理解上的实际位置。"
+              }
+            ]
+          },
+          {
+            "kind": "source",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "url": "https://openai.com/index/introducing-gpt-6-3-astra/#visual-and-audio-intelligence",
+                    "children": [
+                      {
+                        "text": "OpenAI · 音视频演示"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/aa1b62eb-52d1-49a4-b9d2-b2fff24cc72c.586f05b4.jpg",
+                    "children": [
+                      {
+                        "text": "OpenAI · 视频演示原图"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/tennis-rally.e656b2fd.mp4",
+                    "children": [
+                      {
+                        "text": "OpenAI · 网球轨迹演示原视频"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/aa1b62eb-52d1-49a4-b9d2-b2fff24cc72c.ec1f09a0.mp4",
+                    "children": [
+                      {
+                        "text": "OpenAI · 视频创作演示原视频"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "rightsReviewed": true,
+      "reason": "原文给出多项基准分数与每任务成本对比，读者可以据此评估它在编码、专业工作和音视频理解上的实际位置。",
+      "byline": "OpenAI",
+      "guideByline": "AIHOT · AI 导读",
+      "readingKind": "AI 导读",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable",
+      "fullTextReason": "AIHOT、OpenAI 原详情保留正文、图注与演示。本站刊登获准复用的 AIHOT 导读，并提供原件入口。",
+      "method": "editor-reviewed",
+      "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra",
+      "guide": "OpenAI 发布新旗舰模型 GPT-6.3 Astra，面向编码、视觉设计、专业工程等工作，在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 和 Claude Fable 5.2，且每任务成本约为 Fable 的十分之一。",
+      "guideSources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "locator": "官方公告首段及定价与可用性；AIHOT 详情标注北京时间03:00",
+          "publishedAt": "2026-12-12T03:00:00+08:00"
+        }
+      ],
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "publishedAt": "2026-12-12T03:00:00+08:00",
+      "inputHash": "6d35bb0b1862d8223e78",
+      "guideLinks": [
+        {
+          "text": "AIHOT · 原题、导读、推荐理由和既有中译",
+          "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d"
+        },
+        {
+          "text": "OpenAI · 音视频演示",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/#visual-and-audio-intelligence"
+        },
+        {
+          "text": "OpenAI · 视频演示原图",
+          "url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/aa1b62eb-52d1-49a4-b9d2-b2fff24cc72c.586f05b4.jpg"
+        },
+        {
+          "text": "OpenAI · 网球轨迹演示原视频",
+          "url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/tennis-rally.e656b2fd.mp4"
+        },
+        {
+          "text": "OpenAI · 视频创作演示原视频",
+          "url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/aa1b62eb-52d1-49a4-b9d2-b2fff24cc72c.ec1f09a0.mp4"
+        }
+      ],
+      "paragraphs": []
     }
   }
 }

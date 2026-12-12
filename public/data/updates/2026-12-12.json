@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-12",
+  "updatedAt": "2026-12-12T13:00+08:00",
+  "events": [
+    {
+      "id": "554e8cb653ae7ca3",
+      "title": "美国参议院通过临时拨款案，法案送交总统签署",
+      "topic": "财经",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-12T10:11:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.75,
+      "importance": 4,
+      "summary": "美国参议院以82票赞成、14票反对同意众议院对临时拨款法案的修正案。两院已就同一文本完成表决。法案将多数联邦机构的拨款延至次年三月十九日，并为立法部门、军事建设和退伍军人事务提供全财年拨款。法案已送交总统签署。",
+      "authority": {
+        "label": "美国参议院 · 公开原件",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+        "keyword": "第305号记名表决，12月11日20:41（美国东部时间）表决，21:11更新记录"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "required": false,
+        "reason": "核准独立一手原件和实际公开时点"
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-12T13:00+08:00",
+      "eventId": "554e8cb653ae7ca3",
+      "sources": [
+        {
+          "label": "美国参议院",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+          "angle": "第305号记名表决，12月11日20:41（美国东部时间）表决，21:11更新记录",
+          "publishedAt": "2026-12-12T10:11:00+08:00"
+        },
+        {
+          "label": "美国参议院新闻席 · 12月11日会议记录",
+          "url": "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+          "angle": "最终表决为82比14，区别于85比14的结束辩论表决"
+        },
+        {
+          "label": "路透社 · 参议院表决",
+          "url": "https://www.reuters.com/legal/government/us-senate-poised-pass-spending-bill-avert-government-shutdown-2026-12-11/",
+          "angle": "报道最终通过及交总统签署"
+        }
+      ],
+      "relatedEvents": [
+        {
+          "id": "72c59fa7ed16728e",
+          "title": "美国众议院通过临时拨款案，文本仍待参议院审议",
+          "date": "2026-12-10"
+        }
+      ],
+      "issueDate": "2026-12-12",
+      "updateKind": "development"
+    },
+    {
+      "id": "413a2d9e4866ce20",
+      "title": "纽约联储公布新一轮美国国债购买安排",
+      "topic": "财经",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-12T04:49:03+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.5,
+      "importance": 4,
+      "summary": "纽约联储公开了12月14日至次年1月14日的国债操作计划，列出约一百二十四亿美元的再投资购买，以及约一百亿美元的储备管理购买。相关交易结果将按实际操作公布。",
+      "authority": {
+        "label": "纽约联邦储备银行 · 公开原件",
+        "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+        "keyword": "月度操作金额与结果表，新周期首行；路透带时报道确认公开时点上界"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "required": false,
+        "reason": "核准独立一手原件和实际公开时点"
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-12T13:00+08:00",
+      "eventId": "413a2d9e4866ce20",
+      "sources": [
+        {
+          "label": "纽约联邦储备银行",
+          "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+          "angle": "月度操作金额与结果表，新周期首行；路透带时报道确认公开时点上界",
+          "publishedAt": "2026-12-12T04:49:03+08:00"
+        },
+        {
+          "label": "纽约联储 · 暂定操作日程",
+          "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details#current-schedule",
+          "angle": "官方分次操作时间表"
+        },
+        {
+          "label": "路透社 · 公布后报道",
+          "url": "https://www.reuters.com/business/ny-fed-restart-reserve-management-purchases-2026-12-11/",
+          "angle": "纽约联储计划公布后于北京时间04:49首发"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-12",
+      "updateKind": "breaking"
+    },
+    {
+      "id": "1a6b30badb691c99",
+      "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra",
+      "topic": "AI",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-12T03:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 5.0,
+      "importance": 4,
+      "summary": "OpenAI 发布新旗舰模型 GPT-6.3 Astra，面向编码、视觉设计、专业工程等工作，在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 和 Claude Fable 5.2，且每任务成本约为 Fable 的十分之一。",
+      "authority": {
+        "label": "OpenAI · 公开原件",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "keyword": "官方公告首段及定价与可用性；AIHOT 详情标注北京时间03:00"
+      },
+      "timeline": [],
+      "section": "B1",
+      "newsJudgment": {
+        "kind": "flagship-release",
+        "impact": 4,
+        "required": true,
+        "reason": "核准独立一手原件和实际公开时点",
+        "series": "gpt6.3astra"
+      },
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "angle": "官方公告首段及定价与可用性；AIHOT 详情标注北京时间03:00",
+          "publishedAt": "2026-12-12T03:00:00+08:00"
+        },
+        {
+          "label": "AIHOT · 原题、导读、推荐理由和既有中译",
+          "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d",
+          "angle": "AIHOT 原详情",
+          "publishedAt": "2026-12-12T03:00:00+08:00"
+        },
+        {
+          "label": "OpenAI · 音视频演示",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/#visual-and-audio-intelligence",
+          "angle": "原站演示及图注"
+        }
+      ],
+      "curation": {
+        "label": "AIHOT · 官方原文条目",
+        "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d",
+        "angle": "原题、导读、推荐理由和现有中译",
+        "score": 86
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-12T13:00+08:00",
+      "eventId": "1a6b30badb691c99",
+      "relatedEvents": [],
+      "issueDate": "2026-12-12",
+      "updateKind": "breaking",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-12",
+          "text": "当日公开报道：OpenAI 发布旗舰模型 GPT-6.3 Astra",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "locator": "官方公告首段及定价与可用性；AIHOT 详情标注北京时间03:00",
+          "kind": "development"
+        }
+      ]
+    }
+  ],
+  "sourceAdditions": {}
+}
