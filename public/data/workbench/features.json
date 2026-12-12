@@ -3440,7 +3440,7 @@
       "origin": "aihot",
       "overview": "阿里巴巴 12 月 8 日推出视频生成模型 HappyWan，称单次原生生成最长 45 秒、最多接收 70 个参考素材（50 张图片、10 个视频、10 个音频）。IT之家报道称其 API 价格最低每秒 0.3 元，45 秒成片约 13.5 元起，并已在官网、千问 AI 平台、千问办公、千问 App、LibTV 及 Flova 上线；HappyWan 官方另称其已登陆 Flova AI 和 NadouPro。\n\n千问创作称在 PC 端和千问 App 上线 HappyWan，支持 2–45 秒自定义时长和按时间戳修改指定片段的人物、动作或台词；其早先称“即将开启首次生成免会员”，随后改称使用 HappyWan 模型视频生成首次免费。昆仑万维 SkyProduction 天工工作台称与阿里联合独家首发接入，首发价格低至 0.03 元/秒。\n\nfal 称已通过 API 向开发者和工作室开放，模型路径为 alibaba/happy-wan，提供文生视频、图生视频、参考生视频、视频编辑、视频延长五类端点。fal 随后上线 HappyWan Prime，称其具备 HappyWan 全部电影级能力、生成速度更快，本周在 fal 享 50% 折扣；fal 又宣布接下来一周向所有人免费开放 HappyWan 生成。此前 fal 曾称 HappyWan 上线首周所有 fal 用户享 50% 折扣。",
       "publishedAt": "2026-12-05T20:35:10Z",
-      "readerObservedAt": 1796785386.49898,
+      "readerObservedAt": 1797052145.0,
       "readerSourceVersion": "93e2214b38c57849f04a593a33cd607ddcc5a0e37e1a662fdd98a67d78876b7f",
       "reason": "",
       "related": [
@@ -4320,7 +4320,6 @@
           "newParticipants6h": 0,
           "observationComplete": true,
           "participants48h": 27,
-          "rank": 4,
           "recentReports24h": 4
         }
       },
@@ -17152,6 +17151,7 @@
       "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
       "overview": "《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化收入约为 500 亿美元，低于其内部预期。后续报道聚焦企业产品等业务的季度目标。\n\n年化收入和季度实际收入是不同口径。下文保留相关报道，数据为媒体引述的内部估计。",
       "publishedAt": "2026-12-04T03:13:08.437Z",
+      "readerObservedAt": 1797052086.0,
       "readerSourceVersion": "bd3e2388975fb16e49f83f61ebe58e689be6a2b2506ac4d373934737e302bfae",
       "reportCount": 7,
       "sourceCount": 4,
