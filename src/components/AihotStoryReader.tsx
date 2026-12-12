@@ -554,6 +554,9 @@ export function AihotStoryReader({
   const storyOriginHref =
     safeLink(originalUrl) || `https://aihot.news/story/${encodeURIComponent(story.publicId)}`;
 
+  const storyOriginHost = new URL(storyOriginHref).hostname;
+  const storyOriginIsAihot = storyOriginHost === 'aihot.news' || storyOriginHost === 'www.aihot.news';
+
   const hasOfficialReports = Boolean(story.officialReports && story.officialReports.length > 0);
   const hasTopics = Boolean(story.topics && story.topics.length > 0);
   const hasAsideContent = Boolean(hasWhyHot || hasOfficialReports || hasTopics);
@@ -632,7 +635,7 @@ export function AihotStoryReader({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-medium text-[var(--aihot-accent)] hover:underline"
               >
-                <span>AIHOT 原专题</span>
+                <span>{storyOriginIsAihot ? 'AIHOT 原专题' : '查看原文'}</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
