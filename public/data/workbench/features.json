@@ -16042,11 +16042,11 @@
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
       "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "overview": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。\n\nOpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。\n\nCognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。\n\nPerplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。\n\nOpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。\n\nArena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
+      "overview": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。\n\nOpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。\n\nCognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。\n\nPerplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。\n\nOpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。\n\nArena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。\n\nMarkTechPost 后续报道核对了 OpenAI 发布表格中的 Terminal-Bench 4.1 成绩 67.3%，并指出 API 定价沿用前代。",
       "publishedAt": "2026-12-10T16:00:00.000Z",
       "readerSourceVersion": "0f93aae698e5839c186543b2303200cdd20c0ab157679a1b8b11c1d2f436ba49",
-      "reportCount": 9,
-      "sourceCount": 9,
+      "reportCount": 10,
+      "sourceCount": 10,
       "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "sources": [
         {
@@ -16230,7 +16230,7 @@
           {
             "factId": "mz54uur4c8h4i2f5qi6j6zn5d",
             "firstReportAt": "2026-12-11T19:00:00.000Z",
-            "reportCount": 1,
+            "reportCount": 2,
             "representative": {
               "id": "mz54uur4c8h4i2f5qi6j6zn5d",
               "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
@@ -16262,7 +16262,24 @@
             "title": "Artificial Analysis 公布 GPT-6.3 Astra 独立成本与能力测试"
           }
         ],
-        "digest": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。\n\nOpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。\n\nCognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。\n\nPerplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。\n\nOpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。\n\nArena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
+        "digest": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。\n\nOpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。\n\nCognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。\n\nPerplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。\n\nOpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。\n\nArena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。\n\nMarkTechPost 后续报道核对了 OpenAI 发布表格中的 Terminal-Bench 4.1 成绩 67.3%，并指出 API 定价沿用前代。",
+        "digestInline": [
+          {
+            "text": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。\n\nOpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。\n\nCognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。\n\nPerplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。\n\nOpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。\n\nArena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。"
+          },
+          {
+            "text": "\n\nMarkTechPost 后续报道核对了 OpenAI 发布表格中的 Terminal-Bench 4.1 成绩 67.3%，并指出 API 定价沿用前代。\n"
+          },
+          {
+            "children": [
+              {
+                "text": "MarkTechPost 报道"
+              }
+            ],
+            "tag": "a",
+            "url": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/"
+          }
+        ],
         "firstReportAt": "2026-12-10T16:00:00.000Z",
         "heat": [],
         "latest": "Arena 估算 GPT-6.3 Astra 在 200 美元 Pro 套餐内每月可做约 2,650 个任务",
@@ -16273,10 +16290,22 @@
         "officialReports": [],
         "publicId": "efef26d9-76ad-48e2-970d-ed4dd1b520d2",
         "related": [],
-        "reportCount": 9,
-        "sourceCount": 9,
+        "reportCount": 10,
+        "sourceCount": 10,
         "status": "active",
         "timeline": [
+          {
+            "id": "qmkkrlr6gnhhqguil1f68dxbd",
+            "originalUrl": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/",
+            "publishedAt": "2026-12-13T03:17:46.000Z",
+            "selected": true,
+            "source": {
+              "name": "MarkTechPost（RSS）"
+            },
+            "sourceLinkOnly": true,
+            "summary": "MarkTechPost 后续报道核对了 OpenAI 发布表格中的 Terminal-Bench 4.1 成绩 67.3%，并指出 API 定价沿用前代。",
+            "title": "MarkTechPost 补充核对 GPT-6.3 Astra 基准与 API 价格"
+          },
           {
             "discoveredAt": "2026-12-12T23:07:24.551Z",
             "id": "z07oejd83rtsyq20gvv6cen7c",
@@ -16401,6 +16430,14 @@
             {
               "name": "AIHOT",
               "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d"
+            },
+            {
+              "name": "MarkTechPost",
+              "url": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/"
+            },
+            {
+              "name": "AIHOT 后续报道",
+              "url": "https://aihot.news/items/qmkkrlr6gnhhqguil1f68dxbd"
             }
           ],
           "summary": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。",
@@ -17040,7 +17077,7 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 6,
+      "hotRank": 7,
       "id": "aihot-290719e6-e4be-43b9-a355-fff1e957bf5b",
       "origin": "aihot",
       "originalUrl": "https://x.com/rohanpaul_ai/status/2131446683146047812",
@@ -17187,7 +17224,6 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 8,
       "id": "aihot-0cf0f02a-0464-43db-b253-ed1878937b74",
       "origin": "aihot",
       "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini/",
@@ -17578,7 +17614,7 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 7,
+      "hotRank": 10,
       "id": "aihot-35ccf47c-0618-48fd-98a5-143cf9655609",
       "origin": "aihot",
       "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
@@ -21072,10 +21108,10 @@
       "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
       "origin": "aihot",
       "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
-      "overview": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。\n\n关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+      "overview": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。\n\n关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。\n\n作者分享了一套长任务自检提示词。开始前先约定验收和终止条件，过程中按约定回查，交付时附自检结果。",
       "publishedAt": "2026-12-11T19:15:05.000Z",
-      "reportCount": 2,
-      "sourceCount": 2,
+      "reportCount": 3,
+      "sourceCount": 3,
       "sourceUrl": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48",
       "sources": [
         {
@@ -21124,6 +21160,24 @@
             "title": "后续说明补充 Codex 持久模式的开启与用量规则"
           },
           {
+            "factId": "l838nwkh4c0nd0x9o15ws8vl4",
+            "firstReportAt": "2026-12-12T03:26:19.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "l838nwkh4c0nd0x9o15ws8vl4",
+              "originalUrl": "https://x.com/aiwarts/status/2131591452425912595",
+              "publishedAt": "2026-12-12T03:26:19.000Z",
+              "selected": true,
+              "source": {
+                "name": "X：卡尔的 AI 沃茨 (@aiwarts)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "作者分享了一套长任务自检提示词。开始前先约定验收和终止条件，过程中按约定回查，交付时附自检结果。",
+              "title": "社区作者分享持久模式的任务自检方法"
+            },
+            "title": "社区作者分享持久模式的任务自检方法"
+          },
+          {
             "factId": "fpCe6p7avAYk",
             "firstReportAt": "2026-12-11T19:15:05.000Z",
             "reportCount": 1,
@@ -21143,7 +21197,7 @@
             "title": "OpenAI 为 Codex 和 Responses API 推出持久模式"
           }
         ],
-        "digest": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。\n\n关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+        "digest": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。\n\n关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。\n\n作者分享了一套长任务自检提示词。开始前先约定验收和终止条件，过程中按约定回查，交付时附自检结果。",
         "digestInline": [
           {
             "text": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。\n\n关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。"
@@ -21159,6 +21213,18 @@
             ],
             "tag": "a",
             "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+          },
+          {
+            "text": "\n\n作者分享了一套长任务自检提示词。开始前先约定验收和终止条件，过程中按约定回查，交付时附自检结果。\n"
+          },
+          {
+            "children": [
+              {
+                "text": "卡尔的 AI 沃茨原帖"
+              }
+            ],
+            "tag": "a",
+            "url": "https://x.com/aiwarts/status/2131591452425912595"
           }
         ],
         "firstReportAt": "2026-12-11T19:15:05.000Z",
@@ -21171,8 +21237,8 @@
         "officialReports": [],
         "publicId": "040b5471-9087-45d7-8935-02cf17058a48",
         "related": [],
-        "reportCount": 2,
-        "sourceCount": 2,
+        "reportCount": 3,
+        "sourceCount": 3,
         "status": "active",
         "timeline": [
           {
@@ -21186,6 +21252,18 @@
             "sourceLinkOnly": true,
             "summary": "关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
             "title": "后续说明补充 Codex 持久模式的开启与用量规则"
+          },
+          {
+            "id": "l838nwkh4c0nd0x9o15ws8vl4",
+            "originalUrl": "https://x.com/aiwarts/status/2131591452425912595",
+            "publishedAt": "2026-12-12T03:26:19.000Z",
+            "selected": true,
+            "source": {
+              "name": "X：卡尔的 AI 沃茨 (@aiwarts)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "作者分享了一套长任务自检提示词。开始前先约定验收和终止条件，过程中按约定回查，交付时附自检结果。",
+            "title": "社区作者分享持久模式的任务自检方法"
           },
           {
             "discoveredAt": "2026-12-11T19:44:05.677Z",
@@ -21221,6 +21299,18 @@
           ],
           "summary": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。",
           "title": "OpenAI 为 Codex 和 Responses API 推出持久模式"
+        },
+        {
+          "at": "2026-12-12T03:26:19.000Z",
+          "sourceUrl": "https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4",
+          "sources": [
+            {
+              "name": "X：卡尔的 AI 沃茨 (@aiwarts)",
+              "url": "https://x.com/aiwarts/status/2131591452425912595"
+            }
+          ],
+          "summary": "作者分享了一套长任务自检提示词。开始前先约定验收和终止条件，过程中按约定回查，交付时附自检结果。",
+          "title": "社区作者分享持久模式的任务自检方法"
         },
         {
           "at": "2026-12-13T00:22:09.130Z",
@@ -21871,6 +21961,564 @@
       ],
       "title": "OpenRouter 演示三模型分工搭建落地页",
       "updatedAt": "2026-12-11T15:23:49.790Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/a7aaa8b2-7a88-4da1-976f-274d0625368f"
+      },
+      "category": "时政",
+      "format": "event",
+      "id": "aihot-a7aaa8b2-7a88-4da1-976f-274d0625368f",
+      "origin": "aihot",
+      "originalUrl": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "overview": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+      "publishedAt": "2026-12-11T11:20:28.000Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/a7aaa8b2-7a88-4da1-976f-274d0625368f",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/a7aaa8b2-7a88-4da1-976f-274d0625368f"
+        },
+        {
+          "name": "美国政府出版局 · H.R. 11301 法案原文",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/html/BILLS-119hr11301ih.htm"
+        },
+        {
+          "name": "Hacker News：AI 热帖",
+          "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "gkyu5n5hwe0sbm5898anbirw8",
+            "firstReportAt": "2026-12-11T11:20:28.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "gkyu5n5hwe0sbm5898anbirw8",
+              "originalUrl": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+              "publishedAt": "2026-12-11T11:20:28.000Z",
+              "selected": true,
+              "source": {
+                "name": "Hacker News：AI 热帖"
+              },
+              "sourceLinkOnly": true,
+              "summary": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+              "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+            },
+            "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+          }
+        ],
+        "digest": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+        "digestInline": [
+          {
+            "text": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。"
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "children": [
+              {
+                "text": "美国政府出版局 · H.R. 11301 法案原文"
+              }
+            ],
+            "tag": "a",
+            "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/html/BILLS-119hr11301ih.htm"
+          }
+        ],
+        "firstReportAt": "2026-12-11T11:20:28.000Z",
+        "heat": [],
+        "latest": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记",
+        "latestAt": "2026-12-11T11:20:28.000Z",
+        "latestReport": {
+          "id": "gkyu5n5hwe0sbm5898anbirw8"
+        },
+        "officialReports": [],
+        "publicId": "a7aaa8b2-7a88-4da1-976f-274d0625368f",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "gkyu5n5hwe0sbm5898anbirw8",
+            "originalUrl": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+            "publishedAt": "2026-12-11T11:20:28.000Z",
+            "selected": true,
+            "source": {
+              "name": "Hacker News：AI 热帖"
+            },
+            "sourceLinkOnly": true,
+            "summary": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+            "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+          }
+        ],
+        "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记",
+        "topics": [
+          {
+            "name": "政策监管",
+            "slug": "policy"
+          }
+        ]
+      },
+      "summary": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+      "timeline": [
+        {
+          "at": "2026-12-11T11:20:28.000Z",
+          "sourceUrl": "https://aihot.news/items/gkyu5n5hwe0sbm5898anbirw8",
+          "sources": [
+            {
+              "name": "Hacker News：AI 热帖",
+              "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
+            },
+            {
+              "name": "美国政府出版局 · H.R. 11301 法案原文",
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/html/BILLS-119hr11301ih.htm"
+            }
+          ],
+          "summary": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+          "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+        }
+      ],
+      "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记",
+      "updatedAt": "2026-12-11T11:20:28.000Z"
+    },
+    {
+      "aihotPage": {
+        "byline": "Hacker News：AI 热帖",
+        "publishedAt": "2026-12-11T11:20:28.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。"
+              },
+              {
+                "inline": [
+                  {
+                    "children": [
+                      {
+                        "text": "美国政府出版局 · H.R. 11301 法案原文"
+                      }
+                    ],
+                    "tag": "a",
+                    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/html/BILLS-119hr11301ih.htm"
+                  }
+                ],
+                "kind": "paragraph",
+                "text": "美国政府出版局 · H.R. 11301 法案原文"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          }
+        ],
+        "source": {
+          "name": "Hacker News：AI 热帖",
+          "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
+        },
+        "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/gkyu5n5hwe0sbm5898anbirw8"
+      },
+      "byline": "Hacker News：AI 热帖",
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/gkyu5n5hwe0sbm5898anbirw8",
+      "format": "article",
+      "fullTextReason": "正文请见原发布方。",
+      "fullTextStatus": "unavailable",
+      "guide": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+      "id": "aihot-item-gkyu5n5hwe0sbm5898anbirw8",
+      "origin": "aihot",
+      "originalUrl": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "overview": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+      "publishedAt": "2026-12-11T11:20:28.000Z",
+      "readingKind": "aihot-guide",
+      "relatedStory": {
+        "id": "aihot-a7aaa8b2-7a88-4da1-976f-274d0625368f",
+        "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记",
+        "url": "https://aihot.news/story/a7aaa8b2-7a88-4da1-976f-274d0625368f"
+      },
+      "score": 77,
+      "sourceName": "Hacker News：AI 热帖",
+      "sourceUrl": "https://aihot.news/items/gkyu5n5hwe0sbm5898anbirw8",
+      "sources": [
+        {
+          "name": "Hacker News：AI 热帖",
+          "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
+        },
+        {
+          "name": "美国政府出版局 · H.R. 11301 法案原文",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/html/BILLS-119hr11301ih.htm"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/gkyu5n5hwe0sbm5898anbirw8"
+        }
+      ],
+      "summary": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-11T13:33:46.754Z",
+      "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记",
+      "updatedAt": "2026-12-11T13:33:46.754Z",
+      "upstreamCategory": "industry"
+    },
+    {
+      "aihotPage": {
+        "byline": "X：卡尔的 AI 沃茨 (@aiwarts)",
+        "publishedAt": "2026-12-12T03:26:19.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "作者为 GPT-6.3 Astra Persistent Mode（持久模式）编写了一个新提示语，加入执行过程中自我打分和自我修正的逻辑。提示词要求模型开工前复述理解并确认红线、及格线和止损线，之后进入自我打回循环，逐项核查未通过就改到通过，最终按成品、自检证据和待人工复核事项三部分交卷。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "作者为 GPT-6.3 Astra 持久模式手搓了一份完整提示词，把自我打分、返工止损和红线确认写成可复用的流程。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "X：卡尔的 AI 沃茨 (@aiwarts)",
+          "url": "https://x.com/aiwarts/status/2131591452425912595"
+        },
+        "title": "作者为 GPT-6.3 Astra 持久模式手搓自我打分提示语"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4"
+      },
+      "byline": "X：卡尔的 AI 沃茨 (@aiwarts)",
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4",
+      "format": "article",
+      "fullTextReason": "正文请见原发布方。",
+      "fullTextStatus": "unavailable",
+      "guide": "作者为 GPT-6.3 Astra Persistent Mode（持久模式）编写了一个新提示语，加入执行过程中自我打分和自我修正的逻辑。提示词要求模型开工前复述理解并确认红线、及格线和止损线，之后进入自我打回循环，逐项核查未通过就改到通过，最终按成品、自检证据和待人工复核事项三部分交卷。",
+      "id": "aihot-item-l838nwkh4c0nd0x9o15ws8vl4",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/aiwarts/status/2131591452425912595",
+      "overview": "作者为 GPT-6.3 Astra Persistent Mode（持久模式）编写了一个新提示语，加入执行过程中自我打分和自我修正的逻辑。提示词要求模型开工前复述理解并确认红线、及格线和止损线，之后进入自我打回循环，逐项核查未通过就改到通过，最终按成品、自检证据和待人工复核事项三部分交卷。",
+      "publishedAt": "2026-12-12T03:26:19.000Z",
+      "readingKind": "aihot-guide",
+      "reason": "作者为 GPT-6.3 Astra 持久模式手搓了一份完整提示词，把自我打分、返工止损和红线确认写成可复用的流程。",
+      "relatedStory": {
+        "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
+        "title": "OpenAI 为 Codex 与 API 推出持久模式",
+        "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
+      },
+      "score": 79,
+      "sourceName": "X：卡尔的 AI 沃茨 (@aiwarts)",
+      "sourceUrl": "https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4",
+      "sources": [
+        {
+          "name": "X：卡尔的 AI 沃茨 (@aiwarts)",
+          "url": "https://x.com/aiwarts/status/2131591452425912595"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4"
+        }
+      ],
+      "summary": "作者为 GPT-6.3 Astra Persistent Mode（持久模式）编写了一个新提示语，加入执行过程中自我打分和自我修正的逻辑。提示词要求模型开工前复述理解并确认红线、及格线和止损线，之后进入自我打回循环，逐项核查未通过就改到通过，最终按成品、自检证据和待人工复核事项三部分交卷。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-12T03:27:07.201Z",
+      "title": "作者为 GPT-6.3 Astra 持久模式手搓自我打分提示语",
+      "updatedAt": "2026-12-12T03:27:07.201Z",
+      "upstreamCategory": "tip"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/041/188.htm",
+      "overview": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+      "publishedAt": "2026-12-13T08:04:52.000Z",
+      "reportCount": 2,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23"
+        },
+        {
+          "name": "MiniMax M Plan 官方页面",
+          "url": "https://www.minimax.io/m-plan"
+        },
+        {
+          "name": "公众号：MiniMax（稀宇科技）",
+          "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/188.htm"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "l7pxyzlqc1vmk1o5cg1k28726",
+            "firstReportAt": "2026-12-13T08:34:13.747Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "l7pxyzlqc1vmk1o5cg1k28726",
+              "originalUrl": "https://www.ithome.com/1/041/188.htm",
+              "publishedAt": "2026-12-13T08:34:13.747Z",
+              "selected": false,
+              "source": {
+                "name": "IT之家·人工智能"
+              },
+              "sourceLinkOnly": true,
+              "summary": "IT之家报道，MiniMax 还披露 Flash 的 API 刊例价与 DeepSeek 一致，M Plan 本身另有用量倍率。",
+              "title": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项"
+            },
+            "title": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项"
+          },
+          {
+            "factId": "t0i4rklhnfc5a76wn7tatqiwh",
+            "firstReportAt": "2026-12-13T08:04:52.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "t0i4rklhnfc5a76wn7tatqiwh",
+              "originalUrl": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+              "publishedAt": "2026-12-13T08:04:52.000Z",
+              "selected": false,
+              "source": {
+                "name": "公众号：MiniMax（稀宇科技）"
+              },
+              "sourceLinkOnly": true,
+              "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+              "title": "MiniMax 向 M Plan 全档位开放 DeepSeek V4.1 Flash"
+            },
+            "title": "MiniMax 向 M Plan 全档位开放 DeepSeek V4.1 Flash"
+          }
+        ],
+        "digest": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+        "digestInline": [
+          {
+            "text": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。"
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "children": [
+              {
+                "text": "MiniMax M Plan 官方页面"
+              }
+            ],
+            "tag": "a",
+            "url": "https://www.minimax.io/m-plan"
+          }
+        ],
+        "firstReportAt": "2026-12-13T08:04:52.000Z",
+        "heat": [],
+        "latest": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项",
+        "latestAt": "2026-12-13T08:34:13.747Z",
+        "latestReport": {
+          "id": "l7pxyzlqc1vmk1o5cg1k28726"
+        },
+        "officialReports": [],
+        "publicId": "3e5bd73f-696c-416f-a62a-3b81635c1b23",
+        "related": [],
+        "reportCount": 2,
+        "sourceCount": 2,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "l7pxyzlqc1vmk1o5cg1k28726",
+            "originalUrl": "https://www.ithome.com/1/041/188.htm",
+            "publishedAt": "2026-12-13T08:34:13.747Z",
+            "selected": false,
+            "source": {
+              "name": "IT之家·人工智能"
+            },
+            "sourceLinkOnly": true,
+            "summary": "IT之家报道，MiniMax 还披露 Flash 的 API 刊例价与 DeepSeek 一致，M Plan 本身另有用量倍率。",
+            "title": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项"
+          },
+          {
+            "id": "t0i4rklhnfc5a76wn7tatqiwh",
+            "originalUrl": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+            "publishedAt": "2026-12-13T08:04:52.000Z",
+            "selected": false,
+            "source": {
+              "name": "公众号：MiniMax（稀宇科技）"
+            },
+            "sourceLinkOnly": true,
+            "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+            "title": "MiniMax 向 M Plan 全档位开放 DeepSeek V4.1 Flash"
+          }
+        ],
+        "title": "MiniMax M Plan 订阅接入 DeepSeek Flash",
+        "topics": [
+          {
+            "name": "MiniMax",
+            "slug": "minimax"
+          }
+        ]
+      },
+      "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+      "timeline": [
+        {
+          "at": "2026-12-13T08:04:52.000Z",
+          "sourceUrl": "https://aihot.news/items/t0i4rklhnfc5a76wn7tatqiwh",
+          "sources": [
+            {
+              "name": "公众号：MiniMax（稀宇科技）",
+              "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw"
+            },
+            {
+              "name": "MiniMax M Plan 官方页面",
+              "url": "https://www.minimax.io/m-plan"
+            }
+          ],
+          "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+          "title": "MiniMax 向 M Plan 全档位开放 DeepSeek V4.1 Flash"
+        },
+        {
+          "at": "2026-12-13T08:34:13.747Z",
+          "sourceUrl": "https://aihot.news/items/l7pxyzlqc1vmk1o5cg1k28726",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/188.htm"
+            },
+            {
+              "name": "MiniMax M Plan 官方页面",
+              "url": "https://www.minimax.io/m-plan"
+            }
+          ],
+          "summary": "IT之家报道，MiniMax 还披露 Flash 的 API 刊例价与 DeepSeek 一致，M Plan 本身另有用量倍率。",
+          "title": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项"
+        }
+      ],
+      "title": "MiniMax M Plan 订阅接入 DeepSeek Flash",
+      "updatedAt": "2026-12-13T08:34:13.747Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/041/165.htm",
+      "overview": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+      "publishedAt": "2026-12-13T07:06:11.360Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/165.htm"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "yxz80o5pk64168tswuvhie2uy",
+            "firstReportAt": "2026-12-13T07:06:11.360Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "yxz80o5pk64168tswuvhie2uy",
+              "originalUrl": "https://www.ithome.com/1/041/165.htm",
+              "publishedAt": "2026-12-13T07:06:11.360Z",
+              "selected": false,
+              "source": {
+                "name": "IT之家·人工智能"
+              },
+              "sourceLinkOnly": true,
+              "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+              "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+            },
+            "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+          }
+        ],
+        "digest": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+        "digestInline": [
+          {
+            "text": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。"
+          }
+        ],
+        "firstReportAt": "2026-12-13T07:06:11.360Z",
+        "heat": [],
+        "latest": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时",
+        "latestAt": "2026-12-13T07:06:11.360Z",
+        "latestReport": {
+          "id": "yxz80o5pk64168tswuvhie2uy"
+        },
+        "officialReports": [],
+        "publicId": "a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "yxz80o5pk64168tswuvhie2uy",
+            "originalUrl": "https://www.ithome.com/1/041/165.htm",
+            "publishedAt": "2026-12-13T07:06:11.360Z",
+            "selected": false,
+            "source": {
+              "name": "IT之家·人工智能"
+            },
+            "sourceLinkOnly": true,
+            "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+            "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+          }
+        ],
+        "title": "傅盛分享用 GPT-6.3 制作《王者荣耀》网页原型的体验",
+        "topics": []
+      },
+      "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+      "timeline": [
+        {
+          "at": "2026-12-13T07:06:11.360Z",
+          "sourceUrl": "https://aihot.news/items/yxz80o5pk64168tswuvhie2uy",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/165.htm"
+            }
+          ],
+          "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+          "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+        }
+      ],
+      "title": "傅盛分享用 GPT-6.3 制作《王者荣耀》网页原型的体验",
+      "updatedAt": "2026-12-13T07:06:11.360Z"
     }
   ],
   "hotEvents": [
@@ -21881,15 +22529,15 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 388,
+      "heat": 360,
       "hotRank": 1,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
       "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "publishedAt": "2026-12-10T16:00:00.000Z",
       "readerSourceVersion": "0f93aae698e5839c186543b2303200cdd20c0ab157679a1b8b11c1d2f436ba49",
-      "reportCount": 9,
-      "sourceCount": 9,
+      "reportCount": 10,
+      "sourceCount": 10,
       "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "sources": [
         {
@@ -21956,7 +22604,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 70,
+      "heat": 90,
       "hotRank": 2,
       "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
       "origin": "aihot",
@@ -22098,14 +22746,14 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 68,
+      "heat": 60,
       "hotRank": 3,
       "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
       "origin": "aihot",
       "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
       "publishedAt": "2026-12-11T19:15:05.000Z",
-      "reportCount": 2,
-      "sourceCount": 2,
+      "reportCount": 3,
+      "sourceCount": 3,
       "sourceUrl": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48",
       "sources": [
         {
@@ -22144,7 +22792,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 66,
+      "heat": 59,
       "hotRank": 4,
       "id": "aihot-3137e9e9-d273-43bc-989d-504a03c7abb7",
       "origin": "aihot",
@@ -22199,7 +22847,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 56,
+      "heat": 49,
       "hotRank": 5,
       "id": "aihot-3a02418e-e2da-45d1-a321-70e4b5457bfb",
       "origin": "aihot",
@@ -22234,12 +22882,50 @@
     {
       "attribution": {
         "name": "AIHOT",
+        "url": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 39,
+      "hotRank": 6,
+      "id": "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/041/188.htm",
+      "publishedAt": "2026-12-13T08:04:52.000Z",
+      "reportCount": 2,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23"
+        },
+        {
+          "name": "MiniMax M Plan 官方页面",
+          "url": "https://www.minimax.io/m-plan"
+        },
+        {
+          "name": "公众号：MiniMax（稀宇科技）",
+          "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/188.htm"
+        }
+      ],
+      "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+      "title": "MiniMax M Plan 订阅接入 DeepSeek Flash",
+      "updatedAt": "2026-12-13T08:34:13.747Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
         "url": "https://aihot.news/story/290719e6-e4be-43b9-a355-fff1e957bf5b"
       },
       "category": "科技",
       "format": "event",
-      "heat": 43,
-      "hotRank": 6,
+      "heat": 38,
+      "hotRank": 7,
       "id": "aihot-290719e6-e4be-43b9-a355-fff1e957bf5b",
       "origin": "aihot",
       "originalUrl": "https://x.com/rohanpaul_ai/status/2131446683146047812",
@@ -22273,196 +22959,32 @@
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
+        "url": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b"
       },
       "category": "科技",
       "format": "event",
-      "heat": 38,
-      "hotRank": 7,
-      "id": "aihot-35ccf47c-0618-48fd-98a5-143cf9655609",
+      "heat": 37,
+      "hotRank": 8,
+      "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
       "origin": "aihot",
-      "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
-      "publishedAt": "2026-12-04T03:13:08.437Z",
-      "reportCount": 7,
-      "sourceCount": 5,
-      "sourceUrl": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609",
+      "originalUrl": "https://www.ithome.com/1/041/165.htm",
+      "publishedAt": "2026-12-13T07:06:11.360Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b",
       "sources": [
         {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/ba11d27bcgmgsm9xksm1x4zhm"
-        },
-        {
-          "name": "AIHOT 专题",
-          "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
-        },
-        {
-          "name": "The Decoder：AI News（RSS）",
-          "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b"
         },
         {
           "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/040/813.htm"
-        },
-        {
-          "name": "TechCrunch：AI（RSS）",
-          "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/ad7qr5798pxasn5gcbisi2a6z"
-        },
-        {
-          "name": "《华尔街日报》原报道",
-          "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98"
+          "url": "https://www.ithome.com/1/041/165.htm"
         }
       ],
-      "summary": "TechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
-      "title": "OpenAI 第四季度营收未达内部目标",
-      "updatedAt": "2026-12-12T17:27:55.000Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/0cf0f02a-0464-43db-b253-ed1878937b74"
-      },
-      "category": "科技",
-      "format": "event",
-      "heat": 36,
-      "hotRank": 8,
-      "id": "aihot-0cf0f02a-0464-43db-b253-ed1878937b74",
-      "origin": "aihot",
-      "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini/",
-      "publishedAt": "2026-11-19T16:00:00.000Z",
-      "readerSourceVersion": "0dfd0f1b45b687324785e726c859b8f3d52c3856c7ebf4a13b57d52334f25bb9",
-      "reportCount": 39,
-      "sourceCount": 15,
-      "sourceUrl": "https://aihot.news/story/0cf0f02a-0464-43db-b253-ed1878937b74",
-      "sources": [
-        {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/y7nk77dxae51qwi826gpmvbho"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/0cf0f02a-0464-43db-b253-ed1878937b74"
-        },
-        {
-          "name": "Thinking Machines Lab：News（网页）",
-          "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
-        },
-        {
-          "name": "Thinking Machines Lab：News（网页）",
-          "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/"
-        }
-      ],
-      "summary": "Thinking Machines Lab 在推出 Inkling 2 Mini 后，公开了用于后训练之前的基础检查点 Inkling 2 Mini Base。团队称这次发布用于支持模型行为和对齐研究。",
-      "title": "Thinking Machines 开源循环模型 Inkling 2 Mini",
-      "updatedAt": "2026-12-12T00:56:45.000Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/5f995a42-c6ff-438f-95b3-b3a92f9c7f94"
-      },
-      "category": "科技",
-      "format": "event",
-      "heat": 32,
-      "hotRank": 9,
-      "id": "aihot-5f995a42-c6ff-438f-95b3-b3a92f9c7f94",
-      "origin": "aihot",
-      "originalUrl": "https://x.com/gdb/status/2131686169880809662",
-      "overview": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
-      "publishedAt": "2026-12-12T09:42:42.000Z",
-      "reportCount": 1,
-      "sourceCount": 1,
-      "sourceUrl": "https://aihot.news/story/5f995a42-c6ff-438f-95b3-b3a92f9c7f94",
-      "sources": [
-        {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/ht896by1l0tsgi5wc3x6xniwn"
-        },
-        {
-          "name": "AIHOT 专题",
-          "url": "https://aihot.news/story/5f995a42-c6ff-438f-95b3-b3a92f9c7f94"
-        },
-        {
-          "name": "X：Greg Brockman (@gdb)",
-          "url": "https://x.com/gdb/status/2131686169880809662"
-        }
-      ],
-      "storyDetail": {
-        "developments": [
-          {
-            "factId": "fYcXYs4Nt-_U",
-            "firstReportAt": "2026-12-12T09:42:42.000Z",
-            "reportCount": 1,
-            "representative": {
-              "id": "ht896by1l0tsgi5wc3x6xniwn",
-              "originalUrl": "https://x.com/gdb/status/2131686169880809662",
-              "publishedAt": "2026-12-12T09:42:42.000Z",
-              "selected": false,
-              "source": {
-                "name": "X：Greg Brockman (@gdb)"
-              },
-              "sourceLinkOnly": true,
-              "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
-              "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
-            },
-            "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
-          }
-        ],
-        "digest": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
-        "firstReportAt": "2026-12-12T09:42:42.000Z",
-        "heat": [],
-        "latest": "Greg Brockman 谈生成式 AI 对软件差异化的影响",
-        "latestAt": "2026-12-12T09:42:42.000Z",
-        "latestReport": {
-          "id": "ht896by1l0tsgi5wc3x6xniwn"
-        },
-        "officialReports": [],
-        "publicId": "5f995a42-c6ff-438f-95b3-b3a92f9c7f94",
-        "related": [],
-        "reportCount": 1,
-        "sourceCount": 1,
-        "status": "active",
-        "timeline": [
-          {
-            "id": "ht896by1l0tsgi5wc3x6xniwn",
-            "originalUrl": "https://x.com/gdb/status/2131686169880809662",
-            "publishedAt": "2026-12-12T09:42:42.000Z",
-            "selected": false,
-            "source": {
-              "name": "X：Greg Brockman (@gdb)"
-            },
-            "sourceLinkOnly": true,
-            "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
-            "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
-          }
-        ],
-        "title": "软件正变得可弃，品味成护城河",
-        "topics": []
-      },
-      "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
-      "timeline": [
-        {
-          "at": "2026-12-12T09:42:42.000Z",
-          "sourceUrl": "https://aihot.news/items/ht896by1l0tsgi5wc3x6xniwn",
-          "sources": [
-            {
-              "name": "X：Greg Brockman (@gdb)",
-              "url": "https://x.com/gdb/status/2131686169880809662"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/ht896by1l0tsgi5wc3x6xniwn"
-            }
-          ],
-          "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
-          "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
-        }
-      ],
-      "title": "软件正变得可弃，品味成护城河",
-      "updatedAt": "2026-12-12T09:42:42.000Z"
+      "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+      "title": "傅盛分享用 GPT-6.3 制作《王者荣耀》网页原型的体验",
+      "updatedAt": "2026-12-13T07:06:11.360Z"
     },
     {
       "attribution": {
@@ -22471,8 +22993,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 27,
-      "hotRank": 10,
+      "heat": 34,
+      "hotRank": 9,
       "id": "aihot-fd9f7fd8-76e8-44f4-bd72-29ae96b561e7",
       "origin": "aihot",
       "originalUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
@@ -22624,7 +23146,57 @@
       ],
       "title": "OpenAI公布ChatGPT单次查询水电消耗估算",
       "updatedAt": "2026-12-12T17:24:57.000Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 34,
+      "hotRank": 10,
+      "id": "aihot-35ccf47c-0618-48fd-98a5-143cf9655609",
+      "origin": "aihot",
+      "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
+      "publishedAt": "2026-12-04T03:13:08.437Z",
+      "reportCount": 7,
+      "sourceCount": 5,
+      "sourceUrl": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609",
+      "sources": [
+        {
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/ba11d27bcgmgsm9xksm1x4zhm"
+        },
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
+        },
+        {
+          "name": "The Decoder：AI News（RSS）",
+          "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/040/813.htm"
+        },
+        {
+          "name": "TechCrunch：AI（RSS）",
+          "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ad7qr5798pxasn5gcbisi2a6z"
+        },
+        {
+          "name": "《华尔街日报》原报道",
+          "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98"
+        }
+      ],
+      "summary": "TechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
+      "title": "OpenAI 第四季度营收未达内部目标",
+      "updatedAt": "2026-12-12T17:27:55.000Z"
     }
   ],
-  "updatedAt": "2026-12-13T00:22:09.130Z"
+  "updatedAt": "2026-12-13T08:58:22.307974Z"
 }
