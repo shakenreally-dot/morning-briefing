@@ -1,7 +1,75 @@
 {
   "date": "2026-12-13",
-  "updatedAt": "2026-12-13T13:00+08:00",
+  "updatedAt": "2026-12-13T17:00+08:00",
   "events": [
+    {
+      "id": "b27ff7bb04105e34",
+      "title": "习近平离京赴迈阿密出席 G20 峰会",
+      "topic": "政治",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-13T10:42+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.85,
+      "importance": 3,
+      "summary": "中国外交部通报，习近平当天上午已由北京启程，前往美国迈阿密出席二十国集团领导人峰会。蔡奇、王毅、何立峰等陪同出访。",
+      "authority": {
+        "label": "中国外交部 · 重要新闻",
+        "url": "https://www.mfa.gov.cn/zyxw/202612/t20261213_12078825.shtml",
+        "keyword": "正文第一段与页首 10:42 发布时间"
+      },
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "覆盖主要经济体，外交部与新华社证实出访已启程，本次新增事实为行程启动。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-13T17:00+08:00",
+      "eventId": "b27ff7bb04105e34",
+      "sources": [
+        {
+          "label": "中国外交部 · 重要新闻",
+          "url": "https://www.mfa.gov.cn/zyxw/202612/t20261213_12078825.shtml",
+          "publishedAt": "2026-12-13T10:42+08:00",
+          "angle": "习近平离京赴迈阿密出席 G20 峰会"
+        },
+        {
+          "label": "新华社",
+          "url": "https://www.xinhuanet.com.cn/politics/leaders/20261213/93242953ee5d403cb2d5a7fe657ff936/c.html",
+          "publishedAt": "2026-12-13T10:31:22+08:00",
+          "angle": "报道当天上午从北京启程及随行人员。"
+        }
+      ],
+      "relatedEvents": [
+        {
+          "id": "6ff2bcf6a0536708",
+          "title": "外交部确认习近平将赴迈阿密出席 G20 峰会",
+          "date": "2026-12-12"
+        }
+      ],
+      "issueDate": "2026-12-13",
+      "updateKind": "development",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-11",
+          "text": "当日公开报道：外交部确认习近平将赴迈阿密出席 G20 峰会",
+          "url": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+          "locator": "12 月 11 日 15:00 行程公告",
+          "kind": "background"
+        },
+        {
+          "date": "2026-12-13",
+          "text": "当日公开报道：习近平离京赴迈阿密出席 G20 峰会",
+          "url": "https://www.mfa.gov.cn/zyxw/202612/t20261213_12078825.shtml",
+          "locator": "正文第一段与页首 10:42 发布时间",
+          "kind": "development"
+        }
+      ]
+    },
     {
       "id": "a0a6cbbd6e692862",
       "title": "加拿大与印度完成全面经济伙伴关系协定谈判",
