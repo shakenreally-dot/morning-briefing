@@ -1,0 +1,72 @@
+{
+  "id": "aihot-5f995a42-c6ff-438f-95b3-b3a92f9c7f94",
+  "overview": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ht896by1l0tsgi5wc3x6xniwn",
+      "fullTextStatus": "unavailable",
+      "id": "ht896by1l0tsgi5wc3x6xniwn",
+      "originalUrl": "https://x.com/gdb/status/2131686169880809662",
+      "publishedAt": "2026-12-12T09:42:42.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：Greg Brockman (@gdb)",
+      "sourceUrl": "https://aihot.news/items/ht896by1l0tsgi5wc3x6xniwn",
+      "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+      "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/5f995a42-c6ff-438f-95b3-b3a92f9c7f94",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fYcXYs4Nt-_U",
+        "firstReportAt": "2026-12-12T09:42:42.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "ht896by1l0tsgi5wc3x6xniwn",
+          "originalUrl": "https://x.com/gdb/status/2131686169880809662",
+          "publishedAt": "2026-12-12T09:42:42.000Z",
+          "selected": false,
+          "source": {
+            "name": "X：Greg Brockman (@gdb)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+          "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
+        },
+        "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
+      }
+    ],
+    "digest": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+    "firstReportAt": "2026-12-12T09:42:42.000Z",
+    "heat": [],
+    "latest": "Greg Brockman 谈生成式 AI 对软件差异化的影响",
+    "latestAt": "2026-12-12T09:42:42.000Z",
+    "latestReport": {
+      "id": "ht896by1l0tsgi5wc3x6xniwn"
+    },
+    "officialReports": [],
+    "publicId": "5f995a42-c6ff-438f-95b3-b3a92f9c7f94",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "ht896by1l0tsgi5wc3x6xniwn",
+        "originalUrl": "https://x.com/gdb/status/2131686169880809662",
+        "publishedAt": "2026-12-12T09:42:42.000Z",
+        "selected": false,
+        "source": {
+          "name": "X：Greg Brockman (@gdb)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+        "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
+      }
+    ],
+    "title": "软件正变得可弃，品味成护城河",
+    "topics": []
+  },
+  "title": "软件正变得可弃，品味成护城河"
+}
