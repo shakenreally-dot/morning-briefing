@@ -1561,6 +1561,40 @@
           ]
         }
       ]
+    },
+    "b27ff7bb04105e34": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "sourceName": "中国外交部",
+      "sourceUrl": "https://www.mfa.gov.cn/zyxw/202612/t20261213_12078825.shtml",
+      "originalUrl": "https://www.mfa.gov.cn/zyxw/202612/t20261213_12078825.shtml",
+      "publishedAt": "2026-12-13T10:42+08:00",
+      "bodyLanguage": "zh-CN",
+      "guide": "习近平于 12 月 13 日上午乘专机从北京出发，赴美国迈阿密参加二十国集团领导人峰会。蔡奇、王毅、何立峰等随行。此前，外交部于 12 月 11 日公布了出访安排。外交部发言人毛宁当时表示，习近平将在峰会上阐述中方对促进经济增长和繁荣的主张。",
+      "guideSources": [
+        {
+          "name": "中国外交部 · 重要新闻",
+          "url": "https://www.mfa.gov.cn/zyxw/202612/t20261213_12078825.shtml",
+          "locator": "正文第一段及随行人员名单",
+          "publishedAt": "2026-12-13T10:42+08:00"
+        },
+        {
+          "name": "新华社",
+          "url": "https://www.xinhuanet.com.cn/politics/leaders/20261213/93242953ee5d403cb2d5a7fe657ff936/c.html",
+          "locator": "北京时间 10:31 首发通稿",
+          "publishedAt": "2026-12-13T10:31:22+08:00"
+        },
+        {
+          "name": "中国外交部 · 例行记者会",
+          "url": "https://www.mfa.gov.cn/fyrbt_673021/202612/t20261211_12077954.shtml",
+          "locator": "12 月 11 日例行记者会关于出席 G20 峰会及讲话主题的答问"
+        }
+      ],
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "readingKind": "记者导读",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable"
     }
   }
 }
