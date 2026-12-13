@@ -1415,6 +1415,152 @@
           "locator": "纳指日线图，原图来源 TradingView"
         }
       ]
+    },
+    "a0a6cbbd6e692862": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "sourceName": "印度新闻信息局／加拿大总理办公室",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
+      "originalUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
+      "publishedAt": "2026-12-13T05:59:00+08:00",
+      "bodyLanguage": "zh-CN",
+      "guide": "加拿大总理卡尼与印度总理莫迪当地时间 12 月 12 日在渥太华宣布，两国已完成《全面经济伙伴关系协定》谈判。谈判于今年 3 月启动，历经七轮。双方以 2027 年签署协定为目标，并将 2030 年双边贸易额目标定为 700 亿加元。加拿大总理办公室称，协定全面实施后将取消或降低超过 95% 双边贸易涉及的关税和非关税壁垒。联合声明列明，协定涵盖货物和服务贸易、数字贸易与投资，并照顾印度的乳业和农业以及加拿大的供应管理制度。",
+      "guideSources": [
+        {
+          "name": "印度新闻信息局 · 加印联合声明",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
+          "locator": "谈判完成、拟于 2027 年签署及 2030 年双边贸易目标",
+          "publishedAt": "2026-12-13T05:59:00+08:00"
+        },
+        {
+          "name": "加拿大总理办公室",
+          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security",
+          "locator": "贸易壁垒覆盖范围及双边贸易目标"
+        }
+      ],
+      "paragraphs": [],
+      "byline": "晨间简报编辑部",
+      "readingKind": "记者导读",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-13-modi-carney-pib-223114.jpg",
+        "imageUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/H20261213223114.JPG",
+        "sourceUrl": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236205&lang=1&reg=3",
+        "caption": "当地时间 12 月 12 日，加拿大总理卡尼（右）在渥太华国会山西楼迎接印度总理莫迪。",
+        "alt": "印度总理莫迪和加拿大总理卡尼在渥太华国会山握手。",
+        "credit": "印度总理办公室／印度新闻信息局（PIB）",
+        "sourceLocator": "印度新闻信息局官方相册 236205，照片 223114。",
+        "rightsUrl": "https://www.pib.gov.in/ContentPage.aspx?lang=2&menuid=19&reg=48",
+        "rightsLabel": "印度新闻信息局版权政策 · 署名复用",
+        "rightsLocator": "第 2 节 Copyright Policy 允许准确转载站内自有材料并注明来源。相册标注为印度总理办公室，未列第三方权利。刊登原始图片。",
+        "width": 2200,
+        "height": 2500,
+        "aspect": "portrait",
+        "captionReviewed": true,
+        "matchedHeadline": "加拿大与印度完成全面经济伙伴关系协定谈判",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "双方宣布谈判完成当日，同一次渥太华访问的官方现场原图。"
+        }
+      },
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable"
+    },
+    "de52e505849e8f1b": {
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "sourceName": "美国白宫",
+      "sourceUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+      "originalUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+      "publishedAt": "2026-12-13T01:51:38+08:00",
+      "bodyLanguage": "zh-CN",
+      "guide": "美国白宫于北京时间 12 月 13 日凌晨发布公告，确认总统特朗普在美国当地时间 12 月 12 日签署了临时拨款案 H.R. 1520。此案此前获参议院以 82 票对 14 票通过。法案把多数联邦机构的拨款延至 2027 年 3 月 19 日，并为立法部门、军事建设和退伍军人事务提供 2027 财年全年拨款。",
+      "guideSources": [
+        {
+          "name": "美国白宫 · 签署成法公告",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+          "locator": "总统签署及 2027 财年拨款期限",
+          "publishedAt": "2026-12-13T01:51:38+08:00"
+        },
+        {
+          "name": "美国参议院 · 第 305 号记名表决",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.htm",
+          "locator": "签署前的参议院表决为 82 票赞成、14 票反对"
+        },
+        {
+          "name": "美国国会预算办公室",
+          "url": "https://www.cbo.gov/publication/63017",
+          "locator": "众议院通过版本的拨款口径"
+        },
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/trump-government-shutdown-funding-march-deadline-f13c82f6a5b1f25e14dc8a0cf4792a03",
+          "locator": "独立核对总统签署与拨款期限",
+          "publishedAt": "2026-12-13T01:59:34+08:00"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "2026 年 12 月 12 日星期六，总统签署了以下法案，使其成为法律。",
+          "sources": [
+            {
+              "name": "美国白宫 · 签署成法公告",
+              "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+              "locator": "总统签署及 2027 财年拨款期限",
+              "publishedAt": "2026-12-13T01:51:38+08:00"
+            }
+          ]
+        },
+        {
+          "text": "H.R. 1520，即《2027 年进一步临时拨款、立法部门、军事建设和退伍军人事务拨款及延期法》。该法为立法部门、军事建设和退伍军人事务提供 2027 财年全年拨款，为其他联邦机构提供持续至 2027 年 3 月 19 日的 2027 财年拨款，并延长多项即将到期的计划和授权。",
+          "sources": [
+            {
+              "name": "美国白宫 · 签署成法公告",
+              "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+              "locator": "总统签署及 2027 财年拨款期限",
+              "publishedAt": "2026-12-13T01:51:38+08:00"
+            }
+          ]
+        }
+      ],
+      "rightsReviewed": true,
+      "byline": "美国白宫",
+      "licenseName": "美国联邦政府职务作品",
+      "licenseEvidenceUrl": "https://uscode.house.gov/us/usc/t17/s105/",
+      "licenseEvidenceLocator": "17 U.S.C. § 105(a)。正文为美国白宫以机构署名发布的官方签署公告，没有第三方材料。",
+      "translationByline": "晨间简报编辑部",
+      "editionLocalBody": true,
+      "readingKind": "白宫公告全文中译",
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "2026 年 12 月 12 日星期六，总统签署了以下法案，使其成为法律。",
+          "sources": [
+            {
+              "name": "美国白宫 · 签署成法公告",
+              "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+              "locator": "总统签署及 2027 财年拨款期限",
+              "publishedAt": "2026-12-13T01:51:38+08:00"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "H.R. 1520，即《2027 年进一步临时拨款、立法部门、军事建设和退伍军人事务拨款及延期法》。该法为立法部门、军事建设和退伍军人事务提供 2027 财年全年拨款，为其他联邦机构提供持续至 2027 年 3 月 19 日的 2027 财年拨款，并延长多项即将到期的计划和授权。",
+          "sources": [
+            {
+              "name": "美国白宫 · 签署成法公告",
+              "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+              "locator": "总统签署及 2027 财年拨款期限",
+              "publishedAt": "2026-12-13T01:51:38+08:00"
+            }
+          ]
+        }
+      ]
     }
   }
 }
