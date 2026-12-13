@@ -1,0 +1,101 @@
+{
+  "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
+  "overview": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+  "reports": [
+    {
+      "articleId": "aihot-item-os0s391v220zpa3tcnvsdus23",
+      "fullTextStatus": "unavailable",
+      "id": "os0s391v220zpa3tcnvsdus23",
+      "originalUrl": "https://www.ithome.com/1/041/063.htm",
+      "publishedAt": "2026-12-12T23:08:05.473Z",
+      "sourceLinkOnly": true,
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23",
+      "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+      "title": "OpenAI 公布内部模型的数学证明稿"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fASCOh7cFiiU",
+        "firstReportAt": "2026-12-12T23:08:05.473Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "os0s391v220zpa3tcnvsdus23",
+          "originalUrl": "https://www.ithome.com/1/041/063.htm",
+          "publishedAt": "2026-12-12T23:08:05.473Z",
+          "selected": false,
+          "source": {
+            "name": "IT之家·人工智能"
+          },
+          "sourceLinkOnly": true,
+          "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+          "title": "OpenAI 公布内部模型的数学证明稿"
+        },
+        "title": "OpenAI 公布内部模型的数学证明稿"
+      }
+    ],
+    "digest": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+    "digestInline": [
+      {
+        "text": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。"
+      },
+      {
+        "text": "\n"
+      },
+      {
+        "children": [
+          {
+            "text": "OpenAI 数学预印本与 Lean 索引"
+          }
+        ],
+        "tag": "a",
+        "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+      },
+      {
+        "text": "\n"
+      },
+      {
+        "children": [
+          {
+            "text": "Business Insider 报道"
+          }
+        ],
+        "tag": "a",
+        "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12"
+      }
+    ],
+    "firstReportAt": "2026-12-12T23:08:05.473Z",
+    "heat": [],
+    "latest": "OpenAI 公布内部模型的数学证明稿",
+    "latestAt": "2026-12-12T23:08:05.473Z",
+    "latestReport": {
+      "id": "os0s391v220zpa3tcnvsdus23"
+    },
+    "officialReports": [],
+    "publicId": "306ee482-e54c-4938-b0b1-0506a87580d8",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "os0s391v220zpa3tcnvsdus23",
+        "originalUrl": "https://www.ithome.com/1/041/063.htm",
+        "publishedAt": "2026-12-12T23:08:05.473Z",
+        "selected": false,
+        "source": {
+          "name": "IT之家·人工智能"
+        },
+        "sourceLinkOnly": true,
+        "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+        "title": "OpenAI 公布内部模型的数学证明稿"
+      }
+    ],
+    "title": "OpenAI 称内部模型解决多个数学难题",
+    "topics": []
+  },
+  "title": "OpenAI 称内部模型解决多个数学难题"
+}

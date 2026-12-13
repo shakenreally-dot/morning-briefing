@@ -1,0 +1,116 @@
+{
+  "id": "aihot-fd9f7fd8-76e8-44f4-bd72-29ae96b561e7",
+  "overview": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。\n\nThe Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+  "reports": [
+    {
+      "articleId": "aihot-item-motid66bz5p3qvfulpl9oxvvt",
+      "fullTextStatus": "unavailable",
+      "id": "motid66bz5p3qvfulpl9oxvvt",
+      "originalUrl": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "publishedAt": "2026-12-12T17:24:57.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "The Verge：AI（RSS）",
+      "sourceUrl": "https://aihot.news/items/motid66bz5p3qvfulpl9oxvvt",
+      "summary": "The Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+      "title": "The Verge 追问单次查询统计之外的数据中心影响"
+    },
+    {
+      "articleId": "aihot-item-tjukcpsv6j7yvmdeggqszfife",
+      "fullTextStatus": "unavailable",
+      "id": "tjukcpsv6j7yvmdeggqszfife",
+      "originalUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "publishedAt": "2026-12-09T09:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "OpenAI 官网动态",
+      "sourceUrl": "https://aihot.news/items/tjukcpsv6j7yvmdeggqszfife",
+      "summary": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。",
+      "title": "OpenAI 公布 ChatGPT 与 Codex 单次请求的水电估算"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/fd9f7fd8-76e8-44f4-bd72-29ae96b561e7",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "motid66bz5p3qvfulpl9oxvvt",
+        "firstReportAt": "2026-12-12T17:24:57.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "motid66bz5p3qvfulpl9oxvvt",
+          "originalUrl": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+          "publishedAt": "2026-12-12T17:24:57.000Z",
+          "selected": false,
+          "source": {
+            "name": "The Verge：AI（RSS）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "The Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+          "title": "The Verge 追问单次查询统计之外的数据中心影响"
+        },
+        "title": "The Verge 追问单次查询统计之外的数据中心影响"
+      },
+      {
+        "factId": "f7VMyXnIxcCY",
+        "firstReportAt": "2026-12-09T09:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-09T21:18:15.986Z",
+          "id": "tjukcpsv6j7yvmdeggqszfife",
+          "originalUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+          "publishedAt": "2026-12-09T09:00:00.000Z",
+          "selected": true,
+          "source": {
+            "name": "OpenAI 官网动态"
+          },
+          "sourceLinkOnly": true,
+          "summary": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。",
+          "title": "OpenAI 公布 ChatGPT 与 Codex 单次请求的水电估算"
+        },
+        "title": "OpenAI 公布 ChatGPT 与 Codex 单次请求的水电估算"
+      }
+    ],
+    "digest": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。\n\nThe Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+    "firstReportAt": "2026-12-09T09:00:00.000Z",
+    "heat": [],
+    "latest": "The Verge 追问单次查询统计之外的数据中心影响",
+    "latestAt": "2026-12-12T17:24:57.000Z",
+    "latestReport": {
+      "id": "motid66bz5p3qvfulpl9oxvvt"
+    },
+    "officialReports": [],
+    "publicId": "fd9f7fd8-76e8-44f4-bd72-29ae96b561e7",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 2,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "motid66bz5p3qvfulpl9oxvvt",
+        "originalUrl": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+        "publishedAt": "2026-12-12T17:24:57.000Z",
+        "selected": false,
+        "source": {
+          "name": "The Verge：AI（RSS）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "The Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+        "title": "The Verge 追问单次查询统计之外的数据中心影响"
+      },
+      {
+        "discoveredAt": "2026-12-09T21:18:15.986Z",
+        "id": "tjukcpsv6j7yvmdeggqszfife",
+        "originalUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+        "publishedAt": "2026-12-09T09:00:00.000Z",
+        "selected": true,
+        "source": {
+          "name": "OpenAI 官网动态"
+        },
+        "sourceLinkOnly": true,
+        "summary": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。",
+        "title": "OpenAI 公布 ChatGPT 与 Codex 单次请求的水电估算"
+      }
+    ],
+    "title": "OpenAI公布ChatGPT单次查询水电消耗估算",
+    "topics": []
+  },
+  "title": "OpenAI公布ChatGPT单次查询水电消耗估算"
+}
