@@ -1,0 +1,1413 @@
+{
+  "date": "2026-12-13",
+  "articles": {
+    "554e8cb653ae7ca3": {
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "sourceName": "美国参议院立法信息系统",
+      "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+      "originalUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+      "publishedAt": "2026-12-12T10:11:00+08:00",
+      "bodyLanguage": "zh",
+      "guide": "美国参议院以 82 票赞成、14 票反对，通过众议院修订后的临时拨款文本。参众两院已就同一文本完成表决。法案拟将多数联邦机构拨款延至 2027 年 3 月 19 日，并为立法部门、军事建设和退伍军人事务提供全财年拨款。12 月 12 日北京时间归档截点内，已核实的是国会通过。",
+      "guideSources": [
+        {
+          "name": "美国参议院立法信息系统",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+          "locator": "第 305 号记名表决，东部时间 12 月 11 日 20:41 表决、21:11 更新"
+        },
+        {
+          "name": "美国参议院记名表决网页",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.htm",
+          "locator": "表决结果与逐名投票名单"
+        },
+        {
+          "name": "美国参议院新闻席",
+          "url": "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+          "locator": "当日议事记录：临时拨款、立法部门、军事建设及退伍军人事务"
+        },
+        {
+          "name": "美国国会记录",
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-11/pdf/CREC-2026-12-11-senate.pdf",
+          "locator": "第 S6393 页表决，第 S6412 页确认国会两院签署呈送版"
+        },
+        {
+          "name": "《卫报》当日报道",
+          "url": "https://www.theguardian.com/us-news/live/2026/dec/11/senate-shutdown-bill-funding-donald-trump-latest-news-updates",
+          "locator": "拨款期限及总统签署尚待的报道时点"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "第 119 届国会第二会期。第 305 号记名表决。表决日期为美国东部时间 2026 年 12 月 11 日 20:41。记录于同日 21:11 更新。",
+          "sources": [
+            {
+              "name": "美国参议院立法信息系统",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "参议院第 305 号逐名表决原件，临时拨款事项以当日议事记录核对"
+            }
+          ]
+        },
+        {
+          "text": "表决事项为同意众议院对参议院 H.R. 1520 修正案所作的修正。该编号在表决数据库仍沿用最初提案标题，即禁止在器官移植中基于精神或身体残障实施歧视。参议院当天议事记录列明本次处理的文本包括临时拨款和立法部门、军事建设及退伍军人事务拨款。",
+          "sources": [
+            {
+              "name": "美国参议院立法信息系统",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "参议院第 305 号逐名表决原件，临时拨款事项以当日议事记录核对"
+            }
+          ]
+        },
+        {
+          "text": "通过动议所需门槛为二分之一。动议获通过，赞成 82 票、反对 14 票、未投票 4 人。",
+          "sources": [
+            {
+              "name": "美国参议院立法信息系统",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "参议院第 305 号逐名表决原件，临时拨款事项以当日议事记录核对"
+            }
+          ]
+        },
+        {
+          "text": "议员（原件姓名、党派及州别） ｜ 表决\nAlsobrooks (D-MD) ｜ 赞成\nBaldwin (D-WI) ｜ 赞成\nBanks (R-IN) ｜ 赞成\nBarrasso (R-WY) ｜ 赞成\nBennet (D-CO) ｜ 反对\nBlackburn (R-TN) ｜ 赞成\nBlumenthal (D-CT) ｜ 反对\nBlunt Rochester (D-DE) ｜ 赞成\nBooker (D-NJ) ｜ 反对\nBoozman (R-AR) ｜ 赞成\nBritt (R-AL) ｜ 赞成\nBudd (R-NC) ｜ 赞成\nCantwell (D-WA) ｜ 赞成\nCapito (R-WV) ｜ 赞成\nCassidy (R-LA) ｜ 赞成\nCollins (R-ME) ｜ 赞成\nCoons (D-DE) ｜ 赞成\nCornyn (R-TX) ｜ 未投票\nCortez Masto (D-NV) ｜ 赞成\nCotton (R-AR) ｜ 赞成\nCramer (R-ND) ｜ 赞成\nCrapo (R-ID) ｜ 赞成\nCruz (R-TX) ｜ 赞成\nCurtis (R-UT) ｜ 赞成\nDaines (R-MT) ｜ 赞成\nDuckworth (D-IL) ｜ 反对\nDurbin (D-IL) ｜ 赞成\nErnst (R-IA) ｜ 赞成\nFetterman (D-PA) ｜ 赞成\nFischer (R-NE) ｜ 赞成\nGallego (D-AZ) ｜ 反对\nGillibrand (D-NY) ｜ 赞成\nGraham (R-SC) ｜ 赞成\nGrassley (R-IA) ｜ 赞成\nHagerty (R-TN) ｜ 赞成\nHassan (D-NH) ｜ 赞成\nHawley (R-MO) ｜ 赞成\nHeinrich (D-NM) ｜ 赞成\nHern (R-OK) ｜ 赞成\nHickenlooper (D-CO) ｜ 赞成\nHirono (D-HI) ｜ 赞成\nHoeven (R-ND) ｜ 反对\nHusted (R-OH) ｜ 赞成\nHyde-Smith (R-MS) ｜ 赞成\nJohnson (R-WI) ｜ 赞成\nJustice (R-WV) ｜ 赞成\nKaine (D-VA) ｜ 反对\nKelly (D-AZ) ｜ 反对\nKennedy (R-LA) ｜ 赞成\nKim (D-NJ) ｜ 赞成\nKing (I-ME) ｜ 赞成\nKlobuchar (D-MN) ｜ 赞成\nLankford (R-OK) ｜ 赞成\nLee (R-UT) ｜ 赞成\nLujan (D-NM) ｜ 赞成\nLummis (R-WY) ｜ 赞成\nMarkey (D-MA) ｜ 反对\nMarshall (R-KS) ｜ 赞成\nMcConnell (R-KY) ｜ 未投票\nMcCormick (R-PA) ｜ 赞成\nMerkley (D-OR) ｜ 赞成\nMoody (R-FL) ｜ 赞成\nMoran (R-KS) ｜ 赞成\nMoreno (R-OH) ｜ 赞成\nMurkowski (R-AK) ｜ 赞成\nMurphy (D-CT) ｜ 未投票\nMurray (D-WA) ｜ 赞成\nOssoff (D-GA) ｜ 赞成\nPadilla (D-CA) ｜ 赞成\nPaul (R-KY) ｜ 反对\nPeters (D-MI) ｜ 赞成\nReed (D-RI) ｜ 赞成\nRicketts (R-NE) ｜ 赞成\nRisch (R-ID) ｜ 赞成\nRosen (D-NV) ｜ 赞成\nRounds (R-SD) ｜ 赞成\nSanders (I-VT) ｜ 未投票\nSchatz (D-HI) ｜ 赞成\nSchiff (D-CA) ｜ 赞成\nSchmitt (R-MO) ｜ 反对\nSchumer (D-NY) ｜ 赞成\nScott (R-FL) ｜ 反对\nScott (R-SC) ｜ 赞成\nShaheen (D-NH) ｜ 赞成\nSheehy (R-MT) ｜ 赞成\nSlotkin (D-MI) ｜ 赞成\nSmith (D-MN) ｜ 赞成\nSullivan (R-AK) ｜ 赞成\nThune (R-SD) ｜ 赞成\nTillis (R-NC) ｜ 赞成\nTuberville (R-AL) ｜ 赞成\nVan Hollen (D-MD) ｜ 反对\nWarner (D-VA) ｜ 赞成\nWarnock (D-GA) ｜ 赞成\nWarren (D-MA) ｜ 赞成\nWelch (D-VT) ｜ 赞成\nWhitehouse (D-RI) ｜ 赞成\nWicker (R-MS) ｜ 赞成\nWyden (D-OR) ｜ 反对\nYoung (R-IN) ｜ 赞成",
+          "sources": [
+            {
+              "name": "美国参议院立法信息系统",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "参议院第 305 号逐名表决原件，临时拨款事项以当日议事记录核对"
+            }
+          ]
+        }
+      ],
+      "rightsReviewed": true,
+      "byline": "美国参议院 · 立法信息系统",
+      "licenseName": "美国联邦政府职务作品",
+      "licenseEvidenceUrl": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm",
+      "licenseEvidenceLocator": "参议院第 305 号逐名表决原件，临时拨款事项以当日议事记录核对",
+      "translationByline": "晨间简报编辑部",
+      "editionLocalBody": true,
+      "readingKind": "授权中文正文",
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "第 119 届国会第二会期。第 305 号记名表决。表决日期为美国东部时间 2026 年 12 月 11 日 20:41。记录于同日 21:11 更新。",
+          "sources": [
+            {
+              "name": "美国参议院立法信息系统",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "参议院第 305 号逐名表决原件，临时拨款事项以当日议事记录核对"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "表决事项为同意众议院对参议院 H.R. 1520 修正案所作的修正。该编号在表决数据库仍沿用最初提案标题，即禁止在器官移植中基于精神或身体残障实施歧视。参议院当天议事记录列明本次处理的文本包括临时拨款和立法部门、军事建设及退伍军人事务拨款。",
+          "sources": [
+            {
+              "name": "美国参议院立法信息系统",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "参议院第 305 号逐名表决原件，临时拨款事项以当日议事记录核对"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "通过动议所需门槛为二分之一。动议获通过，赞成 82 票、反对 14 票、未投票 4 人。",
+          "sources": [
+            {
+              "name": "美国参议院立法信息系统",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "参议院第 305 号逐名表决原件，临时拨款事项以当日议事记录核对"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "议员（原件姓名、党派及州别）",
+            "表决"
+          ],
+          "rows": [
+            [
+              "Alsobrooks (D-MD)",
+              "赞成"
+            ],
+            [
+              "Baldwin (D-WI)",
+              "赞成"
+            ],
+            [
+              "Banks (R-IN)",
+              "赞成"
+            ],
+            [
+              "Barrasso (R-WY)",
+              "赞成"
+            ],
+            [
+              "Bennet (D-CO)",
+              "反对"
+            ],
+            [
+              "Blackburn (R-TN)",
+              "赞成"
+            ],
+            [
+              "Blumenthal (D-CT)",
+              "反对"
+            ],
+            [
+              "Blunt Rochester (D-DE)",
+              "赞成"
+            ],
+            [
+              "Booker (D-NJ)",
+              "反对"
+            ],
+            [
+              "Boozman (R-AR)",
+              "赞成"
+            ],
+            [
+              "Britt (R-AL)",
+              "赞成"
+            ],
+            [
+              "Budd (R-NC)",
+              "赞成"
+            ],
+            [
+              "Cantwell (D-WA)",
+              "赞成"
+            ],
+            [
+              "Capito (R-WV)",
+              "赞成"
+            ],
+            [
+              "Cassidy (R-LA)",
+              "赞成"
+            ],
+            [
+              "Collins (R-ME)",
+              "赞成"
+            ],
+            [
+              "Coons (D-DE)",
+              "赞成"
+            ],
+            [
+              "Cornyn (R-TX)",
+              "未投票"
+            ],
+            [
+              "Cortez Masto (D-NV)",
+              "赞成"
+            ],
+            [
+              "Cotton (R-AR)",
+              "赞成"
+            ],
+            [
+              "Cramer (R-ND)",
+              "赞成"
+            ],
+            [
+              "Crapo (R-ID)",
+              "赞成"
+            ],
+            [
+              "Cruz (R-TX)",
+              "赞成"
+            ],
+            [
+              "Curtis (R-UT)",
+              "赞成"
+            ],
+            [
+              "Daines (R-MT)",
+              "赞成"
+            ],
+            [
+              "Duckworth (D-IL)",
+              "反对"
+            ],
+            [
+              "Durbin (D-IL)",
+              "赞成"
+            ],
+            [
+              "Ernst (R-IA)",
+              "赞成"
+            ],
+            [
+              "Fetterman (D-PA)",
+              "赞成"
+            ],
+            [
+              "Fischer (R-NE)",
+              "赞成"
+            ],
+            [
+              "Gallego (D-AZ)",
+              "反对"
+            ],
+            [
+              "Gillibrand (D-NY)",
+              "赞成"
+            ],
+            [
+              "Graham (R-SC)",
+              "赞成"
+            ],
+            [
+              "Grassley (R-IA)",
+              "赞成"
+            ],
+            [
+              "Hagerty (R-TN)",
+              "赞成"
+            ],
+            [
+              "Hassan (D-NH)",
+              "赞成"
+            ],
+            [
+              "Hawley (R-MO)",
+              "赞成"
+            ],
+            [
+              "Heinrich (D-NM)",
+              "赞成"
+            ],
+            [
+              "Hern (R-OK)",
+              "赞成"
+            ],
+            [
+              "Hickenlooper (D-CO)",
+              "赞成"
+            ],
+            [
+              "Hirono (D-HI)",
+              "赞成"
+            ],
+            [
+              "Hoeven (R-ND)",
+              "反对"
+            ],
+            [
+              "Husted (R-OH)",
+              "赞成"
+            ],
+            [
+              "Hyde-Smith (R-MS)",
+              "赞成"
+            ],
+            [
+              "Johnson (R-WI)",
+              "赞成"
+            ],
+            [
+              "Justice (R-WV)",
+              "赞成"
+            ],
+            [
+              "Kaine (D-VA)",
+              "反对"
+            ],
+            [
+              "Kelly (D-AZ)",
+              "反对"
+            ],
+            [
+              "Kennedy (R-LA)",
+              "赞成"
+            ],
+            [
+              "Kim (D-NJ)",
+              "赞成"
+            ],
+            [
+              "King (I-ME)",
+              "赞成"
+            ],
+            [
+              "Klobuchar (D-MN)",
+              "赞成"
+            ],
+            [
+              "Lankford (R-OK)",
+              "赞成"
+            ],
+            [
+              "Lee (R-UT)",
+              "赞成"
+            ],
+            [
+              "Lujan (D-NM)",
+              "赞成"
+            ],
+            [
+              "Lummis (R-WY)",
+              "赞成"
+            ],
+            [
+              "Markey (D-MA)",
+              "反对"
+            ],
+            [
+              "Marshall (R-KS)",
+              "赞成"
+            ],
+            [
+              "McConnell (R-KY)",
+              "未投票"
+            ],
+            [
+              "McCormick (R-PA)",
+              "赞成"
+            ],
+            [
+              "Merkley (D-OR)",
+              "赞成"
+            ],
+            [
+              "Moody (R-FL)",
+              "赞成"
+            ],
+            [
+              "Moran (R-KS)",
+              "赞成"
+            ],
+            [
+              "Moreno (R-OH)",
+              "赞成"
+            ],
+            [
+              "Murkowski (R-AK)",
+              "赞成"
+            ],
+            [
+              "Murphy (D-CT)",
+              "未投票"
+            ],
+            [
+              "Murray (D-WA)",
+              "赞成"
+            ],
+            [
+              "Ossoff (D-GA)",
+              "赞成"
+            ],
+            [
+              "Padilla (D-CA)",
+              "赞成"
+            ],
+            [
+              "Paul (R-KY)",
+              "反对"
+            ],
+            [
+              "Peters (D-MI)",
+              "赞成"
+            ],
+            [
+              "Reed (D-RI)",
+              "赞成"
+            ],
+            [
+              "Ricketts (R-NE)",
+              "赞成"
+            ],
+            [
+              "Risch (R-ID)",
+              "赞成"
+            ],
+            [
+              "Rosen (D-NV)",
+              "赞成"
+            ],
+            [
+              "Rounds (R-SD)",
+              "赞成"
+            ],
+            [
+              "Sanders (I-VT)",
+              "未投票"
+            ],
+            [
+              "Schatz (D-HI)",
+              "赞成"
+            ],
+            [
+              "Schiff (D-CA)",
+              "赞成"
+            ],
+            [
+              "Schmitt (R-MO)",
+              "反对"
+            ],
+            [
+              "Schumer (D-NY)",
+              "赞成"
+            ],
+            [
+              "Scott (R-FL)",
+              "反对"
+            ],
+            [
+              "Scott (R-SC)",
+              "赞成"
+            ],
+            [
+              "Shaheen (D-NH)",
+              "赞成"
+            ],
+            [
+              "Sheehy (R-MT)",
+              "赞成"
+            ],
+            [
+              "Slotkin (D-MI)",
+              "赞成"
+            ],
+            [
+              "Smith (D-MN)",
+              "赞成"
+            ],
+            [
+              "Sullivan (R-AK)",
+              "赞成"
+            ],
+            [
+              "Thune (R-SD)",
+              "赞成"
+            ],
+            [
+              "Tillis (R-NC)",
+              "赞成"
+            ],
+            [
+              "Tuberville (R-AL)",
+              "赞成"
+            ],
+            [
+              "Van Hollen (D-MD)",
+              "反对"
+            ],
+            [
+              "Warner (D-VA)",
+              "赞成"
+            ],
+            [
+              "Warnock (D-GA)",
+              "赞成"
+            ],
+            [
+              "Warren (D-MA)",
+              "赞成"
+            ],
+            [
+              "Welch (D-VT)",
+              "赞成"
+            ],
+            [
+              "Whitehouse (D-RI)",
+              "赞成"
+            ],
+            [
+              "Wicker (R-MS)",
+              "赞成"
+            ],
+            [
+              "Wyden (D-OR)",
+              "反对"
+            ],
+            [
+              "Young (R-IN)",
+              "赞成"
+            ]
+          ],
+          "sources": [
+            {
+              "name": "美国参议院立法信息系统",
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+              "locator": "参议院第 305 号逐名表决原件，临时拨款事项以当日议事记录核对"
+            }
+          ]
+        }
+      ],
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-13-senate-vote-305.png",
+        "imageUrl": "https://www.govinfo.gov/content/pkg/CREC-2026-12-11/pdf/CREC-2026-12-11-senate.pdf#page=47",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/CREC-2026-12-11/pdf/CREC-2026-12-11-senate.pdf",
+        "caption": "美国参议院表决现场记录，《国会记录》第 S6393 页局部。第 305 号表决为 82 票赞成、14 票反对。",
+        "alt": "美国参议院第 305 号记名表决原件，显示 82 票赞成及 14 票反对。",
+        "credit": "美国国会／美国政府出版局",
+        "sourceLocator": "12 月 11 日参议院卷第 S6393 页，第 305 号记名表决结果，原 PDF 局部",
+        "rightsUrl": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm",
+        "rightsLabel": "美国联邦政府职务作品",
+        "rightsLocator": "美国政府出版局官方《国会记录》正文，局部裁切，无第三方素材。",
+        "width": 1267,
+        "height": 301,
+        "aspect": "landscape",
+        "captionReviewed": true,
+        "matchedHeadline": "美国参议院通过临时拨款案，多数联邦机构拟获拨款至 3 月 19 日",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      }
+    },
+    "3f0373c278607e77": {
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "sourceName": "商务部新闻办公室",
+      "sourceUrl": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+      "originalUrl": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+      "publishedAt": "2026-12-12T18:25:00+08:00",
+      "bodyLanguage": "zh",
+      "guide": "商务部 12 月 12 日披露，近期约谈通用汽车等美国车企，了解美国《2026 年网联汽车安全法案》的具体情况。该案于当地时间 12 月 9 日在美国众议院通过，公开可核的程序进展到众议院通过。美国商务部工业和安全局先前公布的网联车规则自 2025 年 3 月起生效，部分限制按车型年份分步适用。",
+      "guideSources": [
+        {
+          "name": "商务部新闻办公室",
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+          "locator": "12 月 12 日 18:25 发布的新闻发言人答问，标注为原创"
+        },
+        {
+          "name": "美国政府出版局｜H.R. 8730 众议院通过文本",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730eh/html/BILLS-119hr8730eh.htm",
+          "locator": "法案名称及有关限制条款"
+        },
+        {
+          "name": "美国政府出版局｜法案原件 PDF",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730eh/pdf/BILLS-119hr8730eh.pdf",
+          "locator": "众议院通过文本首页"
+        },
+        {
+          "name": "美国《国会记录》",
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm",
+          "locator": "12 月 9 日众议院通过 H.R. 8730 修订文本"
+        },
+        {
+          "name": "美国商务部工业和安全局",
+          "url": "https://www.bis.gov/connected-vehicles",
+          "locator": "2025 年最终规则生效及 2027、2030 车型年份的措施"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "问：有消息人士表示，商务部近期约谈了通用汽车等美国车企，能否介绍有关情况？",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "text": "答：长期以来，中国政府欢迎美国车企来华投资兴业，并致力于提供稳定、公平和可预期的营商环境，使得所有外国企业能够在华与中国企业、中国产品开展公平、公正的竞争。中方信守承诺、履行世贸组织规则，所付出的行动有目共睹。",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "text": "反观美国，近年来保护主义大行其道，对中国汽车加征高额关税、限制参加政府采购、出台歧视性补贴政策、限制网联车软硬件及整车在美国使用，现在又以所谓安全风险等为由，加快推动《2026年网联汽车安全法案》，拟限制中国网联汽车及相关软硬件在美进口、生产和销售。中方对此高度关注，坚决反对。",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "text": "部分企业既在中美汽车合作中受益，又作出不利于汽车领域合作的表态。近日，商务部约谈了通用汽车等美国车企，了解相关法案具体情况，提醒有关企业不要做有损中美经贸关系稳定的事，共同维护全球汽车产业链供应链稳定。",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "text": "中方敦促美方尊重市场经济规律，停止泛化国家安全概念，停止将经贸问题政治化、武器化，为中美经贸合作创造良好环境。中方将密切关注事态后续发展，必要时将采取措施坚决维护中国企业正当合法权益。",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "text": "文章来源：商务部网站",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        }
+      ],
+      "rightsReviewed": true,
+      "byline": "商务部新闻办公室｜文章来源：商务部网站",
+      "licenseName": "商务部网站原创内容署名转载许可",
+      "licenseEvidenceUrl": "https://www.mofcom.gov.cn/fzlm/wzsm/index.html",
+      "licenseEvidenceLocator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站",
+      "editionLocalBody": true,
+      "readingKind": "授权中文正文",
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "问：有消息人士表示，商务部近期约谈了通用汽车等美国车企，能否介绍有关情况？",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "答：长期以来，中国政府欢迎美国车企来华投资兴业，并致力于提供稳定、公平和可预期的营商环境，使得所有外国企业能够在华与中国企业、中国产品开展公平、公正的竞争。中方信守承诺、履行世贸组织规则，所付出的行动有目共睹。",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "反观美国，近年来保护主义大行其道，对中国汽车加征高额关税、限制参加政府采购、出台歧视性补贴政策、限制网联车软硬件及整车在美国使用，现在又以所谓安全风险等为由，加快推动《2026年网联汽车安全法案》，拟限制中国网联汽车及相关软硬件在美进口、生产和销售。中方对此高度关注，坚决反对。",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "部分企业既在中美汽车合作中受益，又作出不利于汽车领域合作的表态。近日，商务部约谈了通用汽车等美国车企，了解相关法案具体情况，提醒有关企业不要做有损中美经贸关系稳定的事，共同维护全球汽车产业链供应链稳定。",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "中方敦促美方尊重市场经济规律，停止泛化国家安全概念，停止将经贸问题政治化、武器化，为中美经贸合作创造良好环境。中方将密切关注事态后续发展，必要时将采取措施坚决维护中国企业正当合法权益。",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "文章来源：商务部网站",
+          "sources": [
+            {
+              "name": "商务部新闻办公室",
+              "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+              "locator": "网站声明首项允许转载标注为原创的作品，须注明文章来源为商务部网站"
+            }
+          ]
+        }
+      ],
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-13-connected-vehicle-act.png",
+        "imageUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730eh/pdf/BILLS-119hr8730eh.pdf#page=1",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730eh/pdf/BILLS-119hr8730eh.pdf",
+        "caption": "美国众议院通过的 H.R. 8730 文本第 1 页（局部），列明拟限制相关网联汽车及软件、硬件在美进口、制造及销售。",
+        "alt": "美国众议院通过文本首页，H.R. 8730。",
+        "credit": "美国众议院／美国政府出版局",
+        "sourceLocator": "众议院通过文本（EH）第 1 页",
+        "rightsUrl": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm",
+        "rightsLabel": "美国联邦政府职务作品",
+        "rightsLocator": "美国政府出版局发布的美国众议院法案政府原件，仅裁切第一页面。",
+        "width": 1017,
+        "height": 636,
+        "aspect": "landscape",
+        "captionReviewed": true,
+        "matchedHeadline": "商务部披露就美国网联车法案约谈通用汽车等美企",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 1,
+          "quality": 2,
+          "placement": "small",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      }
+    },
+    "09e210714a0cd22a": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "sourceName": "《华尔街日报》",
+      "sourceUrl": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+      "originalUrl": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+      "publishedAt": "2026-12-12T07:30:00+08:00",
+      "bodyLanguage": "zh",
+      "guide": "《华尔街日报》根据其查阅的内部数据报道，OpenAI 截至 11 月的企业产品收入比该产品第四季度内部目标低 42%。The Decoder 转述称，11 月总营收较 10 月增长 3%。这些数字来自媒体所获资料，OpenAI 尚无公开财报确认。",
+      "guideSources": [
+        {
+          "name": "《华尔街日报》",
+          "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+          "locator": "原始报道。页面元数据：北京时间 12 月 12 日 07:30 首发。42% 指企业产品相对第四季度内部目标"
+        },
+        {
+          "name": "The Decoder｜Matthias Bastian",
+          "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/",
+          "locator": "北京时间 12 月 12 日 19:01 转述《华尔街日报》的内部数字"
+        },
+        {
+          "name": "AIHOT 原详情",
+          "url": "https://aihot.news/items/s3crmz1h2bqzw4d6nhhozwn8b",
+          "locator": "原题、AI 导读、推荐理由及译文跳转"
+        }
+      ],
+      "paragraphs": [],
+      "rightsReviewed": true,
+      "byline": "Berber Jin、Meghan Bobrowsky、Maxwell Zeff",
+      "readingKind": "中文导读与原文入口",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable",
+      "fullTextReason": "《华尔街日报》和 The Decoder 正文及其配图未核到本站转载许可。AIHOT 页面可阅读其站内译文，照片、配图从原页打开。",
+      "bodyProvider": "aihot",
+      "detailUrl": "https://aihot.news/items/s3crmz1h2bqzw4d6nhhozwn8b",
+      "originalMediaLinks": [
+        {
+          "name": "《华尔街日报》原图｜萨姆·奥尔特曼在台上演讲",
+          "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+          "locator": "Heather Diehl／Getty Images，原报道首图，本站无转载许可"
+        },
+        {
+          "name": "The Decoder 原文配图",
+          "url": "https://the-decoder.com/wp-content/uploads/2026/12/gpt_aisi.png",
+          "locator": "在原报道核对，本站未核到再利用许可。"
+        }
+      ],
+      "aihotPage": {
+        "title": "OpenAI 11 月几乎全部季度目标未达成，仍瞄准 2027 上半年 IPO",
+        "byline": "Matthias Bastian",
+        "publishedAt": "2026-12-12T19:01:38+08:00",
+        "publicationText": "2026-12-12 19:01",
+        "source": {
+          "name": "The Decoder：AI News",
+          "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/"
+        },
+        "sections": [
+          {
+            "kind": "subtitle",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "OpenAI reportedly misses nearly all November targets while still eyeing a 2027 IPO"
+              }
+            ]
+          },
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "据《华尔街日报》数据，OpenAI 11 月几乎全部季度目标未达成，企业业务缺口达 42%，总营收环比仅增长 3%。"
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文引用 WSJ 数据量化 OpenAI 11 月业绩缺口与 GPT-6.2 表现，并交代 2027 IPO 计划背后的资本压力。"
+              }
+            ]
+          },
+          {
+            "kind": "source",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "text": "在 AIHOT 阅读站内译文与配图",
+                    "url": "https://aihot.news/items/s3crmz1h2bqzw4d6nhhozwn8b"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "text": "打开 The Decoder 原文",
+                    "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "primaryArticleId": "source-bf85c74ca7ee7a8f6b57"
+    },
+    "413a2d9e4866ce20": {
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "sourceName": "纽约联邦储备银行",
+      "sourceUrl": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+      "originalUrl": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+      "publishedAt": "2026-12-12T04:49:03+08:00",
+      "bodyLanguage": "zh",
+      "guide": "纽约联储公开市场操作台公布 12 月 14 日至次年 1 月 14 日的国债购买安排：约 124 亿美元为再投资购买，约 100 亿美元为储备管理购买。上一操作周期的安排没有储备管理购买。每笔实际成交结果将在操作结束后公布。",
+      "guideSources": [
+        {
+          "name": "纽约联邦储备银行",
+          "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+          "locator": "操作周期详情表首两行，新周期和前一周期"
+        },
+        {
+          "name": "纽约联邦储备银行｜暂定操作日程",
+          "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details#current-schedule",
+          "locator": "各次操作时间及口径"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/business/ny-fed-restart-reserve-management-purchases-2026-12-11/",
+          "locator": "操作公布后报道，给出可查的北京时间 04:49 上界"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "Treasury Securities Operational Details（美国国债操作详情）",
+          "sources": [
+            {
+              "name": "纽约联邦储备银行",
+              "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+              "locator": "公开市场操作详情中新操作周期的一行及该表前的公开说明；只译载本次披露部分"
+            }
+          ]
+        },
+        {
+          "text": "操作周期详情",
+          "sources": [
+            {
+              "name": "纽约联邦储备银行",
+              "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+              "locator": "公开市场操作详情中新操作周期的一行及该表前的公开说明；只译载本次披露部分"
+            }
+          ]
+        },
+        {
+          "text": "期间 ｜ 拟操作金额 ｜ 暂定日程 ｜ 结果 ｜ 下一次日程发布\n2026 年 12 月 14 日至 2027 年 1 月 14 日 ｜ 交易台计划在所列月度期间进行约 124 亿美元的再投资购买，以及额外约 100 亿美元的储备管理购买。 ｜ 见原页《暂定日程》 ｜ 原件未列 ｜ 原件未列",
+          "sources": [
+            {
+              "name": "纽约联邦储备银行",
+              "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+              "locator": "公开市场操作详情中新操作周期的一行及该表前的公开说明；只译载本次披露部分"
+            }
+          ]
+        },
+        {
+          "text": "每次操作开始时，当日操作详情将发布在国债操作页面。操作结束后将在同一页面发布结果。",
+          "sources": [
+            {
+              "name": "纽约联邦储备银行",
+              "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+              "locator": "公开市场操作详情中新操作周期的一行及该表前的公开说明；只译载本次披露部分"
+            }
+          ]
+        }
+      ],
+      "rightsReviewed": true,
+      "byline": "© 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org.",
+      "licenseName": "纽约联储使用条款允许复制与制作衍生作品",
+      "licenseEvidenceUrl": "https://www.newyorkfed.org/privacy/termsofuse",
+      "licenseEvidenceLocator": "公开市场操作详情中新操作周期的一行及该表前的公开说明；只译载本次披露部分",
+      "translationByline": "晨间简报编辑部（中文译文）",
+      "editionLocalBody": true,
+      "readingKind": "授权中文正文",
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Treasury Securities Operational Details（美国国债操作详情）",
+          "sources": [
+            {
+              "name": "纽约联邦储备银行",
+              "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+              "locator": "公开市场操作详情中新操作周期的一行及该表前的公开说明；只译载本次披露部分"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "操作周期详情",
+          "level": 2,
+          "sources": [
+            {
+              "name": "纽约联邦储备银行",
+              "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+              "locator": "公开市场操作详情中新操作周期的一行及该表前的公开说明；只译载本次披露部分"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "期间",
+            "拟操作金额",
+            "暂定日程",
+            "结果",
+            "下一次日程发布"
+          ],
+          "rows": [
+            [
+              "2026 年 12 月 14 日至 2027 年 1 月 14 日",
+              "交易台计划在所列月度期间进行约 124 亿美元的再投资购买，以及额外约 100 亿美元的储备管理购买。",
+              "见原页《暂定日程》",
+              "原件未列",
+              "原件未列"
+            ]
+          ],
+          "sources": [
+            {
+              "name": "纽约联邦储备银行",
+              "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+              "locator": "公开市场操作详情中新操作周期的一行及该表前的公开说明；只译载本次披露部分"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "每次操作开始时，当日操作详情将发布在国债操作页面。操作结束后将在同一页面发布结果。",
+          "sources": [
+            {
+              "name": "纽约联邦储备银行",
+              "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+              "locator": "公开市场操作详情中新操作周期的一行及该表前的公开说明；只译载本次披露部分"
+            }
+          ]
+        }
+      ]
+    },
+    "c4fa83be601a3d07": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "sourceName": "路透社｜经 MarketScreener 同文刊发",
+      "sourceUrl": "https://uk.marketscreener.com/news/trump-to-host-xi-for-dinner-at-end-of-g20-summit-ce7850d9db81f224",
+      "originalUrl": "https://uk.marketscreener.com/news/trump-to-host-xi-for-dinner-at-end-of-g20-summit-ce7850d9db81f224",
+      "publishedAt": "2026-12-12T23:04:00+08:00",
+      "bodyLanguage": "zh",
+      "guide": "路透社 12 月 12 日引述一名白宫官员称，特朗普拟于当地时间 12 月 15 日在迈阿密 G20 峰会结束时设小型晚宴招待习近平。美方预计会讨论延长现有经贸休战。中国外交部已经公布赴迈阿密出席峰会的行程。晚宴细节来自美方消息，贸易议题尚无会谈结果。",
+      "guideSources": [
+        {
+          "name": "路透社｜经 MarketScreener 同文刊发",
+          "url": "https://uk.marketscreener.com/news/trump-to-host-xi-for-dinner-at-end-of-g20-summit-ce7850d9db81f224",
+          "locator": "Steve Holland 的路透原稿，转刊时间北京时间 23:05；原稿北京时间 23:04"
+        },
+        {
+          "name": "路透社｜原发布页",
+          "url": "https://www.reuters.com/world/us/trump-host-xi-for-dinner-end-g20-summit-2026-12-12/",
+          "locator": "白宫官员披露拟于当地周二安排小型晚宴及相关预期"
+        },
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/c69daa5a7724b84904df5d577ee09a58",
+          "locator": "另外报道美方公布的行程安排及对会晤的预期"
+        },
+        {
+          "name": "中国外交部",
+          "url": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+          "locator": "12 月 11 日公布的赴峰会安排"
+        },
+        {
+          "name": "美国白宫｜2026 年 11 月深圳午餐资料照",
+          "url": "https://www.whitehouse.gov/gallery/president-donald-j-trump-visits-china-november-18-19-2026/",
+          "locator": "为此次拟议晚宴所述回请背景，照片原始来源"
+        }
+      ],
+      "paragraphs": [],
+      "rightsReviewed": true,
+      "byline": "Steve Holland｜Reuters",
+      "readingKind": "中文导读与原文入口",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable",
+      "fullTextReason": "路透社报道保留中文导读和可达的同文入口。刊用图片为白宫官方图库中与回请背景有关的 11 月 19 日深圳午餐资料照。",
+      "primaryArticleId": "source-c4fa83be601a3d076f6f",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-13-shenzhen-lunch-archive.jpg",
+        "imageUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/11/p20261119dt-0766_55662874308_o.jpg?w=1200",
+        "sourceUrl": "https://www.whitehouse.gov/gallery/president-donald-j-trump-visits-china-november-18-19-2026/",
+        "caption": "资料照｜2026 年 11 月 19 日，特朗普和习近平在深圳麒麟山庄出席双边午餐及文化活动。",
+        "alt": "特朗普与习近平在深圳双边午餐入席，2026 年 11 月 19 日。",
+        "credit": "Daniel Torok／白宫官方照片",
+        "sourceLocator": "白宫 2026 年 11 月 18—19 日访华图集，p20261119dt-0766；白宫原图图注注明深圳麒麟山庄及摄影者。",
+        "rightsUrl": "https://www.whitehouse.gov/copyright/",
+        "rightsLabel": "白宫版权声明及美国联邦政府职务作品",
+        "rightsLocator": "白宫图库图注标注 Official White House Photo by Daniel Torok。",
+        "width": 1200,
+        "height": 800,
+        "aspect": "landscape",
+        "captionReviewed": true,
+        "matchedHeadline": "路透社称美方拟在迈阿密 G20 峰会结束时安排中美元首晚宴",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 1,
+          "quality": 2,
+          "placement": "small",
+          "reason": "资料图用于说明机构、人物或历史地点，拍摄信息见原图说明。"
+        }
+      }
+    },
+    "ff8683bed866e08f": {
+      "bodyType": "licensed",
+      "method": "editor-reviewed",
+      "sourceName": "美国证券交易委员会",
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+      "originalUrl": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+      "publishedAt": "2026-12-12T03:00:00+08:00",
+      "bodyLanguage": "zh",
+      "guide": "美国证券交易委员会提出两项修订：证券出借报告拟只保留已交收的股权证券借贷，股票空头总头寸拟改由会员经纪交易商每月两次汇总申报，并撤销现有的 SHO 表格。公众意见征集期拟从文件在《联邦公报》刊登起算 60 天。两项仍处于提案阶段。",
+      "guideSources": [
+        {
+          "name": "美国证券交易委员会",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+          "locator": "新闻稿 2026-131，SEC 官方 RSS 为美东 12 月 11 日 14:00"
+        },
+        {
+          "name": "美国证券交易委员会｜官方 RSS",
+          "url": "https://www.sec.gov/news/pressreleases.rss",
+          "locator": "前述新闻稿发布时间"
+        },
+        {
+          "name": "美国证券交易委员会｜34-107135",
+          "url": "https://www.sec.gov/files/rules/proposed/2026/34-107135.pdf",
+          "locator": "空头头寸和空头活动报告提案，首页标明拟议规则"
+        },
+        {
+          "name": "美国证券交易委员会｜34-107136",
+          "url": "https://www.sec.gov/files/rules/proposed/2026/34-107136.pdf",
+          "locator": "证券出借报告相关修订提案"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "美国证券交易委员会新闻稿 2026-131。即时发布。华盛顿，2026 年 12 月 11 日。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "text": "美国证券交易委员会今日提议修订《证券交易法》规则 10c-1a，简化向注册全国性证券协会（RNSA）报送适用证券出借信息的要求，并减轻相关负担。委员会还提议修订规则 13f-2，并撤销相关的 SHO 表格，以简化机构投资管理人空头总头寸信息的报告和公布方式。这些提案寻求在披露交易策略的风险与提高透明度的益处之间取得平衡。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "text": "SEC 主席保罗·阿特金斯表示：“上诉法院将这些规则发回审议是正确的，因为委员会此前没有考虑其累积经济影响。新提案反映了对这些问题的进一步评估，也在透明度的益处与合规成本之间取得了更好的平衡。”",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "text": "上诉法院发回规则要求委员会进一步审议后，阿特金斯主席指示工作人员开展评估。这些提案参考了对规则累积经济影响的评估。委员会先前已延长各项规则的合规期限，并收到支持此类改革的反馈。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "text": "修订规则 10c-1a 的提案",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "text": "拟议修订将向 RNSA 报送信息的主体限定为其会员经纪商和交易商，只覆盖已完成交收的股权证券出借，删除部分数据要素和有关申报代理的规定，并要求 RNSA 只披露汇总数据。拟议修订将给予报送和发布信息更多时间，同时确保市场参与者和监管机构及时获取信息。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "text": "修订规则 13f-2 并撤销 SHO 表格的提案",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "text": "依照提案，属于 RNSA 会员的经纪交易商须每月两次，向 RNSA 汇总报告机构投资管理人账户中股权证券的空头总头寸。现行 SHO 表格将被撤销。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "text": "提案将要求 RNSA 制定并实施会员经纪交易商申报的格式、方式和时间规则。对每只股权证券，RNSA 还须每月两次公布会员经纪交易商报送的汇总信息，并公布其他信息，包括与最近一期已公布数据相比，空头总头寸的股数和百分比变化。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "text": "自提案文件在《联邦公报》发布起，公众意见征集期为 60 天。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        }
+      ],
+      "rightsReviewed": true,
+      "byline": "美国证券交易委员会（SEC）",
+      "licenseName": "美国联邦政府职务作品",
+      "licenseEvidenceUrl": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm",
+      "licenseEvidenceLocator": "SEC 自行发布的官方新闻稿 2026-131",
+      "translationByline": "晨间简报编辑部",
+      "editionLocalBody": true,
+      "readingKind": "授权中文正文",
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "美国证券交易委员会新闻稿 2026-131。即时发布。华盛顿，2026 年 12 月 11 日。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "美国证券交易委员会今日提议修订《证券交易法》规则 10c-1a，简化向注册全国性证券协会（RNSA）报送适用证券出借信息的要求，并减轻相关负担。委员会还提议修订规则 13f-2，并撤销相关的 SHO 表格，以简化机构投资管理人空头总头寸信息的报告和公布方式。这些提案寻求在披露交易策略的风险与提高透明度的益处之间取得平衡。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "SEC 主席保罗·阿特金斯表示：“上诉法院将这些规则发回审议是正确的，因为委员会此前没有考虑其累积经济影响。新提案反映了对这些问题的进一步评估，也在透明度的益处与合规成本之间取得了更好的平衡。”",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "上诉法院发回规则要求委员会进一步审议后，阿特金斯主席指示工作人员开展评估。这些提案参考了对规则累积经济影响的评估。委员会先前已延长各项规则的合规期限，并收到支持此类改革的反馈。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "修订规则 10c-1a 的提案",
+          "level": 2,
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "拟议修订将向 RNSA 报送信息的主体限定为其会员经纪商和交易商，只覆盖已完成交收的股权证券出借，删除部分数据要素和有关申报代理的规定，并要求 RNSA 只披露汇总数据。拟议修订将给予报送和发布信息更多时间，同时确保市场参与者和监管机构及时获取信息。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "修订规则 13f-2 并撤销 SHO 表格的提案",
+          "level": 2,
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "依照提案，属于 RNSA 会员的经纪交易商须每月两次，向 RNSA 汇总报告机构投资管理人账户中股权证券的空头总头寸。现行 SHO 表格将被撤销。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "提案将要求 RNSA 制定并实施会员经纪交易商申报的格式、方式和时间规则。对每只股权证券，RNSA 还须每月两次公布会员经纪交易商报送的汇总信息，并公布其他信息，包括与最近一期已公布数据相比，空头总头寸的股数和百分比变化。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "自提案文件在《联邦公报》发布起，公众意见征集期为 60 天。",
+          "sources": [
+            {
+              "name": "美国证券交易委员会",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+              "locator": "SEC 自行发布的官方新闻稿 2026-131"
+            }
+          ]
+        }
+      ],
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-13-sec-short-position-proposal.png",
+        "imageUrl": "https://www.sec.gov/files/rules/proposed/2026/34-107135.pdf#page=1",
+        "sourceUrl": "https://www.sec.gov/files/rules/proposed/2026/34-107135.pdf",
+        "caption": "SEC 的股票空头头寸申报规则修订提案（34-107135）首页局部，标有「拟议规则」。",
+        "alt": "美国证券交易委员会拟议规则 34-107135 的首页。",
+        "credit": "美国证券交易委员会（SEC）",
+        "sourceLocator": "发布稿所附修订提案 34-107135 第 1 页",
+        "rightsUrl": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm",
+        "rightsLabel": "美国联邦政府职务作品",
+        "rightsLocator": "SEC 自行发布的官方拟议规则文件，裁切只含 SEC 公务文字。",
+        "width": 1006,
+        "height": 674,
+        "aspect": "landscape",
+        "captionReviewed": true,
+        "matchedHeadline": "美国 SEC 拟调整证券出借及股票空头头寸披露规则",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 1,
+          "quality": 2,
+          "placement": "small",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      }
+    },
+    "b5b23521fc90c814": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "sourceName": "美联社",
+      "sourceUrl": "https://apnews.com/article/33be69a04075b597a0b49321d8698ea1",
+      "originalUrl": "https://apnews.com/article/33be69a04075b597a0b49321d8698ea1",
+      "publishedAt": "2026-12-12T05:25:29+08:00",
+      "bodyLanguage": "zh",
+      "guide": "美股 12 月 11 日收盘涨跌不一。纳斯达克综合指数收涨 1.09%，标普 500 涨 0.28%，道指跌 0.31%。全周三大股指均下跌，纳指跌约 2.5%、标普 500 跌约 3.2%、道指跌约 3.5%。同日费城半导体指数反弹 4.24%。",
+      "guideSources": [
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/33be69a04075b597a0b49321d8698ea1",
+          "locator": "美股三大股指单日及全周表现，原页元数据为北京时间 12 月 12 日 05:25:29"
+        },
+        {
+          "name": "财联社｜中信期货转载",
+          "url": "https://www.citicf.com/e-futures/content/000501/827496",
+          "locator": "三大指数精确收盘涨跌幅、全周累计变动和费城半导体指数表现"
+        }
+      ],
+      "paragraphs": [],
+      "rightsReviewed": true,
+      "byline": "美联社",
+      "readingKind": "中文导读与原文入口",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable",
+      "fullTextReason": "美联社原文可读，原页只有站点默认展示图。财联社转刊页的 TradingView 图未核到转载许可，保留来源页的图表入口。",
+      "originalMediaLinks": [
+        {
+          "name": "财联社原报道图表入口",
+          "url": "https://www.citicf.com/e-futures/content/000501/827496",
+          "locator": "纳指日线图，原图来源 TradingView"
+        }
+      ],
+      "primaryArticleId": "source-b5b23521fc90c814a3d8"
+    }
+  }
+}
