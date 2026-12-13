@@ -1412,5 +1412,456 @@
         "score": 82
       }
     }
+  },
+  "2026-12-13": {
+    "copy": [
+      {
+        "reports": [
+          "554e8cb653ae7ca3"
+        ],
+        "title": "美国参议院通过临时拨款案，多数联邦机构拟获拨款至 3 月 19 日",
+        "summary": "美国参议院以 82 票赞成、14 票反对，通过众议院修订后的临时拨款文本。参众两院已就同一文本完成表决。法案拟将多数联邦机构拨款延至 2027 年 3 月 19 日，并为立法部门、军事建设和退伍军人事务提供全财年拨款。12 月 12 日北京时间归档截点内，已核实的是国会通过。",
+        "authority": {
+          "label": "美国参议院立法信息系统",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+          "keyword": "第 305 号记名表决，东部时间 12 月 11 日 20:41 表决、21:11 更新",
+          "publishedAt": "2026-12-12T10:11:00+08:00"
+        },
+        "primarySourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+        "sources": [
+          {
+            "label": "美国参议院立法信息系统",
+            "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.xml",
+            "keyword": "第 305 号记名表决，东部时间 12 月 11 日 20:41 表决、21:11 更新",
+            "publishedAt": "2026-12-12T10:11:00+08:00"
+          },
+          {
+            "label": "美国参议院记名表决网页",
+            "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.htm",
+            "keyword": "表决结果与逐名投票名单"
+          },
+          {
+            "label": "美国参议院新闻席",
+            "url": "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+            "keyword": "当日议事记录：临时拨款、立法部门、军事建设及退伍军人事务"
+          },
+          {
+            "label": "美国国会记录",
+            "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-11/pdf/CREC-2026-12-11-senate.pdf",
+            "keyword": "第 S6393 页表决，第 S6412 页确认国会两院签署呈送版"
+          },
+          {
+            "label": "《卫报》当日报道",
+            "url": "https://www.theguardian.com/us-news/live/2026/dec/11/senate-shutdown-bill-funding-donald-trump-latest-news-updates",
+            "keyword": "拨款期限及总统签署尚待的报道时点"
+          }
+        ],
+        "useEditionReader": true,
+        "media": {
+          "kind": "photo",
+          "src": "./media/news/2026-12-13-senate-vote-305.png",
+          "imageUrl": "https://www.govinfo.gov/content/pkg/CREC-2026-12-11/pdf/CREC-2026-12-11-senate.pdf#page=47",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/CREC-2026-12-11/pdf/CREC-2026-12-11-senate.pdf",
+          "caption": "美国参议院表决现场记录，《国会记录》第 S6393 页局部。第 305 号表决为 82 票赞成、14 票反对。",
+          "alt": "美国参议院第 305 号记名表决原件，显示 82 票赞成及 14 票反对。",
+          "credit": "美国国会／美国政府出版局",
+          "sourceLocator": "12 月 11 日参议院卷第 S6393 页，第 305 号记名表决结果，原 PDF 局部",
+          "rightsUrl": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm",
+          "rightsLabel": "美国联邦政府职务作品",
+          "rightsLocator": "美国政府出版局官方《国会记录》正文，局部裁切，无第三方素材。",
+          "width": 1267,
+          "height": 301,
+          "aspect": "landscape",
+          "captionReviewed": true,
+          "matchedHeadline": "美国参议院通过临时拨款案，多数联邦机构拟获拨款至 3 月 19 日",
+          "editorialValue": {
+            "relevance": 2,
+            "information": 2,
+            "quality": 2,
+            "placement": "large",
+            "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+          }
+        }
+      },
+      {
+        "reports": [
+          "3f0373c278607e77"
+        ],
+        "title": "商务部披露就美国网联车法案约谈通用汽车等美企",
+        "summary": "商务部 12 月 12 日披露，近期约谈通用汽车等美国车企，了解美国《2026 年网联汽车安全法案》的具体情况。该案于当地时间 12 月 9 日在美国众议院通过，公开可核的程序进展到众议院通过。美国商务部工业和安全局先前公布的网联车规则自 2025 年 3 月起生效，部分限制按车型年份分步适用。",
+        "authority": {
+          "label": "商务部新闻办公室",
+          "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+          "keyword": "12 月 12 日 18:25 发布的新闻发言人答问，标注为原创",
+          "publishedAt": "2026-12-12T18:25:00+08:00"
+        },
+        "primarySourceUrl": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+        "sources": [
+          {
+            "label": "商务部新闻办公室",
+            "url": "https://www.mofcom.gov.cn/syxwfb/art/2026/art_1998f95b49884b6f8e31d710b0ac46aa.html",
+            "keyword": "12 月 12 日 18:25 发布的新闻发言人答问，标注为原创",
+            "publishedAt": "2026-12-12T18:25:00+08:00"
+          },
+          {
+            "label": "美国政府出版局｜H.R. 8730 众议院通过文本",
+            "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730eh/html/BILLS-119hr8730eh.htm",
+            "keyword": "法案名称及有关限制条款"
+          },
+          {
+            "label": "美国政府出版局｜法案原件 PDF",
+            "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730eh/pdf/BILLS-119hr8730eh.pdf",
+            "keyword": "众议院通过文本首页"
+          },
+          {
+            "label": "美国《国会记录》",
+            "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm",
+            "keyword": "12 月 9 日众议院通过 H.R. 8730 修订文本"
+          },
+          {
+            "label": "美国商务部工业和安全局",
+            "url": "https://www.bis.gov/connected-vehicles",
+            "keyword": "2025 年最终规则生效及 2027、2030 车型年份的措施"
+          }
+        ],
+        "useEditionReader": true,
+        "media": {
+          "kind": "photo",
+          "src": "./media/news/2026-12-13-connected-vehicle-act.png",
+          "imageUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730eh/pdf/BILLS-119hr8730eh.pdf#page=1",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730eh/pdf/BILLS-119hr8730eh.pdf",
+          "caption": "美国众议院通过的 H.R. 8730 文本第 1 页（局部），列明拟限制相关网联汽车及软件、硬件在美进口、制造及销售。",
+          "alt": "美国众议院通过文本首页，H.R. 8730。",
+          "credit": "美国众议院／美国政府出版局",
+          "sourceLocator": "众议院通过文本（EH）第 1 页",
+          "rightsUrl": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm",
+          "rightsLabel": "美国联邦政府职务作品",
+          "rightsLocator": "美国政府出版局发布的美国众议院法案政府原件，仅裁切第一页面。",
+          "width": 1017,
+          "height": 636,
+          "aspect": "landscape",
+          "captionReviewed": true,
+          "matchedHeadline": "商务部披露就美国网联车法案约谈通用汽车等美企",
+          "editorialValue": {
+            "relevance": 2,
+            "information": 1,
+            "quality": 2,
+            "placement": "small",
+            "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+          }
+        }
+      },
+      {
+        "reports": [
+          "09e210714a0cd22a"
+        ],
+        "title": "《华尔街日报》称 OpenAI 11 月企业产品收入落后内部目标",
+        "summary": "《华尔街日报》根据其查阅的内部数据报道，OpenAI 截至 11 月的企业产品收入比该产品第四季度内部目标低 42%。The Decoder 转述称，11 月总营收较 10 月增长 3%。这些数字来自媒体所获资料，OpenAI 尚无公开财报确认。",
+        "authority": {
+          "label": "《华尔街日报》",
+          "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+          "keyword": "原始报道。页面元数据：北京时间 12 月 12 日 07:30 首发。42% 指企业产品相对第四季度内部目标",
+          "publishedAt": "2026-12-12T07:30:00+08:00"
+        },
+        "primarySourceUrl": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+        "sources": [
+          {
+            "label": "《华尔街日报》",
+            "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+            "keyword": "原始报道。页面元数据：北京时间 12 月 12 日 07:30 首发。42% 指企业产品相对第四季度内部目标",
+            "publishedAt": "2026-12-12T07:30:00+08:00"
+          },
+          {
+            "label": "The Decoder｜Matthias Bastian",
+            "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/",
+            "keyword": "北京时间 12 月 12 日 19:01 转述《华尔街日报》的内部数字"
+          },
+          {
+            "label": "AIHOT 原详情",
+            "url": "https://aihot.news/items/s3crmz1h2bqzw4d6nhhozwn8b",
+            "keyword": "原题、AI 导读、推荐理由及译文跳转"
+          }
+        ],
+        "useEditionReader": true
+      },
+      {
+        "reports": [
+          "413a2d9e4866ce20"
+        ],
+        "title": "纽约联储拟买入约 224 亿美元国债，恢复储备管理购买",
+        "summary": "纽约联储公开市场操作台公布 12 月 14 日至次年 1 月 14 日的国债购买安排：约 124 亿美元为再投资购买，约 100 亿美元为储备管理购买。上一操作周期的安排没有储备管理购买。每笔实际成交结果将在操作结束后公布。",
+        "authority": {
+          "label": "纽约联邦储备银行",
+          "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+          "keyword": "操作周期详情表首两行，新周期和前一周期",
+          "publishedAt": "2026-12-12T04:49:03+08:00"
+        },
+        "primarySourceUrl": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+        "sources": [
+          {
+            "label": "纽约联邦储备银行",
+            "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+            "keyword": "操作周期详情表首两行，新周期和前一周期",
+            "publishedAt": "2026-12-12T04:49:03+08:00"
+          },
+          {
+            "label": "纽约联邦储备银行｜暂定操作日程",
+            "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details#current-schedule",
+            "keyword": "各次操作时间及口径"
+          },
+          {
+            "label": "路透社",
+            "url": "https://www.reuters.com/business/ny-fed-restart-reserve-management-purchases-2026-12-11/",
+            "keyword": "操作公布后报道，给出可查的北京时间 04:49 上界"
+          }
+        ],
+        "useEditionReader": true
+      },
+      {
+        "reports": [
+          "c4fa83be601a3d07"
+        ],
+        "title": "路透社称美方拟在迈阿密 G20 峰会结束时安排中美元首晚宴",
+        "summary": "路透社 12 月 12 日引述一名白宫官员称，特朗普拟于当地时间 12 月 15 日在迈阿密 G20 峰会结束时设小型晚宴招待习近平。美方预计会讨论延长现有经贸休战。中国外交部已经公布赴迈阿密出席峰会的行程。晚宴细节来自美方消息，贸易议题尚无会谈结果。",
+        "authority": {
+          "label": "路透社｜经 MarketScreener 同文刊发",
+          "url": "https://uk.marketscreener.com/news/trump-to-host-xi-for-dinner-at-end-of-g20-summit-ce7850d9db81f224",
+          "keyword": "Steve Holland 的路透原稿，转刊时间北京时间 23:05；原稿北京时间 23:04",
+          "publishedAt": "2026-12-12T23:04:00+08:00"
+        },
+        "primarySourceUrl": "https://uk.marketscreener.com/news/trump-to-host-xi-for-dinner-at-end-of-g20-summit-ce7850d9db81f224",
+        "sources": [
+          {
+            "label": "路透社｜经 MarketScreener 同文刊发",
+            "url": "https://uk.marketscreener.com/news/trump-to-host-xi-for-dinner-at-end-of-g20-summit-ce7850d9db81f224",
+            "keyword": "Steve Holland 的路透原稿，转刊时间北京时间 23:05；原稿北京时间 23:04",
+            "publishedAt": "2026-12-12T23:04:00+08:00"
+          },
+          {
+            "label": "路透社｜原发布页",
+            "url": "https://www.reuters.com/world/us/trump-host-xi-for-dinner-end-g20-summit-2026-12-12/",
+            "keyword": "白宫官员披露拟于当地周二安排小型晚宴及相关预期"
+          },
+          {
+            "label": "美联社",
+            "url": "https://apnews.com/article/c69daa5a7724b84904df5d577ee09a58",
+            "keyword": "另外报道美方公布的行程安排及对会晤的预期"
+          },
+          {
+            "label": "中国外交部",
+            "url": "https://www.mfa.gov.cn/zyxw/202612/t20261211_12077749.shtml",
+            "keyword": "12 月 11 日公布的赴峰会安排"
+          },
+          {
+            "label": "美国白宫｜2026 年 11 月深圳午餐资料照",
+            "url": "https://www.whitehouse.gov/gallery/president-donald-j-trump-visits-china-november-18-19-2026/",
+            "keyword": "为此次拟议晚宴所述回请背景，照片原始来源"
+          }
+        ],
+        "useEditionReader": true,
+        "media": {
+          "kind": "photo",
+          "src": "./media/news/2026-12-13-shenzhen-lunch-archive.jpg",
+          "imageUrl": "https://www.whitehouse.gov/wp-content/uploads/2026/11/p20261119dt-0766_55662874308_o.jpg?w=1200",
+          "sourceUrl": "https://www.whitehouse.gov/gallery/president-donald-j-trump-visits-china-november-18-19-2026/",
+          "caption": "资料照｜2026 年 11 月 19 日，特朗普和习近平在深圳麒麟山庄出席双边午餐及文化活动。",
+          "alt": "特朗普与习近平在深圳双边午餐入席，2026 年 11 月 19 日。",
+          "credit": "Daniel Torok／白宫官方照片",
+          "sourceLocator": "白宫 2026 年 11 月 18—19 日访华图集，p20261119dt-0766；白宫原图图注注明深圳麒麟山庄及摄影者。",
+          "rightsUrl": "https://www.whitehouse.gov/copyright/",
+          "rightsLabel": "白宫版权声明及美国联邦政府职务作品",
+          "rightsLocator": "白宫图库图注标注 Official White House Photo by Daniel Torok。",
+          "width": 1200,
+          "height": 800,
+          "aspect": "landscape",
+          "captionReviewed": true,
+          "matchedHeadline": "路透社称美方拟在迈阿密 G20 峰会结束时安排中美元首晚宴",
+          "editorialValue": {
+            "relevance": 2,
+            "information": 1,
+            "quality": 2,
+            "placement": "small",
+            "reason": "资料图用于说明机构、人物或历史地点，拍摄信息见原图说明。"
+          }
+        }
+      },
+      {
+        "reports": [
+          "ff8683bed866e08f"
+        ],
+        "title": "美国 SEC 拟调整证券出借及股票空头头寸披露规则",
+        "summary": "美国证券交易委员会提出两项修订：证券出借报告拟只保留已交收的股权证券借贷，股票空头总头寸拟改由会员经纪交易商每月两次汇总申报，并撤销现有的 SHO 表格。公众意见征集期拟从文件在《联邦公报》刊登起算 60 天。两项仍处于提案阶段。",
+        "authority": {
+          "label": "美国证券交易委员会",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+          "keyword": "新闻稿 2026-131，SEC 官方 RSS 为美东 12 月 11 日 14:00",
+          "publishedAt": "2026-12-12T03:00:00+08:00"
+        },
+        "primarySourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+        "sources": [
+          {
+            "label": "美国证券交易委员会",
+            "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+            "keyword": "新闻稿 2026-131，SEC 官方 RSS 为美东 12 月 11 日 14:00",
+            "publishedAt": "2026-12-12T03:00:00+08:00"
+          },
+          {
+            "label": "美国证券交易委员会｜官方 RSS",
+            "url": "https://www.sec.gov/news/pressreleases.rss",
+            "keyword": "前述新闻稿发布时间"
+          },
+          {
+            "label": "美国证券交易委员会｜34-107135",
+            "url": "https://www.sec.gov/files/rules/proposed/2026/34-107135.pdf",
+            "keyword": "空头头寸和空头活动报告提案，首页标明拟议规则"
+          },
+          {
+            "label": "美国证券交易委员会｜34-107136",
+            "url": "https://www.sec.gov/files/rules/proposed/2026/34-107136.pdf",
+            "keyword": "证券出借报告相关修订提案"
+          }
+        ],
+        "useEditionReader": true,
+        "media": {
+          "kind": "photo",
+          "src": "./media/news/2026-12-13-sec-short-position-proposal.png",
+          "imageUrl": "https://www.sec.gov/files/rules/proposed/2026/34-107135.pdf#page=1",
+          "sourceUrl": "https://www.sec.gov/files/rules/proposed/2026/34-107135.pdf",
+          "caption": "SEC 的股票空头头寸申报规则修订提案（34-107135）首页局部，标有「拟议规则」。",
+          "alt": "美国证券交易委员会拟议规则 34-107135 的首页。",
+          "credit": "美国证券交易委员会（SEC）",
+          "sourceLocator": "发布稿所附修订提案 34-107135 第 1 页",
+          "rightsUrl": "https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec105.htm",
+          "rightsLabel": "美国联邦政府职务作品",
+          "rightsLocator": "SEC 自行发布的官方拟议规则文件，裁切只含 SEC 公务文字。",
+          "width": 1006,
+          "height": 674,
+          "aspect": "landscape",
+          "captionReviewed": true,
+          "matchedHeadline": "美国 SEC 拟调整证券出借及股票空头头寸披露规则",
+          "editorialValue": {
+            "relevance": 2,
+            "information": 1,
+            "quality": 2,
+            "placement": "small",
+            "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+          }
+        }
+      },
+      {
+        "reports": [
+          "b5b23521fc90c814"
+        ],
+        "title": "纳指周五反弹 1.09%，美股三大股指全周仍下跌",
+        "summary": "美股 12 月 11 日收盘涨跌不一。纳斯达克综合指数收涨 1.09%，标普 500 涨 0.28%，道指跌 0.31%。全周三大股指均下跌，纳指跌约 2.5%、标普 500 跌约 3.2%、道指跌约 3.5%。同日费城半导体指数反弹 4.24%。",
+        "authority": {
+          "label": "美联社",
+          "url": "https://apnews.com/article/33be69a04075b597a0b49321d8698ea1",
+          "keyword": "美股三大股指单日及全周表现，原页元数据为北京时间 12 月 12 日 05:25:29",
+          "publishedAt": "2026-12-12T05:25:29+08:00"
+        },
+        "primarySourceUrl": "https://apnews.com/article/33be69a04075b597a0b49321d8698ea1",
+        "sources": [
+          {
+            "label": "美联社",
+            "url": "https://apnews.com/article/33be69a04075b597a0b49321d8698ea1",
+            "keyword": "美股三大股指单日及全周表现，原页元数据为北京时间 12 月 12 日 05:25:29",
+            "publishedAt": "2026-12-12T05:25:29+08:00"
+          },
+          {
+            "label": "财联社｜中信期货转载",
+            "url": "https://www.citicf.com/e-futures/content/000501/827496",
+            "keyword": "三大指数精确收盘涨跌幅、全周累计变动和费城半导体指数表现"
+          }
+        ],
+        "useEditionReader": true
+      }
+    ],
+    "review": {
+      "554e8cb653ae7ca3": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-12",
+        "sourcePublished": "2026-12-12T10:11:00+08:00",
+        "reason": "影响范围覆盖多数美国联邦机构。参议院通过是立法实质进展，有官方表决、议事和出版档案可复核。"
+      },
+      "3f0373c278607e77": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-12",
+        "sourcePublished": "2026-12-12T18:25:00+08:00",
+        "reason": "主管部门首次公开确认近期约谈，触及跨境汽车及软件、硬件供应链。法案和既有规则均有原件。"
+      },
+      "09e210714a0cd22a": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-12",
+        "sourcePublished": "2026-12-12T07:30:00+08:00",
+        "reason": "独立原始报道披露此前未公开的企业产品差距。证据可追到查阅内数的媒体，缺少公开公司财务数据。"
+      },
+      "413a2d9e4866ce20": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-12",
+        "sourcePublished": "2026-12-12T04:49:03+08:00",
+        "reason": "公布可执行的新操作安排，储备管理购买由上期的零恢复至约 100 亿美元。须区分计划金额与成交结果。"
+      },
+      "c4fa83be601a3d07": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-12",
+        "sourcePublished": "2026-12-12T23:04:00+08:00",
+        "reason": "大国多边峰会期间新增具体会晤安排，有多家媒体分别报道美方说法。中方正式公告目前只确认峰会行程。"
+      },
+      "ff8683bed866e08f": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-12",
+        "sourcePublished": "2026-12-12T03:00:00+08:00",
+        "reason": "直接改变美国证券出借和机构空头披露方案，影响集中于有关交易机构。当前为正式监管提案。"
+      },
+      "b5b23521fc90c814": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-12",
+        "sourcePublished": "2026-12-12T05:25:29+08:00",
+        "reason": "完整一周美股回落，半导体周五反弹形成日度与周度层面的明显分化。两家可读来源交叉核对。"
+      }
+    }
   }
 }
