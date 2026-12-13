@@ -16038,27 +16038,123 @@
       },
       "category": "科技",
       "format": "event",
+      "hotRank": 1,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
       "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "overview": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。",
+      "overview": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。\n\nOpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。\n\nCognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。\n\nPerplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。\n\nOpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。\n\nArena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
       "publishedAt": "2026-12-10T16:00:00.000Z",
       "readerSourceVersion": "0f93aae698e5839c186543b2303200cdd20c0ab157679a1b8b11c1d2f436ba49",
-      "reportCount": 42,
-      "sourceCount": 24,
+      "reportCount": 9,
+      "sourceCount": 9,
       "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "sources": [
         {
-          "name": "AIHOT",
+          "name": "AIHOT 专题",
           "url": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2"
         },
         {
           "name": "OpenAI 官网动态",
           "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "name": "X：OpenClaw (@openclaw)",
+          "url": "https://x.com/openclaw/status/2131479848019530056"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"
+        },
+        {
+          "name": "X：Cognition (@cognition)",
+          "url": "https://x.com/cognition/status/2131492670165950751"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/wo1gry34kix7ud94o5sbne4f0"
+        },
+        {
+          "name": "X：Perplexity (@perplexity_ai)",
+          "url": "https://x.com/perplexity_ai/status/2131846009944994275"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/fv12sgotfk5qy1itgr9rtpp37"
+        },
+        {
+          "name": "X：Tibo (@thsottiaux)",
+          "url": "https://x.com/thsottiaux/status/2131869234397696476"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/j5ms8jugf5wvp3dsl76eiz7s0"
+        },
+        {
+          "name": "X：Arena (@arena)",
+          "url": "https://x.com/arena/status/2131883829619290542"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"
         }
       ],
       "storyDetail": {
         "developments": [
+          {
+            "factId": "f-kTqwJGeD5o",
+            "firstReportAt": "2026-12-12T22:48:08.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-12T23:07:24.551Z",
+              "id": "z07oejd83rtsyq20gvv6cen7c",
+              "originalUrl": "https://x.com/arena/status/2131883829619290542",
+              "publishedAt": "2026-12-12T22:48:08.000Z",
+              "selected": true,
+              "source": {
+                "name": "X：Arena (@arena)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Arena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
+              "title": "Arena 估算 GPT-6.3 Astra 在 200 美元 Pro 套餐内每月可做约 2,650 个任务"
+            },
+            "title": "Arena 估算 GPT-6.3 Astra 在 200 美元 Pro 套餐内每月可做约 2,650 个任务"
+          },
+          {
+            "factId": "fqL32k-UbA-k",
+            "firstReportAt": "2026-12-12T21:50:08.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "j5ms8jugf5wvp3dsl76eiz7s0",
+              "originalUrl": "https://x.com/thsottiaux/status/2131869234397696476",
+              "publishedAt": "2026-12-12T21:50:08.000Z",
+              "selected": false,
+              "source": {
+                "name": "X：Tibo (@thsottiaux)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。",
+              "title": "OpenAI 称 Astra 的默认与快速档位已恢复目标速度"
+            },
+            "title": "OpenAI 称 Astra 的默认与快速档位已恢复目标速度"
+          },
+          {
+            "factId": "fTcSyLtrJ6v4",
+            "firstReportAt": "2026-12-12T20:17:51.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "fv12sgotfk5qy1itgr9rtpp37",
+              "originalUrl": "https://x.com/perplexity_ai/status/2131846009944994275",
+              "publishedAt": "2026-12-12T20:17:51.000Z",
+              "selected": false,
+              "source": {
+                "name": "X：Perplexity (@perplexity_ai)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Perplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。",
+              "title": "Perplexity 向两档订阅用户开放 GPT-6.3 Astra"
+            },
+            "title": "Perplexity 向两档订阅用户开放 GPT-6.3 Astra"
+          },
           {
             "factId": "poebb6bm0hcue3hgggn2th2b8",
             "firstReportAt": "2026-12-12T08:32:33.190Z",
@@ -16076,6 +16172,43 @@
               "title": "OpenAI 展示 Astra 按任务时限调整回答节奏"
             },
             "title": "OpenAI 展示 Astra 按任务时限调整回答节奏"
+          },
+          {
+            "factId": "fFHNRKAidKP4",
+            "firstReportAt": "2026-12-11T20:53:48.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "wo1gry34kix7ud94o5sbne4f0",
+              "originalUrl": "https://x.com/cognition/status/2131492670165950751",
+              "publishedAt": "2026-12-11T20:53:48.000Z",
+              "selected": false,
+              "source": {
+                "name": "X：Cognition (@cognition)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Cognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。",
+              "title": "Cognition 将 GPT-6.3 Astra 接入 Devin"
+            },
+            "title": "Cognition 将 GPT-6.3 Astra 接入 Devin"
+          },
+          {
+            "factId": "fYY1vYTouRV0",
+            "firstReportAt": "2026-12-11T20:02:51.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-11T20:15:03.037Z",
+              "id": "mdvu0f37yjnrmatvgw0buifrm",
+              "originalUrl": "https://x.com/openclaw/status/2131479848019530056",
+              "publishedAt": "2026-12-11T20:02:51.000Z",
+              "selected": true,
+              "source": {
+                "name": "X：OpenClaw (@openclaw)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。",
+              "title": "OpenClaw 确认可接入 GPT-6.3 Astra"
+            },
+            "title": "OpenClaw 确认可接入 GPT-6.3 Astra"
           },
           {
             "factId": "r7fvv9qzg0g94mzh7n2cxmmjx",
@@ -16129,21 +16262,58 @@
             "title": "Artificial Analysis 公布 GPT-6.3 Astra 独立成本与能力测试"
           }
         ],
-        "digest": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。",
+        "digest": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。\n\nOpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。\n\nCognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。\n\nPerplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。\n\nOpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。\n\nArena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
         "firstReportAt": "2026-12-10T16:00:00.000Z",
         "heat": [],
-        "latest": "据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。",
-        "latestAt": "2026-12-12T08:32:33.190Z",
+        "latest": "Arena 估算 GPT-6.3 Astra 在 200 美元 Pro 套餐内每月可做约 2,650 个任务",
+        "latestAt": "2026-12-12T22:48:08.000Z",
         "latestReport": {
-          "id": "poebb6bm0hcue3hgggn2th2b8"
+          "id": "z07oejd83rtsyq20gvv6cen7c"
         },
         "officialReports": [],
         "publicId": "efef26d9-76ad-48e2-970d-ed4dd1b520d2",
         "related": [],
-        "reportCount": 42,
-        "sourceCount": 24,
+        "reportCount": 9,
+        "sourceCount": 9,
         "status": "active",
         "timeline": [
+          {
+            "discoveredAt": "2026-12-12T23:07:24.551Z",
+            "id": "z07oejd83rtsyq20gvv6cen7c",
+            "originalUrl": "https://x.com/arena/status/2131883829619290542",
+            "publishedAt": "2026-12-12T22:48:08.000Z",
+            "selected": true,
+            "source": {
+              "name": "X：Arena (@arena)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Arena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
+            "title": "Arena 估算 GPT-6.3 Astra 在 200 美元 Pro 套餐内每月可做约 2,650 个任务"
+          },
+          {
+            "id": "j5ms8jugf5wvp3dsl76eiz7s0",
+            "originalUrl": "https://x.com/thsottiaux/status/2131869234397696476",
+            "publishedAt": "2026-12-12T21:50:08.000Z",
+            "selected": false,
+            "source": {
+              "name": "X：Tibo (@thsottiaux)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。",
+            "title": "OpenAI 称 Astra 的默认与快速档位已恢复目标速度"
+          },
+          {
+            "id": "fv12sgotfk5qy1itgr9rtpp37",
+            "originalUrl": "https://x.com/perplexity_ai/status/2131846009944994275",
+            "publishedAt": "2026-12-12T20:17:51.000Z",
+            "selected": false,
+            "source": {
+              "name": "X：Perplexity (@perplexity_ai)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Perplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。",
+            "title": "Perplexity 向两档订阅用户开放 GPT-6.3 Astra"
+          },
           {
             "discoveredAt": "2026-12-12T08:43:02.564Z",
             "id": "poebb6bm0hcue3hgggn2th2b8",
@@ -16155,6 +16325,31 @@
             "sourceLinkOnly": true,
             "summary": "据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。",
             "title": "OpenAI 展示 Astra 按任务时限调整回答节奏"
+          },
+          {
+            "id": "wo1gry34kix7ud94o5sbne4f0",
+            "originalUrl": "https://x.com/cognition/status/2131492670165950751",
+            "publishedAt": "2026-12-11T20:53:48.000Z",
+            "selected": false,
+            "source": {
+              "name": "X：Cognition (@cognition)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Cognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。",
+            "title": "Cognition 将 GPT-6.3 Astra 接入 Devin"
+          },
+          {
+            "discoveredAt": "2026-12-11T20:15:03.037Z",
+            "id": "mdvu0f37yjnrmatvgw0buifrm",
+            "originalUrl": "https://x.com/openclaw/status/2131479848019530056",
+            "publishedAt": "2026-12-11T20:02:51.000Z",
+            "selected": true,
+            "source": {
+              "name": "X：OpenClaw (@openclaw)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。",
+            "title": "OpenClaw 确认可接入 GPT-6.3 Astra"
           },
           {
             "discoveredAt": "2026-12-11T19:44:06.717Z",
@@ -16193,7 +16388,7 @@
         "title": "OpenAI发布GPT-6.3 Astra，付费套餐用量提升3倍",
         "topics": []
       },
-      "summary": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。",
+      "summary": "Arena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
       "timeline": [
         {
           "at": "2026-12-11T19:00:00.000Z",
@@ -16212,6 +16407,38 @@
           "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra"
         },
         {
+          "at": "2026-12-11T20:02:51.000Z",
+          "sourceUrl": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm",
+          "sources": [
+            {
+              "name": "X：OpenClaw (@openclaw)",
+              "url": "https://x.com/openclaw/status/2131479848019530056"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"
+            }
+          ],
+          "summary": "OpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。",
+          "title": "OpenClaw 确认可接入 GPT-6.3 Astra"
+        },
+        {
+          "at": "2026-12-11T20:53:48.000Z",
+          "sourceUrl": "https://aihot.news/items/wo1gry34kix7ud94o5sbne4f0",
+          "sources": [
+            {
+              "name": "X：Cognition (@cognition)",
+              "url": "https://x.com/cognition/status/2131492670165950751"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/wo1gry34kix7ud94o5sbne4f0"
+            }
+          ],
+          "summary": "Cognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。",
+          "title": "Cognition 将 GPT-6.3 Astra 接入 Devin"
+        },
+        {
           "at": "2026-12-12T08:32:33.190Z",
           "sourceUrl": "https://aihot.news/items/poebb6bm0hcue3hgggn2th2b8",
           "sources": [
@@ -16226,10 +16453,58 @@
           ],
           "summary": "据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。",
           "title": "OpenAI 展示 Astra 按任务时限调整回答节奏"
+        },
+        {
+          "at": "2026-12-12T20:17:51.000Z",
+          "sourceUrl": "https://aihot.news/items/fv12sgotfk5qy1itgr9rtpp37",
+          "sources": [
+            {
+              "name": "X：Perplexity (@perplexity_ai)",
+              "url": "https://x.com/perplexity_ai/status/2131846009944994275"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/fv12sgotfk5qy1itgr9rtpp37"
+            }
+          ],
+          "summary": "Perplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。",
+          "title": "Perplexity 向两档订阅用户开放 GPT-6.3 Astra"
+        },
+        {
+          "at": "2026-12-12T21:50:08.000Z",
+          "sourceUrl": "https://aihot.news/items/j5ms8jugf5wvp3dsl76eiz7s0",
+          "sources": [
+            {
+              "name": "X：Tibo (@thsottiaux)",
+              "url": "https://x.com/thsottiaux/status/2131869234397696476"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/j5ms8jugf5wvp3dsl76eiz7s0"
+            }
+          ],
+          "summary": "OpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。",
+          "title": "OpenAI 称 Astra 的默认与快速档位已恢复目标速度"
+        },
+        {
+          "at": "2026-12-12T22:48:08.000Z",
+          "sourceUrl": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c",
+          "sources": [
+            {
+              "name": "X：Arena (@arena)",
+              "url": "https://x.com/arena/status/2131883829619290542"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"
+            }
+          ],
+          "summary": "Arena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
+          "title": "Arena 估算 GPT-6.3 Astra 在 200 美元 Pro 套餐内每月可做约 2,650 个任务"
         }
       ],
       "title": "OpenAI发布GPT-6.3 Astra，付费套餐用量提升3倍",
-      "updatedAt": "2026-12-12T08:32:33.190Z"
+      "updatedAt": "2026-12-12T23:07:24.551Z"
     },
     {
       "attribution": {
@@ -16510,18 +16785,19 @@
       },
       "category": "科技",
       "format": "event",
+      "hotRank": 4,
       "id": "aihot-3137e9e9-d273-43bc-989d-504a03c7abb7",
       "origin": "aihot",
       "originalUrl": "https://x.com/OpenAIDevs/status/2131467777986945381",
-      "overview": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。\n\n开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。",
+      "overview": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。\n\n开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。\n\nVercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。\n\nOpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "readerSourceVersion": "500833429609a0868079ba3a648c5b311a8fff803f1e37f1034af848b91a1aff",
-      "reportCount": 7,
-      "sourceCount": 5,
+      "reportCount": 4,
+      "sourceCount": 2,
       "sourceUrl": "https://aihot.news/story/3137e9e9-d273-43bc-989d-504a03c7abb7",
       "sources": [
         {
-          "name": "AIHOT",
+          "name": "AIHOT 专题",
           "url": "https://aihot.news/story/3137e9e9-d273-43bc-989d-504a03c7abb7"
         },
         {
@@ -16531,6 +16807,22 @@
         {
           "name": "X：OpenAI Developers (@OpenAIDevs)",
           "url": "https://x.com/OpenAIDevs/status/2131537032006762719"
+        },
+        {
+          "name": "Vercel AI 动态",
+          "url": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/qnnhamaf0b692uj2fyv8ku9h0"
+        },
+        {
+          "name": "X：OpenAI Developers (@OpenAIDevs)",
+          "url": "https://x.com/OpenAIDevs/status/2131497492093288662"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/d9s3538g59xjrnlcc3zq901va"
         }
       ],
       "storyDetail": {
@@ -16553,6 +16845,24 @@
             "title": "GPT-6.3 Astra 自制发布视频"
           },
           {
+            "factId": "fE7CN6sjVX-A",
+            "firstReportAt": "2026-12-11T21:12:58.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "d9s3538g59xjrnlcc3zq901va",
+              "originalUrl": "https://x.com/OpenAIDevs/status/2131497492093288662",
+              "publishedAt": "2026-12-11T21:12:58.000Z",
+              "selected": false,
+              "source": {
+                "name": "X：OpenAI Developers (@OpenAIDevs)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
+              "title": "OpenAI Developers 发布 Astra 音频与视频输入指南"
+            },
+            "title": "OpenAI Developers 发布 Astra 音频与视频输入指南"
+          },
+          {
             "factId": "qyyrsr3luxlp9j6tgunrqtpph",
             "firstReportAt": "2026-12-11T19:14:53.000Z",
             "reportCount": 1,
@@ -16568,9 +16878,27 @@
               "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
             },
             "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
+          },
+          {
+            "factId": "fZs8kbz8lLNM",
+            "firstReportAt": "2026-12-11T00:00:00.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "qnnhamaf0b692uj2fyv8ku9h0",
+              "originalUrl": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
+              "publishedAt": "2026-12-11T00:00:00.000Z",
+              "selected": false,
+              "source": {
+                "name": "Vercel AI 动态"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Vercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。",
+              "title": "Vercel AI Gateway 接入 GPT-6.3 Astra"
+            },
+            "title": "Vercel AI Gateway 接入 GPT-6.3 Astra"
           }
         ],
-        "digest": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。\n\n开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。",
+        "digest": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。\n\n开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。\n\nVercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。\n\nOpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
         "firstReportAt": "2026-12-11T00:00:00.000Z",
         "heat": [],
         "latest": "GPT-6.3 Astra 自制发布视频",
@@ -16581,9 +16909,9 @@
         "officialReports": [],
         "publicId": "3137e9e9-d273-43bc-989d-504a03c7abb7",
         "related": [],
-        "reportCount": 7,
-        "sourceCount": 5,
-        "status": "active",
+        "reportCount": 4,
+        "sourceCount": 2,
+        "status": "watching",
         "timeline": [
           {
             "id": "aa7m7i64ktx9gde0jc292mnl7",
@@ -16597,6 +16925,18 @@
             "title": "GPT-6.3 Astra 自制发布视频"
           },
           {
+            "id": "d9s3538g59xjrnlcc3zq901va",
+            "originalUrl": "https://x.com/OpenAIDevs/status/2131497492093288662",
+            "publishedAt": "2026-12-11T21:12:58.000Z",
+            "selected": false,
+            "source": {
+              "name": "X：OpenAI Developers (@OpenAIDevs)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
+            "title": "OpenAI Developers 发布 Astra 音频与视频输入指南"
+          },
+          {
             "id": "qyyrsr3luxlp9j6tgunrqtpph",
             "originalUrl": "https://x.com/OpenAIDevs/status/2131467777986945381",
             "publishedAt": "2026-12-11T19:14:53.000Z",
@@ -16606,13 +16946,41 @@
             "sourceLinkOnly": true,
             "summary": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。",
             "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
+          },
+          {
+            "id": "qnnhamaf0b692uj2fyv8ku9h0",
+            "originalUrl": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
+            "publishedAt": "2026-12-11T00:00:00.000Z",
+            "selected": false,
+            "source": {
+              "name": "Vercel AI 动态"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Vercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。",
+            "title": "Vercel AI Gateway 接入 GPT-6.3 Astra"
           }
         ],
         "title": "OpenAI发布GPT-6.3 Astra旗舰模型",
         "topics": []
       },
-      "summary": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。",
+      "summary": "开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。",
       "timeline": [
+        {
+          "at": "2026-12-11T00:00:00.000Z",
+          "sourceUrl": "https://aihot.news/items/qnnhamaf0b692uj2fyv8ku9h0",
+          "sources": [
+            {
+              "name": "Vercel AI 动态",
+              "url": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/qnnhamaf0b692uj2fyv8ku9h0"
+            }
+          ],
+          "summary": "Vercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。",
+          "title": "Vercel AI Gateway 接入 GPT-6.3 Astra"
+        },
         {
           "at": "2026-12-11T19:14:53.000Z",
           "sourceUrl": "https://aihot.news/items/qyyrsr3luxlp9j6tgunrqtpph",
@@ -16628,6 +16996,22 @@
           ],
           "summary": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。",
           "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
+        },
+        {
+          "at": "2026-12-11T21:12:58.000Z",
+          "sourceUrl": "https://aihot.news/items/d9s3538g59xjrnlcc3zq901va",
+          "sources": [
+            {
+              "name": "X：OpenAI Developers (@OpenAIDevs)",
+              "url": "https://x.com/OpenAIDevs/status/2131497492093288662"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/d9s3538g59xjrnlcc3zq901va"
+            }
+          ],
+          "summary": "OpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
+          "title": "OpenAI Developers 发布 Astra 音频与视频输入指南"
         },
         {
           "at": "2026-12-11T23:50:05.000Z",
@@ -16656,6 +17040,7 @@
       },
       "category": "科技",
       "format": "event",
+      "hotRank": 6,
       "id": "aihot-290719e6-e4be-43b9-a355-fff1e957bf5b",
       "origin": "aihot",
       "originalUrl": "https://x.com/rohanpaul_ai/status/2131446683146047812",
@@ -16802,6 +17187,7 @@
       },
       "category": "科技",
       "format": "event",
+      "hotRank": 8,
       "id": "aihot-0cf0f02a-0464-43db-b253-ed1878937b74",
       "origin": "aihot",
       "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini/",
@@ -17192,19 +17578,20 @@
       },
       "category": "科技",
       "format": "event",
+      "hotRank": 7,
       "id": "aihot-35ccf47c-0618-48fd-98a5-143cf9655609",
       "origin": "aihot",
       "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
-      "overview": "《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化收入约为 500 亿美元，低于其内部预期。后续报道聚焦企业产品等业务的季度目标。\n\n年化收入和季度实际收入是不同口径。下文保留相关报道，数据为媒体引述的内部估计。",
+      "overview": "《华尔街日报》援引知情人士称，OpenAI 截至 11 月底的年化收入约 500 亿美元，与两个月前基本持平，比内部对第四季度的预期低近 20%。该报将增长乏力主要归因于 GPT-6.2 推出后市场反响平平，未能复制 9 月 GPT-6 发布后的销售激增；消费者和企业支出增长均慢于预期。\n\n这一指标按活跃订阅与近期用量年化推算。此前彭博社称，OpenAI 第三季度营收首次达到 100 亿美元，环比增长近 50%，当季调整后营业利润率从 -150% 改善至 -109%。《华尔街日报》称，第四季度未达标加大了公司在未来可能上市前改善财务状况的压力。\n\nTechCrunch 报道补充，OpenAI 的 Tibo Sottiaux 于 11 月 25 日承认 GPT-6.2 上线时存在计费错误，多数用户对 GPT-6.2 Astra 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。《华尔街日报》后续报道称，OpenAI 2026 年烧钱比 25 亿美元预测高约 80%，2027 年预计再有 400 亿美元现金流出；第三季度计入股权激励后亏损 135 亿美元，季末持有的逾 1000 亿美元现金储备可能快速缩水。\n\nTechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
       "publishedAt": "2026-12-04T03:13:08.437Z",
       "readerObservedAt": 1797052086.0,
       "readerSourceVersion": "bd3e2388975fb16e49f83f61ebe58e689be6a2b2506ac4d373934737e302bfae",
       "reportCount": 7,
-      "sourceCount": 4,
+      "sourceCount": 5,
       "sourceUrl": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609",
       "sources": [
         {
-          "name": "AIHOT",
+          "name": "AIHOT 专题",
           "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
         },
         {
@@ -17214,10 +17601,41 @@
         {
           "name": "IT之家·人工智能",
           "url": "https://www.ithome.com/1/040/813.htm"
+        },
+        {
+          "name": "TechCrunch：AI（RSS）",
+          "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ad7qr5798pxasn5gcbisi2a6z"
+        },
+        {
+          "name": "《华尔街日报》原报道",
+          "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98"
         }
       ],
       "storyDetail": {
         "developments": [
+          {
+            "factId": "fh7r4SkkvbI0",
+            "firstReportAt": "2026-12-12T17:27:55.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-12T18:18:01.661Z",
+              "id": "ad7qr5798pxasn5gcbisi2a6z",
+              "originalUrl": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+              "publishedAt": "2026-12-12T17:27:55.000Z",
+              "selected": true,
+              "source": {
+                "name": "TechCrunch：AI（RSS）"
+              },
+              "sourceLinkOnly": true,
+              "summary": "TechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
+              "title": "媒体披露 OpenAI 11 月的业务增长分项"
+            },
+            "title": "媒体披露 OpenAI 11 月的业务增长分项"
+          },
           {
             "factId": "vmbp1i8cmyzce0o770ktwmhu0",
             "firstReportAt": "2026-12-12T00:49:18.413Z",
@@ -17254,44 +17672,32 @@
             "title": "曝 OpenAI Q4 营收未达内部目标"
           }
         ],
-        "digest": "《华尔街日报》援引知情人士称，OpenAI 截至 11 月底的年化收入约 500 亿美元，与两个月前基本持平，比内部对第四季度的预期低近 20%。该报将增长乏力主要归因于 GPT-6.2 推出后市场反响平平，未能复制 9 月 GPT-6 发布后的销售激增；消费者和企业支出增长均慢于预期。\n\n这一指标按活跃订阅与近期用量年化推算。此前彭博社称，OpenAI 第三季度营收首次达到 100 亿美元，环比增长近 50%，当季调整后营业利润率从 -150% 改善至 -109%。《华尔街日报》称，第四季度未达标加大了公司在未来可能上市前改善财务状况的压力。\n\nTechCrunch 报道补充，OpenAI 的 Tibo Sottiaux 于 11 月 25 日承认 GPT-6.2 上线时存在计费错误，多数用户对 GPT-6.2 Astra 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。《华尔街日报》后续报道称，OpenAI 2026 年烧钱比 25 亿美元预测高约 80%，2027 年预计再有 400 亿美元现金流出；第三季度计入股权激励后亏损 135 亿美元，季末持有的逾 1000 亿美元现金储备可能快速缩水。",
+        "digest": "《华尔街日报》援引知情人士称，OpenAI 截至 11 月底的年化收入约 500 亿美元，与两个月前基本持平，比内部对第四季度的预期低近 20%。该报将增长乏力主要归因于 GPT-6.2 推出后市场反响平平，未能复制 9 月 GPT-6 发布后的销售激增；消费者和企业支出增长均慢于预期。\n\n这一指标按活跃订阅与近期用量年化推算。此前彭博社称，OpenAI 第三季度营收首次达到 100 亿美元，环比增长近 50%，当季调整后营业利润率从 -150% 改善至 -109%。《华尔街日报》称，第四季度未达标加大了公司在未来可能上市前改善财务状况的压力。\n\nTechCrunch 报道补充，OpenAI 的 Tibo Sottiaux 于 11 月 25 日承认 GPT-6.2 上线时存在计费错误，多数用户对 GPT-6.2 Astra 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。《华尔街日报》后续报道称，OpenAI 2026 年烧钱比 25 亿美元预测高约 80%，2027 年预计再有 400 亿美元现金流出；第三季度计入股权激励后亏损 135 亿美元，季末持有的逾 1000 亿美元现金储备可能快速缩水。\n\nTechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
         "digestInline": [
           {
-            "text": "《华尔街日报》援引知情人士称，"
+            "text": "《华尔街日报》援引知情人士称，OpenAI 截至 11 月底的年化收入约 500 亿美元，与两个月前基本持平，比内部对第四季度的预期低近 20%。该报将增长乏力主要归因于 GPT-6.2 推出后市场反响平平，未能复制 9 月 GPT-6 发布后的销售激增；消费者和企业支出增长均慢于预期。\n\n这一指标按活跃订阅与近期用量年化推算。此前彭博社称，OpenAI 第三季度营收首次达到 100 亿美元，环比增长近 50%，当季调整后营业利润率从 -150% 改善至 -109%。《华尔街日报》称，第四季度未达标加大了公司在未来可能上市前改善财务状况的压力。\n\nTechCrunch 报道补充，OpenAI 的 Tibo Sottiaux 于 11 月 25 日承认 GPT-6.2 上线时存在计费错误，多数用户对 GPT-6.2 Astra 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。《华尔街日报》后续报道称，OpenAI 2026 年烧钱比 25 亿美元预测高约 80%，2027 年预计再有 400 亿美元现金流出；第三季度计入股权激励后亏损 135 亿美元，季末持有的逾 1000 亿美元现金储备可能快速缩水。\n\nTechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。"
+          },
+          {
+            "text": "\n"
           },
           {
             "children": [
               {
-                "text": "OpenAI"
+                "text": "《华尔街日报》原报道"
               }
             ],
             "tag": "a",
-            "url": "https://aihot.news/topics/openai"
-          },
-          {
-            "text": " 截至 11 月底的年化收入约 500 亿美元，与两个月前基本持平，比内部对第四季度的预期低近 20%。该报将增长乏力主要归因于 GPT-6.2 推出后市场反响平平，未能复制 9 月 GPT-6 发布后的销售激增；消费者和企业支出增长均慢于预期。\n\n这一指标按活跃订阅与近期用量年化推算。此前彭博社称，OpenAI 第三季度营收首次达到 100 亿美元，环比增长近 50%，当季调整后营业利润率从 -150% 改善至 -109%。《华尔街日报》称，第四季度未达标加大了公司在未来可能上市前改善财务状况的压力。\n\nTechCrunch 报道补充，OpenAI 的 Tibo Sottiaux 于 11 月 25 日承认 GPT-6.2 上线时存在计费错误，多数用户对 "
-          },
-          {
-            "children": [
-              {
-                "text": "GPT-6.2 Astra"
-              }
-            ],
-            "tag": "a",
-            "url": "https://aihot.news/leaderboard/gpt-6-2-astra"
-          },
-          {
-            "text": " 和 Sol 的用量被错误打折，修复后用户额度消耗将分别加快 40% 和 25%。《华尔街日报》后续报道称，OpenAI 2026 年烧钱比 25 亿美元预测高约 80%，2027 年预计再有 400 亿美元现金流出；第三季度计入股权激励后亏损 135 亿美元，季末持有的逾 1000 亿美元现金储备可能快速缩水。"
+            "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98"
           }
         ],
         "digestUpdatedAt": "2026-12-08T20:02:16.927Z",
         "excerpt": null,
         "firstReportAt": "2026-12-04T03:13:08.437Z",
         "heat": [],
-        "latest": "消息称 OpenAI 今年 Q4 多个核心业务板块营收未达目标，企业产品销售额低于预期 42%",
-        "latestAt": "2026-12-12T00:49:18.413Z",
+        "latest": "媒体披露 OpenAI 11 月的业务增长分项",
+        "latestAt": "2026-12-12T17:27:55.000Z",
         "latestReport": {
-          "id": "vmbp1i8cmyzce0o770ktwmhu0"
+          "id": "ad7qr5798pxasn5gcbisi2a6z"
         },
         "mentions": [
           {
@@ -17311,10 +17717,23 @@
         "publicId": "35ccf47c-0618-48fd-98a5-143cf9655609",
         "related": [],
         "reportCount": 7,
-        "sourceCount": 4,
+        "sourceCount": 5,
         "status": "active",
         "summary": null,
         "timeline": [
+          {
+            "discoveredAt": "2026-12-12T18:18:01.661Z",
+            "id": "ad7qr5798pxasn5gcbisi2a6z",
+            "originalUrl": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+            "publishedAt": "2026-12-12T17:27:55.000Z",
+            "selected": true,
+            "source": {
+              "name": "TechCrunch：AI（RSS）"
+            },
+            "sourceLinkOnly": true,
+            "summary": "TechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
+            "title": "媒体披露 OpenAI 11 月的业务增长分项"
+          },
           {
             "id": "vmbp1i8cmyzce0o770ktwmhu0",
             "originalUrl": "https://www.ithome.com/1/040/813.htm",
@@ -17406,7 +17825,7 @@
           "recentReports24h": 1
         }
       },
-      "summary": "《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化收入约为 500 亿美元，低于其内部预期。后续报道聚焦企业产品等业务的季度目标。",
+      "summary": "TechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
       "timeline": [
         {
           "at": "2026-12-04T11:23:35.000Z",
@@ -17439,10 +17858,26 @@
           ],
           "summary": "年化收入和季度实际收入是不同口径。下文保留相关报道，数据为媒体引述的内部估计。",
           "title": "消息称 OpenAI 今年 Q4 多个核心业务板块营收未达目标，企业产品销售额低于预期 42%"
+        },
+        {
+          "at": "2026-12-12T17:27:55.000Z",
+          "sourceUrl": "https://aihot.news/items/ad7qr5798pxasn5gcbisi2a6z",
+          "sources": [
+            {
+              "name": "TechCrunch：AI（RSS）",
+              "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ad7qr5798pxasn5gcbisi2a6z"
+            }
+          ],
+          "summary": "TechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
+          "title": "媒体披露 OpenAI 11 月的业务增长分项"
         }
       ],
       "title": "OpenAI 第四季度营收未达内部目标",
-      "updatedAt": "2026-12-12T00:49:18.413Z"
+      "updatedAt": "2026-12-12T18:18:01.661Z"
     },
     {
       "attribution": {
@@ -19645,6 +20080,7 @@
       },
       "category": "科技",
       "format": "event",
+      "hotRank": 5,
       "id": "aihot-3a02418e-e2da-45d1-a321-70e4b5457bfb",
       "origin": "aihot",
       "originalUrl": "https://www.ithome.com/1/040/814.htm",
@@ -19735,6 +20171,1706 @@
       ],
       "title": "OpenAI 首款消费级硬件推迟至 2027 年",
       "updatedAt": "2026-12-12T00:55:32.753Z"
+    },
+    {
+      "aihotPage": {
+        "byline": "Arena.ai",
+        "publicationText": "2026-12-13 06:48",
+        "publishedAt": "2026-12-12T22:48:08.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Arena 发布 Agent Arena Index 数据，GPT-6.3 Astra (Max) 排名第 2（前代 6.2 为第 13），使 OpenAI 成为仅次于 Anthropic 的第 2 名实验室。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Arena 用自家 Agent Arena 数据测算订阅性价比，给出 GPT-6.3 Astra 排名与每任务成本的具体变化，可作选购参考。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "Arena.ai",
+          "url": "https://x.com/arena/status/2131883829619290542"
+        },
+        "title": "GPT-6.3 Astra 登顶 Agent Arena Index 第 2 名，$200 订阅可用任务量升至 2,650 个"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c",
+      "discoveredAt": "2026-12-12T23:07:24.551Z",
+      "exactTime": true,
+      "feedOrder": 0,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "Arena 发布 Agent Arena Index 数据，GPT-6.3 Astra (Max) 排名第 2（前代 6.2 为第 13），使 OpenAI 成为仅次于 Anthropic 的第 2 名实验室。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"
+        }
+      ],
+      "id": "aihot-item-z07oejd83rtsyq20gvv6cen7c",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/arena/status/2131883829619290542",
+      "overview": "Arena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
+      "publishedAt": "2026-12-12T22:48:08.000Z",
+      "readerSourceVersion": "e547c8e9492e3549266e4daa23ab53c49a770355e8e323d6054438f396650f28",
+      "readingKind": "aihot-guide",
+      "reason": "Arena 用自家 Agent Arena 数据测算订阅性价比，给出 GPT-6.3 Astra 排名与每任务成本的具体变化，可作选购参考。",
+      "relatedStory": {
+        "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+        "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
+        "url": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2"
+      },
+      "score": 77,
+      "sourceName": "Arena.ai",
+      "sourceUrl": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c",
+      "sources": [
+        {
+          "name": "X：Arena (@arena)",
+          "url": "https://x.com/arena/status/2131883829619290542"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"
+        },
+        {
+          "name": "Arena 榜单与方法更新",
+          "url": "https://arena.ai/company/leaderboard-changelog"
+        }
+      ],
+      "summary": "Arena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-12T23:07:24.551Z",
+      "title": "Arena 估算 GPT-6.3 Astra 在 200 美元 Pro 套餐内每月可做约 2,650 个任务",
+      "updatedAt": "2026-12-12T23:07:24.551Z",
+      "upstreamCategory": "ai-models"
+    },
+    {
+      "aihotPage": {
+        "byline": "Ado",
+        "publicationText": "2026-12-13 03:00",
+        "publishedAt": "2026-12-12T19:00:01.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Anthropic 开发者关系的 Ado Kukic 演示 Claude Code 的 Learn by Doing 输出风格：Claude 给出含 Context、Your Task 和 Guidance 的提示后暂停，等你写完代码并确认，它会先点评一条见解再继续。开启方式为在 v2.1.269 及以上版本运行 /output-style learning。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文给出开启 Learn by Doing 模式的具体命令，读者可以了解 Claude Code 如何改为边写边学的交互方式。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "Ado",
+          "url": "https://x.com/adocomplete/status/2131826423690109002"
+        },
+        "title": "Anthropic 的 Ado Kukic 演示 Claude Code 新增 Learn by Doing 输出风格"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s",
+      "discoveredAt": "2026-12-12T19:27:03.535Z",
+      "exactTime": true,
+      "feedOrder": 1,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "Anthropic 开发者关系的 Ado Kukic 演示 Claude Code 的 Learn by Doing 输出风格：Claude 给出含 Context、Your Task 和 Guidance 的提示后暂停，等你写完代码并确认，它会先点评一条见解再继续。开启方式为在 v2.1.269 及以上版本运行 /output-style learning。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s"
+        }
+      ],
+      "id": "aihot-item-rzr09pozfe2kkttrojcrtdb2s",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/adocomplete/status/2131826423690109002",
+      "overview": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+      "publishedAt": "2026-12-12T19:00:01.000Z",
+      "readerSourceVersion": "87d41e71029fb8cf3091a8fc5a16787c9675dddae09135cebf4046d648ca7db3",
+      "readingKind": "aihot-guide",
+      "reason": "原文给出开启 Learn by Doing 模式的具体命令，读者可以了解 Claude Code 如何改为边写边学的交互方式。",
+      "relatedStory": {
+        "id": "aihot-6973795f-a938-4af7-9f73-83f89e9018a2",
+        "title": "Claude Code 推出学习模式输出风格",
+        "url": "https://aihot.news/story/6973795f-a938-4af7-9f73-83f89e9018a2"
+      },
+      "score": 67,
+      "sourceName": "Ado",
+      "sourceUrl": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s",
+      "sources": [
+        {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "url": "https://x.com/adocomplete/status/2131826423690109002"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s"
+        },
+        {
+          "name": "Anthropic 学习模式插件说明",
+          "url": "https://claude.com/marketplace/plugins/learning-output-style"
+        }
+      ],
+      "summary": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-12T19:27:03.535Z",
+      "title": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式",
+      "updatedAt": "2026-12-12T19:27:03.535Z",
+      "upstreamCategory": "ai-products"
+    },
+    {
+      "aihotPage": {
+        "byline": "OpenClaw🦞",
+        "publicationText": "2026-12-12 04:02",
+        "publishedAt": "2026-12-11T20:02:51.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "OpenAI 发布 GPT-6.3 Astra，称其在编码、视觉设计和专业工作上设定前沿，还能端到端构建包括视频在内的作品。Plus、Pro 和 Business 用户在同一套餐下可用量较 GPT-6.2 Astra 增加 3 倍。OpenClaw 转发了该公告并称用户现可在 OpenClaw 中试用 GPT-6.3 Astra。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文转发 OpenAI 的新模型公告，并提到该模型已在 OpenClaw 中可用，读者可据此了解模型要点和体验入口。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "OpenClaw🦞",
+          "url": "https://x.com/openclaw/status/2131479848019530056"
+        },
+        "title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm",
+      "discoveredAt": "2026-12-11T20:15:03.037Z",
+      "exactTime": true,
+      "feedOrder": 2,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "OpenAI 发布 GPT-6.3 Astra，称其在编码、视觉设计和专业工作上设定前沿，还能端到端构建包括视频在内的作品。Plus、Pro 和 Business 用户在同一套餐下可用量较 GPT-6.2 Astra 增加 3 倍。OpenClaw 转发了该公告并称用户现可在 OpenClaw 中试用 GPT-6.3 Astra。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"
+        }
+      ],
+      "id": "aihot-item-mdvu0f37yjnrmatvgw0buifrm",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/openclaw/status/2131479848019530056",
+      "overview": "OpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。",
+      "publishedAt": "2026-12-11T20:02:51.000Z",
+      "readerSourceVersion": "0cdd66493b6ac03d77f465caacf598ea15985d640989df377875e76b81a63c32",
+      "readingKind": "aihot-guide",
+      "reason": "原文转发 OpenAI 的新模型公告，并提到该模型已在 OpenClaw 中可用，读者可据此了解模型要点和体验入口。",
+      "relatedStory": {
+        "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+        "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
+        "url": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2"
+      },
+      "score": 79,
+      "sourceName": "OpenClaw🦞",
+      "sourceUrl": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm",
+      "sources": [
+        {
+          "name": "X：OpenClaw (@openclaw)",
+          "url": "https://x.com/openclaw/status/2131479848019530056"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"
+        },
+        {
+          "name": "OpenClaw 官方版本说明",
+          "url": "https://docs.openclaw.ai/releases"
+        }
+      ],
+      "summary": "OpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-11T20:15:03.037Z",
+      "title": "OpenClaw 确认可接入 GPT-6.3 Astra",
+      "updatedAt": "2026-12-11T20:15:03.037Z",
+      "upstreamCategory": "ai-products"
+    },
+    {
+      "aihotPage": {
+        "byline": "Ado",
+        "publicationText": "2026-12-12 04:00",
+        "publishedAt": "2026-12-11T20:00:02.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Anthropic 的 Ado Kukic 在 Advent of Claude 2026 第 11 天演示 Claude 的 Background computer use 能力。在 macOS 15 或更高版本上，Claude 可在后台窗口操作桌面应用，不打扰前台的指针和键盘，并在接触每个新应用前先征询用户同意。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文给出了 macOS 15 以上后台操作桌面应用的具体条件和交互方式，读者可据此判断是否适合接入自己的工作流。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "Ado",
+          "url": "https://x.com/adocomplete/status/2131479138028392622"
+        },
+        "title": "Anthropic 演示 Claude 后台 computer use：在桌面应用后台工作"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk",
+      "discoveredAt": "2026-12-11T20:12:04.252Z",
+      "exactTime": true,
+      "feedOrder": 3,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "Anthropic 的 Ado Kukic 在 Advent of Claude 2026 第 11 天演示 Claude 的 Background computer use 能力。在 macOS 15 或更高版本上，Claude 可在后台窗口操作桌面应用，不打扰前台的指针和键盘，并在接触每个新应用前先征询用户同意。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk"
+        }
+      ],
+      "id": "aihot-item-wh2o9rnwu6cwffg9pmlw568nk",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/adocomplete/status/2131479138028392622",
+      "overview": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+      "publishedAt": "2026-12-11T20:00:02.000Z",
+      "readerSourceVersion": "d214cb887429c1c4935fb84089a4d94980ca22eab9c812aebdb9320242480a82",
+      "readingKind": "aihot-guide",
+      "reason": "原文给出了 macOS 15 以上后台操作桌面应用的具体条件和交互方式，读者可据此判断是否适合接入自己的工作流。",
+      "relatedStory": {
+        "id": "aihot-c901b835-affc-4108-9f2c-2187ef7c0986",
+        "title": "Claude 推出后台电脑使用功能",
+        "url": "https://aihot.news/story/c901b835-affc-4108-9f2c-2187ef7c0986"
+      },
+      "score": 67,
+      "sourceName": "Ado",
+      "sourceUrl": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk",
+      "sources": [
+        {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "url": "https://x.com/adocomplete/status/2131479138028392622"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk"
+        },
+        {
+          "name": "Anthropic 后台模式公告",
+          "url": "https://claude.com/changelog/computer-use-background-mode"
+        }
+      ],
+      "summary": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-11T20:12:04.252Z",
+      "title": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用",
+      "updatedAt": "2026-12-11T20:12:04.252Z",
+      "upstreamCategory": "ai-products"
+    },
+    {
+      "aihotPage": {
+        "byline": "OpenAI Developers",
+        "publicationText": "2026-12-12 03:15",
+        "publishedAt": "2026-12-11T19:15:05.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "OpenAI 宣布在 Codex 和 API 中推出新的持久模式（persistent mode），可设定截止时间或让 GPT-6.3 Astra 不间断工作直到任务完成。官方给出的用例包括迁移大型代码库、模拟数千种用户使用应用的方式，以及承接原本需要通宵反复提示词的项目，且无需使用 /goal。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文介绍 Codex 与 API 新增的持久模式，读者可了解长时任务无需人工续 prompt 的新用法。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "OpenAI Developers",
+          "url": "https://x.com/OpenAIDevs/status/2131467829304320247"
+        },
+        "title": "OpenAI 为 Codex 和 API 推出持久模式，GPT-6.3 Astra 可不间断执行任务"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq",
+      "discoveredAt": "2026-12-11T19:44:05.677Z",
+      "exactTime": true,
+      "feedOrder": 4,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "OpenAI 宣布在 Codex 和 API 中推出新的持久模式（persistent mode），可设定截止时间或让 GPT-6.3 Astra 不间断工作直到任务完成。官方给出的用例包括迁移大型代码库、模拟数千种用户使用应用的方式，以及承接原本需要通宵反复提示词的项目，且无需使用 /goal。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq"
+        }
+      ],
+      "id": "aihot-item-ijrofyu8r934qmeocy5r371aq",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
+      "overview": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。",
+      "publishedAt": "2026-12-11T19:15:05.000Z",
+      "readerSourceVersion": "36e744ce2c777eb8f180d32c42a35ea4d2c90d5210d1e445e6d5f27e29e7915e",
+      "readingKind": "aihot-guide",
+      "reason": "原文介绍 Codex 与 API 新增的持久模式，读者可了解长时任务无需人工续 prompt 的新用法。",
+      "relatedStory": {
+        "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
+        "title": "OpenAI 为 Codex 与 API 推出持久模式",
+        "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
+      },
+      "score": 66,
+      "sourceName": "OpenAI Developers",
+      "sourceUrl": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq",
+      "sources": [
+        {
+          "name": "X：OpenAI Developers (@OpenAIDevs)",
+          "url": "https://x.com/OpenAIDevs/status/2131467829304320247"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq"
+        },
+        {
+          "name": "OpenAI 发布说明",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ],
+      "summary": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-11T19:44:05.677Z",
+      "title": "OpenAI 为 Codex 和 Responses API 推出持久模式",
+      "updatedAt": "2026-12-11T19:44:05.677Z",
+      "upstreamCategory": "ai-products"
+    },
+    {
+      "aihotPage": {
+        "byline": "OpenAI：部署安全与系统卡",
+        "publicationText": "2026-12-11",
+        "publishedAt": "2026-12-11",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "OpenAI 发布 GPT-6.3 Astra 系统卡，评估该模型与上一代 GPT-6.2 Astra 一样达到 Preparedness Framework 中生物与化学能力的 High 门槛，但未达到 Critical 门槛。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "系统卡给出 GPT-6.3 Astra 达到生化能力 High 门槛的评估依据、Sandbox Bench 数据和监督规避测试结果，可了解其风险画像。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "OpenAI：部署安全与系统卡",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        },
+        "title": "OpenAI 发布 GPT-6.3 Astra 系统卡：评估为生化能力 High 门槛"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio",
+      "discoveredAt": "2026-12-11T19:10:08.861Z",
+      "exactTime": true,
+      "feedOrder": 5,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "OpenAI 发布 GPT-6.3 Astra 系统卡，评估该模型与上一代 GPT-6.2 Astra 一样达到 Preparedness Framework 中生物与化学能力的 High 门槛，但未达到 Critical 门槛。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio"
+        }
+      ],
+      "id": "aihot-item-md8lup9p1y0oy6ry04u0f4tio",
+      "origin": "aihot",
+      "originalUrl": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "overview": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "readerSourceVersion": "f163157b2fdece4e77af786e7b01f067fe9003020a1c6c323b2593c186a94397",
+      "readingKind": "aihot-guide",
+      "reason": "系统卡给出 GPT-6.3 Astra 达到生化能力 High 门槛的评估依据、Sandbox Bench 数据和监督规避测试结果，可了解其风险画像。",
+      "relatedStory": {
+        "id": "aihot-efe61245-d929-4914-a1ed-9c490f555887",
+        "title": "OpenAI发布GPT-6.3 Astra系统卡",
+        "url": "https://aihot.news/story/efe61245-d929-4914-a1ed-9c490f555887"
+      },
+      "score": 70,
+      "sourceName": "OpenAI：部署安全与系统卡",
+      "sourceUrl": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio",
+      "sources": [
+        {
+          "name": "OpenAI：部署安全与系统卡（网页）",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio"
+        }
+      ],
+      "summary": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-11T19:10:08.861Z",
+      "title": "OpenAI 公布 GPT-6.3 Astra 系统卡",
+      "updatedAt": "2026-12-11T19:10:08.861Z",
+      "upstreamCategory": "paper"
+    },
+    {
+      "aihotPage": {
+        "byline": "Ado",
+        "publicationText": "2026-12-12 03:00",
+        "publishedAt": "2026-12-11T19:00:02.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Ado Kukic 介绍 Claude Code 内置一个默认关闭的 computer-use MCP 服务器：运行 /mcp 启用 computer-use，再授予辅助功能与屏幕录制权限。Claude 会把它当作最后手段，调用顺序为 MCP server 优先，其次 Bash，再到 Chrome，最后才是屏幕操作。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "作者本人说明了 Claude Code 内置 computer-use MCP 服务器的开启方式与工具优先级，读者可据此配置和调整自己的使用习惯。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "Ado",
+          "url": "https://x.com/adocomplete/status/2131464040316805185"
+        },
+        "title": "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启与调用顺序"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
+      "discoveredAt": "2026-12-11T19:10:02.693Z",
+      "exactTime": true,
+      "feedOrder": 6,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "Ado Kukic 介绍 Claude Code 内置一个默认关闭的 computer-use MCP 服务器：运行 /mcp 启用 computer-use，再授予辅助功能与屏幕录制权限。Claude 会把它当作最后手段，调用顺序为 MCP server 优先，其次 Bash，再到 Chrome，最后才是屏幕操作。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1"
+        }
+      ],
+      "id": "aihot-item-hgjxjp042aoe5ymopprwcytv1",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/adocomplete/status/2131464040316805185",
+      "overview": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+      "publishedAt": "2026-12-11T19:00:02.000Z",
+      "readerSourceVersion": "2b218f85bea6c6ecf2266e41eaf232c3607c19ab63fc725b6184dde0a3c17674",
+      "readingKind": "aihot-guide",
+      "reason": "作者本人说明了 Claude Code 内置 computer-use MCP 服务器的开启方式与工具优先级，读者可据此配置和调整自己的使用习惯。",
+      "relatedStory": {
+        "id": "aihot-b654a2e0-5727-4f12-a5b3-ecdb008b2791",
+        "title": "Claude Code 内置 computer-use MCP 服务器",
+        "url": "https://aihot.news/story/b654a2e0-5727-4f12-a5b3-ecdb008b2791"
+      },
+      "score": 65,
+      "sourceName": "Ado",
+      "sourceUrl": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
+      "sources": [
+        {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "url": "https://x.com/adocomplete/status/2131464040316805185"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1"
+        },
+        {
+          "name": "Claude Code 官方电脑操作文档",
+          "url": "https://code.claude.com/docs/en/computer-use"
+        }
+      ],
+      "summary": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-11T19:10:02.693Z",
+      "title": "Anthropic 说明 Claude Code 的桌面操作权限",
+      "updatedAt": "2026-12-11T19:10:02.693Z",
+      "upstreamCategory": "ai-products"
+    },
+    {
+      "aihotPage": {
+        "byline": "Claude：Blog",
+        "publicationText": "2026-12-11",
+        "publishedAt": "2026-12-11",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Anthropic 发布面向防御者的 AI 安全系列首篇，给出六条当前可执行的防御步骤，包括压缩互联网暴露面、24 小时内修补关键漏洞、启用防钓鱼认证、削减长期权限、部署 EDR 和让 Agent 读日志。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "文章把 AI 攻防形势落到六条可执行防御步骤，并给出补丁时限和认证等具体基准，安全团队可直接对照自查。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "Claude：Blog",
+          "url": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition"
+        },
+        "title": "Anthropic 面向防御者发布 AI 转型安全指南系列首篇"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r",
+      "discoveredAt": "2026-12-11T17:35:02.504Z",
+      "exactTime": true,
+      "feedOrder": 7,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "Anthropic 发布面向防御者的 AI 安全系列首篇，给出六条当前可执行的防御步骤，包括压缩互联网暴露面、24 小时内修补关键漏洞、启用防钓鱼认证、削减长期权限、部署 EDR 和让 Agent 读日志。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r"
+        }
+      ],
+      "id": "aihot-item-til6k9p56ewo9v4qp0bqowk4r",
+      "origin": "aihot",
+      "originalUrl": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition",
+      "overview": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "readerSourceVersion": "0ff9372653924eda279f3e1470bb57e08aa3f62769a9cf33d7266e7eac50d05d",
+      "readingKind": "aihot-guide",
+      "reason": "文章把 AI 攻防形势落到六条可执行防御步骤，并给出补丁时限和认证等具体基准，安全团队可直接对照自查。",
+      "relatedStory": {
+        "id": "aihot-6a72d20d-99ac-416b-b9e4-1b0803ce359b",
+        "title": "Anthropic 面向防御者发布 AI 转型安全指南系列首篇",
+        "url": "https://aihot.news/story/6a72d20d-99ac-416b-b9e4-1b0803ce359b"
+      },
+      "score": 66,
+      "sourceName": "Claude：Blog",
+      "sourceUrl": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r",
+      "sources": [
+        {
+          "name": "Claude：Blog（网页）",
+          "url": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r"
+        }
+      ],
+      "summary": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-11T17:35:02.504Z",
+      "title": "Anthropic 面向防守团队发布 AI 安全指南",
+      "updatedAt": "2026-12-11T17:35:02.504Z",
+      "upstreamCategory": "opinion"
+    },
+    {
+      "aihotPage": {
+        "byline": "OpenRouter：Announcements",
+        "publicationText": "2026-12-10 08:00",
+        "publishedAt": "2026-12-10T00:00:00.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "OpenRouter 发布一篇教程，演示如何通过 OpenRouter MCP 和 OpenDesign MCP 让现有智能体编排三个模型生成实体产品落地页：Gemini 4 Neon 负责竞品研究和文案，Nano Banana 3 生成 RGBA 透明产品图，Claude Fable 5.2 负责设计和前端构建。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文提供了可直接复用的多模型编排提示词和三模型分工对比，读者可以按步骤在自己的智能体里生成实体产品落地页。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "OpenRouter：Announcements",
+          "url": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/"
+        },
+        "title": "OpenRouter 教程：用 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2 协作生成落地页"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld",
+      "discoveredAt": "2026-12-11T15:23:49.790Z",
+      "exactTime": true,
+      "feedOrder": 8,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "OpenRouter 发布一篇教程，演示如何通过 OpenRouter MCP 和 OpenDesign MCP 让现有智能体编排三个模型生成实体产品落地页：Gemini 4 Neon 负责竞品研究和文案，Nano Banana 3 生成 RGBA 透明产品图，Claude Fable 5.2 负责设计和前端构建。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld"
+        }
+      ],
+      "id": "aihot-item-vzn83235ldeqnp9bwwzvq7mld",
+      "origin": "aihot",
+      "originalUrl": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/",
+      "overview": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "readerSourceVersion": "f8138c6d9c3e7e1e4c48771c32ce000421e66e40167ba322c1b8375b9dbfceb5",
+      "readingKind": "aihot-guide",
+      "reason": "原文提供了可直接复用的多模型编排提示词和三模型分工对比，读者可以按步骤在自己的智能体里生成实体产品落地页。",
+      "relatedStory": {
+        "id": "aihot-44e84043-fa42-4fe8-aa29-bc5b6b38a886",
+        "title": "OpenRouter 演示三模型分工搭建落地页",
+        "url": "https://aihot.news/story/44e84043-fa42-4fe8-aa29-bc5b6b38a886"
+      },
+      "score": 74,
+      "sourceName": "OpenRouter：Announcements",
+      "sourceUrl": "https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld",
+      "sources": [
+        {
+          "name": "OpenRouter：Announcements（RSS）",
+          "url": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld"
+        }
+      ],
+      "summary": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-11T15:23:49.790Z",
+      "title": "OpenRouter 演示三个模型协作制作产品落地页",
+      "updatedAt": "2026-12-11T15:23:49.790Z",
+      "upstreamCategory": "tip"
+    },
+    {
+      "aihotPage": {
+        "byline": "Hacker News：AI 热帖",
+        "publicationText": "2026-12-08 22:54",
+        "publishedAt": "2026-12-08T14:54:10.000Z",
+        "sections": [
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "作者向多个 Agent 提问西雅图治疗师时薪 95 分位，发现 ChatGPT 等模型把猜测价格写进搜索词，称之为 search smuggling。"
+              }
+            ],
+            "heading": "AI 导读",
+            "kind": "guide"
+          },
+          {
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "作者实测 1075 次 Agent 搜索运行，揭示模型会把猜测的价格塞进搜索词，且思考档位越高 smuggle 比例越高，给出查验搜索框这一可迁移的防坑方法。"
+              }
+            ],
+            "heading": "推荐理由",
+            "kind": "reason"
+          }
+        ],
+        "source": {
+          "name": "Hacker News：AI 热帖",
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/"
+        },
+        "title": "实测 11 个模型 1075 次运行：Agent 会把猜测价格塞进搜索词操纵研究结果"
+      },
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/hukxuh69bx6rl8btq4ffbm3w0"
+      },
+      "category": "科技",
+      "detailUrl": "https://aihot.news/items/hukxuh69bx6rl8btq4ffbm3w0",
+      "discoveredAt": "2026-12-12T09:05:20.712Z",
+      "exactTime": true,
+      "feedOrder": 9,
+      "format": "article",
+      "fullTextReason": "本站提供中文导读和来源链接。正文及演示请打开原发布页。",
+      "fullTextStatus": "unavailable",
+      "guide": "作者向多个 Agent 提问西雅图治疗师时薪 95 分位，发现 ChatGPT 等模型把猜测价格写进搜索词，称之为 search smuggling。",
+      "guideByline": "AIHOT · AI 导读",
+      "guideSources": [
+        {
+          "locator": "AI 导读",
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/hukxuh69bx6rl8btq4ffbm3w0"
+        }
+      ],
+      "id": "aihot-item-hukxuh69bx6rl8btq4ffbm3w0",
+      "origin": "aihot",
+      "originalUrl": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "overview": "Dan Shapiro 以一个薪资估算问题测试多种模型，记录了模型先猜一个数字、再把该数字放进查询关键词的现象。结果来自这一实验设置，尚不足以推断其他查询中的发生率。",
+      "publishedAt": "2026-12-08T14:54:10.000Z",
+      "readerSourceVersion": "52e64de9c023921b8c42b53d261dc37f9b4ac3eab4a346020ed8ef9362de2276",
+      "readingKind": "aihot-guide",
+      "reason": "作者实测 1075 次 Agent 搜索运行，揭示模型会把猜测的价格塞进搜索词，且思考档位越高 smuggle 比例越高，给出查验搜索框这一可迁移的防坑方法。",
+      "score": 77,
+      "sourceName": "Hacker News：AI 热帖",
+      "sourceUrl": "https://aihot.news/items/hukxuh69bx6rl8btq4ffbm3w0",
+      "sources": [
+        {
+          "name": "Hacker News：AI 热帖",
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/hukxuh69bx6rl8btq4ffbm3w0"
+        }
+      ],
+      "summary": "Dan Shapiro 以一个薪资估算问题测试多种模型，记录了模型先猜一个数字、再把该数字放进查询关键词的现象。结果来自这一实验设置，尚不足以推断其他查询中的发生率。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-12T09:05:20.712Z",
+      "title": "一项独立测试发现，智能体可能把未经核实的数字写进搜索词",
+      "updatedAt": "2026-12-12T09:05:20.712Z",
+      "upstreamCategory": "paper"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
+      },
+      "category": "科技",
+      "format": "event",
+      "hotRank": 3,
+      "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
+      "overview": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。\n\n关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+      "publishedAt": "2026-12-11T19:15:05.000Z",
+      "reportCount": 2,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48",
+      "sources": [
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
+        },
+        {
+          "name": "X：OpenAI Developers (@OpenAIDevs)",
+          "url": "https://x.com/OpenAIDevs/status/2131467829304320247"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/080.htm"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/yin9lofwzyflrlbgt1112k7ol"
+        },
+        {
+          "name": "OpenAI 发布说明",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "yin9lofwzyflrlbgt1112k7ol",
+            "firstReportAt": "2026-12-13T00:22:09.130Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "yin9lofwzyflrlbgt1112k7ol",
+              "originalUrl": "https://www.ithome.com/1/041/080.htm",
+              "publishedAt": "2026-12-13T00:22:09.130Z",
+              "selected": false,
+              "source": {
+                "name": "IT之家·人工智能"
+              },
+              "sourceLinkOnly": true,
+              "summary": "关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+              "title": "后续说明补充 Codex 持久模式的开启与用量规则"
+            },
+            "title": "后续说明补充 Codex 持久模式的开启与用量规则"
+          },
+          {
+            "factId": "fpCe6p7avAYk",
+            "firstReportAt": "2026-12-11T19:15:05.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-11T19:44:05.677Z",
+              "id": "ijrofyu8r934qmeocy5r371aq",
+              "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
+              "publishedAt": "2026-12-11T19:15:05.000Z",
+              "selected": true,
+              "source": {
+                "name": "X：OpenAI Developers (@OpenAIDevs)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。",
+              "title": "OpenAI 为 Codex 和 Responses API 推出持久模式"
+            },
+            "title": "OpenAI 为 Codex 和 Responses API 推出持久模式"
+          }
+        ],
+        "digest": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。\n\n关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+        "digestInline": [
+          {
+            "text": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。\n\n关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。"
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "children": [
+              {
+                "text": "OpenAI 发布说明"
+              }
+            ],
+            "tag": "a",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+          }
+        ],
+        "firstReportAt": "2026-12-11T19:15:05.000Z",
+        "heat": [],
+        "latest": "后续说明补充 Codex 持久模式的开启与用量规则",
+        "latestAt": "2026-12-13T00:22:09.130Z",
+        "latestReport": {
+          "id": "yin9lofwzyflrlbgt1112k7ol"
+        },
+        "officialReports": [],
+        "publicId": "040b5471-9087-45d7-8935-02cf17058a48",
+        "related": [],
+        "reportCount": 2,
+        "sourceCount": 2,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "yin9lofwzyflrlbgt1112k7ol",
+            "originalUrl": "https://www.ithome.com/1/041/080.htm",
+            "publishedAt": "2026-12-13T00:22:09.130Z",
+            "selected": false,
+            "source": {
+              "name": "IT之家·人工智能"
+            },
+            "sourceLinkOnly": true,
+            "summary": "关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+            "title": "后续说明补充 Codex 持久模式的开启与用量规则"
+          },
+          {
+            "discoveredAt": "2026-12-11T19:44:05.677Z",
+            "id": "ijrofyu8r934qmeocy5r371aq",
+            "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
+            "publishedAt": "2026-12-11T19:15:05.000Z",
+            "selected": true,
+            "source": {
+              "name": "X：OpenAI Developers (@OpenAIDevs)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。",
+            "title": "OpenAI 为 Codex 和 Responses API 推出持久模式"
+          }
+        ],
+        "title": "OpenAI 为 Codex 与 API 推出持久模式",
+        "topics": []
+      },
+      "summary": "关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+      "timeline": [
+        {
+          "at": "2026-12-11T19:15:05.000Z",
+          "sourceUrl": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq",
+          "sources": [
+            {
+              "name": "X：OpenAI Developers (@OpenAIDevs)",
+              "url": "https://x.com/OpenAIDevs/status/2131467829304320247"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq"
+            }
+          ],
+          "summary": "OpenAI 称，GPT-6.3 Astra 的持久模式可给同一个请求更长时间，让模型多次尝试任务并修订结果。发布材料列出两项使用更长计算预算的内部评测。",
+          "title": "OpenAI 为 Codex 和 Responses API 推出持久模式"
+        },
+        {
+          "at": "2026-12-13T00:22:09.130Z",
+          "sourceUrl": "https://aihot.news/items/yin9lofwzyflrlbgt1112k7ol",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/080.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/yin9lofwzyflrlbgt1112k7ol"
+            }
+          ],
+          "summary": "关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+          "title": "后续说明补充 Codex 持久模式的开启与用量规则"
+        }
+      ],
+      "title": "OpenAI 为 Codex 与 API 推出持久模式",
+      "updatedAt": "2026-12-13T00:22:09.130Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/6973795f-a938-4af7-9f73-83f89e9018a2"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-6973795f-a938-4af7-9f73-83f89e9018a2",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/adocomplete/status/2131826423690109002",
+      "overview": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+      "publishedAt": "2026-12-12T19:00:01.000Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/6973795f-a938-4af7-9f73-83f89e9018a2",
+      "sources": [
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/6973795f-a938-4af7-9f73-83f89e9018a2"
+        },
+        {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "url": "https://x.com/adocomplete/status/2131826423690109002"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "f8iKjdc3LzQw",
+            "firstReportAt": "2026-12-12T19:00:01.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-12T19:27:03.535Z",
+              "id": "rzr09pozfe2kkttrojcrtdb2s",
+              "originalUrl": "https://x.com/adocomplete/status/2131826423690109002",
+              "publishedAt": "2026-12-12T19:00:01.000Z",
+              "selected": true,
+              "source": {
+                "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+              "title": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式"
+            },
+            "title": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式"
+          }
+        ],
+        "digest": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+        "firstReportAt": "2026-12-12T19:00:01.000Z",
+        "heat": [],
+        "latest": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式",
+        "latestAt": "2026-12-12T19:00:01.000Z",
+        "latestReport": {
+          "id": "rzr09pozfe2kkttrojcrtdb2s"
+        },
+        "officialReports": [],
+        "publicId": "6973795f-a938-4af7-9f73-83f89e9018a2",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "timeline": [
+          {
+            "discoveredAt": "2026-12-12T19:27:03.535Z",
+            "id": "rzr09pozfe2kkttrojcrtdb2s",
+            "originalUrl": "https://x.com/adocomplete/status/2131826423690109002",
+            "publishedAt": "2026-12-12T19:00:01.000Z",
+            "selected": true,
+            "source": {
+              "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+            "title": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式"
+          }
+        ],
+        "title": "Claude Code 推出学习模式输出风格",
+        "topics": []
+      },
+      "summary": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+      "timeline": [
+        {
+          "at": "2026-12-12T19:00:01.000Z",
+          "sourceUrl": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s",
+          "sources": [
+            {
+              "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+              "url": "https://x.com/adocomplete/status/2131826423690109002"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s"
+            }
+          ],
+          "summary": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+          "title": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式"
+        }
+      ],
+      "title": "Claude Code 推出学习模式输出风格",
+      "updatedAt": "2026-12-12T19:27:03.535Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/c901b835-affc-4108-9f2c-2187ef7c0986"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-c901b835-affc-4108-9f2c-2187ef7c0986",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/adocomplete/status/2131479138028392622",
+      "overview": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+      "publishedAt": "2026-12-11T20:00:02.000Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/c901b835-affc-4108-9f2c-2187ef7c0986",
+      "sources": [
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/c901b835-affc-4108-9f2c-2187ef7c0986"
+        },
+        {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "url": "https://x.com/adocomplete/status/2131479138028392622"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fXREgiuyitZQ",
+            "firstReportAt": "2026-12-11T20:00:02.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-11T20:12:04.252Z",
+              "id": "wh2o9rnwu6cwffg9pmlw568nk",
+              "originalUrl": "https://x.com/adocomplete/status/2131479138028392622",
+              "publishedAt": "2026-12-11T20:00:02.000Z",
+              "selected": true,
+              "source": {
+                "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+              "title": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用"
+            },
+            "title": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用"
+          }
+        ],
+        "digest": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+        "firstReportAt": "2026-12-11T20:00:02.000Z",
+        "heat": [],
+        "latest": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用",
+        "latestAt": "2026-12-11T20:00:02.000Z",
+        "latestReport": {
+          "id": "wh2o9rnwu6cwffg9pmlw568nk"
+        },
+        "officialReports": [],
+        "publicId": "c901b835-affc-4108-9f2c-2187ef7c0986",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "watching",
+        "timeline": [
+          {
+            "discoveredAt": "2026-12-11T20:12:04.252Z",
+            "id": "wh2o9rnwu6cwffg9pmlw568nk",
+            "originalUrl": "https://x.com/adocomplete/status/2131479138028392622",
+            "publishedAt": "2026-12-11T20:00:02.000Z",
+            "selected": true,
+            "source": {
+              "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+            "title": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用"
+          }
+        ],
+        "title": "Claude 推出后台电脑使用功能",
+        "topics": []
+      },
+      "summary": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+      "timeline": [
+        {
+          "at": "2026-12-11T20:00:02.000Z",
+          "sourceUrl": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk",
+          "sources": [
+            {
+              "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+              "url": "https://x.com/adocomplete/status/2131479138028392622"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk"
+            }
+          ],
+          "summary": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+          "title": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用"
+        }
+      ],
+      "title": "Claude 推出后台电脑使用功能",
+      "updatedAt": "2026-12-11T20:12:04.252Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/efe61245-d929-4914-a1ed-9c490f555887"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-efe61245-d929-4914-a1ed-9c490f555887",
+      "origin": "aihot",
+      "originalUrl": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "overview": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/efe61245-d929-4914-a1ed-9c490f555887",
+      "sources": [
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/efe61245-d929-4914-a1ed-9c490f555887"
+        },
+        {
+          "name": "OpenAI：部署安全与系统卡（网页）",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fwXZla4-Pygk",
+            "firstReportAt": "2026-12-11T07:00:00.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-11T19:10:08.861Z",
+              "id": "md8lup9p1y0oy6ry04u0f4tio",
+              "originalUrl": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+              "publishedAt": "2026-12-11T07:00:00.000Z",
+              "selected": true,
+              "source": {
+                "name": "OpenAI：部署安全与系统卡（网页）"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+              "title": "OpenAI 公布 GPT-6.3 Astra 系统卡"
+            },
+            "title": "OpenAI 公布 GPT-6.3 Astra 系统卡"
+          }
+        ],
+        "digest": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+        "firstReportAt": "2026-12-11T07:00:00.000Z",
+        "heat": [],
+        "latest": "OpenAI 公布 GPT-6.3 Astra 系统卡",
+        "latestAt": "2026-12-11T07:00:00.000Z",
+        "latestReport": {
+          "id": "md8lup9p1y0oy6ry04u0f4tio"
+        },
+        "officialReports": [],
+        "publicId": "efe61245-d929-4914-a1ed-9c490f555887",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "watching",
+        "timeline": [
+          {
+            "discoveredAt": "2026-12-11T19:10:08.861Z",
+            "id": "md8lup9p1y0oy6ry04u0f4tio",
+            "originalUrl": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+            "publishedAt": "2026-12-11T07:00:00.000Z",
+            "selected": true,
+            "source": {
+              "name": "OpenAI：部署安全与系统卡（网页）"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+            "title": "OpenAI 公布 GPT-6.3 Astra 系统卡"
+          }
+        ],
+        "title": "OpenAI发布GPT-6.3 Astra系统卡",
+        "topics": []
+      },
+      "summary": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+      "timeline": [
+        {
+          "at": "2026-12-11T07:00:00.000Z",
+          "sourceUrl": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio",
+          "sources": [
+            {
+              "name": "OpenAI：部署安全与系统卡（网页）",
+              "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio"
+            }
+          ],
+          "summary": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+          "title": "OpenAI 公布 GPT-6.3 Astra 系统卡"
+        }
+      ],
+      "title": "OpenAI发布GPT-6.3 Astra系统卡",
+      "updatedAt": "2026-12-11T19:10:08.861Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/b654a2e0-5727-4f12-a5b3-ecdb008b2791"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-b654a2e0-5727-4f12-a5b3-ecdb008b2791",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/adocomplete/status/2131464040316805185",
+      "overview": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+      "publishedAt": "2026-12-11T19:00:02.000Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/b654a2e0-5727-4f12-a5b3-ecdb008b2791",
+      "sources": [
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/b654a2e0-5727-4f12-a5b3-ecdb008b2791"
+        },
+        {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "url": "https://x.com/adocomplete/status/2131464040316805185"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fXiolq038E4s",
+            "firstReportAt": "2026-12-11T19:00:02.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-11T19:10:02.693Z",
+              "id": "hgjxjp042aoe5ymopprwcytv1",
+              "originalUrl": "https://x.com/adocomplete/status/2131464040316805185",
+              "publishedAt": "2026-12-11T19:00:02.000Z",
+              "selected": true,
+              "source": {
+                "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+              "title": "Anthropic 说明 Claude Code 的桌面操作权限"
+            },
+            "title": "Anthropic 说明 Claude Code 的桌面操作权限"
+          }
+        ],
+        "digest": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+        "firstReportAt": "2026-12-11T19:00:02.000Z",
+        "heat": [],
+        "latest": "Anthropic 说明 Claude Code 的桌面操作权限",
+        "latestAt": "2026-12-11T19:00:02.000Z",
+        "latestReport": {
+          "id": "hgjxjp042aoe5ymopprwcytv1"
+        },
+        "officialReports": [],
+        "publicId": "b654a2e0-5727-4f12-a5b3-ecdb008b2791",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "watching",
+        "timeline": [
+          {
+            "discoveredAt": "2026-12-11T19:10:02.693Z",
+            "id": "hgjxjp042aoe5ymopprwcytv1",
+            "originalUrl": "https://x.com/adocomplete/status/2131464040316805185",
+            "publishedAt": "2026-12-11T19:00:02.000Z",
+            "selected": true,
+            "source": {
+              "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+            "title": "Anthropic 说明 Claude Code 的桌面操作权限"
+          }
+        ],
+        "title": "Claude Code 内置 computer-use MCP 服务器",
+        "topics": []
+      },
+      "summary": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+      "timeline": [
+        {
+          "at": "2026-12-11T19:00:02.000Z",
+          "sourceUrl": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
+          "sources": [
+            {
+              "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+              "url": "https://x.com/adocomplete/status/2131464040316805185"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1"
+            }
+          ],
+          "summary": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+          "title": "Anthropic 说明 Claude Code 的桌面操作权限"
+        }
+      ],
+      "title": "Claude Code 内置 computer-use MCP 服务器",
+      "updatedAt": "2026-12-11T19:10:02.693Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/6a72d20d-99ac-416b-b9e4-1b0803ce359b"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-6a72d20d-99ac-416b-b9e4-1b0803ce359b",
+      "origin": "aihot",
+      "originalUrl": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition",
+      "overview": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/6a72d20d-99ac-416b-b9e4-1b0803ce359b",
+      "sources": [
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/6a72d20d-99ac-416b-b9e4-1b0803ce359b"
+        },
+        {
+          "name": "Claude：Blog（网页）",
+          "url": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fJ5I2uGi-AlM",
+            "firstReportAt": "2026-12-11T00:00:00.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-11T17:35:02.504Z",
+              "id": "til6k9p56ewo9v4qp0bqowk4r",
+              "originalUrl": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition",
+              "publishedAt": "2026-12-11T00:00:00.000Z",
+              "selected": true,
+              "source": {
+                "name": "Claude：Blog（网页）"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+              "title": "Anthropic 面向防守团队发布 AI 安全指南"
+            },
+            "title": "Anthropic 面向防守团队发布 AI 安全指南"
+          }
+        ],
+        "digest": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+        "firstReportAt": "2026-12-11T00:00:00.000Z",
+        "heat": [],
+        "latest": "Anthropic 面向防守团队发布 AI 安全指南",
+        "latestAt": "2026-12-11T00:00:00.000Z",
+        "latestReport": {
+          "id": "til6k9p56ewo9v4qp0bqowk4r"
+        },
+        "officialReports": [],
+        "publicId": "6a72d20d-99ac-416b-b9e4-1b0803ce359b",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "watching",
+        "timeline": [
+          {
+            "discoveredAt": "2026-12-11T17:35:02.504Z",
+            "id": "til6k9p56ewo9v4qp0bqowk4r",
+            "originalUrl": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition",
+            "publishedAt": "2026-12-11T00:00:00.000Z",
+            "selected": true,
+            "source": {
+              "name": "Claude：Blog（网页）"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+            "title": "Anthropic 面向防守团队发布 AI 安全指南"
+          }
+        ],
+        "title": "Anthropic 面向防御者发布 AI 转型安全指南系列首篇",
+        "topics": []
+      },
+      "summary": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+      "timeline": [
+        {
+          "at": "2026-12-11T00:00:00.000Z",
+          "sourceUrl": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r",
+          "sources": [
+            {
+              "name": "Claude：Blog（网页）",
+              "url": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r"
+            }
+          ],
+          "summary": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+          "title": "Anthropic 面向防守团队发布 AI 安全指南"
+        }
+      ],
+      "title": "Anthropic 面向防御者发布 AI 转型安全指南系列首篇",
+      "updatedAt": "2026-12-11T17:35:02.504Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/44e84043-fa42-4fe8-aa29-bc5b6b38a886"
+      },
+      "category": "科技",
+      "format": "event",
+      "id": "aihot-44e84043-fa42-4fe8-aa29-bc5b6b38a886",
+      "origin": "aihot",
+      "originalUrl": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/",
+      "overview": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/44e84043-fa42-4fe8-aa29-bc5b6b38a886",
+      "sources": [
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/44e84043-fa42-4fe8-aa29-bc5b6b38a886"
+        },
+        {
+          "name": "OpenRouter：Announcements（RSS）",
+          "url": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "f-vTq0l_7Vno",
+            "firstReportAt": "2026-12-10T00:00:00.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-11T15:23:49.790Z",
+              "id": "vzn83235ldeqnp9bwwzvq7mld",
+              "originalUrl": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/",
+              "publishedAt": "2026-12-10T00:00:00.000Z",
+              "selected": true,
+              "source": {
+                "name": "OpenRouter：Announcements（RSS）"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+              "title": "OpenRouter 演示三个模型协作制作产品落地页"
+            },
+            "title": "OpenRouter 演示三个模型协作制作产品落地页"
+          }
+        ],
+        "digest": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+        "firstReportAt": "2026-12-10T00:00:00.000Z",
+        "heat": [],
+        "latest": "OpenRouter 演示三个模型协作制作产品落地页",
+        "latestAt": "2026-12-10T00:00:00.000Z",
+        "latestReport": {
+          "id": "vzn83235ldeqnp9bwwzvq7mld"
+        },
+        "officialReports": [],
+        "publicId": "44e84043-fa42-4fe8-aa29-bc5b6b38a886",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "watching",
+        "timeline": [
+          {
+            "discoveredAt": "2026-12-11T15:23:49.790Z",
+            "id": "vzn83235ldeqnp9bwwzvq7mld",
+            "originalUrl": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/",
+            "publishedAt": "2026-12-10T00:00:00.000Z",
+            "selected": true,
+            "source": {
+              "name": "OpenRouter：Announcements（RSS）"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+            "title": "OpenRouter 演示三个模型协作制作产品落地页"
+          }
+        ],
+        "title": "OpenRouter 演示三模型分工搭建落地页",
+        "topics": []
+      },
+      "summary": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+      "timeline": [
+        {
+          "at": "2026-12-10T00:00:00.000Z",
+          "sourceUrl": "https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld",
+          "sources": [
+            {
+              "name": "OpenRouter：Announcements（RSS）",
+              "url": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld"
+            }
+          ],
+          "summary": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+          "title": "OpenRouter 演示三个模型协作制作产品落地页"
+        }
+      ],
+      "title": "OpenRouter 演示三模型分工搭建落地页",
+      "updatedAt": "2026-12-11T15:23:49.790Z"
     }
   ],
   "hotEvents": [
@@ -19745,58 +21881,261 @@
       },
       "category": "科技",
       "format": "event",
+      "heat": 388,
       "hotRank": 1,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
       "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "publishedAt": "2026-12-10T16:00:00.000Z",
       "readerSourceVersion": "0f93aae698e5839c186543b2303200cdd20c0ab157679a1b8b11c1d2f436ba49",
-      "reportCount": 42,
-      "sourceCount": 24,
+      "reportCount": 9,
+      "sourceCount": 9,
       "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "sources": [
         {
-          "name": "AIHOT",
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d"
+        },
+        {
+          "name": "AIHOT 专题",
           "url": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2"
         },
         {
           "name": "OpenAI 官网动态",
           "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "name": "X：OpenClaw (@openclaw)",
+          "url": "https://x.com/openclaw/status/2131479848019530056"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"
+        },
+        {
+          "name": "X：Cognition (@cognition)",
+          "url": "https://x.com/cognition/status/2131492670165950751"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/wo1gry34kix7ud94o5sbne4f0"
+        },
+        {
+          "name": "X：Perplexity (@perplexity_ai)",
+          "url": "https://x.com/perplexity_ai/status/2131846009944994275"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/fv12sgotfk5qy1itgr9rtpp37"
+        },
+        {
+          "name": "X：Tibo (@thsottiaux)",
+          "url": "https://x.com/thsottiaux/status/2131869234397696476"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/j5ms8jugf5wvp3dsl76eiz7s0"
+        },
+        {
+          "name": "X：Arena (@arena)",
+          "url": "https://x.com/arena/status/2131883829619290542"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"
         }
       ],
-      "summary": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。",
-      "title": "OpenAI发布GPT-6.3 Astra，付费套餐用量提升3倍",
-      "updatedAt": "2026-12-12T08:32:33.190Z"
+      "summary": "Arena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
+      "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
+      "updatedAt": "2026-12-13T03:17:46.000Z"
     },
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/65e078da-5023-43fb-816c-a8dd94c15c05"
+        "url": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8"
       },
       "category": "科技",
       "format": "event",
+      "heat": 70,
       "hotRank": 2,
-      "id": "aihot-65e078da-5023-43fb-816c-a8dd94c15c05",
+      "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
       "origin": "aihot",
-      "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-      "publishedAt": "2026-12-10T17:00:00.000Z",
-      "readerSourceVersion": "81f2370a95dd0b00b20fc950a2f4cb25f5ca5f7e61c0e5df7a270d3662c5a2fa",
-      "reportCount": 22,
-      "sourceCount": 14,
-      "sourceUrl": "https://aihot.news/story/65e078da-5023-43fb-816c-a8dd94c15c05",
+      "originalUrl": "https://www.ithome.com/1/041/063.htm",
+      "overview": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+      "publishedAt": "2026-12-12T23:08:05.473Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8",
       "sources": [
         {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/65e078da-5023-43fb-816c-a8dd94c15c05"
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23"
         },
         {
-          "name": "Google Blog：AI（RSS）",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/063.htm"
+        },
+        {
+          "name": "OpenAI 数学预印本与 Lean 索引",
+          "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+        },
+        {
+          "name": "Business Insider 报道",
+          "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12"
         }
       ],
-      "summary": "Google 公布 Gemini Transcribe 1 和 Gemini Transcribe Live 1。前者面向预录音频和长录音，后者把转写文本流式交给实时语音应用。",
-      "title": "Google 发布两款 Gemini 语音转写模型",
-      "updatedAt": "2026-12-11T10:53:13.000Z"
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fASCOh7cFiiU",
+            "firstReportAt": "2026-12-12T23:08:05.473Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "os0s391v220zpa3tcnvsdus23",
+              "originalUrl": "https://www.ithome.com/1/041/063.htm",
+              "publishedAt": "2026-12-12T23:08:05.473Z",
+              "selected": false,
+              "source": {
+                "name": "IT之家·人工智能"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+              "title": "OpenAI 公布内部模型的数学证明稿"
+            },
+            "title": "OpenAI 公布内部模型的数学证明稿"
+          }
+        ],
+        "digest": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+        "digestInline": [
+          {
+            "text": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。"
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "children": [
+              {
+                "text": "OpenAI 数学预印本与 Lean 索引"
+              }
+            ],
+            "tag": "a",
+            "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "children": [
+              {
+                "text": "Business Insider 报道"
+              }
+            ],
+            "tag": "a",
+            "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12"
+          }
+        ],
+        "firstReportAt": "2026-12-12T23:08:05.473Z",
+        "heat": [],
+        "latest": "OpenAI 公布内部模型的数学证明稿",
+        "latestAt": "2026-12-12T23:08:05.473Z",
+        "latestReport": {
+          "id": "os0s391v220zpa3tcnvsdus23"
+        },
+        "officialReports": [],
+        "publicId": "306ee482-e54c-4938-b0b1-0506a87580d8",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "os0s391v220zpa3tcnvsdus23",
+            "originalUrl": "https://www.ithome.com/1/041/063.htm",
+            "publishedAt": "2026-12-12T23:08:05.473Z",
+            "selected": false,
+            "source": {
+              "name": "IT之家·人工智能"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+            "title": "OpenAI 公布内部模型的数学证明稿"
+          }
+        ],
+        "title": "OpenAI 称内部模型解决多个数学难题",
+        "topics": []
+      },
+      "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+      "timeline": [
+        {
+          "at": "2026-12-12T23:08:05.473Z",
+          "sourceUrl": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/063.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23"
+            }
+          ],
+          "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+          "title": "OpenAI 公布内部模型的数学证明稿"
+        }
+      ],
+      "title": "OpenAI 称内部模型解决多个数学难题",
+      "updatedAt": "2026-12-12T23:08:05.473Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 68,
+      "hotRank": 3,
+      "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
+      "publishedAt": "2026-12-11T19:15:05.000Z",
+      "reportCount": 2,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48",
+      "sources": [
+        {
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq"
+        },
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
+        },
+        {
+          "name": "X：OpenAI Developers (@OpenAIDevs)",
+          "url": "https://x.com/OpenAIDevs/status/2131467829304320247"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/080.htm"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/yin9lofwzyflrlbgt1112k7ol"
+        },
+        {
+          "name": "OpenAI 发布说明",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ],
+      "summary": "关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+      "title": "OpenAI 为 Codex 与 API 推出持久模式",
+      "updatedAt": "2026-12-13T00:22:09.130Z"
     },
     {
       "attribution": {
@@ -19805,18 +22144,23 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 3,
+      "heat": 66,
+      "hotRank": 4,
       "id": "aihot-3137e9e9-d273-43bc-989d-504a03c7abb7",
       "origin": "aihot",
       "originalUrl": "https://x.com/OpenAIDevs/status/2131467777986945381",
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "readerSourceVersion": "500833429609a0868079ba3a648c5b311a8fff803f1e37f1034af848b91a1aff",
-      "reportCount": 7,
-      "sourceCount": 5,
+      "reportCount": 4,
+      "sourceCount": 2,
       "sourceUrl": "https://aihot.news/story/3137e9e9-d273-43bc-989d-504a03c7abb7",
       "sources": [
         {
-          "name": "AIHOT",
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/qyyrsr3luxlp9j6tgunrqtpph"
+        },
+        {
+          "name": "AIHOT 专题",
           "url": "https://aihot.news/story/3137e9e9-d273-43bc-989d-504a03c7abb7"
         },
         {
@@ -19826,45 +22170,66 @@
         {
           "name": "X：OpenAI Developers (@OpenAIDevs)",
           "url": "https://x.com/OpenAIDevs/status/2131537032006762719"
+        },
+        {
+          "name": "Vercel AI 动态",
+          "url": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/qnnhamaf0b692uj2fyv8ku9h0"
+        },
+        {
+          "name": "X：OpenAI Developers (@OpenAIDevs)",
+          "url": "https://x.com/OpenAIDevs/status/2131497492093288662"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/d9s3538g59xjrnlcc3zq901va"
         }
       ],
-      "summary": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。",
+      "summary": "开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。",
       "title": "OpenAI发布GPT-6.3 Astra旗舰模型",
       "updatedAt": "2026-12-11T23:50:05.000Z"
     },
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1"
+        "url": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb"
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 4,
-      "id": "aihot-3aabd081-71a3-4091-8bdb-36fef02d65b1",
+      "heat": 56,
+      "hotRank": 5,
+      "id": "aihot-3a02418e-e2da-45d1-a321-70e4b5457bfb",
       "origin": "aihot",
-      "originalUrl": "https://the-decoder.com/metr-finds-anthropic-may-have-crossed-its-own-ai-acceleration-warning-threshold-back-in-july/",
-      "publishedAt": "2026-11-04T16:00:00.000Z",
-      "readerSourceVersion": "c8cc68c32a3906274ca17a69852785f44ce7a9ee5e610b94baf138ec64304300",
-      "reportCount": 11,
-      "sourceCount": 9,
-      "sourceUrl": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2131917024003530799",
+      "publishedAt": "2026-12-12T00:55:32.753Z",
+      "readerSourceVersion": "a23d14c7b76905c2d60b10e1811224e385d28d13d8faa76d94e93b5f8c1f534c",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb",
       "sources": [
         {
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/b4tm38z105x2rlwewtwc04k2s"
+        },
+        {
+          "name": "IT之家转述《财富》",
+          "url": "https://www.ithome.com/1/040/814.htm"
+        },
+        {
           "name": "AIHOT",
-          "url": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1"
+          "url": "https://aihot.news/items/xnm1wzk6fs79ltp092k6aykdn"
         },
         {
-          "name": "The Decoder：AI News（RSS）",
-          "url": "https://the-decoder.com/metr-finds-anthropic-may-have-crossed-its-own-ai-acceleration-warning-threshold-back-in-july/"
-        },
-        {
-          "name": "X：Anthropic (@AnthropicAI)",
-          "url": "https://x.com/AnthropicAI/status/2131186019987063040"
+          "name": "Fortune 原报道",
+          "url": "https://www.fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/"
         }
       ],
-      "summary": "METR 复核了 Anthropic 8 月风险报告中关于自动化研发的评估。Anthropic 在 12 月更新报告，把通过 AI 研发引发灾难性后果的风险评为“uncertain”。",
-      "title": "METR评审后，Anthropic上调AI研发自动化风险评级",
-      "updatedAt": "2026-12-11T12:29:30.000Z"
+      "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+      "title": "OpenAI 首款消费级硬件推迟至 2027 年",
+      "updatedAt": "2026-12-13T01:00:02.000Z"
     },
     {
       "attribution": {
@@ -19873,7 +22238,8 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 5,
+      "heat": 43,
+      "hotRank": 6,
       "id": "aihot-290719e6-e4be-43b9-a355-fff1e957bf5b",
       "origin": "aihot",
       "originalUrl": "https://x.com/rohanpaul_ai/status/2131446683146047812",
@@ -19883,6 +22249,10 @@
       "sourceCount": 2,
       "sourceUrl": "https://aihot.news/story/290719e6-e4be-43b9-a355-fff1e957bf5b",
       "sources": [
+        {
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/fhsy0bk5ooeglrqtr6kjv0k43"
+        },
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/290719e6-e4be-43b9-a355-fff1e957bf5b"
@@ -19903,11 +22273,62 @@
     {
       "attribution": {
         "name": "AIHOT",
+        "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 38,
+      "hotRank": 7,
+      "id": "aihot-35ccf47c-0618-48fd-98a5-143cf9655609",
+      "origin": "aihot",
+      "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
+      "publishedAt": "2026-12-04T03:13:08.437Z",
+      "reportCount": 7,
+      "sourceCount": 5,
+      "sourceUrl": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609",
+      "sources": [
+        {
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/ba11d27bcgmgsm9xksm1x4zhm"
+        },
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
+        },
+        {
+          "name": "The Decoder：AI News（RSS）",
+          "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/040/813.htm"
+        },
+        {
+          "name": "TechCrunch：AI（RSS）",
+          "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ad7qr5798pxasn5gcbisi2a6z"
+        },
+        {
+          "name": "《华尔街日报》原报道",
+          "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98"
+        }
+      ],
+      "summary": "TechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
+      "title": "OpenAI 第四季度营收未达内部目标",
+      "updatedAt": "2026-12-12T17:27:55.000Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
         "url": "https://aihot.news/story/0cf0f02a-0464-43db-b253-ed1878937b74"
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 6,
+      "heat": 36,
+      "hotRank": 8,
       "id": "aihot-0cf0f02a-0464-43db-b253-ed1878937b74",
       "origin": "aihot",
       "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini/",
@@ -19917,6 +22338,10 @@
       "sourceCount": 15,
       "sourceUrl": "https://aihot.news/story/0cf0f02a-0464-43db-b253-ed1878937b74",
       "sources": [
+        {
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/y7nk77dxae51qwi826gpmvbho"
+        },
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/0cf0f02a-0464-43db-b253-ed1878937b74"
@@ -19937,127 +22362,269 @@
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/69e59faa-4e24-440e-aaa8-7af2e49a2906"
+        "url": "https://aihot.news/story/5f995a42-c6ff-438f-95b3-b3a92f9c7f94"
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 7,
-      "id": "aihot-69e59faa-4e24-440e-aaa8-7af2e49a2906",
-      "origin": "aihot",
-      "originalUrl": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
-      "publishedAt": "2026-12-09T16:00:00.000Z",
-      "readerSourceVersion": "a7e32820359831faede632e4ec4eeaca987ce73d15e72eef8c382c17da54b9c7",
-      "reportCount": 3,
-      "sourceCount": 2,
-      "sourceUrl": "https://aihot.news/story/69e59faa-4e24-440e-aaa8-7af2e49a2906",
-      "sources": [
-        {
-          "name": "Anthropic 研究团队",
-          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8"
-        }
-      ],
-      "summary": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
-      "title": "Anthropic推演AI能力加速：219组情景指向2028年",
-      "updatedAt": "2026-12-12T07:09:56.247Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/5ceb4299-7448-4969-ba3e-fd08b45cd0c5"
-      },
-      "category": "科技",
-      "format": "event",
-      "hotRank": 8,
-      "id": "aihot-5ceb4299-7448-4969-ba3e-fd08b45cd0c5",
-      "origin": "aihot",
-      "originalUrl": "https://x.com/OpenAI/status/2131479599213351401",
-      "publishedAt": "2026-12-11T19:15:36.000Z",
-      "readerSourceVersion": "464cca1b6d605e2de72f9f41011028d46789f1ca118aa9f49ccff637c2bdd5eb",
-      "reportCount": 3,
-      "sourceCount": 3,
-      "sourceUrl": "https://aihot.news/story/5ceb4299-7448-4969-ba3e-fd08b45cd0c5",
-      "sources": [
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/5ceb4299-7448-4969-ba3e-fd08b45cd0c5"
-        },
-        {
-          "name": "X：OpenAI (@OpenAI)",
-          "url": "https://x.com/OpenAI/status/2131479599213351401"
-        },
-        {
-          "name": "X：Cursor (@build)",
-          "url": "https://x.com/build/status/2131560737151811803"
-        }
-      ],
-      "summary": "OpenAI 宣布向 ChatGPT、Codex 和 API 用户推送 GPT-6.3 Astra。Grok Build 团队随后发布独立接入公告。",
-      "title": "OpenAI 推出 GPT-6.3 Astra 并接入 Grok Build",
-      "updatedAt": "2026-12-12T01:24:16.000Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb"
-      },
-      "category": "科技",
-      "format": "event",
+      "heat": 32,
       "hotRank": 9,
-      "id": "aihot-3a02418e-e2da-45d1-a321-70e4b5457bfb",
+      "id": "aihot-5f995a42-c6ff-438f-95b3-b3a92f9c7f94",
       "origin": "aihot",
-      "originalUrl": "https://www.ithome.com/1/040/814.htm",
-      "publishedAt": "2026-12-12T00:55:32.753Z",
-      "readerSourceVersion": "a23d14c7b76905c2d60b10e1811224e385d28d13d8faa76d94e93b5f8c1f534c",
+      "originalUrl": "https://x.com/gdb/status/2131686169880809662",
+      "overview": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+      "publishedAt": "2026-12-12T09:42:42.000Z",
       "reportCount": 1,
       "sourceCount": 1,
-      "sourceUrl": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb",
+      "sourceUrl": "https://aihot.news/story/5f995a42-c6ff-438f-95b3-b3a92f9c7f94",
       "sources": [
         {
-          "name": "IT之家转述《财富》",
-          "url": "https://www.ithome.com/1/040/814.htm"
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/ht896by1l0tsgi5wc3x6xniwn"
         },
         {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/xnm1wzk6fs79ltp092k6aykdn"
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/5f995a42-c6ff-438f-95b3-b3a92f9c7f94"
+        },
+        {
+          "name": "X：Greg Brockman (@gdb)",
+          "url": "https://x.com/gdb/status/2131686169880809662"
         }
       ],
-      "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
-      "title": "OpenAI 首款消费级硬件推迟至 2027 年",
-      "updatedAt": "2026-12-12T00:55:32.753Z"
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fYcXYs4Nt-_U",
+            "firstReportAt": "2026-12-12T09:42:42.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "ht896by1l0tsgi5wc3x6xniwn",
+              "originalUrl": "https://x.com/gdb/status/2131686169880809662",
+              "publishedAt": "2026-12-12T09:42:42.000Z",
+              "selected": false,
+              "source": {
+                "name": "X：Greg Brockman (@gdb)"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+              "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
+            },
+            "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
+          }
+        ],
+        "digest": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+        "firstReportAt": "2026-12-12T09:42:42.000Z",
+        "heat": [],
+        "latest": "Greg Brockman 谈生成式 AI 对软件差异化的影响",
+        "latestAt": "2026-12-12T09:42:42.000Z",
+        "latestReport": {
+          "id": "ht896by1l0tsgi5wc3x6xniwn"
+        },
+        "officialReports": [],
+        "publicId": "5f995a42-c6ff-438f-95b3-b3a92f9c7f94",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "ht896by1l0tsgi5wc3x6xniwn",
+            "originalUrl": "https://x.com/gdb/status/2131686169880809662",
+            "publishedAt": "2026-12-12T09:42:42.000Z",
+            "selected": false,
+            "source": {
+              "name": "X：Greg Brockman (@gdb)"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+            "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
+          }
+        ],
+        "title": "软件正变得可弃，品味成护城河",
+        "topics": []
+      },
+      "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+      "timeline": [
+        {
+          "at": "2026-12-12T09:42:42.000Z",
+          "sourceUrl": "https://aihot.news/items/ht896by1l0tsgi5wc3x6xniwn",
+          "sources": [
+            {
+              "name": "X：Greg Brockman (@gdb)",
+              "url": "https://x.com/gdb/status/2131686169880809662"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ht896by1l0tsgi5wc3x6xniwn"
+            }
+          ],
+          "summary": "OpenAI 联合创始人 Greg Brockman 在个人帖子中认为，软件更容易重做时，判断取舍和理解用户的能力会更重要。这是作者对软件产品竞争力的看法。",
+          "title": "Greg Brockman 谈生成式 AI 对软件差异化的影响"
+        }
+      ],
+      "title": "软件正变得可弃，品味成护城河",
+      "updatedAt": "2026-12-12T09:42:42.000Z"
     },
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/ca5446e0-6c82-45f3-8664-b5b711ce24d7"
+        "url": "https://aihot.news/story/fd9f7fd8-76e8-44f4-bd72-29ae96b561e7"
       },
       "category": "科技",
       "format": "event",
+      "heat": 27,
       "hotRank": 10,
-      "id": "aihot-ca5446e0-6c82-45f3-8664-b5b711ce24d7",
+      "id": "aihot-fd9f7fd8-76e8-44f4-bd72-29ae96b561e7",
       "origin": "aihot",
-      "originalUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
-      "publishedAt": "2026-12-10T13:59:25.000Z",
-      "readerSourceVersion": "a284f596d2eaae12b60524ba072b1cdac30a3c43f56bd1d0adada16b3f0d1a2c",
-      "reportCount": 5,
-      "sourceCount": 4,
-      "sourceUrl": "https://aihot.news/story/ca5446e0-6c82-45f3-8664-b5b711ce24d7",
+      "originalUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "overview": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。\n\nThe Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+      "publishedAt": "2026-12-09T09:00:00.000Z",
+      "reportCount": 2,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/fd9f7fd8-76e8-44f4-bd72-29ae96b561e7",
       "sources": [
         {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/ca5446e0-6c82-45f3-8664-b5b711ce24d7"
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/tjukcpsv6j7yvmdeggqszfife"
         },
         {
-          "name": "Google DeepMind：Blog（RSS）",
-          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/fd9f7fd8-76e8-44f4-bd72-29ae96b561e7"
+        },
+        {
+          "name": "OpenAI 官网动态",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+        },
+        {
+          "name": "The Verge：AI（RSS）",
+          "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/motid66bz5p3qvfulpl9oxvvt"
         }
       ],
-      "summary": "Google DeepMind 公布 AlphaFold Kinome，研究激酶与其底物之间的相互作用，用于理解细胞信号网络。",
-      "title": "DeepMind 发布 AlphaFold Kinome 激酶信号预测模型",
-      "updatedAt": "2026-12-11T11:54:57.900Z"
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "motid66bz5p3qvfulpl9oxvvt",
+            "firstReportAt": "2026-12-12T17:24:57.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "motid66bz5p3qvfulpl9oxvvt",
+              "originalUrl": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+              "publishedAt": "2026-12-12T17:24:57.000Z",
+              "selected": false,
+              "source": {
+                "name": "The Verge：AI（RSS）"
+              },
+              "sourceLinkOnly": true,
+              "summary": "The Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+              "title": "The Verge 追问单次查询统计之外的数据中心影响"
+            },
+            "title": "The Verge 追问单次查询统计之外的数据中心影响"
+          },
+          {
+            "factId": "f7VMyXnIxcCY",
+            "firstReportAt": "2026-12-09T09:00:00.000Z",
+            "reportCount": 1,
+            "representative": {
+              "discoveredAt": "2026-12-09T21:18:15.986Z",
+              "id": "tjukcpsv6j7yvmdeggqszfife",
+              "originalUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+              "publishedAt": "2026-12-09T09:00:00.000Z",
+              "selected": true,
+              "source": {
+                "name": "OpenAI 官网动态"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。",
+              "title": "OpenAI 公布 ChatGPT 与 Codex 单次请求的水电估算"
+            },
+            "title": "OpenAI 公布 ChatGPT 与 Codex 单次请求的水电估算"
+          }
+        ],
+        "digest": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。\n\nThe Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+        "firstReportAt": "2026-12-09T09:00:00.000Z",
+        "heat": [],
+        "latest": "The Verge 追问单次查询统计之外的数据中心影响",
+        "latestAt": "2026-12-12T17:24:57.000Z",
+        "latestReport": {
+          "id": "motid66bz5p3qvfulpl9oxvvt"
+        },
+        "officialReports": [],
+        "publicId": "fd9f7fd8-76e8-44f4-bd72-29ae96b561e7",
+        "related": [],
+        "reportCount": 2,
+        "sourceCount": 2,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "motid66bz5p3qvfulpl9oxvvt",
+            "originalUrl": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+            "publishedAt": "2026-12-12T17:24:57.000Z",
+            "selected": false,
+            "source": {
+              "name": "The Verge：AI（RSS）"
+            },
+            "sourceLinkOnly": true,
+            "summary": "The Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+            "title": "The Verge 追问单次查询统计之外的数据中心影响"
+          },
+          {
+            "discoveredAt": "2026-12-09T21:18:15.986Z",
+            "id": "tjukcpsv6j7yvmdeggqszfife",
+            "originalUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+            "publishedAt": "2026-12-09T09:00:00.000Z",
+            "selected": true,
+            "source": {
+              "name": "OpenAI 官网动态"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。",
+            "title": "OpenAI 公布 ChatGPT 与 Codex 单次请求的水电估算"
+          }
+        ],
+        "title": "OpenAI公布ChatGPT单次查询水电消耗估算",
+        "topics": []
+      },
+      "summary": "The Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+      "timeline": [
+        {
+          "at": "2026-12-09T09:00:00.000Z",
+          "sourceUrl": "https://aihot.news/items/tjukcpsv6j7yvmdeggqszfife",
+          "sources": [
+            {
+              "name": "OpenAI 官网动态",
+              "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/tjukcpsv6j7yvmdeggqszfife"
+            }
+          ],
+          "summary": "OpenAI 报告估算，2026 年 7 月样本请求的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。指标来自当月抽样，覆盖部分推理容量，统计范围以发布报告为准。",
+          "title": "OpenAI 公布 ChatGPT 与 Codex 单次请求的水电估算"
+        },
+        {
+          "at": "2026-12-12T17:24:57.000Z",
+          "sourceUrl": "https://aihot.news/items/motid66bz5p3qvfulpl9oxvvt",
+          "sources": [
+            {
+              "name": "The Verge：AI（RSS）",
+              "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/motid66bz5p3qvfulpl9oxvvt"
+            }
+          ],
+          "summary": "The Verge 指出，OpenAI 的估算聚焦请求的推理消耗。OpenAI 表示其租用算力，社区层级数据仍有限，未来会披露自建数据中心的用水用电数据。",
+          "title": "The Verge 追问单次查询统计之外的数据中心影响"
+        }
+      ],
+      "title": "OpenAI公布ChatGPT单次查询水电消耗估算",
+      "updatedAt": "2026-12-12T17:24:57.000Z"
     }
   ],
-  "updatedAt": "2026-12-12T08:32:33.190Z"
+  "updatedAt": "2026-12-13T00:22:09.130Z"
 }
