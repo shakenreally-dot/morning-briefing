@@ -115,7 +115,7 @@ export function BriefingMasthead({
             <span className="text-[var(--rule-strong)]" aria-hidden="true">
               |
             </span>
-            <span>北京时间 09:10 起采编 · 10:00 为刊头时间</span>
+            <span>每日北京时间 10:00 首轮采集</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
