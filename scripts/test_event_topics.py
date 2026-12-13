@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from event_topics import aihot_reports, api_event, article_id, digest_links, run
+from workbench_features import with_intraday
 
 
 class EventTopicsTest(unittest.TestCase):
@@ -82,6 +83,23 @@ class EventTopicsTest(unittest.TestCase):
                 "title": "交叉报道", "sourceUrl": "https://aihot.news/items/item1"}
         idx, _ = self.project([item])
         self.assertEqual(idx["features"][item["id"]], "aihot-b")
+
+    def test_canada_india_briefing_retains_the_cited_official_photo(self):
+        date = "2026-12-13"
+        story_id = "a0a6cbbd6e692862"
+        repo_data = Path(__file__).resolve().parents[1] / "public" / "data"
+        snapshot = json.loads((repo_data / "updates" / (date + ".json")).read_bytes())
+        story = next(row for row in snapshot["events"] if row["id"] == story_id)
+        self.save("issues.json", [{"date": date}])
+        self.save(f"updates/{date}.json", {"events": [story]})
+
+        features = with_intraday(self.data, {"events": []})
+        index, _ = run(self.data, features, date, self.data / "items", self.data / "upstream")
+        event_id = index["features"]["briefing-article-" + story_id]
+        event = json.loads((self.output / "events" / (event_id + ".json")).read_bytes())
+
+        self.assertEqual(event["primaryMedia"], story["media"])
+        self.assertIn(story["media"]["sourceUrl"], [report["sourceUrl"] for report in event["reports"]])
 
     def test_distinct_source_articles_share_event_and_keep_authoritative_title(self):
         url, other = "https://agency.example/news/a", "https://agency.example/rules-regulations/2026/12/s7-2026-41"

@@ -1071,6 +1071,7 @@
       "readingKind": "中文导读与原文入口",
       "sourceLinkOnly": true,
       "fullTextStatus": "unavailable",
+      "notice": "本站保留原文入口，尚未核实全文转载许可。",
       "fullTextReason": "路透社报道保留中文导读和可达的同文入口。刊用图片为白宫官方图库中与回请背景有关的 11 月 19 日深圳午餐资料照。",
       "primaryMedia": {
         "kind": "photo",
@@ -1407,6 +1408,7 @@
       "readingKind": "中文导读与原文入口",
       "sourceLinkOnly": true,
       "fullTextStatus": "unavailable",
+      "notice": "本站保留原文入口，尚未核实全文转载许可。",
       "fullTextReason": "美联社原文可读，原页只有站点默认展示图。财联社转刊页的 TradingView 图未核到转载许可，保留来源页的图表入口。",
       "originalMediaLinks": [
         {
@@ -1436,6 +1438,11 @@
           "name": "加拿大总理办公室",
           "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security",
           "locator": "贸易壁垒覆盖范围及双边贸易目标"
+        },
+        {
+          "name": "印度新闻信息局 · 渥太华访问官方相册",
+          "url": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236205&lang=1&reg=3",
+          "locator": "现场配图出处，官方相册 236205，照片 223114"
         }
       ],
       "paragraphs": [],

@@ -811,6 +811,12 @@ export function StoryDetail({
             </section>
           )}
 
+          {isBrief && !hasLicensedFullText && readingArticle?.notice && guideParagraphs.length > 0 && (
+            <div className="reading-limited-banner" role="note" aria-label="全文状态说明">
+              <p>{readingArticle.notice}</p>
+            </div>
+          )}
+
           {/* Authorized ordered bodyBlocks (e.g. SEC public domain / licensed translation) */}
           {licensedBodyBlocks.length > 0 ? (
             <section className="reading-section-block" aria-label={bodyType === 'reported' ? '原创报道正文' : '授权正文'}>

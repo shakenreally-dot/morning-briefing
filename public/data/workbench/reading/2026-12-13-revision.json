@@ -1072,6 +1072,7 @@
       "readingKind": "中文导读与原文入口",
       "sourceLinkOnly": true,
       "fullTextStatus": "unavailable",
+      "notice": "本站保留原文入口，尚未核实全文转载许可。",
       "fullTextReason": "路透社报道保留中文导读和可达的同文入口。刊用图片为白宫官方图库中与回请背景有关的 11 月 19 日深圳午餐资料照。",
       "primaryArticleId": "source-c4fa83be601a3d076f6f",
       "primaryMedia": {
@@ -1409,6 +1410,7 @@
       "readingKind": "中文导读与原文入口",
       "sourceLinkOnly": true,
       "fullTextStatus": "unavailable",
+      "notice": "本站保留原文入口，尚未核实全文转载许可。",
       "fullTextReason": "美联社原文可读，原页只有站点默认展示图。财联社转刊页的 TradingView 图未核到转载许可，保留来源页的图表入口。",
       "originalMediaLinks": [
         {
