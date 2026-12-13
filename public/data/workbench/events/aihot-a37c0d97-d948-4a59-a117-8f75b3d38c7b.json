@@ -1,0 +1,77 @@
+{
+  "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+  "overview": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+  "reports": [
+    {
+      "articleId": "aihot-item-yxz80o5pk64168tswuvhie2uy",
+      "fullTextStatus": "unavailable",
+      "id": "yxz80o5pk64168tswuvhie2uy",
+      "originalUrl": "https://www.ithome.com/1/041/165.htm",
+      "publishedAt": "2026-12-13T07:06:11.360Z",
+      "sourceLinkOnly": true,
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/yxz80o5pk64168tswuvhie2uy",
+      "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+      "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "yxz80o5pk64168tswuvhie2uy",
+        "firstReportAt": "2026-12-13T07:06:11.360Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "yxz80o5pk64168tswuvhie2uy",
+          "originalUrl": "https://www.ithome.com/1/041/165.htm",
+          "publishedAt": "2026-12-13T07:06:11.360Z",
+          "selected": false,
+          "source": {
+            "name": "IT之家·人工智能"
+          },
+          "sourceLinkOnly": true,
+          "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+          "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+        },
+        "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+      }
+    ],
+    "digest": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+    "digestInline": [
+      {
+        "text": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。"
+      }
+    ],
+    "firstReportAt": "2026-12-13T07:06:11.360Z",
+    "heat": [],
+    "latest": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时",
+    "latestAt": "2026-12-13T07:06:11.360Z",
+    "latestReport": {
+      "id": "yxz80o5pk64168tswuvhie2uy"
+    },
+    "officialReports": [],
+    "publicId": "a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "yxz80o5pk64168tswuvhie2uy",
+        "originalUrl": "https://www.ithome.com/1/041/165.htm",
+        "publishedAt": "2026-12-13T07:06:11.360Z",
+        "selected": false,
+        "source": {
+          "name": "IT之家·人工智能"
+        },
+        "sourceLinkOnly": true,
+        "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+        "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+      }
+    ],
+    "title": "傅盛分享用 GPT-6.3 制作《王者荣耀》网页原型的体验",
+    "topics": []
+  },
+  "title": "傅盛分享用 GPT-6.3 制作《王者荣耀》网页原型的体验"
+}

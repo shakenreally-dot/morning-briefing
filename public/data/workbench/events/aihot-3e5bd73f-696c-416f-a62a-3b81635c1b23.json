@@ -1,0 +1,136 @@
+{
+  "id": "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
+  "overview": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+  "reports": [
+    {
+      "articleId": "aihot-item-l7pxyzlqc1vmk1o5cg1k28726",
+      "fullTextStatus": "unavailable",
+      "id": "l7pxyzlqc1vmk1o5cg1k28726",
+      "originalUrl": "https://www.ithome.com/1/041/188.htm",
+      "publishedAt": "2026-12-13T08:34:13.747Z",
+      "sourceLinkOnly": true,
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/l7pxyzlqc1vmk1o5cg1k28726",
+      "summary": "IT之家报道，MiniMax 还披露 Flash 的 API 刊例价与 DeepSeek 一致，M Plan 本身另有用量倍率。",
+      "title": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项"
+    },
+    {
+      "articleId": "aihot-item-t0i4rklhnfc5a76wn7tatqiwh",
+      "fullTextStatus": "unavailable",
+      "id": "t0i4rklhnfc5a76wn7tatqiwh",
+      "originalUrl": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+      "publishedAt": "2026-12-13T08:04:52.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "公众号：MiniMax（稀宇科技）",
+      "sourceUrl": "https://aihot.news/items/t0i4rklhnfc5a76wn7tatqiwh",
+      "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+      "title": "MiniMax 向 M Plan 全档位开放 DeepSeek V4.1 Flash"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "l7pxyzlqc1vmk1o5cg1k28726",
+        "firstReportAt": "2026-12-13T08:34:13.747Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "l7pxyzlqc1vmk1o5cg1k28726",
+          "originalUrl": "https://www.ithome.com/1/041/188.htm",
+          "publishedAt": "2026-12-13T08:34:13.747Z",
+          "selected": false,
+          "source": {
+            "name": "IT之家·人工智能"
+          },
+          "sourceLinkOnly": true,
+          "summary": "IT之家报道，MiniMax 还披露 Flash 的 API 刊例价与 DeepSeek 一致，M Plan 本身另有用量倍率。",
+          "title": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项"
+        },
+        "title": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项"
+      },
+      {
+        "factId": "t0i4rklhnfc5a76wn7tatqiwh",
+        "firstReportAt": "2026-12-13T08:04:52.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "t0i4rklhnfc5a76wn7tatqiwh",
+          "originalUrl": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+          "publishedAt": "2026-12-13T08:04:52.000Z",
+          "selected": false,
+          "source": {
+            "name": "公众号：MiniMax（稀宇科技）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+          "title": "MiniMax 向 M Plan 全档位开放 DeepSeek V4.1 Flash"
+        },
+        "title": "MiniMax 向 M Plan 全档位开放 DeepSeek V4.1 Flash"
+      }
+    ],
+    "digest": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+    "digestInline": [
+      {
+        "text": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。"
+      },
+      {
+        "text": "\n"
+      },
+      {
+        "children": [
+          {
+            "text": "MiniMax M Plan 官方页面"
+          }
+        ],
+        "tag": "a",
+        "url": "https://www.minimax.io/m-plan"
+      }
+    ],
+    "firstReportAt": "2026-12-13T08:04:52.000Z",
+    "heat": [],
+    "latest": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项",
+    "latestAt": "2026-12-13T08:34:13.747Z",
+    "latestReport": {
+      "id": "l7pxyzlqc1vmk1o5cg1k28726"
+    },
+    "officialReports": [],
+    "publicId": "3e5bd73f-696c-416f-a62a-3b81635c1b23",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 2,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "l7pxyzlqc1vmk1o5cg1k28726",
+        "originalUrl": "https://www.ithome.com/1/041/188.htm",
+        "publishedAt": "2026-12-13T08:34:13.747Z",
+        "selected": false,
+        "source": {
+          "name": "IT之家·人工智能"
+        },
+        "sourceLinkOnly": true,
+        "summary": "IT之家报道，MiniMax 还披露 Flash 的 API 刊例价与 DeepSeek 一致，M Plan 本身另有用量倍率。",
+        "title": "IT之家报道 MiniMax M Plan 增加 Flash 模型选项"
+      },
+      {
+        "id": "t0i4rklhnfc5a76wn7tatqiwh",
+        "originalUrl": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+        "publishedAt": "2026-12-13T08:04:52.000Z",
+        "selected": false,
+        "source": {
+          "name": "公众号：MiniMax（稀宇科技）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+        "title": "MiniMax 向 M Plan 全档位开放 DeepSeek V4.1 Flash"
+      }
+    ],
+    "title": "MiniMax M Plan 订阅接入 DeepSeek Flash",
+    "topics": [
+      {
+        "name": "MiniMax",
+        "slug": "minimax"
+      }
+    ]
+  },
+  "title": "MiniMax M Plan 订阅接入 DeepSeek Flash"
+}
