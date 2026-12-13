@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-13",
+  "updatedAt": "2026-12-13T13:00+08:00",
+  "events": [
+    {
+      "id": "a0a6cbbd6e692862",
+      "title": "加拿大与印度完成全面经济伙伴关系协定谈判",
+      "topic": "财经",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-13T05:59:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 5,
+      "summary": "加拿大总理卡尼与印度总理莫迪当地时间 12 月 12 日在渥太华宣布完成《全面经济伙伴关系协定》谈判。两国经过七轮磋商，目标是在 2027 年签署。加拿大总理办公室说，协定全面实施后将取消或降低超过 95% 双边贸易涉及的关税和非关税壁垒。",
+      "authority": {
+        "label": "印度新闻信息局 · 加印联合声明",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
+        "keyword": "Joint Statement on the conclusion of negotiations for the Canada-India Comprehen"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-13T13:00+08:00",
+      "eventId": "a0a6cbbd6e692862",
+      "sources": [
+        {
+          "label": "印度新闻信息局 · 加印联合声明",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
+          "angle": "谈判完成、拟于 2027 年签署及 2030 年双边贸易目标",
+          "publishedAt": "2026-12-13T05:59:00+08:00"
+        },
+        {
+          "label": "加拿大总理办公室",
+          "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security",
+          "angle": "贸易壁垒覆盖范围及双边贸易目标"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-13",
+      "updateKind": "breaking",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-13-modi-carney-pib-223114.jpg",
+        "imageUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/H20261213223114.JPG",
+        "sourceUrl": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236205&lang=1&reg=3",
+        "caption": "当地时间 12 月 12 日，加拿大总理卡尼（右）在渥太华国会山西楼迎接印度总理莫迪。",
+        "alt": "印度总理莫迪和加拿大总理卡尼在渥太华国会山握手。",
+        "credit": "印度总理办公室／印度新闻信息局（PIB）",
+        "sourceLocator": "印度新闻信息局官方相册 236205，照片 223114。",
+        "rightsUrl": "https://www.pib.gov.in/ContentPage.aspx?lang=2&menuid=19&reg=48",
+        "rightsLabel": "印度新闻信息局版权政策 · 署名复用",
+        "rightsLocator": "第 2 节 Copyright Policy 允许准确转载站内自有材料并注明来源。相册标注为印度总理办公室，未列第三方权利。刊登原始图片。",
+        "width": 2200,
+        "height": 2500,
+        "aspect": "portrait",
+        "captionReviewed": true,
+        "matchedHeadline": "加拿大与印度完成全面经济伙伴关系协定谈判",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 2,
+          "quality": 2,
+          "placement": "large",
+          "reason": "双方宣布谈判完成当日，同一次渥太华访问的官方现场原图。"
+        }
+      }
+    },
+    {
+      "id": "de52e505849e8f1b",
+      "title": "特朗普签署美国临时拨款案，多数机构获拨款至 3 月 19 日",
+      "topic": "财经",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-13T01:51:38+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.0,
+      "importance": 4,
+      "summary": "特朗普在美国当地时间 12 月 12 日将临时拨款案 H.R. 1520 签署成法。多数联邦机构的经费延续至 2027 年 3 月 19 日，立法部门、军事建设和退伍军人事务获得 2027 财年全年拨款。",
+      "authority": {
+        "label": "美国白宫 · 签署成法公告",
+        "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+        "keyword": "Congressional Bill H.R. 1520 Signed into Law"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-13T13:00+08:00",
+      "eventId": "de52e505849e8f1b",
+      "sources": [
+        {
+          "label": "美国白宫 · 签署成法公告",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+          "angle": "总统签署及 2027 财年拨款期限",
+          "publishedAt": "2026-12-13T01:51:38+08:00"
+        },
+        {
+          "label": "美国参议院 · 第 305 号记名表决",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.htm",
+          "angle": "签署前的参议院表决为 82 票赞成、14 票反对"
+        },
+        {
+          "label": "美国国会预算办公室",
+          "url": "https://www.cbo.gov/publication/63017",
+          "angle": "众议院通过版本的拨款口径"
+        },
+        {
+          "label": "美联社",
+          "url": "https://apnews.com/article/trump-government-shutdown-funding-march-deadline-f13c82f6a5b1f25e14dc8a0cf4792a03",
+          "angle": "独立核对总统签署与拨款期限",
+          "publishedAt": "2026-12-13T01:59:34+08:00"
+        }
+      ],
+      "relatedEvents": [
+        {
+          "id": "554e8cb653ae7ca3",
+          "title": "美国参议院通过临时拨款案，多数联邦机构拟获拨款至 3 月 19 日",
+          "date": "2026-12-13"
+        }
+      ],
+      "issueDate": "2026-12-13",
+      "updateKind": "development"
+    }
+  ],
+  "sourceAdditions": {}
+}
