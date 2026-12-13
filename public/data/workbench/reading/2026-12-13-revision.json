@@ -768,7 +768,7 @@
     "09e210714a0cd22a": {
       "bodyType": "brief",
       "method": "editor-reviewed",
-      "sourceName": "《华尔街日报》",
+      "sourceName": "The Decoder",
       "sourceUrl": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
       "originalUrl": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
       "publishedAt": "2026-12-12T07:30:00+08:00",
@@ -793,7 +793,7 @@
       ],
       "paragraphs": [],
       "rightsReviewed": true,
-      "byline": "Berber Jin、Meghan Bobrowsky、Maxwell Zeff",
+      "byline": "Matthias Bastian",
       "readingKind": "中文导读与原文入口",
       "sourceLinkOnly": true,
       "fullTextStatus": "unavailable",
@@ -871,6 +871,16 @@
                     "tag": "a",
                     "text": "打开 The Decoder 原文",
                     "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "text": "《华尔街日报》首发报道｜查阅内部营收数据",
+                    "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98"
                   }
                 ]
               }
