@@ -50,7 +50,8 @@
           "placement": "small",
           "reason": "图片与报道对象匹配，可补充现场或数据信息。"
         }
-      }
+      },
+      "notice": "印度新闻信息局允许署名准确转载自有材料，公告全文的中文翻译许可尚未明确。此处刊登中文导读及获准使用的印度总理办公室现场照片。"
     },
     "277e05efeacd689e": {
       "bodyType": "brief",
@@ -175,7 +176,8 @@
           }
         ]
       },
-      "primaryArticleId": "source-dd0b47c8dd34b29a307d"
+      "primaryArticleId": "source-dd0b47c8dd34b29a307d",
+      "notice": "AIHOT 原详情有中文译文和配图。The Decoder 原文及配图的本站再使用许可尚未核实，可打开原文、原图或 AIHOT 中文译文。"
     },
     "6ec18e42f46764b9": {
       "bodyType": "brief",
@@ -213,7 +215,8 @@
           "locator": "福克斯新闻提供的访谈视频"
         }
       ],
-      "primaryArticleId": "source-d383e58ee30ab284c34a"
+      "primaryArticleId": "source-d383e58ee30ab284c34a",
+      "notice": "路透报道全文与署名资料照未获本站转载许可。原报道照片由 Maxim Shemetov／路透社拍摄，为 11 月 18 日深圳 APEC 资料照。采访片段可从 Fox News Sunday 播放入口打开。"
     }
   }
 }
