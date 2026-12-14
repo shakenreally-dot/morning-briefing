@@ -20,7 +20,7 @@ import { NewspaperColumns } from './NewspaperColumns';
 import { resolveBrokerLedger } from './BrokerMorningPanel';
 import { ImportanceBadge } from './ImportanceBadge';
 import { PageTurner } from './PageTurner';
-import { type OpenStory, type StoryItem } from './ReadingPaper';
+import { ArticleTitle, type OpenStory, type StoryItem } from './ReadingPaper';
 import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 
 interface DailyBriefingPaperProps {
@@ -41,13 +41,6 @@ function followLink(e: MouseEvent<HTMLAnchorElement>, action: () => void) {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   action();
-}
-
-/** Keep two short, balanced Chinese headline clauses together at a natural pause. */
-function LeadTitle({ title }: { title: string }) {
-  const pair = title.match(/^([^，。！？]{6,10}，)([^，。！？]{6,11})$/u);
-  if (!pair) return title;
-  return <><span className="min-[360px]:inline-block max-w-full">{pair[1]}</span><wbr /><span className="min-[360px]:inline-block max-w-full">{pair[2]}</span></>;
 }
 
 function StoryRowMeta({
@@ -217,7 +210,7 @@ export function DailyBriefingPaper({
                     onClick={(e) => followLink(e, () => onOpenStory(lead, issue.id))}
                     className="wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)]"
                   >
-                    <LeadTitle title={lead.title} />
+                    <ArticleTitle title={lead.title} />
                   </a>
                 </h2>
 

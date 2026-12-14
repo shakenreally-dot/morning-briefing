@@ -144,6 +144,18 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'图片'):
             prepare(entry,doc,'2026-12-14',{},self.folder)
 
+    def test_morning_corrections_do_not_erase_the_intraday_or_close_edition(self):
+        from newsroom_edition import merge_readers
+        current = self.folder/'current.json'
+        day = '2026-12-14'
+        prev = {'date':day,'articles':{'market-close-cn-1':{'guide':'收盘'},'lead':{'guide':'旧版'}}}
+        current.write_text(json.dumps(prev))
+        result = merge_readers(current,day,{'lead':{'guide':'增订'}})
+        self.assertEqual(result['articles']['market-close-cn-1'],{'guide':'收盘'})
+        self.assertEqual(result['articles']['lead'],{'guide':'增订'})
+        with self.assertRaisesRegex(ValueError,'刊期'):
+            merge_readers(current,'2026-12-15',{})
+
     def test_front_readers_reject_unarchived_photos(self):
         import edition_quality
         import source_articles

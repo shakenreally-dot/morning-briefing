@@ -61,6 +61,13 @@ import {
 } from './AihotPageReader';
 
 export type ReadingView = 'paper' | 'saved' | 'archive';
+/** Keep two short, balanced Chinese headline clauses together at a natural pause. */
+export function ArticleTitle({ title }: { title: string }) {
+  const pair = title.match(/^([^，。！？]{6,10}，)([^，。！？]{6,11})$/u);
+  if (!pair) return title;
+  return <><span className="min-[360px]:inline-block max-w-full">{pair[1]}</span><wbr /><span className="min-[360px]:inline-block max-w-full">{pair[2]}</span></>;
+}
+
 export type OpenStory = (story: Story, edition: string, update?: boolean) => void;
 
 export interface StoryItem {
@@ -752,7 +759,7 @@ export function StoryDetail({
           <ImportanceBadge story={story} size="sm" />
         </div>
         <h1 id="reading-story-heading" className="text-balance" tabIndex={-1}>
-          {story.title}
+          <ArticleTitle title={story.title} />
         </h1>
         <StoryMetaLine story={story} sourceCount={countMedia(consolidatedSources)} />
       </header>

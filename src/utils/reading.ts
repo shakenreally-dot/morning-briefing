@@ -477,11 +477,28 @@ function isSpecificArticleUrl(rawUrl: string): boolean {
   }
 }
 
+/** Never show the short card copy as a completed edition reader while its file is missing. */
+export function editionReaderState(
+  story: Story | undefined,
+  reading: ReadingEditionData | null | undefined,
+): 'loading' | 'missing' | 'ready' {
+  if (!story?.useEditionReader) return 'ready';
+  if (reading === undefined) return 'loading';
+  const article = reading?.articles?.[story.id];
+  if (!article || !article.sourceUrl || article.sourceUrl !== story.authority?.url) return 'missing';
+  // Historic, explicitly limited editions keep their original disclosure and publication link.
+  if (article.sourceLinkOnly) return 'ready';
+  return article.fullTextStatus === 'complete' && article.bodyBlocks?.length ? 'ready' : 'missing';
+}
+
 export function findReadingArticle(
   reading: ReadingEditionData | null | undefined,
   story: Story | null | undefined,
 ): ReadingArticle | undefined {
   if (!reading?.articles || !story) return undefined;
+  if (story.useEditionReader) {
+    return editionReaderState(story, reading) === 'ready' ? reading.articles[story.id] : undefined;
+  }
   // Step 1: Strict ID / eventId / all aliases priority
   const keys = [story.id, story.eventId, ...(story.aliases ?? [])].filter(
     (k): k is string => typeof k === 'string' && k.length > 0,
@@ -629,13 +646,23 @@ export function shanghaiDate(date = new Date()): string {
   }).format(date);
 }
 
-export async function readJson<T>(path: string, signal?: AbortSignal): Promise<T | null> {
+export async function readJson<T>(path: string, signal?: AbortSignal, retry = false): Promise<T | null> {
+  const tryAgain = async (): Promise<T | null> => {
+    if (!retry || signal?.aborted) return null;
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    if (signal?.aborted) return null;
+    return readJson<T>(path, signal);
+  };
   try {
     const response = await fetch('./data/' + path + '?v=' + Date.now(), {
       cache: 'no-store',
       signal,
     });
-    if (!response.ok) return null;
+    if (!response.ok) {
+      return [408, 500, 502, 504].includes(response.status) && !response.headers.has('retry-after')
+        ? tryAgain()
+        : null;
+    }
     const contentType = response.headers.get('content-type') ?? '';
     if (contentType && !contentType.includes('json') && !contentType.includes('text/plain')) {
       // Vite SPA fallback may serve text/html for missing static JSON in dev; guard cleanly.
@@ -646,7 +673,7 @@ export async function readJson<T>(path: string, signal?: AbortSignal): Promise<T
     return (await response.json()) as T;
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err;
-    return null;
+    return tryAgain();
   }
 }
 
@@ -919,7 +946,7 @@ export async function readFeatureDetail(
 ): Promise<WorkbenchFeatureEvent | null> {
   if (!validFeatureId.test(id)) return null;
   const [data, photos] = await Promise.all([
-    readJson<WorkbenchFeatureEvent>('workbench/feature-details/' + encodeURIComponent(id) + '.json', signal),
+    readJson<WorkbenchFeatureEvent>('workbench/feature-details/' + encodeURIComponent(id) + '.json', signal, true),
     readNewsPhotos(signal),
   ]);
   if (!data || typeof data !== 'object' || data.id !== id || typeof data.title !== 'string') {
@@ -968,6 +995,7 @@ export async function readEventDetail(
   const data = await readJson<WorkbenchEventDetail>(
     'workbench/events/' + encodeURIComponent(eventId) + '.json',
     signal,
+    true,
   );
   if (!data || typeof data !== 'object' || typeof data.title !== 'string') return null;
   const reports: WorkbenchEventReport[] = Array.isArray(data.reports)
@@ -1456,10 +1484,10 @@ export async function readEditionReading(
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   const filename = encodeURIComponent(date) + '.json';
   const [data, revision] = await Promise.all([
-    readJson<ReadingEditionData>('workbench/reading/' + filename, signal),
-    readJson<ReadingEditionData>('workbench/reading/' + encodeURIComponent(date) + '-revision.json', signal),
+    readJson<ReadingEditionData>('workbench/reading/' + filename, signal, true),
+    readJson<ReadingEditionData>('workbench/reading/' + encodeURIComponent(date) + '-revision.json', signal, true),
   ]);
-  const hasBase = Boolean(data && typeof data.articles === 'object' && data.articles !== null);
+  const hasBase = Boolean(data && (data.date === undefined || data.date === date) && typeof data.articles === 'object' && data.articles !== null);
   const hasRevision = Boolean(
     revision &&
       (revision.date === undefined || revision.date === date) &&

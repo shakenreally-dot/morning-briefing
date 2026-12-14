@@ -786,6 +786,8 @@ export interface ResearchSnapshotData {
 export type ReadingBodyType = 'synthesis' | 'licensed' | 'reported' | 'brief' | 'limited';
 
 export interface ReadingArticle {
+  sourceLinkOnly?: boolean;
+  editionLocalBody?: boolean;
   originalBodyBlocks?: AihotBlock[];
   primaryArticleId?: string;
   primaryMedia?: StoryMedia;

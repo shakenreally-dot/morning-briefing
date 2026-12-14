@@ -25,6 +25,8 @@
 
 小噜先查 [AIHOT 官方只读 MCP](https://aihot.news/agent?tab=mcp)。`scripts/cloud_desk.py` 采集同日 AIHOT 正式日报、财经新闻和原始图文，提供简短候选清单。小噜批量初选后核实原件、打分、译审、上传并验证。已获授权的来源按约定保留作者、原文次序与图片。未取得正文的条目不能作为当天合刊新闻。盘中增量与晨会沿用原有专项流程。旧 GitHub 采集工作流仅在显式启用 `github-legacy` 时手动运行。
 
+原 Google [调度脚本](scripts/cloud-trigger-gas.js)保留可恢复的触发入口。默认关闭旧派发，直接返回，不读取凭据或请求 GitHub。现行采编与部署无需 GitHub 模型密钥、本机 LaunchAgent 或 Google 派发。
+
 ## 常用命令
 
 > 本机 Node.js v22 LTS 安装在 `~/.local/bin`（`export PATH="$HOME/.local/bin:$PATH"`）。
@@ -37,8 +39,11 @@ npm run build && npm run preview  # http://127.0.0.1:4173
 # 仅刷新三地收盘行情与 Arena 六大领域榜单
 npm run update-boards
 
-# 立即试跑一整套今日采编 + 刷新看板 + 打包静态站
-bash scripts/run_daily_edition.sh --preview
+# 离线验收、列表比对和采集演练，均不会发布
+python3 scripts/cloud_desk.py check
+python3 scripts/cloud_desk.py check --watch-feed
+python3 scripts/cloud_desk.py daily
+python3 scripts/cloud_desk.py featured
 ```
 
 ## 早期本机部署与 API 配置参考
@@ -53,8 +58,9 @@ bash scripts/install_launchd.sh --uninstall
 ```
 若你把本项目推送到 GitHub 并绑定 Cloudflare Pages / GitHub Pages，可在 `.env` 中设置 `AUTO_GIT_PUSH=1`，本机 09:45 跑完即自动 `git push` 触发手机与电脑端云端更新。
 
-### 方式 B：GitHub Actions + GitHub Pages 全云端托管（无需开电脑）
-1. 在本项目目录执行 `git init && git add . && git commit -m "init"` 并推送到你的 GitHub 仓库；
-2. 在仓库 `Settings → Pages` 中将 Source 设为 **GitHub Actions**；
-3. 在 `Settings → Secrets and variables → Actions` 添加 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`（如 DeepSeek / OpenAI / OpenRouter 等任意 OpenAI-compatible 接口）；
+### 现行云端小噜与 GitHub Pages 配置
+
+1. 工作台代码与已核实的档案保存在同一仓库。
+2. Pages 的部署来源选用 GitHub Actions。
+3. 在仓库的 Actions 变量中设置 `NEWSROOM_EDITOR=dots`，保留现有分支保护与发布审批。
 4. 云端小噜将已核实的编订版、来源全文、原图、精选和行情提交到 `main`。[Pages 工作流](.github/workflows/deploy-pages.yml) 自动校验和部署。部署需要重试时，手动运行同一 Pages 工作流。

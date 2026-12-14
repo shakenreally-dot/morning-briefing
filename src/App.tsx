@@ -39,6 +39,7 @@ import {
   collectAllWorkbenchFeatures,
   createResearchOnlyIssue,
   editionHref,
+  editionReaderState,
   eventHref,
   extractIssueCalendarDate,
   featuredReadingHref,
@@ -75,6 +76,7 @@ import {
   readResearchIndexSnapshot,
   readResearchSnapshot,
   readRoute,
+  safeLink,
   readUpdates,
   readWorkbenchFeatures,
   resolveExplicitTopicEventId,
@@ -105,6 +107,7 @@ import {
 import { FeatureDetail } from './components/FeatureDetail';
 import { FloatingRailNav, type WorkbenchNavKey } from './components/FloatingRailNav';
 import {
+  ArticleTitle,
   editionCoverage,
   fallbackSources,
   StoryDetail,
@@ -522,6 +525,7 @@ export function App() {
       ? findStory(issueUpdates?.events ?? [], route.id)
       : undefined;
   const activeStory = morningStory ?? hourlyStory;
+  const editionBody = editionReaderState(activeStory, issue?.date ? readingByDate[issue.date] : undefined);
   const feedsReady = editionId ? checkedUpdates.has(editionId) : false;
   const researchReady = resolvedCalendarDate ? resolvedCalendarDate in researchByDate : true;
   const legacyPending =
@@ -530,9 +534,9 @@ export function App() {
     route.id &&
     !activeStory &&
     legacyMissing !== route.id;
-  const readyDetail =
-    !!activeStory ||
-    ((!!bundle || isPreEdition || isMissingEditionArchive) &&
+  const readyDetail = activeStory
+    ? editionBody === 'ready'
+    : ((!!bundle || isPreEdition || isMissingEditionArchive) &&
       researchReady &&
       !redirect &&
       !legacyPending &&
@@ -1259,21 +1263,26 @@ export function App() {
         });
     }
 
-    if (!(issueDate in readingByDate)) {
-      void readEditionReading(issueDate, controller.signal)
-        .then((data) => {
-          if (controller.signal.aborted) return;
-          setReadingByDate((prev) => ({ ...prev, [issueDate]: data }));
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setReadingByDate((prev) => ({ ...prev, [issueDate]: null }));
-          }
-        });
-    }
-
     return () => controller.abort();
-  }, [brokersByDate, issueDate, readingByDate, researchByDate]);
+  }, [brokersByDate, issueDate, researchByDate]);
+
+  // Finishing a small broker or research request must not cancel the longer article download.
+  const needsEditionReading = Boolean(issueDate && !(issueDate in readingByDate));
+  useEffect(() => {
+    if (!issueDate || !needsEditionReading) return;
+    const controller = new AbortController();
+    void readEditionReading(issueDate, controller.signal)
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setReadingByDate((prev) => ({ ...prev, [issueDate]: data }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setReadingByDate((prev) => ({ ...prev, [issueDate]: null }));
+        }
+      });
+    return () => controller.abort();
+  }, [issueDate, needsEditionReading]);
 
   // Redirect promoted intraday updates or hourly stories to canonical URL
   useEffect(() => {
@@ -1383,7 +1392,7 @@ export function App() {
           ]);
           setResearchByDate((previous) => ({ ...previous, [date]: researchSnap }));
           setBrokersByDate((previous) => ({ ...previous, [date]: brokerSnap }));
-          setReadingByDate((previous) => ({ ...previous, [date]: readingSnap }));
+          setReadingByDate((previous) => ({ ...previous, [date]: readingSnap ?? previous[date] ?? null }));
           if (marketSnap !== undefined) {
             setMarketsByDate((previous) => ({ ...previous, [date]: marketSnap }));
           }
@@ -1499,9 +1508,9 @@ export function App() {
 
   // Mark Daily Briefing story read on view
   useEffect(() => {
-    if (!activeStory) return;
+    if (!activeStory || editionBody !== 'ready') return;
     setReadIds((current) => setStoryMark(READ_STORAGE, current, activeStory, true));
-  }, [activeStory?.id]);
+  }, [activeStory?.id, editionBody]);
 
   // Mark Workbench Feature read on view
   useEffect(() => {
@@ -2732,7 +2741,27 @@ export function App() {
 
         <main id="main" tabIndex={-1} className="min-w-0">
           {isBriefingDetail ? (
-            selectedItem ? (
+            selectedItem && editionBody !== 'ready' ? (
+              <section className="reading-status reading-recovery" role="status" aria-busy={editionBody === 'loading'}>
+                <h1><ArticleTitle title={selectedItem.story.title} /></h1>
+                {editionBody === 'loading' ? (
+                  <p>正在载入全文和配图…</p>
+                ) : (
+                  <>
+                    <p>这篇报道的正文暂时无法加载。</p>
+                    <button type="button" className="reading-retry" onClick={() => setReadingByDate((prev) => {
+                      const next = { ...prev };
+                      delete next[issue.date];
+                      return next;
+                    })}><RotateCw size={16} aria-hidden="true" />重新载入全文</button>
+                    {safeLink(selectedItem.story.authority?.url) && (
+                      <a href={safeLink(selectedItem.story.authority?.url)} target="_blank" rel="noreferrer">查看来源原文</a>
+                    )}
+                  </>
+                )}
+                <button type="button" onClick={backFromStory}>返回日报</button>
+              </section>
+            ) : selectedItem ? (
               <StoryDetail
                 item={selectedItem}
                 rawStory={findStory(bundle?.raw.events ?? [], selectedItem.story.id)}
