@@ -1,7 +1,7 @@
 {
   "categories": [
     {
-      "benchmarkCount": 43,
+      "benchmarkCount": 39,
       "fullUrl": "https://aihot.news/leaderboard.md",
       "id": "overall",
       "label": "综合",
@@ -10,28 +10,8 @@
       "rows": [
         {
           "coverage": {
-            "count": 23,
-            "percent": 64.0
-          },
-          "model": "GPT-6.3 Astra",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-3-astra",
-          "pricing": {
-            "cachedInput": 0.4,
-            "currency": "USD",
-            "input": 8.0,
-            "output": 40.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
-          "rank": 1,
-          "releaseDate": "2026-12-11",
-          "score": 80.0
-        },
-        {
-          "coverage": {
-            "count": 38,
-            "percent": 93.0
+            "count": 34,
+            "percent": 92.0
           },
           "model": "Claude Fable 5.2",
           "modelUrl": "https://aihot.news/leaderboard/claude-fable-5-2",
@@ -44,14 +24,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 2,
+          "rank": 1,
           "releaseDate": "2026-11-09",
-          "score": 79.1
+          "score": 76.9
+        },
+        {
+          "coverage": {
+            "count": 23,
+            "percent": 69.0
+          },
+          "model": "GPT-6.3 Astra",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-3-astra",
+          "pricing": {
+            "cachedInput": 0.4,
+            "currency": "USD",
+            "input": 8.0,
+            "output": 40.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "OpenAI",
+          "rank": 2,
+          "releaseDate": "2026-12-11",
+          "score": 76.2
         },
         {
           "coverage": {
             "count": 32,
-            "percent": 86.0
+            "percent": 92.0
           },
           "model": "Gemini 4 Neon",
           "modelUrl": "https://aihot.news/leaderboard/gemini-4-neon",
@@ -66,31 +66,11 @@
           "provider": "Google",
           "rank": 3,
           "releaseDate": "2026-11-18",
-          "score": 77.2
+          "score": 74.5
         },
         {
           "coverage": {
-            "count": 30,
-            "percent": 79.0
-          },
-          "model": "Gemini 4 Carbon",
-          "modelUrl": "https://aihot.news/leaderboard/gemini-4-carbon",
-          "pricing": {
-            "cachedInput": 0.2,
-            "currency": "USD",
-            "input": 4.0,
-            "output": 20.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Google",
-          "rank": 4,
-          "releaseDate": "2026-10-28",
-          "score": 75.9
-        },
-        {
-          "coverage": {
-            "count": 43,
+            "count": 39,
             "percent": 100.0
           },
           "model": "Claude Opus 5.5",
@@ -104,14 +84,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 5,
+          "rank": 4,
           "releaseDate": "2026-09-22",
-          "score": 75.6
+          "score": 73.7
+        },
+        {
+          "coverage": {
+            "count": 30,
+            "percent": 85.0
+          },
+          "model": "Gemini 4 Carbon",
+          "modelUrl": "https://aihot.news/leaderboard/gemini-4-carbon",
+          "pricing": {
+            "cachedInput": 0.2,
+            "currency": "USD",
+            "input": 4.0,
+            "output": 20.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Google",
+          "rank": 5,
+          "releaseDate": "2026-10-28",
+          "score": 73.6
         },
         {
           "coverage": {
             "count": 35,
-            "percent": 86.0
+            "percent": 92.0
           },
           "model": "GPT-6.2 Astra",
           "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-astra",
@@ -126,51 +126,11 @@
           "provider": "OpenAI",
           "rank": 6,
           "releaseDate": "2026-11-17",
-          "score": 74.9
+          "score": 72.6
         },
         {
           "coverage": {
-            "count": 43,
-            "percent": 100.0
-          },
-          "model": "Claude Sonnet 5.5",
-          "modelUrl": "https://aihot.news/leaderboard/claude-sonnet-5-5",
-          "pricing": {
-            "cachedInput": 0.1,
-            "currency": "USD",
-            "input": 2.0,
-            "output": 10.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Anthropic",
-          "rank": 7,
-          "releaseDate": "2026-09-28",
-          "score": 73.6
-        },
-        {
-          "coverage": {
-            "count": 27,
-            "percent": 75.0
-          },
-          "model": "Gemini 4 Hydrogen",
-          "modelUrl": "https://aihot.news/leaderboard/gemini-4-hydrogen",
-          "pricing": {
-            "cachedInput": 0.075,
-            "currency": "USD",
-            "input": 1.5,
-            "output": 7.5,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Google",
-          "rank": 8,
-          "releaseDate": "2026-11-12",
-          "score": 73.4
-        },
-        {
-          "coverage": {
-            "count": 43,
+            "count": 39,
             "percent": 100.0
           },
           "model": "GPT-6 Astra",
@@ -184,17 +144,17 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 9,
+          "rank": 7,
           "releaseDate": "2026-09-03",
-          "score": 73.4
+          "score": 72.1
         },
         {
           "coverage": {
-            "count": 33,
-            "percent": 86.0
+            "count": 39,
+            "percent": 100.0
           },
-          "model": "GPT-6.2 Sol",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-sol",
+          "model": "Claude Sonnet 5.5",
+          "modelUrl": "https://aihot.news/leaderboard/claude-sonnet-5-5",
           "pricing": {
             "cachedInput": 0.1,
             "currency": "USD",
@@ -203,14 +163,14 @@
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "OpenAI",
-          "rank": 10,
-          "releaseDate": "2026-11-17",
-          "score": 73.2
+          "provider": "Anthropic",
+          "rank": 8,
+          "releaseDate": "2026-09-28",
+          "score": 72.1
         },
         {
           "coverage": {
-            "count": 35,
+            "count": 31,
             "percent": 89.0
           },
           "model": "Claude Fable 5.1",
@@ -224,13 +184,53 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 11,
+          "rank": 9,
           "releaseDate": "2026-09-01",
-          "score": 73.2
+          "score": 71.4
         },
         {
           "coverage": {
-            "count": 42,
+            "count": 27,
+            "percent": 81.0
+          },
+          "model": "Gemini 4 Hydrogen",
+          "modelUrl": "https://aihot.news/leaderboard/gemini-4-hydrogen",
+          "pricing": {
+            "cachedInput": 0.075,
+            "currency": "USD",
+            "input": 1.5,
+            "output": 7.5,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Google",
+          "rank": 10,
+          "releaseDate": "2026-11-12",
+          "score": 71.3
+        },
+        {
+          "coverage": {
+            "count": 33,
+            "percent": 92.0
+          },
+          "model": "GPT-6.2 Sol",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-sol",
+          "pricing": {
+            "cachedInput": 0.1,
+            "currency": "USD",
+            "input": 2.0,
+            "output": 10.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "OpenAI",
+          "rank": 11,
+          "releaseDate": "2026-11-17",
+          "score": 71.2
+        },
+        {
+          "coverage": {
+            "count": 38,
             "percent": 100.0
           },
           "model": "GPT-6.1 Sol",
@@ -246,11 +246,11 @@
           "provider": "OpenAI",
           "rank": 12,
           "releaseDate": "2026-09-29",
-          "score": 71.9
+          "score": 70.9
         },
         {
           "coverage": {
-            "count": 43,
+            "count": 39,
             "percent": 100.0
           },
           "model": "Gemini 4 Argon",
@@ -266,12 +266,12 @@
           "provider": "Google",
           "rank": 13,
           "releaseDate": "2026-09-30",
-          "score": 71.5
+          "score": 70.0
         },
         {
           "coverage": {
-            "count": 33,
-            "percent": 82.0
+            "count": 29,
+            "percent": 81.0
           },
           "model": "Claude Opus 5",
           "modelUrl": "https://aihot.news/leaderboard/claude-opus-5",
@@ -286,32 +286,12 @@
           "provider": "Anthropic",
           "rank": 14,
           "releaseDate": "2026-07-24",
-          "score": 70.3
+          "score": 69.5
         },
         {
           "coverage": {
-            "count": 29,
-            "percent": 75.0
-          },
-          "model": "Qwen4 Max",
-          "modelUrl": "https://aihot.news/leaderboard/qwen-4-max",
-          "pricing": {
-            "cachedInput": 0.5,
-            "currency": "CNY",
-            "input": 10.0,
-            "output": 30.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Alibaba",
-          "rank": 15,
-          "releaseDate": "2026-11-16",
-          "score": 69.1
-        },
-        {
-          "coverage": {
-            "count": 31,
-            "percent": 82.0
+            "count": 27,
+            "percent": 81.0
           },
           "model": "GPT-6.1 Terra",
           "modelUrl": "https://aihot.news/leaderboard/gpt-6-1-terra",
@@ -324,14 +304,14 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 16,
+          "rank": 15,
           "releaseDate": "2026-10-26",
           "score": 68.9
         },
         {
           "coverage": {
-            "count": 25,
-            "percent": 68.0
+            "count": 21,
+            "percent": 62.0
           },
           "model": "Claude Fable 5",
           "modelUrl": "https://aihot.news/leaderboard/claude-fable-5",
@@ -344,34 +324,14 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 17,
+          "rank": 16,
           "releaseDate": "2026-06-09",
-          "score": 68.9
+          "score": 68.0
         },
         {
           "coverage": {
-            "count": 23,
-            "percent": 75.0
-          },
-          "model": "MiniMax-M4",
-          "modelUrl": "https://aihot.news/leaderboard/minimax-m-4",
-          "pricing": {
-            "cachedInput": 0.3,
-            "currency": "CNY",
-            "input": 5.0,
-            "output": 20.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "MiniMax",
-          "rank": 18,
-          "releaseDate": "2026-12-03",
-          "score": 68.5
-        },
-        {
-          "coverage": {
-            "count": 34,
-            "percent": 86.0
+            "count": 30,
+            "percent": 85.0
           },
           "isOpen": true,
           "model": "Kimi K3.1 Pro",
@@ -385,14 +345,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Moonshot AI",
-          "rank": 19,
+          "rank": 17,
           "releaseDate": "2026-10-23",
-          "score": 68.5
+          "score": 67.9
         },
         {
           "coverage": {
-            "count": 35,
-            "percent": 93.0
+            "count": 29,
+            "percent": 81.0
+          },
+          "model": "Qwen4 Max",
+          "modelUrl": "https://aihot.news/leaderboard/qwen-4-max",
+          "pricing": {
+            "cachedInput": 0.5,
+            "currency": "CNY",
+            "input": 10.0,
+            "output": 30.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Alibaba",
+          "rank": 18,
+          "releaseDate": "2026-11-16",
+          "score": 67.7
+        },
+        {
+          "coverage": {
+            "count": 31,
+            "percent": 92.0
           },
           "model": "Muse Wonder",
           "modelUrl": "https://aihot.news/leaderboard/muse-wonder",
@@ -405,34 +385,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Meta",
-          "rank": 20,
+          "rank": 19,
           "releaseDate": "2026-10-12",
-          "score": 68.5
+          "score": 67.6
         },
         {
           "coverage": {
-            "count": 20,
-            "percent": 61.0
+            "count": 23,
+            "percent": 81.0
           },
-          "model": "Muse Ember 1.1",
-          "modelUrl": "https://aihot.news/leaderboard/muse-ember-1-1",
+          "model": "MiniMax-M4",
+          "modelUrl": "https://aihot.news/leaderboard/minimax-m-4",
           "pricing": {
-            "cachedInput": 0.002,
-            "currency": "USD",
-            "input": 0.07,
-            "output": 0.35,
+            "cachedInput": 0.3,
+            "currency": "CNY",
+            "input": 5.0,
+            "output": 20.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Meta",
-          "rank": 21,
-          "releaseDate": "2026-12-08",
-          "score": 68.2
+          "provider": "MiniMax",
+          "rank": 20,
+          "releaseDate": "2026-12-03",
+          "score": 67.4
         },
         {
           "coverage": {
-            "count": 29,
-            "percent": 75.0
+            "count": 25,
+            "percent": 73.0
           },
           "model": "GPT-5.6 Sol",
           "modelUrl": "https://aihot.news/leaderboard/gpt-5-6-sol",
@@ -445,14 +425,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 22,
+          "rank": 21,
           "releaseDate": "2026-07-09",
-          "score": 67.5
+          "score": 67.2
         },
         {
           "coverage": {
-            "count": 33,
-            "percent": 82.0
+            "count": 20,
+            "percent": 65.0
+          },
+          "model": "Muse Ember 1.1",
+          "modelUrl": "https://aihot.news/leaderboard/muse-ember-1-1",
+          "pricing": {
+            "cachedInput": 0.002,
+            "currency": "USD",
+            "input": 0.07,
+            "output": 0.35,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Meta",
+          "rank": 22,
+          "releaseDate": "2026-12-08",
+          "score": 66.9
+        },
+        {
+          "coverage": {
+            "count": 29,
+            "percent": 81.0
           },
           "model": "GPT-6 Sol",
           "modelUrl": "https://aihot.news/leaderboard/gpt-6-sol",
@@ -467,32 +467,12 @@
           "provider": "OpenAI",
           "rank": 23,
           "releaseDate": "2026-09-22",
-          "score": 67.0
+          "score": 66.7
         },
         {
           "coverage": {
-            "count": 23,
-            "percent": 68.0
-          },
-          "model": "GLM-5.4",
-          "modelUrl": "https://aihot.news/leaderboard/glm-5-4",
-          "pricing": {
-            "cachedInput": 2.0,
-            "currency": "CNY",
-            "input": 8.0,
-            "output": 28.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Z.ai",
-          "rank": 24,
-          "releaseDate": "2026-12-02",
-          "score": 66.9
-        },
-        {
-          "coverage": {
-            "count": 35,
-            "percent": 82.0
+            "count": 31,
+            "percent": 81.0
           },
           "isOpen": true,
           "model": "DeepSeek V4.1 Flash 1017",
@@ -506,14 +486,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "DeepSeek",
-          "rank": 25,
+          "rank": 24,
           "releaseDate": "2026-10-17",
-          "score": 66.8
+          "score": 66.3
         },
         {
           "coverage": {
             "count": 23,
-            "percent": 68.0
+            "percent": 73.0
+          },
+          "model": "GLM-5.4",
+          "modelUrl": "https://aihot.news/leaderboard/glm-5-4",
+          "pricing": {
+            "cachedInput": 2.0,
+            "currency": "CNY",
+            "input": 8.0,
+            "output": 28.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Z.ai",
+          "rank": 25,
+          "releaseDate": "2026-12-02",
+          "score": 65.9
+        },
+        {
+          "coverage": {
+            "count": 23,
+            "percent": 73.0
           },
           "model": "Hy4",
           "modelUrl": "https://aihot.news/leaderboard/hy-4",
@@ -528,32 +528,12 @@
           "provider": "Tencent",
           "rank": 26,
           "releaseDate": "2026-11-03",
-          "score": 66.7
+          "score": 65.8
         },
         {
           "coverage": {
-            "count": 19,
-            "percent": 57.0
-          },
-          "model": "Muse Ember",
-          "modelUrl": "https://aihot.news/leaderboard/muse-ember",
-          "pricing": {
-            "cachedInput": 0.004,
-            "currency": "USD",
-            "input": 0.1,
-            "output": 0.5,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Meta",
-          "rank": 27,
-          "releaseDate": "2026-11-09",
-          "score": 65.6
-        },
-        {
-          "coverage": {
-            "count": 29,
-            "percent": 71.0
+            "count": 25,
+            "percent": 69.0
           },
           "model": "Muse Spark 1.3",
           "modelUrl": "https://aihot.news/leaderboard/muse-spark-1-3",
@@ -566,34 +546,33 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Meta",
-          "rank": 28,
+          "rank": 27,
           "releaseDate": "2026-09-02",
-          "score": 65.4
+          "score": 65.0
         },
         {
           "coverage": {
-            "count": 25,
-            "percent": 71.0
+            "count": 19,
+            "percent": 62.0
           },
-          "isOpen": true,
-          "model": "Amazon Ergo",
-          "modelUrl": "https://aihot.news/leaderboard/amazon-ergo",
+          "model": "Muse Ember",
+          "modelUrl": "https://aihot.news/leaderboard/muse-ember",
           "pricing": {
-            "cachedInput": 0.03,
+            "cachedInput": 0.004,
             "currency": "USD",
-            "input": 1.0,
-            "output": 3.0,
+            "input": 0.1,
+            "output": 0.5,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Amazon",
-          "rank": 29,
-          "releaseDate": "2026-12-01",
-          "score": 64.8
+          "provider": "Meta",
+          "rank": 28,
+          "releaseDate": "2026-11-09",
+          "score": 64.7
         },
         {
           "coverage": {
-            "count": 43,
+            "count": 39,
             "percent": 100.0
           },
           "model": "Grok 4.7",
@@ -607,15 +586,36 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "xAI",
-          "rank": 30,
+          "rank": 29,
           "releaseDate": "2026-09-21",
-          "score": 64.7
+          "score": 64.4
+        },
+        {
+          "coverage": {
+            "count": 25,
+            "percent": 77.0
+          },
+          "isOpen": true,
+          "model": "Amazon Ergo",
+          "modelUrl": "https://aihot.news/leaderboard/amazon-ergo",
+          "pricing": {
+            "cachedInput": 0.03,
+            "currency": "USD",
+            "input": 1.0,
+            "output": 3.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Amazon",
+          "rank": 30,
+          "releaseDate": "2026-12-01",
+          "score": 64.3
         }
       ],
       "shownCount": 30,
-      "sourceTotal": 89,
+      "sourceTotal": 63,
       "status": "available",
-      "updatedAt": "2026-12-13T00:05:00Z",
+      "updatedAt": "2026-12-14T00:05:00Z",
       "url": "https://aihot.news/leaderboard",
       "weights": {
         "专业办公": 19,
@@ -626,7 +626,7 @@
       }
     },
     {
-      "benchmarkCount": 11,
+      "benchmarkCount": 10,
       "fullUrl": "https://aihot.news/leaderboard/category/coding.md",
       "id": "coding",
       "label": "编程",
@@ -636,7 +636,7 @@
         {
           "coverage": {
             "count": 7,
-            "percent": 71.0
+            "percent": 83.0
           },
           "model": "GPT-6.3 Astra",
           "modelUrl": "https://aihot.news/leaderboard/gpt-6-3-astra",
@@ -651,12 +651,12 @@
           "provider": "OpenAI",
           "rank": 1,
           "releaseDate": "2026-12-11",
-          "score": 84.3
+          "score": 78.5
         },
         {
           "coverage": {
-            "count": 10,
-            "percent": 86.0
+            "count": 9,
+            "percent": 83.0
           },
           "model": "Claude Fable 5.2",
           "modelUrl": "https://aihot.news/leaderboard/claude-fable-5-2",
@@ -671,11 +671,11 @@
           "provider": "Anthropic",
           "rank": 2,
           "releaseDate": "2026-11-09",
-          "score": 81.0
+          "score": 77.7
         },
         {
           "coverage": {
-            "count": 11,
+            "count": 10,
             "percent": 100.0
           },
           "model": "Claude Opus 5.5",
@@ -691,31 +691,11 @@
           "provider": "Anthropic",
           "rank": 3,
           "releaseDate": "2026-09-22",
-          "score": 78.3
+          "score": 75.3
         },
         {
           "coverage": {
-            "count": 8,
-            "percent": 71.0
-          },
-          "model": "Gemini 4 Neon",
-          "modelUrl": "https://aihot.news/leaderboard/gemini-4-neon",
-          "pricing": {
-            "cachedInput": 0.15,
-            "currency": "USD",
-            "input": 3.0,
-            "output": 15.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Google",
-          "rank": 4,
-          "releaseDate": "2026-11-18",
-          "score": 77.1
-        },
-        {
-          "coverage": {
-            "count": 11,
+            "count": 10,
             "percent": 100.0
           },
           "model": "Claude Sonnet 5.5",
@@ -729,14 +709,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 5,
+          "rank": 4,
           "releaseDate": "2026-09-28",
-          "score": 76.9
+          "score": 74.3
+        },
+        {
+          "coverage": {
+            "count": 8,
+            "percent": 83.0
+          },
+          "model": "Gemini 4 Neon",
+          "modelUrl": "https://aihot.news/leaderboard/gemini-4-neon",
+          "pricing": {
+            "cachedInput": 0.15,
+            "currency": "USD",
+            "input": 3.0,
+            "output": 15.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Google",
+          "rank": 5,
+          "releaseDate": "2026-11-18",
+          "score": 73.3
         },
         {
           "coverage": {
             "count": 7,
-            "percent": 57.0
+            "percent": 67.0
           },
           "model": "GPT-6.2 Astra",
           "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-astra",
@@ -751,12 +751,12 @@
           "provider": "OpenAI",
           "rank": 6,
           "releaseDate": "2026-11-17",
-          "score": 76.1
+          "score": 72.8
         },
         {
           "coverage": {
             "count": 7,
-            "percent": 57.0
+            "percent": 67.0
           },
           "model": "Gemini 4 Carbon",
           "modelUrl": "https://aihot.news/leaderboard/gemini-4-carbon",
@@ -771,31 +771,11 @@
           "provider": "Google",
           "rank": 7,
           "releaseDate": "2026-10-28",
-          "score": 75.8
+          "score": 72.8
         },
         {
           "coverage": {
-            "count": 7,
-            "percent": 57.0
-          },
-          "model": "GPT-6.2 Sol",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-sol",
-          "pricing": {
-            "cachedInput": 0.1,
-            "currency": "USD",
-            "input": 2.0,
-            "output": 10.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
-          "rank": 8,
-          "releaseDate": "2026-11-17",
-          "score": 75.4
-        },
-        {
-          "coverage": {
-            "count": 11,
+            "count": 10,
             "percent": 100.0
           },
           "model": "GPT-6 Astra",
@@ -809,14 +789,14 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 9,
+          "rank": 8,
           "releaseDate": "2026-09-03",
-          "score": 75.2
+          "score": 72.8
         },
         {
           "coverage": {
-            "count": 10,
-            "percent": 86.0
+            "count": 9,
+            "percent": 83.0
           },
           "model": "Claude Fable 5.1",
           "modelUrl": "https://aihot.news/leaderboard/claude-fable-5-1",
@@ -829,33 +809,33 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 10,
+          "rank": 9,
           "releaseDate": "2026-09-01",
-          "score": 74.7
+          "score": 72.6
         },
         {
           "coverage": {
             "count": 7,
-            "percent": 57.0
+            "percent": 67.0
           },
-          "model": "Gemini 4 Hydrogen",
-          "modelUrl": "https://aihot.news/leaderboard/gemini-4-hydrogen",
+          "model": "GPT-6.2 Sol",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-sol",
           "pricing": {
-            "cachedInput": 0.075,
+            "cachedInput": 0.1,
             "currency": "USD",
-            "input": 1.5,
-            "output": 7.5,
+            "input": 2.0,
+            "output": 10.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Google",
-          "rank": 11,
-          "releaseDate": "2026-11-12",
-          "score": 73.5
+          "provider": "OpenAI",
+          "rank": 10,
+          "releaseDate": "2026-11-17",
+          "score": 72.3
         },
         {
           "coverage": {
-            "count": 11,
+            "count": 10,
             "percent": 100.0
           },
           "model": "GPT-6.1 Sol",
@@ -869,14 +849,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 12,
+          "rank": 11,
           "releaseDate": "2026-09-29",
-          "score": 73.3
+          "score": 71.5
         },
         {
           "coverage": {
-            "count": 8,
-            "percent": 86.0
+            "count": 7,
+            "percent": 67.0
+          },
+          "model": "Gemini 4 Hydrogen",
+          "modelUrl": "https://aihot.news/leaderboard/gemini-4-hydrogen",
+          "pricing": {
+            "cachedInput": 0.075,
+            "currency": "USD",
+            "input": 1.5,
+            "output": 7.5,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Google",
+          "rank": 12,
+          "releaseDate": "2026-11-12",
+          "score": 71.0
+        },
+        {
+          "coverage": {
+            "count": 7,
+            "percent": 83.0
           },
           "model": "GPT-6.1 Terra",
           "modelUrl": "https://aihot.news/leaderboard/gpt-6-1-terra",
@@ -891,11 +891,31 @@
           "provider": "OpenAI",
           "rank": 13,
           "releaseDate": "2026-10-26",
-          "score": 71.8
+          "score": 71.0
         },
         {
           "coverage": {
-            "count": 11,
+            "count": 8,
+            "percent": 67.0
+          },
+          "model": "Claude Opus 5",
+          "modelUrl": "https://aihot.news/leaderboard/claude-opus-5",
+          "pricing": {
+            "cachedInput": 0.5,
+            "currency": "USD",
+            "input": 5.0,
+            "output": 25.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Anthropic",
+          "rank": 14,
+          "releaseDate": "2026-07-24",
+          "score": 69.9
+        },
+        {
+          "coverage": {
+            "count": 10,
             "percent": 100.0
           },
           "model": "Gemini 4 Argon",
@@ -909,34 +929,14 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Google",
-          "rank": 14,
-          "releaseDate": "2026-09-30",
-          "score": 71.5
-        },
-        {
-          "coverage": {
-            "count": 9,
-            "percent": 71.0
-          },
-          "model": "Claude Opus 5",
-          "modelUrl": "https://aihot.news/leaderboard/claude-opus-5",
-          "pricing": {
-            "cachedInput": 0.5,
-            "currency": "USD",
-            "input": 5.0,
-            "output": 25.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Anthropic",
           "rank": 15,
-          "releaseDate": "2026-07-24",
-          "score": 70.1
+          "releaseDate": "2026-09-30",
+          "score": 69.7
         },
         {
           "coverage": {
-            "count": 7,
-            "percent": 57.0
+            "count": 6,
+            "percent": 50.0
           },
           "model": "Claude Fable 5",
           "modelUrl": "https://aihot.news/leaderboard/claude-fable-5",
@@ -951,12 +951,53 @@
           "provider": "Anthropic",
           "rank": 16,
           "releaseDate": "2026-06-09",
-          "score": 69.7
+          "score": 68.8
+        },
+        {
+          "coverage": {
+            "count": 7,
+            "percent": 67.0
+          },
+          "isOpen": true,
+          "model": "Kimi K3.1 Pro",
+          "modelUrl": "https://aihot.news/leaderboard/kimi-k-3-1-pro",
+          "pricing": {
+            "cachedInput": 1.3,
+            "currency": "CNY",
+            "input": 13.0,
+            "output": 68.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Moonshot AI",
+          "rank": 17,
+          "releaseDate": "2026-10-23",
+          "score": 68.0
+        },
+        {
+          "coverage": {
+            "count": 8,
+            "percent": 67.0
+          },
+          "model": "GPT-6 Sol",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-sol",
+          "pricing": {
+            "cachedInput": 0.2,
+            "currency": "USD",
+            "input": 2.0,
+            "output": 10.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "OpenAI",
+          "rank": 18,
+          "releaseDate": "2026-09-22",
+          "score": 67.8
         },
         {
           "coverage": {
             "count": 4,
-            "percent": 43.0
+            "percent": 50.0
           },
           "model": "Muse Ember 1.1",
           "modelUrl": "https://aihot.news/leaderboard/muse-ember-1-1",
@@ -969,54 +1010,14 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Meta",
-          "rank": 17,
-          "releaseDate": "2026-12-08",
-          "score": 69.4
-        },
-        {
-          "coverage": {
-            "count": 6,
-            "percent": 57.0
-          },
-          "model": "Qwen4 Max",
-          "modelUrl": "https://aihot.news/leaderboard/qwen-4-max",
-          "pricing": {
-            "cachedInput": 0.5,
-            "currency": "CNY",
-            "input": 10.0,
-            "output": 30.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Alibaba",
-          "rank": 18,
-          "releaseDate": "2026-11-16",
-          "score": 69.4
-        },
-        {
-          "coverage": {
-            "count": 6,
-            "percent": 86.0
-          },
-          "model": "MiniMax-M4",
-          "modelUrl": "https://aihot.news/leaderboard/minimax-m-4",
-          "pricing": {
-            "cachedInput": 0.3,
-            "currency": "CNY",
-            "input": 5.0,
-            "output": 20.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "MiniMax",
           "rank": 19,
-          "releaseDate": "2026-12-03",
-          "score": 69.1
+          "releaseDate": "2026-12-08",
+          "score": 67.8
         },
         {
           "coverage": {
-            "count": 9,
-            "percent": 86.0
+            "count": 8,
+            "percent": 83.0
           },
           "model": "Muse Wonder",
           "modelUrl": "https://aihot.news/leaderboard/muse-wonder",
@@ -1031,73 +1032,52 @@
           "provider": "Meta",
           "rank": 20,
           "releaseDate": "2026-10-12",
-          "score": 68.9
-        },
-        {
-          "coverage": {
-            "count": 8,
-            "percent": 71.0
-          },
-          "isOpen": true,
-          "model": "Kimi K3.1 Pro",
-          "modelUrl": "https://aihot.news/leaderboard/kimi-k-3-1-pro",
-          "pricing": {
-            "cachedInput": 1.3,
-            "currency": "CNY",
-            "input": 13.0,
-            "output": 68.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Moonshot AI",
-          "rank": 21,
-          "releaseDate": "2026-10-23",
-          "score": 68.7
-        },
-        {
-          "coverage": {
-            "count": 9,
-            "percent": 71.0
-          },
-          "model": "GPT-6 Sol",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-sol",
-          "pricing": {
-            "cachedInput": 0.2,
-            "currency": "USD",
-            "input": 2.0,
-            "output": 10.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
-          "rank": 22,
-          "releaseDate": "2026-09-22",
-          "score": 68.6
+          "score": 67.7
         },
         {
           "coverage": {
             "count": 6,
-            "percent": 57.0
+            "percent": 67.0
           },
-          "model": "Hy4",
-          "modelUrl": "https://aihot.news/leaderboard/hy-4",
+          "model": "Qwen4 Max",
+          "modelUrl": "https://aihot.news/leaderboard/qwen-4-max",
           "pricing": {
-            "cachedInput": 0.3,
+            "cachedInput": 0.5,
             "currency": "CNY",
-            "input": 6.0,
-            "output": 18.0,
+            "input": 10.0,
+            "output": 30.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Tencent",
-          "rank": 23,
-          "releaseDate": "2026-11-03",
-          "score": 68.3
+          "provider": "Alibaba",
+          "rank": 21,
+          "releaseDate": "2026-11-16",
+          "score": 67.6
         },
         {
           "coverage": {
-            "count": 9,
-            "percent": 86.0
+            "count": 6,
+            "percent": 100.0
+          },
+          "model": "MiniMax-M4",
+          "modelUrl": "https://aihot.news/leaderboard/minimax-m-4",
+          "pricing": {
+            "cachedInput": 0.3,
+            "currency": "CNY",
+            "input": 5.0,
+            "output": 20.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "MiniMax",
+          "rank": 22,
+          "releaseDate": "2026-12-03",
+          "score": 67.6
+        },
+        {
+          "coverage": {
+            "count": 8,
+            "percent": 83.0
           },
           "isOpen": true,
           "model": "DeepSeek V4.1 Flash 1017",
@@ -1111,33 +1091,33 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "DeepSeek",
-          "rank": 24,
+          "rank": 23,
           "releaseDate": "2026-10-17",
-          "score": 67.7
+          "score": 67.3
         },
         {
           "coverage": {
-            "count": 5,
-            "percent": 57.0
+            "count": 6,
+            "percent": 67.0
           },
-          "model": "GLM-5.4",
-          "modelUrl": "https://aihot.news/leaderboard/glm-5-4",
+          "model": "Hy4",
+          "modelUrl": "https://aihot.news/leaderboard/hy-4",
           "pricing": {
-            "cachedInput": 2.0,
+            "cachedInput": 0.3,
             "currency": "CNY",
-            "input": 8.0,
-            "output": 28.0,
+            "input": 6.0,
+            "output": 18.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Z.ai",
-          "rank": 25,
-          "releaseDate": "2026-12-02",
-          "score": 67.5
+          "provider": "Tencent",
+          "rank": 24,
+          "releaseDate": "2026-11-03",
+          "score": 67.0
         },
         {
           "coverage": {
-            "count": 11,
+            "count": 10,
             "percent": 100.0
           },
           "model": "Claude Haiku 5.5",
@@ -1151,14 +1131,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 26,
+          "rank": 25,
           "releaseDate": "2026-10-07",
-          "score": 66.7
+          "score": 66.6
         },
         {
           "coverage": {
-            "count": 8,
-            "percent": 71.0
+            "count": 5,
+            "percent": 67.0
+          },
+          "model": "GLM-5.4",
+          "modelUrl": "https://aihot.news/leaderboard/glm-5-4",
+          "pricing": {
+            "cachedInput": 2.0,
+            "currency": "CNY",
+            "input": 8.0,
+            "output": 28.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Z.ai",
+          "rank": 26,
+          "releaseDate": "2026-12-02",
+          "score": 66.4
+        },
+        {
+          "coverage": {
+            "count": 7,
+            "percent": 67.0
           },
           "model": "GPT-5.6 Sol",
           "modelUrl": "https://aihot.news/leaderboard/gpt-5-6-sol",
@@ -1173,12 +1173,12 @@
           "provider": "OpenAI",
           "rank": 27,
           "releaseDate": "2026-07-09",
-          "score": 66.7
+          "score": 66.4
         },
         {
           "coverage": {
             "count": 4,
-            "percent": 43.0
+            "percent": 50.0
           },
           "isOpen": true,
           "model": "Amazon Ergo",
@@ -1194,31 +1194,11 @@
           "provider": "Amazon",
           "rank": 28,
           "releaseDate": "2026-12-01",
-          "score": 66.5
+          "score": 65.7
         },
         {
           "coverage": {
-            "count": 5,
-            "percent": 43.0
-          },
-          "model": "Muse Ember",
-          "modelUrl": "https://aihot.news/leaderboard/muse-ember",
-          "pricing": {
-            "cachedInput": 0.004,
-            "currency": "USD",
-            "input": 0.1,
-            "output": 0.5,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Meta",
-          "rank": 29,
-          "releaseDate": "2026-11-09",
-          "score": 66.2
-        },
-        {
-          "coverage": {
-            "count": 11,
+            "count": 10,
             "percent": 100.0
           },
           "model": "Grok 4.7",
@@ -1232,19 +1212,39 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "xAI",
-          "rank": 30,
+          "rank": 29,
           "releaseDate": "2026-09-21",
-          "score": 65.7
+          "score": 65.5
+        },
+        {
+          "coverage": {
+            "count": 5,
+            "percent": 50.0
+          },
+          "model": "Muse Ember",
+          "modelUrl": "https://aihot.news/leaderboard/muse-ember",
+          "pricing": {
+            "cachedInput": 0.004,
+            "currency": "USD",
+            "input": 0.1,
+            "output": 0.5,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Meta",
+          "rank": 30,
+          "releaseDate": "2026-11-09",
+          "score": 65.4
         }
       ],
       "shownCount": 30,
-      "sourceTotal": 89,
+      "sourceTotal": 63,
       "status": "available",
-      "updatedAt": "2026-12-13T00:05:00Z",
+      "updatedAt": "2026-12-14T00:05:00Z",
       "url": "https://aihot.news/leaderboard/category/coding"
     },
     {
-      "benchmarkCount": 14,
+      "benchmarkCount": 12,
       "fullUrl": "https://aihot.news/leaderboard/category/reasoning.md",
       "id": "reasoning",
       "label": "科研",
@@ -1253,8 +1253,8 @@
       "rows": [
         {
           "coverage": {
-            "count": 11,
-            "percent": 89.0
+            "count": 9,
+            "percent": 88.0
           },
           "model": "Claude Fable 5.2",
           "modelUrl": "https://aihot.news/leaderboard/claude-fable-5-2",
@@ -1269,12 +1269,12 @@
           "provider": "Anthropic",
           "rank": 1,
           "releaseDate": "2026-11-09",
-          "score": 80.9
+          "score": 78.4
         },
         {
           "coverage": {
             "count": 5,
-            "percent": 44.0
+            "percent": 50.0
           },
           "model": "GPT-6.3 Astra",
           "modelUrl": "https://aihot.news/leaderboard/gpt-6-3-astra",
@@ -1289,12 +1289,12 @@
           "provider": "OpenAI",
           "rank": 2,
           "releaseDate": "2026-12-11",
-          "score": 79.8
+          "score": 77.0
         },
         {
           "coverage": {
             "count": 11,
-            "percent": 89.0
+            "percent": 100.0
           },
           "model": "GPT-6.2 Astra",
           "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-astra",
@@ -1309,51 +1309,11 @@
           "provider": "OpenAI",
           "rank": 3,
           "releaseDate": "2026-11-17",
-          "score": 78.1
+          "score": 75.9
         },
         {
           "coverage": {
-            "count": 9,
-            "percent": 78.0
-          },
-          "model": "Gemini 4 Neon",
-          "modelUrl": "https://aihot.news/leaderboard/gemini-4-neon",
-          "pricing": {
-            "cachedInput": 0.15,
-            "currency": "USD",
-            "input": 3.0,
-            "output": 15.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Google",
-          "rank": 4,
-          "releaseDate": "2026-11-18",
-          "score": 77.7
-        },
-        {
-          "coverage": {
-            "count": 7,
-            "percent": 67.0
-          },
-          "model": "Gemini 4 Carbon",
-          "modelUrl": "https://aihot.news/leaderboard/gemini-4-carbon",
-          "pricing": {
-            "cachedInput": 0.2,
-            "currency": "USD",
-            "input": 4.0,
-            "output": 20.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Google",
-          "rank": 5,
-          "releaseDate": "2026-10-28",
-          "score": 77.5
-        },
-        {
-          "coverage": {
-            "count": 14,
+            "count": 12,
             "percent": 100.0
           },
           "model": "GPT-6 Astra",
@@ -1367,14 +1327,54 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 6,
+          "rank": 4,
           "releaseDate": "2026-09-03",
-          "score": 76.5
+          "score": 75.6
+        },
+        {
+          "coverage": {
+            "count": 9,
+            "percent": 88.0
+          },
+          "model": "Gemini 4 Neon",
+          "modelUrl": "https://aihot.news/leaderboard/gemini-4-neon",
+          "pricing": {
+            "cachedInput": 0.15,
+            "currency": "USD",
+            "input": 3.0,
+            "output": 15.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Google",
+          "rank": 5,
+          "releaseDate": "2026-11-18",
+          "score": 75.6
+        },
+        {
+          "coverage": {
+            "count": 7,
+            "percent": 75.0
+          },
+          "model": "Gemini 4 Carbon",
+          "modelUrl": "https://aihot.news/leaderboard/gemini-4-carbon",
+          "pricing": {
+            "cachedInput": 0.2,
+            "currency": "USD",
+            "input": 4.0,
+            "output": 20.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Google",
+          "rank": 6,
+          "releaseDate": "2026-10-28",
+          "score": 75.3
         },
         {
           "coverage": {
             "count": 10,
-            "percent": 89.0
+            "percent": 100.0
           },
           "model": "GPT-6.2 Sol",
           "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-sol",
@@ -1389,51 +1389,11 @@
           "provider": "OpenAI",
           "rank": 7,
           "releaseDate": "2026-11-17",
-          "score": 75.9
+          "score": 74.0
         },
         {
           "coverage": {
-            "count": 14,
-            "percent": 100.0
-          },
-          "model": "Claude Opus 5.5",
-          "modelUrl": "https://aihot.news/leaderboard/claude-opus-5-5",
-          "pricing": {
-            "cachedInput": 0.2,
-            "currency": "USD",
-            "input": 4.0,
-            "output": 20.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Anthropic",
-          "rank": 8,
-          "releaseDate": "2026-09-22",
-          "score": 75.0
-        },
-        {
-          "coverage": {
-            "count": 7,
-            "percent": 67.0
-          },
-          "model": "Gemini 4 Hydrogen",
-          "modelUrl": "https://aihot.news/leaderboard/gemini-4-hydrogen",
-          "pricing": {
-            "cachedInput": 0.075,
-            "currency": "USD",
-            "input": 1.5,
-            "output": 7.5,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Google",
-          "rank": 9,
-          "releaseDate": "2026-11-12",
-          "score": 74.3
-        },
-        {
-          "coverage": {
-            "count": 13,
+            "count": 11,
             "percent": 100.0
           },
           "model": "GPT-6.1 Sol",
@@ -1447,33 +1407,73 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 10,
+          "rank": 8,
           "releaseDate": "2026-09-29",
-          "score": 74.3
+          "score": 73.5
         },
         {
           "coverage": {
-            "count": 11,
-            "percent": 89.0
+            "count": 12,
+            "percent": 100.0
           },
-          "model": "Claude Fable 5.1",
-          "modelUrl": "https://aihot.news/leaderboard/claude-fable-5-1",
+          "model": "Claude Opus 5.5",
+          "modelUrl": "https://aihot.news/leaderboard/claude-opus-5-5",
           "pricing": {
-            "cachedInput": 0.25,
+            "cachedInput": 0.2,
             "currency": "USD",
-            "input": 10.0,
-            "output": 50.0,
+            "input": 4.0,
+            "output": 20.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 11,
-          "releaseDate": "2026-09-01",
-          "score": 73.0
+          "rank": 9,
+          "releaseDate": "2026-09-22",
+          "score": 73.5
         },
         {
           "coverage": {
-            "count": 14,
+            "count": 5,
+            "percent": 50.0
+          },
+          "model": "GPT-6.1 Terra",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-1-terra",
+          "pricing": {
+            "cachedInput": 0.05,
+            "currency": "USD",
+            "input": 1.0,
+            "output": 5.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "OpenAI",
+          "rank": 10,
+          "releaseDate": "2026-10-26",
+          "score": 73.1
+        },
+        {
+          "coverage": {
+            "count": 7,
+            "percent": 75.0
+          },
+          "model": "Gemini 4 Hydrogen",
+          "modelUrl": "https://aihot.news/leaderboard/gemini-4-hydrogen",
+          "pricing": {
+            "cachedInput": 0.075,
+            "currency": "USD",
+            "input": 1.5,
+            "output": 7.5,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Google",
+          "rank": 11,
+          "releaseDate": "2026-11-12",
+          "score": 72.4
+        },
+        {
+          "coverage": {
+            "count": 12,
             "percent": 100.0
           },
           "model": "Claude Sonnet 5.5",
@@ -1489,31 +1489,31 @@
           "provider": "Anthropic",
           "rank": 12,
           "releaseDate": "2026-09-28",
-          "score": 72.8
+          "score": 71.6
         },
         {
           "coverage": {
-            "count": 7,
-            "percent": 56.0
+            "count": 9,
+            "percent": 88.0
           },
-          "model": "GPT-6.1 Terra",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-1-terra",
+          "model": "Claude Fable 5.1",
+          "modelUrl": "https://aihot.news/leaderboard/claude-fable-5-1",
           "pricing": {
-            "cachedInput": 0.05,
+            "cachedInput": 0.25,
             "currency": "USD",
-            "input": 1.0,
-            "output": 5.0,
+            "input": 10.0,
+            "output": 50.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "OpenAI",
+          "provider": "Anthropic",
           "rank": 13,
-          "releaseDate": "2026-10-26",
-          "score": 72.0
+          "releaseDate": "2026-09-01",
+          "score": 71.2
         },
         {
           "coverage": {
-            "count": 14,
+            "count": 12,
             "percent": 100.0
           },
           "model": "Gemini 4 Argon",
@@ -1529,32 +1529,32 @@
           "provider": "Google",
           "rank": 14,
           "releaseDate": "2026-09-30",
-          "score": 71.9
+          "score": 70.5
         },
         {
           "coverage": {
-            "count": 11,
-            "percent": 89.0
+            "count": 9,
+            "percent": 88.0
           },
-          "model": "Claude Opus 5",
-          "modelUrl": "https://aihot.news/leaderboard/claude-opus-5",
+          "model": "GPT-6 Sol",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-sol",
           "pricing": {
-            "cachedInput": 0.5,
+            "cachedInput": 0.2,
             "currency": "USD",
-            "input": 5.0,
-            "output": 25.0,
+            "input": 2.0,
+            "output": 10.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Anthropic",
+          "provider": "OpenAI",
           "rank": 15,
-          "releaseDate": "2026-07-24",
-          "score": 70.8
+          "releaseDate": "2026-09-22",
+          "score": 69.6
         },
         {
           "coverage": {
-            "count": 11,
-            "percent": 89.0
+            "count": 9,
+            "percent": 88.0
           },
           "model": "GPT-5.6 Sol",
           "modelUrl": "https://aihot.news/leaderboard/gpt-5-6-sol",
@@ -1569,32 +1569,32 @@
           "provider": "OpenAI",
           "rank": 16,
           "releaseDate": "2026-07-09",
-          "score": 70.0
+          "score": 69.6
         },
         {
           "coverage": {
-            "count": 11,
-            "percent": 89.0
+            "count": 9,
+            "percent": 88.0
           },
-          "model": "GPT-6 Sol",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-sol",
+          "model": "Claude Opus 5",
+          "modelUrl": "https://aihot.news/leaderboard/claude-opus-5",
           "pricing": {
-            "cachedInput": 0.2,
+            "cachedInput": 0.5,
             "currency": "USD",
-            "input": 2.0,
-            "output": 10.0,
+            "input": 5.0,
+            "output": 25.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "OpenAI",
+          "provider": "Anthropic",
           "rank": 17,
-          "releaseDate": "2026-09-22",
-          "score": 69.8
+          "releaseDate": "2026-07-24",
+          "score": 69.5
         },
         {
           "coverage": {
-            "count": 7,
-            "percent": 67.0
+            "count": 5,
+            "percent": 50.0
           },
           "model": "Claude Fable 5",
           "modelUrl": "https://aihot.news/leaderboard/claude-fable-5",
@@ -1609,12 +1609,12 @@
           "provider": "Anthropic",
           "rank": 18,
           "releaseDate": "2026-06-09",
-          "score": 69.7
+          "score": 68.5
         },
         {
           "coverage": {
-            "count": 10,
-            "percent": 78.0
+            "count": 8,
+            "percent": 75.0
           },
           "isOpen": true,
           "model": "Kimi K3.1 Pro",
@@ -1630,52 +1630,12 @@
           "provider": "Moonshot AI",
           "rank": 19,
           "releaseDate": "2026-10-23",
-          "score": 69.1
+          "score": 68.3
         },
         {
           "coverage": {
-            "count": 10,
-            "percent": 89.0
-          },
-          "model": "Muse Wonder",
-          "modelUrl": "https://aihot.news/leaderboard/muse-wonder",
-          "pricing": {
-            "cachedInput": 0.2,
-            "currency": "USD",
-            "input": 4.0,
-            "output": 20.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Meta",
-          "rank": 20,
-          "releaseDate": "2026-10-12",
-          "score": 67.6
-        },
-        {
-          "coverage": {
-            "count": 6,
-            "percent": 56.0
-          },
-          "model": "MiniMax-M4",
-          "modelUrl": "https://aihot.news/leaderboard/minimax-m-4",
-          "pricing": {
-            "cachedInput": 0.3,
-            "currency": "CNY",
-            "input": 5.0,
-            "output": 20.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "MiniMax",
-          "rank": 21,
-          "releaseDate": "2026-12-03",
-          "score": 67.4
-        },
-        {
-          "coverage": {
-            "count": 6,
-            "percent": 56.0
+            "count": 4,
+            "percent": 38.0
           },
           "model": "GPT-5.5",
           "modelUrl": "https://aihot.news/leaderboard/gpt-5-5",
@@ -1688,14 +1648,54 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 22,
+          "rank": 20,
           "releaseDate": "2026-04-23",
-          "score": 67.4
+          "score": 67.7
+        },
+        {
+          "coverage": {
+            "count": 8,
+            "percent": 88.0
+          },
+          "model": "Muse Wonder",
+          "modelUrl": "https://aihot.news/leaderboard/muse-wonder",
+          "pricing": {
+            "cachedInput": 0.2,
+            "currency": "USD",
+            "input": 4.0,
+            "output": 20.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Meta",
+          "rank": 21,
+          "releaseDate": "2026-10-12",
+          "score": 67.0
         },
         {
           "coverage": {
             "count": 6,
-            "percent": 56.0
+            "percent": 63.0
+          },
+          "model": "MiniMax-M4",
+          "modelUrl": "https://aihot.news/leaderboard/minimax-m-4",
+          "pricing": {
+            "cachedInput": 0.3,
+            "currency": "CNY",
+            "input": 5.0,
+            "output": 20.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "MiniMax",
+          "rank": 22,
+          "releaseDate": "2026-12-03",
+          "score": 66.6
+        },
+        {
+          "coverage": {
+            "count": 6,
+            "percent": 63.0
           },
           "model": "Muse Ember 1.1",
           "modelUrl": "https://aihot.news/leaderboard/muse-ember-1-1",
@@ -1710,52 +1710,12 @@
           "provider": "Meta",
           "rank": 23,
           "releaseDate": "2026-12-08",
-          "score": 67.4
+          "score": 66.2
         },
         {
           "coverage": {
-            "count": 8,
-            "percent": 67.0
-          },
-          "model": "Qwen4 Max",
-          "modelUrl": "https://aihot.news/leaderboard/qwen-4-max",
-          "pricing": {
-            "cachedInput": 0.5,
-            "currency": "CNY",
-            "input": 10.0,
-            "output": 30.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Alibaba",
-          "rank": 24,
-          "releaseDate": "2026-11-16",
-          "score": 66.1
-        },
-        {
-          "coverage": {
-            "count": 6,
-            "percent": 56.0
-          },
-          "model": "GLM-5.4",
-          "modelUrl": "https://aihot.news/leaderboard/glm-5-4",
-          "pricing": {
-            "cachedInput": 2.0,
-            "currency": "CNY",
-            "input": 8.0,
-            "output": 28.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Z.ai",
-          "rank": 25,
-          "releaseDate": "2026-12-02",
-          "score": 66.1
-        },
-        {
-          "coverage": {
-            "count": 9,
-            "percent": 67.0
+            "count": 7,
+            "percent": 63.0
           },
           "model": "GPT-5.6 Terra",
           "modelUrl": "https://aihot.news/leaderboard/gpt-5-6-terra",
@@ -1768,33 +1728,53 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 26,
+          "rank": 24,
           "releaseDate": "2026-07-09",
-          "score": 65.4
+          "score": 65.5
         },
         {
           "coverage": {
-            "count": 5,
-            "percent": 44.0
+            "count": 8,
+            "percent": 75.0
           },
-          "model": "Hy4",
-          "modelUrl": "https://aihot.news/leaderboard/hy-4",
+          "model": "Qwen4 Max",
+          "modelUrl": "https://aihot.news/leaderboard/qwen-4-max",
           "pricing": {
-            "cachedInput": 0.3,
+            "cachedInput": 0.5,
             "currency": "CNY",
-            "input": 6.0,
-            "output": 18.0,
+            "input": 10.0,
+            "output": 30.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Tencent",
-          "rank": 27,
-          "releaseDate": "2026-11-03",
+          "provider": "Alibaba",
+          "rank": 25,
+          "releaseDate": "2026-11-16",
+          "score": 65.2
+        },
+        {
+          "coverage": {
+            "count": 6,
+            "percent": 63.0
+          },
+          "model": "GLM-5.4",
+          "modelUrl": "https://aihot.news/leaderboard/glm-5-4",
+          "pricing": {
+            "cachedInput": 2.0,
+            "currency": "CNY",
+            "input": 8.0,
+            "output": 28.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Z.ai",
+          "rank": 26,
+          "releaseDate": "2026-12-02",
           "score": 65.1
         },
         {
           "coverage": {
-            "count": 13,
+            "count": 11,
             "percent": 100.0
           },
           "model": "Gemini 3.8 Flash",
@@ -1808,14 +1788,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Google",
-          "rank": 28,
+          "rank": 27,
           "releaseDate": "2026-09-02",
-          "score": 64.9
+          "score": 64.8
         },
         {
           "coverage": {
-            "count": 9,
-            "percent": 67.0
+            "count": 5,
+            "percent": 50.0
+          },
+          "model": "Hy4",
+          "modelUrl": "https://aihot.news/leaderboard/hy-4",
+          "pricing": {
+            "cachedInput": 0.3,
+            "currency": "CNY",
+            "input": 6.0,
+            "output": 18.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Tencent",
+          "rank": 28,
+          "releaseDate": "2026-11-03",
+          "score": 64.4
+        },
+        {
+          "coverage": {
+            "count": 7,
+            "percent": 63.0
           },
           "model": "Muse Spark 1.3",
           "modelUrl": "https://aihot.news/leaderboard/muse-spark-1-3",
@@ -1830,33 +1830,34 @@
           "provider": "Meta",
           "rank": 29,
           "releaseDate": "2026-09-02",
-          "score": 64.7
+          "score": 64.1
         },
         {
           "coverage": {
             "count": 3,
-            "percent": 33.0
+            "percent": 38.0
           },
-          "model": "Muse Ember",
-          "modelUrl": "https://aihot.news/leaderboard/muse-ember",
+          "isOpen": true,
+          "model": "Hy 4 Preview",
+          "modelUrl": "https://aihot.news/leaderboard/hy-4-preview",
           "pricing": {
-            "cachedInput": 0.004,
-            "currency": "USD",
-            "input": 0.1,
-            "output": 0.5,
+            "cachedInput": 0.3,
+            "currency": "CNY",
+            "input": 6.0,
+            "output": 18.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Meta",
+          "provider": "Tencent",
           "rank": 30,
-          "releaseDate": "2026-11-09",
-          "score": 64.7
+          "releaseDate": "2026-08-28",
+          "score": 64.1
         }
       ],
       "shownCount": 30,
-      "sourceTotal": 89,
+      "sourceTotal": 63,
       "status": "available",
-      "updatedAt": "2026-12-13T00:05:00Z",
+      "updatedAt": "2026-12-14T00:05:00Z",
       "url": "https://aihot.news/leaderboard/category/reasoning"
     },
     {
@@ -1885,27 +1886,7 @@
           "provider": "Google",
           "rank": 1,
           "releaseDate": "2026-11-18",
-          "score": 74.9
-        },
-        {
-          "coverage": {
-            "count": 8,
-            "percent": 100.0
-          },
-          "model": "GPT-6.3 Astra",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-3-astra",
-          "pricing": {
-            "cachedInput": 0.4,
-            "currency": "USD",
-            "input": 8.0,
-            "output": 40.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
-          "rank": 2,
-          "releaseDate": "2026-12-11",
-          "score": 73.5
+          "score": 72.9
         },
         {
           "coverage": {
@@ -1923,9 +1904,29 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Google",
-          "rank": 3,
+          "rank": 2,
           "releaseDate": "2026-10-28",
-          "score": 73.4
+          "score": 71.6
+        },
+        {
+          "coverage": {
+            "count": 8,
+            "percent": 100.0
+          },
+          "model": "GPT-6.3 Astra",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-3-astra",
+          "pricing": {
+            "cachedInput": 0.4,
+            "currency": "USD",
+            "input": 8.0,
+            "output": 40.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "OpenAI",
+          "rank": 3,
+          "releaseDate": "2026-12-11",
+          "score": 71.5
         },
         {
           "coverage": {
@@ -1945,7 +1946,7 @@
           "provider": "Anthropic",
           "rank": 4,
           "releaseDate": "2026-11-09",
-          "score": 72.8
+          "score": 71.1
         },
         {
           "coverage": {
@@ -1965,7 +1966,7 @@
           "provider": "Anthropic",
           "rank": 5,
           "releaseDate": "2026-09-22",
-          "score": 72.2
+          "score": 70.5
         },
         {
           "coverage": {
@@ -1985,7 +1986,7 @@
           "provider": "Google",
           "rank": 6,
           "releaseDate": "2026-11-12",
-          "score": 72.1
+          "score": 70.3
         },
         {
           "coverage": {
@@ -2005,7 +2006,7 @@
           "provider": "Anthropic",
           "rank": 7,
           "releaseDate": "2026-09-01",
-          "score": 71.8
+          "score": 70.1
         },
         {
           "coverage": {
@@ -2025,7 +2026,7 @@
           "provider": "Google",
           "rank": 8,
           "releaseDate": "2026-09-30",
-          "score": 71.6
+          "score": 70.1
         },
         {
           "coverage": {
@@ -2045,7 +2046,7 @@
           "provider": "Anthropic",
           "rank": 9,
           "releaseDate": "2026-09-28",
-          "score": 71.5
+          "score": 70.0
         },
         {
           "coverage": {
@@ -2065,7 +2066,7 @@
           "provider": "Anthropic",
           "rank": 10,
           "releaseDate": "2026-07-24",
-          "score": 70.9
+          "score": 69.5
         },
         {
           "coverage": {
@@ -2085,47 +2086,7 @@
           "provider": "Alibaba",
           "rank": 11,
           "releaseDate": "2026-11-16",
-          "score": 70.4
-        },
-        {
-          "coverage": {
-            "count": 9,
-            "percent": 100.0
-          },
-          "model": "GPT-6.2 Astra",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-astra",
-          "pricing": {
-            "cachedInput": 0.4,
-            "currency": "USD",
-            "input": 8.0,
-            "output": 40.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
-          "rank": 12,
-          "releaseDate": "2026-11-17",
-          "score": 69.6
-        },
-        {
-          "coverage": {
-            "count": 7,
-            "percent": 100.0
-          },
-          "model": "MiniMax-M4",
-          "modelUrl": "https://aihot.news/leaderboard/minimax-m-4",
-          "pricing": {
-            "cachedInput": 0.3,
-            "currency": "CNY",
-            "input": 5.0,
-            "output": 20.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "MiniMax",
-          "rank": 13,
-          "releaseDate": "2026-12-03",
-          "score": 69.5
+          "score": 69.0
         },
         {
           "coverage": {
@@ -2143,9 +2104,29 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Meta",
-          "rank": 14,
+          "rank": 12,
           "releaseDate": "2026-10-12",
-          "score": 69.5
+          "score": 68.3
+        },
+        {
+          "coverage": {
+            "count": 9,
+            "percent": 100.0
+          },
+          "model": "GPT-6.2 Astra",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-astra",
+          "pricing": {
+            "cachedInput": 0.4,
+            "currency": "USD",
+            "input": 8.0,
+            "output": 40.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "OpenAI",
+          "rank": 13,
+          "releaseDate": "2026-11-17",
+          "score": 68.2
         },
         {
           "coverage": {
@@ -2163,9 +2144,29 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Meta",
-          "rank": 15,
+          "rank": 14,
           "releaseDate": "2026-12-08",
-          "score": 69.4
+          "score": 68.2
+        },
+        {
+          "coverage": {
+            "count": 7,
+            "percent": 100.0
+          },
+          "model": "MiniMax-M4",
+          "modelUrl": "https://aihot.news/leaderboard/minimax-m-4",
+          "pricing": {
+            "cachedInput": 0.3,
+            "currency": "CNY",
+            "input": 5.0,
+            "output": 20.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "MiniMax",
+          "rank": 15,
+          "releaseDate": "2026-12-03",
+          "score": 68.2
         },
         {
           "coverage": {
@@ -2185,7 +2186,7 @@
           "provider": "Meta",
           "rank": 16,
           "releaseDate": "2026-09-02",
-          "score": 68.4
+          "score": 67.3
         },
         {
           "coverage": {
@@ -2205,7 +2206,7 @@
           "provider": "Z.ai",
           "rank": 17,
           "releaseDate": "2026-12-02",
-          "score": 68.3
+          "score": 67.0
         },
         {
           "coverage": {
@@ -2226,27 +2227,7 @@
           "provider": "DeepSeek",
           "rank": 18,
           "releaseDate": "2026-10-17",
-          "score": 68.1
-        },
-        {
-          "coverage": {
-            "count": 9,
-            "percent": 100.0
-          },
-          "model": "GPT-6.2 Sol",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-sol",
-          "pricing": {
-            "cachedInput": 0.1,
-            "currency": "USD",
-            "input": 2.0,
-            "output": 10.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
-          "rank": 19,
-          "releaseDate": "2026-11-17",
-          "score": 67.8
+          "score": 67.0
         },
         {
           "coverage": {
@@ -2264,29 +2245,29 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Meta",
-          "rank": 20,
+          "rank": 19,
           "releaseDate": "2026-11-09",
-          "score": 67.8
+          "score": 66.7
         },
         {
           "coverage": {
-            "count": 4,
-            "percent": 50.0
+            "count": 9,
+            "percent": 100.0
           },
-          "model": "Claude Fable 5",
-          "modelUrl": "https://aihot.news/leaderboard/claude-fable-5",
+          "model": "GPT-6.2 Sol",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-2-sol",
           "pricing": {
-            "cachedInput": 1.0,
+            "cachedInput": 0.1,
             "currency": "USD",
-            "input": 10.0,
-            "output": 50.0,
+            "input": 2.0,
+            "output": 10.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Anthropic",
-          "rank": 21,
-          "releaseDate": "2026-06-09",
-          "score": 67.2
+          "provider": "OpenAI",
+          "rank": 20,
+          "releaseDate": "2026-11-17",
+          "score": 66.6
         },
         {
           "coverage": {
@@ -2304,9 +2285,29 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "xAI",
-          "rank": 22,
+          "rank": 21,
           "releaseDate": "2026-09-21",
-          "score": 67.2
+          "score": 66.3
+        },
+        {
+          "coverage": {
+            "count": 4,
+            "percent": 50.0
+          },
+          "model": "Claude Fable 5",
+          "modelUrl": "https://aihot.news/leaderboard/claude-fable-5",
+          "pricing": {
+            "cachedInput": 1.0,
+            "currency": "USD",
+            "input": 10.0,
+            "output": 50.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Anthropic",
+          "rank": 22,
+          "releaseDate": "2026-06-09",
+          "score": 66.3
         },
         {
           "coverage": {
@@ -2326,7 +2327,7 @@
           "provider": "Alibaba",
           "rank": 23,
           "releaseDate": "2026-09-02",
-          "score": 67.2
+          "score": 66.2
         },
         {
           "coverage": {
@@ -2347,7 +2348,7 @@
           "provider": "Moonshot AI",
           "rank": 24,
           "releaseDate": "2026-10-23",
-          "score": 67.1
+          "score": 66.2
         },
         {
           "coverage": {
@@ -2367,7 +2368,7 @@
           "provider": "OpenAI",
           "rank": 25,
           "releaseDate": "2026-09-03",
-          "score": 67.0
+          "score": 66.0
         },
         {
           "coverage": {
@@ -2388,27 +2389,7 @@
           "provider": "Z.ai",
           "rank": 26,
           "releaseDate": "2026-08-18",
-          "score": 66.9
-        },
-        {
-          "coverage": {
-            "count": 9,
-            "percent": 100.0
-          },
-          "model": "GPT-6.1 Sol",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-1-sol",
-          "pricing": {
-            "cachedInput": 0.1,
-            "currency": "USD",
-            "input": 2.0,
-            "output": 10.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
-          "rank": 27,
-          "releaseDate": "2026-09-29",
-          "score": 66.3
+          "score": 65.9
         },
         {
           "coverage": {
@@ -2426,29 +2407,29 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 28,
+          "rank": 27,
           "releaseDate": "2026-07-09",
-          "score": 66.2
+          "score": 65.5
         },
         {
           "coverage": {
-            "count": 6,
+            "count": 9,
             "percent": 100.0
           },
-          "model": "Hy4",
-          "modelUrl": "https://aihot.news/leaderboard/hy-4",
+          "model": "GPT-6.1 Sol",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-1-sol",
           "pricing": {
-            "cachedInput": 0.3,
-            "currency": "CNY",
-            "input": 6.0,
-            "output": 18.0,
+            "cachedInput": 0.1,
+            "currency": "USD",
+            "input": 2.0,
+            "output": 10.0,
             "unit": "per_million_tokens",
             "url": "https://aihot.news/leaderboard/prices"
           },
-          "provider": "Tencent",
-          "rank": 29,
-          "releaseDate": "2026-11-03",
-          "score": 66.0
+          "provider": "OpenAI",
+          "rank": 28,
+          "releaseDate": "2026-09-29",
+          "score": 65.4
         },
         {
           "coverage": {
@@ -2467,25 +2448,65 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Thinking Machines Lab",
-          "rank": 30,
+          "rank": 29,
           "releaseDate": "2026-11-05",
-          "score": 66.0
+          "score": 65.2
+        },
+        {
+          "coverage": {
+            "count": 6,
+            "percent": 100.0
+          },
+          "model": "Hy4",
+          "modelUrl": "https://aihot.news/leaderboard/hy-4",
+          "pricing": {
+            "cachedInput": 0.3,
+            "currency": "CNY",
+            "input": 6.0,
+            "output": 18.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Tencent",
+          "rank": 30,
+          "releaseDate": "2026-11-03",
+          "score": 65.1
         }
       ],
       "shownCount": 30,
-      "sourceTotal": 89,
+      "sourceTotal": 63,
       "status": "available",
-      "updatedAt": "2026-12-13T00:05:00Z",
+      "updatedAt": "2026-12-14T00:05:00Z",
       "url": "https://aihot.news/leaderboard/category/professional"
     },
     {
-      "benchmarkCount": 7,
+      "benchmarkCount": 6,
       "fullUrl": "https://aihot.news/leaderboard/category/knowledge.md",
       "id": "knowledge",
       "label": "知识问答",
       "methodSummary": "仅计算知识问答领域的独立评测成绩。",
       "providerCount": 5,
       "rows": [
+        {
+          "coverage": {
+            "count": 5,
+            "percent": 100.0
+          },
+          "model": "Claude Fable 5.2",
+          "modelUrl": "https://aihot.news/leaderboard/claude-fable-5-2",
+          "pricing": {
+            "cachedInput": 0.2,
+            "currency": "USD",
+            "input": 8.0,
+            "output": 40.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Anthropic",
+          "rank": 1,
+          "releaseDate": "2026-11-09",
+          "score": 80.7
+        },
         {
           "coverage": {
             "count": 5,
@@ -2502,29 +2523,9 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Google",
-          "rank": 1,
-          "releaseDate": "2026-11-18",
-          "score": 80.7
-        },
-        {
-          "coverage": {
-            "count": 6,
-            "percent": 100.0
-          },
-          "model": "Claude Fable 5.2",
-          "modelUrl": "https://aihot.news/leaderboard/claude-fable-5-2",
-          "pricing": {
-            "cachedInput": 0.2,
-            "currency": "USD",
-            "input": 8.0,
-            "output": 40.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Anthropic",
           "rank": 2,
-          "releaseDate": "2026-11-09",
-          "score": 80.4
+          "releaseDate": "2026-11-18",
+          "score": 78.5
         },
         {
           "coverage": {
@@ -2544,7 +2545,7 @@
           "provider": "OpenAI",
           "rank": 3,
           "releaseDate": "2026-12-11",
-          "score": 78.0
+          "score": 75.7
         },
         {
           "coverage": {
@@ -2564,7 +2565,7 @@
           "provider": "Google",
           "rank": 4,
           "releaseDate": "2026-10-28",
-          "score": 77.3
+          "score": 75.2
         },
         {
           "coverage": {
@@ -2584,7 +2585,47 @@
           "provider": "OpenAI",
           "rank": 5,
           "releaseDate": "2026-11-17",
-          "score": 76.1
+          "score": 74.9
+        },
+        {
+          "coverage": {
+            "count": 6,
+            "percent": 100.0
+          },
+          "model": "GPT-6 Astra",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-astra",
+          "pricing": {
+            "cachedInput": 1.0,
+            "currency": "USD",
+            "input": 10.0,
+            "output": 50.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "OpenAI",
+          "rank": 6,
+          "releaseDate": "2026-09-03",
+          "score": 74.8
+        },
+        {
+          "coverage": {
+            "count": 6,
+            "percent": 100.0
+          },
+          "model": "GPT-6.1 Sol",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-6-1-sol",
+          "pricing": {
+            "cachedInput": 0.1,
+            "currency": "USD",
+            "input": 2.0,
+            "output": 10.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "OpenAI",
+          "rank": 7,
+          "releaseDate": "2026-09-29",
+          "score": 73.8
         },
         {
           "coverage": {
@@ -2602,33 +2643,13 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Google",
-          "rank": 6,
+          "rank": 8,
           "releaseDate": "2026-11-12",
-          "score": 75.3
+          "score": 73.2
         },
         {
           "coverage": {
-            "count": 7,
-            "percent": 100.0
-          },
-          "model": "GPT-6 Astra",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-astra",
-          "pricing": {
-            "cachedInput": 1.0,
-            "currency": "USD",
-            "input": 10.0,
-            "output": 50.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
-          "rank": 7,
-          "releaseDate": "2026-09-03",
-          "score": 74.0
-        },
-        {
-          "coverage": {
-            "count": 7,
+            "count": 6,
             "percent": 100.0
           },
           "model": "Claude Opus 5.5",
@@ -2642,29 +2663,9 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 8,
-          "releaseDate": "2026-09-22",
-          "score": 72.9
-        },
-        {
-          "coverage": {
-            "count": 7,
-            "percent": 100.0
-          },
-          "model": "GPT-6.1 Sol",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-6-1-sol",
-          "pricing": {
-            "cachedInput": 0.1,
-            "currency": "USD",
-            "input": 2.0,
-            "output": 10.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
           "rank": 9,
-          "releaseDate": "2026-09-29",
-          "score": 72.9
+          "releaseDate": "2026-09-22",
+          "score": 72.8
         },
         {
           "coverage": {
@@ -2684,11 +2685,31 @@
           "provider": "OpenAI",
           "rank": 10,
           "releaseDate": "2026-11-17",
-          "score": 72.6
+          "score": 71.7
         },
         {
           "coverage": {
             "count": 6,
+            "percent": 100.0
+          },
+          "model": "Claude Sonnet 5.5",
+          "modelUrl": "https://aihot.news/leaderboard/claude-sonnet-5-5",
+          "pricing": {
+            "cachedInput": 0.1,
+            "currency": "USD",
+            "input": 2.0,
+            "output": 10.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Anthropic",
+          "rank": 11,
+          "releaseDate": "2026-09-28",
+          "score": 70.6
+        },
+        {
+          "coverage": {
+            "count": 5,
             "percent": 100.0
           },
           "model": "Claude Fable 5.1",
@@ -2702,13 +2723,34 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 11,
+          "rank": 12,
           "releaseDate": "2026-09-01",
-          "score": 71.3
+          "score": 70.0
         },
         {
           "coverage": {
-            "count": 7,
+            "count": 5,
+            "percent": 100.0
+          },
+          "isOpen": true,
+          "model": "Kimi K3.1 Pro",
+          "modelUrl": "https://aihot.news/leaderboard/kimi-k-3-1-pro",
+          "pricing": {
+            "cachedInput": 1.3,
+            "currency": "CNY",
+            "input": 13.0,
+            "output": 68.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Moonshot AI",
+          "rank": 13,
+          "releaseDate": "2026-10-23",
+          "score": 70.0
+        },
+        {
+          "coverage": {
+            "count": 6,
             "percent": 100.0
           },
           "model": "Gemini 4 Argon",
@@ -2722,13 +2764,33 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Google",
-          "rank": 12,
+          "rank": 14,
           "releaseDate": "2026-09-30",
-          "score": 70.9
+          "score": 69.8
         },
         {
           "coverage": {
-            "count": 6,
+            "count": 4,
+            "percent": 100.0
+          },
+          "model": "GPT-5.6 Sol",
+          "modelUrl": "https://aihot.news/leaderboard/gpt-5-6-sol",
+          "pricing": {
+            "cachedInput": 0.5,
+            "currency": "USD",
+            "input": 5.0,
+            "output": 30.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "OpenAI",
+          "rank": 15,
+          "releaseDate": "2026-07-09",
+          "score": 69.1
+        },
+        {
+          "coverage": {
+            "count": 5,
             "percent": 100.0
           },
           "model": "Claude Opus 5",
@@ -2742,9 +2804,29 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Anthropic",
-          "rank": 13,
+          "rank": 16,
           "releaseDate": "2026-07-24",
-          "score": 69.9
+          "score": 68.9
+        },
+        {
+          "coverage": {
+            "count": 4,
+            "percent": 100.0
+          },
+          "model": "Claude Fable 5",
+          "modelUrl": "https://aihot.news/leaderboard/claude-fable-5",
+          "pricing": {
+            "cachedInput": 1.0,
+            "currency": "USD",
+            "input": 10.0,
+            "output": 50.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Anthropic",
+          "rank": 17,
+          "releaseDate": "2026-06-09",
+          "score": 68.5
         },
         {
           "coverage": {
@@ -2762,135 +2844,13 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Alibaba",
-          "rank": 14,
-          "releaseDate": "2026-11-16",
-          "score": 69.4
-        },
-        {
-          "coverage": {
-            "count": 7,
-            "percent": 100.0
-          },
-          "model": "Claude Sonnet 5.5",
-          "modelUrl": "https://aihot.news/leaderboard/claude-sonnet-5-5",
-          "pricing": {
-            "cachedInput": 0.1,
-            "currency": "USD",
-            "input": 2.0,
-            "output": 10.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Anthropic",
-          "rank": 15,
-          "releaseDate": "2026-09-28",
-          "score": 69.3
-        },
-        {
-          "coverage": {
-            "count": 6,
-            "percent": 100.0
-          },
-          "isOpen": true,
-          "model": "Kimi K3.1 Pro",
-          "modelUrl": "https://aihot.news/leaderboard/kimi-k-3-1-pro",
-          "pricing": {
-            "cachedInput": 1.3,
-            "currency": "CNY",
-            "input": 13.0,
-            "output": 68.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Moonshot AI",
-          "rank": 16,
-          "releaseDate": "2026-10-23",
-          "score": 69.2
-        },
-        {
-          "coverage": {
-            "count": 5,
-            "percent": 100.0
-          },
-          "model": "Claude Fable 5",
-          "modelUrl": "https://aihot.news/leaderboard/claude-fable-5",
-          "pricing": {
-            "cachedInput": 1.0,
-            "currency": "USD",
-            "input": 10.0,
-            "output": 50.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Anthropic",
-          "rank": 17,
-          "releaseDate": "2026-06-09",
-          "score": 68.6
-        },
-        {
-          "coverage": {
-            "count": 5,
-            "percent": 100.0
-          },
-          "model": "GPT-5.6 Sol",
-          "modelUrl": "https://aihot.news/leaderboard/gpt-5-6-sol",
-          "pricing": {
-            "cachedInput": 0.5,
-            "currency": "USD",
-            "input": 5.0,
-            "output": 30.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "OpenAI",
           "rank": 18,
-          "releaseDate": "2026-07-09",
-          "score": 68.2
+          "releaseDate": "2026-11-16",
+          "score": 68.4
         },
         {
           "coverage": {
             "count": 5,
-            "percent": 100.0
-          },
-          "model": "Muse Wonder",
-          "modelUrl": "https://aihot.news/leaderboard/muse-wonder",
-          "pricing": {
-            "cachedInput": 0.2,
-            "currency": "USD",
-            "input": 4.0,
-            "output": 20.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Meta",
-          "rank": 19,
-          "releaseDate": "2026-10-12",
-          "score": 67.3
-        },
-        {
-          "coverage": {
-            "count": 7,
-            "percent": 100.0
-          },
-          "isOpen": true,
-          "model": "Kimi K3",
-          "modelUrl": "https://aihot.news/leaderboard/kimi-k-3",
-          "pricing": {
-            "cachedInput": 2.0,
-            "currency": "CNY",
-            "input": 20.0,
-            "output": 100.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Moonshot AI",
-          "rank": 20,
-          "releaseDate": "2026-07-16",
-          "score": 66.7
-        },
-        {
-          "coverage": {
-            "count": 6,
             "percent": 100.0
           },
           "model": "GPT-6.1 Terra",
@@ -2904,13 +2864,13 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 21,
+          "rank": 19,
           "releaseDate": "2026-10-26",
-          "score": 66.7
+          "score": 68.1
         },
         {
           "coverage": {
-            "count": 6,
+            "count": 5,
             "percent": 100.0
           },
           "model": "GPT-6 Sol",
@@ -2924,13 +2884,33 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 22,
+          "rank": 20,
           "releaseDate": "2026-09-22",
-          "score": 66.5
+          "score": 67.7
         },
         {
           "coverage": {
-            "count": 5,
+            "count": 4,
+            "percent": 100.0
+          },
+          "model": "Muse Wonder",
+          "modelUrl": "https://aihot.news/leaderboard/muse-wonder",
+          "pricing": {
+            "cachedInput": 0.2,
+            "currency": "USD",
+            "input": 4.0,
+            "output": 20.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Meta",
+          "rank": 21,
+          "releaseDate": "2026-10-12",
+          "score": 67.6
+        },
+        {
+          "coverage": {
+            "count": 4,
             "percent": 100.0
           },
           "model": "GPT-5.5",
@@ -2944,13 +2924,13 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "OpenAI",
-          "rank": 23,
+          "rank": 22,
           "releaseDate": "2026-04-23",
-          "score": 66.3
+          "score": 67.5
         },
         {
           "coverage": {
-            "count": 6,
+            "count": 5,
             "percent": 75.0
           },
           "isOpen": true,
@@ -2965,9 +2945,50 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "DeepSeek",
-          "rank": 24,
+          "rank": 23,
           "releaseDate": "2026-10-17",
-          "score": 65.9
+          "score": 66.5
+        },
+        {
+          "coverage": {
+            "count": 6,
+            "percent": 100.0
+          },
+          "isOpen": true,
+          "model": "Kimi K3",
+          "modelUrl": "https://aihot.news/leaderboard/kimi-k-3",
+          "pricing": {
+            "cachedInput": 2.0,
+            "currency": "CNY",
+            "input": 20.0,
+            "output": 100.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Moonshot AI",
+          "rank": 24,
+          "releaseDate": "2026-07-16",
+          "score": 66.0
+        },
+        {
+          "coverage": {
+            "count": 4,
+            "percent": 100.0
+          },
+          "model": "Claude Opus 4.8",
+          "modelUrl": "https://aihot.news/leaderboard/claude-opus-4-8",
+          "pricing": {
+            "cachedInput": 0.5,
+            "currency": "USD",
+            "input": 5.0,
+            "output": 25.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Anthropic",
+          "rank": 25,
+          "releaseDate": "2026-05-28",
+          "score": 65.7
         },
         {
           "coverage": {
@@ -2985,29 +3006,9 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Tencent",
-          "rank": 25,
-          "releaseDate": "2026-11-03",
-          "score": 65.8
-        },
-        {
-          "coverage": {
-            "count": 6,
-            "percent": 75.0
-          },
-          "model": "Gemini 3.8 Flash",
-          "modelUrl": "https://aihot.news/leaderboard/gemini-3-8-flash",
-          "pricing": {
-            "cachedInput": 0.15,
-            "currency": "USD",
-            "input": 1.5,
-            "output": 7.5,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Google",
           "rank": 26,
-          "releaseDate": "2026-09-02",
-          "score": 65.8
+          "releaseDate": "2026-11-03",
+          "score": 65.5
         },
         {
           "coverage": {
@@ -3027,7 +3028,47 @@
           "provider": "MiniMax",
           "rank": 27,
           "releaseDate": "2026-12-03",
-          "score": 65.7
+          "score": 65.3
+        },
+        {
+          "coverage": {
+            "count": 5,
+            "percent": 75.0
+          },
+          "model": "Gemini 3.8 Flash",
+          "modelUrl": "https://aihot.news/leaderboard/gemini-3-8-flash",
+          "pricing": {
+            "cachedInput": 0.15,
+            "currency": "USD",
+            "input": 1.5,
+            "output": 7.5,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Google",
+          "rank": 28,
+          "releaseDate": "2026-09-02",
+          "score": 64.7
+        },
+        {
+          "coverage": {
+            "count": 6,
+            "percent": 100.0
+          },
+          "model": "Grok 4.7",
+          "modelUrl": "https://aihot.news/leaderboard/grok-4-7",
+          "pricing": {
+            "cachedInput": 0.5,
+            "currency": "USD",
+            "input": 2.0,
+            "output": 6.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "xAI",
+          "rank": 29,
+          "releaseDate": "2026-09-21",
+          "score": 64.5
         },
         {
           "coverage": {
@@ -3045,55 +3086,15 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Meta",
-          "rank": 28,
-          "releaseDate": "2026-12-08",
-          "score": 65.5
-        },
-        {
-          "coverage": {
-            "count": 5,
-            "percent": 100.0
-          },
-          "model": "Claude Opus 4.8",
-          "modelUrl": "https://aihot.news/leaderboard/claude-opus-4-8",
-          "pricing": {
-            "cachedInput": 0.5,
-            "currency": "USD",
-            "input": 5.0,
-            "output": 25.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Anthropic",
-          "rank": 29,
-          "releaseDate": "2026-05-28",
-          "score": 64.5
-        },
-        {
-          "coverage": {
-            "count": 4,
-            "percent": 75.0
-          },
-          "model": "Muse Spark 1.3",
-          "modelUrl": "https://aihot.news/leaderboard/muse-spark-1-3",
-          "pricing": {
-            "cachedInput": 0.15,
-            "currency": "USD",
-            "input": 1.25,
-            "output": 4.25,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Meta",
           "rank": 30,
-          "releaseDate": "2026-09-02",
-          "score": 64.2
+          "releaseDate": "2026-12-08",
+          "score": 64.4
         }
       ],
       "shownCount": 30,
-      "sourceTotal": 89,
+      "sourceTotal": 63,
       "status": "available",
-      "updatedAt": "2026-12-13T00:05:00Z",
+      "updatedAt": "2026-12-14T00:05:00Z",
       "url": "https://aihot.news/leaderboard/category/knowledge"
     }
   ],
@@ -3105,5 +3106,5 @@
     "url": "https://aihot.news/leaderboard"
   },
   "status": "available",
-  "updatedAt": "2026-12-13T00:05:00Z"
+  "updatedAt": "2026-12-14T00:05:00Z"
 }
