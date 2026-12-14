@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-14",
+  "updatedAt": "2026-12-14T09:05:14+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "judgment": "中信证券倾向于在外部压力进一步明朗前，以稳健回报资产和具防御性的内需品种作为跨年底仓。",
+      "reason": "该机构在行业分散的前提下关注盈利能力出现改善拐点的龙头，同时要求保留的科技持仓有实际需求量支撑。",
+      "publishedAt": "2026-12-14T07:45+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2560820",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：震荡持续，注重结构",
+      "sourceSection": "静待压力测试落地，以质量与类红利为底仓跨年",
+      "judgmentLocator": "以质量与类红利为底仓跨年",
+      "reasonLocator": "依靠真实量增驱动",
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "verified",
+      "judgment": "中金公司预计电力设备行业内外需求可相互支撑，海外业务的订单与盈利有望同步增长。",
+      "reason": "该机构认为国内特高压需求景气延续，此前承压的配用电环节也可能好转。",
+      "publishedAt": "2026-12-14T07:45+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2560820",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：震荡持续，注重结构",
+      "sourceSection": "电力设备内需有底筑根基，出海有势启新篇",
+      "judgmentLocator": "订单与盈利双增",
+      "reasonLocator": "特高压高景气延续",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "judgment": "中信建投判断市场反弹进入验证期，短期主要表现为窄幅震荡。",
+      "reason": "该机构指出，大盘成长仍面临机构减仓压力，美国价格压力及数据中心建设由预期转入实际也带来扰动。",
+      "publishedAt": "2026-12-14T07:45+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2560820",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：震荡持续，注重结构",
+      "sourceSection": "震荡持续，注重结构",
+      "judgmentLocator": "以窄幅震荡为主",
+      "reasonLocator": "美国价格压力仍未缓解",
+      "wechatAccount": "中信建投证券研究",
+      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+    },
+    {
+      "name": "华泰证券",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "国泰海通证券研究",
+      "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
+    }
+  ]
+}
