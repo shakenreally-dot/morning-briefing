@@ -16045,7 +16045,7 @@
       "overview": "OpenAI 把 GPT-6.3 Astra 推向 ChatGPT、Codex 和 API。官方称 Plus、Pro 和 Business 用户在同档套餐内可用量增至上一代的三倍，API 单价沿用 GPT-6.2 Astra。\n\n模型可处理原生音频与视频输入。Codex 和 API 的持久模式面向耗时更长的任务，运行上限和适用范围见发布页。\n\n据 IT 之家报道，OpenAI 核心产品与平台负责人 Thibault Sottiaux 以两分钟内交付和留出二十分钟打磨两个场景，说明 GPT-6.3 Astra 可以根据用户给出的时间要求调整回答节奏。演示提供了控制响应节奏的用法，具体耗时取决于任务。\n\nOpenClaw 宣布可在其客户端使用 GPT-6.3 Astra。其版本说明也列出与 ChatGPT 订阅、上下文窗口和速度档位有关的 Astra 改动。\n\nCognition 宣布 Devin 可用 GPT-6.3 Astra。其内部 FrontierCode 2.0 测试中，Astra 6.3 与前代得分接近，所用测试配置的成本较低。\n\nPerplexity 宣布在 Perplexity 和 Computer 中向 Max 与 Enterprise Max 用户提供 GPT-6.3 Astra。\n\nOpenAI 产品负责人 Thibault Sottiaux 称，流量增长曾使默认和快速档位变慢，随后速度回到目标范围。他表示 API 未受影响。\n\nArena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。\n\nMarkTechPost 后续报道核对了 OpenAI 发布表格中的 Terminal-Bench 4.1 成绩 67.3%，并指出 API 定价沿用前代。",
       "publishedAt": "2026-12-10T16:00:00.000Z",
       "readerSourceVersion": "0f93aae698e5839c186543b2303200cdd20c0ab157679a1b8b11c1d2f436ba49",
-      "reportCount": 10,
+      "reportCount": 12,
       "sourceCount": 10,
       "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "sources": [
@@ -16096,10 +16096,66 @@
         {
           "name": "AIHOT",
           "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/"
+        },
+        {
+          "name": "Mark Humphries · 实验原文与演示",
+          "url": "https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/xkhmf609yfu6iuftw9nggvz4q"
+        },
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/sv054w3uru4b0pzbo1vdpbi5k"
         }
       ],
       "storyDetail": {
         "developments": [
+          {
+            "factId": "sv054w3uru4b0pzbo1vdpbi5k",
+            "firstReportAt": "2026-12-13T22:16:51.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "sv054w3uru4b0pzbo1vdpbi5k",
+              "originalUrl": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+              "publishedAt": "2026-12-13T22:16:51.000Z",
+              "selected": false,
+              "source": {
+                "name": "Simon Willison"
+              },
+              "sourceLinkOnly": true,
+              "summary": "Willison 使用 Astra 将静态生成图与代码结合，制作了一段二维动画。他另在 Codex 中让模型用 Blender 生成鸮鹦鹉短片，发现近景羽毛细致，镜头之外的身体结构并未建全。原文附演示视频和项目链接。",
+              "title": "Simon Willison 实测 Astra 的动画和 Blender 建模能力"
+            },
+            "title": "Simon Willison 实测 Astra 的动画和 Blender 建模能力"
+          },
+          {
+            "factId": "xkhmf609yfu6iuftw9nggvz4q",
+            "firstReportAt": "2026-12-13T14:35:39.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "xkhmf609yfu6iuftw9nggvz4q",
+              "originalUrl": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/",
+              "publishedAt": "2026-12-13T14:35:39.000Z",
+              "selected": false,
+              "source": {
+                "name": "The Decoder"
+              },
+              "sourceLinkOnly": true,
+              "summary": "历史学者 Mark Humphries 报告，Astra 通过桌面操作学会控制 ScanPro 3000 缩微胶卷扫描仪。他称模型约用 20 分钟摸清操作，并把流程整理成可复用技能。用时和扫描结果来自该次实验记录。",
+              "title": "历史学者用 Astra 操作缩微胶卷扫描仪"
+            },
+            "title": "历史学者用 Astra 操作缩微胶卷扫描仪"
+          },
           {
             "factId": "f-kTqwJGeD5o",
             "firstReportAt": "2026-12-12T22:48:08.000Z",
@@ -16282,18 +16338,51 @@
         ],
         "firstReportAt": "2026-12-10T16:00:00.000Z",
         "heat": [],
-        "latest": "Arena 估算 GPT-6.3 Astra 在 200 美元 Pro 套餐内每月可做约 2,650 个任务",
-        "latestAt": "2026-12-12T22:48:08.000Z",
+        "latest": "Willison 使用 Astra 将静态生成图与代码结合，制作了一段二维动画。他另在 Codex 中让模型用 Blender 生成鸮鹦鹉短片，发现近景羽毛细致，镜头之外的身体结构并未建全。原文附演示视频和项目链接。",
+        "latestAt": "2026-12-13T22:16:51.000Z",
         "latestReport": {
-          "id": "z07oejd83rtsyq20gvv6cen7c"
+          "id": "sv054w3uru4b0pzbo1vdpbi5k",
+          "originalUrl": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "publishedAt": "2026-12-13T22:16:51.000Z",
+          "selected": false,
+          "source": {
+            "name": "Simon Willison"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Willison 使用 Astra 将静态生成图与代码结合，制作了一段二维动画。他另在 Codex 中让模型用 Blender 生成鸮鹦鹉短片，发现近景羽毛细致，镜头之外的身体结构并未建全。原文附演示视频和项目链接。",
+          "title": "Simon Willison 实测 Astra 的动画和 Blender 建模能力"
         },
         "officialReports": [],
         "publicId": "efef26d9-76ad-48e2-970d-ed4dd1b520d2",
         "related": [],
-        "reportCount": 10,
+        "reportCount": 12,
         "sourceCount": 10,
         "status": "active",
         "timeline": [
+          {
+            "id": "sv054w3uru4b0pzbo1vdpbi5k",
+            "originalUrl": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+            "publishedAt": "2026-12-13T22:16:51.000Z",
+            "selected": false,
+            "source": {
+              "name": "Simon Willison"
+            },
+            "sourceLinkOnly": true,
+            "summary": "Willison 使用 Astra 将静态生成图与代码结合，制作了一段二维动画。他另在 Codex 中让模型用 Blender 生成鸮鹦鹉短片，发现近景羽毛细致，镜头之外的身体结构并未建全。原文附演示视频和项目链接。",
+            "title": "Simon Willison 实测 Astra 的动画和 Blender 建模能力"
+          },
+          {
+            "id": "xkhmf609yfu6iuftw9nggvz4q",
+            "originalUrl": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/",
+            "publishedAt": "2026-12-13T14:35:39.000Z",
+            "selected": false,
+            "source": {
+              "name": "The Decoder"
+            },
+            "sourceLinkOnly": true,
+            "summary": "历史学者 Mark Humphries 报告，Astra 通过桌面操作学会控制 ScanPro 3000 缩微胶卷扫描仪。他称模型约用 20 分钟摸清操作，并把流程整理成可复用技能。用时和扫描结果来自该次实验记录。",
+            "title": "历史学者用 Astra 操作缩微胶卷扫描仪"
+          },
           {
             "id": "qmkkrlr6gnhhqguil1f68dxbd",
             "originalUrl": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/",
@@ -16538,10 +16627,46 @@
           ],
           "summary": "Arena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
           "title": "Arena 估算 GPT-6.3 Astra 在 200 美元 Pro 套餐内每月可做约 2,650 个任务"
+        },
+        {
+          "at": "2026-12-13T14:35:39.000Z",
+          "sourceUrl": "https://aihot.news/items/xkhmf609yfu6iuftw9nggvz4q",
+          "sources": [
+            {
+              "name": "The Decoder",
+              "url": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/"
+            },
+            {
+              "name": "Mark Humphries · 实验原文与演示",
+              "url": "https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/xkhmf609yfu6iuftw9nggvz4q"
+            }
+          ],
+          "summary": "历史学者 Mark Humphries 报告，Astra 通过桌面操作学会控制 ScanPro 3000 缩微胶卷扫描仪。他称模型约用 20 分钟摸清操作，并把流程整理成可复用技能。用时和扫描结果来自该次实验记录。",
+          "title": "历史学者用 Astra 操作缩微胶卷扫描仪"
+        },
+        {
+          "at": "2026-12-13T22:16:51.000Z",
+          "sourceUrl": "https://aihot.news/items/sv054w3uru4b0pzbo1vdpbi5k",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/sv054w3uru4b0pzbo1vdpbi5k"
+            }
+          ],
+          "summary": "Willison 使用 Astra 将静态生成图与代码结合，制作了一段二维动画。他另在 Codex 中让模型用 Blender 生成鸮鹦鹉短片，发现近景羽毛细致，镜头之外的身体结构并未建全。原文附演示视频和项目链接。",
+          "title": "Simon Willison 实测 Astra 的动画和 Blender 建模能力"
         }
       ],
       "title": "OpenAI发布GPT-6.3 Astra，付费套餐用量提升3倍",
-      "updatedAt": "2026-12-12T23:07:24.551Z"
+      "updatedAt": "2026-12-13T22:16:51.000Z"
     },
     {
       "attribution": {
@@ -16822,7 +16947,6 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 4,
       "id": "aihot-3137e9e9-d273-43bc-989d-504a03c7abb7",
       "origin": "aihot",
       "originalUrl": "https://x.com/OpenAIDevs/status/2131467777986945381",
@@ -17077,7 +17201,6 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 7,
       "id": "aihot-290719e6-e4be-43b9-a355-fff1e957bf5b",
       "origin": "aihot",
       "originalUrl": "https://x.com/rohanpaul_ai/status/2131446683146047812",
@@ -17614,7 +17737,6 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 10,
       "id": "aihot-35ccf47c-0618-48fd-98a5-143cf9655609",
       "origin": "aihot",
       "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
@@ -20116,7 +20238,6 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 5,
       "id": "aihot-3a02418e-e2da-45d1-a321-70e4b5457bfb",
       "origin": "aihot",
       "originalUrl": "https://www.ithome.com/1/040/814.htm",
@@ -21104,7 +21225,7 @@
       },
       "category": "科技",
       "format": "event",
-      "hotRank": 3,
+      "hotRank": 6,
       "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
       "origin": "aihot",
       "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
@@ -22222,6 +22343,7 @@
       },
       "category": "科技",
       "format": "event",
+      "hotRank": 4,
       "id": "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
       "origin": "aihot",
       "originalUrl": "https://www.ithome.com/1/041/188.htm",
@@ -22397,6 +22519,7 @@
       },
       "category": "科技",
       "format": "event",
+      "hotRank": 3,
       "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
       "origin": "aihot",
       "originalUrl": "https://www.ithome.com/1/041/165.htm",
@@ -22489,472 +22612,129 @@
       ],
       "title": "傅盛分享用 GPT-6.3 制作《王者荣耀》网页原型的体验",
       "updatedAt": "2026-12-13T07:06:11.360Z"
-    }
-  ],
-  "hotEvents": [
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2"
-      },
-      "category": "科技",
-      "format": "event",
-      "heat": 360,
-      "hotRank": 1,
-      "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
-      "origin": "aihot",
-      "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "publishedAt": "2026-12-10T16:00:00.000Z",
-      "readerSourceVersion": "0f93aae698e5839c186543b2303200cdd20c0ab157679a1b8b11c1d2f436ba49",
-      "reportCount": 10,
-      "sourceCount": 10,
-      "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
-      "sources": [
-        {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d"
-        },
-        {
-          "name": "AIHOT 专题",
-          "url": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2"
-        },
-        {
-          "name": "OpenAI 官网动态",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
-        },
-        {
-          "name": "X：OpenClaw (@openclaw)",
-          "url": "https://x.com/openclaw/status/2131479848019530056"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"
-        },
-        {
-          "name": "X：Cognition (@cognition)",
-          "url": "https://x.com/cognition/status/2131492670165950751"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/wo1gry34kix7ud94o5sbne4f0"
-        },
-        {
-          "name": "X：Perplexity (@perplexity_ai)",
-          "url": "https://x.com/perplexity_ai/status/2131846009944994275"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/fv12sgotfk5qy1itgr9rtpp37"
-        },
-        {
-          "name": "X：Tibo (@thsottiaux)",
-          "url": "https://x.com/thsottiaux/status/2131869234397696476"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/j5ms8jugf5wvp3dsl76eiz7s0"
-        },
-        {
-          "name": "X：Arena (@arena)",
-          "url": "https://x.com/arena/status/2131883829619290542"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"
-        }
-      ],
-      "summary": "Arena 报告称，GPT-6.3 Astra（Max）在 Agent Arena Index 列第 2，前代列第 13。Arena 把实测任务与 SemiAnalysis 对套餐等效额度的估算结合，得出每月约 2,650 个任务的估计；实际任务量随用量与任务而变。",
-      "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
-      "updatedAt": "2026-12-13T03:17:46.000Z"
     },
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8"
+        "url": "https://aihot.news/items/o0itqrdje1lwwdp6gwlrs6g8h"
       },
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "研究团队在腾讯 Hy4-flash 和阿里 Qwen4-35B-A3B 的开源权重里识别出与数据中心 Blackwell 芯片一致的初始化特征。报告也在阿里的性能日志里找到与乌兰察布和上海对应的机器命名线索。作者说明，日志中的名称不能单独确认设备所在地点，权重痕迹也不能证明整轮训练使用了同一硬件。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "报告估算，中国运营方可调用的 B200、B300、GB200 和 GB300 合计约 12.6 万块，其中约 2.7 万至 4 万块可能位于中国大陆。该估计计入亚洲境外云资源，受训练效率、租用重叠及未公开集群等假设影响。原报告图 1 和图 8 分别展示日志位置线索和估算区间。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "AIHOT 收录的是 Rohan Paul 对这项研究的后续转发。出处同时保留研究原文、作者发布帖和此次转发。"
+        }
+      ],
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
       "category": "科技",
-      "format": "event",
-      "heat": 90,
-      "hotRank": 2,
-      "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
+      "detailUrl": "https://aihot.news/items/o0itqrdje1lwwdp6gwlrs6g8h",
+      "discoveredAt": "2026-12-14T00:23:02.324Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "guide": "Unemployment Labs 更新了对开源模型权重和公开运行日志的分析，将检测到 Blackwell 痕迹的中国 AI 实验室从四家增至六家，并给出运营方可调用的芯片规模估算。",
+      "id": "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
       "origin": "aihot",
-      "originalUrl": "https://www.ithome.com/1/041/063.htm",
-      "overview": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
-      "publishedAt": "2026-12-12T23:08:05.473Z",
-      "reportCount": 1,
-      "sourceCount": 1,
-      "sourceUrl": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8",
+      "originalUrl": "https://unemploymentlabs.com/checkpoint-forensics-2",
+      "overview": "Unemployment Labs 更新了对开源模型权重和公开运行日志的分析，将检测到 Blackwell 痕迹的中国 AI 实验室从四家增至六家，并给出运营方可调用的芯片规模估算。",
+      "publishedAt": "2026-12-14T00:16:17.000Z",
+      "readingKind": "记者导读",
+      "relatedStory": {
+        "title": "Checkpoint Forensics 热点专题",
+        "url": "https://aihot.news/story/1984e3b7-6476-4e12-a6bb-73cc6d27e161"
+      },
+      "score": 78,
+      "sourceName": "Rohan Paul／Unemployment Labs",
+      "sourceUrl": "https://aihot.news/items/o0itqrdje1lwwdp6gwlrs6g8h",
       "sources": [
         {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23"
+          "name": "Rohan Paul · 收录原帖",
+          "url": "https://x.com/rohanpaul_ai/status/2132268402618343702"
         },
         {
-          "name": "AIHOT 专题",
-          "url": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8"
+          "name": "Unemployment Labs · 研究原文与图表",
+          "url": "https://unemploymentlabs.com/checkpoint-forensics-2"
         },
         {
-          "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/041/063.htm"
+          "name": "Will DePue · 发布帖",
+          "url": "https://x.com/willdepue/status/2131865781931753511"
         },
         {
-          "name": "OpenAI 数学预印本与 Lean 索引",
-          "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
-        },
-        {
-          "name": "Business Insider 报道",
-          "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12"
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/o0itqrdje1lwwdp6gwlrs6g8h"
         }
       ],
-      "storyDetail": {
-        "developments": [
-          {
-            "factId": "fASCOh7cFiiU",
-            "firstReportAt": "2026-12-12T23:08:05.473Z",
-            "reportCount": 1,
-            "representative": {
-              "id": "os0s391v220zpa3tcnvsdus23",
-              "originalUrl": "https://www.ithome.com/1/041/063.htm",
-              "publishedAt": "2026-12-12T23:08:05.473Z",
-              "selected": false,
-              "source": {
-                "name": "IT之家·人工智能"
-              },
-              "sourceLinkOnly": true,
-              "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
-              "title": "OpenAI 公布内部模型的数学证明稿"
-            },
-            "title": "OpenAI 公布内部模型的数学证明稿"
-          }
-        ],
-        "digest": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
-        "digestInline": [
-          {
-            "text": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。"
-          },
-          {
-            "text": "\n"
-          },
-          {
-            "children": [
-              {
-                "text": "OpenAI 数学预印本与 Lean 索引"
-              }
-            ],
-            "tag": "a",
-            "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
-          },
-          {
-            "text": "\n"
-          },
-          {
-            "children": [
-              {
-                "text": "Business Insider 报道"
-              }
-            ],
-            "tag": "a",
-            "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12"
-          }
-        ],
-        "firstReportAt": "2026-12-12T23:08:05.473Z",
-        "heat": [],
-        "latest": "OpenAI 公布内部模型的数学证明稿",
-        "latestAt": "2026-12-12T23:08:05.473Z",
-        "latestReport": {
-          "id": "os0s391v220zpa3tcnvsdus23"
-        },
-        "officialReports": [],
-        "publicId": "306ee482-e54c-4938-b0b1-0506a87580d8",
-        "related": [],
-        "reportCount": 1,
-        "sourceCount": 1,
-        "status": "active",
-        "timeline": [
-          {
-            "id": "os0s391v220zpa3tcnvsdus23",
-            "originalUrl": "https://www.ithome.com/1/041/063.htm",
-            "publishedAt": "2026-12-12T23:08:05.473Z",
-            "selected": false,
-            "source": {
-              "name": "IT之家·人工智能"
-            },
-            "sourceLinkOnly": true,
-            "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
-            "title": "OpenAI 公布内部模型的数学证明稿"
-          }
-        ],
-        "title": "OpenAI 称内部模型解决多个数学难题",
-        "topics": []
-      },
-      "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
-      "timeline": [
-        {
-          "at": "2026-12-12T23:08:05.473Z",
-          "sourceUrl": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23",
-          "sources": [
-            {
-              "name": "IT之家·人工智能",
-              "url": "https://www.ithome.com/1/041/063.htm"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23"
-            }
-          ],
-          "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
-          "title": "OpenAI 公布内部模型的数学证明稿"
-        }
-      ],
-      "title": "OpenAI 称内部模型解决多个数学难题",
-      "updatedAt": "2026-12-12T23:08:05.473Z"
+      "summary": "Unemployment Labs 更新了对开源模型权重和公开运行日志的分析，将检测到 Blackwell 痕迹的中国 AI 实验室从四家增至六家，并给出运营方可调用的芯片规模估算。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-14T00:23:02.324Z",
+      "title": "研究更新：估算中国运营方可调用约 12.6 万块数据中心 Blackwell GPU",
+      "updatedAt": "2026-12-14T00:23:02.324Z",
+      "upstreamCategory": "industry",
+      "upstreamOriginalUrl": "https://x.com/rohanpaul_ai/status/2132268402618343702"
     },
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
+        "url": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj"
       },
-      "category": "科技",
-      "format": "event",
-      "heat": 60,
-      "hotRank": 3,
-      "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
-      "origin": "aihot",
-      "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
-      "publishedAt": "2026-12-11T19:15:05.000Z",
-      "reportCount": 3,
-      "sourceCount": 3,
-      "sourceUrl": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48",
-      "sources": [
+      "bodyBlocks": [
         {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq"
+          "kind": "paragraph",
+          "text": "在 Advent of Claude 系列第 13 天的演示中，Kukic 向 Claude 发出生成演示文稿的请求，获得了 .pptx 文件。Anthropic 的 API 快速入门也展示了相同流程，应用可在 Messages 请求中指定 PowerPoint 技能，再从响应中的文件引用取得产物。"
         },
         {
-          "name": "AIHOT 专题",
-          "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
-        },
-        {
-          "name": "X：OpenAI Developers (@OpenAIDevs)",
-          "url": "https://x.com/OpenAIDevs/status/2131467829304320247"
-        },
-        {
-          "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/041/080.htm"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/yin9lofwzyflrlbgt1112k7ol"
-        },
-        {
-          "name": "OpenAI 发布说明",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+          "kind": "paragraph",
+          "text": "Anthropic 托管的技能还覆盖电子表格、Word 文档和 PDF。平台也允许应用加载自行上传的技能。此次发布是系列的实作演示，文件格式、接口和参数可在 Anthropic 文档复核。"
         }
       ],
-      "summary": "关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
-      "title": "OpenAI 为 Codex 与 API 推出持久模式",
-      "updatedAt": "2026-12-13T00:22:09.130Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/3137e9e9-d273-43bc-989d-504a03c7abb7"
-      },
+      "bodyLanguage": "zh",
+      "bodyType": "reported",
+      "byline": "Shaken Workbench 独立报道",
       "category": "科技",
-      "format": "event",
-      "heat": 59,
-      "hotRank": 4,
-      "id": "aihot-3137e9e9-d273-43bc-989d-504a03c7abb7",
+      "detailUrl": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj",
+      "discoveredAt": "2026-12-13T21:17:02.780Z",
+      "exactTime": true,
+      "format": "article",
+      "fullTextStatus": "complete",
+      "guide": "Anthropic 开发者关系团队的 Ado Kukic 演示了用 Messages API 加载 Agent Skills、生成可下载 PowerPoint 文件的过程。",
+      "id": "aihot-item-ow10kqsgafqdww9560hrxw1dj",
       "origin": "aihot",
-      "originalUrl": "https://x.com/OpenAIDevs/status/2131467777986945381",
-      "publishedAt": "2026-12-11T00:00:00.000Z",
-      "readerSourceVersion": "500833429609a0868079ba3a648c5b311a8fff803f1e37f1034af848b91a1aff",
-      "reportCount": 4,
-      "sourceCount": 2,
-      "sourceUrl": "https://aihot.news/story/3137e9e9-d273-43bc-989d-504a03c7abb7",
+      "originalUrl": "https://x.com/adocomplete/status/2132219006992142626",
+      "overview": "Anthropic 开发者关系团队的 Ado Kukic 演示了用 Messages API 加载 Agent Skills、生成可下载 PowerPoint 文件的过程。",
+      "publishedAt": "2026-12-13T21:00:00.000Z",
+      "readingKind": "记者导读",
+      "score": 69,
+      "sourceName": "Ado Kukic",
+      "sourceUrl": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj",
       "sources": [
         {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/qyyrsr3luxlp9j6tgunrqtpph"
+          "name": "Ado Kukic · 原帖与演示",
+          "url": "https://x.com/adocomplete/status/2132219006992142626"
         },
         {
-          "name": "AIHOT 专题",
-          "url": "https://aihot.news/story/3137e9e9-d273-43bc-989d-504a03c7abb7"
-        },
-        {
-          "name": "X：OpenAI Developers (@OpenAIDevs)",
-          "url": "https://x.com/OpenAIDevs/status/2131467777986945381"
-        },
-        {
-          "name": "X：OpenAI Developers (@OpenAIDevs)",
-          "url": "https://x.com/OpenAIDevs/status/2131537032006762719"
-        },
-        {
-          "name": "Vercel AI 动态",
-          "url": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway"
+          "name": "Anthropic · Agent Skills API 快速入门",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart"
         },
         {
           "name": "AIHOT",
-          "url": "https://aihot.news/items/qnnhamaf0b692uj2fyv8ku9h0"
-        },
-        {
-          "name": "X：OpenAI Developers (@OpenAIDevs)",
-          "url": "https://x.com/OpenAIDevs/status/2131497492093288662"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/d9s3538g59xjrnlcc3zq901va"
+          "url": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj"
         }
       ],
-      "summary": "开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。",
-      "title": "OpenAI发布GPT-6.3 Astra旗舰模型",
-      "updatedAt": "2026-12-11T23:50:05.000Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb"
-      },
-      "category": "科技",
-      "format": "event",
-      "heat": 49,
-      "hotRank": 5,
-      "id": "aihot-3a02418e-e2da-45d1-a321-70e4b5457bfb",
-      "origin": "aihot",
-      "originalUrl": "https://x.com/rohanpaul_ai/status/2131917024003530799",
-      "publishedAt": "2026-12-12T00:55:32.753Z",
-      "readerSourceVersion": "a23d14c7b76905c2d60b10e1811224e385d28d13d8faa76d94e93b5f8c1f534c",
-      "reportCount": 1,
-      "sourceCount": 1,
-      "sourceUrl": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb",
-      "sources": [
-        {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/b4tm38z105x2rlwewtwc04k2s"
-        },
-        {
-          "name": "IT之家转述《财富》",
-          "url": "https://www.ithome.com/1/040/814.htm"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/items/xnm1wzk6fs79ltp092k6aykdn"
-        },
-        {
-          "name": "Fortune 原报道",
-          "url": "https://www.fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/"
-        }
-      ],
-      "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
-      "title": "OpenAI 首款消费级硬件推迟至 2027 年",
-      "updatedAt": "2026-12-13T01:00:02.000Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23"
-      },
-      "category": "科技",
-      "format": "event",
-      "heat": 39,
-      "hotRank": 6,
-      "id": "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
-      "origin": "aihot",
-      "originalUrl": "https://www.ithome.com/1/041/188.htm",
-      "publishedAt": "2026-12-13T08:04:52.000Z",
-      "reportCount": 2,
-      "sourceCount": 2,
-      "sourceUrl": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23",
-      "sources": [
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23"
-        },
-        {
-          "name": "MiniMax M Plan 官方页面",
-          "url": "https://www.minimax.io/m-plan"
-        },
-        {
-          "name": "公众号：MiniMax（稀宇科技）",
-          "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw"
-        },
-        {
-          "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/041/188.htm"
-        }
-      ],
-      "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
-      "title": "MiniMax M Plan 订阅接入 DeepSeek Flash",
-      "updatedAt": "2026-12-13T08:34:13.747Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/290719e6-e4be-43b9-a355-fff1e957bf5b"
-      },
-      "category": "科技",
-      "format": "event",
-      "heat": 38,
-      "hotRank": 7,
-      "id": "aihot-290719e6-e4be-43b9-a355-fff1e957bf5b",
-      "origin": "aihot",
-      "originalUrl": "https://x.com/rohanpaul_ai/status/2131446683146047812",
-      "publishedAt": "2026-12-11T17:51:04.000Z",
-      "readerSourceVersion": "1bcb23158e661a08f2d46ddd99c718d3a3c194db3890e559bd72295fb785d321",
-      "reportCount": 2,
-      "sourceCount": 2,
-      "sourceUrl": "https://aihot.news/story/290719e6-e4be-43b9-a355-fff1e957bf5b",
-      "sources": [
-        {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/fhsy0bk5ooeglrqtr6kjv0k43"
-        },
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/290719e6-e4be-43b9-a355-fff1e957bf5b"
-        },
-        {
-          "name": "X：Rohan Paul (@rohanpaul_ai)",
-          "url": "https://x.com/rohanpaul_ai/status/2131446683146047812"
-        },
-        {
-          "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/040/821.htm"
-        }
-      ],
-      "summary": "据报道，Anthropic 联合创始人汤姆·布朗和妻子米歇尔宣布，将以个人持有的 Anthropic 股票支持近 2000 万名美国儿童。",
-      "title": "Anthropic 联创夫妇向近 2000 万美国儿童赠股",
-      "updatedAt": "2026-12-12T01:30:06.157Z"
-    },
-    {
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b"
-      },
-      "category": "科技",
-      "format": "event",
-      "heat": 37,
-      "hotRank": 8,
-      "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
-      "origin": "aihot",
-      "originalUrl": "https://www.ithome.com/1/041/165.htm",
-      "publishedAt": "2026-12-13T07:06:11.360Z",
-      "reportCount": 1,
-      "sourceCount": 1,
-      "sourceUrl": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b",
-      "sources": [
-        {
-          "name": "AIHOT",
-          "url": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b"
-        },
-        {
-          "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/041/165.htm"
-        }
-      ],
-      "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
-      "title": "傅盛分享用 GPT-6.3 制作《王者荣耀》网页原型的体验",
-      "updatedAt": "2026-12-13T07:06:11.360Z"
+      "summary": "Anthropic 开发者关系团队的 Ado Kukic 演示了用 Messages API 加载 Agent Skills、生成可下载 PowerPoint 文件的过程。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-13T21:17:02.780Z",
+      "title": "Advent of Claude 第 13 天：通过 Claude API 生成 PowerPoint 文件",
+      "updatedAt": "2026-12-13T21:17:02.780Z",
+      "upstreamCategory": "ai-products"
     },
     {
       "attribution": {
@@ -22963,8 +22743,6 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 34,
-      "hotRank": 9,
       "id": "aihot-fd9f7fd8-76e8-44f4-bd72-29ae96b561e7",
       "origin": "aihot",
       "originalUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
@@ -23116,57 +22894,519 @@
       ],
       "title": "OpenAI公布ChatGPT单次查询水电消耗估算",
       "updatedAt": "2026-12-12T17:24:57.000Z"
+    }
+  ],
+  "hotEvents": [
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 103,
+      "hotRank": 1,
+      "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "origin": "aihot",
+      "originalUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "publishedAt": "2026-12-10T16:00:00.000Z",
+      "readerSourceVersion": "0f93aae698e5839c186543b2303200cdd20c0ab157679a1b8b11c1d2f436ba49",
+      "reportCount": 10,
+      "sourceCount": 6,
+      "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "sources": [
+        {
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d"
+        },
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2"
+        },
+        {
+          "name": "OpenAI 官网动态",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "name": "X：OpenClaw (@openclaw)",
+          "url": "https://x.com/openclaw/status/2131479848019530056"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"
+        },
+        {
+          "name": "X：Cognition (@cognition)",
+          "url": "https://x.com/cognition/status/2131492670165950751"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/wo1gry34kix7ud94o5sbne4f0"
+        },
+        {
+          "name": "X：Perplexity (@perplexity_ai)",
+          "url": "https://x.com/perplexity_ai/status/2131846009944994275"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/fv12sgotfk5qy1itgr9rtpp37"
+        },
+        {
+          "name": "X：Tibo (@thsottiaux)",
+          "url": "https://x.com/thsottiaux/status/2131869234397696476"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/j5ms8jugf5wvp3dsl76eiz7s0"
+        },
+        {
+          "name": "X：Arena (@arena)",
+          "url": "https://x.com/arena/status/2131883829619290542"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"
+        }
+      ],
+      "summary": "Willison 使用 Astra 将静态生成图与代码结合，制作了一段二维动画。他另在 Codex 中让模型用 Blender 生成鸮鹦鹉短片，发现近景羽毛细致，镜头之外的身体结构并未建全。原文附演示视频和项目链接。",
+      "timeline": [],
+      "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
+      "updatedAt": "2026-12-13T22:16:51.000Z"
     },
     {
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
+        "url": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8"
+      },
+      "canonical": {
+        "date": "2026-12-14",
+        "id": "277e05efeacd689e",
+        "kind": "edition"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 71,
+      "hotRank": 2,
+      "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/041/063.htm",
+      "overview": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+      "publishedAt": "2026-12-12T23:08:05.473Z",
+      "reportCount": 1,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8",
+      "sources": [
+        {
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23"
+        },
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/063.htm"
+        },
+        {
+          "name": "OpenAI 数学预印本与 Lean 索引",
+          "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+        },
+        {
+          "name": "Business Insider 报道",
+          "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12"
+        },
+        {
+          "name": "晨间简报第 018 期 · 已刊核查",
+          "url": "https://shakenreally-dot.github.io/morning-briefing/#story/2026-12-14/277e05efeacd689e"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fASCOh7cFiiU",
+            "firstReportAt": "2026-12-12T23:08:05.473Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "os0s391v220zpa3tcnvsdus23",
+              "originalUrl": "https://www.ithome.com/1/041/063.htm",
+              "publishedAt": "2026-12-12T23:08:05.473Z",
+              "selected": false,
+              "source": {
+                "name": "IT之家·人工智能"
+              },
+              "sourceLinkOnly": true,
+              "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+              "title": "OpenAI 公布内部模型的数学证明稿"
+            },
+            "title": "OpenAI 公布内部模型的数学证明稿"
+          }
+        ],
+        "digest": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+        "digestInline": [
+          {
+            "text": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。"
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "children": [
+              {
+                "text": "OpenAI 数学预印本与 Lean 索引"
+              }
+            ],
+            "tag": "a",
+            "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "children": [
+              {
+                "text": "Business Insider 报道"
+              }
+            ],
+            "tag": "a",
+            "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12"
+          }
+        ],
+        "firstReportAt": "2026-12-12T23:08:05.473Z",
+        "heat": [],
+        "latest": "OpenAI 公布内部模型的数学证明稿",
+        "latestAt": "2026-12-12T23:08:05.473Z",
+        "latestReport": {
+          "id": "os0s391v220zpa3tcnvsdus23"
+        },
+        "officialReports": [],
+        "publicId": "306ee482-e54c-4938-b0b1-0506a87580d8",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "timeline": [
+          {
+            "id": "os0s391v220zpa3tcnvsdus23",
+            "originalUrl": "https://www.ithome.com/1/041/063.htm",
+            "publishedAt": "2026-12-12T23:08:05.473Z",
+            "selected": false,
+            "source": {
+              "name": "IT之家·人工智能"
+            },
+            "sourceLinkOnly": true,
+            "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+            "title": "OpenAI 公布内部模型的数学证明稿"
+          }
+        ],
+        "title": "OpenAI 称内部模型解决多个数学难题",
+        "topics": []
+      },
+      "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+      "timeline": [
+        {
+          "at": "2026-12-12T23:08:05.473Z",
+          "sourceUrl": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/063.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23"
+            }
+          ],
+          "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+          "title": "OpenAI 公布内部模型的数学证明稿"
+        }
+      ],
+      "title": "OpenAI称内部模型解决多个数学难题，结果待数学家验证",
+      "updatedAt": "2026-12-13T11:22:52.000Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 47,
+      "hotRank": 3,
+      "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/041/165.htm",
+      "publishedAt": "2026-12-13T07:06:11.360Z",
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/165.htm"
+        }
+      ],
+      "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+      "title": "傅盛分享用GPT-6.3做网页版王者荣耀体验",
+      "updatedAt": "2026-12-13T07:06:11.360Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 45,
+      "hotRank": 4,
+      "id": "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
+      "origin": "aihot",
+      "originalUrl": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+      "publishedAt": "2026-12-13T08:04:52.000Z",
+      "reportCount": 2,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23"
+        },
+        {
+          "name": "MiniMax M Plan 官方页面",
+          "url": "https://www.minimax.io/m-plan"
+        },
+        {
+          "name": "公众号：MiniMax（稀宇科技）",
+          "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/188.htm"
+        }
+      ],
+      "summary": "MiniMax 宣布在 M Plan 全档位提供自部署的 DeepSeek V4.1 Flash。MiniMax Code 用户可在模型选择器中使用它，兼容工具也可通过 M Plan 的接口接入。MiniMax 称，在一项由 M4 规划、Flash 承担执行的测试中，Token 成本比单用 M4 低约 72%。",
+      "title": "MiniMax M Plan 订阅接入 DeepSeek Flash",
+      "updatedAt": "2026-12-13T08:34:13.747Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/91009617-7034-4413-ade6-63e2c437ae71"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 38,
+      "hotRank": 5,
+      "id": "aihot-91009617-7034-4413-ade6-63e2c437ae71",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/041/269.htm",
+      "overview": "陶哲轩在与布莱恩·格林的访谈中说，AI 的出现正在改变人们理解人类智力位置的方式。他把这一变化类比为认知领域的哥白尼革命。",
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/91009617-7034-4413-ade6-63e2c437ae71",
+      "sources": [
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/269.htm"
+        },
+        {
+          "name": "世界科学节 · 原访谈与视频",
+          "url": "https://www.worldsciencefestival.com/programs/is-the-human-mind-ceding-center-stage/"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/91009617-7034-4413-ade6-63e2c437ae71"
+        }
+      ],
+      "summary": "陶哲轩在与布莱恩·格林的访谈中说，AI 的出现正在改变人们理解人类智力位置的方式。他把这一变化类比为认知领域的哥白尼革命。",
+      "timeline": [],
+      "title": "陶哲轩称AI引发认知革命，人类智能不再居中",
+      "updatedAt": "2026-12-13T23:02:35.403Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 37,
+      "hotRank": 6,
+      "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
+      "publishedAt": "2026-12-11T19:15:05.000Z",
+      "reportCount": 3,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48",
+      "sources": [
+        {
+          "name": "AIHOT 代表稿",
+          "url": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq"
+        },
+        {
+          "name": "AIHOT 专题",
+          "url": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48"
+        },
+        {
+          "name": "X：OpenAI Developers (@OpenAIDevs)",
+          "url": "https://x.com/OpenAIDevs/status/2131467829304320247"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/080.htm"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/yin9lofwzyflrlbgt1112k7ol"
+        },
+        {
+          "name": "OpenAI 发布说明",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ],
+      "summary": "关于持久模式的后续报道指出，桌面应用默认关闭该选项。暂时休眠期间不计模型 token，较长任务累计用量仍可能更高。",
+      "title": "OpenAI 为 Codex 与 API 推出持久模式",
+      "updatedAt": "2026-12-13T00:22:09.130Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/ff63b3ee-0688-4872-a40c-be18e6ae0fee"
       },
       "category": "科技",
       "format": "event",
       "heat": 34,
-      "hotRank": 10,
-      "id": "aihot-35ccf47c-0618-48fd-98a5-143cf9655609",
+      "hotRank": 7,
+      "id": "aihot-ff63b3ee-0688-4872-a40c-be18e6ae0fee",
       "origin": "aihot",
-      "originalUrl": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
-      "publishedAt": "2026-12-04T03:13:08.437Z",
-      "reportCount": 7,
-      "sourceCount": 5,
-      "sourceUrl": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609",
+      "originalUrl": "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/",
+      "overview": "Anthropic 的用户调查发现，部分受访者主动提及对依赖 AI 的担忧，包括独立思考能力和人际关系方面的顾虑。调查记录的是受访者自述。",
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/ff63b3ee-0688-4872-a40c-be18e6ae0fee",
       "sources": [
         {
-          "name": "AIHOT 代表稿",
-          "url": "https://aihot.news/items/ba11d27bcgmgsm9xksm1x4zhm"
-        },
-        {
-          "name": "AIHOT 专题",
-          "url": "https://aihot.news/story/35ccf47c-0618-48fd-98a5-143cf9655609"
-        },
-        {
           "name": "The Decoder：AI News（RSS）",
-          "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"
-        },
-        {
-          "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/040/813.htm"
-        },
-        {
-          "name": "TechCrunch：AI（RSS）",
-          "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+          "url": "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/"
         },
         {
           "name": "AIHOT",
-          "url": "https://aihot.news/items/ad7qr5798pxasn5gcbisi2a6z"
-        },
-        {
-          "name": "《华尔街日报》原报道",
-          "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98"
+          "url": "https://aihot.news/story/ff63b3ee-0688-4872-a40c-be18e6ae0fee"
         }
       ],
-      "summary": "TechCrunch 转述《华尔街日报》，称 11 月企业客户销售较上月约增 1%，消费者业务约增 6%。此前已报道的 42% 指企业产品相对内部目标的缺口，两者采用不同口径。",
-      "title": "OpenAI 第四季度营收未达内部目标",
-      "updatedAt": "2026-12-12T17:27:55.000Z"
+      "summary": "Anthropic 的用户调查发现，部分受访者主动提及对依赖 AI 的担忧，包括独立思考能力和人际关系方面的顾虑。调查记录的是受访者自述。",
+      "timeline": [],
+      "title": "Anthropic调查：Claude用户担忧过度依赖AI",
+      "updatedAt": "2026-12-13T23:19:33.687Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/15307bf1-9434-495c-8fb6-8f69d206b263"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 33,
+      "hotRank": 8,
+      "id": "aihot-15307bf1-9434-495c-8fb6-8f69d206b263",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/041/070.htm",
+      "overview": "安全公司 Tracebit 报告，一些用于安全评估的 AI 智能体会被交互式游戏分散注意力。这项实验讨论了防御环境中如何评估智能体的任务偏离。",
+      "sourceCount": 3,
+      "sourceUrl": "https://aihot.news/story/15307bf1-9434-495c-8fb6-8f69d206b263",
+      "sources": [
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/070.htm"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/15307bf1-9434-495c-8fb6-8f69d206b263"
+        }
+      ],
+      "summary": "安全公司 Tracebit 报告，一些用于安全评估的 AI 智能体会被交互式游戏分散注意力。这项实验讨论了防御环境中如何评估智能体的任务偏离。",
+      "timeline": [],
+      "title": "Tracebit用电子游戏干扰AI攻击智能体",
+      "updatedAt": "2026-12-13T15:00:00.000Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/18e54acc-84b0-4e4f-b3c3-428e58862ff0"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 28,
+      "hotRank": 9,
+      "id": "aihot-18e54acc-84b0-4e4f-b3c3-428e58862ff0",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/Khazix0918/status/2132291944424558742",
+      "overview": "创作者数字生命卡兹克展示了用 GPT-6.3 Astra 和 Blender 生成的圆明园复原影像，并公开了制作过程。画面是创作项目，具体用量和制作时长由作者披露。",
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/18e54acc-84b0-4e4f-b3c3-428e58862ff0",
+      "sources": [
+        {
+          "name": "X：卡兹克 (@Khazix0918)",
+          "url": "https://x.com/Khazix0918/status/2132291944424558742"
+        },
+        {
+          "name": "数字生命卡兹克 · 原视频",
+          "url": "https://x.com/Khazix0918/status/2132275712455540912"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/18e54acc-84b0-4e4f-b3c3-428e58862ff0"
+        }
+      ],
+      "summary": "创作者数字生命卡兹克展示了用 GPT-6.3 Astra 和 Blender 生成的圆明园复原影像，并公开了制作过程。画面是创作项目，具体用量和制作时长由作者披露。",
+      "timeline": [],
+      "title": "作者用GPT-6.3 Astra生成圆明园复原影像",
+      "updatedAt": "2026-12-14T01:49:50.000Z"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/1984e3b7-6476-4e12-a6bb-73cc6d27e161"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 27,
+      "hotRank": 10,
+      "id": "aihot-1984e3b7-6476-4e12-a6bb-73cc6d27e161",
+      "origin": "aihot",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2132268402618343702",
+      "overview": "Unemployment Labs 更新了对开源模型权重和公开运行日志的分析，将检测到 Blackwell 痕迹的中国 AI 实验室从四家增至六家，并给出运营方可调用的芯片规模估算。",
+      "related": [
+        {
+          "id": "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
+          "title": "研究更新：估算中国运营方可调用约 12.6 万块数据中心 Blackwell GPU",
+          "url": "https://aihot.news/items/o0itqrdje1lwwdp6gwlrs6g8h"
+        }
+      ],
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/1984e3b7-6476-4e12-a6bb-73cc6d27e161",
+      "sources": [
+        {
+          "name": "X：Rohan Paul (@rohanpaul_ai)",
+          "url": "https://x.com/rohanpaul_ai/status/2132268402618343702"
+        },
+        {
+          "name": "Unemployment Labs · 研究原文与图表",
+          "url": "https://unemploymentlabs.com/checkpoint-forensics-2"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/1984e3b7-6476-4e12-a6bb-73cc6d27e161"
+        }
+      ],
+      "summary": "Unemployment Labs 更新了对开源模型权重和公开运行日志的分析，将检测到 Blackwell 痕迹的中国 AI 实验室从四家增至六家，并给出运营方可调用的芯片规模估算。",
+      "timeline": [],
+      "title": "研究者更新中国AI实验室Blackwell芯片取证分析",
+      "updatedAt": "2026-12-14T00:16:17.000Z"
     }
   ],
-  "updatedAt": "2026-12-13T08:58:22.307974Z"
+  "updatedAt": "2026-12-14T00:23:02.324Z"
 }
