@@ -21,7 +21,30 @@ test('rank expansion, search, timeline order and complete daily reading paths', 
     assert.doesNotMatch(renderToStaticMarkup(createElement('p',null,
       renderInlineNodes([{tag:'img',photo:{src:'./media/../wrong.png'}}]))), /<img/);
     const issue = JSON.parse(readFileSync('public/data/editorial/2026-12-14.json', 'utf8'));
+    const { editionReaderState, findReadingArticle, readJson } = await server.ssrLoadModule('/src/utils/reading.ts');
     const stories = selectDailyFrontPageStories(issue);
+    const reading = JSON.parse(readFileSync('public/data/workbench/reading/2026-12-14-revision.json', 'utf8'));
+    for (const story of stories) {
+      assert.equal(editionReaderState(story, undefined), 'loading');
+      assert.equal(editionReaderState(story, null), 'missing');
+      assert.equal(editionReaderState(story, reading), 'ready');
+      const wrongReader = { articles: { [story.id]: { ...reading.articles[story.id], sourceUrl: 'https://example.org/other' } } };
+      assert.equal(findReadingArticle(wrongReader, story), undefined);
+      assert.equal(editionReaderState(story, {articles:{}}), 'missing');
+    }
+    const originalFetch = globalThis.fetch;
+    try {
+      let requests = 0;
+      globalThis.fetch = async () => ++requests === 1 ? new Response('',{status:502}) : Response.json({ok:true});
+      assert.equal((await readJson('read.json', undefined, true)).ok, true);
+      assert.equal(requests, 2);
+      requests = 0;
+      globalThis.fetch = async () => { requests++; return new Response('',{status:429}); };
+      assert.equal(await readJson('read.json', undefined, true), null);
+      assert.equal(requests, 1);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
     assert.deepEqual(stories.map(row => row.id), issue.frontPageIds);
     for (const story of stories) {
       const fake = {issues: {[issue.id]:{[story.id]:'old-event'}}};

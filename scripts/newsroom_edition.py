@@ -205,6 +205,14 @@ def retain_reviewed(prior, day, data, staging, stories, articles, review):
         review[sid] = {k:v for k,v in decision.items() if k != 'score'}
 
 
+def merge_readers(path, day, articles):
+    # Keep unrelated market-close and intraday readers when a morning correction is published.
+    earlier = read_json(path,{}) or {}
+    if earlier.get('date',day) != day:
+        raise ValueError('既有阅读稿与本轮刊期不符')
+    return {**earlier,'date':day,'articles':{**earlier.get('articles',{}),**articles}}
+
+
 def assemble(decisions, batch, day, folder, index, dates, old, prior, data, staging, apply):
     stories, articles, review = [], {}, {}
     if not decisions.get('stories'):
@@ -239,6 +247,9 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
                            'selectionAudit':[{'stage':'editor-reviewed','url':r['primarySourceUrl']} for r in stories]},packet)
     check_edition(edition)
     print(check_edition_payload(edition,articles,staging))
+    reading = data/'workbench/reading'
+    packets = {path:merge_readers(path,day,articles) for path in
+               (reading/f'{day}.json',reading/f'{day}-revision.json')}
     if not apply:
         return edition
     for picture_path in (staging/'media/news').glob('*'):
@@ -254,13 +265,12 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
     archive_save(archive)
     copy_file = data.parent.parent / 'data/editorial-copy.json'
     edits = json.loads(copy_file.read_bytes())
-    edits[day] = {'newsroom':packet}
+    edits[day] = {**edits.get(day,{}),'newsroom':packet}
     write_json(copy_file,edits)
     write_json(data/'issues'/f'{day}.json',edition)
     write_json(data/'editorial'/f'{day}.json',edition)
-    reading = data/'workbench/reading'
-    for suffix in ('','-revision'):
-        write_json(reading/f'{day}{suffix}.json',{'date':day,'articles':articles})
+    for path, contents in packets.items():
+        write_json(path,contents)
     write_json(data/'issues.json',[meta,*[m for m in index if m['id']!=day]])
     from daily_pipeline import init_db
     with init_db() as db:

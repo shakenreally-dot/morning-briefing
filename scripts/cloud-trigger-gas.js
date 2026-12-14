@@ -4,6 +4,8 @@
  * The project's regular trigger windows are evaluated in Asia/Shanghai.
  */
 
+// Cloud Dot now owns both jobs. Retain the old functions and trigger windows for rollback.
+const MB_LEGACY_DISPATCH_ENABLED = false;
 const MB_OWNER = 'shakenreally-dot';
 const MB_REPO = 'morning-briefing';
 const MB_WORKFLOW = 'daily-edition.yml';
@@ -14,6 +16,10 @@ const MB_COOLDOWN_MS = 30 * 60 * 1000;
 const MB_ACTIVE_RUNS = ['requested', 'waiting', 'pending', 'queued', 'in_progress'];
 
 function triggerMorningBriefing() {
+  if (!MB_LEGACY_DISPATCH_ENABLED) {
+    Logger.log('[skip] 日报已交由云端小噜采编，未请求 GitHub 旧工作流');
+    return;
+  }
   const now = new Date();
   const hour = Number(Utilities.formatDate(now, MB_TIME_ZONE, 'HH'));
   if (hour < 8 || hour >= 18) {
@@ -133,6 +139,10 @@ function mbFetchJson(url, headers = { 'Cache-Control': 'no-cache' }) {
 
 // The separate hourly time-driven trigger uses the same existing script permissions.
 function triggerIntradayBriefing() {
+  if (!MB_LEGACY_DISPATCH_ENABLED) {
+    Logger.log('[skip] 盘中采编已交由云端小噜，未请求 GitHub 旧工作流');
+    return;
+  }
   const now = new Date();
   const hour = Number(Utilities.formatDate(now, MB_TIME_ZONE, 'HH'));
   if (hour < 7 || hour > 22) return;
