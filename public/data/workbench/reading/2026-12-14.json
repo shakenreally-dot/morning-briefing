@@ -12722,6 +12722,214 @@
           "reason": "图为一位用户在通过智能穿戴产品了解自己的血糖情况。"
         }
       }
+    },
+    "af8b0b54693e8925": {
+      "bodyType": "licensed",
+      "editionLocalBody": true,
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+      "originalUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+      "byline": "新华社记者综合报道",
+      "publishedAt": "2026-12-14T15:29:36+08:00",
+      "licenseName": "新华社既定来源授权",
+      "licenseEvidenceUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+      "licenseEvidenceLocator": "原件页首来源、发稿时间及三张图说明；依据用户确认的既定来源约定",
+      "rightsReviewed": true,
+      "guide": "会宁5.8级地震后，国家地震灾害应急响应和国家自然灾害救助应急响应均提升至二级。财政部与应急管理部紧急拨付1.4亿元。截至14时，消防救援队伍已营救99人、疏散538人。新华社在震中记录了帐篷搭建和伤员转运。",
+      "guideSources": [
+        {
+          "name": "新华社",
+          "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+          "locator": "15:29:36 原稿，正文与三张配图"
+        },
+        {
+          "name": "应急管理部",
+          "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742579.shtml",
+          "locator": "国家地震灾害与自然灾害救助二级响应通报"
+        },
+        {
+          "name": "应急管理部",
+          "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742619.shtml",
+          "locator": "15:45 发稿，统计截至 14:00"
+        },
+        {
+          "name": "财政部、应急管理部",
+          "url": "https://zyhj.mof.gov.cn/gzdt/202612/t20261214_4006450.htm",
+          "locator": "1.4 亿元救灾资金拨付公告"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "12月14日5时13分，甘肃省白银市会宁县发生5.8级地震，震源深度10千米。截至14日13时，地震已致甘肃59人、宁夏2人遇难。此外，地震还造成了房屋倒塌、人员被困。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "新华社记者第一时间来到位于震中的会宁县老君坡镇，当地正在开展抗震救灾工作，救灾物资也已陆续运达，安置工作有序进行中。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "src": "./media/news/a836ca2e34811baa1746f85c.jpg",
+            "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_2ed081d60b8943a4a9892e7c5a26e498.JPG",
+            "alt": "12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+            "sourceUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+            "rightsLabel": "新华社既有来源协议授权",
+            "rightsUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+            "kind": "photo",
+            "caption": "12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+            "credit": "新华社记者 刘克英 摄",
+            "captionReviewed": true,
+            "sourceLocator": "原文图注：12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+            "rightsLocator": "原文图注：新华社记者 刘克英 摄",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "现场救援安置实图"
+            },
+            "imageUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_2ed081d60b8943a4a9892e7c5a26e498.JPG",
+            "width": 1024,
+            "height": 683,
+            "aspect": "landscape"
+          }
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "src": "./media/news/4b140b6fae411cb2374b8849.jpg",
+            "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_cea9c8d2492c4ac99541154d0bc3671e.JPG",
+            "alt": "12月14日，医护人员在甘肃省会宁县人民医院转移伤员。",
+            "sourceUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+            "rightsLabel": "新华社既有来源协议授权",
+            "rightsUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+            "kind": "photo",
+            "caption": "12月14日，医护人员在甘肃省会宁县人民医院转移伤员。",
+            "credit": "新华社记者 郎兵兵 摄",
+            "captionReviewed": true,
+            "sourceLocator": "原文图注：12月14日，医护人员在甘肃省会宁县人民医院转移伤员。",
+            "rightsLocator": "原文图注：新华社记者 郎兵兵 摄",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 1,
+              "placement": "small",
+              "reason": "现场救援安置实图"
+            },
+            "imageUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_cea9c8d2492c4ac99541154d0bc3671e.JPG",
+            "width": 1024,
+            "height": 683,
+            "aspect": "landscape"
+          }
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "src": "./media/news/8eec947d9808c39b280f6e95.jpg",
+            "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_59f4a7687213454b9ab9fd205073f41a.JPG",
+            "alt": "12月14日，一辆救护车驶出甘肃省会宁县人民医院。",
+            "sourceUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+            "rightsLabel": "新华社既有来源协议授权",
+            "rightsUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+            "kind": "photo",
+            "caption": "12月14日，一辆救护车驶出甘肃省会宁县人民医院。",
+            "credit": "新华社记者 郎兵兵 摄",
+            "captionReviewed": true,
+            "sourceLocator": "原文图注：12月14日，一辆救护车驶出甘肃省会宁县人民医院。",
+            "rightsLocator": "原文图注：新华社记者 郎兵兵 摄",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 1,
+              "placement": "small",
+              "reason": "现场救援安置实图"
+            },
+            "imageUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_59f4a7687213454b9ab9fd205073f41a.JPG",
+            "width": 1005,
+            "height": 670,
+            "aspect": "landscape"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "text": "综合新华社记者报道"
+        },
+        {
+          "kind": "paragraph",
+          "text": "新华社音视频部制作"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "12月14日5时13分，甘肃省白银市会宁县发生5.8级地震，震源深度10千米。截至14日13时，地震已致甘肃59人、宁夏2人遇难。此外，地震还造成了房屋倒塌、人员被困。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+              "locator": "15:29:36 原稿，正文与三张配图"
+            }
+          ]
+        },
+        {
+          "text": "新华社记者第一时间来到位于震中的会宁县老君坡镇，当地正在开展抗震救灾工作，救灾物资也已陆续运达，安置工作有序进行中。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+              "locator": "15:29:36 原稿，正文与三张配图"
+            }
+          ]
+        },
+        {
+          "text": "综合新华社记者报道",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+              "locator": "15:29:36 原稿，正文与三张配图"
+            }
+          ]
+        },
+        {
+          "text": "新华社音视频部制作",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+              "locator": "15:29:36 原稿，正文与三张配图"
+            }
+          ]
+        }
+      ],
+      "primaryMedia": {
+        "src": "./media/news/a836ca2e34811baa1746f85c.jpg",
+        "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_2ed081d60b8943a4a9892e7c5a26e498.JPG",
+        "alt": "12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+        "sourceUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+        "rightsLabel": "新华社既有来源协议授权",
+        "rightsUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+        "kind": "photo",
+        "caption": "12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+        "credit": "新华社记者 刘克英 摄",
+        "captionReviewed": true,
+        "sourceLocator": "原文图注：12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+        "rightsLocator": "原文图注：新华社记者 刘克英 摄",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "现场救援安置实图"
+        },
+        "imageUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_2ed081d60b8943a4a9892e7c5a26e498.JPG",
+        "width": 1024,
+        "height": 683,
+        "aspect": "landscape"
+      }
     }
   }
 }
