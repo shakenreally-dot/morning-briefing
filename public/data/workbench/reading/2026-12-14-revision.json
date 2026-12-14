@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-14",
+  "articles": {
+    "178d26fe04a9e9bc": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "bodyLanguage": "zh-CN",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
+      "originalUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
+      "sourceName": "印度商工部／印度新闻信息局",
+      "publishedAt": "2026-12-13T13:32:00+08:00",
+      "guideSources": [
+        {
+          "name": "印度商工部／印度新闻信息局",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
+          "locator": "12 月 13 日 11:02 印度标准时间发布，正文第七段列明 97.77%、97.16% 和 84%",
+          "publishedAt": "2026-12-13T13:32:00+08:00"
+        }
+      ],
+      "paragraphs": [],
+      "rightsReviewed": true,
+      "readingKind": "中文导读与原文入口",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable",
+      "guide": "加拿大拟取消关税的税目覆盖 99.64% 的相关贸易额，印度拟给予优惠准入的税目覆盖 96.6% 的相关贸易额。印度商工部列出的受益行业包括纺织、皮革、珠宝和汽车零部件。协定也涉及服务业准入，并保留双方各自的乳业、农业或供应管理安排。",
+      "byline": "Abhishek Dayal／Shabbir Azad／Ishita Biswas",
+      "fullTextReason": "印度新闻信息局允许署名准确转载自有材料，公告全文的中文翻译许可尚未明确。此处刊登中文导读及获准使用的印度总理办公室现场照片。",
+      "primaryArticleId": "source-044f732f30fae46b53a6",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-14-cepa-pib-223132.jpg",
+        "imageUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/H20261213223132.JPG",
+        "sourceUrl": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236222&lang=1&reg=3",
+        "sourceLocator": "印度新闻信息局官方相册 236222，照片 223132。",
+        "caption": "印度总理莫迪与加拿大总理卡尼在渥太华出席文件交换与联合讲话活动。",
+        "alt": "莫迪和卡尼在印度与加拿大国旗前握手。",
+        "credit": "印度总理办公室／印度新闻信息局（PIB）",
+        "rightsUrl": "https://www.pib.gov.in/ContentPage.aspx?lang=2&menuid=19&reg=48",
+        "rightsLabel": "印度新闻信息局版权政策 · 署名复用",
+        "rightsLocator": "第 2 节允许准确转载站内自有材料并注明来源。相册标注印度总理办公室，未标第三方权利。原图未经裁切。",
+        "width": 2200,
+        "height": 1514,
+        "aspect": "landscape",
+        "captionReviewed": true,
+        "matchedHeadline": "印度公布加印贸易协定税目细节，加拿大拟对 97.77% 税目取消关税",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 1,
+          "quality": 2,
+          "placement": "small",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      },
+      "notice": "印度新闻信息局允许署名准确转载自有材料，公告全文的中文翻译许可尚未明确。此处刊登中文导读及获准使用的印度总理办公室现场照片。"
+    },
+    "277e05efeacd689e": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "bodyLanguage": "zh-CN",
+      "sourceUrl": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+      "originalUrl": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+      "sourceName": "The Decoder／Matthias Bastian",
+      "publishedAt": "2026-12-13T19:22:52+08:00",
+      "guideSources": [
+        {
+          "name": "The Decoder／Matthias Bastian",
+          "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+          "locator": "原始报道与对 Saha、Sutherland 的引述",
+          "publishedAt": "2026-12-13T19:22:52+08:00"
+        }
+      ],
+      "paragraphs": [],
+      "rightsReviewed": true,
+      "readingKind": "中文导读与原文入口",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable",
+      "guide": "OpenAI 发布 12 篇数学论文，其中约 150 页的扩展黎曼猜想证明被数学教授 Abhishek Saha 评价为依赖 AI 生成的另两篇论文、不同于人类数论传统的全新理论。",
+      "reason": "原文同时呈现了数学家对 OpenAI 证明风格的质疑与 Lean 形式化验证结果，可帮助读者理解 AI 数学证明的可信度争议。",
+      "byline": "Matthias Bastian",
+      "detailUrl": "https://aihot.news/items/x0elp4jpmq1w5lgk4dchajgeh",
+      "bodyProvider": "aihot",
+      "fullTextReason": "AIHOT 原详情有中文译文和配图。The Decoder 原文及配图的本站再使用许可尚未核实，可打开原文、原图或 AIHOT 中文译文。",
+      "aihotPage": {
+        "title": "数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境",
+        "byline": "Matthias Bastian",
+        "publishedAt": "2026-12-13T19:22:52+08:00",
+        "publicationText": "2026-12-13 19:22",
+        "source": {
+          "name": "The Decoder：AI News",
+          "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/"
+        },
+        "sections": [
+          {
+            "kind": "subtitle",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "Math professor calls OpenAI’s new extended Riemann hypothesis proof “a psychedelic dream conjured up by a superhuman AI”"
+              }
+            ]
+          },
+          {
+            "kind": "guide",
+            "heading": "AI 导读",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "OpenAI 发布 12 篇数学论文，其中约 150 页的扩展黎曼猜想证明被数学教授 Abhishek Saha 评价为依赖 AI 生成的另两篇论文、不同于人类数论传统的全新理论。"
+              }
+            ]
+          },
+          {
+            "kind": "reason",
+            "heading": "推荐理由",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "text": "原文同时呈现了数学家对 OpenAI 证明风格的质疑与 Lean 形式化验证结果，可帮助读者理解 AI 数学证明的可信度争议。"
+              }
+            ]
+          },
+          {
+            "kind": "source",
+            "blocks": [
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "text": "在 AIHOT 阅读中文译文与配图",
+                    "url": "https://aihot.news/items/x0elp4jpmq1w5lgk4dchajgeh"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "text": "打开 The Decoder 英文原文",
+                    "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "text": "打开报道原图（署名 OpenAI）",
+                    "url": "https://the-decoder.com/wp-content/uploads/2026/09/openai_math_solutions.png"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "text": "打开 OpenAI 原始发布",
+                    "url": "https://github.com/openai/math/commit/0a7d702ba75d"
+                  }
+                ]
+              },
+              {
+                "kind": "paragraph",
+                "inline": [
+                  {
+                    "tag": "a",
+                    "text": "打开 MIT 独立验证日志",
+                    "url": "https://math.mit.edu/~drew/erh/"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "primaryArticleId": "source-dd0b47c8dd34b29a307d",
+      "notice": "AIHOT 原详情有中文译文和配图。The Decoder 原文及配图的本站再使用许可尚未核实，可打开原文、原图或 AIHOT 中文译文。"
+    },
+    "6ec18e42f46764b9": {
+      "bodyType": "brief",
+      "method": "editor-reviewed",
+      "bodyLanguage": "zh-CN",
+      "sourceUrl": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
+      "originalUrl": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
+      "sourceName": "路透社／Andrea Shalal、Francesco Guarascio",
+      "publishedAt": "2026-12-13T23:57:34+08:00",
+      "guideSources": [
+        {
+          "name": "路透社／Andrea Shalal、Francesco Guarascio",
+          "url": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
+          "locator": "报道称越南拟取消美国工业品和近乎所有美国农产品关税",
+          "publishedAt": "2026-12-13T23:57:34+08:00"
+        }
+      ],
+      "paragraphs": [],
+      "rightsReviewed": true,
+      "readingKind": "中文导读与原文入口",
+      "sourceLinkOnly": true,
+      "fullTextStatus": "unavailable",
+      "guide": "格里尔在《Fox News Sunday》节目中披露了越南一侧拟开放的商品范围。白宫此前称，两国领导人计划在迈阿密 G20 峰会期间签署协议。美国对越南商品的最终税率和相关承诺的实施时间仍待公布。",
+      "byline": "Andrea Shalal／Francesco Guarascio",
+      "fullTextReason": "路透报道全文与署名资料照未获本站转载许可。原报道照片由 Maxim Shemetov／路透社拍摄，为 11 月 18 日深圳 APEC 资料照。采访片段可从 Fox News Sunday 播放入口打开。",
+      "originalMediaLinks": [
+        {
+          "name": "路透原图｜Maxim Shemetov",
+          "url": "https://www.reuters.com/resizer/v2/ZP2KZOXX4VPXFBGE7RXLGFYDLQ.jpg?auth=5a836cf2be602a570ca43ba9bbfb14d7507f3f609eb9eeaec401e135d52d0398&quality=80&width=1920",
+          "locator": "11 月 18 日深圳 APEC 欢迎晚宴，非这次访谈画面"
+        },
+        {
+          "name": "Fox News Sunday｜格里尔访谈播放入口",
+          "url": "https://www.yahoo.com/news/videos/us-trade-rep-previews-g20-160617412.html",
+          "locator": "福克斯新闻提供的访谈视频"
+        }
+      ],
+      "primaryArticleId": "source-d383e58ee30ab284c34a",
+      "notice": "路透报道全文与署名资料照未获本站转载许可。原报道照片由 Maxim Shemetov／路透社拍摄，为 11 月 18 日深圳 APEC 资料照。采访片段可从 Fox News Sunday 播放入口打开。"
+    }
+  }
+}
