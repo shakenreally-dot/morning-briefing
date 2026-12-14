@@ -1,0 +1,110 @@
+{
+  "id": "aihot-0cf0f02a-0464-43db-b253-ed1878937b74",
+  "overview": "Thinking Machines Lab 在推出 Inkling 2 Mini 后，公开了用于后训练之前的基础检查点 Inkling 2 Mini Base。团队称这次发布用于支持模型行为和对齐研究。\n\n公司在公告中提供 Hugging Face 权重及 Tinker 入口。Apache 2.0 授权适用于公告所指权重。",
+  "reports": [
+    {
+      "articleId": "aihot-item-cbntyjcnhbjj5174qxir719by",
+      "fullTextStatus": "unavailable",
+      "id": "cbntyjcnhbjj5174qxir719by",
+      "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "Thinking Machines Lab：News（网页）",
+      "sourceUrl": "https://aihot.news/items/cbntyjcnhbjj5174qxir719by",
+      "summary": "公司在公告中提供 Hugging Face 权重及 Tinker 入口。Apache 2.0 授权适用于公告所指权重。",
+      "title": "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型"
+    },
+    {
+      "articleId": "aihot-item-y7nk77dxae51qwi826gpmvbho",
+      "fullTextStatus": "unavailable",
+      "id": "y7nk77dxae51qwi826gpmvbho",
+      "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "publishedAt": "2026-11-20T07:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "Thinking Machines Lab：News（网页）",
+      "sourceUrl": "https://aihot.news/items/y7nk77dxae51qwi826gpmvbho",
+      "summary": "Thinking Machines Lab 在推出 Inkling 2 Mini 后，公开了用于后训练之前的基础检查点 Inkling 2 Mini Base。团队称这次发布用于支持模型行为和对齐研究。",
+      "title": "Thinking Machines Lab 发布可跑在笔记本上的开源权重模型 Inkling 2 Mini"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/0cf0f02a-0464-43db-b253-ed1878937b74",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "cbntyjcnhbjj5174qxir719by",
+        "firstReportAt": "2026-12-11T07:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "cbntyjcnhbjj5174qxir719by",
+          "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+          "publishedAt": "2026-12-11T07:00:00.000Z",
+          "source": {
+            "name": "Thinking Machines Lab：News（网页）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "公司在公告中提供 Hugging Face 权重及 Tinker 入口。Apache 2.0 授权适用于公告所指权重。",
+          "title": "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型"
+        },
+        "title": "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型"
+      },
+      {
+        "factId": "y7nk77dxae51qwi826gpmvbho",
+        "firstReportAt": "2026-11-20T07:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "y7nk77dxae51qwi826gpmvbho",
+          "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini/",
+          "publishedAt": "2026-11-20T07:00:00.000Z",
+          "source": {
+            "name": "Thinking Machines Lab：News（网页）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Thinking Machines Lab 在推出 Inkling 2 Mini 后，公开了用于后训练之前的基础检查点 Inkling 2 Mini Base。团队称这次发布用于支持模型行为和对齐研究。",
+          "title": "Thinking Machines Lab 发布可跑在笔记本上的开源权重模型 Inkling 2 Mini"
+        },
+        "title": "Thinking Machines Lab 发布可跑在笔记本上的开源权重模型 Inkling 2 Mini"
+      }
+    ],
+    "digest": "Thinking Machines Lab 在推出 Inkling 2 Mini 后，公开了用于后训练之前的基础检查点 Inkling 2 Mini Base。团队称这次发布用于支持模型行为和对齐研究。\n\n公司在公告中提供 Hugging Face 权重及 Tinker 入口。Apache 2.0 授权适用于公告所指权重。",
+    "firstReportAt": "2026-11-19T16:00:00.000Z",
+    "heat": [],
+    "latest": "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型",
+    "latestAt": "2026-12-12T00:56:45.000Z",
+    "latestReport": {
+      "id": "cbntyjcnhbjj5174qxir719by"
+    },
+    "officialReports": [],
+    "publicId": "0cf0f02a-0464-43db-b253-ed1878937b74",
+    "related": [],
+    "reportCount": 39,
+    "sourceCount": 15,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "cbntyjcnhbjj5174qxir719by",
+        "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+        "publishedAt": "2026-12-11T07:00:00.000Z",
+        "source": {
+          "name": "Thinking Machines Lab：News（网页）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "公司在公告中提供 Hugging Face 权重及 Tinker 入口。Apache 2.0 授权适用于公告所指权重。",
+        "title": "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型"
+      },
+      {
+        "id": "y7nk77dxae51qwi826gpmvbho",
+        "originalUrl": "https://thinkingmachines.ai/news/inkling-2-mini/",
+        "publishedAt": "2026-11-20T07:00:00.000Z",
+        "source": {
+          "name": "Thinking Machines Lab：News（网页）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Thinking Machines Lab 在推出 Inkling 2 Mini 后，公开了用于后训练之前的基础检查点 Inkling 2 Mini Base。团队称这次发布用于支持模型行为和对齐研究。",
+        "title": "Thinking Machines Lab 发布可跑在笔记本上的开源权重模型 Inkling 2 Mini"
+      }
+    ],
+    "title": "Thinking Machines 开源循环模型 Inkling 2 Mini",
+    "topics": []
+  },
+  "title": "Thinking Machines 开源循环模型 Inkling 2 Mini"
+}

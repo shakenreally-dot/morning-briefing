@@ -1,0 +1,200 @@
+"""Offline checks on the exact files a reader opens. Never downloads a publisher page."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import re
+
+from daily_reading import good_url, valid_article
+from news_photos import source_photo
+from workbench_features import url_key
+
+MIN_STORIES = 10
+MIN_COVERS = 3
+
+
+def digest(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                                     separators=(',', ':')).encode()).hexdigest()
+
+
+def image_type(raw):
+    if raw.startswith(b'\xff\xd8\xff') and raw.rstrip().endswith(b'\xff\xd9'):
+        return 'jpg'
+    if raw.startswith(b'\x89PNG\r\n\x1a\n') and b'IEND' in raw[-24:]:
+        return 'png'
+    if raw[:6] in (b'GIF89a', b'GIF87a') and raw.endswith(b';'):
+        return 'gif'
+    if raw.startswith(b'RIFF') and raw[8:12] == b'WEBP' and int.from_bytes(raw[4:8], 'little') + 8 <= len(raw):
+        return 'webp'
+    raise ValueError('未识别或截断的图片')
+
+
+def image_file(public, src):
+    if not re.fullmatch(r'\./media/news/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|gif)', src or ''):
+        raise ValueError(f'正文图片尚未归档 {src}')
+    path = public / src
+    if not path.is_file() or path.is_symlink() or path.stat().st_size < 1024:
+        raise ValueError(f'缺少有效图片 {src}')
+    kind = image_type(path.read_bytes())
+    if kind != path.suffix[1:].replace('jpeg', 'jpg'):
+        raise ValueError(f'图片扩展名与内容不一致 {src}')
+    return path
+
+
+def visible_text(blocks):
+    return ''.join(str(b.get('text') or '') + ''.join(map(str, b.get('items') or []))
+                   for b in blocks if b.get('kind') in {'paragraph', 'quote', 'list'}).strip()
+
+
+def verify_article(story, article):
+    sid = story['id']
+    authority = story['authority']['url']
+    blocks = article.get('bodyBlocks') or []
+    if not (story.get('useEditionReader') and article.get('editionLocalBody') is True
+            and article.get('fullTextStatus') == 'complete' and not article.get('sourceLinkOnly')
+            and article.get('rightsReviewed') is True and article.get('bodyType') == 'licensed'
+            and article.get('sourceUrl') == article.get('originalUrl') == authority
+            and article.get('bodyLanguage') in ('zh', 'zh-CN') and valid_article(article)):
+        raise ValueError(f'{sid} 正刊须直达本期已核实的来源全文')
+    text = visible_text(blocks)
+    signed = article.get('verification') or {}
+    original = article.get('originalBodyBlocks') or blocks
+    if (not signed.get('lastText') or signed['lastText'] != visible_text(original)[-40:]
+            or signed.get('sourceDigest') != digest(original)
+            or signed.get('publishedDigest') != digest(blocks) or not signed.get('locator')
+            or not good_url(signed.get('sourcePage'))):
+        raise ValueError(f'{sid} 正文与核验记录或文末不符')
+    compact = lambda s: re.sub(r'\W+', '', s)
+    if (compact(text) in (compact(story['summary']), compact(article['guide']))
+            or not re.search(r'[\u3400-\u9fff]', text)
+            or (len(text) < 200 and not (len(text) >= 40 and any(
+                b.get('kind') == 'table' and len(b.get('rows', [])) >= 2 for b in blocks)))):
+        raise ValueError(f'{sid} 疑似导读、单句或空正文')
+    public_translation = (article.get('upstreamTranslation') == signed['sourcePage'] and
+                          re.fullmatch(r'https://aihot\.news/items/[\w-]+', signed['sourcePage']))
+    if article.get('translationByline') and not public_translation:
+        if not article.get('originalBodyBlocks') or [b.get('kind') for b in original] != [b.get('kind') for b in blocks]:
+            raise ValueError(f'{sid} 缺少原文对照或译文段落不完整')
+        for src, zh in zip(original,blocks):
+            if (len(re.findall('[a-zA-Z]+',src.get('text',''))) >= 9 and src['kind'] in ('paragraph','quote')
+                    and not re.search(r'[\u3400-\u9fff]',zh.get('text',''))):
+                raise ValueError(f'{sid} 有整段英文尚未翻译')
+    if article.get('aihotPage') and not any(
+            s.get('kind') == 'body' and s.get('blocks') == blocks
+            for s in article['aihotPage'].get('sections', [])):
+        raise ValueError(f'{sid} AIHOT 阅读入口没有呈现已核验的正文')
+    return digest(compact(text))
+
+
+def check_edition_payload(edition, articles, public):
+    front = edition['frontPageIds']
+    if len(set(front)) < MIN_STORIES or len(front) != len(set(front)):
+        raise ValueError(f'正刊至少 {MIN_STORIES} 个不同事件，当前 {len(set(front))} 个')
+    stories = {s['id']: s for s in edition['events']}
+    fingerprints, urls, identities, covers, images = set(), set(), set(), set(), set()
+    for rank, sid in enumerate(front, 1):
+        story, article = stories[sid], articles[sid]
+        key = url_key(story['authority']['url'])
+        event = story.get('eventId') or sid
+        review = story.get('editionReview') or {}
+        if (story.get('section') == 'A3' or review.get('role') != 'front' or review.get('score', 0) < 65
+                or review.get('factors', {}).get('evidence', 0) < 4 or not review.get('reason')
+                or story.get('frontPageRank') != rank or len(story.get('summary', '').strip()) < 40):
+            raise ValueError(f'{sid} 缺少编审依据、重点摘要或主版排序')
+        fingerprint = verify_article(story, article)
+        if fingerprint in fingerprints or key in urls or event in identities:
+            raise ValueError(f'{sid} 与已有新闻重复')
+        fingerprints.add(fingerprint)
+        urls.add(key)
+        identities.add(event)
+        cover = story.get('media')
+        if rank == 1 and not cover:
+            raise ValueError('头条需要可用的来源配图')
+        if cover:
+            if (not source_photo(story, cover) or article.get('primaryMedia') != cover
+                    or not cover.get('rightsLabel') or not good_url(cover.get('rightsUrl'))
+                    or (cover.get('editorialValue') or {}).get('placement') not in {'small', 'large'}):
+                raise ValueError(f'{sid} 封面来源、说明或详情图不一致')
+            covers.add(cover['src'])
+            images.add(image_file(public, cover['src']))
+        for block in article['bodyBlocks']:
+            if block.get('kind') == 'image':
+                photo = block['photo']
+                if not photo.get('credit') or not good_url(photo.get('sourceUrl')) or not good_url(photo.get('imageUrl')):
+                    raise ValueError(f'{sid} 缺少正文图片署名或原图出处')
+                images.add(image_file(public, photo.get('src')))
+                if not cover:
+                    raise ValueError(f'{sid} 原文有图，请为卡片选择合适刊图')
+    if len(covers) < MIN_COVERS:
+        raise ValueError(f'封面不足 {MIN_COVERS} 张，请补采图文报道')
+    return {'date': edition['date'], 'front': len(front), 'full': len(fingerprints),
+            'illustrated': len(covers), 'images': len(images)}
+
+
+def check_release(data: Path, day: str, *, archive_only=False):
+    def load(path):
+        return json.loads((data / path).read_bytes())
+    edition = load(f'editorial/{day}.json')
+    reading = load(f'workbench/reading/{day}-revision.json')
+    if edition['date'] != day or reading['date'] != day:
+        raise ValueError('当期刊号与正文归档不匹配')
+    result = check_edition_payload(edition, reading['articles'], data.parent)
+    raw = load('workbench/features.json')
+    if archive_only:
+        from source_articles import archive_load
+        archive = archive_load(data.parent.parent/'data/source-articles.json.gz')
+        snapshot = raw
+    else:
+        snapshot = load('workbench/feature-cards.json')
+        if snapshot.get('sync') != raw.get('sync') or snapshot.get('hotEvents') != raw.get('hotEvents'):
+            raise ValueError('首页数据与采集快照不同步')
+    ranked = snapshot.get('hotEvents', [])
+    if ([x.get('hotRank') for x in ranked] != list(range(1, 11)) or len({x['id'] for x in ranked}) != 10):
+        raise ValueError('精选应归档完整且不重复的官方十榜')
+    index = {item['id']: item for item in snapshot['events']}
+    if any(x['id'] not in index or index[x['id']].get('hotRank') != x['hotRank']
+           or index[x['id']]['title'] != x['title'] for x in ranked):
+        raise ValueError('排行榜与精选详情快照不同步')
+    synced = snapshot.get('sync') or {}
+    if not synced.get('selected') or not synced.get('checkedAt') or synced.get('ranked') != [x['id'] for x in ranked]:
+        raise ValueError('缺少同期热点与时间轴收录清单')
+    for sid in synced['selected']:
+        card = index.get(sid) or {}
+        if card.get('format') != 'article' or not card.get('timelineAt') or not card.get('sourceUrl'):
+            raise ValueError(f'时间轴丢失 {sid}')
+    choices = synced.get('primary') or {}
+    if set(choices) != set(synced['ranked']):
+        raise ValueError('热点榜有缺失的正文，请按 featured-review.json 补采后重新构建')
+    if len(synced['selected'])!=len(set(synced['selected'])):
+        raise ValueError('精选时间轴存在重复')
+    for key in [*synced['selected'],*choices.values()]:
+        if not re.fullmatch(r'aihot-item-[a-zA-Z0-9_-]{1,80}',key or ''):
+            raise ValueError(f'无效的阅读入口 {key}')
+        article = archive.get(key,{}) if archive_only else load(f'workbench/feature-details/{key}.json')
+        if (article.get('id')!=key or article.get('fullTextStatus')!='complete' or not article.get('bodyBlocks')
+                or not article.get('sourceName') or not good_url(article.get('originalUrl'))
+                or article.get('sourceLinkOnly') or article.get('readerWithdrawn')):
+            raise ValueError(f'{key} 缺少可直接阅读的精选正文')
+        if key in synced['selected']:
+            card = index[key]
+            if (card.get('sourceUrl')!=article.get('sourceUrl') or card.get('readerWithdrawn') or
+                    card.get('readerSourceVersion')!=article.get('readerSourceVersion')
+                    or (not archive_only and not (card.get('hasReaderFile') and card.get('fullTextStatus')=='complete'))):
+                raise ValueError(f'{key} 时间轴与阅读版本不一致')
+        from cloud_media import photos
+        for photo in photos(article):
+            if photo.get('src','').startswith('./media/'):
+                image_file(data.parent,photo['src'])
+    if not archive_only:
+        for key,primary in choices.items():
+            if not re.fullmatch(r'aihot-[a-zA-Z0-9_-]+',key):
+                raise ValueError('无效的热点链接')
+            event = load(f'workbench/events/{key}.json')
+            if (event.get('primaryArticleId')!=primary or
+                    primary not in {r.get('articleId') for r in event.get('reports',[])}):
+                raise ValueError(f'{key} 未直达本事件主稿')
+    result.update(hot=len(choices),selected=len(synced['selected']))
+    print('出刊核对', json.dumps(result, ensure_ascii=False))
+    return result

@@ -10,6 +10,7 @@ interface BriefingMastheadProps {
   activeView: 'paper' | 'archive';
   readCount: number;
   displayStoryCount?: number;
+  compact?: boolean;
   savedCount: number;
   onSelectIssue: (id: string) => void;
   onOpenArchive: () => void;
@@ -25,6 +26,7 @@ export function BriefingMasthead({
   activeView,
   readCount,
   displayStoryCount,
+  compact = false,
   savedCount,
   onSelectIssue,
   onOpenArchive,
@@ -115,7 +117,16 @@ export function BriefingMasthead({
             <span className="text-[var(--rule-strong)]" aria-hidden="true">
               |
             </span>
-            <span>每日北京时间 10:00 首轮采集</span>
+            {compact ? (
+              <button type="button" onClick={onBackToPaper} className="hover:text-[var(--accent-coral-deep)]">
+                晨间简报 · {issue.date}
+              </button>
+            ) : <span>每日北京时间 10:00 首轮采集</span>}
+            {issue.revisedAt && (
+              <span className="font-semibold text-[var(--accent-coral-deep)]">
+                {issue.revisedAt.slice(11, 16)} 增订
+              </span>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
@@ -191,8 +202,9 @@ export function BriefingMasthead({
           </div>
         </div>
 
+        {!compact && <>
         {/* Classic 3-Column Broadsheet Nameplate: Left Ear | Centered Songti Title | Top-Right Month Calendar Ear */}
-        <div className="grid grid-cols-1 items-center gap-4 py-5 sm:py-6 md:grid-cols-[216px_minmax(0,1fr)_224px] lg:grid-cols-[232px_minmax(0,1fr)_238px]">
+        <div className="grid grid-cols-1 items-center gap-4 py-3 sm:py-6 md:grid-cols-[216px_minmax(0,1fr)_224px] lg:grid-cols-[232px_minmax(0,1fr)_238px]">
           {/* Left Ear Box */}
           <div className="hidden h-full flex-col justify-between border border-[var(--rule-hairline)] bg-[var(--paper-soft)]/70 px-3.5 py-3 text-[12px] leading-snug md:flex">
             <div>
@@ -217,10 +229,10 @@ export function BriefingMasthead({
 
           {/* Center Classic Songti Nameplate */}
           <div className="text-center">
-            <div className="font-display text-[11px] tracking-[0.28em] uppercase text-[var(--ink-muted)]">
+            <div className="font-display hidden sm:block text-[11px] tracking-[0.28em] uppercase text-[var(--ink-muted)]">
               THE MORNING BRIEFING · GLOBAL EDITION
             </div>
-            <h1 className="font-serif-headline mt-1.5 text-[2.45rem] font-medium leading-[1.08] tracking-[0.12em] text-[var(--ink-primary)] sm:text-[3.3rem] lg:text-[3.85rem]">
+            <h1 className="font-serif-headline sm:mt-1.5 text-[2.1rem] font-medium leading-[1.08] tracking-[0.12em] text-[var(--ink-primary)] sm:text-[3.3rem] lg:text-[3.85rem]">
               <button
                 type="button"
                 onClick={onBackToPaper}
@@ -229,7 +241,7 @@ export function BriefingMasthead({
                 晨间简报
               </button>
             </h1>
-            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] text-[var(--ink-strong)]">
+            <div className="mt-1 sm:mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] text-[var(--ink-strong)]">
               <span className="font-medium">{formatMastheadDate(issue.date)}</span>
               {issue.preview && (
                 <span className="font-ui border border-[var(--accent-coral)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--accent-coral-deep)]">
@@ -264,11 +276,12 @@ export function BriefingMasthead({
         <div className="rule-double-heavy" />
         <div className="font-ui flex flex-wrap items-center justify-between gap-2 py-2 text-[11.5px] text-[var(--ink-muted)]">
           <span>{formatCoverageWindow(issue.since, issue.cutoff)}</span>
-          <span className="text-[var(--ink-soft)]">
+          <span className="hidden sm:inline text-[var(--ink-soft)]">
             {issue.issueNumber}
           </span>
         </div>
         <div className="rule-double-light" />
+        </>}
       </header>
     </>
   );

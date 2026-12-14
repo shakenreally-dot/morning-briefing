@@ -1,0 +1,74 @@
+{
+  "id": "aihot-6a72d20d-99ac-416b-b9e4-1b0803ce359b",
+  "overview": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+  "reports": [
+    {
+      "articleId": "aihot-item-til6k9p56ewo9v4qp0bqowk4r",
+      "fullTextStatus": "unavailable",
+      "id": "til6k9p56ewo9v4qp0bqowk4r",
+      "originalUrl": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "Claude：Blog（网页）",
+      "sourceUrl": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r",
+      "summary": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+      "title": "Anthropic 面向防守团队发布 AI 安全指南"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/6a72d20d-99ac-416b-b9e4-1b0803ce359b",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fJ5I2uGi-AlM",
+        "firstReportAt": "2026-12-11T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-11T17:35:02.504Z",
+          "id": "til6k9p56ewo9v4qp0bqowk4r",
+          "originalUrl": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition",
+          "publishedAt": "2026-12-11T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "name": "Claude：Blog（网页）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+          "title": "Anthropic 面向防守团队发布 AI 安全指南"
+        },
+        "title": "Anthropic 面向防守团队发布 AI 安全指南"
+      }
+    ],
+    "digest": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+    "firstReportAt": "2026-12-11T00:00:00.000Z",
+    "heat": [],
+    "latest": "Anthropic 面向防守团队发布 AI 安全指南",
+    "latestAt": "2026-12-11T00:00:00.000Z",
+    "latestReport": {
+      "id": "til6k9p56ewo9v4qp0bqowk4r"
+    },
+    "officialReports": [],
+    "publicId": "6a72d20d-99ac-416b-b9e4-1b0803ce359b",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "timeline": [
+      {
+        "discoveredAt": "2026-12-11T17:35:02.504Z",
+        "id": "til6k9p56ewo9v4qp0bqowk4r",
+        "originalUrl": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition",
+        "publishedAt": "2026-12-11T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "name": "Claude：Blog（网页）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Anthropic 的首篇指南建议优先减少互联网暴露面，为面向互联网系统的严重漏洞尽快打补丁，启用抗钓鱼认证，收紧长期权限，并完善终端监控与日志分析。",
+        "title": "Anthropic 面向防守团队发布 AI 安全指南"
+      }
+    ],
+    "title": "Anthropic 面向防御者发布 AI 转型安全指南系列首篇",
+    "topics": []
+  },
+  "title": "Anthropic 面向防御者发布 AI 转型安全指南系列首篇"
+}

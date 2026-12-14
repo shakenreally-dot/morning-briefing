@@ -151,11 +151,12 @@ def impact_key(story):
 
 
 def front_page_ids(stories):
-    """Select up to ten distinct news stories, in existing desk value order."""
+    """Preserve the scored front page. Only an unreviewed draft defaults to ten."""
     from event_editor import match_story
 
     ranked = sorted(stories, key=lambda story: story['id'])
-    if any(story.get("editionReview") for story in ranked):
+    reviewed = any(story.get("editionReview") for story in ranked)
+    if reviewed:
         ranked = [story for story in ranked if (story.get("editionReview") or {}).get("role") == "front"]
         ranked.sort(key=lambda story: story["editionReview"]["score"], reverse=True)
     else:
@@ -169,7 +170,7 @@ def front_page_ids(stories):
             continue
         selected.append(story)
         identities.update(keys)
-        if len(selected) == 10:
+        if not reviewed and len(selected) == 10:
             break
     return [story['id'] for story in selected]
 

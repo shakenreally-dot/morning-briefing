@@ -1,0 +1,42 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-10",
+      "kind": "development",
+      "locator": "国家天文台研究公告；12:55:07 已见公开报道",
+      "text": "当日公开报道：中国团队用三维尘埃图追溯银河系拉德克利夫波起源",
+      "url": "https://nao.cas.cn/news/gd/202612/t20261210_8323550.html"
+    }
+  ],
+  "id": "briefing-article-68e1bd1904d35154",
+  "overview": "国家天文台、北京师范大学等机构的研究团队利用郭守敬望远镜和盖亚空间望远镜的巡天数据，重建银河系三维尘埃消光图，在太阳邻域识别出30个突破银盘的开放超泡。团队结合年轻星团的运动回溯，认为此前观测到的拉德克利夫波来自多个超泡在视线上的叠加，波状外形由它们不同的开口方向共同形成。研究发表于《自然》。",
+  "reports": [
+    {
+      "articleId": "source-68e1bd1904d35154a725",
+      "id": "source-68e1bd1904d35154a725",
+      "publishedAt": "2026-12-10T04:55:07Z",
+      "sourceName": "中国科学院国家天文台",
+      "sourceUrl": "https://nao.cas.cn/news/gd/202612/t20261210_8323550.html",
+      "summary": "国家天文台研究公告；12:55:07 已见公开报道",
+      "title": "中国团队用三维尘埃图追溯银河系拉德克利夫波起源"
+    },
+    {
+      "articleId": "source-070c9162c007aef36127",
+      "id": "source-070c9162c007aef36127",
+      "sourceName": "Nature · 王涛、苑海波等",
+      "sourceUrl": "https://www.nature.com/articles/s41586-026-11364-z",
+      "summary": "摘要、图3与作者信息",
+      "title": "Nature · 王涛、苑海波等 · 相关报道"
+    },
+    {
+      "articleId": "source-4e1da39ac0e3901f6e76",
+      "id": "source-4e1da39ac0e3901f6e76",
+      "sourceName": "新浪财经 7×24",
+      "sourceUrl": "https://finance.sina.com.cn/7x24/",
+      "summary": "12:55:07 公开报道；报道时间不作为论文首发时刻",
+      "title": "新浪财经 7×24 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://nao.cas.cn/news/gd/202612/t20261210_8323550.html",
+  "title": "中国团队用三维尘埃图追溯银河系拉德克利夫波起源"
+}

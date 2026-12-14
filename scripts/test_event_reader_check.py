@@ -108,7 +108,9 @@ class DailyReaderCheckTest(unittest.TestCase):
             original_files = {p: (data / p).read_bytes() for p in (topic_path, prior_path, current_path)}
             project_daily_readers(data, dates={current})
             self.assertEqual(original_files, {p: (data / p).read_bytes() for p in original_files})
-            self.assertEqual(verify(data, date=prior, require_daily_fulltext=True)["pending"], 0)
+            self.assertEqual(verify(data, date=prior)["pending"], 0)
+            with self.assertRaisesRegex(ValueError, '只有导读'):
+                verify(data, date=prior, require_daily_fulltext=True)
             published = verify(data, date=current, require_daily_fulltext=True)
             original_report = {
                 k: v for k, v in licensed.items() if k not in {

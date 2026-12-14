@@ -1,0 +1,58 @@
+{
+  "id": "briefing-article-a0a6cbbd6e692862",
+  "overview": "加拿大总理卡尼与印度总理莫迪当地时间 12 月 12 日在渥太华宣布完成《全面经济伙伴关系协定》谈判。两国经过七轮磋商，目标是在 2027 年签署。加拿大总理办公室说，协定全面实施后将取消或降低超过 95% 双边贸易涉及的关税和非关税壁垒。",
+  "primaryMedia": {
+    "alt": "印度总理莫迪和加拿大总理卡尼在渥太华国会山握手。",
+    "aspect": "portrait",
+    "caption": "当地时间 12 月 12 日，加拿大总理卡尼（右）在渥太华国会山西楼迎接印度总理莫迪。",
+    "captionReviewed": true,
+    "credit": "印度总理办公室／印度新闻信息局（PIB）",
+    "editorialValue": {
+      "information": 2,
+      "placement": "large",
+      "quality": 2,
+      "reason": "双方宣布谈判完成当日，同一次渥太华访问的官方现场原图。",
+      "relevance": 2
+    },
+    "height": 2500,
+    "imageUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/H20261213223114.JPG",
+    "kind": "photo",
+    "matchedHeadline": "加拿大与印度完成全面经济伙伴关系协定谈判",
+    "rightsLabel": "印度新闻信息局版权政策 · 署名复用",
+    "rightsLocator": "第 2 节 Copyright Policy 允许准确转载站内自有材料并注明来源。相册标注为印度总理办公室，未列第三方权利。刊登原始图片。",
+    "rightsUrl": "https://www.pib.gov.in/ContentPage.aspx?lang=2&menuid=19&reg=48",
+    "sourceLocator": "印度新闻信息局官方相册 236205，照片 223114。",
+    "sourceUrl": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236205&lang=1&reg=3",
+    "src": "./media/news/2026-12-13-modi-carney-pib-223114.jpg",
+    "width": 2200
+  },
+  "reports": [
+    {
+      "articleId": "source-e6ad9557f05903ead291",
+      "id": "source-e6ad9557f05903ead291",
+      "publishedAt": "2026-12-12T21:59:00Z",
+      "sourceName": "印度新闻信息局 · 加印联合声明",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
+      "summary": "谈判完成、拟于 2027 年签署及 2030 年双边贸易目标",
+      "title": "加拿大与印度完成全面经济伙伴关系协定谈判"
+    },
+    {
+      "articleId": "source-128052122d4b3ea75966",
+      "id": "source-128052122d4b3ea75966",
+      "sourceName": "加拿大总理办公室",
+      "sourceUrl": "https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security",
+      "summary": "贸易壁垒覆盖范围及双边贸易目标",
+      "title": "加拿大总理办公室 · 相关报道"
+    },
+    {
+      "articleId": "source-bae8f6b1864598933bb0",
+      "id": "source-bae8f6b1864598933bb0",
+      "sourceName": "印度新闻信息局 · 渥太华访问官方相册",
+      "sourceUrl": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236205&lang=1&reg=3",
+      "summary": "现场配图出处，官方相册 236205，照片 223114",
+      "title": "印度新闻信息局 · 渥太华访问官方相册 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
+  "title": "加拿大与印度完成全面经济伙伴关系协定谈判"
+}

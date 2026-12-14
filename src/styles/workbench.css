@@ -446,6 +446,13 @@
 .wb-hot-head h2 { font: 700 17px/1.2 var(--font-editorial); color: var(--ink-primary); }
 .wb-hot-count { font: 500 11.5px/1 var(--font-ui); color: var(--ink-muted); }
 .wb-hot-list { margin: 4px 0 0; padding: 0; list-style: none; }
+.wb-hot-toggle {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  width: 100%; min-height: 44px; margin-bottom: -8px; border-top: 1px solid var(--rule-hairline);
+  font: 600 13px/1.4 var(--font-ui); color: var(--accent-coral-deep); cursor: pointer;
+}
+.wb-hot-toggle:is(:hover, :focus-visible) { background: var(--paper-soft); }
+.wb-hot-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .wb-hot-list li + li { border-top: 1px solid var(--rule-hairline-soft); }
 .wb-hot-item {
   display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: baseline; gap: 10px;

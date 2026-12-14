@@ -1,0 +1,17 @@
+{
+  "id": "briefing-article-022d34e97e9e1dde",
+  "overview": "据《科创板日报》记者黄心怡报道，阿里巴巴在 ATH 内设立企业 AI 事业部，由陈宇森统筹，整合千问办公、钉钉、Qoder 和瓴羊团队及相关企业软件产品。新部门将面向企业客户提供统一的 AI 解决方案。",
+  "reports": [
+    {
+      "articleId": "source-022d34e97e9e1dde99b0",
+      "id": "source-022d34e97e9e1dde99b0",
+      "publishedAt": "2026-12-09T03:44:43Z",
+      "sourceName": "科创板日报 · 黄心怡",
+      "sourceUrl": "https://api3.cls.cn/share/article/2557055?app=stib&os=ios&sv=815",
+      "summary": "核对报道首段、发稿时间与署名",
+      "title": "科创板日报：阿里巴巴设立企业 AI 事业部，整合钉钉等团队"
+    }
+  ],
+  "sourceUrl": "https://api3.cls.cn/share/article/2557055?app=stib&os=ios&sv=815",
+  "title": "科创板日报：阿里巴巴设立企业 AI 事业部，整合钉钉等团队"
+}

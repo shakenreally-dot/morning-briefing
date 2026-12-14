@@ -73,7 +73,9 @@ def include_review_articles(data, edition, stories, review):
 
 
 def rank_reviewed_edition(edition, stories, review):
-    target_day = (date.fromisoformat(edition["date"]) - timedelta(days=1)).isoformat()
+    issue_day = date.fromisoformat(edition["date"])
+    first_day = issue_day - timedelta(days=1)
+    cutoff = datetime.fromisoformat(edition["cutoff"]) if edition.get("cutoff") else None
     if {story["id"] for story in stories} != set(review):
         raise ValueError(f"{edition['id']} 重评分稿件与编订档案不一致")
     for story in stories:
@@ -84,7 +86,9 @@ def rank_reviewed_edition(edition, stories, review):
             raise ValueError(f"{story['id']} 评分超出 0–5")
         score = sum(value * weight for value, weight in zip(factors, (7, 5, 4, 4)))
         if role not in {"front", "supplement", "archive"} or (
-            role == "front" and (item["eventDate"] != target_day or factors[-1] < 4 or score < 65)
+            role == "front" and (not first_day <= date.fromisoformat(item["eventDate"]) <= issue_day
+                                 or factors[-1] < 4 or score < 65
+                                 or (cutoff and datetime.fromisoformat(item["sourcePublished"]) > cutoff))
         ):
             raise ValueError(f"{story['id']} 未通过事件日、证据或入选分数门槛")
         date.fromisoformat(item["eventDate"])
@@ -146,6 +150,16 @@ def rebuild(data=DATA, from_date=None):
             stories.append(story)
         stories.extend(replay_additions(edition, history, replay))
         settings = copy_edits.get(key, [])
+        # Rebuild a signed lineup in source order from the same scored review.
+        if isinstance(settings, dict) and settings.get("newsroom"):
+            from newsroom_edition import from_packet
+            revised = from_packet(edition, settings["newsroom"])
+            check_edition(revised)
+            from daily_reading import write_json
+            write_json(directory / (key + ".json"), revised)
+            history.extend({**s, "issueDate": key} for s in revised["events"])
+            print(f"{key}：编订后 {revised['storyCount']} 条")
+            continue
         review = settings.get("review") if isinstance(settings, dict) else None
         if review:
             include_review_articles(data, edition, stories, review)

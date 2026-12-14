@@ -203,6 +203,7 @@ export interface IssueMeta {
   cutoff: string;
   since: string;
   publish: string;
+  revisedAt?: string;
   issueNumber: string;
   storyCount: number;
   frontPageIds?: string[];
@@ -785,6 +786,7 @@ export interface ResearchSnapshotData {
 export type ReadingBodyType = 'synthesis' | 'licensed' | 'reported' | 'brief' | 'limited';
 
 export interface ReadingArticle {
+  originalBodyBlocks?: AihotBlock[];
   primaryArticleId?: string;
   primaryMedia?: StoryMedia;
   guide?: string | string[];

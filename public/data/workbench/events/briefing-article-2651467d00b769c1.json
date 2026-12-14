@@ -1,0 +1,42 @@
+{
+  "id": "briefing-article-2651467d00b769c1",
+  "overview": "美国众议院以 296 票赞成、126 票反对通过 H.R. 11235，拟限制国会议员、总统、副总统和联邦最高法院大法官买入个股。按议案文本，受约束人员出售股票前通常须提前 7 至 14 天公开通知。众议院已通过，仍待参议院处理。",
+  "reports": [
+    {
+      "articleId": "source-2651467d00b769c1d705",
+      "id": "source-2651467d00b769c1d705",
+      "publishedAt": "2026-12-09T22:49:49Z",
+      "sourceName": "美国众议院书记官办公室",
+      "sourceUrl": "https://clerk.house.gov/Votes/2026346",
+      "summary": "第 346 号记名表决，296 票对 126 票",
+      "title": "H.R. 11235 获众议院表决通过，拟限制美国官员买入个股"
+    },
+    {
+      "articleId": "source-103cf86e74cfd01f5bc3",
+      "id": "source-103cf86e74cfd01f5bc3",
+      "publishedAt": "2026-12-09T22:49:49Z",
+      "sourceName": "美国众议院书记官办公室 · 议程记录",
+      "sourceUrl": "https://clerk.house.gov/FloorSummary/ViewFloorActions",
+      "summary": "2026 年 12 月 9 日 17:49:49 ET，H.R. 11235",
+      "title": "美国众议院书记官办公室 · 议程记录 · 相关报道"
+    },
+    {
+      "articleId": "source-f2bea8e58392d025d194",
+      "id": "source-f2bea8e58392d025d194",
+      "sourceName": "美国政府出版局 · H.R. 11235",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm",
+      "summary": "第 2 节，拟增订条款 §13152",
+      "title": "美国政府出版局 · H.R. 11235 · 相关报道"
+    },
+    {
+      "articleId": "source-12b049196a679a37eda6",
+      "id": "source-12b049196a679a37eda6",
+      "sourceName": "美联社",
+      "sourceUrl": "https://apnews.com/article/0f800dc2e57cda07fa98c65b73d61bdb",
+      "summary": "首段及对两个不同法案表决结果的区分",
+      "title": "美联社 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://clerk.house.gov/Votes/2026346",
+  "title": "H.R. 11235 获众议院表决通过，拟限制美国官员买入个股"
+}

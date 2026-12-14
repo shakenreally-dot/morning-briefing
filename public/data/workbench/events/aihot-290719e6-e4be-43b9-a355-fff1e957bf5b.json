@@ -1,0 +1,110 @@
+{
+  "id": "aihot-290719e6-e4be-43b9-a355-fff1e957bf5b",
+  "overview": "据报道，Anthropic 联合创始人汤姆·布朗和妻子米歇尔宣布，将以个人持有的 Anthropic 股票支持近 2000 万名美国儿童。\n\n报道将赠股与面向儿童的 Trump Accounts 联系起来。金额受股份估值影响，以下来源收录了计划口径。",
+  "reports": [
+    {
+      "articleId": "aihot-item-aevsa5eeonvyp0otea80pzokk",
+      "fullTextStatus": "unavailable",
+      "id": "aevsa5eeonvyp0otea80pzokk",
+      "originalUrl": "https://www.ithome.com/1/040/821.htm",
+      "publishedAt": "2026-12-12T01:30:06.157Z",
+      "sourceLinkOnly": true,
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/aevsa5eeonvyp0otea80pzokk",
+      "summary": "报道将赠股与面向儿童的 Trump Accounts 联系起来。金额受股份估值影响，以下来源收录了计划口径。",
+      "title": "Anthropic 联合创始人向近 2000 万美国儿童赠股，价值约 24 亿美元"
+    },
+    {
+      "articleId": "aihot-item-fhsy0bk5ooeglrqtr6kjv0k43",
+      "fullTextStatus": "unavailable",
+      "id": "fhsy0bk5ooeglrqtr6kjv0k43",
+      "originalUrl": "https://x.com/rohanpaul_ai/status/2131446683146047812",
+      "publishedAt": "2026-12-11T17:51:04.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：Rohan Paul (@rohanpaul_ai)",
+      "sourceUrl": "https://aihot.news/items/fhsy0bk5ooeglrqtr6kjv0k43",
+      "summary": "据报道，Anthropic 联合创始人汤姆·布朗和妻子米歇尔宣布，将以个人持有的 Anthropic 股票支持近 2000 万名美国儿童。",
+      "title": "Anthropic 联创夫妇向儿童赠股"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/290719e6-e4be-43b9-a355-fff1e957bf5b",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "aevsa5eeonvyp0otea80pzokk",
+        "firstReportAt": "2026-12-12T01:30:06.157Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "aevsa5eeonvyp0otea80pzokk",
+          "originalUrl": "https://www.ithome.com/1/040/821.htm",
+          "publishedAt": "2026-12-12T01:30:06.157Z",
+          "source": {
+            "name": "IT之家·人工智能"
+          },
+          "sourceLinkOnly": true,
+          "summary": "报道将赠股与面向儿童的 Trump Accounts 联系起来。金额受股份估值影响，以下来源收录了计划口径。",
+          "title": "Anthropic 联合创始人向近 2000 万美国儿童赠股，价值约 24 亿美元"
+        },
+        "title": "Anthropic 联合创始人向近 2000 万美国儿童赠股，价值约 24 亿美元"
+      },
+      {
+        "factId": "fhsy0bk5ooeglrqtr6kjv0k43",
+        "firstReportAt": "2026-12-11T17:51:04.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "fhsy0bk5ooeglrqtr6kjv0k43",
+          "originalUrl": "https://x.com/rohanpaul_ai/status/2131446683146047812",
+          "publishedAt": "2026-12-11T17:51:04.000Z",
+          "source": {
+            "name": "X：Rohan Paul (@rohanpaul_ai)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "据报道，Anthropic 联合创始人汤姆·布朗和妻子米歇尔宣布，将以个人持有的 Anthropic 股票支持近 2000 万名美国儿童。",
+          "title": "Anthropic 联创夫妇向儿童赠股"
+        },
+        "title": "Anthropic 联创夫妇向儿童赠股"
+      }
+    ],
+    "digest": "据报道，Anthropic 联合创始人汤姆·布朗和妻子米歇尔宣布，将以个人持有的 Anthropic 股票支持近 2000 万名美国儿童。\n\n报道将赠股与面向儿童的 Trump Accounts 联系起来。金额受股份估值影响，以下来源收录了计划口径。",
+    "firstReportAt": "2026-12-11T17:51:04.000Z",
+    "heat": [],
+    "latest": "Anthropic 联合创始人向近 2000 万美国儿童赠股，价值约 24 亿美元",
+    "latestAt": "2026-12-12T01:30:06.157Z",
+    "latestReport": {
+      "id": "aevsa5eeonvyp0otea80pzokk"
+    },
+    "officialReports": [],
+    "publicId": "290719e6-e4be-43b9-a355-fff1e957bf5b",
+    "related": [],
+    "reportCount": 2,
+    "sourceCount": 2,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "aevsa5eeonvyp0otea80pzokk",
+        "originalUrl": "https://www.ithome.com/1/040/821.htm",
+        "publishedAt": "2026-12-12T01:30:06.157Z",
+        "source": {
+          "name": "IT之家·人工智能"
+        },
+        "sourceLinkOnly": true,
+        "summary": "报道将赠股与面向儿童的 Trump Accounts 联系起来。金额受股份估值影响，以下来源收录了计划口径。",
+        "title": "Anthropic 联合创始人向近 2000 万美国儿童赠股，价值约 24 亿美元"
+      },
+      {
+        "id": "fhsy0bk5ooeglrqtr6kjv0k43",
+        "originalUrl": "https://x.com/rohanpaul_ai/status/2131446683146047812",
+        "publishedAt": "2026-12-11T17:51:04.000Z",
+        "source": {
+          "name": "X：Rohan Paul (@rohanpaul_ai)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "据报道，Anthropic 联合创始人汤姆·布朗和妻子米歇尔宣布，将以个人持有的 Anthropic 股票支持近 2000 万名美国儿童。",
+        "title": "Anthropic 联创夫妇向儿童赠股"
+      }
+    ],
+    "title": "Anthropic 联创夫妇向近 2000 万美国儿童赠股",
+    "topics": []
+  },
+  "title": "Anthropic 联创夫妇向近 2000 万美国儿童赠股"
+}

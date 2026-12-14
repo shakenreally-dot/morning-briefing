@@ -1,0 +1,148 @@
+{
+  "id": "aihot-3aabd081-71a3-4091-8bdb-36fef02d65b1",
+  "overview": "METR 复核了 Anthropic 8 月风险报告中关于自动化研发的评估。Anthropic 在 12 月更新报告，把通过 AI 研发引发灾难性后果的风险评为“uncertain”。\n\n更新涉及仍在内部评估的 Model 7。报告把自动化研发与模型偏离人类意图的风险分开讨论，读者可在 METR 独立评估目录与 Anthropic 公告对照时间线。",
+  "reports": [
+    {
+      "articleId": "aihot-item-aplcc8bv3le1m5vgt16bvlwz4",
+      "id": "aplcc8bv3le1m5vgt16bvlwz4",
+      "originalUrl": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/",
+      "publishedAt": "2026-12-11T12:29:30.000Z",
+      "sourceName": "The Decoder：AI News（RSS）",
+      "sourceUrl": "https://aihot.news/items/aplcc8bv3le1m5vgt16bvlwz4",
+      "summary": "Anthropic 更新 8 月风险报告，将 AI 系统参与研发后造成灾难性后果的风险评级从“低”调为“uncertain”。公司称内部 Model 7 触及其负责扩展政策的预警阈值，下一代模型预训练将延后，以便改善安全防护。",
+      "title": "Anthropic 将自动化 AI 研发灾难性风险评级上调至“uncertain”"
+    },
+    {
+      "articleId": "aihot-item-gmpw4crcv1f0qwqm9k91jvtls",
+      "fullTextStatus": "unavailable",
+      "id": "gmpw4crcv1f0qwqm9k91jvtls",
+      "originalUrl": "https://x.com/AnthropicAI/status/2131186019987063040",
+      "publishedAt": "2026-12-11T00:35:17.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：Anthropic (@AnthropicAI)",
+      "sourceUrl": "https://aihot.news/items/gmpw4crcv1f0qwqm9k91jvtls",
+      "summary": "更新涉及仍在内部评估的 Model 7。报告把自动化研发与模型偏离人类意图的风险分开讨论，读者可在 METR 独立评估目录与 Anthropic 公告对照时间线。",
+      "title": "Anthropic 更新 8 月风险报告"
+    },
+    {
+      "articleId": "aihot-item-vpopkx98s6mpp9coxhi7hhvh2",
+      "fullTextStatus": "unavailable",
+      "id": "vpopkx98s6mpp9coxhi7hhvh2",
+      "originalUrl": "https://the-decoder.com/metr-finds-anthropic-may-have-crossed-its-own-ai-acceleration-warning-threshold-back-in-july/",
+      "publishedAt": "2026-11-06T13:40:07.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "The Decoder：AI News（RSS）",
+      "sourceUrl": "https://aihot.news/items/vpopkx98s6mpp9coxhi7hhvh2",
+      "summary": "METR 复核了 Anthropic 8 月风险报告中关于自动化研发的评估。Anthropic 在 12 月更新报告，把通过 AI 研发引发灾难性后果的风险评为“uncertain”。",
+      "title": "METR 审计称 Anthropic 可能早在 7 月已触发其自身 AI 加速预警阈值"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/3aabd081-71a3-4091-8bdb-36fef02d65b1",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "aplcc8bv3le1m5vgt16bvlwz4",
+        "firstReportAt": "2026-12-11T12:29:30.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-11T13:11:03.273Z",
+          "id": "aplcc8bv3le1m5vgt16bvlwz4",
+          "originalUrl": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/",
+          "publishedAt": "2026-12-11T12:29:30.000Z",
+          "source": {
+            "name": "The Decoder：AI News（RSS）"
+          },
+          "summary": "Anthropic 更新 8 月风险报告，将 AI 系统参与研发后造成灾难性后果的风险评级从“低”调为“uncertain”。公司称内部 Model 7 触及其负责扩展政策的预警阈值，下一代模型预训练将延后，以便改善安全防护。",
+          "title": "Anthropic 将自动化 AI 研发灾难性风险评级上调至“uncertain”"
+        },
+        "title": "Anthropic 将自动化 AI 研发灾难性风险评级上调至“uncertain”"
+      },
+      {
+        "factId": "gmpw4crcv1f0qwqm9k91jvtls",
+        "firstReportAt": "2026-12-11T00:35:17.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "gmpw4crcv1f0qwqm9k91jvtls",
+          "originalUrl": "https://x.com/AnthropicAI/status/2131186019987063040",
+          "publishedAt": "2026-12-11T00:35:17.000Z",
+          "source": {
+            "name": "X：Anthropic (@AnthropicAI)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "更新涉及仍在内部评估的 Model 7。报告把自动化研发与模型偏离人类意图的风险分开讨论，读者可在 METR 独立评估目录与 Anthropic 公告对照时间线。",
+          "title": "Anthropic 更新 8 月风险报告"
+        },
+        "title": "Anthropic 更新 8 月风险报告"
+      },
+      {
+        "factId": "vpopkx98s6mpp9coxhi7hhvh2",
+        "firstReportAt": "2026-11-06T13:40:07.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "vpopkx98s6mpp9coxhi7hhvh2",
+          "originalUrl": "https://the-decoder.com/metr-finds-anthropic-may-have-crossed-its-own-ai-acceleration-warning-threshold-back-in-july/",
+          "publishedAt": "2026-11-06T13:40:07.000Z",
+          "source": {
+            "name": "The Decoder：AI News（RSS）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "METR 复核了 Anthropic 8 月风险报告中关于自动化研发的评估。Anthropic 在 12 月更新报告，把通过 AI 研发引发灾难性后果的风险评为“uncertain”。",
+          "title": "METR 审计称 Anthropic 可能早在 7 月已触发其自身 AI 加速预警阈值"
+        },
+        "title": "METR 审计称 Anthropic 可能早在 7 月已触发其自身 AI 加速预警阈值"
+      }
+    ],
+    "digest": "METR 复核了 Anthropic 8 月风险报告中关于自动化研发的评估。Anthropic 在 12 月更新报告，把通过 AI 研发引发灾难性后果的风险评为“uncertain”。\n\n更新涉及仍在内部评估的 Model 7。报告把自动化研发与模型偏离人类意图的风险分开讨论，读者可在 METR 独立评估目录与 Anthropic 公告对照时间线。",
+    "firstReportAt": "2026-11-04T16:00:00.000Z",
+    "heat": [],
+    "latest": "Anthropic 更新 8 月风险报告",
+    "latestAt": "2026-12-11T12:29:30.000Z",
+    "latestReport": {
+      "id": "gmpw4crcv1f0qwqm9k91jvtls"
+    },
+    "officialReports": [],
+    "publicId": "3aabd081-71a3-4091-8bdb-36fef02d65b1",
+    "related": [],
+    "reportCount": 11,
+    "sourceCount": 9,
+    "status": "active",
+    "timeline": [
+      {
+        "discoveredAt": "2026-12-11T13:11:03.273Z",
+        "id": "aplcc8bv3le1m5vgt16bvlwz4",
+        "originalUrl": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/",
+        "publishedAt": "2026-12-11T12:29:30.000Z",
+        "source": {
+          "name": "The Decoder：AI News（RSS）"
+        },
+        "summary": "Anthropic 更新 8 月风险报告，将 AI 系统参与研发后造成灾难性后果的风险评级从“低”调为“uncertain”。公司称内部 Model 7 触及其负责扩展政策的预警阈值，下一代模型预训练将延后，以便改善安全防护。",
+        "title": "Anthropic 将自动化 AI 研发灾难性风险评级上调至“uncertain”"
+      },
+      {
+        "id": "gmpw4crcv1f0qwqm9k91jvtls",
+        "originalUrl": "https://x.com/AnthropicAI/status/2131186019987063040",
+        "publishedAt": "2026-12-11T00:35:17.000Z",
+        "source": {
+          "name": "X：Anthropic (@AnthropicAI)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "更新涉及仍在内部评估的 Model 7。报告把自动化研发与模型偏离人类意图的风险分开讨论，读者可在 METR 独立评估目录与 Anthropic 公告对照时间线。",
+        "title": "Anthropic 更新 8 月风险报告"
+      },
+      {
+        "id": "vpopkx98s6mpp9coxhi7hhvh2",
+        "originalUrl": "https://the-decoder.com/metr-finds-anthropic-may-have-crossed-its-own-ai-acceleration-warning-threshold-back-in-july/",
+        "publishedAt": "2026-11-06T13:40:07.000Z",
+        "source": {
+          "name": "The Decoder：AI News（RSS）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "METR 复核了 Anthropic 8 月风险报告中关于自动化研发的评估。Anthropic 在 12 月更新报告，把通过 AI 研发引发灾难性后果的风险评为“uncertain”。",
+        "title": "METR 审计称 Anthropic 可能早在 7 月已触发其自身 AI 加速预警阈值"
+      }
+    ],
+    "title": "METR评审后，Anthropic上调AI研发自动化风险评级",
+    "topics": []
+  },
+  "title": "METR评审后，Anthropic上调AI研发自动化风险评级"
+}

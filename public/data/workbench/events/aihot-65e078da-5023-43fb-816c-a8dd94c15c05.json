@@ -1,0 +1,70 @@
+{
+  "id": "aihot-65e078da-5023-43fb-816c-a8dd94c15c05",
+  "overview": "Google 公布 Gemini Transcribe 1 和 Gemini Transcribe Live 1。前者面向预录音频和长录音，后者把转写文本流式交给实时语音应用。\n\nGoogle 在发布说明中分别列出两款模型的入口和适用场景。评估转写质量时，可按语言、噪声和发言人数区分自己的样本。",
+  "reports": [
+    {
+      "articleId": "aihot-item-nzxyrbu2dkgzh74kwba92j9f6",
+      "fullTextStatus": "unavailable",
+      "id": "nzxyrbu2dkgzh74kwba92j9f6",
+      "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "publishedAt": "2026-12-10T17:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "Google Blog：AI（RSS）",
+      "sourceUrl": "https://aihot.news/items/nzxyrbu2dkgzh74kwba92j9f6",
+      "summary": "Google 公布 Gemini Transcribe 1 和 Gemini Transcribe Live 1。前者面向预录音频和长录音，后者把转写文本流式交给实时语音应用。",
+      "title": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/65e078da-5023-43fb-816c-a8dd94c15c05",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "nzxyrbu2dkgzh74kwba92j9f6",
+        "firstReportAt": "2026-12-10T17:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "nzxyrbu2dkgzh74kwba92j9f6",
+          "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "publishedAt": "2026-12-10T17:00:00.000Z",
+          "source": {
+            "name": "Google Blog：AI（RSS）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Google 公布 Gemini Transcribe 1 和 Gemini Transcribe Live 1。前者面向预录音频和长录音，后者把转写文本流式交给实时语音应用。",
+          "title": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型"
+        },
+        "title": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型"
+      }
+    ],
+    "digest": "Google 公布 Gemini Transcribe 1 和 Gemini Transcribe Live 1。前者面向预录音频和长录音，后者把转写文本流式交给实时语音应用。\n\nGoogle 在发布说明中分别列出两款模型的入口和适用场景。评估转写质量时，可按语言、噪声和发言人数区分自己的样本。",
+    "firstReportAt": "2026-12-10T17:00:00.000Z",
+    "heat": [],
+    "latest": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型",
+    "latestAt": "2026-12-11T10:53:13.000Z",
+    "latestReport": {
+      "id": "nzxyrbu2dkgzh74kwba92j9f6"
+    },
+    "officialReports": [],
+    "publicId": "65e078da-5023-43fb-816c-a8dd94c15c05",
+    "related": [],
+    "reportCount": 22,
+    "sourceCount": 14,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "nzxyrbu2dkgzh74kwba92j9f6",
+        "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "publishedAt": "2026-12-10T17:00:00.000Z",
+        "source": {
+          "name": "Google Blog：AI（RSS）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Google 公布 Gemini Transcribe 1 和 Gemini Transcribe Live 1。前者面向预录音频和长录音，后者把转写文本流式交给实时语音应用。",
+        "title": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型"
+      }
+    ],
+    "title": "Google 发布两款 Gemini 语音转写模型",
+    "topics": []
+  },
+  "title": "Google 发布两款 Gemini 语音转写模型"
+}

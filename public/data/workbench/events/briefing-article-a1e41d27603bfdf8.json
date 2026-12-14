@@ -1,0 +1,25 @@
+{
+  "id": "briefing-article-a1e41d27603bfdf8",
+  "overview": "台湾财政部门公布，11月出口额为927.3亿美元，居历年单月第二，同比增长44.8%，环比下降4.2%。进口额为768.4亿美元，创历年单月新高，同比增长59.9%，环比增长11.5%。数据为美元计价的海关初步统计。",
+  "reports": [
+    {
+      "articleId": "source-b6918f40d04ec0be1db8",
+      "id": "source-b6918f40d04ec0be1db8",
+      "publishedAt": "2026-12-09T08:00:00Z",
+      "sourceName": "台湾财政部门统计处",
+      "sourceUrl": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+      "summary": "第一节出口、第二节进口",
+      "title": "台湾11月出口927.3亿美元，同比增长44.8%"
+    },
+    {
+      "articleId": "source-fd0e78db14c4e7c0090e",
+      "id": "source-fd0e78db14c4e7c0090e",
+      "sourceName": "台湾财政部门发布日程",
+      "sourceUrl": "https://www.mof.gov.tw/eng/singlehtml/6642?cntId=e41af67bfe1842d5a608c77c8fbeacd5",
+      "summary": "12月9日16:00发布安排",
+      "title": "台湾财政部门发布日程 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+  "title": "台湾11月出口927.3亿美元，同比增长44.8%"
+}

@@ -1,25 +1,25 @@
 {
   "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
-  "overview": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
+  "overview": "猎豹移动CEO傅盛发文分享上手GPT-6.3的体验：让它做网页版《王者荣耀》只用了5分钟，五个英雄可选、5V5人机对战、小地图、摇杆、三个技能、防御塔和击杀播报等基本战斗系统齐全，英雄立绘、地图和技能图标也由模型自带图片能力绘制。他称已全面换成GPT-6.3使用，接下来会认真测一轮并继续完善这个游戏。",
+  "primaryArticleId": "aihot-item-yxz80o5pk64168tswuvhie2uy",
   "reports": [
     {
       "articleId": "aihot-item-yxz80o5pk64168tswuvhie2uy",
-      "fullTextStatus": "unavailable",
       "id": "yxz80o5pk64168tswuvhie2uy",
       "originalUrl": "https://www.ithome.com/1/041/165.htm",
       "publishedAt": "2026-12-13T07:06:11.360Z",
-      "sourceLinkOnly": true,
       "sourceName": "IT之家·人工智能",
       "sourceUrl": "https://aihot.news/items/yxz80o5pk64168tswuvhie2uy",
-      "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
-      "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+      "summary": "猎豹移动CEO傅盛发文分享上手GPT-6.3的体验：让它做网页版《王者荣耀》只用了5分钟，五个英雄可选、5V5人机对战、小地图、摇杆、三个技能、防御塔和击杀播报等基本战斗系统齐全，英雄立绘、地图和技能图标也由模型自带图片能力绘制。他称已全面换成GPT-6.3使用，接下来会认真测一轮并继续完善这个游戏。",
+      "title": "傅盛用GPT-6.3五分钟做出网页版《王者荣耀》，称已全面换用"
     }
   ],
+  "sourceObservedAt": 1797233551.275199,
   "sourceUrl": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b",
   "storyDetail": {
     "developments": [
       {
-        "factId": "yxz80o5pk64168tswuvhie2uy",
+        "factId": "fGarh9h67iHw",
         "firstReportAt": "2026-12-13T07:06:11.360Z",
         "reportCount": 1,
         "representative": {
@@ -28,34 +28,162 @@
           "publishedAt": "2026-12-13T07:06:11.360Z",
           "selected": false,
           "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
             "name": "IT之家·人工智能"
           },
-          "sourceLinkOnly": true,
-          "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
-          "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+          "summary": "猎豹移动CEO傅盛发文分享上手GPT-6.3的体验：让它做网页版《王者荣耀》只用了5分钟，五个英雄可选、5V5人机对战、小地图、摇杆、三个技能、防御塔和击杀播报等基本战斗系统齐全，英雄立绘、地图和技能图标也由模型自带图片能力绘制。他称已全面换成GPT-6.3使用，接下来会认真测一轮并继续完善这个游戏。",
+          "title": "傅盛用GPT-6.3五分钟做出网页版《王者荣耀》，称已全面换用"
         },
-        "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+        "title": "傅盛分享用GPT-6.3做网页版王者荣耀体验"
       }
     ],
-    "digest": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
-    "digestInline": [
-      {
-        "text": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。"
-      }
-    ],
+    "digest": null,
+    "digestUpdatedAt": null,
+    "enIndexable": false,
+    "excerpt": {
+      "itemId": "yxz80o5pk64168tswuvhie2uy",
+      "sourceId": "rss-ithome",
+      "sourceName": "IT之家·人工智能",
+      "text": "猎豹移动CEO傅盛发文分享上手GPT-6.3的体验：让它做网页版《王者荣耀》只用了5分钟，五个英雄可选、5V5人机对战、小地图、摇杆、三个技能、防御塔和击杀播报等基本战斗系统齐全，英雄立绘、地图和技能图标也由模型自带图片能力绘制。他称已全面换成GPT-6.3使用，接下来会认真测一轮并继续完善这个游戏。"
+    },
     "firstReportAt": "2026-12-13T07:06:11.360Z",
-    "heat": [],
-    "latest": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时",
+    "heat": [
+      {
+        "heat": 37.5,
+        "hour": "2026-12-13T08:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 36.5,
+        "hour": "2026-12-13T09:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 45.4,
+        "hour": "2026-12-13T10:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 44.1,
+        "hour": "2026-12-13T11:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 42.8,
+        "hour": "2026-12-13T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 41.6,
+        "hour": "2026-12-13T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.4,
+        "hour": "2026-12-13T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 39.3,
+        "hour": "2026-12-13T15:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 38.2,
+        "hour": "2026-12-13T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 37.1,
+        "hour": "2026-12-13T17:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 36,
+        "hour": "2026-12-13T18:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-13T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-13T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 33,
+        "hour": "2026-12-13T21:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 32.1,
+        "hour": "2026-12-13T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 31.2,
+        "hour": "2026-12-13T23:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 30.3,
+        "hour": "2026-12-14T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 29.4,
+        "hour": "2026-12-14T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 38.4,
+        "hour": "2026-12-14T02:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 47.1,
+        "hour": "2026-12-14T03:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 45.7,
+        "hour": "2026-12-14T04:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 44.4,
+        "hour": "2026-12-14T05:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 38.3,
+        "hour": "2026-12-14T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 37.2,
+        "hour": "2026-12-14T07:00:00.000Z",
+        "participants": 6
+      }
+    ],
+    "latest": "傅盛用GPT-6.3五分钟做出网页版《王者荣耀》，称已全面换用",
     "latestAt": "2026-12-13T07:06:11.360Z",
     "latestReport": {
-      "id": "yxz80o5pk64168tswuvhie2uy"
+      "id": "yxz80o5pk64168tswuvhie2uy",
+      "originalUrl": "https://www.ithome.com/1/041/165.htm"
     },
+    "mentions": [],
     "officialReports": [],
     "publicId": "a37c0d97-d948-4a59-a117-8f75b3d38c7b",
     "related": [],
     "reportCount": 1,
     "sourceCount": 1,
-    "status": "active",
+    "status": "watching",
+    "summary": null,
     "timeline": [
       {
         "id": "yxz80o5pk64168tswuvhie2uy",
@@ -63,15 +191,40 @@
         "publishedAt": "2026-12-13T07:06:11.360Z",
         "selected": false,
         "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
           "name": "IT之家·人工智能"
         },
-        "sourceLinkOnly": true,
-        "summary": "猎豹移动董事长兼 CEO 傅盛分享用 GPT-6.3 Astra 制作《王者荣耀》网页原型的经历。IT之家 15:06 的报道同时记下他的两个说法：他起初估计用了 5 分钟，随后在微博更正为约 20 分钟。这个用时来自傅盛自述。",
-        "title": "傅盛分享 GPT-6.3 网页原型体验，后更正制作耗时"
+        "summary": "猎豹移动CEO傅盛发文分享上手GPT-6.3的体验：让它做网页版《王者荣耀》只用了5分钟，五个英雄可选、5V5人机对战、小地图、摇杆、三个技能、防御塔和击杀播报等基本战斗系统齐全，英雄立绘、地图和技能图标也由模型自带图片能力绘制。他称已全面换成GPT-6.3使用，接下来会认真测一轮并继续完善这个游戏。",
+        "title": "傅盛用GPT-6.3五分钟做出网页版《王者荣耀》，称已全面换用"
       }
     ],
-    "title": "傅盛分享用 GPT-6.3 制作《王者荣耀》网页原型的体验",
-    "topics": []
+    "title": "傅盛分享用GPT-6.3做网页版王者荣耀体验",
+    "topics": [
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 1,
+      "observationComplete": true,
+      "participants48h": 6,
+      "rank": 6,
+      "recentReports24h": 0
+    }
   },
-  "title": "傅盛分享用 GPT-6.3 制作《王者荣耀》网页原型的体验"
+  "title": "傅盛分享用GPT-6.3做网页版王者荣耀体验"
 }

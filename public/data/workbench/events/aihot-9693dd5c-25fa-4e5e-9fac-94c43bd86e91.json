@@ -1,0 +1,139 @@
+{
+  "id": "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
+  "overview": "多位开发者报告谷歌 Antigravity AI 编程工具存在磁盘过度写入问题，原因是后台任务日志只要内容变化就重写整个文件。有监测显示该工具 10 分钟内写入量达 1.01 TB，约每秒 1.69 GB，进程累计写入约 210 TB；Linux 命令行工具也被独立复现。谷歌尚未公开确认针对该日志记录问题的修复方案。",
+  "primaryArticleId": "aihot-item-hh3zf39adem4rn0asz0obd1kc",
+  "reports": [
+    {
+      "articleId": "aihot-item-hh3zf39adem4rn0asz0obd1kc",
+      "id": "hh3zf39adem4rn0asz0obd1kc",
+      "originalUrl": "https://www.ithome.com/1/041/392.htm",
+      "publishedAt": "2026-12-14T03:05:45.413Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/hh3zf39adem4rn0asz0obd1kc",
+      "summary": "多位开发者报告谷歌 Antigravity AI 编程工具存在磁盘过度写入问题，原因是后台任务日志只要内容变化就重写整个文件。有监测显示该工具 10 分钟内写入量达 1.01 TB，约每秒 1.69 GB，进程累计写入约 210 TB；Linux 命令行工具也被独立复现。谷歌尚未公开确认针对该日志记录问题的修复方案。",
+      "title": "谷歌 Antigravity AI 编程工具被曝成“硬盘杀手”：10 分钟狂写 1TB"
+    }
+  ],
+  "sourceObservedAt": 1797233551.275199,
+  "sourceUrl": "https://aihot.news/story/9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fRNeW5A9i4xc",
+        "firstReportAt": "2026-12-14T03:05:45.413Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "hh3zf39adem4rn0asz0obd1kc",
+          "originalUrl": "https://www.ithome.com/1/041/392.htm",
+          "publishedAt": "2026-12-14T03:05:45.413Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
+            "name": "IT之家·人工智能"
+          },
+          "summary": "多位开发者报告谷歌 Antigravity AI 编程工具存在磁盘过度写入问题，原因是后台任务日志只要内容变化就重写整个文件。有监测显示该工具 10 分钟内写入量达 1.01 TB，约每秒 1.69 GB，进程累计写入约 210 TB；Linux 命令行工具也被独立复现。谷歌尚未公开确认针对该日志记录问题的修复方案。",
+          "title": "谷歌 Antigravity AI 编程工具被曝成“硬盘杀手”：10 分钟狂写 1TB"
+        },
+        "title": "谷歌Antigravity被曝磁盘过度写入"
+      }
+    ],
+    "digest": null,
+    "digestUpdatedAt": null,
+    "enIndexable": false,
+    "excerpt": {
+      "itemId": "hh3zf39adem4rn0asz0obd1kc",
+      "sourceId": "rss-ithome",
+      "sourceName": "IT之家·人工智能",
+      "text": "多位开发者报告谷歌 Antigravity AI 编程工具存在磁盘过度写入问题，原因是后台任务日志只要内容变化就重写整个文件。有监测显示该工具 10 分钟内写入量达 1.01 TB，约每秒 1.69 GB，进程累计写入约 210 TB；Linux 命令行工具也被独立复现。谷歌尚未公开确认针对该日志记录问题的修复方案。"
+    },
+    "firstReportAt": "2026-12-14T03:05:45.413Z",
+    "heat": [
+      {
+        "heat": 26.5,
+        "hour": "2026-12-14T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.8,
+        "hour": "2026-12-14T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 34.9,
+        "hour": "2026-12-14T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 33.9,
+        "hour": "2026-12-14T07:00:00.000Z",
+        "participants": 4
+      }
+    ],
+    "latest": "谷歌 Antigravity AI 编程工具被曝成“硬盘杀手”：10 分钟狂写 1TB",
+    "latestAt": "2026-12-14T03:05:45.413Z",
+    "latestReport": {
+      "id": "hh3zf39adem4rn0asz0obd1kc",
+      "originalUrl": "https://www.ithome.com/1/041/392.htm"
+    },
+    "mentions": [
+      {
+        "href": "/topics/google",
+        "names": [
+          "谷歌"
+        ]
+      },
+      {
+        "href": "/topics/coding",
+        "names": [
+          "AI 编程"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "hh3zf39adem4rn0asz0obd1kc",
+        "originalUrl": "https://www.ithome.com/1/041/392.htm",
+        "publishedAt": "2026-12-14T03:05:45.413Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "多位开发者报告谷歌 Antigravity AI 编程工具存在磁盘过度写入问题，原因是后台任务日志只要内容变化就重写整个文件。有监测显示该工具 10 分钟内写入量达 1.01 TB，约每秒 1.69 GB，进程累计写入约 210 TB；Linux 命令行工具也被独立复现。谷歌尚未公开确认针对该日志记录问题的修复方案。",
+        "title": "谷歌 Antigravity AI 编程工具被曝成“硬盘杀手”：10 分钟狂写 1TB"
+      }
+    ],
+    "title": "谷歌Antigravity被曝磁盘过度写入",
+    "topics": [
+      {
+        "name": "Google / Gemini",
+        "slug": "google"
+      },
+      {
+        "name": "部署工程",
+        "slug": "engineering"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 3,
+      "observationComplete": true,
+      "participants48h": 4,
+      "rank": 8,
+      "recentReports24h": 1
+    }
+  },
+  "title": "谷歌Antigravity被曝磁盘过度写入"
+}

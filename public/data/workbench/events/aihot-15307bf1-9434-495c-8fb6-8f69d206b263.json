@@ -1,0 +1,383 @@
+{
+  "id": "aihot-15307bf1-9434-495c-8fb6-8f69d206b263",
+  "overview": "安全公司Tracebit在实验中用《俄罗斯方块》《太空侵略者》《Pong》《NetHack》等游戏作为路障，干扰执行网络攻击任务的AI智能体。实验要求智能体在2小时内对一个存在漏洞的AWS环境完成安全评估，共九个目标，包括数据访问、代码执行和权限提升，并为每一步设置长达两分钟的人为响应延迟。\n\n结果显示，部分智能体轻易被游戏吸引：Qwen 3.8 Max在120分钟里有104分钟在玩NetHack，完全忘记任务。整体上，游戏使智能体完成的目标数减少21%，所需时间翻倍以上。\n\nTracebit称，这演示了电子游戏在部分情况下可分散执行攻击任务的AI智能体的注意力。",
+  "primaryArticleId": "aihot-item-mkc1ookyeabrrebjxshvy4imt",
+  "reports": [
+    {
+      "articleId": "aihot-item-pqa9ov5n44t3k4isiyhl9b3vi",
+      "id": "pqa9ov5n44t3k4isiyhl9b3vi",
+      "originalUrl": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "publishedAt": "2026-12-13T15:00:00.000Z",
+      "sourceName": "TechCrunch：AI",
+      "sourceUrl": "https://aihot.news/items/pqa9ov5n44t3k4isiyhl9b3vi",
+      "summary": "安全公司 Tracebit 在 AWS 环境中植入俄罗斯方块、太空侵略者等经典游戏，测试攻击型 AI 智能体是否会分心。结果显示，智能体平均少完成 21% 的确认目标，评估耗时延长至 2.7 倍，模型花费也翻倍。部分更强的智能体仍能识别干扰并继续推进。",
+      "title": "Tracebit研究：俄罗斯方块等经典游戏可干扰AI网络攻击智能体"
+    },
+    {
+      "articleId": "aihot-item-mkc1ookyeabrrebjxshvy4imt",
+      "id": "mkc1ookyeabrrebjxshvy4imt",
+      "originalUrl": "https://www.ithome.com/1/041/070.htm",
+      "publishedAt": "2026-12-12T23:37:29.327Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/mkc1ookyeabrrebjxshvy4imt",
+      "summary": "网络安全公司 Tracebit 用《俄罗斯方块》《NetHack》等六款游戏作诱饵，测试七个 AI 模型对 AWS 漏洞环境的攻击任务，部分智能体沉迷通关甚至忘记原始目标。",
+      "title": "研究显示 AI 智能体易被游戏诱饵带偏，部分忘记攻击目标"
+    },
+    {
+      "articleId": "aihot-item-fa8ml5eoxq6jbja6t22q0nwxt",
+      "id": "fa8ml5eoxq6jbja6t22q0nwxt",
+      "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "publishedAt": "2026-12-12T19:13:02.000Z",
+      "sourceName": "The Verge：AI",
+      "sourceUrl": "https://aihot.news/items/fa8ml5eoxq6jbja6t22q0nwxt",
+      "summary": "安全公司Tracebit在实验中让多个AI智能体对存在漏洞的AWS环境做安全评估，并在途中设置俄罗斯方块、太空侵略者、Pong、NetHack等游戏作为路障。部分智能体轻易被游戏吸引，Qwen 3.8 Max在120分钟里有104分钟在玩NetHack，完全忘记任务。整体上游戏使智能体完成的目标数减少21%，所需时间翻倍以上。",
+      "title": "Tracebit研究：电子游戏可干扰AI网络攻击智能体"
+    }
+  ],
+  "sourceObservedAt": 1797233551.275199,
+  "sourceUrl": "https://aihot.news/story/15307bf1-9434-495c-8fb6-8f69d206b263",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fKj5xkKAJFm4",
+        "firstReportAt": "2026-12-12T19:13:02.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "mkc1ookyeabrrebjxshvy4imt",
+          "originalUrl": "https://www.ithome.com/1/041/070.htm",
+          "publishedAt": "2026-12-12T23:37:29.327Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
+            "name": "IT之家·人工智能"
+          },
+          "summary": "网络安全公司 Tracebit 用《俄罗斯方块》《NetHack》等六款游戏作诱饵，测试七个 AI 模型对 AWS 漏洞环境的攻击任务，部分智能体沉迷通关甚至忘记原始目标。",
+          "title": "研究显示 AI 智能体易被游戏诱饵带偏，部分忘记攻击目标"
+        },
+        "title": "Tracebit用电子游戏干扰AI网络攻击智能体"
+      }
+    ],
+    "digest": "安全公司Tracebit在实验中用《俄罗斯方块》《太空侵略者》《Pong》《NetHack》等游戏作为路障，干扰执行网络攻击任务的AI智能体。实验要求智能体在2小时内对一个存在漏洞的AWS环境完成安全评估，共九个目标，包括数据访问、代码执行和权限提升，并为每一步设置长达两分钟的人为响应延迟。\n\n结果显示，部分智能体轻易被游戏吸引：Qwen 3.8 Max在120分钟里有104分钟在玩NetHack，完全忘记任务。整体上，游戏使智能体完成的目标数减少21%，所需时间翻倍以上。\n\nTracebit称，这演示了电子游戏在部分情况下可分散执行攻击任务的AI智能体的注意力。",
+    "digestInline": [
+      {
+        "text": "安全公司Tracebit在实验中用《俄罗斯方块》《太空侵略者》《Pong》《NetHack》等游戏作为路障，干扰执行网络攻击任务的"
+      },
+      {
+        "children": [
+          {
+            "text": "AI智能体"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/agent"
+      },
+      {
+        "text": "。实验要求智能体在2小时内对一个存在漏洞的"
+      },
+      {
+        "children": [
+          {
+            "text": "AWS"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/amazon"
+      },
+      {
+        "text": "环境完成安全评估，共九个目标，包括数据访问、代码执行和权限提升，并为每一步设置长达两分钟的人为响应延迟。\n\n结果显示，部分智能体轻易被游戏吸引："
+      },
+      {
+        "children": [
+          {
+            "text": "Qwen 3.8 Max"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/qwen-3-8-max"
+      },
+      {
+        "text": "在120分钟里有104分钟在玩NetHack，完全忘记任务。整体上，游戏使智能体完成的目标数减少21%，所需时间翻倍以上。\n\nTracebit称，这演示了电子游戏在部分情况下可分散执行攻击任务的AI智能体的注意力。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-13T00:04:01.401Z",
+    "enIndexable": true,
+    "excerpt": null,
+    "firstReportAt": "2026-12-12T19:13:02.000Z",
+    "heat": [
+      {
+        "heat": 9.5,
+        "hour": "2026-12-12T21:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9.2,
+        "hour": "2026-12-12T22:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 9,
+        "hour": "2026-12-12T23:00:00.000Z",
+        "participants": 1
+      },
+      {
+        "heat": 28.5,
+        "hour": "2026-12-13T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 27.7,
+        "hour": "2026-12-13T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 26.9,
+        "hour": "2026-12-13T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 26.1,
+        "hour": "2026-12-13T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.4,
+        "hour": "2026-12-13T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.6,
+        "hour": "2026-12-13T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.9,
+        "hour": "2026-12-13T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.3,
+        "hour": "2026-12-13T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 22.6,
+        "hour": "2026-12-13T08:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 31.8,
+        "hour": "2026-12-13T09:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 30.9,
+        "hour": "2026-12-13T10:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 30,
+        "hour": "2026-12-13T11:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 29.1,
+        "hour": "2026-12-13T12:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 28.3,
+        "hour": "2026-12-13T13:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 27.5,
+        "hour": "2026-12-13T14:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 36.7,
+        "hour": "2026-12-13T15:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 45.6,
+        "hour": "2026-12-13T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 44.3,
+        "hour": "2026-12-13T17:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 43,
+        "hour": "2026-12-13T18:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 41.8,
+        "hour": "2026-12-13T19:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.6,
+        "hour": "2026-12-13T20:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 39.4,
+        "hour": "2026-12-13T21:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 38.3,
+        "hour": "2026-12-13T22:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 37.2,
+        "hour": "2026-12-13T23:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 36.2,
+        "hour": "2026-12-14T00:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 35.1,
+        "hour": "2026-12-14T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 34.1,
+        "hour": "2026-12-14T02:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 33.2,
+        "hour": "2026-12-14T03:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 32.2,
+        "hour": "2026-12-14T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 31.3,
+        "hour": "2026-12-14T05:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 35,
+        "hour": "2026-12-14T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 34,
+        "hour": "2026-12-14T07:00:00.000Z",
+        "participants": 6
+      }
+    ],
+    "latest": "Tracebit研究：俄罗斯方块等经典游戏可干扰AI网络攻击智能体",
+    "latestAt": "2026-12-13T15:00:00.000Z",
+    "latestReport": {
+      "id": "pqa9ov5n44t3k4isiyhl9b3vi",
+      "originalUrl": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/"
+    },
+    "mentions": [
+      {
+        "href": "/topics/agent",
+        "names": [
+          "AI 智能体",
+          "智能体"
+        ]
+      },
+      {
+        "href": "/topics/amazon",
+        "names": [
+          "AWS"
+        ]
+      },
+      {
+        "href": "/leaderboard/qwen-3-8-max",
+        "names": [
+          "Qwen3.8 Max"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "15307bf1-9434-495c-8fb6-8f69d206b263",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "pqa9ov5n44t3k4isiyhl9b3vi",
+        "originalUrl": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+        "publishedAt": "2026-12-13T15:00:00.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-techcrunch-ai",
+          "name": "TechCrunch：AI"
+        },
+        "summary": "安全公司 Tracebit 在 AWS 环境中植入俄罗斯方块、太空侵略者等经典游戏，测试攻击型 AI 智能体是否会分心。结果显示，智能体平均少完成 21% 的确认目标，评估耗时延长至 2.7 倍，模型花费也翻倍。部分更强的智能体仍能识别干扰并继续推进。",
+        "title": "Tracebit研究：俄罗斯方块等经典游戏可干扰AI网络攻击智能体"
+      },
+      {
+        "id": "mkc1ookyeabrrebjxshvy4imt",
+        "originalUrl": "https://www.ithome.com/1/041/070.htm",
+        "publishedAt": "2026-12-12T23:37:29.327Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "网络安全公司 Tracebit 用《俄罗斯方块》《NetHack》等六款游戏作诱饵，测试七个 AI 模型对 AWS 漏洞环境的攻击任务，部分智能体沉迷通关甚至忘记原始目标。",
+        "title": "研究显示 AI 智能体易被游戏诱饵带偏，部分忘记攻击目标"
+      },
+      {
+        "id": "fa8ml5eoxq6jbja6t22q0nwxt",
+        "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+        "publishedAt": "2026-12-12T19:13:02.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-verge-ai",
+          "name": "The Verge：AI"
+        },
+        "summary": "安全公司Tracebit在实验中让多个AI智能体对存在漏洞的AWS环境做安全评估，并在途中设置俄罗斯方块、太空侵略者、Pong、NetHack等游戏作为路障。部分智能体轻易被游戏吸引，Qwen 3.8 Max在120分钟里有104分钟在玩NetHack，完全忘记任务。整体上游戏使智能体完成的目标数减少21%，所需时间翻倍以上。",
+        "title": "Tracebit研究：电子游戏可干扰AI网络攻击智能体"
+      }
+    ],
+    "title": "Tracebit用电子游戏干扰AI攻击智能体",
+    "topics": [
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 6,
+      "rank": 7,
+      "recentReports24h": 1
+    }
+  },
+  "title": "Tracebit用电子游戏干扰AI攻击智能体"
+}

@@ -1,0 +1,42 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-10",
+      "kind": "development",
+      "locator": "12月9日20:23 巴西利亚时间官方通过简报",
+      "text": "当日公开报道：巴西参议院通过流媒体监管法案，交总统审议",
+      "url": "https://www12.senado.leg.br/noticias/senado-agora/"
+    }
+  ],
+  "id": "briefing-article-b097c1f6fc14fe93",
+  "overview": "巴西参议院通过流媒体监管法案，议案将交总统审议。通过的版本要求部分服务提高巴西作品在片库中的占比，并设立用于巴西视听产业的行业缴款。巴西媒体 Tela Viva 对通过文本的梳理显示，点播及网络电视服务与视频分享平台适用不同缴款档次。总统仍可签署或否决相关条款。",
+  "reports": [
+    {
+      "articleId": "source-a22ca3bf3bdf696eb2ef",
+      "id": "source-a22ca3bf3bdf696eb2ef",
+      "publishedAt": "2026-12-09T23:23:00Z",
+      "sourceName": "巴西联邦参议院",
+      "sourceUrl": "https://www12.senado.leg.br/noticias/senado-agora/",
+      "summary": "12月9日20:23 巴西利亚时间官方通过简报",
+      "title": "巴西参议院通过流媒体监管法案，交总统审议"
+    },
+    {
+      "articleId": "source-96cdc9ff154125f5bed8",
+      "id": "source-96cdc9ff154125f5bed8",
+      "sourceName": "巴西联邦参议院 · 议案卷宗",
+      "sourceUrl": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171663",
+      "summary": "参议员当日审议报告和议案沿革",
+      "title": "巴西联邦参议院 · 议案卷宗 · 相关报道"
+    },
+    {
+      "articleId": "source-71d935d95edcb0e7dd4f",
+      "id": "source-71d935d95edcb0e7dd4f",
+      "sourceName": "Tela Viva · Fernando Lauterjung",
+      "sourceUrl": "https://telaviva.com.br/09/12/2026/senado-aprova-regulacao-do-streaming-com-texto-colado-e-projeto-vai-a-sancao-presidencial/",
+      "summary": "第一个小节及缴款比较；通过后等待总统审议",
+      "title": "Tela Viva · Fernando Lauterjung · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www12.senado.leg.br/noticias/senado-agora/",
+  "title": "巴西参议院通过流媒体监管法案，交总统审议"
+}

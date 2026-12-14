@@ -1,0 +1,35 @@
+{
+  "id": "briefing-article-72c59fa7ed16728e",
+  "overview": "美国众议院以344票赞成、74票反对通过临时拨款案，通过第1689号决议对参议院此前提交的H.R. 1520修正案再作修改。众议院版本拟把多数联邦机构经费延至2027年3月19日，并为军事建设与退伍军人事务、国会部门提供全年拨款，文本仍待参议院审议。参议院另外以45票赞成、50票反对否决了启动审议另一套拨款方案所需的程序动议。",
+  "reports": [
+    {
+      "articleId": "source-4f15b6de70b37a137aad",
+      "id": "source-4f15b6de70b37a137aad",
+      "publishedAt": "2026-12-09T18:38:16Z",
+      "sourceName": "美国众议院书记官办公室",
+      "sourceUrl": "https://clerk.house.gov/Votes/2026343",
+      "summary": "第343次表决，第1689号决议以344票对74票通过",
+      "title": "美国众议院书记官办公室 · 相关报道"
+    },
+    {
+      "articleId": "source-72c59fa7ed16728e4886",
+      "id": "source-72c59fa7ed16728e4886",
+      "publishedAt": "2026-12-09",
+      "sourceName": "美国众议院拨款委员会",
+      "sourceUrl": "https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch",
+      "summary": "众院通过临时拨款案、拨款期限与全年拨款范围",
+      "title": "美国众议院通过临时拨款案，文本仍待参议院审议"
+    },
+    {
+      "articleId": "source-e8760899c2a761817dee",
+      "id": "source-e8760899c2a761817dee",
+      "publishedAt": "2026-12-09",
+      "sourceName": "美国参议院",
+      "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00300.htm",
+      "summary": "第300次程序表决，H.R. 2913以45票对50票未能推进",
+      "title": "美国参议院 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch",
+  "title": "美国众议院通过临时拨款案，文本仍待参议院审议"
+}

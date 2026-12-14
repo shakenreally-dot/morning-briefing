@@ -3,6 +3,16 @@
   "overview": "腾讯混元开放数学模型 Hy4 的权重，并开源多智能体证明系统 HyProver，同时公开 140 道数学开放问题评测集 HYM140 中 52 道已解出题目的全部原始思维链轨迹（含成功与失败尝试）。腾讯混元称，HyProver 接入 Hy4 后额外解决了 12 道问题，但同一发布中的另一处表述为 13 道，两处说法不一致。\n\n评测中所有模型均可联网检索，国产模型在 Claude Code 框架下作答，GPT 系列在 Codex 框架下作答；每题至少独立运行两次，由评审模型 GPT-6 Astra（max）打分并辅以人类专家复核。结果显示，GPT-6.1 Sol 以 59.3% 的单次通过率、每题 1.55 美元成本领先；Hy4 单次通过率 26.4%、平均每题成本 4.81 美元，腾讯混元称其解出答案中仅 9.5% 有误。腾讯混元还称，Hy4 解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。",
   "reports": [
     {
+      "articleId": "aihot-item-x4dav7jb6th81yq1jf1hum0m1",
+      "id": "x4dav7jb6th81yq1jf1hum0m1",
+      "originalUrl": "https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/",
+      "publishedAt": "2026-12-09T16:00:00.000Z",
+      "sourceName": "Fireworks AI（网页）",
+      "sourceUrl": "https://aihot.news/items/x4dav7jb6th81yq1jf1hum0m1",
+      "summary": "Fireworks AI 与多个实际使用团队公布了 Hy4 flash 的评测。报告称，在 16 项以真实工作任务设计的基准中，该模型与最接近的闭源模型分数相差数点，每项任务成本的中位差距约为 39 倍。",
+      "title": "Fireworks 发布腾讯 Hy4 flash 的任务成本实测"
+    },
+    {
       "articleId": "aihot-item-ignjmh3we1mgkk28pi5at0tf3",
       "id": "ignjmh3we1mgkk28pi5at0tf3",
       "originalUrl": "https://www.ithome.com/1/037/073.htm",
@@ -37,6 +47,23 @@
   "sourceUrl": "https://aihot.news/story/d5140064-c5bf-4aa2-92ad-94aac4fb15b9",
   "storyDetail": {
     "developments": [
+      {
+        "factId": "x4dav7jb6th81yq1jf1hum0m1",
+        "firstReportAt": "2026-12-09T16:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-11T16:13:35.297Z",
+          "id": "x4dav7jb6th81yq1jf1hum0m1",
+          "originalUrl": "https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/",
+          "publishedAt": "2026-12-09T16:00:00.000Z",
+          "source": {
+            "name": "Fireworks AI（网页）"
+          },
+          "summary": "Fireworks AI 与多个实际使用团队公布了 Hy4 flash 的评测。报告称，在 16 项以真实工作任务设计的基准中，该模型与最接近的闭源模型分数相差数点，每项任务成本的中位差距约为 39 倍。",
+          "title": "Fireworks 发布腾讯 Hy4 flash 的任务成本实测"
+        },
+        "title": "Fireworks 发布腾讯 Hy4 flash 的任务成本实测"
+      },
       {
         "factId": "fXv_5Cyy4L6o",
         "firstReportAt": "2026-12-04T03:37:40.000Z",
@@ -368,10 +395,10 @@
         "participants": 2
       }
     ],
-    "latest": "腾讯开放 Hy4 数学原始思维链并开源 HyProver 多智能体系统",
-    "latestAt": "2026-12-04T08:29:37.140Z",
+    "latest": "Fireworks 发布腾讯 Hy4 flash 的任务成本实测",
+    "latestAt": "2026-12-09T16:00:00.000Z",
     "latestReport": {
-      "id": "ignjmh3we1mgkk28pi5at0tf3"
+      "id": "x4dav7jb6th81yq1jf1hum0m1"
     },
     "mentions": [
       {
@@ -402,11 +429,22 @@
     "officialReports": [],
     "publicId": "d5140064-c5bf-4aa2-92ad-94aac4fb15b9",
     "related": [],
-    "reportCount": 3,
+    "reportCount": 4,
     "sourceCount": 3,
     "status": "settled",
     "summary": null,
     "timeline": [
+      {
+        "discoveredAt": "2026-12-11T16:13:35.297Z",
+        "id": "x4dav7jb6th81yq1jf1hum0m1",
+        "originalUrl": "https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/",
+        "publishedAt": "2026-12-09T16:00:00.000Z",
+        "source": {
+          "name": "Fireworks AI（网页）"
+        },
+        "summary": "Fireworks AI 与多个实际使用团队公布了 Hy4 flash 的评测。报告称，在 16 项以真实工作任务设计的基准中，该模型与最接近的闭源模型分数相差数点，每项任务成本的中位差距约为 39 倍。",
+        "title": "Fireworks 发布腾讯 Hy4 flash 的任务成本实测"
+      },
       {
         "id": "ignjmh3we1mgkk28pi5at0tf3",
         "publishedAt": "2026-12-04T08:29:37.140Z",

@@ -1,0 +1,94 @@
+{
+  "id": "aihot-a7aaa8b2-7a88-4da1-976f-274d0625368f",
+  "overview": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+  "reports": [
+    {
+      "articleId": "aihot-item-gkyu5n5hwe0sbm5898anbirw8",
+      "fullTextStatus": "unavailable",
+      "id": "gkyu5n5hwe0sbm5898anbirw8",
+      "originalUrl": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "publishedAt": "2026-12-11T11:20:28.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "Hacker News：AI 热帖",
+      "sourceUrl": "https://aihot.news/items/gkyu5n5hwe0sbm5898anbirw8",
+      "summary": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+      "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/a7aaa8b2-7a88-4da1-976f-274d0625368f",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "gkyu5n5hwe0sbm5898anbirw8",
+        "firstReportAt": "2026-12-11T11:20:28.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "gkyu5n5hwe0sbm5898anbirw8",
+          "originalUrl": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+          "publishedAt": "2026-12-11T11:20:28.000Z",
+          "selected": true,
+          "source": {
+            "name": "Hacker News：AI 热帖"
+          },
+          "sourceLinkOnly": true,
+          "summary": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+          "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+        },
+        "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+      }
+    ],
+    "digest": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+    "digestInline": [
+      {
+        "text": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。"
+      },
+      {
+        "text": "\n"
+      },
+      {
+        "children": [
+          {
+            "text": "美国政府出版局 · H.R. 11301 法案原文"
+          }
+        ],
+        "tag": "a",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11301ih/html/BILLS-119hr11301ih.htm"
+      }
+    ],
+    "firstReportAt": "2026-12-11T11:20:28.000Z",
+    "heat": [],
+    "latest": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记",
+    "latestAt": "2026-12-11T11:20:28.000Z",
+    "latestReport": {
+      "id": "gkyu5n5hwe0sbm5898anbirw8"
+    },
+    "officialReports": [],
+    "publicId": "a7aaa8b2-7a88-4da1-976f-274d0625368f",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "gkyu5n5hwe0sbm5898anbirw8",
+        "originalUrl": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+        "publishedAt": "2026-12-11T11:20:28.000Z",
+        "selected": true,
+        "source": {
+          "name": "Hacker News：AI 热帖"
+        },
+        "sourceLinkOnly": true,
+        "summary": "美国众议员乔希·戈特海默和约翰·穆勒纳尔提出 H.R. 11301。法案拟要求受约束的平台为上传或下载特定外国 AI 模型、智能体和工具的用户登记。议案在 12 月 9 日转交众议院能源与商业委员会，仍处于提案阶段。",
+        "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+      }
+    ],
+    "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记",
+    "topics": [
+      {
+        "name": "政策监管",
+        "slug": "policy"
+      }
+    ]
+  },
+  "title": "美国众议员提出 TRACE Act，拟对部分 AI 模型的上传下载实行用户登记"
+}

@@ -37,7 +37,8 @@ runs:
           }
         done
         npm run build:archive
-        python3 scripts/check_event_readers.py --require-daily-fulltext
+        node --test src/components/*.test.mjs
+        python3 scripts/check_event_readers.py --release
         revision="$(git rev-parse HEAD)"
         printf '%s\n' "$revision" > dist/deploy-version.txt
         printf 'revision=%s\n' "$revision" >> "$GITHUB_OUTPUT"

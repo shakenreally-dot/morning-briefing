@@ -1,0 +1,70 @@
+{
+  "id": "aihot-f8a4eca6-59a8-49c7-9e80-776e68b6c73d",
+  "overview": "据媒体报道，一名男子在技术支持对话中出现表达异常，ChatGPT 提醒他寻求急救。他随后到医院接受检查。\n\n报道转述的是一次病例。诊断来自医院，原报道与后续转述见时间线。",
+  "reports": [
+    {
+      "articleId": "aihot-item-frs3rt298w08azgn34o3ctc6c",
+      "fullTextStatus": "unavailable",
+      "id": "frs3rt298w08azgn34o3ctc6c",
+      "originalUrl": "https://www.ithome.com/1/040/818.htm",
+      "publishedAt": "2026-12-12T01:16:04.777Z",
+      "sourceLinkOnly": true,
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/frs3rt298w08azgn34o3ctc6c",
+      "summary": "据媒体报道，一名男子在技术支持对话中出现表达异常，ChatGPT 提醒他寻求急救。他随后到医院接受检查。",
+      "title": "ChatGPT 在与医疗无关的对话中识别用户中风前兆并预警"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/f8a4eca6-59a8-49c7-9e80-776e68b6c73d",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "frs3rt298w08azgn34o3ctc6c",
+        "firstReportAt": "2026-12-12T01:16:04.777Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "frs3rt298w08azgn34o3ctc6c",
+          "originalUrl": "https://www.ithome.com/1/040/818.htm",
+          "publishedAt": "2026-12-12T01:16:04.777Z",
+          "source": {
+            "name": "IT之家·人工智能"
+          },
+          "sourceLinkOnly": true,
+          "summary": "据媒体报道，一名男子在技术支持对话中出现表达异常，ChatGPT 提醒他寻求急救。他随后到医院接受检查。",
+          "title": "ChatGPT 在与医疗无关的对话中识别用户中风前兆并预警"
+        },
+        "title": "ChatGPT 在与医疗无关的对话中识别用户中风前兆并预警"
+      }
+    ],
+    "digest": "据媒体报道，一名男子在技术支持对话中出现表达异常，ChatGPT 提醒他寻求急救。他随后到医院接受检查。\n\n报道转述的是一次病例。诊断来自医院，原报道与后续转述见时间线。",
+    "firstReportAt": "2026-12-11T17:53:33.000Z",
+    "heat": [],
+    "latest": "ChatGPT 在与医疗无关的对话中识别用户中风前兆并预警",
+    "latestAt": "2026-12-12T01:16:04.777Z",
+    "latestReport": {
+      "id": "frs3rt298w08azgn34o3ctc6c"
+    },
+    "officialReports": [],
+    "publicId": "f8a4eca6-59a8-49c7-9e80-776e68b6c73d",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 2,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "frs3rt298w08azgn34o3ctc6c",
+        "originalUrl": "https://www.ithome.com/1/040/818.htm",
+        "publishedAt": "2026-12-12T01:16:04.777Z",
+        "source": {
+          "name": "IT之家·人工智能"
+        },
+        "sourceLinkOnly": true,
+        "summary": "据媒体报道，一名男子在技术支持对话中出现表达异常，ChatGPT 提醒他寻求急救。他随后到医院接受检查。",
+        "title": "ChatGPT 在与医疗无关的对话中识别用户中风前兆并预警"
+      }
+    ],
+    "title": "ChatGPT 在技术对话中识别中风前兆",
+    "topics": []
+  },
+  "title": "ChatGPT 在技术对话中识别中风前兆"
+}

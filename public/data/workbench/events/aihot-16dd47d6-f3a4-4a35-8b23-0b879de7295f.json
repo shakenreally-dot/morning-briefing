@@ -28,6 +28,30 @@
   },
   "reports": [
     {
+      "articleId": "aihot-item-kpzui8hgolllpag89jgrdy39s",
+      "fullTextStatus": "unavailable",
+      "id": "kpzui8hgolllpag89jgrdy39s",
+      "originalUrl": "https://x.com/fal/status/2131147751853543665",
+      "publishedAt": "2026-12-10T22:03:13.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：fal (@fal)",
+      "sourceUrl": "https://aihot.news/items/kpzui8hgolllpag89jgrdy39s",
+      "summary": "fal 的官方账号宣布可在其平台免费试用 Nano Banana 3。此前该模型已在 fal 上线，这次变化在于可用的试用方式。",
+      "title": "fal 宣布免费试用 Nano Banana 3"
+    },
+    {
+      "articleId": "aihot-item-r8ot5ap1i9ni1qji1gkzhvqw8",
+      "fullTextStatus": "unavailable",
+      "id": "r8ot5ap1i9ni1qji1gkzhvqw8",
+      "originalUrl": "https://x.com/GeminiApp/status/2130728393855398019",
+      "publishedAt": "2026-12-09T18:16:50.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：Gemini (@GeminiApp)",
+      "sourceUrl": "https://aihot.news/items/r8ot5ap1i9ni1qji1gkzhvqw8",
+      "summary": "Google 的 Gemini 账号宣布免费开放该图像编辑功能。此节点记录免费使用范围的变化，Nano Banana 3 的首次发布仍以既有记录为准。",
+      "title": "Google 开放 Gemini 免费使用 Nano Banana 3 图像编辑"
+    },
+    {
       "articleId": "aihot-item-l9r331su1l6igzyvup2whkwjp",
       "id": "l9r331su1l6igzyvup2whkwjp",
       "originalUrl": "https://x.com/higgsfield/status/2130476092452753798",
@@ -546,10 +570,50 @@
       "title": "Google DeepMind 发布 Nano Banana 3，增强图像局部编辑与控制"
     }
   ],
-  "sourceObservedAt": 1796797609.2759254,
+  "sourceObservedAt": 1796954010.616135,
   "sourceUrl": "https://aihot.news/story/16dd47d6-f3a4-4a35-8b23-0b879de7295f",
   "storyDetail": {
     "developments": [
+      {
+        "factId": "kpzui8hgolllpag89jgrdy39s",
+        "firstReportAt": "2026-12-10T22:03:13.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "kpzui8hgolllpag89jgrdy39s",
+          "originalUrl": "https://x.com/fal/status/2131147751853543665",
+          "publishedAt": "2026-12-10T22:03:13.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-fal",
+            "name": "X：fal (@fal)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "fal 的官方账号宣布可在其平台免费试用 Nano Banana 3。此前该模型已在 fal 上线，这次变化在于可用的试用方式。",
+          "title": "fal 宣布免费试用 Nano Banana 3"
+        },
+        "title": "fal 宣布免费试用 Nano Banana 3"
+      },
+      {
+        "factId": "r8ot5ap1i9ni1qji1gkzhvqw8",
+        "firstReportAt": "2026-12-09T18:16:50.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "r8ot5ap1i9ni1qji1gkzhvqw8",
+          "originalUrl": "https://x.com/GeminiApp/status/2130728393855398019",
+          "publishedAt": "2026-12-09T18:16:50.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-geminiapp",
+            "name": "X：Gemini (@GeminiApp)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Google 的 Gemini 账号宣布免费开放该图像编辑功能。此节点记录免费使用范围的变化，Nano Banana 3 的首次发布仍以既有记录为准。",
+          "title": "Google 开放 Gemini 免费使用 Nano Banana 3 图像编辑"
+        },
+        "title": "Google 开放 Gemini 免费使用 Nano Banana 3 图像编辑"
+      },
       {
         "factId": "fMUlD96xssrY",
         "firstReportAt": "2026-12-09T01:34:16.000Z",
@@ -839,10 +903,10 @@
         "participants": 67
       }
     ],
-    "latest": "Higgsfield 上线 Nano Banana 3",
-    "latestAt": "2026-12-09T01:34:17.000Z",
+    "latest": "fal 宣布免费试用 Nano Banana 3",
+    "latestAt": "2026-12-10T22:03:13.000Z",
     "latestReport": {
-      "id": "l9r331su1l6igzyvup2whkwjp"
+      "id": "kpzui8hgolllpag89jgrdy39s"
     },
     "mentions": [
       {
@@ -946,11 +1010,39 @@
         "title": "Nano Banana 3 在 Google Pics 推出"
       }
     ],
-    "reportCount": 51,
+    "reportCount": 53,
     "sourceCount": 25,
     "status": "active",
     "summary": null,
     "timeline": [
+      {
+        "id": "kpzui8hgolllpag89jgrdy39s",
+        "originalUrl": "https://x.com/fal/status/2131147751853543665",
+        "publishedAt": "2026-12-10T22:03:13.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-fal",
+          "name": "X：fal (@fal)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "fal 的官方账号宣布可在其平台免费试用 Nano Banana 3。此前该模型已在 fal 上线，这次变化在于可用的试用方式。",
+        "title": "fal 宣布免费试用 Nano Banana 3"
+      },
+      {
+        "id": "r8ot5ap1i9ni1qji1gkzhvqw8",
+        "originalUrl": "https://x.com/GeminiApp/status/2130728393855398019",
+        "publishedAt": "2026-12-09T18:16:50.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-geminiapp",
+          "name": "X：Gemini (@GeminiApp)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Google 的 Gemini 账号宣布免费开放该图像编辑功能。此节点记录免费使用范围的变化，Nano Banana 3 的首次发布仍以既有记录为准。",
+        "title": "Google 开放 Gemini 免费使用 Nano Banana 3 图像编辑"
+      },
       {
         "id": "l9r331su1l6igzyvup2whkwjp",
         "publishedAt": "2026-12-09T01:34:17.000Z",

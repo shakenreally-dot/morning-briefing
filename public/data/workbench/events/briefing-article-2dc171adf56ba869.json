@@ -1,0 +1,33 @@
+{
+  "id": "briefing-article-2dc171adf56ba869",
+  "overview": "香港金管局与银联国际宣布，香港用户自12月14日起可使用参与机构的手机银行或电子钱包，扫描银联及合作网络商户的二维码，从账户经转数快即时付款。服务覆盖四十多个地区及逾一亿商户，首批有九家机构参与。",
+  "reports": [
+    {
+      "articleId": "source-a1be6827331071901e4b",
+      "id": "source-a1be6827331071901e4b",
+      "publishedAt": "2026-12-11T03:31:50Z",
+      "sourceName": "香港金融管理局",
+      "sourceUrl": "https://www.hkma.gov.hk/chi/news-and-media/press-releases/2026/12/20261211-3/",
+      "summary": "新闻稿正文，含服务日期、覆盖范围及首批参与机构",
+      "title": "香港金管局与银联国际确定12月14日开通转数快扫码支付"
+    },
+    {
+      "articleId": "source-980b7d0260ce44ffaee6",
+      "id": "source-980b7d0260ce44ffaee6",
+      "sourceName": "财联社 · 公告转述",
+      "sourceUrl": "https://api3.cls.cn/share/article/2559455?os=ios&sv=847&app=",
+      "summary": "独立带时发布的转述",
+      "title": "财联社 · 公告转述 · 相关报道"
+    },
+    {
+      "articleId": "source-f2266ef44d009d8d568e",
+      "id": "source-f2266ef44d009d8d568e",
+      "sourceName": "香港金融管理局 · 附件一",
+      "sourceUrl": "https://www.hkma.gov.hk/media/chi/doc/key-information/press-release/2026/20261211c3a1.pdf",
+      "summary": "可用地区名单",
+      "title": "香港金融管理局 · 附件一 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.hkma.gov.hk/chi/news-and-media/press-releases/2026/12/20261211-3/",
+  "title": "香港金管局与银联国际确定12月14日开通转数快扫码支付"
+}

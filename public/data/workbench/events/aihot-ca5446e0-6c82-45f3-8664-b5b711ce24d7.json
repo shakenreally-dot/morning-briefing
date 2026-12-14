@@ -1,0 +1,70 @@
+{
+  "id": "aihot-ca5446e0-6c82-45f3-8664-b5b711ce24d7",
+  "overview": "Google DeepMind 公布 AlphaFold Kinome，研究激酶与其底物之间的相互作用，用于理解细胞信号网络。\n\n发布方介绍了以计算预测为基础绘制信号网络的研究目标，并提供论文与项目入口。报道中的模型输出属于研究预测。",
+  "reports": [
+    {
+      "articleId": "aihot-item-qpxu178xrildm3xpyotq3hiet",
+      "fullTextStatus": "unavailable",
+      "id": "qpxu178xrildm3xpyotq3hiet",
+      "originalUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "publishedAt": "2026-12-10T13:59:25.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "Google DeepMind：Blog（RSS）",
+      "sourceUrl": "https://aihot.news/items/qpxu178xrildm3xpyotq3hiet",
+      "summary": "Google DeepMind 公布 AlphaFold Kinome，研究激酶与其底物之间的相互作用，用于理解细胞信号网络。",
+      "title": "Google DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/ca5446e0-6c82-45f3-8664-b5b711ce24d7",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "qpxu178xrildm3xpyotq3hiet",
+        "firstReportAt": "2026-12-10T13:59:25.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "qpxu178xrildm3xpyotq3hiet",
+          "originalUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "publishedAt": "2026-12-10T13:59:25.000Z",
+          "source": {
+            "name": "Google DeepMind：Blog（RSS）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Google DeepMind 公布 AlphaFold Kinome，研究激酶与其底物之间的相互作用，用于理解细胞信号网络。",
+          "title": "Google DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络"
+        },
+        "title": "Google DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络"
+      }
+    ],
+    "digest": "Google DeepMind 公布 AlphaFold Kinome，研究激酶与其底物之间的相互作用，用于理解细胞信号网络。\n\n发布方介绍了以计算预测为基础绘制信号网络的研究目标，并提供论文与项目入口。报道中的模型输出属于研究预测。",
+    "firstReportAt": "2026-12-10T13:59:25.000Z",
+    "heat": [],
+    "latest": "Google DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络",
+    "latestAt": "2026-12-11T11:54:57.900Z",
+    "latestReport": {
+      "id": "qpxu178xrildm3xpyotq3hiet"
+    },
+    "officialReports": [],
+    "publicId": "ca5446e0-6c82-45f3-8664-b5b711ce24d7",
+    "related": [],
+    "reportCount": 5,
+    "sourceCount": 4,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "qpxu178xrildm3xpyotq3hiet",
+        "originalUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        "publishedAt": "2026-12-10T13:59:25.000Z",
+        "source": {
+          "name": "Google DeepMind：Blog（RSS）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Google DeepMind 公布 AlphaFold Kinome，研究激酶与其底物之间的相互作用，用于理解细胞信号网络。",
+        "title": "Google DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络"
+      }
+    ],
+    "title": "DeepMind 发布 AlphaFold Kinome 激酶信号预测模型",
+    "topics": []
+  },
+  "title": "DeepMind 发布 AlphaFold Kinome 激酶信号预测模型"
+}

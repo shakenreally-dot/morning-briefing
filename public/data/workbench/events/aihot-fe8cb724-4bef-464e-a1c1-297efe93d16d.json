@@ -3,6 +3,16 @@
   "overview": "美国众议院情报委员会主席 Rick Crawford 致信 Nvidia CEO 黄仁勋，要求其 12 月 9 日出席涉密闭门听证，内容涉及 Nvidia 防范外国间谍活动的安全协议及情报机构在保护尖端技术中的角色。黄仁勋此前已在外交事务及中国问题委员会接受公开问询，此次转为涉密。\n\n同期 Nvidia 错过向 SEC 提交 10-Q 季报的常规期限，CFO Colette Kress 提交延迟申报通知申请延期，预计在 5 天宽限期内即 12 月 9 日前提交。通知称公司正调查高管关系及出口管制合规问题，并承认财务报告内部控制存在“重大缺陷”，原因是高管未营造适当的“高层基调”；公司还将重新评估中国台湾地区受控产品的出货合规性。\n\n据 12 月 4 日公布的会议记录，黄仁勋在众议院两个委员会闭门问询中披露，英伟达每年评估约 50 至 100 家公司，交易决策通常由业务拓展、财务和法务部门共同作出，涉及供应链伙伴时他会较早介入；他称曾建议取得 Groq 技术授权，交易价值 200 亿美元，并称过去几年已向 OpenAI、Anthropic、CoreWeave 和迈威尔科技等投入超过 1,000 亿美元。",
   "reports": [
     {
+      "articleId": "aihot-item-gmtt44hwo97y15enrlkhx4zs2",
+      "id": "gmtt44hwo97y15enrlkhx4zs2",
+      "originalUrl": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
+      "publishedAt": "2026-12-11T15:59:27.000Z",
+      "sourceName": "TechCrunch：AI（RSS）",
+      "sourceUrl": "https://aihot.news/items/gmtt44hwo97y15enrlkhx4zs2",
+      "summary": "TechCrunch 报道，英伟达首席执行官黄仁勋在美国众议院情报委员会参加闭门简报后，有议员继续质疑公司对受限芯片流向及合规风险的掌握，并要求进一步审查。",
+      "title": "美国众议员在闭门简报后要求继续问询英伟达芯片流向"
+    },
+    {
       "articleId": "aihot-item-oxp0wrcxrixiaurjgdb5unywu",
       "id": "oxp0wrcxrixiaurjgdb5unywu",
       "originalUrl": "https://www.wheresyoured.at/the-great-siliconspiracy/",
@@ -47,6 +57,22 @@
   "sourceUrl": "https://aihot.news/story/fe8cb724-4bef-464e-a1c1-297efe93d16d",
   "storyDetail": {
     "developments": [
+      {
+        "factId": "gmtt44hwo97y15enrlkhx4zs2",
+        "firstReportAt": "2026-12-11T15:59:27.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "gmtt44hwo97y15enrlkhx4zs2",
+          "originalUrl": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
+          "publishedAt": "2026-12-11T15:59:27.000Z",
+          "source": {
+            "name": "TechCrunch：AI（RSS）"
+          },
+          "summary": "TechCrunch 报道，英伟达首席执行官黄仁勋在美国众议院情报委员会参加闭门简报后，有议员继续质疑公司对受限芯片流向及合规风险的掌握，并要求进一步审查。",
+          "title": "美国众议员在闭门简报后要求继续问询英伟达芯片流向"
+        },
+        "title": "美国众议员在闭门简报后要求继续问询英伟达芯片流向"
+      },
       {
         "factId": "fzV9X4F8CkM8",
         "firstReportAt": "2026-12-05T02:36:15.603Z",
@@ -894,10 +920,10 @@
         "participants": 2
       }
     ],
-    "latest": "黄仁勋披露英伟达每年评估 50 至 100 家公司的交易决策机制",
-    "latestAt": "2026-12-05T02:36:15.603Z",
+    "latest": "美国众议员在闭门简报后要求继续问询英伟达芯片流向",
+    "latestAt": "2026-12-11T15:59:27.000Z",
     "latestReport": {
-      "id": "xd6ae1puwj3rlzidvhtelxxky"
+      "id": "gmtt44hwo97y15enrlkhx4zs2"
     },
     "mentions": [
       {
@@ -923,11 +949,21 @@
     "officialReports": [],
     "publicId": "fe8cb724-4bef-464e-a1c1-297efe93d16d",
     "related": [],
-    "reportCount": 4,
+    "reportCount": 5,
     "sourceCount": 4,
     "status": "settled",
     "summary": null,
     "timeline": [
+      {
+        "id": "gmtt44hwo97y15enrlkhx4zs2",
+        "originalUrl": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
+        "publishedAt": "2026-12-11T15:59:27.000Z",
+        "source": {
+          "name": "TechCrunch：AI（RSS）"
+        },
+        "summary": "TechCrunch 报道，英伟达首席执行官黄仁勋在美国众议院情报委员会参加闭门简报后，有议员继续质疑公司对受限芯片流向及合规风险的掌握，并要求进一步审查。",
+        "title": "美国众议员在闭门简报后要求继续问询英伟达芯片流向"
+      },
       {
         "id": "oxp0wrcxrixiaurjgdb5unywu",
         "publishedAt": "2026-12-08T17:38:24.000Z",

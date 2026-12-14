@@ -1,0 +1,25 @@
+{
+  "id": "briefing-article-413a2d9e4866ce20",
+  "overview": "纽约联储公开了12月14日至次年1月14日的国债操作计划，列出约一百二十四亿美元的再投资购买，以及约一百亿美元的储备管理购买。相关交易结果将按实际操作公布。",
+  "reports": [
+    {
+      "articleId": "source-7d41d2d58dd543e5ce5b",
+      "id": "source-7d41d2d58dd543e5ce5b",
+      "publishedAt": "2026-12-11T20:49:03Z",
+      "sourceName": "纽约联邦储备银行",
+      "sourceUrl": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+      "summary": "月度操作金额与结果表，新周期首行；路透带时报道确认公开时点上界",
+      "title": "纽约联储公布新一轮美国国债购买安排"
+    },
+    {
+      "articleId": "source-c15aa53ba7ae56798e14",
+      "id": "source-c15aa53ba7ae56798e14",
+      "sourceName": "路透社 · 公布后报道",
+      "sourceUrl": "https://www.reuters.com/business/ny-fed-restart-reserve-management-purchases-2026-12-11/",
+      "summary": "纽约联储计划公布后于北京时间04:49首发",
+      "title": "路透社 · 公布后报道 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+  "title": "纽约联储公布新一轮美国国债购买安排"
+}

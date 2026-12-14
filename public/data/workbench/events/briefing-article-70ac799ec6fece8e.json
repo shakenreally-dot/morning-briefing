@@ -1,0 +1,25 @@
+{
+  "id": "briefing-article-70ac799ec6fece8e",
+  "overview": "法国财政部长罗兰·莱斯屈尔在法国公共电台 France Inter 的采访中表示，法国政府预计 2026 年 GDP 增长 0.2%，低于此前预测的 0.5%；2027 年增长预期由 1.0% 下调至 0.5%。他预计 2026 年政府预算赤字将相当于 GDP 的 5.4%。",
+  "reports": [
+    {
+      "articleId": "source-86b12f5c9797de964a28",
+      "id": "source-86b12f5c9797de964a28",
+      "publishedAt": "2026-12-09T07:09:58Z",
+      "sourceName": "路透社 · Inti Landauro",
+      "sourceUrl": "https://www.reuters.com/world/frances-gdp-growth-likely-02-2026-05-2027-finance-minister-says-2026-12-09/",
+      "summary": "首两段，法国财长接受 France Inter 采访并给出新预期",
+      "title": "法国财长下调今明两年经济增长预期"
+    },
+    {
+      "articleId": "source-d0877fbf99f2cdc3537f",
+      "id": "source-d0877fbf99f2cdc3537f",
+      "sourceName": "路透社 · 9 月前值",
+      "sourceUrl": "https://www.reuters.com/world/france-trims-growth-forecast-says-finance-minister-2026-09-11/",
+      "summary": "比对上一次公开的两年增速预期",
+      "title": "路透社 · 9 月前值 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.reuters.com/world/frances-gdp-growth-likely-02-2026-05-2027-finance-minister-says-2026-12-09/",
+  "title": "法国财长下调今明两年经济增长预期"
+}

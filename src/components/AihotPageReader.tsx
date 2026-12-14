@@ -643,6 +643,19 @@ export function OrderedBodyBlocks({
         const kind = block.kind;
 
         if (kind === 'paragraph') {
+          // Some wire services print the very same caption as the next paragraph.
+          // Keep its exact source text in the archive and show it once in the figure.
+          const previous = blocks[index - 1];
+          const photo = previous?.kind === 'image' ? previous.photo : undefined;
+          if (showImageCredit && photo?.caption && block.text) {
+            const normalize = (value: string) => value.replace(/\s/g, '');
+            const text = normalize(block.text);
+            if (text === normalize(photo.caption + (photo.credit || '')) ||
+                (text.startsWith(normalize(photo.caption)) && text.endsWith('资料照片') &&
+                 normalize(photo.caption) + '资料照片' === text && photo.credit?.includes('资料照片'))) {
+              return null;
+            }
+          }
           const content = block.inline?.length
             ? renderInlineNodes(block.inline, key, inlineOpts)
             : block.text;

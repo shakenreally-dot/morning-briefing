@@ -1,0 +1,110 @@
+{
+  "id": "aihot-5ceb4299-7448-4969-ba3e-fd08b45cd0c5",
+  "overview": "OpenAI 宣布向 ChatGPT、Codex 和 API 用户推送 GPT-6.3 Astra。Grok Build 团队随后发布独立接入公告。\n\n这两个入口各自公布可用范围。以下时间线保留发布与产品接入两个来源。",
+  "reports": [
+    {
+      "articleId": "aihot-item-lvjlea5mrgabizbmlfxys1hsd",
+      "fullTextStatus": "unavailable",
+      "id": "lvjlea5mrgabizbmlfxys1hsd",
+      "originalUrl": "https://x.com/build/status/2131560737151811803",
+      "publishedAt": "2026-12-12T01:24:16.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：Cursor (@build)",
+      "sourceUrl": "https://aihot.news/items/lvjlea5mrgabizbmlfxys1hsd",
+      "summary": "这两个入口各自公布可用范围。以下时间线保留发布与产品接入两个来源。",
+      "title": "Grok Build 上线 GPT-6.3 Astra"
+    },
+    {
+      "articleId": "aihot-item-u3g3yav6gde0byfmzgm3dek7h",
+      "fullTextStatus": "unavailable",
+      "id": "u3g3yav6gde0byfmzgm3dek7h",
+      "originalUrl": "https://x.com/OpenAI/status/2131479599213351401",
+      "publishedAt": "2026-12-11T20:01:52.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：OpenAI (@OpenAI)",
+      "sourceUrl": "https://aihot.news/items/u3g3yav6gde0byfmzgm3dek7h",
+      "summary": "OpenAI 宣布向 ChatGPT、Codex 和 API 用户推送 GPT-6.3 Astra。Grok Build 团队随后发布独立接入公告。",
+      "title": "OpenAI 开始向多档用户推送 GPT-6.3 Astra"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/5ceb4299-7448-4969-ba3e-fd08b45cd0c5",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "lvjlea5mrgabizbmlfxys1hsd",
+        "firstReportAt": "2026-12-12T01:24:16.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "lvjlea5mrgabizbmlfxys1hsd",
+          "originalUrl": "https://x.com/build/status/2131560737151811803",
+          "publishedAt": "2026-12-12T01:24:16.000Z",
+          "source": {
+            "name": "X：Cursor (@build)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "这两个入口各自公布可用范围。以下时间线保留发布与产品接入两个来源。",
+          "title": "Grok Build 上线 GPT-6.3 Astra"
+        },
+        "title": "Grok Build 上线 GPT-6.3 Astra"
+      },
+      {
+        "factId": "u3g3yav6gde0byfmzgm3dek7h",
+        "firstReportAt": "2026-12-11T20:01:52.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "u3g3yav6gde0byfmzgm3dek7h",
+          "originalUrl": "https://x.com/OpenAI/status/2131479599213351401",
+          "publishedAt": "2026-12-11T20:01:52.000Z",
+          "source": {
+            "name": "X：OpenAI (@OpenAI)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "OpenAI 宣布向 ChatGPT、Codex 和 API 用户推送 GPT-6.3 Astra。Grok Build 团队随后发布独立接入公告。",
+          "title": "OpenAI 开始向多档用户推送 GPT-6.3 Astra"
+        },
+        "title": "OpenAI 开始向多档用户推送 GPT-6.3 Astra"
+      }
+    ],
+    "digest": "OpenAI 宣布向 ChatGPT、Codex 和 API 用户推送 GPT-6.3 Astra。Grok Build 团队随后发布独立接入公告。\n\n这两个入口各自公布可用范围。以下时间线保留发布与产品接入两个来源。",
+    "firstReportAt": "2026-12-11T19:15:36.000Z",
+    "heat": [],
+    "latest": "Grok Build 上线 GPT-6.3 Astra",
+    "latestAt": "2026-12-12T01:24:16.000Z",
+    "latestReport": {
+      "id": "lvjlea5mrgabizbmlfxys1hsd"
+    },
+    "officialReports": [],
+    "publicId": "5ceb4299-7448-4969-ba3e-fd08b45cd0c5",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 3,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "lvjlea5mrgabizbmlfxys1hsd",
+        "originalUrl": "https://x.com/build/status/2131560737151811803",
+        "publishedAt": "2026-12-12T01:24:16.000Z",
+        "source": {
+          "name": "X：Cursor (@build)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "这两个入口各自公布可用范围。以下时间线保留发布与产品接入两个来源。",
+        "title": "Grok Build 上线 GPT-6.3 Astra"
+      },
+      {
+        "id": "u3g3yav6gde0byfmzgm3dek7h",
+        "originalUrl": "https://x.com/OpenAI/status/2131479599213351401",
+        "publishedAt": "2026-12-11T20:01:52.000Z",
+        "source": {
+          "name": "X：OpenAI (@OpenAI)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "OpenAI 宣布向 ChatGPT、Codex 和 API 用户推送 GPT-6.3 Astra。Grok Build 团队随后发布独立接入公告。",
+        "title": "OpenAI 开始向多档用户推送 GPT-6.3 Astra"
+      }
+    ],
+    "title": "OpenAI 推出 GPT-6.3 Astra 并接入 Grok Build",
+    "topics": []
+  },
+  "title": "OpenAI 推出 GPT-6.3 Astra 并接入 Grok Build"
+}

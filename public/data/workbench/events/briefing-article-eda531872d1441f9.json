@@ -9,7 +9,7 @@
     }
   ],
   "id": "briefing-article-eda531872d1441f9",
-  "overview": "海关总署 12 月 8 日公布 11 月货物贸易数据。按人民币计，当月进出口同比增长 27.8%，其中出口增长 23.4%、进口增长 34.3%。美元计价出口同比增长 30.2%，与人民币口径不同。前 11 个月进出口总额为 49.8 万亿元。",
+  "overview": "按美元计算，11月中国出口比去年同期增长30.2%，进口增长41.8%。前11个月的贸易顺差已接近去年全年。",
   "primaryArticleId": "source-32c50be3e1ef2f18db3f",
   "primaryMedia": {
     "alt": "资料照：2026年11月25日，山东烟台港国际集装箱码头的集装箱。",
@@ -46,15 +46,6 @@
       "title": "中国11月出口同比增长30.2%，前11个月贸易顺差达1.16万亿美元"
     },
     {
-      "articleId": "source-23309e4bae014eab201a",
-      "id": "source-23309e4bae014eab201a",
-      "publishedAt": "2026-12-08T12:13+08:00",
-      "sourceName": "海关总署",
-      "sourceUrl": "https://www.customs.gov.cn/customs/2026-12/08/article_2026120810181574368.html",
-      "summary": "2026 年 11 月全国进出口总值表（美元值）",
-      "title": "中国 11 月货物进出口同比增长 27.8%，人民币计价出口增长 23.4%"
-    },
-    {
       "articleId": "source-038d83f55e622066bccf",
       "id": "source-038d83f55e622066bccf",
       "originalTitle": "中国11月出口同比增30.2% 首11个月贸易顺差创新高",
@@ -76,13 +67,12 @@
     {
       "articleId": "source-32c50be3e1ef2f18db3f",
       "id": "source-32c50be3e1ef2f18db3f",
-      "originalTitle": "前11个月我国货物贸易进出口增长20.8%-新华网",
+      "originalUrl": "https://www.xinhuanet.com/20261208/9c10a20045fb4281bae394b733e90068/c.html",
       "sourceName": "新华社 · 潘洁",
       "sourceUrl": "https://www.xinhuanet.com/20261208/9c10a20045fb4281bae394b733e90068/c.html",
-      "summary": "海关总署发布的数据及人民币口径",
       "title": "前11个月我国货物贸易进出口增长20.8%-新华网"
     }
   ],
   "sourceUrl": "https://www.wsj.com/economy/trade/chinas-export-machine-roared-on-in-november-8671a9b0?mod=rss_worldnews",
-  "title": "中国 11 月货物进出口同比增长 27.8%，人民币计价出口增长 23.4%"
+  "title": "中国11月出口同比增长30.2%，前11个月贸易顺差达1.16万亿美元"
 }

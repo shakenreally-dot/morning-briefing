@@ -1,0 +1,35 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-11",
+      "kind": "development",
+      "locator": "曼谷电，记者赵彩琳、常天童，正文第一段",
+      "text": "当日公开报道：泰国下议院否决对总理阿努廷的不信任动议",
+      "url": "https://www.news.cn/20261211/f174a52f3c504a0486264a76a88285b5/c.html"
+    }
+  ],
+  "id": "briefing-article-0d25fdb5a59a383e",
+  "overview": "泰国国会下议院对针对总理阿努廷的不信任动议进行表决，动议未获通过。阿努廷继续担任总理。",
+  "reports": [
+    {
+      "articleId": "source-fc254c0d190382af5d1c",
+      "id": "source-fc254c0d190382af5d1c",
+      "publishedAt": "2026-12-11T03:17:22Z",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/20261211/f174a52f3c504a0486264a76a88285b5/c.html",
+      "summary": "曼谷电，记者赵彩琳、常天童，正文第一段",
+      "title": "泰国下议院否决对总理阿努廷的不信任动议"
+    },
+    {
+      "articleId": "source-1d53b5fca8bc3d0e4584",
+      "id": "source-1d53b5fca8bc3d0e4584",
+      "publishedAt": "2026-12-11T03:14:58Z",
+      "sourceName": "路透社 · 议会表决报道",
+      "sourceUrl": "https://www.reuters.com/world/asia-pacific/thailands-parliament-convenes-no-confidence-vote-against-pm-17-ministers-2026-12-11/",
+      "summary": "同日较早发布，对结果独立核对",
+      "title": "路透社 · 议会表决报道 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.news.cn/20261211/f174a52f3c504a0486264a76a88285b5/c.html",
+  "title": "泰国下议院否决对总理阿努廷的不信任动议"
+}

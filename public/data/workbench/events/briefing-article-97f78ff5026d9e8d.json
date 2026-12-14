@@ -1,0 +1,35 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-11",
+      "kind": "development",
+      "locator": "宁波电，记者方问禹、郑可意，第一段援引北仑区应急管理局",
+      "text": "当日公开报道：宁波北仑两企业火灾已致3人死亡、33人受伤",
+      "url": "https://www.news.cn/20261211/783fadc442fd41dea4108d9c3a51fb04/c.html"
+    }
+  ],
+  "id": "briefing-article-97f78ff5026d9e8d",
+  "overview": "新华社援引宁波市北仑区应急管理局消息称，当地两家企业起火后已确认3人死亡、33人受伤。伤者正在医院接受救治，火灾原因仍在调查。",
+  "reports": [
+    {
+      "articleId": "source-eef4ca6ce9d94b1e9962",
+      "id": "source-eef4ca6ce9d94b1e9962",
+      "publishedAt": "2026-12-11T04:57:18Z",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/20261211/783fadc442fd41dea4108d9c3a51fb04/c.html",
+      "summary": "宁波电，记者方问禹、郑可意，第一段援引北仑区应急管理局",
+      "title": "宁波北仑两企业火灾已致3人死亡、33人受伤"
+    },
+    {
+      "articleId": "source-13f27979c98b97d5d42f",
+      "id": "source-13f27979c98b97d5d42f",
+      "publishedAt": "2026-12-11T00:04:00Z",
+      "sourceName": "人民财讯 · 公司早间公告转述",
+      "sourceUrl": "https://finance.eastmoney.com/a/202612113953001077.html",
+      "summary": "早间公告披露相邻厂区起火与后续调查，未给伤亡统计",
+      "title": "人民财讯 · 公司早间公告转述 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.news.cn/20261211/783fadc442fd41dea4108d9c3a51fb04/c.html",
+  "title": "宁波北仑两企业火灾已致3人死亡、33人受伤"
+}

@@ -75,7 +75,7 @@ def blocks_for(node, url):
     tag = node.tag
     classes = set((node.attrs.get('class') or '').split())
     if (tag in {'uni-portal','uni-carousel-controls','script', 'style', 'svg', 'noscript', 'template', 'nav', 'header', 'footer', 'aside', 'form', 'button'}
-            or 'article-tags' in classes or 'hidden' in node.attrs or node.attrs.get('aria-hidden') == 'true'
+            or classes.intersection({'article-tags', 'in-article-games'}) or 'hidden' in node.attrs or node.attrs.get('aria-hidden') == 'true'
             or any(re.search(r'(^|[-_])(share-buttons|newsletter|related-posts|social-share|ad-container|paywall|comments-section)([-_]|$)', c) for c in classes)):
         return
     if 'video_iframe' in classes and urlsplit(url).hostname=='mp.weixin.qq.com':
@@ -107,7 +107,8 @@ def blocks_for(node, url):
         return
     if tag == 'img':
         srcset = asset(node, 'data-srcset', 'srcset')
-        src = (srcset.split(',')[-1].strip().split()[0] if srcset else asset(node, 'data-src', 'data-lazy-src', 'src'))
+        src = asset(node, 'data-original', 'data-src', 'data-lazy-src') or (
+            srcset.split(',')[-1].strip().split()[0] if srcset else asset(node, 'src'))
         if (src := detail_url(src, url)) and src != url:
             yield {'kind': 'image', 'photo': {'src': src, 'url': src, 'alt': plain(asset(node, 'alt')),
                                                'sourceUrl': url, 'rightsLabel': '来源协议授权', 'rightsUrl': url}}
@@ -245,6 +246,10 @@ def source_author(raw):
             value = plain(asset(node,'content'))
             if value and '://' not in value:
                 return value
+        if node.attrs.get('id') == 'author_baidu':
+            author = plain(node.text()).removeprefix('作者：').strip()
+            if author:
+                return author
         if node.tag=='a' and 'author' in asset(node,'rel').split() and plain(node.text()):
             return plain(node.text())
         if node.tag=='script' and asset(node,'type')=='application/ld+json':
@@ -276,7 +281,9 @@ def extract(raw, url):
         parser = ItemMarkup()
         parser.feed(raw.decode('gb18030'))
     nodes = list(parser.root.walk())
-    if not any(n.tag == 'body' for n in nodes):
+    # Xinhua's published template omits the optional HTML <body> tag.
+    if not any(n.tag == 'body' for n in nodes) and not (
+            urlsplit(url).hostname == 'www.news.cn' and any(n.attrs.get('id') == 'detailContent' for n in nodes)):
         raise ValueError('来源未返回文章 HTML')
     title = next((plain(n.text()) for n in nodes if n.tag == 'title'), '')
     if re.search(r'access denied|just a moment|request rate threshold|captcha|页面不存在|访问验证|403 forbidden|page not found|verify you are human', title, re.I):
@@ -293,6 +300,24 @@ def extract(raw, url):
     elif host in {'apnews.com','www.apnews.com','axios.com','www.axios.com'}:
         from ap_ax_source import visible_article
         specialized = visible_article(nodes,url)
+    # Restrict short notices and multi-layout pages to a publisher's actual body.
+    selectors = {'www.pbc.gov.cn': 'zoom', 'www.stats.gov.cn': 'TRS_UEDITOR',
+                 'www.pib.gov.in': 'pibReleaseBody', 'www.news.cn': 'detailContent'}
+    if host in selectors:
+        specialized = next((n for n in nodes if matches(n, selectors[host])), None)
+    if host == 'www.channelnewsasia.com':
+        parts = [n for n in nodes if matches(n, 'text-long') and plain(n.text())]
+        if not parts:
+            raise ValueError('未找到 CNA 正文章节')
+        for part in parts:
+            for node in [part, *part.walk()]:
+                node.children = [child for child in node.children
+                                 if isinstance(child, str) or not matches(child, 'in-article-games')]
+        specialized = Element('div', children=parts)
+    if host == 'the-decoder.com':
+        specialized = next((n for n in nodes if matches(n, 'content-wrapper')), None)
+        if not specialized:
+            raise ValueError('未找到 The Decoder 文章范围')
     scope = specialized
     for name in ('detailContent', 'js_content', 'field--name-body','articleBody', *BODY_CLASSES):
         if scope is not None:
@@ -320,6 +345,8 @@ def extract(raw, url):
         if n.tag in {'button','p','div','span','aside'} and not list(n.elements()) and gate_text.search(plain(n.text())):
             raise ValueError('出版方页面要求订阅或登录后继续阅读')
     out = list(blocks_for(scope,url))
+    if host == 'the-decoder.com':
+        out = [b for b in out if b.get('text') != 'Ad']
     if host == 'digital-markets-act.ec.europa.eu':
         lead = next((n for n in nodes if matches(n,'ecl-page-header__description-container')), None)
         if lead:
@@ -335,6 +362,9 @@ def extract(raw, url):
                             'links':visible_links(note,url)})
     text = ' '.join(b.get('text','') for b in out)
     threshold = 100
+    if host == 'www.pbc.gov.cn' and matches(scope, 'zoom') and '中国人民银行公开市场业务操作室' in text and any(
+            block['kind'] == 'table' and block.get('rows') for block in out):
+        threshold = 40
     if host=='mp.weixin.qq.com' and scope.attrs.get('id')=='js_content':
         # Short image posts identify the signed publisher text explicitly. The
         # adjacent account/follow/share controls are not part of the post.
@@ -533,7 +563,8 @@ def with_source(record,reading):
         return {**base,'fullTextStatus':'unavailable','fullTextReason':reading.get('fullTextReason','原页正文暂未取得')}
     body = reading['bodyBlocks']
     result = {**base, **{k:reading[k] for k in ('bodyBlocks','fullTextStatus','translationByline','bodyLanguage',
-                    'byline','sourceName','licenseEvidenceUrl','licenseEvidenceLocator','licenseName','mediaStatus','mediaMissing','fullTextVia') if reading.get(k)}}
+                    'byline','sourceName','licenseEvidenceUrl','licenseEvidenceLocator','licenseName','mediaStatus','mediaMissing','fullTextVia',
+                    'guide','guideSources','guideLinks','guideByline','reason','rightsReviewed') if reading.get(k)}}
     result.pop('fullTextReason',None)
     if reading.get('originalBodyBlocks'):
         result['originalBodyBlocks'] = reading['originalBodyBlocks']

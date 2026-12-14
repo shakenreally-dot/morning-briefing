@@ -1,0 +1,74 @@
+{
+  "id": "aihot-b654a2e0-5727-4f12-a5b3-ecdb008b2791",
+  "overview": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+  "reports": [
+    {
+      "articleId": "aihot-item-hgjxjp042aoe5ymopprwcytv1",
+      "fullTextStatus": "unavailable",
+      "id": "hgjxjp042aoe5ymopprwcytv1",
+      "originalUrl": "https://x.com/adocomplete/status/2131464040316805185",
+      "publishedAt": "2026-12-11T19:00:02.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+      "sourceUrl": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
+      "summary": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+      "title": "Anthropic 说明 Claude Code 的桌面操作权限"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/b654a2e0-5727-4f12-a5b3-ecdb008b2791",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fXiolq038E4s",
+        "firstReportAt": "2026-12-11T19:00:02.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-11T19:10:02.693Z",
+          "id": "hgjxjp042aoe5ymopprwcytv1",
+          "originalUrl": "https://x.com/adocomplete/status/2131464040316805185",
+          "publishedAt": "2026-12-11T19:00:02.000Z",
+          "selected": true,
+          "source": {
+            "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+          "title": "Anthropic 说明 Claude Code 的桌面操作权限"
+        },
+        "title": "Anthropic 说明 Claude Code 的桌面操作权限"
+      }
+    ],
+    "digest": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+    "firstReportAt": "2026-12-11T19:00:02.000Z",
+    "heat": [],
+    "latest": "Anthropic 说明 Claude Code 的桌面操作权限",
+    "latestAt": "2026-12-11T19:00:02.000Z",
+    "latestReport": {
+      "id": "hgjxjp042aoe5ymopprwcytv1"
+    },
+    "officialReports": [],
+    "publicId": "b654a2e0-5727-4f12-a5b3-ecdb008b2791",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "timeline": [
+      {
+        "discoveredAt": "2026-12-11T19:10:02.693Z",
+        "id": "hgjxjp042aoe5ymopprwcytv1",
+        "originalUrl": "https://x.com/adocomplete/status/2131464040316805185",
+        "publishedAt": "2026-12-11T19:00:02.000Z",
+        "selected": true,
+        "source": {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Anthropic 开发者关系人员介绍了 Claude Code 的电脑操作功能。官方文档说明该能力需要在支持的平台上单独启用，系统权限和可操作的应用由用户授权。",
+        "title": "Anthropic 说明 Claude Code 的桌面操作权限"
+      }
+    ],
+    "title": "Claude Code 内置 computer-use MCP 服务器",
+    "topics": []
+  },
+  "title": "Claude Code 内置 computer-use MCP 服务器"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "briefing-article-5083c8820f366750",
+  "overview": "博通公布截至11月1日的2026财年第四季度财报，营收为354.42亿美元，同比增长97%。其中AI半导体收入223亿美元，同比增长245%。博通预计2027财年第一季度营收约387亿美元，其中AI半导体约260亿美元。董事会另授权公司在2027年底前最多回购200亿美元股票。",
+  "reports": [
+    {
+      "articleId": "source-5083c8820f366750a549",
+      "id": "source-5083c8820f366750a549",
+      "publishedAt": "2026-12-09T21:15:00Z",
+      "sourceName": "博通",
+      "sourceUrl": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+      "summary": "Fourth Quarter Fiscal Year 2026 Financial Highlights及First Quarter Fiscal Year 2027 Business Outlook",
+      "title": "博通第四财季营收同比增97%，AI半导体收入223亿美元"
+    },
+    {
+      "articleId": "source-c948b3f702802bc814f0",
+      "id": "source-c948b3f702802bc814f0",
+      "sourceName": "博通（经PR Newswire发行）",
+      "sourceUrl": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html",
+      "summary": "发行时间美国东部16:15，营收、AI分项与下一季指引",
+      "title": "博通（经PR Newswire发行） · 相关报道"
+    },
+    {
+      "articleId": "source-bf33382f760cd1706907",
+      "id": "source-bf33382f760cd1706907",
+      "sourceName": "路透社",
+      "sourceUrl": "https://www.reuters.com/business/broadcom-forecasts-first-quarter-revenue-above-estimates-ai-demand-2026-12-09/",
+      "summary": "独立报道核对业绩及财报后电话会补充。文案仅采用发行人书面结果",
+      "title": "路透社 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+  "title": "博通第四财季营收同比增97%，AI半导体收入223亿美元"
+}
