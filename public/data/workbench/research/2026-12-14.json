@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-14",
+  "events": [
+    {
+      "id": "90a5acf9ea136a65",
+      "title": "南华期货：美联储明年基准情形为再加息两次",
+      "topic": "研报",
+      "region": "国内",
+      "role": "一手研报",
+      "published": "2026-12-14T08:57+08:00",
+      "exact_time": false,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "南华期货把美联储明年再加息两次视为基准情形。南华期货指出，美联储点阵图上修了明年的利率中枢。该机构认为，即使整体CPI环比回落，核心通胀的同比读数仍有黏性。",
+      "authority": {
+        "label": "南华期货研报（东方财富刊载）",
+        "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=1vzXvDZmhvW5UaEdIZPeV2AB4dACwhGK1%2B3JWrdqKgs%3D",
+        "keyword": "中值落在2次"
+      },
+      "timeline": [],
+      "section": "A3",
+      "newsJudgment": {
+        "kind": "research",
+        "impact": 1,
+        "reason": "机构研究稿归入股市页。",
+        "required": false
+      },
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "南华期货",
+        "targetEconomy": "美国经济",
+        "sourceType": "一手研报"
+      },
+      "research": {
+        "judgment": "南华期货把美联储明年再加息两次视为基准情形。",
+        "reasons": [
+          "南华期货指出，美联储点阵图上修了明年的利率中枢。",
+          "该机构认为，即使整体CPI环比回落，核心通胀的同比读数仍有黏性。"
+        ],
+        "evidenceType": "一手研报",
+        "evidenceUrl": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=1vzXvDZmhvW5UaEdIZPeV2AB4dACwhGK1%2B3JWrdqKgs%3D",
+        "evidenceLocator": "中值落在2次",
+        "reasonLocators": [
+          "点阵图上修把2027年的利率中枢抬高",
+          "CPI环比转负而核心同比粘性较强"
+        ],
+        "reportUrl": "https://pdf.dfcfw.com/pdf/H3_AP202612141832681999_1.pdf?1797238649000.pdf"
+      }
+    }
+  ],
+  "pendingReview": 0,
+  "matchedSources": 1
+}
