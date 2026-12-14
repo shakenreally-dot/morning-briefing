@@ -1,0 +1,74 @@
+{
+  "id": "aihot-efe61245-d929-4914-a1ed-9c490f555887",
+  "overview": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+  "reports": [
+    {
+      "articleId": "aihot-item-md8lup9p1y0oy6ry04u0f4tio",
+      "fullTextStatus": "unavailable",
+      "id": "md8lup9p1y0oy6ry04u0f4tio",
+      "originalUrl": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "OpenAI：部署安全与系统卡（网页）",
+      "sourceUrl": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio",
+      "summary": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+      "title": "OpenAI 公布 GPT-6.3 Astra 系统卡"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/efe61245-d929-4914-a1ed-9c490f555887",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fwXZla4-Pygk",
+        "firstReportAt": "2026-12-11T07:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-11T19:10:08.861Z",
+          "id": "md8lup9p1y0oy6ry04u0f4tio",
+          "originalUrl": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "publishedAt": "2026-12-11T07:00:00.000Z",
+          "selected": true,
+          "source": {
+            "name": "OpenAI：部署安全与系统卡（网页）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+          "title": "OpenAI 公布 GPT-6.3 Astra 系统卡"
+        },
+        "title": "OpenAI 公布 GPT-6.3 Astra 系统卡"
+      }
+    ],
+    "digest": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+    "firstReportAt": "2026-12-11T07:00:00.000Z",
+    "heat": [],
+    "latest": "OpenAI 公布 GPT-6.3 Astra 系统卡",
+    "latestAt": "2026-12-11T07:00:00.000Z",
+    "latestReport": {
+      "id": "md8lup9p1y0oy6ry04u0f4tio"
+    },
+    "officialReports": [],
+    "publicId": "efe61245-d929-4914-a1ed-9c490f555887",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "timeline": [
+      {
+        "discoveredAt": "2026-12-11T19:10:08.861Z",
+        "id": "md8lup9p1y0oy6ry04u0f4tio",
+        "originalUrl": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+        "publishedAt": "2026-12-11T07:00:00.000Z",
+        "selected": true,
+        "source": {
+          "name": "OpenAI：部署安全与系统卡（网页）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "OpenAI 公开了 GPT-6.3 Astra 的部署安全评估。公司把该模型的生物与化学风险能力评估列在自身框架的 High 档，与前代一致。",
+        "title": "OpenAI 公布 GPT-6.3 Astra 系统卡"
+      }
+    ],
+    "title": "OpenAI发布GPT-6.3 Astra系统卡",
+    "topics": []
+  },
+  "title": "OpenAI发布GPT-6.3 Astra系统卡"
+}

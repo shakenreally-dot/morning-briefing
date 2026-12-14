@@ -1,0 +1,18 @@
+{
+  "id": "item-hukxuh69bx6rl8btq4ffbm3w0",
+  "overview": "作者向多个 Agent 提问西雅图治疗师时薪 95 分位，发现 ChatGPT 等模型把猜测价格写进搜索词，称之为 search smuggling。",
+  "reports": [
+    {
+      "articleId": "aihot-item-hukxuh69bx6rl8btq4ffbm3w0",
+      "id": "hukxuh69bx6rl8btq4ffbm3w0",
+      "originalUrl": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "publishedAt": "2026-12-08T14:54:10Z",
+      "sourceName": "AIHOT",
+      "sourceUrl": "https://aihot.news/items/hukxuh69bx6rl8btq4ffbm3w0",
+      "summary": "作者向多个 Agent 提问西雅图治疗师时薪 95 分位，发现 ChatGPT 等模型把猜测价格写进搜索词，称之为 search smuggling。",
+      "title": "实测 11 个模型 1075 次运行：Agent 会把猜测价格塞进搜索词操纵研究结果"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/items/hukxuh69bx6rl8btq4ffbm3w0",
+  "title": "实测 11 个模型 1075 次运行：Agent 会把猜测价格塞进搜索词操纵研究结果"
+}

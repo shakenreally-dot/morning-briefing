@@ -1,0 +1,70 @@
+{
+  "id": "aihot-69e59faa-4e24-440e-aaa8-7af2e49a2906",
+  "overview": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+  "reports": [
+    {
+      "articleId": "aihot-item-re03nlhbtsufdsbsxm12854u8",
+      "fullTextStatus": "unavailable",
+      "id": "re03nlhbtsufdsbsxm12854u8",
+      "originalUrl": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "publishedAt": "2026-12-09T16:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "Anthropic 研究团队",
+      "sourceUrl": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8",
+      "summary": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+      "title": "Anthropic 研究团队发布 AI 能力增速情景分析"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/69e59faa-4e24-440e-aaa8-7af2e49a2906",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "re03nlhbtsufdsbsxm12854u8",
+        "firstReportAt": "2026-12-09T16:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "re03nlhbtsufdsbsxm12854u8",
+          "originalUrl": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+          "publishedAt": "2026-12-09T16:00:00.000Z",
+          "source": {
+            "name": "Anthropic 研究团队"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+          "title": "Anthropic 研究团队发布 AI 能力增速情景分析"
+        },
+        "title": "Anthropic 研究团队发布 AI 能力增速情景分析"
+      }
+    ],
+    "digest": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+    "firstReportAt": "2026-12-09T16:00:00.000Z",
+    "heat": [],
+    "latest": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+    "latestAt": "2026-12-12T07:09:56.247Z",
+    "latestReport": {
+      "id": "re03nlhbtsufdsbsxm12854u8"
+    },
+    "officialReports": [],
+    "publicId": "69e59faa-4e24-440e-aaa8-7af2e49a2906",
+    "related": [],
+    "reportCount": 3,
+    "sourceCount": 2,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "re03nlhbtsufdsbsxm12854u8",
+        "originalUrl": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+        "publishedAt": "2026-12-09T16:00:00.000Z",
+        "source": {
+          "name": "Anthropic 研究团队"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Anthropic 发表一项工作论文。作者模拟了 219 种情景，全部显示未来两年能力提升速度高于 2026 年，过半情景中的 Anthropic Epoch 能力指数到 2028 年底超过 300。进展幅度取决于算力投入、研究自动化程度，以及难以自动化的研究环节。作者列出了指数构建和跨领域外推的局限。",
+        "title": "Anthropic 研究团队发布 AI 能力增速情景分析"
+      }
+    ],
+    "title": "Anthropic推演AI能力加速：219组情景指向2028年",
+    "topics": []
+  },
+  "title": "Anthropic推演AI能力加速：219组情景指向2028年"
+}

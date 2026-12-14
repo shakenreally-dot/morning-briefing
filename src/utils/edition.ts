@@ -331,14 +331,14 @@ export function selectDailyLeadAndTop3(events: Story[]): {
 
 /**
  * Project at most 10 front-page stories for the Daily Briefing paper (lead included):
- * - When issue.frontPageIds is present, project in exact frontPageIds order (max 10, deduplicated).
+ * - When issue.frontPageIds is present, preserve the full reviewed lineup and its order.
  * - For older issues without frontPageIds, stably project lead + cross-section top 3 + remaining sorted stories (max 10).
  * Search, archive, and deep links remain backed by the full issue.events archive.
  */
 export function selectDailyFrontPageStories(
   issue: Pick<IssueData, 'events' | 'frontPageIds'>,
   excludedStoryIds: Set<string> = new Set(),
-  limit = 10,
+  limit = Math.max(10, issue.frontPageIds?.length ?? 0),
 ): Story[] {
   const newsroom = issue.events.filter(
     (story) => !excludedStoryIds.has(story.id) && story.section !== 'A3',

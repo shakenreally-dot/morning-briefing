@@ -1655,6 +1655,10 @@ export function App() {
   };
 
   const openFeaturedEntry = (ev: WorkbenchFeatureEvent) => {
+    if (ev.format === 'article' && ev.fullTextStatus === 'complete' && ev.hasReaderFile) {
+      pushDetailWithReturn(featuredReadingHref(ev));
+      return;
+    }
     const mappedEventId = resolveFeatureEventId(eventIndex, ev);
     if (mappedEventId) {
       openEventDetail(mappedEventId);
@@ -2681,7 +2685,7 @@ export function App() {
     issue.events,
     currentBrokers,
   );
-  const frontPageStories = selectDailyFrontPageStories(issue, currentBrokerExcluded, 10);
+  const frontPageStories = selectDailyFrontPageStories(issue, currentBrokerExcluded);
   const readCount = frontPageStories.filter((story) => hasStoryMark(readIds, story)).length;
   const isLatestFormalEdition = Boolean(latestId && issue.id === latestId && !issue.preview);
 
@@ -2697,6 +2701,7 @@ export function App() {
           activeView={route.kind === 'archive' ? 'archive' : 'paper'}
           readCount={readCount}
           displayStoryCount={frontPageStories.length}
+          compact={isBriefingDetail}
           savedCount={totalSavedCount}
           onSelectIssue={selectEdition}
           onOpenArchive={() => navigate(archiveHref(), 'push')}

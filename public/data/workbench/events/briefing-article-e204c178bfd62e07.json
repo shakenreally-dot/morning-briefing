@@ -1,0 +1,67 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-10",
+      "kind": "development",
+      "locator": "11 月地表气温通报；路透 11:02:08 已报道正式结果",
+      "text": "当日公开报道：哥白尼通报：11月全球均温首度比工业化前同期高出2摄氏度以上",
+      "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026"
+    }
+  ],
+  "id": "briefing-article-e204c178bfd62e07",
+  "overview": "哥白尼气候变化服务局公布，11月全球平均地表气温为14.53摄氏度，比1850至1900年工业化前同期的估算均值高2.05摄氏度，是观测记录中首个升温超过2摄氏度的月份。单月异常值和长期气候升温采用不同的统计尺度。路透社援引该机构数据称，今年追平或超过最热年份纪录的概率已超过70%。",
+  "primaryMedia": {
+    "alt": "哥白尼气候变化服务局原始图表，比较 1940 年以来各年的全球月均地表气温距平。",
+    "aspect": "landscape",
+    "caption": "1940 年 1 月至 2026 年 11 月全球月均地表气温距平，以 1850–1900 年为基准。2026 年为黑线，2023、2024、2025 年分别为深红、橙、黄线，其余年份为灰线。数据来源：ERA5。",
+    "captionReviewed": true,
+    "credit": "C3S / ECMWF",
+    "editorialValue": {
+      "information": 2,
+      "placement": "large",
+      "quality": 2,
+      "reason": "图片与报道对象匹配，可补充现场或数据信息。",
+      "relevance": 2
+    },
+    "height": 1248,
+    "imageUrl": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
+    "kind": "photo",
+    "matchedHeadline": "哥白尼通报：11月全球均温首度比工业化前同期高出2摄氏度以上",
+    "rightsLabel": "哥白尼站点注明来源后允许转载",
+    "rightsLocator": "站点公开内容可在注明来源后转载，单件如有另行限制从其规定。图 2 标注数据 ERA5、制图 C3S / ECMWF，未列第三方署名或额外限制。",
+    "rightsUrl": "https://climate.copernicus.eu/disclaimer-and-privacy",
+    "sourceLocator": "Global temperature in November 2026，图 2 原始 PNG 与图注",
+    "sourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+    "src": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
+    "width": 1600
+  },
+  "reports": [
+    {
+      "articleId": "source-e204c178bfd62e07c799",
+      "id": "source-e204c178bfd62e07c799",
+      "publishedAt": "2026-12-10T03:02:08Z",
+      "sourceName": "哥白尼气候变化服务局",
+      "sourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+      "summary": "11 月地表气温通报；路透 11:02:08 已报道正式结果",
+      "title": "哥白尼通报：11月全球均温首度比工业化前同期高出2摄氏度以上"
+    },
+    {
+      "articleId": "source-5d816b15142657d31583",
+      "id": "source-5d816b15142657d31583",
+      "sourceName": "路透社",
+      "sourceUrl": "https://www.reuters.com/sustainability/cop/this-year-could-be-hottest-yet-november-warming-exceeds-2-degrees-eu-climate-2026-12-10/",
+      "summary": "北京时间11:02:08发表；年度概率与气候服务局回应",
+      "title": "路透社 · 相关报道"
+    },
+    {
+      "articleId": "source-0cf3a83cd8c33f17f3f9",
+      "id": "source-0cf3a83cd8c33f17f3f9",
+      "sourceName": "新华社",
+      "sourceUrl": "https://news.ifeng.com/c/8yjsAaPGEtg",
+      "summary": "11:40:37；通报数值和单月与长周期口径",
+      "title": "新华社 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
+  "title": "哥白尼通报：11月全球均温首度比工业化前同期高出2摄氏度以上"
+}

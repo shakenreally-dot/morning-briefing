@@ -1,0 +1,25 @@
+{
+  "id": "briefing-article-660143a812280ca6",
+  "overview": "国家统计局公布，2026年全国粮食总产量同比增长1.0%。全国平均亩产达到402.7公斤，首次突破400公斤。全国粮食播种面积同比增加0.2%，单位面积产量同比增加0.9%。",
+  "reports": [
+    {
+      "articleId": "source-9c5cf344784adbec76f5",
+      "id": "source-9c5cf344784adbec76f5",
+      "publishedAt": "2026-12-11T01:30:00Z",
+      "sourceName": "国家统计局",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+      "summary": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
+      "title": "国家统计局公布全年粮食产量，全国亩产首次超过400公斤"
+    },
+    {
+      "articleId": "source-487b27ff9b57fe1ce02c",
+      "id": "source-487b27ff9b57fe1ce02c",
+      "sourceName": "新华社 · 首次突破400公斤",
+      "sourceUrl": "https://www.news.cn/20261211/a24664e32226459d90e4537f1473f164/c.html",
+      "summary": "提供每亩402.7公斤及纪录口径",
+      "title": "新华社 · 首次突破400公斤 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+  "title": "国家统计局公布全年粮食产量，全国亩产首次超过400公斤"
+}

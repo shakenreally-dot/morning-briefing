@@ -41,7 +41,7 @@ HOT = "/api/v1/hot-topics"
 AIHOT_AGENT = "MorningBriefing-Workbench/1.0"
 MAX_RESPONSE = 2_500_000
 STALE_SECONDS = 6 * 60 * 60
-MAX_AI_FEATURES = 5
+MAX_AI_FEATURES = 10
 RECENT_EDITIONS = 7
 INTRADAY_MIN_VALUE = 4
 MAX_EDITORIAL_AGE = timedelta(days=3)
@@ -493,7 +493,7 @@ def aihot_articles(cache: AihotCache, events: list[dict]) -> list[dict]:
     return list(output.values())
 
 
-def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_readers=True) -> list[dict]:
+def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_readers=True, observed=None) -> list[dict]:
     hot = cache.fetch(HOT)
     ranked = sorted(maps((hot or {}).get("items")), key=lambda row: _number(row.get("rank")) or 999)[:limit]
     if ranked and [r.get("rank") for r in ranked] != list(range(1, len(ranked) + 1)):
@@ -510,6 +510,8 @@ def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_r
         route = "/api/v1/stories/" + quote(story_id, safe="")
         payload = cache.fetch(route, detail=True)
         if payload:
+            if observed is not None:
+                observed[payload["story"].get("publicId",story_id)] = (row, payload["story"])
             feature = _feature_from_story(payload["story"], row, row.get("rank"))
         elif cache.entries.get(route, {}).get("gone"):
             # The rank is independently attested by the hot list. A withdrawn

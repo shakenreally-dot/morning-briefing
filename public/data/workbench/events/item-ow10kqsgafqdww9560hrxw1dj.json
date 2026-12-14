@@ -1,0 +1,18 @@
+{
+  "id": "item-ow10kqsgafqdww9560hrxw1dj",
+  "overview": "Anthropic 的 Ado Kukic 在 Advent of Claude 2026 第 13 天演示 Claude Platform API 中的 Agent Skills 用法：向 Messages 请求中加入 Skills 并索要幻灯片，可直接返回真实的 .pptx 文件。官方预置的 pptx、xlsx、docx、pdf Skills 以及用户自行上传的 Skills 都能在请求中加载。",
+  "reports": [
+    {
+      "articleId": "aihot-item-ow10kqsgafqdww9560hrxw1dj",
+      "id": "ow10kqsgafqdww9560hrxw1dj",
+      "originalUrl": "https://x.com/adocomplete/status/2132219006992142626",
+      "publishedAt": "2026-12-13T21:00:00Z",
+      "sourceName": "AIHOT",
+      "sourceUrl": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj",
+      "summary": "Anthropic 的 Ado Kukic 在 Advent of Claude 2026 第 13 天演示 Claude Platform API 中的 Agent Skills 用法：向 Messages 请求中加入 Skills 并索要幻灯片，可直接返回真实的 .pptx 文件。官方预置的 pptx、xlsx、docx、pdf Skills 以及用户自行上传的 Skills 都能在请求中加载。",
+      "title": "Advent of Claude 2026 Day 13：演示在 Claude API 中使用 Agent Skills 生成 .pptx"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj",
+  "title": "Advent of Claude 2026 Day 13：演示在 Claude API 中使用 Agent Skills 生成 .pptx"
+}

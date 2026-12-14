@@ -3,6 +3,16 @@
   "overview": "阿里巴巴 12 月 8 日推出视频生成模型 HappyWan，称单次原生生成最长 45 秒、最多接收 70 个参考素材（50 张图片、10 个视频、10 个音频）。IT之家报道称其 API 价格最低每秒 0.3 元，45 秒成片约 13.5 元起，并已在官网、千问 AI 平台、千问办公、千问 App、LibTV 及 Flova 上线；HappyWan 官方另称其已登陆 Flova AI 和 NadouPro。\n\n千问创作称在 PC 端和千问 App 上线 HappyWan，支持 2–45 秒自定义时长和按时间戳修改指定片段的人物、动作或台词；其早先称“即将开启首次生成免会员”，随后改称使用 HappyWan 模型视频生成首次免费。昆仑万维 SkyProduction 天工工作台称与阿里联合独家首发接入，首发价格低至 0.03 元/秒。\n\nfal 称已通过 API 向开发者和工作室开放，模型路径为 alibaba/happy-wan，提供文生视频、图生视频、参考生视频、视频编辑、视频延长五类端点。fal 随后上线 HappyWan Prime，称其具备 HappyWan 全部电影级能力、生成速度更快，本周在 fal 享 50% 折扣；fal 又宣布接下来一周向所有人免费开放 HappyWan 生成。此前 fal 曾称 HappyWan 上线首周所有 fal 用户享 50% 折扣。",
   "reports": [
     {
+      "articleId": "aihot-item-oqifuyx5iq2r205jeq8h1ugjk",
+      "id": "oqifuyx5iq2r205jeq8h1ugjk",
+      "originalUrl": "https://x.com/ViggleAI/status/2131444035785253092",
+      "publishedAt": "2026-12-11T17:40:33.000Z",
+      "sourceName": "X：Viggle AI (@ViggleAI)",
+      "sourceUrl": "https://aihot.news/items/oqifuyx5iq2r205jeq8h1ugjk",
+      "summary": "Viggle AI 在官方账号宣布接入 HappyWan 与 Mix V5。此项变更为 HappyWan 增加了一个产品入口，接在阿里模型已通过多家视频生成平台提供之后。",
+      "title": "Viggle 宣布接入 HappyWan 与 Mix V5"
+    },
+    {
       "articleId": "aihot-item-u7en4xci56i6zunkbfs5cu6ul",
       "id": "u7en4xci56i6zunkbfs5cu6ul",
       "originalUrl": "https://x.com/HappyWanAI/status/2130272212292964816",
@@ -153,10 +163,26 @@
       "title": "HappyWan 将于 12 月 8 日上线 fal"
     }
   ],
-  "sourceObservedAt": 1796797742.752867,
+  "sourceObservedAt": 1797052145.0,
   "sourceUrl": "https://aihot.news/story/7e51a462-98ec-4a76-b897-73e6d59aeef1",
   "storyDetail": {
     "developments": [
+      {
+        "factId": "oqifuyx5iq2r205jeq8h1ugjk",
+        "firstReportAt": "2026-12-11T17:40:33.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "oqifuyx5iq2r205jeq8h1ugjk",
+          "originalUrl": "https://x.com/ViggleAI/status/2131444035785253092",
+          "publishedAt": "2026-12-11T17:40:33.000Z",
+          "source": {
+            "name": "X：Viggle AI (@ViggleAI)"
+          },
+          "summary": "Viggle AI 在官方账号宣布接入 HappyWan 与 Mix V5。此项变更为 HappyWan 增加了一个产品入口，接在阿里模型已通过多家视频生成平台提供之后。",
+          "title": "Viggle 宣布接入 HappyWan 与 Mix V5"
+        },
+        "title": "Viggle 宣布接入 HappyWan 与 Mix V5"
+      },
       {
         "factId": "fKw7vhwBYFkM",
         "firstReportAt": "2026-12-08T12:04:08.000Z",
@@ -713,30 +739,15 @@
         "participants": 26
       },
       {
-        "heat": 134,
+        "heat": 129,
         "hour": "2026-12-09T03:00:00.000Z",
-        "participants": 26
-      },
-      {
-        "heat": 130.1,
-        "hour": "2026-12-09T04:00:00.000Z",
-        "participants": 26
-      },
-      {
-        "heat": 126.4,
-        "hour": "2026-12-09T05:00:00.000Z",
-        "participants": 26
-      },
-      {
-        "heat": 122.8,
-        "hour": "2026-12-09T06:00:00.000Z",
         "participants": 26
       }
     ],
-    "latest": "HappyWan 上线 NadouPro",
-    "latestAt": "2026-12-08T12:04:08.000Z",
+    "latest": "Viggle 宣布接入 HappyWan 与 Mix V5",
+    "latestAt": "2026-12-11T17:40:33.000Z",
     "latestReport": {
-      "id": "u7en4xci56i6zunkbfs5cu6ul"
+      "id": "oqifuyx5iq2r205jeq8h1ugjk"
     },
     "mentions": [
       {
@@ -762,11 +773,21 @@
         "title": "PixVerse上线Wan模型，Ultra用户享五折"
       }
     ],
-    "reportCount": 15,
+    "reportCount": 16,
     "sourceCount": 5,
     "status": "active",
     "summary": null,
     "timeline": [
+      {
+        "id": "oqifuyx5iq2r205jeq8h1ugjk",
+        "originalUrl": "https://x.com/ViggleAI/status/2131444035785253092",
+        "publishedAt": "2026-12-11T17:40:33.000Z",
+        "source": {
+          "name": "X：Viggle AI (@ViggleAI)"
+        },
+        "summary": "Viggle AI 在官方账号宣布接入 HappyWan 与 Mix V5。此项变更为 HappyWan 增加了一个产品入口，接在阿里模型已通过多家视频生成平台提供之后。",
+        "title": "Viggle 宣布接入 HappyWan 与 Mix V5"
+      },
       {
         "id": "u7en4xci56i6zunkbfs5cu6ul",
         "publishedAt": "2026-12-08T12:04:08.000Z",
@@ -975,8 +996,7 @@
       "newParticipants6h": 0,
       "observationComplete": true,
       "participants48h": 27,
-      "rank": 4,
-      "recentReports24h": 3
+      "recentReports24h": 4
     }
   },
   "title": "阿里 HappyWan 上线多平台，fal 推 Prime 版并限时免费"

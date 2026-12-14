@@ -1,0 +1,34 @@
+{
+  "id": "briefing-article-a55e16eab1e11a4a",
+  "overview": "德国联邦统计局公布的初步数据显示，经日历和季节调整后，德国10月货物出口环比下降2.1%，降幅大于路透调查预期的0.1%。同期进口环比增长0.4%，货物贸易顺差为119亿欧元。",
+  "reports": [
+    {
+      "articleId": "source-9c45204993746dbb407f",
+      "id": "source-9c45204993746dbb407f",
+      "publishedAt": "2026-12-09T07:07:36Z",
+      "sourceName": "路透社 · Basile Day",
+      "sourceUrl": "https://www.reuters.com/world/china/german-exports-fall-more-than-expected-october-2026-12-09/",
+      "summary": "统计结果和调查预期",
+      "title": "路透社 · Basile Day · 相关报道"
+    },
+    {
+      "articleId": "source-27a1f9571a673be7adf9",
+      "id": "source-27a1f9571a673be7adf9",
+      "publishedAt": "2026-12-09T07:00:00Z",
+      "sourceName": "德国联邦统计局",
+      "sourceUrl": "https://www.destatis.de/EN/Press/2026/12/PE26_427_51.html",
+      "summary": "2026年第427号统计公报",
+      "title": "德国10月货物出口环比下降2.1%，降幅大于预期"
+    },
+    {
+      "articleId": "source-17fa626dd87e3d634e63",
+      "id": "source-17fa626dd87e3d634e63",
+      "sourceName": "德国联邦统计局 · 发布日历",
+      "sourceUrl": "https://www.destatis.de/EN/Press/Dates/Weekly-Preview-Rebrush/_inhalt.html",
+      "summary": "12月9日第427号外贸公报，通常08:00 CET发布",
+      "title": "德国联邦统计局 · 发布日历 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.destatis.de/EN/Press/2026/12/PE26_427_51.html",
+  "title": "德国10月货物出口环比下降2.1%，降幅大于预期"
+}

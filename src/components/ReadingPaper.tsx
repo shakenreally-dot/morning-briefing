@@ -704,7 +704,7 @@ export function StoryDetail({
       primaryOriginalUrl && normalizeUrlKey(source.url) === normalizeUrlKey(primaryOriginalUrl),
     )?.label;
   const bodyBadgeLabel =
-    readingArticle?.readingKind ||
+    (hasLicensedFullText && isLicensed ? (readingArticle?.translationByline ? '完整中文译文' : '来源全文') : readingArticle?.readingKind) ||
     (isLicensed
       ? '授权全文'
       : isBrief
@@ -751,7 +751,7 @@ export function StoryDetail({
           {story.replay && <span>{story.replay.label}</span>}
           <ImportanceBadge story={story} size="sm" />
         </div>
-        <h1 id="reading-story-heading" tabIndex={-1}>
+        <h1 id="reading-story-heading" className="text-balance" tabIndex={-1}>
           {story.title}
         </h1>
         <StoryMetaLine story={story} sourceCount={countMedia(consolidatedSources)} />
@@ -775,7 +775,7 @@ export function StoryDetail({
                   id="story-ai-guide-heading"
                   className="text-[12px] font-bold tracking-[0.1em] uppercase text-[var(--accent-coral-deep)]"
                 >
-                  {guideHeading}
+                  {hasLicensedFullText ? '本篇重点' : guideHeading}
                 </h2>
                 {(readingArticle?.guideByline || (isBrief && readingArticle?.byline)) && (
                   <span className="text-[11.5px] text-[var(--ink-muted)]">
@@ -791,7 +791,7 @@ export function StoryDetail({
               {guideSources.length > 0 && (
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--rule-hairline)] pt-2.5">
                   <span className="font-ui text-[11px] text-[var(--ink-soft)]">
-                    {isBrief ? '要点依据：' : '导读依据：'}
+                    {hasLicensedFullText ? '原始出处' : isBrief ? '要点依据' : '导读依据'}
                   </span>
                   {guideSources.map((src) => (
                     <a
@@ -878,6 +878,17 @@ export function StoryDetail({
                   />
                 </div>
               </div>
+              {readingArticle?.originalBodyBlocks?.length && readingArticle.translationByline ? (
+                <details className="mt-6 border-t border-[var(--rule-hairline)] pt-3">
+                  <summary className="cursor-pointer font-medium text-[var(--accent-coral-deep)]">对照英文原文</summary>
+                  <div className="aihot-reader-root mt-4" lang="en">
+                    <div className="aihot-prose">
+                      <OrderedBodyBlocks blocks={readingArticle.originalBodyBlocks} keyPrefix="original"
+                        allEvents={allFeatures} onOpenFeature={onOpenFeature} showImageCredit />
+                    </div>
+                  </div>
+                </details>
+              ) : null}
             </section>
           ) : effectiveCompiledParagraphs.length > 0 ? (
             <section className="reading-section-block" aria-label={isBrief ? '编订要点' : '报道正文'}>

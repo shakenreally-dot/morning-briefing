@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createServer } from 'vite';
+
+test('rank expansion, search, timeline order and complete daily reading paths', async () => {
+  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  try {
+    const { WorkbenchHome } = await server.ssrLoadModule('/src/components/WorkbenchHome.tsx');
+    const { selectDailyFrontPageStories } = await server.ssrLoadModule('/src/utils/edition.ts');
+    const { featuredEntryHref, briefingStoryEntryHref } = await server.ssrLoadModule('/src/utils/reading.ts');
+    const issue = JSON.parse(readFileSync('public/data/editorial/2026-12-14.json', 'utf8'));
+    const stories = selectDailyFrontPageStories(issue);
+    assert.deepEqual(stories.map(row => row.id), issue.frontPageIds);
+    for (const story of stories) {
+      const fake = {issues: {[issue.id]:{[story.id]:'old-event'}}};
+      assert.equal(briefingStoryEntryHref(issue.id,issue.date,story,fake),'#story/'+issue.id+'/'+story.id);
+    }
+    const blank = () => {};
+    const common = { origin:'aihot', category:'科技', updatedAt:'2026-12-14T01:10:00Z', sourceUrl:'https://aihot.news/hot' };
+    const top = Array.from({length:10},(_,i) => ({...common, id:'aihot-hot'+i, format:'event', title:'热点事件'+(i+1), hotRank:i+1}));
+    const article = {...common, id:'aihot-item-b', format:'article', title:'较新报道',hasReaderFile:true,
+      fullTextStatus:'complete',timelineAt:'2026-12-14T01:10:00Z',sourceUrl:'https://aihot.news/items/b'};
+    const older = {...article,id:'aihot-item-a',title:'较早报道',timelineAt:'2026-12-14T00:10:00Z',sourceUrl:'https://aihot.news/items/a'};
+    const index = {features:{'aihot-item-b':'aihot-hot8'}};
+    assert.equal(featuredEntryHref(article,index),'#feature/aihot-item-b');
+    const render = (hotExpanded, query='') => renderToStaticMarkup(createElement(WorkbenchHome,{
+      data:{events:[older,article,{...top[0],id:'aihot-old',title:'失效排名'}], hotEvents:top},
+      eventIndex:index,filters:{hotExpanded,query,collapsedDays:[],category:''},
+      savedFeatureIds:new Set(),loading:false,onOpenFeature:blank,onFilterChange:blank,onOpenBriefing:blank,onRefresh:blank,
+    }));
+    const folded=render(false), expanded=render(true);
+    assert.equal((folded.match(/class="wb-hot-item"/g) ?? []).length,5);
+    assert.equal((expanded.match(/class="wb-hot-item"/g) ?? []).length,10);
+    assert.match(folded,/展开其余 5 条/);
+    assert.match(expanded,/收起榜单/);
+    assert.doesNotMatch(expanded,/失效排名/);
+    assert.match(folded,/较新报道[\s\S]*较早报道/);
+    assert.match(render(false,'热点事件10'),/热点事件10/);
+  } finally {
+    await server.close();
+  }
+});

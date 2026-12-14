@@ -377,6 +377,34 @@ def decide(site: str, local: dict, target: str) -> tuple[str, str]:
     return "live", "公开目录、近期正文和已构建工作台数据已验证"
 
 
+def verify_front_files(site: str, day: str) -> None:
+    """Check actual article routes and pictures served by Pages, not just the status marker."""
+    desk = ARCHIVE/'workbench'
+    if not (desk/'feature-cards.json').is_file():
+        return
+    sync = json.loads((desk/'feature-cards.json').read_bytes()).get('sync') or {}
+    if not sync:
+        return
+    required = {desk/'feature-cards.json',desk/'event-index.json'}
+    for key in sync['ranked']:
+        required.add(desk/'events'/(key+'.json'))
+    for key in {*sync['selected'],*sync['primary'].values()}:
+        required.add(desk/'feature-details'/(key+'.json'))
+    reading = desk/'reading'/(day+'-revision.json')
+    from cloud_media import photos
+    for story in json.loads(reading.read_bytes())['articles'].values():
+        for photo in [story.get('primaryMedia') or {},*photos(story.get('bodyBlocks',[]))]:
+            if (photo.get('src') or '').startswith('./media/news/'):
+                required.add(ARCHIVE.parent/photo['src'])
+
+    def compare(path):
+        relative = path.relative_to(ARCHIVE.parent).as_posix()
+        if fetch(site,relative)!=path.read_bytes():
+            raise PublicationError(f'{relative} 公开阅读内容与本次构建不符')
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(compare,sorted(required)))
+
+
 def verify_site(site: str, target: str, revision: str) -> str:
     local = load_archive()
     head = next(iter(local))
@@ -403,6 +431,7 @@ def verify_site(site: str, target: str, revision: str) -> str:
     pending = verify_public_issues(site, local, remote, target)
     if pending:
         raise PublicationError(f"公开数据尚未核对通过：{', '.join(pending)}")
+    verify_front_files(site,head)
     meta = local[target or head]
     return f"{meta['date']} {meta['issueNumber']}（{meta['storyCount']} 篇），版本 {revision[:12]}"
 

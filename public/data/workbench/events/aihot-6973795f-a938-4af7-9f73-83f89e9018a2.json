@@ -1,0 +1,74 @@
+{
+  "id": "aihot-6973795f-a938-4af7-9f73-83f89e9018a2",
+  "overview": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+  "reports": [
+    {
+      "articleId": "aihot-item-rzr09pozfe2kkttrojcrtdb2s",
+      "fullTextStatus": "unavailable",
+      "id": "rzr09pozfe2kkttrojcrtdb2s",
+      "originalUrl": "https://x.com/adocomplete/status/2131826423690109002",
+      "publishedAt": "2026-12-12T19:00:01.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+      "sourceUrl": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s",
+      "summary": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+      "title": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/6973795f-a938-4af7-9f73-83f89e9018a2",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f8iKjdc3LzQw",
+        "firstReportAt": "2026-12-12T19:00:01.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-12T19:27:03.535Z",
+          "id": "rzr09pozfe2kkttrojcrtdb2s",
+          "originalUrl": "https://x.com/adocomplete/status/2131826423690109002",
+          "publishedAt": "2026-12-12T19:00:01.000Z",
+          "selected": true,
+          "source": {
+            "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+          "title": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式"
+        },
+        "title": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式"
+      }
+    ],
+    "digest": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+    "firstReportAt": "2026-12-12T19:00:01.000Z",
+    "heat": [],
+    "latest": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式",
+    "latestAt": "2026-12-12T19:00:01.000Z",
+    "latestReport": {
+      "id": "rzr09pozfe2kkttrojcrtdb2s"
+    },
+    "officialReports": [],
+    "publicId": "6973795f-a938-4af7-9f73-83f89e9018a2",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "timeline": [
+      {
+        "discoveredAt": "2026-12-12T19:27:03.535Z",
+        "id": "rzr09pozfe2kkttrojcrtdb2s",
+        "originalUrl": "https://x.com/adocomplete/status/2131826423690109002",
+        "publishedAt": "2026-12-12T19:00:01.000Z",
+        "selected": true,
+        "source": {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Anthropic 开发者关系团队的 Ado Kukic 演示了学习式输出。Claude Code 在关键决策点给出背景、任务和提示，等待用户提交一段实现，再点评用户的写法。",
+        "title": "Anthropic 演示 Claude Code 的 Learn by Doing 学习模式"
+      }
+    ],
+    "title": "Claude Code 推出学习模式输出风格",
+    "topics": []
+  },
+  "title": "Claude Code 推出学习模式输出风格"
+}

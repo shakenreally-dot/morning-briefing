@@ -1,0 +1,18 @@
+{
+  "id": "item-xby3odad3k5le4uzkpcrow3ve",
+  "overview": "麻省理工学院研究团队报告了用睡眠时呼吸信号识别某些抗抑郁药使用情况的一项研究。研究使用非接触式传感器记录夜间呼吸，再用模型分析所记录的模式。",
+  "reports": [
+    {
+      "articleId": "aihot-item-xby3odad3k5le4uzkpcrow3ve",
+      "id": "xby3odad3k5le4uzkpcrow3ve",
+      "originalUrl": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209",
+      "publishedAt": "2026-12-09T16:25:00.000Z",
+      "sourceName": "MIT News",
+      "sourceUrl": "https://aihot.news/items/xby3odad3k5le4uzkpcrow3ve",
+      "summary": "麻省理工学院研究团队报告了用睡眠时呼吸信号识别某些抗抑郁药使用情况的一项研究。研究使用非接触式传感器记录夜间呼吸，再用模型分析所记录的模式。",
+      "title": "MIT 团队研究用睡眠呼吸信号识别抗抑郁药使用"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/items/xby3odad3k5le4uzkpcrow3ve",
+  "title": "MIT 团队研究用睡眠呼吸信号识别抗抑郁药使用"
+}

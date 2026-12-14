@@ -1,0 +1,194 @@
+{
+  "id": "aihot-3137e9e9-d273-43bc-989d-504a03c7abb7",
+  "overview": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。\n\n开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。\n\nVercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。\n\nOpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
+  "reports": [
+    {
+      "articleId": "aihot-item-aa7m7i64ktx9gde0jc292mnl7",
+      "fullTextStatus": "unavailable",
+      "id": "aa7m7i64ktx9gde0jc292mnl7",
+      "originalUrl": "https://x.com/OpenAIDevs/status/2131537032006762719",
+      "publishedAt": "2026-12-11T23:50:05.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：OpenAI Developers (@OpenAIDevs)",
+      "sourceUrl": "https://aihot.news/items/aa7m7i64ktx9gde0jc292mnl7",
+      "summary": "开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。",
+      "title": "GPT-6.3 Astra 自制发布视频"
+    },
+    {
+      "articleId": "aihot-item-d9s3538g59xjrnlcc3zq901va",
+      "fullTextStatus": "unavailable",
+      "id": "d9s3538g59xjrnlcc3zq901va",
+      "originalUrl": "https://x.com/OpenAIDevs/status/2131497492093288662",
+      "publishedAt": "2026-12-11T21:12:58.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：OpenAI Developers (@OpenAIDevs)",
+      "sourceUrl": "https://aihot.news/items/d9s3538g59xjrnlcc3zq901va",
+      "summary": "OpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
+      "title": "OpenAI Developers 发布 Astra 音频与视频输入指南"
+    },
+    {
+      "articleId": "aihot-item-qyyrsr3luxlp9j6tgunrqtpph",
+      "fullTextStatus": "unavailable",
+      "id": "qyyrsr3luxlp9j6tgunrqtpph",
+      "originalUrl": "https://x.com/OpenAIDevs/status/2131467777986945381",
+      "publishedAt": "2026-12-11T19:14:53.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：OpenAI Developers (@OpenAIDevs)",
+      "sourceUrl": "https://aihot.news/items/qyyrsr3luxlp9j6tgunrqtpph",
+      "summary": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。",
+      "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
+    },
+    {
+      "articleId": "aihot-item-qnnhamaf0b692uj2fyv8ku9h0",
+      "fullTextStatus": "unavailable",
+      "id": "qnnhamaf0b692uj2fyv8ku9h0",
+      "originalUrl": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "Vercel AI 动态",
+      "sourceUrl": "https://aihot.news/items/qnnhamaf0b692uj2fyv8ku9h0",
+      "summary": "Vercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。",
+      "title": "Vercel AI Gateway 接入 GPT-6.3 Astra"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/3137e9e9-d273-43bc-989d-504a03c7abb7",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "aa7m7i64ktx9gde0jc292mnl7",
+        "firstReportAt": "2026-12-11T23:50:05.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "aa7m7i64ktx9gde0jc292mnl7",
+          "originalUrl": "https://x.com/OpenAIDevs/status/2131537032006762719",
+          "publishedAt": "2026-12-11T23:50:05.000Z",
+          "source": {
+            "name": "X：OpenAI Developers (@OpenAIDevs)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。",
+          "title": "GPT-6.3 Astra 自制发布视频"
+        },
+        "title": "GPT-6.3 Astra 自制发布视频"
+      },
+      {
+        "factId": "fE7CN6sjVX-A",
+        "firstReportAt": "2026-12-11T21:12:58.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "d9s3538g59xjrnlcc3zq901va",
+          "originalUrl": "https://x.com/OpenAIDevs/status/2131497492093288662",
+          "publishedAt": "2026-12-11T21:12:58.000Z",
+          "selected": false,
+          "source": {
+            "name": "X：OpenAI Developers (@OpenAIDevs)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "OpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
+          "title": "OpenAI Developers 发布 Astra 音频与视频输入指南"
+        },
+        "title": "OpenAI Developers 发布 Astra 音频与视频输入指南"
+      },
+      {
+        "factId": "qyyrsr3luxlp9j6tgunrqtpph",
+        "firstReportAt": "2026-12-11T19:14:53.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "qyyrsr3luxlp9j6tgunrqtpph",
+          "originalUrl": "https://x.com/OpenAIDevs/status/2131467777986945381",
+          "publishedAt": "2026-12-11T19:14:53.000Z",
+          "source": {
+            "name": "X：OpenAI Developers (@OpenAIDevs)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。",
+          "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
+        },
+        "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
+      },
+      {
+        "factId": "fZs8kbz8lLNM",
+        "firstReportAt": "2026-12-11T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "qnnhamaf0b692uj2fyv8ku9h0",
+          "originalUrl": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
+          "publishedAt": "2026-12-11T00:00:00.000Z",
+          "selected": false,
+          "source": {
+            "name": "Vercel AI 动态"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Vercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。",
+          "title": "Vercel AI Gateway 接入 GPT-6.3 Astra"
+        },
+        "title": "Vercel AI Gateway 接入 GPT-6.3 Astra"
+      }
+    ],
+    "digest": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。\n\n开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。\n\nVercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。\n\nOpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
+    "firstReportAt": "2026-12-11T00:00:00.000Z",
+    "heat": [],
+    "latest": "GPT-6.3 Astra 自制发布视频",
+    "latestAt": "2026-12-11T23:50:05.000Z",
+    "latestReport": {
+      "id": "aa7m7i64ktx9gde0jc292mnl7"
+    },
+    "officialReports": [],
+    "publicId": "3137e9e9-d273-43bc-989d-504a03c7abb7",
+    "related": [],
+    "reportCount": 4,
+    "sourceCount": 2,
+    "status": "watching",
+    "timeline": [
+      {
+        "id": "aa7m7i64ktx9gde0jc292mnl7",
+        "originalUrl": "https://x.com/OpenAIDevs/status/2131537032006762719",
+        "publishedAt": "2026-12-11T23:50:05.000Z",
+        "source": {
+          "name": "X：OpenAI Developers (@OpenAIDevs)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "开发者随后发布了使用 Astra 制作的演示视频。官方视频与开发者发布帖可从报道时间线打开。",
+        "title": "GPT-6.3 Astra 自制发布视频"
+      },
+      {
+        "id": "d9s3538g59xjrnlcc3zq901va",
+        "originalUrl": "https://x.com/OpenAIDevs/status/2131497492093288662",
+        "publishedAt": "2026-12-11T21:12:58.000Z",
+        "selected": false,
+        "source": {
+          "name": "X：OpenAI Developers (@OpenAIDevs)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "OpenAI 的开发者账号给出了音频与视频理解的 API 文档入口，补充了模型发布时公布的原生多模态能力。",
+        "title": "OpenAI Developers 发布 Astra 音频与视频输入指南"
+      },
+      {
+        "id": "qyyrsr3luxlp9j6tgunrqtpph",
+        "originalUrl": "https://x.com/OpenAIDevs/status/2131467777986945381",
+        "publishedAt": "2026-12-11T19:14:53.000Z",
+        "source": {
+          "name": "X：OpenAI Developers (@OpenAIDevs)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "OpenAI 开发者账号宣布 GPT-6.3 Astra 登陆 Codex 和 API。模型发布重点包括编程、专业工作与视觉设计。",
+        "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
+      },
+      {
+        "id": "qnnhamaf0b692uj2fyv8ku9h0",
+        "originalUrl": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
+        "publishedAt": "2026-12-11T00:00:00.000Z",
+        "selected": false,
+        "source": {
+          "name": "Vercel AI 动态"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Vercel 在变更日志中确认接入 GPT-6.3 Astra，并列出标准与低延迟两个模型标识。",
+        "title": "Vercel AI Gateway 接入 GPT-6.3 Astra"
+      }
+    ],
+    "title": "OpenAI发布GPT-6.3 Astra旗舰模型",
+    "topics": []
+  },
+  "title": "OpenAI发布GPT-6.3 Astra旗舰模型"
+}

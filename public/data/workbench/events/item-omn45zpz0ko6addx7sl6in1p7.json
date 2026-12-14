@@ -1,0 +1,18 @@
+{
+  "id": "item-omn45zpz0ko6addx7sl6in1p7",
+  "overview": "Ai2 公布与 Google Cloud 合作训练下一代 Olmo 的早期结果。这款混合专家模型共有 726 亿参数，每个词元约激活 41 亿参数。",
+  "reports": [
+    {
+      "articleId": "aihot-item-omn45zpz0ko6addx7sl6in1p7",
+      "id": "omn45zpz0ko6addx7sl6in1p7",
+      "originalUrl": "https://allenai.org/blog/google-cloud-neurips",
+      "publishedAt": "2026-12-10",
+      "sourceName": "Ai2",
+      "sourceUrl": "https://aihot.news/items/omn45zpz0ko6addx7sl6in1p7",
+      "summary": "Ai2 公布与 Google Cloud 合作训练下一代 Olmo 的早期结果。这款混合专家模型共有 726 亿参数，每个词元约激活 41 亿参数。",
+      "title": "Ai2 披露下一代 Olmo 预训练进展"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/items/omn45zpz0ko6addx7sl6in1p7",
+  "title": "Ai2 披露下一代 Olmo 预训练进展"
+}

@@ -150,7 +150,7 @@ export function DailyBriefingPaper({
     [issue.date, issue.events, brokerData],
   );
   const { lead, top3, stories } = useMemo(() => {
-    const projected = selectDailyFrontPageStories(issue, excludedStoryIds, 10);
+    const projected = selectDailyFrontPageStories(issue, excludedStoryIds);
     return {
       lead: projected[0] ?? null,
       top3: projected.slice(1, 4),
@@ -183,17 +183,17 @@ export function DailyBriefingPaper({
             aria-label="当期头条"
             className="wb-stretched-card border-b-2 border-[var(--rule-ink)] pb-7"
           >
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-start lg:gap-8">
               <div
                 className={
                   leadPhotoAvailable
                     ? leadPhotoIsSmall
-                      ? 'min-w-0 lg:col-span-8'
-                      : 'min-w-0 lg:col-span-7'
+                      ? 'contents lg:block lg:min-w-0 lg:col-span-8'
+                      : 'contents lg:block lg:min-w-0 lg:col-span-7'
                     : 'min-w-0 lg:col-span-12'
                 }
               >
-                <div className="font-ui flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px]">
+                <div className="font-ui -order-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px]">
                   <span className="font-bold tracking-[0.08em] text-[var(--accent-coral-deep)]">
                     当期头条
                   </span>
@@ -204,7 +204,7 @@ export function DailyBriefingPaper({
                   <ImportanceBadge story={lead} size="sm" />
                 </div>
 
-                <h2 className="font-serif-headline mt-2.5 text-[1.95rem] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[2.5rem] lg:text-[2.95rem] break-words">
+                <h2 className="font-serif-headline -order-2 text-balance lg:mt-2.5 text-[1.82rem] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[2.5rem] lg:text-[2.95rem] break-words">
                   <a
                     href={briefingStoryEntryHref(issue.id, issue.date, lead, eventIndex)}
                     onClick={(e) => followLink(e, () => onOpenStory(lead, issue.id))}
@@ -215,7 +215,7 @@ export function DailyBriefingPaper({
                 </h2>
 
                 {leadExcerpt && (
-                  <p className="mt-3.5 line-clamp-4 max-w-[72ch] text-[16.5px] leading-[1.8] text-[var(--ink-body)] sm:text-[17.5px]">
+                  <p className="lg:mt-3.5 line-clamp-4 max-w-[72ch] text-[16.5px] leading-[1.72] text-[var(--ink-body)] sm:text-[17.5px]">
                     {leadExcerpt}
                   </p>
                 )}
@@ -243,7 +243,7 @@ export function DailyBriefingPaper({
                     className="font-ui inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-coral-deep)]"
                     aria-hidden="true"
                   >
-                    <span>打开报道</span>
+                    <span>{lead.useEditionReader ? '阅读全文' : '打开报道'}</span>
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -253,8 +253,8 @@ export function DailyBriefingPaper({
                 <div
                   className={
                     leadPhotoIsSmall
-                      ? 'min-w-0 max-w-[320px] lg:col-span-4 lg:justify-self-end'
-                      : 'min-w-0 lg:col-span-5'
+                      ? '-order-1 lg:order-none min-w-0 max-w-[320px] lg:col-span-4 lg:justify-self-end'
+                      : '-order-1 lg:order-none min-w-0 lg:col-span-5'
                   }
                 >
                   <SafeStoryPhoto
@@ -312,7 +312,7 @@ export function DailyBriefingPaper({
                         href={briefingStoryEntryHref(issue.id, issue.date, story, eventIndex)}
                         onClick={(e) => followLink(e, () => onOpenStory(story, issue.id))}
                         className={`wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)] ${
-                          seen ? 'text-[var(--ink-muted)]' : 'text-[var(--ink-primary)]'
+                          seen ? 'text-[var(--ink-strong)]' : 'text-[var(--ink-primary)]'
                         }`}
                       >
                         {story.title}
@@ -325,7 +325,7 @@ export function DailyBriefingPaper({
                         { title: story.title, maxChars: 135, maxSentences: 3 },
                       );
                       return top3Excerpt ? (
-                        <p className="mt-1.5 line-clamp-4 text-[13.5px] leading-[1.68] text-[var(--ink-muted)]">
+                        <p className="mt-1.5 line-clamp-4 text-[14.5px] leading-[1.72] text-[var(--ink-body)]">
                           {top3Excerpt}
                         </p>
                       ) : null;
@@ -356,7 +356,7 @@ export function DailyBriefingPaper({
         nextEdition={nextEdition}
         onTurnEdition={onTurnEdition}
       >
-        <h2 className="press-feed-heading font-serif-headline border-t border-[var(--rule-ink)] pt-4">本期报道</h2>
+        {stories.length > 0 && <h2 className="press-feed-heading font-serif-headline border-t border-[var(--rule-ink)] pt-4">本期报道</h2>}
         {stories.length > 0 && (
           <BriefingStoryGrid
             stories={stories}

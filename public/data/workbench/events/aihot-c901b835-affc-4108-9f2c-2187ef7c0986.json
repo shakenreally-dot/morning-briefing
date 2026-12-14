@@ -1,0 +1,74 @@
+{
+  "id": "aihot-c901b835-affc-4108-9f2c-2187ef7c0986",
+  "overview": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+  "reports": [
+    {
+      "articleId": "aihot-item-wh2o9rnwu6cwffg9pmlw568nk",
+      "fullTextStatus": "unavailable",
+      "id": "wh2o9rnwu6cwffg9pmlw568nk",
+      "originalUrl": "https://x.com/adocomplete/status/2131479138028392622",
+      "publishedAt": "2026-12-11T20:00:02.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+      "sourceUrl": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk",
+      "summary": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+      "title": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/c901b835-affc-4108-9f2c-2187ef7c0986",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fXREgiuyitZQ",
+        "firstReportAt": "2026-12-11T20:00:02.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-11T20:12:04.252Z",
+          "id": "wh2o9rnwu6cwffg9pmlw568nk",
+          "originalUrl": "https://x.com/adocomplete/status/2131479138028392622",
+          "publishedAt": "2026-12-11T20:00:02.000Z",
+          "selected": true,
+          "source": {
+            "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+          },
+          "sourceLinkOnly": true,
+          "summary": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+          "title": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用"
+        },
+        "title": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用"
+      }
+    ],
+    "digest": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+    "firstReportAt": "2026-12-11T20:00:02.000Z",
+    "heat": [],
+    "latest": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用",
+    "latestAt": "2026-12-11T20:00:02.000Z",
+    "latestReport": {
+      "id": "wh2o9rnwu6cwffg9pmlw568nk"
+    },
+    "officialReports": [],
+    "publicId": "c901b835-affc-4108-9f2c-2187ef7c0986",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "timeline": [
+      {
+        "discoveredAt": "2026-12-11T20:12:04.252Z",
+        "id": "wh2o9rnwu6cwffg9pmlw568nk",
+        "originalUrl": "https://x.com/adocomplete/status/2131479138028392622",
+        "publishedAt": "2026-12-11T20:00:02.000Z",
+        "selected": true,
+        "source": {
+          "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+        },
+        "sourceLinkOnly": true,
+        "summary": "Ado Kukic 的演示中，Claude 可以在 macOS 15 或更高版本的后台窗口里操作已获准的应用，用户可继续使用前台。Claude 接触新应用前会请求授权。",
+        "title": "Anthropic 演示 Claude 在 macOS 后台操作桌面应用"
+      }
+    ],
+    "title": "Claude 推出后台电脑使用功能",
+    "topics": []
+  },
+  "title": "Claude 推出后台电脑使用功能"
+}

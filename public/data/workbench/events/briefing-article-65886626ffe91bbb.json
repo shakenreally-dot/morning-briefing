@@ -1,0 +1,44 @@
+{
+  "evidenceTimeline": [
+    {
+      "date": "2026-12-10",
+      "kind": "development",
+      "locator": "H.R. 8730的众院表决及国会法案资料",
+      "text": "当日公开报道：美国众议院通过联网汽车安全法案修订版",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730"
+    }
+  ],
+  "id": "briefing-article-65886626ffe91bbb",
+  "overview": "美国众议院通过口头表决批准H.R. 8730修订案。按众议院议事记录，法案拟限制与外国对手有关的联网汽车及相关软硬件在美国进口、制造、销售、转售或进入州际商业流通。该法案完成众议院表决，尚未成为法律。",
+  "reports": [
+    {
+      "articleId": "source-ddd3d059ca5c2f666f75",
+      "id": "source-ddd3d059ca5c2f666f75",
+      "publishedAt": "2026-12-09T21:20:41Z",
+      "sourceName": "美国众议院书记官办公室",
+      "sourceUrl": "https://clerk.house.gov/FloorSummary/ViewBills?date=12%2F09%2F2026",
+      "summary": "当地2026年12月9日H.R. 8730的16:20:41口头表决",
+      "title": "美国众议院书记官办公室 · 相关报道"
+    },
+    {
+      "articleId": "source-794e37a1f053c437d7c2",
+      "id": "source-794e37a1f053c437d7c2",
+      "publishedAt": "2026-12-09",
+      "sourceName": "美国国会",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8730",
+      "summary": "法案标题及国会资料",
+      "title": "美国众议院通过联网汽车安全法案修订版"
+    },
+    {
+      "articleId": "source-a704bff51003d656548b",
+      "id": "source-a704bff51003d656548b",
+      "publishedAt": "2026-05-11",
+      "sourceName": "美国政府出版局",
+      "sourceUrl": "https://www.govinfo.gov/app/details/BILLS-119hr8730ih",
+      "summary": "原始提案标题与范围，供查阅背景",
+      "title": "美国政府出版局 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8730",
+  "title": "美国众议院通过联网汽车安全法案修订版"
+}

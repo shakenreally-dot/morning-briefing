@@ -1,0 +1,34 @@
+{
+  "id": "briefing-article-a46a1d8253cc2e50",
+  "overview": "美国国会拨款委员会公布临时拨款草案和两项全年拨款案。众议院拨款委员会称，草案拟把多数联邦机构的拨款延至2027年3月19日。两项全年拨款案分别涉及军事建设与退伍军人事务，以及国会部门。草案仍须经国会表决。",
+  "reports": [
+    {
+      "articleId": "source-156fec6c30c5e03cf77b",
+      "id": "source-156fec6c30c5e03cf77b",
+      "publishedAt": "2026-12-09T02:47:08Z",
+      "sourceName": "美国参议院拨款委员会",
+      "sourceUrl": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+      "summary": "临时拨款草案及两项全年拨款案",
+      "title": "美国国会公布临时拨款草案，拟延长多数机构经费"
+    },
+    {
+      "articleId": "source-48f83c955d55a83569a4",
+      "id": "source-48f83c955d55a83569a4",
+      "publishedAt": "2026-12-09T02:47:08Z",
+      "sourceName": "路透社",
+      "sourceUrl": "https://www.reuters.com/world/us/senate-releases-text-temporary-spending-bill-avert-december-12-us-government-2026-12-09/",
+      "summary": "北京10:47的同日公开报道",
+      "title": "路透社 · 相关报道"
+    },
+    {
+      "articleId": "source-63036ad323d2faa24b0c",
+      "id": "source-63036ad323d2faa24b0c",
+      "sourceName": "美国众议院拨款委员会",
+      "sourceUrl": "https://appropriations.house.gov/news/press-releases/committee-releases-bipartisan-measure-keep-government-open-enact-two-full-year",
+      "summary": "多数机构拨款拟延至2027年3月19日",
+      "title": "美国众议院拨款委员会 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+  "title": "美国国会公布临时拨款草案，拟延长多数机构经费"
+}

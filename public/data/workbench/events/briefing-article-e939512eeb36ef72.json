@@ -9,7 +9,7 @@
     }
   ],
   "id": "briefing-article-e939512eeb36ef72",
-  "overview": "NASA 在旧金山美国地球物理学大会公开罗曼空间望远镜首批七组图像，发布会按北京时间为 12 月 8 日。图像包括猎户座星云、银河系核心和遥远星系团，日冕仪试验同时演示了抑制恒星眩光的能力。",
+  "overview": "NASA发布南希·格雷斯·罗曼太空望远镜首批科学图像，展示银河系中心及遥远星系，视场比哈勃大100倍，旨在探究暗能量、暗物质及系外行星。",
   "primaryArticleId": "source-11057ae7aacfc673926a",
   "primaryMedia": {
     "alt": "NASA 罗曼空间望远镜首次公布的观测图像拼图。",
@@ -49,23 +49,12 @@
     {
       "articleId": "source-11057ae7aacfc673926a",
       "id": "source-11057ae7aacfc673926a",
-      "originalTitle": "NASA Releases First Images From Nancy Grace Roman Space Telescope - NASA",
-      "publishedAt": "2026-12-08T08:26+08:00",
+      "originalUrl": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
       "sourceName": "NASA",
       "sourceUrl": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
-      "summary": "首批图像及仪器试验",
       "title": "NASA 公布罗曼空间望远镜首批七组观测图像"
-    },
-    {
-      "articleId": "source-af9af7cb1aa5d6132abe",
-      "id": "source-af9af7cb1aa5d6132abe",
-      "originalTitle": "First Images from NASA’s Nancy Grace Roman Space Telescope",
-      "sourceName": "NASA+ 官方发布会视频",
-      "sourceUrl": "https://plus.nasa.gov/scheduled-video/first-images-from-nasas-nancy-grace-roman-space-telescope/",
-      "summary": "First Images from NASA’s Nancy Grace Roman Space Telescope",
-      "title": "First Images from NASA’s Nancy Grace Roman Space Telescope"
     }
   ],
   "sourceUrl": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
-  "title": "NASA 公布罗曼空间望远镜首批七组观测图像"
+  "title": "NASA发布罗马太空望远镜首批图像"
 }

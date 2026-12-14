@@ -1,0 +1,74 @@
+{
+  "id": "aihot-44e84043-fa42-4fe8-aa29-bc5b6b38a886",
+  "overview": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+  "reports": [
+    {
+      "articleId": "aihot-item-vzn83235ldeqnp9bwwzvq7mld",
+      "fullTextStatus": "unavailable",
+      "id": "vzn83235ldeqnp9bwwzvq7mld",
+      "originalUrl": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "sourceLinkOnly": true,
+      "sourceName": "OpenRouter：Announcements（RSS）",
+      "sourceUrl": "https://aihot.news/items/vzn83235ldeqnp9bwwzvq7mld",
+      "summary": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+      "title": "OpenRouter 演示三个模型协作制作产品落地页"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/44e84043-fa42-4fe8-aa29-bc5b6b38a886",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f-vTq0l_7Vno",
+        "firstReportAt": "2026-12-10T00:00:00.000Z",
+        "reportCount": 1,
+        "representative": {
+          "discoveredAt": "2026-12-11T15:23:49.790Z",
+          "id": "vzn83235ldeqnp9bwwzvq7mld",
+          "originalUrl": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/",
+          "publishedAt": "2026-12-10T00:00:00.000Z",
+          "selected": true,
+          "source": {
+            "name": "OpenRouter：Announcements（RSS）"
+          },
+          "sourceLinkOnly": true,
+          "summary": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+          "title": "OpenRouter 演示三个模型协作制作产品落地页"
+        },
+        "title": "OpenRouter 演示三个模型协作制作产品落地页"
+      }
+    ],
+    "digest": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+    "firstReportAt": "2026-12-10T00:00:00.000Z",
+    "heat": [],
+    "latest": "OpenRouter 演示三个模型协作制作产品落地页",
+    "latestAt": "2026-12-10T00:00:00.000Z",
+    "latestReport": {
+      "id": "vzn83235ldeqnp9bwwzvq7mld"
+    },
+    "officialReports": [],
+    "publicId": "44e84043-fa42-4fe8-aa29-bc5b6b38a886",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "watching",
+    "timeline": [
+      {
+        "discoveredAt": "2026-12-11T15:23:49.790Z",
+        "id": "vzn83235ldeqnp9bwwzvq7mld",
+        "originalUrl": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/",
+        "publishedAt": "2026-12-10T00:00:00.000Z",
+        "selected": true,
+        "source": {
+          "name": "OpenRouter：Announcements（RSS）"
+        },
+        "sourceLinkOnly": true,
+        "summary": "OpenRouter 的教程将调研与文案、透明背景商品图、页面设计与搭建分别分给 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2，用同一个产品页面演示任务如何交接。",
+        "title": "OpenRouter 演示三个模型协作制作产品落地页"
+      }
+    ],
+    "title": "OpenRouter 演示三模型分工搭建落地页",
+    "topics": []
+  },
+  "title": "OpenRouter 演示三模型分工搭建落地页"
+}

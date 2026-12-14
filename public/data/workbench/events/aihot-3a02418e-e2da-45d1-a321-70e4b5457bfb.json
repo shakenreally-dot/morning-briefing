@@ -1,0 +1,70 @@
+{
+  "id": "aihot-3a02418e-e2da-45d1-a321-70e4b5457bfb",
+  "overview": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+  "reports": [
+    {
+      "articleId": "aihot-item-xnm1wzk6fs79ltp092k6aykdn",
+      "fullTextStatus": "unavailable",
+      "id": "xnm1wzk6fs79ltp092k6aykdn",
+      "originalUrl": "https://www.ithome.com/1/040/814.htm",
+      "publishedAt": "2026-12-12T00:55:32.753Z",
+      "sourceLinkOnly": true,
+      "sourceName": "IT之家转述《财富》",
+      "sourceUrl": "https://aihot.news/items/xnm1wzk6fs79ltp092k6aykdn",
+      "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+      "title": "媒体称 OpenAI 首款消费硬件改在 2027 年亮相"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/story/3a02418e-e2da-45d1-a321-70e4b5457bfb",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "xnm1wzk6fs79ltp092k6aykdn",
+        "firstReportAt": "2026-12-12T00:55:32.753Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "xnm1wzk6fs79ltp092k6aykdn",
+          "originalUrl": "https://www.ithome.com/1/040/814.htm",
+          "publishedAt": "2026-12-12T00:55:32.753Z",
+          "source": {
+            "name": "IT之家转述《财富》"
+          },
+          "sourceLinkOnly": true,
+          "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+          "title": "媒体称 OpenAI 首款消费硬件改在 2027 年亮相"
+        },
+        "title": "媒体称 OpenAI 首款消费硬件改在 2027 年亮相"
+      }
+    ],
+    "digest": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+    "firstReportAt": "2026-12-12T00:55:32.753Z",
+    "heat": [],
+    "latest": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+    "latestAt": "2026-12-12T00:55:32.753Z",
+    "latestReport": {
+      "id": "xnm1wzk6fs79ltp092k6aykdn"
+    },
+    "officialReports": [],
+    "publicId": "3a02418e-e2da-45d1-a321-70e4b5457bfb",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "timeline": [
+      {
+        "id": "xnm1wzk6fs79ltp092k6aykdn",
+        "originalUrl": "https://www.ithome.com/1/040/814.htm",
+        "publishedAt": "2026-12-12T00:55:32.753Z",
+        "source": {
+          "name": "IT之家转述《财富》"
+        },
+        "sourceLinkOnly": true,
+        "summary": "据 IT 之家转述《财富》报道，OpenAI 将首款消费级硬件的首次公开展示从 2026 年推迟到 2027 年。该设备由 OpenAI 与 Jony Ive 的团队合作开发。报道涉及首次亮相安排，具体上市日期、售价和规格仍待公布。",
+        "title": "媒体称 OpenAI 首款消费硬件改在 2027 年亮相"
+      }
+    ],
+    "title": "OpenAI 首款消费级硬件推迟至 2027 年",
+    "topics": []
+  },
+  "title": "OpenAI 首款消费级硬件推迟至 2027 年"
+}

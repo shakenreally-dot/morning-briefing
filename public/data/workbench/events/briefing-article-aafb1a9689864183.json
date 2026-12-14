@@ -1,6 +1,6 @@
 {
   "id": "briefing-article-aafb1a9689864183",
-  "overview": "欧盟委员会 12 月 8 日首次在《数字市场法》下认定云计算服务守门人，涵盖亚马逊 AWS 和微软 Azure。两家公司须在六个月内落实相关义务。委员会在调查中发现，两家公司长期占据领先地位，客户对其生态依赖较深，专有技术增加了迁移难度。",
+  "overview": "欧盟委员会12月8日依据《数字市场法》，首次在云计算领域指定守门人，认定亚马逊旗下 AWS 和微软旗下 Azure 适用相关监管义务。两家公司有六个月达到合规要求。这项决定确认了欧委会6月就两项服务作出的初步认定。",
   "primaryArticleId": "source-614ca6a674591bf8a3a8",
   "primaryMedia": {
     "alt": "拉斯维加斯 AWS re:Invent 会场悬挂的 AWS 标志。",
@@ -58,11 +58,12 @@
     {
       "articleId": "source-614ca6a674591bf8a3a8",
       "id": "source-614ca6a674591bf8a3a8",
-      "sourceName": "欧盟委员会 · 正式新闻稿",
+      "originalUrl": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2704",
+      "sourceName": "欧盟委员会",
       "sourceUrl": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2704",
       "title": "欧盟委员会依据《数字市场法》将亚马逊和微软的云服务认定为守门人服务"
     }
   ],
   "sourceUrl": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
-  "title": "欧盟首次认定云服务守门人，AWS 与 Azure 须在六个月内合规"
+  "title": "欧盟首次在云计算领域指定守门人，AWS 和 Azure 须在六个月内合规"
 }

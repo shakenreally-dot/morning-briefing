@@ -1,0 +1,17 @@
+{
+  "id": "briefing-article-65ba817ebdf53d9f",
+  "overview": "华为披露，智能穿戴设备全球累计出货量突破 2.5 亿台。报道追踪从传感器精度到临床验证的环节，讨论设备采集的数据如何进入后续医疗服务。",
+  "reports": [
+    {
+      "articleId": "source-f4fe370ed904d5bb8900",
+      "id": "source-f4fe370ed904d5bb8900",
+      "originalTitle": "从“能测”到“测得准”：智能穿戴设备加速迈向医疗级-新华网",
+      "publishedAt": "2026-12-14T08:45:42+08:00",
+      "sourceName": "经济参考报",
+      "sourceUrl": "https://www.news.cn/tech/20261214/df1fb145a9fa41e7bc5b4c84a451e1b4/c.html",
+      "title": "智能穿戴设备走向医疗应用，腕上数据如何获得临床采信"
+    }
+  ],
+  "sourceUrl": "https://www.news.cn/tech/20261214/df1fb145a9fa41e7bc5b4c84a451e1b4/c.html",
+  "title": "智能穿戴设备走向医疗应用，腕上数据如何获得临床采信"
+}

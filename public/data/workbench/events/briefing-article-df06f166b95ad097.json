@@ -1,0 +1,26 @@
+{
+  "id": "briefing-article-df06f166b95ad097",
+  "overview": "日本海上保安厅援引日本防卫省通报，朝鲜发射了疑似弹道导弹的飞行物。韩国联合参谋本部称，朝鲜向东部海域发射不明飞行物。",
+  "reports": [
+    {
+      "articleId": "source-9841cfc6c18da1000cbd",
+      "id": "source-9841cfc6c18da1000cbd",
+      "publishedAt": "2026-12-09T07:35:00Z",
+      "sourceName": "韩联社 · Kim Seung-yeon",
+      "sourceUrl": "https://m-en.yna.co.kr/view/AEN20261209008900315?section=national%2Fdefense",
+      "summary": "援引韩国军方关于发射方向的快讯",
+      "title": "韩联社 · Kim Seung-yeon · 相关报道"
+    },
+    {
+      "articleId": "source-df06f166b95ad0977e44",
+      "id": "source-df06f166b95ad0977e44",
+      "publishedAt": "2026-12-09T07:31:00Z",
+      "sourceName": "日本海上保安厅",
+      "sourceUrl": "https://www6.kaiho.mlit.go.jp/kinkyu/0000_20261209163124810_JA_101_EME.html",
+      "summary": "12月9日16:31日本时间紧急通报",
+      "title": "朝鲜发射不明飞行物，日本称疑似弹道导弹"
+    }
+  ],
+  "sourceUrl": "https://www6.kaiho.mlit.go.jp/kinkyu/0000_20261209163124810_JA_101_EME.html",
+  "title": "朝鲜发射不明飞行物，日本称疑似弹道导弹"
+}

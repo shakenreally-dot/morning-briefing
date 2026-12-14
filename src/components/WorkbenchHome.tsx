@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Bookmark, Check, Flame, RefreshCw, Search, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Flame, RefreshCw, Search, X } from 'lucide-react';
 import { WorkbenchWordmark } from './WorkbenchWordmark';
 import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 import type {
@@ -26,6 +26,7 @@ export interface FeaturedFilters {
   category: string;
   query: string;
   collapsedDays: string[];
+  hotExpanded?: boolean;
 }
 
 interface WorkbenchHomeProps {
@@ -195,7 +196,8 @@ function collectHotRanking(data: WorkbenchFeaturesData | null): WorkbenchFeature
     }
   }
 
-  for (const ev of data?.events ?? []) {
+  // A separate official list supersedes any ranks on older timeline cards.
+  for (const ev of byId.size ? [] : data?.events ?? []) {
     if (!isAihotFeature(ev)) continue;
     if (!Number.isInteger(ev.hotRank) || (ev.hotRank ?? 0) <= 0) continue;
     const existing = byId.get(ev.id);
@@ -236,6 +238,7 @@ export function WorkbenchHome({
 
   // Official AIHOT hot list (HotTopics displays top 5 official items; all hot items remain searchable)
   const hotEvents = useMemo(() => collectHotRanking(data), [data]);
+  const visibleHot = filters.hotExpanded ? hotEvents : hotEvents.slice(0, 5);
 
   // Combined deduplicated pool used when searching so separated hot events are searchable without duplicates.
   const searchablePool = useMemo(() => {
@@ -408,8 +411,8 @@ export function WorkbenchHome({
                 AIHOT 热点榜 <ArrowUpRight size={13} aria-hidden="true" />
               </a>
             </div>
-            <ol className="wb-hot-list">
-              {hotEvents.map((event) => {
+            <ol id="wb-hot-list" className="wb-hot-list">
+              {visibleHot.map((event) => {
                 const rankValue = Number.isInteger(event.hotRank) ? event.hotRank : event.rank;
                 const isTopThree = typeof rankValue === 'number' && rankValue <= 3;
                 const saved = hasFeatureMark(savedFeatureIds, event);
@@ -439,6 +442,14 @@ export function WorkbenchHome({
                 );
               })}
             </ol>
+            {hotEvents.length > 5 && (
+              <button type="button" className="wb-hot-toggle" aria-controls="wb-hot-list"
+                aria-expanded={Boolean(filters.hotExpanded)}
+                onClick={() => onFilterChange({ ...filters, hotExpanded: !filters.hotExpanded })}>
+                {filters.hotExpanded ? '收起榜单' : `展开其余 ${hotEvents.length - 5} 条`}
+                <ChevronDown size={15} aria-hidden="true" />
+              </button>
+            )}
           </section>
         )}
 

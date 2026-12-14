@@ -1,0 +1,18 @@
+{
+  "id": "item-f3sc75a437naq0c3l7o6bdwh2",
+  "overview": "PostHog 安全团队于 12 月 11 日披露，攻击者在 12 月 6 日至 8 日期间进入其内部系统，取得 329 把第三方 AI 服务密钥，并查看 321 名客户的姓名和电子邮件地址。受影响的密钥此前出现在提交给 PostHog 的日志等数据中。\n\nPostHog 通知受影响客户，并建议轮换已经暴露、或者曾以明文发送的服务密钥，同时核对服务商的调用记录。公司披露页有后续处置和客户联络入口。",
+  "reports": [
+    {
+      "articleId": "aihot-item-f3sc75a437naq0c3l7o6bdwh2",
+      "id": "f3sc75a437naq0c3l7o6bdwh2",
+      "originalUrl": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "publishedAt": "2026-12-11",
+      "sourceName": "Hacker News：AI 热帖",
+      "sourceUrl": "https://aihot.news/items/f3sc75a437naq0c3l7o6bdwh2",
+      "summary": "PostHog 安全团队于 12 月 11 日披露，攻击者在 12 月 6 日至 8 日期间进入其内部系统，取得 329 把第三方 AI 服务密钥，并查看 321 名客户的姓名和电子邮件地址。受影响的密钥此前出现在提交给 PostHog 的日志等数据中。",
+      "title": "PostHog 披露入侵，329 把第三方 AI 服务密钥失窃"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/items/f3sc75a437naq0c3l7o6bdwh2",
+  "title": "PostHog 披露入侵，329 把第三方 AI 服务密钥失窃"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "item-iyvpsavu7ei1gk00zwr297h7x",
+  "overview": "AMD 工程团队公开了 MOAT 项目的阶段数据。截至 11 月 30 日，127 个 CUDA 项目已完成向 HIP 的移植并通过验证。团队向原项目提交 119 个拉取请求，其中 38 个已经合并或落地。\n\nAMD 使用编码智能体辅助筛选、移植和验证，在真实目标硬件上运行项目的测试套件。每个对外拉取请求都经过人工批准。移植验证通过数和上游合并数分别反映项目的不同进度。",
+  "reports": [
+    {
+      "articleId": "aihot-item-iyvpsavu7ei1gk00zwr297h7x",
+      "id": "iyvpsavu7ei1gk00zwr297h7x",
+      "originalUrl": "https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "sourceName": "AMD ROCm 博客",
+      "sourceUrl": "https://aihot.news/items/iyvpsavu7ei1gk00zwr297h7x",
+      "summary": "AMD 工程团队公开了 MOAT 项目的阶段数据。截至 11 月 30 日，127 个 CUDA 项目已完成向 HIP 的移植并通过验证。团队向原项目提交 119 个拉取请求，其中 38 个已经合并或落地。",
+      "title": "AMD 公布 MOAT 进度，127 个 CUDA 项目通过 ROCm 移植测试"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/items/iyvpsavu7ei1gk00zwr297h7x",
+  "title": "AMD 公布 MOAT 进度，127 个 CUDA 项目通过 ROCm 移植测试"
+}

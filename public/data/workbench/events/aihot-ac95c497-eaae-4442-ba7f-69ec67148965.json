@@ -1,0 +1,144 @@
+{
+  "id": "aihot-ac95c497-eaae-4442-ba7f-69ec67148965",
+  "overview": "Anthropic CEO 达里奥·阿莫迪在《60分钟》专访中表示，行业把海量数据输入模型让其自组织学习，并不清楚其运行机理，培育 AI 更像栽种植物而非设计桥梁。他主张建立高度重视安全的行业共识、设置监管划线的安全断路器，并称 AI 灭绝人类的风险远低于一成。他还表示不会训练 Claude 支配人类，核心决策权必须留在人类手中。",
+  "primaryArticleId": "aihot-item-q1q3wwej7rmqntqvk0eezmmnu",
+  "reports": [
+    {
+      "articleId": "aihot-item-q1q3wwej7rmqntqvk0eezmmnu",
+      "id": "q1q3wwej7rmqntqvk0eezmmnu",
+      "originalUrl": "https://www.ithome.com/1/041/338.htm",
+      "publishedAt": "2026-12-14T01:23:01.383Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/q1q3wwej7rmqntqvk0eezmmnu",
+      "summary": "Anthropic CEO 达里奥·阿莫迪在《60分钟》专访中表示，行业把海量数据输入模型让其自组织学习，并不清楚其运行机理，培育 AI 更像栽种植物而非设计桥梁。他主张建立高度重视安全的行业共识、设置监管划线的安全断路器，并称 AI 灭绝人类的风险远低于一成。他还表示不会训练 Claude 支配人类，核心决策权必须留在人类手中。",
+      "title": "Anthropic CEO 阿莫迪：研发 AI 模型时，我们并不清楚它们的运行机理"
+    }
+  ],
+  "sourceObservedAt": 1797233551.275199,
+  "sourceUrl": "https://aihot.news/story/ac95c497-eaae-4442-ba7f-69ec67148965",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fsKP_0WY3HdY",
+        "firstReportAt": "2026-12-14T01:23:01.383Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "q1q3wwej7rmqntqvk0eezmmnu",
+          "originalUrl": "https://www.ithome.com/1/041/338.htm",
+          "publishedAt": "2026-12-14T01:23:01.383Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
+            "name": "IT之家·人工智能"
+          },
+          "summary": "Anthropic CEO 达里奥·阿莫迪在《60分钟》专访中表示，行业把海量数据输入模型让其自组织学习，并不清楚其运行机理，培育 AI 更像栽种植物而非设计桥梁。他主张建立高度重视安全的行业共识、设置监管划线的安全断路器，并称 AI 灭绝人类的风险远低于一成。他还表示不会训练 Claude 支配人类，核心决策权必须留在人类手中。",
+          "title": "Anthropic CEO 阿莫迪：研发 AI 模型时，我们并不清楚它们的运行机理"
+        },
+        "title": "阿莫迪谈AI不可知与安全监管"
+      }
+    ],
+    "digest": null,
+    "digestUpdatedAt": null,
+    "enIndexable": false,
+    "excerpt": {
+      "itemId": "q1q3wwej7rmqntqvk0eezmmnu",
+      "sourceId": "rss-ithome",
+      "sourceName": "IT之家·人工智能",
+      "text": "Anthropic CEO 达里奥·阿莫迪在《60分钟》专访中表示，行业把海量数据输入模型让其自组织学习，并不清楚其运行机理，培育 AI 更像栽种植物而非设计桥梁。他主张建立高度重视安全的行业共识、设置监管划线的安全断路器，并称 AI 灭绝人类的风险远低于一成。他还表示不会训练 Claude 支配人类，核心决策权必须留在人类手中。"
+    },
+    "firstReportAt": "2026-12-14T01:23:01.383Z",
+    "heat": [
+      {
+        "heat": 27,
+        "hour": "2026-12-14T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 36.2,
+        "hour": "2026-12-14T03:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 35.2,
+        "hour": "2026-12-14T04:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 34.2,
+        "hour": "2026-12-14T05:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 33.2,
+        "hour": "2026-12-14T06:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 32.3,
+        "hour": "2026-12-14T07:00:00.000Z",
+        "participants": 4
+      }
+    ],
+    "latest": "Anthropic CEO 阿莫迪：研发 AI 模型时，我们并不清楚它们的运行机理",
+    "latestAt": "2026-12-14T01:23:01.383Z",
+    "latestReport": {
+      "id": "q1q3wwej7rmqntqvk0eezmmnu",
+      "originalUrl": "https://www.ithome.com/1/041/338.htm"
+    },
+    "mentions": [
+      {
+        "href": "/topics/anthropic",
+        "names": [
+          "Anthropic",
+          "Claude"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "ac95c497-eaae-4442-ba7f-69ec67148965",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "q1q3wwej7rmqntqvk0eezmmnu",
+        "originalUrl": "https://www.ithome.com/1/041/338.htm",
+        "publishedAt": "2026-12-14T01:23:01.383Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "Anthropic CEO 达里奥·阿莫迪在《60分钟》专访中表示，行业把海量数据输入模型让其自组织学习，并不清楚其运行机理，培育 AI 更像栽种植物而非设计桥梁。他主张建立高度重视安全的行业共识、设置监管划线的安全断路器，并称 AI 灭绝人类的风险远低于一成。他还表示不会训练 Claude 支配人类，核心决策权必须留在人类手中。",
+        "title": "Anthropic CEO 阿莫迪：研发 AI 模型时，我们并不清楚它们的运行机理"
+      }
+    ],
+    "title": "阿莫迪谈AI不可知与安全监管",
+    "topics": [
+      {
+        "name": "Anthropic / Claude",
+        "slug": "anthropic"
+      },
+      {
+        "name": "安全对齐",
+        "slug": "safety"
+      },
+      {
+        "name": "大佬观点",
+        "slug": "opinions"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 1,
+      "observationComplete": true,
+      "participants48h": 4,
+      "rank": 10,
+      "recentReports24h": 1
+    }
+  },
+  "title": "阿莫迪谈AI不可知与安全监管"
+}

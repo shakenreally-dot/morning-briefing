@@ -1,0 +1,18 @@
+{
+  "id": "item-k92jvc1wndp9wnzmhunf10dic",
+  "overview": "商汤的 OpenSenseNova 项目公布 SenseNova-Realita，面向可交互数字人的连续音视频生成。开发团队在项目页给出了文本或音频驱动的演示，片段展示了角色在连续输出中改变动作、继续说话的效果。\n\n官方仓库列出 12 月 10 日开放推理代码、12 月 11 日增加部分任务的单卡运行预设。项目代码采用 Apache 2.0 授权，模型权重和演示素材各按发布方标注的条件使用。",
+  "reports": [
+    {
+      "articleId": "aihot-item-k92jvc1wndp9wnzmhunf10dic",
+      "id": "k92jvc1wndp9wnzmhunf10dic",
+      "originalUrl": "https://x.com/SenseTime_AI/status/2131413943986065633",
+      "publishedAt": "2026-12-11T15:40:58.000Z",
+      "sourceName": "X：商汤 SenseTime (@SenseTime_AI)",
+      "sourceUrl": "https://aihot.news/items/k92jvc1wndp9wnzmhunf10dic",
+      "summary": "商汤的 OpenSenseNova 项目公布 SenseNova-Realita，面向可交互数字人的连续音视频生成。开发团队在项目页给出了文本或音频驱动的演示，片段展示了角色在连续输出中改变动作、继续说话的效果。",
+      "title": "商汤开放 SenseNova-Realita 流式音视频生成项目"
+    }
+  ],
+  "sourceUrl": "https://aihot.news/items/k92jvc1wndp9wnzmhunf10dic",
+  "title": "商汤开放 SenseNova-Realita 流式音视频生成项目"
+}

@@ -1,0 +1,560 @@
+{
+  "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
+  "overview": "OpenAI 在 Codex 和 API 中推出持久模式：用户可以设定截止时间，或让 GPT-6.3 Astra 不间断工作直到任务完成，无需使用 /goal。OpenAI 称，该模式下 Astra 可在单个请求上投入超过一天的时间，通过反复实验改进成果；在 KernelGen 1P 上，它更频繁地为定制 AI 硬件写出正确、高性能的 kernel。\n\n该功能默认关闭，需在 ChatGPT 桌面应用的 Settings > General 中开启。OpenAI 称，部分任务会显著消耗更多 token，用户可能更早触及用量上限；两次检查之间 Codex 处于“Resting”状态，不消耗模型 token。\n\nOpenAI 研究员 Noam Brown 称，持久模式运行更久，也会带来更好的输出，对于最重要的问题，等待完全值得。这一说法来自 OpenAI 方面，报道未给出可验证的效果数据。",
+  "primaryArticleId": "aihot-item-yin9lofwzyflrlbgt1112k7ol",
+  "reports": [
+    {
+      "articleId": "aihot-item-yin9lofwzyflrlbgt1112k7ol",
+      "id": "yin9lofwzyflrlbgt1112k7ol",
+      "originalUrl": "https://www.ithome.com/1/041/080.htm",
+      "publishedAt": "2026-12-13T00:22:09.130Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/yin9lofwzyflrlbgt1112k7ol",
+      "summary": "OpenAI 详解 Codex 的“持续模式”（Persistent Mode），该模式随 GPT-6.3 Astra 一同推出，让 Codex 无需每步等待提示词即可长时间自主迭代推进目标。该功能默认关闭，需在 ChatGPT 桌面应用设置中开启，激活后推理强度固定；休眠等待期间不消耗 Token，但部分任务可能消耗更多 Token、更快触及额度上限。",
+      "title": "OpenAI 详解 Codex 持续模式：GPT-6.3 Astra 可自主推进多步骤任务"
+    },
+    {
+      "articleId": "aihot-item-zozttqegji1vmhbwoquwfu0ir",
+      "id": "zozttqegji1vmhbwoquwfu0ir",
+      "originalUrl": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/",
+      "publishedAt": "2026-12-12T18:41:18.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/zozttqegji1vmhbwoquwfu0ir",
+      "summary": "OpenAI 详解随 Astra 6.3 模型推出的 Codex Persistent Mode，该模式让 Codex 围绕目标自行持续迭代，不必每一步都等待新提示。",
+      "title": "OpenAI 详解 Codex Persistent Mode：让 GPT-6.3 Astra 无需反复提示持续工作"
+    },
+    {
+      "articleId": "aihot-item-tsyd7it00da9yjojy4st5wfj2",
+      "id": "tsyd7it00da9yjojy4st5wfj2",
+      "originalUrl": "https://x.com/OpenAI/status/2131479151567843480",
+      "publishedAt": "2026-12-11T20:00:05.000Z",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://aihot.news/items/tsyd7it00da9yjojy4st5wfj2",
+      "summary": "Persistent 模式下，GPT-6.3 Astra 可在单个请求上投入更多时间，甚至超过一天。\n多出的时间让它探索更复杂的方案，并通过反复实验改进成果。\n在 KernelGen 1P 上，这一模式帮助 Astra 更频繁地为定制 AI 硬件写出正确、高性能的 kernel。",
+      "title": "GPT-6.3 Astra 推出 Persistent 模式"
+    },
+    {
+      "articleId": "aihot-item-qzod9uucbiz6v6tks57eyuf2q",
+      "id": "qzod9uucbiz6v6tks57eyuf2q",
+      "originalUrl": "https://x.com/polynoamial/status/2131469127340744881",
+      "publishedAt": "2026-12-11T19:20:15.000Z",
+      "sourceName": "Noam Brown",
+      "sourceUrl": "https://aihot.news/items/qzod9uucbiz6v6tks57eyuf2q",
+      "summary": "很高兴我们推出了持久模式！\n持久模式可以运行更久，但也会带来更好的输出。\n对于最重要的问题，等待完全值得。",
+      "title": "GPT-6.3 Astra 持久模式上线"
+    },
+    {
+      "articleId": "aihot-item-ijrofyu8r934qmeocy5r371aq",
+      "id": "ijrofyu8r934qmeocy5r371aq",
+      "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
+      "publishedAt": "2026-12-11T19:15:05.000Z",
+      "sourceName": "OpenAI Developers",
+      "sourceUrl": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq",
+      "summary": "OpenAI 宣布在 Codex 和 API 中推出新的持久模式（persistent mode），可设定截止时间或让 GPT-6.3 Astra 不间断工作直到任务完成。官方给出的用例包括迁移大型代码库、模拟数千种用户使用应用的方式，以及承接原本需要通宵反复提示词的项目，且无需使用 /goal。",
+      "title": "OpenAI 为 Codex 和 API 推出持久模式，GPT-6.3 Astra 可不间断执行任务"
+    }
+  ],
+  "sourceObservedAt": 1797233551.275199,
+  "sourceUrl": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "f4Johx9GZJRQ",
+        "firstReportAt": "2026-12-11T19:20:15.000Z",
+        "reportCount": 2,
+        "representative": {
+          "id": "tsyd7it00da9yjojy4st5wfj2",
+          "originalUrl": "https://x.com/OpenAI/status/2131479151567843480",
+          "publishedAt": "2026-12-11T20:00:05.000Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-openai",
+            "name": "OpenAI"
+          },
+          "summary": "Persistent 模式下，GPT-6.3 Astra 可在单个请求上投入更多时间，甚至超过一天。\n多出的时间让它探索更复杂的方案，并通过反复实验改进成果。\n在 KernelGen 1P 上，这一模式帮助 Astra 更频繁地为定制 AI 硬件写出正确、高性能的 kernel。",
+          "title": "GPT-6.3 Astra 推出 Persistent 模式"
+        },
+        "title": "OpenAI 推出 GPT-6.3 Astra 持久模式"
+      },
+      {
+        "factId": "fpCe6p7avAYk",
+        "firstReportAt": "2026-12-11T19:15:05.000Z",
+        "reportCount": 3,
+        "representative": {
+          "id": "ijrofyu8r934qmeocy5r371aq",
+          "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
+          "publishedAt": "2026-12-11T19:15:05.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "x-account-openaidevs",
+            "name": "OpenAI Developers"
+          },
+          "summary": "OpenAI 宣布在 Codex 和 API 中推出新的持久模式（persistent mode），可设定截止时间或让 GPT-6.3 Astra 不间断工作直到任务完成。官方给出的用例包括迁移大型代码库、模拟数千种用户使用应用的方式，以及承接原本需要通宵反复提示词的项目，且无需使用 /goal。",
+          "title": "OpenAI 为 Codex 和 API 推出持久模式，GPT-6.3 Astra 可不间断执行任务"
+        },
+        "title": "Codex 与 API 新增持久模式"
+      }
+    ],
+    "digest": "OpenAI 在 Codex 和 API 中推出持久模式：用户可以设定截止时间，或让 GPT-6.3 Astra 不间断工作直到任务完成，无需使用 /goal。OpenAI 称，该模式下 Astra 可在单个请求上投入超过一天的时间，通过反复实验改进成果；在 KernelGen 1P 上，它更频繁地为定制 AI 硬件写出正确、高性能的 kernel。\n\n该功能默认关闭，需在 ChatGPT 桌面应用的 Settings > General 中开启。OpenAI 称，部分任务会显著消耗更多 token，用户可能更早触及用量上限；两次检查之间 Codex 处于“Resting”状态，不消耗模型 token。\n\nOpenAI 研究员 Noam Brown 称，持久模式运行更久，也会带来更好的输出，对于最重要的问题，等待完全值得。这一说法来自 OpenAI 方面，报道未给出可验证的效果数据。",
+    "digestInline": [
+      {
+        "children": [
+          {
+            "text": "OpenAI"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/topics/openai"
+      },
+      {
+        "text": " 在 Codex 和 API 中推出持久模式：用户可以设定截止时间，或让 "
+      },
+      {
+        "children": [
+          {
+            "text": "GPT-6.3 Astra"
+          }
+        ],
+        "tag": "a",
+        "url": "https://aihot.news/leaderboard/gpt-6-3-astra"
+      },
+      {
+        "text": " 不间断工作直到任务完成，无需使用 /goal。OpenAI 称，该模式下 Astra 可在单个请求上投入超过一天的时间，通过反复实验改进成果；在 KernelGen 1P 上，它更频繁地为定制 AI 硬件写出正确、高性能的 kernel。\n\n该功能默认关闭，需在 ChatGPT 桌面应用的 Settings > General 中开启。OpenAI 称，部分任务会显著消耗更多 token，用户可能更早触及用量上限；两次检查之间 Codex 处于“Resting”状态，不消耗模型 token。\n\nOpenAI 研究员 Noam Brown 称，持久模式运行更久，也会带来更好的输出，对于最重要的问题，等待完全值得。这一说法来自 OpenAI 方面，报道未给出可验证的效果数据。"
+      }
+    ],
+    "digestUpdatedAt": "2026-12-12T19:53:00.520Z",
+    "enIndexable": true,
+    "excerpt": null,
+    "firstReportAt": "2026-12-11T19:15:05.000Z",
+    "heat": [
+      {
+        "heat": 39.2,
+        "hour": "2026-12-11T20:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 38.3,
+        "hour": "2026-12-11T21:00:00.000Z",
+        "participants": 4
+      },
+      {
+        "heat": 47.1,
+        "hour": "2026-12-11T22:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 45.8,
+        "hour": "2026-12-11T23:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 44.5,
+        "hour": "2026-12-12T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 44.7,
+        "hour": "2026-12-12T01:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 43.4,
+        "hour": "2026-12-12T02:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 42.2,
+        "hour": "2026-12-12T03:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 50.8,
+        "hour": "2026-12-12T04:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 49.3,
+        "hour": "2026-12-12T05:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 47.9,
+        "hour": "2026-12-12T06:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 46.6,
+        "hour": "2026-12-12T07:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 45.2,
+        "hour": "2026-12-12T08:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 44,
+        "hour": "2026-12-12T09:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 42.7,
+        "hour": "2026-12-12T10:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 41.5,
+        "hour": "2026-12-12T11:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 40.3,
+        "hour": "2026-12-12T12:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 39.2,
+        "hour": "2026-12-12T13:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 38,
+        "hour": "2026-12-12T14:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 37,
+        "hour": "2026-12-12T15:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 35.9,
+        "hour": "2026-12-12T16:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 34.9,
+        "hour": "2026-12-12T17:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 33.9,
+        "hour": "2026-12-12T18:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 42.8,
+        "hour": "2026-12-12T19:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 41.6,
+        "hour": "2026-12-12T20:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 40.4,
+        "hour": "2026-12-12T21:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 39.3,
+        "hour": "2026-12-12T22:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 48,
+        "hour": "2026-12-12T23:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 46.7,
+        "hour": "2026-12-13T00:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 74.8,
+        "hour": "2026-12-13T01:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 72.7,
+        "hour": "2026-12-13T02:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 70.6,
+        "hour": "2026-12-13T03:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 69.4,
+        "hour": "2026-12-13T04:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 67.4,
+        "hour": "2026-12-13T05:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 65.5,
+        "hour": "2026-12-13T06:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 63.6,
+        "hour": "2026-12-13T07:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 61.8,
+        "hour": "2026-12-13T08:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 60.1,
+        "hour": "2026-12-13T09:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 64.3,
+        "hour": "2026-12-13T10:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 62.5,
+        "hour": "2026-12-13T11:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 60.7,
+        "hour": "2026-12-13T12:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 59,
+        "hour": "2026-12-13T13:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 57.3,
+        "hour": "2026-12-13T14:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 55.7,
+        "hour": "2026-12-13T15:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 54.1,
+        "hour": "2026-12-13T16:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 52.5,
+        "hour": "2026-12-13T17:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 51.1,
+        "hour": "2026-12-13T18:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 49.6,
+        "hour": "2026-12-13T19:00:00.000Z",
+        "participants": 11
+      },
+      {
+        "heat": 43.3,
+        "hour": "2026-12-13T20:00:00.000Z",
+        "participants": 9
+      },
+      {
+        "heat": 39.6,
+        "hour": "2026-12-13T21:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 36,
+        "hour": "2026-12-13T22:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 44.8,
+        "hour": "2026-12-13T23:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 43.5,
+        "hour": "2026-12-14T00:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 42.3,
+        "hour": "2026-12-14T01:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 41.1,
+        "hour": "2026-12-14T02:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 39.9,
+        "hour": "2026-12-14T03:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 36.3,
+        "hour": "2026-12-14T04:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 35.3,
+        "hour": "2026-12-14T05:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 34.3,
+        "hour": "2026-12-14T06:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 33.3,
+        "hour": "2026-12-14T07:00:00.000Z",
+        "participants": 7
+      }
+    ],
+    "latest": "OpenAI 详解 Codex 持续模式：GPT-6.3 Astra 可自主推进多步骤任务",
+    "latestAt": "2026-12-13T00:22:09.130Z",
+    "latestReport": {
+      "id": "yin9lofwzyflrlbgt1112k7ol",
+      "originalUrl": "https://www.ithome.com/1/041/080.htm"
+    },
+    "mentions": [
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI",
+          "ChatGPT"
+        ]
+      },
+      {
+        "href": "/leaderboard/gpt-6-3-astra",
+        "names": [
+          "GPT-6.3 Astra"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "040b5471-9087-45d7-8935-02cf17058a48",
+    "related": [],
+    "reportCount": 5,
+    "sourceCount": 5,
+    "status": "watching",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "yin9lofwzyflrlbgt1112k7ol",
+        "originalUrl": "https://www.ithome.com/1/041/080.htm",
+        "publishedAt": "2026-12-13T00:22:09.130Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "OpenAI 详解 Codex 的“持续模式”（Persistent Mode），该模式随 GPT-6.3 Astra 一同推出，让 Codex 无需每步等待提示词即可长时间自主迭代推进目标。该功能默认关闭，需在 ChatGPT 桌面应用设置中开启，激活后推理强度固定；休眠等待期间不消耗 Token，但部分任务可能消耗更多 Token、更快触及额度上限。",
+        "title": "OpenAI 详解 Codex 持续模式：GPT-6.3 Astra 可自主推进多步骤任务"
+      },
+      {
+        "id": "zozttqegji1vmhbwoquwfu0ir",
+        "originalUrl": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/",
+        "publishedAt": "2026-12-12T18:41:18.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "OpenAI 详解随 Astra 6.3 模型推出的 Codex Persistent Mode，该模式让 Codex 围绕目标自行持续迭代，不必每一步都等待新提示。",
+        "title": "OpenAI 详解 Codex Persistent Mode：让 GPT-6.3 Astra 无需反复提示持续工作"
+      },
+      {
+        "id": "tsyd7it00da9yjojy4st5wfj2",
+        "originalUrl": "https://x.com/OpenAI/status/2131479151567843480",
+        "publishedAt": "2026-12-11T20:00:05.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openai",
+          "name": "OpenAI"
+        },
+        "summary": "Persistent 模式下，GPT-6.3 Astra 可在单个请求上投入更多时间，甚至超过一天。\n多出的时间让它探索更复杂的方案，并通过反复实验改进成果。\n在 KernelGen 1P 上，这一模式帮助 Astra 更频繁地为定制 AI 硬件写出正确、高性能的 kernel。",
+        "title": "GPT-6.3 Astra 推出 Persistent 模式"
+      },
+      {
+        "id": "qzod9uucbiz6v6tks57eyuf2q",
+        "originalUrl": "https://x.com/polynoamial/status/2131469127340744881",
+        "publishedAt": "2026-12-11T19:20:15.000Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-polynoamial",
+          "name": "Noam Brown"
+        },
+        "summary": "很高兴我们推出了持久模式！\n持久模式可以运行更久，但也会带来更好的输出。\n对于最重要的问题，等待完全值得。",
+        "title": "GPT-6.3 Astra 持久模式上线"
+      },
+      {
+        "id": "ijrofyu8r934qmeocy5r371aq",
+        "originalUrl": "https://x.com/OpenAIDevs/status/2131467829304320247",
+        "publishedAt": "2026-12-11T19:15:05.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "x-account-openaidevs",
+          "name": "OpenAI Developers"
+        },
+        "summary": "OpenAI 宣布在 Codex 和 API 中推出新的持久模式（persistent mode），可设定截止时间或让 GPT-6.3 Astra 不间断工作直到任务完成。官方给出的用例包括迁移大型代码库、模拟数千种用户使用应用的方式，以及承接原本需要通宵反复提示词的项目，且无需使用 /goal。",
+        "title": "OpenAI 为 Codex 和 API 推出持久模式，GPT-6.3 Astra 可不间断执行任务"
+      }
+    ],
+    "title": "OpenAI 为 Codex 与 API 推出持久模式",
+    "topics": [
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "产品更新",
+        "slug": "product-updates"
+      },
+      {
+        "name": "Agent 智能体",
+        "slug": "agent"
+      },
+      {
+        "name": "AI 编码",
+        "slug": "coding"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 7,
+      "rank": 9,
+      "recentReports24h": 0
+    }
+  },
+  "title": "OpenAI 为 Codex 与 API 推出持久模式"
+}

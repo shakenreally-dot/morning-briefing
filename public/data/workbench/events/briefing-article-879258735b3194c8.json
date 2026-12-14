@@ -1,0 +1,33 @@
+{
+  "id": "briefing-article-879258735b3194c8",
+  "overview": "欧盟普通法院驳回 Meta Platforms Ireland 对欧洲数据保护委员会 2023 年一项决定的诉讼。该决定要求爱尔兰监管机构禁止 Meta 在欧洲经济区以履行合同所必需或合法利益为依据，将 Facebook 和 Instagram 用户个人数据用于行为广告。",
+  "reports": [
+    {
+      "articleId": "source-b4fe6524297978a6d85f",
+      "id": "source-b4fe6524297978a6d85f",
+      "publishedAt": "2026-12-09T08:53:24Z",
+      "sourceName": "路透社",
+      "sourceUrl": "https://www.reuters.com/business/media-telecom/eu-court-dismisses-meta-challenge-against-eu-ban-targeted-advertising-2026-12-09/",
+      "summary": "当日公开发布或报道",
+      "title": "欧盟普通法院驳回 Meta 对行为广告限制的诉讼"
+    },
+    {
+      "articleId": "source-94284b52de3c59242956",
+      "id": "source-94284b52de3c59242956",
+      "sourceName": "欧盟普通法院 · T-8/24 案卷",
+      "sourceUrl": "https://infocuria.curia.europa.eu/tabs/affair?lang=en&publishedId=T-8%2F24",
+      "summary": "案号与宣判记录",
+      "title": "欧盟普通法院 · T-8/24 案卷 · 相关报道"
+    },
+    {
+      "articleId": "source-6d709a73e74db5a07873",
+      "id": "source-6d709a73e74db5a07873",
+      "sourceName": "欧洲数据保护委员会",
+      "sourceUrl": "https://www.edpb.europa.eu/documents/edpb-binding-decisions/urgent-binding-decision-012023-requested-by-the-norwegian-sa-for_en",
+      "summary": "2023 年第 01 号紧急约束性决定",
+      "title": "欧洲数据保护委员会 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.reuters.com/business/media-telecom/eu-court-dismisses-meta-challenge-against-eu-ban-targeted-advertising-2026-12-09/",
+  "title": "欧盟普通法院驳回 Meta 对行为广告限制的诉讼"
+}

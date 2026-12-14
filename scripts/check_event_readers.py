@@ -139,6 +139,8 @@ def verify(data=DATA, *, date=None, require_daily_fulltext=False, write_status=F
             if (primary not in reports or not authority or decision.get("sourceUrl") != authority
                     or link.get("originalUrl") != authority or not (link.get("guide") or "").strip()):
                 raise ValueError(f"{sid} 缺少明确核权的导读和原文入口")
+            if require_daily_fulltext:
+                raise ValueError(f"{sid} 只有导读和原文入口，不能当作同页来源全文")
             with_guide += 1
         elif primary not in reports or articles.get(primary) != "complete":
             daily_missing.append(story["title"])
@@ -170,6 +172,11 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--require-daily-fulltext", action="store_true")
     cli.add_argument("--write-status", action="store_true")
+    cli.add_argument("--release", action="store_true", help="Validate the complete latest front page and image files")
     cli.add_argument("--date", help="Verify a specific dated edition")
     args = cli.parse_args()
-    verify(date=args.date, require_daily_fulltext=args.require_daily_fulltext, write_status=args.write_status)
+    status = verify(date=args.date, require_daily_fulltext=args.require_daily_fulltext or args.release,
+                    write_status=args.write_status)
+    if args.release:
+        from edition_quality import check_release
+        check_release(DATA, status["date"])

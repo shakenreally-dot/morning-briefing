@@ -103,11 +103,11 @@ def aihot_reports(detail):
             *(d.get("representative") for d in maps(detail["developments"])), detail.get("latestReport")]
     for row in rows:
         if isinstance(row, dict) and PUBLIC_ID.fullmatch(str(row.get("id", ""))) and row.get("title"):
-            original = hyperlink(row.get("originalUrl")) if row.get("sourceLinkOnly") is True else None
+            original = hyperlink(row.get("originalUrl") or (row.get("links") or {}).get("original"))
             entry = report(AIHOT + "/items/" + row["id"], (row.get("source") or {}).get("name") or "AIHOT",
                            row["title"], published=row.get("publishedAt"), summary=row.get("summary"),
                            original=original)
-            if original:
+            if original and row.get("sourceLinkOnly") is True:
                 entry.update(sourceLinkOnly=True, fullTextStatus="unavailable")
             yield entry
 
@@ -539,6 +539,7 @@ def main():
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--features", type=Path)
     parser.add_argument("--date", help="Defaults to the most recent published issue")
+    parser.add_argument("--archive-only",action="store_true",help="Ignore private collection caches")
     parser.add_argument("--item-cache", type=Path, default=ROOT / "logs/article-sources")
     parser.add_argument("--story-cache", type=Path, default=ROOT / "logs/event-sources")
     parser.add_argument("--report-inputs", type=Path, default=ROOT / "logs/event-report-inputs.json")
@@ -551,7 +552,14 @@ def main():
     dates = sorted(p.stem for p in (opts.data / "issues").glob("????-??-??.json"))
     date = opts.date or dates[-1]
     cache = AihotCache(ROOT / "logs/event-http-cache.json") if opts.refresh else None
-    index, inputs = run(opts.data, features, date, opts.item_cache, opts.story_cache, cache)
+    if opts.archive_only and opts.refresh:
+        parser.error("离线构建不能同时请求更新")
+    if opts.archive_only:
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as offline:
+            index, inputs = run(opts.data, features, date, Path(offline), Path(offline))
+    else:
+        index, inputs = run(opts.data, features, date, opts.item_cache, opts.story_cache, cache)
     if cache:
         cache.save()
         for message in sorted(set(cache.messages)):

@@ -1,23 +1,78 @@
 {
   "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
-  "overview": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+  "overview": "OpenAI公布其尚未公开发布的内部模型解决了十多个长期悬而未决的数学问题，包括广义黎曼猜想和数论方程，并称用另一种方法解决了黎曼猜想。OpenAI表示结果已在Lean编程语言中通过验证，但尚未经数学家验证；该公司过去也曾出现发布结果后又撤回的情况。\n\n此次共发布12篇论文，其中扩展黎曼猜想的证明约150页。数学教授Abhishek Saha评价称，该证明依赖AI生成的另两篇论文，是一套不同于人类数论传统的全新理论，并形容其像“超人类AI营造的迷幻梦境”。",
+  "primaryArticleId": "aihot-item-x0elp4jpmq1w5lgk4dchajgeh",
   "reports": [
     {
+      "articleId": "aihot-item-x0elp4jpmq1w5lgk4dchajgeh",
+      "id": "x0elp4jpmq1w5lgk4dchajgeh",
+      "originalUrl": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+      "publishedAt": "2026-12-13T11:22:52.000Z",
+      "sourceName": "The Decoder：AI News",
+      "sourceUrl": "https://aihot.news/items/x0elp4jpmq1w5lgk4dchajgeh",
+      "summary": "OpenAI 发布 12 篇数学论文，其中约 150 页的扩展黎曼猜想证明被数学教授 Abhishek Saha 评价为依赖 AI 生成的另两篇论文、不同于人类数论传统的全新理论。",
+      "title": "数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境"
+    },
+    {
       "articleId": "aihot-item-os0s391v220zpa3tcnvsdus23",
-      "fullTextStatus": "unavailable",
       "id": "os0s391v220zpa3tcnvsdus23",
       "originalUrl": "https://www.ithome.com/1/041/063.htm",
       "publishedAt": "2026-12-12T23:08:05.473Z",
-      "sourceLinkOnly": true,
       "sourceName": "IT之家·人工智能",
       "sourceUrl": "https://aihot.news/items/os0s391v220zpa3tcnvsdus23",
-      "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
-      "title": "OpenAI 公布内部模型的数学证明稿"
+      "summary": "OpenAI 公布了对十多个长期悬而未决数学问题的解决方案，包括广义黎曼猜想和数论方程，并称用另一种方法解决了黎曼猜想。这些问题由一个尚未公开发布的内部模型解决，结果尚未经数学家验证，但已在 Lean 编程语言中通过验证。最令数学家震惊的是其对谢努瓦猜想的证明。",
+      "title": "OpenAI 称内部模型解决多个数学难题，含黎曼猜想新证明"
+    },
+    {
+      "articleId": "source-cd5f29dc7da27da67ba3",
+      "id": "source-cd5f29dc7da27da67ba3",
+      "publishedAt": "2026-12-13T01:28:00+08:00",
+      "sourceName": "OpenAI · 数学手稿发布记录",
+      "sourceUrl": "https://github.com/openai/math/commit/0a7d702ba75d",
+      "summary": "合并 12 篇手稿及 Lean 形式化文件",
+      "title": "OpenAI · 数学手稿发布记录 · 相关报道"
+    },
+    {
+      "articleId": "source-78abf4bc5cc370ba832f",
+      "id": "source-78abf4bc5cc370ba832f",
+      "publishedAt": "2026-12-13T05:00:00+08:00",
+      "sourceName": "MIT／Andrew Sutherland",
+      "sourceUrl": "https://math.mit.edu/~drew/erh/",
+      "summary": "独立验证日志及范围限制",
+      "title": "MIT／Andrew Sutherland · 相关报道"
+    },
+    {
+      "articleId": "source-0c01499d3872418e7629",
+      "id": "source-0c01499d3872418e7629",
+      "sourceName": "OpenAI · 形式化覆盖范围",
+      "sourceUrl": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/384.md",
+      "summary": "第 384 组手稿及 Lean 命题范围说明",
+      "title": "OpenAI · 形式化覆盖范围 · 相关报道"
     }
   ],
+  "sourceObservedAt": 1797233551.275199,
   "sourceUrl": "https://aihot.news/story/306ee482-e54c-4938-b0b1-0506a87580d8",
   "storyDetail": {
     "developments": [
+      {
+        "factId": "fRGKz13HMhPI",
+        "firstReportAt": "2026-12-13T11:22:52.000Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "x0elp4jpmq1w5lgk4dchajgeh",
+          "originalUrl": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+          "publishedAt": "2026-12-13T11:22:52.000Z",
+          "selected": true,
+          "source": {
+            "firstParty": false,
+            "id": "rss-the-decoder",
+            "name": "The Decoder：AI News"
+          },
+          "summary": "OpenAI 发布 12 篇数学论文，其中约 150 页的扩展黎曼猜想证明被数学教授 Abhishek Saha 评价为依赖 AI 生成的另两篇论文、不同于人类数论传统的全新理论。",
+          "title": "数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境"
+        },
+        "title": "OpenAI发布12篇数学论文含扩展黎曼猜想证明"
+      },
       {
         "factId": "fASCOh7cFiiU",
         "firstReportAt": "2026-12-12T23:08:05.473Z",
@@ -28,74 +83,272 @@
           "publishedAt": "2026-12-12T23:08:05.473Z",
           "selected": false,
           "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
             "name": "IT之家·人工智能"
           },
-          "sourceLinkOnly": true,
-          "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
-          "title": "OpenAI 公布内部模型的数学证明稿"
+          "summary": "OpenAI 公布了对十多个长期悬而未决数学问题的解决方案，包括广义黎曼猜想和数论方程，并称用另一种方法解决了黎曼猜想。这些问题由一个尚未公开发布的内部模型解决，结果尚未经数学家验证，但已在 Lean 编程语言中通过验证。最令数学家震惊的是其对谢努瓦猜想的证明。",
+          "title": "OpenAI 称内部模型解决多个数学难题，含黎曼猜想新证明"
         },
-        "title": "OpenAI 公布内部模型的数学证明稿"
+        "title": "OpenAI称内部模型解决多个数学难题"
       }
     ],
-    "digest": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
+    "digest": "OpenAI公布其尚未公开发布的内部模型解决了十多个长期悬而未决的数学问题，包括广义黎曼猜想和数论方程，并称用另一种方法解决了黎曼猜想。OpenAI表示结果已在Lean编程语言中通过验证，但尚未经数学家验证；该公司过去也曾出现发布结果后又撤回的情况。\n\n此次共发布12篇论文，其中扩展黎曼猜想的证明约150页。数学教授Abhishek Saha评价称，该证明依赖AI生成的另两篇论文，是一套不同于人类数论传统的全新理论，并形容其像“超人类AI营造的迷幻梦境”。",
     "digestInline": [
       {
-        "text": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。"
-      },
-      {
-        "text": "\n"
-      },
-      {
         "children": [
           {
-            "text": "OpenAI 数学预印本与 Lean 索引"
+            "text": "OpenAI"
           }
         ],
         "tag": "a",
-        "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+        "url": "https://aihot.news/topics/openai"
       },
       {
-        "text": "\n"
-      },
-      {
-        "children": [
-          {
-            "text": "Business Insider 报道"
-          }
-        ],
-        "tag": "a",
-        "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12"
+        "text": "公布其尚未公开发布的内部模型解决了十多个长期悬而未决的数学问题，包括广义黎曼猜想和数论方程，并称用另一种方法解决了黎曼猜想。OpenAI表示结果已在Lean编程语言中通过验证，但尚未经数学家验证；该公司过去也曾出现发布结果后又撤回的情况。\n\n此次共发布12篇论文，其中扩展黎曼猜想的证明约150页。数学教授Abhishek Saha评价称，该证明依赖AI生成的另两篇论文，是一套不同于人类数论传统的全新理论，并形容其像“超人类AI营造的迷幻梦境”。"
       }
     ],
+    "digestUpdatedAt": "2026-12-13T12:14:18.159Z",
+    "enIndexable": true,
+    "excerpt": null,
     "firstReportAt": "2026-12-12T23:08:05.473Z",
-    "heat": [],
-    "latest": "OpenAI 公布内部模型的数学证明稿",
-    "latestAt": "2026-12-12T23:08:05.473Z",
+    "heat": [
+      {
+        "heat": 46.9,
+        "hour": "2026-12-13T00:00:00.000Z",
+        "participants": 5
+      },
+      {
+        "heat": 55.8,
+        "hour": "2026-12-13T01:00:00.000Z",
+        "participants": 6
+      },
+      {
+        "heat": 64.2,
+        "hour": "2026-12-13T02:00:00.000Z",
+        "participants": 7
+      },
+      {
+        "heat": 73.3,
+        "hour": "2026-12-13T03:00:00.000Z",
+        "participants": 8
+      },
+      {
+        "heat": 90.9,
+        "hour": "2026-12-13T04:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 88.3,
+        "hour": "2026-12-13T05:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 86.5,
+        "hour": "2026-12-13T06:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 84.1,
+        "hour": "2026-12-13T07:00:00.000Z",
+        "participants": 10
+      },
+      {
+        "heat": 103.2,
+        "hour": "2026-12-13T08:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 100.3,
+        "hour": "2026-12-13T09:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 97.4,
+        "hour": "2026-12-13T10:00:00.000Z",
+        "participants": 12
+      },
+      {
+        "heat": 104.6,
+        "hour": "2026-12-13T11:00:00.000Z",
+        "participants": 13
+      },
+      {
+        "heat": 111.4,
+        "hour": "2026-12-13T12:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 108.3,
+        "hour": "2026-12-13T13:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 105.2,
+        "hour": "2026-12-13T14:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 102.2,
+        "hour": "2026-12-13T15:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 99.3,
+        "hour": "2026-12-13T16:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 96.4,
+        "hour": "2026-12-13T17:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 93.7,
+        "hour": "2026-12-13T18:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 91,
+        "hour": "2026-12-13T19:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 88.4,
+        "hour": "2026-12-13T20:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 85.9,
+        "hour": "2026-12-13T21:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 83.5,
+        "hour": "2026-12-13T22:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 81.1,
+        "hour": "2026-12-13T23:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 78.8,
+        "hour": "2026-12-14T00:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 76.5,
+        "hour": "2026-12-14T01:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 74.4,
+        "hour": "2026-12-14T02:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 72.2,
+        "hour": "2026-12-14T03:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 70.2,
+        "hour": "2026-12-14T04:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 68.2,
+        "hour": "2026-12-14T05:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 66.3,
+        "hour": "2026-12-14T06:00:00.000Z",
+        "participants": 14
+      },
+      {
+        "heat": 64.4,
+        "hour": "2026-12-14T07:00:00.000Z",
+        "participants": 14
+      }
+    ],
+    "latest": "数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境",
+    "latestAt": "2026-12-13T11:22:52.000Z",
     "latestReport": {
-      "id": "os0s391v220zpa3tcnvsdus23"
+      "id": "x0elp4jpmq1w5lgk4dchajgeh",
+      "originalUrl": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/"
     },
+    "mentions": [
+      {
+        "href": "/topics/openai",
+        "names": [
+          "OpenAI"
+        ]
+      }
+    ],
     "officialReports": [],
     "publicId": "306ee482-e54c-4938-b0b1-0506a87580d8",
     "related": [],
-    "reportCount": 1,
-    "sourceCount": 1,
+    "reportCount": 2,
+    "sourceCount": 2,
     "status": "active",
+    "summary": null,
     "timeline": [
+      {
+        "id": "x0elp4jpmq1w5lgk4dchajgeh",
+        "originalUrl": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+        "publishedAt": "2026-12-13T11:22:52.000Z",
+        "selected": true,
+        "source": {
+          "firstParty": false,
+          "id": "rss-the-decoder",
+          "name": "The Decoder：AI News"
+        },
+        "summary": "OpenAI 发布 12 篇数学论文，其中约 150 页的扩展黎曼猜想证明被数学教授 Abhishek Saha 评价为依赖 AI 生成的另两篇论文、不同于人类数论传统的全新理论。",
+        "title": "数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境"
+      },
       {
         "id": "os0s391v220zpa3tcnvsdus23",
         "originalUrl": "https://www.ithome.com/1/041/063.htm",
         "publishedAt": "2026-12-12T23:08:05.473Z",
         "selected": false,
         "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
           "name": "IT之家·人工智能"
         },
-        "sourceLinkOnly": true,
-        "summary": "OpenAI 的公开仓库列出了 Schanuel 猜想和有关 Dedekind ζ 函数的广义黎曼假设等证明稿及部分 Lean 形式化入口。OpenAI 报告了形式化检查，相关论证仍待独立数学审阅。",
-        "title": "OpenAI 公布内部模型的数学证明稿"
+        "summary": "OpenAI 公布了对十多个长期悬而未决数学问题的解决方案，包括广义黎曼猜想和数论方程，并称用另一种方法解决了黎曼猜想。这些问题由一个尚未公开发布的内部模型解决，结果尚未经数学家验证，但已在 Lean 编程语言中通过验证。最令数学家震惊的是其对谢努瓦猜想的证明。",
+        "title": "OpenAI 称内部模型解决多个数学难题，含黎曼猜想新证明"
       }
     ],
-    "title": "OpenAI 称内部模型解决多个数学难题",
-    "topics": []
+    "title": "OpenAI称内部模型解决多个数学难题，结果待数学家验证",
+    "topics": [
+      {
+        "name": "OpenAI / ChatGPT",
+        "slug": "openai"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "推理能力",
+        "slug": "reasoning"
+      },
+      {
+        "name": "论文研究",
+        "slug": "papers"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 0,
+      "observationComplete": true,
+      "participants48h": 14,
+      "rank": 2,
+      "recentReports24h": 1
+    }
   },
-  "title": "OpenAI 称内部模型解决多个数学难题"
+  "title": "OpenAI称内部模型解决多个数学难题，结果待数学家验证"
 }

@@ -360,14 +360,14 @@ class AihotRefreshTest(unittest.TestCase):
         self.assertEqual(len(aihot_features(self.cache(limited))[0]["timeline"]), 1)
 
 
-    def test_independent_hot_top_five_and_paginated_feed(self):
-        hot = {"items": [{"rank": i, "id": f"unselected-{i}", "storyPublicId": f"s{i}"} for i in range(1, 8)]}
-        pages = {STORY.replace("event-a", f"s{i}"): detail(f"s{i}") for i in range(1, 6)}
+    def test_full_hot_top_ten_and_paginated_feed(self):
+        hot = {"items": [{"rank": i, "id": f"unselected-{i}", "storyPublicId": f"s{i}"} for i in range(1, 13)]}
+        pages = {STORY.replace("event-a", f"s{i}"): detail(f"s{i}") for i in range(1, 11)}
         rows = new_items() | {"page": {"hasMore": True, "nextCursor": "part/2"}}
         transport = Transport(**{HOT: hot, ITEMS: rows, ITEMS + "&cursor=part%2F2": {"items": [item("last", "末条")]}, **pages})
         cache = self.cache(transport)
         topics = aihot_features(cache)
-        self.assertEqual([e["hotRank"] for e in topics], [1, 2, 3, 4, 5])
+        self.assertEqual([e["hotRank"] for e in topics], list(range(1, 11)))
         items = aihot_articles(cache, topics)
         self.assertEqual(items[-1]["id"], "aihot-item-last")
         self.assertEqual([a["feedOrder"] for a in items], [0, 1, 2])

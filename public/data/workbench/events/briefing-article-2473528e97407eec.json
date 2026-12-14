@@ -1,0 +1,26 @@
+{
+  "id": "briefing-article-2473528e97407eec",
+  "overview": "英伟达向美国证券交易委员会补交截至10月25日的季度报告。公司披露财务报告内部控制存在重大缺陷，并称在执行补充核验程序后，认定这些缺陷未造成本季度或此前财务报表出现错报。",
+  "reports": [
+    {
+      "articleId": "source-49f829cb9a2ce3704fbc",
+      "id": "source-49f829cb9a2ce3704fbc",
+      "publishedAt": "2026-12-09T21:41:29Z",
+      "sourceName": "NVIDIA Corporation · SEC EDGAR",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "summary": "10-Q第4项，财务报告内控和补充核验结果",
+      "title": "英伟达补交季度报告，说明内控核验结果"
+    },
+    {
+      "articleId": "source-092435b5ed85ae4b6eb7",
+      "id": "source-092435b5ed85ae4b6eb7",
+      "publishedAt": "2026-12-09T21:41:29Z",
+      "sourceName": "美国证券交易委员会",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm",
+      "summary": "申报编号和接受时点",
+      "title": "美国证券交易委员会 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+  "title": "英伟达补交季度报告，说明内控核验结果"
+}

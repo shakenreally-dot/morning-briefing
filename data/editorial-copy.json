@@ -1865,202 +1865,188 @@
     }
   },
   "2026-12-14": {
-    "copy": [
-      {
-        "reports": [
-          "178d26fe04a9e9bc"
-        ],
-        "title": "印度公布加印贸易协定税目细节，加拿大拟对 97.77% 税目取消关税",
-        "summary": "印度商工部公布加印贸易协定谈判结果的税目明细。加拿大拟取消 97.77% 税目的关税，其中 97.16% 将在协定生效时直接免税。印度拟对 84% 的税目给予加拿大优惠准入。谈判已结束，两国计划于 2027 年签署。",
-        "authority": {
-          "label": "印度商工部／印度新闻信息局",
-          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
-          "angle": "12 月 13 日 11:02 印度标准时间发布，正文第七段列明 97.77%、97.16% 和 84%",
-          "publishedAt": "2026-12-13T13:32:00+08:00",
-          "keyword": "12 月 13 日 11:02 印度标准时间发布，正文第七段列明 97.77%、97.16% 和 84%"
+    "newsroom": {
+      "review": {
+        "ef61a19b67d275b4": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 5,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "中欧领导人直接阐述经贸分歧的处理方式及合作方向，涉及投资和人工智能治理。",
+          "eventDate": "2026-12-13",
+          "sourcePublished": "2026-12-14T09:38:01+08:00"
         },
-        "primarySourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
-        "sources": [
-          {
-            "label": "印度商工部／印度新闻信息局",
-            "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
-            "angle": "12 月 13 日 11:02 印度标准时间发布，正文第七段列明 97.77%、97.16% 和 84%",
-            "publishedAt": "2026-12-13T13:32:00+08:00"
+        "178d26fe04a9e9bc": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 5,
+            "relevance": 4,
+            "evidence": 5
           },
-          {
-            "label": "加拿大环球事务部",
-            "url": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/india-inde/cepa-apeg/index.aspx?lang=eng",
-            "angle": "官方谈判状态、计划签署时间与加拿大出口享受优惠待遇的覆盖率"
+          "reason": "七轮谈判结束，公告逐项披露关税覆盖面、首日免税范围和拟签时间。",
+          "eventDate": "2026-12-13",
+          "sourcePublished": "2026-12-13T13:32:00+08:00"
+        },
+        "277e05efeacd689e": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 4
           },
-          {
-            "label": "加印联合声明／印度新闻信息局",
-            "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
-            "angle": "先前宣布谈判结束，未列这三项税目比例",
-            "publishedAt": "2026-12-13T05:59:00+08:00"
+          "reason": "独立核查记录区分了形式化验证进展和数学结论所需的后续审阅。",
+          "eventDate": "2026-12-13",
+          "sourcePublished": "2026-12-13T19:22:52+08:00"
+        },
+        "6ec18e42f46764b9": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 4
           },
-          {
-            "label": "印度新闻信息局 · 官方相册 236222",
-            "url": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236222&lang=1&reg=3",
-            "angle": "渥太华交换文件与发表联合讲话活动现场照片 223132"
-          }
-        ],
-        "useEditionReader": true,
-        "media": {
-          "kind": "photo",
-          "src": "./media/news/2026-12-14-cepa-pib-223132.jpg",
-          "imageUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/H20261213223132.JPG",
-          "sourceUrl": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236222&lang=1&reg=3",
-          "sourceLocator": "印度新闻信息局官方相册 236222，照片 223132。",
-          "caption": "印度总理莫迪与加拿大总理卡尼在渥太华出席文件交换与联合讲话活动。",
-          "alt": "莫迪和卡尼在印度与加拿大国旗前握手。",
-          "credit": "印度总理办公室／印度新闻信息局（PIB）",
-          "rightsUrl": "https://www.pib.gov.in/ContentPage.aspx?lang=2&menuid=19&reg=48",
-          "rightsLabel": "印度新闻信息局版权政策 · 署名复用",
-          "rightsLocator": "第 2 节允许准确转载站内自有材料并注明来源。相册标注印度总理办公室，未标第三方权利。原图未经裁切。",
-          "width": 2200,
-          "height": 1514,
-          "aspect": "landscape",
-          "captionReviewed": true,
-          "matchedHeadline": "印度公布加印贸易协定税目细节，加拿大拟对 97.77% 税目取消关税",
-          "editorialValue": {
-            "relevance": 2,
-            "information": 2,
-            "quality": 2,
-            "placement": "large",
-            "reason": "取自公布谈判完成期间的正式活动，双边领导人与会场清晰，比进场照更能交代现场。"
-          }
+          "reason": "与越南出口制造业相关的贸易条款首次披露，仍有一方税率待明确。",
+          "eventDate": "2026-12-13",
+          "sourcePublished": "2026-12-14T01:11:00+08:00"
+        },
+        "dabcf0ac6fcbcbff": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 3,
+            "relevance": 5,
+            "evidence": 4
+          },
+          "reason": "用实际波动率说明今年市场变化，并列出展望所依赖的关键变量。",
+          "eventDate": "2026-12-13",
+          "sourcePublished": "2026-12-14T13:13:11+08:00"
+        },
+        "91ce1387cd2e8b1f": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 3,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "央行披露当日资金操作的期限、利率和中标量，可与市场资金需求直接对照。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T09:20:30+08:00"
+        },
+        "c54743b721938592": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "旬度数据覆盖九大类原料，铜、铝和天然气走势不同，完整表格可供逐项比较。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T09:30:00+08:00"
+        },
+        "147ee710fd9342b7": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 4
+          },
+          "reason": "大样本用户访谈披露了产品需求差异，调查同时交代了受访群体和自选择偏差。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T03:33:17+08:00"
+        },
+        "448c1ad557ea839c": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 4
+          },
+          "reason": "前沿模型训练数据供应商面临大客户变化，消息来源和企业尚未确认的部分均需保留。",
+          "eventDate": "2026-12-13",
+          "sourcePublished": "2026-12-13T04:50:56+08:00"
+        },
+        "b6d335bbfa978843": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 3,
+            "relevance": 5,
+            "evidence": 4
+          },
+          "reason": "企业披露的周期、效率、产能数据分别刻画工厂改造的不同结果。",
+          "eventDate": "2026-12-13",
+          "sourcePublished": "2026-12-13T16:25:56+08:00"
+        },
+        "cd72a694e054635f": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 3,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "中蒙口岸同步披露实物量和贸易额，能够比较两项指标的增速。",
+          "eventDate": "2026-12-13",
+          "sourcePublished": "2026-12-13T15:41:58+08:00"
+        },
+        "ff8f36e538ad6e3e": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 4
+          },
+          "reason": "首次并网标志着项目进入投产前的试验阶段，报道给出了后续进度预期。",
+          "eventDate": "2026-12-13",
+          "sourcePublished": "2026-12-13T19:30:59+08:00"
+        },
+        "6231bdec76f126b1": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 4
+          },
+          "reason": "同时给出实际回购金额和注销公告家数，便于区分执行进度与计划。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T10:55:19+08:00"
+        },
+        "481470e0b25a54a9": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 4
+          },
+          "reason": "将可投资产写入业绩基准，改变了组合表现的衡量方式。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T10:54:49+08:00"
+        },
+        "65ba817ebdf53d9f": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 3,
+            "relevance": 5,
+            "evidence": 4
+          },
+          "reason": "结合企业披露和临床应用场景，解释消费电子产品进入医疗服务的关键条件。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T08:45:42+08:00"
         }
-      },
-      {
-        "reports": [
-          "277e05efeacd689e"
-        ],
-        "title": "数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境",
-        "summary": "OpenAI 上线 12 篇数学手稿，其中一篇提出对扩展黎曼猜想的证明，并附 Lean 形式化文件。MIT 数学家 Andrew Sutherland 独立复跑了检验并报告通过。检验的对象是 Lean 文件中写出的命题，手稿主张与形式化表述的对应关系仍须另行核查。",
-        "authority": {
-          "label": "The Decoder／Matthias Bastian",
-          "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
-          "angle": "原始报道与对 Saha、Sutherland 的引述",
-          "publishedAt": "2026-12-13T19:22:52+08:00",
-          "keyword": "原始报道与对 Saha、Sutherland 的引述"
-        },
-        "primarySourceUrl": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
-        "sources": [
-          {
-            "label": "The Decoder／Matthias Bastian",
-            "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
-            "angle": "原始报道与对 Saha、Sutherland 的引述",
-            "publishedAt": "2026-12-13T19:22:52+08:00"
-          },
-          {
-            "label": "AIHOT · 原详情",
-            "url": "https://aihot.news/items/x0elp4jpmq1w5lgk4dchajgeh",
-            "angle": "原题、AI 导读、推荐理由及站内中文译文",
-            "publishedAt": "2026-12-13T19:22:52+08:00"
-          },
-          {
-            "label": "OpenAI · 数学手稿发布记录",
-            "url": "https://github.com/openai/math/commit/0a7d702ba75d",
-            "angle": "合并 12 篇手稿及 Lean 形式化文件",
-            "publishedAt": "2026-12-13T01:28:00+08:00"
-          },
-          {
-            "label": "MIT／Andrew Sutherland",
-            "url": "https://math.mit.edu/~drew/erh/",
-            "angle": "独立验证日志及范围限制",
-            "publishedAt": "2026-12-13T05:00:00+08:00"
-          },
-          {
-            "label": "OpenAI · 形式化覆盖范围",
-            "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/384.md",
-            "angle": "第 384 组手稿及 Lean 命题范围说明"
-          }
-        ],
-        "useEditionReader": true
-      },
-      {
-        "reports": [
-          "6ec18e42f46764b9"
-        ],
-        "title": "美方披露美越贸易协议条款，称越南拟取消美国工业品关税",
-        "summary": "美国贸易代表贾米森·格里尔说，按拟签署的美越贸易协议，越南对美国工业品的关税将降至零，几乎所有美国农产品也将免税。他没有公布美方对越南商品的最终税率，双方尚未发布协议文本。",
-        "authority": {
-          "label": "路透社／Andrea Shalal、Francesco Guarascio",
-          "url": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
-          "angle": "报道称越南拟取消美国工业品和近乎所有美国农产品关税",
-          "publishedAt": "2026-12-13T23:57:34+08:00",
-          "keyword": "报道称越南拟取消美国工业品和近乎所有美国农产品关税"
-        },
-        "primarySourceUrl": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
-        "sources": [
-          {
-            "label": "路透社／Andrea Shalal、Francesco Guarascio",
-            "url": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
-            "angle": "报道称越南拟取消美国工业品和近乎所有美国农产品关税",
-            "publishedAt": "2026-12-13T23:57:34+08:00"
-          },
-          {
-            "label": "路透快讯／MarketScreener",
-            "url": "https://www.marketscreener.com/news/vietnam-will-sign-a-deal-to-reduce-its-tariffs-on-us-industrial-goods-to-zero-us-trade-representati-ce7850d9da8df420",
-            "angle": "北京时间 22:12 的快讯已转述当日采访的工业品关税条款",
-            "publishedAt": "2026-12-13T22:12:00+08:00"
-          },
-          {
-            "label": "Fox News Sunday／Yahoo News 播放页",
-            "url": "https://www.yahoo.com/news/videos/us-trade-rep-previews-g20-160617412.html",
-            "angle": "格里尔的原访谈片段"
-          },
-          {
-            "label": "路透原图／Maxim Shemetov",
-            "url": "https://www.reuters.com/resizer/v2/ZP2KZOXX4VPXFBGE7RXLGFYDLQ.jpg?auth=5a836cf2be602a570ca43ba9bbfb14d7507f3f609eb9eeaec401e135d52d0398&quality=80&width=1920",
-            "angle": "11 月 18 日深圳 APEC 欢迎晚宴资料照"
-          },
-          {
-            "label": "美联社",
-            "url": "https://apnews.com/article/c69daa5a7724b84904df5d577ee09a58",
-            "angle": "独立报道白宫预告两国领导人将签署协议",
-            "publishedAt": "2026-12-13T01:29:40+08:00"
-          }
-        ],
-        "useEditionReader": true
-      }
-    ],
-    "review": {
-      "178d26fe04a9e9bc": {
-        "role": "front",
-        "factors": {
-          "reach": 5,
-          "change": 4,
-          "relevance": 4,
-          "evidence": 5
-        },
-        "eventDate": "2026-12-13",
-        "sourcePublished": "2026-12-13T13:32:00+08:00",
-        "reason": "新的税目比例与生效安排会影响两国货物及服务贸易，来源为谈判一方正式公告。"
-      },
-      "277e05efeacd689e": {
-        "role": "front",
-        "factors": {
-          "reach": 4,
-          "change": 5,
-          "relevance": 5,
-          "evidence": 4
-        },
-        "eventDate": "2026-12-13",
-        "sourcePublished": "2026-12-13T19:22:52+08:00",
-        "reason": "新公开的证明手稿与可复跑的独立检查是实质更新，形式化验证的范围需要和论文主张同时交代。"
-      },
-      "6ec18e42f46764b9": {
-        "role": "front",
-        "factors": {
-          "reach": 4,
-          "change": 4,
-          "relevance": 3,
-          "evidence": 4
-        },
-        "eventDate": "2026-12-13",
-        "sourcePublished": "2026-12-13T23:57:34+08:00",
-        "reason": "美国贸易代表首次披露工业品及农产品的具体开放承诺，适用双边贸易，细节尚来自美方单边表述。"
       }
     }
   }

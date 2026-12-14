@@ -1,0 +1,41 @@
+{
+  "id": "briefing-article-178d26fe04a9e9bc",
+  "overview": "双方争取在 2027 年签署协定。按印度商工部公布的条款，协定生效时加方将立即对 97.16% 的税目免税，印度则将给予加方 84% 的税目优惠准入。",
+  "reports": [
+    {
+      "articleId": "source-044f732f30fae46b53a6",
+      "id": "source-044f732f30fae46b53a6",
+      "publishedAt": "2026-12-13T13:32:00+08:00",
+      "sourceName": "印度新闻信息局",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
+      "title": "印加结束自贸谈判，加方拟取消 97.77% 税目的关税"
+    },
+    {
+      "articleId": "source-e6ad9557f05903ead291",
+      "id": "source-e6ad9557f05903ead291",
+      "publishedAt": "2026-12-13T05:59:00+08:00",
+      "sourceName": "加印联合声明／印度新闻信息局",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
+      "summary": "先前宣布谈判结束，未列这三项税目比例",
+      "title": "加印联合声明／印度新闻信息局 · 相关报道"
+    },
+    {
+      "articleId": "source-3e0893a129080f6060d6",
+      "id": "source-3e0893a129080f6060d6",
+      "sourceName": "加拿大环球事务部",
+      "sourceUrl": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/india-inde/cepa-apeg/index.aspx?lang=eng",
+      "summary": "官方谈判状态、计划签署时间与加拿大出口享受优惠待遇的覆盖率",
+      "title": "加拿大环球事务部 · 相关报道"
+    },
+    {
+      "articleId": "source-acbc3f116e0337178ad5",
+      "id": "source-acbc3f116e0337178ad5",
+      "sourceName": "印度新闻信息局 · 官方相册 236222",
+      "sourceUrl": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236222&lang=1&reg=3",
+      "summary": "渥太华交换文件与发表联合讲话活动现场照片 223132",
+      "title": "印度新闻信息局 · 官方相册 236222 · 相关报道"
+    }
+  ],
+  "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
+  "title": "印加结束自贸谈判，加方拟取消 97.77% 税目的关税"
+}

@@ -325,6 +325,9 @@ export function featuredEntryHref(
   event: WorkbenchFeatureEvent,
   eventIndex?: WorkbenchEventIndex | null,
 ): string {
+  if (event.format === 'article' && event.fullTextStatus === 'complete' && event.hasReaderFile) {
+    return featuredReadingHref(event);
+  }
   const eventId = resolveFeatureEventId(eventIndex, event);
   return eventId ? eventHref(eventId) : featuredReadingHref(event);
 }
