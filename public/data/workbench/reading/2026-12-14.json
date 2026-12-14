@@ -12763,6 +12763,14 @@
       "fullTextStatus": "complete",
       "bodyBlocks": [
         {
+          "kind": "video",
+          "url": "https://vodpub6.v.news.cn/yqfbzx-original/20261214/20261214ec6fea54c94e4e829dcead238d1471a6_XxjfceC000082_20261214_CBVFN0A001.mp4",
+          "sourceUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+          "embed": false,
+          "text": "新华社原站视频",
+          "poster": "https://vodpub6.v.news.cn/yqfbzx-original/20261214/image/e6a3a1b6-5be2-4068-9281-b0f084b0c2f0.jpg"
+        },
+        {
           "kind": "paragraph",
           "text": "12月14日5时13分，甘肃省白银市会宁县发生5.8级地震，震源深度10千米。截至14日13时，地震已致甘肃59人、宁夏2人遇难。此外，地震还造成了房屋倒塌、人员被困。"
         },
@@ -12929,6 +12937,13 @@
         "width": 1024,
         "height": 683,
         "aspect": "landscape"
+      },
+      "verification": {
+        "sourcePage": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+        "locator": "正文首段「甘肃省白银市会宁县发生」及文末「新华社音视频部制作」",
+        "lastText": "，救灾物资也已陆续运达，安置工作有序进行中。综合新华社记者报道新华社音视频部制作",
+        "sourceDigest": "f7d2f69e83206db08199a4831c55a08f3ac9a4126eda460c10fbb0e447fa9155",
+        "publishedDigest": "f7d2f69e83206db08199a4831c55a08f3ac9a4126eda460c10fbb0e447fa9155"
       }
     }
   }

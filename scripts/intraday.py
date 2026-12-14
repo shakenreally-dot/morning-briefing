@@ -1,4 +1,4 @@
-"""Publish only material changes since the Beijing morning edition closed."""
+"""Check today's unreported changes for Dot, retaining the post-edition window for legacy callers."""
 from __future__ import annotations
 
 import argparse
@@ -457,7 +457,8 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
     edition = read_json(PUBLIC_DATA / "editorial" / (day + ".json"), raw)
     cutoff = datetime.fromisoformat(edition["cutoff"])
     end = min(now, datetime.combine(now.date(), time(22), SHANGHAI))
-    if end <= cutoff:
+    cloud_round = export_path is not None or cloud_votes is not None
+    if not cloud_round and end <= cutoff:
         print("尚未到本期截稿时间")
         return
     feeds, prior = recent_feeds(PUBLIC_DATA, now.date())
@@ -468,7 +469,11 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
     checked = set(cache.get(day, [])) if cache.get("reviewVersion") == 2 else set()
     known_urls = {ref["url"] for story in prior + raw["events"] + morning + feed["events"] for ref in sources(story)}
     known_urls.update(ref["url"] for sheet in feeds.values() for refs in sheet["sourceAdditions"].values() for ref in refs)
-    candidates = collect(cutoff, end, known_urls | checked)
+    # A supplement can move the morning cutoff well past noon. Scan the whole
+    # assigned trading day for cloud review and exclude previously cited URLs.
+    first = (datetime.combine(now.date(),time.min,SHANGHAI)-timedelta(microseconds=1)
+             if cloud_round else cutoff)
+    candidates = collect(first, end, known_urls | checked)
     if export_path is not None:
         save_json(export_path, {"asOf": now.isoformat(), "firstInstructions": SYSTEM, "reviewInstructions": REVIEW_SYSTEM,
                                 "known": [_known_record(s) for s in prior + morning + feed["events"] if s.get("section") != "A3"],

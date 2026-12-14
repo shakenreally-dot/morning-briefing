@@ -212,7 +212,7 @@ def previous_urls(day, mode, data=DATA):
 
 def collect(cutoff, mode='daily', limit=56, extra=None, *, work=WORK):
     day = cutoff.date()
-    since = datetime.combine(day - timedelta(days=1),time.min,BEIJING)
+    since = datetime.combine(day if mode == 'intraday' else day - timedelta(days=1),time.min,BEIJING)
     folder = work/day.isoformat()/mode
     rows, audit = load_sources(since,cutoff,mode)
     prior = previous_urls(day,mode)
@@ -265,15 +265,20 @@ def collect(cutoff, mode='daily', limit=56, extra=None, *, work=WORK):
     return packet
 
 
-def scaffold(folder, day, selected):
+def scaffold(folder, day, selected, *, inspect_media=False):
     # Never infer copyright, evidence, editorial scores, or final approval.
     batch = read_json(folder/'batch.json')
     candidates = {r['id'] for r in batch['candidates']}
-    stories = []
+    if batch.get('date') != day:
+        raise ValueError('候选批次与所选刊期不匹配')
+    stories, docs = [], []
     for key_ in dict.fromkeys(selected):
         if key_ not in candidates or not re.fullmatch('[a-f0-9]{16}',key_):
             raise ValueError(f'不在本轮候选中 {key_}')
         doc = read_json(folder/'sources'/(key_+'.json'))
+        if doc.get('digest') != digest(doc['blocks']) or key(doc['url']) != key_:
+            raise ValueError(f'原件已变更，请重新采集 {key_}')
+        docs.append(doc)
         item = dict(id=key_,digest=doc['digest'],reviewed=False,license='',locator='',
                     byline=doc.get('byline') or '',publisher=doc['source'],title=doc['title'],
                     summary='',reason='',section='B1' if doc['topic'] in ('科技','AI') else 'A2',
@@ -284,6 +289,9 @@ def scaffold(folder, day, selected):
                                 width=p.get('width',0),height=p.get('height',0),locator=f'正文第{n}图')
                                 for n,p in enumerate(images,1)]
         stories.append(item)
+    from review_media import prepare_notes
+    notes = prepare_notes(stories,docs,inspect_media=inspect_media)
+    atomic_json(folder/'review-notes.json',notes,mode=0o600)
     output = folder/'review-template.json'
     atomic_json(output,{'date':day,'amend':False,'stories':stories},mode=0o600)
     return output
@@ -300,7 +308,10 @@ def main():
     cli.add_argument('--pages',type=Path,help='Public AIHOT article HTML saved by the editor')
     cli.add_argument('--apply',action='store_true',help='Write the checked featured snapshot in this checkout')
     cli.add_argument('--watch-feed', action='store_true',help='Compare live hot and selected lists during the check')
+    cli.add_argument('--prepare-media',action='store_true',help='在审稿模板生成时读取入选图像尺寸并缓存原图')
     args = cli.parse_args()
+    if args.prepare_media and args.mode != 'template':
+        cli.error('--prepare-media 仅用于审稿模板')
     now = datetime.now(BEIJING)
     if args.cutoff and (not args.cutoff.tzinfo or args.cutoff > now):
         cli.error('截稿时间须带时区且不能晚于当前时刻')
@@ -311,7 +322,7 @@ def main():
         if not args.ids:
             cli.error('请通过 --ids 指定短名单中的稿件编号')
         day = cutoff.date().isoformat()
-        print(scaffold(WORK/day/'daily',day,args.ids))
+        print(scaffold(WORK/day/'daily',day,args.ids,inspect_media=args.prepare_media))
     elif args.mode == 'featured':
         from cloud_features import sync
         sync(apply=args.apply, limit=min(70,args.limit),pages=args.pages)

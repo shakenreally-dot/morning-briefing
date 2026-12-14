@@ -32,6 +32,19 @@ test('rank expansion, search, timeline order and complete daily reading paths', 
       assert.equal(findReadingArticle(wrongReader, story), undefined);
       assert.equal(editionReaderState(story, {articles:{}}), 'missing');
     }
+    const updates = JSON.parse(readFileSync('public/data/updates/2026-12-14.json', 'utf8'));
+    const base = JSON.parse(readFileSync('public/data/workbench/reading/2026-12-14.json', 'utf8'));
+    const item = updates.events.find(row => row.id === 'af8b0b54693e8925');
+    const key = 'briefing-article-' + item.id;
+    const updateCard = {id:key, format:'article', origin:'briefing', intraday:true, fullTextStatus:'complete',
+      hasReaderFile:true, canonical:{kind:'update',date:updates.date,id:item.id}};
+    const expected = '#update/' + updates.date + '/' + item.id;
+    assert.equal(featuredEntryHref(updateCard),expected);
+    assert.equal(featuredEntryHref(updateCard,{features:{[key]:key}}),expected);
+    assert.equal(editionReaderState(item, undefined),'loading');
+    assert.equal(editionReaderState(item, null),'missing');
+    assert.equal(editionReaderState(item, base),'ready');
+    assert.equal(findReadingArticle(base,item).bodyBlocks.filter(block => block.kind === 'image').length,3);
     const originalFetch = globalThis.fetch;
     try {
       let requests = 0;

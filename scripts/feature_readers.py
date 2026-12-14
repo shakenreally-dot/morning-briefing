@@ -6,7 +6,7 @@ import re
 
 from aihot_feed import stable_publication_metadata
 from source_articles import archive_load, with_source
-from workbench_features import DATA, atomic_json, url_key
+from workbench_features import DATA, atomic_json, read_json, url_key
 
 READER_FIELDS = {"originalBodyBlocks", "aihotPage", "storyDetail", "bodyBlocks", "paragraphs", "guideLinks",
                  "guideSources", "contextSources", "relatedReports", "captionBlocks"}
@@ -57,6 +57,51 @@ def release_reader(record, stored, decisions):
     return with_source(record, stored) if stored else record
 
 
+def bind_update_readers(folder, events, archive, withdrawn, decisions):
+    """Project a dated, approved update into its timeline card and old event permalink."""
+    from daily_reading import valid_article
+    from event_topics import article_id
+    periods, primaries = {}, {}
+    for card in events:
+        ref = card.get('canonical') or {}
+        day, sid = ref.get('date',''),ref.get('id','')
+        if (not card.get('intraday') or card.get('origin')!='briefing' or ref.get('kind')!='update'
+                or not re.fullmatch(r'\d{4}-\d\d-\d\d',day) or not SAFE_ID.fullmatch(sid)
+                or card['id']!='briefing-article-'+sid or card['id'] in withdrawn):
+            continue
+        if day not in periods:
+            sheet = read_json(folder.parent/'updates'/(day+'.json'),{}) or {}
+            stories = {r['id']:r for r in sheet.get('events',[])} if sheet.get('date')==day else {}
+            readings = {}
+            for suffix in ('.json','-revision.json'):
+                packet = read_json(folder/'reading'/(day+suffix),{}) or {}
+                if packet.get('date')==day:
+                    readings.update(packet.get('articles',{}))
+            periods[day] = stories,readings
+        stories,readings = periods[day]
+        story,source = stories.get(sid,{}),readings.get(sid,{})
+        url = (story.get('authority') or {}).get('url')
+        if (not url or not story.get('useEditionReader') or url_key(url) in decisions
+                or source.get('sourceUrl')!=url or source.get('originalUrl')!=url
+                or source.get('editionLocalBody') is not True or source.get('rightsReviewed') is not True
+                or source.get('readerWithdrawn') or source.get('sourceLinkOnly') or not valid_article(source)
+                or source.get('fullTextStatus')!='complete' or not source.get('bodyBlocks')):
+            continue
+        rid = article_id(url)
+        if rid in withdrawn or any((archive.get(k) or {}).get('sourceLinkOnly') for k in (rid,card['id'])):
+            continue
+        stored = {**source,'title':story['title'],'media':story.get('media')}
+        archive[card['id']] = {**stored,'id':card['id']}
+        # A shared topic keeps its own primary. Only touch this update's exact publisher link.
+        topic = read_json(folder/'events'/(card['id']+'.json'),{}) or {}
+        if (topic.get('id')==card['id'] and rid.startswith('source-') and
+                any(r['articleId']==rid and r.get('sourceUrl')==url for r in topic.get('reports',[]))):
+            if (archive.get(rid) or {}).get('fullTextStatus')!='complete':
+                archive[rid] = {**stored,'id':rid}
+            primaries[card['id']] = rid
+    return primaries
+
+
 def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
     snapshot = json.loads((folder / "features.json").read_bytes())
     reader_dir = folder / "feature-details"
@@ -69,6 +114,7 @@ def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
     archive = archive_load(archive_path) if archive_path is not None else {}
     withdrawn.update(key for key,row in archive.items() if row.get('readerWithdrawn'))
     decisions = link_only_decisions(folder)
+    updates = bind_update_readers(folder, snapshot['events'], archive, withdrawn, decisions)
     for event in snapshot["events"]:
         event_id = event["id"]
         if not SAFE_ID.fullmatch(event_id):
@@ -114,7 +160,8 @@ def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
             old.unlink(missing_ok=True)
     from daily_event_readers import project_daily_readers
     project_daily_readers(folder.parent)
-    for event_id, article_id in (snapshot.get("sync") or {}).get("primary",{}).items():
+    choices = {**updates, **(snapshot.get('sync') or {}).get('primary',{})}
+    for event_id, article_id in choices.items():
         if not SAFE_ID.fullmatch(event_id) or not SAFE_ID.fullmatch(article_id):
             raise ValueError('无效的热点入口')
         event_path = folder / 'events' / (event_id+'.json')
@@ -125,7 +172,7 @@ def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
                 or not item.get('bodyBlocks') or item.get('fullTextStatus')!='complete'
                 or item.get('sourceUrl')!=match.get('sourceUrl') or item.get('readerWithdrawn')
                 or (match.get('originalUrl') and url_key(match['originalUrl'])!=url_key(item['originalUrl']))):
-            raise ValueError(f'{event_id} 热点与主稿不匹配')
+            raise ValueError(f'{event_id} 事件与主稿不匹配')
         event['primaryArticleId'] = article_id
         atomic_json(event_path,event)
 
