@@ -28,7 +28,8 @@ cat "$desk/shortlist.txt"
 脚本从前一日零时收至本轮运行时点，验证同日 AIHOT 生成时间，按来源交替取稿，排除近期重复、超时、无正文和缺乏确切时间的稿件。短名单末尾的图数是文内图，`+` 表示还有候选题图。检查 `batch.json` 的来源回执和失败原因。短名单中的候选还需审稿。
 
 - 合刊至少 **10 个不同事件，逐篇能在本站直接读完整来源正文**。头条计入总数，多于十篇保留所有合格稿。兼顾财经、产业与 AI，优先有新事实和读者价值的报道。同一事件只占一个名额，避免旧闻、传闻堆砌、行情碎片和空洞点评。已注明范围的短公告可随完整表格刊发。
-- 短名单不足时先扩大到 `python3 scripts/cloud_desk.py daily --limit 96`，也可用 `--extra logs/sources.json` 加入已核实的来源。补充数组的每项含 `url, title, source, topic, region, published, exact_time`，时间为带时区的 ISO 字符串，附对应 `detailUrl` 可核对 AIHOT。严禁用导读、搜索结果、重复转载或未来时点凑数。上游迟发则留给已有补查。
+- 先看当日要闻、财经和科技原稿。新华网首页与分栏交叉取稿，转载稿依原作者和图源分别核对。第一轮够稿即停。若审核后不足十篇、缺少头图或缺乏行业覆盖，且 `batch.json` 的 unread 大于零，运行 `python3 scripts/cloud_desk.py daily --extend --limit 96`。这会沿用同批次的截稿时间和已读稿，只处理未读链接，累计最多检查 96 条。只需读 `$desk/shortlist-new.txt` 给新增稿打分，原编号仍能用于审稿模板。
+- 上游迟发、已刊记录变化、旧批次不可用或需要更新截稿时间时，重新执行 `python3 scripts/cloud_desk.py daily --limit 96`。新一轮可用 `--extra logs/sources.json` 加入已核实的来源。补充数组的每项含 `url, title, source, topic, region, published, exact_time`，时间为带时区的 ISO 字符串，附对应 `detailUrl` 可核对 AIHOT。严禁用导读、搜索结果、重复转载或未来时点凑数。仍有缺口交已有班次补查。
 - 一次性批量初评，结合图片和证据余量多留几份替补。将入选编号用空格隔开传给 `python3 scripts/cloud_desk.py template --prepare-media --ids 编号1 编号2 …`。模板生成在 `$desk/review-template.json`。同时读取 `review-notes.json`，按编号核对原始链接、文首文末、区块数与图片。脚本仅为入选稿读取已知图床的图片，复用本轮原图缓存，自动填入段落定位和测得的原图尺寸。候选题图另列为 preview，核实后才能用于 hero。新图床或异常文件保留错误信息。脚本不代填许可、评分和审核决定。将选稿结果另存为 `$desk/review.json`，重建模板不会覆盖审稿记录。
 - 只对入选稿和必要替补打开 `$desk/sources/编号.json` 与原文页。核首段和文末、作者、时刻、图表、每张图片与原链接。识别订阅提示、截断和无关栏目。脚本自动保留原文顺序，中文稿无需重写正文。候选已有中文译本时先复用并核对，长篇翻译只处理变化的区块。
 
@@ -61,7 +62,7 @@ python3 scripts/cloud_desk.py featured --apply
 
 - 查看 `logs/featured-review.json` 中的 complete、changed、applied、primary、selected、heatCount、incomplete、mediaFailures 和 pending。遇到瞬时连接故障，关键请求最多重试两次。失败时看 network、unavailable、pauseUntil 和 error。限流遵守上游等待时间，权限受限或已撤下时禁止反复请求。未变化的全文与图片按地址和版本复用。已覆盖的事件不遍历全部历史关联稿，参考资料缺口与首页主稿分开处理。
 - 若普通请求未取得公开正文或热度，正常浏览器打开 AIHOT 的公开条目、[首页](https://aihot.news/)和[热榜](https://aihot.news/hot)。将同轮核实的公开文章保存为 `logs/pages/条目ID.html`，保留公开的 NewsArticle 结构化数据与 article 区域。首页与热榜可分别存为 `home.html`、`hot.html`。执行 `python3 scripts/cloud_desk.py featured --pages logs/pages --apply`。缺正文须沿已授权的原始链接继续核对。同事件有多家报道时先找能完整刊载的一家。受限或已撤回材料不发布。不得把一段概览标为全文。
-- 热榜、时间轴、主稿或图片未齐时保留上一份完整快照，按回执修复缺口。图片均核实后提交 `public/media/news` 实际引用的文件。禁止提交临时页面、缓存、令牌或 `logs/`。
+- 热榜、时间轴、主稿或图片未齐时保留上一份完整快照，按回执修复缺口。若只有精选受阻，已满足当日 AIHOT 日报回执及全部图文核验要求的晨报继续独立发布。回执标明精选最后成功时点，留给已有班次补查。图片均核实后提交 `public/media/news` 实际引用的文件。禁止提交临时页面、缓存、令牌或 `logs/`。
 
 ## 补查、盘中与发布验收
 

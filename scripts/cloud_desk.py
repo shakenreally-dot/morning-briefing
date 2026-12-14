@@ -18,13 +18,16 @@ from cloud_media import photos
 from edition_quality import digest, visible_text
 from source_articles import cached, extract, source_author, archive_load
 from workbench_features import (AihotCache, DATA, ROOT, BEIJING, atomic_json, read_json,
-                                moment, plain, url_key, hyperlink)
+                                moment, plain, url_key, hyperlink, maps)
 
 WORK = ROOT / 'logs/newsroom'
+DEFAULT_LIMIT = 56
 SOURCES = ('pbc', 'csrc', 'sec', 'nbs', 'fed', 'ecb', 'cnbc-markets', 'sina-finance', 'ft-markets',
            'wsj-markets', 'cnbc-tech', 'techcrunch-ai', 'ithome', 'openai', 'anthropic', 'google-ai',
            'deepmind', 'nvidia', 'mfa')
 XINHUA = {'fortune/index.htm':'财经', 'finance/':'金融', 'tech/':'科技', 'politics/':'时政'}
+FRONT_SECTIONS = {'politics/leaders':'时政','world':'国际','fortune':'财经','finance':'金融',
+                  'tech':'科技','sci-tech':'科技','energy':'产业','auto':'产业'}
 
 
 def key(url):
@@ -49,14 +52,32 @@ def xinhua(section, since, cutoff):
         if n.tag != 'a' or len(plain(n.text())) < 9:
             continue
         href = urljoin(url, n.attrs.get('href',''))
-        m = re.fullmatch(r'https://www.news.cn/(?:[\w-]+/)+(\d{8})/[0-9a-f]{32}/c\.html', href)
+        m = re.fullmatch(r'https://www\.news\.cn/([\w-]+(?:/[\w-]+)*)/(\d{8})/[0-9a-f]{32}/c\.html', href)
         if not m:
             continue
-        day = datetime.strptime(m[1], '%Y%m%d').date()
+        topic = FRONT_SECTIONS.get(m[1]) if not section else XINHUA[section]
+        if not topic:
+            continue
+        try:
+            day = datetime.strptime(m[2], '%Y%m%d').date()
+        except ValueError:
+            continue
         if since.date() <= day <= cutoff.date():
             rows[href] = dict(title=plain(n.text()), url=href, published=day.isoformat(), exact_time=False,
-                              region='国内', topic=XINHUA[section], source='新华网', source_id='xinhua-' + XINHUA[section])
-    return list(rows.values())[:15], {'id':section,'count':len(rows)}
+                              region='海外' if topic == '国际' else '国内', topic=topic,
+                              source='新华网', source_id='xinhua-' + topic)
+    ordered = list(rows.values())
+    if not section:
+        # A row of similar home-page headlines should not displace markets or technology.
+        groups = {}
+        for r in ordered:
+            groups.setdefault(r['topic'],[]).append(r)
+        ordered = interleave(list(groups.values()))
+    return ordered[:15], {'id':section or 'xinhua-home','count':len(rows)}
+
+
+def interleave(groups):
+    return [rows[i] for i in range(max(map(len, groups), default=0)) for rows in groups if i < len(rows)]
 
 
 def publisher_row(row, raw):
@@ -91,19 +112,27 @@ def publisher_row(row, raw):
 
 def aihot_rows(cache, day, cutoff):
     report = dated_report(cache, day)
-    if (not report or moment(report['generatedAt']) > cutoff or cache.unavailable
-            or moment(report['generatedAt']).astimezone(BEIJING).date()!=day):
+    generated = moment(report.get('generatedAt')) if report else None
+    if (not generated or generated > cutoff or cache.unavailable
+            or generated.astimezone(BEIJING).date()!=day):
         raise ValueError('当日 AIHOT 日报缺失或超出截点')
-    entries = [item for sec in report['sections'] for item in sec.get('items', [])] + (report.get('flashes') or [])
+    entries = [item for sec in maps(report['sections']) for item in maps(sec.get('items'))]
+    entries.extend(maps(report.get('flashes')))
     rows = []
     for item in entries:
-        ref = item.get('links', {})
-        if not hyperlink(ref.get('original')) or not re.fullmatch(r'https://aihot.news/items/[\w-]+',ref.get('aihot','')):
+        ref = item.get('links')
+        title = plain(item.get('title'))
+        if (not title or not isinstance(ref,dict) or not hyperlink(ref.get('original'))
+                or not re.fullmatch(r'https://aihot\.news/items/[\w-]+',hyperlink(ref.get('aihot')))):
             continue
-        rows.append(dict(title=item['title'],url=ref['original'],detailUrl=ref['aihot'],
-                         source=(item.get('source') or {}).get('name') or 'AIHOT',
+        src = item.get('source')
+        name = plain(src.get('name')) if isinstance(src,dict) else ''
+        rows.append(dict(title=title,url=ref['original'],detailUrl=ref['aihot'],
+                         source=name or 'AIHOT',
                          source_id='aihot-daily',topic='AI',region='海外',published=item.get('publishedAt'),
-                         exact_time=bool(item.get('publishedAt'))))
+                         exact_time=bool(moment(item.get('publishedAt')))))
+    if not rows:
+        raise ValueError('当日 AIHOT 日报没有可核对标题与原件的条目')
     return rows, {'id':'aihot-daily','count':len(rows),'generatedAt':report['generatedAt']}
 
 
@@ -170,11 +199,15 @@ def load_sources(since, cutoff, mode):
             if isinstance(spec,str):
                 return xinhua(spec,since,cutoff)
             return fetch_source({**spec, 'maxPerIssue': 7}, since,cutoff)
-        except (OSError, ValueError, TypeError, KeyError) as exc:
-            return [], {'id':str(spec)[:60], 'error':str(exc)[:120]}
+        except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError) as exc:
+            source_id = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
+            return [], {'id':source_id, 'error':str(exc)[:120]}
     sources = [s for s in read_json(ROOT/'config/sources.json') if s['id'] in SOURCES]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        jobs = [pool.submit(pull,s) for s in [*sources,*XINHUA]]
+        desks = [*sources, *XINHUA]
+        if mode == 'daily':
+            desks.append('')
+        jobs = [pool.submit(pull,s) for s in desks]
         cache = AihotCache(WORK/'aihot.json')
         cache.retry_delays = (1,3)
         try:
@@ -191,8 +224,7 @@ def load_sources(since, cutoff, mode):
             groups.append(rows)
             audit.append({k: state[k] for k in ('id','status','count','reason','error') if k in state})
     # Interleave outlets so a busy source cannot crowd domestic or AI releases out.
-    ordered = [rows[i] for i in range(max(map(len,groups),default=0)) for rows in groups if i < len(rows)]
-    return ordered, audit
+    return interleave(groups), audit
 
 
 def previous_urls(day, mode, data=DATA):
@@ -210,12 +242,33 @@ def previous_urls(day, mode, data=DATA):
     return result
 
 
-def collect(cutoff, mode='daily', limit=56, extra=None, *, work=WORK):
+def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK, extend=False):
     day = cutoff.date()
     since = datetime.combine(day if mode == 'intraday' else day - timedelta(days=1),time.min,BEIJING)
     folder = work/day.isoformat()/mode
-    rows, audit = load_sources(since,cutoff,mode)
     prior = previous_urls(day,mode)
+    prior_hash = digest(sorted(prior))
+    carried = []
+    if extend:
+        batch = read_json(folder/'batch.json',{}) or {}
+        rest = read_json(folder/'remaining.json',{}) or {}
+        if (extra is not None or rest.get('batch') != digest(batch) or rest.get('prior') != prior_hash
+                or batch.get('remainingDigest') != digest(rest.get('rows'))
+                or batch.get('date') != day.isoformat() or batch.get('mode') != mode
+                or batch.get('since') != since.isoformat() or not moment(batch.get('cutoff'))
+                or moment(batch['cutoff']) > cutoff
+                or (mode == 'daily' and not any(s.get('id')=='aihot-daily' and s.get('generatedAt')
+                                                for s in batch.get('sources',[])))):
+            raise ValueError('无法续采该批次，请去掉 --extend 重新采集')
+        cutoff = datetime.fromisoformat(batch['cutoff'])
+        rows, audit = rest['rows'], batch['sources']
+        carried = [*batch['candidates'], *batch['failed']]
+        if not rows:
+            raise ValueError('原批次已无未读来源，可去掉 --extend 用 --extra 补充已核实来源')
+        if len(carried) >= limit:
+            raise ValueError('请将 --limit 调高至超过本轮已读数量')
+    else:
+        rows, audit = load_sources(since,cutoff,mode)
     included = {}
     for row in [*(extra or []),*rows]:
         url = hyperlink(row.get('url'))
@@ -240,26 +293,34 @@ def collect(cutoff, mode='daily', limit=56, extra=None, *, work=WORK):
             return dict(id=sid, title=doc['title'], source=doc['source'], time=doc['published'],
                         length=len(text), pictures=sum(1 for _ in photos(doc['blocks'])),
                         preview=bool(doc.get('preview')), lead=plain(text)[:116])
-        except (OSError, ValueError, KeyError, TypeError, IndexError) as err:
+        except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as err:
             return {'url':row['url'],'error':str(err)[:120]}
-    results = []
+    results = list(carried)
     todo = list(included.values())
+    budget = min(len(todo),limit-len(carried))
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for i in range(0,min(len(todo),limit),14):
-            results.extend(pool.map(prepare,todo[i:min(i+14,limit)]))
-            if (sum('id' in r for r in results)>=22 and sum(bool(r.get('pictures')) for r in results)>=6
+        for i in range(0,budget,14):
+            results.extend(pool.map(prepare,todo[i:min(i+14,budget)]))
+            if (not extend and limit<=DEFAULT_LIMIT and sum('id' in r for r in results)>=22
+                    and sum(bool(r.get('pictures')) for r in results)>=6
                     and i+14 >= len(extra or [])):
                 break
     usable = [r for r in results if 'id' in r]
+    remaining = todo[len(results)-len(carried):]
     packet = {'date':day.isoformat(), 'cutoff':cutoff.isoformat(), 'since':since.isoformat(),
               'mode':mode, 'sources':audit, 'candidates':usable,
-              'failed':[r for r in results if 'error' in r], 'unread':len(todo)-len(results)}
+              'failed':[r for r in results if 'error' in r], 'unread':len(remaining),
+              'remainingDigest':digest(remaining)}
+    atomic_json(folder/'remaining.json',dict(batch=digest(packet), prior=prior_hash, rows=remaining),mode=0o600)
     atomic_json(folder/'batch.json',packet,mode=0o600)
     folder.mkdir(parents=True, exist_ok=True)
-    summary = '\n'.join(f"{r['id']} {r['time'][5:16]} {r['source']} {r['length']}字 "
-                        f"{r['pictures']}图{'+' if r['preview'] else ''} {r['title']}" for r in usable)
-    (folder/'shortlist.txt').write_text(summary,encoding='utf-8')
-    print(f"{len(usable)} 篇待评，{len(results)-len(usable)} 个缺口，{packet['unread']} 条备选。{folder}/shortlist.txt")
+    lines = [f"{r['id']} {r['time'][5:16]} {plain(r['source'])} {r['length']}字 "
+             f"{r['pictures']}图{'+' if r['preview'] else ''} {plain(r['title'])}" for r in usable]
+    start = sum('id' in r for r in carried)
+    (folder/'shortlist.txt').write_text('\n'.join(lines),encoding='utf-8')
+    (folder/'shortlist-new.txt').write_text('\n'.join(lines[start:]),encoding='utf-8')
+    print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
+          f"{packet['unread']} 条未读。{folder}/shortlist{'-new' if extend else ''}.txt")
     if mode=='daily' and (len(usable)<10 or not audit[0].get('generatedAt')):
         raise ValueError("候选不足或 AIHOT 日报未就绪，查看 batch.json 补采，保留上一版")
     return packet
@@ -302,7 +363,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('mode', choices=('daily','intraday','featured','check','template'))
     cli.add_argument('--cutoff', type=datetime.fromisoformat)
-    cli.add_argument('--limit',type=int,default=56)
+    cli.add_argument('--limit',type=int,default=DEFAULT_LIMIT)
+    cli.add_argument('--extend',action='store_true',help='从本轮未读稿续采到 --limit，不重读前一批')
     cli.add_argument('--ids',nargs='+',help='Shortlisted document IDs for the review template')
     cli.add_argument('--extra',type=Path,help='Reviewed source URLs and metadata as a JSON array')
     cli.add_argument('--pages',type=Path,help='Public AIHOT article HTML saved by the editor')
@@ -310,6 +372,8 @@ def main():
     cli.add_argument('--watch-feed', action='store_true',help='Compare live hot and selected lists during the check')
     cli.add_argument('--prepare-media',action='store_true',help='在审稿模板生成时读取入选图像尺寸并缓存原图')
     args = cli.parse_args()
+    if args.extend and (args.mode not in ('daily','intraday') or args.extra):
+        cli.error('--extend 仅供 daily 或 intraday 在同批次续采，不能与 --extra 同用')
     if args.prepare_media and args.mode != 'template':
         cli.error('--prepare-media 仅用于审稿模板')
     now = datetime.now(BEIJING)
@@ -337,7 +401,8 @@ def main():
             if probe():
                 raise SystemExit(2)
     else:
-        collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None)
+        collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None,
+                extend=args.extend)
 
 
 if __name__ == '__main__':
