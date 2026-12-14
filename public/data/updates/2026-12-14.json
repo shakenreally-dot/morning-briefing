@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-14",
+  "updatedAt": "2026-12-14T17:00:00+08:00",
+  "events": [
+    {
+      "id": "af8b0b54693e8925",
+      "title": "会宁地震国家应急响应升至二级，救援队伍已营救99人",
+      "topic": "政治",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-14T15:29:36+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.8,
+      "importance": 5,
+      "summary": "会宁5.8级地震后，国家地震灾害应急响应和国家自然灾害救助应急响应均提升至二级。财政部与应急管理部紧急拨付1.4亿元。截至14时，消防救援队伍已营救99人、疏散538人。新华社在震中记录了帐篷搭建和伤员转运。",
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+        "keyword": "震中救援安置现场"
+      },
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+          "publishedAt": "2026-12-14T15:29:36+08:00",
+          "angle": "15:29:36 原稿，正文与三张配图"
+        },
+        {
+          "label": "应急管理部",
+          "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742579.shtml",
+          "angle": "国家地震灾害与自然灾害救助二级响应通报"
+        },
+        {
+          "label": "应急管理部",
+          "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742619.shtml",
+          "angle": "15:45 发稿，统计截至 14:00"
+        },
+        {
+          "label": "财政部、应急管理部",
+          "url": "https://zyhj.mof.gov.cn/gzdt/202612/t20261214_4006450.htm",
+          "angle": "1.4 亿元救灾资金拨付公告"
+        }
+      ],
+      "timeline": [],
+      "section": "C1",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 5,
+        "reason": "救灾响应升级、资金正式拨付和现场救援进度，均有独立原件核对。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-14T17:00:00+08:00",
+      "media": {
+        "src": "./media/news/a836ca2e34811baa1746f85c.jpg",
+        "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_2ed081d60b8943a4a9892e7c5a26e498.JPG",
+        "alt": "12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+        "sourceUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+        "rightsLabel": "新华社既有来源协议授权",
+        "rightsUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+        "kind": "photo",
+        "caption": "12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+        "credit": "新华社记者 刘克英 摄",
+        "captionReviewed": true,
+        "sourceLocator": "原文图注：12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+        "rightsLocator": "原文图注：新华社记者 刘克英 摄",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "现场救援安置实图"
+        },
+        "imageUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_2ed081d60b8943a4a9892e7c5a26e498.JPG",
+        "width": 1024,
+        "height": 683,
+        "aspect": "landscape"
+      },
+      "eventId": "af8b0b54693e8925",
+      "relatedEvents": [],
+      "issueDate": "2026-12-14",
+      "updateKind": "breaking",
+      "evidenceTimeline": [
+        {
+          "date": "2026-12-14",
+          "text": "当日公开报道：会宁地震国家应急响应升至二级，救援队伍已营救99人",
+          "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+          "locator": "震中救援安置现场",
+          "kind": "development"
+        }
+      ]
+    }
+  ],
+  "sourceAdditions": {}
+}
