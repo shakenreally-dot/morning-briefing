@@ -1,0 +1,1175 @@
+{
+  "id": "2026-12-14",
+  "date": "2026-12-14",
+  "preview": false,
+  "cutoff": "2026-12-14T10:00+08:00",
+  "since": "2026-12-13T00:00+08:00",
+  "publish": "2026-12-14T10:00+08:00",
+  "issueNumber": "第 018 期",
+  "storyCount": 3,
+  "events": [
+    {
+      "id": "178d26fe04a9e9bc",
+      "eventId": "a0a6cbbd6e692862",
+      "title": "印度公布加印贸易协定税目细节，加拿大拟对 97.77% 税目取消关税",
+      "summary": "印度商工部公布加印贸易协定谈判结果的税目明细。加拿大拟取消 97.77% 税目的关税，其中 97.16% 将在协定生效时直接免税。印度拟对 84% 的税目给予加拿大优惠准入。谈判已结束，两国计划于 2027 年签署。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-13T13:32:00+08:00",
+      "exact_time": true,
+      "score": 4.55,
+      "importance": 4,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "新的税目比例与生效安排会影响两国货物及服务贸易，来源为谈判一方正式公告。",
+        "required": false
+      },
+      "authority": {
+        "label": "印度商工部／印度新闻信息局",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
+        "angle": "12 月 13 日 11:02 印度标准时间发布，正文第七段列明 97.77%、97.16% 和 84%",
+        "publishedAt": "2026-12-13T13:32:00+08:00",
+        "keyword": "12 月 13 日 11:02 印度标准时间发布，正文第七段列明 97.77%、97.16% 和 84%"
+      },
+      "primarySourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
+      "sources": [
+        {
+          "label": "印度商工部／印度新闻信息局",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
+          "publishedAt": "2026-12-13T13:32:00+08:00",
+          "angle": "12 月 13 日 11:02 印度标准时间发布，正文第七段列明 97.77%、97.16% 和 84%"
+        },
+        {
+          "label": "加拿大环球事务部",
+          "url": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/india-inde/cepa-apeg/index.aspx?lang=eng",
+          "angle": "官方谈判状态、计划签署时间与加拿大出口享受优惠待遇的覆盖率"
+        },
+        {
+          "label": "加印联合声明／印度新闻信息局",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348952&lang=2&reg=48",
+          "publishedAt": "2026-12-13T05:59:00+08:00",
+          "angle": "先前宣布谈判结束，未列这三项税目比例"
+        },
+        {
+          "label": "印度新闻信息局 · 官方相册 236222",
+          "url": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236222&lang=1&reg=3",
+          "angle": "渥太华交换文件与发表联合讲话活动现场照片 223132"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [
+        {
+          "id": "a0a6cbbd6e692862",
+          "title": "加拿大与印度完成全面经济伙伴关系协定谈判",
+          "date": "2026-12-13"
+        }
+      ],
+      "useEditionReader": true,
+      "issueDate": "2026-12-14",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/2026-12-14-cepa-pib-223132.jpg",
+        "imageUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/H20261213223132.JPG",
+        "sourceUrl": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236222&lang=1&reg=3",
+        "sourceLocator": "印度新闻信息局官方相册 236222，照片 223132。",
+        "caption": "印度总理莫迪与加拿大总理卡尼在渥太华出席文件交换与联合讲话活动。",
+        "alt": "莫迪和卡尼在印度与加拿大国旗前握手。",
+        "credit": "印度总理办公室／印度新闻信息局（PIB）",
+        "rightsUrl": "https://www.pib.gov.in/ContentPage.aspx?lang=2&menuid=19&reg=48",
+        "rightsLabel": "印度新闻信息局版权政策 · 署名复用",
+        "rightsLocator": "第 2 节允许准确转载站内自有材料并注明来源。相册标注印度总理办公室，未标第三方权利。原图未经裁切。",
+        "width": 2200,
+        "height": 1514,
+        "aspect": "landscape",
+        "captionReviewed": true,
+        "matchedHeadline": "印度公布加印贸易协定税目细节，加拿大拟对 97.77% 税目取消关税",
+        "editorialValue": {
+          "relevance": 2,
+          "information": 1,
+          "quality": 2,
+          "placement": "small",
+          "reason": "图片与报道对象匹配，可补充现场或数据信息。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-13",
+        "sourcePublished": "2026-12-13T13:32:00+08:00",
+        "reason": "新的税目比例与生效安排会影响两国货物及服务贸易，来源为谈判一方正式公告。",
+        "score": 91
+      },
+      "frontPageRank": 1
+    },
+    {
+      "id": "277e05efeacd689e",
+      "eventId": "277e05efeacd689e",
+      "title": "数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境",
+      "summary": "OpenAI 上线 12 篇数学手稿，其中一篇提出对扩展黎曼猜想的证明，并附 Lean 形式化文件。MIT 数学家 Andrew Sutherland 独立复跑了检验并报告通过。检验的对象是 Lean 文件中写出的命题，手稿主张与形式化表述的对应关系仍须另行核查。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-13T19:22:52+08:00",
+      "exact_time": true,
+      "score": 4.45,
+      "importance": 4,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 4,
+        "reason": "新公开的证明手稿与可复跑的独立检查是实质更新，形式化验证的范围需要和论文主张同时交代。",
+        "required": false
+      },
+      "authority": {
+        "label": "The Decoder／Matthias Bastian",
+        "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+        "angle": "原始报道与对 Saha、Sutherland 的引述",
+        "publishedAt": "2026-12-13T19:22:52+08:00",
+        "keyword": "原始报道与对 Saha、Sutherland 的引述"
+      },
+      "primarySourceUrl": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+      "sources": [
+        {
+          "label": "The Decoder／Matthias Bastian",
+          "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+          "publishedAt": "2026-12-13T19:22:52+08:00",
+          "angle": "原始报道与对 Saha、Sutherland 的引述"
+        },
+        {
+          "label": "AIHOT · 原详情",
+          "url": "https://aihot.news/items/x0elp4jpmq1w5lgk4dchajgeh",
+          "publishedAt": "2026-12-13T19:22:52+08:00",
+          "angle": "原题、AI 导读、推荐理由及站内中文译文"
+        },
+        {
+          "label": "OpenAI · 数学手稿发布记录",
+          "url": "https://github.com/openai/math/commit/0a7d702ba75d",
+          "publishedAt": "2026-12-13T01:28:00+08:00",
+          "angle": "合并 12 篇手稿及 Lean 形式化文件"
+        },
+        {
+          "label": "MIT／Andrew Sutherland",
+          "url": "https://math.mit.edu/~drew/erh/",
+          "publishedAt": "2026-12-13T05:00:00+08:00",
+          "angle": "独立验证日志及范围限制"
+        },
+        {
+          "label": "OpenAI · 形式化覆盖范围",
+          "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/384.md",
+          "angle": "第 384 组手稿及 Lean 命题范围说明"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-14",
+      "curation": {
+        "label": "AIHOT 正式日报",
+        "url": "https://aihot.news/items/x0elp4jpmq1w5lgk4dchajgeh",
+        "angle": "12 月 14 日正式日报行业动态及原详情"
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-13",
+        "sourcePublished": "2026-12-13T19:22:52+08:00",
+        "reason": "新公开的证明手稿与可复跑的独立检查是实质更新，形式化验证的范围需要和论文主张同时交代。",
+        "score": 89
+      },
+      "frontPageRank": 2
+    },
+    {
+      "id": "6ec18e42f46764b9",
+      "eventId": "6ff2bcf6a0536708",
+      "title": "美方披露美越贸易协议条款，称越南拟取消美国工业品关税",
+      "summary": "美国贸易代表贾米森·格里尔说，按拟签署的美越贸易协议，越南对美国工业品的关税将降至零，几乎所有美国农产品也将免税。他没有公布美方对越南商品的最终税率，双方尚未发布协议文本。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "海外",
+      "role": "媒体报道",
+      "published": "2026-12-13T23:57:34+08:00",
+      "exact_time": true,
+      "score": 3.8,
+      "importance": 3,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 3,
+        "reason": "美国贸易代表首次披露工业品及农产品的具体开放承诺，适用双边贸易，细节尚来自美方单边表述。",
+        "required": false
+      },
+      "authority": {
+        "label": "路透社／Andrea Shalal、Francesco Guarascio",
+        "url": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
+        "angle": "报道称越南拟取消美国工业品和近乎所有美国农产品关税",
+        "publishedAt": "2026-12-13T23:57:34+08:00",
+        "keyword": "报道称越南拟取消美国工业品和近乎所有美国农产品关税"
+      },
+      "primarySourceUrl": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
+      "sources": [
+        {
+          "label": "路透社／Andrea Shalal、Francesco Guarascio",
+          "url": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
+          "publishedAt": "2026-12-13T23:57:34+08:00",
+          "angle": "报道称越南拟取消美国工业品和近乎所有美国农产品关税"
+        },
+        {
+          "label": "路透快讯／MarketScreener",
+          "url": "https://www.marketscreener.com/news/vietnam-will-sign-a-deal-to-reduce-its-tariffs-on-us-industrial-goods-to-zero-us-trade-representati-ce7850d9da8df420",
+          "publishedAt": "2026-12-13T22:12:00+08:00",
+          "angle": "北京时间 22:12 的快讯已转述当日采访的工业品关税条款"
+        },
+        {
+          "label": "Fox News Sunday／Yahoo News 播放页",
+          "url": "https://www.yahoo.com/news/videos/us-trade-rep-previews-g20-160617412.html",
+          "angle": "格里尔的原访谈片段"
+        },
+        {
+          "label": "路透原图／Maxim Shemetov",
+          "url": "https://www.reuters.com/resizer/v2/ZP2KZOXX4VPXFBGE7RXLGFYDLQ.jpg?auth=5a836cf2be602a570ca43ba9bbfb14d7507f3f609eb9eeaec401e135d52d0398&quality=80&width=1920",
+          "angle": "11 月 18 日深圳 APEC 欢迎晚宴资料照"
+        },
+        {
+          "label": "美联社",
+          "url": "https://apnews.com/article/c69daa5a7724b84904df5d577ee09a58",
+          "publishedAt": "2026-12-13T01:29:40+08:00",
+          "angle": "独立报道白宫预告两国领导人将签署协议"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-14",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 3,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-13",
+        "sourcePublished": "2026-12-13T23:57:34+08:00",
+        "reason": "美国贸易代表首次披露工业品及农产品的具体开放承诺，适用双边贸易，细节尚来自美方单边表述。",
+        "score": 76
+      },
+      "frontPageRank": 3
+    }
+  ],
+  "frontPageIds": [
+    "178d26fe04a9e9bc",
+    "277e05efeacd689e",
+    "6ec18e42f46764b9"
+  ],
+  "sources": [
+    {
+      "id": "pbc",
+      "name": "中国人民银行",
+      "section": "最新更新",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 65,
+      "inWindow": 2
+    },
+    {
+      "id": "nbs",
+      "name": "国家统计局",
+      "section": "数据发布",
+      "url": "https://www.stats.gov.cn/sj/",
+      "status": "正常",
+      "count": 1,
+      "sampleDropped": [],
+      "inspected": 9,
+      "inWindow": 1
+    },
+    {
+      "id": "csrc",
+      "name": "中国证监会",
+      "section": "证监会要闻",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 18,
+      "inWindow": 0
+    },
+    {
+      "id": "fed",
+      "name": "美联储",
+      "section": "Monetary Policy",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 15,
+      "inWindow": 0
+    },
+    {
+      "id": "ecb",
+      "name": "欧洲央行",
+      "section": "Press Releases",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 15,
+      "inWindow": 0
+    },
+    {
+      "id": "sec",
+      "name": "美国 SEC",
+      "section": "Press Releases",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 25,
+      "inWindow": 0
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC",
+      "section": "Markets",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 30,
+      "inWindow": 2
+    },
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报",
+      "section": "Markets",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://www.wsj.com/economy/the-g-20-is-pumping-up-the-newest-u-s-epicenter-for-wealth-and-power-41dc7041?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/stocks/nikkei-rises-2-0-tech-stocks-advance-843d0509?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/commodities-futures/oil-futures-edge-higher-on-likely-technical-recovery-a4a2f82e?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/opinion/work-gives-more-than-charity-d8b399e2?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/hit-by-harsh-winds-in-crypto-and-politics-trumps-pivot-to-hot-new-market-78d2393b?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/business/retail/one-company-has-cracked-the-code-to-selling-luxury-online-4d69fc84?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/finance/stocks/markets-are-freaking-outand-thats-fine-with-kevin-warsh-4af86bf2?mod=rss_markets_main",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.wsj.com/articles/wall-street-crusader-carl-icahn-is-fighting-to-save-his-crumbling-empire-d545cfa1?mod=rss_markets_main",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 61,
+      "inWindow": 14
+    },
+    {
+      "id": "ft-markets",
+      "name": "金融时报 FT",
+      "section": "Markets",
+      "url": "https://www.ft.com/markets?format=rss",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [
+        {
+          "url": "https://www.ft.com/content/524aa3d7-77c6-4ad4-b5ca-db953a6f5328?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://www.ft.com/content/ed09fb88-32de-4cb7-b21b-5bcb855ac369?syn-25a6b1a6=1",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 25,
+      "inWindow": 4
+    },
+    {
+      "id": "sina-finance",
+      "name": "新浪财经",
+      "section": "财经要闻",
+      "url": "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-14/doc-inkeaher3081483.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/money/fund/2026-12-14/doc-inkeaher3081275.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/money/fund/2026-12-14/doc-inkeahet4680132.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-14/doc-inkeahet4678976.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/money/fund/2026-12-14/doc-inkeahei1723103.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-14/doc-inkeahen4063432.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-14/doc-inkeahei1719704.shtml",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://finance.sina.com.cn/stock/hkstock/2026-12-14/doc-inkeaher3072539.shtml",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 18,
+      "inWindow": 16
+    },
+    {
+      "id": "eastmoney-macro-us",
+      "name": "东方财富研报中心",
+      "section": "中资宏观研报 · 看美国",
+      "url": "https://reportapi.eastmoney.com/report/jg",
+      "status": "正常",
+      "count": 4,
+      "sampleDropped": [
+        {
+          "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=RLo6t9%2Fcuvz4ksNBCy4FkyL6g%2FQomtCByvUwWhkrdeM%3D",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 5,
+      "inWindow": 5
+    },
+    {
+      "id": "gnews-cn-brokers-us",
+      "name": "中资头部券商观点",
+      "section": "中金/中信/华泰看美国",
+      "url": "https://news.google.com/rss/search?q=(%E4%B8%AD%E9%87%91+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8+OR+%E5%8D%8E%E6%B3%B0%E8%AF%81%E5%88%B8+OR+%E5%9B%BD%E6%B3%B0%E5%90%9B%E5%AE%89+OR+%E5%B9%BF%E5%8F%91%E8%AF%81%E5%88%B8)+(%E7%BE%8E%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E7%BE%8E%E8%81%94%E5%82%A8+OR+%E7%BE%8E%E5%80%BA+OR+%E5%85%B3%E7%A8%8E+OR+PCE+OR+%E9%80%9A%E8%83%80)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 3,
+      "sampleDropped": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5LVGJBUUsyWnREa0t1UFZ2dVBILWZVVUJScnVKMmFMOE5yVy0zVWlaSkdENktvNVhuQjR1T3hqLW9NeDRKNU1NaTVOZU5IanhKc2I4?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5tTVV1dms1bWhfWEtvc0xlNmZIR05mU3Vab0o4TFY1VnFLeUNCSzNVRll3czhhYjVDSW9JYjdUNTJZWjBkc0FPR1AwaEhuX1lEaGJn?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0xQUktQXB6ZEFsTnhtalNkU1hHVVNMa1p1RVZuTVJZQmc4WVdhRzkxalE1SzlHZ3pUaTVTc0wyU1lDLWRyTGVTbDdmU1lxZHg1c09PTlJ1QnF4a0FRSVE?oc=5",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 6,
+      "inWindow": 6
+    },
+    {
+      "id": "gnews-us-banks-cn-zh",
+      "name": "美资投行中国观点（中文快讯）",
+      "section": "高盛/大摩/小摩/美银/花旗看中国",
+      "url": "https://news.google.com/rss/search?q=(%E9%AB%98%E7%9B%9B+OR+%E6%91%A9%E6%A0%B9%E5%A3%AB%E4%B8%B9%E5%88%A9+OR+%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A+OR+%E7%BE%8E%E9%93%B6+OR+%E8%8A%B1%E6%97%97+OR+%E8%B4%9D%E8%8E%B1%E5%BE%B7)+(%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E+OR+%E4%B8%AD%E5%9B%BDGDP+OR+%E4%BA%BA%E6%B0%91%E5%B8%81+OR+A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E4%B8%AD%E5%9B%BD%E5%AE%8F%E8%A7%82+OR+%E4%B8%AD%E5%9B%BD%E6%B6%88%E8%B4%B9)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 4,
+      "sampleDropped": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB5NVBzZjlnNDJMOFJWYklDa1ZMNzUwdlNkcmdlTGxmQnAzNF9Nb1BtczR3LXdzVmZ1UGc0XzQzSmlFbUpVVE91UU9CWQ?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5ya2pwSlRLWlpFeFdKdlRGUldpSVpFUW80NjZzTGdfWDhkRGhldmloSC1xRVk4WFFPMXo1amQtaWZUQXdLZXU0M2hQek9JV3FH?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcHRVUEZBenN2VEdhMVlacXRkWGpZcG9EWkdnNFhmS3hGVTRnQTNGREVMR3AxeHROcDdhRmEyTkxjRjFXQkVPWG5HTE1BajJLY21YZGROQkNmX1I0c0h4UFQzQ2lzZTFYenBtNGVqZ1ZKRWluMWRuN1JOUFJmNEdLVEdhNmU?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9IalpLSVJnaU1Iem5lVnJMVDk3WkRfaVJWM1BGcE5WWS1XdEJQV2Q3YjhMemd0R0lZemIydjRZWks0OFloX2hheGVHSENLbU91MXlvbjBJT1FlM1RkY21XZw?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQb3FpMnRrNW5GNGhQa3Q5c0Z6bTZWX1AxSjFqYWs1Y25oU195ajl2LVdmSGd6eU5kM1VMZkQwaEJVaG5LR2lNZnZubEVfUk50SVpJeTB2eFJPZFFjblBCQUFWamNodkpkb21Vejlic2M0ajNKVk41UE5hN2lkc1Buc2YtekZHSG5jTm4yeE9VME9tVWFlbkFocDhaQUEzWFJsTjhxb2N3?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNY2xhTWZCTmpQeG9KUXdjT0c1WWJkQkRtYzZfU3E5cEM0Uk1oM3hIRVdVbkdCcXRvSnd3MGh3MmhVZ1hnNW5felRoODczUW1QV0RpV2JQSlVHZzJBRTNaQ1ctUEhXMm9LVjczdE4wendMaDJaVlk5Q1VSNG5YS0xjZGc1NjhJakd5MU9xX2lHaURqbWdDYmc?oc=5",
+          "stage": "source-cap"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qaWpxS0RGckpob2V0SmM2ZU9qVEs2OWFabDNoX2dsTjRoWU1DWHR0UTdNTGNvczhqeXN5R1gtTmxnMS01RW5fMFpfQUJaSllEcHFSNThYODNCZTVX?oc=5",
+          "stage": "source-cap"
+        }
+      ],
+      "inspected": 11,
+      "inWindow": 11
+    },
+    {
+      "id": "gnews-us-banks-cn-en",
+      "name": "Wall Street China Research",
+      "section": "Goldman / MS / JPM / BofA / Citi",
+      "url": "https://news.google.com/rss/search?q=(%22Goldman+Sachs%22+OR+%22Morgan+Stanley%22+OR+%22JPMorgan%22+OR+%22Bank+of+America%22+OR+%22Citigroup%22)+(%22China+economy%22+OR+%22China+GDP%22+OR+%22China+macro%22+OR+%22PBOC%22+OR+%22China+stimulus%22+OR+%22Chinese+stocks%22+OR+%22yuan%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 86,
+      "inWindow": 0
+    },
+    {
+      "id": "gnews-cn-morning-brief",
+      "name": "国内券商晨报精华",
+      "section": "国内机构当日晨会观点",
+      "url": "https://news.google.com/rss/search?q=(%E5%88%B8%E5%95%86%E6%99%A8%E4%BC%9A%E7%B2%BE%E5%8D%8E+OR+%E5%88%B8%E5%95%86%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E4%BF%A1%E8%AF%81%E5%88%B8%E6%99%A8%E6%8A%A5+OR+%E4%B8%AD%E9%87%91%E6%99%A8%E6%8A%A5+OR+%E5%8D%8E%E6%B3%B0%E6%99%A8%E6%8A%A5)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 2,
+      "inWindow": 2
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "section": "News",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 1459,
+      "inWindow": 0
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "section": "Newsroom",
+      "url": "https://www.anthropic.com/news",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 26,
+      "inWindow": 0
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "section": "The Keyword · AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 20,
+      "inWindow": 0
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "section": "Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 100,
+      "inWindow": 0
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "section": "Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 20,
+      "inWindow": 0
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "section": "更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 25,
+      "inWindow": 0
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen",
+      "section": "Official Blog",
+      "url": "https://qwenlm.github.io/blog/index.xml",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 44,
+      "inWindow": 0
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "section": "Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "section": "AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC",
+      "section": "Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "ft-us-politics",
+      "name": "金融时报 FT",
+      "section": "US Politics & Policy",
+      "url": "https://www.ft.com/us-politics-policy?format=rss",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "cnbc-politics",
+      "name": "CNBC",
+      "section": "Politics",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000113",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "politico-politics",
+      "name": "Politico",
+      "section": "US Politics",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR",
+      "section": "US Politics",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "wsj-world",
+      "name": "华尔街日报",
+      "section": "World News",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "ft-world",
+      "name": "金融时报 FT",
+      "section": "World",
+      "url": "https://www.ft.com/world?format=rss",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "bbc-middle-east",
+      "name": "BBC News",
+      "section": "Middle East",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "aljazeera-world",
+      "name": "半岛电视台",
+      "section": "Global & Conflict",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "mfa",
+      "name": "外交部",
+      "section": "例行记者会",
+      "url": "https://www.mfa.gov.cn/fyrbt_673021/",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "xinhua",
+      "name": "新华社",
+      "section": "新华国际",
+      "url": "https://www.news.cn/world/jsxw/index.html",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "minimax-models",
+      "name": "MiniMax",
+      "section": "官方模型发布日志",
+      "url": "https://platform.minimax.io/docs/release-notes/models.md",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "aihot-daily",
+      "name": "AIHOT",
+      "section": "AI 日报",
+      "url": "https://aihot.news/daily",
+      "digestOmissions": [
+        {
+          "title": "OpenAI 发布 GPT-6.3 Astra：Terminal-Bench 4.1 得 67.3%，价格不变",
+          "url": "https://aihot.news/items/qmkkrlr6gnhhqguil1f68dxbd",
+          "reason": "快讯仅有标题，未核到可用摘要"
+        }
+      ],
+      "status": "正常",
+      "count": 2,
+      "sampleDropped": [],
+      "inspected": 2,
+      "inWindow": 2
+    },
+    {
+      "id": "aihot-originals",
+      "name": "AIHOT",
+      "section": "精选线索 · 原发布方核验",
+      "url": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=50",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "ValueError"
+    },
+    {
+      "id": "sec-nvidia",
+      "name": "英伟达",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "sec-apple",
+      "name": "苹果",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "sec-tesla",
+      "name": "特斯拉",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001318605.json",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "sec-msft",
+      "name": "微软",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "sec-alibaba",
+      "name": "阿里巴巴",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001577552.json",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "sec-amazon",
+      "name": "亚马逊",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001018724.json",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "sec-alphabet",
+      "name": "Alphabet",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "sec-meta",
+      "name": "Meta",
+      "section": "SEC 公司申报",
+      "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "cn-company-filings",
+      "name": "上市公司公告",
+      "section": "A 股重点公司",
+      "url": "https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=100&page_index=1&ann_type=A&stock_list=300750,600519,688981,002594,601318,600036,000858,300059,688256",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "section": "科技快讯",
+      "url": "https://www.ithome.com/rss/",
+      "status": "正常",
+      "count": 0,
+      "sampleDropped": [],
+      "inspected": 60,
+      "inWindow": 0
+    },
+    {
+      "id": "meta-ai",
+      "name": "Meta AI",
+      "section": "官方发布",
+      "url": "https://ai.meta.com/blog/",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "400"
+    },
+    {
+      "id": "mistral-news",
+      "name": "Mistral AI",
+      "section": "官方发布",
+      "url": "https://mistral.ai/news/",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    },
+    {
+      "id": "kimi-official",
+      "name": "月之暗面",
+      "section": "Kimi 研究博客",
+      "url": "https://www.kimi.com/blog",
+      "status": "采集失败",
+      "count": 0,
+      "reason": "URLError"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "source": "aihot-formal-daily",
+      "url": "https://aihot.news/daily/2026-12-14",
+      "stage": "verified",
+      "generatedAt": "2026-12-14T00:00:00.523Z",
+      "reason": "北京时间 10:00 后以宿主 MCP 和仓库日报脚本复核同日原刊。"
+    },
+    {
+      "source": "印度商工部／印度新闻信息局",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984&lang=1&reg=3",
+      "stage": "editorial-selected",
+      "kind": "news",
+      "score": 91,
+      "reason": "新的税目比例与生效安排会影响两国货物及服务贸易，来源为谈判一方正式公告。"
+    },
+    {
+      "source": "The Decoder／Matthias Bastian",
+      "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+      "stage": "editorial-selected",
+      "kind": "news",
+      "score": 89,
+      "reason": "新公开的证明手稿与可复跑的独立检查是实质更新，形式化验证的范围需要和论文主张同时交代。"
+    },
+    {
+      "source": "路透社／Andrea Shalal、Francesco Guarascio",
+      "url": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/",
+      "stage": "editorial-selected",
+      "kind": "news",
+      "score": 76,
+      "reason": "美国贸易代表首次披露工业品及农产品的具体开放承诺，适用双边贸易，细节尚来自美方单边表述。"
+    },
+    {
+      "source": "12 月 13 日盘中",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+      "stage": "editorial-duplicate",
+      "reason": "签署区别于参院通过，但签署已经由盘中稿 de52e505849e8f1b 报道。"
+    },
+    {
+      "source": "12 月 13 日盘中",
+      "url": "https://www.mfa.gov.cn/zyxw/202612/t20261213_12078825.shtml",
+      "stage": "editorial-duplicate",
+      "reason": "离京已刊。新华社抵达首报为北京时间 12 月 14 日 00:15。"
+    },
+    {
+      "source": "AIHOT",
+      "url": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj",
+      "stage": "editorial-outside-event-day",
+      "reason": "原帖为北京时间 12 月 14 日 05:00。"
+    },
+    {
+      "source": "AIHOT",
+      "url": "https://aihot.news/items/qmkkrlr6gnhhqguil1f68dxbd",
+      "stage": "editorial-duplicate",
+      "reason": "转述早已收录的 GPT-6.3 Astra 发布与评测。"
+    },
+    {
+      "source": "AIHOT／Blacklight",
+      "url": "https://blacklight.science/posts/papers-report-rng-data/",
+      "stage": "editorial-outside-event-day",
+      "reason": "原研究披露日为 12 月 10 日。"
+    },
+    {
+      "source": "《金融时报》",
+      "url": "https://www.ft.com/content/e44536f2-3a66-4dc3-8a68-210b30a03fdf",
+      "stage": "editorial-excluded",
+      "reason": "项目预计在未来获得投资决定，未见决定已经作出的原始公告。"
+    },
+    {
+      "source": "印度新闻信息局",
+      "url": "https://www.pib.gov.in/ShowAlbum.aspx?albumid=236222&lang=1&reg=3",
+      "stage": "photo-reviewed",
+      "reason": "原公告正文无稿件配图。另查同场官方图库：223132 为 2/2/2，选择；223131 为 2/2/1，现场闪光影响清晰度；已刊迎接图 223114 地点与活动环节不同。"
+    },
+    {
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/wp-content/uploads/2026/09/openai_math_solutions.png",
+      "stage": "photo-unlicensed",
+      "reason": "原报道有 1 张图，未核到该图可再刊依据；OpenAI 新手稿的发布与形式化说明页未见对应图。"
+    },
+    {
+      "source": "路透社",
+      "url": "https://www.reuters.com/resizer/v2/ZP2KZOXX4VPXFBGE7RXLGFYDLQ.jpg?auth=5a836cf2be602a570ca43ba9bbfb14d7507f3f609eb9eeaec401e135d52d0398&quality=80&width=1920",
+      "stage": "photo-unlicensed",
+      "reason": "原报道有 1 张 APEC 资料照，未核到再刊依据；检索 USTR 和白宫，未找到对应同场可使用照片。"
+    },
+    {
+      "source": "pbc",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121408532275763/index.html",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "pbc",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026121408591640800/index.html",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "nbs",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-markets",
+      "url": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "cnbc-markets",
+      "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-markets",
+      "url": "https://www.wsj.com/finance/investing/americans-headed-into-retirement-are-loaded-with-stocksand-rethinking-the-risks-dcaf3f5c?mod=rss_markets_main",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-markets",
+      "url": "https://www.wsj.com/finance/currencies/yen-consolidates-but-may-strengthen-amid-forex-intervention-risks-a5609219?mod=rss_markets_main",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "wsj-markets",
+      "url": "https://www.wsj.com/finance/commodities-futures/gold-ticks-up-as-markets-weigh-rate-headwinds-against-haven-flows-87fb8df1?mod=rss_markets_main",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "ft-markets",
+      "url": "https://www.ft.com/content/60e601ab-491f-4203-a3ac-46c48cd3e8c6?syn-25a6b1a6=1",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "ft-markets",
+      "url": "https://www.ft.com/content/e44536f2-3a66-4dc3-8a68-210b30a03fdf?syn-25a6b1a6=1",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "sina-finance",
+      "url": "https://finance.sina.com.cn/tech/mobile/n/c/2026-12-14/doc-inkeaher3062637.shtml",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "sina-finance",
+      "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-14/doc-inkeahet4683124.shtml",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "sina-finance",
+      "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-14/doc-inkeahen4067048.shtml",
+      "stage": "section-cap",
+      "kind": "news"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=1vzXvDZmhvW5UaEdIZPeV2AB4dACwhGK1%2B3JWrdqKgs%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=50e3znvYK31E%2F3S2RCNxkqFns0ZhWsssD2L132N1F%2BM%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=50e3znvYK31E%2F3S2RCNxkvs27F08lAsYbbOJ%2B2pNUcs%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "eastmoney-macro-us",
+      "url": "https://data.eastmoney.com/report/zw_macresearch.jshtml?encodeUrl=RLo6t9%2Fcuvz4ksNBCy4Fk7eCu8209jn8LG6OEDR4vAA%3D",
+      "stage": "editorial-review",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-brokers-us",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBZUHRUWEJwWXFnSmxIQ0RnbFhNWjAxSEdmeUJQUC1RcjZKNi1KME8wMXdPWlNQa0tteUJXemVqNnc4dFZ6ZUYtMUxQaUEtT0Z3YUhMXzhUV2piYklyWUNjbUxRTlMxMkozYmc?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-brokers-us",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB5eXZSYm01elhHaW1lRTl4anpVLVljNl9uc2JZeDJyOXJtV3dBVTdvUzg4YnAtNG9BYmpScjlOc3hFRWo3UkhMbFdabTlWd1luXy1VcmdzTHFRdmd0cFBGWUF1YlBmNG9ybmc?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-brokers-us",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14eWZ3cS1nQ0N0ZjFaeUlMQVRpemYtNW9rWjRpd3ZJOUI3Q2EwdEZPYkNlcDhEbDBUWGtOQmpGRWprUVRYMTZfa2ZBYlBpbS1QcF9sMUpxSVZTaW5Ja2tHbFpqbEJzTFk1UmRURlFB?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE51Z1hsUUtrOVI3ckxkR1V3d1QwWC13N1hTSmhFUmF2ajlnZWhLb2k5M3BCM1hIbE9yVHp3X0hhRHdQc3UwRDhuV19pQQ?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNl9mU1c0NzFpRklJTkUxYWxPZDdPRFZzTHZ1bzM0Umtod2ZxQmhXMDE5X3JvSGM3Mm95MXRjUkw1SjdENW84U1Z2TEMxTHpId2ljUG9IMjd6bXUxMXVLMEZkV3BEb19YdXA1QmdLM1AzOHRmYzlCemVHY3g0Skl0dk5B?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB4TndmOVo2cXRoS2JpV1JmMnZOeW9lMzVPUTVUMHBSNVNRUHdsYWpHNHR4Mzd2UXhRc2ZCNFNEaXJsano1N0NyeWxRUHNQc3NSeVNHTlNLd0JnQTkxY1I5Yk40ejFFMjg?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-us-banks-cn-zh",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAyY0dwVG9FQm1SUEh0ZDQ2V2NvT0hENDlweVR3NEl1Wl96VFlDdGIxeG9aRmJqaUpnODdzTWg3VkxRck5YdWlVVDlZUzZQXzJRWVRWX2xGX1RCc3NIYUx6UVN6Yw?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-morning-brief",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fSjhrUUx6Z1l1MFhLTXhfV2dwalRrTk02V05oTHEtUkNRUlJHN0RCMVExdlN5enhHc3FsS095X1hEa1E5NmdhTURKMHJpYnd6ZmtDWDNnWkFxYzY0cUM3dg?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "gnews-cn-morning-brief",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1oM3pjSEhHbVpjY3pBdVl4bkFYRDJ0ekZJVmQ2blNPZ1pJRjQ4XzZ0V2VsXy11TGpuLWVjSlg1b213N1cxMEE?oc=5",
+      "stage": "evidence-or-shortlist",
+      "kind": "research"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://x.com/adocomplete/status/2132219006992142626",
+      "stage": "editorial-excluded",
+      "kind": "news"
+    },
+    {
+      "source": "aihot-daily",
+      "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+      "stage": "published",
+      "kind": "news"
+    }
+  ]
+}
