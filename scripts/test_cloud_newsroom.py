@@ -83,6 +83,76 @@ class EditionTests(unittest.TestCase):
 
 
 class HarvesterTests(unittest.TestCase):
+    def test_ignored_broken_items_never_replace_a_dated_aihot_source(self):
+        from types import SimpleNamespace
+        at = datetime(2026,12,14,10,tzinfo=BEIJING)
+        cache = SimpleNamespace(unavailable=set())
+        good = dict(title='有效标题',links=dict(aihot='https://aihot.news/items/x',original='https://example.org/a'))
+        invalid = [None,{'title':'没有链接','links':None},{**good,'links':{**good['links'],'aihot':None}},
+                   {**good,'links':{**good['links'],'aihot':'https://aihotXnews/items/x'}}]
+        report = {'generatedAt':at.isoformat(),'sections':[None,{'items':invalid}],'flashes':[good]}
+        with patch.object(cloud_desk,'dated_report',return_value=report):
+            rows,receipt = cloud_desk.aihot_rows(cache,at.date(),at)
+            self.assertEqual(receipt['count'],1)
+            self.assertEqual(rows[0]['title'],'有效标题')
+            self.assertFalse(rows[0]['exact_time'])
+            report['flashes']=[]
+            with self.assertRaisesRegex(ValueError,'没有可核对'):
+                cloud_desk.aihot_rows(cache,at.date(),at)
+
+    def test_home_spreads_topics_and_requires_actual_publisher_times(self):
+        cutoff = datetime(2026,12,14,10,tzinfo=BEIJING)
+        def anchor(section,number,day='20261214'):
+            return f'<a href="/{section}/{day}/{number:032x}/c.html">当日要闻面向公开读者 {number}</a>'
+        html = ''.join([anchor('politics/leaders',1),anchor('politics/leaders',2),
+                        anchor('fortune',3),anchor('tech',4),anchor('world',5),
+                        anchor('fortune',3),anchor('photo',6),anchor('world',7,'20261212'),
+                        anchor('fortune',8,'20261215'),anchor('tech',9,'20261320'),
+                        anchor('world',10).replace('href="/','href="https://wwwXnewsYcn/')])
+        with patch('source_articles.fetch',return_value=html.encode()):
+            rows,audit = cloud_desk.xinhua('',cutoff-timedelta(days=1),cutoff)
+        self.assertEqual([r['topic'] for r in rows],['时政','财经','科技','国际','时政'])
+        self.assertTrue(all(not row['exact_time'] for row in rows))
+        self.assertEqual(audit,{'id':'xinhua-home','count':5})
+
+    def test_extension_keeps_cutoff_skips_old_urls_and_scores_only_new_candidates(self):
+        cutoff = datetime(2026,12,14,10,tzinfo=BEIJING)
+        rows = [dict(url=f'https://example.org/{i}',title=f'原件{i}',source='来源',exact_time=True,
+                     published=(cutoff+timedelta(seconds=int(i==35))).isoformat(),
+                     blocks=[{'kind':'paragraph','text':'正文'*110},
+                             {'kind':'image','photo':{'src':f'https://example.org/{i}.jpg'}}]) for i in range(104)]
+        rows[0]['exact_time'] = False
+        audit = [{'id':'aihot-daily','generatedAt':cutoff.isoformat()}]
+        with TemporaryDirectory() as tmp, patch.object(cloud_desk,'load_sources',return_value=(rows,audit)) as load, \
+                patch.object(cloud_desk,'previous_urls',return_value=set()) as prior, \
+                patch.object(cloud_desk,'candidate',side_effect=lambda row,_:dict(row)) as read:
+            folder = Path(tmp)/'2026-12-14/daily'
+            first = cloud_desk.collect(cutoff,work=Path(tmp))
+            self.assertEqual((len(first['candidates']),first['unread']),(27,76))
+            self.assertEqual((folder/'remaining.json').stat().st_mode & 0o777,0o600)
+            prior.return_value = {'https://example.org/previously-published'}
+            with self.assertRaisesRegex(ValueError,'重新采集'):
+                cloud_desk.collect(cutoff,limit=96,extend=True,work=Path(tmp))
+            prior.return_value = set()
+            next_batch = cloud_desk.collect(cutoff+timedelta(minutes=12),limit=96,extend=True,work=Path(tmp))
+            self.assertEqual(next_batch['cutoff'],first['cutoff'])
+            self.assertEqual((len(next_batch['candidates']),len(next_batch['failed']),next_batch['unread']),(94,2,8))
+            self.assertEqual(next_batch['candidates'][:27],first['candidates'])
+            self.assertEqual(len((folder/'shortlist-new.txt').read_text().splitlines()),67)
+            self.assertEqual(len({args.args[0]['url'] for args in read.call_args_list}),96)
+            self.assertEqual(read.call_count,96)
+            load.assert_called_once()
+            with self.assertRaisesRegex(ValueError,'调高'):
+                cloud_desk.collect(cutoff,limit=96,extend=True,work=Path(tmp))
+            rest = folder/'remaining.json'
+            queue = read_json(rest)
+            queue['rows'].pop()
+            rest.write_text(json.dumps(queue))
+            with self.assertRaisesRegex(ValueError,'重新采集'):
+                cloud_desk.collect(cutoff,limit=104,extend=True,work=Path(tmp))
+            expanded = cloud_desk.collect(cutoff,limit=96,work=Path(tmp))
+            self.assertEqual(expanded,next_batch)
+
     def test_real_item_time_is_used_when_daily_omits_it(self):
         row = dict(url='https://example.org/article', detailUrl='https://aihot.news/items/example',
                    published=None, exact_time=False, source='Example')

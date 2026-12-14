@@ -14,7 +14,7 @@
   - 信源配置包括 AIHOT 正式日报、财经报道、研究机构、公司官方发布、监管披露与国际新闻。[信源目录](config/sources.json)
   - `scripts/fetch_market_and_arena.py`：直连腾讯证券、东方财富与 Hugging Face 官方 `lmarena-ai/leaderboard-dataset`，自动检测休市日并更新三地收盘与 6 领域 Arena 榜单；
   - `scripts/daily_pipeline.py` 采集后按事件合并报道，保留各家出处与后续进展，云端使用 `scripts/newsroom_edition.py` 按报道评分和核验记录编订合刊。A3 要求有可追溯的机构判断和理由，并标注原研报或媒体转述。
-  - `scripts/intraday.py` 从晨报截稿时刻巡查至北京时间 22:00。转载只增补出处，实质进展及重大新事件写入 `public/data/updates/`。当天的期号和晨报定稿保持稳定。
+  - 小噜在 17:00 用 `scripts/intraday.py` 核对当日零时以来的更新，按已刊来源去重，避免晨报临时增订导致漏稿。实质进展及重大新事件写入 `public/data/updates/`，由 `scripts/newsroom_updates.py` 配齐正文和原图。当天的期号和晨报定稿保持稳定。
   - `public/data/editorial/` 存放经回放的旧刊阅读版，原刊保存在 `public/data/issues/`。复查旧刊使用 `python3 scripts/verify_research_editions.py --online` 和 `python3 -m unittest discover -s scripts`。
 
 ## 云端采编

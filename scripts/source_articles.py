@@ -47,9 +47,10 @@ def cached(url):
     import time
     from tempfile import NamedTemporaryFile
     retry = path.with_suffix('.error.json')
+    blocked = {401, 403, 404, 410, 451}
     if retry.exists() and time.time()-retry.stat().st_mtime < 1800:
         error = json.loads(retry.read_bytes())
-        if not path.exists() or error.get('status') in (404,410):
+        if not path.exists() or error.get('status') in blocked:
             raise ValueError(error['reason'])
     if not path.exists() or time.time()-path.stat().st_mtime > 86400:
         try:
@@ -57,7 +58,7 @@ def cached(url):
         except OSError as exc:
             status = getattr(exc,'code',None)
             retry.write_text(json.dumps({'reason':str(exc),'status':status}),encoding='utf-8')
-            if not path.exists() or status in (404,410):
+            if not path.exists() or status in blocked:
                 raise
         else:
             with NamedTemporaryFile(dir=folder,delete=False) as out:

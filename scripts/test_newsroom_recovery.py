@@ -25,6 +25,23 @@ class RecoveryTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.folder = Path(temporary.name)
 
+    def test_publisher_access_denial_does_not_reuse_old_copies(self):
+        import os
+        from hashlib import sha256
+        from source_articles import cached
+        for code in (401,403,404,410,451):
+            url=f'https://example.org/previously-open/{code}'
+            path=self.folder/(sha256(url.encode()).hexdigest()+'.html')
+            path.write_bytes(b'old article')
+            os.utime(path,(1,1))
+            with patch('source_articles.CACHE',self.folder), \
+                    patch('source_articles.fetch',side_effect=HTTPError(url,code,'restricted',{},None)) as fetch:
+                with self.assertRaises(HTTPError):
+                    cached(url)
+                with self.assertRaises(ValueError):
+                    cached(url)
+                fetch.assert_called_once()
+
     def test_transient_failure_recovers_without_stale_fallback(self):
         response = BytesIO(b'{"items": [{"rank": 1}]}')
         response.headers = Message()
