@@ -64,10 +64,30 @@ function isDirectAudioUrl(url: string): boolean {
   }
 }
 
+function readerImageSrc(value?: string) {
+  return value && /^\.\/media\/(?:[\w-]+\/)*[\w-]+\.(?:jpe?g|png|gif|webp|avif)$/i.test(value)
+    ? value
+    : safeLink(value);
+}
+
+function collectInlineImageKeys(nodes: AihotInlineNode[] | undefined, out: Set<string>) {
+  for (const node of nodes ?? []) {
+    if (node?.tag === 'img') {
+      const src = readerImageSrc(node.photo?.src || node.photo?.url);
+      if (src) {
+        out.add(src);
+        if (safeLink(src)) out.add(normalizeUrlKey(src));
+      }
+    }
+    if (node?.children) collectInlineImageKeys(node.children, out);
+  }
+}
+
 export function collectBlockImageKeys(blocks: AihotBlock[] | undefined, out = new Set<string>()): Set<string> {
   if (!Array.isArray(blocks)) return out;
   for (const block of blocks) {
     if (!block || typeof block !== 'object') continue;
+    collectInlineImageKeys(block.inline, out);
     if (block.kind === 'image') {
       const raw = (block.photo?.src || block.photo?.url)?.trim();
       if (raw) {
@@ -497,7 +517,7 @@ export function renderInlineNodes(
       return <br key={key} />;
     }
     if (tag === 'img') {
-      const src = safeLink(node.photo?.src || node.photo?.url);
+      const src = readerImageSrc(node.photo?.src || node.photo?.url);
       if (!src) return null;
       return (
         <img
@@ -734,7 +754,7 @@ export function OrderedBodyBlocks({
 
         if (kind === 'image') {
           const rawSrc = block.photo?.src || block.photo?.url;
-          const src = rawSrc?.startsWith('./media/') ? rawSrc : safeLink(rawSrc);
+          const src = readerImageSrc(rawSrc);
           if (!src) return null;
           const alt = block.photo?.alt ?? '';
           const captionText = block.photo?.caption?.trim();

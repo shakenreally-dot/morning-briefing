@@ -1242,7 +1242,8 @@ export function StoryDetail({
                     </time>
                   )}
                   {source.angle && <p>{source.angle}</p>}
-                  {source.url === safeLink(story.authority?.url) && story.authority?.keyword && (
+                  {source.url === safeLink(story.authority?.url) && story.authority?.keyword &&
+                    source.angle?.trim() !== `原文定位 · ${story.authority.keyword}` && (
                     <p>原文定位 · {story.authority.keyword}</p>
                   )}
                 </li>

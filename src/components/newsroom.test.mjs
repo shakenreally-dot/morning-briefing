@@ -11,6 +11,15 @@ test('rank expansion, search, timeline order and complete daily reading paths', 
     const { WorkbenchHome } = await server.ssrLoadModule('/src/components/WorkbenchHome.tsx');
     const { selectDailyFrontPageStories } = await server.ssrLoadModule('/src/utils/edition.ts');
     const { featuredEntryHref, briefingStoryEntryHref } = await server.ssrLoadModule('/src/utils/reading.ts');
+    const { renderInlineNodes, collectBlockImageKeys } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');
+    const archived = './media/news/cover.png';
+    const inline = [{tag:'img',photo:{src:archived,alt:'原图'}},{tag:'em',text:'原图图注'}];
+    const rendered = renderToStaticMarkup(createElement('p',null,renderInlineNodes(inline)));
+    assert.ok(rendered.includes(`src="${archived}"`));
+    assert.match(rendered, /<img.*<em>原图图注<\/em>/);
+    assert.ok(collectBlockImageKeys([{kind:'paragraph',inline}]).has(archived));
+    assert.doesNotMatch(renderToStaticMarkup(createElement('p',null,
+      renderInlineNodes([{tag:'img',photo:{src:'./media/../wrong.png'}}]))), /<img/);
     const issue = JSON.parse(readFileSync('public/data/editorial/2026-12-14.json', 'utf8'));
     const stories = selectDailyFrontPageStories(issue);
     assert.deepEqual(stories.map(row => row.id), issue.frontPageIds);

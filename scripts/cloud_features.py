@@ -36,6 +36,15 @@ def chart_heat(raw):
     return heat
 
 
+def same_chart(heat, ranked):
+    # JSON on disk has sorted keys. On 304 responses join by story ID and verify
+    # that the numeric heat values still agree with the official order, ties included.
+    if set(heat) != set(ranked):
+        return False
+    scores = [heat[k] for k in ranked]
+    return all(type(v) is int and v >= 0 for v in scores) and scores == sorted(scores,reverse=True)
+
+
 def link_title(row):
     # A bare repost link has no independent reporting or headline. Leave the
     # permalink in the archive, and don't displace an actual selected article.
@@ -98,16 +107,58 @@ def choose_primaries(snapshot, archive, preferred=None):
     return chosen
 
 
+def recent_articles(articles, old, now):
+    # Resume at the last confirmed collection. Overlap covers delayed homepage entries.
+    last = moment((old.get('sync') or {}).get('checkedAt')) or moment(old.get('updatedAt'))
+    since = min(now - timedelta(hours=48), last or now)
+    return [s for s in articles if moment(s['timelineAt']) >= since and not link_title(s)]
+
+
+def probe(cache_file=CACHE):
+    """Repair runs read official lists only. A changed story or feed item merits a full sync."""
+    cache = PublicationFeatureCache(cache_file)
+    cache.retry_delays = (1,3)
+    old = read_json(DESK / 'features.json')
+    index = {e['id']:e for e in old['events']}
+    now = datetime.now(timezone.utc)
+    try:
+        chart = (cache.fetch(HOT) or {}).get('items',[])
+        entries = recent_articles(aihot_articles(cache,[]),old,now)
+        if (cache.incomplete() or not entries or len(chart)<10 or
+                [e.get('rank') for e in chart[:10]]!=list(range(1,11)) or
+                len({e.get('storyPublicId') for e in chart[:10]})!=10):
+            raise ValueError('精选列表读取不完整，不能认定没有更新')
+        ranks = []
+        for r in chart[:10]:
+            key = 'aihot-'+r['storyPublicId']
+            prev = index.get(key,{})
+            detail = prev.get('storyDetail') or {}
+            if (prev.get('hotRank')!=r['rank'] or prev.get('title')!=r.get('title') or
+                    not moment(r.get('latestAt')) or
+                    moment(detail.get('latestAt'))!=moment(r.get('latestAt'))):
+                ranks.append(key)
+        items = [entry['id'] for entry in entries
+                 if not index.get(entry['id'],{}).get('readerWithdrawn') and
+                 entry['readerSourceVersion']!=index.get(entry['id'],{}).get('readerSourceVersion')]
+        receipt = dict(checkedAt=stamp(now),changed=bool(ranks or items), hotChanges=ranks,
+                       itemChanges=items,checkedItems=len(entries), network=cache.network_log)
+    except (ValueError,OSError,KeyError,TypeError) as exc:
+        atomic_json(ROOT/'logs/featured-probe.json',dict(checkedAt=stamp(now),error=str(exc)[:220],
+                    network=cache.network_log,unavailable=sorted(cache.unavailable)),mode=0o600)
+        raise
+    finally:
+        cache.save()
+    atomic_json(ROOT/'logs/featured-probe.json',receipt,mode=0o600)
+    print('精选列表对照',{'changed':receipt['changed'],'hotChanges':len(ranks),'itemChanges':len(items)})
+    return receipt['changed']
+
+
 def collect(cache, old, *, now, limit=45, pages=None):
     observed = {}
     top = aihot_features(cache, limit=10, include_readers=False, observed=observed)
     if len({e['id'] for e in top}) != 10 or any(e.get('readerWithdrawn') for e in top):
         raise ValueError("官方热点榜不完整，保留上次已发布快照")
-    selected = aihot_articles(cache, top)
-    # Resume at the last confirmed collection. Overlap covers delayed homepage entries.
-    last = moment((old.get('sync') or {}).get('checkedAt')) or moment(old.get('updatedAt'))
-    since = min(now - timedelta(hours=48), last or now)
-    selected = [s for s in selected if moment(s['timelineAt']) >= since and not link_title(s)]
+    selected = recent_articles(aihot_articles(cache,top), old, now)
     # Freshness is mandatory on the ranking and selected pages. Detail fetches may
     # reuse a recent verified version only when it covers the ranked latest update.
     if not selected or cache.unavailable or any(v.get('failures') for k,v in cache.entries.items()
@@ -124,10 +175,10 @@ def collect(cache, old, *, now, limit=45, pages=None):
     home = marks('/','home.html',homepage_marks)
     heats = marks('/hot','hot.html',chart_heat)
     ids = [r['id'].removeprefix('aihot-') for r in top]
-    if heats and list(heats)!=ids:
+    if heats and not same_chart(heats, ids):
         # Do not mix scores from a different ranking refresh.
         heats = {}
-    if not heats and list(home.get('heat',{}))==ids[:5]:
+    if not heats and same_chart(home.get('heat',{}),ids[:5]):
         heats = home['heat']
     previous = {r['id']: r for r in old['events']}
     rows = {key: {k:v for k,v in row.items() if k not in ('hotRank','heat','rank')}
@@ -268,6 +319,7 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None):
 
 def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
     cache = PublicationFeatureCache(cache_file)
+    cache.retry_delays = (1, 3)
     now = datetime.now(timezone.utc)
     path = DESK / 'features.json'
     previous = read_json(path)
@@ -287,6 +339,14 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
         active = set(snapshot['sync']['selected']) | set(snapshot['sync']['primary'].values()) | set(found)
         failures = localize([archive[k] for k in active if k in archive], DATA.parent, apply=apply and not incomplete)
         snapshot = with_intraday(DATA, snapshot)
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        # Never leave the previous successful receipt masquerading as today's result.
+        receipt = dict(checkedAt=stamp(now), changed=False, applied=False, complete=False,
+                       error=str(exc)[:220], network=cache.network_log, notices=cache.messages,
+                       unavailable=sorted(cache.unavailable), pauseUntil=cache.state.get('pauseUntil'))
+        atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
+        print({k:receipt[k] for k in ('error','network','pauseUntil')}, flush=True)
+        raise
     finally:
         cache.save()
     before = deepcopy(previous)
@@ -299,7 +359,9 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
                'hot':len(snapshot['hotEvents']),'heatCount':sum('heat' in e for e in snapshot['hotEvents']),
                'selected':len(snapshot['sync']['selected']),
                'pending':pending, 'incomplete':incomplete, 'mediaFailures':failures,'primary':len(snapshot['sync']['primary']),
-               'checkedAt':stamp(now)}
+               'checkedAt':stamp(now), 'network':cache.network_log, 'notices':cache.messages,
+               'complete':bool(selection['selected']) and not incomplete and not failures,
+               'applied':False}
     atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
     if incomplete or failures or not selection['selected']:
         raise ValueError('正文或原图不全，保留上期快照，按 logs/featured-review.json 补采')
@@ -307,7 +369,9 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
         if archive_load() != archive:
             archive_save(archive)
         atomic_json(path, snapshot)
-    print({**receipt,'newOrChanged':len(changed),'pending':len(pending),'mediaFailures':len(failures),
+        receipt['applied'] = True
+        atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
+    print({**receipt, 'network':len(cache.network_log),'notices':len(cache.messages),'newOrChanged':len(changed),'pending':len(pending),'mediaFailures':len(failures),
            'applied':apply and modified})
     return receipt
 

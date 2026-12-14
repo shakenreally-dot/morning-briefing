@@ -18,7 +18,7 @@ PICTURES = ROOT/'logs/newsroom/images'
 IMAGE_HOSTS = (
     'img.ithome.com', 'pbs.twimg.com', 'www.news.cn', 'news.cn', 'www.gov.cn',
     'static.pib.gov.in', 'techcrunch.com', 'the-decoder.com', 'www.danshapiro.com',
-    'danshapiro.com', 'dam.mediacorp.sg', 'images.unsplash.com',
+    'danshapiro.com', 'dam.mediacorp.sg', 'images.unsplash.com', 'assets.claude.com', 'openrouter.ai',
 )
 
 

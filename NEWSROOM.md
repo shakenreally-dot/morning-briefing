@@ -37,10 +37,10 @@ cat "$desk/shortlist.txt"
 | section, publisher, byline | 财经 A2、科技 B1、国际时政 C1。核实来源名与原作者。 |
 | eventDate, factors, reason | 事件日为当日或前一日。覆盖面、变化程度、相关性、证据各打 0 至 5 的整数分，依次乘 7、5、4、4 后相加。主版至少 65 分且证据不低于 4 分。写清具体入选理由。 |
 | license, locator, reviewed | 既有授权名称、原文可检索的段落或表名，核实后将 reviewed 设为 true。授权依据另有页面时填写 evidenceUrl 与 evidenceLocator。 |
-| translation, translator | 英文必须有完整中文译文与编译署名。数组逐块对应原文，包括小标题，图、视频、音频、代码填 null，表格与列表保留同类型结构。原文在详情内可展开对照。已提供完整中文的 AIHOT 页面保留其翻译署名。 |
-| pictures, cover | 每张文内图依原次序填写 caption、credit、locator、真实 width、height 和 placement（large 或 small）。cover 以 0 起算，指定用于日报的文内图。 |
+| translation, translator | 英文必须有完整中文译文与编译署名。数组逐块对应原文，包括小标题，图、视频、音频、代码填 null，表格、列表和带有段内图片的段落保留同类型结构及原图字段。原文在详情内可展开对照。已提供完整中文的 AIHOT 页面保留其翻译署名。 |
+| pictures, cover | 按模板逐一复核文内图、独立图集与段落内配图，依原次序填写 caption、credit、locator、真实 width、height 和 placement（large 或 small）。cover 以 0 起算，指定用于日报的文内图。 |
 | hero | 来源页另有题图时填写同样的图片字段及 imageUrl。来自另一篇同题原件的图片须提供 sourceUrl，且将其原件以 label、url、keyword 加入 sources 数组。 |
-| amend, replace, retainPhoto | 当期补刊在根部指定 amend 为 true，保留原刊所有链接。改用同一新闻的授权来源时将原编号填入该稿 replace。核对后可用 retainPhoto 沿用原图。 |
+| amend, replace, retainPhoto | 当期补刊在根部指定 amend 为 true，只填写新增或替换项。脚本离线复核并沿用其余原刊文章、配图与评分。原链接仅有导读或已损坏时，须补齐对应正文。改用同一新闻的授权来源时将原编号填入该稿 replace。核对后可用 retainPhoto 沿用原图。 |
 
 头条须有合格原图，全刊至少三张不同的已核对封面，尽量为每篇有图的报道配上来源图。无图公告保留表格。禁用占位图、未注明的资料照、无关插图或自制示意图。预检通过后再写入。
 
@@ -54,13 +54,13 @@ python3 scripts/cloud_desk.py featured --apply
 
 运行 `python3 scripts/cloud_desk.py featured --apply`。一次获取完整十榜与精选时间轴，默认显示前五，点击后展开其余五条。入榜事件按真实报道编号关联同页主稿，保留事件进展和有依据的热度。精选单篇直达该篇全文。优先使用页面标记的收录时刻，缺失时使用官方发现或发表时刻。热度仅使用官方展示值。
 
-- 查看 `logs/featured-review.json` 中的 changed、primary、selected、heatCount、incomplete、mediaFailures 和 pending。未变化的全文与图片按地址和版本复用。已覆盖的事件不遍历全部历史关联稿，参考资料缺口与首页主稿分开处理。
+- 查看 `logs/featured-review.json` 中的 complete、changed、applied、primary、selected、heatCount、incomplete、mediaFailures 和 pending。遇到瞬时连接故障，关键请求最多重试两次。失败时看 network、unavailable、pauseUntil 和 error。限流遵守上游等待时间，权限受限或已撤下时禁止反复请求。未变化的全文与图片按地址和版本复用。已覆盖的事件不遍历全部历史关联稿，参考资料缺口与首页主稿分开处理。
 - 若普通请求未取得公开正文或热度，正常浏览器打开 AIHOT 的公开条目、[首页](https://aihot.news/)和[热榜](https://aihot.news/hot)。将同轮核实的公开文章保存为 `logs/pages/条目ID.html`，保留公开的 NewsArticle 结构化数据与 article 区域。首页与热榜可分别存为 `home.html`、`hot.html`。执行 `python3 scripts/cloud_desk.py featured --pages logs/pages --apply`。缺正文须沿已授权的原始链接继续核对。同事件有多家报道时先找能完整刊载的一家。受限或已撤回材料不发布。不得把一段概览标为全文。
 - 热榜、时间轴、主稿或图片未齐时保留上一份完整快照，按回执修复缺口。图片均核实后提交 `public/media/news` 实际引用的文件。禁止提交临时页面、缓存、令牌或 `logs/`。
 
 ## 补查、盘中与发布验收
 
-补查先执行 `python3 scripts/cloud_desk.py check`，直接核对最新已入库刊期、新闻数量、文末、图片、热榜和精选正文，无需重新采集或安装前端依赖。再对照远端版本与 Pages。如今日合格且无新增、线上版本一致，结束本轮。只有正文或来源缺口才补采。仓库已完整但部署失败时复查现有运行，只重试部署。
+补查先执行 `python3 scripts/cloud_desk.py check`，直接核对最新已入库刊期、新闻数量、文末、图片、热榜和精选正文，无需重新采集或安装前端依赖。归档通过后，补查用 `python3 scripts/cloud_desk.py check --watch-feed` 比对公开热榜和精选列表。此命令只读列表和本地档案，不取正文。退出码 2 配合 `logs/featured-probe.json` 的 changed 为 true 表示榜单、事件进展或精选内容有变化，执行 `python3 scripts/cloud_desk.py featured --apply` 同步并验收。退出码 1 表示核验失败，详查回执，不能当成无变化。再对照远端版本与 Pages。如今日合格且无新增、线上版本一致，结束本轮。只有正文或来源缺口才补采。仓库已完整但部署失败时复查现有运行，只重试部署。
 
 晨会与机构观点继续使用 `scripts/broker_mornings.py` 和 `scripts/market_research.py` 核实原件与引句，缺失机构不填造数据。盘中可用 `python3 scripts/cloud_desk.py intraday` 初筛，按原有 `scripts/intraday.py --as-of 时点 --export-review 私有材料.json` 与 `--review` 流程提交实质性进展。没有新材料时不重复评分。
 
@@ -79,4 +79,4 @@ node --test src/components/*.test.mjs
 python3 scripts/check_event_readers.py --release
 ```
 
-只提交本轮涉及的 `data/`、`public/data/` 与原图，检查暂存差异。云端按既有权限正常提交和合并，合并前复查最新 main，保留并发更新。不要重复开同一刊的请求。GitHub 的[静态发布流程](.github/actions/publish-pages/action.yml)从归档生成正文，核对公开版本、每篇正文、精选入口和日报图片。合并后用最新 main 构建，再运行 `python3 scripts/check_publication.py verify --revision "$(git rev-parse HEAD)"`。核对首页五条展开十条、当期所有卡片和手机上的头条配图。只在公网返回新版本、实际图文可读后报告已上线。遇到平台权限或来源阻塞，报告具体缺口、最后成功版本与待处理链接。
+只提交本轮涉及的 `data/`、`public/data/` 与原图，检查暂存差异。云端按既有权限正常提交和合并，合并前复查最新 main，保留并发更新。不要重复开同一刊的请求。GitHub 的[静态发布流程](.github/actions/publish-pages/action.yml)从归档生成正文，核对公开版本、每篇正文、精选入口、日报与精选图片。合并后用最新 main 构建，再运行 `python3 scripts/check_publication.py verify --revision "$(git rev-parse HEAD)"`。核对首页五条展开十条、当期所有卡片和手机上的头条配图。只在公网返回新版本、实际图文可读后报告已上线。遇到平台权限或来源阻塞，报告具体缺口、最后成功版本与待处理链接。

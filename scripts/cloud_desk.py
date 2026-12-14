@@ -14,6 +14,7 @@ from urllib.parse import urljoin, urlsplit
 from aihot_daily_source import dated_report
 from aihot_feed import ItemMarkup, published_detail, aihot_item_path
 from daily_pipeline import fetch_source
+from cloud_media import photos
 from edition_quality import digest, visible_text
 from source_articles import cached, extract, source_author, archive_load
 from workbench_features import (AihotCache, DATA, ROOT, BEIJING, atomic_json, read_json,
@@ -106,6 +107,26 @@ def aihot_rows(cache, day, cutoff):
     return rows, {'id':'aihot-daily','count':len(rows),'generatedAt':report['generatedAt']}
 
 
+def article_and_gallery(detail):
+    """A post's own gallery can be separate from its main text. Never mix in another quoted post."""
+    sections = (detail.get('aihotPage') or {}).get('sections') or []
+    main = detail['bodyBlocks']
+    galleries = [(i,s.get('blocks') or []) for i,s in enumerate(sections) if s.get('kind')=='gallery']
+    if not galleries:
+        return main
+    body_index = next((i for i,s in enumerate(sections) if s.get('kind')=='body'),-1)
+    before, after = [], []
+    seen = {p.get('imageUrl') or p.get('url') or p.get('src') for p in photos(main)}
+    for i, blocks in galleries:
+        for block in blocks:
+            photo = block.get('photo') or {}
+            url = photo.get('imageUrl') or photo.get('url') or photo.get('src')
+            if block.get('kind')=='image' and url and url not in seen:
+                (before if i<body_index else after).append(block)
+                seen.add(url)
+    return [*before,*main,*after]
+
+
 def candidate(source, archive=None):
     row = dict(source)
     detail = row.get('detailUrl')
@@ -136,7 +157,7 @@ def candidate(source, archive=None):
                     return doc
                 except (OSError,ValueError):
                     pass
-            return {**row,'blocks':data['bodyBlocks'],
+            return {**row,'blocks':article_and_gallery(data),
                     'byline':(data.get('aihotPage') or {}).get('byline') or data.get('byline') or row['source'],
                     'sourcePage':detail,'guide':data.get('guide'),'reason':data.get('reason'),
                     'upstreamTranslation':data.get('translationByline')}
@@ -155,12 +176,15 @@ def load_sources(since, cutoff, mode):
     with ThreadPoolExecutor(max_workers=6) as pool:
         jobs = [pool.submit(pull,s) for s in [*sources,*XINHUA]]
         cache = AihotCache(WORK/'aihot.json')
+        cache.retry_delays = (1,3)
         try:
             ai, status = aihot_rows(cache,cutoff.date(),cutoff)
         except (ValueError, OSError, KeyError, TypeError) as exc:
             ai, status = [], {'id':'aihot-daily','error':str(exc)}
         finally:
             cache.save()
+        if cache.network_log:
+            status['network'] = cache.network_log
         groups, audit = [ai],[status]
         for job in jobs:
             rows, state = job.result()
@@ -214,7 +238,7 @@ def collect(cutoff, mode='daily', limit=56, extra=None, *, work=WORK):
             sid = key(doc['url'])
             atomic_json(folder/'sources'/(sid+'.json'),doc,mode=0o600)
             return dict(id=sid, title=doc['title'], source=doc['source'], time=doc['published'],
-                        length=len(text), pictures=sum(b['kind']=='image' for b in doc['blocks']),
+                        length=len(text), pictures=sum(1 for _ in photos(doc['blocks'])),
                         preview=bool(doc.get('preview')), lead=plain(text)[:116])
         except (OSError, ValueError, KeyError, TypeError, IndexError) as err:
             return {'url':row['url'],'error':str(err)[:120]}
@@ -254,7 +278,7 @@ def scaffold(folder, day, selected):
                     byline=doc.get('byline') or '',publisher=doc['source'],title=doc['title'],
                     summary='',reason='',section='B1' if doc['topic'] in ('科技','AI') else 'A2',
                     eventDate=doc['published'][:10],factors=[0,0,0,0])
-        images = [b['photo'] for b in doc['blocks'] if b.get('kind')=='image']
+        images = list(photos(doc['blocks']))
         if images:
             item['pictures'] = [dict(caption=p.get('caption',''),credit=p.get('credit',''),
                                 width=p.get('width',0),height=p.get('height',0),locator=f'正文第{n}图')
@@ -275,6 +299,7 @@ def main():
     cli.add_argument('--extra',type=Path,help='Reviewed source URLs and metadata as a JSON array')
     cli.add_argument('--pages',type=Path,help='Public AIHOT article HTML saved by the editor')
     cli.add_argument('--apply',action='store_true',help='Write the checked featured snapshot in this checkout')
+    cli.add_argument('--watch-feed', action='store_true',help='Compare live hot and selected lists during the check')
     args = cli.parse_args()
     now = datetime.now(BEIJING)
     if args.cutoff and (not args.cutoff.tzinfo or args.cutoff > now):
@@ -296,6 +321,10 @@ def main():
         if latest != cutoff.date().isoformat():
             raise ValueError(f'今日尚未合刊，最近一期为 {latest}')
         check_release(DATA,latest,archive_only=True)
+        if args.watch_feed:
+            from cloud_features import probe
+            if probe():
+                raise SystemExit(2)
     else:
         collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None)
 

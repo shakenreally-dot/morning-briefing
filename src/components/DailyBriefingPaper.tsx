@@ -43,6 +43,13 @@ function followLink(e: MouseEvent<HTMLAnchorElement>, action: () => void) {
   action();
 }
 
+/** Keep two short, balanced Chinese headline clauses together at a natural pause. */
+function LeadTitle({ title }: { title: string }) {
+  const pair = title.match(/^([^，。！？]{6,10}，)([^，。！？]{6,11})$/u);
+  if (!pair) return title;
+  return <><span className="min-[360px]:inline-block max-w-full">{pair[1]}</span><wbr /><span className="min-[360px]:inline-block max-w-full">{pair[2]}</span></>;
+}
+
 function StoryRowMeta({
   story,
   read,
@@ -210,7 +217,7 @@ export function DailyBriefingPaper({
                     onClick={(e) => followLink(e, () => onOpenStory(lead, issue.id))}
                     className="wb-stretched-link transition-colors hover:text-[var(--accent-coral-deep)]"
                   >
-                    {lead.title}
+                    <LeadTitle title={lead.title} />
                   </a>
                 </h2>
 

@@ -77,7 +77,10 @@ def verify_article(story, article):
     if article.get('translationByline') and not public_translation:
         if not article.get('originalBodyBlocks') or [b.get('kind') for b in original] != [b.get('kind') for b in blocks]:
             raise ValueError(f'{sid} 缺少原文对照或译文段落不完整')
+        from cloud_media import photos
         for src, zh in zip(original,blocks):
+            if list(photos(src)) != list(photos(zh)):
+                raise ValueError(f'{sid} 译文没有保留对应段落的来源配图')
             if (len(re.findall('[a-zA-Z]+',src.get('text',''))) >= 9 and src['kind'] in ('paragraph','quote')
                     and not re.search(r'[\u3400-\u9fff]',zh.get('text',''))):
                 raise ValueError(f'{sid} 有整段英文尚未翻译')
@@ -119,14 +122,16 @@ def check_edition_payload(edition, articles, public):
                 raise ValueError(f'{sid} 封面来源、说明或详情图不一致')
             covers.add(cover['src'])
             images.add(image_file(public, cover['src']))
+        from cloud_media import photos
         for block in article['bodyBlocks']:
-            if block.get('kind') == 'image':
-                photo = block['photo']
-                if not photo.get('credit') or not good_url(photo.get('sourceUrl')) or not good_url(photo.get('imageUrl')):
-                    raise ValueError(f'{sid} 缺少正文图片署名或原图出处')
-                images.add(image_file(public, photo.get('src')))
-                if not cover:
-                    raise ValueError(f'{sid} 原文有图，请为卡片选择合适刊图')
+            if block.get('kind') == 'image' and not block.get('photo'):
+                raise ValueError(f'{sid} 正文图片为空')
+        for photo in photos(article['bodyBlocks']):
+            if not photo.get('credit') or not good_url(photo.get('sourceUrl')) or not good_url(photo.get('imageUrl')):
+                raise ValueError(f'{sid} 缺少正文图片署名或原图出处')
+            images.add(image_file(public, photo.get('src')))
+            if not cover:
+                raise ValueError(f'{sid} 原文有图，请为卡片选择合适刊图')
     if len(covers) < MIN_COVERS:
         raise ValueError(f'封面不足 {MIN_COVERS} 张，请补采图文报道')
     return {'date': edition['date'], 'front': len(front), 'full': len(fingerprints),
@@ -185,8 +190,7 @@ def check_release(data: Path, day: str, *, archive_only=False):
                 raise ValueError(f'{key} 时间轴与阅读版本不一致')
         from cloud_media import photos
         for photo in photos(article):
-            if photo.get('src','').startswith('./media/'):
-                image_file(data.parent,photo['src'])
+            image_file(data.parent,photo.get('src'))
     if not archive_only:
         for key,primary in choices.items():
             if not re.fullmatch(r'aihot-[a-zA-Z0-9_-]+',key):
