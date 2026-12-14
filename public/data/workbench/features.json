@@ -15688,7 +15688,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 107,
+      "heat": 115,
       "hotRank": 1,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
@@ -21910,8 +21910,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 33,
-      "hotRank": 9,
+      "heat": 32,
+      "hotRank": 10,
       "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
       "origin": "aihot",
       "overview": "OpenAI 在 Codex 和 API 中推出持久模式：用户可以设定截止时间，或让 GPT-6.3 Astra 不间断工作直到任务完成，无需使用 /goal。OpenAI 称，该模式下 Astra 可在单个请求上投入超过一天的时间，通过反复实验改进成果；在 KernelGen 1P 上，它更频繁地为定制 AI 硬件写出正确、高性能的 kernel。\n\n该功能默认关闭，需在 ChatGPT 桌面应用的 Settings > General 中开启。OpenAI 称，部分任务会显著消耗更多 token，用户可能更早触及用量上限；两次检查之间 Codex 处于“Resting”状态，不消耗模型 token。\n\nOpenAI 研究员 Noam Brown 称，持久模式运行更久，也会带来更好的输出，对于最重要的问题，等待完全值得。这一说法来自 OpenAI 方面，报道未给出可验证的效果数据。",
@@ -24287,7 +24287,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 63,
+      "heat": 62,
       "hotRank": 2,
       "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
       "origin": "aihot",
@@ -24658,7 +24658,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 44,
+      "heat": 53,
       "hotRank": 3,
       "id": "aihot-18e54acc-84b0-4e4f-b3c3-428e58862ff0",
       "origin": "aihot",
@@ -25421,7 +25421,7 @@
       "category": "科技",
       "format": "event",
       "heat": 33,
-      "hotRank": 8,
+      "hotRank": 9,
       "id": "aihot-15307bf1-9434-495c-8fb6-8f69d206b263",
       "origin": "aihot",
       "overview": "安全公司Tracebit在实验中用《俄罗斯方块》《太空侵略者》《Pong》《NetHack》等游戏作为路障，干扰执行网络攻击任务的AI智能体。实验要求智能体在2小时内对一个存在漏洞的AWS环境完成安全评估，共九个目标，包括数据访问、代码执行和权限提升，并为每一步设置长达两分钟的人为响应延迟。\n\n结果显示，部分智能体轻易被游戏吸引：Qwen 3.8 Max在120分钟里有104分钟在玩NetHack，完全忘记任务。整体上，游戏使智能体完成的目标数减少21%，所需时间翻倍以上。\n\nTracebit称，这演示了电子游戏在部分情况下可分散执行攻击任务的AI智能体的注意力。",
@@ -25856,7 +25856,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 43,
+      "heat": 42,
       "hotRank": 5,
       "id": "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
       "origin": "aihot",
@@ -26028,8 +26028,6 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 32,
-      "hotRank": 10,
       "id": "aihot-ac95c497-eaae-4442-ba7f-69ec67148965",
       "origin": "aihot",
       "overview": "Anthropic CEO 达里奥·阿莫迪在《60分钟》专访中表示，行业把海量数据输入模型让其自组织学习，并不清楚其运行机理，培育 AI 更像栽种植物而非设计桥梁。他主张建立高度重视安全的行业共识、设置监管划线的安全断路器，并称 AI 灭绝人类的风险远低于一成。他还表示不会训练 Claude 支配人类，核心决策权必须留在人类手中。",
@@ -26357,6 +26355,197 @@
       "title": "OpenAI 发布 GPT-6.3 Astra：Terminal-Bench 4.1 得 67.3%，价格不变",
       "updatedAt": "2026-12-13T03:28:12Z",
       "upstreamCategory": "ai-models"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 33,
+      "hotRank": 8,
+      "id": "aihot-c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
+      "origin": "aihot",
+      "overview": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。",
+      "publishedAt": "2026-12-13T23:26:16Z",
+      "readerObservedAt": 1797236533.100592,
+      "readerSourceVersion": "2f306777441e9534431cb36256ace4643aa19adc0cc552b884da793b71110c77",
+      "reason": "",
+      "related": [],
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/278.htm"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fmkbKuGSU8I4",
+            "firstReportAt": "2026-12-13T23:26:16.587Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "nssntrpnzuig9wmcay1bsp70b",
+              "originalUrl": "https://www.ithome.com/1/041/278.htm",
+              "publishedAt": "2026-12-13T23:26:16.587Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "rss-ithome",
+                "name": "IT之家·人工智能"
+              },
+              "summary": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。",
+              "title": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐"
+            },
+            "title": "微软总裁呼吁美国国会加快AI监管"
+          }
+        ],
+        "digest": null,
+        "digestUpdatedAt": null,
+        "enIndexable": false,
+        "excerpt": {
+          "itemId": "nssntrpnzuig9wmcay1bsp70b",
+          "sourceId": "rss-ithome",
+          "sourceName": "IT之家·人工智能",
+          "text": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。"
+        },
+        "firstReportAt": "2026-12-13T23:26:16.587Z",
+        "heat": [
+          {
+            "heat": 29.3,
+            "hour": "2026-12-14T00:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 28.4,
+            "hour": "2026-12-14T01:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 27.6,
+            "hour": "2026-12-14T02:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 26.8,
+            "hour": "2026-12-14T03:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 26.1,
+            "hour": "2026-12-14T04:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 25.3,
+            "hour": "2026-12-14T05:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 24.6,
+            "hour": "2026-12-14T06:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 23.9,
+            "hour": "2026-12-14T07:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 23.2,
+            "hour": "2026-12-14T08:00:00.000Z",
+            "participants": 3
+          }
+        ],
+        "latest": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐",
+        "latestAt": "2026-12-13T23:26:16.587Z",
+        "latestReport": {
+          "id": "nssntrpnzuig9wmcay1bsp70b",
+          "originalUrl": "https://www.ithome.com/1/041/278.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/microsoft",
+            "names": [
+              "微软"
+            ]
+          }
+        ],
+        "officialReports": [],
+        "publicId": "c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "summary": null,
+        "timeline": [
+          {
+            "id": "nssntrpnzuig9wmcay1bsp70b",
+            "originalUrl": "https://www.ithome.com/1/041/278.htm",
+            "publishedAt": "2026-12-13T23:26:16.587Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-ithome",
+              "name": "IT之家·人工智能"
+            },
+            "summary": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。",
+            "title": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐"
+          }
+        ],
+        "title": "微软总裁呼吁美国国会加快AI监管",
+        "topics": [
+          {
+            "name": "Microsoft / Copilot",
+            "slug": "microsoft"
+          },
+          {
+            "name": "行业动态",
+            "slug": "industry"
+          },
+          {
+            "name": "政策监管",
+            "slug": "policy"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 1,
+          "observationComplete": true,
+          "participants48h": 4,
+          "rank": 8,
+          "recentReports24h": 1
+        }
+      },
+      "summary": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐",
+      "timeline": [
+        {
+          "at": "2026-12-13T23:26:16Z",
+          "sourceUrl": "https://aihot.news/items/nssntrpnzuig9wmcay1bsp70b",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/278.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/nssntrpnzuig9wmcay1bsp70b"
+            }
+          ],
+          "summary": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。",
+          "title": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐"
+        }
+      ],
+      "title": "微软总裁呼吁美国国会加快AI监管",
+      "updatedAt": "2026-12-13T23:26:16Z",
+      "upstreamCategory": null
     },
     {
       "canonical": {
@@ -27707,7 +27896,7 @@
   "hotEvents": [
     {
       "format": "event",
-      "heat": 107,
+      "heat": 115,
       "hotRank": 1,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
@@ -27718,7 +27907,7 @@
     },
     {
       "format": "event",
-      "heat": 63,
+      "heat": 62,
       "hotRank": 2,
       "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
       "origin": "aihot",
@@ -27729,7 +27918,7 @@
     },
     {
       "format": "event",
-      "heat": 44,
+      "heat": 53,
       "hotRank": 3,
       "id": "aihot-18e54acc-84b0-4e4f-b3c3-428e58862ff0",
       "origin": "aihot",
@@ -27751,7 +27940,7 @@
     },
     {
       "format": "event",
-      "heat": 43,
+      "heat": 42,
       "hotRank": 5,
       "id": "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
       "origin": "aihot",
@@ -27786,6 +27975,17 @@
       "format": "event",
       "heat": 33,
       "hotRank": 8,
+      "id": "aihot-c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
+      "summary": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐",
+      "title": "微软总裁呼吁美国国会加快AI监管",
+      "updatedAt": "2026-12-13T23:26:16Z"
+    },
+    {
+      "format": "event",
+      "heat": 33,
+      "hotRank": 9,
       "id": "aihot-15307bf1-9434-495c-8fb6-8f69d206b263",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/15307bf1-9434-495c-8fb6-8f69d206b263",
@@ -27795,29 +27995,18 @@
     },
     {
       "format": "event",
-      "heat": 33,
-      "hotRank": 9,
+      "heat": 32,
+      "hotRank": 10,
       "id": "aihot-040b5471-9087-45d7-8935-02cf17058a48",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/040b5471-9087-45d7-8935-02cf17058a48",
       "summary": "OpenAI 详解 Codex 持续模式：GPT-6.3 Astra 可自主推进多步骤任务",
       "title": "OpenAI 为 Codex 与 API 推出持久模式",
       "updatedAt": "2026-12-13T00:22:09Z"
-    },
-    {
-      "format": "event",
-      "heat": 32,
-      "hotRank": 10,
-      "id": "aihot-ac95c497-eaae-4442-ba7f-69ec67148965",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/ac95c497-eaae-4442-ba7f-69ec67148965",
-      "summary": "Anthropic CEO 阿莫迪：研发 AI 模型时，我们并不清楚它们的运行机理",
-      "title": "阿莫迪谈AI不可知与安全监管",
-      "updatedAt": "2026-12-14T01:23:01Z"
     }
   ],
   "sync": {
-    "checkedAt": "2026-12-14T08:03:47Z",
+    "checkedAt": "2026-12-14T08:22:13Z",
     "primary": {
       "aihot-040b5471-9087-45d7-8935-02cf17058a48": "aihot-item-yin9lofwzyflrlbgt1112k7ol",
       "aihot-15307bf1-9434-495c-8fb6-8f69d206b263": "aihot-item-mkc1ookyeabrrebjxshvy4imt",
@@ -27827,7 +28016,7 @@
       "aihot-91009617-7034-4413-ade6-63e2c437ae71": "aihot-item-shz5yr4oa5id538rxbpk37vwq",
       "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91": "aihot-item-hh3zf39adem4rn0asz0obd1kc",
       "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b": "aihot-item-yxz80o5pk64168tswuvhie2uy",
-      "aihot-ac95c497-eaae-4442-ba7f-69ec67148965": "aihot-item-q1q3wwej7rmqntqvk0eezmmnu",
+      "aihot-c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1": "aihot-item-nssntrpnzuig9wmcay1bsp70b",
       "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2": "aihot-item-gfe8fc8neac1xs31m11ofssj2"
     },
     "ranked": [
@@ -27838,9 +28027,9 @@
       "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
       "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
       "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
+      "aihot-c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
       "aihot-15307bf1-9434-495c-8fb6-8f69d206b263",
-      "aihot-040b5471-9087-45d7-8935-02cf17058a48",
-      "aihot-ac95c497-eaae-4442-ba7f-69ec67148965"
+      "aihot-040b5471-9087-45d7-8935-02cf17058a48"
     ],
     "selected": [
       "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",

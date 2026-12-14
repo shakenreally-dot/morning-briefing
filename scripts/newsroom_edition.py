@@ -12,9 +12,9 @@ import re
 
 
 from cloud_desk import WORK, key
-from cloud_media import payload
+from cloud_media import payload, photos
 from daily_reading import write_json, good_url
-from edition_quality import check_edition_payload, digest, visible_text
+from edition_quality import check_edition_payload, digest, visible_text, verify_article, image_file
 from editorial_archive import check_edition, rank_reviewed_edition
 from event_topics import article_id
 from news_desk import front_page_ids
@@ -97,16 +97,21 @@ def prepare(entry, doc, day, prior, public):
                 block.update(replacement)
             elif replacement is not None or block['kind'] not in ('image','video','audio','code'):
                 raise ValueError(f'{sid} 译文缺段')
-    images = [i for i,b in enumerate(original) if b['kind']=='image']
+    images = list(photos(original))
+    translated_images = list(photos(blocks))
     photo_info = entry.get('pictures',[])
     if len(images) != len(photo_info):
         raise ValueError(f'{sid} 需复核全部正文配图')
+    def image_refs(block):
+        return [p.get('imageUrl') or p.get('url') or p.get('src') for p in photos(block)]
+    if any(image_refs(src)!=image_refs(zh) for src,zh in zip(original,blocks)):
+        raise ValueError(f'{sid} 译文不得丢失、移动或替换段落内的图片')
     covers = []
-    for pos,info in zip(images,photo_info):
-        source_photo_block = original[pos]['photo']
-        photo = picture(source_photo_block.get('imageUrl') or source_photo_block['src'],link,info,public)
-        for group in (original,blocks):
-            group[pos]['photo'] = photo
+    for src,rendered,info in zip(images,translated_images,photo_info):
+        photo = picture(src.get('imageUrl') or src.get('url') or src.get('src'),link,info,public)
+        for node in (src,rendered):
+            node.clear()
+            node.update(photo)
         covers.append(photo)
     if entry.get('hero'):
         hero = entry['hero']
@@ -169,8 +174,41 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
         return assemble(decisions, batch, day, folder, index, dates, old, prior, data, Path(staging), apply)
 
 
+def retain_reviewed(prior, day, data, staging, stories, articles, review):
+    """Recheck committed copies on amendments. A missing or teaser-only reader requires a replacement."""
+    missing = [sid for sid in prior if sid not in articles]
+    if not missing:
+        return
+    record = read_json(data/'workbench/reading'/f'{day}-revision.json',{}) or {}
+    if record.get('date') != day:
+        raise ValueError('原刊正文不可用，须补齐既有链接后再修订')
+    for sid in missing:
+        story = prior[sid]
+        reader = record.get('articles',{}).get(sid)
+        decision = story.get('editionReview') or {}
+        if not reader or decision.get('role') != 'front' or reader.get('sourceLinkOnly'):
+            raise ValueError(f'{sid} 原链接需补采，不能用导读续刊')
+        verify_article(story,reader)
+        pictures = list(photos(reader['bodyBlocks']))
+        if story.get('media'):
+            pictures.append(story['media'])
+        for photo in pictures:
+            path = image_file(data.parent,photo.get('src'))
+            target = staging/photo['src']
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists() and target.read_bytes() != path.read_bytes():
+                raise ValueError(f'{sid} 原刊与补刊图片不一致')
+            if not target.exists():
+                copyfile(path,target)
+        stories.append(story)
+        articles[sid] = reader
+        review[sid] = {k:v for k,v in decision.items() if k != 'score'}
+
+
 def assemble(decisions, batch, day, folder, index, dates, old, prior, data, staging, apply):
     stories, articles, review = [], {}, {}
+    if not decisions.get('stories'):
+        raise ValueError('没有待编审的新增或替换新闻，无须重新发布')
     valid_ids = {s['id'] for s in batch['candidates']}
     for item in decisions['stories']:
         if item['id'] not in valid_ids or not re.fullmatch('[a-f0-9]{16}',item['id']):
@@ -180,8 +218,7 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
                 not datetime.fromisoformat(batch['since']) <= datetime.fromisoformat(doc['published']) <= datetime.fromisoformat(batch['cutoff'])):
             raise ValueError('来源链接或发表时间与采集窗口不符')
         story,article,score = prepare(item,doc,day,prior,staging)
-        if item.get('retainPhoto') and story.get('media'):
-            from edition_quality import image_file
+        if item.get('retainPhoto') and story.get('media') and not (staging/story['media']['src']).exists():
             current = image_file(data.parent,story['media']['src'])
             staged = staging/story['media']['src']
             staged.parent.mkdir(parents=True,exist_ok=True)
@@ -191,8 +228,7 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
             raise ValueError('重复稿件')
         articles[sid],review[sid] = article,score
         stories.append(story)
-    if not prior.keys() <= articles.keys():
-        raise ValueError('修订不得令已刊链接失效')
+    retain_reviewed(prior,day,data,staging,stories,articles,review)
     number = old.get('issueNumber') or f"第 {max(int(re.search('[0-9]+',m['issueNumber'])[0]) for m in dates.values())+1:03d} 期"
     meta = dict(id=day,date=day,preview=False,since=batch['since'],cutoff=batch['cutoff'],
                 publish=old.get('publish') or batch['cutoff'],issueNumber=number,storyCount=len(stories))

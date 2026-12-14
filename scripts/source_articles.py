@@ -12,6 +12,7 @@ import re
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from newsroom_network import public_get
 from aihot_feed import (
     Element, ItemMarkup, aihot_item_path, attributed_details, detail_url, published_detail,
     table_block, visible_links, inline_of, INLINE_TAGS,
@@ -24,6 +25,10 @@ PUBLISHER_PARSER_VERSION = 3
 
 
 def fetch(url):
+    return public_get(lambda: _fetch_once(url))
+
+
+def _fetch_once(url):
     request = Request(url, headers={'User-Agent': 'MorningBriefing/1.0 (public article reader)',
                                     'Accept': 'text/html,application/json,application/xml;q=0.9,*/*;q=0.7'})
     request.add_header('Accept-Encoding', 'gzip')

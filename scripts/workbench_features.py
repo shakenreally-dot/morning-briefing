@@ -29,6 +29,7 @@ from aihot_feed import (
     detail_block_text, dots_editorial_mode, group_reports, homepage_marks, published_detail, stable_publication_metadata,
 )
 from aihot_route_data import published_route_data
+from newsroom_network import public_get
 from event_editor import match_story, story_sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -216,6 +217,8 @@ class AihotCache:
         self.path = path
         self.now = (now or datetime.now(timezone.utc)).timestamp()
         self.opener = opener
+        self.retry_delays = ()
+        self.network_log = []
         stored = read_json(path, {}) or {}
         self.state = stored if isinstance(stored, dict) else {}
         self.entries = self.state.setdefault("entries", {})
@@ -262,8 +265,10 @@ class AihotCache:
         if old.get("etag"):
             headers["If-None-Match"] = old["etag"]
         request = Request(AIHOT + route, headers=headers)
-        try:
-            with self.opener(request, timeout=15 if required else 5) as response:
+        path = urlsplit(route).path
+
+        def read():
+            with self.opener(request, timeout=15 if required else 7) as response:
                 raw = response.read(MAX_RESPONSE + 1)
                 if len(raw) > MAX_RESPONSE:
                     raise ValueError("response exceeds limit")
@@ -272,33 +277,44 @@ class AihotCache:
                         raw = inflated.read(MAX_RESPONSE + 1)
                 if len(raw) > MAX_RESPONSE:
                     raise ValueError("uncompressed response exceeds limit")
-                if decode is None:
-                    value = json.loads(raw)
-                    wanted = "story" if detail else "items"
-                    if not isinstance(value, dict) or not isinstance(value.get(wanted), dict if detail else list):
-                        raise ValueError("unexpected AIHOT response")
-                else:
-                    value = decode(raw)
-                self.fresh_reads.add(route)
-                control = response.headers.get("Cache-Control", "")
-                if "no-store" in control.lower():
-                    self.entries.pop(route, None)
-                else:
-                    self.entries[route] = {
-                        "payload": value, "etag": response.headers.get("ETag", ""),
-                        "verified": self.now, "checkAfter": self.now + self._interval(control),
-                        "contentObserved": self.now, "failures": 0,
-                    }
-                return value
+                return raw, response.headers
+
+        def retried(attempt, error):
+            self.network_log.append(dict(route=path, retry=attempt,
+                                         error=f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__))
+
+        try:
+            raw, headers = public_get(read, self.retry_delays if required else self.retry_delays[:1], on_retry=retried)
+            if decode is None:
+                value = json.loads(raw)
+                wanted = "story" if detail else "items"
+                if not isinstance(value, dict) or not isinstance(value.get(wanted), dict if detail else list):
+                    raise ValueError("unexpected AIHOT response")
+            else:
+                value = decode(raw)
+            self.fresh_reads.add(route)
+            control = headers.get("Cache-Control", "")
+            if "no-store" in control.lower():
+                self.entries.pop(route, None)
+            else:
+                self.entries[route] = {
+                    "payload": value, "etag": headers.get("ETag", ""),
+                    "verified": self.now, "checkAfter": self.now + self._interval(control),
+                    "contentObserved": self.now, "failures": 0,
+                }
+            return value
         except HTTPError as error:
             code = error.code
+            reason = f"HTTP {code}"
             if code == 304 and old.get("payload"):
                 control = error.headers.get("Cache-Control", "")
                 if "no-store" in control.lower():
                     self.entries.pop(route, None)
                 else:
                     old.update(verified=self.now, failures=0, checkAfter=self.now + self._interval(control))
+                    old.pop("lastError", None)
                 return old["payload"]
+            self.network_log.append(dict(route=path, error=reason))
             if (detail or decode is not None) and code in (404, 410):
                 self.entries[route] = {"gone": True, "verified": self.now, "checkAfter": self.now + 60}
                 self.messages.append(f"AIHOT 资源已下架或不可用（{code}）")
@@ -314,13 +330,15 @@ class AihotCache:
                 return None
             self.messages.append(f"AIHOT 暂时未能更新（HTTP {code}）")
         except (URLError, OSError, ValueError) as error:
-            path = urlsplit(route).path
             reason = type(error).__name__
+            if isinstance(error, URLError):
+                reason += ": " + type(error.reason).__name__
             if isinstance(error, ValueError):
                 reason += f": {str(error)[:140]}"
             self.messages.append(f"AIHOT 暂时未能更新 {path}（{reason}）")
+            self.network_log.append(dict(route=path, error=reason))
         tries = old.get("failures", 0) + 1
-        old.update(failures=tries, checkAfter=self.now + min(3600, 60 * 2 ** min(tries - 1, 6)))
+        old.update(failures=tries, lastError=reason, checkAfter=self.now + min(3600, 60 * 2 ** min(tries - 1, 6)))
         self.entries[route] = old
         return self._fallback(route, old, required=required)
 

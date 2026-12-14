@@ -1,0 +1,158 @@
+{
+  "id": "aihot-c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
+  "overview": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。",
+  "primaryArticleId": "aihot-item-nssntrpnzuig9wmcay1bsp70b",
+  "reports": [
+    {
+      "articleId": "aihot-item-nssntrpnzuig9wmcay1bsp70b",
+      "id": "nssntrpnzuig9wmcay1bsp70b",
+      "originalUrl": "https://www.ithome.com/1/041/278.htm",
+      "publishedAt": "2026-12-13T23:26:16.587Z",
+      "sourceName": "IT之家·人工智能",
+      "sourceUrl": "https://aihot.news/items/nssntrpnzuig9wmcay1bsp70b",
+      "summary": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。",
+      "title": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐"
+    }
+  ],
+  "sourceObservedAt": 1797236533.100592,
+  "sourceUrl": "https://aihot.news/story/c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
+  "storyDetail": {
+    "developments": [
+      {
+        "factId": "fmkbKuGSU8I4",
+        "firstReportAt": "2026-12-13T23:26:16.587Z",
+        "reportCount": 1,
+        "representative": {
+          "id": "nssntrpnzuig9wmcay1bsp70b",
+          "originalUrl": "https://www.ithome.com/1/041/278.htm",
+          "publishedAt": "2026-12-13T23:26:16.587Z",
+          "selected": false,
+          "source": {
+            "firstParty": false,
+            "id": "rss-ithome",
+            "name": "IT之家·人工智能"
+          },
+          "summary": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。",
+          "title": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐"
+        },
+        "title": "微软总裁呼吁美国国会加快AI监管"
+      }
+    ],
+    "digest": null,
+    "digestUpdatedAt": null,
+    "enIndexable": false,
+    "excerpt": {
+      "itemId": "nssntrpnzuig9wmcay1bsp70b",
+      "sourceId": "rss-ithome",
+      "sourceName": "IT之家·人工智能",
+      "text": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。"
+    },
+    "firstReportAt": "2026-12-13T23:26:16.587Z",
+    "heat": [
+      {
+        "heat": 29.3,
+        "hour": "2026-12-14T00:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 28.4,
+        "hour": "2026-12-14T01:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 27.6,
+        "hour": "2026-12-14T02:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 26.8,
+        "hour": "2026-12-14T03:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 26.1,
+        "hour": "2026-12-14T04:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 25.3,
+        "hour": "2026-12-14T05:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 24.6,
+        "hour": "2026-12-14T06:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.9,
+        "hour": "2026-12-14T07:00:00.000Z",
+        "participants": 3
+      },
+      {
+        "heat": 23.2,
+        "hour": "2026-12-14T08:00:00.000Z",
+        "participants": 3
+      }
+    ],
+    "latest": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐",
+    "latestAt": "2026-12-13T23:26:16.587Z",
+    "latestReport": {
+      "id": "nssntrpnzuig9wmcay1bsp70b",
+      "originalUrl": "https://www.ithome.com/1/041/278.htm"
+    },
+    "mentions": [
+      {
+        "href": "/topics/microsoft",
+        "names": [
+          "微软"
+        ]
+      }
+    ],
+    "officialReports": [],
+    "publicId": "c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
+    "related": [],
+    "reportCount": 1,
+    "sourceCount": 1,
+    "status": "active",
+    "summary": null,
+    "timeline": [
+      {
+        "id": "nssntrpnzuig9wmcay1bsp70b",
+        "originalUrl": "https://www.ithome.com/1/041/278.htm",
+        "publishedAt": "2026-12-13T23:26:16.587Z",
+        "selected": false,
+        "source": {
+          "firstParty": false,
+          "id": "rss-ithome",
+          "name": "IT之家·人工智能"
+        },
+        "summary": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。",
+        "title": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐"
+      }
+    ],
+    "title": "微软总裁呼吁美国国会加快AI监管",
+    "topics": [
+      {
+        "name": "Microsoft / Copilot",
+        "slug": "microsoft"
+      },
+      {
+        "name": "行业动态",
+        "slug": "industry"
+      },
+      {
+        "name": "政策监管",
+        "slug": "policy"
+      }
+    ],
+    "whyHot": {
+      "newParticipants6h": 1,
+      "observationComplete": true,
+      "participants48h": 4,
+      "rank": 8,
+      "recentReports24h": 1
+    }
+  },
+  "title": "微软总裁呼吁美国国会加快AI监管"
+}

@@ -21,6 +21,7 @@ from workbench_features import (
     AihotCache, atomic_json, build, discard_revoked_readers, restore_aihot_readers, stable_json, with_intraday,
 )
 from news_desk import front_page_ids
+from newsroom_network import public_get
 
 ARCHIVE = Path("public/data")
 PAGES = "https://shakenreally-dot.github.io/morning-briefing"
@@ -305,16 +306,18 @@ def fetch(site: str, path: str) -> bytes | None:
         f"{site.rstrip('/')}/{path}?publication_check={time.time_ns()}",
         headers={"Cache-Control": "no-cache", "User-Agent": "MorningBriefing/PublicationCheck"},
     )
-    try:
-        with urlopen(request, timeout=10) as response:
+    def read():
+        with urlopen(request, timeout=12) as response:
             if response.status != 200:
                 raise PublicationError(f"{path} HTTP {response.status}")
             return response.read()
+    try:
+        return public_get(read, (1, 3))
     except HTTPError as error:
         if error.code == 404:
             return None
         raise PublicationError(f"{path} HTTP {error.code}") from error
-    except (URLError, TimeoutError) as error:
+    except (URLError, OSError) as error:
         raise PublicationError(f"{path} 无法读取：{error}") from error
 
 
@@ -388,10 +391,14 @@ def verify_front_files(site: str, day: str) -> None:
     required = {desk/'feature-cards.json',desk/'event-index.json'}
     for key in sync['ranked']:
         required.add(desk/'events'/(key+'.json'))
-    for key in {*sync['selected'],*sync['primary'].values()}:
-        required.add(desk/'feature-details'/(key+'.json'))
-    reading = desk/'reading'/(day+'-revision.json')
     from cloud_media import photos
+    from edition_quality import image_file
+    for key in {*sync['selected'],*sync['primary'].values()}:
+        reader = desk/'feature-details'/(key+'.json')
+        required.add(reader)
+        for picture in photos(json.loads(reader.read_bytes())):
+            required.add(image_file(ARCHIVE.parent, picture.get('src')))
+    reading = desk/'reading'/(day+'-revision.json')
     for story in json.loads(reading.read_bytes())['articles'].values():
         for photo in [story.get('primaryMedia') or {},*photos(story.get('bodyBlocks',[]))]:
             if (photo.get('src') or '').startswith('./media/news/'):
