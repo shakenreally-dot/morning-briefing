@@ -15688,16 +15688,22 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 107,
+      "heat": 120,
       "hotRank": 1,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
       "overview": "OpenAI 发布新旗舰模型 GPT-6.3 Astra，面向编码、视觉设计和专业工程，即日起在 ChatGPT 和 Codex 中向 Plus、Pro、Business、Edu、Enterprise 用户推出，API 以 gpt-6.3-astra 提供。Plus、Pro、Business 的套餐用量提升至 GPT-6.2 Astra 的 3 倍；API 每百万 token 价格不变（输入 8 美元、缓存输入 0.40 美元、输出 40 美元），超过 272,000 输入 token 时整次请求按长上下文费率计费，且不支持 Realtime、Assistants 和微调。\n\nOpenAI 称 Astra 在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 和 Claude Fable 5.2，每任务成本约为 Fable 的十分之一。Arena 数据显示，Astra 在 Agent Arena Index 排第 2（前代第 13），估算 200 美元 ChatGPT Pro 订阅每月可用 2,650 个任务、前代为 982 个；但每任务 API 成本中位数上升 11%，从 3.60 美元升至 4.00 美元。Perplexity 已向 Max 和 Enterprise Max 订阅用户上线该模型。\n\n发布后流量激增，OpenAI 的 Tibo 称默认和快速档速度一度略降、API 未受影响，随后宣布速度已恢复。评测方面，Every 认为 Astra 比 6.2 更快、写代码更勤勉，三维建模和动画表现突出；Greg Brockman 转发评测称其在设计能力、速度和 token 效率上“无出其右”，并称其达到顶级放射科医生水平。",
       "publishedAt": "2026-12-11T19:13:38Z",
-      "readerObservedAt": 1797239851.646955,
-      "readerSourceVersion": "9d16615010c76a6833afb12010f24445dad77d72b826804e1e11009cd3d67939",
+      "readerObservedAt": 1797247400.572495,
+      "readerSourceVersion": "a143d293eff86a2a4b9ba4877e3e5bf68d0da8d2693142d7afb21912342bd4cf",
       "reason": "",
       "related": [
+        {
+          "id": "aihot-c470a895-3944-485c-b1f6-54a7b9f85728",
+          "reason": "AIHOT 相关事件",
+          "title": "Artificial Analysis 评测：GPT-6.3 Astra 智能指数第二、单任务成本约低 4 倍",
+          "url": "https://aihot.news/story/c470a895-3944-485c-b1f6-54a7b9f85728"
+        },
         {
           "id": "aihot-3137e9e9-d273-43bc-989d-504a03c7abb7",
           "reason": "AIHOT 相关事件",
@@ -15715,12 +15721,6 @@
           "reason": "AIHOT 相关事件",
           "title": "OpenAI 推出 GPT-6.3 Astra 并接入 Grok Build",
           "url": "https://aihot.news/story/5ceb4299-7448-4969-ba3e-fd08b45cd0c5"
-        },
-        {
-          "id": "aihot-c470a895-3944-485c-b1f6-54a7b9f85728",
-          "reason": "AIHOT 相关事件",
-          "title": "Artificial Analysis 评测：GPT-6.3 Astra 智能指数第二、单任务成本约低 4 倍",
-          "url": "https://aihot.news/story/c470a895-3944-485c-b1f6-54a7b9f85728"
         }
       ],
       "reportCount": 54,
@@ -16582,6 +16582,16 @@
             "heat": 107.6,
             "hour": "2026-12-14T09:00:00.000Z",
             "participants": 21
+          },
+          {
+            "heat": 106.4,
+            "hour": "2026-12-14T10:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 110.8,
+            "hour": "2026-12-14T11:00:00.000Z",
+            "participants": 21
           }
         ],
         "latest": "Simon Willison 实测 GPT-6.3 Astra 的视频与 3D 建模能力",
@@ -16652,6 +16662,11 @@
         "publicId": "efef26d9-76ad-48e2-970d-ed4dd1b520d2",
         "related": [
           {
+            "publicId": "c470a895-3944-485c-b1f6-54a7b9f85728",
+            "relation": "related",
+            "title": "Artificial Analysis 评测：GPT-6.3 Astra 智能指数第二、单任务成本约低 4 倍"
+          },
+          {
             "publicId": "3137e9e9-d273-43bc-989d-504a03c7abb7",
             "relation": "related",
             "title": "OpenAI发布GPT-6.3 Astra旗舰模型"
@@ -16665,11 +16680,6 @@
             "publicId": "5ceb4299-7448-4969-ba3e-fd08b45cd0c5",
             "relation": "related",
             "title": "OpenAI 推出 GPT-6.3 Astra 并接入 Grok Build"
-          },
-          {
-            "publicId": "c470a895-3944-485c-b1f6-54a7b9f85728",
-            "relation": "related",
-            "title": "Artificial Analysis 评测：GPT-6.3 Astra 智能指数第二、单任务成本约低 4 倍"
           }
         ],
         "reportCount": 54,
@@ -17404,9 +17414,9 @@
           }
         ],
         "whyHot": {
-          "newParticipants6h": 2,
+          "newParticipants6h": 1,
           "observationComplete": true,
-          "participants48h": 21,
+          "participants48h": 22,
           "rank": 1,
           "recentReports24h": 1
         }
@@ -23449,8 +23459,6 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 38,
-      "hotRank": 8,
       "id": "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
       "origin": "aihot",
       "overview": "MiniMax 宣布，M Plan 订阅套餐在自有模型之外正式支持自部署的 DeepSeek-V4.1-Flash，面向 M Plan 全档位开放。用户可在 MiniMax Code 的模型选择器中直接选用，无需配置 API Key；也可在开放平台获取 M Plan 订阅 Key，通过 Anthropic / OpenAI 兼容接口接入 Claude Code、Cursor 等 Agent 工具，共享同一份 M Plan 额度。\n\n价格方面，MiniMax 称该模型的 API 价格与 DeepSeek 官方刊例价完全一致，并 100% 对齐峰谷分时定价；IT之家报道还提到，M Plan 在此基础上额外提供数倍用量倍率。\n\nMiniMax 在发布中称，Token 成本可降低 72%，但这一数字来自其自身宣传，报道未给出测算依据。",
@@ -23821,8 +23829,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 40,
-      "hotRank": 6,
+      "heat": 37,
+      "hotRank": 8,
       "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
       "origin": "aihot",
       "overview": "猎豹移动CEO傅盛发文分享上手GPT-6.3的体验：让它做网页版《王者荣耀》只用了5分钟，五个英雄可选、5V5人机对战、小地图、摇杆、三个技能、防御塔和击杀播报等基本战斗系统齐全，英雄立绘、地图和技能图标也由模型自带图片能力绘制。他称已全面换成GPT-6.3使用，接下来会认真测一轮并继续完善这个游戏。",
@@ -24307,7 +24315,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 61,
+      "heat": 57,
       "hotRank": 2,
       "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
       "origin": "aihot",
@@ -24678,7 +24686,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 52,
+      "heat": 49,
       "hotRank": 3,
       "id": "aihot-18e54acc-84b0-4e4f-b3c3-428e58862ff0",
       "origin": "aihot",
@@ -25109,8 +25117,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 42,
-      "hotRank": 4,
+      "heat": 39,
+      "hotRank": 5,
       "id": "aihot-91009617-7034-4413-ade6-63e2c437ae71",
       "origin": "aihot",
       "overview": "数学家陶哲轩在接受物理学家布莱恩·格林采访时称，人类正处于一场认知领域“哥白尼式革命”的开端：几千年来人类一直认为自身智力是智力宇宙的中心，而如今“我们有了一个由 AI 组成的星球”，AI 模型正让人类智能“退位”。他称未来可能出现此前从未认识到的智力活动类型。\n\n陶哲轩本月在美国国会作证时表示，数学领域的瓶颈已从解决问题转为理解 AI 生成的解决方案。上述判断均为陶哲轩本人的说法。",
@@ -25874,8 +25882,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 41,
-      "hotRank": 5,
+      "heat": 39,
+      "hotRank": 6,
       "id": "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
       "origin": "aihot",
       "overview": "多位开发者报告谷歌 Antigravity AI 编程工具存在磁盘过度写入问题，原因是后台任务日志只要内容变化就重写整个文件。有监测显示该工具 10 分钟内写入量达 1.01 TB，约每秒 1.69 GB，进程累计写入约 210 TB；Linux 命令行工具也被独立复现。谷歌尚未公开确认针对该日志记录问题的修复方案。",
@@ -26381,8 +26389,6 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 32,
-      "hotRank": 10,
       "id": "aihot-c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
       "origin": "aihot",
       "overview": "微软总裁布拉德·史密斯呼吁即将上任的美国国会加快人工智能监管步伐，建立法律护栏，让公众相信AI可以成为向善的力量。他称网络攻击激增与AI风险叠加正形成“完美风暴”，强调华盛顿现在就该行动，并称2027年新一届国会就职是继续推进的契机。",
@@ -26572,8 +26578,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 39,
-      "hotRank": 7,
+      "heat": 36,
+      "hotRank": 10,
       "id": "aihot-c60d0a39-d4c5-4cd6-b6b2-f26e3d3afc07",
       "origin": "aihot",
       "overview": "阿里云公告称，百炼平台将于北京时间 2026 年 12 月 18 日 00:00:00 起调整 DeepSeek 系列模型的闲忙时计费时段，扩大闲时优惠覆盖范围以对齐原厂策略。",
@@ -26729,8 +26735,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 36,
-      "hotRank": 9,
+      "heat": 44,
+      "hotRank": 4,
       "id": "aihot-4af4de4c-8769-42f7-a419-f19f12eb6c2c",
       "origin": "aihot",
       "overview": "腾讯公司公关总监张军宣布，CodeBuddy 正式更名为 WorkBuddy Code，并计划明日同步推出 5.0 全新版本。新版本将带来更稳定的长任务执行、更灵活的人机协作、更完善的自动化验证能力，以及全新升级的 AI 研发工作台。CodeBuddy 是腾讯云 2024 年 5 月 22 日对外开放的 AI 代码助手，有插件、IDE、CLI 三种形态。",
@@ -26891,6 +26897,643 @@
       "title": "腾讯 CodeBuddy 更名为 WorkBuddy Code",
       "updatedAt": "2026-12-14T05:15:48Z",
       "upstreamCategory": null
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/a34a5a2b-b627-4bde-9035-b5dbab314a7f"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 38,
+      "hotRank": 7,
+      "id": "aihot-a34a5a2b-b627-4bde-9035-b5dbab314a7f",
+      "origin": "aihot",
+      "overview": "豆包工作今日上线全新模型 Seed 2.2 Preview，相较上一代增加音频输入，多模态理解能力进一步增强。官方称其在游戏开发、Code to Video 和 3D 建模等专业工作 Agent 能力上进步显著。今天起在豆包工作内使用该模型可享限时优惠，按 0.05x 倍率消耗豆包订阅额度。",
+      "publishedAt": "2026-12-14T10:02:26Z",
+      "readerObservedAt": 1797247400.572495,
+      "readerSourceVersion": "65330011781b871ce87adc7472c1ba8d549cfb300a8b68a5b555859332c84385",
+      "reason": "",
+      "related": [],
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/a34a5a2b-b627-4bde-9035-b5dbab314a7f",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/a34a5a2b-b627-4bde-9035-b5dbab314a7f"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/678.htm"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fogqF00W3OzQ",
+            "firstReportAt": "2026-12-14T10:02:26.637Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "ichyfjqhuzbhp9fj8o5q90u16",
+              "originalUrl": "https://www.ithome.com/1/041/678.htm",
+              "publishedAt": "2026-12-14T10:02:26.637Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "rss-ithome",
+                "name": "IT之家·人工智能"
+              },
+              "summary": "豆包工作今日上线全新模型 Seed 2.2 Preview，相较上一代增加音频输入，多模态理解能力进一步增强。官方称其在游戏开发、Code to Video 和 3D 建模等专业工作 Agent 能力上进步显著。今天起在豆包工作内使用该模型可享限时优惠，按 0.05x 倍率消耗豆包订阅额度。",
+              "title": "豆包工作上线 Seed 2.2 Preview 模型，新增音频输入"
+            },
+            "title": "豆包工作上线 Seed 2.2 Preview 模型"
+          }
+        ],
+        "digest": null,
+        "digestUpdatedAt": null,
+        "enIndexable": false,
+        "excerpt": {
+          "itemId": "ichyfjqhuzbhp9fj8o5q90u16",
+          "sourceId": "rss-ithome",
+          "sourceName": "IT之家·人工智能",
+          "text": "豆包工作今日上线全新模型 Seed 2.2 Preview，相较上一代增加音频输入，多模态理解能力进一步增强。官方称其在游戏开发、Code to Video 和 3D 建模等专业工作 Agent 能力上进步显著。今天起在豆包工作内使用该模型可享限时优惠，按 0.05x 倍率消耗豆包订阅额度。"
+        },
+        "firstReportAt": "2026-12-14T10:02:26.637Z",
+        "heat": [
+          {
+            "heat": 38.4,
+            "hour": "2026-12-14T11:00:00.000Z",
+            "participants": 4
+          }
+        ],
+        "latest": "豆包工作上线 Seed 2.2 Preview 模型，新增音频输入",
+        "latestAt": "2026-12-14T10:02:26.637Z",
+        "latestReport": {
+          "id": "ichyfjqhuzbhp9fj8o5q90u16",
+          "originalUrl": "https://www.ithome.com/1/041/678.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/bytedance",
+            "names": [
+              "豆包"
+            ]
+          },
+          {
+            "href": "/topics/agent",
+            "names": [
+              "Agent"
+            ]
+          }
+        ],
+        "officialReports": [],
+        "publicId": "a34a5a2b-b627-4bde-9035-b5dbab314a7f",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "summary": null,
+        "timeline": [
+          {
+            "id": "ichyfjqhuzbhp9fj8o5q90u16",
+            "originalUrl": "https://www.ithome.com/1/041/678.htm",
+            "publishedAt": "2026-12-14T10:02:26.637Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-ithome",
+              "name": "IT之家·人工智能"
+            },
+            "summary": "豆包工作今日上线全新模型 Seed 2.2 Preview，相较上一代增加音频输入，多模态理解能力进一步增强。官方称其在游戏开发、Code to Video 和 3D 建模等专业工作 Agent 能力上进步显著。今天起在豆包工作内使用该模型可享限时优惠，按 0.05x 倍率消耗豆包订阅额度。",
+            "title": "豆包工作上线 Seed 2.2 Preview 模型，新增音频输入"
+          }
+        ],
+        "title": "豆包工作上线 Seed 2.2 Preview 模型",
+        "topics": [
+          {
+            "name": "Agent 智能体",
+            "slug": "agent"
+          },
+          {
+            "name": "多模态",
+            "slug": "multimodal"
+          },
+          {
+            "name": "模型发布",
+            "slug": "model-releases"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 4,
+          "observationComplete": true,
+          "participants48h": 4,
+          "rank": 7,
+          "recentReports24h": 1
+        }
+      },
+      "summary": "豆包工作上线 Seed 2.2 Preview 模型，新增音频输入",
+      "timeline": [
+        {
+          "at": "2026-12-14T10:02:26Z",
+          "sourceUrl": "https://aihot.news/items/ichyfjqhuzbhp9fj8o5q90u16",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/678.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ichyfjqhuzbhp9fj8o5q90u16"
+            }
+          ],
+          "summary": "豆包工作今日上线全新模型 Seed 2.2 Preview，相较上一代增加音频输入，多模态理解能力进一步增强。官方称其在游戏开发、Code to Video 和 3D 建模等专业工作 Agent 能力上进步显著。今天起在豆包工作内使用该模型可享限时优惠，按 0.05x 倍率消耗豆包订阅额度。",
+          "title": "豆包工作上线 Seed 2.2 Preview 模型，新增音频输入"
+        }
+      ],
+      "title": "豆包工作上线 Seed 2.2 Preview 模型",
+      "updatedAt": "2026-12-14T10:02:26Z",
+      "upstreamCategory": null
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/e04900a9-4ec0-4aa5-9f4e-75940812a6fe"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 37,
+      "hotRank": 9,
+      "id": "aihot-e04900a9-4ec0-4aa5-9f4e-75940812a6fe",
+      "origin": "aihot",
+      "overview": "谷歌 Gemini API 更新日志宣布，自 2027 年 1 月 12 日起，Gemini 4 全系模型（Neon、Carbon、Hydrogen、Argon 四档）的缓存写入按所在服务档位基础输入价的 1.25 倍计费；缓存读取价格不变，仍为基础输入价的 0.05 倍折扣。\n\n作为配套，提示缓存默认最小 TTL 为 5 分钟，这 5 分钟内的重复请求按读取缓存价格计费。用户也可选择关闭缓存写入，按基础输入价 1 倍计费，官方说明了提前退出的方式。\n\n据 IT之家报道，该政策主要影响 Gemini 4 及以后模型的 API 调用；Gemini 3 及更早模型保持原条款，Batch API 任务暂免写入费并继续使用免费隐式缓存，Google Antigravity 中的 Gemini 调用另有计费规则，不受影响。",
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "readerObservedAt": 1797247400.572495,
+      "readerSourceVersion": "416f9b5f74b06187b9d57b37a11b45530291a09de166bea5e08f89b8d17dc053",
+      "reason": "",
+      "related": [],
+      "reportCount": 2,
+      "sourceCount": 2,
+      "sourceUrl": "https://aihot.news/story/e04900a9-4ec0-4aa5-9f4e-75940812a6fe",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/e04900a9-4ec0-4aa5-9f4e-75940812a6fe"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/645.htm"
+        },
+        {
+          "name": "Gemini API：更新日志（网页）",
+          "url": "https://ai.google.dev/gemini-api/docs/changelog#12-11-2026"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fSeMbSCbDIbA",
+            "firstReportAt": "2026-12-11T00:00:00.000Z",
+            "reportCount": 2,
+            "representative": {
+              "id": "ga8r07d28dtydqpo9kyt6qgzj",
+              "originalUrl": "https://ai.google.dev/gemini-api/docs/changelog#12-11-2026",
+              "publishedAt": "2026-12-11T00:00:00.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": true,
+                "id": "web-gemini-api-changelog",
+                "name": "Gemini API：更新日志"
+              },
+              "summary": "Gemini API 更新日志宣布，自 2027 年 1 月 12 日起，所有 Gemini 4 模型的缓存写入按所在服务层级基础输入价格的 1.25 倍计费。作为交换，提示缓存默认最小 TTL 为 5 分钟，对应 0.05x 的 95% 读取折扣，官方同时说明了提前退出的方式。",
+              "title": "Gemini 4 提示缓存明年 1 月起调整计费与 TTL"
+            },
+            "title": "Gemini 4 提示缓存将调整计费与 TTL"
+          }
+        ],
+        "digest": "谷歌 Gemini API 更新日志宣布，自 2027 年 1 月 12 日起，Gemini 4 全系模型（Neon、Carbon、Hydrogen、Argon 四档）的缓存写入按所在服务档位基础输入价的 1.25 倍计费；缓存读取价格不变，仍为基础输入价的 0.05 倍折扣。\n\n作为配套，提示缓存默认最小 TTL 为 5 分钟，这 5 分钟内的重复请求按读取缓存价格计费。用户也可选择关闭缓存写入，按基础输入价 1 倍计费，官方说明了提前退出的方式。\n\n据 IT之家报道，该政策主要影响 Gemini 4 及以后模型的 API 调用；Gemini 3 及更早模型保持原条款，Batch API 任务暂免写入费并继续使用免费隐式缓存，Google Antigravity 中的 Gemini 调用另有计费规则，不受影响。",
+        "digestInline": [
+          {
+            "text": "谷歌 Gemini API 更新日志宣布，自 2027 年 1 月 12 日起，Gemini 4 全系模型（Neon、Carbon、Hydrogen、Argon 四档）的缓存写入按所在服务档位基础输入价的 1.25 倍计费；缓存读取价格不变，仍为基础输入价的 0.05 倍折扣。\n\n作为配套，提示缓存默认最小 TTL 为 5 分钟，这 5 分钟内的重复请求按读取缓存价格计费。用户也可选择关闭缓存写入，按基础输入价 1 倍计费，官方说明了提前退出的方式。\n\n据 IT之家报道，该政策主要影响 Gemini 4 及以后模型的 API 调用；Gemini 3 及更早模型保持原条款，Batch API 任务暂免写入费并继续使用免费隐式缓存，Google Antigravity 中的 "
+          },
+          {
+            "children": [
+              {
+                "text": "Gemini"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/google"
+          },
+          {
+            "text": " 调用另有计费规则，不受影响。"
+          }
+        ],
+        "digestUpdatedAt": "2026-12-14T10:12:49.083Z",
+        "enIndexable": true,
+        "excerpt": null,
+        "firstReportAt": "2026-12-11T00:00:00.000Z",
+        "heat": [
+          {
+            "heat": 6.7,
+            "hour": "2026-12-11T14:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 6.5,
+            "hour": "2026-12-11T15:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 6.3,
+            "hour": "2026-12-11T16:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 6.1,
+            "hour": "2026-12-11T17:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.9,
+            "hour": "2026-12-11T18:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.8,
+            "hour": "2026-12-11T19:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.6,
+            "hour": "2026-12-11T20:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.5,
+            "hour": "2026-12-11T21:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.3,
+            "hour": "2026-12-11T22:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.1,
+            "hour": "2026-12-11T23:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5,
+            "hour": "2026-12-12T00:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.9,
+            "hour": "2026-12-12T01:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.7,
+            "hour": "2026-12-12T02:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.6,
+            "hour": "2026-12-12T03:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.5,
+            "hour": "2026-12-12T04:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.3,
+            "hour": "2026-12-12T05:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.2,
+            "hour": "2026-12-12T06:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.1,
+            "hour": "2026-12-12T07:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4,
+            "hour": "2026-12-12T08:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.9,
+            "hour": "2026-12-12T09:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.7,
+            "hour": "2026-12-12T10:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.6,
+            "hour": "2026-12-12T11:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.5,
+            "hour": "2026-12-12T12:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.4,
+            "hour": "2026-12-12T13:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.3,
+            "hour": "2026-12-12T14:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.2,
+            "hour": "2026-12-12T15:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.1,
+            "hour": "2026-12-12T16:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.1,
+            "hour": "2026-12-12T17:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3,
+            "hour": "2026-12-12T18:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.9,
+            "hour": "2026-12-12T19:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.8,
+            "hour": "2026-12-12T20:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.7,
+            "hour": "2026-12-12T21:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.6,
+            "hour": "2026-12-12T22:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.6,
+            "hour": "2026-12-12T23:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 9.7,
+            "hour": "2026-12-14T06:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 9.4,
+            "hour": "2026-12-14T07:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 9.2,
+            "hour": "2026-12-14T08:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 8.9,
+            "hour": "2026-12-14T09:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 38.3,
+            "hour": "2026-12-14T10:00:00.000Z",
+            "participants": 4
+          },
+          {
+            "heat": 37.2,
+            "hour": "2026-12-14T11:00:00.000Z",
+            "participants": 4
+          }
+        ],
+        "latest": "谷歌Gemini 4缓存写入明年1月12日起涨价至基础输入价1.25倍",
+        "latestAt": "2026-12-14T09:27:12.447Z",
+        "latestReport": {
+          "id": "pwgr5suwhw1oq83l7w1wbwxyl",
+          "originalUrl": "https://www.ithome.com/1/041/645.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/google",
+            "names": [
+              "谷歌",
+              "Gemini",
+              "Google"
+            ]
+          }
+        ],
+        "officialReports": [
+          {
+            "id": "ga8r07d28dtydqpo9kyt6qgzj",
+            "originalUrl": "https://ai.google.dev/gemini-api/docs/changelog#12-11-2026",
+            "publishedAt": "2026-12-11T00:00:00.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": true,
+              "id": "web-gemini-api-changelog",
+              "name": "Gemini API：更新日志"
+            },
+            "summary": "Gemini API 更新日志宣布，自 2027 年 1 月 12 日起，所有 Gemini 4 模型的缓存写入按所在服务层级基础输入价格的 1.25 倍计费。作为交换，提示缓存默认最小 TTL 为 5 分钟，对应 0.05x 的 95% 读取折扣，官方同时说明了提前退出的方式。",
+            "title": "Gemini 4 提示缓存明年 1 月起调整计费与 TTL"
+          }
+        ],
+        "publicId": "e04900a9-4ec0-4aa5-9f4e-75940812a6fe",
+        "related": [],
+        "reportCount": 2,
+        "sourceCount": 2,
+        "status": "active",
+        "summary": null,
+        "timeline": [
+          {
+            "id": "pwgr5suwhw1oq83l7w1wbwxyl",
+            "originalUrl": "https://www.ithome.com/1/041/645.htm",
+            "publishedAt": "2026-12-14T09:27:12.447Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-ithome",
+              "name": "IT之家·人工智能"
+            },
+            "summary": "2027年1月12日起，Gemini 4全系模型（Neon、Carbon、Hydrogen、Argon四档）的缓存写入按基础输入价的1.25倍计费，缓存读取仍维持0.05倍折扣。",
+            "title": "谷歌Gemini 4缓存写入明年1月12日起涨价至基础输入价1.25倍"
+          },
+          {
+            "id": "ga8r07d28dtydqpo9kyt6qgzj",
+            "originalUrl": "https://ai.google.dev/gemini-api/docs/changelog#12-11-2026",
+            "publishedAt": "2026-12-11T00:00:00.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": true,
+              "id": "web-gemini-api-changelog",
+              "name": "Gemini API：更新日志"
+            },
+            "summary": "Gemini API 更新日志宣布，自 2027 年 1 月 12 日起，所有 Gemini 4 模型的缓存写入按所在服务层级基础输入价格的 1.25 倍计费。作为交换，提示缓存默认最小 TTL 为 5 分钟，对应 0.05x 的 95% 读取折扣，官方同时说明了提前退出的方式。",
+            "title": "Gemini 4 提示缓存明年 1 月起调整计费与 TTL"
+          }
+        ],
+        "title": "Gemini 4 缓存写入明年起涨价至 1.25 倍",
+        "topics": [
+          {
+            "name": "Google / Gemini",
+            "slug": "google"
+          },
+          {
+            "name": "部署工程",
+            "slug": "engineering"
+          },
+          {
+            "name": "产品更新",
+            "slug": "product-updates"
+          },
+          {
+            "name": "行业动态",
+            "slug": "industry"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 3,
+          "observationComplete": true,
+          "participants48h": 4,
+          "rank": 9,
+          "recentReports24h": 1
+        }
+      },
+      "summary": "谷歌Gemini 4缓存写入明年1月12日起涨价至基础输入价1.25倍",
+      "timeline": [
+        {
+          "at": "2026-12-11T00:00:00Z",
+          "sourceUrl": "https://aihot.news/items/ga8r07d28dtydqpo9kyt6qgzj",
+          "sources": [
+            {
+              "name": "Gemini API：更新日志（网页）",
+              "url": "https://ai.google.dev/gemini-api/docs/changelog#12-11-2026"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ga8r07d28dtydqpo9kyt6qgzj"
+            }
+          ],
+          "summary": "Gemini API 更新日志宣布，自 2027 年 1 月 12 日起，所有 Gemini 4 模型的缓存写入按所在服务层级基础输入价格的 1.25 倍计费。作为交换，提示缓存默认最小 TTL 为 5 分钟，对应 0.05x 的 95% 读取折扣，官方同时说明了提前退出的方式。",
+          "title": "Gemini 4 提示缓存明年 1 月起调整计费与 TTL"
+        },
+        {
+          "at": "2026-12-14T09:27:12Z",
+          "sourceUrl": "https://aihot.news/items/pwgr5suwhw1oq83l7w1wbwxyl",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/645.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/pwgr5suwhw1oq83l7w1wbwxyl"
+            }
+          ],
+          "summary": "2027年1月12日起，Gemini 4全系模型（Neon、Carbon、Hydrogen、Argon四档）的缓存写入按基础输入价的1.25倍计费，缓存读取仍维持0.05倍折扣。",
+          "title": "谷歌Gemini 4缓存写入明年1月12日起涨价至基础输入价1.25倍"
+        }
+      ],
+      "title": "Gemini 4 缓存写入明年起涨价至 1.25 倍",
+      "updatedAt": "2026-12-14T10:12:49Z",
+      "upstreamCategory": null
+    },
+    {
+      "canonical": {
+        "date": "2026-12-14",
+        "id": "af8b0b54693e8925",
+        "kind": "update"
+      },
+      "category": "时政",
+      "exactTime": true,
+      "format": "article",
+      "id": "briefing-article-af8b0b54693e8925",
+      "intraday": true,
+      "media": {
+        "alt": "12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+        "aspect": "landscape",
+        "caption": "12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+        "captionReviewed": true,
+        "credit": "新华社记者 刘克英 摄",
+        "editorialValue": {
+          "information": 2,
+          "placement": "large",
+          "quality": 2,
+          "reason": "现场救援安置实图",
+          "relevance": 2
+        },
+        "height": 683,
+        "imageUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_2ed081d60b8943a4a9892e7c5a26e498.JPG",
+        "kind": "photo",
+        "rightsLabel": "新华社既有来源协议授权",
+        "rightsLocator": "原文图注：新华社记者 刘克英 摄",
+        "rightsUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+        "sourceLocator": "原文图注：12月14日，在甘肃省会宁县柳家岔村村委会西边空地，救援人员搭建帐篷并搬运救援物资（无人机照片）。",
+        "sourceUrl": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html",
+        "src": "./media/news/a836ca2e34811baa1746f85c.jpg",
+        "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/20261214ec6fea54c94e4e829dcead238d1471a6_2ed081d60b8943a4a9892e7c5a26e498.JPG",
+        "width": 1024
+      },
+      "newsValue": 5,
+      "origin": "briefing",
+      "publishedAt": "2026-12-14T07:29:36Z",
+      "region": "国内",
+      "sources": [
+        {
+          "angle": "15:29:36 原稿，正文与三张配图",
+          "name": "新华社",
+          "publishedAt": "2026-12-14T07:29:36Z",
+          "url": "https://www.news.cn/politics/20261214/ec6fea54c94e4e829dcead238d1471a6/c.html"
+        },
+        {
+          "angle": "国家地震灾害与自然灾害救助二级响应通报",
+          "name": "应急管理部",
+          "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742579.shtml"
+        },
+        {
+          "angle": "15:45 发稿，统计截至 14:00",
+          "name": "应急管理部",
+          "url": "https://www.mem.gov.cn/xw/yjglbgzdt/202612/t20261214_742619.shtml"
+        },
+        {
+          "angle": "1.4 亿元救灾资金拨付公告",
+          "name": "财政部、应急管理部",
+          "url": "https://zyhj.mof.gov.cn/gzdt/202612/t20261214_4006450.htm"
+        }
+      ],
+      "summary": "会宁5.8级地震后，国家地震灾害应急响应和国家自然灾害救助应急响应均提升至二级。财政部与应急管理部紧急拨付1.4亿元。截至14时，消防救援队伍已营救99人、疏散538人。新华社在震中记录了帐篷搭建和伤员转运。",
+      "timeBasis": "published",
+      "timelineAt": "2026-12-14T07:29:36Z",
+      "title": "会宁地震国家应急响应升至二级，救援队伍已营救99人",
+      "updatedAt": "2026-12-14T07:29:36Z"
     },
     {
       "canonical": {
@@ -28241,7 +28884,7 @@
   "hotEvents": [
     {
       "format": "event",
-      "heat": 107,
+      "heat": 120,
       "hotRank": 1,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
@@ -28252,7 +28895,7 @@
     },
     {
       "format": "event",
-      "heat": 61,
+      "heat": 57,
       "hotRank": 2,
       "id": "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
       "origin": "aihot",
@@ -28263,7 +28906,7 @@
     },
     {
       "format": "event",
-      "heat": 52,
+      "heat": 49,
       "hotRank": 3,
       "id": "aihot-18e54acc-84b0-4e4f-b3c3-428e58862ff0",
       "origin": "aihot",
@@ -28274,63 +28917,8 @@
     },
     {
       "format": "event",
-      "heat": 42,
+      "heat": 44,
       "hotRank": 4,
-      "id": "aihot-91009617-7034-4413-ade6-63e2c437ae71",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/91009617-7034-4413-ade6-63e2c437ae71",
-      "summary": "陶哲轩：AI 带来认知哥白尼革命",
-      "title": "陶哲轩称AI引发认知革命，人类智能不再居中",
-      "updatedAt": "2026-12-14T07:00:32Z"
-    },
-    {
-      "format": "event",
-      "heat": 41,
-      "hotRank": 5,
-      "id": "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
-      "summary": "谷歌 Antigravity AI 编程工具被曝成“硬盘杀手”：10 分钟狂写 1TB",
-      "title": "谷歌Antigravity被曝磁盘过度写入",
-      "updatedAt": "2026-12-14T03:05:45Z"
-    },
-    {
-      "format": "event",
-      "heat": 40,
-      "hotRank": 6,
-      "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b",
-      "summary": "傅盛用GPT-6.3五分钟做出网页版《王者荣耀》，称已全面换用",
-      "title": "傅盛分享用GPT-6.3做网页版王者荣耀体验",
-      "updatedAt": "2026-12-13T07:06:11Z"
-    },
-    {
-      "format": "event",
-      "heat": 39,
-      "hotRank": 7,
-      "id": "aihot-c60d0a39-d4c5-4cd6-b6b2-f26e3d3afc07",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/c60d0a39-d4c5-4cd6-b6b2-f26e3d3afc07",
-      "summary": "阿里云百炼将调整 DeepSeek 模型闲时计费时段，对齐原厂策略",
-      "title": "阿里云百炼调整DeepSeek模型闲时计费时段",
-      "updatedAt": "2026-12-14T07:55:40Z"
-    },
-    {
-      "format": "event",
-      "heat": 38,
-      "hotRank": 8,
-      "id": "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/3e5bd73f-696c-416f-a62a-3b81635c1b23",
-      "summary": "MiniMax M Plan 订阅上线 DeepSeek Flash 模型",
-      "title": "MiniMax M Plan 订阅接入 DeepSeek Flash",
-      "updatedAt": "2026-12-13T09:01:18Z"
-    },
-    {
-      "format": "event",
-      "heat": 36,
-      "hotRank": 9,
       "id": "aihot-4af4de4c-8769-42f7-a419-f19f12eb6c2c",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/4af4de4c-8769-42f7-a419-f19f12eb6c2c",
@@ -28340,41 +28928,96 @@
     },
     {
       "format": "event",
-      "heat": 32,
-      "hotRank": 10,
-      "id": "aihot-c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
+      "heat": 39,
+      "hotRank": 5,
+      "id": "aihot-91009617-7034-4413-ade6-63e2c437ae71",
       "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1",
-      "summary": "微软总裁史密斯呼吁美国国会加快人工智能监管步伐",
-      "title": "微软总裁呼吁美国国会加快AI监管",
-      "updatedAt": "2026-12-13T23:26:16Z"
+      "sourceUrl": "https://aihot.news/story/91009617-7034-4413-ade6-63e2c437ae71",
+      "summary": "陶哲轩：AI 带来认知哥白尼革命",
+      "title": "陶哲轩称AI引发认知革命，人类智能不再居中",
+      "updatedAt": "2026-12-14T07:00:32Z"
+    },
+    {
+      "format": "event",
+      "heat": 39,
+      "hotRank": 6,
+      "id": "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
+      "summary": "谷歌 Antigravity AI 编程工具被曝成“硬盘杀手”：10 分钟狂写 1TB",
+      "title": "谷歌Antigravity被曝磁盘过度写入",
+      "updatedAt": "2026-12-14T03:05:45Z"
+    },
+    {
+      "format": "event",
+      "heat": 38,
+      "hotRank": 7,
+      "id": "aihot-a34a5a2b-b627-4bde-9035-b5dbab314a7f",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/a34a5a2b-b627-4bde-9035-b5dbab314a7f",
+      "summary": "豆包工作上线 Seed 2.2 Preview 模型，新增音频输入",
+      "title": "豆包工作上线 Seed 2.2 Preview 模型",
+      "updatedAt": "2026-12-14T10:02:26Z"
+    },
+    {
+      "format": "event",
+      "heat": 37,
+      "hotRank": 8,
+      "id": "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/a37c0d97-d948-4a59-a117-8f75b3d38c7b",
+      "summary": "傅盛用GPT-6.3五分钟做出网页版《王者荣耀》，称已全面换用",
+      "title": "傅盛分享用GPT-6.3做网页版王者荣耀体验",
+      "updatedAt": "2026-12-13T07:06:11Z"
+    },
+    {
+      "format": "event",
+      "heat": 37,
+      "hotRank": 9,
+      "id": "aihot-e04900a9-4ec0-4aa5-9f4e-75940812a6fe",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/e04900a9-4ec0-4aa5-9f4e-75940812a6fe",
+      "summary": "谷歌Gemini 4缓存写入明年1月12日起涨价至基础输入价1.25倍",
+      "title": "Gemini 4 缓存写入明年起涨价至 1.25 倍",
+      "updatedAt": "2026-12-14T10:12:49Z"
+    },
+    {
+      "format": "event",
+      "heat": 36,
+      "hotRank": 10,
+      "id": "aihot-c60d0a39-d4c5-4cd6-b6b2-f26e3d3afc07",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/c60d0a39-d4c5-4cd6-b6b2-f26e3d3afc07",
+      "summary": "阿里云百炼将调整 DeepSeek 模型闲时计费时段，对齐原厂策略",
+      "title": "阿里云百炼调整DeepSeek模型闲时计费时段",
+      "updatedAt": "2026-12-14T07:55:40Z"
     }
   ],
   "sync": {
-    "checkedAt": "2026-12-14T09:17:31Z",
+    "checkedAt": "2026-12-14T11:23:20Z",
     "primary": {
       "aihot-18e54acc-84b0-4e4f-b3c3-428e58862ff0": "aihot-item-gl6t4460xpl6ntve84aqiyz98",
       "aihot-306ee482-e54c-4938-b0b1-0506a87580d8": "aihot-item-x0elp4jpmq1w5lgk4dchajgeh",
-      "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23": "aihot-item-l7pxyzlqc1vmk1o5cg1k28726",
       "aihot-4af4de4c-8769-42f7-a419-f19f12eb6c2c": "aihot-item-tyo6bc3zyf86yb1542maq64kf",
       "aihot-91009617-7034-4413-ade6-63e2c437ae71": "aihot-item-shz5yr4oa5id538rxbpk37vwq",
       "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91": "aihot-item-hh3zf39adem4rn0asz0obd1kc",
+      "aihot-a34a5a2b-b627-4bde-9035-b5dbab314a7f": "aihot-item-ichyfjqhuzbhp9fj8o5q90u16",
       "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b": "aihot-item-yxz80o5pk64168tswuvhie2uy",
-      "aihot-c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1": "aihot-item-nssntrpnzuig9wmcay1bsp70b",
       "aihot-c60d0a39-d4c5-4cd6-b6b2-f26e3d3afc07": "aihot-item-b81qqy6wsi0k4x0urymovv2co",
+      "aihot-e04900a9-4ec0-4aa5-9f4e-75940812a6fe": "aihot-item-pwgr5suwhw1oq83l7w1wbwxyl",
       "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2": "aihot-item-omdd7n1xsp0qi35qgnikjyhml"
     },
     "ranked": [
       "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "aihot-306ee482-e54c-4938-b0b1-0506a87580d8",
       "aihot-18e54acc-84b0-4e4f-b3c3-428e58862ff0",
+      "aihot-4af4de4c-8769-42f7-a419-f19f12eb6c2c",
       "aihot-91009617-7034-4413-ade6-63e2c437ae71",
       "aihot-9693dd5c-25fa-4e5e-9fac-94c43bd86e91",
+      "aihot-a34a5a2b-b627-4bde-9035-b5dbab314a7f",
       "aihot-a37c0d97-d948-4a59-a117-8f75b3d38c7b",
-      "aihot-c60d0a39-d4c5-4cd6-b6b2-f26e3d3afc07",
-      "aihot-3e5bd73f-696c-416f-a62a-3b81635c1b23",
-      "aihot-4af4de4c-8769-42f7-a419-f19f12eb6c2c",
-      "aihot-c10ce10c-85c1-4927-ae86-9c8f0cc6f3f1"
+      "aihot-e04900a9-4ec0-4aa5-9f4e-75940812a6fe",
+      "aihot-c60d0a39-d4c5-4cd6-b6b2-f26e3d3afc07"
     ],
     "selected": [
       "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
@@ -28387,5 +29030,5 @@
       "aihot-item-qmkkrlr6gnhhqguil1f68dxbd"
     ]
   },
-  "updatedAt": "2026-12-14T08:09:36Z"
+  "updatedAt": "2026-12-14T10:12:49Z"
 }
