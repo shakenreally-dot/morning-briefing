@@ -48,12 +48,13 @@ def visible_text(blocks):
                    for b in blocks if b.get('kind') in {'paragraph', 'quote', 'list'}).strip()
 
 
-def verify_article(story, article):
+def verify_article(story, article, *, update=False):
     sid = story['id']
     authority = story['authority']['url']
     blocks = article.get('bodyBlocks') or []
     if not (story.get('useEditionReader') and article.get('editionLocalBody') is True
             and article.get('fullTextStatus') == 'complete' and not article.get('sourceLinkOnly')
+            and not article.get('readerWithdrawn')
             and article.get('rightsReviewed') is True and article.get('bodyType') == 'licensed'
             and article.get('sourceUrl') == article.get('originalUrl') == authority
             and article.get('bodyLanguage') in ('zh', 'zh-CN') and valid_article(article)):
@@ -67,9 +68,13 @@ def verify_article(story, article):
             or not good_url(signed.get('sourcePage'))):
         raise ValueError(f'{sid} 正文与核验记录或文末不符')
     compact = lambda s: re.sub(r'\W+', '', s)
+    # Some original picture reports have a short dispatch, multiple credited images and video.
+    illustrated_update = (update and len(text) >= 120 and
+                          len({b['photo'].get('src') for b in blocks
+                               if b.get('kind')=='image' and b.get('photo')}) >= 2)
     if (compact(text) in (compact(story['summary']), compact(article['guide']))
             or not re.search(r'[\u3400-\u9fff]', text)
-            or (len(text) < 200 and not (len(text) >= 40 and any(
+            or (len(text) < 200 and not illustrated_update and not (len(text) >= 40 and any(
                 b.get('kind') == 'table' and len(b.get('rows', [])) >= 2 for b in blocks)))):
         raise ValueError(f'{sid} 疑似导读、单句或空正文')
     public_translation = (article.get('upstreamTranslation') == signed['sourcePage'] and
@@ -89,6 +94,30 @@ def verify_article(story, article):
             for s in article['aihotPage'].get('sections', [])):
         raise ValueError(f'{sid} AIHOT 阅读入口没有呈现已核验的正文')
     return digest(compact(text))
+
+
+def verify_photos(story, article, public, covers, images, *, lead=False):
+    sid = story['id']
+    cover = story.get('media')
+    if lead and not cover:
+        raise ValueError('头条需要可用的来源配图')
+    if cover:
+        if (not source_photo(story, cover) or article.get('primaryMedia') != cover
+                or not cover.get('rightsLabel') or not good_url(cover.get('rightsUrl'))
+                or (cover.get('editorialValue') or {}).get('placement') not in {'small', 'large'}):
+            raise ValueError(f'{sid} 封面来源、说明或详情图不一致')
+        covers.add(cover['src'])
+        images.add(image_file(public, cover['src']))
+    from cloud_media import photos
+    for block in article['bodyBlocks']:
+        if block.get('kind') == 'image' and not block.get('photo'):
+            raise ValueError(f'{sid} 正文图片为空')
+    for photo in photos(article['bodyBlocks']):
+        if not photo.get('credit') or not good_url(photo.get('sourceUrl')) or not good_url(photo.get('imageUrl')):
+            raise ValueError(f'{sid} 缺少正文图片署名或原图出处')
+        images.add(image_file(public, photo.get('src')))
+        if not cover:
+            raise ValueError(f'{sid} 原文有图，请为卡片选择合适刊图')
 
 
 def check_edition_payload(edition, articles, public):
@@ -112,30 +141,34 @@ def check_edition_payload(edition, articles, public):
         fingerprints.add(fingerprint)
         urls.add(key)
         identities.add(event)
-        cover = story.get('media')
-        if rank == 1 and not cover:
-            raise ValueError('头条需要可用的来源配图')
-        if cover:
-            if (not source_photo(story, cover) or article.get('primaryMedia') != cover
-                    or not cover.get('rightsLabel') or not good_url(cover.get('rightsUrl'))
-                    or (cover.get('editorialValue') or {}).get('placement') not in {'small', 'large'}):
-                raise ValueError(f'{sid} 封面来源、说明或详情图不一致')
-            covers.add(cover['src'])
-            images.add(image_file(public, cover['src']))
-        from cloud_media import photos
-        for block in article['bodyBlocks']:
-            if block.get('kind') == 'image' and not block.get('photo'):
-                raise ValueError(f'{sid} 正文图片为空')
-        for photo in photos(article['bodyBlocks']):
-            if not photo.get('credit') or not good_url(photo.get('sourceUrl')) or not good_url(photo.get('imageUrl')):
-                raise ValueError(f'{sid} 缺少正文图片署名或原图出处')
-            images.add(image_file(public, photo.get('src')))
-            if not cover:
-                raise ValueError(f'{sid} 原文有图，请为卡片选择合适刊图')
+        verify_photos(story, article, public, covers, images, lead=rank==1)
     if len(covers) < MIN_COVERS:
         raise ValueError(f'封面不足 {MIN_COVERS} 张，请补采图文报道')
     return {'date': edition['date'], 'front': len(front), 'full': len(fingerprints),
             'illustrated': len(covers), 'images': len(images)}
+
+
+def check_updates(edition, updates, articles, public):
+    day = edition['date']
+    if updates.get('date') != day:
+        raise ValueError('盘中稿件与刊期不一致')
+    ids = {s['id'] for s in edition['events']}
+    urls = {url_key(s['authority']['url']) for s in edition['events'] if s.get('authority',{}).get('url')}
+    seen, covers, images = set(),set(),set()
+    for story in updates.get('events',[]):
+        sid = story['id']
+        url = url_key(story['authority']['url'])
+        if (sid in ids or url in urls or not story.get('exact_time')
+                or len(story.get('summary','').strip()) < 40 or sid not in articles):
+            raise ValueError(f'{sid} 盘中稿重复或缺少原稿、时间或重点')
+        fingerprint = verify_article(story, articles[sid],update=True)
+        if fingerprint in seen:
+            raise ValueError(f'{sid} 盘中稿正文重复')
+        ids.add(sid)
+        urls.add(url)
+        seen.add(fingerprint)
+        verify_photos(story, articles[sid],public,covers,images)
+    return {'updates':len(seen),'updateImages':len(images)}
 
 
 def check_release(data: Path, day: str, *, archive_only=False):
@@ -146,6 +179,15 @@ def check_release(data: Path, day: str, *, archive_only=False):
     if edition['date'] != day or reading['date'] != day:
         raise ValueError('当期刊号与正文归档不匹配')
     result = check_edition_payload(edition, reading['articles'], data.parent)
+    updates = {}
+    merged = {}
+    if (data/'updates'/f'{day}.json').is_file():
+        updates = load(f'updates/{day}.json')
+        base = load(f'workbench/reading/{day}.json')
+        if base.get('date')!=day:
+            raise ValueError('盘中阅读稿日期不符')
+        merged = {**base['articles'],**reading['articles']}
+        result.update(check_updates(edition,updates,merged,data.parent))
     raw = load('workbench/features.json')
     if archive_only:
         from source_articles import archive_load
@@ -192,6 +234,20 @@ def check_release(data: Path, day: str, *, archive_only=False):
         for photo in photos(article):
             image_file(data.parent,photo.get('src'))
     if not archive_only:
+        for story in updates.get('events',[]):
+            sid = story['id']
+            key = 'briefing-article-'+sid
+            card = index.get(key)
+            if not card:
+                continue  # A verified update can be below the featured score threshold.
+            ref = {'date':day,'id':sid,'kind':'update'}
+            if (not card.get('hasReaderFile') or card.get('fullTextStatus')!='complete'
+                    or card.get('canonical')!=ref or not card.get('intraday')):
+                raise ValueError(f'{sid} 精选时间轴未直达盘中全文')
+            reader = load(f'workbench/feature-details/{key}.json')
+            if (reader.get('originalUrl')!=story['authority']['url']
+                    or reader.get('bodyBlocks')!=merged[sid]['bodyBlocks']):
+                raise ValueError(f'{sid} 盘中发布时间轴与实际正文不符')
         for key,primary in choices.items():
             if not re.fullmatch(r'aihot-[a-zA-Z0-9_-]+',key):
                 raise ValueError('无效的热点链接')

@@ -398,8 +398,28 @@ def verify_front_files(site: str, day: str) -> None:
         required.add(reader)
         for picture in photos(json.loads(reader.read_bytes())):
             required.add(image_file(ARCHIVE.parent, picture.get('src')))
-    reading = desk/'reading'/(day+'-revision.json')
-    for story in json.loads(reading.read_bytes())['articles'].values():
+    # The frontend merges the base and the revision. Intraday copy may be in the base only.
+    stories = {}
+    for name in (day+'.json',day+'-revision.json'):
+        reading = desk/'reading'/name
+        if reading.is_file():
+            required.add(reading)
+            stories.update(json.loads(reading.read_bytes())['articles'])
+    for card in json.loads((desk/'feature-cards.json').read_bytes())['events']:
+        ref = card.get('canonical') or {}
+        if card.get('intraday') and ref.get('date')==day and card.get('hasReaderFile'):
+            from feature_readers import SAFE_ID
+            key = card['id']
+            if not SAFE_ID.fullmatch(key):
+                raise PublicationError('无效的盘中阅读入口')
+            required.add(desk/'feature-details'/(key+'.json'))
+            topic = desk/'events'/(key+'.json')
+            if topic.is_file():
+                required.add(topic)
+                primary = json.loads(topic.read_bytes()).get('primaryArticleId')
+                if primary and SAFE_ID.fullmatch(primary):
+                    required.add(desk/'feature-details'/(primary+'.json'))
+    for story in stories.values():
         for photo in [story.get('primaryMedia') or {},*photos(story.get('bodyBlocks',[]))]:
             if (photo.get('src') or '').startswith('./media/news/'):
                 required.add(ARCHIVE.parent/photo['src'])

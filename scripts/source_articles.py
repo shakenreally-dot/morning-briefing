@@ -83,6 +83,15 @@ def blocks_for(node, url):
             or classes.intersection({'article-tags', 'in-article-games'}) or 'hidden' in node.attrs or node.attrs.get('aria-hidden') == 'true'
             or any(re.search(r'(^|[-_])(share-buttons|newsletter|related-posts|social-share|ad-container|paywall|comments-section)([-_]|$)', c) for c in classes)):
         return
+    if 'pageVideo' in classes and urlsplit(url).hostname=='www.news.cn':
+        src = asset(node,'video_src')
+        if re.fullmatch(r'https://vodpub\d*\.v\.news\.cn/[\w./-]+\.mp4',src,re.I):
+            block = {'kind':'video','url':src,'sourceUrl':url,'embed':False,'text':'新华社原站视频'}
+            poster = asset(node,'poster')
+            if poster and urlsplit(poster).netloc==urlsplit(src).netloc and poster.startswith('https://'):
+                block['poster'] = poster
+            yield block
+        return
     if 'video_iframe' in classes and urlsplit(url).hostname=='mp.weixin.qq.com':
         public_player = detail_url(asset(node,'data-src'),url)
         if urlsplit(public_player).hostname=='mp.weixin.qq.com':
@@ -205,7 +214,7 @@ def blocks_for(node, url):
         def visit(child):
             if isinstance(child,str):
                 pending.append(child)
-            elif child.tag in {'img','iframe','video','audio','figure','table','ul','ol'} or 'video_iframe' in (child.attrs.get('class') or '').split():
+            elif child.tag in {'img','iframe','video','audio','figure','table','ul','ol'} or {'video_iframe','pageVideo'}.intersection((child.attrs.get('class') or '').split()):
                 yield from emit()
                 yield from blocks_for(child,url)
             elif child.tag in {'script','style','noscript','button','svg','template'}:
@@ -223,7 +232,7 @@ def blocks_for(node, url):
         return
     pending = []
     for child in node.children:
-        if isinstance(child,str) or (child.tag in INLINE_TAGS|{'span','br'} and 'video_iframe' not in (child.attrs.get('class') or '').split() and
+        if isinstance(child,str) or (child.tag in INLINE_TAGS|{'span','br'} and not {'video_iframe','pageVideo'}.intersection((child.attrs.get('class') or '').split()) and
                                      not any(n.tag in {'img','iframe','video','audio','table','figure','ol','ul','div','p'} for n in child.walk())):
             pending.append(child)
         else:

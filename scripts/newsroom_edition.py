@@ -35,6 +35,9 @@ def picture(url, origin, info, public):
     raw,local = payload(url,trusted=True)
     if not info.get('locator') or any(type(info.get(k))!=int or info[k]<1 for k in ('width','height')):
         raise ValueError('需核对图像尺寸和原文位置')
+    from review_media import image_size
+    if (info['width'],info['height']) != image_size(raw):
+        raise ValueError('填写的原图尺寸与来源文件不一致，请复核审稿模板')
     path = public / local
     if not path.is_file() or path.read_bytes() != raw:
         path.parent.mkdir(parents=True,exist_ok=True)

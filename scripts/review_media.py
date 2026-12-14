@@ -1,0 +1,110 @@
+"""Prepare factual image metadata for a short list, leaving publication decisions to the editor."""
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import cloud_media
+from edition_quality import image_type
+
+
+def image_size(raw):
+    """Read encoded dimensions without modifying or re-encoding the original file."""
+    kind = image_type(raw)
+    def number(offset, size, endian='big'):
+        if offset < 0 or len(raw) < offset + size:
+            raise ValueError('图片头截断')
+        return int.from_bytes(raw[offset:offset+size], endian)
+    width = height = 0
+    if kind == 'png' and raw[12:16] == b'IHDR':
+        width, height = number(16,4), number(20,4)
+    elif kind == 'gif':
+        width, height = number(6,2,'little'), number(8,2,'little')
+    elif kind == 'webp':
+        if raw[12:16] == b'VP8X':
+            width, height = 1+number(24,3,'little'), 1+number(27,3,'little')
+        elif raw[12:16] == b'VP8L' and raw[20:21] == b'\x2f':
+            bits = number(21,4,'little')
+            width, height = 1+(bits & 16383), 1+((bits >> 14) & 16383)
+        elif raw[12:16] == b'VP8 ' and raw[23:26] == b'\x9d\x01\x2a':
+            width, height = number(26,2,'little') & 16383, number(28,2,'little') & 16383
+    elif kind == 'jpg':
+        pos = 2
+        while pos < len(raw) and raw[pos] == 255:
+            while pos < len(raw) and raw[pos] == 255:
+                pos += 1
+            marker = number(pos,1)
+            pos += 1
+            if marker in (0xda,0xd9):
+                break
+            if marker == 1 or 0xd0 <= marker <= 0xd8:
+                continue
+            step = number(pos,2)
+            if step < 2 or pos + step > len(raw):
+                break
+            if 0xc0 <= marker <= 0xcf and marker not in (0xc4,0xc8,0xcc):
+                if step >= 8:
+                    width,height = number(pos+5,2),number(pos+3,2)
+                break
+            pos += step
+    if not width or not height:
+        raise ValueError('无法识别原图尺寸')
+    return width,height
+
+
+def photo_url(photo):
+    return photo.get('imageUrl') or photo.get('url') or photo.get('src') or ''
+
+
+def inspect_url(url):
+    try:
+        raw, _ = cloud_media.payload(url)
+        w,h = image_size(raw)
+        return {'width':w,'height':h,'cacheKey':sha256(url.encode()).hexdigest()}
+    except (OSError,ValueError,TypeError) as exc:
+        return {'error':str(exc)[:130]}
+
+
+def source_excerpt(blocks):
+    texts = [str(b['text']).strip() for b in blocks
+             if b.get('kind') in ('paragraph','quote') and str(b.get('text') or '').strip()]
+    return (texts[0][:48],texts[-1][-48:]) if texts else ('','')
+
+
+def prepare_notes(stories, docs, *, inspect_media=False):
+    """Only request explicitly shortlisted pictures from known hosts, deduplicated by URL."""
+    urls = {}
+    planned = []
+    if len(stories) != len(docs):
+        raise ValueError('稿件与来源未逐一对应')
+    for item, doc in zip(stories,docs):
+        group = []
+        for n,photo in enumerate(cloud_media.photos(doc['blocks'])):
+            group.append((photo_url(photo),item['pictures'][n]))
+        preview = doc.get('preview')
+        if preview and preview not in {url for url,_ in group}:
+            group.append((preview,None))
+        for url,_ in group:
+            if url:
+                urls[url] = None
+        planned.append(group)
+    if inspect_media:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            urls = dict(zip(urls,pool.map(inspect_url,urls)))
+    notes = []
+    for item, doc, group in zip(stories,docs,planned):
+        opening,ending = source_excerpt(doc['blocks'])
+        if opening:
+            item['locator'] = '正文首段「'+opening+'」'
+        entry = {'id':item['id'],'source':doc['source'],'url':doc['url'],
+                 'sourcePage':doc.get('sourcePage',doc['url']),'published':doc['published'],
+                 'start':opening,'end':ending,'blockCount':len(doc['blocks']),'images':[]}
+        for url,info in group:
+            attrs = urls.get(url) or {}
+            image = {'kind':'inline' if info is not None else 'preview','url':url,**attrs}
+            if info is None:
+                image['creditHint']=doc.get('credit') or ''
+            elif 'width' in attrs:
+                info.update(width=attrs['width'],height=attrs['height'])
+            entry['images'].append(image)
+        notes.append(entry)
+    return notes

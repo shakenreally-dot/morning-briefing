@@ -89,7 +89,8 @@
           "locator": "震中救援安置现场",
           "kind": "development"
         }
-      ]
+      ],
+      "useEditionReader": true
     }
   ],
   "sourceAdditions": {}
