@@ -40,6 +40,8 @@ class ShiftTests(TestCase):
         for slot in SLOTS:
             request = editor_request(slot)
             self.assertEqual(request['model'],'GPT-6.3 Astra')
+            self.assertEqual(request['modelId'],'gpt-6.3-astra')
+            self.assertTrue(request['delegateIfUnverified'])
             self.assertEqual(request['allowedEfforts'],['medium','high'])
             self.assertEqual(request['defaultEffort'],'high' if slot in ('1000','1700-news') else 'medium')
         shift = self.make('1200')
