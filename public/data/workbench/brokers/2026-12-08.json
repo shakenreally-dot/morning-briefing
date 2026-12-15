@@ -1,11 +1,21 @@
 {
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T11:31:49+08:00",
+  "updatedAt": "2026-12-15T11:57:04+08:00",
   "brokers": [
     {
       "name": "中信证券",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "科技板块反弹窗口",
+      "judgment": "中信证券认为，国内科技板块在调整后可能出现阶段性反弹，但限售股集中解禁可能限制反弹幅度。",
+      "reason": "该机构认为，前期市场下跌已释放部分悲观情绪。往后看，部分半导体公司将集中迎来限售股解禁，海外算力项目也面临融资和回报方面的压力。",
+      "publishedAt": "2026-12-08T08:30+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103471944.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "把握科技板块反弹窗口 聚焦国产链与物理AI",
+      "judgmentLocator": "月度级别反弹窗口",
+      "reasonLocator": "限售股集中解禁可能限制反弹高度",
       "wechatAccount": "中信证券研究",
       "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
     },

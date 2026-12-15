@@ -39,6 +39,8 @@ cat "$brokers/shortlist.txt"
 
 回查历史空位可运行 `python3 scripts/broker_desk.py collect --date YYYY-MM-DD --pending-only`，审核也传同一日期。只有查历史时才按新浪晨报表格日期顺序翻页，找到需要的机构、越过目标日或抵达第六页即停。旧日优先查带日期的栏目，仍有缺口才读滚动首页。
 
+多日漏采时，可按需要运行 `python3 scripts/broker_desk.py backfill --since 起始日 --date 结束日`。两端均为过去的日期，格式 YYYY-MM-DD，单次最多 14 个自然日。仅处理已有档案且仍有空位的周一至周五。每个网址只在本进程中取一次，重复引用原页仍逐日重查，访问失败也不跨日期重试。结果按日期写入各自的私有审稿目录，已齐全的日期和当天工作区不动。只对有候选的日期分别复核并运行带 `--date` 的 review。
+
 优先级从高到低为已核实的公众号、券商官网同稿、公开刊载的券商原稿、明确署名的晨会转述。新发现的既有官方来源可用 `--source` 附加原文直达网址。各入口和错误见 `receipt.json`。若全部不可读，如实记录故障。日期精确到天时不填假时刻。待核项不计作已核实。
 
 只处理 `toReview`。无新增不重审、不发版。按 `review-template.json` 另存 `review.json`，保留批次编号。按机构填 `judgment` 及 `reason`，写清具体变化及依据，预测保留条件。分别从该机构原文提取两个不同的短语填 `judgmentQuote` 与 `reasonQuote`，各 5 至 40 字。可用 `theme` 摘取连续的中性主题词。保留 `name` 和 `sourceUrl`。材料不够的项从待提交数组剔除。篇幅较长时查看 `packet.json` 和保留的原页，不要把原始网页、审稿材料或日志提交到仓库。

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "updatedAt": "2026-12-07T14:01:33+08:00",
+  "updatedAt": "2026-12-15T11:58:17+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -21,8 +21,18 @@
     },
     {
       "name": "中金公司",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "美国AI 调整",
+      "judgment": "中金公司认为，美国 AI 投融资的整体金融风险仍可控，但依赖大客户担保的新兴云厂商更容易受到融资收紧的影响。",
+      "reason": "大型科技公司主要靠自身现金流投入，银行的相关风险敞口也较低。新兴云厂商则依赖采购承诺和担保，如果这些支持减少，信用风险可能上升。",
+      "publishedAt": "2026-12-02",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/849516063157/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会焦点",
+      "sourceSection": "晨会焦点",
+      "judgmentLocator": "金融风险整体可控",
+      "reasonLocator": "若科技巨头减少担保",
       "wechatAccount": "中金点睛",
       "accountEntryUrl": "https://www.cicc.com/insights"
     },

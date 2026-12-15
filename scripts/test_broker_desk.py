@@ -243,6 +243,42 @@ class DeskTests(unittest.TestCase):
                 self.assertFalse(desk.collect(DAY,pending_only=pending_only,**self.options)['toReview'])
             scan.assert_not_called()
 
+    def test_backfill_reuses_pages_but_rechecks_date_and_skips_closed_or_missing_days(self):
+        monday=DAY-timedelta(days=1)
+        friday=DAY-timedelta(days=4)
+        self.dest.mkdir()
+        for day in (monday,friday,friday+timedelta(days=1)):
+            path=desk.archive_at(self.dest,day)
+            path.write_text(json.dumps({'date':str(day),'brokers':[
+                {'name':name,'status':'pending'} for name in b.BROKERS]}))
+        files={p.name:p.read_bytes() for p in self.dest.glob('*.json')}
+        def page(url):
+            if url==b.CLS:raise HTTPError(url,429,'wait',{},None)
+            if url==b.YICAI:return url,f'<a href="{NEWS}">券商晨会观点速递</a>'
+            if url==NEWS:return url,YT.replace('12-15','12-14')
+            return url,''
+        with patch.object(desk,'read_page',side_effect=page) as read:
+            summary=desk.backfill(friday-timedelta(days=1),monday,**self.options)
+        urls=[r.args[0] for r in read.call_args_list]
+        self.assertEqual(summary['days'],[str(monday),str(friday)])
+        self.assertEqual(summary['toReview'],{str(monday):['中金公司','华泰证券']})
+        self.assertEqual(summary['pending'][str(friday)],list(b.BROKERS))
+        self.assertEqual(summary['uniqueUrls'],len(set(urls)))
+        self.assertEqual(urls.count(b.CLS),1)
+        self.assertEqual(urls.count(NEWS),1)
+        self.assertEqual(summary['reused'],len(urls))
+        self.assertFalse(self.folder.exists())
+        self.assertEqual(files,{p.name:p.read_bytes() for p in self.dest.glob('*.json')})
+
+    def test_backfill_rejects_broad_or_live_windows_before_any_requests(self):
+        past=DAY-timedelta(days=1)
+        with patch.object(desk,'read_page') as read:
+            for start,end in [(None,past),(past,DAY),(past,past-timedelta(days=1)),
+                              (past-timedelta(days=14),past)]:
+                with self.assertRaisesRegex(ValueError,'过去的起止日期'):
+                    desk.backfill(start,end,**self.options)
+            read.assert_not_called()
+
     def test_market_dates_include_standalone_morning_and_verify_before_publication(self):
         broker=self.dest/'workbench/brokers/2026-12-15.json'
         research=self.dest/'workbench/research/2026-12-14.json'
