@@ -1,0 +1,157 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import Mock, patch
+
+from edition_quality import digest
+import intraday_packet
+from newsroom_shift import Shift, SLOTS, assignment, load, run_script
+from workbench_features import atomic_json, BEIJING
+
+
+class ShiftTests(TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.now = datetime(2026,12,15,17,55,tzinfo=BEIJING)
+        self.data = self.base / 'public/data'
+        self.run = Mock()
+
+    def make(self, slot='1000', now=None):
+        return Shift(slot, now or self.now, data=self.data, work=self.base/'work', run=self.run)
+
+    def test_beijing_boundary_and_two_independent_five_pm_shifts(self):
+        early = datetime(2026,12,15,8,59,59,tzinfo=timezone.utc)
+        for name in ('1700-feed','1700-news','1753'):
+            with self.assertRaisesRegex(ValueError,'尚未到'):
+                self.make(name,early)
+        with self.assertRaisesRegex(ValueError,'时区'):
+            self.make('1000',self.now.replace(tzinfo=None))
+        self.assertEqual(SLOTS['1700-news'], ('intraday',))
+        self.assertEqual(SLOTS['1700-feed'], ('feed',))
+        self.assertNotIn('daily', SLOTS['0900'])
+        self.assertEqual(SLOTS['1247'], SLOTS['1753'])
+
+    def test_isolate_failures_resume_without_network_and_retry_only_one_desk(self):
+        shift = self.make('1247')
+        shift.brokers = Mock(side_effect=OSError('受限'))
+        shift.daily = Mock(return_value=assignment('review','审全文'))
+        shift.feed = Mock(return_value=assignment('review','核热榜'))
+        first = shift.dispatch()
+        self.assertEqual(first['desks']['brokers']['action'], 'failed')
+        self.assertEqual(first['desks']['daily']['action'], 'review')
+        self.assertEqual(shift.dispatch(), first)
+        shift.brokers = Mock(return_value=assignment('review','补查'))
+        second = shift.dispatch('brokers')
+        self.assertEqual(second['desks']['brokers']['action'],'review')
+        for fn in (shift.brokers,shift.daily,shift.feed):
+            fn.assert_called_once()
+        with self.assertRaises(ValueError):
+            shift.dispatch('daily')
+        with self.assertRaises(ValueError):
+            shift.dispatch('research')
+        (shift.out/'desk.txt').write_text('外部修改')
+        with self.assertRaises(ValueError):
+            shift.dispatch()
+
+    def test_live_issue_skips_rescoring_but_still_checks_brokers_and_heat(self):
+        shift = self.make('1753')
+        atomic_json(self.data / 'editorial/2026-12-15.json',dict(date=shift.day,id=shift.day))
+        atomic_json(self.data / 'workbench/reading/2026-12-15-revision.json',dict(date=shift.day,articles={}))
+        shift.brokers = Mock(return_value=assignment('pending','晚到原件'))
+        shift.feed = Mock(return_value=assignment('review','名次变化'))
+        with patch('newsroom_shift.check_edition_payload',return_value={'full':14}), \
+                patch('newsroom_shift.check_release',side_effect=ValueError('时间轴缺正文')):
+            result = shift.dispatch()
+        self.assertIn('时间轴',result['archive']['error'])
+        self.assertEqual(result['desks']['daily']['action'],'unchanged')
+        shift.brokers.assert_called_once()
+        shift.feed.assert_called_once()
+        self.run.assert_not_called()
+
+    def test_no_replacement_if_only_original_survived(self):
+        shift = self.make()
+        atomic_json(self.data / 'issues/2026-12-15.json', {'date':shift.day})
+        self.assertEqual(shift.inspect('daily')['action'],'failed')
+        self.run.assert_not_called()
+
+    def test_broker_assignment_uses_bound_batch_and_keeps_private_copy(self):
+        shift = self.make('0900')
+        folder = shift.base/'brokers'
+        packet = dict(date=shift.day,asOf=shift.now.isoformat(),candidates=[{'name':'中金公司'}])
+        atomic_json(folder/'packet.json',packet)
+        atomic_json(folder/'receipt.json',dict(date=shift.day,asOf=packet['asOf'],toReview=['中金公司'],
+                                              pending=['华泰证券'],covered=[],checked=3,errors=0))
+        atomic_json(folder/'review-template.json',dict(packet=digest(packet)))
+        (folder/'shortlist.txt').write_text('初始批次')
+        shift.research = Mock(return_value=assignment('failed','待核'))
+        result = shift.dispatch()
+        self.assertEqual(result['desks']['brokers']['counts']['pending'],['华泰证券'])
+        (folder/'shortlist.txt').write_text('其他批次')
+        shift.research = Mock(return_value=assignment('empty','本轮无新增'))
+        shift.dispatch('research')
+        material = shift.out/'desk.txt'
+        self.assertIn('初始批次',material.read_text())
+        self.assertNotIn('其他批次',material.read_text())
+        self.assertEqual(material.stat().st_mode & 0o077,0)
+        atomic_json(folder/'review-template.json',dict(packet='old'))
+        with self.assertRaisesRegex(ValueError,'批次不一致'):
+            shift.brokers()
+
+    def test_automatic_extension_appends_only_new_shortlist_and_checks_clock(self):
+        shift = self.make()
+        folder = shift.base/'daily'
+        def write(*args):
+            extended = '--extend' in args
+            candidates = [dict(id=str(i),pictures=1) for i in range(14 if extended else 8)]
+            source = dict(id='aihot-daily',generatedAt='2026-12-15T00:08:00Z')
+            atomic_json(folder/'batch.json',dict(mode='daily',date=shift.day,cutoff=self.now.isoformat(),
+                                                 sources=[source],candidates=candidates,unread=12))
+            (folder/'brief.txt').write_text('新增稿' if extended else '首批')
+            if not extended:
+                raise RuntimeError('候选不足或 AIHOT 日报未就绪')
+        self.run.side_effect = write
+        task = shift.daily()
+        self.assertEqual(task['action'],'review')
+        self.assertEqual(task['counts']['distinctTexts'],14)
+        self.assertEqual((shift.out/'news.txt').read_text(),'首批\n\n新增稿')
+        self.assertEqual(self.run.call_count,2)
+        self.run.side_effect = None
+        for time in ('2026-12-14T04:00:00Z','2026-12-15T11:00:00Z',None):
+            batch = load(folder/'batch.json')
+            batch['sources'][0]['generatedAt'] = time
+            atomic_json(folder/'batch.json',batch)
+            with self.assertRaisesRegex(ValueError,'AIHOT'):
+                shift.daily()
+
+    def test_intraday_cutoff_is_fixed_and_export_only(self):
+        shift = self.make('1700-news')
+        atomic_json(self.data / 'issues/2026-12-15.json', dict(id=shift.day))
+        def write(*args):
+            self.assertIn('--export-review',args)
+            self.assertNotIn('--review',args)
+            self.assertEqual(args[2], '2026-12-15T17:00:00+08:00')
+            intraday_packet.write(args[-1],shift.at,[],[], '初审','复核')
+        self.run.side_effect = write
+        result = shift.dispatch()
+        self.assertEqual(result['desks']['intraday']['action'],'empty')
+        self.run.assert_called_once()
+
+    def test_research_is_standalone_and_does_not_regrade_brokers(self):
+        shift = self.make('0900')
+        self.run.return_value = '核验到 0 个有正文的候选'
+        self.assertEqual(shift.research()['action'],'empty')
+        self.assertIn('--show-sources',self.run.call_args.args)
+        self.assertNotIn('--apply',self.run.call_args.args)
+
+    def test_failures_do_not_launch_alternate_models(self):
+        with patch('newsroom_shift.subprocess.run') as sub:
+            sub.return_value = Mock(returncode=1,stdout='',stderr='Error: blocked')
+            with self.assertRaisesRegex(RuntimeError,'blocked'):
+                run_script('cloud_desk.py','daily')
+            self.assertEqual(sub.call_args.kwargs['env']['NEWSROOM_EDITOR'],'dots')
+            self.assertNotIn('shell',sub.call_args.kwargs)
