@@ -122,6 +122,10 @@ python3 scripts/cloud_desk.py check
 
 ## 精选与时间轴
 
+十榜主稿和精选正文优先。脚本在本轮原有请求上限内继续检查过去 48 小时的独立进展，最多五条。它只看官方列出的代表报道，排除重复稿、撤回和受限稿。进展与事件主稿分开存放，不改变热度、名次和精选名单。没有站内全文时，点击带「来源 ↗」的标题直达出处。
+
+补齐进展可运行 `python3 scripts/cloud_desk.py developments`，只读已存榜单，不访问网络。只核对列出的缺口，按下文原页和译文规范准备材料。用 `python3 scripts/cloud_desk.py developments --pages logs/pages` 预检，确认原文、时间、署名和原图后再加 `--apply`。不需要重采首页。已有全文不会重写。只有外链的帖子保留出处，不当作新闻稿凑数。
+
 运行 `python3 scripts/cloud_desk.py featured --apply`。一次获取完整十榜与精选时间轴，默认显示前五，点击后展开其余五条。入榜事件按真实报道编号关联同页主稿，保留事件进展和有依据的热度。精选单篇直达该篇全文。优先使用页面标记的收录时刻，缺失时使用官方发现或发表时刻。热度仅使用官方展示值。
 
 - 查看 `logs/featured-review.json` 中的 complete、changed、applied、primary、selected、heatCount、incomplete、mediaFailures 和 pending。遇到瞬时连接故障，关键请求最多重试两次。失败时看 network、unavailable、pauseUntil 和 error。限流遵守上游等待时间，权限受限或已撤下时禁止反复请求。未变化的全文与图片按地址和版本复用。已覆盖的事件不遍历全部历史关联稿，参考资料缺口与首页主稿分开处理。

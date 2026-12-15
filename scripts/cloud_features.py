@@ -356,7 +356,87 @@ def collect(cache, old, *, now, limit=45, pages=None):
     return snapshot, [(k,targets[k]) for k in queue if k not in delayed], set(items), limit
 
 
-def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None):
+def developments(snapshot):
+    """Independent representative reports, not every repost in a hot story."""
+    sync = snapshot['sync']
+    at = moment(sync.get('checkedAt'))
+    if not at:
+        return {}
+    events = {row['id']:row for row in snapshot['events']}
+    rows, conflicts = {}, set()
+    for event_id in sync['ranked'][:10]:
+        detail = (events.get(event_id) or {}).get('storyDetail') or {}
+        only = dict(timeline=[], officialReports=[], developments=detail.get('developments') or [])
+        for report in aihot_reports(only):
+            key = report['articleId']
+            published = moment(report.get('publishedAt'))
+            if (key in events or not report.get('originalUrl') or report.get('sourceLinkOnly')
+                    or not published or not at-timedelta(hours=48) <= published <= at):
+                conflicts.add(key)
+                continue
+            prev = rows.get(key)
+            if prev and (url_key(prev['originalUrl']) != url_key(report['originalUrl'])
+                         or moment(prev['publishedAt']) != published):
+                conflicts.add(key)
+            rows[key] = report
+    return {k:rows[k] for k in sorted(rows, key=lambda k:moment(rows[k]['publishedAt']), reverse=True)
+            if k not in conflicts}
+
+
+def verified_development(report, article):
+    """Bind the independent reader to the exact item, origin and publication time."""
+    return bool(ready(report,article) and article.get('rightsReviewed') is True
+                and article.get('id') == report.get('articleId')
+                and article.get('licenseName') == 'AIHOT 站内正文授权'
+                and article.get('licenseEvidenceUrl') == report['sourceUrl'] == article.get('detailUrl')
+                and (at := moment(report.get('publishedAt')))
+                and moment((article.get('aihotPage') or {}).get('publishedAt')) == at)
+
+
+def development_gaps(snapshot, archive):
+    return {k:r for k,r in developments(snapshot).items()
+            if not any((archive.get(k) or {}).get(field) for field in
+                       ('readerWithdrawn', 'sourceLinkOnly', 'bodyBlocks'))}
+
+
+def supplement(*, pages=None, apply=False, limit=5):
+    """Review only the current ranking's missing representative articles, without reranking."""
+    if apply and not pages:
+        raise ValueError('补稿需要 --pages 指向已核对的公开原页')
+    snapshot = read_json(DESK/'features.json')
+    before = archive_load()
+    gaps = development_gaps(snapshot,before)
+    limit = min(5, max(1,limit))
+    if pages is None:
+        return {'pending':[r['sourceUrl'] for r in list(gaps.values())[:limit]],'applied':False}
+    if not pages.is_dir():
+        raise ValueError('找不到待核查的公开条目目录')
+    targets = [(k,r['sourceUrl']) for k,r in gaps.items()
+               if (pages/(r['id']+'.html')).is_file()][:limit]
+    cache = PublicationFeatureCache(CACHE)
+    staged = dict(before)
+    found, pending = readers(cache,snapshot,targets,set(),0,staged,pages=pages,extras=gaps)
+    approved = {}
+    for key in found:
+        article = staged[key]
+        if not verified_development(gaps[key],article):
+            pending.append([key,gaps[key]['sourceUrl'],'进展的原稿或时间不符'])
+            continue
+        restore_publisher(article)
+        if localize([article],DATA.parent):
+            pending.append([key,gaps[key]['sourceUrl'],'等待原图和署名核验'])
+            continue
+        approved[key] = article
+    if approved and apply:
+        if read_json(DESK/'features.json') != snapshot or archive_load() != before:
+            raise ValueError('当前榜单或原稿已更新，请重核本批次')
+        if localize(list(approved.values()),DATA.parent,apply=True):
+            raise ValueError('无法归档进展的配图，保留原稿')
+        archive_save({**before, **approved})
+    return {'approved':list(approved),'pending':pending,'applied':bool(approved and apply)}
+
+
+def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, extras=None):
     index = {r['id']:r for r in snapshot['events']}
     reports = {r['articleId']:r for key in snapshot['sync']['ranked']
                for r in aihot_reports(index[key]['storyDetail'])}
@@ -372,12 +452,23 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None):
     selected = set(snapshot['sync'].get('selected',[]))
     found, pending, attempts = [], [], 0
     empty_page = False
-    for key, url in targets:
-        record = index.get(key) or reports.get(key, {})
+    extras = extras or {}
+    deferred = set()
+    queue = list(targets)
+    for key, url in queue:
+        optional = key in deferred
+        record = extras[key] if optional else index.get(key) or reports.get(key, {})
         prior = archive.get(key, {})
         page = pages / (item_id(url)+'.html') if pages else None
         provided = page is not None and page.is_file()
-        if not provided and key not in changed:
+        if optional and not provided and (empty_page or attempts >= limit):
+            continue
+        if not optional and key in extras and key in parents and parents[key].issubset(covered):
+            # Optional reading is last, within the existing total request budget.
+            deferred.add(key)
+            queue.append((key,url))
+            continue
+        if not provided and key not in changed and not optional:
             if ready(record, prior):
                 continue
             if key not in selected and key in parents and parents[key].issubset(covered):
@@ -424,9 +515,16 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None):
             continue
         if not detail or state.get('failures') or detail.get('detailUrl') != url:
             detail = {}
-        body = reviewed_translation(attributed_details(detail),pages)
+        try:
+            body = reviewed_translation(attributed_details(detail),pages)
+        except (ValueError, KeyError, TypeError) as exc:
+            if not optional:
+                raise
+            pending.append([key,url,'进展译文需复核：'+str(exc)[:70]])
+            continue
         if not body.get('bodyBlocks') or body.get('bodyLanguage') not in ('zh','zh-CN'):
-            body = publisher_copy(record) or body
+            if not optional:
+                body = publisher_copy(record) or body
         if not body:
             pending.append([key,url,'请核对公开文章页' if empty_page else '详情待复查'])
             continue
@@ -438,16 +536,22 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None):
             continue
         original = body.get('originalUrl')
         if record.get('originalUrl') and original and url_key(record['originalUrl']) != url_key(original):
+            if optional:
+                pending.append([key,url,'进展的原稿链接不符'])
+                continue
             raise ValueError(f'{key} 原文链接与收录记录不一致')
         if not original or not body.get('bodyBlocks') or body.get('bodyLanguage') not in ('zh','zh-CN'):
             reason = '译稿待核对' if body.get('bodyBlocks') else '沿发布方补采正文'
             pending.append([key, url, reason])
             continue
         body.update(fullTextStatus='complete', rightsReviewed=True)
-        found.append(key)
-        covered.update(parents.get(key,()))
         entry = {'id':key,'sourceUrl':url,'title':record.get('title') or body['aihotPage']['title'],
                  'publishedAt':record.get('publishedAt') or (body.get('aihotPage') or {}).get('publishedAt'),**body}
+        if optional and not verified_development(record,entry):
+            pending.append([key,url,'进展与原稿来源、发布时间或授权不符'])
+            continue
+        found.append(key)
+        covered.update(parents.get(key,()))
         if record.get('readerSourceVersion'):
             entry['readerSourceVersion'] = record['readerSourceVersion']
         archive[key] = entry
@@ -507,6 +611,9 @@ def complete_selection(snapshot, previous, archive, original, found, *, now, app
     snapshot['events'] = events
     snapshot['updatedAt'] = max((r.get('updatedAt','') for r in events),default='')
     active = set(sync['selected']) | set(sync['primary'].values())
+    for key, report in developments(snapshot).items():
+        if key in found and key in available and verified_development(report,available[key]):
+            active.add(key)
     for k in (set(found) | blocked) - active:
         if k in original:
             archive[k] = original[k]
@@ -545,7 +652,9 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
         snapshot, targets, changed, limit = collect(cache, previous, now=now, limit=limit, pages=pages)
         original = archive_load()
         archive = dict(original)
-        found, pending = readers(cache, snapshot, targets, changed, limit, archive, pages=pages)
+        gaps = development_gaps(snapshot,archive)
+        extras = dict(list(gaps.items())[:5])
+        found, pending = readers(cache, snapshot, targets, changed, limit, archive, pages=pages, extras=extras)
         selection = snapshot['sync']
         incomplete, failures, held, media, blocked = complete_selection(
             snapshot,previous,archive,original,found,now=now,apply=apply)
@@ -568,6 +677,8 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
             doc['sync'].pop('retry', None)
     modified = before != after or original != archive
     receipt = {'changed':modified, 'newOrChanged':sorted(changed), 'fetched':len(found),
+               'developments':[k for k in extras if k in found and k in archive],
+               'pendingDevelopments':[r['sourceUrl'] for r in list(development_gaps(snapshot,archive).values())[:5]],
                'hot':len(snapshot['hotEvents']),'heatCount':sum('heat' in e for e in snapshot['hotEvents']),
                'selected':len(snapshot['sync']['selected']),
                'held':held,'heldMedia':media,'blockedImages':blocked,'next':queue,

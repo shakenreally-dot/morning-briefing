@@ -38,6 +38,71 @@ class FeatureRefreshTests(TestCase):
         return cf.complete_selection(snap,self.previous,archive,prior or {},list(archive),
                                      now=self.now,apply=options.get('apply',False))
 
+    def more(self):
+        snap,archive = self.batch()
+        snap['sync']['checkedAt'] = cf.stamp(self.now)
+        detail = snap['events'][0]['storyDetail']
+        at = cf.stamp(self.now-timedelta(minutes=45))
+        rep = dict(id='two',title='新进展',publishedAt=at,originalUrl=self.origin+'two')
+        detail['developments'] = [dict(representative=rep)]
+        article = dict(self.article('two'),aihotPage={'publishedAt':at},publishedAt=at,
+                       licenseName='AIHOT 站内正文授权',rightsReviewed=True,licenseEvidenceLocator='来源全文',
+                       detailUrl=self.page+'two',licenseEvidenceUrl=self.page+'two')
+        return snap,archive,rep,article
+
+    def test_extra_never_becomes_a_selected_entry_and_repeat_pass_has_no_gap(self):
+        snap,archive,rep,extra = self.more()
+        key = extra['id']
+        self.assertEqual(list(cf.development_gaps(snap,archive)),[key])
+        previous = deepcopy(snap)
+        previous['sync']['primary'] = {'aihot-event':'aihot-item-one'}
+        prior = deepcopy(archive)
+        archive[key] = extra
+        cf.complete_selection(snap,previous,archive,prior,[key],now=self.now,apply=False)
+        self.assertIn(key,archive)
+        self.assertNotIn(key,snap['sync']['selected'])
+        self.assertEqual(snap['sync']['primary'],previous['sync']['primary'])
+        self.assertFalse(cf.development_gaps(snap,archive))
+
+    def test_ambiguous_late_restricted_or_already_published_progress_is_ignored(self):
+        for change in (dict(publishedAt=cf.stamp(self.now+timedelta(hours=1))),
+                       dict(publishedAt=cf.stamp(self.now-timedelta(days=3))),
+                       dict(sourceLinkOnly=True),dict(originalUrl=None),dict(id='ok')):
+            snap,archive,rep,extra = self.more()
+            rep.update(change)
+            self.assertFalse(cf.developments(snap))
+        snap,archive,rep,extra = self.more()
+        snap['events'][0]['storyDetail']['developments'].append(
+            dict(representative=dict(rep,originalUrl=self.origin+'other')))
+        self.assertFalse(cf.developments(snap))
+
+    def test_development_checks_the_actual_source_page_and_time(self):
+        snap,archive,rep,extra = self.more()
+        report = cf.developments(snap)[extra['id']]
+        self.assertTrue(cf.verified_development(report,extra))
+        for changes in (dict(licenseEvidenceUrl=self.page+'other'),dict(rightsReviewed=False),
+                        dict(aihotPage={'publishedAt':cf.stamp(self.now)}),dict(readerWithdrawn=True),
+                        dict(bodyBlocks=[]),dict(id='wrong'),dict(originalUrl=self.origin+'other')):
+            self.assertFalse(cf.verified_development(report,dict(extra,**changes)))
+
+    def test_supplements_do_not_steal_the_timeline_budget_or_reopen_a_completed_article(self):
+        snap,archive,rep,extra = self.more()
+        cache = Mock(now=self.now.timestamp(),state={},entries={})
+        gaps = cf.development_gaps(snap,archive)
+        key = extra['id']
+        targets = [(key,self.page+'two'), ('aihot-item-held',self.page+'held')]
+        cache.fetch.return_value = {}
+        cf.readers(cache,snap,targets,set(),1,archive,extras=gaps)
+        self.assertEqual([c.args[0] for c in cache.fetch.call_args_list],['/items/held'])
+        cache.fetch.reset_mock()
+        cache.fetch.return_value = dict(extra,readingKind='aihot-original')
+        found,pending = cf.readers(cache,snap,targets[:1],set(),1,archive,extras=gaps)
+        self.assertEqual([c.args[0] for c in cache.fetch.call_args_list],['/items/two'])
+        self.assertEqual((found,pending),([key],[]))
+        with patch.object(cache,'fetch',side_effect=AssertionError('重复采集')):
+            self.assertEqual(cf.readers(cache,snap,targets[:1],set(),1,archive,
+                                        extras=cf.development_gaps(snap,archive)),([],[]))
+
     def test_timeline_gap_never_turns_into_a_teaser_or_suppresses_the_rank(self):
         snap,archive = self.batch()
         row = deepcopy(snap['events'][-1])

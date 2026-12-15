@@ -136,6 +136,35 @@ def article_cover(event, public):
     return None
 
 
+def matches_report(report, item):
+    """A filename alone may point to a placeholder left for an old permalink."""
+    return bool(report.get('articleId') and item.get('id') == report['articleId']
+                and item.get('fullTextStatus') == 'complete' and item.get('bodyBlocks')
+                and item.get('originalUrl') and not item.get('sourceLinkOnly')
+                and not item.get('readerWithdrawn')
+                and report.get('sourceUrl') and item.get('sourceUrl') == report['sourceUrl']
+                and (not report.get('originalUrl')
+                     or url_key(report['originalUrl']) == url_key(item['originalUrl'])))
+
+
+def mark_reports(folder):
+    """Route a click to a verified reader or directly to its publicly cited source."""
+    for path in (folder/'events').glob('*.json'):
+        event = json.loads(path.read_bytes())
+        changed = False
+        for row in event.get('reports',[]):
+            key = row.get('articleId') or ''
+            if not SAFE_ID.fullmatch(key):
+                continue
+            item = read_json(folder/'feature-details'/(key+'.json'),{}) or {}
+            status = 'complete' if matches_report(row,item) else 'unavailable'
+            if row.get('fullTextStatus') != status:
+                changed = True
+                row['fullTextStatus'] = status
+        if changed:
+            atomic_json(path,event)
+
+
 def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
     snapshot = json.loads((folder / "features.json").read_bytes())
     reader_dir = folder / "feature-details"
@@ -211,6 +240,7 @@ def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
             raise ValueError(f'{event_id} 事件与主稿不匹配')
         event['primaryArticleId'] = article_id
         atomic_json(event_path,event)
+    mark_reports(folder)
 
 
 if __name__ == "__main__":

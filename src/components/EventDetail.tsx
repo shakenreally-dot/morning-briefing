@@ -121,7 +121,7 @@ export function EventDetail({
   const reportArticleMap = useMemo(() => {
     const map = new Map<string, string>();
     for (const report of event.reports ?? []) {
-      if (report.id && isValidFeatureId(report.articleId)) {
+      if (report.id && report.fullTextStatus === 'complete' && isValidFeatureId(report.articleId)) {
         map.set(report.id, report.articleId);
       }
     }
@@ -141,7 +141,7 @@ export function EventDetail({
   const reportArticleByUrl = useMemo(() => {
     const map = new Map<string, string>();
     for (const report of event.reports ?? []) {
-      if (!isValidFeatureId(report.articleId)) continue;
+      if (report.fullTextStatus !== 'complete' || !isValidFeatureId(report.articleId)) continue;
       const urls = [report.originalUrl, report.sourceUrl]
         .map(safeLink)
         .filter((u): u is string => Boolean(u));
