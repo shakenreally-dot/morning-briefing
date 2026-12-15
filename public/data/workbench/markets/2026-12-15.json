@@ -1,0 +1,195 @@
+{
+  "asOfDate": "2026-12-14",
+  "generatedAt": "2026-12-15T17:40:13+08:00",
+  "markets": [
+    {
+      "closedReason": "",
+      "english": "A-SHARES",
+      "indices": [
+        {
+          "change": "+3.49",
+          "close": "3,632.59",
+          "name": "上证指数",
+          "pct": 0.1,
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,2026-11-30,2026-12-14,15,",
+          "symbol": "000001.SH",
+          "tradingDate": "2026-12-14",
+          "previousClose": 3629.1,
+          "previousDate": "2026-12-11"
+        },
+        {
+          "change": "+64.52",
+          "close": "10,748.88",
+          "name": "深证成指",
+          "pct": 0.6,
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399001,day,2026-11-30,2026-12-14,15,",
+          "symbol": "399001.SZ",
+          "tradingDate": "2026-12-14",
+          "previousClose": 10684.36,
+          "previousDate": "2026-12-11"
+        },
+        {
+          "change": "+5.68",
+          "close": "2,322.64",
+          "name": "创业板指",
+          "pct": 0.25,
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,2026-11-30,2026-12-14,15,",
+          "symbol": "399006.SZ",
+          "tradingDate": "2026-12-14",
+          "previousClose": 2316.96,
+          "previousDate": "2026-12-11"
+        },
+        {
+          "change": "-14.85",
+          "close": "1,333.12",
+          "name": "科创 50",
+          "pct": -1.1,
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000688,day,2026-11-30,2026-12-14,15,",
+          "symbol": "000688.SH",
+          "tradingDate": "2026-12-14",
+          "previousClose": 1347.97,
+          "previousDate": "2026-12-11"
+        }
+      ],
+      "key": "cn",
+      "label": "A股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 未复权指数日线",
+      "status": "open",
+      "tradingDate": "2026-12-14",
+      "sessionNoteSource": {
+        "label": "金投网收盘表",
+        "url": "https://stock.cngold.org/c/2026-12-14/c10942723.html",
+        "locator": "12月14日收盘 · 指数行情表 000001、399001、399006、000688"
+      }
+    },
+    {
+      "closedReason": "",
+      "english": "US EQUITIES",
+      "indices": [
+        {
+          "change": "-279.21",
+          "close": "23,308.75",
+          "name": "纳斯达克",
+          "pct": -1.18,
+          "sourceUrl": "https://qt.gtimg.cn/q=usIXIC",
+          "symbol": "IXIC",
+          "tradingDate": "2026-12-14",
+          "previousClose": 23587.96,
+          "quotedAtLocal": "2026-12-14 17:15:59"
+        },
+        {
+          "change": "-81.59",
+          "close": "6,984.58",
+          "name": "标普 500",
+          "pct": -1.15,
+          "sourceUrl": "https://qt.gtimg.cn/q=usINX",
+          "symbol": "SPX",
+          "tradingDate": "2026-12-14",
+          "previousClose": 7066.17,
+          "quotedAtLocal": "2026-12-14 16:53:31"
+        },
+        {
+          "change": "-494.33",
+          "close": "48,499.55",
+          "name": "道琼斯",
+          "pct": -1.01,
+          "sourceUrl": "https://qt.gtimg.cn/q=usDJI",
+          "symbol": "DJI",
+          "tradingDate": "2026-12-14",
+          "previousClose": 48993.88,
+          "quotedAtLocal": "2026-12-14 16:53:36"
+        },
+        {
+          "change": "-361.22",
+          "close": "25,951.63",
+          "name": "纳斯达克 100",
+          "pct": -1.37,
+          "sourceUrl": "https://qt.gtimg.cn/q=usNDX",
+          "symbol": "NDX",
+          "tradingDate": "2026-12-14",
+          "previousClose": 26312.85,
+          "quotedAtLocal": "2026-12-14 17:15:59",
+          "reference": {
+            "label": "Nasdaq 100 历史收盘",
+            "url": "https://indexes.nasdaqomx.com/index/History/NDX",
+            "locator": "NDX · 12/14/2026 · 收盘 25,951.63。涨跌按腾讯证券收盘与前收计算"
+          }
+        }
+      ],
+      "key": "us",
+      "label": "美股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-14",
+      "sessionNoteSource": {
+        "label": "新华社三大股指收盘",
+        "url": "https://www.news.cn/20261215/2dd978f452ab423ca99d4faf3fd73f0d/c.html",
+        "locator": "新华社纽约12月14日电 · 截至当天收盘"
+      }
+    },
+    {
+      "closedReason": "",
+      "english": "HONG KONG",
+      "indices": [
+        {
+          "change": "+104.96",
+          "close": "22,332.37",
+          "name": "恒生指数",
+          "pct": 0.47,
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSI,day,2026-11-30,2026-12-14,15,",
+          "symbol": "HSI",
+          "tradingDate": "2026-12-14",
+          "previousClose": 22227.41,
+          "previousDate": "2026-12-11"
+        },
+        {
+          "change": "+72.57",
+          "close": "3,632.82",
+          "name": "恒生科技",
+          "pct": 2.04,
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSTECH,day,2026-11-30,2026-12-14,15,",
+          "symbol": "HSTECH",
+          "tradingDate": "2026-12-14",
+          "previousClose": 3560.25,
+          "previousDate": "2026-12-11"
+        },
+        {
+          "change": "+54.33",
+          "close": "7,587.75",
+          "name": "恒生国企",
+          "pct": 0.72,
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSCEI,day,2026-11-30,2026-12-14,15,",
+          "symbol": "HSCEI",
+          "tradingDate": "2026-12-14",
+          "previousClose": 7533.42,
+          "previousDate": "2026-12-11"
+        }
+      ],
+      "key": "hk",
+      "label": "港股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 未复权指数日线",
+      "status": "open",
+      "tradingDate": "2026-12-14",
+      "sessionNoteSource": {
+        "label": "新华社收盘报道",
+        "url": "https://www.xinhuanet.com/20261214/e443c9938400452783816fcefc4ab323/c.html",
+        "locator": "新华社香港12月14日电 · 恒生指数、国企指数、恒生科技指数"
+      }
+    }
+  ],
+  "missingMarkets": [],
+  "editionDate": "2026-12-15",
+  "archivedFrom": "当期公开指数收盘数据，按市场交易日核对"
+}

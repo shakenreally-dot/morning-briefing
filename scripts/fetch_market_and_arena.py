@@ -46,11 +46,20 @@ def fetch_text(url: str, encoding: str = "utf-8", timeout: int = 12) -> str:
 
 def parse_tencent_quotes(codes: list[str]) -> dict[str, dict]:
     raw = fetch_text(f"https://qt.gtimg.cn/q={','.join(codes)}", encoding="gbk")
+    return decode_quotes(raw)
+
+
+def decode_quotes(raw: str) -> dict[str, dict]:
     out: dict[str, dict] = {}
+    seen = set()
     for line in raw.strip().splitlines():
-        if "=" not in line:
+        if not line.strip().startswith("v_") or "=" not in line:
             continue
-        key = line.split("=", 1)[0].replace("v_", "").strip()
+        key = line.split("=", 1)[0].strip()[2:]
+        if key in seen:
+            out.pop(key, None)
+            continue
+        seen.add(key)
         parts = line.split("~")
         if len(parts) < 36:
             continue
@@ -77,22 +86,32 @@ def parse_tencent_quotes(codes: list[str]) -> dict[str, dict]:
             "change": change,
             "pct": pct,
             "date": iso_date,
+            "stamp": raw_date,
+            "previous": parts[4],
         }
     return out
 
 
 def fetch_a_share_history(target: date, collected_at: datetime) -> dict[str, dict]:
     """Read completed, unadjusted daily bars from the live quote vendor."""
-    _, closing_time = CLOSE["cn"]
-    if target.weekday() >= 5 or collected_at < datetime.combine(target, closing_time, SHANGHAI):
+    return index_history(target,collected_at,'cn',A_SHARE_INDICES)
+
+
+def history_url(code, target):
+    return f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,{target-timedelta(days=14)},{target},15,"
+
+
+def index_history(target, collected_at, market, specs, *, fetcher=None):
+    zone, closing_time = CLOSE[market]
+    if target.weekday() >= 5 or collected_at < datetime.combine(target, closing_time, ZoneInfo(zone)):
         return {}
     start = target - timedelta(days=14)
     quotes = {}
     previous_days = set()
-    for code, _, _ in A_SHARE_INDICES:
-        url = f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,{start},{target},15,"
+    for code, _, _ in specs:
+        url = history_url(code, target)
         try:
-            payload = json.loads(fetch_text(url, timeout=6))
+            payload = json.loads((fetcher or fetch_text)(url, timeout=6))
             rows = payload["data"][code]["day"]
             if payload["code"] != 0 or not isinstance(rows, list) or len(rows) < 2:
                 return {}
@@ -116,7 +135,8 @@ def fetch_a_share_history(target: date, collected_at: datetime) -> dict[str, dic
         pct = change / previous_close * 100
         if not all(isfinite(value) for value in (change, pct)):
             return {}
-        quotes[code] = dict(close=close, change=change, pct=pct, date=target.isoformat())
+        quotes[code] = dict(close=close, change=change, pct=pct, date=target.isoformat(),
+                            previous=previous_close, previousDate=previous.isoformat(), source=url)
     return quotes if len(previous_days) == 1 else {}
 
 

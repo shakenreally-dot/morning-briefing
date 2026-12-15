@@ -237,6 +237,11 @@ export type MarketKey = 'cn' | 'us' | 'hk';
 export interface MarketIndexQuote {
   name: string;
   symbol: string;
+  previousClose?: number;
+  previousDate?: string;
+  quotedAtLocal?: string;
+  sourceUrl?: string;
+  reference?: { label: string; url: string; locator: string };
   close: string;
   change: string;
   pct: number;
