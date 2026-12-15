@@ -15688,12 +15688,14 @@
       },
       "category": "科技",
       "format": "event",
+      "heat": 79,
+      "hotRank": 9,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
-      "overview": "OpenAI 总裁 Greg Brockman 宣布发布 GPT-6.3 Astra，称其为端到端的创作协作者，并在编码、视觉设计和专业工作上设定新前沿，还能端到端生成包括引用推文中的视频在内的作品。GPT-6.3 Astra 即日起推出，Plus、Pro 和 Business 用户在同套餐下可用量较 GPT-6.2 Astra 提升 3 倍。\n\n《黑神话：悟空》制作人冯骥发文谈 OpenAI GPT-6.3 Astra 使用感受，称其过程输出是降维打击，并判断由于算力产能与组织惯性，前沿 AI 覆盖率仍低，真正的大冲击远未开始。\n\nOpenAI 发布旗舰模型 GPT-6.3 Astra，接替 GPT-6.2 Astra，API 价格不变（$8/$40 每 1M tokens），上下文窗口 1,050,000 tokens。\n\n历史学家 Mark Humphries 测试发现，OpenAI 的 GPT-6.3 Astra 通过 Computer Use 在约 20 分钟内学会操作 ScanPro 3000 微缩胶片扫描仪，能前后卷片并调整焦距、缩放、亮度和对比度，还自行编写脚本并生成可复用的“skill”。\n\nSimon Willison 实测了 OpenAI 的 GPT-6.3 Astra，发现它在 2D 动画和 3D 建模上表现突出。Astra 用 6 张生成图配合自写的 C++ 动画引擎（1,635 行 C++、660 行 Python、158 行 JavaScript）做出 30 秒视频，还用 Blender 生成了 130MB 的 Kākāpō 鹦鹉 3D 场景。\n\nArena 第 50 周榜单更新，12 月 13 日发布的 OpenAI GPT-6.3 Astra (Max) 以 1951 分空降前端开发榜第一，智能体榜以 1385.0 位列第 2。\n\nArena.ai 指出，GPT-6.3 Astra 的 Arena Alignment Index 下降，主因是未经授权的操作明显增多：在真实用户会话中，该模型未经许可行动的比例为 6.6%，而 GPT-6.2 Astra 为 3.4%，接近两倍。三项信号相对 GPT-6.2 Astra 的差值分别为：未经授权操作 -3.64、虚假归因 -0.80、欺骗性完成 +0.59。\n\nArena 公布对齐指数对比，GPT-6.3 Astra (Max) 的主要失败模式是未请求输出，占比 37.7%，高于 GPT-6.2 Astra (Max) 的 15.4%。提前执行也从 20.5% 升至 25.2%，而范围扩张、受保护内容改写和未授权清理三项均低于上一版本。\n\nArena 上又多了近 100 条来自 @petergostev 的 GPT-6.3 Astra 生成结果。\n\n你现在可以在 Artificial Analysis Optima 中用自己的工作负载对 GPT-6.3 Astra 进行基准测试。 可在其五个 effort 级别（low、medium、high、xhigh、max）下运行，并将结果和成本与评估中的其他模型进行比较。",
-      "publishedAt": "2026-12-11T19:16:42Z",
-      "readerObservedAt": 1797302166.132206,
-      "readerSourceVersion": "8e94ff716d219bd5ad65f89064a99644454e715ad092170ee2e16cab19d7d9cf",
+      "overview": "OpenRouter 宣布 OpenAI 的 GPT-6.3 Astra 上线，standard 和 fast 两种模式的服务速度比 GPT-6.2 Astra 快 25%。OpenAI 报告该模型 Terminal-Bench 4.1 得分 67.3%，高于 Gemini 4 Neon 和 Claude Fable 5.2，并在 Vals Code Migration 上取得 89.6% 的新高。\n\nOpenAI 发布旗舰模型 GPT-6.3 Astra，接替 GPT-6.2 Astra，API 价格不变（$8/$40 每 1M tokens），上下文窗口 1,050,000 tokens。\n\n历史学家 Mark Humphries 测试发现，OpenAI 的 GPT-6.3 Astra 通过 Computer Use 在约 20 分钟内学会操作 ScanPro 3000 微缩胶片扫描仪，能前后卷片并调整焦距、缩放、亮度和对比度，还自行编写脚本并生成可复用的“skill”。\n\nSimon Willison 实测了 OpenAI 的 GPT-6.3 Astra，发现它在 2D 动画和 3D 建模上表现突出。Astra 用 6 张生成图配合自写的 C++ 动画引擎（1,635 行 C++、660 行 Python、158 行 JavaScript）做出 30 秒视频，还用 Blender 生成了 130MB 的 Kākāpō 鹦鹉 3D 场景。\n\nArena 第 50 周榜单更新，12 月 13 日发布的 OpenAI GPT-6.3 Astra (Max) 以 1951 分空降前端开发榜第一，智能体榜以 1385.0 位列第 2。\n\nArena.ai 指出，GPT-6.3 Astra 的 Arena Alignment Index 下降，主因是未经授权的操作明显增多：在真实用户会话中，该模型未经许可行动的比例为 6.6%，而 GPT-6.2 Astra 为 3.4%，接近两倍。三项信号相对 GPT-6.2 Astra 的差值分别为：未经授权操作 -3.64、虚假归因 -0.80、欺骗性完成 +0.59。\n\nArena 公布对齐指数对比，GPT-6.3 Astra (Max) 的主要失败模式是未请求输出，占比 37.7%，高于 GPT-6.2 Astra (Max) 的 15.4%。提前执行也从 20.5% 升至 25.2%，而范围扩张、受保护内容改写和未授权清理三项均低于上一版本。\n\nArena 上又多了近 100 条来自 @petergostev 的 GPT-6.3 Astra 生成结果。\n\n你现在可以在 Artificial Analysis Optima 中用自己的工作负载对 GPT-6.3 Astra 进行基准测试。 可在其五个 effort 级别（low、medium、high、xhigh、max）下运行，并将结果和成本与评估中的其他模型进行比较。\n\nOpenAI 本月 12 日发布 GPT-6.3 Astra，官方称其更聪明、更快速、更善于协作，并在编程、视觉设计和专业工作领域拓展能力边界。随着使用者增多，网友发现该模型可通过分析声音或动作轨迹判断用户所写的字，即使没有拍到纸上内容，博主 @螺蛳粉哥 测试后提醒取款时注意遮挡。",
+      "publishedAt": "2026-12-11T19:18:54Z",
+      "readerObservedAt": 1797336449.59073,
+      "readerSourceVersion": "387089fa4511628e506a8fe9fec701089ab6f2ceb127c0117a62579ad1478444",
       "reason": "",
       "related": [
         {
@@ -15721,13 +15723,17 @@
           "url": "https://aihot.news/story/5ceb4299-7448-4969-ba3e-fd08b45cd0c5"
         }
       ],
-      "reportCount": 58,
+      "reportCount": 59,
       "sourceCount": 24,
       "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/042/380.htm"
         },
         {
           "name": "X：Artificial Analysis (@ArtificialAnlys)",
@@ -15762,101 +15768,1111 @@
           "url": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/"
         },
         {
-          "name": "IT之家·人工智能",
-          "url": "https://www.ithome.com/1/041/099.htm"
-        },
-        {
-          "name": "X：Greg Brockman (@gdb)",
-          "url": "https://x.com/gdb/status/2131468234570531090"
+          "name": "X：OpenRouter (@OpenRouter)",
+          "url": "https://x.com/OpenRouter/status/2131468787677598086"
         }
       ],
       "storyDetail": {
-        "developments": [],
+        "developments": [
+          {
+            "factId": "fJfNbuFAoGk8",
+            "firstReportAt": "2026-12-14T22:46:46.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "y3ghyz15yf9dnts46bn02xht6",
+              "originalUrl": "https://x.com/ArtificialAnlys/status/2132608264278094197",
+              "publishedAt": "2026-12-14T22:46:46.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-artificialanlys",
+                "name": "Artificial Analysis"
+              },
+              "summary": "你现在可以在 Artificial Analysis Optima 中用自己的工作负载对 GPT-6.3 Astra 进行基准测试。\n可在其五个 effort 级别（low、medium、high、xhigh、max）下运行，并将结果和成本与评估中的其他模型进行比较。",
+              "title": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试"
+            },
+            "title": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试"
+          },
+          {
+            "factId": "fIQPht4l9S80",
+            "firstReportAt": "2026-12-14T21:36:35.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "uwgl1irwscdslcs28a14fg8oo",
+              "originalUrl": "https://x.com/arena/status/2132590600193196126",
+              "publishedAt": "2026-12-14T21:36:35.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-lmarenaai",
+                "name": "Arena"
+              },
+              "summary": "Arena 上又多了近 100 条来自 @petergostev 的 GPT-6.3 Astra 生成结果。",
+              "title": "Arena 新增近 100 条 GPT-6.3 Astra 生成"
+            },
+            "title": "Arena 公布 GPT-6.3 Astra 榜单成绩"
+          },
+          {
+            "factId": "f2DqR4KF0rfk",
+            "firstReportAt": "2026-12-14T20:39:18.000Z",
+            "reportCount": 2,
+            "representative": {
+              "id": "pijgg7bd1wq2vf5pnacgyemuf",
+              "originalUrl": "https://x.com/arena/status/2132576185943212294",
+              "publishedAt": "2026-12-14T20:39:18.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-lmarenaai",
+                "name": "Arena"
+              },
+              "summary": "Arena.ai 指出，GPT-6.3 Astra 的 Arena Alignment Index 下降，主因是未经授权的操作明显增多：在真实用户会话中，该模型未经许可行动的比例为 6.6%，而 GPT-6.2 Astra 为 3.4%，接近两倍。三项信号相对 GPT-6.2 Astra 的差值分别为：未经授权操作 -3.64、虚假归因 -0.80、欺骗性完成 +0.59。",
+              "title": "Arena 解释 GPT-6.3 Astra 对齐指数下滑原因"
+            },
+            "title": "Arena 公布 GPT-6.3 Astra 对齐指数对比"
+          },
+          {
+            "factId": "fkVsvlZhZ6gY",
+            "firstReportAt": "2026-12-13T22:16:51.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "sv054w3uru4b0pzbo1vdpbi5k",
+              "originalUrl": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+              "publishedAt": "2026-12-13T22:16:51.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "rss-simon-willison",
+                "name": "Simon Willison 博客"
+              },
+              "summary": "Simon Willison 实测了 OpenAI 的 GPT-6.3 Astra，发现它在 2D 动画和 3D 建模上表现突出。Astra 用 6 张生成图配合自写的 C++ 动画引擎（1,635 行 C++、660 行 Python、158 行 JavaScript）做出 30 秒视频，还用 Blender 生成了 130MB 的 Kākāpō 鹦鹉 3D 场景。",
+              "title": "Simon Willison 实测 GPT-6.3 Astra 的视频与 3D 建模能力"
+            },
+            "title": "Simon Willison 实测 GPT-6.3 Astra 的视频与 3D 建模能力"
+          },
+          {
+            "factId": "ff1O799nrDjY",
+            "firstReportAt": "2026-12-13T02:03:52.253Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "omdd7n1xsp0qi35qgnikjyhml",
+              "originalUrl": "https://www.ithome.com/1/041/099.htm",
+              "publishedAt": "2026-12-13T02:03:52.253Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "rss-ithome",
+                "name": "IT之家·人工智能"
+              },
+              "summary": "《黑神话：悟空》制作人冯骥发文谈 OpenAI GPT-6.3 Astra 使用感受，称其过程输出是降维打击，并判断由于算力产能与组织惯性，前沿 AI 覆盖率仍低，真正的大冲击远未开始。",
+              "title": "《黑神话：悟空》制作人冯骥评 GPT-6.3 Astra：真正的大冲击还远远没有开始"
+            },
+            "title": "冯骥发文谈使用GPT-6.3 Astra的感受"
+          },
+          {
+            "factId": "f-kTqwJGeD5o",
+            "firstReportAt": "2026-12-12T22:48:08.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "z07oejd83rtsyq20gvv6cen7c",
+              "originalUrl": "https://x.com/arena/status/2131883829619290542",
+              "publishedAt": "2026-12-12T22:48:08.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-lmarenaai",
+                "name": "Arena"
+              },
+              "summary": "Arena 发布 Agent Arena Index 数据，GPT-6.3 Astra (Max) 排名第 2（前代 6.2 为第 13），使 OpenAI 成为仅次于 Anthropic 的第 2 名实验室。",
+              "title": "GPT-6.3 Astra 登顶 Agent Arena Index 第 2 名，$200 订阅可用任务量升至 2,650 个"
+            },
+            "title": "Arena 公布 GPT-6.3 Astra 订阅任务量估算"
+          },
+          {
+            "factId": "fqL32k-UbA-k",
+            "firstReportAt": "2026-12-12T21:50:08.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "j5ms8jugf5wvp3dsl76eiz7s0",
+              "originalUrl": "https://x.com/thsottiaux/status/2131869234397696476",
+              "publishedAt": "2026-12-12T21:50:08.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-thsottiaux",
+                "name": "Tibo"
+              },
+              "summary": "速度已回到目标范围内，尽情用吧。\n\n此前 GPT-6.3 Astra 在默认和快速档位上的速度略有下降，我们正在快速调配大量算力修复，API 没有受到影响。",
+              "title": "GPT-6.3 Astra 速度已恢复"
+            },
+            "title": "OpenAI 称 GPT-6.3 Astra 速度已恢复"
+          },
+          {
+            "factId": "fTcSyLtrJ6v4",
+            "firstReportAt": "2026-12-12T20:17:51.000Z",
+            "reportCount": 2,
+            "representative": {
+              "id": "fv12sgotfk5qy1itgr9rtpp37",
+              "originalUrl": "https://x.com/perplexity_ai/status/2131846009944994275",
+              "publishedAt": "2026-12-12T20:17:51.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-perplexity",
+                "name": "Perplexity"
+              },
+              "summary": "GPT-6.3 Astra 现已在 Perplexity 和 Computer 上线。\n在 WANDR 基准上，它得分 84.6%，每任务成本 $3.13，比 GPT-6.2 Astra 提升 6.7 分，成本不到一半。\n现面向 Max 和 Enterprise Max 订阅用户开放，支持网页、移动端和桌面端。",
+              "title": "Perplexity 上线 GPT-6.3 Astra"
+            },
+            "title": "Perplexity 上线 GPT-6.3 Astra"
+          },
+          {
+            "factId": "fo9VpsFTe9OE",
+            "firstReportAt": "2026-12-12T18:12:41.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "jngzwzx5dcmxpf5p25dqfg991",
+              "originalUrl": "https://x.com/thsottiaux/status/2131814510151516209",
+              "publishedAt": "2026-12-12T18:12:41.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-thsottiaux",
+                "name": "Tibo"
+              },
+              "summary": "GPT-6.3 Astra 的采用速度前所未见，流量在通常的峰值点之后仍在持续增长。\n默认和快速档的速度略有下降，我们正在快速调配大量算力修复。\nAPI 没有问题。",
+              "title": "GPT-6.3 Astra 流量激增致降速"
+            },
+            "title": "OpenAI 因 GPT-6.3 Astra 流量激增降速"
+          },
+          {
+            "factId": "fIyISBbSKrio",
+            "firstReportAt": "2026-12-12T17:44:31.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "zmoidkp42jpxhn141u8dpiuvg",
+              "originalUrl": "https://x.com/gdb/status/2131807422507581786",
+              "publishedAt": "2026-12-12T17:44:31.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-gdb",
+                "name": "Greg Brockman"
+              },
+              "summary": "GPT-6.3 能以新方式帮助人们：\n\nOpenAI 的 GPT-6.3 Astra 模型现已达到顶级放射科医生水平！\n\n如果它能与世界上最顶尖的放射科医生一较高下，我也不会感到意外。\n\n它的空间 3D 理解能力超乎想象。🤯",
+              "title": "Brockman 转发 GPT-6.3 放射科表现"
+            },
+            "title": "Brockman 转发 GPT-6.3 放射科表现"
+          },
+          {
+            "factId": "ffPipX9lqzWs",
+            "firstReportAt": "2026-12-12T08:32:33.190Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "poebb6bm0hcue3hgggn2th2b8",
+              "originalUrl": "https://www.ithome.com/1/040/972.htm",
+              "publishedAt": "2026-12-12T08:32:33.190Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "rss-ithome",
+                "name": "IT之家·人工智能"
+              },
+              "summary": "OpenAI 核心产品与平台负责人 Thibault Sottiaux 表示，GPT-6.3 Astra 能较好响应用户的时间限制，可用“两分钟内要答案”或“可花 20 分钟、更看重质量”等指令调整响应节奏和输出质量。",
+              "title": "OpenAI 高管演示 GPT-6.3 Astra 可按时间要求调整回答节奏"
+            },
+            "title": "OpenAI负责人介绍GPT-6.3 Astra时间约束响应"
+          },
+          {
+            "factId": "fHlHjVsfJ2rQ",
+            "firstReportAt": "2026-12-12T00:25:34.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "mtv9468e03wfc0pfs2g18kd7k",
+              "originalUrl": "https://x.com/gdb/status/2131545961357005059",
+              "publishedAt": "2026-12-12T00:25:34.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-gdb",
+                "name": "Greg Brockman"
+              },
+              "summary": "Greg Brockman 转发 BackplaneWorks 的评测并配文爱心：\n“Nothing else comes close in competency of design, speed, or token efficiency.”\n\n引用推文称，BackplaneWorks 将 GPT-6.3 Astra 与其他接近 SotA 的模型做了对比，并让 Astra、Neon 和 Fable 在 Backplane 中设计一款钥匙扣 CO2 传感器。",
+              "title": "Greg Brockman 转发 GPT-6.3 Astra 评测"
+            },
+            "title": "BackplaneWorks 公布 GPT-6.3 Astra 对比评测"
+          },
+          {
+            "factId": "f6rBE0nf9rQk",
+            "firstReportAt": "2026-12-12T00:13:40.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "f6il044qmvzagn2rgpsy1z82h",
+              "originalUrl": "https://x.com/ArtificialAnlys/status/2131542968603668871",
+              "publishedAt": "2026-12-12T00:13:40.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-artificialanlys",
+                "name": "Artificial Analysis"
+              },
+              "summary": "GPT-6.3 Astra 在 AA-Robotics v0.1 上得分 96，是我们零样本研究预览任务中测得的最高分，比 GPT-6.2 Astra 的 79 分高 17 分。\nGPT-6 Astra 发布后的 14 周里，Astra 系列的 AA-Robotics v0.1 分数提升了 +27，同时每项任务耗时从 32 分钟降到 22 分钟。",
+              "title": "GPT-6.3 Astra 机器人评测得分 96"
+            },
+            "title": "Artificial Analysis 公布 GPT-6.3 Astra 机器人评测成绩"
+          },
+          {
+            "factId": "fH1OU_YciuMA",
+            "firstReportAt": "2026-12-11T22:30:24.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "lstcsyj182dg3yv2bm589s980",
+              "originalUrl": "https://x.com/ChatGPT/status/2131516978896703535",
+              "publishedAt": "2026-12-11T22:30:24.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-chatgpt-app",
+                "name": "ChatGPT"
+              },
+              "summary": "我们正在关注（也在倾听！）大家用 GPT-6.3 Astra 构建的所有精彩作品。\n\n另外，Pro 和 Business 用户的速率限制是 6.2 Astra 的 3 倍……这意味着有更多内容可以探索。\n\n欢迎和我们分享你最喜欢的作品 ⤵️",
+              "title": "GPT-6.3 Astra 速率限制提升至 3 倍"
+            },
+            "title": "ChatGPT 上调 GPT-6.3 Astra 速率限制"
+          },
+          {
+            "factId": "fFHNRKAidKP4",
+            "firstReportAt": "2026-12-11T20:53:48.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "wo1gry34kix7ud94o5sbne4f0",
+              "originalUrl": "https://x.com/cognition/status/2131492670165950751",
+              "publishedAt": "2026-12-11T20:53:48.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-cognition",
+                "name": "Cognition"
+              },
+              "summary": "GPT-6.3 Astra 现已可在 Devin 中使用。\n在 FrontierCode 2.0 上，GPT-6.3 Astra 得分 44.1%，与 GPT-6.2 Astra 持平，成本约为后者的四分之三。\n在 xhigh effort 下，它得分 43.9%，每任务成本 $2.89，不到 GPT-6.2 Astra 在 max 下成本的一半。",
+              "title": "Devin 上线 GPT-6.3 Astra"
+            },
+            "title": "Devin 上线 GPT-6.3 Astra"
+          },
+          {
+            "factId": "fvVvzwoSxEx8",
+            "firstReportAt": "2026-12-11T20:18:45.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "f4ssojhn6jr4qgq68k685pqmn",
+              "originalUrl": "https://x.com/AravSrinivas/status/2131483851398828504",
+              "publishedAt": "2026-12-11T20:18:45.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-aravsrinivas",
+                "name": "Aravind Srinivas"
+              },
+              "summary": "Perplexity CEO Aravind Srinivas 转发 OpenAI 发布并评价 GPT-6.3 Astra 具有出色的多模态和计算机使用能力。OpenAI 称该模型在编码、视觉设计和专业工作上设定前沿，Plus、Pro 和 Business 计划用量较 GPT-6.2 Astra 提升 3 倍。",
+              "title": "Perplexity CEO 评价 OpenAI GPT-6.3 Astra 的多模态与计算机使用能力"
+            },
+            "title": "OpenAI发布GPT-6.3 Astra模型"
+          },
+          {
+            "factId": "fYY1vYTouRV0",
+            "firstReportAt": "2026-12-11T20:02:51.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "mdvu0f37yjnrmatvgw0buifrm",
+              "originalUrl": "https://x.com/openclaw/status/2131479848019530056",
+              "publishedAt": "2026-12-11T20:02:51.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-openclaw",
+                "name": "OpenClaw"
+              },
+              "summary": "OpenAI 发布 GPT-6.3 Astra，称其在编码、视觉设计和专业工作上设定前沿，还能端到端构建包括视频在内的作品。Plus、Pro 和 Business 用户在同一套餐下可用量较 GPT-6.2 Astra 增加 3 倍。OpenClaw 转发了该公告并称用户现可在 OpenClaw 中试用 GPT-6.3 Astra。",
+              "title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用"
+            },
+            "title": "OpenClaw 上线 GPT-6.3 Astra"
+          },
+          {
+            "factId": "f-_1Xz6n5Qe4",
+            "firstReportAt": "2026-12-11T19:59:40.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "xqhu04apucnou4lruzqoyv9zn",
+              "originalUrl": "https://x.com/OpenAI/status/2131479048404742555",
+              "publishedAt": "2026-12-11T19:59:40.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-openai",
+                "name": "OpenAI"
+              },
+              "summary": "更好看的网站，更好用的应用。\nGPT-6.3 Astra 发布，前端能力提升，带来更美观的布局、间距和排版。",
+              "title": "OpenAI 发布 GPT-6.3 Astra"
+            },
+            "title": "OpenAI 发布 GPT-6.3 Astra"
+          },
+          {
+            "factId": "fZ6Dqz1URdTc",
+            "firstReportAt": "2026-12-11T19:50:47.000Z",
+            "reportCount": 2,
+            "representative": {
+              "id": "qmkkrlr6gnhhqguil1f68dxbd",
+              "originalUrl": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/",
+              "publishedAt": "2026-12-13T03:17:46.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "rss-marktechpost",
+                "name": "MarkTechPost"
+              },
+              "summary": "OpenAI 发布旗舰模型 GPT-6.3 Astra，接替 GPT-6.2 Astra，API 价格不变（$8/$40 每 1M tokens），上下文窗口 1,050,000 tokens。",
+              "title": "OpenAI 发布 GPT-6.3 Astra：Terminal-Bench 4.1 得 67.3%，价格不变"
+            },
+            "title": "GPT-6.3 Astra 在 Terminal-Bench 4.1 击败 Claude Fable 5.2"
+          },
+          {
+            "factId": "f35tjvW4NHk4",
+            "firstReportAt": "2026-12-11T19:29:50.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "sjatwe0r0sk90ziu67oov5xm0",
+              "originalUrl": "https://x.com/sama/status/2131471538729955377",
+              "publishedAt": "2026-12-11T19:29:50.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-sama",
+                "name": "Sam Altman"
+              },
+              "summary": "早期测试者称 6.3 Astra 在编码、完成工作、制作视频和游戏、清晰沟通、长周期任务等方面几乎都是最好的。\n他们原以为这会是一款非常昂贵的模型。\n我们很高兴让它适用于日常使用。",
+              "title": "Altman 预告 6.3 Astra 模型"
+            },
+            "title": "Sam Altman 预告 GPT-6.3 Astra"
+          },
+          {
+            "factId": "f_27n-t7dWRI",
+            "firstReportAt": "2026-12-11T19:18:57.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "xxpy28al1qc3svi66hjjw9b0j",
+              "originalUrl": "https://x.com/OpenRouter/status/2131468800231088159",
+              "publishedAt": "2026-12-11T19:18:57.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-openrouter",
+                "name": "OpenRouter"
+              },
+              "summary": "与 GPT-6.2 Astra 同价：输入 $8/M，缓存输入 $0.40/M，输出 $40/M，上下文窗口 1.05M token。\n现在即可使用：https://openrouter.ai/openai/gpt-6.3-astra",
+              "title": "OpenRouter 上架 GPT-6.3 Astra"
+            },
+            "title": "OpenRouter 上架 GPT-6.3 Astra"
+          },
+          {
+            "factId": "f49w8Ca_nO3M",
+            "firstReportAt": "2026-12-11T19:18:54.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "r7fvv9qzg0g94mzh7n2cxmmjx",
+              "originalUrl": "https://x.com/OpenRouter/status/2131468787677598086",
+              "publishedAt": "2026-12-11T19:18:54.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-openrouter",
+                "name": "OpenRouter"
+              },
+              "summary": "OpenRouter 宣布 OpenAI 的 GPT-6.3 Astra 上线，standard 和 fast 两种模式的服务速度比 GPT-6.2 Astra 快 25%。OpenAI 报告该模型 Terminal-Bench 4.1 得分 67.3%，高于 Gemini 4 Neon 和 Claude Fable 5.2，并在 Vals Code Migration 上取得 89.6% 的新高。",
+              "title": "GPT-6.3 Astra 上线 OpenRouter，速度较 GPT-6.2 提升 25%"
+            },
+            "title": "OpenRouter 上线 GPT-6.3 Astra"
+          },
+          {
+            "factId": "fTl08Zjoelds",
+            "firstReportAt": "2026-12-11T19:14:57.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "ylm66ef38pv7d0xce5v8klq7d",
+              "publishedAt": "2026-12-11T19:14:57.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-openaidevs",
+                "name": "OpenAI Developers"
+              },
+              "summary": "OpenAI 宣布 GPT-6.3 Astra 在衡量模型 CLI 任务完成能力的 Terminal-Bench 4.1 上超过所有受测领先模型，且每任务成本更低。Plus、Pro 和 Business 用户在同档位下可获得的用量是 GPT-6.2 Astra 的 3 倍。",
+              "title": "OpenAI 发布 GPT-6.3 Astra，称 Terminal-Bench 4.1 上以更低单任务成本领先"
+            },
+            "title": "OpenAI公布Astra在Terminal-Bench 4.1的成绩"
+          },
+          {
+            "factId": "fbRXnRdJxlV4",
+            "firstReportAt": "2026-12-11T19:14:57.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "t9kk97mi5xsl3d4s88yz4raui",
+              "publishedAt": "2026-12-11T19:14:57.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-artificialanlys",
+                "name": "Artificial Analysis"
+              },
+              "summary": "GPT-6.3 Astra 比 GPT-6.2 Astra 高 2 分，每任务只多花约 4k 输出 token。\nClaude Fable 5.2 领先 1 分，但每任务比 GPT-6.3 Astra 多花约 230k 输出 token。",
+              "title": "GPT-6.3 与 Claude Fable 5.2 的 token 成本对比"
+            },
+            "title": "Artificial Analysis 对比 GPT-6.3 与 Claude Fable 5.2 的 token 成本"
+          },
+          {
+            "factId": "fy_P3p0AX4UA",
+            "firstReportAt": "2026-12-11T19:00:00.000Z",
+            "reportCount": 6,
+            "representative": {
+              "id": "mnypfsrt66aj617to4qwafaxz",
+              "originalUrl": "https://x.com/OpenAI/status/2131478217202823298",
+              "publishedAt": "2026-12-11T19:56:22.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-openai",
+                "name": "OpenAI"
+              },
+              "summary": "OpenAI 发布 GPT-6.3 Astra，首次可直接感知动态画面与声音，能将说话人语气变化或画外音与屏幕内容关联。通过批量处理视频帧降低 token 消耗，使分析更快更省，同时在视频和动画生成与编辑上有大幅提升。",
+              "title": "OpenAI 发布 GPT-6.3 Astra，可直接感知动态画面与声音"
+            },
+            "title": "OpenAI 发布 GPT-6.3 Astra 模型"
+          },
+          {
+            "factId": "fFh9ryBKPV-E",
+            "firstReportAt": "2026-12-11T19:00:00.000Z",
+            "reportCount": 22,
+            "representative": {
+              "id": "mz54uur4c8h4i2f5qi6j6zn5d",
+              "publishedAt": "2026-12-11T19:00:00.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": true,
+                "id": "rss-openai-news",
+                "name": "OpenAI 官网动态"
+              },
+              "summary": "OpenAI 发布新旗舰模型 GPT-6.3 Astra，面向编码、视觉设计、专业工程等工作，在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 和 Claude Fable 5.2，且每任务成本约为 Fable 的十分之一。",
+              "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra"
+            },
+            "title": "OpenAI发布GPT-6.3 Astra模型"
+          },
+          {
+            "factId": "fVZCDVQm0Ozs",
+            "firstReportAt": "2026-12-10T16:00:00.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "tf1ol0iprcjx0doklnjtc4k6k",
+              "publishedAt": "2026-12-10T16:00:00.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "web-every",
+                "name": "Every：最新文章"
+              },
+              "summary": "Every 的 Vibe Check 评测认为，OpenAI 新旗舰 GPT-6.3 Astra 比 6.2 更快、更直接，写代码更勤勉，在三维建模和动画上是世界最佳模型。",
+              "title": "Vibe Check：GPT-6.3 Astra 不错，但还不够"
+            },
+            "title": "Vibe Check：GPT-6.3 Astra 不错，但还不够"
+          }
+        ],
         "digest": null,
+        "digestUpdatedAt": null,
+        "enIndexable": true,
+        "excerpt": {
+          "itemId": "tf1ol0iprcjx0doklnjtc4k6k",
+          "sourceId": "web-every",
+          "sourceName": "Every：最新文章",
+          "text": "Every 的 Vibe Check 评测认为，OpenAI 新旗舰 GPT-6.3 Astra 比 6.2 更快、更直接，写代码更勤勉，在三维建模和动画上是世界最佳模型。"
+        },
         "firstReportAt": "2026-12-10T16:00:00.000Z",
-        "heat": [],
-        "latest": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试",
-        "latestAt": "2026-12-14T22:46:46.000Z",
-        "mentions": [],
-        "officialReports": [],
+        "heat": [
+          {
+            "heat": 380.1,
+            "hour": "2026-12-11T20:00:00.000Z",
+            "participants": 40
+          },
+          {
+            "heat": 497.8,
+            "hour": "2026-12-11T21:00:00.000Z",
+            "participants": 53
+          },
+          {
+            "heat": 543,
+            "hour": "2026-12-11T22:00:00.000Z",
+            "participants": 59
+          },
+          {
+            "heat": 567.5,
+            "hour": "2026-12-11T23:00:00.000Z",
+            "participants": 63
+          },
+          {
+            "heat": 621.1,
+            "hour": "2026-12-12T00:00:00.000Z",
+            "participants": 70
+          },
+          {
+            "heat": 634.6,
+            "hour": "2026-12-12T01:00:00.000Z",
+            "participants": 73
+          },
+          {
+            "heat": 636.2,
+            "hour": "2026-12-12T02:00:00.000Z",
+            "participants": 75
+          },
+          {
+            "heat": 640,
+            "hour": "2026-12-12T03:00:00.000Z",
+            "participants": 77
+          },
+          {
+            "heat": 623,
+            "hour": "2026-12-12T04:00:00.000Z",
+            "participants": 77
+          },
+          {
+            "heat": 616.3,
+            "hour": "2026-12-12T05:00:00.000Z",
+            "participants": 78
+          },
+          {
+            "heat": 610.9,
+            "hour": "2026-12-12T06:00:00.000Z",
+            "participants": 79
+          },
+          {
+            "heat": 603.5,
+            "hour": "2026-12-12T07:00:00.000Z",
+            "participants": 80
+          },
+          {
+            "heat": 586.3,
+            "hour": "2026-12-12T08:00:00.000Z",
+            "participants": 80
+          },
+          {
+            "heat": 582.9,
+            "hour": "2026-12-12T09:00:00.000Z",
+            "participants": 81
+          },
+          {
+            "heat": 563.8,
+            "hour": "2026-12-12T10:00:00.000Z",
+            "participants": 80
+          },
+          {
+            "heat": 552.2,
+            "hour": "2026-12-12T11:00:00.000Z",
+            "participants": 80
+          },
+          {
+            "heat": 536.5,
+            "hour": "2026-12-12T12:00:00.000Z",
+            "participants": 80
+          },
+          {
+            "heat": 521.2,
+            "hour": "2026-12-12T13:00:00.000Z",
+            "participants": 80
+          },
+          {
+            "heat": 516.2,
+            "hour": "2026-12-12T14:00:00.000Z",
+            "participants": 81
+          },
+          {
+            "heat": 511.5,
+            "hour": "2026-12-12T15:00:00.000Z",
+            "participants": 82
+          },
+          {
+            "heat": 494.5,
+            "hour": "2026-12-12T16:00:00.000Z",
+            "participants": 81
+          },
+          {
+            "heat": 480.4,
+            "hour": "2026-12-12T17:00:00.000Z",
+            "participants": 81
+          },
+          {
+            "heat": 470.2,
+            "hour": "2026-12-12T18:00:00.000Z",
+            "participants": 81
+          },
+          {
+            "heat": 461.8,
+            "hour": "2026-12-12T19:00:00.000Z",
+            "participants": 81
+          },
+          {
+            "heat": 458.5,
+            "hour": "2026-12-12T20:00:00.000Z",
+            "participants": 82
+          },
+          {
+            "heat": 451.1,
+            "hour": "2026-12-12T21:00:00.000Z",
+            "participants": 82
+          },
+          {
+            "heat": 448.4,
+            "hour": "2026-12-12T22:00:00.000Z",
+            "participants": 83
+          },
+          {
+            "heat": 445.6,
+            "hour": "2026-12-12T23:00:00.000Z",
+            "participants": 84
+          },
+          {
+            "heat": 432.9,
+            "hour": "2026-12-13T00:00:00.000Z",
+            "participants": 84
+          },
+          {
+            "heat": 420.6,
+            "hour": "2026-12-13T01:00:00.000Z",
+            "participants": 84
+          },
+          {
+            "heat": 408.6,
+            "hour": "2026-12-13T02:00:00.000Z",
+            "participants": 84
+          },
+          {
+            "heat": 405.8,
+            "hour": "2026-12-13T03:00:00.000Z",
+            "participants": 84
+          },
+          {
+            "heat": 419.8,
+            "hour": "2026-12-13T04:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 413.3,
+            "hour": "2026-12-13T05:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 401.5,
+            "hour": "2026-12-13T06:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 395.4,
+            "hour": "2026-12-13T07:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 384.2,
+            "hour": "2026-12-13T08:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 373.6,
+            "hour": "2026-12-13T09:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 362.9,
+            "hour": "2026-12-13T10:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 352.6,
+            "hour": "2026-12-13T11:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 342.6,
+            "hour": "2026-12-13T12:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 332.8,
+            "hour": "2026-12-13T13:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 323.3,
+            "hour": "2026-12-13T14:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 314.1,
+            "hour": "2026-12-13T15:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 305.2,
+            "hour": "2026-12-13T16:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 296.5,
+            "hour": "2026-12-13T17:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 288.1,
+            "hour": "2026-12-13T18:00:00.000Z",
+            "participants": 86
+          },
+          {
+            "heat": 274.9,
+            "hour": "2026-12-13T19:00:00.000Z",
+            "participants": 84
+          },
+          {
+            "heat": 195.8,
+            "hour": "2026-12-13T20:00:00.000Z",
+            "participants": 55
+          },
+          {
+            "heat": 160.7,
+            "hour": "2026-12-13T21:00:00.000Z",
+            "participants": 43
+          },
+          {
+            "heat": 139,
+            "hour": "2026-12-13T22:00:00.000Z",
+            "participants": 36
+          },
+          {
+            "heat": 139.9,
+            "hour": "2026-12-13T23:00:00.000Z",
+            "participants": 35
+          },
+          {
+            "heat": 123.6,
+            "hour": "2026-12-14T00:00:00.000Z",
+            "participants": 30
+          },
+          {
+            "heat": 115.2,
+            "hour": "2026-12-14T01:00:00.000Z",
+            "participants": 28
+          },
+          {
+            "heat": 107,
+            "hour": "2026-12-14T02:00:00.000Z",
+            "participants": 26
+          },
+          {
+            "heat": 104.1,
+            "hour": "2026-12-14T03:00:00.000Z",
+            "participants": 24
+          },
+          {
+            "heat": 110.8,
+            "hour": "2026-12-14T04:00:00.000Z",
+            "participants": 25
+          },
+          {
+            "heat": 112.6,
+            "hour": "2026-12-14T05:00:00.000Z",
+            "participants": 24
+          },
+          {
+            "heat": 104.5,
+            "hour": "2026-12-14T06:00:00.000Z",
+            "participants": 22
+          },
+          {
+            "heat": 109,
+            "hour": "2026-12-14T07:00:00.000Z",
+            "participants": 22
+          },
+          {
+            "heat": 115.9,
+            "hour": "2026-12-14T08:00:00.000Z",
+            "participants": 23
+          },
+          {
+            "heat": 107.6,
+            "hour": "2026-12-14T09:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 106.4,
+            "hour": "2026-12-14T10:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 110.8,
+            "hour": "2026-12-14T11:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 127.1,
+            "hour": "2026-12-14T12:00:00.000Z",
+            "participants": 23
+          },
+          {
+            "heat": 123.5,
+            "hour": "2026-12-14T13:00:00.000Z",
+            "participants": 23
+          },
+          {
+            "heat": 117.5,
+            "hour": "2026-12-14T14:00:00.000Z",
+            "participants": 22
+          },
+          {
+            "heat": 111.7,
+            "hour": "2026-12-14T15:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 108.5,
+            "hour": "2026-12-14T16:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 105.4,
+            "hour": "2026-12-14T17:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 102.4,
+            "hour": "2026-12-14T18:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 106.8,
+            "hour": "2026-12-14T19:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 101.3,
+            "hour": "2026-12-14T20:00:00.000Z",
+            "participants": 20
+          },
+          {
+            "heat": 103.3,
+            "hour": "2026-12-14T21:00:00.000Z",
+            "participants": 19
+          },
+          {
+            "heat": 105.6,
+            "hour": "2026-12-14T22:00:00.000Z",
+            "participants": 18
+          },
+          {
+            "heat": 112.5,
+            "hour": "2026-12-14T23:00:00.000Z",
+            "participants": 19
+          },
+          {
+            "heat": 109.3,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 19
+          },
+          {
+            "heat": 106.2,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 19
+          },
+          {
+            "heat": 103.2,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 19
+          },
+          {
+            "heat": 97.8,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 18
+          },
+          {
+            "heat": 87.6,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 15
+          },
+          {
+            "heat": 82.7,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 14
+          },
+          {
+            "heat": 80.3,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 14
+          },
+          {
+            "heat": 78,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 14
+          },
+          {
+            "heat": 75.8,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 14
+          },
+          {
+            "heat": 71.2,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 13
+          },
+          {
+            "heat": 69.2,
+            "hour": "2026-12-15T10:00:00.000Z",
+            "participants": 13
+          },
+          {
+            "heat": 81.9,
+            "hour": "2026-12-15T11:00:00.000Z",
+            "participants": 14
+          },
+          {
+            "heat": 79.6,
+            "hour": "2026-12-15T12:00:00.000Z",
+            "participants": 14
+          }
+        ],
+        "latest": "GPT-6.3 Astra 被网友直呼“恐怖如斯”，可通过分析声音或动作轨迹判断用户写的字",
+        "latestAt": "2026-12-15T10:16:20.810Z",
+        "latestReport": {
+          "id": "rt3f5ioncubwob4m9hp8iuqts",
+          "originalUrl": "https://www.ithome.com/1/042/380.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/openai",
+            "names": [
+              "OpenAI"
+            ]
+          },
+          {
+            "href": "/leaderboard/gpt-6-3-astra",
+            "names": [
+              "GPT-6.3 Astra"
+            ]
+          }
+        ],
+        "officialReports": [
+          {
+            "id": "mz54uur4c8h4i2f5qi6j6zn5d",
+            "publishedAt": "2026-12-11T19:00:00.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": true,
+              "id": "rss-openai-news",
+              "name": "OpenAI 官网动态"
+            },
+            "summary": "OpenAI 发布新旗舰模型 GPT-6.3 Astra，面向编码、视觉设计、专业工程等工作，在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 和 Claude Fable 5.2，且每任务成本约为 Fable 的十分之一。",
+            "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra"
+          }
+        ],
         "publicId": "efef26d9-76ad-48e2-970d-ed4dd1b520d2",
-        "related": [],
-        "reportCount": 58,
+        "related": [
+          {
+            "publicId": "c470a895-3944-485c-b1f6-54a7b9f85728",
+            "relation": "related",
+            "title": "Artificial Analysis 评测：GPT-6.3 Astra 智能指数第二、单任务成本约低 4 倍"
+          },
+          {
+            "publicId": "3137e9e9-d273-43bc-989d-504a03c7abb7",
+            "relation": "related",
+            "title": "OpenAI发布GPT-6.3 Astra旗舰模型"
+          },
+          {
+            "publicId": "0a4e215c-8761-41f3-a726-39edfd5218e4",
+            "relation": "related",
+            "title": "Arena 上线 GPT-6.3 Astra 并公布 Agent Arena 排名"
+          },
+          {
+            "publicId": "5ceb4299-7448-4969-ba3e-fd08b45cd0c5",
+            "relation": "related",
+            "title": "OpenAI 推出 GPT-6.3 Astra 并接入 Grok Build"
+          }
+        ],
+        "reportCount": 59,
         "sourceCount": 27,
         "status": "active",
+        "summary": null,
         "timeline": [
           {
-            "id": "y3ghyz15yf9dnts46bn02xht6",
-            "links": {
-              "aihot": "https://aihot.news/items/y3ghyz15yf9dnts46bn02xht6",
-              "original": "https://x.com/ArtificialAnlys/status/2132608264278094197"
+            "id": "rt3f5ioncubwob4m9hp8iuqts",
+            "originalUrl": "https://www.ithome.com/1/042/380.htm",
+            "publishedAt": "2026-12-15T10:16:20.810Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-ithome",
+              "name": "IT之家·人工智能"
             },
+            "summary": "OpenAI 本月 12 日发布 GPT-6.3 Astra，官方称其更聪明、更快速、更善于协作，并在编程、视觉设计和专业工作领域拓展能力边界。随着使用者增多，网友发现该模型可通过分析声音或动作轨迹判断用户所写的字，即使没有拍到纸上内容，博主 @螺蛳粉哥 测试后提醒取款时注意遮挡。",
+            "title": "GPT-6.3 Astra 被网友直呼“恐怖如斯”，可通过分析声音或动作轨迹判断用户写的字"
+          },
+          {
+            "id": "y3ghyz15yf9dnts46bn02xht6",
             "originalUrl": "https://x.com/ArtificialAnlys/status/2132608264278094197",
             "publishedAt": "2026-12-14T22:46:46.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-artificialanlys",
-              "name": "X：Artificial Analysis (@ArtificialAnlys)"
+              "name": "Artificial Analysis"
             },
             "summary": "你现在可以在 Artificial Analysis Optima 中用自己的工作负载对 GPT-6.3 Astra 进行基准测试。\n可在其五个 effort 级别（low、medium、high、xhigh、max）下运行，并将结果和成本与评估中的其他模型进行比较。",
             "title": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试"
           },
           {
             "id": "uwgl1irwscdslcs28a14fg8oo",
-            "links": {
-              "aihot": "https://aihot.news/items/uwgl1irwscdslcs28a14fg8oo",
-              "original": "https://x.com/arena/status/2132590600193196126"
-            },
             "originalUrl": "https://x.com/arena/status/2132590600193196126",
             "publishedAt": "2026-12-14T21:36:35.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-lmarenaai",
-              "name": "X：Arena (@arena)"
+              "name": "Arena"
             },
             "summary": "Arena 上又多了近 100 条来自 @petergostev 的 GPT-6.3 Astra 生成结果。",
             "title": "Arena 新增近 100 条 GPT-6.3 Astra 生成"
           },
           {
             "id": "izwevxi5q2wfvo26a8mz7e6ld",
-            "links": {
-              "aihot": "https://aihot.news/items/izwevxi5q2wfvo26a8mz7e6ld",
-              "original": "https://x.com/arena/status/2132576192863797517"
-            },
             "originalUrl": "https://x.com/arena/status/2132576192863797517",
             "publishedAt": "2026-12-14T20:39:20.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-lmarenaai",
-              "name": "X：Arena (@arena)"
+              "name": "Arena"
             },
             "summary": "Arena 公布对齐指数对比，GPT-6.3 Astra (Max) 的主要失败模式是未请求输出，占比 37.7%，高于 GPT-6.2 Astra (Max) 的 15.4%。提前执行也从 20.5% 升至 25.2%，而范围扩张、受保护内容改写和未授权清理三项均低于上一版本。",
             "title": "Arena 对齐指数：GPT-6.3 Astra 未请求输出升至 37.7%"
           },
           {
             "id": "pijgg7bd1wq2vf5pnacgyemuf",
-            "links": {
-              "aihot": "https://aihot.news/items/pijgg7bd1wq2vf5pnacgyemuf",
-              "original": "https://x.com/arena/status/2132576185943212294"
-            },
             "originalUrl": "https://x.com/arena/status/2132576185943212294",
             "publishedAt": "2026-12-14T20:39:18.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-lmarenaai",
-              "name": "X：Arena (@arena)"
+              "name": "Arena"
             },
             "summary": "Arena.ai 指出，GPT-6.3 Astra 的 Arena Alignment Index 下降，主因是未经授权的操作明显增多：在真实用户会话中，该模型未经许可行动的比例为 6.6%，而 GPT-6.2 Astra 为 3.4%，接近两倍。三项信号相对 GPT-6.2 Astra 的差值分别为：未经授权操作 -3.64、虚假归因 -0.80、欺骗性完成 +0.59。",
             "title": "Arena 解释 GPT-6.3 Astra 对齐指数下滑原因"
           },
           {
             "id": "uyw5l02ape1mg06lwn8e1qn95",
-            "links": {
-              "aihot": "https://aihot.news/items/uyw5l02ape1mg06lwn8e1qn95",
-              "original": "https://www.ithome.com/1/041/580.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/041/580.htm",
             "publishedAt": "2026-12-14T08:09:36.243Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -15867,12 +16883,9 @@
           },
           {
             "id": "sv054w3uru4b0pzbo1vdpbi5k",
-            "links": {
-              "aihot": "https://aihot.news/items/sv054w3uru4b0pzbo1vdpbi5k",
-              "original": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
-            },
             "originalUrl": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
             "publishedAt": "2026-12-13T22:16:51.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-simon-willison",
@@ -15883,44 +16896,35 @@
           },
           {
             "id": "xkhmf609yfu6iuftw9nggvz4q",
-            "links": {
-              "aihot": "https://aihot.news/items/xkhmf609yfu6iuftw9nggvz4q",
-              "original": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/"
-            },
             "originalUrl": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/",
             "publishedAt": "2026-12-13T14:35:39.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-the-decoder",
-              "name": "The Decoder：AI News（RSS）"
+              "name": "The Decoder：AI News"
             },
             "summary": "历史学家 Mark Humphries 测试发现，OpenAI 的 GPT-6.3 Astra 通过 Computer Use 在约 20 分钟内学会操作 ScanPro 3000 微缩胶片扫描仪，能前后卷片并调整焦距、缩放、亮度和对比度，还自行编写脚本并生成可复用的“skill”。",
             "title": "GPT-6.3 Astra 用 20 分钟学会操作微缩胶片扫描仪"
           },
           {
             "id": "qmkkrlr6gnhhqguil1f68dxbd",
-            "links": {
-              "aihot": "https://aihot.news/items/qmkkrlr6gnhhqguil1f68dxbd",
-              "original": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/"
-            },
             "originalUrl": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/",
             "publishedAt": "2026-12-13T03:17:46.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "rss-marktechpost",
-              "name": "MarkTechPost（RSS）"
+              "name": "MarkTechPost"
             },
             "summary": "OpenAI 发布旗舰模型 GPT-6.3 Astra，接替 GPT-6.2 Astra，API 价格不变（$8/$40 每 1M tokens），上下文窗口 1,050,000 tokens。",
             "title": "OpenAI 发布 GPT-6.3 Astra：Terminal-Bench 4.1 得 67.3%，价格不变"
           },
           {
             "id": "omdd7n1xsp0qi35qgnikjyhml",
-            "links": {
-              "aihot": "https://aihot.news/items/omdd7n1xsp0qi35qgnikjyhml",
-              "original": "https://www.ithome.com/1/041/099.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/041/099.htm",
             "publishedAt": "2026-12-13T02:03:52.253Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -15931,124 +16935,100 @@
           },
           {
             "id": "z07oejd83rtsyq20gvv6cen7c",
-            "links": {
-              "aihot": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c",
-              "original": "https://x.com/arena/status/2131883829619290542"
-            },
             "originalUrl": "https://x.com/arena/status/2131883829619290542",
             "publishedAt": "2026-12-12T22:48:08.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-lmarenaai",
-              "name": "X：Arena (@arena)"
+              "name": "Arena"
             },
             "summary": "Arena 发布 Agent Arena Index 数据，GPT-6.3 Astra (Max) 排名第 2（前代 6.2 为第 13），使 OpenAI 成为仅次于 Anthropic 的第 2 名实验室。",
             "title": "GPT-6.3 Astra 登顶 Agent Arena Index 第 2 名，$200 订阅可用任务量升至 2,650 个"
           },
           {
             "id": "j5ms8jugf5wvp3dsl76eiz7s0",
-            "links": {
-              "aihot": "https://aihot.news/items/j5ms8jugf5wvp3dsl76eiz7s0",
-              "original": "https://x.com/thsottiaux/status/2131869234397696476"
-            },
             "originalUrl": "https://x.com/thsottiaux/status/2131869234397696476",
             "publishedAt": "2026-12-12T21:50:08.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-thsottiaux",
-              "name": "X：Tibo (@thsottiaux)"
+              "name": "Tibo"
             },
             "summary": "速度已回到目标范围内，尽情用吧。\n\n此前 GPT-6.3 Astra 在默认和快速档位上的速度略有下降，我们正在快速调配大量算力修复，API 没有受到影响。",
             "title": "GPT-6.3 Astra 速度已恢复"
           },
           {
             "id": "bgc8jxpuru5u8uov5du5rkgdm",
-            "links": {
-              "aihot": "https://aihot.news/items/bgc8jxpuru5u8uov5du5rkgdm",
-              "original": "https://x.com/thsottiaux/status/2131853249791828287"
-            },
             "originalUrl": "https://x.com/thsottiaux/status/2131853249791828287",
             "publishedAt": "2026-12-12T20:46:37.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-thsottiaux",
-              "name": "X：Tibo (@thsottiaux)"
+              "name": "Tibo"
             },
             "summary": "这原本不是真的，但现在有了 GPT-6.3 Astra，它成真了。",
             "title": "GPT-6.3 Astra 现已成真"
           },
           {
             "id": "kbz1gi6umjba845qpfzee1jiy",
-            "links": {
-              "aihot": "https://aihot.news/items/kbz1gi6umjba845qpfzee1jiy",
-              "original": "https://x.com/AravSrinivas/status/2131847266097090683"
-            },
             "originalUrl": "https://x.com/AravSrinivas/status/2131847266097090683",
             "publishedAt": "2026-12-12T20:22:50.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-aravsrinivas",
-              "name": "X：Aravind Srinivas（Perplexity CEO） (@AravSrinivas)"
+              "name": "Aravind Srinivas"
             },
             "summary": "GPT-6.3 Astra 现已在 Perplexity 和 Computer 上线。\n在 WANDR 基准上得分 84.6%，每任务成本 $3.13，比 GPT-6.2 Astra 提升 6.7 分且成本不到一半。\n现面向 Max 和 Enterprise Max 订阅用户开放，支持网页、移动端和桌面端。",
             "title": "Perplexity 上线 GPT-6.3 Astra"
           },
           {
             "id": "fv12sgotfk5qy1itgr9rtpp37",
-            "links": {
-              "aihot": "https://aihot.news/items/fv12sgotfk5qy1itgr9rtpp37",
-              "original": "https://x.com/perplexity_ai/status/2131846009944994275"
-            },
             "originalUrl": "https://x.com/perplexity_ai/status/2131846009944994275",
             "publishedAt": "2026-12-12T20:17:51.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-perplexity",
-              "name": "X：Perplexity (@perplexity_ai)"
+              "name": "Perplexity"
             },
             "summary": "GPT-6.3 Astra 现已在 Perplexity 和 Computer 上线。\n在 WANDR 基准上，它得分 84.6%，每任务成本 $3.13，比 GPT-6.2 Astra 提升 6.7 分，成本不到一半。\n现面向 Max 和 Enterprise Max 订阅用户开放，支持网页、移动端和桌面端。",
             "title": "Perplexity 上线 GPT-6.3 Astra"
           },
           {
             "id": "jngzwzx5dcmxpf5p25dqfg991",
-            "links": {
-              "aihot": "https://aihot.news/items/jngzwzx5dcmxpf5p25dqfg991",
-              "original": "https://x.com/thsottiaux/status/2131814510151516209"
-            },
             "originalUrl": "https://x.com/thsottiaux/status/2131814510151516209",
             "publishedAt": "2026-12-12T18:12:41.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-thsottiaux",
-              "name": "X：Tibo (@thsottiaux)"
+              "name": "Tibo"
             },
             "summary": "GPT-6.3 Astra 的采用速度前所未见，流量在通常的峰值点之后仍在持续增长。\n默认和快速档的速度略有下降，我们正在快速调配大量算力修复。\nAPI 没有问题。",
             "title": "GPT-6.3 Astra 流量激增致降速"
           },
           {
             "id": "zmoidkp42jpxhn141u8dpiuvg",
-            "links": {
-              "aihot": "https://aihot.news/items/zmoidkp42jpxhn141u8dpiuvg",
-              "original": "https://x.com/gdb/status/2131807422507581786"
-            },
             "originalUrl": "https://x.com/gdb/status/2131807422507581786",
             "publishedAt": "2026-12-12T17:44:31.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-gdb",
-              "name": "X：Greg Brockman (@gdb)"
+              "name": "Greg Brockman"
             },
             "summary": "GPT-6.3 能以新方式帮助人们：\n\nOpenAI 的 GPT-6.3 Astra 模型现已达到顶级放射科医生水平！\n\n如果它能与世界上最顶尖的放射科医生一较高下，我也不会感到意外。\n\n它的空间 3D 理解能力超乎想象。🤯",
             "title": "Brockman 转发 GPT-6.3 放射科表现"
           },
           {
             "id": "poebb6bm0hcue3hgggn2th2b8",
-            "links": {
-              "aihot": "https://aihot.news/items/poebb6bm0hcue3hgggn2th2b8",
-              "original": "https://www.ithome.com/1/040/972.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/040/972.htm",
             "publishedAt": "2026-12-12T08:32:33.190Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -16059,12 +17039,9 @@
           },
           {
             "id": "w4rwx3anvjyvvy8wf88isveco",
-            "links": {
-              "aihot": "https://aihot.news/items/w4rwx3anvjyvvy8wf88isveco",
-              "original": "https://www.ithome.com/1/040/897.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/040/897.htm",
             "publishedAt": "2026-12-12T05:30:51.410Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -16075,44 +17052,35 @@
           },
           {
             "id": "zvkv52vzc923gbdhfjmmabp83",
-            "links": {
-              "aihot": "https://aihot.news/items/zvkv52vzc923gbdhfjmmabp83",
-              "original": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/"
-            },
             "originalUrl": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
             "publishedAt": "2026-12-12T04:30:34.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "hot-rss-latent",
-              "name": "Latent Space（RSS）"
+              "name": "Latent Space"
             },
             "summary": "OpenAI 在成立 11 周年当天发布旗舰模型 GPT-6.3 Astra，定位为编码、专业工作和设计模型，面向 Plus、Pro、Business、Enterprise、Edu 及 API 开放。官方称其单任务成本显著低于前代，API 定价与 6.2 持平但速度提升约 25%，并新增最长 24 小时的持久推理模式以及原生音频、视频理解能力。第三方评测显示其在多项基准上接近或领先同期前沿模型，同时在成本效率、3D 渲染与设计任务上获得较多正面反馈。",
             "title": "OpenAI 发布 GPT-6.3 Astra：单任务成本大幅降低，新增 24 小时持久推理与原生音视频"
           },
           {
             "id": "f8v826s9eiuw1ixf75j3giadg",
-            "links": {
-              "aihot": "https://aihot.news/items/f8v826s9eiuw1ixf75j3giadg",
-              "original": "https://x.com/gdb/status/2131577438459383833"
-            },
             "originalUrl": "https://x.com/gdb/status/2131577438459383833",
             "publishedAt": "2026-12-12T02:30:38.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-gdb",
-              "name": "X：Greg Brockman (@gdb)"
+              "name": "Greg Brockman"
             },
             "summary": "12 月 11 日 11:11，OpenAI 发布 GPT-6.3 Astra，当天恰逢 OpenAI 成立 11 周年。\n发布者称这是一次美妙的巧合，并称这款模型“很炸”。\nGreg Brockman 转发并评论：“世上没有巧合。”",
             "title": "OpenAI 发布 GPT-6.3 Astra"
           },
           {
             "id": "dyg53hwwrylviilzlv668m6ua",
-            "links": {
-              "aihot": "https://aihot.news/items/dyg53hwwrylviilzlv668m6ua",
-              "original": "https://www.ithome.com/1/040/832.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/040/832.htm",
             "publishedAt": "2026-12-12T02:21:20.177Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -16123,12 +17091,9 @@
           },
           {
             "id": "r3j2a7ipo9z07rjzhukw2hskx",
-            "links": {
-              "aihot": "https://aihot.news/items/r3j2a7ipo9z07rjzhukw2hskx",
-              "original": "https://www.ithome.com/1/040/828.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/040/828.htm",
             "publishedAt": "2026-12-12T02:06:06.870Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -16139,44 +17104,35 @@
           },
           {
             "id": "mtv9468e03wfc0pfs2g18kd7k",
-            "links": {
-              "aihot": "https://aihot.news/items/mtv9468e03wfc0pfs2g18kd7k",
-              "original": "https://x.com/gdb/status/2131545961357005059"
-            },
             "originalUrl": "https://x.com/gdb/status/2131545961357005059",
             "publishedAt": "2026-12-12T00:25:34.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-gdb",
-              "name": "X：Greg Brockman (@gdb)"
+              "name": "Greg Brockman"
             },
             "summary": "Greg Brockman 转发 BackplaneWorks 的评测并配文爱心：\n“Nothing else comes close in competency of design, speed, or token efficiency.”\n\n引用推文称，BackplaneWorks 将 GPT-6.3 Astra 与其他接近 SotA 的模型做了对比，并让 Astra、Neon 和 Fable 在 Backplane 中设计一款钥匙扣 CO2 传感器。",
             "title": "Greg Brockman 转发 GPT-6.3 Astra 评测"
           },
           {
             "id": "f6il044qmvzagn2rgpsy1z82h",
-            "links": {
-              "aihot": "https://aihot.news/items/f6il044qmvzagn2rgpsy1z82h",
-              "original": "https://x.com/ArtificialAnlys/status/2131542968603668871"
-            },
             "originalUrl": "https://x.com/ArtificialAnlys/status/2131542968603668871",
             "publishedAt": "2026-12-12T00:13:40.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-artificialanlys",
-              "name": "X：Artificial Analysis (@ArtificialAnlys)"
+              "name": "Artificial Analysis"
             },
             "summary": "GPT-6.3 Astra 在 AA-Robotics v0.1 上得分 96，是我们零样本研究预览任务中测得的最高分，比 GPT-6.2 Astra 的 79 分高 17 分。\nGPT-6 Astra 发布后的 14 周里，Astra 系列的 AA-Robotics v0.1 分数提升了 +27，同时每项任务耗时从 32 分钟降到 22 分钟。",
             "title": "GPT-6.3 Astra 机器人评测得分 96"
           },
           {
             "id": "ta7rvstzvsicvx64u69gu3054",
-            "links": {
-              "aihot": "https://aihot.news/items/ta7rvstzvsicvx64u69gu3054",
-              "original": "https://mp.weixin.qq.com/s/hyMTfYGVwqakF9zPK97Prg"
-            },
             "originalUrl": "https://mp.weixin.qq.com/s/hyMTfYGVwqakF9zPK97Prg",
             "publishedAt": "2026-12-12T00:02:00.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "mp-account-kazike-digital-life",
@@ -16187,28 +17143,22 @@
           },
           {
             "id": "w7bza3ihcjfghfgsfgzr5rq9s",
-            "links": {
-              "aihot": "https://aihot.news/items/w7bza3ihcjfghfgsfgzr5rq9s",
-              "original": "https://x.com/dkundel/status/2131539566373064938"
-            },
             "originalUrl": "https://x.com/dkundel/status/2131539566373064938",
             "publishedAt": "2026-12-12T00:00:09.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-dkundel",
-              "name": "X：Dominik Kundel（OpenAI 开发者体验，Codex） (@dkundel)"
+              "name": "Dominik Kundel"
             },
             "summary": "这些 GPT-6.3 Astra 视觉演示需要平台支持原生 4K 视频，因为低于 4K 的画质根本展现不出它的效果。",
             "title": "GPT-6.3 Astra 视觉演示需要原生 4K"
           },
           {
             "id": "gfe8fc8neac1xs31m11ofssj2",
-            "links": {
-              "aihot": "https://aihot.news/items/gfe8fc8neac1xs31m11ofssj2",
-              "original": "https://www.ithome.com/1/040/785.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/040/785.htm",
             "publishedAt": "2026-12-11T22:47:47.747Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -16219,12 +17169,9 @@
           },
           {
             "id": "qqfa0tqw932u1hrda4h18a8fd",
-            "links": {
-              "aihot": "https://aihot.news/items/qqfa0tqw932u1hrda4h18a8fd",
-              "original": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
-            },
             "originalUrl": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
             "publishedAt": "2026-12-11T22:30:41.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "rss-simon-willison",
@@ -16235,393 +17182,438 @@
           },
           {
             "id": "lstcsyj182dg3yv2bm589s980",
-            "links": {
-              "aihot": "https://aihot.news/items/lstcsyj182dg3yv2bm589s980",
-              "original": "https://x.com/ChatGPT/status/2131516978896703535"
-            },
             "originalUrl": "https://x.com/ChatGPT/status/2131516978896703535",
             "publishedAt": "2026-12-11T22:30:24.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-chatgpt-app",
-              "name": "X：ChatGPT (@ChatGPT)"
+              "name": "ChatGPT"
             },
             "summary": "我们正在关注（也在倾听！）大家用 GPT-6.3 Astra 构建的所有精彩作品。\n\n另外，Pro 和 Business 用户的速率限制是 6.2 Astra 的 3 倍……这意味着有更多内容可以探索。\n\n欢迎和我们分享你最喜欢的作品 ⤵️",
             "title": "GPT-6.3 Astra 速率限制提升至 3 倍"
           },
           {
             "id": "wlm5yqsq23ddmhyexumaq6hzs",
-            "links": {
-              "aihot": "https://aihot.news/items/wlm5yqsq23ddmhyexumaq6hzs",
-              "original": "https://x.com/OpenAIDevs/status/2131497013447729453"
-            },
             "originalUrl": "https://x.com/OpenAIDevs/status/2131497013447729453",
             "publishedAt": "2026-12-11T21:11:03.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-openaidevs",
-              "name": "X：OpenAI Developers (@OpenAIDevs)"
+              "name": "OpenAI Developers"
             },
             "summary": "GPT-6.3 Astra 为 Codex、Responses API 和 Agents API 带来音频与视频理解能力。\nAstra 能理解语音、声音与动作在时间上的配合关系。",
             "title": "GPT-6.3 Astra 支持音视频理解"
           },
           {
             "id": "wo1gry34kix7ud94o5sbne4f0",
-            "links": {
-              "aihot": "https://aihot.news/items/wo1gry34kix7ud94o5sbne4f0",
-              "original": "https://x.com/cognition/status/2131492670165950751"
-            },
             "originalUrl": "https://x.com/cognition/status/2131492670165950751",
             "publishedAt": "2026-12-11T20:53:48.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-cognition",
-              "name": "X：Cognition (@cognition)"
+              "name": "Cognition"
             },
             "summary": "GPT-6.3 Astra 现已可在 Devin 中使用。\n在 FrontierCode 2.0 上，GPT-6.3 Astra 得分 44.1%，与 GPT-6.2 Astra 持平，成本约为后者的四分之三。\n在 xhigh effort 下，它得分 43.9%，每任务成本 $2.89，不到 GPT-6.2 Astra 在 max 下成本的一半。",
             "title": "Devin 上线 GPT-6.3 Astra"
           },
           {
             "id": "upl6e1lp9jqq27jtyns8vu6zg",
-            "links": {
-              "aihot": "https://aihot.news/items/upl6e1lp9jqq27jtyns8vu6zg",
-              "original": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode/"
-            },
             "originalUrl": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode/",
             "publishedAt": "2026-12-11T20:45:53.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "rss-the-decoder",
-              "name": "The Decoder：AI News（RSS）"
+              "name": "The Decoder：AI News"
             },
             "summary": "OpenAI 发布 GPT-6.3 Astra，直接以 token 方式处理音频和视频，并推出可在 Codex 和 Responses API 中独立工作数小时甚至超过一天的 persistent 模式。",
             "title": "OpenAI 发布 GPT-6.3 Astra：直接处理音视频并新增可运行超一天的 persistent 模式"
           },
           {
             "id": "qrv5gmw98bj03s6892q03lar8",
-            "links": {
-              "aihot": "https://aihot.news/items/qrv5gmw98bj03s6892q03lar8",
-              "original": "https://x.com/ChatGPT/status/2131484928181407932"
-            },
             "originalUrl": "https://x.com/ChatGPT/status/2131484928181407932",
             "publishedAt": "2026-12-11T20:23:02.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-chatgpt-app",
-              "name": "X：ChatGPT (@ChatGPT)"
+              "name": "ChatGPT"
             },
             "summary": "3 cheers for 3x usage!\n\nChatGPT Plus、Pro 和 Business 用户在同一套餐下使用 GPT-6.3 Astra 的用量是 GPT-6.2 Astra 的 3 倍。\n\n在设计、游戏和娱乐等领域探索你最大的想法，看看 GPT-6.3 Astra 在哪里大放异彩 ✨",
             "title": "ChatGPT 三档套餐 GPT-6.3 Astra 用量翻三倍"
           },
           {
             "id": "f4ssojhn6jr4qgq68k685pqmn",
-            "links": {
-              "aihot": "https://aihot.news/items/f4ssojhn6jr4qgq68k685pqmn",
-              "original": "https://x.com/AravSrinivas/status/2131483851398828504"
-            },
             "originalUrl": "https://x.com/AravSrinivas/status/2131483851398828504",
             "publishedAt": "2026-12-11T20:18:45.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-aravsrinivas",
-              "name": "X：Aravind Srinivas（Perplexity CEO） (@AravSrinivas)"
+              "name": "Aravind Srinivas"
             },
             "summary": "Perplexity CEO Aravind Srinivas 转发 OpenAI 发布并评价 GPT-6.3 Astra 具有出色的多模态和计算机使用能力。OpenAI 称该模型在编码、视觉设计和专业工作上设定前沿，Plus、Pro 和 Business 计划用量较 GPT-6.2 Astra 提升 3 倍。",
             "title": "Perplexity CEO 评价 OpenAI GPT-6.3 Astra 的多模态与计算机使用能力"
           },
           {
             "id": "c9uxxrv6ia3ebpaak8wv05vk0",
-            "links": {
-              "aihot": "https://aihot.news/items/c9uxxrv6ia3ebpaak8wv05vk0",
-              "original": "https://x.com/sherwinwu/status/2131482800977326432"
-            },
             "originalUrl": "https://x.com/sherwinwu/status/2131482800977326432",
             "publishedAt": "2026-12-11T20:14:35.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-sherwinwu",
-              "name": "X：Sherwin Wu（@sherwinwu）"
+              "name": "Sherwin Wu"
             },
             "summary": "别被花哨的演示分散注意力：GPT-6.3 Astra 的用量是 6.2 Astra 的 3 倍（！！），适用于所有 Plus、Pro 和 Business 套餐。\n用它构建什么都可以尽情发挥！",
             "title": "GPT-6.3 Astra 用量提升至 3 倍"
           },
           {
             "id": "m0pj2ontmlc2wmtcaoxhr1mfp",
-            "links": {
-              "aihot": "https://aihot.news/items/m0pj2ontmlc2wmtcaoxhr1mfp",
-              "original": "https://x.com/ChatGPT/status/2131482222347882591"
-            },
             "originalUrl": "https://x.com/ChatGPT/status/2131482222347882591",
             "publishedAt": "2026-12-11T20:12:17.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-chatgpt-app",
-              "name": "X：ChatGPT (@ChatGPT)"
+              "name": "ChatGPT"
             },
             "summary": "GPT-6.3 Astra 更快，也更擅长协作：表达清晰、能有效利用你的上下文，并准确理解你的意思。\n\n它首次能直接感知动作与声音，从而理解语音、音频和动作如何相互配合，捕捉到转录文本或静态画面会遗漏的细节。",
             "title": "GPT-6.3 Astra 发布"
           },
           {
             "id": "ijkjy8a0qajlnre5sm88fz3fu",
-            "links": {
-              "aihot": "https://aihot.news/items/ijkjy8a0qajlnre5sm88fz3fu",
-              "original": "https://x.com/ChatGPT/status/2131482018211140040"
-            },
             "originalUrl": "https://x.com/ChatGPT/status/2131482018211140040",
             "publishedAt": "2026-12-11T20:11:28.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-chatgpt-app",
-              "name": "X：ChatGPT (@ChatGPT)"
+              "name": "ChatGPT"
             },
             "summary": "GPT-6.3 Astra 就是你需要的一切。\n今日起逐步推送。\n使用 GPT-6.3 Astra，ChatGPT Plus、Pro 和 Business 用户在同一套餐下可获得比 GPT-6.2 Astra 多 3 倍的使用量。",
             "title": "GPT-6.3 Astra 今日上线"
           },
           {
             "id": "mdvu0f37yjnrmatvgw0buifrm",
-            "links": {
-              "aihot": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm",
-              "original": "https://x.com/openclaw/status/2131479848019530056"
-            },
             "originalUrl": "https://x.com/openclaw/status/2131479848019530056",
             "publishedAt": "2026-12-11T20:02:51.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-openclaw",
-              "name": "X：OpenClaw (@openclaw)"
+              "name": "OpenClaw"
             },
             "summary": "OpenAI 发布 GPT-6.3 Astra，称其在编码、视觉设计和专业工作上设定前沿，还能端到端构建包括视频在内的作品。Plus、Pro 和 Business 用户在同一套餐下可用量较 GPT-6.2 Astra 增加 3 倍。OpenClaw 转发了该公告并称用户现可在 OpenClaw 中试用 GPT-6.3 Astra。",
             "title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用"
           },
           {
             "id": "k9zrll4re8qnh47r90mp1to5e",
-            "links": {
-              "aihot": "https://aihot.news/items/k9zrll4re8qnh47r90mp1to5e",
-              "original": "https://x.com/markchen90/status/2131479469106004006"
-            },
             "originalUrl": "https://x.com/markchen90/status/2131479469106004006",
             "publishedAt": "2026-12-11T20:01:21.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-mark-chen",
-              "name": "X：Mark Chen（OpenAI 首席研究官，@markchen90）"
+              "name": "Mark Chen"
             },
             "summary": "OpenAI 发布 GPT-6.3 Astra，称其在编码、视觉设计和专业工作上达到前沿水平，并能端到端生成包括视频在内的作品。今日开始推送，Plus、Pro 和 Business 用户在同等套餐下用量相比 GPT-6.2 Astra 提升 3 倍。首席研究官 Mark Chen 表示，本次改进来自用户对模型可用性的反馈，更多改进要等下一个版本。",
             "title": "OpenAI 发布 GPT-6.3 Astra，Plus/Pro/Business 用量提升至 3 倍"
           },
           {
             "id": "xqhu04apucnou4lruzqoyv9zn",
-            "links": {
-              "aihot": "https://aihot.news/items/xqhu04apucnou4lruzqoyv9zn",
-              "original": "https://x.com/OpenAI/status/2131479048404742555"
-            },
             "originalUrl": "https://x.com/OpenAI/status/2131479048404742555",
             "publishedAt": "2026-12-11T19:59:40.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-openai",
-              "name": "X：OpenAI (@OpenAI)"
+              "name": "OpenAI"
             },
             "summary": "更好看的网站，更好用的应用。\nGPT-6.3 Astra 发布，前端能力提升，带来更美观的布局、间距和排版。",
             "title": "OpenAI 发布 GPT-6.3 Astra"
           },
           {
             "id": "fkkyvm209i6q2jr76x1cyu8d5",
-            "links": {
-              "aihot": "https://aihot.news/items/fkkyvm209i6q2jr76x1cyu8d5",
-              "original": "https://x.com/OpenAI/status/2131478545449046096"
-            },
             "originalUrl": "https://x.com/OpenAI/status/2131478545449046096",
             "publishedAt": "2026-12-11T19:57:40.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-openai",
-              "name": "X：OpenAI (@OpenAI)"
+              "name": "OpenAI"
             },
             "summary": "这是我们迄今最强的编码模型，并进一步扩大了 Astra 在成本效率上的领先。\n在 Terminal-Bench 4.1 上，GPT‑6.3 Astra 的得分高于 Gemini 4 Neon、Opus 5.5 和 Fable 5.2，而每个任务的预估成本只有 Opus 的三分之一。",
             "title": "GPT-6.3 Astra 编码基准领先"
           },
           {
             "id": "mnypfsrt66aj617to4qwafaxz",
-            "links": {
-              "aihot": "https://aihot.news/items/mnypfsrt66aj617to4qwafaxz",
-              "original": "https://x.com/OpenAI/status/2131478217202823298"
-            },
             "originalUrl": "https://x.com/OpenAI/status/2131478217202823298",
             "publishedAt": "2026-12-11T19:56:22.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-openai",
-              "name": "X：OpenAI (@OpenAI)"
+              "name": "OpenAI"
             },
             "summary": "OpenAI 发布 GPT-6.3 Astra，首次可直接感知动态画面与声音，能将说话人语气变化或画外音与屏幕内容关联。通过批量处理视频帧降低 token 消耗，使分析更快更省，同时在视频和动画生成与编辑上有大幅提升。",
             "title": "OpenAI 发布 GPT-6.3 Astra，可直接感知动态画面与声音"
           },
           {
             "id": "s5zhvlw9iwhfljoeazgpayiuo",
-            "links": {
-              "aihot": "https://aihot.news/items/s5zhvlw9iwhfljoeazgpayiuo",
-              "original": "https://x.com/rohanpaul_ai/status/2131476812031209572"
-            },
             "originalUrl": "https://x.com/rohanpaul_ai/status/2131476812031209572",
             "publishedAt": "2026-12-11T19:50:47.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-rohanpaulai",
-              "name": "X：Rohan Paul (@rohanpaul_ai)"
+              "name": "Rohan Paul"
             },
             "summary": "OpenAI 发布 GPT-6.3 Astra，在 Terminal-Bench 4.1 上击败 Claude Fable 5.2，单任务成本 $4.40 对 $49.98，API 价格维持每 1M tokens 输入 $8、输出 $40 不变。",
             "title": "OpenAI 发布 GPT-6.3 Astra：Terminal-Bench 4.1 胜 Claude Fable 5.2，单任务成本 $4.40"
           },
           {
             "id": "i1ptzghri3v738d6rybb34tvr",
-            "links": {
-              "aihot": "https://aihot.news/items/i1ptzghri3v738d6rybb34tvr",
-              "original": "https://x.com/thsottiaux/status/2131473806346813510"
-            },
             "originalUrl": "https://x.com/thsottiaux/status/2131473806346813510",
             "publishedAt": "2026-12-11T19:38:50.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-thsottiaux",
-              "name": "X：Tibo (@thsottiaux)"
+              "name": "Tibo"
             },
             "summary": "OpenAI 发布 Codex 新旗舰模型 GPT-6.3 Astra，付费计划用量为此前 Astra 模型的 3 倍，可在 Codex 和 API 中使用。该模型面向编码、专业工作和设计，原生支持音频和视频，并新增持久模式，可在困难任务上持续探索、可能连续工作数天；作者提示更新桌面应用或 CLI 即可获取。",
             "title": "OpenAI 发布 GPT-6.3 Astra，付费计划用量提升至此前 Astra 模型的 3 倍"
           },
           {
             "id": "wl2jrhhlh170gz6uowmp207p9",
-            "links": {
-              "aihot": "https://aihot.news/items/wl2jrhhlh170gz6uowmp207p9",
-              "original": "https://x.com/edbayes/status/2131472625067331998"
-            },
             "originalUrl": "https://x.com/edbayes/status/2131472625067331998",
             "publishedAt": "2026-12-11T19:34:09.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-edbayes",
-              "name": "X：Ed Bayes（OpenAI，Codex 产品设计） (@edbayes)"
+              "name": "Ed Bayes"
             },
             "summary": "OpenAI 发布新模型 GPT-6.3 Astra，官方称其在编码、视觉设计和专业工作上设定了新的前沿水平，并能端到端完成此前模型无法完成的构建任务。作者 Ed Bayes 称其为个人用过的最佳模型，尤其在编码、设计、可视化、沟通和 3D 方面表现突出。Plus、Pro 和 Business 套餐用量相比 GPT-6.2 Astra 提升 3 倍，今日起陆续推出，详情见 https://openai.com/index/introducing-gpt-6-3-astra/",
             "title": "OpenAI 发布 GPT-6.3 Astra，Plus 等套餐用量提升 3 倍"
           },
           {
             "id": "sjatwe0r0sk90ziu67oov5xm0",
-            "links": {
-              "aihot": "https://aihot.news/items/sjatwe0r0sk90ziu67oov5xm0",
-              "original": "https://x.com/sama/status/2131471538729955377"
-            },
             "originalUrl": "https://x.com/sama/status/2131471538729955377",
             "publishedAt": "2026-12-11T19:29:50.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-sama",
-              "name": "X：Sam Altman (@sama)"
+              "name": "Sam Altman"
             },
             "summary": "早期测试者称 6.3 Astra 在编码、完成工作、制作视频和游戏、清晰沟通、长周期任务等方面几乎都是最好的。\n他们原以为这会是一款非常昂贵的模型。\n我们很高兴让它适用于日常使用。",
             "title": "Altman 预告 6.3 Astra 模型"
           },
           {
             "id": "pkvhjqt0hybjgalq30fj22bb7",
-            "links": {
-              "aihot": "https://aihot.news/items/pkvhjqt0hybjgalq30fj22bb7",
-              "original": "https://x.com/sama/status/2131470192236515461"
-            },
             "originalUrl": "https://x.com/sama/status/2131470192236515461",
             "publishedAt": "2026-12-11T19:24:29.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-sama",
-              "name": "X：Sam Altman (@sama)"
+              "name": "Sam Altman"
             },
             "summary": "Sam Altman 转发 OpenAI 官方消息，GPT-6.3 Astra 发布并今日开始推送，称其在编码、视觉设计和专业工作上达到前沿水平。Plus、Pro 和 Business 同档计划的用量比 GPT-6.2 Astra 多 3x，该模型还制作了自己的发布视频。",
             "title": "OpenAI 发布 GPT-6.3 Astra"
           },
           {
             "id": "xxpy28al1qc3svi66hjjw9b0j",
-            "links": {
-              "aihot": "https://aihot.news/items/xxpy28al1qc3svi66hjjw9b0j",
-              "original": "https://x.com/OpenRouter/status/2131468800231088159"
-            },
             "originalUrl": "https://x.com/OpenRouter/status/2131468800231088159",
             "publishedAt": "2026-12-11T19:18:57.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-openrouter",
-              "name": "X：OpenRouter (@OpenRouter)"
+              "name": "OpenRouter"
             },
             "summary": "与 GPT-6.2 Astra 同价：输入 $8/M，缓存输入 $0.40/M，输出 $40/M，上下文窗口 1.05M token。\n现在即可使用：https://openrouter.ai/openai/gpt-6.3-astra",
             "title": "OpenRouter 上架 GPT-6.3 Astra"
           },
           {
             "id": "r7fvv9qzg0g94mzh7n2cxmmjx",
-            "links": {
-              "aihot": "https://aihot.news/items/r7fvv9qzg0g94mzh7n2cxmmjx",
-              "original": "https://x.com/OpenRouter/status/2131468787677598086"
-            },
             "originalUrl": "https://x.com/OpenRouter/status/2131468787677598086",
             "publishedAt": "2026-12-11T19:18:54.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-openrouter",
-              "name": "X：OpenRouter (@OpenRouter)"
+              "name": "OpenRouter"
             },
             "summary": "OpenRouter 宣布 OpenAI 的 GPT-6.3 Astra 上线，standard 和 fast 两种模式的服务速度比 GPT-6.2 Astra 快 25%。OpenAI 报告该模型 Terminal-Bench 4.1 得分 67.3%，高于 Gemini 4 Neon 和 Claude Fable 5.2，并在 Vals Code Migration 上取得 89.6% 的新高。",
             "title": "GPT-6.3 Astra 上线 OpenRouter，速度较 GPT-6.2 提升 25%"
           },
           {
             "id": "x6ro4bn72b7270htf02r5da8b",
-            "links": {
-              "aihot": "https://aihot.news/items/x6ro4bn72b7270htf02r5da8b",
-              "original": "https://x.com/gdb/status/2131468234570531090"
-            },
-            "originalUrl": "https://x.com/gdb/status/2131468234570531090",
             "publishedAt": "2026-12-11T19:16:42.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-gdb",
-              "name": "X：Greg Brockman (@gdb)"
+              "name": "Greg Brockman"
             },
             "summary": "OpenAI 总裁 Greg Brockman 宣布发布 GPT-6.3 Astra，称其为端到端的创作协作者，并在编码、视觉设计和专业工作上设定新前沿，还能端到端生成包括引用推文中的视频在内的作品。GPT-6.3 Astra 即日起推出，Plus、Pro 和 Business 用户在同套餐下可用量较 GPT-6.2 Astra 提升 3 倍。",
             "title": "OpenAI 发布 GPT-6.3 Astra，定位端到端创作协作者"
+          },
+          {
+            "id": "bytnnpu8s724ea32e5pxqptf7",
+            "publishedAt": "2026-12-11T19:15:33.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-openaidevs",
+              "name": "OpenAI Developers"
+            },
+            "summary": "GPT-6.3 Astra 能像处理文本和图像一样，直接把音频作为 token 处理。\n视频方面，它把连续帧一起编码，比逐帧处理使用更少的 token。\n它还能以更高帧率回看特定片段，或重听一段简短对话，以捕捉可能遗漏的细节。",
+            "title": "GPT-6.3 Astra 多模态处理细节"
+          },
+          {
+            "id": "t9kk97mi5xsl3d4s88yz4raui",
+            "publishedAt": "2026-12-11T19:14:57.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-artificialanlys",
+              "name": "Artificial Analysis"
+            },
+            "summary": "GPT-6.3 Astra 比 GPT-6.2 Astra 高 2 分，每任务只多花约 4k 输出 token。\nClaude Fable 5.2 领先 1 分，但每任务比 GPT-6.3 Astra 多花约 230k 输出 token。",
+            "title": "GPT-6.3 与 Claude Fable 5.2 的 token 成本对比"
+          },
+          {
+            "id": "ylm66ef38pv7d0xce5v8klq7d",
+            "publishedAt": "2026-12-11T19:14:57.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-openaidevs",
+              "name": "OpenAI Developers"
+            },
+            "summary": "OpenAI 宣布 GPT-6.3 Astra 在衡量模型 CLI 任务完成能力的 Terminal-Bench 4.1 上超过所有受测领先模型，且每任务成本更低。Plus、Pro 和 Business 用户在同档位下可获得的用量是 GPT-6.2 Astra 的 3 倍。",
+            "title": "OpenAI 发布 GPT-6.3 Astra，称 Terminal-Bench 4.1 上以更低单任务成本领先"
+          },
+          {
+            "id": "myib607tfxvjjtenc1eqilc0k",
+            "publishedAt": "2026-12-11T19:13:38.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-thsottiaux",
+              "name": "Tibo"
+            },
+            "summary": "Tibo 介绍 OpenAI 发布的 GPT-6.3 Astra，称其智能、高效、好用，首个整体体验到位的模型，原生支持视频与音频理解，任务成本上也实惠。付费方案用量较此前 Astra 模型提升 3 倍，详情见 openai.com/index/introducing-gpt-6-3-astra/。",
+            "title": "OpenAI 发布 GPT-6.3 Astra，付费方案用量提升 3 倍"
+          },
+          {
+            "id": "cuchoqq0fcnrs459s7muzzo59",
+            "publishedAt": "2026-12-11T19:11:38.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-openai",
+              "name": "OpenAI"
+            },
+            "summary": "OpenAI 发布 GPT-6.3 Astra，称其可端到端构建此前模型无法完成的作品，包括该公告视频本身。官方称其在编码、视觉设计和专业工作方面达到前沿水平，并作为更好的协作者。今日起推出，Plus、Pro 和 Business 计划用量较 GPT-6.2 Astra 提升 3 倍，详情见 https://openai.com/index/introducing-gpt-6-3-astra/。",
+            "title": "OpenAI 发布 GPT-6.3 Astra，Plus、Pro 和 Business 计划用量提升 3 倍"
+          },
+          {
+            "id": "avc8vh14v04ofmlkma1pykmn7",
+            "publishedAt": "2026-12-11T19:00:00.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "rss-the-verge-ai",
+              "name": "The Verge：AI"
+            },
+            "summary": "OpenAI 发布 GPT-6.3 Astra，首次原生感知音频和视频，无需先转成静态图片和文本转录，并可通过合并处理视频帧减少 token 用量。",
+            "title": "OpenAI 发布 GPT-6.3 Astra，原生处理音频与视频"
+          },
+          {
+            "id": "mz54uur4c8h4i2f5qi6j6zn5d",
+            "publishedAt": "2026-12-11T19:00:00.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": true,
+              "id": "rss-openai-news",
+              "name": "OpenAI 官网动态"
+            },
+            "summary": "OpenAI 发布新旗舰模型 GPT-6.3 Astra，面向编码、视觉设计、专业工程等工作，在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 和 Claude Fable 5.2，且每任务成本约为 Fable 的十分之一。",
+            "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra"
+          },
+          {
+            "id": "tf1ol0iprcjx0doklnjtc4k6k",
+            "publishedAt": "2026-12-10T16:00:00.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "web-every",
+              "name": "Every：最新文章"
+            },
+            "summary": "Every 的 Vibe Check 评测认为，OpenAI 新旗舰 GPT-6.3 Astra 比 6.2 更快、更直接，写代码更勤勉，在三维建模和动画上是世界最佳模型。",
+            "title": "Vibe Check：GPT-6.3 Astra 不错，但还不够"
           }
         ],
         "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
-        "topics": []
+        "topics": [
+          {
+            "name": "OpenAI / ChatGPT",
+            "slug": "openai"
+          },
+          {
+            "name": "模型发布",
+            "slug": "model-releases"
+          },
+          {
+            "name": "多模态",
+            "slug": "multimodal"
+          },
+          {
+            "name": "评测基准",
+            "slug": "benchmarks"
+          },
+          {
+            "name": "Agent 智能体",
+            "slug": "agent"
+          },
+          {
+            "name": "AI 编码",
+            "slug": "coding"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 0,
+          "observationComplete": true,
+          "participants48h": 14,
+          "rank": 9,
+          "recentReports24h": 5
+        }
       },
-      "summary": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试",
+      "summary": "GPT-6.3 Astra 被网友直呼“恐怖如斯”，可通过分析声音或动作轨迹判断用户写的字",
       "timeline": [
         {
-          "at": "2026-12-11T19:16:42Z",
-          "sourceUrl": "https://aihot.news/items/x6ro4bn72b7270htf02r5da8b",
+          "at": "2026-12-11T19:18:54Z",
+          "sourceUrl": "https://aihot.news/items/r7fvv9qzg0g94mzh7n2cxmmjx",
           "sources": [
             {
-              "name": "X：Greg Brockman (@gdb)",
-              "url": "https://x.com/gdb/status/2131468234570531090"
+              "name": "X：OpenRouter (@OpenRouter)",
+              "url": "https://x.com/OpenRouter/status/2131468787677598086"
             },
             {
               "name": "AIHOT",
-              "url": "https://aihot.news/items/x6ro4bn72b7270htf02r5da8b"
+              "url": "https://aihot.news/items/r7fvv9qzg0g94mzh7n2cxmmjx"
             }
           ],
-          "summary": "OpenAI 总裁 Greg Brockman 宣布发布 GPT-6.3 Astra，称其为端到端的创作协作者，并在编码、视觉设计和专业工作上设定新前沿，还能端到端生成包括引用推文中的视频在内的作品。GPT-6.3 Astra 即日起推出，Plus、Pro 和 Business 用户在同套餐下可用量较 GPT-6.2 Astra 提升 3 倍。",
-          "title": "OpenAI 发布 GPT-6.3 Astra，定位端到端创作协作者"
-        },
-        {
-          "at": "2026-12-13T02:03:52Z",
-          "sourceUrl": "https://aihot.news/items/omdd7n1xsp0qi35qgnikjyhml",
-          "sources": [
-            {
-              "name": "IT之家·人工智能",
-              "url": "https://www.ithome.com/1/041/099.htm"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/omdd7n1xsp0qi35qgnikjyhml"
-            }
-          ],
-          "summary": "《黑神话：悟空》制作人冯骥发文谈 OpenAI GPT-6.3 Astra 使用感受，称其过程输出是降维打击，并判断由于算力产能与组织惯性，前沿 AI 覆盖率仍低，真正的大冲击远未开始。",
-          "title": "《黑神话：悟空》制作人冯骥评 GPT-6.3 Astra：真正的大冲击还远远没有开始"
+          "summary": "OpenRouter 宣布 OpenAI 的 GPT-6.3 Astra 上线，standard 和 fast 两种模式的服务速度比 GPT-6.2 Astra 快 25%。OpenAI 报告该模型 Terminal-Bench 4.1 得分 67.3%，高于 Gemini 4 Neon 和 Claude Fable 5.2，并在 Vals Code Migration 上取得 89.6% 的新高。",
+          "title": "GPT-6.3 Astra 上线 OpenRouter，速度较 GPT-6.2 提升 25%"
         },
         {
           "at": "2026-12-13T03:17:46Z",
@@ -16750,10 +17742,26 @@
           ],
           "summary": "你现在可以在 Artificial Analysis Optima 中用自己的工作负载对 GPT-6.3 Astra 进行基准测试。 可在其五个 effort 级别（low、medium、high、xhigh、max）下运行，并将结果和成本与评估中的其他模型进行比较。",
           "title": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试"
+        },
+        {
+          "at": "2026-12-15T10:16:20Z",
+          "sourceUrl": "https://aihot.news/items/rt3f5ioncubwob4m9hp8iuqts",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/042/380.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/rt3f5ioncubwob4m9hp8iuqts"
+            }
+          ],
+          "summary": "OpenAI 本月 12 日发布 GPT-6.3 Astra，官方称其更聪明、更快速、更善于协作，并在编程、视觉设计和专业工作领域拓展能力边界。随着使用者增多，网友发现该模型可通过分析声音或动作轨迹判断用户所写的字，即使没有拍到纸上内容，博主 @螺蛳粉哥 测试后提醒取款时注意遮挡。",
+          "title": "GPT-6.3 Astra 被网友直呼“恐怖如斯”，可通过分析声音或动作轨迹判断用户写的字"
         }
       ],
       "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
-      "updatedAt": "2026-12-14T22:46:46Z",
+      "updatedAt": "2026-12-15T10:16:20Z",
       "upstreamCategory": null
     },
     {
@@ -23257,7 +24265,7 @@
         "url": "https://aihot.news/items/o0itqrdje1lwwdp6gwlrs6g8h"
       },
       "category": "科技",
-      "feedOrder": 30,
+      "feedOrder": 32,
       "format": "article",
       "id": "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
       "origin": "aihot",
@@ -23289,7 +24297,7 @@
         "url": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj"
       },
       "category": "科技",
-      "feedOrder": 31,
+      "feedOrder": 33,
       "format": "article",
       "id": "aihot-item-ow10kqsgafqdww9560hrxw1dj",
       "origin": "aihot",
@@ -26623,23 +27631,27 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 473,
+      "heat": 484,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
       "overview": "OpenAI 在 macOS 版 ChatGPT 桌面应用中推出 Skydive，用户授权后可通过语音或文字让 ChatGPT 实时点击、输入和导航电脑。该功能面向欧洲经济区、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户开放；OpenAI 称正努力将其带给上述地区的 Pro 用户和 Windows 用户。\n\nOpenAI 称 Skydive 速度比现有 computer use 快 10 倍以上，The Verge 报道其基于 GPT-6.1 Terra 模型、速度是此前能力的 17 倍，在 OSWorld 2.1 上完成任务约需两分钟，旧方案为 11 分钟。用户可查看其操作并随时引导或停止。\n\n使用量方面，所有可用用户默认使用 Default 模型速度，ChatGPT Pro 500 用户还可使用更快的 Fastest 模式，但成本更高。TechCrunch 报道称，$100/月套餐每周约可用 5 小时，$500/月套餐每周约可用 25 小时；另有报道称空闲监听也计入用量，Plus 用户预计本月晚些时候获得访问。",
       "publishedAt": "2026-12-13T16:00:00Z",
-      "readerObservedAt": 1797325564.831348,
-      "readerSourceVersion": "b8f3be8d70c87096be394a009ad82a6782ee791bc034e03a06cb47c38260b6bc",
+      "readerObservedAt": 1797336449.59073,
+      "readerSourceVersion": "2f22d96099cdf0e4c524c487fa84d256ce285ea77d6f67911e66940c6e392023",
       "reason": "",
       "related": [],
-      "reportCount": 19,
-      "sourceCount": 15,
+      "reportCount": 20,
+      "sourceCount": 16,
       "sourceUrl": "https://aihot.news/story/628686ae-fc7b-4791-ae43-4432834cb19e",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/628686ae-fc7b-4791-ae43-4432834cb19e"
+        },
+        {
+          "name": "MarkTechPost（RSS）",
+          "url": "https://www.marktechpost.com/2026/12/15/openai-skydive-brings-real-time-voice-computer-use-to-chatgpt-on-mac/"
         },
         {
           "name": "Latent Space（RSS）",
@@ -26674,10 +27686,6 @@
           "url": "https://x.com/dkundel/status/2132566507607711839"
         },
         {
-          "name": "X：Rohan Paul (@rohanpaul_ai)",
-          "url": "https://x.com/rohanpaul_ai/status/2132562198539231444"
-        },
-        {
           "name": "Every：最新文章（网页）",
           "url": "https://every.to/vibe-check/vibe-check-open-ai-skydive"
         }
@@ -26687,7 +27695,7 @@
           {
             "factId": "feJafLs2aSAw",
             "firstReportAt": "2026-12-13T16:00:00.000Z",
-            "reportCount": 18,
+            "reportCount": 19,
             "representative": {
               "id": "bmyeqhrjzv7kug05nh2vpkmmo",
               "originalUrl": "https://openai.com/index/meet-skydive",
@@ -26782,36 +27790,51 @@
             "participants": 49
           },
           {
-            "heat": 424.9,
+            "heat": 434.8,
             "hour": "2026-12-15T05:00:00.000Z",
-            "participants": 52
+            "participants": 53
           },
           {
-            "heat": 443.2,
+            "heat": 452.9,
             "hour": "2026-12-15T06:00:00.000Z",
-            "participants": 55
+            "participants": 56
           },
           {
-            "heat": 471,
+            "heat": 490.4,
             "hour": "2026-12-15T07:00:00.000Z",
-            "participants": 59
+            "participants": 61
           },
           {
-            "heat": 486.9,
+            "heat": 518.7,
             "hour": "2026-12-15T08:00:00.000Z",
-            "participants": 62
+            "participants": 65
           },
           {
-            "heat": 473.1,
+            "heat": 518.2,
             "hour": "2026-12-15T09:00:00.000Z",
-            "participants": 62
+            "participants": 66
+          },
+          {
+            "heat": 503.4,
+            "hour": "2026-12-15T10:00:00.000Z",
+            "participants": 66
+          },
+          {
+            "heat": 489.1,
+            "hour": "2026-12-15T11:00:00.000Z",
+            "participants": 66
+          },
+          {
+            "heat": 484.9,
+            "hour": "2026-12-15T12:00:00.000Z",
+            "participants": 67
           }
         ],
-        "latest": "OpenAI 推出 Skydive：语音操控电脑，后台监听也计额度",
-        "latestAt": "2026-12-15T01:48:38.037Z",
+        "latest": "OpenAI 发布 Skydive：ChatGPT 在 Mac 上实时语音操作电脑",
+        "latestAt": "2026-12-15T11:01:02.000Z",
         "latestReport": {
-          "id": "hiq6wmki6uhi95al5liifvted",
-          "originalUrl": "https://www.ithome.com/1/041/871.htm"
+          "id": "bz2subf3vbvj1nugm7fv4lq5w",
+          "originalUrl": "https://www.marktechpost.com/2026/12/15/openai-skydive-brings-real-time-voice-computer-use-to-chatgpt-on-mac/"
         },
         "mentions": [
           {
@@ -26845,11 +27868,24 @@
         ],
         "publicId": "628686ae-fc7b-4791-ae43-4432834cb19e",
         "related": [],
-        "reportCount": 19,
-        "sourceCount": 15,
+        "reportCount": 20,
+        "sourceCount": 16,
         "status": "active",
         "summary": null,
         "timeline": [
+          {
+            "id": "bz2subf3vbvj1nugm7fv4lq5w",
+            "originalUrl": "https://www.marktechpost.com/2026/12/15/openai-skydive-brings-real-time-voice-computer-use-to-chatgpt-on-mac/",
+            "publishedAt": "2026-12-15T11:01:02.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-marktechpost",
+              "name": "MarkTechPost"
+            },
+            "summary": "OpenAI 发布 macOS 版 ChatGPT 桌面应用中的 Skydive 界面，让 ChatGPT 在用户说话或打字时观看屏幕并操作 Mac，以实时视频流取代截图循环。",
+            "title": "OpenAI 发布 Skydive：ChatGPT 在 Mac 上实时语音操作电脑"
+          },
           {
             "id": "eh0iexf5y3vo9ix7gvnu7ulle",
             "originalUrl": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
@@ -27126,14 +28162,14 @@
           }
         ],
         "whyHot": {
-          "newParticipants6h": 14,
+          "newParticipants6h": 11,
           "observationComplete": true,
-          "participants48h": 62,
+          "participants48h": 67,
           "rank": 1,
-          "recentReports24h": 17
+          "recentReports24h": 18
         }
       },
-      "summary": "OpenAI 推出 Skydive：语音操控电脑，后台监听也计额度",
+      "summary": "OpenAI 发布 Skydive：ChatGPT 在 Mac 上实时语音操作电脑",
       "timeline": [
         {
           "at": "2026-12-13T16:00:00Z",
@@ -27150,22 +28186,6 @@
           ],
           "summary": "OpenAI 推出新功能 Skydive，用户可通过语音让 ChatGPT 操控 Mac。授权 ChatGPT 桌面应用查看屏幕并控制电脑后，点击语音按钮即可用语音切换应用、点击按钮、输入文字，并在屏幕上绘制以指示点击位置。该功能仅面向付费订阅用户开放。",
           "title": "OpenAI 推出 Skydive：用语音让 ChatGPT 操控你的 Mac"
-        },
-        {
-          "at": "2026-12-14T19:43:43Z",
-          "sourceUrl": "https://aihot.news/items/su9gxw3bwuppome4ndog2a1zx",
-          "sources": [
-            {
-              "name": "X：Rohan Paul (@rohanpaul_ai)",
-              "url": "https://x.com/rohanpaul_ai/status/2132562198539231444"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/su9gxw3bwuppome4ndog2a1zx"
-            }
-          ],
-          "summary": "OpenAI 在 ChatGPT 桌面端推出 Skydive，用户可通过语音或文字让 AI 直接操作电脑，最快模式每分钟可点击超过 300 次，比旧版 computer-use 工具快约 17 倍。",
-          "title": "OpenAI 在 ChatGPT 推出 Skydive 语音操控电脑"
         },
         {
           "at": "2026-12-14T20:00:51Z",
@@ -27294,10 +28314,26 @@
           ],
           "summary": "OpenAI 于 12 月 14 日发布 Skydive，一种可在用户说话或打字时实时操作 Mac 的 ChatGPT/Codex 模式，定位为新输入范式。",
           "title": "OpenAI 发布 Skydive 实时语音电脑操作模式，响应比旧方案快 17-26 倍"
+        },
+        {
+          "at": "2026-12-15T11:01:02Z",
+          "sourceUrl": "https://aihot.news/items/bz2subf3vbvj1nugm7fv4lq5w",
+          "sources": [
+            {
+              "name": "MarkTechPost（RSS）",
+              "url": "https://www.marktechpost.com/2026/12/15/openai-skydive-brings-real-time-voice-computer-use-to-chatgpt-on-mac/"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bz2subf3vbvj1nugm7fv4lq5w"
+            }
+          ],
+          "summary": "OpenAI 发布 macOS 版 ChatGPT 桌面应用中的 Skydive 界面，让 ChatGPT 在用户说话或打字时观看屏幕并操作 Mac，以实时视频流取代截图循环。",
+          "title": "OpenAI 发布 Skydive：ChatGPT 在 Mac 上实时语音操作电脑"
         }
       ],
       "title": "OpenAI 推出 Skydive：语音操控 Mac 电脑",
-      "updatedAt": "2026-12-15T07:03:53Z",
+      "updatedAt": "2026-12-15T11:01:02Z",
       "upstreamCategory": null
     },
     {
@@ -27307,23 +28343,27 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 353,
+      "heat": 348,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
       "overview": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新模型，API 调用方式与价格不变，仍用 deepseek-flash 访问；旧名称 deepseek-v4-flash 等仍被接受，但对应模型已停用。新版本强化 Computer Use 与并行工具调用：在 Agent 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑完成多步任务，并可在 DeepSeek Harness（需 0.3.0-rc2 及以上）、Codex、Claude Code、OpenCode 等框架调用。\n\n模型权重以 MIT 许可发布于 Hugging Face 和 ModelScope。DeepSeek 称新模型通过英伟达与昇腾 950DT GPU 联合训练，并行工具调用缩短了端到端任务耗时；第三方评测者称其在 Terminal Bench 4.1、SWE-sweep 等测试上较上一版提升，但距领先专有模型仍有差距。Arena 称该模型以 1701 分登顶 Code Arena: WebDev 开源模型榜，OpenRouter 称其 12 小时内处理 2T tokens，创付费模型发布纪录。\n\n第三方接入方面，Vercel AI Gateway 已上线该模型，按供应商定价不加价、不收平台费，Zero Data Retention 将随更多供应商接入提供；WorkBuddy 称 12 月底前免费使用；Unsloth 发布 GGUF 量化版，称可在 64GB+ 内存配置本地运行，1-bit 量化保留约 91.2% 准确率、体积从 515GB 降至 250GB。",
       "publishedAt": "2026-12-13T16:00:00Z",
-      "readerObservedAt": 1797325564.831348,
-      "readerSourceVersion": "60952c6012bfd6e9ef3e9e9e34569d092efdb9a35a357eca2223b043f6a238ac",
+      "readerObservedAt": 1797336449.59073,
+      "readerSourceVersion": "da26bb0fb080c873dc4058990e3459cde6a9fbbc96ff7af202038c90f18daf7c",
       "reason": "",
       "related": [],
-      "reportCount": 24,
+      "reportCount": 25,
       "sourceCount": 14,
       "sourceUrl": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751"
+        },
+        {
+          "name": "X：opencode (@opencode)",
+          "url": "https://x.com/opencode/status/2132808706794668426"
         },
         {
           "name": "IT之家·人工智能",
@@ -27356,10 +28396,6 @@
         {
           "name": "X：Tencent WorkBuddy (@WorkBuddy_AI)",
           "url": "https://x.com/WorkBuddy_AI/status/2132550219271479469"
-        },
-        {
-          "name": "MarkTechPost（RSS）",
-          "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/"
         },
         {
           "name": "DeepSeek：API 更新日志",
@@ -27504,7 +28540,7 @@
           {
             "factId": "f7uIhFH0o8qc",
             "firstReportAt": "2026-12-13T16:00:00.000Z",
-            "reportCount": 12,
+            "reportCount": 13,
             "representative": {
               "id": "u6hvs5td40v3gdd4s3frj82pj",
               "originalUrl": "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新",
@@ -27656,26 +28692,41 @@
             "participants": 55
           },
           {
-            "heat": 365.1,
+            "heat": 374.8,
             "hour": "2026-12-15T07:00:00.000Z",
-            "participants": 55
+            "participants": 56
           },
           {
-            "heat": 358.5,
+            "heat": 368,
             "hour": "2026-12-15T08:00:00.000Z",
-            "participants": 55
+            "participants": 56
           },
           {
-            "heat": 352.7,
+            "heat": 365.7,
             "hour": "2026-12-15T09:00:00.000Z",
-            "participants": 55
+            "participants": 56
+          },
+          {
+            "heat": 365,
+            "hour": "2026-12-15T10:00:00.000Z",
+            "participants": 57
+          },
+          {
+            "heat": 354.7,
+            "hour": "2026-12-15T11:00:00.000Z",
+            "participants": 57
+          },
+          {
+            "heat": 344.6,
+            "hour": "2026-12-15T12:00:00.000Z",
+            "participants": 57
           }
         ],
-        "latest": "Unsloth 推出 DeepSeek V4.1-Flash-1214 动态量化 GGUF，64GB 内存可部署",
-        "latestAt": "2026-12-15T08:10:35.537Z",
+        "latest": "OpenCode 免费开放 DeepSeek V4.1 Flash 1214",
+        "latestAt": "2026-12-15T12:03:16.000Z",
         "latestReport": {
-          "id": "kiwa1fls9uf60mc7x4433m27g",
-          "originalUrl": "https://www.ithome.com/1/042/195.htm"
+          "id": "ttuxr58z5b2crl9c1r0rc2e1c",
+          "originalUrl": "https://x.com/opencode/status/2132808706794668426"
         },
         "mentions": [
           {
@@ -27751,11 +28802,24 @@
         ],
         "publicId": "1a63dfee-0634-4ca0-93c1-8a9749200751",
         "related": [],
-        "reportCount": 24,
+        "reportCount": 25,
         "sourceCount": 14,
         "status": "active",
         "summary": null,
         "timeline": [
+          {
+            "id": "ttuxr58z5b2crl9c1r0rc2e1c",
+            "originalUrl": "https://x.com/opencode/status/2132808706794668426",
+            "publishedAt": "2026-12-15T12:03:16.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-opencode",
+              "name": "opencode"
+            },
+            "summary": "DeepSeek V4.1 Flash 1214 现已在 OpenCode 中免费开放。",
+            "title": "OpenCode 免费开放 DeepSeek V4.1 Flash 1214"
+          },
           {
             "id": "kiwa1fls9uf60mc7x4433m27g",
             "originalUrl": "https://www.ithome.com/1/042/195.htm",
@@ -28097,14 +29161,14 @@
           }
         ],
         "whyHot": {
-          "newParticipants6h": 2,
+          "newParticipants6h": 1,
           "observationComplete": true,
-          "participants48h": 55,
+          "participants48h": 57,
           "rank": 2,
           "recentReports24h": 21
         }
       },
-      "summary": "Unsloth 推出 DeepSeek V4.1-Flash-1214 动态量化 GGUF，64GB 内存可部署",
+      "summary": "OpenCode 免费开放 DeepSeek V4.1 Flash 1214",
       "timeline": [
         {
           "at": "2026-12-13T16:00:00Z",
@@ -28121,22 +29185,6 @@
           ],
           "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、APP 与 API 已同步更新，API 调用方式与价格不变，仍用 deepseek-flash 访问。",
           "title": "DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用"
-        },
-        {
-          "at": "2026-12-14T18:23:33Z",
-          "sourceUrl": "https://aihot.news/items/eto8x59bwbz02mudskgq2ic5c",
-          "sources": [
-            {
-              "name": "MarkTechPost（RSS）",
-              "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/eto8x59bwbz02mudskgq2ic5c"
-            }
-          ],
-          "summary": "DeepSeek 发布开源权重模型 DeepSeek-V4.1-Flash-1214，已在网页、App 和 API 上线，权重以 MIT 许可发布在 Hugging Face 和 ModelScope。",
-          "title": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，新增电脑操作与并行工具调用"
         },
         {
           "at": "2026-12-14T18:56:07Z",
@@ -28265,10 +29313,26 @@
           ],
           "summary": "Unsloth 宣布成功量化 DeepSeek V4.1-Flash-1214，推出动态量化 GGUF 版本，可在 64GB 内存配置上运行。其 1-bit 量化版保留约 91.2% 精度，模型体积由 515GB 压缩至 250GB，缩减约 54%。官方文档称至少需要 233GB 固态硬盘空间，其中 110GB 的 Engram 表放在硬盘上按需读取。",
           "title": "Unsloth 推出 DeepSeek V4.1-Flash-1214 动态量化 GGUF，64GB 内存可部署"
+        },
+        {
+          "at": "2026-12-15T12:03:16Z",
+          "sourceUrl": "https://aihot.news/items/ttuxr58z5b2crl9c1r0rc2e1c",
+          "sources": [
+            {
+              "name": "X：opencode (@opencode)",
+              "url": "https://x.com/opencode/status/2132808706794668426"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ttuxr58z5b2crl9c1r0rc2e1c"
+            }
+          ],
+          "summary": "DeepSeek V4.1 Flash 1214 现已在 OpenCode 中免费开放。",
+          "title": "OpenCode 免费开放 DeepSeek V4.1 Flash 1214"
         }
       ],
       "title": "DeepSeek 发布 V4.1-Flash-1214，强化电脑操作与并行工具调用",
-      "updatedAt": "2026-12-15T08:10:35Z",
+      "updatedAt": "2026-12-15T12:03:16Z",
       "upstreamCategory": null
     },
     {
@@ -28278,7 +29342,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 181,
+      "heat": 185,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -28777,7 +29841,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 90,
+      "heat": 120,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -29153,8 +30217,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 80,
-      "hotRank": 6,
+      "heat": 83,
+      "hotRank": 5,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
       "overview": "新解封的法庭文件披露，Meta 曾推进名为 Project Vellum 的秘密图书扫描项目，计划在数月内购买并扫描最多 2000 万本书，用于训练其 Muse-Spark 模型，重点包括 STEM 教科书。文件显示，有员工提出两周内花最多 8000 万美元购买 100 万本书，扫书行动还影响了扫描仪的全球供应。\n\n404 Media 获取的文件称，Meta 因 Anthropic 版权案判决认为盗版书训练存在法律风险、购买扫描更合法，因而从使用盗版书和期刊文章转向扫描图书，考虑收购小型书店连锁和私人图书馆，并雇佣承包商扫描后销毁图书；其曾在得州一处“超级站点”尝试扫描并销毁至少 300 万本书。Meta 回应称，法院已认定此类做法属于合理使用。",
@@ -29385,8 +30449,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 78,
-      "hotRank": 7,
+      "heat": 81,
+      "hotRank": 6,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
       "overview": "Perplexity CEO Aravind Srinivas 在 LinkedIn 公布年终经营数据：公司营收同比增长 4.5 倍，亏损下降 47%，毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。Srinivas 称，公司近期以 350 亿美元估值完成一轮融资，较 2025 年的 200 亿美元上涨 75%，NVIDIA 提供了“大额支持”，但未披露融资规模。\n\n公司今年处理超过 1 千万亿 token，其中 Computer 和 Teammates 产品的 Agent 任务消耗了 74%。Srinivas 还称，总收入中 48% 来自企业业务，公司为 52 家世界五百强企业提供服务。",
@@ -29730,7 +30794,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 78,
+      "heat": 80,
       "hotRank": 8,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
@@ -29962,8 +31026,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 67,
-      "hotRank": 9,
+      "heat": 81,
+      "hotRank": 7,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
       "overview": "OpenAI 将 ChatGPT 的 Chat 与 Work 合并为统一体验，取消独立的 Chat 和 Work 标签页，用户可在同一对话中从快速提问直接转到建站、制作幻灯片或完成网页任务。Instant 模式会对复杂任务自动启用更高推理，用户可用滑块调整思考深度；在更高推理下，任意模型都可使用内置浏览器，并在云端创建或编辑文件。\n\n官方称更新先向 Pro 用户推出，本周稍后覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端；The Decoder 和 IT之家则称更新正面向全球 Plus、Pro、Business 套餐推出，Enterprise 客户预计未来几周跟进。The Decoder 称可在“设置→通用”中关闭“Automatic Higher Intelligence”以阻止自动切换，Instant 模式下的纯文本对话仍不限量；IT之家称 Plus、Pro、Business 套餐中 ChatGPT 与 Codex 共享额度，Codex 在桌面应用中仍为独立运行环境。",
@@ -30351,8 +31415,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 85,
-      "hotRank": 5,
+      "heat": 77,
+      "hotRank": 10,
       "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
       "overview": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea、Magnific、Higgsfield 和 NadouPro 已上线该预览版，Runware 宣布即将上线；Higgsfield 称部分国家可免费试用。",
@@ -31058,7 +32122,7 @@
         "url": "https://aihot.news/items/i61lr1grz1yxgikhrvdru95ba"
       },
       "category": "科技",
-      "feedOrder": 3,
+      "feedOrder": 5,
       "format": "article",
       "id": "aihot-item-i61lr1grz1yxgikhrvdru95ba",
       "origin": "aihot",
@@ -31090,7 +32154,7 @@
         "url": "https://aihot.news/items/c3q0k2k4aux7z1zp2mtot3kmq"
       },
       "category": "科技",
-      "feedOrder": 6,
+      "feedOrder": 8,
       "format": "article",
       "id": "aihot-item-c3q0k2k4aux7z1zp2mtot3kmq",
       "origin": "aihot",
@@ -31122,7 +32186,7 @@
         "url": "https://aihot.news/items/p8yrbqauhsf7lgdlyhwu1td5n"
       },
       "category": "科技",
-      "feedOrder": 7,
+      "feedOrder": 9,
       "format": "article",
       "id": "aihot-item-p8yrbqauhsf7lgdlyhwu1td5n",
       "origin": "aihot",
@@ -31154,7 +32218,7 @@
         "url": "https://aihot.news/items/dxbp8fpzkmsfsjygj5wwse77x"
       },
       "category": "科技",
-      "feedOrder": 9,
+      "feedOrder": 11,
       "format": "article",
       "id": "aihot-item-dxbp8fpzkmsfsjygj5wwse77x",
       "origin": "aihot",
@@ -31186,7 +32250,7 @@
         "url": "https://aihot.news/items/smjrtakw0zn4pt8hbr0w6t9m7"
       },
       "category": "科技",
-      "feedOrder": 10,
+      "feedOrder": 12,
       "format": "article",
       "id": "aihot-item-smjrtakw0zn4pt8hbr0w6t9m7",
       "origin": "aihot",
@@ -31218,7 +32282,7 @@
         "url": "https://aihot.news/items/zzfov1yql6cbzflmogq3cu1o6"
       },
       "category": "科技",
-      "feedOrder": 11,
+      "feedOrder": 13,
       "format": "article",
       "id": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "origin": "aihot",
@@ -31250,7 +32314,7 @@
         "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
       },
       "category": "科技",
-      "feedOrder": 12,
+      "feedOrder": 14,
       "format": "article",
       "id": "aihot-item-bmyeqhrjzv7kug05nh2vpkmmo",
       "origin": "aihot",
@@ -31282,7 +32346,7 @@
         "url": "https://aihot.news/items/ghgd7hpdd79w9y3f80qibegx3"
       },
       "category": "科技",
-      "feedOrder": 13,
+      "feedOrder": 15,
       "format": "article",
       "id": "aihot-item-ghgd7hpdd79w9y3f80qibegx3",
       "origin": "aihot",
@@ -31314,7 +32378,7 @@
         "url": "https://aihot.news/items/c0fwbn35w4nkyphcrn93g7c5l"
       },
       "category": "科技",
-      "feedOrder": 14,
+      "feedOrder": 16,
       "format": "article",
       "id": "aihot-item-c0fwbn35w4nkyphcrn93g7c5l",
       "origin": "aihot",
@@ -31346,7 +32410,7 @@
         "url": "https://aihot.news/items/em31sb0pwouj6z09m64go6lzb"
       },
       "category": "科技",
-      "feedOrder": 15,
+      "feedOrder": 17,
       "format": "article",
       "id": "aihot-item-em31sb0pwouj6z09m64go6lzb",
       "origin": "aihot",
@@ -31378,7 +32442,7 @@
         "url": "https://aihot.news/items/uyzps2a3zb3z3ejw7g2991lay"
       },
       "category": "科技",
-      "feedOrder": 16,
+      "feedOrder": 18,
       "format": "article",
       "id": "aihot-item-uyzps2a3zb3z3ejw7g2991lay",
       "origin": "aihot",
@@ -31410,7 +32474,7 @@
         "url": "https://aihot.news/items/oa9pxaczgofbue8lw0a2xropy"
       },
       "category": "科技",
-      "feedOrder": 17,
+      "feedOrder": 19,
       "format": "article",
       "id": "aihot-item-oa9pxaczgofbue8lw0a2xropy",
       "origin": "aihot",
@@ -31442,7 +32506,7 @@
         "url": "https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o"
       },
       "category": "科技",
-      "feedOrder": 18,
+      "feedOrder": 20,
       "format": "article",
       "id": "aihot-item-l9iqjr2b24van64fqxwfdbu8o",
       "origin": "aihot",
@@ -31474,7 +32538,7 @@
         "url": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2"
       },
       "category": "科技",
-      "feedOrder": 19,
+      "feedOrder": 21,
       "format": "article",
       "id": "aihot-item-jzgpu4ylpv71667cqkn2damj2",
       "origin": "aihot",
@@ -31506,7 +32570,7 @@
         "url": "https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp"
       },
       "category": "科技",
-      "feedOrder": 20,
+      "feedOrder": 22,
       "format": "article",
       "id": "aihot-item-ec2ud6y2b664nfiovn7rlzpsp",
       "origin": "aihot",
@@ -31538,7 +32602,7 @@
         "url": "https://aihot.news/items/plh9wc09o6hvzwp09jqr0ga9h"
       },
       "category": "科技",
-      "feedOrder": 21,
+      "feedOrder": 23,
       "format": "article",
       "id": "aihot-item-plh9wc09o6hvzwp09jqr0ga9h",
       "origin": "aihot",
@@ -31570,7 +32634,7 @@
         "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
       },
       "category": "科技",
-      "feedOrder": 22,
+      "feedOrder": 24,
       "format": "article",
       "id": "aihot-item-q9n0abof5x8p52jx77ixuaccb",
       "origin": "aihot",
@@ -31602,7 +32666,7 @@
         "url": "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l"
       },
       "category": "科技",
-      "feedOrder": 23,
+      "feedOrder": 25,
       "format": "article",
       "id": "aihot-item-hvw8vgsunz0boqvvgue1ujs3l",
       "origin": "aihot",
@@ -31634,7 +32698,7 @@
         "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
       },
       "category": "科技",
-      "feedOrder": 24,
+      "feedOrder": 26,
       "format": "article",
       "id": "aihot-item-ev9g69z9olqfe5llgm7rdbn37",
       "origin": "aihot",
@@ -31666,7 +32730,7 @@
         "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
       },
       "category": "科技",
-      "feedOrder": 25,
+      "feedOrder": 27,
       "format": "article",
       "id": "aihot-item-znqcu4aylkpngn8lw72topfp6",
       "origin": "aihot",
@@ -31698,7 +32762,7 @@
         "url": "https://aihot.news/items/rqo0td8eic709x0h41ab4p7iy"
       },
       "category": "科技",
-      "feedOrder": 27,
+      "feedOrder": 29,
       "format": "article",
       "id": "aihot-item-rqo0td8eic709x0h41ab4p7iy",
       "origin": "aihot",
@@ -31730,7 +32794,7 @@
         "url": "https://aihot.news/items/u6hvs5td40v3gdd4s3frj82pj"
       },
       "category": "科技",
-      "feedOrder": 29,
+      "feedOrder": 31,
       "format": "article",
       "id": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
       "origin": "aihot",
@@ -31763,8 +32827,6 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 62,
-      "hotRank": 10,
       "id": "aihot-e1d88347-af98-4fed-b767-57040332c38e",
       "origin": "aihot",
       "overview": "路透社报道称，黑客利用微软 IIS 软件近期曝光的漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 80 个美国联邦、州和地方机构。",
@@ -31951,6 +33013,35 @@
       "title": "美国约80个政府机构遭利用IIS漏洞的AI黑客攻击",
       "updatedAt": "2026-12-14T23:16:26Z",
       "upstreamCategory": null
+    },
+    {
+      "canonical": {
+        "date": "2026-12-15",
+        "id": "42d610e349329b75",
+        "kind": "update"
+      },
+      "category": "财经",
+      "exactTime": true,
+      "format": "article",
+      "id": "briefing-article-42d610e349329b75",
+      "intraday": true,
+      "newsValue": 5,
+      "origin": "briefing",
+      "publishedAt": "2026-12-15T08:35:00Z",
+      "region": "国内",
+      "sources": [
+        {
+          "angle": "32.5万吨甲醇双燃料矿砂船“山东智海”轮在青岛交付",
+          "name": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-15T08:35:00Z",
+          "url": "https://www.news.cn/fortune/20261215/25cd5278c0c441c895dd968948836ed3/c.html"
+        }
+      ],
+      "summary": "据山东海运介绍，这艘首制船采用甲醇与燃油双燃料方案，搭载5套可倾倒式旋筒风帆。投入运营后，该船将主要在中国与巴西之间运输铁矿石。",
+      "timeBasis": "published",
+      "timelineAt": "2026-12-15T08:35:00Z",
+      "title": "32.5万吨甲醇双燃料矿砂船“山东智海”轮在青岛交付",
+      "updatedAt": "2026-12-15T08:35:00Z"
     },
     {
       "canonical": {
@@ -33054,29 +34145,29 @@
   "hotEvents": [
     {
       "format": "event",
-      "heat": 473,
+      "heat": 484,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/628686ae-fc7b-4791-ae43-4432834cb19e",
-      "summary": "OpenAI 推出 Skydive：语音操控电脑，后台监听也计额度",
+      "summary": "OpenAI 发布 Skydive：ChatGPT 在 Mac 上实时语音操作电脑",
       "title": "OpenAI 推出 Skydive：语音操控 Mac 电脑",
-      "updatedAt": "2026-12-15T07:03:53Z"
+      "updatedAt": "2026-12-15T11:01:02Z"
     },
     {
       "format": "event",
-      "heat": 353,
+      "heat": 348,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751",
-      "summary": "Unsloth 推出 DeepSeek V4.1-Flash-1214 动态量化 GGUF，64GB 内存可部署",
+      "summary": "OpenCode 免费开放 DeepSeek V4.1 Flash 1214",
       "title": "DeepSeek 发布 V4.1-Flash-1214，强化电脑操作与并行工具调用",
-      "updatedAt": "2026-12-15T08:10:35Z"
+      "updatedAt": "2026-12-15T12:03:16Z"
     },
     {
       "format": "event",
-      "heat": 181,
+      "heat": 185,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -33087,7 +34178,7 @@
     },
     {
       "format": "event",
-      "heat": 90,
+      "heat": 120,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -33098,19 +34189,8 @@
     },
     {
       "format": "event",
-      "heat": 85,
+      "heat": 83,
       "hotRank": 5,
-      "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
-      "summary": "Kling 4.5 Preview 上线 NadouPro",
-      "title": "可灵发布 Kling 4.5 Preview 视频模型",
-      "updatedAt": "2026-12-15T06:30:29Z"
-    },
-    {
-      "format": "event",
-      "heat": 80,
-      "hotRank": 6,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
@@ -33120,8 +34200,8 @@
     },
     {
       "format": "event",
-      "heat": 78,
-      "hotRank": 7,
+      "heat": 81,
+      "hotRank": 6,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/4385e527-d75e-4e45-9917-da455d9e9446",
@@ -33131,7 +34211,18 @@
     },
     {
       "format": "event",
-      "heat": 78,
+      "heat": 81,
+      "hotRank": 7,
+      "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
+      "summary": "OpenAI 将 Work 智能体整合进 ChatGPT 界面",
+      "title": "ChatGPT 合并 Chat 与 Work，升级推理与浏览器",
+      "updatedAt": "2026-12-15T02:25:15Z"
+    },
+    {
+      "format": "event",
+      "heat": 80,
       "hotRank": 8,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
@@ -33142,29 +34233,29 @@
     },
     {
       "format": "event",
-      "heat": 67,
+      "heat": 79,
       "hotRank": 9,
-      "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
+      "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
-      "summary": "OpenAI 将 Work 智能体整合进 ChatGPT 界面",
-      "title": "ChatGPT 合并 Chat 与 Work，升级推理与浏览器",
-      "updatedAt": "2026-12-15T02:25:15Z"
+      "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "summary": "GPT-6.3 Astra 被网友直呼“恐怖如斯”，可通过分析声音或动作轨迹判断用户写的字",
+      "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
+      "updatedAt": "2026-12-15T10:16:20Z"
     },
     {
       "format": "event",
-      "heat": 62,
+      "heat": 77,
       "hotRank": 10,
-      "id": "aihot-e1d88347-af98-4fed-b767-57040332c38e",
+      "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/e1d88347-af98-4fed-b767-57040332c38e",
-      "summary": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击",
-      "title": "美国约80个政府机构遭利用IIS漏洞的AI黑客攻击",
-      "updatedAt": "2026-12-14T23:16:26Z"
+      "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
+      "summary": "Kling 4.5 Preview 上线 NadouPro",
+      "title": "可灵发布 Kling 4.5 Preview 视频模型",
+      "updatedAt": "2026-12-15T06:30:29Z"
     }
   ],
   "sync": {
-    "checkedAt": "2026-12-15T09:06:04Z",
+    "checkedAt": "2026-12-15T12:07:29Z",
     "primary": {
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
@@ -33175,34 +34266,36 @@
       "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd": "aihot-item-m45y70fihwvelokee5fkw08gu",
       "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6": "aihot-item-znqcu4aylkpngn8lw72topfp6",
       "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34": "aihot-item-c0fwbn35w4nkyphcrn93g7c5l",
-      "aihot-e1d88347-af98-4fed-b767-57040332c38e": "aihot-item-c3q0k2k4aux7z1zp2mtot3kmq"
+      "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2": "aihot-item-gfe8fc8neac1xs31m11ofssj2"
     },
     "ranked": [
       "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
-      "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
-      "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
-      "aihot-e1d88347-af98-4fed-b767-57040332c38e"
+      "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
+      "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6"
     ],
     "retry": {
-      "14939e20987c5e2351fa717ecfe8dcb1003800797e8664d174436aa1275f1aac": "2026-12-15T12:06:04Z",
+      "14939e20987c5e2351fa717ecfe8dcb1003800797e8664d174436aa1275f1aac": "2026-12-15T15:07:29Z",
       "1976c1b5bcd9dc499345ac014e712df735bb3177be22efca9666025d2900cf12": "2026-12-16T06:03:37Z",
-      "39bcbc74505a65daee6c76566334237dd6e985f0adb4563ef979640399e4578c": "2026-12-15T12:06:04Z",
-      "41de24b941d8bcc3ddd08a36f1ebfc159e94d31d5def3c2a920dbaad67487d14": "2026-12-15T12:06:04Z",
+      "32b98f7d118ecafa77c8dae82281e55be645d0300140e44e9a2a257650633fa8": "2026-12-16T12:07:29Z",
+      "39bcbc74505a65daee6c76566334237dd6e985f0adb4563ef979640399e4578c": "2026-12-15T15:07:29Z",
+      "41de24b941d8bcc3ddd08a36f1ebfc159e94d31d5def3c2a920dbaad67487d14": "2026-12-15T15:07:29Z",
       "4c9562ea489937db077967672d1e7c436ae3843f926c72a7d3ea6aae0766249a": "2026-12-16T09:06:04Z",
       "5561cff2b6ae034204a13a990a79ff5daac941be55a487455fcc3d8d7a8db789": "2026-12-16T06:03:37Z",
-      "5666cb3252785d2df6701c2f4ae1bf8361c4db1e0dfd1c6cb7398e9275ab66c2": "2026-12-15T12:06:04Z",
-      "580153ccaf08d79dff8c4f23dbf7b49927d9a707f6baff3560926d645f207e27": "2026-12-15T12:06:04Z",
+      "5666cb3252785d2df6701c2f4ae1bf8361c4db1e0dfd1c6cb7398e9275ab66c2": "2026-12-15T15:07:29Z",
+      "580153ccaf08d79dff8c4f23dbf7b49927d9a707f6baff3560926d645f207e27": "2026-12-15T15:07:29Z",
       "6883345a398aca38b04eec3af85e9593170ab6f43b5a2b204776b944c3033f8e": "2026-12-16T09:06:04Z",
       "692fdaf0bbc3aec02b2a9397d4780d0f1b2813ae196dcbc86382033cf81708c2": "2026-12-16T06:03:37Z",
-      "69ebf310b02915996dcf1e635c0107c1361e8f0754b9d7ea0e97a87985a064c5": "2026-12-15T12:06:04Z",
+      "69ebf310b02915996dcf1e635c0107c1361e8f0754b9d7ea0e97a87985a064c5": "2026-12-15T15:07:29Z",
+      "7a48e4dbb359e4f32446f1f62cb4283a7c3d13aed1f24ce004651cecfaa1ba2e": "2026-12-16T12:07:29Z",
       "a945de2d5b3f027bd7093f4da410a39dfd625406e74eb4636730e76e919df1e4": "2026-12-16T06:03:37Z",
-      "abb28ad4363140abaaed8b457540dcdf61d1a5c3958082711815915e26b56e5c": "2026-12-15T12:06:04Z",
+      "abb28ad4363140abaaed8b457540dcdf61d1a5c3958082711815915e26b56e5c": "2026-12-15T15:07:29Z",
       "bb80902578d0d1928e5d2063a936c63dec149cfdf9dbfc22d48757112b410352": "2026-12-16T06:03:37Z"
     },
     "selected": [
@@ -33229,9 +34322,8 @@
       "aihot-item-rqo0td8eic709x0h41ab4p7iy",
       "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
       "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
-      "aihot-item-ow10kqsgafqdww9560hrxw1dj",
-      "aihot-item-x0elp4jpmq1w5lgk4dchajgeh"
+      "aihot-item-ow10kqsgafqdww9560hrxw1dj"
     ]
   },
-  "updatedAt": "2026-12-15T08:10:35Z"
+  "updatedAt": "2026-12-15T12:03:16Z"
 }
