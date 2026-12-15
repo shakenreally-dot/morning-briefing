@@ -189,4 +189,6 @@ node --test src/components/*.test.mjs
 python3 scripts/check_event_readers.py --release
 ```
 
+验收会在开始和结束各读一次公开版本。发布机还会逐字节对照首页、脚本、样式、站标、当前热榜和时间轴的封面、当期晨报的封面及正式阅读文件。异地重建时，若编码器输出不同，再按 WebP 格式和画幅检查缩略图。正文、原图与前端资源仍须一致。只在一次验收的同站、同版本、同首页重试中复用已经比对通过的文件摘要，换版自动清空。
+
 只提交本轮涉及的 `data/`、`public/data/` 与原图，检查暂存差异。云端按既有权限正常提交和合并，合并前复查最新 main，保留并发更新。不要重复开同一刊的请求。GitHub 的[静态发布流程](.github/actions/publish-pages/action.yml)从归档生成正文，核对公开版本、每篇正文、精选入口、日报与精选图片。合并后用最新 main 构建，再运行 `python3 scripts/check_publication.py verify --revision "$(git rev-parse HEAD)"`。核对首页五条展开十条、当期所有卡片和手机上的头条配图。只在公网返回新版本、实际图文可读后报告已上线。遇到平台权限或来源阻塞，报告具体缺口、最后成功版本与待处理链接。

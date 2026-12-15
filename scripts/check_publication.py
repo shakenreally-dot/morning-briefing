@@ -5,11 +5,16 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
+import gzip
+from hashlib import sha256
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import re
 import time
+from threading import Lock
+import zlib
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -310,22 +315,32 @@ def verify_market_snapshot(path: Path, edition_date: str) -> None:
 
 
 def fetch(site: str, path: str) -> bytes | None:
+    headers = {"Cache-Control": "no-cache", "User-Agent": "MorningBriefing/PublicationCheck"}
+    if not path or path.endswith((".json", ".css", ".js", ".html")):
+        headers["Accept-Encoding"] = "gzip"
     request = Request(
         f"{site.rstrip('/')}/{path}?publication_check={time.time_ns()}",
-        headers={"Cache-Control": "no-cache", "User-Agent": "MorningBriefing/PublicationCheck"},
+        headers=headers,
     )
     def read():
         with urlopen(request, timeout=12) as response:
             if response.status != 200:
                 raise PublicationError(f"{path} HTTP {response.status}")
-            return response.read()
+            raw = response.read()
+            if response.headers.get("Content-Encoding","").lower() == "gzip":
+                # Check the uncompressed bytes, including gzip checksum and end marker.
+                with gzip.GzipFile(fileobj=BytesIO(raw)) as compressed:
+                    raw = compressed.read(64*1024*1024+1)
+                if len(raw)>64*1024*1024:
+                    raise PublicationError(f"{path} 解压内容过大")
+            return raw
     try:
         return public_get(read, (1, 3))
     except HTTPError as error:
         if error.code == 404:
             return None
         raise PublicationError(f"{path} HTTP {error.code}") from error
-    except (URLError, OSError) as error:
+    except (EOFError, URLError, OSError, zlib.error) as error:
         raise PublicationError(f"{path} 无法读取：{error}") from error
 
 
@@ -388,7 +403,109 @@ def decide(site: str, local: dict, target: str) -> tuple[str, str]:
     return "live", "公开目录、近期正文和已构建工作台数据已验证"
 
 
-def verify_front_files(site: str, day: str) -> None:
+def preview_dimensions(data):
+    """Decode the WebP canvas size without depending on the build machine's image library."""
+    from edition_quality import image_type
+    if image_type(data)!='webp' or len(data)<30:
+        raise PublicationError('封面格式错误')
+    chunk = data[12:16]
+    if chunk==b'VP8 ' and data[23:26]==b'\x9d\x01\x2a':
+        w,h = (int.from_bytes(data[i:i+2],'little') & 0x3fff for i in (26,28))
+    elif chunk==b'VP8L' and data[20]==0x2f:
+        bits = int.from_bytes(data[21:25],'little')
+        w,h = (1+((bits>>shift) & 0x3fff) for shift in (0,14))
+    elif chunk==b'VP8X':
+        w,h = (1+int.from_bytes(data[i:i+3],'little') for i in (24,27))
+    else:
+        raise PublicationError('无法识别封面尺寸')
+    if not (0<w<=800 and 0<h<=720):
+        raise PublicationError('封面尺寸无效')
+    return w,h
+
+
+class VerifiedFiles:
+    """One verify command, one release. Keep only digests of successful byte comparisons."""
+    def __init__(self):
+        self.lock = Lock()
+        self.epoch = None
+        self.ok = {}
+
+    def begin(self,site,revision,homepage):
+        epoch = (site,revision,sha256(homepage).digest())
+        if self.epoch != epoch:
+            self.ok.clear()
+            self.epoch = epoch
+
+    def check(self,site,relative,path,*,portable_preview=False):
+        expected = path.read_bytes()
+        key = (site,relative,portable_preview)
+        signature = sha256(expected).digest()
+        with self.lock:
+            if self.ok.get(key)==signature:
+                return
+        actual = fetch(site,relative)
+        if actual!=expected:
+            # A Mac re-build may encode differently than the Linux release.
+            # On the publishing runner *all* previews must match byte for byte.
+            if portable_preview and actual and preview_dimensions(actual)==preview_dimensions(expected):
+                return
+            raise PublicationError(f'{relative} 公开阅读内容与本次构建不符')
+        with self.lock:
+            self.ok[key] = signature
+
+
+def verify_bundle(site,day,revision,page,verified):
+    """Verify emitted client code and the list covers used by the latest issue and live feed."""
+    dist = ARCHIVE.parent.parent/'dist'
+    index = dist/'index.html'
+    marker = dist/'deploy-version.txt'
+    if not index.is_file():
+        if marker.exists():
+            raise PublicationError('发布产物缺少首页')
+        return
+    exact = marker.is_file()
+    if exact and marker.read_text().strip()!=revision:
+        raise PublicationError('本次构建的页面资源版本不匹配')
+    if page!=index.read_bytes():
+        raise PublicationError('正式首页的脚本、样式或封面索引与本次构建不同')
+    assets = {f for f in (dist/'assets').rglob('*') if f.is_file() and not f.is_symlink()}
+    html = page.decode()
+    for extension in ('js','css'):
+        if not any(p.suffix=='.'+extension and './'+p.relative_to(dist).as_posix() in html for p in assets):
+            raise PublicationError(f'首页缺少本次构建的 {extension} 引用')
+    manifest = re.search(r'<meta name="news-card-previews" content="([^"]*)"',html)
+    if not manifest:
+        raise PublicationError('首页缺少封面索引')
+    previews = {}
+    for token in manifest[1].split():
+        match = re.fullmatch(r'(?:(?P<name>(?:news/)?[a-z0-9_-]{1,100}\.(?:jpg|jpeg|png|webp))~)?([a-f0-9]{24})',token)
+        if not match:
+            raise PublicationError('封面索引中存在无效路径')
+        previews[match['name'] or match[2]] = match[2]
+    cards = json.loads((dist/'data/workbench/feature-cards.json').read_bytes())
+    sync = cards.get('sync') or {}
+    live = set(sync.get('ranked',[])+sync.get('selected',[]))
+    rows = [e for e in cards['events'] if e['id'] in live or e.get('intraday')]
+    editorial = dist/'data/editorial'/(day+'.json')
+    if editorial.is_file():
+        rows += json.loads(editorial.read_bytes())['events']
+    for row in rows:
+        src = (row.get('media') or {}).get('src') or ''
+        if not src.startswith('./media/'):
+            continue
+        name = src.removeprefix('./media/')
+        token = previews.get(name) or (name.startswith('news/') and previews.get(Path(name).stem))
+        if token:
+            assets.add(dist/'media/previews'/(token+'.webp'))
+
+    def compare(path):
+        relative = path.relative_to(dist).as_posix()
+        verified.check(site,relative,path,portable_preview=not exact and relative.startswith('media/previews/'))
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(compare,sorted(assets)))
+
+
+def verify_front_files(site: str, day: str, verified=None) -> None:
     """Check actual article routes and pictures served by Pages, not just the status marker."""
     desk = ARCHIVE/'workbench'
     if not (desk/'feature-cards.json').is_file():
@@ -447,10 +564,10 @@ def verify_front_files(site: str, day: str) -> None:
             if (photo.get('src') or '').startswith('./media/news/'):
                 required.add(ARCHIVE.parent/photo['src'])
 
+    verified = verified or VerifiedFiles()
     def compare(path):
         relative = path.relative_to(ARCHIVE.parent).as_posix()
-        if fetch(site,relative)!=path.read_bytes():
-            raise PublicationError(f'{relative} 公开阅读内容与本次构建不符')
+        verified.check(site,relative,path)
     with ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(compare,sorted(required)))
 
@@ -465,17 +582,20 @@ def morning_files(head: str) -> list[str]:
     return paths
 
 
-def verify_site(site: str, target: str, revision: str) -> str:
+def verify_site(site: str, target: str, revision: str, verified=None) -> str:
+    verified = verified or VerifiedFiles()
     local = load_archive()
     head = next(iter(local))
     if target and target not in local:
         raise PublicationError(f"{target} 尚未入库")
     marker = fetch(site, "deploy-version.txt")
     if marker is None or marker.decode().strip() != revision:
+        verified.ok.clear()
         raise PublicationError("公开站点尚未返回本次部署版本")
     page = fetch(site, "")
     if page is None or "<title>Shaken Workbench" not in page.decode():
         raise PublicationError("公开首页无法读取")
+    verified.begin(site,revision,page)
     reader_status = ARCHIVE / "workbench/reader-status.json"
     if reader_status.is_file() and fetch(site, "data/workbench/reader-status.json") != reader_status.read_bytes():
         raise PublicationError("正式站的新闻详情与正文版本尚未同步")
@@ -491,7 +611,11 @@ def verify_site(site: str, target: str, revision: str) -> str:
     pending = verify_public_issues(site, local, remote, target)
     if pending:
         raise PublicationError(f"公开数据尚未核对通过：{', '.join(pending)}")
-    verify_front_files(site,head)
+    verify_bundle(site,head,revision,page,verified)
+    verify_front_files(site,head,verified)
+    if fetch(site, "deploy-version.txt") != marker:
+        verified.ok.clear()
+        raise PublicationError("公开版本在验收期间发生变化，须重新比对")
     meta = local[target or head]
     return f"{meta['date']} {meta['issueNumber']}（{meta['storyCount']} 篇），版本 {revision[:12]}"
 
@@ -608,7 +732,8 @@ def main() -> None:
                             print("publish=true", file=output)
                     break
         else:
-            result = retry(lambda: verify_site(args.site, args.target, args.revision), (0, 10, 25, 45))
+            verified = VerifiedFiles()
+            result = retry(lambda: verify_site(args.site, args.target, args.revision,verified), (0, 10, 25, 45))
             write_report(f"公开验收通过 · {result} · {args.site}/")
     except (PublicationError, ValueError, OSError) as error:
         write_report(f"刊期核验失败 · {error}")
