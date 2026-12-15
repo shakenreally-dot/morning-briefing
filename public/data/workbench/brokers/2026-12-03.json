@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "updatedAt": "2026-12-07T14:01:33+08:00",
+  "updatedAt": "2026-12-15T11:56:02+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -20,8 +20,18 @@
     },
     {
       "name": "中金公司",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "Trip.com 高增对冲国内压力",
+      "judgment": "中金公司认为，携程国内业务仍在调整，国际业务的增长能抵消部分压力。",
+      "reason": "公司正在调整与酒店的合作方式，经营效率有所改善。中金维持当年的收入和盈利预期，同时考虑到业务调整尚未结束，下调了下一年的预测。",
+      "publishedAt": "2026-12-03",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/849602580147/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会焦点",
+      "sourceSection": "晨会焦点",
+      "judgmentLocator": "高增对冲国内压力",
+      "reasonLocator": "调整酒店合作模式",
       "wechatAccount": "中金点睛",
       "accountEntryUrl": "https://www.cicc.com/insights"
     },

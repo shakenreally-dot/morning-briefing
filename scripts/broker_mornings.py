@@ -485,7 +485,7 @@ def wechat_link(url):
     )
 
 
-def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pages=None):
+def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pages=None, reader=None):
     """Read a bounded set of public columns. Only the publication itself proves a meeting."""
     if not needed:
         return []
@@ -497,7 +497,7 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
 
     def read(source):
         try:
-            page = read_page(source)
+            page = (reader or read_page)(source)
             if host_for(page[0]) != host_for(source):
                 raise ValueError("来源跳转，需独立复核")
             return page

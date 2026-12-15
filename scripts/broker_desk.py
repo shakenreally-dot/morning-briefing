@@ -2,14 +2,15 @@
 from __future__ import annotations
 
 import argparse
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
+from threading import Lock
 
 from broker_mornings import (
     BROKERS, DESTINATION, OWN_OR_MEDIA, SHANGHAI, SINA_TITLES, discover, existing_rows,
-    load_excerpts, merge_feed, save_feed, validate_summary,
+    load_excerpts, merge_feed, read_page, save_feed, validate_summary,
 )
 from edition_quality import digest
 from workbench_features import ROOT, atomic_json, read_json
@@ -41,7 +42,7 @@ def choose(excerpts, prior):
     return {name: best[name] for name in BROKERS if name in best}
 
 
-def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTINATION, now=None):
+def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTINATION, now=None, reader=None):
     now = now or datetime.now(SHANGHAI)
     if target > now.date():
         raise ValueError("不能提前采集尚未到来的晨会")
@@ -52,7 +53,7 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
         needed.update(name for name,row in prior.items() if row.get("sourceType") == "媒体转述"
                       and (name in SINA_TITLES or sources))
     trace, pages = {}, {}
-    excerpts = discover(target,now,sources,needed,archived=prior,receipt=trace,pages=pages) if needed else []
+    excerpts = discover(target,now,sources,needed,archived=prior,receipt=trace,pages=pages,reader=reader) if needed else []
     chosen = choose(excerpts,prior)
     candidates, drafts, lines = [], [], []
     for name,item in chosen.items():
@@ -87,6 +88,59 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
     if trace and all("error" in result for result in trace.values()):
         raise ValueError("所有晨会入口均未能读取，保留已核实记录，检查 receipt.json")
     return notice
+
+
+class BackfillPages:
+    """Private for one invocation. Always redo the day and issuer checks, including cache hits."""
+    def __init__(self):
+        self.data = {}
+        self.hits = 0
+        self.lock = Lock()
+
+    def __call__(self, url):
+        # discover deduplicates each concurrent round. Days themselves run in sequence.
+        with self.lock:
+            if url in self.data:
+                self.hits += 1
+                page, error = self.data[url]
+                if error:
+                    raise error
+                return page
+        try:
+            page = read_page(url)
+        except (OSError, ValueError, TypeError, OverflowError) as exc:
+            with self.lock:
+                self.data[url] = (None,exc)
+            raise
+        with self.lock:
+            self.data[url] = (page,None)
+        return page
+
+
+def backfill(since, until, *, work=PRIVATE, dest=DESTINATION, now=None):
+    """Only scan holes in existing weekday archives. Never touch today's in-flight queue."""
+    now = now or datetime.now(SHANGHAI)
+    if not since or not until or until >= now.date() or not 0 <= (until-since).days < 14:
+        raise ValueError("回查需指定过去的起止日期，单批最多 14 个自然日")
+    reader = BackfillPages()
+    days, to_review, missing = [], {}, {}
+    for offset in range((until-since).days+1):
+        day = until-timedelta(days=offset)
+        if day.weekday() >= 5 or not archive_at(dest,day).is_file():
+            continue
+        existing = existing_rows(archive_at(dest,day),day)
+        if all(existing.get(name,{}).get("status") == "verified" for name in BROKERS):
+            continue
+        notice = collect(day,pending_only=True,work=work,dest=dest,now=now,reader=reader)
+        days.append(str(day))
+        if notice["toReview"]:
+            to_review[str(day)] = notice["toReview"]
+        if notice["pending"]:
+            missing[str(day)] = notice["pending"]
+    summary = dict(days=days, toReview=to_review, pending=missing,
+                   uniqueUrls=len(reader.data), reused=reader.hits)
+    print(summary)
+    return summary
 
 
 def keep_earlier_topic(row, prior):
@@ -162,14 +216,21 @@ def review(target, decisions, *, apply=False, work=PRIVATE, dest=DESTINATION, no
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode",choices=["collect","review"])
+    parser.add_argument("mode",choices=["collect","review","backfill"])
     parser.add_argument("--date",type=date.fromisoformat,default=datetime.now(SHANGHAI).date())
+    parser.add_argument("--since",type=date.fromisoformat,help="回查已有工作日档案，从该日至 --date")
     parser.add_argument("--source",action="append",default=[],help="已知的当日晨会原件直达网址")
     parser.add_argument("--pending-only",action="store_true")
     parser.add_argument("--apply",action="store_true")
     parser.add_argument("--input",type=Path)
     args = parser.parse_args()
-    if args.mode == "collect":
+    if args.mode == "backfill":
+        if args.source or args.apply or args.input:
+            parser.error("历史回查只采集空位，不能写公开档案或传入指定稿件")
+        backfill(args.since,args.date)
+    elif args.since:
+        parser.error("--since 仅适用于 backfill")
+    elif args.mode == "collect":
         if args.apply or args.input:
             parser.error("采集不会写入公开档案")
         collect(args.date,sources=args.source,pending_only=args.pending_only)

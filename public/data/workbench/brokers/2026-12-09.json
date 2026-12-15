@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "updatedAt": "2026-12-09T09:06:11+08:00",
+  "updatedAt": "2026-12-15T11:56:02+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -52,8 +52,18 @@
     },
     {
       "name": "华泰证券",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "交易热度回升仍待扩散",
+      "judgment": "华泰证券认为，融资买盘能否持续、长期配置资金能否跟进，是判断交易热度能否扩散的关键。",
+      "reason": "上周杠杆资金净流入 785 亿元，但买盘集中于首个交易日。宽基 ETF 的净流入明显收窄，配置型外资则转为净流入。",
+      "publishedAt": "2026-12-09",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850165743523/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "今日早参",
+      "sourceSection": "今日早参",
+      "judgmentLocator": "融资买入的连续性",
+      "reasonLocator": "买盘集中于首日",
       "wechatAccount": "华泰睿思",
       "accountEntryUrl": "https://inst.htsc.com/research"
     },

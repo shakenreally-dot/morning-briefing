@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "updatedAt": "2026-12-07T14:01:33+08:00",
+  "updatedAt": "2026-12-15T11:57:03+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -36,15 +36,34 @@
     },
     {
       "name": "中信建投",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
-      "wechatAccount": "中信建投证券研究",
-      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+      "status": "verified",
+      "theme": "跨年结构性机会",
+      "judgment": "中信建投认为，稳市政策改善了市场信心，跨年行情可能更多集中在部分行业。",
+      "reason": "半导体销量和光模块出口保持较快增长，制造业和消费的景气度仍有分化。海外利率偏高、AI 产业发展仍有不确定性。",
+      "publishedAt": "2026-12-04",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/849687276164/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会纪要",
+      "sourceSection": "晨会纪要",
+      "judgmentLocator": "行情或以结构性为主",
+      "reasonLocator": "光模块出口维持高增",
+      "wechatAccount": "中信建投证券研究"
     },
     {
       "name": "华泰证券",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "全球粗钢产需差",
+      "judgment": "华泰证券预计，2027 年全球粗钢产量与需求之间的差距会继续缩小。国内钢厂能获得多少出口订单，还取决于目标市场。",
+      "reason": "国内钢材供给超过内需，海外需求则高于当地供应。国内钢厂减产的幅度、出口品种是否匹配以及当地的贸易准入条件都会影响供需变化。",
+      "publishedAt": "2026-12-04T08:28+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/brief/103467399.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "2027年全球粗钢产需差有望收窄，关注出口机会",
+      "judgmentLocator": "全球粗钢产需差将继续收窄",
+      "reasonLocator": "品种需求和贸易准入",
       "wechatAccount": "华泰睿思",
       "accountEntryUrl": "https://inst.htsc.com/research"
     },
