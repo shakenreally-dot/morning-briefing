@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-15",
+  "updatedAt": "2026-12-15T17:00+08:00",
+  "events": [
+    {
+      "id": "42d610e349329b75",
+      "title": "32.5万吨甲醇双燃料矿砂船“山东智海”轮在青岛交付",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-15T16:35+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 3.9,
+      "importance": 5,
+      "summary": "据山东海运介绍，这艘首制船采用甲醇与燃油双燃料方案，搭载5套可倾倒式旋筒风帆。投入运营后，该船将主要在中国与巴西之间运输铁矿石。",
+      "authority": {
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261215/25cd5278c0c441c895dd968948836ed3/c.html",
+        "keyword": "国产风帆助力甲醇双燃料32.5万吨矿砂船完成交付"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-15T17:00+08:00",
+      "eventId": "42d610e349329b75",
+      "sources": [
+        {
+          "label": "新华网 · 新华网财经",
+          "url": "https://www.news.cn/fortune/20261215/25cd5278c0c441c895dd968948836ed3/c.html",
+          "publishedAt": "2026-12-15T16:35+08:00",
+          "angle": "32.5万吨甲醇双燃料矿砂船“山东智海”轮在青岛交付"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-15",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 3,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T16:35:07+08:00",
+        "reason": "12 月 2 日为试航，12 月 15 日在青岛完成交付是独立的新事实；新华社原报道给出交付地点、船型、风帆数量和未来运营航线。",
+        "score": 78
+      }
+    }
+  ],
+  "sourceAdditions": {}
+}
