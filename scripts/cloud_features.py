@@ -7,17 +7,92 @@ from pathlib import Path
 from itertools import zip_longest
 import re
 
-from aihot_feed import ItemMarkup, published_detail, attributed_details, homepage_marks
+from aihot_feed import ItemMarkup, published_detail, attributed_details, homepage_marks, ITEM_DETAIL_VERSION
 from check_publication import PublicationFeatureCache
 from event_topics import item_id, linked_story, aihot_reports
-from source_articles import archive_load, archive_save, cached, extract, source_author
-from cloud_media import localize
-from edition_quality import visible_text
+from source_articles import (archive_load, archive_save, cached, extract, source_author,
+                             translate, rich_slots, is_foreign)
+from cloud_media import localize, photos
+from edition_quality import visible_text, digest
+from urllib.parse import urlsplit
 from workbench_features import (DATA, HOT, ROOT, aihot_features, aihot_articles, read_json,
                                 moment, stamp, atomic_json, with_intraday, url_key, hyperlink)
 
 CACHE = ROOT / 'logs/desk-cache.json'
 DESK = DATA / 'workbench'
+
+
+def reviewed_translation(body, pages=None):
+    """Offer only distinct text slots to the desk. Never send or reconstruct HTML."""
+    blocks = body.get('bodyBlocks')
+    if not blocks or body.get('bodyLanguage') != 'original':
+        return body
+    sid = item_id(body['detailUrl'])
+    if not sid:
+        return body
+    words = list(dict.fromkeys(obj[key] for obj,key in rich_slots(blocks) if is_foreign(obj[key])))
+    if not words:
+        return body
+    template = dict(source=body['detailUrl'], original=body['originalUrl'], digest=digest(blocks),
+                    text=words, translator='', translation=['']*len(words), reviewed=False)
+    filename = sid + '.zh.json'
+    decision = read_json(pages/filename, {}) if pages else {}
+    if not decision or not decision.get('reviewed'):
+        atomic_json(ROOT/'logs/featured-translation'/filename,template,mode=0o600)
+        return body
+    values = decision.get('translation')
+    if (decision['reviewed'] is not True or not str(decision.get('translator') or '').strip()
+            or any(decision.get(k)!=template[k] for k in ('source','original','digest','text'))
+            or not isinstance(values,list) or len(values)!=len(words)
+            or any(not isinstance(t,str) or not t.strip() for t in values)):
+        raise ValueError(f'{sid} 译稿与原文段落或版本不符')
+    pairs = dict(zip(words,values))
+    translated = translate(blocks,lambda rows:[pairs[line] for line in rows])
+    if not re.search('[一-龥]',visible_text(translated)):
+        raise ValueError(f'{sid} 未取得中文译文')
+    return dict(body,bodyBlocks=translated,originalBodyBlocks=blocks,bodyLanguage='zh',
+                translationByline=decision['translator'].strip(),readingKind='aihot-translation')
+
+
+def retry_later(row, previous, now):
+    # Content revisions are always eligible immediately. Hashes only, no draft
+    # material or error text is ever sent to the public feed.
+    retry = (previous.get('sync') or {}).get('retry') or {}
+    until = moment(retry.get(row.get('readerSourceVersion')))
+    return bool(until and now < until <= now+timedelta(hours=6))
+
+
+def reusable_detail(state, row, now):
+    """Resume a partial batch only if the current official listing has the same revision."""
+    data = state.get('payload') or {}
+    version = row.get('readerSourceVersion')
+    if (not version or state.get('listingVersion') != version
+            or not 0 <= now-state.get('verified',0) < 3600
+            or state.get('failures') or state.get('gone') or state.get('restricted')
+            or data.get('parserVersion')!=ITEM_DETAIL_VERSION
+            or data.get('detailUrl')!=row.get('sourceUrl')
+            or not data.get('bodyBlocks') or not data.get('originalUrl')
+            or (row.get('originalUrl') and url_key(row['originalUrl'])!=url_key(data['originalUrl']))):
+        return None
+    return deepcopy(data)
+
+
+def restore_publisher(article):
+    # A linked heading inside the story can point to its own original URL.
+    # It is not a byline or a picture credit. Prefer the printed attribution.
+    page = article.get('aihotPage') or {}
+    byline = page.get('byline')
+    title = article.get('sourceName')
+    first = next(iter(article.get('bodyBlocks') or []),{})
+    if (not byline or not title or byline == title or first.get('kind')!='heading'
+            or title != first.get('text') or (page.get('source') or {}).get('name')!=title):
+        return
+    article['sourceName'] = page['source']['name'] = byline
+    if article.get('byline') == title:
+        article['byline'] = byline
+    for photo in photos(article):
+        if photo.get('credit') == title:
+            photo['credit'] = byline
 
 
 def chart_heat(raw):
@@ -43,6 +118,31 @@ def same_chart(heat, ranked):
         return False
     scores = [heat[k] for k in ranked]
     return all(type(v) is int and v >= 0 for v in scores) and scores == sorted(scores,reverse=True)
+
+
+def matching_detail(parent, current, story, detail, state):
+    """A cached public page may lag the official story even after a 200 response."""
+    latest = moment(current.get('latestAt'))
+    def covers(row):
+        when = moment((row or {}).get('latestAt'))
+        return (row and row.get('publicId') == parent and
+                (not latest or (when and when >= latest)))
+    if state.get('gone') or state.get('restricted'):
+        return None
+    if covers(detail):
+        return detail
+    reports = story.get('reports')
+    if not covers(story) or not isinstance(reports,list) or not reports:
+        return None
+    if any(not isinstance(r,dict) or not r.get('id') or
+           item_id((r.get('links') or {}).get('aihot')) != r['id'] for r in reports):
+        return None
+    fresh = {k:story[k] for k in ('publicId','status','title','digest','latest','latestAt',
+             'firstReportAt','reportCount','sourceCount') if k in story}
+    # An API-only result carries no invented chart series or development times.
+    fresh.update(timeline=reports, officialReports=[], developments=[], heat=[],
+                 topics=[], related=[], mentions=[])
+    return fresh
 
 
 def link_title(row):
@@ -95,7 +195,9 @@ def choose_primaries(snapshot, archive, preferred=None):
     chosen = {}
     for key in snapshot['sync']['ranked']:
         reports = {r['articleId']:r for r in aihot_reports(rows[key]['storyDetail'])}
-        candidates = [rid for rid,report in reports.items() if ready(report,archive.get(rid,{}))]
+        candidates = [rid for rid,report in reports.items()
+                      if ready(report,archive.get(rid,{})) and
+                      (rid not in rows or ready(rows[rid],archive.get(rid,{})))]
         if not candidates:
             continue
         def score(rid):
@@ -139,6 +241,7 @@ def probe(cache_file=CACHE):
                 ranks.append(key)
         items = [entry['id'] for entry in entries
                  if not index.get(entry['id'],{}).get('readerWithdrawn') and
+                 not retry_later(entry,old,now) and
                  entry['readerSourceVersion']!=index.get(entry['id'],{}).get('readerSourceVersion')]
         receipt = dict(checkedAt=stamp(now),changed=bool(ranks or items), hotChanges=ranks,
                        itemChanges=items,checkedItems=len(entries), network=cache.network_log)
@@ -185,6 +288,7 @@ def collect(cache, old, *, now, limit=45, pages=None):
             for key,row in previous.items() if not row.get('intraday') and not link_title(row)}
     report_groups = []
     ranked = []
+    try_story_pages = True
     for event in top:
         key = event['id']
         parent = key.removeprefix('aihot-')
@@ -192,19 +296,14 @@ def collect(cache, old, *, now, limit=45, pages=None):
         version = event['readerSourceVersion']
         current, story = observed[parent]
         detail = deepcopy(prior.get('storyDetail')) if version == prior.get('readerSourceVersion') else None
-        if not detail:
-            detail = cache.fetch('/story/' + parent, accept='text/html', required=False,
+        if not detail and try_story_pages:
+            route = '/story/' + parent
+            detail = cache.fetch(route, accept='text/html', required=False,
                                  decode=lambda raw: linked_story(raw, parent))
-        if not detail and not cache.entries.get('/story/' + parent, {}).get('gone'):
-            # A layout change must not lose the official API's reports. No heat or
-            # development points are invented when the richer page is unavailable.
-            if story.get('publicId') == parent and story.get('reports'):
-                detail = {k:story[k] for k in ('publicId','status','title','digest','latest','latestAt',
-                          'firstReportAt','reportCount','sourceCount') if k in story}
-                detail.update(timeline=story['reports'], officialReports=[], developments=[],
-                              heat=[], topics=[], related=[], mentions=[])
-        if (not detail or detail['publicId'] != parent or (moment(current.get('latestAt')) and
-                (not moment(detail.get('latestAt')) or moment(detail['latestAt']) < moment(current['latestAt'])))):
+            if 'no published route data' in cache.entries.get(route,{}).get('lastError',''):
+                try_story_pages = False
+        detail = matching_detail(parent,current,story,detail,cache.entries.get('/story/'+parent,{}))
+        if not detail:
             raise ValueError(f"{key} 缺少可核验的热点详情，停止本次替换")
         event['storyDetail'] = add_official_links(detail,story)
         if version == prior.get('readerSourceVersion') and prior.get('readerObservedAt'):
@@ -239,12 +338,22 @@ def collect(cache, old, *, now, limit=45, pages=None):
     selected_ids = [s['id'] for s in selected if not previous.get(s['id'], {}).get('readerWithdrawn')]
     # Round-robin across events. One sprawling event cannot consume the entire budget.
     wanted = {r['articleId']:r['sourceUrl'] for wave in zip_longest(*report_groups) for r in wave if r}
-    targets = {**{s['id']:s['sourceUrl'] for s in selected if s['id'] in selected_ids}, **wanted}
-    queue = [key for key in dict.fromkeys([*items, *targets]) if key in targets]
+    timeline = {s['id']:s['sourceUrl'] for s in selected if s['id'] in selected_ids}
+    targets = {**wanted, **timeline}
+    # Give each uncovered rank its first report before expanding one long story.
+    # Then prioritize recent single stories, and use the rest of the budget to
+    # find alternate sources only for ranks still lacking a readable article.
+    first = [group[0]['articleId'] for group in report_groups if group]
+    queue = [key for key in dict.fromkeys([*first,*items,*timeline,*wanted]) if key in targets]
+    delayed = {s['id'] for s in selected if s['id'] in timeline and s['id'] not in wanted
+               and retry_later(s,previous=old,now=now)}
+    if pages:
+        delayed = {k for k in delayed if not (pages/(item_id(targets[k])+'.html')).is_file()
+                   and not (pages/(item_id(targets[k])+'.zh.json')).is_file()}
     snapshot = {'events':list(rows.values()), 'aihotStatus':'available', 'hotEvents':ranked,
                 'updatedAt':max(r.get('updatedAt','') for r in rows.values()),
                 'sync':{'checkedAt':stamp(now), 'selected':selected_ids, 'ranked':[e['id'] for e in top]}}
-    return snapshot, [(k,targets[k]) for k in queue], set(items), limit
+    return snapshot, [(k,targets[k]) for k in queue if k not in delayed], set(items), limit
 
 
 def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None):
@@ -257,10 +366,12 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None):
         for report in aihot_reports(index[parent]['storyDetail']):
             rid = report['articleId']
             parents.setdefault(rid,set()).add(parent)
-            if rid not in changed and ready(report,archive.get(rid,{})):
+            if (rid not in changed and ready(report,archive.get(rid,{}))
+                    and (rid not in index or ready(index[rid],archive.get(rid,{})))):
                 covered.add(parent)
     selected = set(snapshot['sync'].get('selected',[]))
     found, pending, attempts = [], [], 0
+    empty_page = False
     for key, url in targets:
         record = index.get(key) or reports.get(key, {})
         prior = archive.get(key, {})
@@ -273,17 +384,38 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None):
                 continue
         if prior.get('readerWithdrawn'):
             continue
+        # The surfaced fragments from this members-only publisher have a
+        # complete-looking last paragraph. They are not evidence of a full copy.
+        if urlsplit(record.get('originalUrl') or '').hostname in ('404media.co','www.404media.co'):
+            pending.append([key, url, '会员文章，待核实完整来源'])
+            continue
         route = '/items/' + item_id(url)
-        if not provided and (attempts >= limit or cache.state.get('pauseUntil', 0) > cache.now):
+        state = cache.entries.get(route, {})
+        detail = reusable_detail(state,record,cache.now)
+        if (not provided and not detail
+                and (attempts >= limit or cache.state.get('pauseUntil', 0) > cache.now)):
             pending.append([key, url, '本轮读取上限，等待续采'])
             continue
         if provided:
+            if abs(cache.now - page.stat().st_mtime) > 21600:
+                pending.append([key,url,'本地条目已过期，重新核实公开页'])
+                continue
             detail = published_detail(page.read_bytes())
+            if detail.get('detailUrl')!=url:
+                raise ValueError(f'{key} 公开页面编号不符')
             state = {}
-        else:
+        elif not detail and not empty_page:
             attempts += 1
             detail = cache.fetch(route, accept='text/html', decode=published_detail, required=False)
             state = cache.entries.get(route, {})
+            version = record.get('readerSourceVersion')
+            if (detail and detail.get('detailUrl')==url and version and not state.get('failures')):
+                if state.get('verified') == cache.now:
+                    state['listingVersion'] = version
+                elif state.get('listingVersion') != version:
+                    detail = None
+            if 'AIHOT returned no public item detail' in state.get('lastError',''):
+                empty_page = True
         if state.get('gone') or state.get('restricted'):
             if record:
                 record['readerWithdrawn'] = True
@@ -292,29 +424,115 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None):
             continue
         if not detail or state.get('failures') or detail.get('detailUrl') != url:
             detail = {}
-        body = attributed_details(detail)
+        body = reviewed_translation(attributed_details(detail),pages)
         if not body.get('bodyBlocks') or body.get('bodyLanguage') not in ('zh','zh-CN'):
             body = publisher_copy(record) or body
         if not body:
-            pending.append([key,url,'详情待复查'])
+            pending.append([key,url,'请核对公开文章页' if empty_page else '详情待复查'])
+            continue
+        if any(re.search(r'getty[ -]?images|©\s*(?:AFP|Reuters)\b',
+                         ' '.join(str(p.get(k) or '') for k in
+                                  ('imageUrl','url','src','credit','caption','alt')),re.I)
+               for p in photos(body)):
+            pending.append([key,url,'第三方图片单独核实使用范围'])
             continue
         original = body.get('originalUrl')
         if record.get('originalUrl') and original and url_key(record['originalUrl']) != url_key(original):
             raise ValueError(f'{key} 原文链接与收录记录不一致')
         if not original or not body.get('bodyBlocks') or body.get('bodyLanguage') not in ('zh','zh-CN'):
-            pending.append([key, original or url, '沿出版方补采正文或中文译文'])
-            if prior.get('fullTextStatus') == 'complete':
-                continue
-        else:
-            body.update(fullTextStatus='complete', rightsReviewed=True)
-            found.append(key)
-            covered.update(parents.get(key,()))
+            reason = '译稿待核对' if body.get('bodyBlocks') else '沿发布方补采正文'
+            pending.append([key, url, reason])
+            continue
+        body.update(fullTextStatus='complete', rightsReviewed=True)
+        found.append(key)
+        covered.update(parents.get(key,()))
         entry = {'id':key,'sourceUrl':url,'title':record.get('title') or body['aihotPage']['title'],
                  'publishedAt':record.get('publishedAt') or (body.get('aihotPage') or {}).get('publishedAt'),**body}
         if record.get('readerSourceVersion'):
             entry['readerSourceVersion'] = record['readerSourceVersion']
         archive[key] = entry
     return found, pending
+
+
+def complete_selection(snapshot, previous, archive, original, found, *, now, apply):
+    """Keep ten complete ranked stories, and publish only verified timeline items.
+
+    An unrelated inaccessible post must never suppress a new ranking. Conversely
+    an empty timeline or a missing rank must never overwrite the current release.
+    """
+    sync = snapshot['sync']
+    index = {r['id']:r for r in snapshot['events']}
+    old = {r['id']:r for r in previous['events']}
+    wanted = [k for k in sync['selected'] if not index[k].get('readerWithdrawn')]
+    preferred = {k:rid for k,rid in (previous.get('sync') or {}).get('primary',{}).items()
+                 if k in index and old.get(k,{}).get('readerSourceVersion')==index[k].get('readerSourceVersion')}
+    choose_primaries(snapshot, archive, preferred)
+    candidates = (set(found) | set(sync['primary'].values()) |
+                  {k for k in wanted if ready(index[k],archive.get(k,{}))})
+    for k in candidates:
+        if archive[k] is original.get(k):
+            archive[k] = deepcopy(archive[k])
+        restore_publisher(archive[k])
+    # First stage bytes only in the private image cache. No missing picture is
+    # removed to make the article pass, and failed drafts never reach the archive.
+    media = localize([archive[k] for k in sorted(candidates)], DATA.parent)
+    blocked = {k for k in candidates if any((p.get('imageUrl') or p.get('url') or p.get('src')) in media
+                                            for p in photos(archive[k]))}
+    available = {k:v for k,v in archive.items() if k not in blocked}
+    choose_primaries(snapshot, available, preferred)
+    incomplete = [k for k in sync['ranked'] if k not in sync['primary']]
+    sync['selected'] = [k for k in wanted if ready(index[k],available.get(k,{}))]
+    held = set(wanted) - set(sync['selected'])
+    if not sync['selected']:
+        incomplete.append('timeline')
+    prior_retry = (previous.get('sync') or {}).get('retry') or {}
+    retry = {}
+    for k in sorted(held):
+        version = index[k].get('readerSourceVersion')
+        if version:
+            retry[version] = (prior_retry[version] if retry_later(index[k],previous,now)
+                              else stamp(now + timedelta(hours=3)))
+    if retry:
+        sync['retry'] = retry
+    # Preserve a historical entry under its own old version, never with the
+    # title/time of a newer, as yet unverified version. Do not resurrect removals.
+    events = []
+    for row in snapshot['events']:
+        k = row['id']
+        if k in held:
+            if k not in old or not ready(old[k],original.get(k,{})) or archive.get(k,{}).get('readerWithdrawn'):
+                continue
+            row = deepcopy(old[k])
+        events.append(row)
+    snapshot['events'] = events
+    snapshot['updatedAt'] = max((r.get('updatedAt','') for r in events),default='')
+    active = set(sync['selected']) | set(sync['primary'].values())
+    for k in (set(found) | blocked) - active:
+        if k in original:
+            archive[k] = original[k]
+        else:
+            archive.pop(k,None)
+    failures = {}
+    if apply and not incomplete:
+        failures = localize([archive[k] for k in sorted(active)], DATA.parent, apply=True)
+    return incomplete, failures, sorted(held), media, sorted(blocked)
+
+
+def repair_queue(snapshot, pending, incomplete, held):
+    """Limit the next pass to actionable gaps. Prefer one alternative per rank."""
+    index = {r['id']:r for r in snapshot['events']}
+    need = set(held)
+    ranks = {}
+    for key in incomplete:
+        if key not in index:
+            continue
+        for report in aihot_reports(index[key]['storyDetail']):
+            ranks[report['articleId']] = key
+    jobs = []
+    for k,url,reason in pending:
+        if k in ranks or k in need:
+            jobs.append(dict(id=k,url=url,reason=reason,rank=ranks.get(k)))
+    return sorted(jobs,key=lambda r:r['rank'] is None)
 
 
 def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
@@ -325,19 +543,13 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
     previous = read_json(path)
     try:
         snapshot, targets, changed, limit = collect(cache, previous, now=now, limit=limit, pages=pages)
-        archive = archive_load()
+        original = archive_load()
+        archive = dict(original)
         found, pending = readers(cache, snapshot, targets, changed, limit, archive, pages=pages)
         selection = snapshot['sync']
-        by_id = {r['id']:r for r in snapshot['events']}
-        selection['selected'] = [k for k in selection['selected'] if not by_id[k].get('readerWithdrawn')]
-        previous_versions = {r['id']:r.get('readerSourceVersion') for r in previous['events']}
-        preferred = {k:rid for k,rid in (previous.get('sync') or {}).get('primary',{}).items()
-                     if k in by_id and previous_versions.get(k)==by_id[k].get('readerSourceVersion')}
-        choose_primaries(snapshot, archive, preferred)
-        incomplete = [k for k in selection['ranked'] if k not in selection['primary']]
-        incomplete.extend(k for k in selection['selected'] if not ready(by_id[k],archive.get(k,{})))
-        active = set(snapshot['sync']['selected']) | set(snapshot['sync']['primary'].values()) | set(found)
-        failures = localize([archive[k] for k in active if k in archive], DATA.parent, apply=apply and not incomplete)
+        incomplete, failures, held, media, blocked = complete_selection(
+            snapshot,previous,archive,original,found,now=now,apply=apply)
+        queue = repair_queue(snapshot,pending,incomplete,held)
         snapshot = with_intraday(DATA, snapshot)
     except (ValueError, OSError, KeyError, TypeError) as exc:
         # Never leave the previous successful receipt masquerading as today's result.
@@ -349,15 +561,16 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
         raise
     finally:
         cache.save()
-    before = deepcopy(previous)
-    for doc in (before, snapshot):
+    before, after = deepcopy(previous), deepcopy(snapshot)
+    for doc in (before, after):
         if 'sync' in doc:
             doc['sync'].pop('checkedAt', None)
-    modified = before != snapshot or archive_load() != archive
-    snapshot['sync']['checkedAt'] = stamp(now)
+            doc['sync'].pop('retry', None)
+    modified = before != after or original != archive
     receipt = {'changed':modified, 'newOrChanged':sorted(changed), 'fetched':len(found),
                'hot':len(snapshot['hotEvents']),'heatCount':sum('heat' in e for e in snapshot['hotEvents']),
                'selected':len(snapshot['sync']['selected']),
+               'held':held,'heldMedia':media,'blockedImages':blocked,'next':queue,
                'pending':pending, 'incomplete':incomplete, 'mediaFailures':failures,'primary':len(snapshot['sync']['primary']),
                'checkedAt':stamp(now), 'network':cache.network_log, 'notices':cache.messages,
                'complete':bool(selection['selected']) and not incomplete and not failures,
@@ -366,13 +579,12 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
     if incomplete or failures or not selection['selected']:
         raise ValueError('正文或原图不全，保留上期快照，按 logs/featured-review.json 补采')
     if apply and modified:
-        if archive_load() != archive:
+        if original != archive:
             archive_save(archive)
         atomic_json(path, snapshot)
         receipt['applied'] = True
         atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
-    print({**receipt, 'network':len(cache.network_log),'notices':len(cache.messages),'newOrChanged':len(changed),'pending':len(pending),'mediaFailures':len(failures),
-           'applied':apply and modified})
+    print({key:len(value) if isinstance(value,(list,dict)) else value for key,value in receipt.items()})
     return receipt
 
 

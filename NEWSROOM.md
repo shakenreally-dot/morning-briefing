@@ -98,7 +98,10 @@ python3 scripts/cloud_desk.py featured --apply
 
 - 查看 `logs/featured-review.json` 中的 complete、changed、applied、primary、selected、heatCount、incomplete、mediaFailures 和 pending。遇到瞬时连接故障，关键请求最多重试两次。失败时看 network、unavailable、pauseUntil 和 error。限流遵守上游等待时间，权限受限或已撤下时禁止反复请求。未变化的全文与图片按地址和版本复用。已覆盖的事件不遍历全部历史关联稿，参考资料缺口与首页主稿分开处理。
 - 若普通请求未取得公开正文或热度，正常浏览器打开 AIHOT 的公开条目、[首页](https://aihot.news/)和[热榜](https://aihot.news/hot)。将同轮核实的公开文章保存为 `logs/pages/条目ID.html`，保留公开的 NewsArticle 结构化数据与 article 区域。首页与热榜可分别存为 `home.html`、`hot.html`。执行 `python3 scripts/cloud_desk.py featured --pages logs/pages --apply`。缺正文须沿已授权的原始链接继续核对。同事件有多家报道时先找能完整刊载的一家。受限或已撤回材料不发布。不得把一段概览标为全文。
-- 热榜、时间轴、主稿或图片未齐时保留上一份完整快照，按回执修复缺口。若只有精选受阻，已满足当日 AIHOT 日报回执及全部图文核验要求的晨报继续独立发布。回执标明精选最后成功时点，留给已有班次补查。图片均核实后提交 `public/media/news` 实际引用的文件。禁止提交临时页面、缓存、令牌或 `logs/`。
+- 先看回执中的 next。先处理带 rank 的缺口，每个事件优先核对一篇最有价值、可完整刊登的原稿。拿到主稿即可，无需遍历该事件全部转载。遇到空响应，脚本会停止本轮重复请求，继续核对已采到的内容。重新运行时，同一版公开列表中一小时内成功取得的正文可复用。受限或已撤回时不得用旧缓存补齐。
+- 若只有英文原文，查看 `logs/featured-translation/<条目ID>.zh.json`，仅翻译 text 中列出的不重复文本。将译文按顺序填入 translation，注明 translator，核实全文、署名和使用范围后设置 reviewed 为 true。把这份文件放入本轮的 `logs/pages/`，连同同一条公开文章页复跑上述命令。脚本核对原链接、文字摘要值、段落和表格位置，保留英文原文及原图。原文有改动时重新复核。
+- 十榜缺主稿、时间轴为空或已选正文的图片未核实，不覆盖上次完整快照。若独立单篇没有全文、缺授权图或只有会员预览，则整篇待补，不发布导读卡。回执中的 held、heldMedia 和 blockedImages 记录具体缺口。其余核实完毕的稿件与十榜同轮发布。相同版本的待补单篇三小时后复核，源稿变动或人工补齐后可立即复核。新增图床先核对发布方原页、图片来源、使用范围和目录。共享图床按发布方与租户目录匹配。
+- 若只有精选受阻，已满足当日 AIHOT 日报回执及全部图文核验要求的晨报继续独立发布。回执标明精选最后成功时点，留给已有班次补查。图片均核实后提交 `public/media/news` 实际引用的文件。禁止提交临时页面、缓存、令牌或 `logs/`。
 
 ## 补查、盘中与发布验收
 
