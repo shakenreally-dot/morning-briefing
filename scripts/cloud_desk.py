@@ -12,6 +12,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 
 from aihot_daily_source import dated_report
+from aihot_daily_page import checked_issue
 from aihot_feed import ItemMarkup, published_detail, aihot_item_path
 from daily_pipeline import fetch_source
 from cloud_media import photos, archived_picture, separate_credit
@@ -123,9 +124,9 @@ def publisher_row(row, raw):
 
 
 def aihot_rows(cache, day, cutoff):
-    report = dated_report(cache, day)
+    report, evidence = checked_issue(cache,day,dated_report(cache, day))
     generated = moment(report.get('generatedAt')) if report else None
-    if (not generated or generated > cutoff or cache.unavailable
+    if (not generated or generated > cutoff
             or generated.astimezone(BEIJING).date()!=day):
         raise ValueError('当日 AIHOT 日报缺失或超出截点')
     entries = [item for sec in maps(report['sections']) for item in maps(sec.get('items'))]
@@ -145,7 +146,7 @@ def aihot_rows(cache, day, cutoff):
                          exact_time=bool(moment(item.get('publishedAt')))))
     if not rows:
         raise ValueError('当日 AIHOT 日报没有可核对标题与原件的条目')
-    return rows, {'id':'aihot-daily','count':len(rows),'generatedAt':report['generatedAt']}
+    return rows, {'id':'aihot-daily','count':len(rows),'generatedAt':report['generatedAt'],**evidence}
 
 
 def article_and_gallery(detail):
@@ -322,7 +323,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         cache.retry_delays = (1,3)
         try:
             rows, state = aihot_rows(cache,day,cutoff)
-            if cache.incomplete():
+            if cache.incomplete() and state.get('retrievedVia')!='official-daily-page':
                 raise ValueError('当日 AIHOT 日报未能重新核实')
         finally:
             cache.save()

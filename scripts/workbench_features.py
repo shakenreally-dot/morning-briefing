@@ -320,8 +320,9 @@ class AihotCache:
                 self.entries[route] = {"gone": True, "verified": self.now, "checkAfter": self.now + 60}
                 self.messages.append(f"AIHOT 资源已下架或不可用（{code}）")
                 return None
-            if code in (429, 503, 566, 567):
-                backoff = self._retry_age(error.headers.get("Retry-After", ""))
+            retry_after = (error.headers or {}).get("Retry-After", "")
+            if code in (429, 503, 566, 567) or ((code == 408 or code >= 500) and retry_after):
+                backoff = self._retry_age(retry_after)
                 if code in (566, 567):
                     backoff = max(3600, backoff)
                 self.state["pauseUntil"] = max(self.state.get("pauseUntil", 0), self.now + backoff)

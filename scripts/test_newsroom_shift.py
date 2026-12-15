@@ -134,9 +134,18 @@ class ShiftTests(TestCase):
         task = shift.daily()
         self.assertEqual(task['action'],'review')
         self.assertEqual(task['counts']['distinctTexts'],14)
+        self.assertEqual(task['counts']['dailySource'],'official-daily-api')
         self.assertEqual((shift.out/'news.txt').read_text(),'首批\n\n新增稿')
         self.assertEqual(self.run.call_count,2)
         self.run.side_effect = None
+        batch = load(folder/'batch.json')
+        batch['sources'][0].update(retrievedVia='official-daily-page',apiError='HTTP 522',
+                                   page='https://aihot.news/daily/'+shift.day)
+        atomic_json(folder/'batch.json',batch)
+        repaired = shift.daily()
+        self.assertEqual(repaired['counts']['dailySource'],'official-daily-page')
+        self.assertIn('HTTP 522',repaired['note'])
+        self.assertIn('daily/'+shift.day,repaired['note'])
         for time in ('2026-12-14T04:00:00Z','2026-12-15T11:00:00Z',None):
             batch = load(folder/'batch.json')
             batch['sources'][0]['generatedAt'] = time
