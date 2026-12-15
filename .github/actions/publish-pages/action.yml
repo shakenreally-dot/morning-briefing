@@ -105,3 +105,14 @@ runs:
         TARGET: ${{ inputs.target }}
         REVISION: ${{ steps.build.outputs.revision }}
       run: python3 scripts/check_publication.py verify --target "$TARGET" --revision "$REVISION"
+
+    - name: Check rendered mobile and desktop readers
+      shell: bash
+      env:
+        REVISION: ${{ steps.build.outputs.revision }}
+      run: |
+        if ! node scripts/check_rendered.mjs --revision "$REVISION"; then
+          echo "::warning::Retrying the public browser check once without a second deployment."
+          sleep 15
+          node scripts/check_rendered.mjs --revision "$REVISION"
+        fi
