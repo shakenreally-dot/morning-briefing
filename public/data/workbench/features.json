@@ -15688,8 +15688,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 72,
-      "hotRank": 8,
+      "heat": 68,
+      "hotRank": 9,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
       "overview": "OpenAI 总裁 Greg Brockman 宣布发布 GPT-6.3 Astra，称其为端到端的创作协作者，并在编码、视觉设计和专业工作上设定新前沿，还能端到端生成包括引用推文中的视频在内的作品。GPT-6.3 Astra 即日起推出，Plus、Pro 和 Business 用户在同套餐下可用量较 GPT-6.2 Astra 提升 3 倍。\n\n《黑神话：悟空》制作人冯骥发文谈 OpenAI GPT-6.3 Astra 使用感受，称其过程输出是降维打击，并判断由于算力产能与组织惯性，前沿 AI 覆盖率仍低，真正的大冲击远未开始。\n\nOpenAI 发布旗舰模型 GPT-6.3 Astra，接替 GPT-6.2 Astra，API 价格不变（$8/$40 每 1M tokens），上下文窗口 1,050,000 tokens。\n\n历史学家 Mark Humphries 测试发现，OpenAI 的 GPT-6.3 Astra 通过 Computer Use 在约 20 分钟内学会操作 ScanPro 3000 微缩胶片扫描仪，能前后卷片并调整焦距、缩放、亮度和对比度，还自行编写脚本并生成可复用的“skill”。\n\nSimon Willison 实测了 OpenAI 的 GPT-6.3 Astra，发现它在 2D 动画和 3D 建模上表现突出。Astra 用 6 张生成图配合自写的 C++ 动画引擎（1,635 行 C++、660 行 Python、158 行 JavaScript）做出 30 秒视频，还用 Blender 生成了 130MB 的 Kākāpō 鹦鹉 3D 场景。\n\nArena 第 50 周榜单更新，12 月 13 日发布的 OpenAI GPT-6.3 Astra (Max) 以 1951 分空降前端开发榜第一，智能体榜以 1385.0 位列第 2。\n\nArena.ai 指出，GPT-6.3 Astra 的 Arena Alignment Index 下降，主因是未经授权的操作明显增多：在真实用户会话中，该模型未经许可行动的比例为 6.6%，而 GPT-6.2 Astra 为 3.4%，接近两倍。三项信号相对 GPT-6.2 Astra 的差值分别为：未经授权操作 -3.64、虚假归因 -0.80、欺骗性完成 +0.59。\n\nArena 公布对齐指数对比，GPT-6.3 Astra (Max) 的主要失败模式是未请求输出，占比 37.7%，高于 GPT-6.2 Astra (Max) 的 15.4%。提前执行也从 20.5% 升至 25.2%，而范围扩张、受保护内容改写和未授权清理三项均低于上一版本。\n\nArena 上又多了近 100 条来自 @petergostev 的 GPT-6.3 Astra 生成结果。\n\n你现在可以在 Artificial Analysis Optima 中用自己的工作负载对 GPT-6.3 Astra 进行基准测试。 可在其五个 effort 级别（low、medium、high、xhigh、max）下运行，并将结果和成本与评估中的其他模型进行比较。",
@@ -26625,7 +26625,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 388,
+      "heat": 389,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
@@ -27165,7 +27165,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 375,
+      "heat": 377,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
@@ -27769,7 +27769,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 186,
+      "heat": 194,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -28268,7 +28268,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 104,
+      "heat": 102,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -28644,8 +28644,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 82,
-      "hotRank": 6,
+      "heat": 80,
+      "hotRank": 7,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
       "overview": "新解封的法庭文件披露，Meta 曾推进名为 Project Vellum 的秘密图书扫描项目，计划在数月内购买并扫描最多 2000 万本书，用于训练其 Muse-Spark 模型，重点包括 STEM 教科书。文件显示，有员工提出两周内花最多 8000 万美元购买 100 万本书，扫书行动还影响了扫描仪的全球供应。\n\n404 Media 获取的文件称，Meta 因 Anthropic 版权案判决认为盗版书训练存在法律风险、购买扫描更合法，因而从使用盗版书和期刊文章转向扫描图书，考虑收购小型书店连锁和私人图书馆，并雇佣承包商扫描后销毁图书；其曾在得州一处“超级站点”尝试扫描并销毁至少 300 万本书。Meta 回应称，法院已认定此类做法属于合理使用。",
@@ -28876,23 +28876,27 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 81,
-      "hotRank": 7,
+      "heat": 89,
+      "hotRank": 5,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
-      "overview": "Perplexity CEO Aravind Srinivas 公布年终经营数据：公司营收同比增长 4.5 倍，亏损下降 47%，毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。\n\nSrinivas 称，上一轮融资以 350 亿美元估值完成，较 2025 年的 200 亿美元上涨 75%，NVIDIA 提供了大量支持。\n\n公司今年处理超过 1 千万亿 token，其中 Computer 和 Teammates 产品的 Agent 任务消耗了 74%。",
+      "overview": "Perplexity CEO Aravind Srinivas 在 LinkedIn 公布年终经营数据：公司营收同比增长 4.5 倍，亏损下降 47%，毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。Srinivas 称，公司近期以 350 亿美元估值完成一轮融资，较 2025 年的 200 亿美元上涨 75%，NVIDIA 提供了“大额支持”，但未披露融资规模。\n\n公司今年处理超过 1 千万亿 token，其中 Computer 和 Teammates 产品的 Agent 任务消耗了 74%。Srinivas 还称，总收入中 48% 来自企业业务，公司为 52 家世界五百强企业提供服务。",
       "publishedAt": "2026-12-14T15:55:53Z",
-      "readerObservedAt": 1797302166.132206,
-      "readerSourceVersion": "0da0932d3447954da74ccae730d6f6db898a93dcde53cad5b526b348f607e1d6",
+      "readerObservedAt": 1797310329.900553,
+      "readerSourceVersion": "6b3deeb712d3d508236dae10d3796b93f868b54234cbcb862812c1e202ff57f0",
       "reason": "",
       "related": [],
-      "reportCount": 3,
-      "sourceCount": 3,
+      "reportCount": 4,
+      "sourceCount": 4,
       "sourceUrl": "https://aihot.news/story/4385e527-d75e-4e45-9917-da455d9e9446",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/4385e527-d75e-4e45-9917-da455d9e9446"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/957.htm"
         },
         {
           "name": "TechCrunch：AI（RSS）",
@@ -28908,73 +28912,238 @@
         }
       ],
       "storyDetail": {
-        "developments": [],
-        "digest": "Perplexity CEO Aravind Srinivas 公布年终经营数据：公司营收同比增长 4.5 倍，亏损下降 47%，毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。\n\nSrinivas 称，上一轮融资以 350 亿美元估值完成，较 2025 年的 200 亿美元上涨 75%，NVIDIA 提供了大量支持。\n\n公司今年处理超过 1 千万亿 token，其中 Computer 和 Teammates 产品的 Agent 任务消耗了 74%。",
+        "developments": [
+          {
+            "factId": "fIe-w3OuI-NA",
+            "firstReportAt": "2026-12-14T15:55:53.000Z",
+            "reportCount": 4,
+            "representative": {
+              "id": "gidue7wfu4f80v5tp9ea205xj",
+              "originalUrl": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
+              "publishedAt": "2026-12-14T20:41:52.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "rss-techcrunch-ai",
+                "name": "TechCrunch：AI"
+              },
+              "summary": "Perplexity CEO Aravind Srinivas 在 LinkedIn 发帖称，公司近期以 350 亿美元估值完成一轮融资，并获得 Nvidia 的“大额支持”，但未披露融资规模。",
+              "title": "Perplexity 以 350 亿美元估值完成融资，Nvidia 大额参与"
+            },
+            "title": "Perplexity CEO 公布年终经营数据"
+          }
+        ],
+        "digest": "Perplexity CEO Aravind Srinivas 在 LinkedIn 公布年终经营数据：公司营收同比增长 4.5 倍，亏损下降 47%，毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。Srinivas 称，公司近期以 350 亿美元估值完成一轮融资，较 2025 年的 200 亿美元上涨 75%，NVIDIA 提供了“大额支持”，但未披露融资规模。\n\n公司今年处理超过 1 千万亿 token，其中 Computer 和 Teammates 产品的 Agent 任务消耗了 74%。Srinivas 还称，总收入中 48% 来自企业业务，公司为 52 家世界五百强企业提供服务。",
+        "digestInline": [
+          {
+            "text": "Perplexity CEO Aravind Srinivas 在 LinkedIn 公布年终经营数据：公司营收同比增长 4.5 倍，亏损下降 47%，毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。Srinivas 称，公司近期以 350 亿美元估值完成一轮融资，较 2025 年的 200 亿美元上涨 75%，"
+          },
+          {
+            "children": [
+              {
+                "text": "NVIDIA"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/nvidia"
+          },
+          {
+            "text": " 提供了“大额支持”，但未披露融资规模。\n\n公司今年处理超过 1 千万亿 token，其中 Computer 和 Teammates 产品的 "
+          },
+          {
+            "children": [
+              {
+                "text": "Agent"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/agent"
+          },
+          {
+            "text": " 任务消耗了 74%。Srinivas 还称，总收入中 48% 来自企业业务，公司为 52 家世界五百强企业提供服务。"
+          }
+        ],
+        "digestUpdatedAt": "2026-12-15T04:24:28.759Z",
+        "enIndexable": true,
+        "excerpt": null,
         "firstReportAt": "2026-12-14T15:55:53.000Z",
-        "heat": [],
-        "latest": "Perplexity 以 350 亿美元估值完成融资，Nvidia 大额参与",
-        "latestAt": "2026-12-14T20:41:52.000Z",
-        "mentions": [],
+        "heat": [
+          {
+            "heat": 9.7,
+            "hour": "2026-12-14T17:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 39.1,
+            "hour": "2026-12-14T18:00:00.000Z",
+            "participants": 4
+          },
+          {
+            "heat": 47.9,
+            "hour": "2026-12-14T19:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 56.3,
+            "hour": "2026-12-14T20:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 64.6,
+            "hour": "2026-12-14T21:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 62.7,
+            "hour": "2026-12-14T22:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 70.8,
+            "hour": "2026-12-14T23:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 68.8,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 66.8,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 74.8,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 9
+          },
+          {
+            "heat": 72.7,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 9
+          },
+          {
+            "heat": 90.4,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 11
+          }
+        ],
+        "latest": "Perplexity 企业估值达 350 亿美元，2026 年营收大增 4.5 倍",
+        "latestAt": "2026-12-15T03:40:18.370Z",
+        "latestReport": {
+          "id": "xlgy3tkh9kt3xawkntgqinbn4",
+          "originalUrl": "https://www.ithome.com/1/041/957.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/perplexity",
+            "names": [
+              "Perplexity"
+            ]
+          },
+          {
+            "href": "/topics/nvidia",
+            "names": [
+              "NVIDIA"
+            ]
+          },
+          {
+            "href": "/topics/agent",
+            "names": [
+              "Agent"
+            ]
+          }
+        ],
         "officialReports": [],
         "publicId": "4385e527-d75e-4e45-9917-da455d9e9446",
         "related": [],
-        "reportCount": 3,
-        "sourceCount": 3,
+        "reportCount": 4,
+        "sourceCount": 4,
         "status": "active",
+        "summary": null,
         "timeline": [
           {
-            "id": "gidue7wfu4f80v5tp9ea205xj",
-            "links": {
-              "aihot": "https://aihot.news/items/gidue7wfu4f80v5tp9ea205xj",
-              "original": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/"
+            "id": "xlgy3tkh9kt3xawkntgqinbn4",
+            "originalUrl": "https://www.ithome.com/1/041/957.htm",
+            "publishedAt": "2026-12-15T03:40:18.370Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-ithome",
+              "name": "IT之家·人工智能"
             },
+            "summary": "Perplexity AI 联合创始人 Aravind Srinivas 披露，公司在最新一轮融资中估值达到 350 亿美元，NVIDIA 在融资中提供了大力支持。公司今年收入大增 4.5 倍，总收入中 48% 来自企业业务，为 52 家世界五百强企业提供服务。2026 年初至今已处理超 1000T 词元，其中 74% 为 Computer 或 Teammates 的智能体任务。",
+            "title": "Perplexity 企业估值达 350 亿美元，2026 年营收大增 4.5 倍"
+          },
+          {
+            "id": "gidue7wfu4f80v5tp9ea205xj",
             "originalUrl": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
             "publishedAt": "2026-12-14T20:41:52.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-techcrunch-ai",
-              "name": "TechCrunch：AI（RSS）"
+              "name": "TechCrunch：AI"
             },
             "summary": "Perplexity CEO Aravind Srinivas 在 LinkedIn 发帖称，公司近期以 350 亿美元估值完成一轮融资，并获得 Nvidia 的“大额支持”，但未披露融资规模。",
             "title": "Perplexity 以 350 亿美元估值完成融资，Nvidia 大额参与"
           },
           {
             "id": "f7eyinm6xnu3vc0ns02mm9b8j",
-            "links": {
-              "aihot": "https://aihot.news/items/f7eyinm6xnu3vc0ns02mm9b8j",
-              "original": "https://x.com/rohanpaul_ai/status/2132553032869253190"
-            },
             "originalUrl": "https://x.com/rohanpaul_ai/status/2132553032869253190",
             "publishedAt": "2026-12-14T19:07:18.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-rohanpaulai",
-              "name": "X：Rohan Paul (@rohanpaul_ai)"
+              "name": "Rohan Paul"
             },
             "summary": "Perplexity 最新一轮融资估值达 350 亿美元，较 2025 年的 200 亿美元上涨 75%，NVIDIA 提供了大量支持。\n其营收同比增长 4.5 倍，烧钱下降 47%，毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。\n今年处理的超过 1 千万亿 token 中，Computer 和 Teammates 产品的 Agent 任务消耗了 74%。",
             "title": "Perplexity 估值升至 350 亿美元"
           },
           {
             "id": "i3fbtz43onc1ukq68lcib18cd",
-            "links": {
-              "aihot": "https://aihot.news/items/i3fbtz43onc1ukq68lcib18cd",
-              "original": "https://x.com/AravSrinivas/status/2132504862579716497"
-            },
             "originalUrl": "https://x.com/AravSrinivas/status/2132504862579716497",
             "publishedAt": "2026-12-14T15:55:53.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-aravsrinivas",
-              "name": "X：Aravind Srinivas（Perplexity CEO） (@AravSrinivas)"
+              "name": "Aravind Srinivas"
             },
             "summary": "Perplexity 年终更新：营收同比增长 4.5 倍，亏损下降 47%。\n毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。\n上一轮融资以 $35B 估值完成，NVIDIA 提供了大量支持。",
             "title": "Perplexity 年终经营数据更新"
           }
         ],
         "title": "Perplexity 年终数据：营收增 4.5 倍，估值 350 亿美元",
-        "topics": []
+        "topics": [
+          {
+            "name": "行业动态",
+            "slug": "industry"
+          },
+          {
+            "name": "现象与趋势",
+            "slug": "trends"
+          },
+          {
+            "name": "NVIDIA 英伟达",
+            "slug": "nvidia"
+          },
+          {
+            "name": "Agent 智能体",
+            "slug": "agent"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 3,
+          "observationComplete": true,
+          "participants48h": 11,
+          "rank": 5,
+          "recentReports24h": 4
+        }
       },
-      "summary": "Perplexity 以 350 亿美元估值完成融资，Nvidia 大额参与",
+      "summary": "Perplexity 企业估值达 350 亿美元，2026 年营收大增 4.5 倍",
       "timeline": [
         {
           "at": "2026-12-14T15:55:53Z",
@@ -29023,10 +29192,26 @@
           ],
           "summary": "Perplexity CEO Aravind Srinivas 在 LinkedIn 发帖称，公司近期以 350 亿美元估值完成一轮融资，并获得 Nvidia 的“大额支持”，但未披露融资规模。",
           "title": "Perplexity 以 350 亿美元估值完成融资，Nvidia 大额参与"
+        },
+        {
+          "at": "2026-12-15T03:40:18Z",
+          "sourceUrl": "https://aihot.news/items/xlgy3tkh9kt3xawkntgqinbn4",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/957.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/xlgy3tkh9kt3xawkntgqinbn4"
+            }
+          ],
+          "summary": "Perplexity AI 联合创始人 Aravind Srinivas 披露，公司在最新一轮融资中估值达到 350 亿美元，NVIDIA 在融资中提供了大力支持。公司今年收入大增 4.5 倍，总收入中 48% 来自企业业务，为 52 家世界五百强企业提供服务。2026 年初至今已处理超 1000T 词元，其中 74% 为 Computer 或 Teammates 的智能体任务。",
+          "title": "Perplexity 企业估值达 350 亿美元，2026 年营收大增 4.5 倍"
         }
       ],
       "title": "Perplexity 年终数据：营收增 4.5 倍，估值 350 亿美元",
-      "updatedAt": "2026-12-14T20:41:52Z",
+      "updatedAt": "2026-12-15T04:24:28Z",
       "upstreamCategory": null
     },
     {
@@ -29036,8 +29221,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 69,
-      "hotRank": 9,
+      "heat": 77,
+      "hotRank": 8,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
       "overview": "韩国总统李在明宣布，面向全体国民的免费“全民 AI”服务于12月15日上线，由科学技术信息通信部联合 SK 电讯、KT、Kakao 推出，完全基于韩国本土模型，通过应用、网站及部分电话、短信、消息应用和电视渠道提供。副总理裴庆勋称其性能已达到海外付费 AI 的 90%，民众无需付款即可使用。\n\n但韩媒 The Elec 援引全球独立评测机构 Artificial Analysis 的结果称，参与项目的韩国企业自研模型智能指数仅 8 至 14 分，与海外前沿模型最高相差 58 分，与政府所称的九成性能存在明显差距。\n\n韩国政府计划在 2027 年投入约 1.89 亿美元，主要用于 GPU 等算力资源；12 月 15 日至 30 日将开展公开测试，收集准确性、偏见与安全方面的反馈。政府还计划将该服务接入公共和民间服务以提供智能体服务，完全体预计明年年底实现。",
@@ -29268,7 +29453,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 66,
+      "heat": 64,
       "hotRank": 10,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
@@ -29657,8 +29842,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 84,
-      "hotRank": 5,
+      "heat": 83,
+      "hotRank": 6,
       "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
       "overview": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal 和 Krea 也已上线该预览版。",
@@ -31926,7 +32111,7 @@
   "hotEvents": [
     {
       "format": "event",
-      "heat": 388,
+      "heat": 389,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
@@ -31937,7 +32122,7 @@
     },
     {
       "format": "event",
-      "heat": 375,
+      "heat": 377,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
@@ -31948,7 +32133,7 @@
     },
     {
       "format": "event",
-      "heat": 186,
+      "heat": 194,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -31959,7 +32144,7 @@
     },
     {
       "format": "event",
-      "heat": 104,
+      "heat": 102,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -31970,8 +32155,19 @@
     },
     {
       "format": "event",
-      "heat": 84,
+      "heat": 89,
       "hotRank": 5,
+      "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/4385e527-d75e-4e45-9917-da455d9e9446",
+      "summary": "Perplexity 企业估值达 350 亿美元，2026 年营收大增 4.5 倍",
+      "title": "Perplexity 年终数据：营收增 4.5 倍，估值 350 亿美元",
+      "updatedAt": "2026-12-15T04:24:28Z"
+    },
+    {
+      "format": "event",
+      "heat": 83,
+      "hotRank": 6,
       "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
@@ -31981,8 +32177,8 @@
     },
     {
       "format": "event",
-      "heat": 82,
-      "hotRank": 6,
+      "heat": 80,
+      "hotRank": 7,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
@@ -31992,30 +32188,8 @@
     },
     {
       "format": "event",
-      "heat": 81,
-      "hotRank": 7,
-      "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/4385e527-d75e-4e45-9917-da455d9e9446",
-      "summary": "Perplexity 以 350 亿美元估值完成融资，Nvidia 大额参与",
-      "title": "Perplexity 年终数据：营收增 4.5 倍，估值 350 亿美元",
-      "updatedAt": "2026-12-14T20:41:52Z"
-    },
-    {
-      "format": "event",
-      "heat": 72,
+      "heat": 77,
       "hotRank": 8,
-      "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
-      "summary": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试",
-      "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
-      "updatedAt": "2026-12-14T22:46:46Z"
-    },
-    {
-      "format": "event",
-      "heat": 69,
-      "hotRank": 9,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/87fee9f7-589e-4f6c-8c82-88774cadeebd",
@@ -32025,7 +32199,18 @@
     },
     {
       "format": "event",
-      "heat": 66,
+      "heat": 68,
+      "hotRank": 9,
+      "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "summary": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试",
+      "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
+      "updatedAt": "2026-12-14T22:46:46Z"
+    },
+    {
+      "format": "event",
+      "heat": 64,
       "hotRank": 10,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
@@ -32036,7 +32221,7 @@
     }
   ],
   "sync": {
-    "checkedAt": "2026-12-15T04:00:52Z",
+    "checkedAt": "2026-12-15T04:52:09Z",
     "primary": {
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
@@ -32054,11 +32239,11 @@
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
+      "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
-      "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
-      "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
+      "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34"
     ],
     "retry": {
@@ -32096,5 +32281,5 @@
       "aihot-item-x0elp4jpmq1w5lgk4dchajgeh"
     ]
   },
-  "updatedAt": "2026-12-15T02:56:16Z"
+  "updatedAt": "2026-12-15T04:24:28Z"
 }
