@@ -167,6 +167,8 @@ python3 scripts/cloud_desk.py check
 
 核实当日零时至 17 点的实质性进展，按已刊网址去重。在既有盘中班次执行一次以下命令。延迟补跑仍使用原刊日期和时点。
 
+云端按国内财经与产业、国际与披露、科技、AIHOT 分组。每组完成即保存已有材料和 `coverage`。其中 `ok` 为已读栏目，`held` 为已暂停栏目，`failed` 为异常，`remaining` 为未完成组，`withheldLinks` 为不再访问的链接数。遵守平台 12 月 15 日的访问限制，暂停 DeepSeek 和 MiniMax 两个文档栏目。详情及跳转同样受限。不要切换域名或代理绕过。全程中断后保留已完成组，按[值班台](SHIFTS.md#选稿与定稿)恢复。两处新华网财经栏目以文章页刊发时刻为准，原站转载仍须单独核实作者与图文权限。
+
 ```sh
 export NEWSROOM_EDITOR=dots
 day=$(TZ=Asia/Shanghai date +%F)

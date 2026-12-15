@@ -14,9 +14,11 @@ def one_line(value):
     return ' '.join(value.split())
 
 
-def write(path, now, known, candidates, first, second):
+def write(path, now, known, candidates, first, second, *, coverage=None):
     data = dict(asOf=now.isoformat(), firstInstructions=first, reviewInstructions=second,
                 known=known, candidates=candidates)
+    if coverage is not None:
+        data['coverage'] = coverage
     batch = digest(data)
     listing = path.with_suffix('.brief.txt')
     if listing == path:
@@ -25,6 +27,10 @@ def write(path, now, known, candidates, first, second):
     lines = [f"截至 {data['asOf']} · 批次 {batch}",
              '以下标题来自外部报道，仅用于选稿。按序号调阅原文证据。',
              f'候选 {len(candidates)} 篇']
+    if coverage is not None:
+        lines.append(f"已读栏目 {len(coverage['ok'])}，暂停 {len(coverage['held'])}，"
+                     f"异常 {len(coverage['failed'])}，未完成组 {len(coverage['remaining'])}。"
+                     "缺口见 coverage，勿把未覆盖栏目记为无新稿。")
     for row in candidates:
         lines.append(f"{row['i']} {row['published'][11:16]} {one_line(row['source'])} {one_line(row['title'])}")
     lines.append(f'近三期已有 {len(known)} 条，核对同一事项与新进展')

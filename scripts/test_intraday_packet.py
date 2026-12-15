@@ -5,9 +5,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
+from urllib.request import Request
 
 import intraday as scan
 import intraday_packet as packet
+from newsroom_network import NewsRedirects, open_news, public_get
 from workbench_features import atomic_json
 
 
@@ -91,6 +93,83 @@ class IntradayPacketTests(TestCase):
         self.assertEqual(len(self.columns),1)
         self.assertEqual(len(self.reads),1)
         self.assertFalse(self.today.exists())
+
+    def test_access_holds_cover_catalog_links_and_redirects_without_network(self):
+        blocked = 'https://API-Docs.DeepSeek.COM./updates/'
+        with patch('newsroom_network.build_opener') as opener:
+            with self.assertRaises(PermissionError):
+                public_get(lambda:open_news(Request(blocked),timeout=1))
+            with self.assertRaises(PermissionError):
+                NewsRedirects().redirect_request(Request('https://allowed.example/'),None,302,'',{},
+                                                 'https://platform.minimax.io/docs')
+            opener.assert_not_called()
+        atomic_json(self.config, [dict(id='stopped',url=blocked),dict(id='nbs'),dict(id='finance')])
+        def source(spec, first, end):
+            if spec['id']=='finance':
+                raise OSError('unavailable')
+            rows, state = self.index(spec, first, end)
+            rows[1]['url'] = blocked
+            return rows, state
+        with patch.object(scan,'fetch_source',source):
+            scan.scan(self.now,self.seen,export_path=self.export)
+        proof = packet.load(self.export)
+        self.assertEqual(proof['coverage'],dict(ok=['nbs'],held=['stopped'],failed={'finance':'OSError'},
+                                               withheldLinks=1,remaining=[]))
+        self.assertEqual(self.columns,[('nbs',None)])
+        self.assertEqual(self.reads,['https://nbs.test/0'])
+        self.assertEqual(len(proof['candidates']),1)
+        self.assertIn('暂停 1',self.export.with_suffix('.brief.txt').read_text())
+        self.assertFalse(self.today.exists())
+
+    def test_completed_groups_survive_a_later_interruption(self):
+        atomic_json(self.config,[dict(id='pbc'),dict(id='stopped',topic='AI')])
+        def source(spec, first, end):
+            if spec['id']=='stopped':
+                raise KeyboardInterrupt
+            return self.index(spec,first,end)
+        with patch.object(scan,'fetch_source',source), self.assertRaises(KeyboardInterrupt):
+            scan.scan(self.now,self.seen,export_path=self.export)
+        saved = packet.load(self.export)
+        self.assertEqual(saved['coverage']['ok'],['pbc'])
+        self.assertEqual(saved['coverage']['remaining'],['科技'])
+        self.assertEqual([row['channel'] for row in saved['candidates']],['pbc','pbc'])
+        self.assertFalse(self.today.exists())
+        self.assertFalse(self.seen.exists())
+
+    def test_all_sources_held_is_not_no_news(self):
+        atomic_json(self.config,[dict(id='held',url='https://platform.minimax.io/docs')])
+        with self.assertRaisesRegex(RuntimeError,'未成功'):
+            scan.scan(self.now,self.seen,export_path=self.export)
+        self.assertFalse(self.columns)
+        self.assertEqual(packet.load(self.export)['coverage']['held'],['held'])
+
+    def test_finance_uses_publisher_time_and_drops_unverifiable_or_late_reports(self):
+        atomic_json(self.config,[dict(id='xinhua')])
+        def listing(section, first, end):
+            return [dict(title='待核原始稿',url='https://www.news.cn/'+section, region='国内',
+                         topic='财经',source='新华网',published=self.day,exact_time=False)],dict(count=1)
+        def original(row, raw):
+            return dict(row,source='新华社',title='原报道标题',published=self.now.isoformat(),exact_time=True,
+                        blocks=[dict(kind='paragraph',text='原件提供的正文和依据。')])
+        with patch('cloud_desk.xinhua',listing), patch('source_articles.fetch',return_value=b'doc'), \
+                patch('cloud_desk.publisher_row',original):
+            scan.scan(self.now,self.seen,export_path=self.export)
+            rows = packet.load(self.export)['candidates']
+            selected = next(r for r in rows if r['channel']=='xinhua-finance')
+            self.assertEqual(selected['source'],'新华社')
+            self.assertIn('依据',selected['text'])
+            self.assertTrue(selected['published'].endswith('17:00+08:00'))
+            self.assertEqual(scan._build_base_story(scan.original_item(dict(
+                url=selected['url'],topic='财经',region='国内',_deskChannel='xinhua-finance')),False)['section'],'A2')
+        for when in (None, self.now+timedelta(seconds=1)):
+            def unavailable(row, raw):
+                if when is None:
+                    raise ValueError('无原件时刻')
+                return dict(original(row,raw),published=when.isoformat())
+            with patch('cloud_desk.xinhua',listing), patch('source_articles.fetch',return_value=b'doc'), \
+                    patch('cloud_desk.publisher_row',unavailable):
+                scan.scan(self.now,self.seen,export_path=self.export)
+                self.assertTrue(all(r['channel']=='xinhua' for r in packet.load(self.export)['candidates']))
 
     def test_batch_foreign_urls_and_changed_source_are_rejected_before_writes(self):
         with self.assertRaisesRegex(ValueError,'批次'):

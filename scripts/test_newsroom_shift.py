@@ -148,6 +148,32 @@ class ShiftTests(TestCase):
         self.assertIn('--show-sources',self.run.call_args.args)
         self.assertNotIn('--apply',self.run.call_args.args)
 
+    def test_interrupted_intraday_uses_only_finished_groups_and_recovers_offline(self):
+        shift = self.make('1700-news')
+        atomic_json(self.data / 'issues/2026-12-15.json', dict(id=shift.day))
+        path = shift.base/'intraday/scan.json'
+        coverage = dict(ok=['nbs'],held=['held'],remaining=['科技'],failed={},withheldLinks=0)
+        candidate = dict(i=0,title='经济数据',source='国家统计局',published=shift.at.isoformat())
+        def write(*args):
+            intraday_packet.write(path,shift.at,[],[candidate],'一','二',coverage=coverage)
+            raise RuntimeError('采集被中断')
+        self.run.side_effect = write
+        partial = shift.intraday()
+        self.assertEqual(partial['action'],'review')
+        self.assertIn('部分覆盖',partial['note'])
+        saved = path.read_bytes()
+        path.with_suffix('.brief.txt').write_text('旧批次')
+        second = shift.dispatch()['desks']['intraday']
+        self.assertEqual(second['counts']['candidates'],1)
+        self.assertEqual(second['counts']['batch'],partial['counts']['batch'])
+        self.assertEqual(path.read_bytes(),saved)
+        self.assertIn('经济数据',(shift.out/'desk.txt').read_text())
+        self.run.assert_called_once()
+        intraday_packet.write(path,shift.at,[],[],'一','二',coverage={**coverage,'ok':[]})
+        with self.assertRaisesRegex(ValueError,'有效栏目'):
+            shift.intraday()
+        self.run.assert_called_once()
+
     def test_failures_do_not_launch_alternate_models(self):
         with patch('newsroom_shift.subprocess.run') as sub:
             sub.return_value = Mock(returncode=1,stdout='',stderr='Error: blocked')

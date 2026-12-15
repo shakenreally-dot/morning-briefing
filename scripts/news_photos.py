@@ -14,7 +14,9 @@ from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
 from urllib.parse import unquote, urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
+
+from newsroom_network import open_news
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 CATALOG = "data/workbench/photos.json"
@@ -461,7 +463,7 @@ def fetch_image(url: str, target: Path) -> None:
         "User-Agent": "MorningBriefing/1.0 (shakenreally-dot.github.io/morning-briefing/)",
         "Accept": "image/jpeg,image/png,image/webp",
     })
-    with urlopen(request, timeout=12) as response:
+    with open_news(request, timeout=12) as response:
         image = response.read(MAX_BYTES + 1)
     if not valid_bytes(image, target.suffix):
         raise ValueError(f"{target.name}: source did not return the expected image format")

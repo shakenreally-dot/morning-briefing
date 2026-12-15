@@ -159,17 +159,43 @@ class Shift:
                           removed=len(report['removedFromSelection']), checkedAt=report['checkedAt'])
 
     def intraday(self):
-        from intraday_packet import load as load_export
+        from intraday_packet import load as load_export, write as write_export
         if not (self.data / 'issues' / f'{self.day}.json').is_file():
             raise ValueError('当日晨报尚未入刊，盘中暂缓，交给补查核实')
         path = self.base / 'intraday' / 'scan.json'
-        self.run('intraday.py', '--as-of', self.at.isoformat(), '--export-review', path)
+        interrupted = ''
+        if path.is_file():
+            # If the cloud ended the parent process, do not repeat the request that
+            # stopped it. Recover only the already signed groups in this workspace.
+            interrupted = '从已存组恢复'
+        else:
+            try:
+                self.run('intraday.py', '--as-of', self.at.isoformat(), '--export-review', path)
+            except (RuntimeError, subprocess.TimeoutExpired) as exc:
+                if not path.is_file():
+                    raise
+                interrupted = type(exc).__name__
         export = load_export(path)
         if export['asOf'] != self.at.isoformat():
             raise ValueError('盘中导出不是本日 17 点批次')
         n = len(export['candidates'])
-        return assignment('review' if n else 'empty', '只审新信息。按编号复核选稿及前稿，禁止重写晨报',
-                          ['intraday/scan.brief.txt'] if n else [], candidates=n, batch=export['batch'])
+        coverage = export.get('coverage', {})
+        if (interrupted or coverage) and not coverage.get('ok'):
+            raise ValueError('本轮未读到有效栏目，不能视作无新闻')
+        if interrupted:
+            write_export(path,self.at,export['known'],export['candidates'],export['firstInstructions'],
+                         export['reviewInstructions'],coverage=coverage)
+            if load_export(path)['batch'] != export['batch']:
+                raise ValueError('恢复盘中派工单时批次变化')
+        incomplete = interrupted or any(coverage.get(k) for k in ('failed','held','remaining','withheldLinks'))
+        note = '只审新信息。按编号复核选稿及前稿，禁止重写晨报'
+        if incomplete:
+            note += '。仅部分覆盖，核对 coverage，处理已采稿，暂停项不重试'
+        if n and export['batch'] not in path.with_suffix('.brief.txt').read_text().splitlines()[0]:
+            raise ValueError('盘中短名单批次不符')
+        return assignment('review' if n else 'pending' if incomplete else 'empty', note,
+                          ['intraday/scan.brief.txt'] if n else [], candidates=n, batch=export['batch'],
+                          coverage=coverage, interrupted=interrupted)
 
     def inspect(self, name):
         try:

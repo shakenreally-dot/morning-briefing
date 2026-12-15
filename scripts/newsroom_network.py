@@ -5,6 +5,37 @@ from http.client import IncompleteRead
 import ssl
 from time import sleep
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, build_opener
+
+
+# Dot declined these publisher documentation hosts on 2026-12-15. Do not request
+# them through a catalog, a story link, a retry or a redirect. No alternate host.
+HELD_HOSTS = frozenset({'api-docs.deepseek.com', 'platform.minimax.io'})
+
+
+def held_source(url):
+    host = (urlsplit(url).hostname or '').lower().rstrip('.')
+    return any(host == blocked or host.endswith('.'+blocked) for blocked in HELD_HOSTS)
+
+
+def check_destination(url):
+    parsed = urlsplit(url)
+    if (parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username is not None
+            or parsed.password is not None or held_source(url)):
+        raise PermissionError('该地址暂不采集')
+
+
+class NewsRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_destination(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def open_news(request, *, timeout):
+    """Apply the same publication holds to article URLs and publisher redirects."""
+    check_destination(request.full_url)
+    return build_opener(NewsRedirects()).open(request, timeout=timeout)
 
 
 def retryable(error):
@@ -12,7 +43,7 @@ def retryable(error):
         # Service-level backoff, access limits, 304, and gone responses are handled by the caller.
         return error.code in {408, 500, 502, 504} and not (error.headers or {}).get("Retry-After")
     reason = error.reason if isinstance(error, URLError) else error
-    if isinstance(reason, ssl.SSLCertVerificationError):
+    if isinstance(reason, (ssl.SSLCertVerificationError, PermissionError)):
         return False
     return isinstance(reason, (ConnectionError, TimeoutError, ssl.SSLEOFError, EOFError, IncompleteRead)) or (
         isinstance(error, URLError) and isinstance(reason, OSError))

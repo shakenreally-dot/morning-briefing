@@ -14,6 +14,7 @@ from daily_pipeline import (
 )
 from event_editor import match_story, merge_stories
 from news_desk import confirm_release_times, evidence_timeline, judgment
+from newsroom_network import held_source
 import intraday_packet
 
 
@@ -408,37 +409,107 @@ def in_intraday_window(item, first, end):
     return True
 
 
-def collect(first, end, seen, *, focus=None):
+def desk_for(spec):
+    if spec['id'] in ('pbc','nbs','csrc','mfa','sina-finance','xinhua','cn-company-filings',
+                       'ithome','xinhua-fortune','xinhua-finance'):
+        return '国内财经与产业'
+    if spec.get('kind') in ('aihot_daily','aihot_originals'):
+        return 'AIHOT'
+    if spec.get('topic') == 'AI':
+        return '科技'
+    return '国际与披露'
+
+
+def confirmed_window(detailed, first, end):
+    confirmed, _ = confirm_release_times(detailed, end)
+    unresolved = [s for s in detailed if not s.get("exact_time") and s.get("publisher_timestamp")]
+    # Confirm a copy so another group can still provide precise timing evidence.
+    valid = {}
+    for row in [*unresolved, *confirmed]:
+        item = dict(row)
+        if in_intraday_window(item, first, end):
+            valid[item['url']] = item
+    return sorted(valid.values(), key=lambda s: s["published"])
+
+
+def original_item(item):
+    if item['_deskChannel'] not in ('xinhua-fortune','xinhua-finance'):
+        return fetch_article_detail(item)
+    from cloud_desk import publisher_row, visible_text
+    from source_articles import fetch
+    try:
+        # The category page only supplies a date. Read header-time and the actual
+        # publisher on the article page, just as the morning edition does.
+        doc = publisher_row(dict(item), fetch(item['url']))
+        return dict(item, source=doc['source'], title=doc['title'], role='报道',
+                    section_name='新华网'+item['topic'], weight=3, published=doc['published'],
+                    exact_time=doc['exact_time'], snippet=visible_text(doc['blocks'])[:2400])
+    except (OSError, ValueError, KeyError, TypeError, OverflowError):
+        return item  # A date alone cannot pass in_intraday_window.
+
+
+def collect(first, end, seen, *, focus=None, checkpoint=None):
     catalogs = [s for s in read_json(CONFIG_PATH) if s.get("topic") != "研报" and not s.get("researchKind")]
+    if any(s['id']=='xinhua' for s in catalogs):
+        catalogs += [dict(id='xinhua-fortune', section='fortune/index.htm', kind='xinhua-desk'),
+                     dict(id='xinhua-finance', section='finance/', kind='xinhua-desk')]
+    coverage = dict(ok=[], failed={}, held=[s['id'] for s in catalogs if held_source(s.get('url',''))],
+                    withheldLinks=0, remaining=[])
+    catalogs = [s for s in catalogs if s['id'] not in coverage['held']]
     if focus is not None:
         channels = {row['channel'] for row in focus.values()}
         catalogs = [s for s in catalogs if s['id'] in channels]
-        if len(catalogs) != len(channels):
+        if len(catalogs) != len(channels) or any(held_source(url) for url in focus):
             raise ValueError('待复核来源不在现有盘中栏目中')
     def request(s):
         spec = {**s, "maxPerIssue": max(24, s.get("maxPerIssue", 0))}
-        if focus is not None:
-            wanted = {url for url,row in focus.items() if row['channel']==s['id']}
-            return fetch_source(spec, first, end, only_urls=wanted)
-        return fetch_source(spec, first, end)
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        fetched = list(pool.map(request, catalogs))
-    if not any(status["status"] == "正常" for _, status in fetched):
+        try:
+            if s.get('kind')=='xinhua-desk':
+                from cloud_desk import xinhua
+                rows, state = xinhua(s['section'], first+timedelta(microseconds=1), end)
+                return rows, dict(status='正常' if state['count'] else '栏目待核对')
+            if focus is not None:
+                wanted = {url for url,row in focus.items() if row['channel']==s['id']}
+                return fetch_source(spec, first, end, only_urls=wanted)
+            return fetch_source(spec, first, end)
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError, OverflowError) as error:
+            return [], dict(status='采集失败', reason=type(error).__name__)
+
+    # Finish each independent desk before touching the next one. A later interrupted
+    # request leaves a signed, inspectable export including an explicit coverage gap.
+    groups = {name:[s for s in catalogs if desk_for(s)==name]
+              for name in ('国内财经与产业','国际与披露','科技','AIHOT')}
+    coverage['remaining'] = [name for name, group in groups.items() if group]
+    detailed, discovered = [], set(seen)
+    if checkpoint:
+        checkpoint([], coverage)
+    for name, group in groups.items():
+        if not group:
+            continue
+        by_url = {}
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for spec, (articles, status) in zip(group, pool.map(request, group)):
+                if status['status'] != '正常':
+                    coverage['failed'][spec['id']] = status.get('reason') or status['status']
+                    continue
+                coverage['ok'].append(spec['id'])
+                for item in articles:
+                    url = item['url']
+                    if held_source(url):
+                        coverage['withheldLinks'] += 1
+                        continue
+                    if focus is not None and focus.get(url,{}).get('channel') != spec['id']:
+                        continue
+                    if url not in discovered and item['topic'] != '研报':
+                        by_url.setdefault(url, dict(item, _deskChannel=spec['id']))
+            discovered.update(by_url)
+            detailed.extend(pool.map(original_item, by_url.values()))
+        coverage['remaining'].remove(name)
+        if checkpoint:
+            checkpoint(confirmed_window(detailed,first,end), coverage)
+    if not coverage['ok']:
         raise RuntimeError("日间巡查未成功读取任何信源")
-    by_url = {}
-    for spec,(articles, _) in zip(catalogs,fetched):
-        for item in articles:
-            if focus is not None and focus.get(item['url'],{}).get('channel') != spec['id']:
-                continue
-            if item["url"] not in seen and item["topic"] != "研报":
-                by_url.setdefault(item["url"], dict(item, _deskChannel=spec['id']))
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        detailed = list(pool.map(fetch_article_detail, by_url.values()))
-    confirmed, _ = confirm_release_times(detailed, end)
-    # Article metadata can also establish precise time for an otherwise undated discovery card.
-    unresolved = [s for s in detailed if not s.get("exact_time") and s.get("publisher_timestamp")]
-    valid = {s["url"]: s for s in [*unresolved, *confirmed] if in_intraday_window(s, first, end)}
-    return sorted(valid.values(), key=lambda s: s["published"])
+    return confirmed_window(detailed, first, end)
 
 
 def cloud_decisions(votes, batch, known, day):
@@ -505,12 +576,15 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
         # selected for publication. Preserve the originally reviewed order.
         by_url = {item['url']:item for item in fresh}
         candidates = [by_url[url] for url in expected if url in cloud_votes]
+    elif export_path is not None:
+        def save_group(rows, coverage):
+            intraday_packet.write(export_path, now, known_records, review_evidence(rows),
+                                  SYSTEM, REVIEW_SYSTEM, coverage=coverage)
+        candidates = collect(first, end, known_urls | checked, checkpoint=save_group)
+        print(f"已导出 {len(candidates)} 条待核候选，初筛请读 {export_path.with_suffix('.brief.txt')}")
+        return
     else:
         candidates = collect(first, end, known_urls | checked)
-    if export_path is not None:
-        listing = intraday_packet.write(export_path,now,known_records,review_evidence(candidates),SYSTEM,REVIEW_SYSTEM)
-        print(f"已导出 {len(candidates)} 条待核候选，初筛请读 {listing}")
-        return
     if cloud_votes is not None:
         absent = set(cloud_votes) - {item["url"] for item in candidates} - known_urls - checked
         if absent:

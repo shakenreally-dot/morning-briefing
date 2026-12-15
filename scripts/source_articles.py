@@ -12,7 +12,7 @@ import re
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from newsroom_network import public_get
+from newsroom_network import open_news, public_get
 from aihot_feed import (
     Element, ItemMarkup, aihot_item_path, attributed_details, detail_url, published_detail,
     table_block, visible_links, inline_of, INLINE_TAGS,
@@ -32,7 +32,7 @@ def _fetch_once(url):
     request = Request(url, headers={'User-Agent': 'MorningBriefing/1.0 (public article reader)',
                                     'Accept': 'text/html,application/json,application/xml;q=0.9,*/*;q=0.7'})
     request.add_header('Accept-Encoding', 'gzip')
-    with urlopen(request, timeout=15) as response:
+    with open_news(request, timeout=15) as response:
         stream = gzip.GzipFile(fileobj=response) if response.headers.get('Content-Encoding') == 'gzip' else response
         raw = stream.read(16_000_001)
         if len(raw) > 16_000_000:
