@@ -485,7 +485,7 @@ export function editionReaderState(
   if (!story?.useEditionReader) return 'ready';
   if (reading === undefined) return 'loading';
   const article = reading?.articles?.[story.id];
-  if (!article || !article.sourceUrl || article.sourceUrl !== story.authority?.url) return 'missing';
+  if (!article || article.readerWithdrawn || !article.sourceUrl || article.sourceUrl !== story.authority?.url) return 'missing';
   // Historic, explicitly limited editions keep their original disclosure and publication link.
   if (article.sourceLinkOnly) return 'ready';
   return article.fullTextStatus === 'complete' && article.bodyBlocks?.length ? 'ready' : 'missing';
@@ -735,8 +735,24 @@ interface NewsPhoto extends StoryMedia {
   placements: PhotoPlacement[];
 }
 
+let photoRequest: { expires: number; result: Promise<NewsPhoto[]> } | undefined;
+
 async function readNewsPhotos(signal?: AbortSignal): Promise<NewsPhoto[]> {
-  const catalog = await readJson<{ photos: NewsPhoto[] }>('workbench/photos.json', signal);
+  if (signal?.aborted) return [];
+  // Edition, research, updates and features share this same small index. One reader
+  // being cancelled must not discard the catalogue for every other active view.
+  if (!photoRequest || Date.now() >= photoRequest.expires) {
+    const result = loadPhotoCatalog();
+    photoRequest = { expires: Date.now() + 10_000, result };
+    void result.then(rows => {
+      if (!rows.length && photoRequest?.result === result) photoRequest = undefined;
+    });
+  }
+  return photoRequest.result;
+}
+
+async function loadPhotoCatalog(): Promise<NewsPhoto[]> {
+  const catalog = await readJson<{ photos: NewsPhoto[] }>('workbench/photos.json');
   return Array.isArray(catalog?.photos) ? catalog.photos.filter((photo) =>
     photo.kind === 'photo' && /^\.\/media\/news\/[-\w]+\.(?:jpg|png|webp)$/.test(photo.src) &&
     photo.credit && safeLink(photo.sourceUrl) && photo.rightsLabel && safeLink(photo.rightsUrl) &&
@@ -985,6 +1001,25 @@ export async function readReaderFingerprint(signal?: AbortSignal): Promise<strin
   if (!data || typeof data !== 'object' || typeof data.fingerprint !== 'string') return null;
   const fingerprint = data.fingerprint.trim();
   return fingerprint.length > 0 ? fingerprint : null;
+}
+
+export async function readPublishedRevision(): Promise<string | null> {
+  try {
+    const response = await fetch('./deploy-version.txt?v=' + Date.now(), { cache: 'no-store',
+      signal: AbortSignal.timeout(5000) });
+    if (!response.ok) return null;
+    const version = (await response.text()).trim();
+    return /^[a-f0-9]{40}$/.test(version) ? version : null;
+  } catch {
+    return null;
+  }
+}
+
+export function sameRecentRelease(
+  checked: { version: string; time: number } | undefined, version: string | null, now: number,
+): boolean {
+  // Unavailable deployment markers and clock changes always trigger a normal refresh.
+  return Boolean(version && checked?.version === version && now >= checked.time && now - checked.time < 600_000);
 }
 
 export async function readEventDetail(
@@ -1479,6 +1514,25 @@ export function createResearchOnlyIssue(date: string): IssueData {
     events: [],
     sources: [],
   };
+}
+
+export function individualReaderId(story: Story | undefined): string | undefined {
+  return story?.useEditionReader && story.authority?.url && /^[0-9a-f]{16}$/.test(story.id)
+    ? story.id : undefined;
+}
+
+export async function readStoryReading(
+  date: string, id: string, sourceUrl: string, signal?: AbortSignal,
+): Promise<ReadingEditionData | null> {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^[0-9a-f]{16}$/.test(id) || !sourceUrl) return null;
+  const packet = await readJson<ReadingEditionData>('workbench/story-readers/' + date + '/' + id + '.json', signal, true);
+  const article = packet?.date === date ? packet.articles?.[id] : undefined;
+  if (packet && article?.sourceUrl === sourceUrl && !article.readerWithdrawn && Object.keys(packet.articles).length === 1 &&
+      !article.sourceLinkOnly && article.fullTextStatus === 'complete' &&
+      Array.isArray(article.bodyBlocks) && article.bodyBlocks.length) return packet;
+  // Compatibility during a deployment and for historic link-only decisions.
+  if (signal?.aborted) return null;
+  return readEditionReading(date, signal);
 }
 
 export async function readEditionReading(

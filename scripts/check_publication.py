@@ -397,6 +397,8 @@ def verify_front_files(site: str, day: str) -> None:
     if not sync:
         return
     required = {desk/'feature-cards.json',desk/'event-index.json'}
+    from story_readers import check_stories
+    required.update(check_stories(desk, day))
     for key in sync['ranked']:
         required.add(desk/'events'/(key+'.json'))
     from cloud_media import photos
