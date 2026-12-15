@@ -28,6 +28,7 @@ interface SafeStoryPhotoProps {
   caption?: string;
   credit?: string;
   priority?: boolean;
+  compactCredit?: boolean;
   articleLink?: { href: string; label: string; onClick: MouseEventHandler<HTMLAnchorElement> };
   className?: string;
   imgClassName?: string;
@@ -179,6 +180,7 @@ export function SafeStoryPhoto({
   caption = photo?.caption,
   credit = photo?.credit,
   priority = false,
+  compactCredit = false,
   articleLink,
   className = '',
   imgClassName = 'news-photo-img',
@@ -230,7 +232,13 @@ export function SafeStoryPhoto({
       )}
       {(caption || credit) && (
         <figcaption className="font-ui mt-1.5 break-words text-[11.5px] leading-snug text-[var(--ink-muted)]">
-          {photo ? (
+          {compactCredit && photo?.credit && safeLink(photo.sourceUrl) && photo.rightsLabel && safeLink(photo.rightsUrl) ? (
+            <>
+              <a href={safeLink(photo.sourceUrl)} target="_blank" rel="noreferrer">{photo.credit}</a>
+              {' · '}
+              <a href={safeLink(photo.rightsUrl)} title={photo.rightsLabel} target="_blank" rel="noreferrer">配图出处</a>
+            </>
+          ) : photo ? (
             <StoryPhotoCredit photo={photo} />
           ) : (
             [caption, credit].filter(Boolean).join(' · ')

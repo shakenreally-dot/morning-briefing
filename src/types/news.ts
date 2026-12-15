@@ -663,6 +663,7 @@ export interface WorkbenchFeatureEvent {
 export interface WorkbenchFeaturesData {
   updatedAt?: string;
   aihotStatus?: 'available' | 'unavailable';
+  sync?: { checkedAt: string; selected: string[]; ranked: string[] };
   events: WorkbenchFeatureEvent[];
   hotEvents?: WorkbenchFeatureEvent[];
 }

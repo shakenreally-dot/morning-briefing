@@ -133,9 +133,16 @@ function feedTimestampMs(event: WorkbenchFeatureEvent): number {
  * Inserted by real Beijing timestamp descending, preserving AIHOT feedOrder within the same time node.
  */
 function collectCuratedTimeline(data: WorkbenchFeaturesData | null): WorkbenchFeatureEvent[] {
+  const sync = data?.sync;
+  const selected = new Set(sync?.selected);
+  const recent = sync ? Date.parse(sync.checkedAt) - 48 * 60 * 60 * 1000 : Infinity;
   const indexed = (data?.events ?? [])
     .filter((event) => {
+      // Keep historical permalinks usable while omitting previews from the reading list.
+      if (event.fullTextStatus && event.fullTextStatus !== 'complete') return false;
       if (event.intraday === true && event.format !== 'event') return true;
+      // Match the desk's 48-hour overlap. Older complete issues remain in the archive.
+      if (sync && !selected.has(event.id) && feedTimestampMs(event) >= recent) return false;
       return (
         isAihotFeature(event) &&
         (event.format ? event.format === 'article' : !Number.isInteger(event.hotRank))
@@ -239,6 +246,12 @@ export function WorkbenchHome({
   // Official AIHOT hot list (HotTopics displays top 5 official items; all hot items remain searchable)
   const hotEvents = useMemo(() => collectHotRanking(data), [data]);
   const visibleHot = filters.hotExpanded ? hotEvents : hotEvents.slice(0, 5);
+  const checkedAt = data?.sync?.checkedAt;
+  const syncDay = extractBeijingDay(checkedAt);
+  const syncClock = formatBeijingClock(checkedAt);
+  const syncLabel = syncDay && syncClock
+    ? '热榜与精选时间轴同步于北京时间 ' + syncDay + ' ' + syncClock
+    : '';
 
   // Combined deduplicated pool used when searching so separated hot events are searchable without duplicates.
   const searchablePool = useMemo(() => {
@@ -405,10 +418,18 @@ export function WorkbenchHome({
               <div className="wb-hot-title-wrap">
                 <Flame size={15} className="wb-hot-icon" aria-hidden="true" />
                 <h2 id="wb-hot-heading">当前热点</h2>
-                <span className="wb-hot-count">官方 {hotEvents.length} 项</span>
+                {syncLabel ? (
+                  <time className="wb-hot-count wb-sync-time" dateTime={checkedAt}
+                    title={syncLabel} aria-label={syncLabel}>
+                    {syncDay.slice(5).replace('-', '/')} {syncClock} 同步
+                  </time>
+                ) : (
+                  <span className="wb-hot-count">官方 {hotEvents.length} 项</span>
+                )}
               </div>
               <a href="https://aihot.news/hot" target="_blank" rel="noreferrer">
-                AIHOT 热点榜 <ArrowUpRight size={13} aria-hidden="true" />
+                <span>AIHOT<span className="wb-hot-source-label"> 热点榜</span></span>
+                <ArrowUpRight size={13} aria-hidden="true" />
               </a>
             </div>
             <ol id="wb-hot-list" className="wb-hot-list">
@@ -617,7 +638,8 @@ export function WorkbenchHome({
                                       <SafeStoryPhoto
                                         photo={photo}
                                         className="wb-folio-photo"
-                                        aspectClassName="aspect-[4/3]"
+                                        aspectClassName="aspect-[16/9]"
+                                        compactCredit
                                         onAvailabilityChange={(available) => {
                                           if (!available) {
                                             setFailedPhotos((prev) => {
