@@ -500,6 +500,34 @@ class AihotRefreshTest(unittest.TestCase):
 
 
 class FeaturePublicationTest(unittest.TestCase):
+    def test_feature_feed_retains_routes_search_credits_and_full_reader(self):
+        from feature_readers import publish_readers
+
+        with TemporaryDirectory() as scratch:
+            folder = Path(scratch)
+            article = dict(id='aihot-item-story', format='article', title='原题', summary='概览',
+                           overview='概览', guide='编辑导读', readerSourceVersion='v2',
+                           sources=[{'name':'署名机构','url':'https://example.org/story'}],
+                           media={'src':'./media/cover.jpg','credit':'署名机构'},
+                           bodyBlocks=[{'kind':'paragraph','text':'正文'}], fullTextStatus='complete')
+            topic = dict(id='aihot-topic', format='event', title='主题', overview='独立搜索词',
+                         timeline=[{'title':'原报道'}], storyDetail={'title':'主题'})
+            legacy = dict(id='older', title='早期条目', guide='保留')
+            snapshot = dict(events=[article,topic,legacy], hotEvents=[topic],
+                            sync={'selected':[article['id']], 'ranked':[topic['id']]})
+            atomic_json(folder / 'features.json',snapshot)
+            publish_readers(folder)
+            feed = json.loads((folder / 'feature-feed.json').read_bytes())
+            self.assertEqual(feed['sync'], snapshot['sync'])
+            self.assertEqual(feed['hotEvents'], snapshot['hotEvents'])
+            short, subject, old = feed['events']
+            self.assertEqual(short, {**{k:v for k,v in article.items()
+                                       if k not in ('overview','guide','bodyBlocks')}, 'hasReaderFile':True})
+            self.assertEqual(subject['overview'],'独立搜索词')
+            self.assertEqual(subject['timeline'],topic['timeline'])
+            self.assertEqual(old,legacy)
+            self.assertEqual(json.loads((folder/'feature-details/aihot-item-story.json').read_bytes()),article)
+
     def test_feature_reader_files_follow_the_snapshot_and_remove_withdrawn_copy(self):
         from feature_readers import publish_readers
 

@@ -209,13 +209,18 @@ def check_release(data: Path, day: str, *, archive_only=False):
         archive = archive_load(data.parent.parent/'data/source-articles.json.gz')
         snapshot = raw
     else:
+        from feature_readers import feature_feed
         snapshot = load('workbench/feature-cards.json')
         if snapshot.get('sync') != raw.get('sync') or snapshot.get('hotEvents') != raw.get('hotEvents'):
             raise ValueError('首页数据与采集快照不同步')
+        if load('workbench/feature-feed.json') != feature_feed(snapshot):
+            raise ValueError('精选首屏与备用索引的正文、封面或榜单不同步')
     ranked = snapshot.get('hotEvents', [])
     if ([x.get('hotRank') for x in ranked] != list(range(1, 11)) or len({x['id'] for x in ranked}) != 10):
         raise ValueError('精选应归档完整且不重复的官方十榜')
     index = {item['id']: item for item in snapshot['events']}
+    if len(index) != len(snapshot['events']):
+        raise ValueError('精选索引存在重复条目')
     if any(x['id'] not in index or index[x['id']].get('hotRank') != x['hotRank']
            or index[x['id']].get('heat') != x.get('heat')
            or index[x['id']]['title'] != x['title'] for x in ranked):

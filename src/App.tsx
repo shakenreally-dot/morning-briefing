@@ -300,6 +300,15 @@ export function App() {
   // Workbench Featured & Event state
   const [featuresData, setFeaturesData] = useState<WorkbenchFeaturesData | null>(null);
   const [featuresLoading, setFeaturesLoading] = useState(true);
+  const acceptedFeaturesAt = useRef(0);
+  const applyFeatures = useCallback((snapshot: WorkbenchFeaturesData | null) => {
+    if (!snapshot?.sync) return false;
+    const time = Date.parse(snapshot.sync.checkedAt);
+    if (!Number.isFinite(time) || time < acceptedFeaturesAt.current) return false;
+    acceptedFeaturesAt.current = time;
+    setFeaturesData(snapshot);
+    return true;
+  }, []);
   const [eventIndex, setEventIndex] = useState<WorkbenchEventIndex | null>(null);
   const [eventDetails, setEventDetails] = useState<
     Record<string, DetailCacheEntry<WorkbenchEventDetail>>
@@ -596,6 +605,7 @@ export function App() {
   }, [route.kind, eventIndex, activeFeature, featureId]);
 
   const activeEventId = route.kind === 'event' ? route.id : undefined;
+  const rankedPrimaryId = activeEventId ? featuresData?.sync?.primary?.[activeEventId] : undefined;
   const eventDetailEntry = activeEventId ? eventDetails[activeEventId] : undefined;
   const eventDetailPending = Boolean(
     activeEventId && isValidFeatureId(activeEventId) && (!eventDetailEntry || eventDetailEntry.status === 'loading'),
@@ -644,7 +654,8 @@ export function App() {
         ? prev
         : { ...prev, [activePrimaryArticleId]: { status: 'loading' } },
     );
-    void readFeatureDetail(activePrimaryArticleId, controller.signal)
+    const report = activeEvent?.reports?.find(row => row.articleId === activePrimaryArticleId);
+    void readFeatureDetail(activePrimaryArticleId, controller.signal, report)
       .then((detail) => {
         if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
         setFeatureDetails((prev) => {
@@ -678,7 +689,7 @@ export function App() {
         });
       });
     return () => controller.abort();
-  }, [activePrimaryArticleId, primaryArticleNeedFetch, readerVersion]);
+  }, [activeEvent, activePrimaryArticleId, primaryArticleNeedFetch, readerVersion]);
 
   const eventDetailNeedFetch = Boolean(
     route.kind === 'event' &&
@@ -698,7 +709,7 @@ export function App() {
         ? prev
         : { ...prev, [activeEventId]: { status: 'loading' } },
     );
-    void readEventDetail(activeEventId, controller.signal)
+    void readEventDetail(activeEventId, controller.signal, rankedPrimaryId)
       .then((detail) => {
         if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
         setEventDetails((prev) => {
@@ -723,7 +734,7 @@ export function App() {
         });
       });
     return () => controller.abort();
-  }, [activeEventId, eventDetailNeedFetch, readerVersion]);
+  }, [activeEventId, eventDetailNeedFetch, readerVersion, rankedPrimaryId]);
 
   const featureDetailNeedFetch = Boolean(
     route.kind === 'feature' &&
@@ -743,7 +754,7 @@ export function App() {
         ? prev
         : { ...prev, [featureId]: { status: 'loading' } },
     );
-    void readFeatureDetail(featureId, controller.signal)
+    void readFeatureDetail(featureId, controller.signal, cardFeature)
       .then((detail) => {
         if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
         setFeatureDetails((prev) => {
@@ -768,7 +779,7 @@ export function App() {
         });
       });
     return () => controller.abort();
-  }, [featureDetailNeedFetch, featureId, readerVersion]);
+  }, [featureDetailNeedFetch, featureId, readerVersion, cardFeature]);
 
   useEffect(() => {
     const needsForSaved =
@@ -1135,10 +1146,10 @@ export function App() {
     if (!needFeatures || !featuresLoading) return;
     const controller = new AbortController();
 
-    void readWorkbenchFeatures(controller.signal)
+    void readWorkbenchFeatures(controller.signal, acceptedFeaturesAt.current)
       .then((data) => {
         if (controller.signal.aborted) return;
-        setFeaturesData(data);
+        applyFeatures(data);
         setFeaturesLoading(false);
       })
       .catch(() => {
@@ -1146,7 +1157,7 @@ export function App() {
       });
 
     return () => controller.abort();
-  }, [needFeatures, featuresLoading]);
+  }, [needFeatures, featuresLoading, applyFeatures]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -1371,24 +1382,27 @@ export function App() {
         } = activeContextRef.current;
 
         let complete = true;
+        let featuresAccepted = false;
         const featuresPromise = Promise.all([
-          readWorkbenchFeatures().then((f) => {
-            if (f) setFeaturesData(f);
-            else complete = false;
-            setFeaturesLoading(false);
-          }),
+          readWorkbenchFeatures(undefined, acceptedFeaturesAt.current)
+            .then((f) => {
+              featuresAccepted = applyFeatures(f);
+              if (!featuresAccepted) complete = false;
+            })
+            .catch(() => { complete = false; })
+            .finally(() => setFeaturesLoading(false)),
           readEventIndex()
             .then((idx) => {
               if (idx) setEventIndex(idx);
               else complete = false;
             })
-            .catch(() => {}),
+            .catch(() => { complete = false; }),
           readReaderFingerprint()
             .then((fp) => {
               if (fp) applyReaderFingerprint(fp);
               else complete = false;
             })
-            .catch(() => {}),
+            .catch(() => { complete = false; }),
         ]);
 
         const [nextResearchSnap, nextIndexResult] = await Promise.all([
@@ -1517,11 +1531,15 @@ export function App() {
         if (known && latest.id !== known.id) setNewIssue(latest);
 
         if (manual) {
-          showToast(
-            known && latest.id !== known.id
-              ? '新一期已发布'
-              : '已检查最新精选、日报与出刊后进展',
-          );
+          if (!featuresAccepted) {
+            showToast(acceptedFeaturesAt.current
+              ? '精选暂未更新，已保留上次内容'
+              : '精选暂时无法载入，请重试');
+          } else if (!complete || nextResearchSnap === null) {
+            showToast('部分内容暂未更新，请稍后重试');
+          } else {
+            showToast(known && latest.id !== known.id ? '新一期已发布' : '已检查最新精选、日报与出刊后进展');
+          }
         }
       } catch {
         if (manual) showToast('检查更新失败，请稍后重试');
@@ -1529,7 +1547,7 @@ export function App() {
         refreshing.current = false;
       }
     },
-    [applyReaderFingerprint, showToast],
+    [applyFeatures, applyReaderFingerprint, showToast],
   );
 
   useEffect(() => {

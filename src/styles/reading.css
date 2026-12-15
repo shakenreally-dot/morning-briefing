@@ -449,6 +449,12 @@
 }
 .reading-skip:focus { top: 10px; }
 .reading-toast { position: fixed; z-index: 60; right: 16px; bottom: 16px; padding: 6px 13px; background: var(--paper-dark); color: var(--on-dark); font-size: 13px; }
+@media (max-width: 960px) {
+  .reading-toast {
+    bottom: calc(70px + env(safe-area-inset-bottom)); max-width: calc(100vw - 32px);
+    pointer-events: none; border-radius: var(--radius-control);
+  }
+}
 .reading-status { display: grid; justify-content: center; justify-items: center; align-content: center; min-height: 45vh; padding: 30px 20px; gap: 10px; text-align: center; }
 .reading-status h1 { font-size: clamp(26px, 5vw, 38px); }
 .reading-status a, .reading-status button { color: var(--reading-accent); }

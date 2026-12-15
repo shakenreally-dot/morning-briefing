@@ -139,7 +139,7 @@ function collectCuratedTimeline(data: WorkbenchFeaturesData | null): WorkbenchFe
   const indexed = (data?.events ?? [])
     .filter((event) => {
       // Keep historical permalinks usable while omitting previews from the reading list.
-      if (event.fullTextStatus && event.fullTextStatus !== 'complete') return false;
+      if (event.fullTextStatus !== 'complete' || !event.hasReaderFile || event.readerWithdrawn) return false;
       if (event.intraday === true && event.format !== 'event') return true;
       // Match the desk's 48-hour overlap. Older complete issues remain in the archive.
       if (sync && !selected.has(event.id) && feedTimestampMs(event) >= recent) return false;
@@ -477,9 +477,13 @@ export function WorkbenchHome({
         <section aria-label="精选时间轴" className="wb-news-flow">
           {loading && !data ? (
             <p role="status" className="wb-feed-status">正在载入精选…</p>
+          ) : !data ? (
+            <p role="status" className="wb-feed-status">
+              精选暂时无法载入。<button type="button" onClick={onRefresh}>重新载入</button>
+            </p>
           ) : dayGroups.length === 0 ? (
             <p role="status" className="wb-feed-status">
-              {hasFilter ? '没有符合条件的精选或热点。' : data ? '暂无精选。' : '暂时无法载入精选。'}
+              {hasFilter ? '没有符合条件的精选或热点。' : '暂无精选。'}
             </p>
           ) : (
             dayGroups.map(({ day, count, slots }) => {

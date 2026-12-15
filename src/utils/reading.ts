@@ -52,7 +52,7 @@ export interface EditionBundle {
 }
 
 const validId = /^[A-Za-z0-9_-]{1,100}$/;
-const validFeatureId = /^(?!\.\.$)[A-Za-z0-9_.:-]{1,140}$/;
+const validFeatureId = /^(?!\.{1,2}$)[A-Za-z0-9_.:-]{1,140}$/;
 const validBrokerId = /^(?!\.\.$)[\p{L}\p{N}_.:-]{1,80}$/u;
 
 const BROKER_SLUGS: Record<string, string> = {
@@ -225,8 +225,13 @@ export function eventHref(id: string): string {
 
 export function resolveFeatureEventId(
   eventIndex: WorkbenchEventIndex | null | undefined,
-  event: Pick<WorkbenchFeatureEvent, 'id' | 'aliases' | 'canonical'>,
+  event: Pick<WorkbenchFeatureEvent, 'id' | 'aliases' | 'canonical' | 'format' | 'hotRank'>,
 ): string | undefined {
+  // Each published top-ten topic has its own tested event file, even when
+  // the separate index for cross-links has not finished loading yet.
+  if (event.format === 'event' && Number.isInteger(event.hotRank) &&
+      (event.hotRank ?? 0) > 0 && (event.hotRank ?? 0) <= 10 &&
+      /^aihot-[a-zA-Z0-9_-]+$/.test(event.id) && isValidFeatureId(event.id)) return event.id;
   if (!eventIndex) return undefined;
   const featureMap = eventIndex.features;
   if (featureMap) {
@@ -920,7 +925,7 @@ export async function readEditionMarket(date: string, signal?: AbortSignal): Pro
 }
 
 export function isValidFeatureId(id?: string): id is string {
-  return Boolean(id && validFeatureId.test(id));
+  return typeof id === 'string' && validFeatureId.test(id);
 }
 
 /** Display a common verification time only for one complete ranking and its own article set. */
@@ -941,55 +946,76 @@ export function verifiedFeatureSync(
     item.format === 'article' && item.fullTextStatus === 'complete' && item.hasReaderFile,
   ).map((item) => item.id));
   if (!sync.selected.every((id) => readable.has(id))) return undefined;
-  return { checkedAt: sync.checkedAt, selected: sync.selected, ranked: sync.ranked };
+  return { checkedAt: sync.checkedAt, selected: sync.selected, ranked: sync.ranked, primary: sync.primary };
+}
+
+// The source archive also has events and titles, but lacks the bindings to the
+// published readers. Never substitute it for a complete copy of the feed.
+function publishedFeatures(
+  data: WorkbenchFeaturesData | null,
+  earliest: number,
+): WorkbenchFeaturesData | null {
+  if (data?.aihotStatus !== 'available' || !Array.isArray(data.events) ||
+      !Array.isArray(data.hotEvents)) return null;
+  const valid = (item: WorkbenchFeatureEvent) =>
+    item && typeof item.id === 'string' && isValidFeatureId(item.id) &&
+    typeof item.title === 'string' && item.title.trim().length > 0;
+  const { events, hotEvents } = data;
+  if (!events.every(valid) || !hotEvents.every(valid)) return null;
+  const sync = verifiedFeatureSync(data.sync, events, hotEvents);
+  if (!sync?.primary || Object.keys(sync.primary).length !== hotEvents.length ||
+      Date.parse(sync.checkedAt) < earliest) return null;
+  const byId = new Map(events.map(item => [item.id, item]));
+  if (byId.size !== events.length || sync.selected.some(id => {
+    const card = byId.get(id);
+    return !card?.sourceUrl || !isAihotFeature(card) || !card.timelineAt || !Number.isFinite(Date.parse(card.timelineAt)) ||
+      card.readerWithdrawn || card.hasReaderFile !== true;
+  })) return null;
+  let previous = Infinity;
+  for (const row of hotEvents) {
+    const card = byId.get(row.id);
+    const primary = sync.primary[row.id];
+    if (!card || card.hotRank !== row.hotRank || card.heat !== row.heat || card.title !== row.title ||
+        card.format !== 'event' || row.format !== 'event' || !isValidFeatureId(primary) ||
+        !/^aihot-item-[a-zA-Z0-9_-]+$/.test(primary) || card.readerWithdrawn) return null;
+    if (row.heat !== undefined &&
+      (!Number.isSafeInteger(row.heat) || row.heat < 0 || row.heat > previous)) return null;
+    previous = row.heat ?? -1;
+  }
+  return { aihotStatus: data.aihotStatus, updatedAt: data.updatedAt, sync, events, hotEvents };
 }
 
 export async function readWorkbenchFeatures(
   signal?: AbortSignal,
+  earliest = 0,
 ): Promise<WorkbenchFeaturesData | null> {
-  const [cardsData, photos] = await Promise.all([
-    readJson<WorkbenchFeaturesData>('workbench/feature-cards.json', signal),
-    readNewsPhotos(signal),
-  ]);
-  const data =
-    cardsData && (Array.isArray(cardsData.events) || Array.isArray(cardsData.hotEvents))
-      ? cardsData
-      : await readJson<WorkbenchFeaturesData>('workbench/features.json', signal);
-  if (!data || (!Array.isArray(data.events) && !Array.isArray(data.hotEvents))) return null;
-  const sanitizeList = (list: unknown): WorkbenchFeatureEvent[] =>
-    Array.isArray(list)
-      ? list
-          .filter(
-            (ev): ev is WorkbenchFeatureEvent =>
-              Boolean(ev) && typeof ev === 'object' && typeof (ev as WorkbenchFeatureEvent).id === 'string' &&
-              typeof (ev as WorkbenchFeatureEvent).title === 'string',
-          )
-          .map((event) => attachFeaturePhotos(event, photos))
-      : [];
-
-  const events = sanitizeList(data.events);
-  const hotEvents = Array.isArray(data.hotEvents)
-    ? sanitizeList(data.hotEvents).map((ev) => (ev.origin ? ev : { ...ev, origin: 'aihot' }))
-    : undefined;
-  return {
-    aihotStatus: data.aihotStatus === 'available' || data.aihotStatus === 'unavailable' ? data.aihotStatus : undefined,
-    updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : undefined,
-    sync: data.aihotStatus === 'available' ? verifiedFeatureSync(data.sync, events, hotEvents) : undefined,
-    events,
-    hotEvents,
-  };
+  const catalogue = readNewsPhotos(signal);
+  for (const path of ['workbench/feature-feed.json', 'workbench/feature-cards.json']) {
+    if (signal?.aborted) return null;
+    const data = publishedFeatures(await readJson<WorkbenchFeaturesData>(path, signal), earliest);
+    if (!data) continue;
+    const photos = await catalogue;
+    const enrich = (item: WorkbenchFeatureEvent) => attachFeaturePhotos(item, photos);
+    return { ...data, events: data.events.map(enrich), hotEvents: data.hotEvents?.map(enrich) };
+  }
+  return null;
 }
 
 export async function readFeatureDetail(
   id: string,
   signal?: AbortSignal,
+  expected?: Pick<WorkbenchFeatureEvent, 'fullTextStatus' | 'sourceUrl' | 'readerSourceVersion'>,
 ): Promise<WorkbenchFeatureEvent | null> {
   if (!validFeatureId.test(id)) return null;
   const [data, photos] = await Promise.all([
     readJson<WorkbenchFeatureEvent>('workbench/feature-details/' + encodeURIComponent(id) + '.json', signal, true),
     readNewsPhotos(signal),
   ]);
-  if (!data || typeof data !== 'object' || data.id !== id || typeof data.title !== 'string') {
+  if (!data || typeof data !== 'object' || data.id !== id || typeof data.title !== 'string' ||
+      data.readerWithdrawn || (expected?.fullTextStatus === 'complete' &&
+        (data.fullTextStatus !== 'complete' || (expected.sourceUrl && expected.sourceUrl !== data.sourceUrl) ||
+          (expected.readerSourceVersion && expected.readerSourceVersion !== data.readerSourceVersion))) ||
+      (data.fullTextStatus === 'complete' && (!Array.isArray(data.bodyBlocks) || !data.bodyBlocks.length))) {
     return null;
   }
   return data.aihotPage ? data : attachFeaturePhotos(data, photos);
@@ -1049,6 +1075,7 @@ export function sameRecentRelease(
 export async function readEventDetail(
   eventId: string,
   signal?: AbortSignal,
+  expectedPrimaryId?: string,
 ): Promise<WorkbenchEventDetail | null> {
   if (!validFeatureId.test(eventId)) return null;
   const data = await readJson<WorkbenchEventDetail>(
@@ -1056,7 +1083,7 @@ export async function readEventDetail(
     signal,
     true,
   );
-  if (!data || typeof data !== 'object' || typeof data.title !== 'string') return null;
+  if (!data || typeof data !== 'object' || data.id !== eventId || typeof data.title !== 'string') return null;
   const reports: WorkbenchEventReport[] = Array.isArray(data.reports)
     ? data.reports.filter(
         (r): r is WorkbenchEventReport =>
@@ -1067,6 +1094,8 @@ export async function readEventDetail(
     typeof data.primaryArticleId === 'string' && validFeatureId.test(data.primaryArticleId.trim())
       ? data.primaryArticleId.trim()
       : undefined;
+  if (expectedPrimaryId && (primaryArticleId !== expectedPrimaryId ||
+      !reports.some(row => row.articleId === expectedPrimaryId && row.fullTextStatus === 'complete'))) return null;
   const primaryMedia =
     data.primaryMedia &&
     typeof data.primaryMedia === 'object' &&
@@ -1098,7 +1127,7 @@ export async function readEventDetail(
       )
     : [];
   return {
-    id: typeof data.id === 'string' && data.id ? data.id : eventId,
+    id: data.id,
     title: data.title,
     overview: typeof data.overview === 'string' ? data.overview : undefined,
     sourceUrl: typeof data.sourceUrl === 'string' ? data.sourceUrl : undefined,
