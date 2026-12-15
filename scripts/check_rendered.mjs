@@ -1,0 +1,263 @@
+// Walk the real reader paths in an isolated browser. No login, writing or model calls.
+import assert from 'node:assert/strict';
+import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { chromium } from 'playwright-core';
+
+const { values } = parseArgs({options: {
+  revision:{type:'string'}, local:{type:'boolean'}, mobile:{type:'boolean'},
+}});
+const site = values.local ? 'http://127.0.0.1:4362/' : 'https://shakenreally-dot.github.io/morning-briefing/';
+const expected = values.revision;
+if (!values.local) assert.match(expected ?? '', /^[0-9a-f]{40}$/, '需要预期发布版本');
+const directory = 'dist/data';
+const read = name => JSON.parse(readFileSync(join(directory, name + '.json'),'utf8'));
+const desk = name => read('workbench/' + name);
+const day = read('issues').find(item => !item.preview).date;
+const edition = read('editorial/' + day);
+const reader = (date,id) => desk('story-readers/'+date+'/'+id).articles[id];
+const cards = desk('feature-cards');
+const {sync} = cards;
+assert.equal(sync.ranked.length,10,'快照不是完整十榜');
+assert.ok(sync.selected.length,'缺少精选时间轴');
+assert.ok(edition.frontPageIds.length>=10,'本期晨报不足十个入口');
+const index = new Map(cards.events.map(x=>[x.id,x]));
+const article = id => desk('feature-details/' + id);
+const brokerDates = readdirSync(join(directory,'workbench/brokers'))
+  .filter(f=>/^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse();
+const slug = {'中信证券':'citic','中金公司':'cicc','中信建投':'csc','华泰证券':'htsc','国泰海通':'gtht'};
+
+function readingProof(copy) {
+  assert.equal(copy.fullTextStatus,'complete');
+  const words = [];
+  const pictures = new Set();
+  const captions = [];
+  function scan(item) {
+    if (Array.isArray(item)) return item.forEach(scan);
+    if (!item || typeof item !== 'object') return;
+    if (item.photo?.src?.startsWith('./media/news/')) pictures.add(item.photo.src.slice(1));
+    Object.values(item).forEach(scan);
+  }
+  scan(copy.bodyBlocks);
+  scan(copy.aihotPage);
+  scan({photo:copy.primaryMedia});
+  for (const block of copy.bodyBlocks) {
+    if (block.kind==='image' && block.photo?.src?.startsWith('./media/news/')) {
+      const {src,credit,caption} = block.photo;
+      if (credit || caption || block.captionBlocks?.length) {
+        captions.push({src:src.slice(1), credit, caption:block.captionBlocks?.length ? '' : caption});
+      }
+    }
+    if (['paragraph','quote','heading'].includes(block.kind)) words.push(block.text);
+    if (block.kind==='list') words.push(...(block.items ?? []));
+    if (block.kind==='table') words.push(...(block.rows ?? []).flat());
+  }
+  const lines = words.filter(x=>typeof x==='string').map(x=>x.replace(/[^0-9a-zA-Z\u3400-\u9fff]/gu,'')).filter(Boolean);
+  const passages = lines.filter(x=>x.length>=12);
+  const text = passages.length ? passages : lines;
+  assert.ok(text.length,'无法定位正文');
+  return {
+    markers:[text[0].slice(0,24),text[Math.floor(text.length/2)].slice(0,24),text.at(-1).slice(-24)],
+    pictures:[...pictures], captions,
+    original:copy.originalUrl || copy.sourceUrl,
+  };
+}
+
+async function verifyVersion(page) {
+  if (!expected) return;
+  const res = await page.request.get(site+'deploy-version.txt?render='+Date.now(),{timeout:20000});
+  assert.ok(res.ok(),'无法读取线上版本');
+  assert.equal((await res.text()).trim(),expected,'页面检查期间部署版本不符');
+}
+
+async function inspectReader(page, path, copy) {
+  const proof = readingProof(copy);
+  await page.waitForFunction(({path, markers})=>{
+    if (location.hash !== path) return false;
+    const text = [...document.querySelectorAll('.aihot-prose')].filter(p=>p.getClientRects().length)
+      .map(p=>p.innerText).join('').replace(/[^0-9a-zA-Z\u3400-\u9fff]/gu,'');
+    return /[\u3400-\u9fff]/u.test(text) && markers.every(m=>text.includes(m));
+  }, {path,markers:proof.markers});
+  const state = await page.evaluate(async ({pictures,original,captions})=>{
+    const imgs = [...document.images].filter(img=>img.getClientRects().length &&
+      img.src && pictures.some(src=>new URL(img.src).pathname.endsWith(src)));
+    // Trigger native lazy loading without changing the URL or retrying missing files ourselves.
+    for (const img of imgs) img.loading='eager';
+    const usable = await Promise.race([
+      Promise.all(imgs.map(img=>img.decode().then(()=>img,()=>null))),
+      new Promise((_,reject)=>setTimeout(()=>reject(Error('原图解码超时')),20000)),
+    ]);
+    const missing = pictures.filter(src=>!usable.some(img=>img && new URL(img.src).pathname.endsWith(src) &&
+      img.naturalWidth>1 && img.naturalHeight>1 && img.getBoundingClientRect().width>0));
+    const clean = value=>(value??'').replace(/\s/g,'');
+    const uncredited = captions.filter(({src,credit,caption})=>!imgs.some(img=>{
+      if (!new URL(img.src).pathname.endsWith(src)) return false;
+      const text = clean(img.closest('figure')?.querySelector('figcaption')?.innerText);
+      return text && text.includes(clean(credit)) && text.includes(clean(caption));
+    })).map(item=>item.src);
+    const source = [...document.links].some(link=>link.href===new URL(original).href && link.getClientRects().length);
+    return {missing,source,uncredited,overflow:document.documentElement.scrollWidth-innerWidth};
+  }, proof);
+  assert.deepEqual(state.missing,[],path+' 缺少原图 '+state.missing.join(','));
+  assert.deepEqual(state.uncredited,[],path+' 图注或署名不符 '+state.uncredited.join(','));
+  assert.ok(state.source,path+' 缺少原文入口');
+  assert.ok(state.overflow<=1,path+' 正文横向溢出 '+state.overflow);
+  return proof.pictures.length;
+}
+
+const allHrefs = loc => loc.evaluateAll(list=>list.map(el=>el.getAttribute('href')));
+async function visit(page, locator, path) {
+  await locator.scrollIntoViewIfNeeded();
+  await locator.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await locator.click();
+  await page.waitForFunction(p=>location.hash===p,path);
+}
+async function back(page, original, selector) {
+  await page.goBack();
+  await page.waitForFunction(([path,sel])=>location.hash===path && document.querySelector(sel), [original,selector]);
+}
+
+async function checkScreen(browser, mobile) {
+  const context = await browser.newContext({
+    viewport:mobile ? {width:390,height:844} : {width:1366,height:900},
+    isMobile:mobile, hasTouch:mobile, locale:'zh-CN', timezoneId:'Asia/Shanghai', reducedMotion:'reduce',
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(12000);
+  page.setDefaultNavigationTimeout(25000);
+  const metrics = {day,view:mobile?'手机':'桌面',daily:0,hot:0,selected:0,progress:0,updates:0,brokers:0,images:0};
+  const failures = new Set();
+  page.on('response', response=>{
+    if (response.status()>=400 && response.url().startsWith(site)) {
+      failures.add(response.status()+' '+new URL(response.url()).pathname);
+    }
+  });
+  let step = '版本';
+  async function readLink(selector, path, copy, type, origin) {
+    step = type+' '+path;
+    const link = page.locator(selector+'[href="'+path+'"]').first();
+    await visit(page,link,path);
+    metrics.images += await inspectReader(page,path,copy);
+    metrics[type]++;
+    if (type==='hot') {
+      const event = desk('events/'+path.slice('#event/'.length));
+      const reports = new Set((event.storyDetail?.developments ?? []).map(d=>d.representative?.id));
+      const ids = new Set(event.reports.filter(report=>reports.has(report.id) &&
+        report.fullTextStatus==='complete' && report.articleId!==event.primaryArticleId).map(r=>r.articleId));
+      const expand = page.locator('.wb-dev-toggle-btn[aria-expanded="false"]');
+      for (const id of ids) {
+        if (await expand.count()) await expand.click();
+        await readLink(':is(.aihot-dev-list a, a.reading-para-source-link)','#feature/'+id,article(id),'progress',path);
+      }
+    }
+    await back(page,origin,selector);
+  }
+  try {
+    await verifyVersion(page);
+    const paper = '#edition/'+day;
+    step = paper;
+    await page.goto(site+paper,{waitUntil:'domcontentloaded'});
+    const story = 'main a.wb-stretched-link';
+    await page.locator(story).first().waitFor();
+    const paths = edition.frontPageIds.map(id=>'#story/'+day+'/'+id);
+    assert.deepEqual(await allHrefs(page.locator(story)),paths,'头版顺序或全文链接错误');
+    const contents = page.locator('button[aria-controls="edition-contents"]');
+    await contents.click();
+    assert.deepEqual(await allHrefs(page.locator('#edition-contents a')),paths,'速读与正刊顺序不一致');
+    await contents.click();
+    assert.ok(edition.events.find(e=>e.id===edition.frontPageIds[0])?.media,'缺少头条图');
+    for (const row of edition.events.filter(e=>e.media && edition.frontPageIds.includes(e.id))) {
+      const image = page.locator('main .wb-stretched-card').filter({
+        has:page.locator('a[href="#story/'+day+'/'+row.id+'"]'),
+      }).locator('figure img').first();
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img=>img.decode());
+      assert.ok(await image.isVisible(),row.id+' 题图不可见');
+    }
+    for (const id of edition.frontPageIds) {
+      const path = '#story/'+day+'/'+id;
+      await readLink(story,path,reader(day,id),'daily',paper);
+    }
+    step = '精选十榜';
+    await page.goto(site+'#home',{waitUntil:'domcontentloaded'});
+    const toggle = page.locator('.wb-hot-toggle');
+    const hot = page.locator('.wb-hot-item');
+    await toggle.waitFor();
+    assert.equal(await hot.count(),5,'热点应先展示五条');
+    await toggle.click();
+    assert.deepEqual(await allHrefs(hot),sync.ranked.map(id=>'#event/'+id),'十榜次序和主稿入口');
+    assert.deepEqual(await hot.evaluateAll(links=>links.map(el=>el.querySelector('.wb-hot-heat')?.innerText ?? '')),
+      cards.hotEvents.map(x=>typeof x.heat==='number'?x.heat+' 热度':''),'热度与快照不符');
+    await toggle.click();
+    assert.equal(await hot.count(),5,'热榜无法收起');
+    await toggle.click();
+    for (const id of sync.ranked) {
+      await readLink('.wb-hot-item','#event/'+id,article(sync.primary[id]),'hot','#home');
+      assert.equal(await hot.count(),10,'从热点返回后榜单丢失');
+    }
+    step = '精选时间轴';
+    const timeline = '.wb-news-flow a.wb-stretched-link';
+    const selected = sync.selected.map(id=>index.get(id)).sort((a,b)=>{
+      const diff = Math.floor(Date.parse(b.timelineAt)/60000)-Math.floor(Date.parse(a.timelineAt)/60000);
+      return diff || a.feedOrder-b.feedOrder || Date.parse(b.timelineAt)-Date.parse(a.timelineAt);
+    });
+    const entries = selected.map(card=>'#feature/'+card.id);
+    const rowPaths = await allHrefs(page.locator(timeline));
+    assert.deepEqual(rowPaths.filter(h=>entries.includes(h)),entries,'精选时间轴漏稿、重复或时间错序');
+    for (const card of selected) {
+      await readLink(timeline,'#feature/'+card.id,article(card.id),'selected','#home');
+    }
+    const updates = cards.events.filter(x=>x.intraday && x.hasReaderFile && x.canonical?.kind==='update');
+    const updateDay = updates.map(x=>x.canonical.date).sort().at(-1);
+    for (const card of updates.filter(x=>x.canonical.date===updateDay)) {
+      const {id,date} = card.canonical;
+      metrics.updateDay = date;
+      await readLink(timeline,'#update/'+date+'/'+id,reader(date,id),'updates','#home');
+    }
+    if (brokerDates.length) {
+      const archive = desk('brokers/'+brokerDates[0].slice(0,-5));
+      metrics.marketDay = archive.date;
+      const market = '#market/'+archive.date;
+      step = market;
+      const details = archive.brokers.filter(row=>row.status==='verified');
+      if (details.length) await page.goto(site+market,{waitUntil:'domcontentloaded'});
+      for (const row of details) {
+        const path = '#broker/'+archive.date+'/'+(row.slug || slug[row.name]);
+        step = path;
+        const selector = 'main a[href="'+path+'"]';
+        await visit(page,page.locator(selector).first(),path);
+        await page.waitForFunction(b=>document.body.innerText.includes(b.name) &&
+          document.body.innerText.includes(b.judgment) && document.body.innerText.includes(b.reason) &&
+          [...document.links].some(a=>a.href===new URL(b.sourceUrl).href),row);
+        metrics.brokers++;
+        await back(page,market,selector);
+      }
+    }
+    step = '复核发布版本';
+    await verifyVersion(page);
+    console.log('实页核对',JSON.stringify(metrics));
+    return metrics;
+  } catch (error) {
+    const diagnostic = [...failures].slice(-4).join(', ');
+    throw new Error(metrics.view+' '+step+' · '+error.message+' '+diagnostic,{cause:error});
+  } finally {
+    await context.close();
+  }
+}
+
+const browser = await chromium.launch({channel:'chrome', chromiumSandbox:true});
+try {
+  const views = [await checkScreen(browser,true)];
+  if (!values.mobile) views.push(await checkScreen(browser,false));
+  if (expected && process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+      '### 公网实页通过 · '+expected.slice(0,12)+'\n\n'+views.map(v=>
+        '- '+v.view+' · '+v.day+' 晨报 '+v.daily+'，热点 '+v.hot+'，独立进展 '+v.progress+
+        '，精选时间轴 '+v.selected+'，盘中 '+v.updates+(v.updateDay?'（'+v.updateDay+'）':'')+
+        '，券商 '+v.brokers+(v.marketDay?'（'+v.marketDay+'）':'')+
+        '，原图解码 '+v.images+' 次（同图跨入口分别核对）').join('\n')+'\n');
+  }
+} finally {
+  await browser.close();
+}
