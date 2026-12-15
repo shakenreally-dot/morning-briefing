@@ -329,6 +329,7 @@ export function MorningHero({
         {leadPhoto && (
           <SafeStoryPhoto
             photo={leadPhoto}
+            card
             priority
             className={
               leadPhoto.editorialValue?.placement === 'small'
@@ -353,6 +354,7 @@ export function MorningHero({
               {highlightedPhoto && (
                 <SafeStoryPhoto
                   photo={highlightedPhoto}
+                  card
                   priority
                   aspectClassName="aspect-[16/9]"
                 />

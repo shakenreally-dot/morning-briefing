@@ -119,7 +119,7 @@ function BriefingStoryGrid({
         return (
           <li key={story.id} id={`story-${story.id}`} className="reading-row">
             <article className={`press-cell wb-stretched-card ${seen ? 'is-read' : ''} ${muted ? 'is-muted' : ''}`}>
-              {photo && <SafeStoryPhoto photo={photo} alt={photo.caption || story.title} className={photo.editorialValue?.placement === 'large' ? '' : 'max-w-sm'} />}
+              {photo && <SafeStoryPhoto card photo={photo} alt={photo.caption || story.title} className={photo.editorialValue?.placement === 'large' ? '' : 'max-w-sm'} />}
               <h3><a href={href} className="wb-stretched-link" onClick={(e) => followLink(e, () => onOpenStory(story, editionId))}>{story.title}</a></h3>
               {preview && <p className="press-abstract">{preview}</p>}
               <StoryRowMeta story={story} read={seen} sourceCount={countMedia(getSources({ story, edition: editionId }))} />
@@ -260,6 +260,7 @@ export function DailyBriefingPaper({
                   <SafeStoryPhoto
                     photo={leadPhoto}
                     alt={leadPhoto.caption || lead.title}
+                    card
                     priority
                     aspectClassName={leadPhotoIsSmall ? 'aspect-[4/3]' : 'aspect-[16/10]'}
                     onAvailabilityChange={(available) => { if (!available) setFailedLeadPhoto(leadPhoto.src); }}
@@ -305,7 +306,7 @@ export function DailyBriefingPaper({
                     </div>
 
                     {photo && (
-                      <SafeStoryPhoto photo={photo} alt={photo.caption || story.title} className="mt-2.5" />
+                      <SafeStoryPhoto card photo={photo} alt={photo.caption || story.title} className="mt-2.5" />
                     )}
                     <h3 className="font-serif-headline mt-2 text-[1.12rem] font-semibold leading-[1.36] break-words">
                       <a
