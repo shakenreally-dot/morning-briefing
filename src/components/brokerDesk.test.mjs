@@ -52,6 +52,16 @@ test('Morning briefings are readable before the paper, with one topic and an att
     assert.equal(html.split(row.theme).length, 2);
     assert.match(html, /09:19 更新/);
     assert.match(html, /#broker\/2026-12-15\//);
+    const story = { id: 'linked-story', section: 'A3', title: '关联稿件' };
+    const linked = { ...row, storyId: story.id };
+    const card = panel({ rows: [linked], issueStories: [story] });
+    assert.match(card, /#broker\/2026-12-15\/htsc/);
+    assert.doesNotMatch(card, /#story\//);
+    const related = renderToStaticMarkup(createElement(BrokerDetail, {
+      row: linked, issue: { id: date, date }, linkedStory: story, isPreEdition: false,
+    }));
+    assert.match(related, /打开关联日报稿件/);
+    assert.match(related, /#story\/2026-12-15\/linked-story/);
     assert.doesNotMatch(panel({ loading: true }), /已核实|暂未核实/);
     assert.doesNotMatch(panel({ unavailable: true }), /已核实|暂未核实/);
     assert.doesNotMatch(panel({ updatedAt: prior + 'T09:19:00+08:00' }), /09:19 更新/);

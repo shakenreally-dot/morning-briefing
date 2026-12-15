@@ -327,17 +327,18 @@ export function BrokerMorningPanel({
             {loading ? '正在读取当天的券商晨会…' : '暂未读到当天的晨会档案。可稍后刷新或切换日期。'}
           </p>
         ) : rows.map((row) => {
-          const linkedStory = findLinkedStory(row.storyId);
           const isVerified = row.status === 'verified';
-          const detailHref = linkedStory
-            ? storyHref(editionId, linkedStory)
-            : isVerified
-              ? brokerHref(editionId, row.slug)
+          // Keep the card on the morning record. Its reader links to the related daily story.
+          const linkedStory = onOpenBroker ? undefined : findLinkedStory(row.storyId);
+          const detailHref = isVerified && onOpenBroker
+            ? brokerHref(editionId, row.slug)
+            : isVerified && linkedStory
+              ? storyHref(editionId, linkedStory)
               : undefined;
-          const openDetail = linkedStory
-            ? () => onOpenStory(linkedStory, editionId)
-            : isVerified && onOpenBroker
-              ? () => onOpenBroker(row, editionId)
+          const openDetail = isVerified && onOpenBroker
+            ? () => onOpenBroker(row, editionId)
+            : isVerified && linkedStory
+              ? () => onOpenStory(linkedStory, editionId)
               : undefined;
           const conciseReason =
             row.reasons.length === 1
