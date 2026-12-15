@@ -93,12 +93,14 @@ def model_notes(source, raw, parse):
     return rows
 
 
-def kimi_news(source, raw, earliest, cutoff, fetch, markup, parse):
+def kimi_news(source, raw, earliest, cutoff, fetch, markup, parse, *, only_urls=None):
     cards = re.finditer(r'<a\b[^>]*href="(/(?:en/)?blog/[\w-]+)"[^>]*aria-label="([^"]+)"[^>]*></a>(?:(?!<a\b).){0,15000}?class="card-date[^"]*">([0-9-]{10})<', raw, re.S)
     result = []
     seen = set()
     for card in cards:
         url = urljoin(source['url'],card[1])
+        if only_urls is not None and url not in only_urls:
+            continue
         day, _ = parse(card[3])
         if url in seen or not day or not earliest.date() <= day.date() <= cutoff.date():
             continue
@@ -173,7 +175,7 @@ def public_post(original, fetch, markup, parse):
     return body[:180], body[:700], stamp, exact
 
 
-def discovery(source, earliest, cutoff, cache, fetch, markup, parse):
+def discovery(source, earliest, cutoff, cache, fetch, markup, parse, *, only_urls=None):
     """AIHOT supplies discovery only. Archive original publisher facts and URLs independently."""
     from workbench_features import ITEMS
     feed = cache.fetch(ITEMS)
@@ -184,6 +186,8 @@ def discovery(source, earliest, cutoff, cache, fetch, markup, parse):
         if not item.get('selected'):
             continue
         original = (item.get('links') or {}).get('original','')
+        if only_urls is not None and original not in only_urls:
+            continue
         stamp, _ = parse(item.get('publishedAt'))
         if not publisher(original) or not stamp or not earliest <= stamp <= cutoff:
             continue

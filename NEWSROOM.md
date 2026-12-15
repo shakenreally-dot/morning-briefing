@@ -159,7 +159,30 @@ python3 scripts/cloud_desk.py check
 
 补查先执行 `python3 scripts/cloud_desk.py check`，直接核对最新已入库刊期、新闻数量、文末、图片、热榜和精选正文，无需重新采集或安装前端依赖。归档通过后，补查用 `python3 scripts/cloud_desk.py check --watch-feed` 比对公开热榜和精选列表。此命令只读列表和本地档案，不取正文。退出码 2 配合 `logs/featured-probe.json` 的 changed 为 true 表示榜单、事件进展或精选内容有变化，执行 `python3 scripts/cloud_desk.py featured --apply` 同步并验收。退出码 1 表示核验失败，详查回执，不能当成无变化。再对照远端版本与 Pages。如今日合格且无新增、线上版本一致，完成新闻部分的检查。只有正文或来源缺口才补采。仓库已完整但部署失败时复查现有运行，只重试部署。
 
-补查先完成当天券商晨会的缺口核查，再决定是否结束本轮。盘中按原有 `scripts/intraday.py --as-of 时点 --export-review 私有材料.json` 与 `--review` 流程核实当日零时至 17 点的实质性进展，按已刊网址去重。取数较多时可用 `python3 scripts/cloud_desk.py intraday --cutoff 当天17点的带时区时间` 初筛。没有新材料时不重复评分。
+补查先完成当天券商晨会的缺口核查，再决定是否结束本轮。
+
+### 17:00 盘中复核
+
+核实当日零时至 17 点的实质性进展，按已刊网址去重。在既有盘中班次执行一次以下命令。延迟补跑仍使用原刊日期和时点。
+
+```sh
+export NEWSROOM_EDITOR=dots
+day=$(TZ=Asia/Shanghai date +%F)
+at="${day}T17:00:00+08:00"
+desk="logs/newsroom/$day/intraday"
+python3 scripts/intraday.py --as-of "$at" --export-review "$desk/scan.json"
+cat "$desk/scan.brief.txt"
+```
+
+先看标题、时刻、来源和近三期已刊标题。没有新材料就结束本轮。用 `python3 scripts/intraday_packet.py "$desk/scan.json" --ids 候选序号` 调阅拟选稿的证据及两轮复核要求。候选序号从 0 开始，可用空格分隔。核对同一事件时加 `--known 已刊编号` 调出对应前稿。打开原件核实上下文和署名，分别完成初审和复核。
+
+将结果另存为 `$desk/votes.json`。根字段 `asOf` 和 `batch` 沿用导出值。`votes` 以原文网址为键，值含 `first` 和 `second` 两个复核对象。只提交确实需要复核的条目。运行以下命令重新从固定栏目找到选稿和必要的时间依据，逐项核对原文证据、时刻、前稿和两轮引句。
+
+```sh
+python3 scripts/intraday.py --as-of "$at" --review "$desk/votes.json" --from-export "$desk/scan.json"
+```
+
+已处理的稿件不会重复采集。导出记录、栏目证据或已刊内容发生变化时重新导出，核实变化后再提交。无须在同一轮再全量运行另一个采集器。信源缺失时可查 `python3 scripts/cloud_desk.py intraday --cutoff "$at"` 获取补充线索，仍要复核原件。新稿完成下方全文和原图检查后才能提交。
 
 ### 给新增盘中稿配正文
 
