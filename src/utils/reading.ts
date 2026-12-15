@@ -1060,6 +1060,7 @@ export async function readBrokerBriefs(
   const data = await readJson<BrokerBriefsData>(
     'workbench/brokers/' + encodeURIComponent(date) + '.json',
     signal,
+    true,
   );
   if (!data || (typeof data.date === 'string' && data.date !== date) || !Array.isArray(data.brokers)) {
     return null;
@@ -1068,7 +1069,10 @@ export async function readBrokerBriefs(
 }
 
 export async function readResearchIndexSnapshot(signal?: AbortSignal): Promise<string[] | null> {
-  const list = await readJson<unknown>('workbench/research/index.json', signal);
+  // The 09:00 broker edition can be ready before both research and the daily paper.
+  const merged = await readJson<unknown>('workbench/market-dates.json', signal, true);
+  const list = Array.isArray(merged) || signal?.aborted ? merged :
+    await readJson<unknown>('workbench/research/index.json', signal);
   if (!Array.isArray(list)) return null;
   return [...new Set(
     list.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)),

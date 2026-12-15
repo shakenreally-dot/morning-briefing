@@ -1,0 +1,162 @@
+"""Collect public broker columns once, then verify Dot's short edits against that exact capture."""
+from __future__ import annotations
+
+import argparse
+from datetime import date, datetime
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from broker_mornings import (
+    BROKERS, DESTINATION, OWN_OR_MEDIA, SHANGHAI, SINA_TITLES, discover, existing_rows,
+    load_excerpts, merge_feed, save_feed, validate_summary,
+)
+from edition_quality import digest
+from workbench_features import ROOT, atomic_json, read_json
+
+PRIVATE = ROOT / "logs" / "newsroom"
+
+
+def folder_at(work, target):
+    return work / target.isoformat() / "brokers"
+
+
+def archive_at(dest, target):
+    return dest / (target.isoformat() + ".json")
+
+
+def choose(excerpts, prior):
+    """Keep one decision per institution. An existing primary beats new syndications."""
+    best = {}
+    for item in excerpts:
+        name = item.broker
+        previous = prior.get(name, {})
+        if (previous.get("status") == "verified"
+                and OWN_OR_MEDIA[item.source_type] <= OWN_OR_MEDIA[previous["sourceType"]]):
+            continue
+        def score(entry):
+            return OWN_OR_MEDIA[entry.source_type], entry.published, len(entry.evidence)
+        if name not in best or score(item) > score(best[name]):
+            best[name] = item
+    return {name: best[name] for name in BROKERS if name in best}
+
+
+def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTINATION, now=None):
+    now = now or datetime.now(SHANGHAI)
+    if target > now.date():
+        raise ValueError("不能提前采集尚未到来的晨会")
+    path, folder = archive_at(dest,target), folder_at(work,target)
+    prior = existing_rows(path,target)
+    needed = {name for name in BROKERS if prior.get(name,{}).get("status") != "verified"}
+    if not pending_only:
+        needed.update(name for name,row in prior.items() if row.get("sourceType") == "媒体转述"
+                      and (name in SINA_TITLES or sources))
+    trace, pages = {}, {}
+    excerpts = discover(target,now,sources,needed,archived=prior,receipt=trace,pages=pages) if needed else []
+    chosen = choose(excerpts,prior)
+    candidates, drafts, lines = [], [], []
+    for name,item in chosen.items():
+        body = pages[item.source_url]
+        page_hash = sha256(body.encode()).hexdigest()
+        # Full pages and excerpts stay in the private checkout. Only short reviewed fields go live.
+        atomic_json(folder/"pages"/(page_hash+".json"),{"html":body},mode=0o600)
+        stamp = item.day.isoformat() if item.date_only else item.published.isoformat()
+        candidates.append({"name":name, "sourceUrl":item.source_url, "sourceName":item.source_name,
+                           "sourceType":item.source_type,"publishedAt":stamp,"page":page_hash,
+                           "title":item.title,"evidence":item.evidence})
+        drafts.append(dict(name=name,sourceUrl=item.source_url,theme="",judgment="",reason="",
+                           judgmentQuote="",reasonQuote=""))
+        excerpt = item.evidence[:850]
+        if len(excerpt) < len(item.evidence):
+            excerpt += "\n〔下文见本批次 packet.json 同一机构〕"
+        lines.append(f"{name} · {item.source_type} · {item.source_name} · {stamp}\n"
+                     f"{item.title}\n{item.source_url}\n{excerpt}")
+    packet = dict(date=target.isoformat(),asOf=now.isoformat(),prior=digest(prior),candidates=candidates)
+    notice = dict(date=target.isoformat(),asOf=now.isoformat(),checked=len(trace),
+                  toReview=list(chosen),covered=[n for n,r in prior.items() if r["status"]=="verified"],
+                  pending=[n for n in BROKERS if n not in chosen and prior.get(n,{}).get("status")!="verified"],
+                  errors=sum("error" in status for status in trace.values()),sources=trace)
+    atomic_json(folder/"receipt.json",notice,mode=0o600)
+    atomic_json(folder/"packet.json",packet,mode=0o600)
+    atomic_json(folder/"review-template.json",dict(packet=digest(packet),items=drafts),mode=0o600)
+    (folder/"shortlist.txt").write_text("\n\n".join(lines),encoding="utf-8")
+    print({k:v for k,v in notice.items() if k!="sources"})
+    if trace and all("error" in result for result in trace.values()):
+        raise ValueError("所有晨会入口均未能读取，保留已核实记录，检查 receipt.json")
+    return notice
+
+
+def review(target, decisions, *, apply=False, work=PRIVATE, dest=DESTINATION, now=None):
+    folder, path = folder_at(work,target), archive_at(dest,target)
+    prior = existing_rows(path,target)
+    packet = read_json(folder/"packet.json") or {}
+    now = now or datetime.now(SHANGHAI)
+    if (not packet or packet.get("date") != target.isoformat()
+            or decisions.get("packet") != digest(packet)
+            or packet.get("prior") != digest(prior)):
+        raise ValueError("晨会批次、日期或已刊记录已变化，请重查")
+    as_of = datetime.fromisoformat(packet["asOf"])
+    if as_of.tzinfo is None or as_of > now or as_of.astimezone(SHANGHAI).date() < target:
+        raise ValueError("晨会观察时间无效")
+    candidates = {r["name"]:r for r in packet["candidates"]}
+    approved = {}
+    for draft in decisions.get("items",[]):
+        name = draft.get("name")
+        record = candidates.get(name)
+        if not record or draft.get("sourceUrl") != record["sourceUrl"] or name in approved:
+            raise ValueError(f"{name} 与候选不符或重复提交")
+        key = record["page"]
+        if len(key)!=64 or any(c not in "0123456789abcdef" for c in key):
+            raise ValueError("无效原件编号")
+        data = read_json(folder/"pages"/(key+".json")) or {}
+        body = data.get("html","")
+        if not body or sha256(body.encode()).hexdigest()!=key:
+            raise ValueError(f"{name} 原页缺失或已变化")
+        url = record["sourceUrl"]
+        matches = load_excerpts(url,target,as_of,name,page=(url,body))
+        if (len(matches)!=1 or matches[0].broker!=name or matches[0].evidence!=record["evidence"]
+                or matches[0].source_type!=record["sourceType"]):
+            raise ValueError(f"{name} 来源日期、机构或段落不符")
+        item = matches[0]
+        row = validate_summary(draft,item)
+        if not row:
+            raise ValueError(f"{name} 判断或依据缺少本机构独立定位词，或含未核实数字")
+        approved[name] = row
+    if not approved:
+        raise ValueError("没有新稿，不需要更新晨会档案")
+    merged = merge_feed(prior,list(approved.values()))
+    if any(row["name"] in approved and row["sourceUrl"] != approved[row["name"]]["sourceUrl"]
+           for row in merged):
+        raise ValueError("已有优先级更高的来源，停止覆盖")
+    changed = list(prior.values()) != merged
+    if apply and changed:
+        save_feed(path,target,now,prior,merged)
+        if list(existing_rows(path,target).values()) != merged:
+            raise ValueError("保存后晨会核验不一致")
+    print({"reviewed":list(approved),"verified":sum(r["status"]=="verified" for r in merged),
+           "changed":changed,"saved":apply and changed})
+    return merged
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode",choices=["collect","review"])
+    parser.add_argument("--date",type=date.fromisoformat,default=datetime.now(SHANGHAI).date())
+    parser.add_argument("--source",action="append",default=[],help="已知的当日晨会原件直达网址")
+    parser.add_argument("--pending-only",action="store_true")
+    parser.add_argument("--apply",action="store_true")
+    parser.add_argument("--input",type=Path)
+    args = parser.parse_args()
+    if args.mode == "collect":
+        if args.apply or args.input:
+            parser.error("采集不会写入公开档案")
+        collect(args.date,sources=args.source,pending_only=args.pending_only)
+    else:
+        if args.pending_only or args.source:
+            parser.error("复核使用本轮原件，不重新抓取")
+        src = args.input or folder_at(PRIVATE,args.date)/"review.json"
+        review(args.date,json.loads(src.read_bytes()),apply=args.apply)
+
+
+if __name__ == "__main__":
+    main()

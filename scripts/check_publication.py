@@ -233,6 +233,14 @@ def verify_workbench_archive() -> None:
         raise PublicationError("工作台没有正式刊期")
     workbench = ARCHIVE / "workbench"
     verify_market_research(workbench / "research")
+    from workbench_features import morning_dates
+    from broker_mornings import BROKERS, existing_rows
+    morning_index = workbench / "market-dates.json"
+    if morning_index.is_file() and json.loads(morning_index.read_bytes()) != morning_dates(ARCHIVE):
+        raise PublicationError("晨会与机构观点的日期索引不同步")
+    for path in (workbench / "brokers").glob("????-??-??.json"):
+        if path.stem >= latest and tuple(existing_rows(path,date.fromisoformat(path.stem))) != tuple(BROKERS):
+            raise PublicationError(f"{path.stem} 券商晨会缺少机构或顺序不符")
     features = json.loads((ARCHIVE / FEATURES_PATH).read_bytes())
     if not isinstance(features, dict):
         raise PublicationError("精选文件格式无效")
@@ -432,6 +440,16 @@ def verify_front_files(site: str, day: str) -> None:
         list(pool.map(compare,sorted(required)))
 
 
+def morning_files(head: str) -> list[str]:
+    """Daily issue verification misses early market releases before the newspaper exists."""
+    paths = ["workbench/research/index.json","workbench/market-dates.json"]
+    for folder in ("brokers","research"):
+        root = ARCHIVE / "workbench" / folder
+        paths.extend(p.relative_to(ARCHIVE).as_posix() for p in sorted(root.glob("????-??-??.json"))
+                     if p.stem > head)
+    return paths
+
+
 def verify_site(site: str, target: str, revision: str) -> str:
     local = load_archive()
     head = next(iter(local))
@@ -448,7 +466,7 @@ def verify_site(site: str, target: str, revision: str) -> str:
         raise PublicationError("正式站的新闻详情与正文版本尚未同步")
     market_path = max((ARCHIVE / MARKET_ARCHIVE).glob("????-??-??.json"), default=None)
     latest_market = [market_path.relative_to(ARCHIVE).as_posix()] if market_path else []
-    for relative in (*ROLLING_PATHS, MARKET_BOARD, *latest_market, "workbench/research/index.json"):
+    for relative in (*ROLLING_PATHS, MARKET_BOARD, *latest_market, *morning_files(head)):
         path = ARCHIVE / relative
         if (relative == FEATURES_PATH or path.is_file()) and fetch(site, f"data/{relative}") != path.read_bytes():
             raise PublicationError(f"{relative} 与本次构建数据不一致")

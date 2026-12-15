@@ -10,8 +10,42 @@
 
 ### 交接检查
 
-- 一开始在本轮分配的云端临时目录试写、读回小文件。若工作会话只读，向小噜主会话交回本轮的时点、版本和已经核实的材料。主会话核实没有其他会话在写同一稿后，可用自己已有的可写云端连接继续原轮，不重复派发、提权、改变授权或替人批准。主会话也无法写入时，记录具体阻碍、稿件缺口与最后的上线版本。
+- 定时唤醒后小噜主会话直接使用已有的云端连接。先在分配的临时目录试写、读回小文件，再取最新主分支。省去只读子会话和交接等待。核实没有其他会话在写同一稿，不重复派发、提权、改变授权或替人批准。主会话无法写入时，记录具体阻碍、稿件缺口与最后的上线版本，由已有补查班次复核。
 - 沿用已确认的既有来源范围。[原版来源配置](https://github.com/shakenreally-dot/morning-briefing/blob/ee8974f51a5a496f67f17478dbccefd571e04c35/config/sources.json)中可查到新华社（xinhua）和 IT之家（ithome）等原站。该清单用于辨明具体来源，采编依据以既有确认及相应原件为准。已确认的来源无需反复征询。核清实际发布人、原件、图源及使用范围。名单中提及的第三方、转载内另有条件的图片或后加的域名，不能仅凭配置、自动标签或公开可访问状态认定可用。
+
+## 09:00 券商晨会与后续补查
+
+北京时间 09:00 在云端运行下列命令。10:00 合刊、12:47 和 17:53 补查复用这一路径。已刊的机构原稿不再处理，媒体转述仅在发现更高等级的机构原稿时复核。需要只填空位时加 `--pending-only`。晨会、机构观点、合刊、精选各自核验，单项异常不拦截其他已通过的部分。
+
+```sh
+export NEWSROOM_EDITOR=dots
+day=$(TZ=Asia/Shanghai date +%F)
+brokers="logs/newsroom/$day/brokers"
+python3 scripts/broker_desk.py collect
+cat "$brokers/shortlist.txt"
+```
+
+脚本不调用模型。先按报告类别、机构全称和日期检查[新浪财经券商晨报](https://stock.finance.sina.com.cn/stock/go.php/vReport_List/kind/1/index.phtml)，缺稿再查对应的机构专栏。再核对[财联社券商晨会精华](https://www.cls.cn/subject/3146)、[智通财经券商晨会精华](https://www.zhitongcaijing.com/theme/detail/57.html)和[第一财经](https://www.yicai.com/)的《券商晨会观点速递》。按下表找同日内容。媒体须有独立的机构小节和实际依据。普通研报、新闻标题或上期内容均不能填入。
+
+| 机构 | 日常栏目与核验词 |
+| --- | --- |
+| 中信证券 | 财联社、智通财经或第一财经晨会中的「中信证券」 |
+| 中金公司 | 中国国际金融股份有限公司《晨会焦点》，转述可用「中金」或「中金公司」 |
+| 中信建投 | 中信建投证券股份有限公司《晨会纪要》 |
+| 华泰证券 | 华泰证券股份有限公司《今日早参》，或第一财经等晨会的华泰证券小节 |
+| 国泰海通 | 国泰海通证券股份有限公司《国泰海通晨报》，或智通财经等晨会的国泰海通小节 |
+
+优先级从高到低为已核实的公众号、券商官网同稿、公开刊载的券商原稿、明确署名的晨会转述。新发现的既有官方来源可用 `--source` 附加原文直达网址。各入口和错误见 `receipt.json`。若全部不可读，如实记录故障。日期精确到天时不填假时刻。待核项不计作已核实。
+
+只处理 `toReview`。无新增不重审、不发版。按 `review-template.json` 另存 `review.json`，保留批次编号。按机构填 `judgment` 及 `reason`，写清具体变化及依据，预测保留条件。分别从该机构原文提取两个不同的短语填 `judgmentQuote` 与 `reasonQuote`，各 5 至 40 字。可用 `theme` 摘取连续的中性主题词。保留 `name` 和 `sourceUrl`。材料不够的项从待提交数组剔除。篇幅较长时查看 `packet.json` 和保留的原页，不要把原始网页、审稿材料或日志提交到仓库。
+
+```sh
+python3 scripts/broker_desk.py review
+python3 scripts/broker_desk.py review --apply
+python3 scripts/broker_mornings.py --check
+```
+
+审稿在本轮原页上离线复核，不再联网。检查同日、机构、两处引文和数据。若已有档案变化，以最新主分支重查。实际有更新才提交 `public/data/workbench/brokers/$day.json`。机构观点单独走 `scripts/market_research.py`。发布后核对当前日期的晨会档案、股市页和站内详情，逐家核对出处、数量和更新时间。缺稿可稍后升级，不覆盖已核实的原件。
 
 ## 晨报合刊
 
@@ -66,9 +100,9 @@ python3 scripts/cloud_desk.py featured --apply
 
 ## 补查、盘中与发布验收
 
-补查先执行 `python3 scripts/cloud_desk.py check`，直接核对最新已入库刊期、新闻数量、文末、图片、热榜和精选正文，无需重新采集或安装前端依赖。归档通过后，补查用 `python3 scripts/cloud_desk.py check --watch-feed` 比对公开热榜和精选列表。此命令只读列表和本地档案，不取正文。退出码 2 配合 `logs/featured-probe.json` 的 changed 为 true 表示榜单、事件进展或精选内容有变化，执行 `python3 scripts/cloud_desk.py featured --apply` 同步并验收。退出码 1 表示核验失败，详查回执，不能当成无变化。再对照远端版本与 Pages。如今日合格且无新增、线上版本一致，结束本轮。只有正文或来源缺口才补采。仓库已完整但部署失败时复查现有运行，只重试部署。
+补查先执行 `python3 scripts/cloud_desk.py check`，直接核对最新已入库刊期、新闻数量、文末、图片、热榜和精选正文，无需重新采集或安装前端依赖。归档通过后，补查用 `python3 scripts/cloud_desk.py check --watch-feed` 比对公开热榜和精选列表。此命令只读列表和本地档案，不取正文。退出码 2 配合 `logs/featured-probe.json` 的 changed 为 true 表示榜单、事件进展或精选内容有变化，执行 `python3 scripts/cloud_desk.py featured --apply` 同步并验收。退出码 1 表示核验失败，详查回执，不能当成无变化。再对照远端版本与 Pages。如今日合格且无新增、线上版本一致，完成新闻部分的检查。只有正文或来源缺口才补采。仓库已完整但部署失败时复查现有运行，只重试部署。
 
-晨会与机构观点继续使用 `scripts/broker_mornings.py` 和 `scripts/market_research.py` 核实原件与引句，缺失机构不填造数据。盘中按原有 `scripts/intraday.py --as-of 时点 --export-review 私有材料.json` 与 `--review` 流程核实当日零时至 17 点的实质性进展，按已刊网址去重。取数较多时可用 `python3 scripts/cloud_desk.py intraday --cutoff 当天17点的带时区时间` 初筛。没有新材料时不重复评分。
+补查先完成当天券商晨会的缺口核查，再决定是否结束本轮。盘中按原有 `scripts/intraday.py --as-of 时点 --export-review 私有材料.json` 与 `--review` 流程核实当日零时至 17 点的实质性进展，按已刊网址去重。取数较多时可用 `python3 scripts/cloud_desk.py intraday --cutoff 当天17点的带时区时间` 初筛。没有新材料时不重复评分。
 
 ### 给新增盘中稿配正文
 
