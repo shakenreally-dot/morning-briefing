@@ -218,9 +218,12 @@ function StoryHeatChart({ points: all }: { points: AihotHeatPoint[] }) {
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-start sm:justify-between">
         <dl className="aihot-heat-stats">
           <div>
-            <dt>当前热度</dt>
+            <dt>最新采样</dt>
             <dd>
               <span className="aihot-heat-num">{Math.round(last.p!.heat)}</span>
+              <span className="text-[12px] text-[var(--aihot-ink-4)]">
+                {formatMonthDayTime(new Date(last.t).toISOString())}
+              </span>
             </dd>
           </div>
           <div>
@@ -290,7 +293,7 @@ function StoryHeatChart({ points: all }: { points: AihotHeatPoint[] }) {
         <div
           className="relative h-full w-full select-none"
           role="img"
-          aria-label={`热度走势：当前热度 ${Math.round(last.p!.heat)}，最高热度 ${Math.round(peak.p!.heat)}`}
+          aria-label={`热度走势，${formatMonthDayTime(new Date(last.t).toISOString())} 采样值 ${Math.round(last.p!.heat)}，最高热度 ${Math.round(peak.p!.heat)}`}
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'ArrowRight') {
@@ -414,11 +417,21 @@ function StoryHeatChart({ points: all }: { points: AihotHeatPoint[] }) {
   );
 }
 
+export function hasStoryDevelopments(
+  story: AihotStoryDetail, articles?: Map<string, string>, primaryId?: string,
+): boolean {
+  const items = story.developments ?? [];
+  if (items.length !== 1) return items.length > 1;
+  const article = articles?.get(items[0].representative.id);
+  return Boolean(article && article !== primaryId);
+}
+
 interface AihotStoryReaderProps {
   story: AihotStoryDetail;
   headingId?: string;
   allEvents: WorkbenchFeatureEvent[];
   reportArticleMap?: Map<string, string>;
+  primaryArticleId?: string;
   reportSourceMap?: Map<string, string>;
   eventIndex?: WorkbenchEventIndex | null;
   onOpenFeature: (id: string) => void;
@@ -438,6 +451,7 @@ export function AihotStoryReader({
   headingId = 'feature-detail-heading',
   allEvents,
   reportArticleMap,
+  primaryArticleId,
   reportSourceMap,
   eventIndex,
   onOpenFeature,
@@ -491,7 +505,8 @@ export function AihotStoryReader({
       ),
     [story.developments, order],
   );
-  const hasMultipleDevelopments = developments.length > 1;
+  const hasDevelopments = hasStoryDevelopments(story, reportArticleMap, primaryArticleId);
+  const single = developments.length === 1;
 
   const hasPrimaryContent = Boolean(primaryContent);
   const navItems = useMemo<StickyEventNavItem[]>(() => {
@@ -510,7 +525,7 @@ export function AihotStoryReader({
             headingId: 'event-overview-heading',
           },
     ];
-    if (hasMultipleDevelopments) {
+    if (hasDevelopments) {
       list.push({
         key: 'developments',
         label: '事件进展',
@@ -527,7 +542,7 @@ export function AihotStoryReader({
       });
     }
     return list;
-  }, [hasHeat, hasMultipleDevelopments, hasPrimaryContent, headingId]);
+  }, [hasHeat, hasDevelopments, hasPrimaryContent, headingId]);
 
   const hasDigestInline = Array.isArray(story.digestInline) && story.digestInline.length > 0;
   const overview =
@@ -717,8 +732,8 @@ export function AihotStoryReader({
               </section>
             )}
 
-            {/* Verified Developments — only shown when > 1 verified developments exist, collapsed by default */}
-            {hasMultipleDevelopments && (
+            {/* One independently readable report is directly accessible. Longer lists can expand. */}
+            {hasDevelopments && (
               <section
                 id="event-developments"
                 className="aihot-card"
@@ -729,9 +744,9 @@ export function AihotStoryReader({
                     <h2 id="event-developments-heading" tabIndex={-1} className="aihot-card-title">
                       事件进展
                     </h2>
-                    <p className="aihot-card-sub">{developments.length} 个进展</p>
+                    {!single && <p className="aihot-card-sub">{developments.length} 个进展</p>}
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
+                  {!single && <div className="flex flex-wrap items-center gap-2">
                     {devExpanded && (
                       <select
                         className="aihot-select"
@@ -756,10 +771,10 @@ export function AihotStoryReader({
                         <ChevronDown size={14} aria-hidden="true" />
                       )}
                     </button>
-                  </div>
+                  </div>}
                 </div>
 
-                {!devExpanded && latestDevPreview && (
+                {!single && !devExpanded && latestDevPreview && (
                   <div className="wb-dev-collapsed-preview">
                     <span className="wb-dev-collapsed-badge">最新</span>
                     <span className="text-[12px] text-[var(--aihot-ink-4)]">
@@ -774,7 +789,7 @@ export function AihotStoryReader({
                   </div>
                 )}
 
-                {devExpanded && (
+                {(single || devExpanded) && (
                   <ol className="aihot-dev-list">
                     {developments.map((d) => {
                       const isLatest = d.factId === story.developments[0]?.factId;
@@ -789,11 +804,11 @@ export function AihotStoryReader({
                           </div>
                           {renderItemLink(
                             d.representative.id,
-                            d.title,
+                            single ? d.representative.title : d.title,
                             'mt-0.5 block text-[15px] font-semibold leading-snug text-[var(--aihot-ink)] no-underline hover:text-[var(--aihot-accent)]',
                           )}
                           <div className="mt-0.5 truncate text-[12.5px] text-[var(--aihot-ink-4)]">
-                            {d.representative.source.name}：{d.representative.title}
+                            {d.representative.source.name}{!single && <>：{d.representative.title}</>}
                           </div>
                         </li>
                       );

@@ -84,12 +84,54 @@ def approved_images(rows, public, cache=PICTURES):
 def has_changes(before, after):
     copies = [deepcopy(row) for row in (before,after)]
     for row in copies:
-        for field in ('checkedAt','retry'):
+        for field in ('checkedAt','retry','verifiedDetails'):
             row.get('sync',{}).pop(field,None)
     return copies[0]!=copies[1]
 
 
-def finish(folder, code, now, previous, original, public, *, medium=(), high=(), hold_all=False):
+def translate_label(row, before, after):
+    """Complete one omitted English list heading in a reviewed Chinese translation."""
+    if (not row.get('translationByline') or row.get('bodyLanguage') not in ('zh','zh-CN')
+            or not re.fullmatch(r'[A-Za-z][A-Za-z -]{0,38}:',before)
+            or not re.fullmatch('[一-龥]{1,22}：',after)):
+        raise ValueError('只接受已有中文译文中漏译的列表小标题')
+    def change(blocks):
+        matches = []
+        for block in blocks:
+            if block.get('kind')!='list':
+                continue
+            for at,line in enumerate(block.get('items',[])):
+                if isinstance(line,str) and line.startswith(before):
+                    matches.append((block,at))
+        if len(matches)!=1:
+            raise ValueError('译文小标题未定位或不唯一')
+        block,at = matches[0]
+        block['items'][at] = after+block['items'][at][len(before):]
+        if block.get('entries'):
+            paragraphs = block['entries'][at].get('blocks',[])
+            if not paragraphs or paragraphs[0].get('text')!=before:
+                raise ValueError('小标题与富文本位置不符')
+            heading = paragraphs[0]
+            def replace_inline(parts):
+                count = 0
+                for part in parts:
+                    if part.get('text')==before:
+                        part['text'] = after
+                        count += 1
+                    count += replace_inline(part.get('children') or [])
+                return count
+            if heading.get('inline') and replace_inline(heading['inline'])!=1:
+                raise ValueError('译文标题与行内文本不一致')
+            heading['text'] = after
+    change(row['bodyBlocks'])
+    for section in (row.get('aihotPage') or {}).get('sections',[]):
+        if section.get('kind')=='body' and section.get('blocks'):
+            change(section['blocks'])
+    if '本站补译小标题' not in row['translationByline']:
+        row['translationByline'] += ' · 本站补译小标题'
+
+
+def finish(folder, code, now, previous, original, public, *, medium=(), high=(), hold_all=False, labels=()):
     """Only accepted rows can enter the archive. A missing rank keeps the whole last snapshot."""
     data = read_json(folder/'staged.json')
     if (not isinstance(data,dict) or not code or data.pop('batch',None)!=code or digest(data)!=code
@@ -108,6 +150,10 @@ def finish(folder, code, now, previous, original, public, *, medium=(), high=(),
     if data['preview'].get('heatCount')!=10:
         raise ValueError('官方热度未齐，请用同一轮热榜原页复核')
     chosen = selected_keys(keys,medium,high,hold_all)
+    for number,before,after in labels:
+        if not re.fullmatch(r'[1-9][0-9]?',number) or int(number) not in high:
+            raise ValueError('补译小标题须与本轮 High 译审通过序号一致')
+        translate_label(data['rows'][keys[int(number)-1]],before,after)
     declined = set(keys)-chosen.keys()
     if (len(set(sync['ranked']))!=10 or set(sync['primary'])!=set(sync['ranked'])
             or declined.intersection(sync['primary'].values())):
@@ -143,6 +189,7 @@ def finish(folder, code, now, previous, original, public, *, medium=(), high=(),
                   developments=[k for k in data['preview']['developments'] if k not in declined],
                   changed=has_changes(previous,snapshot) or archive!=original,
                   requestedEffort=chosen,requestedModel='gpt-6.3-astra' if chosen else None,
+                  translatedLabels=[list(x) for x in labels],
                   applied=False,network=[])
     return snapshot,archive,files,report
 

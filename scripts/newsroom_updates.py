@@ -126,6 +126,9 @@ def attach(review, day, *, apply=False, data=DATA, work=WORK):
                 if not target.exists():
                     copyfile(original,target)
         result = check_updates(edition,sheet,{**active,**bodies},staging)
+        if not apply:
+            from editor_proof import write_proof
+            write_proof(folder,sheet['events'],bodies)
         packets = {path:merge_readers(path,day,bodies) for path in paths}
         if apply:
             for picture in (staging/'media/news').glob('*'):

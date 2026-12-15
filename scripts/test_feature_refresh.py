@@ -25,6 +25,76 @@ class FeatureRefreshTests(TestCase):
         return dict(self.row(key),fullTextStatus='complete',bodyBlocks=[dict(kind='paragraph',text='正文')],
                     bodyLanguage='zh',sourceName='某出版社')
 
+    def existing_rank(self):
+        parent,article = 'publisher-story','stable-item'
+        canonical = 'https://aihot.news/story/'+parent
+        key = 'aihot-'+parent
+        publication = cf.stamp(self.now-timedelta(hours=1))
+        links = dict(story=canonical,aihot=self.page+article,original=self.origin+'article')
+        source = dict(name='原始来源')
+        report = dict(id=article,title='原稿',source=source,originalUrl=links['original'],publishedAt=publication)
+        detail = dict(publicId=parent,latestAt=publication,status='active',timeline=[report],
+                      officialReports=[],developments=[])
+        row = dict(rank=1,storyPublicId=parent,id=article,title='同一条事件',links=links,
+                   source=source,latestAt=publication,sourceCount=2,signalCount=7)
+        old = dict(id=key,sourceUrl=canonical,storyDetail=detail,readerObservedAt=self.now.timestamp()-120,
+                   hotRank=5,heat=123,readerSourceVersion='retained',title=row['title'])
+        sync = dict(ranked=[key],primary={key:'aihot-item-'+article})
+        cache = Mock(now=self.now.timestamp(),entries={},state={},unavailable=set())
+        cache.fetch.return_value = dict(count=1,items=[row])
+        return row,{key:old},sync,cache
+
+    def test_exact_binding_keeps_the_body_but_uses_neither_old_rank_nor_heat(self):
+        row,prior,sync,cache = self.existing_rank()
+        def reuse(r):
+            return cf.reviewed_rank(r,prior,sync,cache,self.now)
+        observed = {}
+        result = cf.aihot_features(cache,1,include_readers=False,observed=observed,reviewed_detail=reuse)
+        cache.fetch.assert_called_once_with(cf.HOT)
+        self.assertEqual(result[0]['hotRank'],1)
+        self.assertNotIn('heat',result[0])
+        self.assertEqual(prior[result[0]['id']]['heat'],123)
+        self.assertEqual(observed['publisher-story'],(row,{}))
+        self.assertIsNone(cf.reviewed_rank(row,prior,sync,cache,self.now+timedelta(hours=3)))
+        for patch_row in (dict(title='更正'),dict(latestAt=cf.stamp(self.now)),dict(id='new'),
+                          dict(source={'name':'其他机构'}),dict(links={**row['links'],'original':'https://other.org'})):
+            self.assertIsNone(reuse({**row,**patch_row}))
+
+    def test_verified_details_require_same_counts_origin_content_and_status(self):
+        row,prior,sync,cache = self.existing_rank()
+        key = next(iter(prior))
+        old = prior[key]
+        sync['verifiedDetails'] = {key:dict(listing=cf.list_identity(row),version=old['readerSourceVersion'],
+                           body=cf.digest(old['storyDetail']),verifiedAt=old['readerObservedAt'])}
+        def match():
+            return cf.reviewed_rank(row,prior,sync,cache,self.now)
+        self.assertIsNotNone(match())
+        for flag in ('restricted','gone','failures'):
+            cache.entries = {'/api/v1/stories/publisher-story':{flag:True}}
+            self.assertIsNone(match())
+        cache.entries = {}
+        row['sourceCount'] += 1
+        self.assertIsNone(match())
+        row['sourceCount'] -= 1
+        old['storyDetail']['digest'] = '不同原件'
+        self.assertIsNone(match())
+        old['storyDetail'].pop('digest')
+        old['readerWithdrawn'] = True
+        self.assertIsNone(match())
+
+    def test_stop_after_first_failed_list_or_detail_not_a_full_crawl(self):
+        row,prior,sync,cache = self.existing_rank()
+        cache.entries = {cf.HOT:dict(failures=1)}
+        with self.assertRaisesRegex(ValueError,'停止详情请求'):
+            cf.aihot_features(cache,1,include_readers=False,observed={},reviewed_detail=Mock())
+        cache.fetch.assert_called_once_with(cf.HOT)
+        cache.entries = {}
+        cache.fetch.reset_mock()
+        cache.fetch.side_effect = [dict(count=2,items=[row,dict(row,rank=2,storyPublicId='later')]),None]
+        with self.assertRaisesRegex(ValueError,'第 1 名'):
+            cf.aihot_features(cache,2,include_readers=False,observed={},reviewed_detail=lambda _:None)
+        self.assertEqual(cache.fetch.call_count,2)
+
     def batch(self):
         detail = {'timeline':[dict(id='one',title='主稿',originalUrl=self.origin+'one')],
                   'officialReports':[],'developments':[]}
@@ -192,6 +262,80 @@ class FeatureRefreshTests(TestCase):
         self.assertIsNone(cf.matching_detail('test',current,stale,stale,{}))
         story['reports'][0]['links']['aihot'] = self.page+'wrong'
         self.assertIsNone(cf.matching_detail('test',current,story,stale,{}))
+
+    def test_missing_page_cannot_erase_previous_progress_or_chart(self):
+        when = cf.stamp(self.now)
+        current = dict(latestAt=when)
+        story = dict(current,publicId='test',reports=[dict(id='one',links={'aihot':self.page+'one'})])
+        for field in ('heat','developments','officialReports'):
+            earlier = {field:[{'id':'before'}]}
+            self.assertIsNone(cf.matching_detail('test',current,story,None,dict(failures=1),earlier))
+            revised = dict(current,publicId='test',timeline=[],developments=[],heat=[])
+            self.assertIs(cf.matching_detail('test',current,story,revised,{},earlier),revised)
+
+    def test_hourly_series_refreshes_without_new_story_and_does_not_renew_on_error(self):
+        row,prior,_,cache = self.existing_rank()
+        cache.attempted = set()
+        prototype = next(iter(prior.values()))
+        old = dict(events=[],sync={})
+        for n in range(10):
+            entry = deepcopy(prototype)
+            entry.update(id='aihot-story-'+str(n),hotRank=n+1)
+            entry['storyDetail'].update(publicId='story-'+str(n),heat=[{'heat':80}])
+            old['events'].append(entry)
+        stale = old['events'][0]
+        stale['readerObservedAt'] = self.now.timestamp()-4*3600
+        def chart(cache,*,observed,**kw):
+            for e in old['events']:
+                observed[e['id'][6:]] = (row,{})
+            return deepcopy(old['events'])
+        article = dict(self.row('news'),timelineAt=cf.stamp(self.now))
+        def run():
+            with patch.object(cf,'aihot_features',side_effect=chart), \
+                 patch.object(cf,'aihot_articles',return_value=[article]), \
+                 patch.object(cf,'public_marks',return_value={}):
+                snap = cf.collect(cache,old,now=self.now)[0]
+            fresh = next(r for r in snap['events'] if r['id']==stale['id'])
+            return (fresh['storyDetail']['heat'], snap['sync']['verifiedDetails'][stale['id']]['verifiedAt'])
+        cache.fetch.return_value = dict(stale['storyDetail'],heat=[{'heat':90}])
+        self.assertEqual(run(),([{'heat':90}],self.now.timestamp()))
+        self.assertEqual(cache.fetch.call_count,1)
+        self.assertEqual(cache.fetch.call_args.args[0],'/story/story-0')
+        cache.entries['/story/story-0'] = {'failures':1,'lastError':'timeout'}
+        self.assertEqual(run(),([{'heat':80}],stale['readerObservedAt']))
+        cache.entries['/story/story-0'] = {'restricted':True}
+        with self.assertRaisesRegex(ValueError,'热点详情'): run()
+
+    def test_public_page_must_match_api_including_the_representative(self):
+        row,previous,_,_ = self.existing_rank()
+        api = deepcopy(next(iter(previous.values()))['storyDetail'])
+        api['title'] = row['title']
+        r = api['timeline'][0]
+        r['source'].update(id='source',firstParty=True)
+        r['links'] = row['links']
+        rich = deepcopy(api)
+        rich['timeline'][0].pop('links')
+        rich['timeline'][0].pop('originalUrl')
+        rich['developments'] = [dict(representative=deepcopy(r))]
+        page = Mock()
+        page.stat.return_value.st_mtime = self.now.timestamp()-420
+        def read(state=None):
+            return cf.same_story_page(row['storyPublicId'],page,api,self.now,state or {})
+        with patch.object(cf,'linked_story',return_value=rich):
+            self.assertEqual(read({'lastError':'timeout'})['timeline'][0]['originalUrl'],r['originalUrl'])
+            for flag in ('restricted','gone'):
+                with self.assertRaises(ValueError): read({flag:True})
+            for delta in (1,-1801):
+                page.stat.return_value.st_mtime = self.now.timestamp()+delta
+                with self.assertRaises(ValueError): read()
+            page.stat.return_value.st_mtime = self.now.timestamp()
+            for changed in (dict(status='removed'),dict(title='不同事件'),dict(latestAt=cf.stamp(self.now)),
+                            dict(timeline=[]),dict(officialReports=[dict(r,id='missing')])):
+                with patch.dict(rich,changed), self.assertRaises(ValueError): read()
+            for changed in (dict(id='unknown'),dict(title='另一篇'),dict(publishedAt=cf.stamp(self.now)),
+                            dict(source={'id':'other'}),dict(summary='已修订')):
+                with patch.dict(rich['developments'][0]['representative'],changed), self.assertRaises(ValueError):
+                    read()
 
     def test_stop_after_non_article_response_but_keep_pending_jobs(self):
         cache = Mock(now=2, state={},entries={})
