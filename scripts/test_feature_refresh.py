@@ -1,0 +1,165 @@
+"""Cloud feed updates must not depend on an unrelated, partial article."""
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import Mock, patch
+
+import cloud_features as cf
+from cloud_media import publisher_image
+
+
+class FeatureRefreshTests(TestCase):
+    def setUp(self):
+        self.now = datetime.now(timezone.utc)
+        self.page = 'https://aihot.news/items/'
+        self.origin = 'https://example.org/'
+        self.previous = {'events':[]}
+
+    def row(self,key):
+        return dict(id='aihot-item-'+key,sourceUrl=self.page+key,originalUrl=self.origin+key,
+                    readerSourceVersion='v-'+key)
+
+    def article(self,key):
+        return dict(self.row(key),fullTextStatus='complete',bodyBlocks=[dict(kind='paragraph',text='正文')],
+                    bodyLanguage='zh',sourceName='某出版社')
+
+    def batch(self):
+        detail = {'timeline':[dict(id='one',title='主稿',originalUrl=self.origin+'one')],
+                  'officialReports':[],'developments':[]}
+        event = dict(id='aihot-event',storyDetail=detail)
+        rows = [self.row(x) for x in ('ok','held')]
+        snapshot = dict(events=[event,*rows],sync=dict(ranked=[event['id']],selected=[r['id'] for r in rows]))
+        archive = {r['id']:r for r in (self.article('one'),self.article('ok'))}
+        return snapshot,archive
+
+    def review(self,snap,archive,prior=None,**options):
+        return cf.complete_selection(snap,self.previous,archive,prior or {},list(archive),
+                                     now=self.now,apply=options.get('apply',False))
+
+    def test_timeline_gap_never_turns_into_a_teaser_or_suppresses_the_rank(self):
+        snap,archive = self.batch()
+        row = deepcopy(snap['events'][-1])
+        missing,errors,held,media,blocked = self.review(snap,archive)
+        self.assertEqual((missing,errors,held,media,blocked),([],{},[row['id']],{},[]))
+        self.assertEqual([r['id'] for r in snap['events']],['aihot-event','aihot-item-ok'])
+        self.assertEqual(snap['sync']['selected'],['aihot-item-ok'])
+        self.assertEqual(snap['sync']['primary'],{'aihot-event':'aihot-item-one'})
+        self.assertTrue(cf.retry_later(row,snap,self.now))
+        self.assertFalse(cf.retry_later(row,snap,self.now+timedelta(hours=4)))
+        row['readerSourceVersion'] += '-updated'
+        self.assertFalse(cf.retry_later(row,snap,self.now))
+
+    def test_incomplete_rank_or_empty_timeline_cannot_write_any_picture(self):
+        for sid,expected in [('aihot-item-ok','timeline'),('aihot-item-one','aihot-event')]:
+            snap,archive = self.batch()
+            archive.pop(sid)
+            with patch.object(cf,'localize',return_value={}) as photos:
+                self.assertIn(expected,self.review(snap,archive,apply=True)[0])
+                self.assertEqual(photos.call_count,1)
+                self.assertFalse(photos.call_args.kwargs.get('apply'))
+
+    def test_unapproved_image_holds_entire_article_and_does_not_enter_archive(self):
+        snap,archive = self.batch()
+        url = 'https://unapproved.invalid/photo'
+        r = self.article('held')
+        r['bodyBlocks'].append(dict(kind='image',photo=dict(src=url)))
+        archive[r['id']] = r
+        with patch.object(cf,'localize',side_effect=[{url:'未核对'},{}]) as store:
+            missing,_,held,media,blocked = self.review(snap,archive,apply=True)
+        self.assertEqual((missing,held,blocked),([],[r['id']],[r['id']]))
+        self.assertEqual(media,{url:'未核对'})
+        self.assertNotIn(r['id'],archive)
+        self.assertNotIn(r,store.call_args.args[0])
+
+    def test_failed_revision_never_mixes_a_new_headline_with_previous_copy(self):
+        snap,archive = self.batch()
+        prior = self.article('held')
+        old = dict(self.row('held'),title='前版标题')
+        self.previous['events'].append(old)
+        snap['events'][-1].update(title='未核实新版',readerSourceVersion='new')
+        archive[prior['id']] = prior
+        self.review(snap,archive,{prior['id']:prior})
+        self.assertEqual(snap['events'][-1],old)
+        self.assertNotIn(old['id'],snap['sync']['selected'])
+
+    def test_stale_rank_page_uses_newer_matching_official_data_only(self):
+        current = {'latestAt':'2026-12-15T01:00:00Z'}
+        stale = dict(publicId='test',latestAt='2026-12-15T00:00:00Z')
+        story = dict(current, publicId='test',reports=[dict(id='one',links={'aihot':self.page+'one'})])
+        result = cf.matching_detail('test',current,story,stale,{})
+        self.assertEqual(result['timeline'],story['reports'])
+        self.assertEqual(result['heat'],[])
+        self.assertIsNone(cf.matching_detail('test',current,story,stale,dict(gone=True)))
+        self.assertIsNone(cf.matching_detail('test',current,stale,stale,{}))
+        story['reports'][0]['links']['aihot'] = self.page+'wrong'
+        self.assertIsNone(cf.matching_detail('test',current,story,stale,{}))
+
+    def test_stop_after_non_article_response_but_keep_pending_jobs(self):
+        cache = Mock(now=2, state={},entries={})
+        rows = [self.row(str(n)) for n in range(8)]
+        def empty(path,**kw):
+            cache.entries[path] = dict(lastError='ValueError: AIHOT returned no public item detail',failures=1)
+        cache.fetch.side_effect = empty
+        keys = [r['id'] for r in rows]
+        snap = {'events':rows,'sync':dict(selected=keys,ranked=[])}
+        targets = [(r['id'],r['sourceUrl']) for r in rows]
+        found,pending = cf.readers(cache,snap,targets,keys,45,{})
+        self.assertFalse(found)
+        self.assertEqual(len(pending),len(keys))
+        self.assertEqual(cache.fetch.call_count,1)
+
+    def test_dont_reuse_superseded_failed_expired_or_withdrawn_details(self):
+        row = self.row('one')
+        now = self.now.timestamp()
+        detail = dict(self.article('one'),parserVersion=cf.ITEM_DETAIL_VERSION,detailUrl=row['sourceUrl'])
+        state = dict(verified=now-300,listingVersion=row['readerSourceVersion'],payload=detail)
+        self.assertEqual(cf.reusable_detail(state,row,now),detail)
+        for alteration in [dict(failures=1),dict(gone=True),dict(restricted=True),
+                           dict(verified=now-3690),dict(listingVersion='new')]:
+            self.assertIsNone(cf.reusable_detail({**state,**alteration},row,now))
+        self.assertIsNone(cf.reusable_detail(state,{**row,'sourceUrl':self.page+'other'},now))
+
+    def test_linked_headline_is_not_the_image_credit(self):
+        header = 'A linked heading'
+        item = dict(sourceName=header,byline=header,aihotPage=dict(source=dict(name=header),byline='Desk'),
+                    bodyBlocks=[dict(kind='heading',text=header),dict(kind='image',photo=dict(credit=header)),
+                                dict(kind='image',photo=dict(credit='Real Author'))])
+        cf.restore_publisher(item)
+        self.assertEqual(item['sourceName'],'Desk')
+        self.assertEqual(item['bodyBlocks'][0]['text'],header)
+        self.assertEqual([p['credit'] for p in cf.photos(item)],['Desk','Real Author'])
+
+    def test_review_follows_text_digest_and_does_not_overwrite_the_original(self):
+        with TemporaryDirectory() as tmp,patch.object(cf,'ROOT',Path(tmp)):
+            words = 'The quick brown fox was walking down the street when it saw a passing car.'
+            item = dict(detailUrl=self.page+'one',originalUrl=self.origin+'one',bodyLanguage='original',
+                        bodyBlocks=[dict(kind='paragraph',text=words,inline=[dict(text=words)])])
+            self.assertEqual(cf.reviewed_translation(item),item)
+            path = Path(tmp)/'logs/featured-translation/one.zh.json'
+            decision = cf.read_json(path)
+            self.assertEqual(decision['text'],[words])
+            tr = '敏捷的棕狐走在街上，看见了一辆驶过的汽车。'
+            decision.update(reviewed=True,translation=[tr],translator='测试')
+            cf.atomic_json(path,decision)
+            output = cf.reviewed_translation(item,path.parent)
+            self.assertEqual(output['originalBodyBlocks'],item['bodyBlocks'])
+            self.assertEqual(output['bodyBlocks'][0]['inline'][0]['text'],tr)
+            item['bodyBlocks'][0]['text'] += ' Update.'
+            with self.assertRaisesRegex(ValueError,'版本'):
+                cf.reviewed_translation(item,path.parent)
+
+    def test_tenant_image_requires_matched_article_publisher_and_rights(self):
+        original = 'https://openai.com/index/announcement'
+        page = self.page+'one'
+        row = dict(sourceUrl=page,originalUrl=original,licenseEvidenceUrl=page,
+                   licenseName='AIHOT 站内正文授权',rightsReviewed=True)
+        image = dict(rightsLabel='AIHOT 站内正文配图授权',rightsUrl=page,sourceUrl=original)
+        url = 'https://images.ctfassets.net/kftzwdyauwt9/release/photo.png'
+        self.assertTrue(publisher_image(row,image,url))
+        for bad in [url.replace('kftzwdyauwt9','other'),url.replace('release','%2e%2e'),
+                    url.replace('ctfassets.net','ctfassets.net.example.org')]:
+            self.assertFalse(publisher_image(row,image,bad))
+        self.assertFalse(publisher_image(row,{**image,'rightsUrl':page+'x'},url))
+        self.assertFalse(publisher_image({**row,'originalUrl':'https://example.org/'},image,url))

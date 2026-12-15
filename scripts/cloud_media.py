@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 import re
 
 from edition_quality import image_type
@@ -20,6 +20,39 @@ IMAGE_HOSTS = (
     'static.pib.gov.in', 'techcrunch.com', 'the-decoder.com', 'www.danshapiro.com',
     'danshapiro.com', 'dam.mediacorp.sg', 'images.unsplash.com', 'assets.claude.com', 'openrouter.ai',
 )
+
+# Confirmed against the publisher pages. Shared CDNs are limited to the
+# publisher's tenant and path, and only to paired, attributed AIHOT body media.
+PUBLISHER_IMAGES = {
+    'openai.com': ('/index/', 'images.ctfassets.net', '/kftzwdyauwt9/'),
+    'developers.openai.com': ('/blog/', 'developers.openai.com', '/images/blog/'),
+    'www.apple.com': ('/newsroom/', 'www.apple.com', '/newsroom/images/'),
+    'sakana.ai': ('/', 'sakana.ai', '/assets/'),
+    'www.wiz.io': ('/blog/', 'www.datocms-assets.com', '/75231/'),
+    'modal.com': ('/blog/', 'modal-cdn.com', '/marketing/images/'),
+    'suno.com': ('/blog/', 'cdn.sanity.io', '/images/cl7b1q1i/production/'),
+    'www.microsoft.com': ('/en-us/research/blog/', 'www.microsoft.com',
+                          '/en-us/research/wp-content/uploads/'),
+}
+
+
+def publisher_image(record, photo, url):
+    link = record.get('sourceUrl', '')
+    page = urlsplit(record.get('originalUrl') or '')
+    image = urlsplit(url)
+    rule = PUBLISHER_IMAGES.get(page.netloc)
+    if (not rule or page.scheme != 'https' or image.scheme != 'https'
+            or not re.fullmatch(r'https://aihot\.news/items/[\w-]+', link or '')
+            or not record.get('rightsReviewed') or record.get('licenseName') != 'AIHOT 站内正文授权'
+            or photo.get('rightsLabel') != 'AIHOT 站内正文配图授权'
+            or photo.get('rightsUrl') != link or record.get('licenseEvidenceUrl') != link
+            or photo.get('sourceUrl') != record.get('originalUrl')):
+        return False
+    prefix, host, path = rule
+    decoded = unquote(image.path)
+    return (page.path.startswith(prefix) and image.netloc == host and image.path.startswith(path)
+            and '%' not in decoded and '\\' not in decoded
+            and not {'.', '..'}.intersection(decoded.split('/')))
 
 
 def store_bytes(path: Path, data: bytes):
@@ -73,7 +106,8 @@ def localize(records, public, *, apply=False):
 
     def store(url):
         try:
-            raw, local = payload(url)
+            paired = all(publisher_image(r,p,url) for r,p in refs[url]) if urlsplit(url).hostname not in IMAGE_HOSTS else False
+            raw, local = payload(url, trusted=paired)
             if apply and (not (public/local).is_file() or (public/local).read_bytes() != raw):
                 store_bytes(public/local,raw)
             return url,local,None
