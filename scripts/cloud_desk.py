@@ -16,6 +16,8 @@ from aihot_feed import ItemMarkup, published_detail, aihot_item_path
 from daily_pipeline import fetch_source
 from cloud_media import photos, archived_picture
 from edition_quality import digest, visible_text
+from desk_reads import ArticleReads
+from review_media import private_text, review_copy
 from source_articles import cached, extract, source_author, archive_load
 from workbench_features import (AihotCache, DATA, ROOT, BEIJING, atomic_json, read_json,
                                 moment, plain, url_key, hyperlink, maps)
@@ -78,6 +80,12 @@ def xinhua(section, since, cutoff):
 
 def interleave(groups):
     return [rows[i] for i in range(max(map(len, groups), default=0)) for rows in groups if i < len(rows)]
+
+
+def mix_sources(ai, groups):
+    """Keep AIHOT visible even when many financial feeds arrive at once."""
+    other = interleave(groups)
+    return interleave([ai, other[::3], other[1::3], other[2::3]])
 
 
 def publisher_row(row, raw):
@@ -199,21 +207,24 @@ def current_features(day, data=DATA):
     return {item['id']:item for item in snap.get('events',[]) if item.get('id') in ids}
 
 
-def candidate(source, archive=None):
+def candidate(source, archive=None, *, read=None):
+    read = read or cached
     row = dict(source)
     detail = row.get('detailUrl')
     if detail:
         if not aihot_item_path(detail):
             raise ValueError('需要官方 AIHOT 详情地址')
         prior = (archive or {}).get('aihot-item-'+detail.rsplit('/',1)[-1],{})
-        if prior.get('readerWithdrawn'):
-            raise ValueError('已撤下的条目')
+        if prior.get('readerWithdrawn') or prior.get('sourceLinkOnly'):
+            raise ValueError('已撤下或仅允许来源链接的条目')
         try:
-            data = published_detail(cached(detail))
-        except (ValueError,OSError):
+            data = published_detail(read(detail))
+        except (ValueError,OSError) as error:
+            if getattr(error,'code',None) in ArticleReads.STOP | {404,410}:
+                raise
             data = {}
-        if not data.get('originalUrl') and prior.get('fullTextStatus')=='complete':
-            data = prior
+        # An old, unmatched reader is never evidence that a current article is complete.
+        # Version-bound reuse is handled by featured_document before this function.
         if data.get('originalUrl') and url_key(data['originalUrl']) != url_key(row['url']):
             raise ValueError('AIHOT 原始来源不匹配')
         # The official daily may lack publishedAt. Take the item's <time>
@@ -224,7 +235,7 @@ def candidate(source, archive=None):
         if data.get('originalUrl') and data.get('bodyBlocks') and data.get('bodyLanguage')=='zh':
             if data.get('translationByline') and urlsplit(row['url']).hostname not in ('x.com','twitter.com'):
                 try:
-                    doc = publisher_row(row, cached(row['url']))
+                    doc = publisher_row(row, read(row['url']))
                     doc['translationCandidate'] = data['bodyBlocks']
                     return doc
                 except (OSError,ValueError):
@@ -233,7 +244,7 @@ def candidate(source, archive=None):
                     'byline':(data.get('aihotPage') or {}).get('byline') or data.get('byline') or row['source'],
                     'sourcePage':detail,'guide':data.get('guide'),'reason':data.get('reason'),
                     'upstreamTranslation':data.get('translationByline')}
-    return publisher_row(row, cached(row['url']))
+    return publisher_row(row, read(row['url']))
 
 
 def load_sources(since, cutoff, mode):
@@ -261,13 +272,13 @@ def load_sources(since, cutoff, mode):
             cache.save()
         if cache.network_log:
             status['network'] = cache.network_log
-        groups, audit = [ai],[status]
+        groups, audit = [],[status]
         for job in jobs:
             rows, state = job.result()
             groups.append(rows)
             audit.append({k: state[k] for k in ('id','status','count','reason','error') if k in state})
     # Interleave outlets so a busy source cannot crowd domestic or AI releases out.
-    return interleave(groups), audit
+    return mix_sources(ai,groups), audit
 
 
 def previous_urls(day, mode, data=DATA):
@@ -339,13 +350,14 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             continue
         included.setdefault(url_key(url),row)
     archive = archive_load() if any(s.get('detailUrl') for s in included.values()) else {}
+    reads = ArticleReads(batch.get('readStops') if extend else None)
 
     def prepare(row):
         try:
             doc = featured_document(row,approved,archive) if approved else None
             if not doc and from_featured:
                 raise ValueError('没有同版本、授权、精确时刻和完整图文的精选稿')
-            doc = doc or candidate(row, archive)
+            doc = doc or candidate(row, archive, read=reads.read)
             at = moment(doc.get('published'))
             if not at or not since <= at <= cutoff or not doc.get('exact_time'):
                 raise ValueError('原文时刻不明或超出窗口')
@@ -380,18 +392,27 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
               'remainingDigest':digest(remaining)}
     if from_featured:
         packet['fromFeatured'] = True
+    if reads.stopped:
+        packet['readStops'] = dict(sorted(reads.stopped.items()))
     atomic_json(folder/'remaining.json',dict(batch=digest(packet), prior=prior_hash, rows=remaining),mode=0o600)
     atomic_json(folder/'batch.json',packet,mode=0o600)
+    fresh = [r for r in results[len(carried):] if 'id' in r]
+    stats = dict(batch=digest(packet),**reads.receipt(),candidates=len(fresh),
+                 reused=sum(bool(r.get('reused')) for r in fresh),
+                 remaining=len(remaining),carried=len(carried))
+    atomic_json(folder/'reads.json', stats, mode=0o600)
     folder.mkdir(parents=True, exist_ok=True)
     lines = [f"{r['id']} {r['time'][5:16]} {plain(r['source'])} {r['length']}字 "
              f"{r['pictures']}图{'+' if r['preview'] else ''} {plain(r['title'])}" for r in usable]
     start = sum('id' in r for r in carried)
-    (folder/'shortlist.txt').write_text('\n'.join(lines),encoding='utf-8')
-    (folder/'shortlist-new.txt').write_text('\n'.join(lines[start:]),encoding='utf-8')
+    private_text(folder/'shortlist.txt','\n'.join(lines))
+    private_text(folder/'shortlist-new.txt','\n'.join(lines[start:]))
     reuse = [line for line,doc in zip(lines,usable) if doc.get('reused')]
-    (folder/'shortlist-featured.txt').write_text('\n'.join(reuse),encoding='utf-8')
+    private_text(folder/'shortlist-featured.txt','\n'.join(reuse))
     if reuse:
         print(f'复用已核验的同日精选 {len(reuse)} 篇，无需再取正文及原图')
+    print(f"本轮远程取文 {stats['remote']} 次，命中本地原稿 {stats['cacheHits']} 次，"
+          f"跳过受限来源 {stats['skipped']} 次。")
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
           f"{packet['unread']} 条未读。{folder}/shortlist{'-new' if extend else ''}.txt")
     if mode=='daily' and ((not from_featured and len(usable)<10) or not audit[0].get('generatedAt')):
@@ -425,6 +446,9 @@ def scaffold(folder, day, selected, *, inspect_media=False):
         stories.append(item)
     from review_media import prepare_notes
     notes = prepare_notes(stories,docs,inspect_media=inspect_media)
+    for note,doc in zip(notes,docs):
+        note['copy'] = 'review-text/'+note['id']+'.txt'
+        private_text(folder/note['copy'], review_copy(doc))
     atomic_json(folder/'review-notes.json',notes,mode=0o600)
     output = folder/'review-template.json'
     review = {'date':day,'amend':False,'stories':stories}

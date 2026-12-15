@@ -125,7 +125,7 @@ class HarvesterTests(unittest.TestCase):
         audit = [{'id':'aihot-daily','generatedAt':cutoff.isoformat()}]
         with TemporaryDirectory() as tmp, patch.object(cloud_desk,'load_sources',return_value=(rows,audit)) as load, \
                 patch.object(cloud_desk,'previous_urls',return_value=set()) as prior, \
-                patch.object(cloud_desk,'candidate',side_effect=lambda row,_:dict(row)) as read:
+                patch.object(cloud_desk,'candidate',side_effect=lambda row,_,**kw:dict(row)) as read:
             folder = Path(tmp)/'2026-12-14/daily'
             first = cloud_desk.collect(cutoff,work=Path(tmp))
             self.assertEqual((len(first['candidates']),first['unread']),(27,76))
@@ -172,7 +172,7 @@ class HarvesterTests(unittest.TestCase):
                      published=(cutoff+timedelta(seconds=i)).isoformat()) for i in (-1,0,1)]
         with TemporaryDirectory() as tmp, patch.object(cloud_desk,'load_sources',return_value=(rows,[{}])), \
                 patch.object(cloud_desk,'previous_urls',return_value=set()), \
-                patch.object(cloud_desk,'candidate',side_effect=lambda row,_:dict(row)):
+                patch.object(cloud_desk,'candidate',side_effect=lambda row,_,**kw:dict(row)):
             packet = cloud_desk.collect(cutoff,'intraday',work=Path(tmp))
             self.assertEqual(len(packet['candidates']),2)
             self.assertEqual(len(packet['failed']),1)

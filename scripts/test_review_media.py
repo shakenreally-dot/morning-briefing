@@ -177,7 +177,7 @@ class DeskNotesTests(unittest.TestCase):
                      blocks=[{'kind':'paragraph','text':'新闻全文'*90}]) for i in (-61201,-61200,0,1)]
         with patch.object(cloud_desk,'load_sources',return_value=(rows,[{}])), \
                 patch.object(cloud_desk,'previous_urls',return_value=set()), \
-                patch.object(cloud_desk,'candidate',side_effect=lambda row,_:dict(row)):
+                patch.object(cloud_desk,'candidate',side_effect=lambda row,_,**kw:dict(row)):
             packet = cloud_desk.collect(cutoff,'intraday',work=self.folder)
             self.assertEqual([v['title'] for v in packet['candidates']],['-61200','0'])
             self.assertEqual(packet['since'],'2026-12-14T00:00:00+08:00')
