@@ -45,10 +45,19 @@ function isAllowedVideoEmbedHost(url: string): boolean {
   }
 }
 
-function isDirectVideoUrl(url: string): boolean {
+export function isDirectVideoUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
-    if (parsed.protocol !== 'https:') return false;
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return false;
+    // AIHOT publishes some original clips through its own signed media
+    // endpoint. Keep that URL intact and only use the path to identify MP4.
+    if (parsed.origin === 'https://aihot.news' && parsed.pathname === '/api/img-proxy') {
+      const sources = parsed.searchParams.getAll('u');
+      if (sources.length !== 1) return false;
+      const media = new URL(sources[0]);
+      return media.origin === 'https://video.twimg.com' && !media.username && !media.password &&
+        /^\/(?:amplify_video|ext_tw_video|tweet_video)\/[\w./-]+\.mp4$/i.test(media.pathname);
+    }
     return /\.(?:mp4|webm|mov|m4v|ogv)$/i.test(parsed.pathname);
   } catch {
     return false;
@@ -237,7 +246,7 @@ function VideoBlock({
         <video
           className="aihot-video-player"
           controls
-          preload="metadata"
+          preload={safeVideoUrl.startsWith('https://aihot.news/api/img-proxy?') ? 'none' : 'metadata'}
           playsInline
           autoPlay={false}
           poster={!posterFailed ? safePoster : undefined}

@@ -14,7 +14,7 @@ from urllib.parse import urljoin, urlsplit
 from aihot_daily_source import dated_report
 from aihot_feed import ItemMarkup, published_detail, aihot_item_path
 from daily_pipeline import fetch_source
-from cloud_media import photos
+from cloud_media import photos, archived_picture
 from edition_quality import digest, visible_text
 from source_articles import cached, extract, source_author, archive_load
 from workbench_features import (AihotCache, DATA, ROOT, BEIJING, atomic_json, read_json,
@@ -156,6 +156,49 @@ def article_and_gallery(detail):
     return [*before,*main,*after]
 
 
+def featured_document(row, approved, archive, public=None):
+    """Same dated AIHOT item, same source URL and exact revision, never just a matching headline."""
+    from cloud_features import ready
+    detail = row.get('detailUrl')
+    if not detail or row.get('source_id') != 'aihot-daily' or not aihot_item_path(detail):
+        return None
+    sid = 'aihot-item-'+detail.rsplit('/',1)[-1]
+    card = approved.get(sid,{})
+    article = archive.get(sid,{})
+    if (not card.get('readerSourceVersion') or not ready(card,article)
+            or article.get('id') != sid or article.get('sourceUrl') != detail
+            or not article.get('rightsReviewed') or article.get('licenseEvidenceUrl') != detail
+            or article.get('licenseName') != 'AIHOT 站内正文授权'
+            or not article.get('sourceName') or article.get('originalBodyBlocks')
+            or url_key(article['originalUrl']) != url_key(row['url'])):
+        return None
+    # Date-only sources may be displayed as dates in the feed, but must not
+    # become midnight timestamps for the morning paper.
+    page = article.get('aihotPage') or {}
+    at = moment(page.get('publishedAt'))
+    if (not at or (moment(row.get('published')) and at != moment(row['published']))
+            or (moment(card.get('publishedAt')) and at!=moment(card['publishedAt']))):
+        return None
+    blocks = article_and_gallery(article)
+    for photo in photos(blocks):
+        archived_picture(photo,photo.get('imageUrl') or photo.get('url'),article['originalUrl'],public)
+    return dict(row,blocks=blocks,published=at.isoformat(),exact_time=True,source=article['sourceName'],
+                byline=page.get('byline') or article.get('byline') or article['sourceName'],
+                sourcePage=detail,guide=article.get('guide'),reason=article.get('reason'),
+                upstreamTranslation=article.get('translationByline'),
+                verifiedFeature=dict(id=sid,version=card['readerSourceVersion']))
+
+
+def current_features(day, data=DATA):
+    snap = read_json(data/'workbench/features.json',{}) or {}
+    sync = snap.get('sync') or {}
+    checked = moment(sync.get('checkedAt'))
+    if not checked or checked.astimezone(BEIJING).date()!=day:
+        return {}
+    ids = set(sync.get('selected') or [])
+    return {item['id']:item for item in snap.get('events',[]) if item.get('id') in ids}
+
+
 def candidate(source, archive=None):
     row = dict(source)
     detail = row.get('detailUrl')
@@ -242,14 +285,34 @@ def previous_urls(day, mode, data=DATA):
     return result
 
 
-def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK, extend=False):
+def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK, extend=False,
+            from_featured=False):
     day = cutoff.date()
     since = datetime.combine(day if mode == 'intraday' else day - timedelta(days=1),time.min,BEIJING)
-    folder = work/day.isoformat()/mode
+    folder = (work/'reuse' if from_featured else work)/day.isoformat()/mode
     prior = previous_urls(day,mode)
+    approved = current_features(day) if mode=='daily' else {}
+    if from_featured:
+        if mode!='daily' or extend or extra is not None:
+            raise ValueError('仅支持为当天已发布的合刊增补精选')
+        old = read_json(DATA/'issues'/(day.isoformat()+'.json'),{}) or {}
+        if not old.get('events') or not approved or old.get('date')!=day.isoformat():
+            raise ValueError('缺少同日精选或当期晨报，先核对正式版本')
+        prior.update(url_key(e['authority']['url']) for e in old['events'])
     prior_hash = digest(sorted(prior))
     carried = []
-    if extend:
+    if from_featured:
+        from check_publication import PublicationFeatureCache
+        cache = PublicationFeatureCache(work/'aihot.json')
+        cache.retry_delays = (1,3)
+        try:
+            rows, state = aihot_rows(cache,day,cutoff)
+            if cache.incomplete():
+                raise ValueError('当日 AIHOT 日报未能重新核实')
+        finally:
+            cache.save()
+        audit = [state,*[row for row in old.get('sources',[]) if row.get('id')!='aihot-daily']]
+    elif extend:
         batch = read_json(folder/'batch.json',{}) or {}
         rest = read_json(folder/'remaining.json',{}) or {}
         if (extra is not None or rest.get('batch') != digest(batch) or rest.get('prior') != prior_hash
@@ -279,7 +342,10 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
 
     def prepare(row):
         try:
-            doc = candidate(row, archive)
+            doc = featured_document(row,approved,archive) if approved else None
+            if not doc and from_featured:
+                raise ValueError('没有同版本、授权、精确时刻和完整图文的精选稿')
+            doc = doc or candidate(row, archive)
             at = moment(doc.get('published'))
             if not at or not since <= at <= cutoff or not doc.get('exact_time'):
                 raise ValueError('原文时刻不明或超出窗口')
@@ -292,7 +358,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             atomic_json(folder/'sources'/(sid+'.json'),doc,mode=0o600)
             return dict(id=sid, title=doc['title'], source=doc['source'], time=doc['published'],
                         length=len(text), pictures=sum(1 for _ in photos(doc['blocks'])),
-                        preview=bool(doc.get('preview')), lead=plain(text)[:116])
+                        preview=bool(doc.get('preview')), lead=plain(text)[:116],
+                        reused=bool(doc.get('verifiedFeature')),channel=doc.get('source_id',''))
         except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as err:
             return {'url':row['url'],'error':str(err)[:120]}
     results = list(carried)
@@ -311,6 +378,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
               'mode':mode, 'sources':audit, 'candidates':usable,
               'failed':[r for r in results if 'error' in r], 'unread':len(remaining),
               'remainingDigest':digest(remaining)}
+    if from_featured:
+        packet['fromFeatured'] = True
     atomic_json(folder/'remaining.json',dict(batch=digest(packet), prior=prior_hash, rows=remaining),mode=0o600)
     atomic_json(folder/'batch.json',packet,mode=0o600)
     folder.mkdir(parents=True, exist_ok=True)
@@ -319,9 +388,13 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     start = sum('id' in r for r in carried)
     (folder/'shortlist.txt').write_text('\n'.join(lines),encoding='utf-8')
     (folder/'shortlist-new.txt').write_text('\n'.join(lines[start:]),encoding='utf-8')
+    reuse = [line for line,doc in zip(lines,usable) if doc.get('reused')]
+    (folder/'shortlist-featured.txt').write_text('\n'.join(reuse),encoding='utf-8')
+    if reuse:
+        print(f'复用已核验的同日精选 {len(reuse)} 篇，无需再取正文及原图')
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
           f"{packet['unread']} 条未读。{folder}/shortlist{'-new' if extend else ''}.txt")
-    if mode=='daily' and (len(usable)<10 or not audit[0].get('generatedAt')):
+    if mode=='daily' and ((not from_featured and len(usable)<10) or not audit[0].get('generatedAt')):
         raise ValueError("候选不足或 AIHOT 日报未就绪，查看 batch.json 补采，保留上一版")
     return packet
 
@@ -354,7 +427,10 @@ def scaffold(folder, day, selected, *, inspect_media=False):
     notes = prepare_notes(stories,docs,inspect_media=inspect_media)
     atomic_json(folder/'review-notes.json',notes,mode=0o600)
     output = folder/'review-template.json'
-    atomic_json(output,{'date':day,'amend':False,'stories':stories},mode=0o600)
+    review = {'date':day,'amend':False,'stories':stories}
+    if batch.get('fromFeatured'):
+        review.update(amend=True,fromFeatured=True)
+    atomic_json(output,review,mode=0o600)
     return output
 
 
@@ -365,6 +441,7 @@ def main():
     cli.add_argument('--cutoff', type=datetime.fromisoformat)
     cli.add_argument('--limit',type=int,default=DEFAULT_LIMIT)
     cli.add_argument('--extend',action='store_true',help='从本轮未读稿续采到 --limit，不重读前一批')
+    cli.add_argument('--from-featured',action='store_true',help='用同日精选的已核全文及图片补刊，保留常规采集批次')
     cli.add_argument('--ids',nargs='+',help='Shortlisted document IDs for the review template')
     cli.add_argument('--extra',type=Path,help='Reviewed source URLs and metadata as a JSON array')
     cli.add_argument('--pages',type=Path,help='Public AIHOT article HTML saved by the editor')
@@ -372,6 +449,8 @@ def main():
     cli.add_argument('--watch-feed', action='store_true',help='Compare live hot and selected lists during the check')
     cli.add_argument('--prepare-media',action='store_true',help='在审稿模板生成时读取入选图像尺寸并缓存原图')
     args = cli.parse_args()
+    if args.from_featured and (args.mode not in ('daily','template') or args.extra or args.extend):
+        cli.error('--from-featured 仅供 daily 与 template 单独使用')
     if args.extend and (args.mode not in ('daily','intraday') or args.extra):
         cli.error('--extend 仅供 daily 或 intraday 在同批次续采，不能与 --extra 同用')
     if args.prepare_media and args.mode != 'template':
@@ -386,7 +465,8 @@ def main():
         if not args.ids:
             cli.error('请通过 --ids 指定短名单中的稿件编号')
         day = cutoff.date().isoformat()
-        print(scaffold(WORK/day/'daily',day,args.ids,inspect_media=args.prepare_media))
+        root = WORK/'reuse' if args.from_featured else WORK
+        print(scaffold(root/day/'daily',day,args.ids,inspect_media=args.prepare_media))
     elif args.mode == 'featured':
         from cloud_features import sync
         sync(apply=args.apply, limit=min(70,args.limit),pages=args.pages)
@@ -402,7 +482,7 @@ def main():
                 raise SystemExit(2)
     else:
         collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None,
-                extend=args.extend)
+                extend=args.extend,from_featured=args.from_featured)
 
 
 if __name__ == '__main__':

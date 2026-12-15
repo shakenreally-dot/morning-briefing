@@ -9,7 +9,15 @@ test('source photos are credited, deduplicated and accessible before the full bo
   const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
     const { articlePictures } = await server.ssrLoadModule('/src/components/ReaderPhotos.tsx');
-    const { AihotPageReader } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');
+    const { AihotPageReader, isDirectVideoUrl } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');
+    const media = 'https://aihot.news/api/img-proxy?u='+
+      encodeURIComponent('https://video.twimg.com/amplify_video/112233/vid/movie.mp4?tag=1');
+    assert.equal(isDirectVideoUrl(media),true);
+    assert.equal(isDirectVideoUrl('https://www.news.cn/source.mp4'),true);
+    for (const bad of [media+'&u=another',media.replace('video.twimg.com','example.org'),
+      media.replace('aihot.news','aihot.news.invalid'),media.replace('movie.mp4','movie.html')]) {
+      assert.equal(isDirectVideoUrl(bad),false);
+    }
     const image = id => ({ src:'./media/news/' + id + '.jpg', credit:'发布者', sourceUrl:'https://example.org/report' });
     const block = (pic) => ({ kind:'image', photo:pic });
     const para = text => ({ kind:'paragraph', text });

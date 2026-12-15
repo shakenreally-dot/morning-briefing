@@ -1,4 +1,6 @@
 from datetime import datetime, timedelta
+from copy import deepcopy
+from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -6,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import cloud_desk
+from cloud_media import archived_picture
 from edition_quality import digest
 from review_media import image_size, prepare_notes
 from workbench_features import BEIJING, DATA, read_json
@@ -21,6 +24,73 @@ class DeskNotesTests(unittest.TestCase):
         self.lead = next(x for x in issue['events'] if x['id']==issue['frontPageIds'][0])
         self.photo = self.lead['media']
         self.raw = (DATA.parent/self.photo['src']).read_bytes()
+
+    def feature(self):
+        url = self.photo['sourceUrl']
+        detail = 'https://aihot.news/items/test'
+        at = '2026-12-14T08:00:00+08:00'
+        sid = 'aihot-item-test'
+        source = dict(url=url,detailUrl=detail,source_id='aihot-daily')
+        card = dict(id=sid,sourceUrl=detail,originalUrl=url,readerSourceVersion='valid')
+        article = dict(card,bodyLanguage='zh',bodyBlocks=[dict(kind='paragraph',text='原文'*120),
+                       dict(kind='image',photo=self.photo)],fullTextStatus='complete',
+                       licenseName='AIHOT 站内正文授权',licenseEvidenceUrl=detail,
+                       rightsReviewed=True,sourceName='出版方',aihotPage=dict(publishedAt=at))
+        return source,{sid:card},{sid:article}
+
+    def test_only_precisely_dated_current_approved_sources_can_be_reused(self):
+        source,cards,archive = self.feature()
+        result = cloud_desk.featured_document(source,cards,archive)
+        self.assertEqual(result['sourcePage'],source['detailUrl'])
+        self.assertEqual(result['byline'],'出版方')
+        for change in [dict(rightsReviewed=False),dict(readerSourceVersion='outdated'),dict(sourceLinkOnly=True),
+                       dict(readerWithdrawn=True),dict(aihotPage=dict(publishedAt='2026-12-14')),
+                       dict(originalUrl='https://example.org/other'),dict(bodyLanguage='original')]:
+            changed = deepcopy(archive)
+            changed['aihot-item-test'].update(change)
+            self.assertIsNone(cloud_desk.featured_document(source,cards,changed))
+        self.assertIsNone(cloud_desk.featured_document(source,{},archive))
+
+    def test_reuse_never_refetches_media_and_rejects_corrupted_files(self):
+        source,cards,archive = self.feature()
+        doc = dict(cloud_desk.featured_document(source,cards,archive),published='2026-12-14T08:00:00+08:00')
+        item = dict(id='test',pictures=[{}])
+        with patch('cloud_media.payload',side_effect=AssertionError('no image request')):
+            notes = prepare_notes([item],[doc],inspect_media=True)
+        self.assertEqual(notes[0]['images'][0]['archive'],self.photo['src'])
+        self.assertEqual(item['pictures'][0]['width'],self.photo['width'])
+        self.assertEqual(sha256(self.raw).hexdigest()[:24],Path(self.photo['src']).stem)
+        with self.assertRaisesRegex(ValueError,'发布方'):
+            archived_picture(self.photo,self.photo['imageUrl'],'https://example.org/other')
+        other = './media/news/another.'+self.photo['src'].split('.')[-1]
+        target = self.folder/other
+        target.parent.mkdir(parents=True)
+        target.write_bytes(self.raw)
+        with self.assertRaisesRegex(ValueError,'内容'):
+            archived_picture({**self.photo,'src':other},self.photo['imageUrl'],source['url'],self.folder)
+
+    def test_supplement_cannot_reset_the_main_batch_or_reprocess_existing_stories(self):
+        source,cards,archive = self.feature()
+        source['title'] = '当前日报'
+        cutoff = datetime(2026,12,14,11,tzinfo=BEIJING)
+        state = dict(id='aihot-daily',generatedAt=cutoff.isoformat())
+        existing = {'date':self.day,'events':[{'authority':{'url':'https://example.org/already'}}]}
+        folder = self.folder/self.day/'daily'
+        folder.mkdir(parents=True)
+        (folder/'batch.json').write_text('untouched')
+        with patch.object(cloud_desk,'read_json',return_value=existing), \
+                patch.object(cloud_desk,'current_features',return_value=cards), \
+                patch.object(cloud_desk,'previous_urls',return_value=set()), \
+                patch.object(cloud_desk,'aihot_rows',return_value=([source,dict(url='https://example.org/already')],state)), \
+                patch.object(cloud_desk,'archive_load',return_value=archive), \
+                patch.object(cloud_desk,'candidate',side_effect=AssertionError('must not request the article')), \
+                patch.object(cloud_desk,'load_sources',side_effect=AssertionError('must not refresh the full desk')):
+            result = cloud_desk.collect(cutoff,work=self.folder,from_featured=True)
+        self.assertEqual((folder/'batch.json').read_text(),'untouched')
+        self.assertTrue(result['fromFeatured'])
+        self.assertEqual(len(result['candidates']),1)
+        self.assertTrue(result['candidates'][0]['reused'])
+        self.assertFalse(result['failed'])
 
     def test_native_size_and_invalid_files(self):
         self.assertEqual(image_size(self.raw),(self.photo['width'],self.photo['height']))

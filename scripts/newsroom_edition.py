@@ -11,8 +11,8 @@ from shutil import copyfile
 import re
 
 
-from cloud_desk import WORK, key
-from cloud_media import payload, photos
+from cloud_desk import WORK, key, current_features, featured_document
+from cloud_media import payload, photos, archived_picture
 from daily_reading import write_json, good_url
 from edition_quality import check_edition_payload, digest, visible_text, verify_article, image_file
 from editorial_archive import check_edition, rank_reviewed_edition
@@ -29,10 +29,10 @@ def from_packet(edition, packet):
     return dict(edition, events=ranked, frontPageIds=front_page_ids(ranked), storyCount=len(ranked))
 
 
-def picture(url, origin, info, public):
+def picture(url, origin, info, public, *, archived=None):
     if not good_url(url) or not url.startswith('https://') or not info['caption'] or not info['credit']:
         raise ValueError('来源图片未核实')
-    raw,local = payload(url,trusted=True)
+    raw,local = archived_picture(archived,url,origin) if archived else payload(url,trusted=True)
     if not info.get('locator') or any(type(info.get(k))!=int or info[k]<1 for k in ('width','height')):
         raise ValueError('需核对图像尺寸和原文位置')
     from review_media import image_size
@@ -80,8 +80,11 @@ def prepare(entry, doc, day, prior, public):
     if doc.get('detailUrl'):
         refs.setdefault(url_key(doc['detailUrl']),dict(label='AIHOT',url=doc['detailUrl'],angle='当日条目'))
     section = entry['section']
+    region = entry.get('region',doc['region'])
+    if region != doc['region'] and region not in ('国内','海外'):
+        raise ValueError('请核对稿件所属地区')
     story = dict(id=sid,eventId=old.get('eventId',sid),title=entry['title'],summary=entry['summary'],
-                 summaryEdited=True,topic=entry.get('topic',doc['topic']),section=section,region=doc['region'],
+                 summaryEdited=True,topic=entry.get('topic',doc['topic']),section=section,region=region,
                  role=doc.get('role','报道'),published=stamp,exact_time=True,priority=0,
                  newsJudgment={'kind':'news','required':False},authority=ref,primarySourceUrl=link,
                  sources=list(refs.values()),timeline=old.get('timeline',[]),relatedEvents=old.get('relatedEvents',[]),
@@ -111,7 +114,8 @@ def prepare(entry, doc, day, prior, public):
         raise ValueError(f'{sid} 译文不得丢失、移动或替换段落内的图片')
     covers = []
     for src,rendered,info in zip(images,translated_images,photo_info):
-        photo = picture(src.get('imageUrl') or src.get('url') or src.get('src'),link,info,public)
+        photo = picture(src.get('imageUrl') or src.get('url') or src.get('src'),link,info,public,
+                        archived=src if doc.get('verifiedFeature') else None)
         for node in (src,rendered):
             node.clear()
             node.update(photo)
@@ -151,8 +155,14 @@ def prepare(entry, doc, day, prior, public):
 
 def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
     day = date.fromisoformat(decisions['date']).isoformat()
+    if decisions.get('fromFeatured') is True:
+        if decisions.get('amend') is not True:
+            raise ValueError('精选补刊不可覆盖当期原有稿件')
+        work = work/'reuse'
     folder = work/day/'daily'
     batch = read_json(folder/'batch.json')
+    if bool((batch or {}).get('fromFeatured')) != bool(decisions.get('fromFeatured')):
+        raise ValueError('补刊批次不一致')
     if (not batch or batch['date'] != day or not any(s.get('id')=='aihot-daily' and s.get('generatedAt')
                                                      for s in batch['sources'])):
         raise ValueError('缺少同日 AIHOT 日报回执')
@@ -167,6 +177,8 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
     if day < max(dates):
         raise ValueError('只允许编订当期或更新刊期')
     old = read_json(data/'issues'/f'{day}.json',{}) or {}
+    if batch.get('fromFeatured') and not old.get('events'):
+        raise ValueError('没有可补充的既有晨报')
     prior = {s['id']:s for s in old.get('events',[])}
     if old and datetime.fromisoformat(batch['cutoff']) < datetime.fromisoformat(old['cutoff']):
         raise ValueError('不可用较早的候选批次覆盖已发布版本')
@@ -221,10 +233,23 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
     if not decisions.get('stories'):
         raise ValueError('没有待编审的新增或替换新闻，无须重新发布')
     valid_ids = {s['id'] for s in batch['candidates']}
+    approved = archive = None
     for item in decisions['stories']:
         if item['id'] not in valid_ids or not re.fullmatch('[a-f0-9]{16}',item['id']):
             raise ValueError('非本轮候选')
         doc = read_json(folder/'sources'/(item['id']+'.json'))
+        if doc.get('verifiedFeature') or batch.get('fromFeatured'):
+            if approved is None:
+                approved = current_features(date.fromisoformat(day),data)
+                archive = archive_load(data.parent.parent/'data/source-articles.json.gz')
+            actual = featured_document(doc,approved,archive,data.parent)
+            if (not actual or actual.get('verifiedFeature')!=doc.get('verifiedFeature')
+                    or digest(actual['blocks'])!=digest(doc.get('blocks'))
+                    or any(actual.get(k)!=doc.get(k) for k in
+                           ('sourcePage','byline','source','upstreamTranslation'))):
+                raise ValueError('精选稿的正文、版本或署名已变化，请重新复核')
+            if batch.get('fromFeatured') and (item.get('replace') or item['id'] in prior):
+                raise ValueError('精选补刊只可新增稿件')
         if (key(doc['url']) != item['id'] or not doc.get('exact_time') or
                 not datetime.fromisoformat(batch['since']) <= datetime.fromisoformat(doc['published']) <= datetime.fromisoformat(batch['cutoff'])):
             raise ValueError('来源链接或发表时间与采集窗口不符')
