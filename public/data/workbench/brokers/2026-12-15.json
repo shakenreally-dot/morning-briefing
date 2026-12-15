@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-15",
+  "updatedAt": "2026-12-15T09:26:54+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "judgment": "中信证券认为，GPT-6.3 Astra 有望缩短机器人从方案设计到仿真验证的周期，但双臂重复作业和现场部署效果仍待验证。",
+      "reason": "该机构认为，原生音视频理解和持续推理主要改善了机器人识别环境、推理任务的能力。",
+      "publishedAt": "2026-12-15T08:05+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2562089",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：GPT-6.3 Astra升级音视频感知，推动机器人研发与验证提速",
+      "sourceSection": "GPT-6.3 Astra升级音视频感知，推动机器人研发与验证提速",
+      "judgmentLocator": "缩短从方案设计到仿真验证的周期",
+      "reasonLocator": "环境理解和任务推理能力",
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "judgment": "中信建投认为，中资券商国际化进入投入资本与积累业务能力并行的阶段，长期竞争不能只靠增资和设点。",
+      "reason": "该机构指出，中资券商熟悉中资客户和中国资产，但海外客户拓展、多资产做市和复合型人才仍有短板。",
+      "publishedAt": "2026-12-15",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850641814140/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会纪要",
+      "sourceSection": "晨会纪要",
+      "judgmentLocator": "资本扩张与能力积累并重",
+      "reasonLocator": "短板在海外客户",
+      "wechatAccount": "中信建投证券研究",
+      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+    },
+    {
+      "name": "华泰证券",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "国泰海通证券研究",
+      "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
+    }
+  ]
+}

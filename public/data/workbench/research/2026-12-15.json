@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-15",
+  "events": [
+    {
+      "id": "448c9b165511ae2b",
+      "title": "摩根士丹利：中国电动车估值更看重利润与现金流",
+      "topic": "研报",
+      "region": "海外",
+      "role": "媒体转述",
+      "published": "2026-12-14T16:27+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 6.0,
+      "importance": 3,
+      "summary": "摩根士丹利认为，市场评价中国电动车企业的重点正在从交付规模转向利润率、现金流和新的增长来源。该机构据路演和企业调研指出，单靠刷新交付纪录已较难刺激股价，市场对增长能否变成利润和现金流提出了更高要求。",
+      "authority": {
+        "label": "智通财经",
+        "url": "https://www.zhitongcaijing.com/content/detail/1537331.html",
+        "keyword": "单纯交付量对股价的推动力减弱"
+      },
+      "timeline": [],
+      "section": "A3",
+      "newsJudgment": {
+        "kind": "research",
+        "impact": 1,
+        "reason": "机构研究稿归入股市页。",
+        "required": false
+      },
+      "researchMeta": {
+        "kind": "us_on_cn",
+        "institution": "摩根士丹利",
+        "targetEconomy": "中国经济",
+        "sourceType": "媒体援引"
+      },
+      "research": {
+        "judgment": "摩根士丹利认为，市场评价中国电动车企业的重点正在从交付规模转向利润率、现金流和新的增长来源。",
+        "reasons": [
+          "该机构据路演和企业调研指出，单靠刷新交付纪录已较难刺激股价，市场对增长能否变成利润和现金流提出了更高要求。"
+        ],
+        "evidenceType": "媒体转述",
+        "evidenceUrl": "https://www.zhitongcaijing.com/content/detail/1537331.html",
+        "evidenceLocator": "单纯交付量对股价的推动力减弱",
+        "reasonLocators": [
+          "交付纪录对股价的刺激作用递减"
+        ]
+      }
+    }
+  ],
+  "pendingReview": 0,
+  "matchedSources": 1
+}
