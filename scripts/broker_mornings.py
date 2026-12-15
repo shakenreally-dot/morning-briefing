@@ -54,7 +54,7 @@ MEDIA = {
 }
 MEDIA_PATHS = {
     "www.cls.cn": re.compile(r"/detail/\d+$"),
-    "www.yicai.com": re.compile(r"/news/\d+\.html$"),
+    "www.yicai.com": re.compile(r"/(?:news|brief)/\d+\.html$"),
     "www.zhitongcaijing.com": re.compile(r"/content/detail/\d+\.html$"),
     "stock.stockstar.com": re.compile(r"/IG\d+\.shtml$"),
     "4g.stockstar.com": re.compile(r"/detail/IG\d+$"),
@@ -288,6 +288,23 @@ def sina_excerpt(url, html, target, as_of, expected):
     return [MeetingExcerpt(name, target, stamp, title, text, "新浪财经研报库", url, "公开刊载", title, True)]
 
 
+def yicai_brief(html):
+    """The 24h item has its own visible byline. Do not read the meta summary or the AI widget."""
+    day = re.search(r"<h1\b[^>]*>\s*(20\d\d/\d\d/\d\d)\s*</h1>", html, re.I)
+    if not day:
+        return None, ""
+    entry = re.search(
+        r"<p\b[^>]*>\s*<span>\s*(\d\d:\d\d)\s*</span>\s*【券商晨会观点速递】\s*((?:(?!</p>).)+)</p>",
+        html[day.end():], re.S | re.I)
+    if not entry or RESTRICTED.search(entry[2]):
+        return None, ""
+    try:
+        stamp = datetime.strptime(f"{day[1]} {entry[1]}", "%Y/%m/%d %H:%M").replace(tzinfo=SHANGHAI)
+    except ValueError:
+        return None, ""
+    return stamp, "<p>" + entry[2] + "</p>"
+
+
 def load_excerpts(url, target, as_of, expected=None, *, page=None):
     source, html = page if page is not None else read_page(url)
     if not allowed_host(source):
@@ -300,9 +317,14 @@ def load_excerpts(url, target, as_of, expected=None, *, page=None):
     if article.get("isFree") is False:
         return []
     title = article.get("title") or document.meta.get("og:title") or next((line for tag, _, line in document.headings if tag == "h1" and line), "")
+    is_brief = host == "www.yicai.com" and urlsplit(source).path.startswith("/brief/")
+    if is_brief:
+        stamp, brief_body = yicai_brief(html)
+        title = "券商晨会观点速递" if stamp else ""
+    else:
+        stamp = publication_time(host, html, document, article)
     if not MEETING.search(title):
         return []
-    stamp = publication_time(host, html, document, article)
     if not stamp or stamp.date() != target or stamp > as_of:
         return []
     if host in MEDIA:
@@ -312,10 +334,14 @@ def load_excerpts(url, target, as_of, expected=None, *, page=None):
         if host.endswith("stockstar.com") and "智通财经" not in html:
             return []
         if host == "www.yicai.com":
-            body = re.search(r"""<div\b[^>]*\bid=["']multi-text["'][^>]*>(.*?)</div>""", html, re.S | re.I)
-            if not body or title.strip() != "券商晨会观点速递" or RESTRICTED.search(body[1]):
+            if is_brief:
+                content = brief_body
+            else:
+                body = re.search(r"""<div\b[^>]*\bid=["']multi-text["'][^>]*>(.*?)</div>""", html, re.S | re.I)
+                content = body[1] if body else ""
+            if not content or title.strip() != "券商晨会观点速递" or RESTRICTED.search(content):
                 return []
-            blocks = MeetingMarkup(re.sub(r"<br\s*/?>", "</p><p>", body[1], flags=re.I)).blocks
+            blocks = MeetingMarkup(re.sub(r"<br\s*/?>", "</p><p>", content, flags=re.I)).blocks
         else:
             blocks = MeetingMarkup(article["content"]).blocks if article.get("content") else document.blocks
         sections = named_sections(blocks)
@@ -362,6 +388,35 @@ def sina_mornings(source, html, target):
     return found
 
 
+def next_sina_page(html, target, number):
+    """Follow the public pagination only until the dated rows pass the requested day."""
+    if not 2 <= number <= 6:
+        return None
+    if not re.search(r"""set_page_num\(['"]""" + str(number) + r"""['"]\)[^>]*>\s*下一页""", html):
+        return None
+    days = re.findall(r"<td\b[^>]*>\s*(20\d\d-\d\d-\d\d)\s*</td>", html, re.I)
+    if days and min(days) >= target.isoformat():
+        return f"{SINA_REPORTS}?p={number}"
+    return None
+
+
+def zhitong_days(source, html):
+    """Bind a date to its own card, even when an old lead is pinned above today's article."""
+    cards = re.split(r"""<div\b[^>]*\bclass=["']info-list-item["'][^>]*>""", html, flags=re.I)
+    days = {}
+    for card in cards[1:]:
+        stamp = re.search(r"""class=["']info-item-content-operat["'][^>]*>\s*<span[^>]*>\s*((?:20\d\d-)?\d\d-\d\d)\s*</span>""",
+                          card, re.I)
+        if stamp:
+            for href, title in PageMarkup(card[:stamp.start()]).links:
+                if "券商晨会" in title:
+                    try:
+                        days[urljoin(source, href)] = stamp[1]
+                    except ValueError:
+                        continue
+    return days
+
+
 def discovery_matches(directory, target, *, page=None):
     source, html = page if page is not None else read_page(directory)
     matches = {}
@@ -374,16 +429,28 @@ def discovery_matches(directory, target, *, page=None):
             try:
                 group = json.loads(script[1])["props"]["pageProps"]["data"]
                 if group.get("id") == 3146 and group.get("articles"):
-                    return [f"https://www.cls.cn/detail/{int(r['article_id'])}" for r in group["articles"]
-                            if "券商晨会" in r.get("article_title","") and
-                            datetime.fromtimestamp(int(r["article_time"]),SHANGHAI).date() == target][:2]
+                    dates = {}
+                    for row in group["articles"]:
+                        try:
+                            if "券商晨会" not in row.get("article_title",""):
+                                continue
+                            day = datetime.fromtimestamp(int(row["article_time"]),SHANGHAI).date()
+                            dates[f"https://www.cls.cn/detail/{int(row['article_id'])}"] = day
+                        except (KeyError, ValueError, OverflowError, TypeError, AttributeError, OSError):
+                            continue
+                    if dates:
+                        return [url for url,day in dates.items() if day == target][:2]
             except (KeyError, ValueError, OverflowError, TypeError, AttributeError, OSError):
                 pass  # The visible links below are independently dated at the article.
+    calendar = zhitong_days(source,html) if root_host == "www.zhitongcaijing.com" else {}
     for href, title in PageMarkup(html).links:
         if not MEETING.search(title):
             continue
-        direct = urljoin(source, href)
-        host = host_for(direct)
+        try:
+            direct = urljoin(source, href)
+            host = host_for(direct)
+        except ValueError:
+            continue
         path = urlsplit(direct).path
         if root_host in DIRECTORY_HOSTS:
             if not re.fullmatch(r"/t/[a-zA-Z0-9]{5,20}", path) and host != WECHAT:
@@ -394,13 +461,18 @@ def discovery_matches(directory, target, *, page=None):
             continue
         if root_host in MEDIA and "券商晨会" not in title:
             continue
+        if direct in calendar and calendar[direct] not in (target.isoformat(),target.strftime("%m-%d")):
+            continue
         if host.endswith("stockstar.com") and target.strftime("%Y%m%d") not in path:
             continue
         if digits := re.search(r"(?:晨会|晨报)\s*(\d{6})(?!\d)", title):
             if digits[1] != target.strftime("%y%m%d"):
                 continue
-        matches.setdefault(direct, None)
-    return list(matches)[:2 if root_host in MEDIA else 7]
+        # An explicitly dated card takes precedence over a relative date or an undated lead.
+        # First Finance often lists the equivalent /brief/ and /news/ with different IDs.
+        priority = 0 if direct in calendar else 2 if path.startswith("/brief/") else 1
+        matches.setdefault(direct, priority)
+    return sorted(matches,key=matches.get)[:2 if root_host in MEDIA else 7]
 
 
 def wechat_link(url):
@@ -440,6 +512,7 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
             return [(url,page) for url,page in zip(fresh,pool.map(read,fresh)) if page]
 
         def articles(urls, owners=None):
+            identified = set()
             for url,page in fetch(urls):
                 try:
                     rows = load_excerpts(url,target,as_of,expected=(owners or {}).get(url),page=page)
@@ -447,6 +520,8 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
                     trace[url] = {"error":str(exc)[:150]}
                     continue
                 trace[url] = {"matched":[x.broker for x in rows]}
+                if rows:
+                    identified.add(url)
                 for item in rows:
                     if item.broker not in needed:
                         continue
@@ -455,6 +530,7 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
                     result.append(item)
                     if OWN_OR_MEDIA[item.source_type] >= OWN_OR_MEDIA["公开刊载"]:
                         remaining.discard(item.broker)
+            return identified
 
         if supplied:
             urls = []
@@ -470,28 +546,48 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
             articles(urls)
         if not remaining:
             return result
-        official, media = {}, []
+        official, media = {}, {}
         pending = {n for n in remaining if archived.get(n,{}).get("status") != "verified"}
         pending.difference_update(item.broker for item in result)
         directories = [SINA_REPORTS] if any(n in SINA_TITLES for n in remaining) else []
+        historic = target < as_of.astimezone(SHANGHAI).date()
+        # A large rolling home page is a last resort for backfills, not a date archive.
+        media_indexes = [CLS,ZHITONG] if historic else [CLS,ZHITONG,YICAI]
         # Media can be read in parallel only if some pending firms need it regardless.
         lookup_media = bool(pending.difference(SINA_TITLES))
         if lookup_media:
-            directories.extend([CLS,ZHITONG,YICAI])
+            directories.extend(media_indexes)
         def find_media(directory,page):
-            links = discovery_matches(directory,target,page=page)
+            try:
+                links = discovery_matches(directory,target,page=page)
+            except (TypeError, ValueError, IndexError, OverflowError) as exc:
+                trace[directory] = {"error":str(exc)[:150]}
+                return
             trace[directory] = {"matchingLinks":len(links)}
             if links:
-                media.append(links[0])
+                media[links[0]] = links[1:]
 
         for directory,page in fetch(directories):
             if directory == SINA_REPORTS:
                 official = sina_mornings(*page,target)
                 trace[directory] = {"sameDay":list(official)}
+                if historic:
+                    for number in range(2,7):
+                        if not remaining.intersection(SINA_TITLES).difference(official):
+                            break
+                        following = next_sina_page(page[1],target,number)
+                        if not following or not (more := fetch([following])):
+                            break
+                        _,page = more[0]
+                        found = sina_mornings(*page,target)
+                        trace[following] = {"sameDay":list(found)}
+                        for name,link in found.items():
+                            official.setdefault(name,link)
             else:
                 find_media(directory,page)
         # Refresh the per-firm feed only for a missing primary. No retries on access limits.
-        if SINA_REPORTS in directories and "error" not in trace.get(SINA_REPORTS,{}):
+        if SINA_REPORTS in directories and not any(
+                "error" in record and url.startswith(SINA_REPORTS) for url,record in trace.items()):
             fallback = {u:name for name,u in SINA_ORGS.items() if name in remaining and name not in official}
             for directory,page in fetch(fallback):
                 name = fallback[directory]
@@ -503,9 +599,19 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
         articles(planned,planned)
         if remaining.intersection(pending):
             if not lookup_media:
-                for directory,page in fetch([CLS,ZHITONG,YICAI]):
+                for directory,page in fetch(media_indexes):
                     find_media(directory,page)
-            articles(media)
+            valid = articles(media)
+            # Never hammer a host after a refusal, and don't read a second copy of a valid roundup.
+            if remaining.intersection(pending).difference(row.broker for row in result):
+                alternatives = [url for primary,rest in media.items() if primary not in valid
+                                and trace.get(primary,{}).get("status") not in (401,403,429,503)
+                                for url in rest]
+                articles(alternatives)
+            if historic and remaining.intersection(pending).difference(row.broker for row in result):
+                for directory,page in fetch([YICAI]):
+                    find_media(directory,page)
+                articles(url for url in media if host_for(url) == "www.yicai.com")
     return result
 
 

@@ -3,6 +3,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.error import HTTPError
 import json
 import unittest
 
@@ -152,6 +153,74 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(archived['中金公司']['status'],'pending')
             with self.assertRaisesRegex(ValueError,'已变化'):
                 desk.review(DAY,decisions,apply=True,**self.options)
+
+    def test_yicai_brief_requires_visible_matching_byline_and_numbered_body(self):
+        news = NEWS.replace('/news/','/brief/')
+        brief = ('<h1>2026/12/15</h1><div>广告</div><p><span>08:29</span>【券商晨会观点速递】'
+                 + YT.split('<p>',1)[1].split('</p>',1)[0] + '</p>')
+        def extract(text):
+            return b.load_excerpts(news,DAY,NOW,page=(news,text))
+        self.assertEqual([r.broker for r in extract(brief)],['中金公司','华泰证券'])
+        self.assertEqual(extract(brief)[1].evidence,b.load_excerpts(NEWS,DAY,NOW,page=(NEWS,YT))[1].evidence)
+        for text in [brief.replace('/15','/14'),brief.replace('08:29','09:30'),
+                     brief.replace('08:29','99:29'),brief.replace('晨会','行业'),
+                     brief.replace(WHY,'登录后阅读'),brief.replace('<span>08:29</span>','')]:
+            self.assertEqual(extract(text),[])
+
+    def test_missing_or_stale_first_item_tries_one_backup_but_not_after_refusal(self):
+        other = NEWS.replace('1234567','2234567')
+        for mode in ['stale','missing','refused','valid']:
+            def request(url):
+                if url==b.YICAI:
+                    return url,f'<a href="{NEWS}">券商晨会观点速递</a><a href="{other}">券商晨会观点速递</a>'
+                if url==NEWS:
+                    if mode in ('refused','missing'):
+                        raise HTTPError(url,403 if mode=='refused' else 404,'',{},None)
+                    return url,YT.replace('12-15','12-14') if mode=='stale' else YT
+                if url==other:return url,YT
+                return url,''
+            with patch.object(b,'read_page',side_effect=request) as read:
+                items=b.discover(DAY,NOW,[],{'华泰证券'},receipt={})
+                urls=[r.args[0] for r in read.call_args_list]
+                self.assertEqual(other in urls,mode in ('missing','stale'))
+                self.assertEqual(len(items),0 if mode=='refused' else 1)
+                self.assertEqual(len(urls),len(set(urls)))
+
+    def test_official_publication_beats_quick_copy_and_old_pinned_entries(self):
+        short=NEWS.replace('/news/','/brief/')
+        links=f'<a href="{short}">券商晨会观点速递</a><a href="{NEWS}">券商晨会观点速递</a>'
+        self.assertEqual(b.discovery_matches(b.YICAI,DAY,page=(b.YICAI,links)),[NEWS,short])
+        def card(i,stamp):
+            return (f'<div class="info-list-item"><a href="/content/detail/{i}.html">券商晨会精华</a>'
+                    f'<div class="info-item-content-operat"><span>{stamp}</span></div></div>')
+        html=card(1,'12-14')+card(2,'2025-12-15')+card(3,'46分钟前')+card(4,'12-15')
+        found=b.discovery_matches(b.ZHITONG,DAY,page=(b.ZHITONG,html))
+        self.assertEqual([s.split('/')[-1] for s in found],['4.html','3.html'])
+
+    def test_one_bad_cls_index_row_does_not_hide_later_matching_day(self):
+        articles = [dict(article_title='券商晨会',article_id=1,article_time='bad'),
+                    dict(article_title='券商晨会',article_id=2,article_time=int(NOW.timestamp())-86400),
+                    dict(article_title='券商晨会',article_id=3,article_time=int(NOW.timestamp()))]
+        data = {'props':{'pageProps':{'data':{'id':3146,'articles':articles}}}}
+        html='<script id="__NEXT_DATA__">'+json.dumps(data)+'</script>'
+        self.assertEqual(b.discovery_matches(b.CLS,DAY,page=(b.CLS,html)),['https://www.cls.cn/detail/3'])
+
+    def test_lookup_only_paginates_past_days_until_the_target_is_covered(self):
+        lead = """<td>2026-12-16</td><a onclick="set_page_num('2')">下一页</a>"""
+        second = b.SINA_REPORTS+'?p=2'
+        self.assertEqual(b.next_sina_page(lead,DAY,2),second)
+        self.assertIsNone(b.next_sina_page(lead.replace('12-16','12-14'),DAY,2))
+        self.assertIsNone(b.next_sina_page(lead,DAY,3))
+        self.assertIsNone(b.next_sina_page(lead.replace("'2'","'7'"),DAY,7))
+        def page(url):
+            return url,{b.SINA_REPORTS:lead,second:report_table(),ALT:report_body()}.get(url,'')
+        with patch.object(b,'read_page',side_effect=page) as read:
+            found=b.discover(DAY,NOW+timedelta(days=1),[],{'华泰证券'})
+            self.assertEqual([r.broker for r in found],['华泰证券'])
+            self.assertEqual([r.args[0] for r in read.call_args_list],[b.SINA_REPORTS,second,ALT])
+            read.reset_mock()
+            self.assertFalse(b.discover(DAY,NOW,[],{'华泰证券'}))
+            self.assertNotIn(second,[r.args[0] for r in read.call_args_list])
 
     def test_changed_pages_and_failed_read_do_not_publish(self):
         with patch.object(b,'read_page',side_effect=TimeoutError('timeout')):
