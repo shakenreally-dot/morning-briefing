@@ -15688,7 +15688,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 68,
+      "heat": 65,
       "hotRank": 9,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
@@ -23259,7 +23259,7 @@
         "url": "https://aihot.news/items/o0itqrdje1lwwdp6gwlrs6g8h"
       },
       "category": "科技",
-      "feedOrder": 27,
+      "feedOrder": 28,
       "format": "article",
       "id": "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
       "origin": "aihot",
@@ -23291,7 +23291,7 @@
         "url": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj"
       },
       "category": "科技",
-      "feedOrder": 28,
+      "feedOrder": 29,
       "format": "article",
       "id": "aihot-item-ow10kqsgafqdww9560hrxw1dj",
       "origin": "aihot",
@@ -25388,7 +25388,7 @@
         "url": "https://aihot.news/items/x0elp4jpmq1w5lgk4dchajgeh"
       },
       "category": "科技",
-      "feedOrder": 29,
+      "feedOrder": 30,
       "format": "article",
       "id": "aihot-item-x0elp4jpmq1w5lgk4dchajgeh",
       "origin": "aihot",
@@ -26625,7 +26625,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 389,
+      "heat": 403,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
@@ -27165,7 +27165,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 377,
+      "heat": 372,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
@@ -27769,7 +27769,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 194,
+      "heat": 187,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -28268,7 +28268,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 102,
+      "heat": 98,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -28644,7 +28644,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 80,
+      "heat": 77,
       "hotRank": 7,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
@@ -28876,8 +28876,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 89,
-      "hotRank": 5,
+      "heat": 85,
+      "hotRank": 6,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
       "overview": "Perplexity CEO Aravind Srinivas 在 LinkedIn 公布年终经营数据：公司营收同比增长 4.5 倍，亏损下降 47%，毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。Srinivas 称，公司近期以 350 亿美元估值完成一轮融资，较 2025 年的 200 亿美元上涨 75%，NVIDIA 提供了“大额支持”，但未披露融资规模。\n\n公司今年处理超过 1 千万亿 token，其中 Computer 和 Teammates 产品的 Agent 任务消耗了 74%。Srinivas 还称，总收入中 48% 来自企业业务，公司为 52 家世界五百强企业提供服务。",
@@ -29221,7 +29221,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 77,
+      "heat": 74,
       "hotRank": 8,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
@@ -29453,7 +29453,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 64,
+      "heat": 62,
       "hotRank": 10,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
@@ -29842,23 +29842,35 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 83,
-      "hotRank": 6,
+      "heat": 92,
+      "hotRank": 5,
       "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
-      "overview": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal 和 Krea 也已上线该预览版。",
+      "overview": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea 和 Magnific 已上线该预览版，Runware 宣布即将上线。",
       "publishedAt": "2026-12-14T15:01:09Z",
-      "readerObservedAt": 1797307252.978086,
-      "readerSourceVersion": "aedf5a48648a69089d296cc8fce3c3446926b35b5fd65a22963e0d6612743e33",
+      "readerObservedAt": 1797314617.647122,
+      "readerSourceVersion": "d3011d61ee2eb7fe54812776dee8311ae7da596224f274734f870c351963d1b3",
       "reason": "",
       "related": [],
-      "reportCount": 6,
+      "reportCount": 9,
       "sourceCount": 5,
       "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6"
+        },
+        {
+          "name": "X：可灵 Kling AI (@Kling_ai)",
+          "url": "https://x.com/Kling_ai/status/2132707881090953470"
+        },
+        {
+          "name": "X：可灵 Kling AI (@Kling_ai)",
+          "url": "https://x.com/Kling_ai/status/2132705820135817251"
+        },
+        {
+          "name": "X：可灵 Kling AI (@Kling_ai)",
+          "url": "https://x.com/Kling_ai/status/2132704979672780929"
         },
         {
           "name": "X：Krea AI (@krea_ai)",
@@ -29887,6 +29899,63 @@
       ],
       "storyDetail": {
         "developments": [
+          {
+            "factId": "fmK3fk8-Ii0s",
+            "firstReportAt": "2026-12-15T05:22:37.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "rkybf5bom5qewb98n9lzblhdd",
+              "originalUrl": "https://x.com/Kling_ai/status/2132707881090953470",
+              "publishedAt": "2026-12-15T05:22:37.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-kling",
+                "name": "可灵 Kling AI"
+              },
+              "summary": "Kling 4.5 Preview 已在 Higgsfield 上线。\n支持动漫、2D 和风格化 3D 动画，单次生成最长 45 秒，具备真实物理、富有表现力的表演和角色一致性。\n部分国家可免费试用。",
+              "title": "Kling 4.5 Preview 上线 Higgsfield"
+            },
+            "title": "Kling 4.5 Preview 上线 Higgsfield"
+          },
+          {
+            "factId": "fJx9mSetTvzQ",
+            "firstReportAt": "2026-12-15T05:14:25.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "whonelg4936ihspju70n2mysy",
+              "originalUrl": "https://x.com/Kling_ai/status/2132705820135817251",
+              "publishedAt": "2026-12-15T05:14:25.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-kling",
+                "name": "可灵 Kling AI"
+              },
+              "summary": "Kling 4.5 Preview 现已登陆 Magnific，作为 @Kling_ai 的发布合作伙伴。\n支持最长 45 秒视频，可由提示词或图像参考生成。\n可先用 480p 草稿，再将成片转为 1080p；Magnific、MCP、Magnific Desktop 和 Mobile 均可使用。",
+              "title": "Kling 4.5 Preview 上线 Magnific"
+            },
+            "title": "Kling 4.5 Preview 上线 Magnific"
+          },
+          {
+            "factId": "f5JSBSGIynJE",
+            "firstReportAt": "2026-12-15T05:11:05.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "tzgzx5q2gpz8uik646dva670v",
+              "originalUrl": "https://x.com/Kling_ai/status/2132704979672780929",
+              "publishedAt": "2026-12-15T05:11:05.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-kling",
+                "name": "可灵 Kling AI"
+              },
+              "summary": "Kling 4.5 Preview 即将登陆 Runware。\n测试显示其可生成 45 秒带原生音频的视频，动漫与风格化输出表现出色，并支持 480p 草稿模式。\n更多细节即将公布。",
+              "title": "Kling 4.5 Preview 即将登陆 Runware"
+            },
+            "title": "Runware 宣布 Kling 4.5 Preview 即将上线"
+          },
           {
             "factId": "fyQO5Ei7gJDU",
             "firstReportAt": "2026-12-15T02:30:04.000Z",
@@ -29964,7 +30033,7 @@
             "title": "可灵发布 Kling 4.5 Preview"
           }
         ],
-        "digest": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal 和 Krea 也已上线该预览版。",
+        "digest": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea 和 Magnific 已上线该预览版，Runware 宣布即将上线。",
         "digestInline": [
           {
             "children": [
@@ -29988,10 +30057,10 @@
             "url": "https://aihot.news/topics/mcp"
           },
           {
-            "text": " 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal 和 Krea 也已上线该预览版。"
+            "text": " 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea 和 Magnific 已上线该预览版，Runware 宣布即将上线。"
           }
         ],
-        "digestUpdatedAt": "2026-12-15T02:56:16.034Z",
+        "digestUpdatedAt": "2026-12-15T05:29:29.271Z",
         "enIndexable": true,
         "excerpt": null,
         "firstReportAt": "2026-12-14T15:01:09.000Z",
@@ -30052,16 +30121,26 @@
             "participants": 8
           },
           {
-            "heat": 83.9,
+            "heat": 93.8,
             "hour": "2026-12-15T03:00:00.000Z",
-            "participants": 10
+            "participants": 11
+          },
+          {
+            "heat": 93.9,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 91.5,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 11
           }
         ],
-        "latest": "可灵 4.5 Preview 上线 Krea",
-        "latestAt": "2026-12-15T02:30:04.000Z",
+        "latest": "Kling 4.5 Preview 上线 Higgsfield",
+        "latestAt": "2026-12-15T05:22:37.000Z",
         "latestReport": {
-          "id": "x2u2rtqo79waf2b4dgs526ffk",
-          "originalUrl": "https://x.com/krea_ai/status/2132664459592425922"
+          "id": "rkybf5bom5qewb98n9lzblhdd",
+          "originalUrl": "https://x.com/Kling_ai/status/2132707881090953470"
         },
         "mentions": [
           {
@@ -30083,11 +30162,50 @@
         "officialReports": [],
         "publicId": "b4363c02-4f32-469b-b35d-5b81dc5232c6",
         "related": [],
-        "reportCount": 6,
+        "reportCount": 9,
         "sourceCount": 5,
         "status": "active",
         "summary": null,
         "timeline": [
+          {
+            "id": "rkybf5bom5qewb98n9lzblhdd",
+            "originalUrl": "https://x.com/Kling_ai/status/2132707881090953470",
+            "publishedAt": "2026-12-15T05:22:37.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-kling",
+              "name": "可灵 Kling AI"
+            },
+            "summary": "Kling 4.5 Preview 已在 Higgsfield 上线。\n支持动漫、2D 和风格化 3D 动画，单次生成最长 45 秒，具备真实物理、富有表现力的表演和角色一致性。\n部分国家可免费试用。",
+            "title": "Kling 4.5 Preview 上线 Higgsfield"
+          },
+          {
+            "id": "whonelg4936ihspju70n2mysy",
+            "originalUrl": "https://x.com/Kling_ai/status/2132705820135817251",
+            "publishedAt": "2026-12-15T05:14:25.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-kling",
+              "name": "可灵 Kling AI"
+            },
+            "summary": "Kling 4.5 Preview 现已登陆 Magnific，作为 @Kling_ai 的发布合作伙伴。\n支持最长 45 秒视频，可由提示词或图像参考生成。\n可先用 480p 草稿，再将成片转为 1080p；Magnific、MCP、Magnific Desktop 和 Mobile 均可使用。",
+            "title": "Kling 4.5 Preview 上线 Magnific"
+          },
+          {
+            "id": "tzgzx5q2gpz8uik646dva670v",
+            "originalUrl": "https://x.com/Kling_ai/status/2132704979672780929",
+            "publishedAt": "2026-12-15T05:11:05.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-kling",
+              "name": "可灵 Kling AI"
+            },
+            "summary": "Kling 4.5 Preview 即将登陆 Runware。\n测试显示其可生成 45 秒带原生音频的视频，动漫与风格化输出表现出色，并支持 480p 草稿模式。\n更多细节即将公布。",
+            "title": "Kling 4.5 Preview 即将登陆 Runware"
+          },
           {
             "id": "x2u2rtqo79waf2b4dgs526ffk",
             "originalUrl": "https://x.com/krea_ai/status/2132664459592425922",
@@ -30174,12 +30292,12 @@
             "slug": "video"
           },
           {
-            "name": "模型发布",
-            "slug": "model-releases"
-          },
-          {
             "name": "多模态",
             "slug": "multimodal"
+          },
+          {
+            "name": "模型发布",
+            "slug": "model-releases"
           },
           {
             "name": "产品更新",
@@ -30197,12 +30315,12 @@
         "whyHot": {
           "newParticipants6h": 5,
           "observationComplete": true,
-          "participants48h": 10,
+          "participants48h": 11,
           "rank": 5,
-          "recentReports24h": 6
+          "recentReports24h": 9
         }
       },
-      "summary": "可灵 4.5 Preview 上线 Krea",
+      "summary": "Kling 4.5 Preview 上线 Higgsfield",
       "timeline": [
         {
           "at": "2026-12-14T15:01:09Z",
@@ -30299,10 +30417,58 @@
           ],
           "summary": "Kling 4.5 Preview 现已登陆 Krea。 45 秒生成，原生支持对白、音乐和音效。 480p 起草，1080p 成片。 立即试用 👇",
           "title": "可灵 4.5 Preview 上线 Krea"
+        },
+        {
+          "at": "2026-12-15T05:11:05Z",
+          "sourceUrl": "https://aihot.news/items/tzgzx5q2gpz8uik646dva670v",
+          "sources": [
+            {
+              "name": "X：可灵 Kling AI (@Kling_ai)",
+              "url": "https://x.com/Kling_ai/status/2132704979672780929"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/tzgzx5q2gpz8uik646dva670v"
+            }
+          ],
+          "summary": "Kling 4.5 Preview 即将登陆 Runware。 测试显示其可生成 45 秒带原生音频的视频，动漫与风格化输出表现出色，并支持 480p 草稿模式。 更多细节即将公布。",
+          "title": "Kling 4.5 Preview 即将登陆 Runware"
+        },
+        {
+          "at": "2026-12-15T05:14:25Z",
+          "sourceUrl": "https://aihot.news/items/whonelg4936ihspju70n2mysy",
+          "sources": [
+            {
+              "name": "X：可灵 Kling AI (@Kling_ai)",
+              "url": "https://x.com/Kling_ai/status/2132705820135817251"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/whonelg4936ihspju70n2mysy"
+            }
+          ],
+          "summary": "Kling 4.5 Preview 现已登陆 Magnific，作为 @Kling_ai 的发布合作伙伴。 支持最长 45 秒视频，可由提示词或图像参考生成。 可先用 480p 草稿，再将成片转为 1080p；Magnific、MCP、Magnific Desktop 和 Mobile 均可使用。",
+          "title": "Kling 4.5 Preview 上线 Magnific"
+        },
+        {
+          "at": "2026-12-15T05:22:37Z",
+          "sourceUrl": "https://aihot.news/items/rkybf5bom5qewb98n9lzblhdd",
+          "sources": [
+            {
+              "name": "X：可灵 Kling AI (@Kling_ai)",
+              "url": "https://x.com/Kling_ai/status/2132707881090953470"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/rkybf5bom5qewb98n9lzblhdd"
+            }
+          ],
+          "summary": "Kling 4.5 Preview 已在 Higgsfield 上线。 支持动漫、2D 和风格化 3D 动画，单次生成最长 45 秒，具备真实物理、富有表现力的表演和角色一致性。 部分国家可免费试用。",
+          "title": "Kling 4.5 Preview 上线 Higgsfield"
         }
       ],
       "title": "可灵发布 Kling 4.5 Preview 视频模型",
-      "updatedAt": "2026-12-15T02:56:16Z",
+      "updatedAt": "2026-12-15T05:29:29Z",
       "upstreamCategory": null
     },
     {
@@ -30311,7 +30477,7 @@
         "url": "https://aihot.news/items/i61lr1grz1yxgikhrvdru95ba"
       },
       "category": "科技",
-      "feedOrder": 0,
+      "feedOrder": 1,
       "format": "article",
       "id": "aihot-item-i61lr1grz1yxgikhrvdru95ba",
       "origin": "aihot",
@@ -30343,7 +30509,7 @@
         "url": "https://aihot.news/items/c3q0k2k4aux7z1zp2mtot3kmq"
       },
       "category": "科技",
-      "feedOrder": 3,
+      "feedOrder": 4,
       "format": "article",
       "id": "aihot-item-c3q0k2k4aux7z1zp2mtot3kmq",
       "origin": "aihot",
@@ -30375,7 +30541,7 @@
         "url": "https://aihot.news/items/p8yrbqauhsf7lgdlyhwu1td5n"
       },
       "category": "科技",
-      "feedOrder": 4,
+      "feedOrder": 5,
       "format": "article",
       "id": "aihot-item-p8yrbqauhsf7lgdlyhwu1td5n",
       "origin": "aihot",
@@ -30407,7 +30573,7 @@
         "url": "https://aihot.news/items/dxbp8fpzkmsfsjygj5wwse77x"
       },
       "category": "科技",
-      "feedOrder": 6,
+      "feedOrder": 7,
       "format": "article",
       "id": "aihot-item-dxbp8fpzkmsfsjygj5wwse77x",
       "origin": "aihot",
@@ -30439,7 +30605,7 @@
         "url": "https://aihot.news/items/smjrtakw0zn4pt8hbr0w6t9m7"
       },
       "category": "科技",
-      "feedOrder": 7,
+      "feedOrder": 8,
       "format": "article",
       "id": "aihot-item-smjrtakw0zn4pt8hbr0w6t9m7",
       "origin": "aihot",
@@ -30471,7 +30637,7 @@
         "url": "https://aihot.news/items/zzfov1yql6cbzflmogq3cu1o6"
       },
       "category": "科技",
-      "feedOrder": 8,
+      "feedOrder": 9,
       "format": "article",
       "id": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "origin": "aihot",
@@ -30503,7 +30669,7 @@
         "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
       },
       "category": "科技",
-      "feedOrder": 9,
+      "feedOrder": 10,
       "format": "article",
       "id": "aihot-item-bmyeqhrjzv7kug05nh2vpkmmo",
       "origin": "aihot",
@@ -30535,7 +30701,7 @@
         "url": "https://aihot.news/items/ghgd7hpdd79w9y3f80qibegx3"
       },
       "category": "科技",
-      "feedOrder": 10,
+      "feedOrder": 11,
       "format": "article",
       "id": "aihot-item-ghgd7hpdd79w9y3f80qibegx3",
       "origin": "aihot",
@@ -30567,7 +30733,7 @@
         "url": "https://aihot.news/items/c0fwbn35w4nkyphcrn93g7c5l"
       },
       "category": "科技",
-      "feedOrder": 11,
+      "feedOrder": 12,
       "format": "article",
       "id": "aihot-item-c0fwbn35w4nkyphcrn93g7c5l",
       "origin": "aihot",
@@ -30599,7 +30765,7 @@
         "url": "https://aihot.news/items/em31sb0pwouj6z09m64go6lzb"
       },
       "category": "科技",
-      "feedOrder": 12,
+      "feedOrder": 13,
       "format": "article",
       "id": "aihot-item-em31sb0pwouj6z09m64go6lzb",
       "origin": "aihot",
@@ -30631,7 +30797,7 @@
         "url": "https://aihot.news/items/uyzps2a3zb3z3ejw7g2991lay"
       },
       "category": "科技",
-      "feedOrder": 13,
+      "feedOrder": 14,
       "format": "article",
       "id": "aihot-item-uyzps2a3zb3z3ejw7g2991lay",
       "origin": "aihot",
@@ -30663,7 +30829,7 @@
         "url": "https://aihot.news/items/oa9pxaczgofbue8lw0a2xropy"
       },
       "category": "科技",
-      "feedOrder": 14,
+      "feedOrder": 15,
       "format": "article",
       "id": "aihot-item-oa9pxaczgofbue8lw0a2xropy",
       "origin": "aihot",
@@ -30695,7 +30861,7 @@
         "url": "https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o"
       },
       "category": "科技",
-      "feedOrder": 15,
+      "feedOrder": 16,
       "format": "article",
       "id": "aihot-item-l9iqjr2b24van64fqxwfdbu8o",
       "origin": "aihot",
@@ -30727,7 +30893,7 @@
         "url": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2"
       },
       "category": "科技",
-      "feedOrder": 16,
+      "feedOrder": 17,
       "format": "article",
       "id": "aihot-item-jzgpu4ylpv71667cqkn2damj2",
       "origin": "aihot",
@@ -30759,7 +30925,7 @@
         "url": "https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp"
       },
       "category": "科技",
-      "feedOrder": 17,
+      "feedOrder": 18,
       "format": "article",
       "id": "aihot-item-ec2ud6y2b664nfiovn7rlzpsp",
       "origin": "aihot",
@@ -30791,7 +30957,7 @@
         "url": "https://aihot.news/items/plh9wc09o6hvzwp09jqr0ga9h"
       },
       "category": "科技",
-      "feedOrder": 18,
+      "feedOrder": 19,
       "format": "article",
       "id": "aihot-item-plh9wc09o6hvzwp09jqr0ga9h",
       "origin": "aihot",
@@ -30823,7 +30989,7 @@
         "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
       },
       "category": "科技",
-      "feedOrder": 19,
+      "feedOrder": 20,
       "format": "article",
       "id": "aihot-item-q9n0abof5x8p52jx77ixuaccb",
       "origin": "aihot",
@@ -30855,7 +31021,7 @@
         "url": "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l"
       },
       "category": "科技",
-      "feedOrder": 20,
+      "feedOrder": 21,
       "format": "article",
       "id": "aihot-item-hvw8vgsunz0boqvvgue1ujs3l",
       "origin": "aihot",
@@ -30887,7 +31053,7 @@
         "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
       },
       "category": "科技",
-      "feedOrder": 21,
+      "feedOrder": 22,
       "format": "article",
       "id": "aihot-item-ev9g69z9olqfe5llgm7rdbn37",
       "origin": "aihot",
@@ -30919,7 +31085,7 @@
         "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
       },
       "category": "科技",
-      "feedOrder": 22,
+      "feedOrder": 23,
       "format": "article",
       "id": "aihot-item-znqcu4aylkpngn8lw72topfp6",
       "origin": "aihot",
@@ -30951,7 +31117,7 @@
         "url": "https://aihot.news/items/rqo0td8eic709x0h41ab4p7iy"
       },
       "category": "科技",
-      "feedOrder": 24,
+      "feedOrder": 25,
       "format": "article",
       "id": "aihot-item-rqo0td8eic709x0h41ab4p7iy",
       "origin": "aihot",
@@ -30983,7 +31149,7 @@
         "url": "https://aihot.news/items/u6hvs5td40v3gdd4s3frj82pj"
       },
       "category": "科技",
-      "feedOrder": 26,
+      "feedOrder": 27,
       "format": "article",
       "id": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
       "origin": "aihot",
@@ -32111,7 +32277,7 @@
   "hotEvents": [
     {
       "format": "event",
-      "heat": 389,
+      "heat": 403,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
@@ -32122,7 +32288,7 @@
     },
     {
       "format": "event",
-      "heat": 377,
+      "heat": 372,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
@@ -32133,7 +32299,7 @@
     },
     {
       "format": "event",
-      "heat": 194,
+      "heat": 187,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -32144,7 +32310,7 @@
     },
     {
       "format": "event",
-      "heat": 102,
+      "heat": 98,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -32155,8 +32321,19 @@
     },
     {
       "format": "event",
-      "heat": 89,
+      "heat": 92,
       "hotRank": 5,
+      "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
+      "summary": "Kling 4.5 Preview 上线 Higgsfield",
+      "title": "可灵发布 Kling 4.5 Preview 视频模型",
+      "updatedAt": "2026-12-15T05:29:29Z"
+    },
+    {
+      "format": "event",
+      "heat": 85,
+      "hotRank": 6,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/4385e527-d75e-4e45-9917-da455d9e9446",
@@ -32166,18 +32343,7 @@
     },
     {
       "format": "event",
-      "heat": 83,
-      "hotRank": 6,
-      "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
-      "summary": "可灵 4.5 Preview 上线 Krea",
-      "title": "可灵发布 Kling 4.5 Preview 视频模型",
-      "updatedAt": "2026-12-15T02:56:16Z"
-    },
-    {
-      "format": "event",
-      "heat": 80,
+      "heat": 77,
       "hotRank": 7,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
@@ -32188,7 +32354,7 @@
     },
     {
       "format": "event",
-      "heat": 77,
+      "heat": 74,
       "hotRank": 8,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
@@ -32199,7 +32365,7 @@
     },
     {
       "format": "event",
-      "heat": 68,
+      "heat": 65,
       "hotRank": 9,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
@@ -32210,7 +32376,7 @@
     },
     {
       "format": "event",
-      "heat": 64,
+      "heat": 62,
       "hotRank": 10,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
@@ -32221,7 +32387,7 @@
     }
   ],
   "sync": {
-    "checkedAt": "2026-12-15T04:52:09Z",
+    "checkedAt": "2026-12-15T06:03:37Z",
     "primary": {
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
@@ -32239,19 +32405,23 @@
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
-      "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
+      "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34"
     ],
     "retry": {
-      "016318981a7c3e4f982c7d10b43617ebd6d086e11f53c79cbfd7f2ce09402e9c": "2026-12-15T05:36:06Z",
-      "14939e20987c5e2351fa717ecfe8dcb1003800797e8664d174436aa1275f1aac": "2026-12-15T05:36:06Z",
-      "1976c1b5bcd9dc499345ac014e712df735bb3177be22efca9666025d2900cf12": "2026-12-15T05:36:06Z",
-      "5561cff2b6ae034204a13a990a79ff5daac941be55a487455fcc3d8d7a8db789": "2026-12-15T05:36:06Z",
-      "a945de2d5b3f027bd7093f4da410a39dfd625406e74eb4636730e76e919df1e4": "2026-12-15T05:36:06Z"
+      "016318981a7c3e4f982c7d10b43617ebd6d086e11f53c79cbfd7f2ce09402e9c": "2026-12-16T06:03:37Z",
+      "14939e20987c5e2351fa717ecfe8dcb1003800797e8664d174436aa1275f1aac": "2026-12-15T09:03:37Z",
+      "1976c1b5bcd9dc499345ac014e712df735bb3177be22efca9666025d2900cf12": "2026-12-16T06:03:37Z",
+      "39bcbc74505a65daee6c76566334237dd6e985f0adb4563ef979640399e4578c": "2026-12-15T09:03:37Z",
+      "5561cff2b6ae034204a13a990a79ff5daac941be55a487455fcc3d8d7a8db789": "2026-12-16T06:03:37Z",
+      "692fdaf0bbc3aec02b2a9397d4780d0f1b2813ae196dcbc86382033cf81708c2": "2026-12-16T06:03:37Z",
+      "795c7148761836f4ad86d6540191a02c68fb02f63157d388fbfdadea6380e74a": "2026-12-15T09:03:37Z",
+      "a945de2d5b3f027bd7093f4da410a39dfd625406e74eb4636730e76e919df1e4": "2026-12-16T06:03:37Z",
+      "bb80902578d0d1928e5d2063a936c63dec149cfdf9dbfc22d48757112b410352": "2026-12-16T06:03:37Z"
     },
     "selected": [
       "aihot-item-i61lr1grz1yxgikhrvdru95ba",
@@ -32281,5 +32451,5 @@
       "aihot-item-x0elp4jpmq1w5lgk4dchajgeh"
     ]
   },
-  "updatedAt": "2026-12-15T04:24:28Z"
+  "updatedAt": "2026-12-15T05:29:29Z"
 }

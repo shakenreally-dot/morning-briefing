@@ -14,8 +14,8 @@ from urllib.parse import urljoin, urlsplit
 from aihot_daily_source import dated_report
 from aihot_feed import ItemMarkup, published_detail, aihot_item_path
 from daily_pipeline import fetch_source
-from cloud_media import photos, archived_picture
-from edition_quality import digest, visible_text
+from cloud_media import photos, archived_picture, separate_credit
+from edition_quality import digest, visible_text, incomplete_body
 from desk_reads import ArticleReads
 from review_media import private_text, review_copy
 from source_articles import cached, extract, source_author, archive_load
@@ -363,6 +363,10 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 raise ValueError('原文时刻不明或超出窗口')
             doc['published'] = at.astimezone(BEIJING).isoformat()
             text = visible_text(doc['blocks'])
+            if reason := incomplete_body(doc['blocks']):
+                raise ValueError(reason)
+            if separate_credit(doc['blocks']):
+                raise ValueError('第三方图片单独核实使用范围')
             if len(text) < 200 and not any(b['kind']=='table' for b in doc['blocks']):
                 raise ValueError('短讯或正文不完整')
             doc['digest'] = digest(doc['blocks'])
@@ -505,7 +509,7 @@ def main():
         check_release(DATA,latest,archive_only=True)
         if args.watch_feed:
             from cloud_features import probe
-            if probe():
+            if probe(pages=args.pages):
                 raise SystemExit(2)
     else:
         collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None,

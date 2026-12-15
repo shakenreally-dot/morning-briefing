@@ -116,6 +116,38 @@ class FeatureRefreshTests(TestCase):
         row['readerSourceVersion'] += '-updated'
         self.assertFalse(cf.retry_later(row,snap,self.now))
 
+    def test_withheld_sources_and_progress_wait_but_revisions_and_supplied_pages_are_eligible(self):
+        snap,archive,rep,extra = self.more()
+        row = deepcopy(snap['events'][-1])
+        key = extra['id']
+        missing = cf.development_gaps(snap,archive)
+        reason = '第三方图片单独核实使用范围'
+        pending = [[row['id'],row['sourceUrl'],reason],[key,extra['sourceUrl'],reason]]
+        cf.complete_selection(snap,self.previous,archive,{},list(archive),now=self.now,apply=False,
+                              pending=pending,gaps=missing)
+        later = self.now+timedelta(hours=10)
+        self.assertTrue(cf.retry_later(row,snap,later))
+        self.assertFalse(cf.retry_later(row,snap,self.now+timedelta(days=1)))
+        self.assertFalse(dict(cf.due_developments(missing,snap,later,None)))
+        with TemporaryDirectory() as tmp:
+            (Path(tmp)/'two.html').write_text('editor review')
+            self.assertEqual(dict(cf.due_developments(missing,snap,later,Path(tmp))),missing)
+        missing[key]['title']='更新稿'
+        self.assertEqual(dict(cf.due_developments(missing,snap,later,None)),missing)
+
+    def test_reject_incomplete_prose_and_recognise_picture_credit_in_following_caption(self):
+        def para(s):return {'kind':'paragraph','text':s}
+        image = dict(kind='image',photo={'imageUrl':'https://example.org/picture.jpg'})
+        self.assertTrue(cf.separate_credit([image,para('图片来源：\n作者 | Getty Images')]))
+        self.assertTrue(cf.separate_credit([dict(kind='image',photo={'credit':'GettyImages'})]))
+        self.assertFalse(cf.separate_credit([image,para('该公司收购了 Getty Images 业务。')]))
+        self.assertFalse(cf.separate_credit([para('图片来源：Getty Images')]))
+        self.assertTrue(cf.incomplete_body([para('背景'),para('▶'),para('▶'),para('结论')]))
+        self.assertTrue(cf.incomplete_body([para('此表可交互，点击单元格查看证据。')]))
+        self.assertFalse(cf.incomplete_body([para('此表可交互'),{'kind':'table','rows':[['正文']]}]))
+        self.assertTrue(cf.incomplete_body([para('Subscribe to read the full article.')]))
+        self.assertFalse(cf.incomplete_body([para('节目预告'),para('▶'),para('正文')]))
+
     def test_incomplete_rank_or_empty_timeline_cannot_write_any_picture(self):
         for sid,expected in [('aihot-item-ok','timeline'),('aihot-item-one','aihot-event')]:
             snap,archive = self.batch()
@@ -212,6 +244,28 @@ class FeatureRefreshTests(TestCase):
             self.assertEqual(output['originalBodyBlocks'],item['bodyBlocks'])
             self.assertEqual(output['bodyBlocks'][0]['inline'][0]['text'],tr)
             item['bodyBlocks'][0]['text'] += ' Update.'
+            with self.assertRaisesRegex(ValueError,'版本'):
+                cf.reviewed_translation(item,path.parent)
+
+    def test_translation_covers_a_quoted_post_and_checks_its_actual_link(self):
+        with TemporaryDirectory() as tmp,patch.object(cf,'ROOT',Path(tmp)):
+            words,remark = 'An update about the launch.', 'The first preview is now available.'
+            quote = dict(kind='quoted-post',links=[{'url':self.origin+'q'}],
+                         blocks=[dict(kind='paragraph',text=remark,inline=[dict(text=remark)])])
+            item = dict(detailUrl=self.page+'one',originalUrl=self.origin+'one',bodyLanguage='original',
+                        bodyBlocks=[dict(kind='paragraph',text=words)],aihotPage={'sections':[quote]})
+            cf.reviewed_translation(item)
+            path = Path(tmp)/'logs/featured-translation/one.zh.json'
+            decision = cf.read_json(path)
+            self.assertEqual(decision['text'],[words,remark])
+            decision.update(reviewed=True,translation=['发布消息。','首个预览版已上线。'],translator='测试')
+            cf.atomic_json(path,decision)
+            result = cf.reviewed_translation(item,path.parent)['aihotPage']['sections'][0]
+            self.assertEqual(result['blocks'][0]['inline'][0]['text'],'首个预览版已上线。')
+            self.assertEqual(result['disclosure']['blocks'],quote['blocks'])
+            self.assertEqual(quote['blocks'][0]['text'],remark)
+            self.assertNotIn('disclosure',quote)
+            quote['links'][0]['url'] += '-other'
             with self.assertRaisesRegex(ValueError,'版本'):
                 cf.reviewed_translation(item,path.parent)
 

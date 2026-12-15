@@ -92,6 +92,25 @@ def photos(obj):
             yield from photos(child)
 
 
+def separate_credit(blocks, *, document=None):
+    """Some publishers print the photo agency in its own line below the picture."""
+    agency = r'(?:getty[ -]?images|盖蒂图片|©\s*(?:AFP|Reuters)\b)'
+    for p in photos(document if document is not None else blocks):
+        if re.search(agency,' '.join(str(p.get(k) or '') for k in
+                     ('imageUrl','url','src','credit','caption','alt')),re.I):
+            return True
+    for i,block in enumerate(blocks):
+        if not any(photos(block)):
+            continue
+        for line in blocks[max(0,i-1):i+3]:
+            text = (line.get('text') or '').strip()
+            if (len(text)<=300 and re.search(agency,text,re.I)
+                    and (re.search(r'图[源片像注]|来源|摄[影于]|photo|image credit|©|credit| via ',text,re.I)
+                         or re.match(agency,text,re.I))):
+                return True
+    return False
+
+
 def archived_picture(photo, url, origin, public=None):
     """Reuse bytes only when URL, publisher, source credit and content address match."""
     if (photo.get('sourceUrl') != origin or not photo.get('credit')
