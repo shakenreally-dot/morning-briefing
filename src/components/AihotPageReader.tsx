@@ -21,6 +21,7 @@ import {
   safeLink,
 } from '../utils/reading';
 import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
+import { JumpToBody, OpenPicture, PicturePreview, ReaderPhotos } from './ReaderPhotos';
 import '../styles/aihot-reader.css';
 
 const ALLOWED_VIDEO_EMBED_HOSTS = new Set([
@@ -144,14 +145,16 @@ function SafeBlockImage({
   const hasCaptionBlocks = Array.isArray(captionBlocks) && captionBlocks.length > 0;
   const hasCaption = Boolean(hasCaptionBlocks || captionText || credit);
   const imgEl = (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-    />
+    <OpenPicture src={src}>
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+      />
+    </OpenPicture>
   );
 
   if (container === 'p' && !hasCaption) {
@@ -1135,7 +1138,22 @@ export function AihotPageReader({
       : null;
   const firstTimeIdx = metaParts.findIndex((part) => part.kind === 'time');
 
-  const sections = Array.isArray(page.sections) ? page.sections : [];
+  const sourceSections = Array.isArray(page.sections) ? page.sections : [];
+  const firstBody = sourceSections.find(section => section.kind === 'body' && section.blocks?.length);
+  const primaryCopy = firstBody?.blocks ?? supplementBodyBlocks ?? [];
+  const isPost = /^https?:\/\/(?:www\.)?(x|twitter)\.com\//i.test(originalUrl ?? page.source?.url ?? '');
+  const complete = fullTextStatus === 'complete' && primaryCopy.length > 0;
+  const shortPost = complete && isPost && Boolean(firstBody) &&
+    primaryCopy.reduce((sum,b) => sum + (b.text?.length ?? 0) + (b.items?.join('').length ?? 0),0) <= 320;
+  // Preserve the order of the publisher's text, figures and tables. Keep
+  // auxiliary reports below the story, and give a short source post priority.
+  const trailing = new Set(['reason','related-reports','same-event','topics','related-story']);
+  if (shortPost) trailing.add('guide');
+  const sections = complete && firstBody
+    ? [...sourceSections.filter(s => !trailing.has(s.kind)), ...sourceSections.filter(s => trailing.has(s.kind))]
+    : sourceSections;
+  const albumBlocks = complete
+    ? [...primaryCopy, ...sections.filter(s => s.kind === 'gallery').flatMap(s => s.blocks ?? [])] : [];
   const hasPageBodySection = sections.some(
     (s) => s.kind === 'body' && Array.isArray(s.blocks) && s.blocks.length > 0,
   );
@@ -1157,7 +1175,8 @@ export function AihotPageReader({
   const safeAihotEntry = safeLink(aihotEntryUrl);
   const publisherName = sourceName?.trim() || page.source?.name?.trim();
   const authorByline = byline?.trim() || page.byline?.trim();
-  const defaultBodyLabel = translationByline?.trim() ? '完整中文译文' : '出版方原文';
+  const defaultBodyLabel = translationByline?.trim()
+    ? (isPost ? '原帖完整译文' : '完整中文译文') : (isPost ? '原帖全文' : '出版方原文');
 
   const hasRightRail = !embedded && Boolean(
     safeOriginal ||
@@ -1180,7 +1199,7 @@ export function AihotPageReader({
   const renderSupplementOrShortStatus = () => {
     if (hasSupplementBody && supplementBodyBlocks) {
       return (
-        <section className="aihot-body-section">
+        <section className="aihot-body-section" data-reader-body tabIndex={-1}>
           <div className="aihot-body-bar">
             <span className="aihot-body-label">{defaultBodyLabel}</span>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-[var(--aihot-ink-4)]">
@@ -1257,6 +1276,7 @@ export function AihotPageReader({
   return (
     <div className={`aihot-reader-root${warmPaperTheme ? ' wb-event-surface' : ''}${embedded ? ' is-embedded' : ''}`}>
       <div className={embedded ? 'wb-event-embedded-page' : `aihot-item-layout${hasRightRail ? '' : ' is-single-col'}`}>
+        <ReaderPhotos key={originalUrl ?? page.title} blocks={albumBlocks}>
         <article className={embedded ? 'wb-event-embedded-article' : 'aihot-item-main'} aria-labelledby={hideTitle ? undefined : headingId}>
           {!hideTitle && (metaParts.length > 0 || hasSelectedBadge || scoreValue) && (
             <div className="aihot-pub-meta">
@@ -1336,6 +1356,7 @@ export function AihotPageReader({
                   <section className="aihot-guide-section">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="aihot-guide-heading">{guideLabel}</div>
+                      {complete && !shortPost && <JumpToBody label={isPost ? '读原帖' : '读全文'} />}
                       {safeAihotEntry && (
                         <a
                           href={safeAihotEntry}
@@ -1356,6 +1377,7 @@ export function AihotPageReader({
                         onOpenFeature={onOpenFeature}
                       />
                     </div>
+                    {!qualifiedLeadMedia && !shortPost && <PicturePreview />}
                   </section>
                   {sIdx === lastGuideOrReasonIdx && renderSupplementOrShortStatus()}
                 </Fragment>
@@ -1410,11 +1432,14 @@ export function AihotPageReader({
               const variants = Array.isArray(section.variants) ? section.variants : [];
               const notices = Array.isArray(section.notices) ? section.notices : [];
               const isCompleteFullText = fullTextStatus === 'complete';
+              const originalAfterTranslation = Boolean(translationByline && firstBody && section !== firstBody &&
+                /原文/.test(section.heading ?? ''));
               const bodyHeading = isCompleteFullText
-                ? defaultBodyLabel
+                ? (originalAfterTranslation ? (isPost ? '原帖' : '出版方原文') : defaultBodyLabel)
                 : section.heading?.trim() || defaultBodyLabel;
               return (
-                <section key={skey} className="aihot-body-section">
+                <section key={skey} className="aihot-body-section"
+                  data-reader-body={section === firstBody ? true : undefined} tabIndex={-1}>
                   <div className="aihot-body-bar">
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                       <span className="aihot-body-label">{bodyHeading}</span>
@@ -1424,7 +1449,7 @@ export function AihotPageReader({
                       {authorByline && authorByline !== publisherName && (
                         <span className="text-[12px] text-[var(--aihot-ink-4)]">{authorByline}</span>
                       )}
-                      {translationByline && (
+                      {translationByline && !originalAfterTranslation && (
                         <span className="text-[12px] text-[var(--aihot-ink-4)]">{translationByline}</span>
                       )}
                       {safeOriginal && (
@@ -1794,6 +1819,7 @@ export function AihotPageReader({
           })}
           {lastGuideOrReasonIdx === -1 && renderSupplementOrShortStatus()}
         </article>
+        </ReaderPhotos>
 
         {hasRightRail && (
           <aside className="aihot-item-rail" aria-label="文章侧栏">

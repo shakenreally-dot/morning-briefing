@@ -5,6 +5,41 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
+test('source photos are credited, deduplicated and accessible before the full body', async () => {
+  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  try {
+    const { articlePictures } = await server.ssrLoadModule('/src/components/ReaderPhotos.tsx');
+    const { AihotPageReader } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');
+    const image = id => ({ src:'./media/news/' + id + '.jpg', credit:'发布者', sourceUrl:'https://example.org/report' });
+    const block = (pic) => ({ kind:'image', photo:pic });
+    const para = text => ({ kind:'paragraph', text });
+    const blocks = [para('报道第一段'),block(image(1)),block(image(1)),
+      { kind:'quote', blocks:[{kind:'paragraph',inline:[{tag:'img',photo:image(2)}]}] },
+      { kind:'list',entries:[{blocks:[block(image(3))]}] },block(image(4)),
+      block({...image(5),credit:''}),block({...image(6),src:'./media/news/../foo.jpg'}),
+      block({...image(7),sourceUrl:'javascript:bad'}),para('报道最后一段')];
+    assert.deepEqual(articlePictures(blocks).map(o=>o.src),[1,2,3,4].map(id=>image(id).src));
+    const render = (url,status='complete') => renderToStaticMarkup(createElement(AihotPageReader, {
+      page:{title:'标题',sections:[
+        {kind:'guide',blocks:[para('导读内容')]},{kind:'reason',heading:'推荐理由',blocks:[para('其他材料')]},
+        {kind:'body',blocks}
+      ]}, fullTextStatus:status,originalUrl:url,allEvents:[],onOpenFeature:()=>{},embedded:true,
+    }));
+    const full = render('https://example.org/report');
+    assert.match(full,/查看报道原图，共 4 张/);
+    assert.match(full,/放大第 2 张原图/);
+    assert.match(full,/读全文/);
+    assert.ok(full.indexOf('导读内容')<full.indexOf('报道第一段'));
+    assert.ok(full.indexOf('报道最后一段')<full.indexOf('其他材料'));
+    const short = render('https://x.com/issuer/status/11');
+    assert.ok(short.indexOf('报道第一段')<short.indexOf('导读内容'));
+    assert.match(short,/原帖全文/);
+    assert.doesNotMatch(render('https://example.org/teaser','unavailable'),/查看报道原图|读全文/);
+  } finally {
+    await server.close();
+  }
+});
+
 test('rank expansion, search, timeline order and complete daily reading paths', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
