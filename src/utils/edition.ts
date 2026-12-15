@@ -330,7 +330,7 @@ export function selectDailyLeadAndTop3(events: Story[]): {
 }
 
 /**
- * Project at most 10 front-page stories for the Daily Briefing paper (lead included):
+ * Project the front-page stories for the Daily Briefing paper (lead included):
  * - When issue.frontPageIds is present, preserve the full reviewed lineup and its order.
  * - For older issues without frontPageIds, stably project lead + cross-section top 3 + remaining sorted stories (max 10).
  * Search, archive, and deep links remain backed by the full issue.events archive.
@@ -373,4 +373,16 @@ export function selectDailyFrontPageStories(
     pushUnique(s);
   }
   return ordered.slice(0, limit);
+}
+
+/** The contents, read counter and paper must use exactly the same edition order. */
+export function editionLineup(issue: IssueData, excludedStoryIds: Set<string> = new Set()) {
+  const front = selectDailyFrontPageStories(issue, excludedStoryIds);
+  const seen = new Set(front.map(story => story.id));
+  const supplements = issue.events.filter(story => {
+    if (story.editionReview?.role !== 'supplement' || seen.has(story.id)) return false;
+    seen.add(story.id);
+    return true;
+  });
+  return { front, supplements, all: [...front, ...supplements] };
 }

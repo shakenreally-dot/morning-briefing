@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Calendar, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { IssueMeta } from '../types/news';
+import { formatMastheadDate } from '../utils/edition';
 
 interface IssueCalendarProps {
   issues: IssueMeta[];
@@ -200,21 +201,23 @@ export function MobileIssueCalendar({
   issues,
   currentIssueId,
   currentDate,
+  coverage,
   onSelectIssue,
-}: IssueCalendarProps) {
+}: IssueCalendarProps & { coverage: string }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="border-t border-[var(--rule-hairline)] pt-2.5 md:hidden">
+    <div className="md:hidden">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
-        className="font-ui flex w-full items-center justify-between gap-2 border border-[var(--rule-hairline)] bg-[var(--paper-soft)]/80 px-3 py-2 text-[12px] text-[var(--ink-strong)]"
+        aria-label={`选期日历，当前 ${formatMastheadDate(currentDate)}`}
+        className="font-ui inline-flex min-h-10 items-center justify-center gap-2 text-[13px] text-[var(--ink-strong)]"
       >
         <span className="inline-flex items-center gap-1.5 font-medium">
           <Calendar className="h-3.5 w-3.5 text-[var(--accent-coral)]" />
-          <span>选期日历 · {currentDate}</span>
+          <span>{formatMastheadDate(currentDate)}</span>
         </span>
         <ChevronDown
           className={`h-3.5 w-3.5 text-[var(--ink-muted)] transition-transform duration-200 ${
@@ -224,7 +227,7 @@ export function MobileIssueCalendar({
       </button>
 
       {expanded && (
-        <div className="mt-2 border border-[var(--rule-hairline)] bg-[var(--paper-soft)]/70 p-3">
+        <div className="mx-auto mb-2 max-w-sm border border-[var(--rule-hairline)] bg-[var(--paper-soft)]/70 p-3">
           <IssueCalendar
             issues={issues}
             currentIssueId={currentIssueId}
@@ -234,6 +237,9 @@ export function MobileIssueCalendar({
               onSelectIssue(id);
             }}
           />
+          <p className="font-ui mt-3 border-t border-[var(--rule-hairline)] pt-2 text-[12px] leading-relaxed text-[var(--ink-muted)]">
+            每日北京时间 10:00 首轮采集<br />{coverage}
+          </p>
         </div>
       )}
     </div>

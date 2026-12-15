@@ -1,7 +1,6 @@
-import { useMemo, useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import type {
-  BrokerBriefsData,
   IssueData,
   IssueMeta,
   Story,
@@ -12,12 +11,11 @@ import {
   formatStoryTime,
   getBriefingSectionMeta,
   mapStoryToBriefingSection,
-  selectDailyFrontPageStories,
+  type editionLineup,
 } from '../utils/edition';
 import { buildConciseAbstract } from '../utils/prose';
 import { briefingStoryEntryHref, countMedia, hasStoryMark } from '../utils/reading';
 import { NewspaperColumns } from './NewspaperColumns';
-import { resolveBrokerLedger } from './BrokerMorningPanel';
 import { ImportanceBadge } from './ImportanceBadge';
 import { PageTurner } from './PageTurner';
 import { ArticleTitle, type OpenStory, type StoryItem } from './ReadingPaper';
@@ -29,7 +27,7 @@ interface DailyBriefingPaperProps {
   sheetRef: React.RefObject<HTMLDivElement | null>;
   previousEdition?: IssueMeta;
   nextEdition?: IssueMeta;
-  brokerData: BrokerBriefsData | null;
+  lineup: ReturnType<typeof editionLineup>;
   readIds: Set<string>;
   skippedIds: Set<string>;
   getSources: (item: StoryItem) => StorySource[];
@@ -137,7 +135,7 @@ export function DailyBriefingPaper({
   sheetRef,
   previousEdition,
   nextEdition,
-  brokerData,
+  lineup,
   readIds,
   skippedIds,
   getSources,
@@ -145,20 +143,10 @@ export function DailyBriefingPaper({
   onOpenStory,
 }: DailyBriefingPaperProps) {
   const [failedLeadPhoto, setFailedLeadPhoto] = useState<string>();
-  const { excludedStoryIds } = useMemo(
-    () => resolveBrokerLedger(issue.date, issue.events, brokerData),
-    [issue.date, issue.events, brokerData],
-  );
-  const { lead, top3, stories } = useMemo(() => {
-    const projected = selectDailyFrontPageStories(issue, excludedStoryIds);
-    return {
-      lead: projected[0] ?? null,
-      top3: projected.slice(1, 4),
-      stories: projected.slice(4),
-    };
-  }, [issue, excludedStoryIds]);
-
-  const supplements = issue.events.filter((story) => story.editionReview?.role === 'supplement');
+  const { front, supplements } = lineup;
+  const lead = front[0];
+  const top3 = front.slice(1, 4);
+  const stories = front.slice(4);
   const leadPhoto = selectEditorialPhoto(lead?.media, 'lead');
   const leadPhotoAvailable = Boolean(leadPhoto && leadPhoto.src !== failedLeadPhoto);
   const leadPhotoIsSmall = leadPhoto?.editorialValue?.placement === 'small';
@@ -176,14 +164,14 @@ export function DailyBriefingPaper({
           1. Full-Width Lead Headline
           2. Cross-Section Non-Repeating Top 3
          ==================================================================== */}
-      <div className="px-4 pt-6 pb-6 sm:px-8 sm:pt-7 lg:px-11">
+      <div className="px-4 pt-4 pb-6 sm:px-8 sm:pt-7 lg:px-11">
         {/* 1. Full-Width Current Edition Lead Headline */}
         {lead && (
           <section
             aria-label="当期头条"
             className="wb-stretched-card border-b-2 border-[var(--rule-ink)] pb-7"
           >
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-start lg:gap-8">
+            <div className="grid grid-cols-1 gap-2.5 sm:gap-3 lg:grid-cols-12 lg:items-start lg:gap-8">
               <div
                 className={
                   leadPhotoAvailable
@@ -204,7 +192,7 @@ export function DailyBriefingPaper({
                   <ImportanceBadge story={lead} size="sm" />
                 </div>
 
-                <h2 className="font-serif-headline -order-2 text-balance lg:mt-2.5 text-[1.82rem] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[2.5rem] lg:text-[2.95rem] break-words">
+                <h2 className="font-serif-headline -order-2 text-balance lg:mt-2.5 text-[clamp(1.5rem,7.5vw,1.82rem)] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[2.5rem] lg:text-[2.95rem] break-words">
                   <a
                     href={briefingStoryEntryHref(issue.id, issue.date, lead, eventIndex)}
                     onClick={(e) => followLink(e, () => onOpenStory(lead, issue.id))}
@@ -215,12 +203,12 @@ export function DailyBriefingPaper({
                 </h2>
 
                 {leadExcerpt && (
-                  <p className="lg:mt-3.5 line-clamp-4 max-w-[72ch] text-[16.5px] leading-[1.72] text-[var(--ink-body)] sm:text-[17.5px]">
+                  <p className="max-md:-order-1 lg:mt-3.5 line-clamp-4 max-w-[72ch] text-[16.5px] leading-[1.72] text-[var(--ink-body)] sm:text-[17.5px]">
                     {leadExcerpt}
                   </p>
                 )}
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-3 sm:mt-4">
                   <div className="font-ui flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--ink-muted)]">
                     {lead.authority?.label && (
                       <span className="font-medium text-[var(--ink-strong)]">

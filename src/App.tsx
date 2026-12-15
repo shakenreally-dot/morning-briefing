@@ -23,7 +23,7 @@ import type {
   WorkbenchFeaturesData,
 } from './types/news';
 import { readModelCompanies } from './utils/aihotModels';
-import { selectDailyFrontPageStories } from './utils/edition';
+import { editionLineup } from './utils/edition';
 import {
   cancelActiveBookFlip,
   captureSheetSnapshot,
@@ -134,6 +134,7 @@ const CHECK_INTERVAL = 120_000;
 interface ListPosition {
   routeKind: ReadingRoute['kind'];
   edition?: string;
+  fromContents?: boolean;
   top: number;
   href: string;
 }
@@ -344,6 +345,7 @@ export function App() {
 
   // Shared UI & marks state
   const [searchOpen, setSearchOpen] = useState(false);
+  const [contentsEdition, setContentsEdition] = useState<string>();
   const [shortcutOpen, setShortcutOpen] = useState(false);
   const [toast, setToast] = useState<string>();
   const [readIds, setReadIds] = useState(() => loadMarks(READ_STORAGE));
@@ -1112,7 +1114,9 @@ export function App() {
     restoreRef.current = null;
     if (position && position.routeKind === route.kind) {
       window.scrollTo(0, position.top);
-      const links = [...document.querySelectorAll<HTMLAnchorElement>('main a[href]')];
+      const links = [...document.querySelectorAll<HTMLAnchorElement>(
+        position.fromContents ? '#edition-contents a[href], main a[href]' : 'main a[href]',
+      )];
       const link = links.find((item) => item.getAttribute('href') === position.href &&
         item.tabIndex >= 0 && item.getClientRects().length > 0);
       (link ?? document.getElementById('main'))?.focus({ preventScroll: true });
@@ -1610,16 +1614,21 @@ export function App() {
     if (snapshot) pendingFlipRef.current = { snapshot, direction, targetEdition: target.id };
   }
 
+  const rememberListPosition = (href: string) => {
+    const position: ListPosition = {
+      routeKind: route.kind, edition: editionId, top: window.scrollY, href,
+      fromContents: Boolean(document.activeElement?.closest('#edition-contents')),
+    };
+    window.history.replaceState({ ...window.history.state, workbenchList: position }, '');
+  };
+
   const pushDetailWithReturn = (href: string) => {
     const fromDetail =
       isBriefingDetail ||
       route.kind === 'feature' ||
       route.kind === 'broker' ||
       route.kind === 'market-news';
-    if (!fromDetail && route.kind !== 'event') {
-      const position: ListPosition = { routeKind: route.kind, edition: editionId, top: window.scrollY, href };
-      window.history.replaceState({ ...window.history.state, workbenchList: position }, '');
-    }
+    if (!fromDetail && route.kind !== 'event') rememberListPosition(href);
     navigate(href, fromDetail ? 'replace' : 'push', {
       workbenchDetail: fromDetail
         ? Boolean(window.history.state?.workbenchDetail || window.history.state?.workbenchFeature || window.history.state?.morningDetail)
@@ -1700,10 +1709,7 @@ export function App() {
       route.kind === 'feature' ||
       route.kind === 'broker' ||
       route.kind === 'market-news';
-    if (!fromDetail) {
-      const position: ListPosition = { routeKind: route.kind, edition: editionId, top: window.scrollY, href };
-      window.history.replaceState({ ...window.history.state, workbenchList: position }, '');
-    }
+    if (!fromDetail) rememberListPosition(href);
     navigate(href, 'push', {
       workbenchEventEntry: true,
       fromRouteKind: route.kind,
@@ -2758,9 +2764,13 @@ export function App() {
     issue.events,
     currentBrokers,
   );
-  const frontPageStories = selectDailyFrontPageStories(issue, currentBrokerExcluded);
-  const readCount = frontPageStories.filter((story) => hasStoryMark(readIds, story)).length;
+  const lineup = editionLineup(issue, currentBrokerExcluded);
+  const readCount = lineup.all.filter((story) => hasStoryMark(readIds, story)).length;
   const isLatestFormalEdition = Boolean(latestId && issue.id === latestId && !issue.preview);
+  const editionLinks = {
+    eventIndex: isLatestFormalEdition ? eventIndex : null,
+    onOpenStory: isLatestFormalEdition ? openBriefingStoryEntry : openStoryDetail,
+  };
 
   return (
     <>
@@ -2773,7 +2783,10 @@ export function App() {
           issues={index}
           activeView={route.kind === 'archive' ? 'archive' : 'paper'}
           readCount={readCount}
-          displayStoryCount={frontPageStories.length}
+          stories={lineup.all}
+          {...editionLinks}
+          contentsOpen={contentsEdition === issue.id}
+          onContentsChange={(open) => setContentsEdition(open ? issue.id : undefined)}
           compact={isBriefingDetail}
           savedCount={totalSavedCount}
           onSelectIssue={selectEdition}
@@ -2870,16 +2883,15 @@ export function App() {
           ) : (
             <DailyBriefingPaper
               issue={issue}
-              eventIndex={isLatestFormalEdition ? eventIndex : null}
+              {...editionLinks}
               previousEdition={previousEdition}
               nextEdition={nextEdition}
               sheetRef={sheetRef}
-              brokerData={currentBrokers}
+              lineup={lineup}
               readIds={readIds}
               skippedIds={skippedIds}
               getSources={getSources}
               onTurnEdition={turnEdition}
-              onOpenStory={isLatestFormalEdition ? openBriefingStoryEntry : openStoryDetail}
             />
           )}
         </main>
