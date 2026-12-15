@@ -96,7 +96,8 @@ export function BrokerDetail({
       : []),
     ...row.supplementaryTopics.flatMap((topic) =>
       topic.sourceUrl
-        ? [{ name: topic.sourceName || topic.title || '补充主题出处', url: topic.sourceUrl }]
+        ? [{ name: topic.sourceName || topic.title || '补充主题出处', url: topic.sourceUrl,
+             locator: topic.locator, publishedAt: topic.publishedAt }]
         : [],
     ),
   ]);
@@ -292,6 +293,11 @@ export function BrokerDetail({
                           )}
                           {topic.summary && (
                             <p className="reading-prose mt-1">{topic.summary}</p>
+                          )}
+                          {topic.locator && (
+                            <p className="font-ui mt-2 text-[12px] leading-relaxed text-[var(--ink-muted)]">
+                              原文定位　{topic.locator}
+                            </p>
                           )}
                           {topic.sourceUrl && (
                             <a

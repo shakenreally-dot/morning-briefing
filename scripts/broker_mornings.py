@@ -77,7 +77,6 @@ BROKERS = {
     },
     "中信建投": {
         "accounts": ("中信建投证券研究", "中信建投研究"),
-        "entry": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22",
         "directory": "https://www.jintiankansha.com/column/0oR4t5iEgv",
         "domains": ("csc108.com",),
     },
@@ -89,7 +88,6 @@ BROKERS = {
     },
     "国泰海通": {
         "accounts": ("国泰海通证券研究",),
-        "entry": "https://www.jintiankansha.com/t/tNwSHXscVE",
         "directory": "https://www.jintiankansha.com/column/aCUDD1SjTO",
         "domains": ("gtht.com", "gtja.com"),
     },
@@ -473,19 +471,25 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
         if not remaining:
             return result
         official, media = {}, []
-        pending = [n for n in remaining if archived.get(n,{}).get("status") != "verified"]
+        pending = {n for n in remaining if archived.get(n,{}).get("status") != "verified"}
+        pending.difference_update(item.broker for item in result)
         directories = [SINA_REPORTS] if any(n in SINA_TITLES for n in remaining) else []
-        if pending:
+        # Media can be read in parallel only if some pending firms need it regardless.
+        lookup_media = bool(pending.difference(SINA_TITLES))
+        if lookup_media:
             directories.extend([CLS,ZHITONG,YICAI])
+        def find_media(directory,page):
+            links = discovery_matches(directory,target,page=page)
+            trace[directory] = {"matchingLinks":len(links)}
+            if links:
+                media.append(links[0])
+
         for directory,page in fetch(directories):
             if directory == SINA_REPORTS:
                 official = sina_mornings(*page,target)
                 trace[directory] = {"sameDay":list(official)}
             else:
-                links = discovery_matches(directory,target,page=page)
-                trace[directory] = {"matchingLinks":len(links)}
-                if links:
-                    media.append(links[0])
+                find_media(directory,page)
         # Refresh the per-firm feed only for a missing primary. No retries on access limits.
         if SINA_REPORTS in directories and "error" not in trace.get(SINA_REPORTS,{}):
             fallback = {u:name for name,u in SINA_ORGS.items() if name in remaining and name not in official}
@@ -498,6 +502,9 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
         planned = {link:name for name,link in official.items() if name in remaining}
         articles(planned,planned)
         if remaining.intersection(pending):
+            if not lookup_media:
+                for directory,page in fetch([CLS,ZHITONG,YICAI]):
+                    find_media(directory,page)
             articles(media)
     return result
 
@@ -599,11 +606,16 @@ def existing_rows(path, target):
     return rows
 
 
-def pending_slot(name):
+def account_info(name):
     info = BROKERS[name]
+    return {"wechatAccount": info["accounts"][0],
+            **({"accountEntryUrl": info["entry"]} if info.get("entry") else {})}
+
+
+def pending_slot(name):
     return {
         "name": name, "status": "pending", "pendingReason": "暂缺当日可核验晨会材料",
-        "wechatAccount": info["accounts"][0], "accountEntryUrl": info["entry"],
+        **account_info(name),
     }
 
 
@@ -616,8 +628,7 @@ def merge_feed(rows, updates, reviewed_sources=()):
         same_reviewed_source = ((name, row["sourceUrl"]) in reviewed_sources
                                 and row["sourceUrl"] == previous.get("sourceUrl"))
         if same_reviewed_source or OWN_OR_MEDIA[row["sourceType"]] > OWN_OR_MEDIA.get(previous.get("sourceType"), 0):
-            info = BROKERS[name]
-            merged[name] = row | {"wechatAccount": info["accounts"][0], "accountEntryUrl": info["entry"]}
+            merged[name] = row | account_info(name)
     return [merged[name] for name in BROKERS]
 
 

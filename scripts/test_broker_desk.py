@@ -54,6 +54,29 @@ class DeskTests(unittest.TestCase):
         self.folder=desk.folder_at(self.log,DAY)
         self.options={'now':NOW,'dest':self.dest,'work':self.log}
 
+    def test_preserve_only_an_independent_verified_topic_from_the_same_day(self):
+        prior=dict(name='华泰证券',sourceType='媒体转述',status='verified',sourceUrl=NEWS,
+                   sourceName='第一财经',publishedAt=NOW.isoformat(),judgment='原判断。',reason='原依据。',
+                   judgmentLocator='判断原文定位',reasonLocator='理由原文定位')
+        fresh=dict(name='华泰证券',sourceType='公开刊载',sourceUrl=ALT,publishedAt=str(DAY),judgment='另一个主题。')
+        for bad in [dict(status='pending'),dict(publishedAt='2026-12-14'),dict(name='中金公司'),
+                    dict(sourceUrl=ALT),dict(judgment=fresh['judgment'])]:
+            with self.assertRaisesRegex(ValueError,'补充主题'):
+                desk.keep_earlier_topic(fresh,{**prior,**bad})
+        desk.keep_earlier_topic(fresh,prior)
+        extra,=fresh['supplementaryTopics']
+        self.assertEqual(extra['sourceUrl'],NEWS)
+        self.assertIn(prior['reasonLocator'],extra['locator'])
+
+    def test_primary_covering_every_pending_name_skips_media_directories(self):
+        def fetch(url):
+            if url == b.SINA_REPORTS:return url,report_table()
+            self.assertEqual(url,ALT)
+            return url,report_body()
+        with patch.object(b,'read_page',side_effect=fetch) as read:
+            self.assertEqual(len(b.discover(DAY,NOW,[],{'华泰证券'})),1)
+            self.assertEqual(read.call_count,2)
+
     def test_numbered_brokers_do_not_leak_into_neighbours(self):
         rows=b.load_excerpts(NEWS,DAY,NOW,page=(NEWS,YT))
         self.assertEqual([r.broker for r in rows],['中金公司','华泰证券'])

@@ -22,6 +22,11 @@ test('Morning briefings are readable before the paper, with one topic and an att
         publishedAt: '2026-12-15T08:29:00+08:00', meetingTitle: '券商晨会观点速递',
         judgment: '华泰证券预计海工设备需求有望增长。', reason: '部分海上油气项目重新启动。',
         accountEntryUrl: 'https://example.org/outdated-2022.pdf',
+        supplementaryTopics: [{
+          title: '其他行业观点', summary: '另一条核实过的判断。', sourceName: '同日转述',
+          sourceUrl: 'https://www.cls.cn/detail/123', locator: '原稿的两处定位',
+          publishedAt: date + 'T08:00:00+08:00',
+        }],
       }],
     };
     const paths = [];
@@ -54,6 +59,8 @@ test('Morning briefings are readable before the paper, with one topic and an att
     assert.match(detail, /华泰证券 · 海工行业景气上行/);
     assert.ok(detail.includes(row.sourceUrl) && detail.includes(row.judgment) && detail.includes(row.reasons[0]));
     assert.doesNotMatch(detail, /outdated-2022\.pdf/);
+    assert.match(detail, /原稿的两处定位/);
+    assert.ok(detail.includes('https://www.cls.cn/detail/123'));
   } finally {
     globalThis.fetch = realFetch;
     await server.close();

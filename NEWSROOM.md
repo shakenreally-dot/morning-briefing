@@ -45,6 +45,8 @@ python3 scripts/broker_desk.py review --apply
 python3 scripts/broker_mornings.py --check
 ```
 
+原稿迟发时，对照短名单中的已刊判断。若主题相同，只保留原稿。若两条主题不同且都有独立依据，可将该行 `keepEarlierTopic` 设为 `true`，保留已刊观点与原出处。该补充不增加机构计数。
+
 审稿在本轮原页上离线复核，不再联网。检查同日、机构、两处引文和数据。若已有档案变化，以最新主分支重查。实际有更新才提交 `public/data/workbench/brokers/$day.json`。机构观点单独走 `scripts/market_research.py`。发布后核对当前日期的晨会档案、股市页和站内详情，逐家核对出处、数量和更新时间。缺稿可稍后升级，不覆盖已核实的原件。
 
 ## 晨报合刊

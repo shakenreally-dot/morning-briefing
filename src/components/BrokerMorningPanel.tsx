@@ -48,6 +48,8 @@ export interface ResolvedBrokerRow {
   supplementaryTopics: Array<{
     title?: string;
     summary?: string;
+    locator?: string;
+    publishedAt?: string;
     sourceUrl?: string;
     sourceName?: string;
   }>;
@@ -100,6 +102,8 @@ function normalizeTopics(entry: BrokerBriefItem): ResolvedBrokerRow['supplementa
           out.push({
             title,
             summary,
+            locator: obj.locator?.trim(),
+            publishedAt: obj.publishedAt,
             sourceUrl: safeLink(obj.sourceUrl),
             sourceName: obj.sourceName?.trim(),
           });

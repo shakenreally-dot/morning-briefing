@@ -1,10 +1,11 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T09:35:50+08:00",
+  "updatedAt": "2026-12-15T09:49:19+08:00",
   "brokers": [
     {
       "name": "中信证券",
       "status": "verified",
+      "theme": "机器人研发与验证",
       "judgment": "中信证券认为，GPT-6.3 Astra 有望缩短机器人从方案设计到仿真验证的周期，但双臂重复作业和现场部署效果仍待验证。",
       "reason": "该机构认为，原生音视频理解和持续推理主要改善了机器人识别环境、推理任务的能力。",
       "publishedAt": "2026-12-15T08:05+08:00",
@@ -20,14 +21,26 @@
     },
     {
       "name": "中金公司",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "信用债市场调整",
+      "judgment": "中金公司认为，金融数据要回暖，可能还需信用债市场企稳，或政策加大支持力度。",
+      "reason": "11月信用债市场调整拖累了企业发债融资，政策性金融工具虽支撑了企业贷款，社会融资规模存量的同比增速仍从7.2%降至7.0%。",
+      "publishedAt": "2026-12-15",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850644249694/index.phtml",
+      "crosscheckUrl": "https://www.xinhuanet.com/fortune/20261214/02d5779c60e8400aa1fd0c8cde4eb8c9/c.html",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会焦点",
+      "sourceSection": "晨会焦点",
+      "judgmentLocator": "金融数据修复或需信用债市场企稳",
+      "reasonLocator": "信用债市场调整拖累企业债融资",
       "wechatAccount": "中金点睛",
       "accountEntryUrl": "https://www.cicc.com/insights"
     },
     {
       "name": "中信建投",
       "status": "verified",
+      "theme": "中资券商国际化",
       "judgment": "中信建投认为，中资券商国际化进入投入资本与积累业务能力并行的阶段，长期竞争不能只靠增资和设点。",
       "reason": "该机构指出，中资券商熟悉中资客户和中国资产，但海外客户拓展、多资产做市和复合型人才仍有短板。",
       "publishedAt": "2026-12-15",
@@ -38,8 +51,7 @@
       "sourceSection": "晨会纪要",
       "judgmentLocator": "资本扩张与能力积累并重",
       "reasonLocator": "短板在海外客户",
-      "wechatAccount": "中信建投证券研究",
-      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+      "wechatAccount": "中信建投证券研究"
     },
     {
       "name": "华泰证券",
@@ -72,8 +84,7 @@
       "sourceSection": "昇腾发货量破百万，未来5年10倍，全面看好昇腾链",
       "judgmentLocator": "高速网络、供配电及液冷",
       "reasonLocator": "产品迭代及超节点建设",
-      "wechatAccount": "国泰海通证券研究",
-      "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
+      "wechatAccount": "国泰海通证券研究"
     }
   ]
 }
