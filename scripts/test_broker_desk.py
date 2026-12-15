@@ -78,6 +78,54 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(len(b.discover(DAY,NOW,[],{'华泰证券'})),1)
             self.assertEqual(read.call_count,2)
 
+    def test_same_day_citations_are_discovery_hints_only(self):
+        previous = dict(status='verified',sourceType='媒体转述',sourceUrl=NEWS,
+                        publishedAt=NOW.isoformat(),judgment='中金不属于华泰')
+        extra = dict(sourceName='第一财经 · 媒体转述',sourceUrl=NEWS,publishedAt=NOW.isoformat())
+        upgraded = dict(status='verified',sourceType='公开刊载',supplementaryTopics=[extra])
+        for entry in (previous,upgraded):
+            for primary in (False,True):
+                calls = []
+                def fetch(url):
+                    calls.append(url)
+                    if url == b.SINA_REPORTS and primary:return url,report_table()
+                    if url == ALT:return url,report_body()
+                    if url == NEWS:return url,YT
+                    self.assertIn(url,(b.SINA_REPORTS,b.SINA_ORGS['华泰证券']))
+                    return url,''
+                stored = {}
+                row, = b.discover(DAY,NOW,[],{'华泰证券'},archived={'中金公司':entry},
+                                  reader=fetch,pages=stored)
+                self.assertEqual(row.broker,'华泰证券')
+                self.assertEqual(row.source_url, ALT if primary else NEWS)
+                self.assertIn(WHY,row.evidence)
+                self.assertNotIn('中金',row.evidence)
+                self.assertEqual(calls.count(NEWS),int(not primary))
+                self.assertEqual(list(stored),[row.source_url])
+        for invalid in (dict(status='pending'),dict(publishedAt='2026-12-14'),
+                        dict(sourceUrl=b.YICAI),dict(sourceUrl='https://example.com/news/123.html'),
+                        dict(sourceUrl='https://www.yicai.com:xx/news/123.html'),dict(publishedAt='bad')):
+            self.assertEqual(b.known_roundups({'中金公司':{**previous,**invalid}},DAY),[])
+        self.assertEqual(b.known_roundups({'中金公司':previous,'中信建投':upgraded},DAY),[NEWS])
+
+    def test_recheck_rolling_links_obeys_dates_access_limits_and_other_sites(self):
+        old = dict(status='verified',sourceType='媒体转述',sourceUrl=NEWS,publishedAt=NOW.isoformat())
+        duplicate = {**old,'sourceUrl':NEWS.replace('1234567','9999')}
+        for status in (None,404,401,403,429,451,503):
+            calls = []
+            def fetch(url):
+                calls.append(url)
+                if url == NEWS and status:
+                    raise HTTPError(url,status,'',{},None)
+                return url,YT.replace('12-15','12-14') if url in (NEWS,duplicate['sourceUrl']) else ''
+            self.assertFalse(b.discover(DAY,NOW,[],{'华泰证券'},archived={'中金公司':old,'中信建投':duplicate},
+                                        reader=fetch))
+            self.assertIn(b.CLS,calls)
+            self.assertIn(b.ZHITONG,calls)
+            self.assertEqual(b.YICAI in calls,status in (None,404))
+            self.assertEqual(duplicate['sourceUrl'] in calls,status in (None,404))
+            self.assertEqual(calls.count(NEWS),1)
+
     def test_numbered_brokers_do_not_leak_into_neighbours(self):
         rows=b.load_excerpts(NEWS,DAY,NOW,page=(NEWS,YT))
         self.assertEqual([r.broker for r in rows],['中金公司','华泰证券'])

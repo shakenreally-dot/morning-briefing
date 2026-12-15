@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T11:24:56+08:00",
+  "updatedAt": "2026-12-15T13:40:05+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -56,17 +56,27 @@
     {
       "name": "华泰证券",
       "status": "verified",
-      "theme": "海工行业景气上行",
-      "judgment": "华泰证券预计，海上油气投资回升有望增加海工装备订单，能承担总包的国内企业还可能从单个项目中获得更多收入。",
-      "reason": "部分此前推迟的项目因经济性改善和产油国政策支持而加快落地。国内企业积累了海外项目经验，正凭借成本、产能和交付优势从分包向总包延伸。",
-      "publishedAt": "2026-12-15T08:29+08:00",
-      "sourceName": "第一财经",
-      "sourceUrl": "https://www.yicai.com/news/103482284.html",
-      "sourceType": "媒体转述",
-      "meetingTitle": "券商晨会观点速递",
-      "sourceSection": "海工行业景气上行，看好国内装备及工程服务企业发展",
-      "judgmentLocator": "单项目价值量提升",
-      "reasonLocator": "前期延后项目加速落地",
+      "theme": "消费税改革的宏观影响",
+      "judgment": "华泰证券指出，本轮消费税改革调整了征收环节。改革初期，消费税收入仍归中央。",
+      "reason": "自2027年1月1日起，小汽车、摩托车、游艇等改在零售环节征税，烟花爆竹则在生产和批发两个环节征税。",
+      "publishedAt": "2026-12-15",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850652179838/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "今日早参",
+      "sourceSection": "今日早参",
+      "judgmentLocator": "本轮消费税改革调整初期消费税仍然归属中央",
+      "reasonLocator": "征收环节由生产（进口）环节后移至零售环节",
+      "supplementaryTopics": [
+        {
+          "title": "海工行业景气上行",
+          "summary": "华泰证券预计，海上油气投资回升有望增加海工装备订单，能承担总包的国内企业还可能从单个项目中获得更多收入。部分此前推迟的项目因经济性改善和产油国政策支持而加快落地。国内企业积累了海外项目经验，正凭借成本、产能和交付优势从分包向总包延伸。",
+          "sourceName": "第一财经 · 媒体转述",
+          "sourceUrl": "https://www.yicai.com/news/103482284.html",
+          "publishedAt": "2026-12-15T08:29+08:00",
+          "locator": "单项目价值量提升 · 前期延后项目加速落地"
+        }
+      ],
       "wechatAccount": "华泰睿思",
       "accountEntryUrl": "https://inst.htsc.com/research"
     },

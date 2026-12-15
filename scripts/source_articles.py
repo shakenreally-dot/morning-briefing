@@ -40,7 +40,13 @@ def _fetch_once(url):
         return raw
 
 
-def cached(url):
+class SourceHold(ValueError):
+    def __init__(self, status, reason):
+        self.code = status
+        super().__init__(reason)
+
+
+def cached(url, *, fetcher=None, strict=False):
     folder = CACHE
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / ((aihot_item_path(url).split('/')[-1] or hashlib.sha256(url.encode()).hexdigest()) + '.html')
@@ -50,15 +56,15 @@ def cached(url):
     blocked = {401, 403, 404, 410, 451}
     if retry.exists() and time.time()-retry.stat().st_mtime < 1800:
         error = json.loads(retry.read_bytes())
-        if not path.exists() or error.get('status') in blocked:
-            raise ValueError(error['reason'])
+        if strict or not path.exists() or error.get('status') in blocked:
+            raise SourceHold(error.get('status'),error['reason'])
     if not path.exists() or time.time()-path.stat().st_mtime > 86400:
         try:
-            raw = fetch(url)
+            raw = (fetcher or fetch)(url)
         except OSError as exc:
             status = getattr(exc,'code',None)
             retry.write_text(json.dumps({'reason':str(exc),'status':status}),encoding='utf-8')
-            if not path.exists() or status in blocked:
+            if strict or not path.exists() or status in blocked:
                 raise
         else:
             with NamedTemporaryFile(dir=folder,delete=False) as out:

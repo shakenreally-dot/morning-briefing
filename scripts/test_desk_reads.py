@@ -1,0 +1,131 @@
+"""Offline regression tests for bounded morning and intraday harvests."""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
+from hashlib import sha256
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+import cloud_desk as desk
+import source_articles
+from desk_reads import ArticleReads
+from review_media import private_text, review_copy
+from workbench_features import BEIJING, read_json
+
+
+class DeskReadTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        scope = patch.object(source_articles,'CACHE',self.root/'cache')
+        scope.start()
+        self.addCleanup(scope.stop)
+        self.day = datetime(2026,12,15,10,tzinfo=BEIJING)
+
+    def test_one_refusal_stops_the_outlet_and_keeps_other_publishers(self):
+        for code in (401,403,429,451,503):
+            host = f'denied{code}.test'
+            def fetch(url):
+                if host in url:
+                    raise HTTPError(url,code,'refused',{},None)
+                return b'body'
+            budget = ArticleReads()
+            with patch('desk_reads.fetch',side_effect=fetch) as remote:
+                with ThreadPoolExecutor(max_workers=5) as pool:
+                    jobs = [pool.submit(budget.read,f'https://{host}/{i}') for i in range(6)]
+                    ok = pool.submit(budget.read,f'https://publisher.test/{code}')
+                self.assertTrue(all(job.exception().code==code for job in jobs))
+                self.assertEqual(ok.result(),b'body')
+                self.assertEqual(remote.call_count,2)
+                self.assertEqual(budget.receipt()['skipped'],5)
+                follow = ArticleReads(budget.receipt()['stopped'])
+                with self.assertRaisesRegex(ValueError,'本批暂停'):
+                    follow.read(f'https://{host}/new')
+                self.assertEqual(follow.read(f'https://publisher.test/{code}'),b'body')
+                self.assertEqual(follow.receipt()['cacheHits'],1)
+                self.assertEqual(remote.call_count,2)
+
+    def test_missing_page_does_not_hide_another_story_or_use_stale_copy(self):
+        gone = 'https://example.org/gone'
+        good = 'https://example.org/good'
+        with patch('desk_reads.fetch',side_effect=[
+                HTTPError(gone,404,'gone',{},None),b'first',TimeoutError('offline')]):
+            reads = ArticleReads()
+            with self.assertRaises(HTTPError):
+                reads.read(gone)
+            self.assertEqual(reads.read(good),b'first')
+            saved = self.root/'cache'/(sha256(good.encode()).hexdigest()+'.html')
+            os.utime(saved,(1,1))
+            with self.assertRaises(TimeoutError):
+                reads.read(good)
+            with self.assertRaisesRegex(source_articles.SourceHold,'offline'):
+                reads.read(good)
+            self.assertEqual(reads.receipt()['cacheErrors'],1)
+
+    def test_restricted_or_removed_item_cannot_reuse_a_prior_reader(self):
+        row = dict(detailUrl='https://aihot.news/items/abc',url='https://example.org/latest')
+        archive = {'aihot-item-abc':dict(fullTextStatus='complete',bodyLanguage='zh',
+                                         bodyBlocks=[{'text':'以前的正文'}],originalUrl=row['url'])}
+        for code in (403,404,410,429):
+            with patch.object(desk,'cached',side_effect=HTTPError(row['detailUrl'],code,'',{},None)) as read:
+                with self.assertRaises(HTTPError):
+                    desk.candidate(row,archive)
+                read.assert_called_once_with(row['detailUrl'])
+        archive['aihot-item-abc']['sourceLinkOnly']=True
+        with patch.object(desk,'cached',side_effect=AssertionError('不应联网')):
+            with self.assertRaisesRegex(ValueError,'仅允许来源链接'):
+                desk.candidate(row,archive)
+
+    def test_editor_uses_only_remaining_sources_and_no_second_denied_request(self):
+        rows = [dict(url='https://denied.test/'+str(n),title='候选',source='原报') for n in range(4)]
+        rows.append(dict(url='https://other.test/ok',title='可核对正文',source='其他来源',
+                         published=self.day.isoformat(),exact_time=True))
+        def get(url):
+            if 'denied' in url:
+                raise HTTPError(url,403,'blocked',{},None)
+            return b'good'
+        def body(row,raw):
+            return dict(row,blocks=[dict(kind='paragraph',text='正文'*130)])
+        with patch('desk_reads.fetch',side_effect=get) as remote, \
+                patch.object(desk,'previous_urls',return_value=set()), \
+                patch.object(desk,'load_sources',return_value=(rows,[{}])) as collect, \
+                patch.object(desk,'publisher_row',side_effect=body):
+            start = desk.collect(self.day,'intraday',limit=2,work=self.root)
+            self.assertEqual(start['readStops'],{'denied.test':403})
+            end = desk.collect(self.day+timedelta(minutes=1),'intraday',limit=5,
+                               extend=True,work=self.root)
+            self.assertEqual(len(end['candidates']),1)
+            self.assertEqual(collect.call_count,1)
+            self.assertEqual(remote.call_count,2)
+            folder = self.root/'2026-12-15/intraday'
+            cost = read_json(folder/'reads.json')
+            self.assertEqual((cost['remote'],cost['skipped'],cost['carried']),(1,2,2))
+            self.assertEqual(cost['batch'],desk.digest(end))
+            self.assertEqual((folder/'shortlist.txt').stat().st_mode&0o777,0o600)
+
+    def test_interleaving_retains_aihot_and_financial_order_without_duplicating(self):
+        groups = [['央行','信贷'],['统计','物价'],['市场']]
+        self.assertEqual(desk.mix_sources(['A','B','C'],groups),
+                         ['A','央行','统计','市场','B','信贷','物价','C'])
+        self.assertEqual(desk.mix_sources([],groups),desk.interleave(groups))
+        self.assertEqual(desk.mix_sources(['A','B'],[]),['A','B'])
+
+    def test_proof_keeps_text_tables_lists_and_picture_positions_out_of_public_archive(self):
+        blocks = [dict(kind='heading',text='标题'),dict(kind='paragraph',text='首段',
+                  inline=[dict(photo=dict(credit='供图单位',caption='原图'))]),
+                  dict(kind='table',headers=['列一','列二'],rows=[['甲','0.35%']]),
+                  dict(kind='list',items=['乙','丙']),dict(kind='quote',text='文末。')]
+        doc = dict(title='样本',source='来源',url='https://example.org/',blocks=blocks,
+                   published=self.day.isoformat(),digest=desk.digest(blocks))
+        text = review_copy(doc)
+        tokens = ['[1 heading] 标题','首段','〔图 1〕原图 · 供图单位','列一','0.35%','乙','丙','文末。']
+        self.assertEqual(sorted(tokens,key=text.index),tokens)
+        self.assertEqual(desk.digest(doc['blocks']),doc['digest'])
+        output = self.root/'review-text'/'test.txt'
+        private_text(output,text)
+        self.assertEqual(output.stat().st_mode&0o777,0o600)
+        self.assertEqual(output.read_text(),text)

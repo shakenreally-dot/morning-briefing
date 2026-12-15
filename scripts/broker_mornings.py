@@ -485,6 +485,32 @@ def wechat_link(url):
     )
 
 
+STOP_HTTP = frozenset((401,403,429,451,503))
+
+
+def known_roundups(archived, target):
+    """A same-day citation can locate a rolling page. Never reuse another firm's analysis."""
+    found = {}
+    for row in archived.values():
+        if row.get("status") != "verified":
+            continue
+        topics = [t for t in row.get("supplementaryTopics") or [] if isinstance(t,dict)
+                  and str(t.get("sourceName","")).endswith(" · 媒体转述")]
+        if row.get("sourceType") == "媒体转述":
+            topics.insert(0,row)
+        for entry in topics:
+            url = entry.get("sourceUrl")
+            if not isinstance(url,str):
+                continue
+            try:
+                pattern = MEDIA_PATHS.get(host_for(url))
+                if pattern and pattern.fullmatch(urlsplit(url).path) and is_same_day(entry.get("publishedAt"),target):
+                    found[url] = None
+            except (ValueError, OverflowError):
+                continue
+    return list(found)
+
+
 def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pages=None, reader=None):
     """Read a bounded set of public columns. Only the publication itself proves a meeting."""
     if not needed:
@@ -506,10 +532,26 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
             return None
 
     with ThreadPoolExecutor(max_workers=4) as pool:
+        def read_site(links):
+            batch = {}
+            for link in links:
+                page = read(link)
+                if page:
+                    batch[link] = page
+                elif trace.get(link,{}).get("status") in STOP_HTTP:
+                    break
+            return batch
+
         def fetch(urls):
+            stopped = {host_for(url) for url,note in trace.items() if note.get("status") in STOP_HTTP}
             fresh = list(dict.fromkeys(url for url in urls if url not in visited))
             visited.update(fresh)
-            return [(url,page) for url,page in zip(fresh,pool.map(read,fresh)) if page]
+            sites = {}
+            for url in fresh:
+                if (host := host_for(url)) not in stopped:
+                    sites.setdefault(host,[]).append(url)
+            loaded = {url:page for batch in pool.map(read_site,sites.values()) for url,page in batch.items()}
+            return [(url,loaded[url]) for url in fresh if url in loaded]
 
         def articles(urls, owners=None):
             identified = set()
@@ -554,7 +596,8 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
         # A large rolling home page is a last resort for backfills, not a date archive.
         media_indexes = [CLS,ZHITONG] if historic else [CLS,ZHITONG,YICAI]
         # Media can be read in parallel only if some pending firms need it regardless.
-        lookup_media = bool(pending.difference(SINA_TITLES))
+        known = known_roundups(archived,target) if pending else []
+        lookup_media = bool(pending.difference(SINA_TITLES)) and not known
         if lookup_media:
             directories.extend(media_indexes)
         def find_media(directory,page):
@@ -597,16 +640,18 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
                     official[name] = found[name]
         planned = {link:name for name,link in official.items() if name in remaining}
         articles(planned,planned)
+        if remaining.intersection(pending) and known:
+            articles(known)
+            pending.difference_update(row.broker for row in result)
         if remaining.intersection(pending):
             if not lookup_media:
                 for directory,page in fetch(media_indexes):
                     find_media(directory,page)
             valid = articles(media)
+            valid.update(url for url in media if trace.get(url,{}).get("matched"))
             # Never hammer a host after a refusal, and don't read a second copy of a valid roundup.
             if remaining.intersection(pending).difference(row.broker for row in result):
-                alternatives = [url for primary,rest in media.items() if primary not in valid
-                                and trace.get(primary,{}).get("status") not in (401,403,429,503)
-                                for url in rest]
+                alternatives = [url for primary,rest in media.items() if primary not in valid for url in rest]
                 articles(alternatives)
             if historic and remaining.intersection(pending).difference(row.broker for row in result):
                 for directory,page in fetch([YICAI]):
