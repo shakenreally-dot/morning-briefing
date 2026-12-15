@@ -185,6 +185,9 @@ export function MarketEdition({
         issueStories={issue.events}
         editionId={issue.id}
         date={issue.date}
+        updatedAt={brokerData?.date === issue.date ? brokerData.updatedAt : undefined}
+        loading={brokerLoading}
+        unavailable={!brokerLoading && !brokerData && rows.every((row) => row.status !== 'verified')}
         rows={rows}
         onOpenStory={onOpenStory}
         onOpenBroker={onOpenBroker}

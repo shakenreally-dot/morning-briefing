@@ -9,7 +9,7 @@ import {
   type ReadingParagraph,
   type Story,
 } from '../types/news';
-import { formatStoryTime } from '../utils/edition';
+import { extractBeijingDay, formatBeijingClock, formatStoryTime } from '../utils/edition';
 import { buildConciseAbstract } from '../utils/prose';
 import {
   brokerHref,
@@ -36,6 +36,7 @@ export interface ResolvedBrokerRow {
   sourceUrl?: string;
   sourceType?: string;
   sourceSection?: string;
+  theme?: string;
   meetingTitle?: string;
   crosscheckUrl?: string;
   wechatAccount?: string;
@@ -80,9 +81,6 @@ export function findBrokerRow(
 
 function normalizeTopics(entry: BrokerBriefItem): ResolvedBrokerRow['supplementaryTopics'] {
   const out: ResolvedBrokerRow['supplementaryTopics'] = [];
-  if (entry.theme?.trim()) {
-    out.push({ title: entry.theme.trim() });
-  }
   const arrays = [
     entry.topics,
     entry.extraTopics,
@@ -92,7 +90,7 @@ function normalizeTopics(entry: BrokerBriefItem): ResolvedBrokerRow['supplementa
   for (const list of arrays) {
     if (!Array.isArray(list)) continue;
     for (const item of list) {
-      if (typeof item === 'string' && item.trim()) {
+      if (typeof item === 'string' && item.trim() && item.trim() !== entry.theme?.trim()) {
         out.push({ title: item.trim() });
       } else if (item && typeof item === 'object') {
         const obj = item as BrokerTopicItem;
@@ -191,6 +189,7 @@ export function resolveBrokerLedger(
         sourceUrl,
         sourceType: matched.sourceType?.trim(),
         sourceSection: matched.sourceSection?.trim(),
+        theme: matched.theme?.trim(),
         meetingTitle: matched.meetingTitle?.trim(),
         crosscheckUrl: safeLink(matched.crosscheckUrl),
         wechatAccount: matched.wechatAccount?.trim(),
@@ -254,6 +253,9 @@ export function resolveBrokerLedger(
 interface BrokerMorningPanelProps {
   editionId: string;
   date: string;
+  updatedAt?: string;
+  loading?: boolean;
+  unavailable?: boolean;
   rows: ResolvedBrokerRow[];
   issueStories: Story[];
   onOpenStory: (story: Story, edition: string) => void;
@@ -269,12 +271,16 @@ function followLink(e: MouseEvent<HTMLAnchorElement>, action: () => void) {
 export function BrokerMorningPanel({
   editionId,
   date,
+  updatedAt,
+  loading,
+  unavailable,
   rows,
   issueStories,
   onOpenStory,
   onOpenBroker,
 }: BrokerMorningPanelProps) {
   const verifiedCount = rows.filter((r) => r.status === 'verified').length;
+  const stamp = updatedAt && extractBeijingDay(updatedAt) === date ? formatBeijingClock(updatedAt) : '';
 
   const findLinkedStory = (storyId?: string) => {
     if (!storyId) return undefined;
@@ -302,16 +308,21 @@ export function BrokerMorningPanel({
           </h3>
         </div>
         <div className="font-ui flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-[var(--ink-muted)]">
-          <span>
+          {!loading && !unavailable && <span>
             已核实 <strong className="font-semibold text-[var(--ink-primary)]">{verifiedCount}</strong>/{rows.length} 家
-          </span>
+          </span>}
           <time dateTime={date}>{date}</time>
+          {stamp && <time dateTime={updatedAt}>{stamp} 更新</time>}
         </div>
       </div>
 
       {/* Fixed 5 Rows — One Brokerage Per Full-Width Row */}
       <div className="divide-y divide-[var(--rule-hairline)] bg-[var(--paper-canvas)]">
-        {rows.map((row) => {
+        {loading || unavailable ? (
+          <p role="status" className="font-ui px-5 py-5 text-[14px] text-[var(--ink-muted)]">
+            {loading ? '正在读取当天的券商晨会…' : '暂未读到当天的晨会档案。可稍后刷新或切换日期。'}
+          </p>
+        ) : rows.map((row) => {
           const linkedStory = findLinkedStory(row.storyId);
           const isVerified = row.status === 'verified';
           const detailHref = linkedStory
@@ -364,9 +375,9 @@ export function BrokerMorningPanel({
                 </div>
               ) : (
                 <div className="min-w-0 space-y-2">
-                  {row.sourceSection && (
+                  {(row.theme || row.sourceSection) && (
                     <div className="font-ui text-[11.5px] font-medium text-[var(--accent-coral-deep)]">
-                      晨会主题：{row.sourceSection}
+                      {row.theme || row.sourceSection}
                     </div>
                   )}
 

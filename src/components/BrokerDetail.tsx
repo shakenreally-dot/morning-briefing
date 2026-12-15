@@ -45,6 +45,8 @@ function normalizeBodyParagraphs(paragraphs?: Array<ReadingParagraph | string>) 
 function buildBrokerHeading(row: ResolvedBrokerRow): string {
   const title = row.meetingTitle?.trim();
   const section = row.sourceSection?.trim();
+  if (row.theme) return row.name + ' · ' + row.theme;
+  if (row.sourceType === '媒体转述' && section) return row.name + ' · ' + section;
   if (title && title.includes(row.name)) return title;
   if (title && title.length >= 12) return `${row.name} · ${title}`;
   if (title) return `${row.name}《${title}》`;
@@ -78,7 +80,7 @@ export function BrokerDetail({
             name: row.sourceName || `${row.name} 晨会出处`,
             url: row.sourceUrl,
             publishedAt: row.publishedAt,
-            angle: row.sourceType,
+            angle: [row.sourceType, row.meetingTitle].filter(Boolean).join(' · '),
             locator: row.locators[0],
           },
         ]
@@ -89,15 +91,6 @@ export function BrokerDetail({
             name: '交叉核验报道',
             url: row.crosscheckUrl,
             angle: '独立信源核验',
-          },
-        ]
-      : []),
-    ...(row.accountEntryUrl
-      ? [
-          {
-            name: row.wechatAccount ? `${row.wechatAccount}（官方研究入口）` : `${row.name} 官方研究入口`,
-            url: row.accountEntryUrl,
-            angle: '机构官方通道',
           },
         ]
       : []),
@@ -162,7 +155,7 @@ export function BrokerDetail({
             {publishedText && <time dateTime={row.publishedAt}>{publishedText}</time>}
             {row.sourceType && <span>{row.sourceType}</span>}
             {row.sourceName && <span>来源：{row.sourceName}</span>}
-            {row.wechatAccount && <span>研究账号：{row.wechatAccount}</span>}
+            {row.sourceType === '微信公众号原文' && row.wechatAccount && <span>{row.wechatAccount}</span>}
             {linkedStory && (
               <a
                 href={storyHref(issue.id, linkedStory)}
@@ -200,7 +193,7 @@ export function BrokerDetail({
                   </section>
                 )}
 
-                {row.sourceSection && row.sourceSection !== row.meetingTitle && (
+                {row.sourceSection && row.sourceType !== '媒体转述' && !row.theme && row.sourceSection !== row.meetingTitle && (
                   <p className="font-ui mb-4 text-[13px] font-medium text-[var(--accent-coral-deep)]">
                     晨会主题：{row.sourceSection}
                   </p>

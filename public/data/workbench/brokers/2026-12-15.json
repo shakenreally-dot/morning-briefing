@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T09:26:54+08:00",
+  "updatedAt": "2026-12-15T09:35:50+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -43,15 +43,35 @@
     },
     {
       "name": "华泰证券",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "海工行业景气上行",
+      "judgment": "华泰证券预计，海上油气投资回升有望增加海工装备订单，能承担总包的国内企业还可能从单个项目中获得更多收入。",
+      "reason": "部分此前推迟的项目因经济性改善和产油国政策支持而加快落地。国内企业积累了海外项目经验，正凭借成本、产能和交付优势从分包向总包延伸。",
+      "publishedAt": "2026-12-15T08:29+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103482284.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "海工行业景气上行，看好国内装备及工程服务企业发展",
+      "judgmentLocator": "单项目价值量提升",
+      "reasonLocator": "前期延后项目加速落地",
       "wechatAccount": "华泰睿思",
       "accountEntryUrl": "https://inst.htsc.com/research"
     },
     {
       "name": "国泰海通",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "国产算力产业链竞争",
+      "judgment": "国泰海通判断，昇腾进入规模交付阶段后，算力建设将进一步带动高速互联、供配电和液冷需求。",
+      "reason": "芯片迭代与超节点建设扩大了配套需求。关键元器件供应紧张，系统对可靠性要求更高，供应商能否稳定供货和协同交付将直接影响竞争力。",
+      "publishedAt": "2026-12-15T08:39+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1537775.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | 消费税改革落地 消费接棒 聚焦内需与自主可控主线",
+      "sourceSection": "昇腾发货量破百万，未来5年10倍，全面看好昇腾链",
+      "judgmentLocator": "高速网络、供配电及液冷",
+      "reasonLocator": "产品迭代及超节点建设",
       "wechatAccount": "国泰海通证券研究",
       "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
     }

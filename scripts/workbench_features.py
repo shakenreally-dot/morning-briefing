@@ -1238,6 +1238,14 @@ def build(data: Path, cache: AihotCache | None, as_of: date | None = None) -> di
     return with_intraday(data, {"updatedAt": updated, "events": events}, as_of)
 
 
+def morning_dates(data):
+    """A broker release can precede both the newspaper and institutional research."""
+    desk = data / "workbench"
+    dates = {p.stem for folder in ("research","brokers")
+             for p in (desk / folder).glob("????-??-??.json") if re.fullmatch(r"\d{4}-\d{2}-\d{2}",p.stem)}
+    return sorted(dates, reverse=True)
+
+
 def main():
     command = argparse.ArgumentParser(description=__doc__)
     command.add_argument("--output", type=Path, default=DATA / "workbench/features.json")
@@ -1255,6 +1263,7 @@ def main():
         if not isinstance(snapshot.get("events"), list):
             command.error("先准备需要同步盘中精选的快照")
         atomic_json(args.output, with_intraday(args.data, snapshot))
+        atomic_json(args.data / "workbench/market-dates.json", morning_dates(args.data))
         return
     if args.export_reading_queue:
         snapshot = read_json(args.output, {})
