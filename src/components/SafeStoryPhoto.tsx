@@ -28,12 +28,32 @@ interface SafeStoryPhotoProps {
   caption?: string;
   credit?: string;
   priority?: boolean;
+  card?: boolean;
   compactCredit?: boolean;
   articleLink?: { href: string; label: string; onClick: MouseEventHandler<HTMLAnchorElement> };
   className?: string;
   imgClassName?: string;
   aspectClassName?: string;
   onAvailabilityChange?: (available: boolean) => void;
+}
+
+export function parseCardPreviews(content = '') {
+  const result = new Map<string, string>();
+  for (const token of content.split(' ')) {
+    const match = /^(?:((?:news\/)?[a-z0-9_-]{1,100}\.(?:jpg|jpeg|png|webp))~)?([a-f0-9]{24})$/.exec(token);
+    if (match) result.set(match[1] ?? match[2], match[2]);
+  }
+  return result;
+}
+
+const builtPreviews = parseCardPreviews(typeof document === 'undefined' ? '' :
+  document.querySelector<HTMLMetaElement>('meta[name="news-card-previews"]')?.content);
+
+export function cardPreview(src: string, manifest = builtPreviews): string | undefined {
+  const match = /^\.\/media\/((?:news\/)?([a-z0-9_-]{1,100})\.(?:jpg|jpeg|png|webp))$/.exec(src);
+  if (!match) return;
+  const key = manifest.get(match[1]) ?? (match[1].startsWith('news/') && manifest.get(match[2]));
+  if (key) return './media/previews/' + key + '.webp';
 }
 
 function isSafeLocalMediaPath(value?: string): boolean {
@@ -180,6 +200,7 @@ export function SafeStoryPhoto({
   caption = photo?.caption,
   credit = photo?.credit,
   priority = false,
+  card = false,
   compactCredit = false,
   articleLink,
   className = '',
@@ -188,6 +209,7 @@ export function SafeStoryPhoto({
   onAvailabilityChange,
 }: SafeStoryPhotoProps) {
   const [failedSrc, setFailedSrc] = useState<string>();
+  const [failedPreview, setFailedPreview] = useState<string>();
   const candidateSrc = resolvePhotoSrc(photo, src);
   const omitted = photo?.editorialValue?.placement === 'omit';
   const localPhoto = Boolean(candidateSrc && isSafeLocalMediaPath(candidateSrc));
@@ -200,16 +222,18 @@ export function SafeStoryPhoto({
 
   if (!imageSrc || imageSrc === failedSrc) return null;
 
+  const preview = card && failedPreview !== imageSrc ? cardPreview(imageSrc) : undefined;
   const frame = (
     <div className={`news-photo-frame ${aspectClassName}`}>
       <img
-        src={imageSrc}
+        key={preview || imageSrc}
+        src={preview || imageSrc}
         alt={alt || caption || ''}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : undefined}
         decoding="async"
         referrerPolicy="no-referrer"
-        onError={() => setFailedSrc(imageSrc)}
+        onError={() => preview ? setFailedPreview(imageSrc) : setFailedSrc(imageSrc)}
         style={photo ? { filter: 'none' } : undefined}
         className={imgClassName}
       />

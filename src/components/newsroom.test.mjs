@@ -52,6 +52,18 @@ test('rank expansion, search, timeline order and complete daily reading paths', 
   const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
     const { WorkbenchHome } = await server.ssrLoadModule('/src/components/WorkbenchHome.tsx');
+    const { cardPreview, parseCardPreviews } = await server.ssrLoadModule('/src/components/SafeStoryPhoto.tsx');
+    const id = '1234567890abcdef12345678';
+    const src = './media/news/' + id + '.jpg';
+    const manifest = parseCardPreviews(id + ' news/old-photo.jpg~' + id + ' news/bad.jpg~../file');
+    assert.equal(cardPreview(src, manifest), './media/previews/' + id + '.webp');
+    assert.equal(cardPreview('./media/news/old-photo.jpg', manifest), './media/previews/' + id + '.webp');
+    assert.equal(cardPreview('./media/news/bad.jpg', manifest), undefined);
+    for (const bad of [src + '?x', 'https://host/' + src, src.replace('news/', 'news/../'),
+      src.replace('jpg', 'gif'), src.replace(id, id.toUpperCase())]) {
+      assert.equal(cardPreview(bad, manifest), undefined);
+    }
+    assert.equal(cardPreview(src, new Map()), undefined);
     const { selectDailyFrontPageStories } = await server.ssrLoadModule('/src/utils/edition.ts');
     const { featuredEntryHref, briefingStoryEntryHref, verifiedFeatureSync } = await server.ssrLoadModule('/src/utils/reading.ts');
     const { renderInlineNodes, collectBlockImageKeys } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');

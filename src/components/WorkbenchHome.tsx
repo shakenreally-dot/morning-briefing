@@ -639,6 +639,7 @@ export function WorkbenchHome({
                                         photo={photo}
                                         className="wb-folio-photo"
                                         aspectClassName="aspect-[16/9]"
+                                        card
                                         compactCredit
                                         onAvailabilityChange={(available) => {
                                           if (!available) {
