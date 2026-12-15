@@ -14,6 +14,7 @@ from broker_mornings import (
 )
 from edition_quality import digest
 import broker_references
+from review_media import private_text
 from workbench_features import ROOT, atomic_json, read_json
 
 PRIVATE = ROOT / "logs" / "newsroom"
@@ -92,7 +93,7 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
     atomic_json(folder/"receipt.json",notice,mode=0o600)
     atomic_json(folder/"packet.json",packet,mode=0o600)
     atomic_json(folder/"review-template.json",dict(packet=digest(packet),items=drafts),mode=0o600)
-    (folder/"shortlist.txt").write_text("\n\n".join(lines),encoding="utf-8")
+    private_text(folder/"shortlist.txt","\n\n".join(lines))
     print({k:v for k,v in notice.items() if k!="sources"})
     if trace and all("error" in result for result in trace.values()):
         raise ValueError("所有晨会入口均未能读取，保留已核实记录，检查 receipt.json")

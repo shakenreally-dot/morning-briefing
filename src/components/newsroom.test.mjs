@@ -9,10 +9,17 @@ test('source photos are credited, deduplicated and accessible before the full bo
   const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
     const { articlePictures } = await server.ssrLoadModule('/src/components/ReaderPhotos.tsx');
-    const { AihotPageReader, isDirectVideoUrl } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');
+    const { AihotPageReader, isDirectVideoUrl, OrderedBodyBlocks } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');
     const media = 'https://aihot.news/api/img-proxy?u='+
       encodeURIComponent('https://video.twimg.com/amplify_video/112233/vid/movie.mp4?tag=1');
     assert.equal(isDirectVideoUrl(media),true);
+    const clip = {kind:'video',url:media,sourceUrl:'https://example.org/source'};
+    const clips = renderToStaticMarkup(createElement(OrderedBodyBlocks,{
+      blocks:[clip,{kind:'paragraph',text:'说明'},clip,{...clip,url:'https://example.org/unsupported'}],
+    }));
+    assert.equal((clips.match(/preload="none"/g) ?? []).length,2);
+    assert.match(clips,/第 1 段视频.*第 2 段视频.*前往来源观看视频/);
+    assert.doesNotMatch(clips,/重新加载视频|autoPlay/);
     assert.equal(isDirectVideoUrl('https://www.news.cn/source.mp4'),true);
     for (const bad of [media+'&u=another',media.replace('video.twimg.com','example.org'),
       media.replace('aihot.news','aihot.news.invalid'),media.replace('movie.mp4','movie.html')]) {
@@ -34,6 +41,12 @@ test('source photos are credited, deduplicated and accessible before the full bo
       ]}, fullTextStatus:status,originalUrl:url,allEvents:[],onOpenFeature:()=>{},embedded:true,
     }));
     const full = render('https://example.org/report');
+    const quote = renderToStaticMarkup(createElement(AihotPageReader,{
+      page:{title:'引用测试',sections:[{kind:'body',blocks:[para('原帖')]},
+        {kind:'quoted-post',headingInline:['引用','署名','@','handle'].map(text=>({text})),blocks:[para('原话')]}]},
+      fullTextStatus:'complete',originalUrl:'https://example.org/source',allEvents:[],onOpenFeature:()=>{},embedded:true,
+    }));
+    assert.match(quote,/引用 <strong>署名<\/strong> <span>@handle<\/span>/);
     assert.match(full,/查看报道原图，共 4 张/);
     assert.match(full,/放大第 2 张原图/);
     assert.match(full,/读全文/);

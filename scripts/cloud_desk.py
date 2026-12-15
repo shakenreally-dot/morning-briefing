@@ -17,6 +17,7 @@ from daily_pipeline import fetch_source
 from cloud_media import photos, archived_picture, separate_credit
 from edition_quality import digest, visible_text, incomplete_body
 from desk_reads import ArticleReads
+from desk_brief import brief, enough, text_key
 from review_media import private_text, review_copy
 from source_articles import cached, extract, source_author, archive_load
 from workbench_features import (AihotCache, DATA, ROOT, BEIJING, atomic_json, read_json,
@@ -373,7 +374,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             sid = key(doc['url'])
             atomic_json(folder/'sources'/(sid+'.json'),doc,mode=0o600)
             return dict(id=sid, title=doc['title'], source=doc['source'], time=doc['published'],
-                        length=len(text), pictures=sum(1 for _ in photos(doc['blocks'])),
+                        length=len(text), textKey=text_key(text), pictures=sum(1 for _ in photos(doc['blocks'])),
                         preview=bool(doc.get('preview')), lead=plain(text)[:116],
                         reused=bool(doc.get('verifiedFeature')),channel=doc.get('source_id',''))
         except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as err:
@@ -384,8 +385,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     with ThreadPoolExecutor(max_workers=6) as pool:
         for i in range(0,budget,14):
             results.extend(pool.map(prepare,todo[i:min(i+14,budget)]))
-            if (not extend and limit<=DEFAULT_LIMIT and sum('id' in r for r in results)>=22
-                    and sum(bool(r.get('pictures')) for r in results)>=6
+            if (not extend and limit<=DEFAULT_LIMIT and enough(results)
                     and i+14 >= len(extra or [])):
                 break
     usable = [r for r in results if 'id' in r]
@@ -411,6 +411,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     start = sum('id' in r for r in carried)
     private_text(folder/'shortlist.txt','\n'.join(lines))
     private_text(folder/'shortlist-new.txt','\n'.join(lines[start:]))
+    private_text(folder/'brief.txt',brief(packet,lines,start,len(carried)-start))
     reuse = [line for line,doc in zip(lines,usable) if doc.get('reused')]
     private_text(folder/'shortlist-featured.txt','\n'.join(reuse))
     if reuse:
@@ -418,7 +419,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     print(f"本轮远程取文 {stats['remote']} 次，命中本地原稿 {stats['cacheHits']} 次，"
           f"跳过受限来源 {stats['skipped']} 次。")
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
-          f"{packet['unread']} 条未读。{folder}/shortlist{'-new' if extend else ''}.txt")
+          f"{packet['unread']} 条未读。{folder}/brief.txt")
     if mode=='daily' and ((not from_featured and len(usable)<10) or not audit[0].get('generatedAt')):
         raise ValueError("候选不足或 AIHOT 日报未就绪，查看 batch.json 补采，保留上一版")
     return packet

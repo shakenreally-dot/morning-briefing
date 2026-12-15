@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { ArrowUpRight, ChevronDown, ChevronRight, ChevronUp } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronRight, ChevronUp, RotateCw } from 'lucide-react';
 import type {
   AihotBlock,
   AihotInlineNode,
@@ -205,17 +205,24 @@ function SafeBlockImage({
 
 function VideoBlock({
   block,
+  label,
   keyPrefix,
   allEvents,
   onOpenFeature,
 }: {
   block: AihotBlock;
+  label: string;
   keyPrefix: string;
   allEvents?: WorkbenchFeatureEvent[];
   onOpenFeature?: (id: string) => void;
 }) {
   const [videoFailed, setVideoFailed] = useState(false);
+  const [retried, setRetried] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
+  const player = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (retried && !videoFailed) player.current?.focus({ preventScroll: true });
+  }, [retried, videoFailed]);
 
   const safeVideoUrl = safeHttpsLink(block.url);
   const safePoster = safeHttpsLink(block.poster) || (block.poster?.startsWith('./media/') ? block.poster : undefined);
@@ -235,7 +242,7 @@ function VideoBlock({
         <div className="aihot-video-embed">
           <iframe
             src={safeVideoUrl}
-            title={captionText || '来源视频'}
+            title={captionText || label}
             loading="lazy"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
@@ -244,9 +251,11 @@ function VideoBlock({
         </div>
       ) : canPlayDirect && safeVideoUrl ? (
         <video
+          ref={player}
+          aria-label={captionText || label}
           className="aihot-video-player"
           controls
-          preload={safeVideoUrl.startsWith('https://aihot.news/api/img-proxy?') ? 'none' : 'metadata'}
+          preload={!retried && safeVideoUrl.startsWith('https://aihot.news/api/img-proxy?') ? 'none' : 'metadata'}
           playsInline
           autoPlay={false}
           poster={!posterFailed ? safePoster : undefined}
@@ -266,17 +275,33 @@ function VideoBlock({
               onError={() => setPosterFailed(true)}
             />
           )}
-          {safeSource && (
-            <a
-              href={safeSource}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="aihot-video-fallback-link"
-            >
-              <span>前往来源观看视频</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+          {videoFailed && (
+            <p role="status" className="aihot-video-status">
+              {label}{retried ? '仍无法加载。' : '暂时无法加载。'}
+            </p>
           )}
+          <div className="aihot-video-actions">
+            {videoFailed && !retried && (
+              <button type="button" onClick={() => {
+                setRetried(true);
+                setVideoFailed(false);
+              }}>
+                <RotateCw size={14} aria-hidden="true" />
+                重新加载视频
+              </button>
+            )}
+            {safeSource && (
+              <a
+                href={safeSource}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="aihot-video-fallback-link"
+              >
+                <span>前往来源观看视频</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
+          </div>
         </div>
       )}
       {(hasCaptionBlocks || captionText || credit || (canEmbed && safeSource)) && (
@@ -666,6 +691,7 @@ export function OrderedBodyBlocks({
 }) {
   if (!Array.isArray(blocks) || blocks.length === 0) return null;
   const inlineOpts = { allEvents, onOpenFeature };
+  let clip = 0;
 
   return (
     <>
@@ -792,8 +818,9 @@ export function OrderedBodyBlocks({
         if (kind === 'video') {
           return (
             <VideoBlock
-              key={key}
+              key={key + '-' + block.url}
               block={block}
+              label={`第 ${++clip} 段视频`}
               keyPrefix={key}
               allEvents={allEvents}
               onOpenFeature={onOpenFeature}
@@ -1560,12 +1587,17 @@ export function AihotPageReader({
                   : '原文';
               const hasDisclosure = Boolean(disclosureText || disclosureBlocks.length > 0);
               const hasHeading = Boolean(section.headingInline?.length || section.heading?.trim());
+              const parts = section.headingInline;
+              const accountHeading = parts?.length === 4 && parts.every(node => !node?.tag && node?.text?.trim()) &&
+                parts[0].text === '引用' && parts[2].text === '@';
 
               return (
                 <section key={skey} className="aihot-quoted-post">
                   {hasHeading && (
                     <div className="aihot-quoted-head">
-                      {section.headingInline?.length
+                      {accountHeading ? (
+                        <>{parts[0].text} <strong>{parts[1].text}</strong> <span>@{parts[3].text}</span></>
+                      ) : section.headingInline?.length
                         ? renderInlineNodes(section.headingInline, `${skey}-qh`, {
                             allEvents,
                             onOpenFeature,

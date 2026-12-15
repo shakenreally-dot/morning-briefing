@@ -594,13 +594,11 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
         pending.difference_update(item.broker for item in result)
         directories = [SINA_REPORTS] if any(n in SINA_TITLES for n in remaining) else []
         historic = target < as_of.astimezone(SHANGHAI).date()
-        # A large rolling home page is a last resort for backfills, not a date archive.
-        media_indexes = [CLS,ZHITONG] if historic else [CLS,ZHITONG,YICAI]
-        # Media can be read in parallel only if some pending firms need it regardless.
         known = known_roundups(archived,target) if pending else []
-        lookup_media = bool(pending.difference(SINA_TITLES)) and not known
-        if lookup_media:
-            directories.extend(media_indexes)
+        # A broker without an individual morning column will need the dated
+        # roundup. Fetch its first index while waiting for the research library.
+        if pending.difference(SINA_TITLES) and not known:
+            directories.append(CLS)
         def find_media(directory,page):
             try:
                 links = discovery_matches(directory,target,page=page)
@@ -631,7 +629,8 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
                 find_media(directory,page)
         # Refresh the per-firm feed only for a missing primary. No retries on access limits.
         if SINA_REPORTS in directories and not any(
-                "error" in record and url.startswith(SINA_REPORTS) for url,record in trace.items()):
+                "error" in record and record.get("status") not in (404,410) and url.startswith(SINA_REPORTS)
+                for url,record in trace.items()):
             fallback = {u:name for name,u in SINA_ORGS.items() if name in remaining and name not in official}
             for directory,page in fetch(fallback):
                 name = fallback[directory]
@@ -644,20 +643,20 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
         if remaining.intersection(pending) and known:
             articles(known)
             pending.difference_update(row.broker for row in result)
-        if remaining.intersection(pending):
-            if not lookup_media:
-                for directory,page in fetch(media_indexes):
-                    find_media(directory,page)
+        # Stop once every gap has a same-day named section. The dated columns
+        # outlive the rolling homepage, so search them before that last fallback.
+        for directory in (CLS, ZHITONG, YICAI):
+            if not remaining.intersection(pending).difference(row.broker for row in result):
+                break
+            for source,page in fetch([directory]):
+                find_media(source,page)
             valid = articles(media)
             valid.update(url for url in media if trace.get(url,{}).get("matched"))
             # Never hammer a host after a refusal, and don't read a second copy of a valid roundup.
             if remaining.intersection(pending).difference(row.broker for row in result):
                 alternatives = [url for primary,rest in media.items() if primary not in valid for url in rest]
                 articles(alternatives)
-            if historic and remaining.intersection(pending).difference(row.broker for row in result):
-                for directory,page in fetch([YICAI]):
-                    find_media(directory,page)
-                articles(url for url in media if host_for(url) == "www.yicai.com")
+            media.clear()
     return result
 
 

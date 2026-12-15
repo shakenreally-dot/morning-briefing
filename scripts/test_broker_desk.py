@@ -78,6 +78,41 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(len(b.discover(DAY,NOW,[],{'华泰证券'})),1)
             self.assertEqual(read.call_count,2)
 
+    def test_dated_roundup_finishes_missing_names_before_more_directories(self):
+        from test_broker_mornings import cls_page
+        link = 'https://www.cls.cn/detail/300'
+        pages = {b.CLS:f'<a href="{link}">券商晨会精华</a>',
+                 link:cls_page("券商晨会精华", "2026-12-15T08:05:00+08:00"),
+                 b.SINA_REPORTS:report_table(), ALT:report_body(),
+                 b.YICAI:f'<a href="{NEWS}">券商晨会观点速递</a>', NEWS:YT}
+        for name,others in [('华泰证券',False),('中金公司',True)]:
+            calls = []
+            def fetch(url):
+                calls.append(url)
+                return url,pages.get(url,'')
+            found = desk.choose(b.discover(DAY,NOW,[],{'中信证券',name},reader=fetch),{})
+            self.assertEqual(set(found),{'中信证券',name})
+            self.assertEqual(found['中信证券'].source_url,link)
+            self.assertEqual(found[name].source_url,NEWS if others else ALT)
+            for url in (b.ZHITONG,b.YICAI,NEWS):
+                self.assertEqual(url in calls,others)
+            self.assertEqual(len(calls),len(set(calls)))
+
+    def test_missing_general_index_can_use_dedicated_column_but_never_after_access_limit(self):
+        for status in (404,410,403,429,503):
+            calls = []
+            def fetch(url):
+                calls.append(url)
+                if url == b.SINA_REPORTS:
+                    raise HTTPError(url,status,'',{},None)
+                if url == b.SINA_ORGS['华泰证券']:
+                    return url,report_table()
+                return url,report_body() if url==ALT else ''
+            found = b.discover(DAY,NOW,[],{'华泰证券'},reader=fetch)
+            self.assertEqual(bool(found),status in (404,410))
+            self.assertEqual(b.SINA_ORGS['华泰证券'] in calls,bool(found))
+            self.assertEqual(b.CLS not in calls,bool(found))
+
     def test_same_day_citations_are_discovery_hints_only(self):
         previous = dict(status='verified',sourceType='媒体转述',sourceUrl=NEWS,
                         publishedAt=NOW.isoformat(),judgment='中金不属于华泰')
