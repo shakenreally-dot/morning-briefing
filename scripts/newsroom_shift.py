@@ -178,7 +178,8 @@ class Shift:
         if report.get('changed') is not changed or report.get('error'):
             raise ValueError('精选列表与探测回执不符')
         return assignment('review' if changed else 'unchanged',
-                          '有变化，整批核实十榜、主稿、进展及时间轴' if changed else '榜单与时间轴未变，核查到期待补进展',
+                          ('有变化，按手册运行 cloud_desk.py featured 生成短名单，按批号和通过的序号离线入档'
+                           if changed else '榜单与时间轴未变，核查到期待补进展'),
                           ranks=len(report['hotChanges']), heat=len(report['heatChanges']),
                           items=len(report['itemChanges']), order=report['selectionChanged'],
                           removed=len(report['removedFromSelection']), checkedAt=report['checkedAt'])

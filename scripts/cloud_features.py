@@ -14,6 +14,7 @@ from source_articles import (archive_load, archive_save, cached, extract, source
                              translate, rich_slots, is_foreign)
 from cloud_media import localize, photos, separate_credit
 from edition_quality import visible_text, digest, incomplete_body
+from feature_review import finish, has_changes, stage, store_images
 from urllib.parse import urlsplit
 from workbench_features import (DATA, HOT, ROOT, aihot_features, aihot_articles, read_json,
                                 moment, stamp, atomic_json, with_intraday, url_key, hyperlink)
@@ -706,13 +707,46 @@ def repair_queue(snapshot, pending, incomplete, held):
     return sorted(jobs,key=lambda r:r['rank'] is None)
 
 
+def release(code, *, medium=(), high=(), hold_all=False, apply=False):
+    path = DESK / 'features.json'
+    folder = ROOT/'logs/featured'
+    previous, original = read_json(path), archive_load()
+    snapshot,archive,files,receipt = finish(
+        folder,code,datetime.now(timezone.utc),previous,original,DATA.parent,
+        medium=medium,high=high,hold_all=hold_all)
+    if apply and receipt['reviewCount']:
+        verified = read_json(folder/'decision.json',{})
+        if (verified.get('batch')!=code or verified.get('requestedEffort')!=receipt['requestedEffort']
+                or verified.get('declined')!=receipt['declined']):
+            raise ValueError('请先用同批次和相同核稿序号预检，再加 --apply 写入')
+    if apply and receipt['changed']:
+        if read_json(path)!=previous or archive_load()!=original:
+            raise ValueError('精选底稿在核稿期间变化，须先同步')
+        store_images(files)
+        if archive!=original:
+            archive_save(archive)
+        atomic_json(path,snapshot)
+        receipt['applied'] = True
+    atomic_json(folder/'decision.json',receipt,mode=0o600)
+    if apply:
+        atomic_json(ROOT/'logs/featured-review.json',receipt,mode=0o600)
+    print({k:len(v) if isinstance(v,(list,dict)) else v for k,v in receipt.items()})
+    return receipt
+
+
 def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
     cache = PublicationFeatureCache(cache_file)
     cache.retry_delays = (1, 3)
     now = datetime.now(timezone.utc)
     path = DESK / 'features.json'
     previous = read_json(path)
+    atomic_json(ROOT/'logs/featured-review.json',dict(checkedAt=stamp(now),complete=False,
+                applied=False,status='collecting'),mode=0o600)
     try:
+        evidence = [now]
+        if pages:
+            evidence.extend(datetime.fromtimestamp((pages/name).stat().st_mtime,timezone.utc)
+                            for name in ('home.html','hot.html') if (pages/name).is_file())
         snapshot, targets, changed, limit = collect(cache, previous, now=now, limit=limit, pages=pages)
         original = archive_load()
         archive = dict(original)
@@ -721,7 +755,7 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
         found, pending = readers(cache, snapshot, targets, changed, limit, archive, pages=pages, extras=extras)
         selection = snapshot['sync']
         incomplete, failures, held, media, blocked = complete_selection(
-            snapshot,previous,archive,original,found,now=now,apply=apply,pending=pending,gaps=gaps)
+            snapshot,previous,archive,original,found,now=now,apply=False,pending=pending,gaps=gaps)
         queue = repair_queue(snapshot,pending,incomplete,held)
         snapshot = with_intraday(DATA, snapshot)
     except (ValueError, OSError, KeyError, TypeError) as exc:
@@ -734,12 +768,7 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
         raise
     finally:
         cache.save()
-    before, after = deepcopy(previous), deepcopy(snapshot)
-    for doc in (before, after):
-        if 'sync' in doc:
-            doc['sync'].pop('checkedAt', None)
-            doc['sync'].pop('retry', None)
-    modified = before != after or original != archive
+    modified = has_changes(previous,snapshot) or original!=archive
     receipt = {'changed':modified, 'newOrChanged':sorted(changed), 'fetched':len(found),
                'developments':[k for k in extras if k in found and k in archive],
                'pendingDevelopments':[r['sourceUrl'] for r in list(development_gaps(snapshot,archive).values())[:5]],
@@ -747,18 +776,25 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
                'selected':len(snapshot['sync']['selected']),
                'held':held,'heldMedia':media,'blockedImages':blocked,'next':queue,
                'pending':pending, 'incomplete':incomplete, 'mediaFailures':failures,'primary':len(snapshot['sync']['primary']),
-               'checkedAt':stamp(now), 'network':cache.network_log, 'notices':cache.messages,
+               'checkedAt':stamp(now), 'evidenceAt':stamp(min(evidence)),
+               'network':cache.network_log, 'notices':cache.messages,
                'complete':bool(selection['selected']) and not incomplete and not failures,
                'applied':False}
-    atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
-    if incomplete or failures or not selection['selected']:
-        raise ValueError('正文或原图不全，保留上期快照，按 logs/featured-review.json 补采')
-    if apply and modified:
-        if original != archive:
-            archive_save(archive)
-        atomic_json(path, snapshot)
-        receipt['applied'] = True
+    if receipt['heatCount']!=10:
+        receipt.update(complete=False,error='请以同批官方 hot.html 补齐十条热度')
         atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
+        raise ValueError(receipt['error'])
+    if incomplete or failures or not selection['selected']:
+        atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
+        raise ValueError('正文或原图不全，保留上期快照，按 logs/featured-review.json 补采')
+    code,count = stage(ROOT/'logs/featured',snapshot,previous,archive,original,receipt)
+    receipt.update(batch=code,reviewCount=count)
+    atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
+    if apply and count:
+        raise ValueError(f'{count} 份待审，见 logs/featured/brief.txt。核对后执行 '
+                         f'python3 scripts/cloud_desk.py featured --batch {code} 并列出 --medium 或 --high 序号')
+    if apply:
+        return release(code,apply=True)
     print({key:len(value) if isinstance(value,(list,dict)) else value for key,value in receipt.items()})
     return receipt
 

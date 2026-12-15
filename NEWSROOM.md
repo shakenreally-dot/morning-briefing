@@ -120,7 +120,7 @@ cat "$desk/brief.txt"
 ```sh
 python3 scripts/newsroom_edition.py "$desk/review.json"
 python3 scripts/newsroom_edition.py "$desk/review.json" --apply
-python3 scripts/cloud_desk.py featured --apply
+python3 scripts/cloud_desk.py featured
 ```
 
 ### 合刊后补齐有价值的 AIHOT 新闻
@@ -150,10 +150,16 @@ python3 scripts/cloud_desk.py check
 
 补齐进展可运行 `python3 scripts/cloud_desk.py developments`，只读已存榜单，不访问网络。只核对列出的缺口，按下文原页和译文规范准备材料。用 `python3 scripts/cloud_desk.py developments --pages logs/pages` 预检，确认原文、时间、署名和原图后再加 `--apply`。不需要重采首页。已有全文不会重写。只有外链的帖子保留出处，不当作新闻稿凑数。
 
-运行 `python3 scripts/cloud_desk.py featured --apply`。一次获取完整十榜与精选时间轴，默认显示前五，点击后展开其余五条。入榜事件按真实报道编号关联同页主稿，保留事件进展和有依据的热度。精选单篇直达该篇全文。优先使用页面标记的收录时刻，缺失时使用官方发现或发表时刻。热度仅使用官方展示值。
+运行 `python3 scripts/cloud_desk.py featured` 预检。一次获取完整十榜与精选时间轴，默认显示前五，点击后展开其余五条。入榜事件按真实报道编号关联同页主稿，保留事件进展和有依据的热度。精选单篇直达该篇全文。优先使用页面标记的收录时刻，缺失时使用官方发现或发表时刻。热度仅使用官方展示值。
+
+以 `logs/featured-review.json` 的完整回执为准。短名单 `logs/featured/brief.txt` 仅列新增及确有变化的全文，按序号附标题、两条原文入口、图源及首末段定位。只在云端主会话内按需查看 `logs/featured/staged.json` 的 `rows[keys[序号-1]]`，不得把整包转发。对已确认的发布方，核实原件正文配图与原站图源、图注和顺序，检查单独署名、图片社、外部海报、引用截图及数据声明。图床白名单和自动字段只判断技术上能否读取。逐项核对统计基期、增速与加速度、绝对差与百分点、发布时间、脚注、表格和译文完整性。
+
+收到有效的 Astra 回稿后，使用回执的 `batch` 批号。先执行 `python3 scripts/cloud_desk.py featured --batch 批号 --medium 1 4 --high 3` 预检。数字仅演示参数，各档只填实际通过的序号。没有某档时省略该档参数。译审、疑难和补刊按值班要求用 high。未列的新稿不刊，全部待补用 `--hold-all`。没有待审新稿时只传批号，不派工。检查 `logs/featured/decision.json` 的通过项、待补项、榜单和时间轴，原命令加 `--apply` 才写入。两个步骤不重新联网，入档按内容核对原图。requestedModel 和 requestedEffort 是选档记录，实际执行另看工具回显。
+
+十条主稿或热度不齐、时间轴为空、稿件或底稿改变，保留上次完整版本。公开榜页和预检结果仅在本轮半小时内有效。失败看首次错误，按受影响材料重新核对，补齐后使用新批号。原件和决定未变的稿件可沿用原有核验依据，复核新旧批对应项，不照搬序号。新榜的时点据实保留。无需重复获取同一次的完整快照。
 
 - 查看 `logs/featured-review.json` 中的 complete、changed、applied、primary、selected、heatCount、incomplete、mediaFailures 和 pending。遇到瞬时连接故障，关键请求最多重试两次。失败时看 network、unavailable、pauseUntil 和 error。限流遵守上游等待时间，权限受限或已撤下时禁止反复请求。未变化的全文与图片按地址和版本复用。已覆盖的事件不遍历全部历史关联稿，参考资料缺口与首页主稿分开处理。
-- 若普通请求未取得公开正文或热度，正常浏览器打开 AIHOT 的公开条目、[首页](https://aihot.news/)和[热榜](https://aihot.news/hot)。将同轮核实的公开文章保存为 `logs/pages/条目ID.html`，保留公开的 NewsArticle 结构化数据与 article 区域。首页与热榜可分别存为 `home.html`、`hot.html`。执行 `python3 scripts/cloud_desk.py featured --pages logs/pages --apply`。缺正文须沿已授权的原始链接继续核对。同事件有多家报道时先找能完整刊载的一家。受限或已撤回材料不发布。不得把一段概览标为全文。
+- 若普通请求未取得公开正文或热度，正常浏览器打开 AIHOT 的公开条目、[首页](https://aihot.news/)和[热榜](https://aihot.news/hot)。将同轮核实的公开文章保存为 `logs/pages/条目ID.html`，保留公开的 NewsArticle 结构化数据与 article 区域。首页与热榜可分别存为 `home.html`、`hot.html`。执行 `python3 scripts/cloud_desk.py featured --pages logs/pages`，再按上文的批号确认。缺正文须沿已授权的原始链接继续核对。同事件有多家报道时先找能完整刊载的一家。受限或已撤回材料不发布。不得把一段概览标为全文。
 - 先看回执中的 next。先处理带 rank 的缺口，每个事件优先核对一篇最有价值、可完整刊登的原稿。拿到主稿即可，无需遍历该事件全部转载。遇到空响应，脚本会停止本轮重复请求，继续核对已采到的内容。重新运行时，同一版公开列表中一小时内成功取得的正文可复用。受限或已撤回时不得用旧缓存补齐。
 - 若只有英文原文，查看 `logs/featured-translation/<条目ID>.zh.json`，仅翻译 text 中列出的不重复文本。将译文按顺序填入 translation，注明 translator，核实全文、署名和使用范围后设置 reviewed 为 true。把这份文件放入本轮的 `logs/pages/`，连同同一条公开文章页复跑上述命令。脚本核对原链接、文字摘要值、段落和表格位置，保留英文原文及原图。原文有改动时重新复核。
 - 十榜缺主稿、时间轴为空或已选正文的图片未核实，不覆盖上次完整快照。若独立单篇没有全文、缺授权图或只有会员预览，则整篇待补，不发布导读卡。回执中的 held、heldMedia 和 blockedImages 记录具体缺口。其余核实完毕的稿件与十榜同轮发布。相同版本的待补单篇三小时后复核，源稿变动或人工补齐后可立即复核。新增图床先核对发布方原页、图片来源、使用范围和目录。共享图床按发布方与租户目录匹配。
@@ -167,7 +173,7 @@ python3 scripts/cloud_desk.py check
 
 补查同时比较时间轴顺序、退出和重新入选。名次、事件与精选都没变时，再核对一次官方十榜的热度，不重读任何稿件。回执的 heatChanges 列出分值变化，selectionChanged 表示时间轴名单或顺序变动。若显示热度与榜单不符，用本轮热榜原页执行 `python3 scripts/cloud_desk.py check --watch-feed --pages logs/pages`，禁止用信源数推算热度。
 
-补查先执行 `python3 scripts/cloud_desk.py check`，直接核对最新已入库刊期、新闻数量、文末、图片、热榜和精选正文，无需重新采集或安装前端依赖。归档通过后，补查用 `python3 scripts/cloud_desk.py check --watch-feed` 比对公开热榜和精选列表。此命令只读列表和本地档案，不取正文。退出码 2 配合 `logs/featured-probe.json` 的 changed 为 true 表示榜单、事件进展或精选内容有变化，执行 `python3 scripts/cloud_desk.py featured --apply` 同步并验收。退出码 1 表示核验失败，详查回执，不能当成无变化。再对照远端版本与 Pages。如今日合格且无新增、线上版本一致，完成新闻部分的检查。只有正文或来源缺口才补采。仓库已完整但部署失败时复查现有运行，只重试部署。
+补查先执行 `python3 scripts/cloud_desk.py check`，直接核对最新已入库刊期、新闻数量、文末、图片、热榜和精选正文，无需重新采集或安装前端依赖。归档通过后，补查用 `python3 scripts/cloud_desk.py check --watch-feed` 比对公开热榜和精选列表。此命令只读列表和本地档案，不取正文。退出码 2 配合 `logs/featured-probe.json` 的 changed 为 true 表示榜单、事件进展或精选内容有变化，按[精选与时间轴](#精选与时间轴)的采集、分派、按序号审核与离线写入步骤同步并验收。退出码 1 表示核验失败，详查回执，不能当成无变化。再对照远端版本与 Pages。如今日合格且无新增、线上版本一致，完成新闻部分的检查。只有正文或来源缺口才补采。仓库已完整但部署失败时复查现有运行，只重试部署。
 
 补查先完成当天券商晨会的缺口核查，再决定是否结束本轮。
 
