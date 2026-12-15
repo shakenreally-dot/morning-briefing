@@ -42,6 +42,7 @@ from zoneinfo import ZoneInfo
 
 from event_editor import edit_events, read_issue_history, read_recent_updates, story_sources
 from market_archive import bind_current_market
+from newsroom_network import open_news
 from news_photos import attach_archive_covers, primary_photos, topical_terms
 from news_desk import CORPORATE, LAUNCH, MODEL, confirm_release_times, dated_background, front_page_ids, impact_key, judgment, publisher
 from news_sources import discovery, kimi_news, listed_filings, model_notes, original_publish_time, sec_filings
@@ -317,7 +318,7 @@ def http_get(url: str, *, ua_mode: str = "web", timeout: int = 10, max_bytes: in
             "Accept-Language": "zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7",
         },
     )
-    with urlopen(req, timeout=timeout) as resp:
+    with open_news(req, timeout=timeout) as resp:
         raw = resp.read(max_bytes)
         charset = resp.headers.get_content_charset() or "utf-8"
         return raw.decode(charset, errors="replace")
