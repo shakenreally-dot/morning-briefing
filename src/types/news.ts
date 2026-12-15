@@ -752,6 +752,13 @@ export interface BrokerBriefItem {
   judgmentLocator?: string;
   reasonLocator?: string;
   crosscheckUrl?: string;
+  reportReference?: {
+    title: string;
+    url: string;
+    column: string;
+    columnDate: string;
+    reportDate?: string;
+  };
   wechatAccount?: string;
   accountEntryUrl?: string;
   pendingReason?: string;

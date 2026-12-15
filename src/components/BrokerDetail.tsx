@@ -85,6 +85,13 @@ export function BrokerDetail({
           },
         ]
       : []),
+    ...(row.reportReference ? [{
+      name: row.reportReference.column + ' · 格隆汇专栏',
+      url: row.reportReference.url,
+      publishedAt: row.reportReference.columnDate,
+      angle: '专栏刊载日期',
+      locator: '文末《' + row.reportReference.title + '》',
+    }] : []),
     ...(row.crosscheckUrl
       ? [
           {
@@ -143,19 +150,20 @@ export function BrokerDetail({
         <header className="reading-detail-heading">
           <div className="reading-kicker">
             <span>股市 · 券商晨会</span>
-            <span>{row.name}</span>
-            <span>{issue.date}</span>
-            {isPreEdition && <span>9点快照</span>}
+            {isPreEdition && <span>晨报出刊前</span>}
             {row.stance && <span>{row.stance}</span>}
           </div>
           <h1 id="broker-detail-heading" tabIndex={-1}>
             {heading}
           </h1>
           <div className="reading-story-meta">
-            <span>{formatMastheadDate(issue.date)}</span>
-            {publishedText && <time dateTime={row.publishedAt}>{publishedText}</time>}
+            {publishedText ? (
+              <time dateTime={row.publishedAt}>
+                {row.sourceType === '媒体转述' && '晨会收录 '}{publishedText}
+              </time>
+            ) : <span>{formatMastheadDate(issue.date)}</span>}
+            {row.sourceName && <span>{row.sourceName}</span>}
             {row.sourceType && <span>{row.sourceType}</span>}
-            {row.sourceName && <span>来源：{row.sourceName}</span>}
             {row.sourceType === '微信公众号原文' && row.wechatAccount && <span>{row.wechatAccount}</span>}
             {linkedStory && (
               <a
@@ -218,7 +226,7 @@ export function BrokerDetail({
                 {reasonParagraphs.length > 0 && (
                   <section className="reading-section-block" aria-labelledby="broker-reason-heading">
                     <h2 id="broker-reason-heading" className="reading-section-title">
-                      判断理由与逻辑
+                      判断依据
                     </h2>
                     <div className="reading-prose">
                       {reasonParagraphs.map((para, idx) => (
@@ -226,6 +234,24 @@ export function BrokerDetail({
                           {para}
                         </p>
                       ))}
+                    </div>
+                  </section>
+                )}
+
+                {row.reportReference && (
+                  <section className="reading-section-block" aria-labelledby="broker-report-heading">
+                    <h2 id="broker-report-heading" className="reading-section-title">观点出处</h2>
+                    <a className="font-medium text-[var(--accent-coral-deep)] leading-relaxed hover:underline"
+                      href={row.reportReference.url} target="_blank" rel="noopener noreferrer">
+                      《{row.reportReference.title}》<ArrowUpRight size={15} className="inline" aria-hidden="true" />
+                    </a>
+                    <div className="reading-story-meta mt-2">
+                      {row.reportReference.reportDate && (
+                        <time dateTime={row.reportReference.reportDate}>研报发布 {row.reportReference.reportDate}</time>
+                      )}
+                      <time dateTime={row.reportReference.columnDate}>
+                        {row.reportReference.column}专栏刊载 {row.reportReference.columnDate}
+                      </time>
                     </div>
                   </section>
                 )}

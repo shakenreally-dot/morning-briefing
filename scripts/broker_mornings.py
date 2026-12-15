@@ -19,6 +19,7 @@ from daily_pipeline import (
 )
 from research_editor import NUMBER, compact
 from newsroom_network import public_get
+from broker_references import COLUMNS, LINK, column_url, valid_metadata
 
 DESTINATION = PUBLIC_DATA / "workbench" / "brokers"
 MEETING = re.compile(r"晨会(?:精华|纪要|速递|报告|焦点|集萃)?|晨报|早会(?:纪要|简报)?|投资早报|今日早参")
@@ -154,7 +155,7 @@ class SafeRedirects(HTTPRedirectHandler):
 
 
 def read_page(url):
-    if not allowed_host(url):
+    if not (allowed_host(url) or LINK.fullmatch(url) or url in {column_url(n) for n in COLUMNS}):
         raise ValueError("不在公开晨会信息的来源范围")
     return public_get(lambda: _read_page(url))
 
@@ -753,6 +754,8 @@ def existing_rows(path, target):
             or not is_same_day(row["publishedAt"], target)
         ):
             raise ValueError(f"{path} 内已核验晨会缺少同日证据")
+        if not valid_metadata(row,target):
+            raise ValueError(f"{path} 内署名报告的机构、日期或链接不符")
         rows[row["name"]] = row
     return rows
 

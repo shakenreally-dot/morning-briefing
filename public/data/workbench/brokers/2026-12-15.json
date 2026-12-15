@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T13:40:05+08:00",
+  "updatedAt": "2026-12-15T14:29:30+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -17,7 +17,14 @@
       "judgmentLocator": "缩短从方案设计到仿真验证的周期",
       "reasonLocator": "环境理解和任务推理能力",
       "wechatAccount": "中信证券研究",
-      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/",
+      "reportReference": {
+        "url": "https://m.gelonghui.com/p/7744495",
+        "column": "中信证券研究",
+        "columnDate": "2026-12-14",
+        "title": "制造产业物理AI重大事项点评—GPT-6.3 Astra升级音视频感知，推动机器人研发与验证提速",
+        "reportDate": "2026-12-13"
+      }
     },
     {
       "name": "中金公司",
@@ -78,7 +85,8 @@
         }
       ],
       "wechatAccount": "华泰睿思",
-      "accountEntryUrl": "https://inst.htsc.com/research"
+      "accountEntryUrl": "https://inst.htsc.com/research",
+      "crosscheckUrl": "https://szs.mof.gov.cn/zhengcejiedu/202612/t20261214_4006482.htm"
     },
     {
       "name": "国泰海通",

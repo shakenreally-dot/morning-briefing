@@ -48,6 +48,33 @@ test('source photos are credited, deduplicated and accessible before the full bo
   }
 });
 
+test('broker roundups keep the original report date separate from the signed column and morning', async () => {
+  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  try {
+    const { resolveBrokerLedger } = await server.ssrLoadModule('/src/components/BrokerMorningPanel.tsx');
+    const { BrokerDetail } = await server.ssrLoadModule('/src/components/BrokerDetail.tsx');
+    const date = '2026-12-15';
+    const item = { name:'中信证券', status:'verified', sourceType:'媒体转述',
+      sourceUrl:'https://www.cls.cn/detail/100', sourceName:'财联社', publishedAt:'2026-12-15T08:05+08:00',
+      theme:'设备验证周期',judgment:'判断',reason:'依据' };
+    const ref = { title:'设备行业展望',url:'https://m.gelonghui.com/p/123456',
+      column:'中信证券研究',reportDate:'2026-12-13',columnDate:'2026-12-14' };
+    const ledger = reportReference => resolveBrokerLedger(date,[],{date, brokers:[{...item,reportReference}]}).rows[0];
+    const render = r => renderToStaticMarkup(createElement(BrokerDetail,{issue:{date,id:date},row:ledger(r)}));
+    const html = render(ref);
+    for (const term of ['研报发布 2026-12-13', '专栏刊载 2026-12-14', '晨会收录', '08:05', '媒体转述', ref.url, item.sourceUrl]) {
+      assert.ok(html.includes(term),term);
+    }
+    assert.doesNotMatch(render({...ref,reportDate:undefined}),/研报发布/);
+    for (const bad of [{reportDate:'2026-12-15'},{columnDate:'2026-12-16'},
+      {reportDate:'2026-02-30'},{url:'https://m.gelonghui.com.example.org/p/1'}]) {
+      assert.equal(ledger({...ref,...bad}).reportReference,undefined);
+    }
+  } finally {
+    await server.close();
+  }
+});
+
 test('rank expansion, search, timeline order and complete daily reading paths', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {

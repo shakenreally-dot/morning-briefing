@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "updatedAt": "2026-12-15T11:56:02+08:00",
+  "updatedAt": "2026-12-15T14:29:30+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -16,7 +16,14 @@
       "judgmentLocator": "国内科技板块有望迎来月度级别反弹窗口",
       "reasonLocator": "11月27日，国务院常务会议要求“国家队”稳市加力、资金承接改善",
       "wechatAccount": "中信证券研究",
-      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/",
+      "reportReference": {
+        "url": "https://m.gelonghui.com/p/7680064",
+        "column": "中信证券研究",
+        "columnDate": "2026-12-08",
+        "title": "科技产业12月投资策略—把握反弹窗口，聚焦国产链与物理AI",
+        "reportDate": "2026-12-07"
+      }
     },
     {
       "name": "中金公司",

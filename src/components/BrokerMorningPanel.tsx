@@ -39,6 +39,7 @@ export interface ResolvedBrokerRow {
   theme?: string;
   meetingTitle?: string;
   crosscheckUrl?: string;
+  reportReference?: BrokerBriefItem['reportReference'];
   wechatAccount?: string;
   accountEntryUrl?: string;
   locators: string[];
@@ -65,6 +66,19 @@ const BROKER_ALIASES: Record<FixedBrokerName, string[]> = {
 
 function matchesFixedBroker(rawName: string | undefined, target: FixedBrokerName): boolean {
   return BROKER_ALIASES[target].includes(rawName?.trim() ?? '');
+}
+
+function signedReport(entry: BrokerBriefItem, day: string) {
+  const ref = entry.reportReference;
+  const validDay = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) &&
+    Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
+  if (!ref || entry.sourceType !== '媒体转述' || !ref.title?.trim() || !ref.column?.trim() ||
+      !/^https:\/\/m\.gelonghui\.com\/p\/\d+$/.test(ref.url) ||
+      !validDay(ref.columnDate) || ref.columnDate > day ||
+      (ref.reportDate !== undefined && (!validDay(ref.reportDate) || ref.reportDate > ref.columnDate))) {
+    return undefined;
+  }
+  return ref;
 }
 
 export function findBrokerRow(
@@ -196,6 +210,7 @@ export function resolveBrokerLedger(
         theme: matched.theme?.trim(),
         meetingTitle: matched.meetingTitle?.trim(),
         crosscheckUrl: safeLink(matched.crosscheckUrl),
+        reportReference: signedReport(matched, issueDate),
         wechatAccount: matched.wechatAccount?.trim(),
         accountEntryUrl: safeLink(matched.accountEntryUrl),
         locators,
@@ -472,8 +487,14 @@ export function BrokerMorningPanel({
                   {/* Row Meta & Direct Links */}
                   <div className="font-ui flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pt-1 text-[11.5px] text-[var(--ink-muted)]">
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      {row.reportReference?.reportDate && (
+                        <time dateTime={row.reportReference.reportDate}>
+                          研报 {row.reportReference.reportDate.slice(5).replace('-', '/')}
+                        </time>
+                      )}
                       {row.publishedAt && (
                         <time dateTime={row.publishedAt}>
+                          {row.sourceType === '媒体转述' && '晨会 '}
                           {formatStoryTime(
                             row.publishedAt,
                             row.exactTime ?? row.publishedAt.includes('T'),
@@ -498,6 +519,12 @@ export function BrokerMorningPanel({
                           <ArrowRight className="h-3.5 w-3.5" />
                         </span>
                       )}
+                      {row.reportReference && (
+                        <a href={row.reportReference.url} target="_blank" rel="noopener noreferrer"
+                          className="wb-card-control inline-flex items-center gap-0.5 text-[var(--ink-muted)] hover:text-[var(--accent-coral-deep)] hover:underline">
+                          署名稿 <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                       {row.crosscheckUrl && (
                         <a
                           href={row.crosscheckUrl}
@@ -516,7 +543,7 @@ export function BrokerMorningPanel({
                           rel="noopener noreferrer"
                           className="wb-card-control inline-flex items-center gap-0.5 font-semibold text-[var(--accent-coral-deep)] hover:underline"
                         >
-                          <span>原文链接</span>
+                          <span>{row.sourceType === '媒体转述' ? '晨会报道' : '原文链接'}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       )}
