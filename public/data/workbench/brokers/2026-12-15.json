@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T09:49:19+08:00",
+  "updatedAt": "2026-12-15T11:24:56+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -73,17 +73,27 @@
     {
       "name": "国泰海通",
       "status": "verified",
-      "theme": "国产算力产业链竞争",
-      "judgment": "国泰海通判断，昇腾进入规模交付阶段后，算力建设将进一步带动高速互联、供配电和液冷需求。",
-      "reason": "芯片迭代与超节点建设扩大了配套需求。关键元器件供应紧张，系统对可靠性要求更高，供应商能否稳定供货和协同交付将直接影响竞争力。",
-      "publishedAt": "2026-12-15T08:39+08:00",
-      "sourceName": "智通财经",
-      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1537775.html",
-      "sourceType": "媒体转述",
-      "meetingTitle": "券商晨会精华 | 消费税改革落地 消费接棒 聚焦内需与自主可控主线",
-      "sourceSection": "昇腾发货量破百万，未来5年10倍，全面看好昇腾链",
-      "judgmentLocator": "高速网络、供配电及液冷",
-      "reasonLocator": "产品迭代及超节点建设",
+      "theme": "海外科技研究",
+      "judgment": "国泰海通认为，AI 让芯片测试需求上升，评估测试设备企业时，要看新增需求能否转化为利润。",
+      "reason": "芯片需要做的测试更多，工序也更复杂。该机构认为，爱德万有现成的高端测试平台，泰瑞达的增量机会则取决于能否拓展新的计算芯片客户。",
+      "publishedAt": "2026-12-15",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850644607339/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "国泰海通晨报",
+      "sourceSection": "国泰海通晨报",
+      "judgmentLocator": "盈利兑现成为本轮投资主线",
+      "reasonLocator": "测试数量、工序与复杂度共同提升",
+      "supplementaryTopics": [
+        {
+          "title": "国产算力产业链竞争",
+          "summary": "国泰海通判断，昇腾进入规模交付阶段后，算力建设将进一步带动高速互联、供配电和液冷需求。芯片迭代与超节点建设扩大了配套需求。关键元器件供应紧张，系统对可靠性要求更高，供应商能否稳定供货和协同交付将直接影响竞争力。",
+          "sourceName": "智通财经 · 媒体转述",
+          "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1537775.html",
+          "publishedAt": "2026-12-15T08:39+08:00",
+          "locator": "高速网络、供配电及液冷 · 产品迭代及超节点建设"
+        }
+      ],
       "wechatAccount": "国泰海通证券研究"
     }
   ]
