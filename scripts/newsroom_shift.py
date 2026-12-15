@@ -165,9 +165,14 @@ class Shift:
             sections.append((folder/'brief.txt').read_text())
         private_text(self.out / 'news.txt', '\n\n'.join(sections))
         short = total < MIN_STORIES or pics < MIN_COVERS
+        daily = next(s for s in batch['sources'] if s['id']=='aihot-daily')
+        via = daily.get('retrievedVia','official-daily-api')
+        note = '素材不足，查同题来源或补采' if short else '按事件初筛，正文去重数不等于独立事件数'
+        if via=='official-daily-page':
+            note += f"。接口 {daily['apiError']}，已核当日正式日报网页 {daily['page']}，仅收取有原文链接的分栏稿"
         return assignment('pending' if short else 'review',
-                          '素材不足，查同题来源或补采' if short else '按事件初筛，正文去重数不等于独立事件数',
-                          [f'shifts/{self.slot}/news.txt'], distinctTexts=total, withBodyPhoto=pics,
+                          note, [f'shifts/{self.slot}/news.txt'], distinctTexts=total, withBodyPhoto=pics,
+                          dailySource=via, generatedAt=daily['generatedAt'],
                           extended=len(sections)==2, unread=batch['unread'], batch=digest(batch))
 
     def feed(self):

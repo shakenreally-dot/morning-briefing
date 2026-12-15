@@ -84,7 +84,7 @@ def published_story():
     }
 
 
-def story_document(story):
+def story_document(story, route='routes/story', field='story'):
     values = []
 
     def encode(value):
@@ -98,7 +98,7 @@ def story_document(story):
             values[index] = [encode(field) for field in value]
         return index
 
-    encode({"loaderData": {"routes/story": {"story": story}}})
+    encode({"loaderData": {route: {field: story}}})
     return ("<script>window.__reactRouterContext.streamController.enqueue("
             + json.dumps(json.dumps(values)) + ");</script>").encode()
 
