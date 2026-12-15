@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 from edition_quality import digest
 import intraday_packet
-from newsroom_shift import Shift, SLOTS, assignment, load, run_script
+from newsroom_shift import Shift, SLOTS, assignment, editor_request, load, run_script
 from workbench_features import atomic_json, BEIJING
 
 
@@ -35,6 +35,19 @@ class ShiftTests(TestCase):
         self.assertEqual(SLOTS['1700-feed'], ('feed',))
         self.assertNotIn('daily', SLOTS['0900'])
         self.assertEqual(SLOTS['1247'], SLOTS['1753'])
+
+    def test_editor_request_is_explicit_and_distinct_from_runtime(self):
+        for slot in SLOTS:
+            request = editor_request(slot)
+            self.assertEqual(request['model'],'GPT-6.3 Astra')
+            self.assertEqual(request['allowedEfforts'],['medium','high'])
+            self.assertEqual(request['defaultEffort'],'high' if slot in ('1000','1700-news') else 'medium')
+        shift = self.make('1200')
+        shift.feed = Mock(return_value=assignment('unchanged','无变化'))
+        packet = shift.dispatch()
+        self.assertEqual(packet['editorRequest'],editor_request('1200'))
+        self.assertNotIn('actualModel',packet)
+        self.assertIn('未核实',(shift.out/'desk.txt').read_text())
 
     def test_isolate_failures_resume_without_network_and_retry_only_one_desk(self):
         shift = self.make('1247')
