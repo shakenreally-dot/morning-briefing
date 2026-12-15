@@ -26,6 +26,8 @@ const index = new Map(cards.events.map(x=>[x.id,x]));
 const article = id => desk('feature-details/' + id);
 const brokerDates = readdirSync(join(directory,'workbench/brokers'))
   .filter(f=>/^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse();
+const closeFile = readdirSync(join(directory,'workbench/markets'))
+  .filter(f=>/^\d{4}-\d\d-\d\d\.json$/.test(f) && f.slice(0,-5)>=day).sort().at(-1);
 const slug = {'中信证券':'citic','中金公司':'cicc','中信建投':'csc','华泰证券':'htsc','国泰海通':'gtht'};
 
 function readingProof(copy) {
@@ -118,6 +120,41 @@ async function visit(page, locator, path) {
 async function back(page, original, selector) {
   await page.goBack();
   await page.waitForFunction(([path,sel])=>location.hash===path && document.querySelector(sel), [original,selector]);
+}
+
+async function verifyCloses(page, snapshot) {
+  const path = '#market/'+snapshot.editionDate;
+  await page.goto(site+path,{waitUntil:'domcontentloaded'});
+  const board = page.locator('section[aria-label="昨日股市收盘行情"]');
+  await board.waitFor({state:'visible'});
+  const tabs = board.getByRole('tab');
+  const panel = board.getByRole('tabpanel');
+  assert.equal(await tabs.count(),snapshot.markets.length,path+' 市场数不符');
+  let count = 0;
+  for (const [i,market] of snapshot.markets.entries()) {
+    const tab = tabs.nth(i);
+    assert.ok((await tab.innerText()).includes(market.label),path+' 市场顺序不符');
+    await tab.click();
+    await page.waitForFunction(j=>document.querySelectorAll('[aria-label="切换股市市场"] [role=tab]')[j]
+      ?.getAttribute('aria-selected')==='true',i);
+    const text = (await panel.innerText()).replace(/\s/g,'');
+    if (market.status==='closed') {
+      assert.ok(text.includes(market.label+'昨日休市'),path+' 应为休市');
+      continue;
+    }
+    assert.ok(text.includes(market.tradingDate),path+' 交易日期不符');
+    const links = await allHrefs(board.locator('a'));
+    for (const item of market.indices) {
+      for (const value of [item.name,item.symbol,item.close,item.change,item.pct.toFixed(2)+'%']) {
+        assert.ok(text.includes(value.replace(/\s/g,'')),path+' '+item.symbol+' 未显示 '+value);
+      }
+      if (item.reference) assert.ok(links.includes(item.reference.url),path+' 缺少指数出处');
+      count++;
+    }
+    if (market.sessionNoteSource) assert.ok(links.includes(market.sessionNoteSource.url),path+' 缺少收盘出处');
+    assert.ok(await board.evaluate(el=>el.scrollWidth-el.clientWidth<=1),path+' 行情横向溢出');
+  }
+  return count;
 }
 
 async function checkScreen(browser, mobile) {
@@ -236,6 +273,11 @@ async function checkScreen(browser, mobile) {
         await back(page,market,selector);
       }
     }
+    if (closeFile) {
+      metrics.closeDay = closeFile.slice(0,-5);
+      step = '三地收盘 '+metrics.closeDay;
+      metrics.indices = await verifyCloses(page,desk('markets/'+metrics.closeDay));
+    }
     step = '复核发布版本';
     await verifyVersion(page);
     console.log('实页核对',JSON.stringify(metrics));
@@ -258,6 +300,7 @@ try {
         '- '+v.view+' · '+v.day+' 晨报 '+v.daily+'，热点 '+v.hot+'，独立进展 '+v.progress+
         '，精选时间轴 '+v.selected+'，盘中 '+v.updates+(v.updateDay?'（'+v.updateDay+'）':'')+
         '，券商 '+v.brokers+(v.marketDay?'（'+v.marketDay+'）':'')+
+        (v.closeDay?'，收盘指数 '+v.indices+'（'+v.closeDay+' 刊）':'')+
         '，原图解码 '+v.images+' 次（同图跨入口分别核对）').join('\n')+'\n');
   }
 } finally {

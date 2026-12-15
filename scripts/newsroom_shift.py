@@ -16,7 +16,7 @@ from workbench_features import BEIJING, DATA, ROOT, atomic_json, moment, plain
 
 
 SLOTS = {
-    '0900': ('brokers', 'research'),
+    '0900': ('brokers', 'markets', 'research'),
     '1000': ('daily', 'brokers', 'feed'),
     '1200': ('feed',),
     '1247': ('daily', 'brokers', 'feed'),
@@ -24,7 +24,8 @@ SLOTS = {
     '1700-news': ('intraday',),
     '1753': ('daily', 'brokers', 'feed'),
 }
-LABELS = dict(brokers='券商晨会', research='机构观点', daily='新闻合刊', feed='热榜及时间轴', intraday='盘中')
+LABELS = dict(brokers='券商晨会', markets='收盘核价', research='机构观点', daily='新闻合刊',
+              feed='热榜及时间轴', intraday='盘中')
 WORK = ROOT / 'logs' / 'newsroom'
 
 
@@ -110,6 +111,23 @@ class Shift:
         return assignment('review' if count else 'empty', '独立核对机构及原文，不计作晨会',
                           [f'shifts/{self.slot}/research.txt'] if count else [], candidates=count)
 
+    def markets(self):
+        message = json.loads(self.run('market_closes.py', 'collect'))
+        if message['existing']:
+            return assignment('pending' if message['missing'] else 'unchanged',
+                              '已有当日收盘档案，不覆盖，按交易日另查 A 股备选' +
+                              ('。仍缺 '+ '、'.join(message['missing']) if message['missing'] else ''),
+                              missing=message['missing'])
+        packet = load(self.base/'markets/quotes.json')
+        if (packet.get('date') != self.day or packet.pop('batch')!=message['batch']
+                or digest(packet)!=message['batch']
+                or sorted(packet['evidence'])!=sorted(message['available'])
+                or packet['snapshot']['missingMarkets']!=message['missing']):
+            raise ValueError('收盘数据和派工批次不符')
+        return assignment('review' if message['available'] else 'pending',
+                          '按手册逐市场核价。当期新建须先复核，不改历史，不写私有备选',
+                          ['markets/brief.txt'], **message)
+
     def daily(self):
         edition = self.data / 'editorial' / f'{self.day}.json'
         if edition.exists():
@@ -194,7 +212,7 @@ class Shift:
                          export['reviewInstructions'],coverage=coverage)
             if load_export(path)['batch'] != export['batch']:
                 raise ValueError('恢复盘中派工单时批次变化')
-        incomplete = interrupted or any(coverage.get(k) for k in ('failed','held','remaining','withheldLinks'))
+        incomplete = interrupted or any(coverage.get(k) for k in ('failed','held','remaining','withheldLinks','originals'))
         note = '只审新信息。按编号复核选稿及前稿，禁止重写晨报'
         if incomplete:
             note += '。仅部分覆盖，核对 coverage，处理已采稿，暂停项不重试'

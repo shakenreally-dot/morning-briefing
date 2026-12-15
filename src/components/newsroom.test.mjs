@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
 test('source photos are credited, deduplicated and accessible before the full body', async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
     const { articlePictures } = await server.ssrLoadModule('/src/components/ReaderPhotos.tsx');
     const { AihotPageReader, isDirectVideoUrl, OrderedBodyBlocks } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');
@@ -62,7 +62,7 @@ test('source photos are credited, deduplicated and accessible before the full bo
 });
 
 test('broker roundups keep the original report date separate from the signed column and morning', async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
     const { resolveBrokerLedger } = await server.ssrLoadModule('/src/components/BrokerMorningPanel.tsx');
     const { BrokerDetail } = await server.ssrLoadModule('/src/components/BrokerDetail.tsx');
@@ -89,7 +89,7 @@ test('broker roundups keep the original report date separate from the signed col
 });
 
 test('the text-only speed read follows the issue order, including separate supplements', async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
     const { BriefingMasthead } = await server.ssrLoadModule('/src/components/BriefingMasthead.tsx');
     const { editionLineup } = await server.ssrLoadModule('/src/utils/edition.ts');
@@ -130,7 +130,7 @@ test('the text-only speed read follows the issue order, including separate suppl
 });
 
 test('rank expansion, search, timeline order and complete daily reading paths', async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
     const { WorkbenchHome } = await server.ssrLoadModule('/src/components/WorkbenchHome.tsx');
     const { cardPreview, parseCardPreviews } = await server.ssrLoadModule('/src/components/SafeStoryPhoto.tsx');
@@ -244,7 +244,7 @@ test('rank expansion, search, timeline order and complete daily reading paths', 
 });
 
 test('feed failover preserves one verified ranking and full reader bindings', async () => {
-  const server = await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true}});
+  const server = await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',optimizeDeps:{noDiscovery:true}});
   const originalFetch = globalThis.fetch;
   try {
     const {readWorkbenchFeatures, readFeatureDetail, readEventDetail, featuredEntryHref} = await server.ssrLoadModule('/src/utils/reading.ts');

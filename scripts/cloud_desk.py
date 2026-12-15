@@ -47,7 +47,7 @@ def markup(raw):
     return list(parser.root.walk())
 
 
-def xinhua(section, since, cutoff):
+def xinhua(section, since, cutoff, *, only_urls=None):
     from source_articles import fetch
     url = 'https://www.news.cn/' + section
     rows = {}
@@ -76,7 +76,10 @@ def xinhua(section, since, cutoff):
         for r in ordered:
             groups.setdefault(r['topic'],[]).append(r)
         ordered = interleave(list(groups.values()))
-    return ordered[:15], {'id':section or 'xinhua-home','count':len(rows)}
+    # On recheck the article can slide down the same section. Match its original
+    # URL anywhere in that section, without fetching extra stories or a new source.
+    selected = ordered[:15] if only_urls is None else [r for r in ordered if r['url'] in only_urls]
+    return selected, {'id':section or 'xinhua-home','count':len(rows)}
 
 
 def interleave(groups):

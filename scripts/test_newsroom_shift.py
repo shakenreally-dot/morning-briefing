@@ -104,6 +104,7 @@ class ShiftTests(TestCase):
         atomic_json(folder/'review-template.json',dict(packet=digest(packet)))
         (folder/'shortlist.txt').write_text('初始批次')
         shift.research = Mock(return_value=assignment('failed','待核'))
+        shift.markets = Mock(return_value=assignment('pending','收盘数据未齐'))
         result = shift.dispatch()
         self.assertEqual(result['desks']['brokers']['counts']['pending'],['华泰证券'])
         (folder/'shortlist.txt').write_text('其他批次')

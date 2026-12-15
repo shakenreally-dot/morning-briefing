@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
 test('AIHOT reader labels describe their actual link destinations', async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
     const { FeatureDetail } = await server.ssrLoadModule('/src/components/FeatureDetail.tsx');
     const { AihotStoryReader } = await server.ssrLoadModule('/src/components/AihotStoryReader.tsx');

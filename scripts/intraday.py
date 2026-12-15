@@ -432,6 +432,11 @@ def confirmed_window(detailed, first, end):
     return sorted(valid.values(), key=lambda s: s["published"])
 
 
+def reason_code(error):
+    code = getattr(error,'code',None)
+    return f'HTTP {code}' if isinstance(code, int) else type(error).__name__
+
+
 def original_item(item):
     if item['_deskChannel'] not in ('xinhua-fortune','xinhua-finance'):
         return fetch_article_detail(item)
@@ -444,8 +449,8 @@ def original_item(item):
         return dict(item, source=doc['source'], title=doc['title'], role='报道',
                     section_name='新华网'+item['topic'], weight=3, published=doc['published'],
                     exact_time=doc['exact_time'], snippet=visible_text(doc['blocks'])[:2400])
-    except (OSError, ValueError, KeyError, TypeError, OverflowError):
-        return item  # A date alone cannot pass in_intraday_window.
+    except (OSError, ValueError, KeyError, TypeError, OverflowError) as exc:
+        return dict(item,_missingOriginal=reason_code(exc))
 
 
 def collect(first, end, seen, *, focus=None, checkpoint=None):
@@ -453,7 +458,7 @@ def collect(first, end, seen, *, focus=None, checkpoint=None):
     if any(s['id']=='xinhua' for s in catalogs):
         catalogs += [dict(id='xinhua-fortune', section='fortune/index.htm', kind='xinhua-desk'),
                      dict(id='xinhua-finance', section='finance/', kind='xinhua-desk')]
-    coverage = dict(ok=[], failed={}, held=[s['id'] for s in catalogs if held_source(s.get('url',''))],
+    coverage = dict(ok=[], failed={}, originals={}, held=[s['id'] for s in catalogs if held_source(s.get('url',''))],
                     withheldLinks=0, remaining=[])
     catalogs = [s for s in catalogs if s['id'] not in coverage['held']]
     if focus is not None:
@@ -464,16 +469,16 @@ def collect(first, end, seen, *, focus=None, checkpoint=None):
     def request(s):
         spec = {**s, "maxPerIssue": max(24, s.get("maxPerIssue", 0))}
         try:
+            wanted = None if focus is None else {url for url,row in focus.items() if row['channel']==s['id']}
             if s.get('kind')=='xinhua-desk':
                 from cloud_desk import xinhua
-                rows, state = xinhua(s['section'], first+timedelta(microseconds=1), end)
+                rows, state = xinhua(s['section'], first+timedelta(microseconds=1), end, only_urls=wanted)
                 return rows, dict(status='正常' if state['count'] else '栏目待核对')
             if focus is not None:
-                wanted = {url for url,row in focus.items() if row['channel']==s['id']}
                 return fetch_source(spec, first, end, only_urls=wanted)
             return fetch_source(spec, first, end)
         except (OSError, ValueError, KeyError, TypeError, RuntimeError, OverflowError) as error:
-            return [], dict(status='采集失败', reason=type(error).__name__)
+            return [], dict(status='采集失败', reason=reason_code(error))
 
     # Finish each independent desk before touching the next one. A later interrupted
     # request leaves a signed, inspectable export including an explicit coverage gap.
@@ -503,13 +508,28 @@ def collect(first, end, seen, *, focus=None, checkpoint=None):
                     if url not in discovered and item['topic'] != '研报':
                         by_url.setdefault(url, dict(item, _deskChannel=spec['id']))
             discovered.update(by_url)
-            detailed.extend(pool.map(original_item, by_url.values()))
+            for item in pool.map(original_item, by_url.values()):
+                if reason := item.get('_missingOriginal'):
+                    errors = coverage['originals'].setdefault(item['_deskChannel'], {})
+                    errors[reason] = errors.get(reason,0) + 1
+                else:
+                    detailed.append(item)
         coverage['remaining'].remove(name)
         if checkpoint:
             checkpoint(confirmed_window(detailed,first,end), coverage)
     if not coverage['ok']:
-        raise RuntimeError("日间巡查未成功读取任何信源")
-    return confirmed_window(detailed, first, end)
+        raise RuntimeError(f"日间巡查未成功读取任何信源。栏目异常 {coverage['failed']}，暂停 {coverage['held']}")
+    selected = confirmed_window(detailed, first, end)
+    if focus is not None and set(focus) != {row['url'] for row in selected}:
+        if coverage['failed']:
+            raise ValueError(f"复查证据的栏目未通过 {coverage['failed']}")
+        if coverage['originals']:
+            raise ValueError(f"复查证据的原文或刊发时刻未取得 {coverage['originals']}")
+        missing = {row['channel'] for url,row in focus.items() if url not in discovered}
+        if missing:
+            raise ValueError(f"已读栏目未再列出原稿证据 {sorted(missing)}")
+        raise ValueError('原文证据缺少本班可核实的发布时间')
+    return selected
 
 
 def cloud_decisions(votes, batch, known, day):

@@ -167,28 +167,33 @@ export function MarketCloseBoard({
         ) : (
           <>
             {/* Row 1: 4 Major Indices Strip */}
-            <div className="grid grid-cols-2 gap-px border border-[var(--rule-hairline)] bg-[var(--rule-hairline)] lg:grid-cols-4">
+            <div className={`grid gap-px border border-[var(--rule-hairline)] bg-[var(--rule-hairline)] ${active.indices.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-4'}`}>
               {active.indices.map((idx) => {
                 const isUp = idx.pct >= 0;
                 const colorClass = isUp ? 'text-[#b94a38]' : 'text-[#2f7d65]';
+                const reference = safeLink(idx.reference?.url);
                 return (
                   <div
                     key={idx.symbol}
-                    className="bg-[var(--paper-canvas)] px-3.5 py-3 sm:px-4"
+                    className="min-w-0 bg-[var(--paper-canvas)] px-2.5 py-3 sm:px-4"
                   >
-                    <div className="flex items-baseline justify-between gap-2">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                       <span className="text-[13px] font-semibold text-[var(--ink-strong)]">
                         {idx.name}
                       </span>
-                      <span className="font-mono-num text-[11px] text-[var(--ink-soft)]">
-                        {idx.symbol}
-                      </span>
+                      {reference ? (
+                        <a className="font-mono-num text-[11px] text-[var(--ink-soft)] underline underline-offset-2"
+                          href={reference} title={idx.reference?.locator} aria-label={idx.symbol+' · '+idx.reference?.label}
+                          target="_blank" rel="noopener noreferrer">{idx.symbol} ↗</a>
+                      ) : (
+                        <span className="font-mono-num text-[11px] text-[var(--ink-soft)]">{idx.symbol}</span>
+                      )}
                     </div>
                     <div className="font-display mt-1.5 text-[1.5rem] font-semibold leading-tight text-[var(--ink-primary)]">
                       {idx.close}
                     </div>
                     <div
-                      className={`mt-1 flex items-center gap-1.5 text-[13px] font-semibold ${colorClass}`}
+                      className={`mt-1 flex flex-wrap items-center gap-x-1 text-[13px] font-semibold ${colorClass}`}
                     >
                       {isUp ? (
                         <TrendingUp className="h-3.5 w-3.5 shrink-0" />
@@ -207,6 +212,7 @@ export function MarketCloseBoard({
             </div>
 
             {/* Row 2: Two-Column Detail — Left: Major Sectors | Right: Intraday / Session News */}
+            {(active.sectors.length > 0 || active.news.length > 0) && (
             <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-0">
               {/* Left 5 cols: Major Sector Moves */}
               <div className="lg:col-span-5 lg:border-r lg:border-[var(--rule-hairline)] lg:pr-6">
@@ -392,10 +398,11 @@ export function MarketCloseBoard({
               </div>
             </div>
 
+            )}
             {/* Footer Attribution */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--rule-hairline)] pt-2.5 text-[11.5px] text-[var(--ink-soft)]">
               <span>{active.sourceNote}</span>
-              <span>休市日将自动切换为「休市」提示 · 数据日期：{active.tradingDate}</span>
+              <span>交易日期 {active.tradingDate}</span>
             </div>
           </>
         )}

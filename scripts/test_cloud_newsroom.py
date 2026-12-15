@@ -115,6 +115,19 @@ class HarvesterTests(unittest.TestCase):
         self.assertTrue(all(not row['exact_time'] for row in rows))
         self.assertEqual(audit,{'id':'xinhua-home','count':5})
 
+    def test_xinhua_recheck_scans_the_same_section_beyond_initial_cap(self):
+        at = datetime(2026,12,15,17,tzinfo=BEIJING)
+        html = ''.join(f'<a href="/fortune/20261215/{n:032x}/c.html">今日财经原件发布报道 {n}</a>'
+                       for n in range(20))
+        original = 'https://www.news.cn/fortune/20261215/' + f'{17:032x}' + '/c.html'
+        with patch('source_articles.fetch',return_value=html.encode()) as read:
+            first,_ = cloud_desk.xinhua('fortune/index.htm',at,at)
+            self.assertEqual(len(first),15)
+            self.assertNotIn(original,[row['url'] for row in first])
+            second,_ = cloud_desk.xinhua('fortune/index.htm',at,at,only_urls={original,'https://elsewhere/'})
+            self.assertEqual([row['url'] for row in second],[original])
+            self.assertTrue(all(c.args==('https://www.news.cn/fortune/index.htm',) for c in read.call_args_list))
+
     def test_extension_keeps_cutoff_skips_old_urls_and_scores_only_new_candidates(self):
         cutoff = datetime(2026,12,14,10,tzinfo=BEIJING)
         rows = [dict(url=f'https://example.org/{i}',title=f'原件{i}',source='来源',exact_time=True,
