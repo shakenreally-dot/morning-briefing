@@ -88,6 +88,47 @@ test('broker roundups keep the original report date separate from the signed col
   }
 });
 
+test('the text-only speed read follows the issue order, including separate supplements', async () => {
+  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  try {
+    const { BriefingMasthead } = await server.ssrLoadModule('/src/components/BriefingMasthead.tsx');
+    const { editionLineup } = await server.ssrLoadModule('/src/utils/edition.ts');
+    const { briefingStoryEntryHref } = await server.ssrLoadModule('/src/utils/reading.ts');
+    for (const day of ['2026-12-15','2026-12-09']) {
+      const issue = JSON.parse(readFileSync('public/data/editorial/' + day + '.json','utf8'));
+      const { front, supplements, all } = editionLineup(issue);
+      assert.deepEqual(front.map(s=>s.id),issue.frontPageIds);
+      assert.equal(new Set(all.map(s=>s.id)).size,all.length);
+      if (day === '2026-12-09') {
+        assert.equal(supplements.length,1);
+        const withExtra = { ...issue, frontPageIds:[...issue.frontPageIds,supplements[0].id] };
+        assert.deepEqual(editionLineup(withExtra).all,all);
+      }
+      const props = { issue, issues:[issue], activeView:'paper', readCount:1, savedCount:10, stories:all };
+      const render = changes => renderToStaticMarkup(createElement(BriefingMasthead,{...props,...changes}));
+      const closed = render({contentsOpen:false});
+      assert.match(closed,/aria-label="选期日历，当前/);
+      assert.match(closed,/aria-expanded="false" aria-controls="edition-contents"/);
+      assert.ok(closed.includes('本期速读 · ' + all.length + ' 篇'));
+      assert.doesNotMatch(closed,/href="#story\//);
+      const open = render({contentsOpen:true});
+      const links = [...open.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
+      assert.deepEqual(links, all.map(story=>briefingStoryEntryHref(issue.id,issue.date,story,null)));
+      assert.doesNotMatch(open,/<img |<video /);
+      assert.doesNotMatch(render({contentsOpen:true,compact:true}),/本期速读|选期日历/);
+      assert.doesNotMatch(render({contentsOpen:true,activeView:'archive'}),/本期速读/);
+      if (day === '2026-12-15') {
+        assert.ok(links.length>=14);
+        assert.match(open,/国家统计局/);
+        assert.ok((open.match(/>配图<\/span>/g) ?? []).length>=10);
+        assert.ok(links.every(link=>link.startsWith('#story/' + day + '/')));
+      }
+    }
+  } finally {
+    await server.close();
+  }
+});
+
 test('rank expansion, search, timeline order and complete daily reading paths', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {

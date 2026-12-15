@@ -50,6 +50,27 @@
 .workbench-sidebar nav a small { margin-left: auto; color: var(--accent-coral-deep); }
 .wb-top-safe-left { padding-left: 0; }
 
+@media (max-width: 767px) {
+  .briefing-front { padding-top: 6px; }
+  .briefing-front .wb-top-safe-left { gap: 4px; padding-bottom: 6px; }
+  .briefing-front .briefing-tools { gap: 4px; }
+  .briefing-front .briefing-tools button {
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    padding-inline: 6px;
+  }
+  .briefing-front .briefing-tools button svg { width: 16px; height: 16px; }
+  .briefing-front .briefing-tools > div { padding-inline: 4px; border: 0; background: transparent; }
+}
+@media (max-width: 374px) {
+  .briefing-front .briefing-saved-count,
+  .briefing-front .briefing-archive-label { display: none; }
+  .briefing-front .briefing-tools { gap: 2px; }
+  .briefing-front .briefing-tools > div { gap: 3px; padding-inline: 0 3px; }
+}
+.briefing-front + main [aria-label="当期头条"] figcaption { text-wrap: balance; }
+
 @media (min-width: 961px) {
   #root { padding-inline-start: 168px; }
   .sticky-masthead { left: 168px; }
