@@ -52,6 +52,7 @@ import {
 import { DataGraphicCard } from './DataGraphicCard';
 import { ImportanceBadge } from './ImportanceBadge';
 import { EvidenceTimeline } from './EvidenceTimeline';
+import { JumpToBody, PicturePreview, ReaderPhotos } from './ReaderPhotos';
 import { photosByParagraph, SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 import {
   AihotPageReader,
@@ -765,6 +766,7 @@ export function StoryDetail({
       </header>
 
       <div className="reading-detail-grid">
+        <ReaderPhotos blocks={licensedBodyBlocks} key={story.id}>
         <article className="reading-detail-prose" aria-labelledby="reading-story-heading">
           {mainPhoto && !coverInBodyBlocks && (
             <SafeStoryPhoto
@@ -784,6 +786,7 @@ export function StoryDetail({
                 >
                   {hasLicensedFullText ? '本篇重点' : guideHeading}
                 </h2>
+                {licensedBodyBlocks.length > 0 && <JumpToBody />}
                 {(readingArticle?.guideByline || (isBrief && readingArticle?.byline)) && (
                   <span className="text-[11.5px] text-[var(--ink-muted)]">
                     {readingArticle?.guideByline || readingArticle?.byline}
@@ -795,6 +798,7 @@ export function StoryDetail({
                   <p key={i}>{line}</p>
                 ))}
               </div>
+              {(!mainPhoto || coverInBodyBlocks) && <PicturePreview />}
               {guideSources.length > 0 && (
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--rule-hairline)] pt-2.5">
                   <span className="font-ui text-[11px] text-[var(--ink-soft)]">
@@ -826,7 +830,8 @@ export function StoryDetail({
 
           {/* Authorized ordered bodyBlocks (e.g. SEC public domain / licensed translation) */}
           {licensedBodyBlocks.length > 0 ? (
-            <section className="reading-section-block" aria-label={bodyType === 'reported' ? '原创报道正文' : '授权正文'}>
+            <section className="reading-section-block" tabIndex={-1} data-reader-body
+              aria-label={bodyType === 'reported' ? '原创报道正文' : '授权正文'}>
               <div className="reading-body-header">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   {readingArticle?.byline && (
@@ -845,19 +850,15 @@ export function StoryDetail({
                     </span>
                   )}
                   {licenseName && (
-                    licenseUrl ? (
-                      <a
-                        href={licenseUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={readingArticle?.licenseEvidenceLocator}
-                        className="hover:underline"
-                      >
-                        {licenseName}
-                      </a>
-                    ) : (
-                      <span title={readingArticle?.licenseEvidenceLocator}>{licenseName}</span>
-                    )
+                    <details className="reader-credits">
+                      <summary>来源说明</summary>
+                      {licenseUrl ? (
+                        <a href={licenseUrl} target="_blank" rel="noopener noreferrer"
+                          title={readingArticle?.licenseEvidenceLocator} className="hover:underline">
+                          {licenseName} <ArrowUpRight size={12} aria-hidden="true" />
+                        </a>
+                      ) : <span title={readingArticle?.licenseEvidenceLocator}>{licenseName}</span>}
+                    </details>
                   )}
                 </div>
 
@@ -1229,6 +1230,7 @@ export function StoryDetail({
             {skipped ? '撤销少看此类' : '少看此类'}
           </button>
         </article>
+        </ReaderPhotos>
 
         <aside className="reading-sources" aria-labelledby="story-sources-heading">
           <div className="reading-sources-heading">
