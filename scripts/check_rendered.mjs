@@ -66,7 +66,9 @@ function readingProof(copy) {
 
 async function verifyVersion(page) {
   if (!expected) return;
-  const res = await page.request.get(site+'deploy-version.txt?render='+Date.now(),{timeout:20000});
+  const res = await page.request.get(site+'deploy-version.txt?render='+Date.now(),{
+    timeout:20000, maxRetries:2, failOnStatusCode:true,
+  });
   assert.ok(res.ok(),'无法读取线上版本');
   assert.equal((await res.text()).trim(),expected,'页面检查期间部署版本不符');
 }
