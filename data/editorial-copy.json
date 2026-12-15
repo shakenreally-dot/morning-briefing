@@ -2049,5 +2049,131 @@
         }
       }
     }
+  },
+  "2026-12-15": {
+    "newsroom": {
+      "review": {
+        "1ad11c5332df21e6": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "消费是宏观数据核心，正文和总额及分项图均为发布方原件。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-15T10:00:00+08:00"
+        },
+        "4077386b86a424a2": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "新房、存量交易与房企融资呈分化，三张发布方原图可查。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-15T10:00:00+08:00"
+        },
+        "132faab9522725ea": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "供给端强弱有别，公布了行业明细、销售率及原图。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-15T10:00:00+08:00"
+        },
+        "612b0160ae4a6967": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "完整原始统计，区分期末存量、年内增量及广义货币。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T17:00:01+08:00"
+        },
+        "0fac87a1ee6570a1": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "商业航天组网实质进展，原发电稿与署名图集完整。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T17:05:26+08:00"
+        },
+        "95c23d3d233a1721": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 4
+          },
+          "reason": "AI办公链路有实际产品变化，写清五端支持和已接入渠道的区别。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T15:26:51+08:00"
+        },
+        "977f9865eaca9881": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "记录产业端具体订单与对接机制，有原视频和图文可回查。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T08:54:10+08:00"
+        },
+        "bd36232bce0dbf2a": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 5,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "接续前一期救援报道，新增晚间恢复和后续安置现场核实。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-14T23:31:09+08:00"
+        },
+        "f1c7f23e254d40f1": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "与峰会一般动态不同，两份实质报告已经联合发布；日期按北京时间核验。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-15T08:10:33+08:00"
+        },
+        "d0168bb58bd8265b": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "北京12月14日发布会新增自主运行与完赛规则，原稿配资料图并注明拍摄日期。",
+          "eventDate": "2026-12-14",
+          "sourcePublished": "2026-12-15T09:11:41+08:00"
+        }
+      }
+    }
   }
 }
