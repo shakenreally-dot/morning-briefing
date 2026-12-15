@@ -167,7 +167,11 @@ python3 scripts/cloud_desk.py check
 
 收到有效的 Astra 回稿后，使用回执的 `batch` 批号。先执行 `python3 scripts/cloud_desk.py featured --batch 批号 --medium 1 4 --high 3` 预检。数字仅演示参数，各档只填实际通过的序号。没有某档时省略该档参数。译审、疑难和补刊按值班要求用 high。未列的新稿不刊，全部待补用 `--hold-all`。没有待审新稿时只传批号，不派工。检查 `logs/featured/decision.json` 的通过项、待补项、榜单和时间轴，原命令加 `--apply` 才写入。两个步骤不重新联网，入档按内容核对原图。requestedModel 和 requestedEffort 是选档记录，实际执行另看工具回显。
 
+译文只有一个漏译的英文列表小标题，且 high 已逐句对照、回报唯一原文与准确译法时，预检与写入可同加 `--translate-label 3 'Classification:' '分类：'`。序号须在本批 `--high` 名单里。对照中英文、普通正文和排版正文，保留原作者、原译者及本站补译标记。其他错译、段落缺失或图片权属不明的稿件继续暂缓。
+
 十条主稿或热度不齐、时间轴为空、稿件或底稿改变，保留上次完整版本。公开榜页和预检结果仅在本轮半小时内有效。失败看首次错误，按受影响材料重新核对，补齐后使用新批号。原件和决定未变的稿件可沿用原有核验依据，复核新旧批对应项，不照搬序号。新榜的时点据实保留。无需重复获取同一次的完整快照。
+
+每轮重读官方榜单与真实热度。仅当报道、来源、时点和已核内容一致时，脚本可复用最近三小时内验证的事件资料。复用不会延长时效。事件新加报道而公开详情超时时，不得用空列表抹去既有进展、官方报道或热度历史。只核对回执列出的公开事件页 `https://aihot.news/story/事件ID`，把本轮完整网页放在 `logs/pages/事件ID.html`，与当轮热榜一起用 `featured --pages logs/pages` 重新预检。脚本逐项核对事件版本、报道编号、发布方、标题、时间和摘要。撤下、受限、过期或证据不一致的材料不得补入。不把小时曲线的最后一个点当作当前榜单分值。
 
 - 查看 `logs/featured-review.json` 中的 complete、changed、applied、primary、selected、heatCount、incomplete、mediaFailures 和 pending。遇到瞬时连接故障，关键请求最多重试两次。失败时看 network、unavailable、pauseUntil 和 error。限流遵守上游等待时间，权限受限或已撤下时禁止反复请求。未变化的全文与图片按地址和版本复用。已覆盖的事件不遍历全部历史关联稿，参考资料缺口与首页主稿分开处理。
 - 若普通请求未取得公开正文或热度，正常浏览器打开 AIHOT 的公开条目、[首页](https://aihot.news/)和[热榜](https://aihot.news/hot)。将同轮核实的公开文章保存为 `logs/pages/条目ID.html`，保留公开的 NewsArticle 结构化数据与 article 区域。首页与热榜可分别存为 `home.html`、`hot.html`。执行 `python3 scripts/cloud_desk.py featured --pages logs/pages`，再按上文的批号确认。缺正文须沿已授权的原始链接继续核对。同事件有多家报道时先找能完整刊载的一家。受限或已撤回材料不发布。不得把一段概览标为全文。

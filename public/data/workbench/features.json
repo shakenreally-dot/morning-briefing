@@ -15688,7 +15688,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 79,
+      "heat": 77,
       "hotRank": 9,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
@@ -24265,7 +24265,7 @@
         "url": "https://aihot.news/items/o0itqrdje1lwwdp6gwlrs6g8h"
       },
       "category": "科技",
-      "feedOrder": 32,
+      "feedOrder": 34,
       "format": "article",
       "id": "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
       "origin": "aihot",
@@ -24297,7 +24297,7 @@
         "url": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj"
       },
       "category": "科技",
-      "feedOrder": 33,
+      "feedOrder": 35,
       "format": "article",
       "id": "aihot-item-ow10kqsgafqdww9560hrxw1dj",
       "origin": "aihot",
@@ -27631,7 +27631,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 484,
+      "heat": 468,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
@@ -28343,23 +28343,27 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 348,
+      "heat": 340,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
-      "overview": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新模型，API 调用方式与价格不变，仍用 deepseek-flash 访问；旧名称 deepseek-v4-flash 等仍被接受，但对应模型已停用。新版本强化 Computer Use 与并行工具调用：在 Agent 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑完成多步任务，并可在 DeepSeek Harness（需 0.3.0-rc2 及以上）、Codex、Claude Code、OpenCode 等框架调用。\n\n模型权重以 MIT 许可发布于 Hugging Face 和 ModelScope。DeepSeek 称新模型通过英伟达与昇腾 950DT GPU 联合训练，并行工具调用缩短了端到端任务耗时；第三方评测者称其在 Terminal Bench 4.1、SWE-sweep 等测试上较上一版提升，但距领先专有模型仍有差距。Arena 称该模型以 1701 分登顶 Code Arena: WebDev 开源模型榜，OpenRouter 称其 12 小时内处理 2T tokens，创付费模型发布纪录。\n\n第三方接入方面，Vercel AI Gateway 已上线该模型，按供应商定价不加价、不收平台费，Zero Data Retention 将随更多供应商接入提供；WorkBuddy 称 12 月底前免费使用；Unsloth 发布 GGUF 量化版，称可在 64GB+ 内存配置本地运行，1-bit 量化保留约 91.2% 准确率、体积从 515GB 降至 250GB。",
+      "overview": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新版本，API 调用方式与价格不变，仍以 deepseek-flash 访问；模型权重以 MIT 许可发布于 Hugging Face 和 ModelScope。\n\n新版本强化了 Computer Use 与并行工具调用：据 DeepSeek 及 Vercel 描述，用户在 Agent 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑并完成多步任务，并行调用多个工具以缩短长程任务耗时；该能力可在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架中调用。\n\n发布后，Vercel AI Gateway、WorkBuddy（12 月底前免费）、OpenCode API 等平台已上线该模型；Arena 公布其以 1701 分成为 Code Arena: WebDev 开源模型第一，OpenRouter 称其 12 小时内处理 2T tokens。Unsloth 推出动态量化 GGUF，称 1-bit 版保留约 91.2% 精度、体积由 515GB 缩至 250GB，可在 64GB 内存配置上运行，但需至少 233GB 固态硬盘空间。",
       "publishedAt": "2026-12-13T16:00:00Z",
-      "readerObservedAt": 1797336449.59073,
-      "readerSourceVersion": "da26bb0fb080c873dc4058990e3459cde6a9fbbc96ff7af202038c90f18daf7c",
+      "readerObservedAt": 1797340831.866299,
+      "readerSourceVersion": "776c2ed0bea3f58afc1085cf60996dbbf068347044927945ccb0344c463c1e50",
       "reason": "",
       "related": [],
-      "reportCount": 25,
+      "reportCount": 26,
       "sourceCount": 14,
       "sourceUrl": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751"
+        },
+        {
+          "name": "X：opencode (@opencode)",
+          "url": "https://x.com/opencode/status/2132813611437314179"
         },
         {
           "name": "X：opencode (@opencode)",
@@ -28394,16 +28398,31 @@
           "url": "https://x.com/arena/status/2132634259651498300"
         },
         {
-          "name": "X：Tencent WorkBuddy (@WorkBuddy_AI)",
-          "url": "https://x.com/WorkBuddy_AI/status/2132550219271479469"
-        },
-        {
           "name": "DeepSeek：API 更新日志",
           "url": "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新"
         }
       ],
       "storyDetail": {
         "developments": [
+          {
+            "factId": "fneBCbrrZjSA",
+            "firstReportAt": "2026-12-15T12:22:45.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "uzbdtwt3pmxetmbgngc2stsrq",
+              "originalUrl": "https://x.com/opencode/status/2132813611437314179",
+              "publishedAt": "2026-12-15T12:22:45.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-opencode",
+                "name": "opencode"
+              },
+              "summary": "DeepSeek V4.1 Flash\nDeepSeek V4.1 Flash Fast\nDeepSeek V4.1 Flash Ultra Fast\n\n全部更新至 1214，现已在 OpenCode API 上线",
+              "title": "OpenCode API 上线 DeepSeek V4.1 Flash 系列"
+            },
+            "title": "OpenCode API 更新 DeepSeek V4.1 Flash 系列"
+          },
           {
             "factId": "fFhtgrzNPkoc",
             "firstReportAt": "2026-12-15T01:28:15.000Z",
@@ -28557,7 +28576,7 @@
             "title": "DeepSeek 发布 V4.1-Flash-1214 模型"
           }
         ],
-        "digest": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新模型，API 调用方式与价格不变，仍用 deepseek-flash 访问；旧名称 deepseek-v4-flash 等仍被接受，但对应模型已停用。新版本强化 Computer Use 与并行工具调用：在 Agent 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑完成多步任务，并可在 DeepSeek Harness（需 0.3.0-rc2 及以上）、Codex、Claude Code、OpenCode 等框架调用。\n\n模型权重以 MIT 许可发布于 Hugging Face 和 ModelScope。DeepSeek 称新模型通过英伟达与昇腾 950DT GPU 联合训练，并行工具调用缩短了端到端任务耗时；第三方评测者称其在 Terminal Bench 4.1、SWE-sweep 等测试上较上一版提升，但距领先专有模型仍有差距。Arena 称该模型以 1701 分登顶 Code Arena: WebDev 开源模型榜，OpenRouter 称其 12 小时内处理 2T tokens，创付费模型发布纪录。\n\n第三方接入方面，Vercel AI Gateway 已上线该模型，按供应商定价不加价、不收平台费，Zero Data Retention 将随更多供应商接入提供；WorkBuddy 称 12 月底前免费使用；Unsloth 发布 GGUF 量化版，称可在 64GB+ 内存配置本地运行，1-bit 量化保留约 91.2% 准确率、体积从 515GB 降至 250GB。",
+        "digest": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新版本，API 调用方式与价格不变，仍以 deepseek-flash 访问；模型权重以 MIT 许可发布于 Hugging Face 和 ModelScope。\n\n新版本强化了 Computer Use 与并行工具调用：据 DeepSeek 及 Vercel 描述，用户在 Agent 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑并完成多步任务，并行调用多个工具以缩短长程任务耗时；该能力可在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架中调用。\n\n发布后，Vercel AI Gateway、WorkBuddy（12 月底前免费）、OpenCode API 等平台已上线该模型；Arena 公布其以 1701 分成为 Code Arena: WebDev 开源模型第一，OpenRouter 称其 12 小时内处理 2T tokens。Unsloth 推出动态量化 GGUF，称 1-bit 版保留约 91.2% 精度、体积由 515GB 缩至 250GB，可在 64GB 内存配置上运行，但需至少 233GB 固态硬盘空间。",
         "digestInline": [
           {
             "children": [
@@ -28569,19 +28588,7 @@
             "url": "https://aihot.news/topics/deepseek"
           },
           {
-            "text": " 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新模型，API 调用方式与价格不变，仍用 deepseek-flash 访问；旧名称 deepseek-v4-flash 等仍被接受，但对应模型已停用。新版本强化 Computer Use 与并行工具调用：在 "
-          },
-          {
-            "children": [
-              {
-                "text": "Agent"
-              }
-            ],
-            "tag": "a",
-            "url": "https://aihot.news/topics/agent"
-          },
-          {
-            "text": " 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑完成多步任务，并可在 DeepSeek Harness（需 0.3.0-rc2 及以上）、Codex、Claude Code、OpenCode 等框架调用。\n\n模型权重以 MIT 许可发布于 "
+            "text": " 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新版本，API 调用方式与价格不变，仍以 deepseek-flash 访问；模型权重以 MIT 许可发布于 "
           },
           {
             "children": [
@@ -28593,10 +28600,22 @@
             "url": "https://aihot.news/topics/hugging-face"
           },
           {
-            "text": " 和 ModelScope。DeepSeek 称新模型通过英伟达与昇腾 950DT GPU 联合训练，并行工具调用缩短了端到端任务耗时；第三方评测者称其在 Terminal Bench 4.1、SWE-sweep 等测试上较上一版提升，但距领先专有模型仍有差距。Arena 称该模型以 1701 分登顶 Code Arena: WebDev 开源模型榜，OpenRouter 称其 12 小时内处理 2T tokens，创付费模型发布纪录。\n\n第三方接入方面，Vercel AI Gateway 已上线该模型，按供应商定价不加价、不收平台费，Zero Data Retention 将随更多供应商接入提供；WorkBuddy 称 12 月底前免费使用；Unsloth 发布 GGUF 量化版，称可在 64GB+ 内存配置本地运行，1-bit 量化保留约 91.2% 准确率、体积从 515GB 降至 250GB。"
+            "text": " 和 ModelScope。\n\n新版本强化了 Computer Use 与并行工具调用：据 DeepSeek 及 Vercel 描述，用户在 "
+          },
+          {
+            "children": [
+              {
+                "text": "Agent"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/agent"
+          },
+          {
+            "text": " 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑并完成多步任务，并行调用多个工具以缩短长程任务耗时；该能力可在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架中调用。\n\n发布后，Vercel AI Gateway、WorkBuddy（12 月底前免费）、OpenCode API 等平台已上线该模型；Arena 公布其以 1701 分成为 Code Arena: WebDev 开源模型第一，OpenRouter 称其 12 小时内处理 2T tokens。Unsloth 推出动态量化 GGUF，称 1-bit 版保留约 91.2% 精度、体积由 515GB 缩至 250GB，可在 64GB 内存配置上运行，但需至少 233GB 固态硬盘空间。"
           }
         ],
-        "digestUpdatedAt": "2026-12-15T01:52:15.952Z",
+        "digestUpdatedAt": "2026-12-15T12:45:28.400Z",
         "enIndexable": true,
         "excerpt": null,
         "firstReportAt": "2026-12-13T16:00:00.000Z",
@@ -28717,16 +28736,21 @@
             "participants": 57
           },
           {
-            "heat": 344.6,
+            "heat": 348.1,
             "hour": "2026-12-15T12:00:00.000Z",
+            "participants": 57
+          },
+          {
+            "heat": 342.3,
+            "hour": "2026-12-15T13:00:00.000Z",
             "participants": 57
           }
         ],
-        "latest": "OpenCode 免费开放 DeepSeek V4.1 Flash 1214",
-        "latestAt": "2026-12-15T12:03:16.000Z",
+        "latest": "OpenCode API 上线 DeepSeek V4.1 Flash 系列",
+        "latestAt": "2026-12-15T12:22:45.000Z",
         "latestReport": {
-          "id": "ttuxr58z5b2crl9c1r0rc2e1c",
-          "originalUrl": "https://x.com/opencode/status/2132808706794668426"
+          "id": "uzbdtwt3pmxetmbgngc2stsrq",
+          "originalUrl": "https://x.com/opencode/status/2132813611437314179"
         },
         "mentions": [
           {
@@ -28742,6 +28766,12 @@
             ]
           },
           {
+            "href": "/topics/hugging-face",
+            "names": [
+              "Hugging Face"
+            ]
+          },
+          {
             "href": "/topics/agent",
             "names": [
               "Agent"
@@ -28751,18 +28781,6 @@
             "href": "/topics/anthropic",
             "names": [
               "Claude"
-            ]
-          },
-          {
-            "href": "/topics/hugging-face",
-            "names": [
-              "Hugging Face"
-            ]
-          },
-          {
-            "href": "/topics/nvidia",
-            "names": [
-              "英伟达"
             ]
           },
           {
@@ -28802,11 +28820,24 @@
         ],
         "publicId": "1a63dfee-0634-4ca0-93c1-8a9749200751",
         "related": [],
-        "reportCount": 25,
+        "reportCount": 26,
         "sourceCount": 14,
         "status": "active",
         "summary": null,
         "timeline": [
+          {
+            "id": "uzbdtwt3pmxetmbgngc2stsrq",
+            "originalUrl": "https://x.com/opencode/status/2132813611437314179",
+            "publishedAt": "2026-12-15T12:22:45.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-opencode",
+              "name": "opencode"
+            },
+            "summary": "DeepSeek V4.1 Flash\nDeepSeek V4.1 Flash Fast\nDeepSeek V4.1 Flash Ultra Fast\n\n全部更新至 1214，现已在 OpenCode API 上线",
+            "title": "OpenCode API 上线 DeepSeek V4.1 Flash 系列"
+          },
           {
             "id": "ttuxr58z5b2crl9c1r0rc2e1c",
             "originalUrl": "https://x.com/opencode/status/2132808706794668426",
@@ -29148,12 +29179,12 @@
             "slug": "agent"
           },
           {
-            "name": "开源生态",
-            "slug": "open-source"
-          },
-          {
             "name": "产品更新",
             "slug": "product-updates"
+          },
+          {
+            "name": "开源生态",
+            "slug": "open-source"
           },
           {
             "name": "评测基准",
@@ -29165,10 +29196,10 @@
           "observationComplete": true,
           "participants48h": 57,
           "rank": 2,
-          "recentReports24h": 21
+          "recentReports24h": 15
         }
       },
-      "summary": "OpenCode 免费开放 DeepSeek V4.1 Flash 1214",
+      "summary": "OpenCode API 上线 DeepSeek V4.1 Flash 系列",
       "timeline": [
         {
           "at": "2026-12-13T16:00:00Z",
@@ -29185,22 +29216,6 @@
           ],
           "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、APP 与 API 已同步更新，API 调用方式与价格不变，仍用 deepseek-flash 访问。",
           "title": "DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用"
-        },
-        {
-          "at": "2026-12-14T18:56:07Z",
-          "sourceUrl": "https://aihot.news/items/f5r43of8wpaljn2ltffjcewa9",
-          "sources": [
-            {
-              "name": "X：Tencent WorkBuddy (@WorkBuddy_AI)",
-              "url": "https://x.com/WorkBuddy_AI/status/2132550219271479469"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/f5r43of8wpaljn2ltffjcewa9"
-            }
-          ],
-          "summary": "DeepSeek-V4.1-Flash-1214 现已在 WorkBuddy 上线， 12 月底前免费使用。 收据附上。🧾",
-          "title": "WorkBuddy 上线 DeepSeek-V4.1-Flash-1214"
         },
         {
           "at": "2026-12-15T00:30:04Z",
@@ -29329,10 +29344,26 @@
           ],
           "summary": "DeepSeek V4.1 Flash 1214 现已在 OpenCode 中免费开放。",
           "title": "OpenCode 免费开放 DeepSeek V4.1 Flash 1214"
+        },
+        {
+          "at": "2026-12-15T12:22:45Z",
+          "sourceUrl": "https://aihot.news/items/uzbdtwt3pmxetmbgngc2stsrq",
+          "sources": [
+            {
+              "name": "X：opencode (@opencode)",
+              "url": "https://x.com/opencode/status/2132813611437314179"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/uzbdtwt3pmxetmbgngc2stsrq"
+            }
+          ],
+          "summary": "DeepSeek V4.1 Flash DeepSeek V4.1 Flash Fast DeepSeek V4.1 Flash Ultra Fast 全部更新至 1214，现已在 OpenCode API 上线",
+          "title": "OpenCode API 上线 DeepSeek V4.1 Flash 系列"
         }
       ],
       "title": "DeepSeek 发布 V4.1-Flash-1214，强化电脑操作与并行工具调用",
-      "updatedAt": "2026-12-15T12:03:16Z",
+      "updatedAt": "2026-12-15T12:45:28Z",
       "upstreamCategory": null
     },
     {
@@ -29342,7 +29373,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 185,
+      "heat": 179,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -29409,28 +29440,196 @@
         }
       ],
       "storyDetail": {
-        "developments": [],
+        "developments": [
+          {
+            "factId": "fWSIAIpo9Rl0",
+            "firstReportAt": "2026-12-14T17:00:00.000Z",
+            "reportCount": 13,
+            "representative": {
+              "id": "q9n0abof5x8p52jx77ixuaccb",
+              "originalUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+              "publishedAt": "2026-12-14T17:04:10.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-geminiapp",
+                "name": "Gemini"
+              },
+              "summary": "Google Gemini 宣布新的智能体功能开始推出：支持单一持续会话、晨间简报与紧急事项提醒，并可同时委派多个任务（如查找优惠、致电本地商家、用 Google Pay 结账），实时查看进度并随时接手。",
+              "title": "Gemini 智能体功能上线：持续会话、多任务委派与免费 Gemini Live 更新"
+            },
+            "title": "Google 改版 Gemini 智能体并新增 Agent 标签页"
+          }
+        ],
         "digest": "Google 对 Gemini 应用进行改版，新增 Agent 标签页，把快速提问、长期计划和后台任务放进同一段连续对话，用户可同时委派多个任务并随时接手。该智能体即日起在美国、加拿大、澳大利亚和韩国逐步推送，覆盖 Android、iOS、网页、macOS 和 Windows，对符合条件的用户免费；Google Pay 结账仅限美国。\n\n智能体可接入 Personal Intelligence，在用户授权后读取和发送邮件、访问 Drive 文件并管理日历，Android 用户还可连接 Google Messages（beta）。Google 称，后台及网页任务运行在“专用、硬件隔离的虚拟机”中。升级版 Gemini Live 也在全球 Android 和 iOS 可用地区免费推出，其智能体能力覆盖 190 多个国家。Google Labs 的 Josh Woodward 表示，常规聊天仍是写作、编码和深度工作的最佳场景。",
+        "digestInline": [
+          {
+            "children": [
+              {
+                "text": "Google"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/google"
+          },
+          {
+            "text": " 对 Gemini 应用进行改版，新增 "
+          },
+          {
+            "children": [
+              {
+                "text": "Agent"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/agent"
+          },
+          {
+            "text": " 标签页，把快速提问、长期计划和后台任务放进同一段连续对话，用户可同时委派多个任务并随时接手。该智能体即日起在美国、加拿大、澳大利亚和韩国逐步推送，覆盖 Android、iOS、网页、macOS 和 Windows，对符合条件的用户免费；Google Pay 结账仅限美国。\n\n智能体可接入 Personal Intelligence，在用户授权后读取和发送邮件、访问 Drive 文件并管理日历，Android 用户还可连接 Google Messages（beta）。Google 称，后台及网页任务运行在“专用、硬件隔离的虚拟机”中。升级版 Gemini Live 也在全球 Android 和 iOS 可用地区免费推出，其智能体能力覆盖 190 多个国家。Google Labs 的 Josh Woodward 表示，常规聊天仍是写作、编码和深度工作的最佳场景。"
+          }
+        ],
+        "digestUpdatedAt": "2026-12-14T18:38:51.757Z",
+        "enIndexable": true,
+        "excerpt": null,
         "firstReportAt": "2026-12-14T17:00:00.000Z",
-        "heat": [],
+        "heat": [
+          {
+            "heat": 147,
+            "hour": "2026-12-14T18:00:00.000Z",
+            "participants": 15
+          },
+          {
+            "heat": 182.5,
+            "hour": "2026-12-14T19:00:00.000Z",
+            "participants": 19
+          },
+          {
+            "heat": 177.3,
+            "hour": "2026-12-14T20:00:00.000Z",
+            "participants": 19
+          },
+          {
+            "heat": 172.3,
+            "hour": "2026-12-14T21:00:00.000Z",
+            "participants": 19
+          },
+          {
+            "heat": 167.4,
+            "hour": "2026-12-14T22:00:00.000Z",
+            "participants": 19
+          },
+          {
+            "heat": 182.4,
+            "hour": "2026-12-14T23:00:00.000Z",
+            "participants": 21
+          },
+          {
+            "heat": 208.2,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 24
+          },
+          {
+            "heat": 202.3,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 24
+          },
+          {
+            "heat": 196.5,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 24
+          },
+          {
+            "heat": 190.9,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 24
+          },
+          {
+            "heat": 195.4,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 25
+          },
+          {
+            "heat": 192.5,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 25
+          },
+          {
+            "heat": 187.1,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 25
+          },
+          {
+            "heat": 181.7,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 25
+          },
+          {
+            "heat": 186.4,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 26
+          },
+          {
+            "heat": 181.1,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 26
+          },
+          {
+            "heat": 185.8,
+            "hour": "2026-12-15T10:00:00.000Z",
+            "participants": 27
+          },
+          {
+            "heat": 180.5,
+            "hour": "2026-12-15T11:00:00.000Z",
+            "participants": 27
+          },
+          {
+            "heat": 185.1,
+            "hour": "2026-12-15T12:00:00.000Z",
+            "participants": 28
+          }
+        ],
         "latest": "谷歌发布 Gemini Agent 智能体，可代打电话下单",
         "latestAt": "2026-12-14T23:14:29.423Z",
-        "mentions": [],
+        "latestReport": {
+          "id": "dflrk36u1sd7s72t0i0e6q9ho",
+          "originalUrl": "https://www.ithome.com/1/041/827.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/google",
+            "names": [
+              "Google",
+              "Gemini"
+            ]
+          },
+          {
+            "href": "/topics/agent",
+            "names": [
+              "Agent",
+              "智能体"
+            ]
+          }
+        ],
         "officialReports": [],
         "publicId": "18301055-14a2-476f-909a-ef87c404f6f7",
-        "related": [],
+        "related": [
+          {
+            "publicId": "a1592e80-e9fc-4f1b-8986-3b93bf305caf",
+            "relation": "related",
+            "title": "Gemini 应用上线 Agent 优先新体验"
+          }
+        ],
         "reportCount": 15,
         "sourceCount": 12,
         "status": "active",
+        "summary": null,
         "timeline": [
           {
             "id": "dflrk36u1sd7s72t0i0e6q9ho",
-            "links": {
-              "aihot": "https://aihot.news/items/dflrk36u1sd7s72t0i0e6q9ho",
-              "original": "https://www.ithome.com/1/041/827.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/041/827.htm",
             "publishedAt": "2026-12-14T23:14:29.423Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -29441,231 +29640,213 @@
           },
           {
             "id": "japz86j20bz7on513c9koywsn",
-            "links": {
-              "aihot": "https://aihot.news/items/japz86j20bz7on513c9koywsn",
-              "original": "https://x.com/sundarpichai/status/2132549554658504884"
-            },
             "originalUrl": "https://x.com/sundarpichai/status/2132549554658504884",
             "publishedAt": "2026-12-14T18:53:29.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-sundarpichai",
-              "name": "X：Sundar Pichai (@sundarpichai)"
+              "name": "Sundar Pichai"
             },
             "summary": "Sundar Pichai 表示很喜欢在一条连续对话线中使用新的 Gemini agent，功能从今天开始推送，很快将扩展到更多国家。引用的 @joshwoodward 内容称该 agent 免费在美国、加拿大、澳大利亚和韩国先行上线，定位类似与助手随时发消息，普通聊天仍适合写作、编码和深度工作。",
             "title": "Sundar Pichai 宣布 Gemini agent 连续对话功能今日开始推送"
           },
           {
             "id": "zzfov1yql6cbzflmogq3cu1o6",
-            "links": {
-              "aihot": "https://aihot.news/items/zzfov1yql6cbzflmogq3cu1o6",
-              "original": "https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/"
-            },
             "originalUrl": "https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/",
             "publishedAt": "2026-12-14T18:52:49.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "rss-the-decoder",
-              "name": "The Decoder：AI News（RSS）"
+              "name": "The Decoder：AI News"
             },
             "summary": "Google 开始在美国、加拿大、澳大利亚和韩国的 Android、iOS、macOS、Windows 和网页端推出新的 Gemini agent，明年年初将扩展到更多国家。",
             "title": "Google 在多国推出 Gemini 智能体，Gemini 4 Live 全球上线后台任务"
           },
           {
             "id": "q49wqs9r6phkjrlwual1y9z2c",
-            "links": {
-              "aihot": "https://aihot.news/items/q49wqs9r6phkjrlwual1y9z2c",
-              "original": "https://x.com/rohanpaul_ai/status/2132539469421261134"
-            },
             "originalUrl": "https://x.com/rohanpaul_ai/status/2132539469421261134",
             "publishedAt": "2026-12-14T18:13:24.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-rohanpaulai",
-              "name": "X：Rohan Paul (@rohanpaul_ai)"
+              "name": "Rohan Paul"
             },
             "summary": "Google 在 Gemini 应用中上线新的 Agent 标签页，免费提供，并整合即将停用的 Tasks（原 Spark 助手）。用户可在同一对话线程中提问、处理后台事务，并获取来自 Gmail 和 Calendar 的晨间简报。该功能在美国、加拿大、澳大利亚和韩国推出，但结账仅限美国。",
             "title": "Google 在 Gemini 应用推出 Agent 标签页"
           },
           {
             "id": "ppxdcwvaiu7mescs2j6gqqdut",
-            "links": {
-              "aihot": "https://aihot.news/items/ppxdcwvaiu7mescs2j6gqqdut",
-              "original": "https://x.com/demishassabis/status/2132537798754267231"
-            },
             "originalUrl": "https://x.com/demishassabis/status/2132537798754267231",
             "publishedAt": "2026-12-14T18:06:46.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-hassabis",
-              "name": "X：Demis Hassabis (@demishassabis)"
+              "name": "Demis Hassabis"
             },
             "summary": "Demis Hassabis 宣布 Gemini App 新智能体上线，可在一条持续对话线程中跨应用和网页在后台处理事务，并称这是迈向通用助手愿景的重要一步；Gemini Live 现在可对用户所见和谈论的内容执行操作，发布于 https://gemini.google。引用的 Josh Woodward 补充说明该智能体免费、即日起在美国、加拿大、澳大利亚和韩国推出，原有聊天场景仍保留用于写作、编码和深度工作。",
             "title": "Gemini App 推出可跨应用处理后台事务的智能体，Gemini Live 支持就所见内容执行操作"
           },
           {
             "id": "jprne5s2z82vox8p5iacf8ube",
-            "links": {
-              "aihot": "https://aihot.news/items/jprne5s2z82vox8p5iacf8ube",
-              "original": "https://x.com/OfficialLoganK/status/2132530008744923482"
-            },
             "originalUrl": "https://x.com/OfficialLoganK/status/2132530008744923482",
             "publishedAt": "2026-12-14T17:35:49.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-officiallogank",
-              "name": "X：Logan Kilpatrick (@OfficialLoganK)"
+              "name": "Logan Kilpatrick"
             },
             "summary": "Gemini 应用的新智能体体验将在未来几天内逐步推出。\n更多细节可查看发布博客。",
             "title": "Gemini 应用新智能体体验上线"
           },
           {
             "id": "r86azy02015b0o06odtrwxqhl",
-            "links": {
-              "aihot": "https://aihot.news/items/r86azy02015b0o06odtrwxqhl",
-              "original": "https://x.com/Google/status/2132523572966896010"
-            },
             "originalUrl": "https://x.com/Google/status/2132523572966896010",
             "publishedAt": "2026-12-14T17:10:14.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-google",
-              "name": "X：Google (@Google)"
+              "name": "Google"
             },
             "summary": "Google 宣布两项更新即日起免费推送：Gemini agent 面向美国、加拿大、澳大利亚和韩国开放，升级版 Gemini Live 在全球 Android 和 iOS 上可用地区推出。Google Pay 结账功能仅限美国，个人专注会话记录保持原位。",
             "title": "Google 免费开放 Gemini agent 与升级版 Gemini Live"
           },
           {
             "id": "wmj6fvl3iozvu2f8ia74zq65c",
-            "links": {
-              "aihot": "https://aihot.news/items/wmj6fvl3iozvu2f8ia74zq65c",
-              "original": "https://x.com/Google/status/2132523506436903388"
-            },
             "originalUrl": "https://x.com/Google/status/2132523506436903388",
             "publishedAt": "2026-12-14T17:09:58.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-google",
-              "name": "X：Google (@Google)"
+              "name": "Google"
             },
             "summary": "认识全新的 @GeminiApp 智能体，无论打字还是用 Live 语音交流，都能领先一步 ✨\n\n快速提问、长期计划和后台任务现在汇聚在同一段连续对话中，并能记住你上次进行到哪里 🧵",
             "title": "Google 推出新版 Gemini App 智能体"
           },
           {
             "id": "qp0o4lnv7rtsdo53a4q9vfjxh",
-            "links": {
-              "aihot": "https://aihot.news/items/qp0o4lnv7rtsdo53a4q9vfjxh",
-              "original": "https://x.com/GeminiApp/status/2132522689176973396"
-            },
             "originalUrl": "https://x.com/GeminiApp/status/2132522689176973396",
             "publishedAt": "2026-12-14T17:06:44.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-geminiapp",
-              "name": "X：Gemini (@GeminiApp)"
+              "name": "Gemini"
             },
             "summary": "Google Gemini 官方宣布新的 Gemini agent 即日起上线，未来几天逐步放量，对符合条件的用户免费。用户目前可在美国、加拿大、澳大利亚和韩国通过 Gemini 左侧菜单的 Agent 标签页试用，详情见 https://goo.gle/GeminiAgent。",
             "title": "Gemini 新智能体面向美国等四国用户免费推出"
           },
           {
             "id": "q9n0abof5x8p52jx77ixuaccb",
-            "links": {
-              "aihot": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb",
-              "original": "https://x.com/GeminiApp/status/2132522045238051174"
-            },
             "originalUrl": "https://x.com/GeminiApp/status/2132522045238051174",
             "publishedAt": "2026-12-14T17:04:10.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-geminiapp",
-              "name": "X：Gemini (@GeminiApp)"
+              "name": "Gemini"
             },
             "summary": "Google Gemini 宣布新的智能体功能开始推出：支持单一持续会话、晨间简报与紧急事项提醒，并可同时委派多个任务（如查找优惠、致电本地商家、用 Google Pay 结账），实时查看进度并随时接手。",
             "title": "Gemini 智能体功能上线：持续会话、多任务委派与免费 Gemini Live 更新"
           },
           {
             "id": "t7h37utg4yme1f99lrumerg82",
-            "links": {
-              "aihot": "https://aihot.news/items/t7h37utg4yme1f99lrumerg82",
-              "original": "https://x.com/GeminiApp/status/2132521556450701476"
-            },
             "originalUrl": "https://x.com/GeminiApp/status/2132521556450701476",
             "publishedAt": "2026-12-14T17:02:14.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-geminiapp",
-              "name": "X：Gemini (@GeminiApp)"
+              "name": "Gemini"
             },
             "summary": "推出全新的 Gemini 智能体：个性化、主动且强大，无论打字还是语音，都在同一段连续对话中完成。\n从今天起开始推送，这是迈向让 Gemini 成为通用 AI 助手愿景的一大步。",
             "title": "Gemini 推出新智能体"
           },
           {
             "id": "r2n6lochezvkgfuv9lhnc01eu",
-            "links": {
-              "aihot": "https://aihot.news/items/r2n6lochezvkgfuv9lhnc01eu",
-              "original": "https://x.com/joshwoodward/status/2132521071551402326"
-            },
             "originalUrl": "https://x.com/joshwoodward/status/2132521071551402326",
             "publishedAt": "2026-12-14T17:00:18.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-josh-woodward",
-              "name": "X：Josh Woodward (@joshwoodward, Google Labs VP)"
+              "name": "Josh Woodward"
             },
             "summary": "Google Labs VP Josh Woodward 宣布新的 Gemini agent 上线，定位为类似给可信助手发消息的连续对话线程，免费向美国、加拿大、澳大利亚和韩国用户逐步推送。他表示常规聊天仍是写作、编码和深度工作的最佳场景，团队还在内部测试与之匹配的升级版聊天 harness。",
             "title": "Google Labs 宣布 Gemini 新智能体免费上线美加澳韩"
           },
           {
             "id": "gr7pp094b3ymdla1p3tc5r6ux",
-            "links": {
-              "aihot": "https://aihot.news/items/gr7pp094b3ymdla1p3tc5r6ux",
-              "original": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/"
-            },
             "originalUrl": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/",
             "publishedAt": "2026-12-14T17:00:04.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-arstechnica-ai",
-              "name": "Ars Technica：AI（RSS）"
+              "name": "Ars Technica：AI"
             },
             "summary": "Google 今日起在美国、加拿大、澳大利亚和韩国向 Gemini 应用用户推出免费的 Gemini Agent，这是一款可跨应用执行多步操作的主动式对话助手。该智能体可接入 Personal Intelligence，在用户授权后读取和发送邮件、访问 Drive 文件并管理日历，Android 用户还可连接 Google Messages（beta）。",
             "title": "Google 在 Gemini 应用中推出免费 Gemini Agent"
           },
           {
             "id": "hvkb14dqcfre4wdbdlmae7i1o",
-            "links": {
-              "aihot": "https://aihot.news/items/hvkb14dqcfre4wdbdlmae7i1o",
-              "original": "https://www.theverge.com/tech/1055733/google-gemini-ai-agent"
-            },
             "originalUrl": "https://www.theverge.com/tech/1055733/google-gemini-ai-agent",
             "publishedAt": "2026-12-14T17:00:00.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-the-verge-ai",
-              "name": "The Verge：AI（RSS）"
+              "name": "The Verge：AI"
             },
             "summary": "Google 对 Gemini 进行大幅改版，使其外观和交互更接近 Meta Muse 等 AI 智能体，并新增 Agent 标签页。新版支持在一条连续对话中处理邮件提醒、购物、代打电话等任务，后台网页任务运行在硬件隔离的虚拟机中。更新当天起在美国、加拿大、澳大利亚和韩国上线，覆盖移动端、网页和桌面端。",
             "title": "Google 改版 Gemini 智能体，新增 Agent 标签页"
           },
           {
             "id": "irirs0zmduba90helftz86dxh",
-            "links": {
-              "aihot": "https://aihot.news/items/irirs0zmduba90helftz86dxh",
-              "original": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
-            },
             "originalUrl": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
             "publishedAt": "2026-12-14T17:00:00.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-techcrunch-ai",
-              "name": "TechCrunch：AI（RSS）"
+              "name": "TechCrunch：AI"
             },
             "summary": "Google 推出 Gemini Agent，在独立“Agent”标签页中以单一对话线程延续上下文，可连接 Calendar、Gmail、Drive 等应用，并支持通过 UCP 下单、代用户致电商家查询库存与预约。",
             "title": "Google 推出 Gemini Agent，对标 Muse 与 Instinct"
           }
         ],
         "title": "Google 改版 Gemini 智能体并新增 Agent 标签页",
-        "topics": []
+        "topics": [
+          {
+            "name": "Google / Gemini",
+            "slug": "google"
+          },
+          {
+            "name": "Agent 智能体",
+            "slug": "agent"
+          },
+          {
+            "name": "产品更新",
+            "slug": "product-updates"
+          },
+          {
+            "name": "MCP 与工具调用",
+            "slug": "mcp"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 3,
+          "observationComplete": true,
+          "participants48h": 28,
+          "rank": 3,
+          "recentReports24h": 13
+        }
       },
       "summary": "谷歌发布 Gemini Agent 智能体，可代打电话下单",
       "timeline": [
@@ -29841,23 +30022,31 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 120,
+      "heat": 136,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
-      "overview": "Anthropic 为 Claude 应用推出主屏幕小组件 beta 版，面向 Pro、Max 和 Ultra 套餐用户开放。用户用自然语言描述想查看的内容，Claude 即可生成会议笔记、发布倒计时、记分牌等组件，并可连接一个已授权应用或网站拉取数据、按需调用 Claude 提炼信息。\n\n该功能要求 iOS 26.4 或更高版本，或 Android 12 或更高版本；Android 端还支持滚动浏览和在组件内输入内容。Anthropic 称，组件目前无法分享，多数健康与金融类连接器不受支持，且 beta 阶段 Claude 可能无法一次生成正确。创建组件以及组件向 Claude 发起的请求都会计入套餐用量，即使应用已关闭。",
+      "overview": "Anthropic 为 Claude 应用推出主屏幕小组件 beta 版，面向 Pro、Max 和 Ultra 套餐用户开放。用户用自然语言描述想查看的内容，Claude 即可生成会议笔记、发布倒计时、记分牌等组件，并可连接一个已授权应用或网站拉取数据、按需调用 Claude 提炼信息。\n\n该功能要求 iOS 26.4 或更高版本，或 Android 12 或更高版本；Android 端还支持滚动浏览和在组件内输入内容。Anthropic 称，组件目前无法分享，多数健康与金融类连接器不受支持，且 beta 阶段 Claude 可能无法一次生成正确。\n\n据 The Decoder 和 IT之家报道，组件通常每 15 至 60 分钟刷新一次，每个组件在每台设备上每天可向 Claude 发起 30 次请求；连续七天未打开 Claude 应用，自动更新会暂停。创建组件以及组件向 Claude 发起的请求都会计入套餐用量，即使应用已关闭。",
       "publishedAt": "2026-12-14T00:00:00Z",
-      "readerObservedAt": 1797302166.132206,
-      "readerSourceVersion": "cd33f419f4b81003ad1d36cdc08cfe74794aa726217746f300d29f3cf84d7bc3",
+      "readerObservedAt": 1797340831.866299,
+      "readerSourceVersion": "e123e3ebc0c66c92a46ccb60f32d482e93e9a8fb9564af42f4ea02016f3fdf89",
       "reason": "",
       "related": [],
-      "reportCount": 9,
-      "sourceCount": 6,
+      "reportCount": 11,
+      "sourceCount": 8,
       "sourceUrl": "https://aihot.news/story/30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/30fbdb7f-15f2-4392-a176-90e8189b69a0"
+        },
+        {
+          "name": "TechCrunch：AI（RSS）",
+          "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/"
+        },
+        {
+          "name": "The Decoder：AI News（RSS）",
+          "url": "https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os/"
         },
         {
           "name": "IT之家·人工智能",
@@ -29888,149 +30077,219 @@
           "url": "https://x.com/claudeai/status/2132534213522149429"
         },
         {
-          "name": "Claude：Blog（网页）",
-          "url": "https://claude.com/blog/make-widgets"
-        },
-        {
           "name": "Claude 应用发布说明",
           "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
         }
       ],
       "storyDetail": {
-        "developments": [],
-        "digest": "Anthropic 为 Claude 应用推出主屏幕小组件 beta 版，面向 Pro、Max 和 Ultra 套餐用户开放。用户用自然语言描述想查看的内容，Claude 即可生成会议笔记、发布倒计时、记分牌等组件，并可连接一个已授权应用或网站拉取数据、按需调用 Claude 提炼信息。\n\n该功能要求 iOS 26.4 或更高版本，或 Android 12 或更高版本；Android 端还支持滚动浏览和在组件内输入内容。Anthropic 称，组件目前无法分享，多数健康与金融类连接器不受支持，且 beta 阶段 Claude 可能无法一次生成正确。创建组件以及组件向 Claude 发起的请求都会计入套餐用量，即使应用已关闭。",
+        "developments": [
+          {
+            "factId": "fuhn4neOl57U",
+            "firstReportAt": "2026-12-14T17:52:32.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "fmnx13qndr2z5dfjyo2wcfq5x",
+              "originalUrl": "https://x.com/claudeai/status/2132534216324006208",
+              "publishedAt": "2026-12-14T17:52:32.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-claudeai",
+                "name": "Claude"
+              },
+              "summary": "在 Android 上，你还可以滚动浏览并用 Claude 制作的小组件中输入内容。\n例如，滚动查看即将到来的会议，或输入购物清单并让它们按货架通道排序。",
+              "title": "Claude 安卓小组件支持滚动与输入"
+            },
+            "title": "Claude 安卓端小组件支持滚动与输入"
+          },
+          {
+            "factId": "fSHNkw_5orlE",
+            "firstReportAt": "2026-12-14T00:00:00.000Z",
+            "reportCount": 10,
+            "representative": {
+              "id": "jzgpu4ylpv71667cqkn2damj2",
+              "originalUrl": "https://claude.com/blog/make-widgets",
+              "publishedAt": "2026-12-14T00:00:00.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": true,
+                "id": "web-claude-blog",
+                "name": "Claude：Blog"
+              },
+              "summary": "Claude 推出 beta 版主屏小组件功能，用户用自然语言描述即可生成会议准备、发布倒计时、店铺订单、复古记分牌等组件，可连接一个已授权应用或网站并按需调用 Claude 提炼信息。",
+              "title": "Claude 推出手机主屏小组件功能，可用自然语言自建桌面组件"
+            },
+            "title": "Claude 推出手机主屏幕小组件功能"
+          }
+        ],
+        "digest": "Anthropic 为 Claude 应用推出主屏幕小组件 beta 版，面向 Pro、Max 和 Ultra 套餐用户开放。用户用自然语言描述想查看的内容，Claude 即可生成会议笔记、发布倒计时、记分牌等组件，并可连接一个已授权应用或网站拉取数据、按需调用 Claude 提炼信息。\n\n该功能要求 iOS 26.4 或更高版本，或 Android 12 或更高版本；Android 端还支持滚动浏览和在组件内输入内容。Anthropic 称，组件目前无法分享，多数健康与金融类连接器不受支持，且 beta 阶段 Claude 可能无法一次生成正确。\n\n据 The Decoder 和 IT之家报道，组件通常每 15 至 60 分钟刷新一次，每个组件在每台设备上每天可向 Claude 发起 30 次请求；连续七天未打开 Claude 应用，自动更新会暂停。创建组件以及组件向 Claude 发起的请求都会计入套餐用量，即使应用已关闭。",
+        "digestInline": [
+          {
+            "children": [
+              {
+                "text": "Anthropic"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/anthropic"
+          },
+          {
+            "text": " 为 Claude 应用推出主屏幕小组件 beta 版，面向 Pro、Max 和 Ultra 套餐用户开放。用户用自然语言描述想查看的内容，Claude 即可生成会议笔记、发布倒计时、记分牌等组件，并可连接一个已授权应用或网站拉取数据、按需调用 Claude 提炼信息。\n\n该功能要求 iOS 26.4 或更高版本，或 Android 12 或更高版本；Android 端还支持滚动浏览和在组件内输入内容。Anthropic 称，组件目前无法分享，多数健康与金融类连接器不受支持，且 beta 阶段 Claude 可能无法一次生成正确。\n\n据 The Decoder 和 IT之家报道，组件通常每 15 至 60 分钟刷新一次，每个组件在每台设备上每天可向 Claude 发起 30 次请求；连续七天未打开 Claude 应用，自动更新会暂停。创建组件以及组件向 Claude 发起的请求都会计入套餐用量，即使应用已关闭。"
+          }
+        ],
+        "digestUpdatedAt": "2026-12-15T13:20:27.869Z",
+        "enIndexable": true,
+        "excerpt": null,
         "firstReportAt": "2026-12-14T00:00:00.000Z",
-        "heat": [],
-        "latest": "Claude 新增个性化小组件生成功能，Pro 订阅起步",
-        "latestAt": "2026-12-15T02:07:51.137Z",
-        "mentions": [],
-        "officialReports": [],
-        "publicId": "30fbdb7f-15f2-4392-a176-90e8189b69a0",
-        "related": [],
-        "reportCount": 9,
-        "sourceCount": 6,
-        "status": "active",
-        "timeline": [
+        "heat": [
           {
-            "id": "ab7c6opgko7rdw2ju9pp879w8",
-            "links": {
-              "aihot": "https://aihot.news/items/ab7c6opgko7rdw2ju9pp879w8",
-              "original": "https://www.ithome.com/1/041/875.htm"
-            },
-            "originalUrl": "https://www.ithome.com/1/041/875.htm",
-            "publishedAt": "2026-12-15T02:07:51.137Z",
-            "source": {
-              "firstParty": false,
-              "id": "rss-ithome",
-              "name": "IT之家·人工智能"
-            },
-            "summary": "Anthropic 为 Claude 新增个性化小组件生成功能，用户可用自然语言指令为手机或平板主屏幕创建定期更新小组件，每 15 至 60 分钟自动刷新。该功能处于 Beta 阶段，仅向 Pro、Max 和 Ultra 订阅用户开放，需 iOS 26.4 或 Android 12 及以上版本。创建小组件和定期请求都会消耗账户额度，连续一周未打开 Claude 则暂停自动更新。",
-            "title": "Claude 新增个性化小组件生成功能，Pro 订阅起步"
+            "heat": 15.9,
+            "hour": "2026-12-14T18:00:00.000Z",
+            "participants": 2
           },
           {
-            "id": "hp4aczxeixpi8insnnktfa4jw",
-            "links": {
-              "aihot": "https://aihot.news/items/hp4aczxeixpi8insnnktfa4jw",
-              "original": "https://x.com/addyosmani/status/2132555261412086034"
-            },
-            "originalUrl": "https://x.com/addyosmani/status/2132555261412086034",
-            "publishedAt": "2026-12-14T19:16:09.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-addyosmani",
-              "name": "X：Addy Osmani (@addyosmani)"
-            },
-            "summary": "现在可以用 Claude 为 iOS 和 Android 创建自己的小组件。\n描述你想看到的内容，比如下次会议的笔记或匹克球记分牌，Claude 就会把它做出来。\n小组件可以拉取你连接的应用数据并保持更新。\n目前 iOS 和 Android 版处于 beta 阶段。",
-            "title": "Claude 支持自建 iOS/Android 小组件"
+            "heat": 44.9,
+            "hour": "2026-12-14T19:00:00.000Z",
+            "participants": 5
           },
+          {
+            "heat": 63.6,
+            "hour": "2026-12-14T20:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 61.8,
+            "hour": "2026-12-14T21:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 69.9,
+            "hour": "2026-12-14T22:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 77.6,
+            "hour": "2026-12-14T23:00:00.000Z",
+            "participants": 9
+          },
+          {
+            "heat": 85.3,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 10
+          },
+          {
+            "heat": 92.7,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 90.1,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 107,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 13
+          },
+          {
+            "heat": 104,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 13
+          },
+          {
+            "heat": 101,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 13
+          },
+          {
+            "heat": 98.2,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 13
+          },
+          {
+            "heat": 95.4,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 13
+          },
+          {
+            "heat": 92.6,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 13
+          },
+          {
+            "heat": 100,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 14
+          },
+          {
+            "heat": 107,
+            "hour": "2026-12-15T10:00:00.000Z",
+            "participants": 15
+          },
+          {
+            "heat": 114,
+            "hour": "2026-12-15T11:00:00.000Z",
+            "participants": 16
+          },
+          {
+            "heat": 120.5,
+            "hour": "2026-12-15T12:00:00.000Z",
+            "participants": 17
+          },
+          {
+            "heat": 136.7,
+            "hour": "2026-12-15T13:00:00.000Z",
+            "participants": 19
+          }
+        ],
+        "latest": "Anthropic 为 Claude 推出 iOS 与 Android 自定义小组件功能",
+        "latestAt": "2026-12-15T12:24:20.000Z",
+        "latestReport": {
+          "id": "eeyjveotagimoscnmdx8hq0r9",
+          "originalUrl": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/"
+        },
+        "mentions": [
+          {
+            "href": "/topics/anthropic",
+            "names": [
+              "Anthropic",
+              "Claude"
+            ]
+          }
+        ],
+        "officialReports": [
           {
             "id": "ddzj0dgvg60hqqmwrbwz9lhge",
-            "links": {
-              "aihot": "https://aihot.news/items/ddzj0dgvg60hqqmwrbwz9lhge",
-              "original": "https://www.youtube.com/watch?v=_T-8fcJO9K8"
-            },
             "originalUrl": "https://www.youtube.com/watch?v=_T-8fcJO9K8",
             "publishedAt": "2026-12-14T17:54:51.000Z",
+            "selected": false,
             "source": {
               "firstParty": true,
               "id": "rss-claude-youtube",
-              "name": "Claude：YouTube（RSS）"
+              "name": "Claude：YouTube"
             },
             "summary": "Claude 在 iOS 和 Android 上推出主屏幕小组件功能，目前处于 beta 阶段。用户只需描述想看到的内容，例如会议笔记或匹克球计分板，Claude 即可生成对应小组件；小组件还能从已连接的应用中拉取数据并保持更新。",
             "title": "Claude 在 iOS 和 Android 推出主屏幕小组件"
           },
           {
             "id": "ph2cdbkfvp441zfl1y22yufc8",
-            "links": {
-              "aihot": "https://aihot.news/items/ph2cdbkfvp441zfl1y22yufc8",
-              "original": "https://www.youtube.com/watch?v=Vyf_xvsn4Os"
-            },
             "originalUrl": "https://www.youtube.com/watch?v=Vyf_xvsn4Os",
             "publishedAt": "2026-12-14T17:54:39.000Z",
+            "selected": false,
             "source": {
               "firstParty": true,
               "id": "rss-claude-youtube",
-              "name": "Claude：YouTube（RSS）"
+              "name": "Claude：YouTube"
             },
             "summary": "Claude 在 iOS 和 Android 推出 Home Screen 小组件测试版。用户只需描述想看到的内容，例如会议笔记或匹克球计分板，Claude 即可生成小组件；小组件还能从已连接的应用拉取数据并保持更新。",
             "title": "Claude 在 iOS 和 Android 推出 Home Screen 小组件测试版"
           },
           {
-            "id": "dbwgencq13nif1db1bz3btso2",
-            "links": {
-              "aihot": "https://aihot.news/items/dbwgencq13nif1db1bz3btso2",
-              "original": "https://x.com/claudeai/status/2132534218920202273"
-            },
-            "originalUrl": "https://x.com/claudeai/status/2132534218920202273",
-            "publishedAt": "2026-12-14T17:52:33.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-claudeai",
-              "name": "X：Claude (@claudeai)"
-            },
-            "summary": "Claude 应用的主屏幕小组件现已进入 beta，面向 Pro、Max 和 Ultra 套餐用户开放。\n支持 iOS 26.4 或更高版本，以及 Android 12 或更高版本。\n更新 Claude 应用后，向它请求主屏幕小组件即可开始使用。",
-            "title": "Claude 应用主屏幕小组件进入 beta"
-          },
-          {
-            "id": "fmnx13qndr2z5dfjyo2wcfq5x",
-            "links": {
-              "aihot": "https://aihot.news/items/fmnx13qndr2z5dfjyo2wcfq5x",
-              "original": "https://x.com/claudeai/status/2132534216324006208"
-            },
-            "originalUrl": "https://x.com/claudeai/status/2132534216324006208",
-            "publishedAt": "2026-12-14T17:52:32.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-claudeai",
-              "name": "X：Claude (@claudeai)"
-            },
-            "summary": "在 Android 上，你还可以滚动浏览并用 Claude 制作的小组件中输入内容。\n例如，滚动查看即将到来的会议，或输入购物清单并让它们按货架通道排序。",
-            "title": "Claude 安卓小组件支持滚动与输入"
-          },
-          {
-            "id": "aydqz0aeisrs76azxwjsk0mz2",
-            "links": {
-              "aihot": "https://aihot.news/items/aydqz0aeisrs76azxwjsk0mz2",
-              "original": "https://x.com/claudeai/status/2132534213522149429"
-            },
-            "originalUrl": "https://x.com/claudeai/status/2132534213522149429",
-            "publishedAt": "2026-12-14T17:52:31.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-claudeai",
-              "name": "X：Claude (@claudeai)"
-            },
-            "summary": "用 Claude 制作你自己的主屏幕小组件。\n描述你想看到的内容，比如下次会议的笔记或匹克球记分牌，Claude 就会把它做出来。小组件可以拉取你已连接应用的数据并保持更新。\n现已在 iOS 和 Android 上以 beta 版推出。",
-            "title": "Claude 可生成主屏幕小组件"
-          },
-          {
             "id": "e0lmamw9ncm7x563raiej7389",
-            "links": {
-              "aihot": "https://aihot.news/items/e0lmamw9ncm7x563raiej7389",
-              "original": "https://claude.com/changelog/home-screen-widgets-from-claude"
-            },
             "originalUrl": "https://claude.com/changelog/home-screen-widgets-from-claude",
             "publishedAt": "2026-12-14T00:00:00.000Z",
+            "selected": false,
             "source": {
               "firstParty": true,
               "id": "web-claude-release-notes",
@@ -30041,25 +30300,201 @@
           },
           {
             "id": "jzgpu4ylpv71667cqkn2damj2",
-            "links": {
-              "aihot": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2",
-              "original": "https://claude.com/blog/make-widgets"
-            },
             "originalUrl": "https://claude.com/blog/make-widgets",
             "publishedAt": "2026-12-14T00:00:00.000Z",
+            "selected": true,
             "source": {
               "firstParty": true,
               "id": "web-claude-blog",
-              "name": "Claude：Blog（网页）"
+              "name": "Claude：Blog"
+            },
+            "summary": "Claude 推出 beta 版主屏小组件功能，用户用自然语言描述即可生成会议准备、发布倒计时、店铺订单、复古记分牌等组件，可连接一个已授权应用或网站并按需调用 Claude 提炼信息。",
+            "title": "Claude 推出手机主屏小组件功能，可用自然语言自建桌面组件"
+          }
+        ],
+        "publicId": "30fbdb7f-15f2-4392-a176-90e8189b69a0",
+        "related": [],
+        "reportCount": 11,
+        "sourceCount": 8,
+        "status": "active",
+        "summary": null,
+        "timeline": [
+          {
+            "id": "eeyjveotagimoscnmdx8hq0r9",
+            "originalUrl": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
+            "publishedAt": "2026-12-15T12:24:20.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-techcrunch-ai",
+              "name": "TechCrunch：AI"
+            },
+            "summary": "Anthropic 为 Claude 推出自定义小组件功能，用户只需描述需求，Claude 即可生成无需提交应用商店的迷你应用，并可从聊天界面直接添加到主屏幕。该功能面向 Pro、Max 和 Ultra 订阅用户，支持 Android 12 及以上，以及 iOS 26.4 或 iPadOS 26.4 的 iPhone 和 iPad。",
+            "title": "Anthropic 为 Claude 推出 iOS 与 Android 自定义小组件功能"
+          },
+          {
+            "id": "qxczbggtqgh53jhuvjced4chu",
+            "originalUrl": "https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os/",
+            "publishedAt": "2026-12-15T12:11:59.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-the-decoder",
+              "name": "The Decoder：AI News"
+            },
+            "summary": "Anthropic 的 Claude 应用现在可以把文字提示变成 iPhone、iPad 或 Android 的自定义主屏幕小组件，每个小组件可接入一个已连接应用或一组获批网站，也能调用 Claude 本身。",
+            "title": "Claude 应用推出自定义主屏幕小组件"
+          },
+          {
+            "id": "ab7c6opgko7rdw2ju9pp879w8",
+            "originalUrl": "https://www.ithome.com/1/041/875.htm",
+            "publishedAt": "2026-12-15T02:07:51.137Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-ithome",
+              "name": "IT之家·人工智能"
+            },
+            "summary": "Anthropic 为 Claude 新增个性化小组件生成功能，用户可用自然语言指令为手机或平板主屏幕创建定期更新小组件，每 15 至 60 分钟自动刷新。该功能处于 Beta 阶段，仅向 Pro、Max 和 Ultra 订阅用户开放，需 iOS 26.4 或 Android 12 及以上版本。创建小组件和定期请求都会消耗账户额度，连续一周未打开 Claude 则暂停自动更新。",
+            "title": "Claude 新增个性化小组件生成功能，Pro 订阅起步"
+          },
+          {
+            "id": "hp4aczxeixpi8insnnktfa4jw",
+            "originalUrl": "https://x.com/addyosmani/status/2132555261412086034",
+            "publishedAt": "2026-12-14T19:16:09.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-addyosmani",
+              "name": "Addy Osmani"
+            },
+            "summary": "现在可以用 Claude 为 iOS 和 Android 创建自己的小组件。\n描述你想看到的内容，比如下次会议的笔记或匹克球记分牌，Claude 就会把它做出来。\n小组件可以拉取你连接的应用数据并保持更新。\n目前 iOS 和 Android 版处于 beta 阶段。",
+            "title": "Claude 支持自建 iOS/Android 小组件"
+          },
+          {
+            "id": "ddzj0dgvg60hqqmwrbwz9lhge",
+            "originalUrl": "https://www.youtube.com/watch?v=_T-8fcJO9K8",
+            "publishedAt": "2026-12-14T17:54:51.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": true,
+              "id": "rss-claude-youtube",
+              "name": "Claude：YouTube"
+            },
+            "summary": "Claude 在 iOS 和 Android 上推出主屏幕小组件功能，目前处于 beta 阶段。用户只需描述想看到的内容，例如会议笔记或匹克球计分板，Claude 即可生成对应小组件；小组件还能从已连接的应用中拉取数据并保持更新。",
+            "title": "Claude 在 iOS 和 Android 推出主屏幕小组件"
+          },
+          {
+            "id": "ph2cdbkfvp441zfl1y22yufc8",
+            "originalUrl": "https://www.youtube.com/watch?v=Vyf_xvsn4Os",
+            "publishedAt": "2026-12-14T17:54:39.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": true,
+              "id": "rss-claude-youtube",
+              "name": "Claude：YouTube"
+            },
+            "summary": "Claude 在 iOS 和 Android 推出 Home Screen 小组件测试版。用户只需描述想看到的内容，例如会议笔记或匹克球计分板，Claude 即可生成小组件；小组件还能从已连接的应用拉取数据并保持更新。",
+            "title": "Claude 在 iOS 和 Android 推出 Home Screen 小组件测试版"
+          },
+          {
+            "id": "dbwgencq13nif1db1bz3btso2",
+            "originalUrl": "https://x.com/claudeai/status/2132534218920202273",
+            "publishedAt": "2026-12-14T17:52:33.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-claudeai",
+              "name": "Claude"
+            },
+            "summary": "Claude 应用的主屏幕小组件现已进入 beta，面向 Pro、Max 和 Ultra 套餐用户开放。\n支持 iOS 26.4 或更高版本，以及 Android 12 或更高版本。\n更新 Claude 应用后，向它请求主屏幕小组件即可开始使用。",
+            "title": "Claude 应用主屏幕小组件进入 beta"
+          },
+          {
+            "id": "fmnx13qndr2z5dfjyo2wcfq5x",
+            "originalUrl": "https://x.com/claudeai/status/2132534216324006208",
+            "publishedAt": "2026-12-14T17:52:32.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-claudeai",
+              "name": "Claude"
+            },
+            "summary": "在 Android 上，你还可以滚动浏览并用 Claude 制作的小组件中输入内容。\n例如，滚动查看即将到来的会议，或输入购物清单并让它们按货架通道排序。",
+            "title": "Claude 安卓小组件支持滚动与输入"
+          },
+          {
+            "id": "aydqz0aeisrs76azxwjsk0mz2",
+            "originalUrl": "https://x.com/claudeai/status/2132534213522149429",
+            "publishedAt": "2026-12-14T17:52:31.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-claudeai",
+              "name": "Claude"
+            },
+            "summary": "用 Claude 制作你自己的主屏幕小组件。\n描述你想看到的内容，比如下次会议的笔记或匹克球记分牌，Claude 就会把它做出来。小组件可以拉取你已连接应用的数据并保持更新。\n现已在 iOS 和 Android 上以 beta 版推出。",
+            "title": "Claude 可生成主屏幕小组件"
+          },
+          {
+            "id": "e0lmamw9ncm7x563raiej7389",
+            "originalUrl": "https://claude.com/changelog/home-screen-widgets-from-claude",
+            "publishedAt": "2026-12-14T00:00:00.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": true,
+              "id": "web-claude-release-notes",
+              "name": "Claude 应用发布说明"
+            },
+            "summary": "Claude 在 iPhone、iPad 和 Android 应用中推出主屏幕小组件测试版，用户可在对话中让 Claude 为自己生成小组件。该功能面向 Pro、Max 和 Ultra 套餐，需 iOS 26.4 及以上或 Android 12 及以上，授权后小组件可在应用关闭时使用连接器或网站并调用 Claude。",
+            "title": "Claude 应用推出主屏幕小组件测试版"
+          },
+          {
+            "id": "jzgpu4ylpv71667cqkn2damj2",
+            "originalUrl": "https://claude.com/blog/make-widgets",
+            "publishedAt": "2026-12-14T00:00:00.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": true,
+              "id": "web-claude-blog",
+              "name": "Claude：Blog"
             },
             "summary": "Claude 推出 beta 版主屏小组件功能，用户用自然语言描述即可生成会议准备、发布倒计时、店铺订单、复古记分牌等组件，可连接一个已授权应用或网站并按需调用 Claude 提炼信息。",
             "title": "Claude 推出手机主屏小组件功能，可用自然语言自建桌面组件"
           }
         ],
         "title": "Claude 推出手机主屏小组件 beta 版",
-        "topics": []
+        "topics": [
+          {
+            "name": "Anthropic / Claude",
+            "slug": "anthropic"
+          },
+          {
+            "name": "产品更新",
+            "slug": "product-updates"
+          },
+          {
+            "name": "Agent 智能体",
+            "slug": "agent"
+          },
+          {
+            "name": "端侧 AI",
+            "slug": "on-device"
+          },
+          {
+            "name": "MCP 与工具调用",
+            "slug": "mcp"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 6,
+          "observationComplete": true,
+          "participants48h": 19,
+          "rank": 4,
+          "recentReports24h": 9
+        }
       },
-      "summary": "Claude 新增个性化小组件生成功能，Pro 订阅起步",
+      "summary": "Anthropic 为 Claude 推出 iOS 与 Android 自定义小组件功能",
       "timeline": [
         {
           "at": "2026-12-14T00:00:00Z",
@@ -30076,22 +30511,6 @@
           ],
           "summary": "Claude 在 iPhone、iPad 和 Android 应用中推出主屏幕小组件测试版，用户可在对话中让 Claude 为自己生成小组件。该功能面向 Pro、Max 和 Ultra 套餐，需 iOS 26.4 及以上或 Android 12 及以上，授权后小组件可在应用关闭时使用连接器或网站并调用 Claude。",
           "title": "Claude 应用推出主屏幕小组件测试版"
-        },
-        {
-          "at": "2026-12-14T00:00:00Z",
-          "sourceUrl": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2",
-          "sources": [
-            {
-              "name": "Claude：Blog（网页）",
-              "url": "https://claude.com/blog/make-widgets"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2"
-            }
-          ],
-          "summary": "Claude 推出 beta 版主屏小组件功能，用户用自然语言描述即可生成会议准备、发布倒计时、店铺订单、复古记分牌等组件，可连接一个已授权应用或网站并按需调用 Claude 提炼信息。",
-          "title": "Claude 推出手机主屏小组件功能，可用自然语言自建桌面组件"
         },
         {
           "at": "2026-12-14T17:52:31Z",
@@ -30204,10 +30623,42 @@
           ],
           "summary": "Anthropic 为 Claude 新增个性化小组件生成功能，用户可用自然语言指令为手机或平板主屏幕创建定期更新小组件，每 15 至 60 分钟自动刷新。该功能处于 Beta 阶段，仅向 Pro、Max 和 Ultra 订阅用户开放，需 iOS 26.4 或 Android 12 及以上版本。创建小组件和定期请求都会消耗账户额度，连续一周未打开 Claude 则暂停自动更新。",
           "title": "Claude 新增个性化小组件生成功能，Pro 订阅起步"
+        },
+        {
+          "at": "2026-12-15T12:11:59Z",
+          "sourceUrl": "https://aihot.news/items/qxczbggtqgh53jhuvjced4chu",
+          "sources": [
+            {
+              "name": "The Decoder：AI News（RSS）",
+              "url": "https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os/"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/qxczbggtqgh53jhuvjced4chu"
+            }
+          ],
+          "summary": "Anthropic 的 Claude 应用现在可以把文字提示变成 iPhone、iPad 或 Android 的自定义主屏幕小组件，每个小组件可接入一个已连接应用或一组获批网站，也能调用 Claude 本身。",
+          "title": "Claude 应用推出自定义主屏幕小组件"
+        },
+        {
+          "at": "2026-12-15T12:24:20Z",
+          "sourceUrl": "https://aihot.news/items/eeyjveotagimoscnmdx8hq0r9",
+          "sources": [
+            {
+              "name": "TechCrunch：AI（RSS）",
+              "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eeyjveotagimoscnmdx8hq0r9"
+            }
+          ],
+          "summary": "Anthropic 为 Claude 推出自定义小组件功能，用户只需描述需求，Claude 即可生成无需提交应用商店的迷你应用，并可从聊天界面直接添加到主屏幕。该功能面向 Pro、Max 和 Ultra 订阅用户，支持 Android 12 及以上，以及 iOS 26.4 或 iPadOS 26.4 的 iPhone 和 iPad。",
+          "title": "Anthropic 为 Claude 推出 iOS 与 Android 自定义小组件功能"
         }
       ],
       "title": "Claude 推出手机主屏小组件 beta 版",
-      "updatedAt": "2026-12-15T02:07:51Z",
+      "updatedAt": "2026-12-15T13:20:27Z",
       "upstreamCategory": null
     },
     {
@@ -30217,7 +30668,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 83,
+      "heat": 90,
       "hotRank": 5,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
@@ -30449,7 +30900,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 81,
+      "heat": 78,
       "hotRank": 6,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
@@ -30600,6 +31051,46 @@
             "heat": 90.4,
             "hour": "2026-12-15T04:00:00.000Z",
             "participants": 11
+          },
+          {
+            "heat": 87.8,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 85.3,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 82.9,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 80.5,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 78.2,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 85.8,
+            "hour": "2026-12-15T10:00:00.000Z",
+            "participants": 12
+          },
+          {
+            "heat": 83.4,
+            "hour": "2026-12-15T11:00:00.000Z",
+            "participants": 12
+          },
+          {
+            "heat": 81,
+            "hour": "2026-12-15T12:00:00.000Z",
+            "participants": 12
           }
         ],
         "latest": "Perplexity 企业估值达 350 亿美元，2026 年营收大增 4.5 倍",
@@ -30709,10 +31200,10 @@
           }
         ],
         "whyHot": {
-          "newParticipants6h": 3,
+          "newParticipants6h": 1,
           "observationComplete": true,
-          "participants48h": 11,
-          "rank": 5,
+          "participants48h": 12,
+          "rank": 6,
           "recentReports24h": 4
         }
       },
@@ -30794,7 +31285,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 80,
+      "heat": 78,
       "hotRank": 8,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
@@ -30834,28 +31325,436 @@
         }
       ],
       "storyDetail": {
-        "developments": [],
+        "developments": [
+          {
+            "factId": "ftXe_eIAjmDg",
+            "firstReportAt": "2026-12-15T00:07:07.160Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "m45y70fihwvelokee5fkw08gu",
+              "originalUrl": "https://www.ithome.com/1/041/841.htm",
+              "publishedAt": "2026-12-15T00:07:07.160Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "rss-ithome",
+                "name": "IT之家·人工智能"
+              },
+              "summary": "韩国总统李在明在 X 平台宣布，韩国自主研发的“全民 AI”模型于当地时间上午 10 时正式上线。韩国政府希望国民能以轻松、低成本的方式使用基于本土 AI 模型的服务，副总理裴庆勋称其性能已达到海外付费 AI 的 90%，民众无需付款即可使用。",
+              "title": "韩国总统李在明宣布“全民 AI”今日上线"
+            },
+            "title": "韩国总统李在明宣布“全民 AI”上线"
+          },
+          {
+            "factId": "fLHxwnPTAPc0",
+            "firstReportAt": "2026-12-03T01:39:35.050Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "v8cjkhweyfyvqvg0qshjmmzzn",
+              "originalUrl": "https://www.ithome.com/1/036/111.htm",
+              "publishedAt": "2026-12-03T01:39:35.050Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "rss-ithome",
+                "name": "IT之家·人工智能"
+              },
+              "summary": "据韩媒 The Elec 报道，韩国政府宣称定于 12 月 15 日推出的公共 AI 服务“AI for Everyone”达到海外付费服务 90% 性能，但 Artificial Analysis 评测显示韩国主要模型智能指数仅 8 至 14 分，与海外前沿模型最高差 58 分。",
+              "title": "韩国 AI for Everyone 自研模型实测与海外前沿模型最高差 58 分"
+            },
+            "title": "韩媒报道韩国政府AI性能宣称遭质疑"
+          },
+          {
+            "factId": "fHnGOsVATxtc",
+            "firstReportAt": "2026-12-02T07:50:55.683Z",
+            "reportCount": 2,
+            "representative": {
+              "id": "lzkpa0hljgbxlzhrp3e3regaz",
+              "originalUrl": "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/",
+              "publishedAt": "2026-12-14T14:31:53.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "rss-the-decoder",
+                "name": "The Decoder：AI News"
+              },
+              "summary": "韩国科学技术信息通信部联合 SK Telecom、KT 和 Kakao 推出免费政府支持的 AI 服务“AI for All”，完全基于本土模型，通过应用、网站及部分电话、短信、消息应用和电视渠道提供。韩国政府计划在 2027 年投入约 1.89 亿美元，主要用于 GPU 等算力资源；12 月 15 日至 30 日将开展公开测试，收集准确性、偏见与安全方面的反馈。",
+              "title": "韩国推出政府支持的免费AI服务 AI for All"
+            },
+            "title": "韩国宣布“全民 AI”服务将于12月15日上线"
+          }
+        ],
         "digest": "韩国总统李在明宣布，面向全体国民的免费“全民 AI”服务于12月15日上线，由科学技术信息通信部联合 SK 电讯、KT、Kakao 推出，完全基于韩国本土模型，通过应用、网站及部分电话、短信、消息应用和电视渠道提供。副总理裴庆勋称其性能已达到海外付费 AI 的 90%，民众无需付款即可使用。\n\n但韩媒 The Elec 援引全球独立评测机构 Artificial Analysis 的结果称，参与项目的韩国企业自研模型智能指数仅 8 至 14 分，与海外前沿模型最高相差 58 分，与政府所称的九成性能存在明显差距。\n\n韩国政府计划在 2027 年投入约 1.89 亿美元，主要用于 GPU 等算力资源；12 月 15 日至 30 日将开展公开测试，收集准确性、偏见与安全方面的反馈。政府还计划将该服务接入公共和民间服务以提供智能体服务，完全体预计明年年底实现。",
+        "digestInline": [
+          {
+            "text": "韩国总统李在明宣布，面向全体国民的免费“全民 AI”服务于12月15日上线，由科学技术信息通信部联合 SK 电讯、KT、Kakao 推出，完全基于韩国本土模型，通过应用、网站及部分电话、短信、消息应用和电视渠道提供。副总理裴庆勋称其性能已达到海外付费 AI 的 90%，民众无需付款即可使用。\n\n但韩媒 The Elec 援引全球独立评测机构 Artificial Analysis 的结果称，参与项目的韩国企业自研模型智能指数仅 8 至 14 分，与海外前沿模型最高相差 58 分，与政府所称的九成性能存在明显差距。\n\n韩国政府计划在 2027 年投入约 1.89 亿美元，主要用于 GPU 等算力资源；12 月 15 日至 30 日将开展公开测试，收集准确性、偏见与安全方面的反馈。政府还计划将该服务接入公共和民间服务以提供"
+          },
+          {
+            "children": [
+              {
+                "text": "智能体"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/agent"
+          },
+          {
+            "text": "服务，完全体预计明年年底实现。"
+          }
+        ],
+        "digestUpdatedAt": "2026-12-15T00:44:35.061Z",
+        "enIndexable": true,
+        "excerpt": null,
         "firstReportAt": "2026-12-02T07:50:55.683Z",
-        "heat": [],
+        "heat": [
+          {
+            "heat": 7.1,
+            "hour": "2026-12-08T11:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 6.9,
+            "hour": "2026-12-08T12:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 6.7,
+            "hour": "2026-12-08T13:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 6.5,
+            "hour": "2026-12-08T14:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 6.3,
+            "hour": "2026-12-08T15:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 6.1,
+            "hour": "2026-12-08T16:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 6,
+            "hour": "2026-12-08T17:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.8,
+            "hour": "2026-12-08T18:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.6,
+            "hour": "2026-12-08T19:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.5,
+            "hour": "2026-12-08T20:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.3,
+            "hour": "2026-12-08T21:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5.2,
+            "hour": "2026-12-08T22:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 5,
+            "hour": "2026-12-08T23:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.9,
+            "hour": "2026-12-09T00:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.7,
+            "hour": "2026-12-09T01:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.6,
+            "hour": "2026-12-09T02:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.5,
+            "hour": "2026-12-09T03:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.3,
+            "hour": "2026-12-09T04:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.2,
+            "hour": "2026-12-09T05:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4.1,
+            "hour": "2026-12-09T06:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 4,
+            "hour": "2026-12-09T07:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.9,
+            "hour": "2026-12-09T08:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.8,
+            "hour": "2026-12-09T09:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.7,
+            "hour": "2026-12-09T10:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.6,
+            "hour": "2026-12-09T11:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.5,
+            "hour": "2026-12-09T12:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.4,
+            "hour": "2026-12-09T13:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.3,
+            "hour": "2026-12-09T14:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.2,
+            "hour": "2026-12-09T15:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3.1,
+            "hour": "2026-12-09T16:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 3,
+            "hour": "2026-12-09T17:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.9,
+            "hour": "2026-12-09T18:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.8,
+            "hour": "2026-12-09T19:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.7,
+            "hour": "2026-12-09T20:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.7,
+            "hour": "2026-12-09T21:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.6,
+            "hour": "2026-12-09T22:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 2.5,
+            "hour": "2026-12-09T23:00:00.000Z",
+            "participants": 1
+          },
+          {
+            "heat": 29.3,
+            "hour": "2026-12-14T08:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 28.5,
+            "hour": "2026-12-14T09:00:00.000Z",
+            "participants": 3
+          },
+          {
+            "heat": 57.5,
+            "hour": "2026-12-14T10:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 55.8,
+            "hour": "2026-12-14T11:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 54.2,
+            "hour": "2026-12-14T12:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 52.7,
+            "hour": "2026-12-14T13:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 51.2,
+            "hour": "2026-12-14T14:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 59.6,
+            "hour": "2026-12-14T15:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 57.9,
+            "hour": "2026-12-14T16:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 56.3,
+            "hour": "2026-12-14T17:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 64.5,
+            "hour": "2026-12-14T18:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 62.7,
+            "hour": "2026-12-14T19:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 60.9,
+            "hour": "2026-12-14T20:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 69,
+            "hour": "2026-12-14T21:00:00.000Z",
+            "participants": 9
+          },
+          {
+            "heat": 67,
+            "hour": "2026-12-14T22:00:00.000Z",
+            "participants": 9
+          },
+          {
+            "heat": 65.1,
+            "hour": "2026-12-14T23:00:00.000Z",
+            "participants": 9
+          },
+          {
+            "heat": 63.3,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 9
+          },
+          {
+            "heat": 75.1,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 10
+          },
+          {
+            "heat": 72.9,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 10
+          },
+          {
+            "heat": 70.9,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 10
+          },
+          {
+            "heat": 78.8,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 76.6,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 74.4,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 72.3,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 80,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 12
+          },
+          {
+            "heat": 87.6,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 13
+          },
+          {
+            "heat": 85.1,
+            "hour": "2026-12-15T10:00:00.000Z",
+            "participants": 13
+          }
+        ],
         "latest": "韩国总统李在明宣布“全民 AI”今日上线",
         "latestAt": "2026-12-15T00:07:07.160Z",
-        "mentions": [],
+        "latestReport": {
+          "id": "m45y70fihwvelokee5fkw08gu",
+          "originalUrl": "https://www.ithome.com/1/041/841.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/agent",
+            "names": [
+              "智能体"
+            ]
+          }
+        ],
         "officialReports": [],
         "publicId": "87fee9f7-589e-4f6c-8c82-88774cadeebd",
         "related": [],
         "reportCount": 5,
         "sourceCount": 2,
         "status": "active",
+        "summary": null,
         "timeline": [
           {
             "id": "m45y70fihwvelokee5fkw08gu",
-            "links": {
-              "aihot": "https://aihot.news/items/m45y70fihwvelokee5fkw08gu",
-              "original": "https://www.ithome.com/1/041/841.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/041/841.htm",
             "publishedAt": "2026-12-15T00:07:07.160Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -30866,28 +31765,22 @@
           },
           {
             "id": "lzkpa0hljgbxlzhrp3e3regaz",
-            "links": {
-              "aihot": "https://aihot.news/items/lzkpa0hljgbxlzhrp3e3regaz",
-              "original": "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/"
-            },
             "originalUrl": "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/",
             "publishedAt": "2026-12-14T14:31:53.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-the-decoder",
-              "name": "The Decoder：AI News（RSS）"
+              "name": "The Decoder：AI News"
             },
             "summary": "韩国科学技术信息通信部联合 SK Telecom、KT 和 Kakao 推出免费政府支持的 AI 服务“AI for All”，完全基于本土模型，通过应用、网站及部分电话、短信、消息应用和电视渠道提供。韩国政府计划在 2027 年投入约 1.89 亿美元，主要用于 GPU 等算力资源；12 月 15 日至 30 日将开展公开测试，收集准确性、偏见与安全方面的反馈。",
             "title": "韩国推出政府支持的免费AI服务 AI for All"
           },
           {
             "id": "ljv9vevwuepqb10novjkwzk5k",
-            "links": {
-              "aihot": "https://aihot.news/items/ljv9vevwuepqb10novjkwzk5k",
-              "original": "https://www.ithome.com/1/041/514.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/041/514.htm",
             "publishedAt": "2026-12-14T06:46:49.950Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -30898,12 +31791,9 @@
           },
           {
             "id": "v8cjkhweyfyvqvg0qshjmmzzn",
-            "links": {
-              "aihot": "https://aihot.news/items/v8cjkhweyfyvqvg0qshjmmzzn",
-              "original": "https://www.ithome.com/1/036/111.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/036/111.htm",
             "publishedAt": "2026-12-03T01:39:35.050Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -30914,12 +31804,9 @@
           },
           {
             "id": "wncfetd5oyxxb0txlkt94d7xd",
-            "links": {
-              "aihot": "https://aihot.news/items/wncfetd5oyxxb0txlkt94d7xd",
-              "original": "https://www.ithome.com/1/035/722.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/035/722.htm",
             "publishedAt": "2026-12-02T07:50:55.683Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -30930,7 +31817,31 @@
           }
         ],
         "title": "韩国“全民 AI”上线，性能说法遭评测质疑",
-        "topics": []
+        "topics": [
+          {
+            "name": "行业动态",
+            "slug": "industry"
+          },
+          {
+            "name": "政策监管",
+            "slug": "policy"
+          },
+          {
+            "name": "开源生态",
+            "slug": "open-source"
+          },
+          {
+            "name": "评测基准",
+            "slug": "benchmarks"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 2,
+          "observationComplete": true,
+          "participants48h": 13,
+          "rank": 7,
+          "recentReports24h": 2
+        }
       },
       "summary": "韩国总统李在明宣布“全民 AI”今日上线",
       "timeline": [
@@ -31026,7 +31937,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 81,
+      "heat": 78,
       "hotRank": 7,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
@@ -31201,6 +32112,36 @@
             "heat": 65.7,
             "hour": "2026-12-15T04:00:00.000Z",
             "participants": 8
+          },
+          {
+            "heat": 63.9,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 62.1,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 60.3,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 58.6,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 66.7,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 9
+          },
+          {
+            "heat": 64.8,
+            "hour": "2026-12-15T10:00:00.000Z",
+            "participants": 9
           }
         ],
         "latest": "OpenAI 将 Work 智能体整合进 ChatGPT 界面",
@@ -31314,10 +32255,10 @@
           }
         ],
         "whyHot": {
-          "newParticipants6h": 2,
+          "newParticipants6h": 1,
           "observationComplete": true,
-          "participants48h": 8,
-          "rank": 10,
+          "participants48h": 9,
+          "rank": null,
           "recentReports24h": 5
         }
       },
@@ -31415,7 +32356,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 77,
+      "heat": 75,
       "hotRank": 10,
       "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
@@ -31750,6 +32691,16 @@
             "heat": 84.6,
             "hour": "2026-12-15T09:00:00.000Z",
             "participants": 11
+          },
+          {
+            "heat": 82.2,
+            "hour": "2026-12-15T10:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 79.9,
+            "hour": "2026-12-15T11:00:00.000Z",
+            "participants": 11
           }
         ],
         "latest": "Kling 4.5 Preview 上线 NadouPro",
@@ -31945,7 +32896,7 @@
           "newParticipants6h": 0,
           "observationComplete": true,
           "participants48h": 11,
-          "rank": 5,
+          "rank": 9,
           "recentReports24h": 10
         }
       },
@@ -32122,7 +33073,7 @@
         "url": "https://aihot.news/items/i61lr1grz1yxgikhrvdru95ba"
       },
       "category": "科技",
-      "feedOrder": 5,
+      "feedOrder": 7,
       "format": "article",
       "id": "aihot-item-i61lr1grz1yxgikhrvdru95ba",
       "origin": "aihot",
@@ -32154,7 +33105,7 @@
         "url": "https://aihot.news/items/c3q0k2k4aux7z1zp2mtot3kmq"
       },
       "category": "科技",
-      "feedOrder": 8,
+      "feedOrder": 10,
       "format": "article",
       "id": "aihot-item-c3q0k2k4aux7z1zp2mtot3kmq",
       "origin": "aihot",
@@ -32186,7 +33137,7 @@
         "url": "https://aihot.news/items/p8yrbqauhsf7lgdlyhwu1td5n"
       },
       "category": "科技",
-      "feedOrder": 9,
+      "feedOrder": 11,
       "format": "article",
       "id": "aihot-item-p8yrbqauhsf7lgdlyhwu1td5n",
       "origin": "aihot",
@@ -32218,7 +33169,7 @@
         "url": "https://aihot.news/items/dxbp8fpzkmsfsjygj5wwse77x"
       },
       "category": "科技",
-      "feedOrder": 11,
+      "feedOrder": 13,
       "format": "article",
       "id": "aihot-item-dxbp8fpzkmsfsjygj5wwse77x",
       "origin": "aihot",
@@ -32250,7 +33201,7 @@
         "url": "https://aihot.news/items/smjrtakw0zn4pt8hbr0w6t9m7"
       },
       "category": "科技",
-      "feedOrder": 12,
+      "feedOrder": 14,
       "format": "article",
       "id": "aihot-item-smjrtakw0zn4pt8hbr0w6t9m7",
       "origin": "aihot",
@@ -32282,7 +33233,7 @@
         "url": "https://aihot.news/items/zzfov1yql6cbzflmogq3cu1o6"
       },
       "category": "科技",
-      "feedOrder": 13,
+      "feedOrder": 15,
       "format": "article",
       "id": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "origin": "aihot",
@@ -32314,7 +33265,7 @@
         "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
       },
       "category": "科技",
-      "feedOrder": 14,
+      "feedOrder": 16,
       "format": "article",
       "id": "aihot-item-bmyeqhrjzv7kug05nh2vpkmmo",
       "origin": "aihot",
@@ -32346,7 +33297,7 @@
         "url": "https://aihot.news/items/ghgd7hpdd79w9y3f80qibegx3"
       },
       "category": "科技",
-      "feedOrder": 15,
+      "feedOrder": 17,
       "format": "article",
       "id": "aihot-item-ghgd7hpdd79w9y3f80qibegx3",
       "origin": "aihot",
@@ -32378,7 +33329,7 @@
         "url": "https://aihot.news/items/c0fwbn35w4nkyphcrn93g7c5l"
       },
       "category": "科技",
-      "feedOrder": 16,
+      "feedOrder": 18,
       "format": "article",
       "id": "aihot-item-c0fwbn35w4nkyphcrn93g7c5l",
       "origin": "aihot",
@@ -32410,7 +33361,7 @@
         "url": "https://aihot.news/items/em31sb0pwouj6z09m64go6lzb"
       },
       "category": "科技",
-      "feedOrder": 17,
+      "feedOrder": 19,
       "format": "article",
       "id": "aihot-item-em31sb0pwouj6z09m64go6lzb",
       "origin": "aihot",
@@ -32442,7 +33393,7 @@
         "url": "https://aihot.news/items/uyzps2a3zb3z3ejw7g2991lay"
       },
       "category": "科技",
-      "feedOrder": 18,
+      "feedOrder": 20,
       "format": "article",
       "id": "aihot-item-uyzps2a3zb3z3ejw7g2991lay",
       "origin": "aihot",
@@ -32474,7 +33425,7 @@
         "url": "https://aihot.news/items/oa9pxaczgofbue8lw0a2xropy"
       },
       "category": "科技",
-      "feedOrder": 19,
+      "feedOrder": 21,
       "format": "article",
       "id": "aihot-item-oa9pxaczgofbue8lw0a2xropy",
       "origin": "aihot",
@@ -32506,7 +33457,7 @@
         "url": "https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o"
       },
       "category": "科技",
-      "feedOrder": 20,
+      "feedOrder": 22,
       "format": "article",
       "id": "aihot-item-l9iqjr2b24van64fqxwfdbu8o",
       "origin": "aihot",
@@ -32538,7 +33489,7 @@
         "url": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2"
       },
       "category": "科技",
-      "feedOrder": 21,
+      "feedOrder": 23,
       "format": "article",
       "id": "aihot-item-jzgpu4ylpv71667cqkn2damj2",
       "origin": "aihot",
@@ -32570,7 +33521,7 @@
         "url": "https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp"
       },
       "category": "科技",
-      "feedOrder": 22,
+      "feedOrder": 24,
       "format": "article",
       "id": "aihot-item-ec2ud6y2b664nfiovn7rlzpsp",
       "origin": "aihot",
@@ -32602,7 +33553,7 @@
         "url": "https://aihot.news/items/plh9wc09o6hvzwp09jqr0ga9h"
       },
       "category": "科技",
-      "feedOrder": 23,
+      "feedOrder": 25,
       "format": "article",
       "id": "aihot-item-plh9wc09o6hvzwp09jqr0ga9h",
       "origin": "aihot",
@@ -32634,7 +33585,7 @@
         "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
       },
       "category": "科技",
-      "feedOrder": 24,
+      "feedOrder": 26,
       "format": "article",
       "id": "aihot-item-q9n0abof5x8p52jx77ixuaccb",
       "origin": "aihot",
@@ -32666,7 +33617,7 @@
         "url": "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l"
       },
       "category": "科技",
-      "feedOrder": 25,
+      "feedOrder": 27,
       "format": "article",
       "id": "aihot-item-hvw8vgsunz0boqvvgue1ujs3l",
       "origin": "aihot",
@@ -32698,7 +33649,7 @@
         "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
       },
       "category": "科技",
-      "feedOrder": 26,
+      "feedOrder": 28,
       "format": "article",
       "id": "aihot-item-ev9g69z9olqfe5llgm7rdbn37",
       "origin": "aihot",
@@ -32730,7 +33681,7 @@
         "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
       },
       "category": "科技",
-      "feedOrder": 27,
+      "feedOrder": 29,
       "format": "article",
       "id": "aihot-item-znqcu4aylkpngn8lw72topfp6",
       "origin": "aihot",
@@ -32762,7 +33713,7 @@
         "url": "https://aihot.news/items/rqo0td8eic709x0h41ab4p7iy"
       },
       "category": "科技",
-      "feedOrder": 29,
+      "feedOrder": 31,
       "format": "article",
       "id": "aihot-item-rqo0td8eic709x0h41ab4p7iy",
       "origin": "aihot",
@@ -32794,7 +33745,7 @@
         "url": "https://aihot.news/items/u6hvs5td40v3gdd4s3frj82pj"
       },
       "category": "科技",
-      "feedOrder": 31,
+      "feedOrder": 33,
       "format": "article",
       "id": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
       "origin": "aihot",
@@ -33013,6 +33964,38 @@
       "title": "美国约80个政府机构遭利用IIS漏洞的AI黑客攻击",
       "updatedAt": "2026-12-14T23:16:26Z",
       "upstreamCategory": null
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ltgqsp0wdbym7xv16crdk44ml"
+      },
+      "category": "科技",
+      "feedOrder": 3,
+      "format": "article",
+      "id": "aihot-item-ltgqsp0wdbym7xv16crdk44ml",
+      "origin": "aihot",
+      "originalUrl": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+      "publishedAt": "2026-12-14T16:00:00Z",
+      "readerSourceVersion": "32b98f7d118ecafa77c8dae82281e55be645d0300140e44e9a2a257650633fa8",
+      "score": 60,
+      "sourceUrl": "https://aihot.news/items/ltgqsp0wdbym7xv16crdk44ml",
+      "sources": [
+        {
+          "name": "Anthropic：Research（发表成果 · 网页）",
+          "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/ltgqsp0wdbym7xv16crdk44ml"
+        }
+      ],
+      "summary": "Anthropic 发布 Anthropic Economic Index 2026 年 12 月数据，覆盖至 2026 年 10 月，并宣布此后每月发布约 45 天前的月度数据，数据集可在 Hugging Face 下载。",
+      "timeBasis": "timeline",
+      "timelineAt": "2026-12-15T10:07:21Z",
+      "title": "Anthropic 经济指数 2026 年 12 月数据发布：Claude 使用向更广任务扩散",
+      "updatedAt": "2026-12-15T10:07:21Z",
+      "upstreamCategory": "paper"
     },
     {
       "canonical": {
@@ -34145,7 +35128,7 @@
   "hotEvents": [
     {
       "format": "event",
-      "heat": 484,
+      "heat": 468,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
@@ -34156,18 +35139,18 @@
     },
     {
       "format": "event",
-      "heat": 348,
+      "heat": 340,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751",
-      "summary": "OpenCode 免费开放 DeepSeek V4.1 Flash 1214",
+      "summary": "OpenCode API 上线 DeepSeek V4.1 Flash 系列",
       "title": "DeepSeek 发布 V4.1-Flash-1214，强化电脑操作与并行工具调用",
-      "updatedAt": "2026-12-15T12:03:16Z"
+      "updatedAt": "2026-12-15T12:45:28Z"
     },
     {
       "format": "event",
-      "heat": 185,
+      "heat": 179,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -34178,18 +35161,18 @@
     },
     {
       "format": "event",
-      "heat": 120,
+      "heat": 136,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/30fbdb7f-15f2-4392-a176-90e8189b69a0",
-      "summary": "Claude 新增个性化小组件生成功能，Pro 订阅起步",
+      "summary": "Anthropic 为 Claude 推出 iOS 与 Android 自定义小组件功能",
       "title": "Claude 推出手机主屏小组件 beta 版",
-      "updatedAt": "2026-12-15T02:07:51Z"
+      "updatedAt": "2026-12-15T13:20:27Z"
     },
     {
       "format": "event",
-      "heat": 83,
+      "heat": 90,
       "hotRank": 5,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
@@ -34200,7 +35183,7 @@
     },
     {
       "format": "event",
-      "heat": 81,
+      "heat": 78,
       "hotRank": 6,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
@@ -34211,7 +35194,7 @@
     },
     {
       "format": "event",
-      "heat": 81,
+      "heat": 78,
       "hotRank": 7,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
@@ -34222,7 +35205,7 @@
     },
     {
       "format": "event",
-      "heat": 80,
+      "heat": 78,
       "hotRank": 8,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
@@ -34233,7 +35216,7 @@
     },
     {
       "format": "event",
-      "heat": 79,
+      "heat": 77,
       "hotRank": 9,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
@@ -34244,7 +35227,7 @@
     },
     {
       "format": "event",
-      "heat": 77,
+      "heat": 75,
       "hotRank": 10,
       "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
@@ -34255,7 +35238,7 @@
     }
   ],
   "sync": {
-    "checkedAt": "2026-12-15T12:07:29Z",
+    "checkedAt": "2026-12-15T13:20:31Z",
     "primary": {
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
@@ -34283,22 +35266,25 @@
     "retry": {
       "14939e20987c5e2351fa717ecfe8dcb1003800797e8664d174436aa1275f1aac": "2026-12-15T15:07:29Z",
       "1976c1b5bcd9dc499345ac014e712df735bb3177be22efca9666025d2900cf12": "2026-12-16T06:03:37Z",
-      "32b98f7d118ecafa77c8dae82281e55be645d0300140e44e9a2a257650633fa8": "2026-12-16T12:07:29Z",
       "39bcbc74505a65daee6c76566334237dd6e985f0adb4563ef979640399e4578c": "2026-12-15T15:07:29Z",
       "41de24b941d8bcc3ddd08a36f1ebfc159e94d31d5def3c2a920dbaad67487d14": "2026-12-15T15:07:29Z",
       "4c9562ea489937db077967672d1e7c436ae3843f926c72a7d3ea6aae0766249a": "2026-12-16T09:06:04Z",
+      "4d7da664effa0eed73de91af8b98fa78223e63ce44857f76a018912d3c580d1f": "2026-12-15T16:20:31Z",
+      "54f4dde2be947660d159679d5b9b555d1a866b74b60fe8470f8cf256cf184842": "2026-12-15T16:20:31Z",
       "5561cff2b6ae034204a13a990a79ff5daac941be55a487455fcc3d8d7a8db789": "2026-12-16T06:03:37Z",
       "5666cb3252785d2df6701c2f4ae1bf8361c4db1e0dfd1c6cb7398e9275ab66c2": "2026-12-15T15:07:29Z",
-      "580153ccaf08d79dff8c4f23dbf7b49927d9a707f6baff3560926d645f207e27": "2026-12-15T15:07:29Z",
       "6883345a398aca38b04eec3af85e9593170ab6f43b5a2b204776b944c3033f8e": "2026-12-16T09:06:04Z",
       "692fdaf0bbc3aec02b2a9397d4780d0f1b2813ae196dcbc86382033cf81708c2": "2026-12-16T06:03:37Z",
-      "69ebf310b02915996dcf1e635c0107c1361e8f0754b9d7ea0e97a87985a064c5": "2026-12-15T15:07:29Z",
+      "795c7148761836f4ad86d6540191a02c68fb02f63157d388fbfdadea6380e74a": "2026-12-15T16:20:31Z",
       "7a48e4dbb359e4f32446f1f62cb4283a7c3d13aed1f24ce004651cecfaa1ba2e": "2026-12-16T12:07:29Z",
+      "93d467338fb3b0846cb7736b2cc2fdf9227e54031d352b70b59aff902a786244": "2026-12-15T16:20:31Z",
       "a945de2d5b3f027bd7093f4da410a39dfd625406e74eb4636730e76e919df1e4": "2026-12-16T06:03:37Z",
-      "abb28ad4363140abaaed8b457540dcdf61d1a5c3958082711815915e26b56e5c": "2026-12-15T15:07:29Z",
-      "bb80902578d0d1928e5d2063a936c63dec149cfdf9dbfc22d48757112b410352": "2026-12-16T06:03:37Z"
+      "bb80902578d0d1928e5d2063a936c63dec149cfdf9dbfc22d48757112b410352": "2026-12-16T06:03:37Z",
+      "cefdf883df6a4384b20e5a9272697bd9b3e87917811f4a74fc23c58e39cf0abc": "2026-12-15T16:20:31Z",
+      "e0935ba42a70814065495c791776098e4e4a7d7120311a3716c14afd3de09a1b": "2026-12-15T16:20:31Z"
     },
     "selected": [
+      "aihot-item-ltgqsp0wdbym7xv16crdk44ml",
       "aihot-item-i61lr1grz1yxgikhrvdru95ba",
       "aihot-item-c3q0k2k4aux7z1zp2mtot3kmq",
       "aihot-item-p8yrbqauhsf7lgdlyhwu1td5n",
@@ -34323,7 +35309,69 @@
       "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
       "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
       "aihot-item-ow10kqsgafqdww9560hrxw1dj"
-    ]
+    ],
+    "verifiedDetails": {
+      "aihot-18301055-14a2-476f-909a-ef87c404f6f7": {
+        "body": "106c371e7cf3fc1006fe1cdc1a6e3f0e3af6239c347f2c20314d7b0bfcd71c13",
+        "listing": "044379b6213f61a1522fefc358ee229ddfe04d72655eb8c020757148d34d685f",
+        "verifiedAt": 1797340831.866299,
+        "version": "e7a4f5e6f98fbd2a0c5abbb4192f0cbd02ff7d2feab06c3a7950bebada047d0f"
+      },
+      "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751": {
+        "body": "91d0ffb28bd8f2e1f86d22714aa3c816aeffcdf39e6a115397fa4611effd3504",
+        "listing": "d7527fe04935a1b11f14a51c2ae236e8f4b658ce503567814f438a33d35e20a1",
+        "verifiedAt": 1797340831.866299,
+        "version": "776c2ed0bea3f58afc1085cf60996dbbf068347044927945ccb0344c463c1e50"
+      },
+      "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6": {
+        "body": "85ef3305eda7ee74dcd24d93111c6cddf9b21559541da2a75d6cd976864ef005",
+        "listing": "a068fea2279b5e4d738f97c928226102387c51d2ed24edb3d8cea42d74cc73d1",
+        "verifiedAt": 1797340831.866299,
+        "version": "9e9640fb3bac18884e554fb39859131c758988aaca266b8f99d6ad32d24f98fe"
+      },
+      "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0": {
+        "body": "155185a8d06f35740157b6324256c299825e3c23e9090051309bb1b6bd7161c9",
+        "listing": "eccb43e545da093b8ad9e83cc4093359307f1ebd8c386c8077fc8231daa94adf",
+        "verifiedAt": 1797340831.866299,
+        "version": "e123e3ebc0c66c92a46ccb60f32d482e93e9a8fb9564af42f4ea02016f3fdf89"
+      },
+      "aihot-4385e527-d75e-4e45-9917-da455d9e9446": {
+        "body": "c266216eba307400cc7dc8910da8a040b88c071f6c8c3bebdbcbc21034f7c8cf",
+        "listing": "c4cb1f0a7dee346cefa09267b5f68d120d1e2d2ff19e02e275f5f73b18d7fb40",
+        "verifiedAt": 1797340831.866299,
+        "version": "6b3deeb712d3d508236dae10d3796b93f868b54234cbcb862812c1e202ff57f0"
+      },
+      "aihot-628686ae-fc7b-4791-ae43-4432834cb19e": {
+        "body": "8e6a46190bf23962c089f8fcdefa597a11f175e0a3645e4af86699f0245f69df",
+        "listing": "a8a958258a29ac398f2bd908de1ff4a0abe674a968f550a65fe9dffcdd501eaa",
+        "verifiedAt": 1797336449.59073,
+        "version": "2f22d96099cdf0e4c524c487fa84d256ce285ea77d6f67911e66940c6e392023"
+      },
+      "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd": {
+        "body": "9034254ddbb1e9fa77d65cb0c39a268c557b4da5cbaa5c5a137c53db7806762a",
+        "listing": "f1ad2f88e815d11336b97483e23168fc794fb8cc8199ab0a890c2fae1fae9532",
+        "verifiedAt": 1797340831.866299,
+        "version": "d98bc1a02d18734ef966e506b98a9007c756ea5eaf90a5d74a89c5866ca3a729"
+      },
+      "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6": {
+        "body": "91c441fd06ba131783fb1401f2e4e5d80089022d80c5c0962743bfac15e2e28c",
+        "listing": "11c4d37747283bcaff177db063f08541d335b9ac939bddc76d1f691ccedb53a6",
+        "verifiedAt": 1797340831.866299,
+        "version": "345e06ea187219556d5e42f8d8253890cf3ca9f0091e190c4796a778b7a8dd43"
+      },
+      "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34": {
+        "body": "ad0787c5d0c770ca71e018d6302f6835fb92941bad12df781f1c15d9c1f3beba",
+        "listing": "25b1cc3ef2c9e277312ef241934faad8986f5a43cff81df4ba48c3d511f2ced9",
+        "verifiedAt": 1797340831.866299,
+        "version": "5214d242ed7063633218b8febda7ab8789f0c540155bf0ebac67008cfbd49d4c"
+      },
+      "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2": {
+        "body": "7ea39f1ad7f5013733b917596508103b7b32abad8472d6452ba94bea17e6e340",
+        "listing": "887f688ecec7479504aef9fc3d8cfdf73c30f31bc1278356504aa1699ce0f379",
+        "verifiedAt": 1797340831.866299,
+        "version": "387089fa4511628e506a8fe9fec701089ab6f2ceb127c0117a62579ad1478444"
+      }
+    }
   },
-  "updatedAt": "2026-12-15T12:03:16Z"
+  "updatedAt": "2026-12-15T13:20:27Z"
 }

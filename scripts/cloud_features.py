@@ -156,7 +156,35 @@ def same_chart(heat, ranked):
     return all(type(v) is int and v >= 0 for v in scores) and scores == sorted(scores,reverse=True)
 
 
-def matching_detail(parent, current, story, detail, state):
+def same_story_page(parent, page, api, now, state):
+    """A saved public page may enrich only the exact API edition checked this round."""
+    if (state.get('gone') or state.get('restricted')
+            or not re.fullmatch(r'[\w-]+',parent)
+            or not 0 <= now.timestamp()-page.stat().st_mtime <= 1800):
+        raise ValueError(f'{parent} 事件页受限、已撤下或已过本轮时效')
+    detail = linked_story(page.read_bytes(),parent)
+    reports = api.get('reports') or api.get('timeline') or []
+    by_id = {r['id']:r for r in reports}
+    if (not reports or len(by_id)!=len(reports) or not moment(api.get('latestAt'))
+            or api.get('publicId')!=parent or detail.get('status') not in ('active','watching','settled')
+            or any(api.get(k)!=detail.get(k) for k in
+                   ('publicId','status','title','latestAt','reportCount','sourceCount','digest','latest'))
+            or len(detail['timeline'])!=len(reports)
+            or {r['id'] for r in detail['timeline']}!=set(by_id)):
+        raise ValueError(f'{parent} 事件页与本轮官方报道版本不符')
+    for row in [*detail['timeline'], *detail['officialReports'],
+                *(d.get('representative') or {} for d in detail['developments'])]:
+        official = by_id.get(row.get('id')) or {}
+        if (not official or not row.get('title') or not (row.get('source') or {}).get('id')
+                or item_id((official.get('links') or {}).get('aihot'))!=row['id']
+                or any(row.get(k)!=official.get(k) for k in ('publishedAt','title','summary'))
+                or any(row['source'].get(k)!=(official.get('source') or {}).get(k)
+                       for k in ('id','firstParty'))):
+            raise ValueError(f'{parent} 事件页与本轮报道的来源、时间或正文不符')
+    return add_official_links(detail,{'reports':reports})
+
+
+def matching_detail(parent, current, story, detail, state, previous=None):
     """A cached public page may lag the official story even after a 200 response."""
     latest = moment(current.get('latestAt'))
     def covers(row):
@@ -167,6 +195,10 @@ def matching_detail(parent, current, story, detail, state):
         return None
     if covers(detail):
         return detail
+    # The basic API has no hourly history or development groups. An unavailable
+    # page must never silently clear these on the next report in a known story.
+    if any((previous or {}).get(k) for k in ('heat','developments','officialReports')):
+        return None
     reports = story.get('reports')
     if not covers(story) or not isinstance(reports,list) or not reports:
         return None
@@ -283,7 +315,9 @@ def probe(cache_file=CACHE, *, pages=None):
             key = 'aihot-'+r['storyPublicId']
             prev = index.get(key,{})
             detail = prev.get('storyDetail') or {}
+            proof = ((old.get('sync') or {}).get('verifiedDetails') or {}).get(key,{})
             if (prev.get('hotRank')!=r['rank'] or prev.get('title')!=r.get('title') or
+                    (proof.get('listing') and proof['listing']!=list_identity(r)) or
                     not moment(r.get('latestAt')) or
                     moment(detail.get('latestAt'))!=moment(r.get('latestAt'))):
                 ranks.append(key)
@@ -319,9 +353,81 @@ def probe(cache_file=CACHE, *, pages=None):
     return receipt['changed']
 
 
+def list_identity(row):
+    return digest({name:row.get(name) for name in
+                   ('storyPublicId','title','latestAt','id','source','links','sourceCount','signalCount')})
+
+
+def within_review_window(timestamp, now):
+    return type(timestamp) in (float,int) and 0<=now.timestamp()-timestamp<3*3600
+
+
+def reviewed_rank(row, previous, sync, cache, now):
+    """Use an unchanged, recently reviewed story only after reading the official list.
+
+    Never reuse a rank or heat score. The age limit starts at actual detail
+    verification, not the last time the list happened to contain the event.
+    """
+    sid = row.get('storyPublicId','')
+    key = 'aihot-'+sid
+    old = previous.get(key) or {}
+    info = old.get('storyDetail') or {}
+    links = row.get('links') or {}
+    proof = (sync.get('verifiedDetails') or {}).get(key) or {}
+    timestamp = proof.get('verifiedAt',old.get('readerObservedAt'))
+    latest = moment(row.get('latestAt'))
+    if (key not in sync.get('ranked',[]) or not (sync.get('primary') or {}).get(key)
+            or not within_review_window(timestamp,now)
+            or old.get('readerWithdrawn') or not old.get('readerSourceVersion')
+            or info.get('publicId')!=sid or info.get('status') not in ('active','settled')
+            or old.get('title')!=row.get('title') or not latest or latest!=moment(info.get('latestAt'))
+            or not links.get('story') or links['story']!=old.get('sourceUrl')
+            or not row.get('id') or not links.get('aihot') or item_id(links['aihot'])!=row['id']
+            or not links.get('original') or not (row.get('source') or {}).get('name')):
+        return None
+    if proof and (proof.get('listing')!=list_identity(row)
+                  or proof.get('version')!=old['readerSourceVersion'] or proof.get('body')!=digest(info)):
+        return None
+    for url in (HOT,'/api/v1/stories/'+sid,'/story/'+sid,'/items/'+row['id']):
+        status = cache.entries.get(url,{})
+        if status.get('gone') or status.get('restricted') or status.get('failures'):
+            return None
+    if cache.state.get('pauseUntil',0)>cache.now:
+        return None
+    # A previous archive may predate verifiedDetails. Match the actual report
+    # ID and publisher; a title and a timestamp alone are insufficient.
+    matches = [report for report in aihot_reports(info) if report['id']==row['id']]
+    if not matches or any(report.get('sourceUrl')!=links['aihot']
+                          or report.get('sourceName')!=row['source']['name']
+                          or (report.get('originalUrl') and url_key(report['originalUrl'])!=url_key(links['original']))
+                          for report in matches):
+        return None
+    if not proof and not any(r.get('originalUrl') for r in matches) and not any(
+            r.get('id')==row['id'] and (r.get('source') or {}).get('firstParty') is True
+            for r in info.get('timeline',[])):
+        return None
+    saved = deepcopy(old)
+    for field in ('heat','rank'):
+        saved.pop(field,None)
+    saved['hotRank'] = row['rank']
+    return saved
+
+
 def collect(cache, old, *, now, limit=45, pages=None):
     observed = {}
-    top = aihot_features(cache, limit=10, include_readers=False, observed=observed)
+    previous = {row['id']:row for row in old.get('events',[])}
+    prior_sync = old.get('sync') or {}
+    verified = {}
+    reused = []
+    def reuse(row):
+        sid = row.get('storyPublicId') or ''
+        if pages and re.fullmatch(r'[\w-]+',sid) and (pages/(sid+'.html')).is_file():
+            return None  # A saved page must be compared to the complete current API response.
+        saved = reviewed_rank(row,previous,prior_sync,cache,now)
+        if saved:
+            reused.append(saved['id'])
+        return saved
+    top = aihot_features(cache, limit=10, include_readers=False, observed=observed,reviewed_detail=reuse)
     if len({e['id'] for e in top}) != 10 or any(e.get('readerWithdrawn') for e in top):
         raise ValueError("官方热点榜不完整，保留上次已发布快照")
     selected = recent_articles(aihot_articles(cache,top), old, now)
@@ -338,7 +444,6 @@ def collect(cache, old, *, now, limit=45, pages=None):
         heats = {}
     if not heats and same_chart(home.get('heat',{}),ids[:5]):
         heats = home['heat']
-    previous = {r['id']: r for r in old['events']}
     rows = {key: {k:v for k,v in row.items() if k not in ('hotRank','heat','rank')}
             for key,row in previous.items() if not row.get('intraday') and not link_title(row)}
     report_groups = []
@@ -350,17 +455,35 @@ def collect(cache, old, *, now, limit=45, pages=None):
         prior = previous.get(key, {})
         version = event['readerSourceVersion']
         current, story = observed[parent]
-        detail = deepcopy(prior.get('storyDetail')) if version == prior.get('readerSourceVersion') else None
-        if not detail and try_story_pages:
-            route = '/story/' + parent
-            detail = cache.fetch(route, accept='text/html', required=False,
-                                 decode=lambda raw: linked_story(raw, parent))
+        older = prior.get('storyDetail') or {}
+        detail = deepcopy(older) if version == prior.get('readerSourceVersion') else None
+        checked = (prior_sync.get('verifiedDetails') or {}).get(key,{}).get(
+            'verifiedAt',prior.get('readerObservedAt'))
+        verified_at = checked if key in reused else now.timestamp()
+        route = '/story/' + parent
+        page = pages/(parent+'.html') if pages and re.fullmatch(r'[\w-]+',parent) else None
+        if page and page.is_file():
+            detail = same_story_page(parent,page,story,now,cache.entries.get(route,{}))
+        elif (not detail or not within_review_window(checked,now)) and try_story_pages:
+            # Heat can advance independently of the API's last report. Keep the real
+            # last sample and its review time when an optional refresh times out.
+            important = not detail and any(older.get(k) for k in ('heat','developments','officialReports'))
+            updated = cache.fetch(route, accept='text/html', required=important,
+                                  decode=lambda raw: linked_story(raw, parent))
+            if updated and not cache.entries.get(route,{}).get('failures'):
+                detail = updated
+            elif detail:
+                verified_at = checked
             if 'no published route data' in cache.entries.get(route,{}).get('lastError',''):
                 try_story_pages = False
-        detail = matching_detail(parent,current,story,detail,cache.entries.get('/story/'+parent,{}))
+        elif detail:
+            verified_at = checked
+        detail = matching_detail(parent,current,story,detail,cache.entries.get(route,{}),older)
         if not detail:
-            raise ValueError(f"{key} 缺少可核验的热点详情，停止本次替换")
+            raise ValueError(f"{key} 缺少可核验的热点详情，保留原榜。核对 {event['sourceUrl']} 后按手册补 {parent}.html")
         event['storyDetail'] = add_official_links(detail,story)
+        verified[key] = dict(listing=list_identity(current),version=version,
+                             body=digest(event['storyDetail']),verifiedAt=verified_at)
         if version == prior.get('readerSourceVersion') and prior.get('readerObservedAt'):
             event['readerObservedAt'] = prior['readerObservedAt']
         else:
@@ -407,7 +530,9 @@ def collect(cache, old, *, now, limit=45, pages=None):
                    and not (pages/(item_id(targets[k])+'.zh.json')).is_file()}
     snapshot = {'events':list(rows.values()), 'aihotStatus':'available', 'hotEvents':ranked,
                 'updatedAt':max(r.get('updatedAt','') for r in rows.values()),
-                'sync':{'checkedAt':stamp(now), 'selected':selected_ids, 'ranked':[e['id'] for e in top]}}
+                'sync':{'checkedAt':stamp(now), 'selected':selected_ids, 'ranked':[e['id'] for e in top],
+                        'verifiedDetails':verified}}
+    cache.reused_details = reused
     return snapshot, [(k,targets[k]) for k in queue if k not in delayed], set(items), limit
 
 
@@ -707,17 +832,18 @@ def repair_queue(snapshot, pending, incomplete, held):
     return sorted(jobs,key=lambda r:r['rank'] is None)
 
 
-def release(code, *, medium=(), high=(), hold_all=False, apply=False):
+def release(code, *, medium=(), high=(), hold_all=False, apply=False, labels=()):
     path = DESK / 'features.json'
     folder = ROOT/'logs/featured'
     previous, original = read_json(path), archive_load()
     snapshot,archive,files,receipt = finish(
         folder,code,datetime.now(timezone.utc),previous,original,DATA.parent,
-        medium=medium,high=high,hold_all=hold_all)
+        medium=medium,high=high,hold_all=hold_all,labels=labels)
     if apply and receipt['reviewCount']:
         verified = read_json(folder/'decision.json',{})
         if (verified.get('batch')!=code or verified.get('requestedEffort')!=receipt['requestedEffort']
-                or verified.get('declined')!=receipt['declined']):
+                or verified.get('declined')!=receipt['declined']
+                or verified.get('translatedLabels')!=receipt['translatedLabels']):
             raise ValueError('请先用同批次和相同核稿序号预检，再加 --apply 写入')
     if apply and receipt['changed']:
         if read_json(path)!=previous or archive_load()!=original:
@@ -777,6 +903,7 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
                'held':held,'heldMedia':media,'blockedImages':blocked,'next':queue,
                'pending':pending, 'incomplete':incomplete, 'mediaFailures':failures,'primary':len(snapshot['sync']['primary']),
                'checkedAt':stamp(now), 'evidenceAt':stamp(min(evidence)),
+               'reusedDetails':getattr(cache,'reused_details',[]),
                'network':cache.network_log, 'notices':cache.messages,
                'complete':bool(selection['selected']) and not incomplete and not failures,
                'applied':False}

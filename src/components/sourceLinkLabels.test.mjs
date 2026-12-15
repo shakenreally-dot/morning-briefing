@@ -4,6 +4,31 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
+test('one complete independent development opens directly and does not duplicate the main article', async () => {
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
+  try {
+    const { AihotStoryReader } = await server.ssrLoadModule('/src/components/AihotStoryReader.tsx');
+    const report = { id: 'progress', title: '独立的更新', source: {name:'发布方'} };
+    const view = (primaryArticleId, ready=true) => renderToStaticMarkup(createElement(AihotStoryReader, {
+      story: {
+        publicId: 'example', title: '专题', timeline: [], officialReports: [], related: [], topics: [], heat: [],
+        developments: [{factId:'one', firstReportAt:'2026-12-15T00:00:00Z', title:'专题', representative:report}],
+      },
+      originalUrl:'https://aihot.news/story/example', primaryArticleId,
+      reportArticleMap: new Map(ready ? [['progress','aihot-item-progress']] : []),
+      allEvents:[], onOpenFeature:()=>{},
+    }));
+    const html = view('aihot-item-main');
+    assert.match(html,/class="aihot-dev-list"/);
+    assert.match(html,/href="#feature\/aihot-item-progress"[^>]*>独立的更新<\/a>/);
+    assert.doesNotMatch(html,/wb-dev-toggle-btn|事件进展排序/);
+    assert.doesNotMatch(view('aihot-item-progress'),/id="event-developments"/);
+    assert.doesNotMatch(view('aihot-item-main', false),/id="event-developments"/);
+  } finally {
+    await server.close();
+  }
+});
+
 test('AIHOT reader labels describe their actual link destinations', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {

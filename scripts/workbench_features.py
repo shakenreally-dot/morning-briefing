@@ -512,9 +512,14 @@ def aihot_articles(cache: AihotCache, events: list[dict]) -> list[dict]:
     return list(output.values())
 
 
-def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_readers=True, observed=None) -> list[dict]:
+def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_readers=True, observed=None,
+                   reviewed_detail=None) -> list[dict]:
     hot = cache.fetch(HOT)
     ranked = sorted(maps((hot or {}).get("items")), key=lambda row: _number(row.get("rank")) or 999)[:limit]
+    if reviewed_detail and (len(ranked)!=limit or cache.entries.get(HOT,{}).get('failures')
+                            or HOT in cache.unavailable or cache.state.get('pauseUntil',0)>cache.now):
+        # A stale, cached list is not permission to fetch every story in an outage.
+        raise ValueError('官方热点榜不完整，停止详情请求并保留上次已发布快照')
     if ranked and [r.get("rank") for r in ranked] != list(range(1, len(ranked) + 1)):
         raise ValueError("AIHOT ranked feed contains a gap")
     if hot and "count" in hot and hot["count"] != len(hot["items"]):
@@ -526,8 +531,18 @@ def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_r
             raise ValueError("AIHOT hot topic lacks a story ID")
         if story_id in seen:
             continue
+        if reviewed_detail and not include_readers and observed is not None:
+            reused = reviewed_detail(row)
+            if reused:
+                observed[story_id] = (row, {})
+                output.append(reused)
+                seen.update((story_id,reused['id']))
+                continue
         route = "/api/v1/stories/" + quote(story_id, safe="")
         payload = cache.fetch(route, detail=True)
+        if reviewed_detail and (not payload or cache.entries.get(route,{}).get('failures')
+                                or payload['story'].get('publicId')!=story_id):
+            raise ValueError(f"官方热点榜不完整，第 {row['rank']} 名详情未核实，停止后续详情请求")
         if payload:
             if observed is not None:
                 observed[payload["story"].get("publicId",story_id)] = (row, payload["story"])

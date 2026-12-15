@@ -481,16 +481,19 @@ def main():
     cli.add_argument('--medium',nargs='+',type=int,default=[],help='Astra Mid 核准的精选序号')
     cli.add_argument('--high',nargs='+',type=int,default=[],help='Astra High 核准的精选序号')
     cli.add_argument('--hold-all',action='store_true',help='全部新稿待补，仍需核实十榜和时间轴')
+    cli.add_argument('--translate-label',action='append',nargs=3,default=[],metavar=('NUMBER','EN','ZH'),
+                     help='High 核准的中文译文列表小标题补译，保留原文及归属')
     cli.add_argument('--apply',action='store_true',help='Write the checked featured snapshot in this checkout')
     cli.add_argument('--watch-feed', action='store_true',help='Compare live hot and selected lists during the check')
     cli.add_argument('--prepare-media',action='store_true',help='在审稿模板生成时读取入选图像尺寸并缓存原图')
     args = cli.parse_args()
-    if args.batch or args.medium or args.high or args.hold_all:
+    if args.batch or args.medium or args.high or args.hold_all or args.translate_label:
         if (args.mode!='featured' or not args.batch or args.pages or args.extra or args.ids or
                 args.watch_feed or args.cutoff or args.extend or args.from_featured or args.prepare_media):
             cli.error('核准序号必须与 featured --batch 批号同用，不能另带采集参数')
         from cloud_features import release
-        release(args.batch,medium=args.medium,high=args.high,hold_all=args.hold_all,apply=args.apply)
+        release(args.batch,medium=args.medium,high=args.high,hold_all=args.hold_all,apply=args.apply,
+                labels=args.translate_label)
         return
     if args.from_featured and (args.mode not in ('daily','template') or args.extra or args.extend):
         cli.error('--from-featured 仅供 daily 与 template 单独使用')

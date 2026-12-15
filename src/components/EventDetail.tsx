@@ -32,7 +32,7 @@ import {
   isMediaDuplicateOfKeys,
   OrderedBodyBlocks,
 } from './AihotPageReader';
-import { AihotStoryReader, hasUsableHeatData } from './AihotStoryReader';
+import { AihotStoryReader, hasStoryDevelopments, hasUsableHeatData } from './AihotStoryReader';
 import { SafeStoryPhoto, photosByParagraph, selectEditorialPhoto } from './SafeStoryPhoto';
 import { StickyEventNav, type StickyEventNavItem } from './StickyEventNav';
 
@@ -743,7 +743,7 @@ export function EventDetail({
     const story = event.storyDetail;
     if (!story) return false;
     if (!primaryContent) return true;
-    const hasMultipleDevs = (story.developments?.length ?? 0) > 1;
+    const hasDevelopments = hasStoryDevelopments(story, reportArticleMap, event.primaryArticleId ?? primaryArticle?.id);
     const hasHeat = hasUsableHeatData(story.heat);
     const hasRelated = (story.related?.length ?? 0) > 0;
     const hasWhyHot = Boolean(
@@ -755,8 +755,8 @@ export function EventDetail({
     );
     const hasOfficial = (story.officialReports?.length ?? 0) > 0;
     const hasTopics = (story.topics?.length ?? 0) > 0;
-    return hasMultipleDevs || hasHeat || hasRelated || hasWhyHot || hasOfficial || hasTopics;
-  }, [event.storyDetail, primaryContent]);
+    return hasDevelopments || hasHeat || hasRelated || hasWhyHot || hasOfficial || hasTopics;
+  }, [event.storyDetail, event.primaryArticleId, primaryArticle?.id, reportArticleMap, primaryContent]);
 
   const verifiedTimelineDevelopments = useMemo(
     () => (event.storyDetail ? [] : buildVerifiedTimelineDevelopments(event.timeline)),
@@ -847,6 +847,7 @@ export function EventDetail({
             headingId="event-detail-heading"
             allEvents={allEvents}
             reportArticleMap={reportArticleMap}
+            primaryArticleId={event.primaryArticleId ?? primaryArticle?.id}
             reportSourceMap={reportSourceMap}
             eventIndex={eventIndex}
             onOpenFeature={onOpenArticle}

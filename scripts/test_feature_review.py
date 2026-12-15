@@ -153,3 +153,28 @@ class ReviewTests(TestCase):
             self.assertEqual(read_json(dest)['sync']['selected'],['prior','one'])
             with self.assertRaisesRegex(ValueError,'底稿'):
                 cf.release(self.batch,medium=[1],apply=True)
+
+    def test_translation_heading_has_to_match_high_review_and_all_renderings(self):
+        label = 'Classification:'
+        body = [dict(kind='list',items=[label+'说明'],entries=[dict(blocks=[
+            dict(kind='paragraph',text=label,inline=[dict(tag='strong',children=[dict(text=label)])]),
+            dict(kind='paragraph',text='说明')])])]
+        draft = self.archive['one']
+        draft.update(bodyBlocks=body,aihotPage=dict(sections=[dict(kind='body',blocks=deepcopy(body))]),
+                     translationByline='来源译文',originalBodyBlocks=deepcopy(body))
+        self.stage()
+        change = [['1',label,'分类：']]
+        with self.assertRaisesRegex(ValueError,'High'):
+            self.finish(medium=[1],labels=change)
+        for before,after in [('Other:','其他：'),(label,'新数字3：'),('金额','其他')]:
+            with self.assertRaises(ValueError):
+                self.finish(high=[1],labels=[['1',before,after]])
+        _,archive,_,record = self.finish(high=[1],labels=change)
+        row = archive['one']
+        self.assertEqual(record['translatedLabels'],change)
+        self.assertEqual(row['bodyBlocks'],row['aihotPage']['sections'][0]['blocks'])
+        self.assertNotIn(label,str(row['bodyBlocks']))
+        self.assertIn(label,str(row['originalBodyBlocks']))
+        self.assertIn('本站补译小标题',row['translationByline'])
+        self.assertEqual(row['bodyBlocks'][0]['items'][0],'分类：说明')
+        self.assertIn(label,str(self.archive['one']['bodyBlocks']))
