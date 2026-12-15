@@ -710,7 +710,8 @@ def in_window(item: dict, earliest: datetime, cutoff: datetime) -> bool:
     return earliest.date() <= stamp.date() <= cutoff.date()
 
 
-def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[list[dict], dict]:
+def fetch_source(source: dict, earliest: datetime, cutoff: datetime, *,
+                 only_urls: set[str] | None = None) -> tuple[list[dict], dict]:
     state = {k: source[k] for k in ("id", "name", "section", "url")}
     try:
         kind = source["kind"]
@@ -721,9 +722,10 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
             try:
                 if kind == "aihot_daily":
                     state["digestOmissions"] = []
-                    rows = collect(source, earliest, cutoff, cache, audit=state["digestOmissions"])
+                    rows = collect(source, earliest, cutoff, cache, audit=state["digestOmissions"],only_urls=only_urls)
                 else:
-                    rows = discovery(source, earliest, cutoff, cache, http_get, PageMarkup, parse_datetime)
+                    rows = discovery(source, earliest, cutoff, cache, http_get, PageMarkup, parse_datetime,
+                                     only_urls=only_urls)
             finally:
                 cache.save()
             inspected = len(rows)
@@ -733,7 +735,8 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
         else:
             raw = http_get(source["url"], ua_mode=source.get("userAgent", "web"), timeout=10)
             if kind == "kimi_news":
-                rows = kimi_news(source, raw, earliest, cutoff, http_get, PageMarkup, parse_datetime)
+                rows = kimi_news(source, raw, earliest, cutoff, http_get, PageMarkup, parse_datetime,
+                                 only_urls=only_urls)
                 inspected = len(rows)
             elif kind in ("model_notes", "sec_filings", "listed_filings"):
                 parser = {"model_notes": model_notes, "sec_filings": sec_filings, "listed_filings": listed_filings}[kind]
@@ -751,6 +754,8 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime) -> tuple[li
             else:
                 rows, inspected = read_html_source(source, raw, earliest)
 
+        if only_urls is not None:
+            rows = [row for row in rows if row.get('url') in only_urls]
         if source.get("focus") == "models":
             rows = [r for r in rows if MODEL.search(r["title"])]
         items = [r for r in rows if in_window(r, earliest, cutoff)]

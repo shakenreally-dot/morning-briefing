@@ -711,6 +711,10 @@ class FeaturePublicationTest(unittest.TestCase):
         confirmed = collect_daily(source, start, cutoff, Archived(), lookup=lambda _: (cutoff, True, "已读取到原文"))
         self.assertTrue(confirmed[0]["exact_time"])
         self.assertEqual(confirmed[0]["curation"]["dateBasis"], "publisher")
+        with self.subTest('only re-open selected AIHOT originals'):
+            rows = collect_daily(source, start, cutoff, Archived(), only_urls={'https://other.test/news'},
+                                 lookup=lambda url:self.fail('unexpected lookup '+url))
+            self.assertEqual(rows,[])
 
 
 class PublishedHistoryTest(unittest.TestCase):

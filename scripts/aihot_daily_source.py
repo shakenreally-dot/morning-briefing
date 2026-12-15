@@ -54,7 +54,7 @@ def edition_cutoff(planned, report, now):
     return max(planned, generated).astimezone(BEIJING)
 
 
-def collect(source, earliest, cutoff, cache, *, audit=None, lookup=publisher_details):
+def collect(source, earliest, cutoff, cache, *, audit=None, lookup=publisher_details, only_urls=None):
     report = dated_report(cache, cutoff.astimezone(BEIJING).date())
     if not report:
         raise ValueError("当日 AIHOT 日报尚未就绪")
@@ -73,6 +73,8 @@ def collect(source, earliest, cutoff, cache, *, audit=None, lookup=publisher_det
         for item in maps(section.get("items")):
             selected = items.get(item.get("id"), {})
             original = hyperlink((item.get("links") or {}).get("original"))
+            if only_urls is not None and original not in only_urls:
+                continue
             target = _aihot_url(item)
             title = plain(item.get("title"))
             text = plain(item.get("summary") or selected.get("summary"))

@@ -14,6 +14,7 @@ from daily_pipeline import (
 )
 from event_editor import match_story, merge_stories
 from news_desk import confirm_release_times, evidence_timeline, judgment
+import intraday_packet
 
 
 def read_json(path, default=None):
@@ -407,19 +408,30 @@ def in_intraday_window(item, first, end):
     return True
 
 
-def collect(first, end, seen):
+def collect(first, end, seen, *, focus=None):
     catalogs = [s for s in read_json(CONFIG_PATH) if s.get("topic") != "研报" and not s.get("researchKind")]
+    if focus is not None:
+        channels = {row['channel'] for row in focus.values()}
+        catalogs = [s for s in catalogs if s['id'] in channels]
+        if len(catalogs) != len(channels):
+            raise ValueError('待复核来源不在现有盘中栏目中')
     def request(s):
-        return fetch_source({**s, "maxPerIssue": max(24, s.get("maxPerIssue", 0))}, first, end)
+        spec = {**s, "maxPerIssue": max(24, s.get("maxPerIssue", 0))}
+        if focus is not None:
+            wanted = {url for url,row in focus.items() if row['channel']==s['id']}
+            return fetch_source(spec, first, end, only_urls=wanted)
+        return fetch_source(spec, first, end)
     with ThreadPoolExecutor(max_workers=8) as pool:
         fetched = list(pool.map(request, catalogs))
     if not any(status["status"] == "正常" for _, status in fetched):
         raise RuntimeError("日间巡查未成功读取任何信源")
     by_url = {}
-    for articles, _ in fetched:
+    for spec,(articles, _) in zip(catalogs,fetched):
         for item in articles:
+            if focus is not None and focus.get(item['url'],{}).get('channel') != spec['id']:
+                continue
             if item["url"] not in seen and item["topic"] != "研报":
-                by_url.setdefault(item["url"], item)
+                by_url.setdefault(item["url"], dict(item, _deskChannel=spec['id']))
     with ThreadPoolExecutor(max_workers=8) as pool:
         detailed = list(pool.map(fetch_article_detail, by_url.values()))
     confirmed, _ = confirm_release_times(detailed, end)
@@ -447,7 +459,12 @@ def cloud_decisions(votes, batch, known, day):
     return decisions
 
 
-def scan(now, cache_path, *, export_path=None, cloud_votes=None):
+def review_evidence(candidates):
+    return [dict(_evidence(item,i),url=item['url'],channel=item.get('_deskChannel') or item.get('source_id'),
+                 clockUrl=(item.get('timestampSource') or {}).get('url')) for i,item in enumerate(candidates)]
+
+
+def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=None, batch_id=None):
     day = now.date().isoformat()
     morning_path = PUBLIC_DATA / "issues" / (day + ".json")
     raw = read_json(morning_path)
@@ -473,12 +490,26 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
     # assigned trading day for cloud review and exclude previously cited URLs.
     first = (datetime.combine(now.date(),time.min,SHANGHAI)-timedelta(microseconds=1)
              if cloud_round else cutoff)
-    candidates = collect(first, end, known_urls | checked)
+    known_records = [_known_record(s) for s in prior + morning + feed["events"] if s.get("section") != "A3"]
+    if cloud_votes is not None and not set(cloud_votes).difference(known_urls, checked):
+        print('没有尚待复核的网址，跳过重复巡查')
+        return
+    if from_export is not None:
+        if cloud_votes is None or export_path is not None:
+            raise ValueError('指定导出材料需要同批复核结果')
+        expected = intraday_packet.plan(intraday_packet.load(from_export),batch_id,now,known_records,
+                                        set(cloud_votes).difference(known_urls,checked))
+        fresh = collect(first,end,known_urls | checked,focus=expected)
+        intraday_packet.verify(expected,review_evidence(fresh))
+        # A corroborating report can establish publication time without being
+        # selected for publication. Preserve the originally reviewed order.
+        by_url = {item['url']:item for item in fresh}
+        candidates = [by_url[url] for url in expected if url in cloud_votes]
+    else:
+        candidates = collect(first, end, known_urls | checked)
     if export_path is not None:
-        save_json(export_path, {"asOf": now.isoformat(), "firstInstructions": SYSTEM, "reviewInstructions": REVIEW_SYSTEM,
-                                "known": [_known_record(s) for s in prior + morning + feed["events"] if s.get("section") != "A3"],
-                                "candidates": [dict(_evidence(item, i), url=item["url"]) for i, item in enumerate(candidates)]})
-        print(f"已导出 {len(candidates)} 条待核候选")
+        listing = intraday_packet.write(export_path,now,known_records,review_evidence(candidates),SYSTEM,REVIEW_SYSTEM)
+        print(f"已导出 {len(candidates)} 条待核候选，初筛请读 {listing}")
         return
     if cloud_votes is not None:
         absent = set(cloud_votes) - {item["url"] for item in candidates} - known_urls - checked
@@ -504,6 +535,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
     if reviewed and cloud_votes is None and not config and len(reviewed) == len(candidates):
         raise RuntimeError("日间采编需要已配置的云端模型；本次保持上次已发布的数据")
     candidates = reviewed if config or cloud_votes is not None else []
+    completed = False
     try:
         for start in range(0, len(candidates), 6):
             batch = candidates[start:start + 6]
@@ -515,6 +547,8 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
                 row = decisions[i]
                 relation = row.get("relation")
                 if relation == "pending":
+                    if from_export is not None:
+                        raise ValueError(f"所选盘中稿尚未通过两轮证据复核 {item['url']}")
                     continue
                 if relation == "skip":
                     if _body_available(item):
@@ -539,9 +573,13 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None):
                 target = feeds.get(previous.get("issueDate"), feed) if previous and relation == "same" else feed
                 integrate(target, morning, story, relation, previous, major=row.get("major") is True)
                 checked.add(item["url"])
+        completed = True
     finally:
-        save_changed_feeds(PUBLIC_DATA, feeds, old, added_at)
-        save_json(cache_path, {"reviewVersion": 2, day: sorted(checked)})
+        # Preserve the legacy local editor's partial checkpoints. A failed
+        # cloud review must not mark earlier entries in its batch as published.
+        if completed or cloud_votes is None:
+            save_changed_feeds(PUBLIC_DATA, feeds, old, added_at)
+            save_json(cache_path, {"reviewVersion": 2, day: sorted(checked)})
     print(f"{day} 核查 {len(candidates)} 篇候选，截至本次有 {len(feed['events'])} 条日间进展")
 
 
@@ -549,10 +587,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--as-of", help="ISO timestamp with time zone, for a delayed cloud trigger")
     parser.add_argument("--cache", type=Path, default=Path("logs/intraday-seen.json"))
+    parser.add_argument("--from-export", type=Path, help="复查原导出中的选稿与时间依据，须提供同批 --review")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--export-review", type=Path, help="导出只读巡查材料给云端 GPT 编辑")
     mode.add_argument("--review", type=Path, help="重查实际来源并导入同一时点的云端初审及复核结果")
     args = parser.parse_args()
+    if args.from_export and not args.review:
+        parser.error('--from-export 须配合 --review')
     load_dotenv()
     moment = datetime.fromisoformat(args.as_of.replace("Z", "+00:00")) if args.as_of else datetime.now(SHANGHAI)
     if moment.tzinfo is None:
@@ -565,4 +606,5 @@ if __name__ == "__main__":
         if datetime.fromisoformat(packet["asOf"].replace("Z", "+00:00")) != moment:
             parser.error("云端复核稿与本次巡查时点不一致")
         votes = packet["votes"]
-    scan(moment.astimezone(SHANGHAI), args.cache, export_path=args.export_review, cloud_votes=votes)
+    scan(moment.astimezone(SHANGHAI), args.cache, export_path=args.export_review, cloud_votes=votes,
+         from_export=args.from_export,batch_id=packet.get('batch') if args.from_export else None)
