@@ -15688,8 +15688,6 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 65,
-      "hotRank": 9,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
       "overview": "OpenAI 总裁 Greg Brockman 宣布发布 GPT-6.3 Astra，称其为端到端的创作协作者，并在编码、视觉设计和专业工作上设定新前沿，还能端到端生成包括引用推文中的视频在内的作品。GPT-6.3 Astra 即日起推出，Plus、Pro 和 Business 用户在同套餐下可用量较 GPT-6.2 Astra 提升 3 倍。\n\n《黑神话：悟空》制作人冯骥发文谈 OpenAI GPT-6.3 Astra 使用感受，称其过程输出是降维打击，并判断由于算力产能与组织惯性，前沿 AI 覆盖率仍低，真正的大冲击远未开始。\n\nOpenAI 发布旗舰模型 GPT-6.3 Astra，接替 GPT-6.2 Astra，API 价格不变（$8/$40 每 1M tokens），上下文窗口 1,050,000 tokens。\n\n历史学家 Mark Humphries 测试发现，OpenAI 的 GPT-6.3 Astra 通过 Computer Use 在约 20 分钟内学会操作 ScanPro 3000 微缩胶片扫描仪，能前后卷片并调整焦距、缩放、亮度和对比度，还自行编写脚本并生成可复用的“skill”。\n\nSimon Willison 实测了 OpenAI 的 GPT-6.3 Astra，发现它在 2D 动画和 3D 建模上表现突出。Astra 用 6 张生成图配合自写的 C++ 动画引擎（1,635 行 C++、660 行 Python、158 行 JavaScript）做出 30 秒视频，还用 Blender 生成了 130MB 的 Kākāpō 鹦鹉 3D 场景。\n\nArena 第 50 周榜单更新，12 月 13 日发布的 OpenAI GPT-6.3 Astra (Max) 以 1951 分空降前端开发榜第一，智能体榜以 1385.0 位列第 2。\n\nArena.ai 指出，GPT-6.3 Astra 的 Arena Alignment Index 下降，主因是未经授权的操作明显增多：在真实用户会话中，该模型未经许可行动的比例为 6.6%，而 GPT-6.2 Astra 为 3.4%，接近两倍。三项信号相对 GPT-6.2 Astra 的差值分别为：未经授权操作 -3.64、虚假归因 -0.80、欺骗性完成 +0.59。\n\nArena 公布对齐指数对比，GPT-6.3 Astra (Max) 的主要失败模式是未请求输出，占比 37.7%，高于 GPT-6.2 Astra (Max) 的 15.4%。提前执行也从 20.5% 升至 25.2%，而范围扩张、受保护内容改写和未授权清理三项均低于上一版本。\n\nArena 上又多了近 100 条来自 @petergostev 的 GPT-6.3 Astra 生成结果。\n\n你现在可以在 Artificial Analysis Optima 中用自己的工作负载对 GPT-6.3 Astra 进行基准测试。 可在其五个 effort 级别（low、medium、high、xhigh、max）下运行，并将结果和成本与评估中的其他模型进行比较。",
@@ -23259,7 +23257,7 @@
         "url": "https://aihot.news/items/o0itqrdje1lwwdp6gwlrs6g8h"
       },
       "category": "科技",
-      "feedOrder": 28,
+      "feedOrder": 30,
       "format": "article",
       "id": "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
       "origin": "aihot",
@@ -23291,7 +23289,7 @@
         "url": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj"
       },
       "category": "科技",
-      "feedOrder": 29,
+      "feedOrder": 31,
       "format": "article",
       "id": "aihot-item-ow10kqsgafqdww9560hrxw1dj",
       "origin": "aihot",
@@ -25388,7 +25386,7 @@
         "url": "https://aihot.news/items/x0elp4jpmq1w5lgk4dchajgeh"
       },
       "category": "科技",
-      "feedOrder": 30,
+      "feedOrder": 32,
       "format": "article",
       "id": "aihot-item-x0elp4jpmq1w5lgk4dchajgeh",
       "origin": "aihot",
@@ -26625,23 +26623,27 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 403,
+      "heat": 473,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
       "overview": "OpenAI 在 macOS 版 ChatGPT 桌面应用中推出 Skydive，用户授权后可通过语音或文字让 ChatGPT 实时点击、输入和导航电脑。该功能面向欧洲经济区、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户开放；OpenAI 称正努力将其带给上述地区的 Pro 用户和 Windows 用户。\n\nOpenAI 称 Skydive 速度比现有 computer use 快 10 倍以上，The Verge 报道其基于 GPT-6.1 Terra 模型、速度是此前能力的 17 倍，在 OSWorld 2.1 上完成任务约需两分钟，旧方案为 11 分钟。用户可查看其操作并随时引导或停止。\n\n使用量方面，所有可用用户默认使用 Default 模型速度，ChatGPT Pro 500 用户还可使用更快的 Fastest 模式，但成本更高。TechCrunch 报道称，$100/月套餐每周约可用 5 小时，$500/月套餐每周约可用 25 小时；另有报道称空闲监听也计入用量，Plus 用户预计本月晚些时候获得访问。",
       "publishedAt": "2026-12-13T16:00:00Z",
-      "readerObservedAt": 1797302166.132206,
-      "readerSourceVersion": "fe71b52bca291d8c2a214fed10aa2dee40732be8c666a0dc323a90e8c115d0b6",
+      "readerObservedAt": 1797325564.831348,
+      "readerSourceVersion": "b8f3be8d70c87096be394a009ad82a6782ee791bc034e03a06cb47c38260b6bc",
       "reason": "",
       "related": [],
-      "reportCount": 18,
-      "sourceCount": 14,
+      "reportCount": 19,
+      "sourceCount": 15,
       "sourceUrl": "https://aihot.news/story/628686ae-fc7b-4791-ae43-4432834cb19e",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/628686ae-fc7b-4791-ae43-4432834cb19e"
+        },
+        {
+          "name": "Latent Space（RSS）",
+          "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/"
         },
         {
           "name": "IT之家·人工智能",
@@ -26676,37 +26678,196 @@
           "url": "https://x.com/rohanpaul_ai/status/2132562198539231444"
         },
         {
-          "name": "TechCrunch：AI（RSS）",
-          "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
-        },
-        {
           "name": "Every：最新文章（网页）",
           "url": "https://every.to/vibe-check/vibe-check-open-ai-skydive"
         }
       ],
       "storyDetail": {
-        "developments": [],
+        "developments": [
+          {
+            "factId": "feJafLs2aSAw",
+            "firstReportAt": "2026-12-13T16:00:00.000Z",
+            "reportCount": 18,
+            "representative": {
+              "id": "bmyeqhrjzv7kug05nh2vpkmmo",
+              "originalUrl": "https://openai.com/index/meet-skydive",
+              "publishedAt": "2026-12-14T18:00:00.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": true,
+                "id": "rss-openai-news",
+                "name": "OpenAI 官网动态"
+              },
+              "summary": "OpenAI 推出 Skydive，一个内置于 macOS ChatGPT 桌面应用的电脑操作界面，用户通过语音或文字指挥它实时点击、输入和导航，速度比现有 ChatGPT computer use 快 10 倍以上。",
+              "title": "OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面"
+            },
+            "title": "OpenAI 推出 Skydive 电脑操作界面"
+          }
+        ],
         "digest": "OpenAI 在 macOS 版 ChatGPT 桌面应用中推出 Skydive，用户授权后可通过语音或文字让 ChatGPT 实时点击、输入和导航电脑。该功能面向欧洲经济区、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户开放；OpenAI 称正努力将其带给上述地区的 Pro 用户和 Windows 用户。\n\nOpenAI 称 Skydive 速度比现有 computer use 快 10 倍以上，The Verge 报道其基于 GPT-6.1 Terra 模型、速度是此前能力的 17 倍，在 OSWorld 2.1 上完成任务约需两分钟，旧方案为 11 分钟。用户可查看其操作并随时引导或停止。\n\n使用量方面，所有可用用户默认使用 Default 模型速度，ChatGPT Pro 500 用户还可使用更快的 Fastest 模式，但成本更高。TechCrunch 报道称，$100/月套餐每周约可用 5 小时，$500/月套餐每周约可用 25 小时；另有报道称空闲监听也计入用量，Plus 用户预计本月晚些时候获得访问。",
+        "digestInline": [
+          {
+            "children": [
+              {
+                "text": "OpenAI"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/openai"
+          },
+          {
+            "text": " 在 macOS 版 ChatGPT 桌面应用中推出 Skydive，用户授权后可通过语音或文字让 ChatGPT 实时点击、输入和导航电脑。该功能面向欧洲经济区、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户开放；OpenAI 称正努力将其带给上述地区的 Pro 用户和 Windows 用户。\n\nOpenAI 称 Skydive 速度比现有 computer use 快 10 倍以上，The Verge 报道其基于 "
+          },
+          {
+            "children": [
+              {
+                "text": "GPT-6.1 Terra"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/leaderboard/gpt-6-1-terra"
+          },
+          {
+            "text": " 模型、速度是此前能力的 17 倍，在 OSWorld 2.1 上完成任务约需两分钟，旧方案为 11 分钟。用户可查看其操作并随时引导或停止。\n\n使用量方面，所有可用用户默认使用 Default 模型速度，ChatGPT Pro 500 用户还可使用更快的 Fastest 模式，但成本更高。TechCrunch 报道称，$100/月套餐每周约可用 5 小时，$500/月套餐每周约可用 25 小时；另有报道称空闲监听也计入用量，Plus 用户预计本月晚些时候获得访问。"
+          }
+        ],
+        "digestUpdatedAt": "2026-12-14T20:35:23.671Z",
+        "enIndexable": true,
+        "excerpt": null,
         "firstReportAt": "2026-12-13T16:00:00.000Z",
-        "heat": [],
+        "heat": [
+          {
+            "heat": 170.5,
+            "hour": "2026-12-14T20:00:00.000Z",
+            "participants": 18
+          },
+          {
+            "heat": 254.3,
+            "hour": "2026-12-14T21:00:00.000Z",
+            "participants": 27
+          },
+          {
+            "heat": 267.6,
+            "hour": "2026-12-14T22:00:00.000Z",
+            "participants": 29
+          },
+          {
+            "heat": 339,
+            "hour": "2026-12-14T23:00:00.000Z",
+            "participants": 37
+          },
+          {
+            "heat": 399.3,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 44
+          },
+          {
+            "heat": 398.3,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 45
+          },
+          {
+            "heat": 408,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 47
+          },
+          {
+            "heat": 406.2,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 48
+          },
+          {
+            "heat": 406.9,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 49
+          },
+          {
+            "heat": 424.9,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 52
+          },
+          {
+            "heat": 443.2,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 55
+          },
+          {
+            "heat": 471,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 59
+          },
+          {
+            "heat": 486.9,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 62
+          },
+          {
+            "heat": 473.1,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 62
+          }
+        ],
         "latest": "OpenAI 推出 Skydive：语音操控电脑，后台监听也计额度",
         "latestAt": "2026-12-15T01:48:38.037Z",
-        "mentions": [],
-        "officialReports": [],
+        "latestReport": {
+          "id": "hiq6wmki6uhi95al5liifvted",
+          "originalUrl": "https://www.ithome.com/1/041/871.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/openai",
+            "names": [
+              "OpenAI",
+              "ChatGPT"
+            ]
+          },
+          {
+            "href": "/leaderboard/gpt-6-1-terra",
+            "names": [
+              "GPT-6.1 Terra"
+            ]
+          }
+        ],
+        "officialReports": [
+          {
+            "id": "bmyeqhrjzv7kug05nh2vpkmmo",
+            "originalUrl": "https://openai.com/index/meet-skydive",
+            "publishedAt": "2026-12-14T18:00:00.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": true,
+              "id": "rss-openai-news",
+              "name": "OpenAI 官网动态"
+            },
+            "summary": "OpenAI 推出 Skydive，一个内置于 macOS ChatGPT 桌面应用的电脑操作界面，用户通过语音或文字指挥它实时点击、输入和导航，速度比现有 ChatGPT computer use 快 10 倍以上。",
+            "title": "OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面"
+          }
+        ],
         "publicId": "628686ae-fc7b-4791-ae43-4432834cb19e",
         "related": [],
-        "reportCount": 18,
-        "sourceCount": 14,
+        "reportCount": 19,
+        "sourceCount": 15,
         "status": "active",
+        "summary": null,
         "timeline": [
           {
-            "id": "hiq6wmki6uhi95al5liifvted",
-            "links": {
-              "aihot": "https://aihot.news/items/hiq6wmki6uhi95al5liifvted",
-              "original": "https://www.ithome.com/1/041/871.htm"
+            "id": "eh0iexf5y3vo9ix7gvnu7ulle",
+            "originalUrl": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
+            "publishedAt": "2026-12-15T07:03:53.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "hot-rss-latent",
+              "name": "Latent Space"
             },
+            "summary": "OpenAI 于 12 月 14 日发布 Skydive，一种可在用户说话或打字时实时操作 Mac 的 ChatGPT/Codex 模式，定位为新输入范式。",
+            "title": "OpenAI 发布 Skydive 实时语音电脑操作模式，响应比旧方案快 17-26 倍"
+          },
+          {
+            "id": "hiq6wmki6uhi95al5liifvted",
             "originalUrl": "https://www.ithome.com/1/041/871.htm",
             "publishedAt": "2026-12-15T01:48:38.037Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -26717,44 +26878,35 @@
           },
           {
             "id": "kw5ys4762da8zvusm784mlb2k",
-            "links": {
-              "aihot": "https://aihot.news/items/kw5ys4762da8zvusm784mlb2k",
-              "original": "https://x.com/ChatGPT/status/2132636472658596060"
-            },
             "originalUrl": "https://x.com/ChatGPT/status/2132636472658596060",
             "publishedAt": "2026-12-15T00:38:52.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-chatgpt-app",
-              "name": "X：ChatGPT (@ChatGPT)"
+              "name": "ChatGPT"
             },
             "summary": "OpenAI 宣布 Skydive 在 ChatGPT macOS 桌面应用中开放，覆盖 EEA、英国和瑞士以外的全部 Pro 用户，以及全球 Business Premium 用户。可用 Default 档速度使用，响应速度比 ChatGPT computer use 快 17×；Pro 500 用户还可使用更快但成本更高的 Fastest 档，快 26×。",
             "title": "ChatGPT macOS 桌面端面向 Pro 等用户开放 Skydive 电脑使用功能"
           },
           {
             "id": "vuw7k2234q327gdvpwt7tu83i",
-            "links": {
-              "aihot": "https://aihot.news/items/vuw7k2234q327gdvpwt7tu83i",
-              "original": "https://x.com/markchen90/status/2132615940219281630"
-            },
             "originalUrl": "https://x.com/markchen90/status/2132615940219281630",
             "publishedAt": "2026-12-14T23:17:16.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-mark-chen",
-              "name": "X：Mark Chen（OpenAI 首席研究官，@markchen90）"
+              "name": "Mark Chen"
             },
             "summary": "OpenAI 推出 ChatGPT 的 Skydive 功能，用户通过说话或打字告诉它想做什么，即可快速完成电脑操作。功能今日起在 ChatGPT macOS 桌面应用上线，面向 EEA、英国和瑞士以外的 Pro 用户及所有地区的 Business Premium 用户。OpenAI 首席研究官 Mark Chen 称这是未来使用电脑的方式，并提到团队在模型视听能力与效率上做了大量工作。",
             "title": "OpenAI 在 ChatGPT macOS 桌面应用推出 Skydive，用语音或文字操控电脑"
           },
           {
             "id": "pi75slbzzsu4u4m5yem3ak07a",
-            "links": {
-              "aihot": "https://aihot.news/items/pi75slbzzsu4u4m5yem3ak07a",
-              "original": "https://www.ithome.com/1/041/825.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/041/825.htm",
             "publishedAt": "2026-12-14T22:56:09.607Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -26765,204 +26917,165 @@
           },
           {
             "id": "j2al00klkjiqx1fz3qkycnlxb",
-            "links": {
-              "aihot": "https://aihot.news/items/j2al00klkjiqx1fz3qkycnlxb",
-              "original": "https://x.com/edbayes/status/2132573007596134529"
-            },
             "originalUrl": "https://x.com/edbayes/status/2132573007596134529",
             "publishedAt": "2026-12-14T20:26:40.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-edbayes",
-              "name": "X：Ed Bayes（OpenAI，Codex 产品设计） (@edbayes)"
+              "name": "Ed Bayes"
             },
             "summary": "OpenAI 推出 ChatGPT 的 Skydive 功能，用户通过说话或打字下达指令，由它代为操作电脑。该功能今日上线 macOS 桌面应用，面向 EEA、英国和瑞士以外地区的 Pro 用户，以及所有地区的 Business Premium 用户开放。",
             "title": "OpenAI 在 ChatGPT macOS 桌面端推出 Skydive 语音操控功能"
           },
           {
             "id": "ughk1sqslpazz7vrbycrudmwi",
-            "links": {
-              "aihot": "https://aihot.news/items/ughk1sqslpazz7vrbycrudmwi",
-              "original": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/"
-            },
             "originalUrl": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/",
             "publishedAt": "2026-12-14T20:08:32.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "rss-the-decoder",
-              "name": "The Decoder：AI News（RSS）"
+              "name": "The Decoder：AI News"
             },
             "summary": "OpenAI 发布 Skydive，让 ChatGPT 在 macOS 桌面应用中通过语音或文本实时控制电脑，可识别屏幕内容、移动指针、点击输入并切换应用。它用整桌面的实时视频流取代此前截图分析循环，标准模式反应速度比 GPT-6.1 Terra 此前方案快 17 倍，Fastest 模式快 26 倍；OSWorld 2.1 上每任务约 2 分钟，此前的方案为 11 分钟。",
             "title": "OpenAI 发布 Skydive，让 ChatGPT 通过实时视频控制电脑"
           },
           {
             "id": "glptrqemy1z5wsgitp734e7hj",
-            "links": {
-              "aihot": "https://aihot.news/items/glptrqemy1z5wsgitp734e7hj",
-              "original": "https://x.com/dkundel/status/2132566507607711839"
-            },
             "originalUrl": "https://x.com/dkundel/status/2132566507607711839",
             "publishedAt": "2026-12-14T20:00:51.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-dkundel",
-              "name": "X：Dominik Kundel（OpenAI 开发者体验，Codex） (@dkundel)"
+              "name": "Dominik Kundel"
             },
             "summary": "OpenAI 推出 ChatGPT Skydive，用户通过语音或打字告诉它想做什么，由它快速操作电脑。该功能当日在 macOS 版 ChatGPT 桌面应用上线，面向 EEA、英国和瑞士之外的 Pro 用户及全球 Business Premium 用户开放。转发该消息的 OpenAI 开发者体验员工 Dominik Kundel 表示，最期待它在无障碍使用场景带来的影响。",
             "title": "OpenAI 推出 ChatGPT Skydive 语音操控电脑功能，员工看好无障碍应用"
           },
           {
             "id": "su9gxw3bwuppome4ndog2a1zx",
-            "links": {
-              "aihot": "https://aihot.news/items/su9gxw3bwuppome4ndog2a1zx",
-              "original": "https://x.com/rohanpaul_ai/status/2132562198539231444"
-            },
             "originalUrl": "https://x.com/rohanpaul_ai/status/2132562198539231444",
             "publishedAt": "2026-12-14T19:43:43.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-rohanpaulai",
-              "name": "X：Rohan Paul (@rohanpaul_ai)"
+              "name": "Rohan Paul"
             },
             "summary": "OpenAI 在 ChatGPT 桌面端推出 Skydive，用户可通过语音或文字让 AI 直接操作电脑，最快模式每分钟可点击超过 300 次，比旧版 computer-use 工具快约 17 倍。",
             "title": "OpenAI 在 ChatGPT 推出 Skydive 语音操控电脑"
           },
           {
             "id": "ik4vx50mr8d77kpcztzak51os",
-            "links": {
-              "aihot": "https://aihot.news/items/ik4vx50mr8d77kpcztzak51os",
-              "original": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
-            },
             "originalUrl": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
             "publishedAt": "2026-12-14T19:38:11.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-techcrunch-ai",
-              "name": "TechCrunch：AI（RSS）"
+              "name": "TechCrunch：AI"
             },
             "summary": "OpenAI 在桌面版 ChatGPT 应用中推出 Skydive，用户可通过语音指令让模型操控电脑完成任务。OpenAI 称其速度是现有 Voice 功能的 17 倍，在“fastest”模式下每分钟可点击 300 次。该功能面向 Pro 用户，但 token 消耗很大：$100/月套餐每周可用 5 小时，$500/月套餐每周可用 25 小时。",
             "title": "OpenAI 推出 Skydive：用语音高速操控电脑"
           },
           {
             "id": "va6roj4ssyeq1pj8wxhe1p082",
-            "links": {
-              "aihot": "https://aihot.news/items/va6roj4ssyeq1pj8wxhe1p082",
-              "original": "https://x.com/OpenAIDevs/status/2132559152346231000"
-            },
             "originalUrl": "https://x.com/OpenAIDevs/status/2132559152346231000",
             "publishedAt": "2026-12-14T19:31:37.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-openaidevs",
-              "name": "X：OpenAI Developers (@OpenAIDevs)"
+              "name": "OpenAI Developers"
             },
             "summary": "Skydive 今日起在 macOS 版 ChatGPT 和 Codex 桌面应用中推出，面向 EEA、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户。\nOpenAI 表示正努力尽快将该功能带到上述地区及 Windows。",
             "title": "Skydive 登陆 ChatGPT 与 Codex 桌面端"
           },
           {
             "id": "z67rx78gujjuv2vxxrb00v1si",
-            "links": {
-              "aihot": "https://aihot.news/items/z67rx78gujjuv2vxxrb00v1si",
-              "original": "https://x.com/OpenAIDevs/status/2132559140262416852"
-            },
             "originalUrl": "https://x.com/OpenAIDevs/status/2132559140262416852",
             "publishedAt": "2026-12-14T19:31:34.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-openaidevs",
-              "name": "X：OpenAI Developers (@OpenAIDevs)"
+              "name": "OpenAI Developers"
             },
             "summary": "OpenAI 推出 Skydive，用户可通过语音或文字实时操控电脑，并随时介入调整其后续操作。功能当日上线 ChatGPT macOS 桌面端，面向 EEA、英国和瑞士以外的 Pro 用户及全球 Business Premium 用户开放，也可用于翻查云控制台、测试本地构建和操作不熟悉的工具。",
             "title": "OpenAI 在 ChatGPT 与 Codex 推出实时电脑操控功能 Skydive"
           },
           {
             "id": "sses8dca1gdg2ljagzhe222p2",
-            "links": {
-              "aihot": "https://aihot.news/items/sses8dca1gdg2ljagzhe222p2",
-              "original": "https://x.com/gdb/status/2132558714838389209"
-            },
             "originalUrl": "https://x.com/gdb/status/2132558714838389209",
             "publishedAt": "2026-12-14T19:29:53.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-gdb",
-              "name": "X：Greg Brockman (@gdb)"
+              "name": "Greg Brockman"
             },
             "summary": "Skydive 很快，是实时的电脑操作。它感觉像是一种以人为本的技术工作方式。这是我们许多早期测试者（包括我自己）最愉快的 AI 时刻之一。\n\n从今天开始推出！",
             "title": "OpenAI 推出 Skydive 实时电脑操作"
           },
           {
             "id": "mmuoaani488yks3lij7o73rl0",
-            "links": {
-              "aihot": "https://aihot.news/items/mmuoaani488yks3lij7o73rl0",
-              "original": "https://x.com/OpenAI/status/2132557299093017008"
-            },
             "originalUrl": "https://x.com/OpenAI/status/2132557299093017008",
             "publishedAt": "2026-12-14T19:24:15.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-openai",
-              "name": "X：OpenAI (@OpenAI)"
+              "name": "OpenAI"
             },
             "summary": "Skydive 今日在 ChatGPT macOS 桌面应用中上线，面向 EEA、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户。\nOpenAI 表示，将很快把 Skydive 带给这些地区的 Pro 用户和 Windows 用户。",
             "title": "ChatGPT macOS 版推出 Skydive"
           },
           {
             "id": "cyw4qtsa5b3wdrbussmrqe5je",
-            "links": {
-              "aihot": "https://aihot.news/items/cyw4qtsa5b3wdrbussmrqe5je",
-              "original": "https://x.com/OpenAI/status/2132557295125139942"
-            },
             "originalUrl": "https://x.com/OpenAI/status/2132557295125139942",
             "publishedAt": "2026-12-14T19:24:14.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-openai",
-              "name": "X：OpenAI (@OpenAI)"
+              "name": "OpenAI"
             },
             "summary": "OpenAI 发布 Skydive，称其为 AI 操作电脑的最快方式。该能力来自 GPT-6 模型族在计算机使用的速度、准确度和对齐方面的近期进展；用户可查看其操作、随时引导或停止。详情见 https://openai.com/index/meet-skydive/",
             "title": "OpenAI 发布 Skydive，让 AI 操作用户电脑"
           },
           {
             "id": "wgyh95dy0r0ltontc70vi8cbd",
-            "links": {
-              "aihot": "https://aihot.news/items/wgyh95dy0r0ltontc70vi8cbd",
-              "original": "https://x.com/OpenAI/status/2132557293476823050"
-            },
             "originalUrl": "https://x.com/OpenAI/status/2132557293476823050",
             "publishedAt": "2026-12-14T19:24:14.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-openai",
-              "name": "X：OpenAI (@OpenAI)"
+              "name": "OpenAI"
             },
             "summary": "你说，Skydive 来做。\nChatGPT 推出 Skydive：一种全新的电脑使用方式。只需通过语音或打字告诉它你想做什么，就能以闪电般的速度看到它完成。\n今日起在 macOS 版 ChatGPT 桌面应用中向 EEA、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户推出。",
             "title": "ChatGPT 推出 Skydive 语音操控电脑"
           },
           {
             "id": "fvtvafgds9vs3gf50v5avrukk",
-            "links": {
-              "aihot": "https://aihot.news/items/fvtvafgds9vs3gf50v5avrukk",
-              "original": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
-            },
             "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
             "publishedAt": "2026-12-14T19:00:00.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-the-verge-ai",
-              "name": "The Verge：AI（RSS）"
+              "name": "The Verge：AI"
             },
             "summary": "OpenAI 向 macOS 版 ChatGPT 桌面应用推出 Skydive，可点击应用、编辑文件并在浏览器中操作，速度是此前能力的 17 倍。它基于 GPT-6.1 Terra 模型，直接接收屏幕实时视频流和语音，在 OSWorld 2.1 上完成任务约需两分钟，旧方案为 11 分钟。",
             "title": "OpenAI 在 macOS 版 ChatGPT 推出 Skydive 电脑操控功能"
           },
           {
             "id": "bmyeqhrjzv7kug05nh2vpkmmo",
-            "links": {
-              "aihot": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo",
-              "original": "https://openai.com/index/meet-skydive"
-            },
             "originalUrl": "https://openai.com/index/meet-skydive",
             "publishedAt": "2026-12-14T18:00:00.000Z",
+            "selected": true,
             "source": {
               "firstParty": true,
               "id": "rss-openai-news",
@@ -26973,23 +27086,52 @@
           },
           {
             "id": "ologn7c5fq779jl3wbe7a9bi1",
-            "links": {
-              "aihot": "https://aihot.news/items/ologn7c5fq779jl3wbe7a9bi1",
-              "original": "https://every.to/vibe-check/vibe-check-open-ai-skydive"
-            },
             "originalUrl": "https://every.to/vibe-check/vibe-check-open-ai-skydive",
             "publishedAt": "2026-12-13T16:00:00.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "web-every",
-              "name": "Every：最新文章（网页）"
+              "name": "Every：最新文章"
             },
             "summary": "OpenAI 推出新功能 Skydive，用户可通过语音让 ChatGPT 操控 Mac。授权 ChatGPT 桌面应用查看屏幕并控制电脑后，点击语音按钮即可用语音切换应用、点击按钮、输入文字，并在屏幕上绘制以指示点击位置。该功能仅面向付费订阅用户开放。",
             "title": "OpenAI 推出 Skydive：用语音让 ChatGPT 操控你的 Mac"
           }
         ],
         "title": "OpenAI 推出 Skydive：语音操控 Mac 电脑",
-        "topics": []
+        "topics": [
+          {
+            "name": "OpenAI / ChatGPT",
+            "slug": "openai"
+          },
+          {
+            "name": "产品更新",
+            "slug": "product-updates"
+          },
+          {
+            "name": "Agent 智能体",
+            "slug": "agent"
+          },
+          {
+            "name": "语音与音频",
+            "slug": "voice"
+          },
+          {
+            "name": "多模态",
+            "slug": "multimodal"
+          },
+          {
+            "name": "部署工程",
+            "slug": "engineering"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 14,
+          "observationComplete": true,
+          "participants48h": 62,
+          "rank": 1,
+          "recentReports24h": 17
+        }
       },
       "summary": "OpenAI 推出 Skydive：语音操控电脑，后台监听也计额度",
       "timeline": [
@@ -27008,22 +27150,6 @@
           ],
           "summary": "OpenAI 推出新功能 Skydive，用户可通过语音让 ChatGPT 操控 Mac。授权 ChatGPT 桌面应用查看屏幕并控制电脑后，点击语音按钮即可用语音切换应用、点击按钮、输入文字，并在屏幕上绘制以指示点击位置。该功能仅面向付费订阅用户开放。",
           "title": "OpenAI 推出 Skydive：用语音让 ChatGPT 操控你的 Mac"
-        },
-        {
-          "at": "2026-12-14T19:38:11Z",
-          "sourceUrl": "https://aihot.news/items/ik4vx50mr8d77kpcztzak51os",
-          "sources": [
-            {
-              "name": "TechCrunch：AI（RSS）",
-              "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/ik4vx50mr8d77kpcztzak51os"
-            }
-          ],
-          "summary": "OpenAI 在桌面版 ChatGPT 应用中推出 Skydive，用户可通过语音指令让模型操控电脑完成任务。OpenAI 称其速度是现有 Voice 功能的 17 倍，在“fastest”模式下每分钟可点击 300 次。该功能面向 Pro 用户，但 token 消耗很大：$100/月套餐每周可用 5 小时，$500/月套餐每周可用 25 小时。",
-          "title": "OpenAI 推出 Skydive：用语音高速操控电脑"
         },
         {
           "at": "2026-12-14T19:43:43Z",
@@ -27152,10 +27278,26 @@
           ],
           "summary": "OpenAI 正式推出桌面版 ChatGPT 新功能 Skydive，用户可通过语音向模型下达指令控制电脑，该功能会实时查看屏幕画面并接收麦克风声音。Skydive 与 ChatGPT Work 和 Codex 共享使用额度，即使不说话，后台监听也会消耗额度；首次检测到 5 小时或每周额度超 50% 时会暂停并询问是否继续。",
           "title": "OpenAI 推出 Skydive：语音操控电脑，后台监听也计额度"
+        },
+        {
+          "at": "2026-12-15T07:03:53Z",
+          "sourceUrl": "https://aihot.news/items/eh0iexf5y3vo9ix7gvnu7ulle",
+          "sources": [
+            {
+              "name": "Latent Space（RSS）",
+              "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/eh0iexf5y3vo9ix7gvnu7ulle"
+            }
+          ],
+          "summary": "OpenAI 于 12 月 14 日发布 Skydive，一种可在用户说话或打字时实时操作 Mac 的 ChatGPT/Codex 模式，定位为新输入范式。",
+          "title": "OpenAI 发布 Skydive 实时语音电脑操作模式，响应比旧方案快 17-26 倍"
         }
       ],
       "title": "OpenAI 推出 Skydive：语音操控 Mac 电脑",
-      "updatedAt": "2026-12-15T01:48:38Z",
+      "updatedAt": "2026-12-15T07:03:53Z",
       "upstreamCategory": null
     },
     {
@@ -27165,23 +27307,31 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 372,
+      "heat": 353,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
       "overview": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新模型，API 调用方式与价格不变，仍用 deepseek-flash 访问；旧名称 deepseek-v4-flash 等仍被接受，但对应模型已停用。新版本强化 Computer Use 与并行工具调用：在 Agent 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑完成多步任务，并可在 DeepSeek Harness（需 0.3.0-rc2 及以上）、Codex、Claude Code、OpenCode 等框架调用。\n\n模型权重以 MIT 许可发布于 Hugging Face 和 ModelScope。DeepSeek 称新模型通过英伟达与昇腾 950DT GPU 联合训练，并行工具调用缩短了端到端任务耗时；第三方评测者称其在 Terminal Bench 4.1、SWE-sweep 等测试上较上一版提升，但距领先专有模型仍有差距。Arena 称该模型以 1701 分登顶 Code Arena: WebDev 开源模型榜，OpenRouter 称其 12 小时内处理 2T tokens，创付费模型发布纪录。\n\n第三方接入方面，Vercel AI Gateway 已上线该模型，按供应商定价不加价、不收平台费，Zero Data Retention 将随更多供应商接入提供；WorkBuddy 称 12 月底前免费使用；Unsloth 发布 GGUF 量化版，称可在 64GB+ 内存配置本地运行，1-bit 量化保留约 91.2% 准确率、体积从 515GB 降至 250GB。",
       "publishedAt": "2026-12-13T16:00:00Z",
-      "readerObservedAt": 1797302166.132206,
-      "readerSourceVersion": "19d90dc5ddf18a72826edccdd4f62decb5b03d6ecc9d45b09f5ccbeaa3fcf187",
+      "readerObservedAt": 1797325564.831348,
+      "readerSourceVersion": "60952c6012bfd6e9ef3e9e9e34569d092efdb9a35a357eca2223b043f6a238ac",
       "reason": "",
       "related": [],
-      "reportCount": 22,
+      "reportCount": 24,
       "sourceCount": 14,
       "sourceUrl": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/042/195.htm"
+        },
+        {
+          "name": "X：Tencent WorkBuddy (@WorkBuddy_AI)",
+          "url": "https://x.com/WorkBuddy_AI/status/2132724791874637946"
         },
         {
           "name": "X：Unsloth (@UnslothAI)",
@@ -27212,361 +27362,371 @@
           "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/"
         },
         {
-          "name": "X：opencode (@opencode)",
-          "url": "https://x.com/opencode/status/2132532491500376566"
-        },
-        {
-          "name": "X：Arena (@arena)",
-          "url": "https://x.com/arena/status/2132512409978130516"
-        },
-        {
           "name": "DeepSeek：API 更新日志",
           "url": "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新"
         }
       ],
       "storyDetail": {
-        "developments": [],
-        "digest": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新模型，API 调用方式与价格不变，仍用 deepseek-flash 访问；旧名称 deepseek-v4-flash 等仍被接受，但对应模型已停用。新版本强化 Computer Use 与并行工具调用：在 Agent 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑完成多步任务，并可在 DeepSeek Harness（需 0.3.0-rc2 及以上）、Codex、Claude Code、OpenCode 等框架调用。\n\n模型权重以 MIT 许可发布于 Hugging Face 和 ModelScope。DeepSeek 称新模型通过英伟达与昇腾 950DT GPU 联合训练，并行工具调用缩短了端到端任务耗时；第三方评测者称其在 Terminal Bench 4.1、SWE-sweep 等测试上较上一版提升，但距领先专有模型仍有差距。Arena 称该模型以 1701 分登顶 Code Arena: WebDev 开源模型榜，OpenRouter 称其 12 小时内处理 2T tokens，创付费模型发布纪录。\n\n第三方接入方面，Vercel AI Gateway 已上线该模型，按供应商定价不加价、不收平台费，Zero Data Retention 将随更多供应商接入提供；WorkBuddy 称 12 月底前免费使用；Unsloth 发布 GGUF 量化版，称可在 64GB+ 内存配置本地运行，1-bit 量化保留约 91.2% 准确率、体积从 515GB 降至 250GB。",
-        "firstReportAt": "2026-12-13T16:00:00.000Z",
-        "heat": [],
-        "latest": "Unsloth 发布 DeepSeek V4.1-Flash-1214 GGUF",
-        "latestAt": "2026-12-15T01:28:15.000Z",
-        "mentions": [],
-        "officialReports": [],
-        "publicId": "1a63dfee-0634-4ca0-93c1-8a9749200751",
-        "related": [],
-        "reportCount": 22,
-        "sourceCount": 14,
-        "status": "active",
-        "timeline": [
+        "developments": [
           {
-            "id": "jz4449fwg5zs5f3cd6kcbqezn",
-            "links": {
-              "aihot": "https://aihot.news/items/jz4449fwg5zs5f3cd6kcbqezn",
-              "original": "https://x.com/UnslothAI/status/2132648900880445531"
+            "factId": "fFhtgrzNPkoc",
+            "firstReportAt": "2026-12-15T01:28:15.000Z",
+            "reportCount": 2,
+            "representative": {
+              "id": "jz4449fwg5zs5f3cd6kcbqezn",
+              "originalUrl": "https://x.com/UnslothAI/status/2132648900880445531",
+              "publishedAt": "2026-12-15T01:28:15.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-unsloth",
+                "name": "Unsloth"
+              },
+              "summary": "DeepSeek V4.1-Flash-1214 现在可以在本地运行了！\n\n可在 64GB+ 内存的配置上运行。\n\n我们将 1-bit 量化保留了约 91.2% 的准确率，同时把体积从 515GB 缩小到 250GB（−54%）。\n\nUnsloth GGUFs 在 Terminal Bench 和 DeepSWE 上领先。",
+              "title": "Unsloth 发布 DeepSeek V4.1-Flash-1214 GGUF"
             },
-            "originalUrl": "https://x.com/UnslothAI/status/2132648900880445531",
-            "publishedAt": "2026-12-15T01:28:15.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-unsloth",
-              "name": "X：Unsloth (@UnslothAI)"
-            },
-            "summary": "DeepSeek V4.1-Flash-1214 现在可以在本地运行了！\n\n可在 64GB+ 内存的配置上运行。\n\n我们将 1-bit 量化保留了约 91.2% 的准确率，同时把体积从 515GB 缩小到 250GB（−54%）。\n\nUnsloth GGUFs 在 Terminal Bench 和 DeepSWE 上领先。",
             "title": "Unsloth 发布 DeepSeek V4.1-Flash-1214 GGUF"
           },
           {
-            "id": "dxjh3s1o6pntyzmnhwcga0rk9",
-            "links": {
-              "aihot": "https://aihot.news/items/dxjh3s1o6pntyzmnhwcga0rk9",
-              "original": "https://x.com/OpenRouter/status/2132640669696966908"
+            "factId": "fIAYgVHUymnQ",
+            "firstReportAt": "2026-12-15T00:55:32.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "dxjh3s1o6pntyzmnhwcga0rk9",
+              "originalUrl": "https://x.com/OpenRouter/status/2132640669696966908",
+              "publishedAt": "2026-12-15T00:55:32.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-openrouter",
+                "name": "OpenRouter"
+              },
+              "summary": "最新的 DeepSeek V4.1 Flash 模型仅用 9 小时就打破纪录，12 小时内处理了 2T tokens，速度是此前所有付费模型发布纪录的 5 倍。",
+              "title": "DeepSeek V4.1 Flash 用量破纪录"
             },
-            "originalUrl": "https://x.com/OpenRouter/status/2132640669696966908",
-            "publishedAt": "2026-12-15T00:55:32.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-openrouter",
-              "name": "X：OpenRouter (@OpenRouter)"
-            },
-            "summary": "最新的 DeepSeek V4.1 Flash 模型仅用 9 小时就打破纪录，12 小时内处理了 2T tokens，速度是此前所有付费模型发布纪录的 5 倍。",
-            "title": "DeepSeek V4.1 Flash 用量破纪录"
+            "title": "OpenRouter 公布 DeepSeek V4.1 Flash 用量纪录"
           },
           {
-            "id": "zcj8bnnkfgyi74k3uq0ft78be",
-            "links": {
-              "aihot": "https://aihot.news/items/zcj8bnnkfgyi74k3uq0ft78be",
-              "original": "https://x.com/arena/status/2132634267545133194"
+            "factId": "ffDe3mjKNJXY",
+            "firstReportAt": "2026-12-15T00:30:04.000Z",
+            "reportCount": 2,
+            "representative": {
+              "id": "xht1mhijpst0tlvkraal6u5lz",
+              "originalUrl": "https://x.com/arena/status/2132634259651498300",
+              "publishedAt": "2026-12-15T00:30:04.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-lmarenaai",
+                "name": "Arena"
+              },
+              "summary": "Arena 公布 Code Arena: WebDev 榜单，DeepSeek-V4.1-Flash-20261214 (Max) 以 1701 分成为新的开源模型第一，比此前第一的 Kimi K3.1 Pro (Max) 高 19 分。",
+              "title": "DeepSeek-V4.1-Flash 登顶 Code Arena 开源模型榜"
             },
-            "originalUrl": "https://x.com/arena/status/2132634267545133194",
-            "publishedAt": "2026-12-15T00:30:06.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-lmarenaai",
-              "name": "X：Arena (@arena)"
-            },
-            "summary": "DeepSeek 发布开源模型 DeepSeek-V4.1-Flash-1214，已在 Web、App 和 API 上线，API 调用方式不变。模型总参数 748B（主干 552B、Engram 记忆 196B），每输入 token 激活 8B、每生成 token 激活 16B，支持 1M token 上下文窗口。",
-            "title": "DeepSeek 发布 V4.1-Flash-1214 开源模型"
+            "title": "Arena 公布 DeepSeek-V4.1-Flash 登顶开源模型"
           },
           {
-            "id": "mplrk3w24v1p30yok7z7zxjrm",
-            "links": {
-              "aihot": "https://aihot.news/items/mplrk3w24v1p30yok7z7zxjrm",
-              "original": "https://x.com/arena/status/2132634263430517045"
+            "factId": "fphCw4LDOFCU",
+            "firstReportAt": "2026-12-14T18:56:07.000Z",
+            "reportCount": 2,
+            "representative": {
+              "id": "f5r43of8wpaljn2ltffjcewa9",
+              "originalUrl": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+              "publishedAt": "2026-12-14T18:56:07.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-workbuddy-ai",
+                "name": "Tencent WorkBuddy"
+              },
+              "summary": "DeepSeek-V4.1-Flash-1214 现已在 WorkBuddy 上线，\n12 月底前免费使用。\n\n收据附上。🧾",
+              "title": "WorkBuddy 上线 DeepSeek-V4.1-Flash-1214"
             },
-            "originalUrl": "https://x.com/arena/status/2132634263430517045",
-            "publishedAt": "2026-12-15T00:30:05.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-lmarenaai",
-              "name": "X：Arena (@arena)"
-            },
-            "summary": "在 Code Arena 的 WebDev 榜单中，DeepSeek-V4.1-Flash-20261214 (Max) 与 Gemini Hydrogen (Max) 并列第 17，两者均为 1701 分。",
-            "title": "DeepSeek-V4.1-Flash 与 Gemini Hydrogen 并列第 17"
-          },
-          {
-            "id": "xht1mhijpst0tlvkraal6u5lz",
-            "links": {
-              "aihot": "https://aihot.news/items/xht1mhijpst0tlvkraal6u5lz",
-              "original": "https://x.com/arena/status/2132634259651498300"
-            },
-            "originalUrl": "https://x.com/arena/status/2132634259651498300",
-            "publishedAt": "2026-12-15T00:30:04.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-lmarenaai",
-              "name": "X：Arena (@arena)"
-            },
-            "summary": "Arena 公布 Code Arena: WebDev 榜单，DeepSeek-V4.1-Flash-20261214 (Max) 以 1701 分成为新的开源模型第一，比此前第一的 Kimi K3.1 Pro (Max) 高 19 分。",
-            "title": "DeepSeek-V4.1-Flash 登顶 Code Arena 开源模型榜"
-          },
-          {
-            "id": "f5r43of8wpaljn2ltffjcewa9",
-            "links": {
-              "aihot": "https://aihot.news/items/f5r43of8wpaljn2ltffjcewa9",
-              "original": "https://x.com/WorkBuddy_AI/status/2132550219271479469"
-            },
-            "originalUrl": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
-            "publishedAt": "2026-12-14T18:56:07.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-workbuddy-ai",
-              "name": "X：Tencent WorkBuddy (@WorkBuddy_AI)"
-            },
-            "summary": "DeepSeek-V4.1-Flash-1214 现已在 WorkBuddy 上线，\n12 月底前免费使用。\n\n收据附上。🧾",
             "title": "WorkBuddy 上线 DeepSeek-V4.1-Flash-1214"
           },
           {
-            "id": "eto8x59bwbz02mudskgq2ic5c",
-            "links": {
-              "aihot": "https://aihot.news/items/eto8x59bwbz02mudskgq2ic5c",
-              "original": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/"
+            "factId": "fAcbZXHoCHjs",
+            "firstReportAt": "2026-12-14T16:25:52.000Z",
+            "reportCount": 2,
+            "representative": {
+              "id": "bkabzuuv3ez0xfc3jx0x6unx6",
+              "originalUrl": "https://x.com/arena/status/2132512407486685312",
+              "publishedAt": "2026-12-14T16:25:52.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-lmarenaai",
+                "name": "Arena"
+              },
+              "summary": "Arena.ai 宣布 DeepSeek-V4.1-Flash-1214 已进入 Arena，可在 Agent Arena 中测试，成绩即将公布。该模型同时上线 Code Arena 的 WebDev、Text 和 Vision 三个榜单。DeepSeek 称其已上线 Web、App 与 API，API 调用方式不变，并通过并行工具调用缩短端到端任务时间。",
+              "title": "DeepSeek-V4.1-Flash-1214 上线 Arena 平台"
             },
-            "originalUrl": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/",
-            "publishedAt": "2026-12-14T18:23:33.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "rss-marktechpost",
-              "name": "MarkTechPost（RSS）"
-            },
-            "summary": "DeepSeek 发布开源权重模型 DeepSeek-V4.1-Flash-1214，已在网页、App 和 API 上线，权重以 MIT 许可发布在 Hugging Face 和 ModelScope。",
-            "title": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，新增电脑操作与并行工具调用"
-          },
-          {
-            "id": "r6u3km5wsy1wplrppz09mdf63",
-            "links": {
-              "aihot": "https://aihot.news/items/r6u3km5wsy1wplrppz09mdf63",
-              "original": "https://x.com/opencode/status/2132532491500376566"
-            },
-            "originalUrl": "https://x.com/opencode/status/2132532491500376566",
-            "publishedAt": "2026-12-14T17:45:41.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-opencode",
-              "name": "X：opencode (@opencode)"
-            },
-            "summary": "OpenCode Go 中的 DeepSeek V4.1 Flash 已更新至 1214 版本。\n$100 for $10",
-            "title": "OpenCode Go 更新 DeepSeek V4.1 Flash"
-          },
-          {
-            "id": "duza1md4muxh9ticffimq5tti",
-            "links": {
-              "aihot": "https://aihot.news/items/duza1md4muxh9ticffimq5tti",
-              "original": "https://x.com/arena/status/2132512409978130516"
-            },
-            "originalUrl": "https://x.com/arena/status/2132512409978130516",
-            "publishedAt": "2026-12-14T16:25:53.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-lmarenaai",
-              "name": "X：Arena (@arena)"
-            },
-            "summary": "在 Battle 和 Agent 模式中测试 DeepSeek-V4.1-Flash-1214：https://arena.ai",
             "title": "Arena 上线 DeepSeek-V4.1-Flash-1214 测试"
           },
           {
-            "id": "bkabzuuv3ez0xfc3jx0x6unx6",
-            "links": {
-              "aihot": "https://aihot.news/items/bkabzuuv3ez0xfc3jx0x6unx6",
-              "original": "https://x.com/arena/status/2132512407486685312"
+            "factId": "fyyGmWo1yRLA",
+            "firstReportAt": "2026-12-14T12:28:38.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "zo85vaii91bqg7lfy1fowh6e5",
+              "originalUrl": "https://x.com/deepseek_ai/status/2132452704144458070",
+              "publishedAt": "2026-12-14T12:28:38.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-deepseek",
+                "name": "DeepSeek"
+              },
+              "summary": "DeepSeek 公布了 V4.1-Flash-1214 在两项内部基准上的表现，用于衡量其支撑自身训练的关键能力，包括 kernel 开发与框架设计。",
+              "title": "DeepSeek 公布 V4.1-Flash-1214 自训练能力评测"
             },
-            "originalUrl": "https://x.com/arena/status/2132512407486685312",
-            "publishedAt": "2026-12-14T16:25:52.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-lmarenaai",
-              "name": "X：Arena (@arena)"
-            },
-            "summary": "Arena.ai 宣布 DeepSeek-V4.1-Flash-1214 已进入 Arena，可在 Agent Arena 中测试，成绩即将公布。该模型同时上线 Code Arena 的 WebDev、Text 和 Vision 三个榜单。DeepSeek 称其已上线 Web、App 与 API，API 调用方式不变，并通过并行工具调用缩短端到端任务时间。",
-            "title": "DeepSeek-V4.1-Flash-1214 上线 Arena 平台"
-          },
-          {
-            "id": "t65m9i1rcbz4w5sg664mdfdii",
-            "links": {
-              "aihot": "https://aihot.news/items/t65m9i1rcbz4w5sg664mdfdii",
-              "original": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/"
-            },
-            "originalUrl": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/",
-            "publishedAt": "2026-12-14T16:07:19.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "rss-the-decoder",
-              "name": "The Decoder：AI News（RSS）"
-            },
-            "summary": "DeepSeek 发布开放权重的 V4.1-Flash-1214 更新，支持并行调用多个工具以缩短任务耗时，并增强长时间电脑操作能力。该模型已在网页、App 和 API 上线，权重以 MIT 许可发布于 Hugging Face 和 ModelScope。",
-            "title": "DeepSeek 发布 V4.1-Flash-1214 更新，支持并行工具调用"
-          },
-          {
-            "id": "uwic3a36xh36tyea6ift9v3p0",
-            "links": {
-              "aihot": "https://aihot.news/items/uwic3a36xh36tyea6ift9v3p0",
-              "original": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek"
-            },
-            "originalUrl": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
-            "publishedAt": "2026-12-14T13:46:03.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "rss-interconnects-ai",
-              "name": "Nathan Lambert：Interconnects（RSS）"
-            },
-            "summary": "DeepSeek 发布 MIT 许可的 550B 参数 MoE 模型 DeepSeek-V4.1-Flash-1214，Thinking Machines 推出 Apache 2.0 的 Inkling-2-Small 与端侧 Inkling-2-Mini，Qwen 4 的 GGUF 版本成为增长最快的模型。",
-            "title": "开放模型最新动态：DeepSeek-V4.1-Flash 发布、Thinking Machines 登顶与 Qwen 4 落地，监管不确定性升温"
-          },
-          {
-            "id": "kdv9k0lfi25oo56ah8mepc9o5",
-            "links": {
-              "aihot": "https://aihot.news/items/kdv9k0lfi25oo56ah8mepc9o5",
-              "original": "https://x.com/OpenRouter/status/2132457802182578306"
-            },
-            "originalUrl": "https://x.com/OpenRouter/status/2132457802182578306",
-            "publishedAt": "2026-12-14T12:48:53.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-openrouter",
-              "name": "X：OpenRouter (@OpenRouter)"
-            },
-            "summary": "DeepSeek 的新版 V4.1 Flash 已在 OpenRouter 上线。\n\n在 Terminal-Bench 4.1 上，1214 首次尝试解决 61.1% 的任务，高于 Flash 1017 的 39.2%，且完成速度更快。",
-            "title": "DeepSeek V4.1 Flash 上线 OpenRouter"
-          },
-          {
-            "id": "hh0p9gh2nvlwjaevybycmi3cg",
-            "links": {
-              "aihot": "https://aihot.news/items/hh0p9gh2nvlwjaevybycmi3cg",
-              "original": "https://x.com/tianyi/status/2132456729032134807"
-            },
-            "originalUrl": "https://x.com/tianyi/status/2132456729032134807",
-            "publishedAt": "2026-12-14T12:44:37.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-tianyi",
-              "name": "X：Tianyi Cui（@tianyi）"
-            },
-            "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，已在 Web、App 和 API 上线，Agent 能力更强，通过并行工具调用大幅缩短端到端任务时间，API 调用方式不变。作者提示需将 DeepSeek Harness 升级到 0.3.0-rc2 或更高版本才能体验新模型。附带的基准对比显示新版本较 1017 版在 Terminal Bench 4.1、SWE-sweep、THU-ResearchMath 等测试上有明显提升，整体可比肩参数量大数倍的开源模型，但与领先专有模型仍有差距。",
-            "title": "DeepSeek-V4.1-Flash-1214 上线，需升级 DeepSeek Harness 至 0.3.0-rc2 以上体验"
-          },
-          {
-            "id": "rr3l07kuqfr8wncpjpurdy8p1",
-            "links": {
-              "aihot": "https://aihot.news/items/rr3l07kuqfr8wncpjpurdy8p1",
-              "original": "https://x.com/deepseek_ai/status/2132452707676094917"
-            },
-            "originalUrl": "https://x.com/deepseek_ai/status/2132452707676094917",
-            "publishedAt": "2026-12-14T12:28:39.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-deepseek",
-              "name": "X：DeepSeek (@deepseek_ai)"
-            },
-            "summary": "🌐 一如既往，开源。\n\nDeepSeek-V4.1-Flash-1214 现已在以下平台上线：\n\n🤗 Hugging Face：https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214\n🔹 ModelScope：https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214\n\n祝构建愉快！🐳",
-            "title": "DeepSeek 开源 V4.1-Flash-1214"
-          },
-          {
-            "id": "zo85vaii91bqg7lfy1fowh6e5",
-            "links": {
-              "aihot": "https://aihot.news/items/zo85vaii91bqg7lfy1fowh6e5",
-              "original": "https://x.com/deepseek_ai/status/2132452704144458070"
-            },
-            "originalUrl": "https://x.com/deepseek_ai/status/2132452704144458070",
-            "publishedAt": "2026-12-14T12:28:38.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-deepseek",
-              "name": "X：DeepSeek (@deepseek_ai)"
-            },
-            "summary": "DeepSeek 公布了 V4.1-Flash-1214 在两项内部基准上的表现，用于衡量其支撑自身训练的关键能力，包括 kernel 开发与框架设计。",
             "title": "DeepSeek 公布 V4.1-Flash-1214 自训练能力评测"
           },
           {
-            "id": "iht8n7w6nfm1fog2vgt07uyv9",
-            "links": {
-              "aihot": "https://aihot.news/items/iht8n7w6nfm1fog2vgt07uyv9",
-              "original": "https://x.com/deepseek_ai/status/2132452697710457175"
+            "factId": "fKzzIy8NfS5g",
+            "firstReportAt": "2026-12-14T00:00:00.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "ihbrg8e8p3scnm9pzf9s2joo3",
+              "originalUrl": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway",
+              "publishedAt": "2026-12-14T00:00:00.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": true,
+                "id": "rss-vercel-ai-blog",
+                "name": "Vercel AI 动态"
+              },
+              "summary": "DeepSeek V4.1 Flash 1214 现已上线 Vercel AI Gateway，12 月 14 日更新增强了智能体能力，长程任务完成更快，并支持并行工具调用。该模型还改进了 computer use，可在授权下读取屏幕、后台操作电脑并完成多步任务，也能在更少提示下构建完整项目，包括从视频重建 3D 动态场景。Zero Data Retention 将随更多供应商接入而提供。",
+              "title": "DeepSeek V4.1 Flash 1214 上线 Vercel AI Gateway"
             },
-            "originalUrl": "https://x.com/deepseek_ai/status/2132452697710457175",
-            "publishedAt": "2026-12-14T12:28:36.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-deepseek",
-              "name": "X：DeepSeek (@deepseek_ai)"
-            },
-            "summary": "🖥️ Computer Use Agent：让 DeepSeek 来掌舵\n\nV4.1-Flash-1214 在长程电脑操作方面带来重大改进。\n\n在合适的 agent 框架、权限和清晰指令下，它可以读取你的屏幕、在后台操作你的电脑，并为你完成复杂任务。\n\n📖 设置指南：https://api-docs.deepseek.com/guides/computer_use/\n\n2/5",
-            "title": "DeepSeek 发布 V4.1-Flash-1214"
+            "title": "DeepSeek V4.1 Flash 1214 上线 Vercel AI Gateway"
           },
           {
-            "id": "rej060birshyohbax1spe9nyl",
-            "links": {
-              "aihot": "https://aihot.news/items/rej060birshyohbax1spe9nyl",
-              "original": "https://x.com/deepseek_ai/status/2132452693746864478"
+            "factId": "f7uIhFH0o8qc",
+            "firstReportAt": "2026-12-13T16:00:00.000Z",
+            "reportCount": 12,
+            "representative": {
+              "id": "u6hvs5td40v3gdd4s3frj82pj",
+              "originalUrl": "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新",
+              "publishedAt": "2026-12-13T16:00:00.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": true,
+                "id": "web-deepseek-api-updates",
+                "name": "DeepSeek：API 更新日志"
+              },
+              "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、APP 与 API 已同步更新，API 调用方式与价格不变，仍用 deepseek-flash 访问。",
+              "title": "DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用"
             },
-            "originalUrl": "https://x.com/deepseek_ai/status/2132452693746864478",
-            "publishedAt": "2026-12-14T12:28:35.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "x-account-deepseek",
-              "name": "X：DeepSeek (@deepseek_ai)"
-            },
-            "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，已在 Web、App 和 API 上线，API 调用方式保持不变。新模型强化了智能体能力，通过并行工具调用在相近输出长度下显著缩短端到端任务时间，整体表现可与数倍于其规模的模型竞争，但与领先闭源模型仍有差距。",
             "title": "DeepSeek 发布 V4.1-Flash-1214 模型"
+          }
+        ],
+        "digest": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新模型，API 调用方式与价格不变，仍用 deepseek-flash 访问；旧名称 deepseek-v4-flash 等仍被接受，但对应模型已停用。新版本强化 Computer Use 与并行工具调用：在 Agent 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑完成多步任务，并可在 DeepSeek Harness（需 0.3.0-rc2 及以上）、Codex、Claude Code、OpenCode 等框架调用。\n\n模型权重以 MIT 许可发布于 Hugging Face 和 ModelScope。DeepSeek 称新模型通过英伟达与昇腾 950DT GPU 联合训练，并行工具调用缩短了端到端任务耗时；第三方评测者称其在 Terminal Bench 4.1、SWE-sweep 等测试上较上一版提升，但距领先专有模型仍有差距。Arena 称该模型以 1701 分登顶 Code Arena: WebDev 开源模型榜，OpenRouter 称其 12 小时内处理 2T tokens，创付费模型发布纪录。\n\n第三方接入方面，Vercel AI Gateway 已上线该模型，按供应商定价不加价、不收平台费，Zero Data Retention 将随更多供应商接入提供；WorkBuddy 称 12 月底前免费使用；Unsloth 发布 GGUF 量化版，称可在 64GB+ 内存配置本地运行，1-bit 量化保留约 91.2% 准确率、体积从 515GB 降至 250GB。",
+        "digestInline": [
+          {
+            "children": [
+              {
+                "text": "DeepSeek"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/deepseek"
           },
           {
-            "id": "k901h22lu77w55bwt0ehhno2u",
-            "links": {
-              "aihot": "https://aihot.news/items/k901h22lu77w55bwt0ehhno2u",
-              "original": "https://mp.weixin.qq.com/s/kp59x8zx02tD3MjdFRezfw"
-            },
-            "originalUrl": "https://mp.weixin.qq.com/s/kp59x8zx02tD3MjdFRezfw",
-            "publishedAt": "2026-12-14T12:05:55.000Z",
-            "source": {
-              "firstParty": false,
-              "id": "mp-account-deepseek",
-              "name": "公众号：DeepSeek（深度求索）"
-            },
-            "summary": "DeepSeek V4.1 Flash 迭代至 V4.1-Flash-1214，网页端、APP 与 API 已同步更新，API 调用方式不变。新模型通过英伟达和昇腾 950DT GPU 联合训练，借助并行工具调用大幅缩短端到端任务耗时，在 DeepSWE v 1.1 与 Terminal-Bench 4.1 上的性能—墙钟时间帕累托前沿显著优化。",
-            "title": "DeepSeek 发布 V4.1-Flash-1214，强化 CUA 电脑操作能力"
+            "text": " 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步切换至新模型，API 调用方式与价格不变，仍用 deepseek-flash 访问；旧名称 deepseek-v4-flash 等仍被接受，但对应模型已停用。新版本强化 Computer Use 与并行工具调用：在 "
           },
           {
-            "id": "iczx9xoqg7n09lk0rzi1df01r",
-            "links": {
-              "aihot": "https://aihot.news/items/iczx9xoqg7n09lk0rzi1df01r",
-              "original": "https://www.ithome.com/1/041/764.htm"
-            },
-            "originalUrl": "https://www.ithome.com/1/041/764.htm",
-            "publishedAt": "2026-12-14T11:49:22.057Z",
-            "source": {
-              "firstParty": false,
-              "id": "rss-ithome",
-              "name": "IT之家·人工智能"
-            },
-            "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步更新，API 调用方式与价格不变。",
-            "title": "DeepSeek V4.1 Flash 1214 发布：Agent 能力提升，强化 CUA 长程任务执行"
+            "children": [
+              {
+                "text": "Agent"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/agent"
           },
+          {
+            "text": " 框架中授予权限并给出指令后，模型可读取屏幕、在后台操作电脑完成多步任务，并可在 DeepSeek Harness（需 0.3.0-rc2 及以上）、Codex、Claude Code、OpenCode 等框架调用。\n\n模型权重以 MIT 许可发布于 "
+          },
+          {
+            "children": [
+              {
+                "text": "Hugging Face"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/hugging-face"
+          },
+          {
+            "text": " 和 ModelScope。DeepSeek 称新模型通过英伟达与昇腾 950DT GPU 联合训练，并行工具调用缩短了端到端任务耗时；第三方评测者称其在 Terminal Bench 4.1、SWE-sweep 等测试上较上一版提升，但距领先专有模型仍有差距。Arena 称该模型以 1701 分登顶 Code Arena: WebDev 开源模型榜，OpenRouter 称其 12 小时内处理 2T tokens，创付费模型发布纪录。\n\n第三方接入方面，Vercel AI Gateway 已上线该模型，按供应商定价不加价、不收平台费，Zero Data Retention 将随更多供应商接入提供；WorkBuddy 称 12 月底前免费使用；Unsloth 发布 GGUF 量化版，称可在 64GB+ 内存配置本地运行，1-bit 量化保留约 91.2% 准确率、体积从 515GB 降至 250GB。"
+          }
+        ],
+        "digestUpdatedAt": "2026-12-15T01:52:15.952Z",
+        "enIndexable": true,
+        "excerpt": null,
+        "firstReportAt": "2026-12-13T16:00:00.000Z",
+        "heat": [
+          {
+            "heat": 208.9,
+            "hour": "2026-12-14T13:00:00.000Z",
+            "participants": 22
+          },
+          {
+            "heat": 331.5,
+            "hour": "2026-12-14T14:00:00.000Z",
+            "participants": 35
+          },
+          {
+            "heat": 324,
+            "hour": "2026-12-14T15:00:00.000Z",
+            "participants": 35
+          },
+          {
+            "heat": 335.2,
+            "hour": "2026-12-14T16:00:00.000Z",
+            "participants": 37
+          },
+          {
+            "heat": 365.1,
+            "hour": "2026-12-14T17:00:00.000Z",
+            "participants": 41
+          },
+          {
+            "heat": 376,
+            "hour": "2026-12-14T18:00:00.000Z",
+            "participants": 43
+          },
+          {
+            "heat": 385.1,
+            "hour": "2026-12-14T19:00:00.000Z",
+            "participants": 45
+          },
+          {
+            "heat": 385.6,
+            "hour": "2026-12-14T20:00:00.000Z",
+            "participants": 46
+          },
+          {
+            "heat": 384.4,
+            "hour": "2026-12-14T21:00:00.000Z",
+            "participants": 47
+          },
+          {
+            "heat": 373.5,
+            "hour": "2026-12-14T22:00:00.000Z",
+            "participants": 47
+          },
+          {
+            "heat": 372.8,
+            "hour": "2026-12-14T23:00:00.000Z",
+            "participants": 48
+          },
+          {
+            "heat": 362.2,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 48
+          },
+          {
+            "heat": 356.9,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 48
+          },
+          {
+            "heat": 376.5,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 51
+          },
+          {
+            "heat": 375.6,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 52
+          },
+          {
+            "heat": 384.5,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 54
+          },
+          {
+            "heat": 383.8,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 55
+          },
+          {
+            "heat": 372.9,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 55
+          },
+          {
+            "heat": 365.1,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 55
+          },
+          {
+            "heat": 358.5,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 55
+          },
+          {
+            "heat": 352.7,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 55
+          }
+        ],
+        "latest": "Unsloth 推出 DeepSeek V4.1-Flash-1214 动态量化 GGUF，64GB 内存可部署",
+        "latestAt": "2026-12-15T08:10:35.537Z",
+        "latestReport": {
+          "id": "kiwa1fls9uf60mc7x4433m27g",
+          "originalUrl": "https://www.ithome.com/1/042/195.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/deepseek",
+            "names": [
+              "DeepSeek"
+            ]
+          },
+          {
+            "href": "/leaderboard/deepseek-v-4-1-flash",
+            "names": [
+              "DeepSeek V4.1 Flash"
+            ]
+          },
+          {
+            "href": "/topics/agent",
+            "names": [
+              "Agent"
+            ]
+          },
+          {
+            "href": "/topics/anthropic",
+            "names": [
+              "Claude"
+            ]
+          },
+          {
+            "href": "/topics/hugging-face",
+            "names": [
+              "Hugging Face"
+            ]
+          },
+          {
+            "href": "/topics/nvidia",
+            "names": [
+              "英伟达"
+            ]
+          },
+          {
+            "href": "/topics/openrouter",
+            "names": [
+              "OpenRouter"
+            ]
+          }
+        ],
+        "officialReports": [
           {
             "id": "ihbrg8e8p3scnm9pzf9s2joo3",
-            "links": {
-              "aihot": "https://aihot.news/items/ihbrg8e8p3scnm9pzf9s2joo3",
-              "original": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
-            },
             "originalUrl": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway",
             "publishedAt": "2026-12-14T00:00:00.000Z",
+            "selected": false,
             "source": {
               "firstParty": true,
               "id": "rss-vercel-ai-blog",
@@ -27577,12 +27737,329 @@
           },
           {
             "id": "u6hvs5td40v3gdd4s3frj82pj",
-            "links": {
-              "aihot": "https://aihot.news/items/u6hvs5td40v3gdd4s3frj82pj",
-              "original": "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新"
-            },
             "originalUrl": "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新",
             "publishedAt": "2026-12-13T16:00:00.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": true,
+              "id": "web-deepseek-api-updates",
+              "name": "DeepSeek：API 更新日志"
+            },
+            "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、APP 与 API 已同步更新，API 调用方式与价格不变，仍用 deepseek-flash 访问。",
+            "title": "DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用"
+          }
+        ],
+        "publicId": "1a63dfee-0634-4ca0-93c1-8a9749200751",
+        "related": [],
+        "reportCount": 24,
+        "sourceCount": 14,
+        "status": "active",
+        "summary": null,
+        "timeline": [
+          {
+            "id": "kiwa1fls9uf60mc7x4433m27g",
+            "originalUrl": "https://www.ithome.com/1/042/195.htm",
+            "publishedAt": "2026-12-15T08:10:35.537Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-ithome",
+              "name": "IT之家·人工智能"
+            },
+            "summary": "Unsloth 宣布成功量化 DeepSeek V4.1-Flash-1214，推出动态量化 GGUF 版本，可在 64GB 内存配置上运行。其 1-bit 量化版保留约 91.2% 精度，模型体积由 515GB 压缩至 250GB，缩减约 54%。官方文档称至少需要 233GB 固态硬盘空间，其中 110GB 的 Engram 表放在硬盘上按需读取。",
+            "title": "Unsloth 推出 DeepSeek V4.1-Flash-1214 动态量化 GGUF，64GB 内存可部署"
+          },
+          {
+            "id": "gnbtc7rku0kjqfqmledtepsbk",
+            "originalUrl": "https://x.com/WorkBuddy_AI/status/2132724791874637946",
+            "publishedAt": "2026-12-15T06:29:49.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-workbuddy-ai",
+              "name": "Tencent WorkBuddy"
+            },
+            "summary": "好吧，你们当中是谁显灵了？👀\n\nDeepSeek V4.1 Flash 在 WorkBuddy 上免费，直到 12 月 31 日。\n\n从编程到内容创作，趁优惠结束前把你的下一个大创意付诸实践！",
+            "title": "WorkBuddy 限时免费开放 DeepSeek V4.1 Flash"
+          },
+          {
+            "id": "jz4449fwg5zs5f3cd6kcbqezn",
+            "originalUrl": "https://x.com/UnslothAI/status/2132648900880445531",
+            "publishedAt": "2026-12-15T01:28:15.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-unsloth",
+              "name": "Unsloth"
+            },
+            "summary": "DeepSeek V4.1-Flash-1214 现在可以在本地运行了！\n\n可在 64GB+ 内存的配置上运行。\n\n我们将 1-bit 量化保留了约 91.2% 的准确率，同时把体积从 515GB 缩小到 250GB（−54%）。\n\nUnsloth GGUFs 在 Terminal Bench 和 DeepSWE 上领先。",
+            "title": "Unsloth 发布 DeepSeek V4.1-Flash-1214 GGUF"
+          },
+          {
+            "id": "dxjh3s1o6pntyzmnhwcga0rk9",
+            "originalUrl": "https://x.com/OpenRouter/status/2132640669696966908",
+            "publishedAt": "2026-12-15T00:55:32.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-openrouter",
+              "name": "OpenRouter"
+            },
+            "summary": "最新的 DeepSeek V4.1 Flash 模型仅用 9 小时就打破纪录，12 小时内处理了 2T tokens，速度是此前所有付费模型发布纪录的 5 倍。",
+            "title": "DeepSeek V4.1 Flash 用量破纪录"
+          },
+          {
+            "id": "zcj8bnnkfgyi74k3uq0ft78be",
+            "originalUrl": "https://x.com/arena/status/2132634267545133194",
+            "publishedAt": "2026-12-15T00:30:06.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-lmarenaai",
+              "name": "Arena"
+            },
+            "summary": "DeepSeek 发布开源模型 DeepSeek-V4.1-Flash-1214，已在 Web、App 和 API 上线，API 调用方式不变。模型总参数 748B（主干 552B、Engram 记忆 196B），每输入 token 激活 8B、每生成 token 激活 16B，支持 1M token 上下文窗口。",
+            "title": "DeepSeek 发布 V4.1-Flash-1214 开源模型"
+          },
+          {
+            "id": "mplrk3w24v1p30yok7z7zxjrm",
+            "originalUrl": "https://x.com/arena/status/2132634263430517045",
+            "publishedAt": "2026-12-15T00:30:05.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-lmarenaai",
+              "name": "Arena"
+            },
+            "summary": "在 Code Arena 的 WebDev 榜单中，DeepSeek-V4.1-Flash-20261214 (Max) 与 Gemini Hydrogen (Max) 并列第 17，两者均为 1701 分。",
+            "title": "DeepSeek-V4.1-Flash 与 Gemini Hydrogen 并列第 17"
+          },
+          {
+            "id": "xht1mhijpst0tlvkraal6u5lz",
+            "originalUrl": "https://x.com/arena/status/2132634259651498300",
+            "publishedAt": "2026-12-15T00:30:04.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-lmarenaai",
+              "name": "Arena"
+            },
+            "summary": "Arena 公布 Code Arena: WebDev 榜单，DeepSeek-V4.1-Flash-20261214 (Max) 以 1701 分成为新的开源模型第一，比此前第一的 Kimi K3.1 Pro (Max) 高 19 分。",
+            "title": "DeepSeek-V4.1-Flash 登顶 Code Arena 开源模型榜"
+          },
+          {
+            "id": "f5r43of8wpaljn2ltffjcewa9",
+            "originalUrl": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+            "publishedAt": "2026-12-14T18:56:07.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-workbuddy-ai",
+              "name": "Tencent WorkBuddy"
+            },
+            "summary": "DeepSeek-V4.1-Flash-1214 现已在 WorkBuddy 上线，\n12 月底前免费使用。\n\n收据附上。🧾",
+            "title": "WorkBuddy 上线 DeepSeek-V4.1-Flash-1214"
+          },
+          {
+            "id": "eto8x59bwbz02mudskgq2ic5c",
+            "originalUrl": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/",
+            "publishedAt": "2026-12-14T18:23:33.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "rss-marktechpost",
+              "name": "MarkTechPost"
+            },
+            "summary": "DeepSeek 发布开源权重模型 DeepSeek-V4.1-Flash-1214，已在网页、App 和 API 上线，权重以 MIT 许可发布在 Hugging Face 和 ModelScope。",
+            "title": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，新增电脑操作与并行工具调用"
+          },
+          {
+            "id": "r6u3km5wsy1wplrppz09mdf63",
+            "originalUrl": "https://x.com/opencode/status/2132532491500376566",
+            "publishedAt": "2026-12-14T17:45:41.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-opencode",
+              "name": "opencode"
+            },
+            "summary": "OpenCode Go 中的 DeepSeek V4.1 Flash 已更新至 1214 版本。\n$100 for $10",
+            "title": "OpenCode Go 更新 DeepSeek V4.1 Flash"
+          },
+          {
+            "id": "duza1md4muxh9ticffimq5tti",
+            "originalUrl": "https://x.com/arena/status/2132512409978130516",
+            "publishedAt": "2026-12-14T16:25:53.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-lmarenaai",
+              "name": "Arena"
+            },
+            "summary": "在 Battle 和 Agent 模式中测试 DeepSeek-V4.1-Flash-1214：https://arena.ai",
+            "title": "Arena 上线 DeepSeek-V4.1-Flash-1214 测试"
+          },
+          {
+            "id": "bkabzuuv3ez0xfc3jx0x6unx6",
+            "originalUrl": "https://x.com/arena/status/2132512407486685312",
+            "publishedAt": "2026-12-14T16:25:52.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-lmarenaai",
+              "name": "Arena"
+            },
+            "summary": "Arena.ai 宣布 DeepSeek-V4.1-Flash-1214 已进入 Arena，可在 Agent Arena 中测试，成绩即将公布。该模型同时上线 Code Arena 的 WebDev、Text 和 Vision 三个榜单。DeepSeek 称其已上线 Web、App 与 API，API 调用方式不变，并通过并行工具调用缩短端到端任务时间。",
+            "title": "DeepSeek-V4.1-Flash-1214 上线 Arena 平台"
+          },
+          {
+            "id": "t65m9i1rcbz4w5sg664mdfdii",
+            "originalUrl": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/",
+            "publishedAt": "2026-12-14T16:07:19.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-the-decoder",
+              "name": "The Decoder：AI News"
+            },
+            "summary": "DeepSeek 发布开放权重的 V4.1-Flash-1214 更新，支持并行调用多个工具以缩短任务耗时，并增强长时间电脑操作能力。该模型已在网页、App 和 API 上线，权重以 MIT 许可发布于 Hugging Face 和 ModelScope。",
+            "title": "DeepSeek 发布 V4.1-Flash-1214 更新，支持并行工具调用"
+          },
+          {
+            "id": "uwic3a36xh36tyea6ift9v3p0",
+            "originalUrl": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+            "publishedAt": "2026-12-14T13:46:03.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "rss-interconnects-ai",
+              "name": "Nathan Lambert：Interconnects"
+            },
+            "summary": "DeepSeek 发布 MIT 许可的 550B 参数 MoE 模型 DeepSeek-V4.1-Flash-1214，Thinking Machines 推出 Apache 2.0 的 Inkling-2-Small 与端侧 Inkling-2-Mini，Qwen 4 的 GGUF 版本成为增长最快的模型。",
+            "title": "开放模型最新动态：DeepSeek-V4.1-Flash 发布、Thinking Machines 登顶与 Qwen 4 落地，监管不确定性升温"
+          },
+          {
+            "id": "kdv9k0lfi25oo56ah8mepc9o5",
+            "originalUrl": "https://x.com/OpenRouter/status/2132457802182578306",
+            "publishedAt": "2026-12-14T12:48:53.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-openrouter",
+              "name": "OpenRouter"
+            },
+            "summary": "DeepSeek 的新版 V4.1 Flash 已在 OpenRouter 上线。\n\n在 Terminal-Bench 4.1 上，1214 首次尝试解决 61.1% 的任务，高于 Flash 1017 的 39.2%，且完成速度更快。",
+            "title": "DeepSeek V4.1 Flash 上线 OpenRouter"
+          },
+          {
+            "id": "hh0p9gh2nvlwjaevybycmi3cg",
+            "originalUrl": "https://x.com/tianyi/status/2132456729032134807",
+            "publishedAt": "2026-12-14T12:44:37.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-tianyi",
+              "name": "Tianyi Cui"
+            },
+            "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，已在 Web、App 和 API 上线，Agent 能力更强，通过并行工具调用大幅缩短端到端任务时间，API 调用方式不变。作者提示需将 DeepSeek Harness 升级到 0.3.0-rc2 或更高版本才能体验新模型。附带的基准对比显示新版本较 1017 版在 Terminal Bench 4.1、SWE-sweep、THU-ResearchMath 等测试上有明显提升，整体可比肩参数量大数倍的开源模型，但与领先专有模型仍有差距。",
+            "title": "DeepSeek-V4.1-Flash-1214 上线，需升级 DeepSeek Harness 至 0.3.0-rc2 以上体验"
+          },
+          {
+            "id": "rr3l07kuqfr8wncpjpurdy8p1",
+            "originalUrl": "https://x.com/deepseek_ai/status/2132452707676094917",
+            "publishedAt": "2026-12-14T12:28:39.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-deepseek",
+              "name": "DeepSeek"
+            },
+            "summary": "🌐 一如既往，开源。\n\nDeepSeek-V4.1-Flash-1214 现已在以下平台上线：\n\n🤗 Hugging Face：https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214\n🔹 ModelScope：https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214\n\n祝构建愉快！🐳",
+            "title": "DeepSeek 开源 V4.1-Flash-1214"
+          },
+          {
+            "id": "zo85vaii91bqg7lfy1fowh6e5",
+            "originalUrl": "https://x.com/deepseek_ai/status/2132452704144458070",
+            "publishedAt": "2026-12-14T12:28:38.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-deepseek",
+              "name": "DeepSeek"
+            },
+            "summary": "DeepSeek 公布了 V4.1-Flash-1214 在两项内部基准上的表现，用于衡量其支撑自身训练的关键能力，包括 kernel 开发与框架设计。",
+            "title": "DeepSeek 公布 V4.1-Flash-1214 自训练能力评测"
+          },
+          {
+            "id": "iht8n7w6nfm1fog2vgt07uyv9",
+            "originalUrl": "https://x.com/deepseek_ai/status/2132452697710457175",
+            "publishedAt": "2026-12-14T12:28:36.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-deepseek",
+              "name": "DeepSeek"
+            },
+            "summary": "🖥️ Computer Use Agent：让 DeepSeek 来掌舵\n\nV4.1-Flash-1214 在长程电脑操作方面带来重大改进。\n\n在合适的 agent 框架、权限和清晰指令下，它可以读取你的屏幕、在后台操作你的电脑，并为你完成复杂任务。\n\n📖 设置指南：https://api-docs.deepseek.com/guides/computer_use/\n\n2/5",
+            "title": "DeepSeek 发布 V4.1-Flash-1214"
+          },
+          {
+            "id": "rej060birshyohbax1spe9nyl",
+            "originalUrl": "https://x.com/deepseek_ai/status/2132452693746864478",
+            "publishedAt": "2026-12-14T12:28:35.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-deepseek",
+              "name": "DeepSeek"
+            },
+            "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，已在 Web、App 和 API 上线，API 调用方式保持不变。新模型强化了智能体能力，通过并行工具调用在相近输出长度下显著缩短端到端任务时间，整体表现可与数倍于其规模的模型竞争，但与领先闭源模型仍有差距。",
+            "title": "DeepSeek 发布 V4.1-Flash-1214 模型"
+          },
+          {
+            "id": "k901h22lu77w55bwt0ehhno2u",
+            "originalUrl": "https://mp.weixin.qq.com/s/kp59x8zx02tD3MjdFRezfw",
+            "publishedAt": "2026-12-14T12:05:55.000Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "mp-account-deepseek",
+              "name": "公众号：DeepSeek"
+            },
+            "summary": "DeepSeek V4.1 Flash 迭代至 V4.1-Flash-1214，网页端、APP 与 API 已同步更新，API 调用方式不变。新模型通过英伟达和昇腾 950DT GPU 联合训练，借助并行工具调用大幅缩短端到端任务耗时，在 DeepSWE v 1.1 与 Terminal-Bench 4.1 上的性能—墙钟时间帕累托前沿显著优化。",
+            "title": "DeepSeek 发布 V4.1-Flash-1214，强化 CUA 电脑操作能力"
+          },
+          {
+            "id": "iczx9xoqg7n09lk0rzi1df01r",
+            "originalUrl": "https://www.ithome.com/1/041/764.htm",
+            "publishedAt": "2026-12-14T11:49:22.057Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "rss-ithome",
+              "name": "IT之家·人工智能"
+            },
+            "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、App 与 API 已同步更新，API 调用方式与价格不变。",
+            "title": "DeepSeek V4.1 Flash 1214 发布：Agent 能力提升，强化 CUA 长程任务执行"
+          },
+          {
+            "id": "ihbrg8e8p3scnm9pzf9s2joo3",
+            "originalUrl": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway",
+            "publishedAt": "2026-12-14T00:00:00.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": true,
+              "id": "rss-vercel-ai-blog",
+              "name": "Vercel AI 动态"
+            },
+            "summary": "DeepSeek V4.1 Flash 1214 现已上线 Vercel AI Gateway，12 月 14 日更新增强了智能体能力，长程任务完成更快，并支持并行工具调用。该模型还改进了 computer use，可在授权下读取屏幕、后台操作电脑并完成多步任务，也能在更少提示下构建完整项目，包括从视频重建 3D 动态场景。Zero Data Retention 将随更多供应商接入而提供。",
+            "title": "DeepSeek V4.1 Flash 1214 上线 Vercel AI Gateway"
+          },
+          {
+            "id": "u6hvs5td40v3gdd4s3frj82pj",
+            "originalUrl": "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新",
+            "publishedAt": "2026-12-13T16:00:00.000Z",
+            "selected": true,
             "source": {
               "firstParty": true,
               "id": "web-deepseek-api-updates",
@@ -27593,9 +28070,41 @@
           }
         ],
         "title": "DeepSeek 发布 V4.1-Flash-1214，强化电脑操作与并行工具调用",
-        "topics": []
+        "topics": [
+          {
+            "name": "DeepSeek",
+            "slug": "deepseek"
+          },
+          {
+            "name": "模型发布",
+            "slug": "model-releases"
+          },
+          {
+            "name": "Agent 智能体",
+            "slug": "agent"
+          },
+          {
+            "name": "开源生态",
+            "slug": "open-source"
+          },
+          {
+            "name": "产品更新",
+            "slug": "product-updates"
+          },
+          {
+            "name": "评测基准",
+            "slug": "benchmarks"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 2,
+          "observationComplete": true,
+          "participants48h": 55,
+          "rank": 2,
+          "recentReports24h": 21
+        }
       },
-      "summary": "Unsloth 发布 DeepSeek V4.1-Flash-1214 GGUF",
+      "summary": "Unsloth 推出 DeepSeek V4.1-Flash-1214 动态量化 GGUF，64GB 内存可部署",
       "timeline": [
         {
           "at": "2026-12-13T16:00:00Z",
@@ -27612,38 +28121,6 @@
           ],
           "summary": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、APP 与 API 已同步更新，API 调用方式与价格不变，仍用 deepseek-flash 访问。",
           "title": "DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用"
-        },
-        {
-          "at": "2026-12-14T16:25:53Z",
-          "sourceUrl": "https://aihot.news/items/duza1md4muxh9ticffimq5tti",
-          "sources": [
-            {
-              "name": "X：Arena (@arena)",
-              "url": "https://x.com/arena/status/2132512409978130516"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/duza1md4muxh9ticffimq5tti"
-            }
-          ],
-          "summary": "在 Battle 和 Agent 模式中测试 DeepSeek-V4.1-Flash-1214：https://arena.ai",
-          "title": "Arena 上线 DeepSeek-V4.1-Flash-1214 测试"
-        },
-        {
-          "at": "2026-12-14T17:45:41Z",
-          "sourceUrl": "https://aihot.news/items/r6u3km5wsy1wplrppz09mdf63",
-          "sources": [
-            {
-              "name": "X：opencode (@opencode)",
-              "url": "https://x.com/opencode/status/2132532491500376566"
-            },
-            {
-              "name": "AIHOT",
-              "url": "https://aihot.news/items/r6u3km5wsy1wplrppz09mdf63"
-            }
-          ],
-          "summary": "OpenCode Go 中的 DeepSeek V4.1 Flash 已更新至 1214 版本。 $100 for $10",
-          "title": "OpenCode Go 更新 DeepSeek V4.1 Flash"
         },
         {
           "at": "2026-12-14T18:23:33Z",
@@ -27756,10 +28233,42 @@
           ],
           "summary": "DeepSeek V4.1-Flash-1214 现在可以在本地运行了！ 可在 64GB+ 内存的配置上运行。 我们将 1-bit 量化保留了约 91.2% 的准确率，同时把体积从 515GB 缩小到 250GB（−54%）。 Unsloth GGUFs 在 Terminal Bench 和 DeepSWE 上领先。",
           "title": "Unsloth 发布 DeepSeek V4.1-Flash-1214 GGUF"
+        },
+        {
+          "at": "2026-12-15T06:29:49Z",
+          "sourceUrl": "https://aihot.news/items/gnbtc7rku0kjqfqmledtepsbk",
+          "sources": [
+            {
+              "name": "X：Tencent WorkBuddy (@WorkBuddy_AI)",
+              "url": "https://x.com/WorkBuddy_AI/status/2132724791874637946"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/gnbtc7rku0kjqfqmledtepsbk"
+            }
+          ],
+          "summary": "好吧，你们当中是谁显灵了？👀 DeepSeek V4.1 Flash 在 WorkBuddy 上免费，直到 12 月 31 日。 从编程到内容创作，趁优惠结束前把你的下一个大创意付诸实践！",
+          "title": "WorkBuddy 限时免费开放 DeepSeek V4.1 Flash"
+        },
+        {
+          "at": "2026-12-15T08:10:35Z",
+          "sourceUrl": "https://aihot.news/items/kiwa1fls9uf60mc7x4433m27g",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/042/195.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/kiwa1fls9uf60mc7x4433m27g"
+            }
+          ],
+          "summary": "Unsloth 宣布成功量化 DeepSeek V4.1-Flash-1214，推出动态量化 GGUF 版本，可在 64GB 内存配置上运行。其 1-bit 量化版保留约 91.2% 精度，模型体积由 515GB 压缩至 250GB，缩减约 54%。官方文档称至少需要 233GB 固态硬盘空间，其中 110GB 的 Engram 表放在硬盘上按需读取。",
+          "title": "Unsloth 推出 DeepSeek V4.1-Flash-1214 动态量化 GGUF，64GB 内存可部署"
         }
       ],
       "title": "DeepSeek 发布 V4.1-Flash-1214，强化电脑操作与并行工具调用",
-      "updatedAt": "2026-12-15T01:52:15Z",
+      "updatedAt": "2026-12-15T08:10:35Z",
       "upstreamCategory": null
     },
     {
@@ -27769,7 +28278,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 187,
+      "heat": 181,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -28268,7 +28777,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 98,
+      "heat": 90,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -28644,8 +29153,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 77,
-      "hotRank": 7,
+      "heat": 80,
+      "hotRank": 6,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
       "overview": "新解封的法庭文件披露，Meta 曾推进名为 Project Vellum 的秘密图书扫描项目，计划在数月内购买并扫描最多 2000 万本书，用于训练其 Muse-Spark 模型，重点包括 STEM 教科书。文件显示，有员工提出两周内花最多 8000 万美元购买 100 万本书，扫书行动还影响了扫描仪的全球供应。\n\n404 Media 获取的文件称，Meta 因 Anthropic 版权案判决认为盗版书训练存在法律风险、购买扫描更合法，因而从使用盗版书和期刊文章转向扫描图书，考虑收购小型书店连锁和私人图书馆，并雇佣承包商扫描后销毁图书；其曾在得州一处“超级站点”尝试扫描并销毁至少 300 万本书。Meta 回应称，法院已认定此类做法属于合理使用。",
@@ -28876,8 +29385,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 85,
-      "hotRank": 6,
+      "heat": 78,
+      "hotRank": 7,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
       "overview": "Perplexity CEO Aravind Srinivas 在 LinkedIn 公布年终经营数据：公司营收同比增长 4.5 倍，亏损下降 47%，毛利率提升 19 个百分点，超过 50% 的收入来自按用量计费。Srinivas 称，公司近期以 350 亿美元估值完成一轮融资，较 2025 年的 200 亿美元上涨 75%，NVIDIA 提供了“大额支持”，但未披露融资规模。\n\n公司今年处理超过 1 千万亿 token，其中 Computer 和 Teammates 产品的 Agent 任务消耗了 74%。Srinivas 还称，总收入中 48% 来自企业业务，公司为 52 家世界五百强企业提供服务。",
@@ -29221,7 +29730,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 74,
+      "heat": 78,
       "hotRank": 8,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
@@ -29453,8 +29962,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 62,
-      "hotRank": 10,
+      "heat": 67,
+      "hotRank": 9,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
       "overview": "OpenAI 将 ChatGPT 的 Chat 与 Work 合并为统一体验，取消独立的 Chat 和 Work 标签页，用户可在同一对话中从快速提问直接转到建站、制作幻灯片或完成网页任务。Instant 模式会对复杂任务自动启用更高推理，用户可用滑块调整思考深度；在更高推理下，任意模型都可使用内置浏览器，并在云端创建或编辑文件。\n\n官方称更新先向 Pro 用户推出，本周稍后覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端；The Decoder 和 IT之家则称更新正面向全球 Plus、Pro、Business 套餐推出，Enterprise 客户预计未来几周跟进。The Decoder 称可在“设置→通用”中关闭“Automatic Higher Intelligence”以阻止自动切换，Instant 模式下的纯文本对话仍不限量；IT之家称 Plus、Pro、Business 套餐中 ChatGPT 与 Codex 共享额度，Codex 在桌面应用中仍为独立运行环境。",
@@ -29842,23 +30351,27 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 92,
+      "heat": 85,
       "hotRank": 5,
       "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
-      "overview": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea 和 Magnific 已上线该预览版，Runware 宣布即将上线。",
+      "overview": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea、Magnific、Higgsfield 和 NadouPro 已上线该预览版，Runware 宣布即将上线；Higgsfield 称部分国家可免费试用。",
       "publishedAt": "2026-12-14T15:01:09Z",
-      "readerObservedAt": 1797314617.647122,
-      "readerSourceVersion": "d3011d61ee2eb7fe54812776dee8311ae7da596224f274734f870c351963d1b3",
+      "readerObservedAt": 1797325564.831348,
+      "readerSourceVersion": "345e06ea187219556d5e42f8d8253890cf3ca9f0091e190c4796a778b7a8dd43",
       "reason": "",
       "related": [],
-      "reportCount": 9,
+      "reportCount": 10,
       "sourceCount": 5,
       "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6"
+        },
+        {
+          "name": "X：可灵 Kling AI (@Kling_ai)",
+          "url": "https://x.com/Kling_ai/status/2132722395429642551"
         },
         {
           "name": "X：可灵 Kling AI (@Kling_ai)",
@@ -29899,6 +30412,25 @@
       ],
       "storyDetail": {
         "developments": [
+          {
+            "factId": "fgd3RpX9IPsY",
+            "firstReportAt": "2026-12-15T06:20:17.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "q71jc7v3bz5avgqq4bowya7a4",
+              "originalUrl": "https://x.com/Kling_ai/status/2132722395429642551",
+              "publishedAt": "2026-12-15T06:20:17.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-kling",
+                "name": "可灵 Kling AI"
+              },
+              "summary": "Kling 4.5 Preview 现已在 NadouPro 上线。\n单次生成最长 45 秒，动作表现更突破，角色表演更细腻，提示词理解与叙事能力更强。\n支持升级的多语言对白、音乐与音效；可先用成本更低的 480p Draft Mode 草稿，再生成 1080p 成片。",
+              "title": "Kling 4.5 Preview 上线 NadouPro"
+            },
+            "title": "Kling 4.5 Preview 上线 NadouPro"
+          },
           {
             "factId": "fmK3fk8-Ii0s",
             "firstReportAt": "2026-12-15T05:22:37.000Z",
@@ -30033,7 +30565,7 @@
             "title": "可灵发布 Kling 4.5 Preview"
           }
         ],
-        "digest": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea 和 Magnific 已上线该预览版，Runware 宣布即将上线。",
+        "digest": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea、Magnific、Higgsfield 和 NadouPro 已上线该预览版，Runware 宣布即将上线；Higgsfield 称部分国家可免费试用。",
         "digestInline": [
           {
             "children": [
@@ -30057,10 +30589,10 @@
             "url": "https://aihot.news/topics/mcp"
           },
           {
-            "text": " 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea 和 Magnific 已上线该预览版，Runware 宣布即将上线。"
+            "text": " 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal、Krea、Magnific、Higgsfield 和 NadouPro 已上线该预览版，Runware 宣布即将上线；Higgsfield 称部分国家可免费试用。"
           }
         ],
-        "digestUpdatedAt": "2026-12-15T05:29:29.271Z",
+        "digestUpdatedAt": "2026-12-15T06:30:29.788Z",
         "enIndexable": true,
         "excerpt": null,
         "firstReportAt": "2026-12-14T15:01:09.000Z",
@@ -30134,13 +30666,33 @@
             "heat": 91.5,
             "hour": "2026-12-15T05:00:00.000Z",
             "participants": 11
+          },
+          {
+            "heat": 92,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 89.6,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 87.1,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 11
+          },
+          {
+            "heat": 84.6,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 11
           }
         ],
-        "latest": "Kling 4.5 Preview 上线 Higgsfield",
-        "latestAt": "2026-12-15T05:22:37.000Z",
+        "latest": "Kling 4.5 Preview 上线 NadouPro",
+        "latestAt": "2026-12-15T06:20:17.000Z",
         "latestReport": {
-          "id": "rkybf5bom5qewb98n9lzblhdd",
-          "originalUrl": "https://x.com/Kling_ai/status/2132707881090953470"
+          "id": "q71jc7v3bz5avgqq4bowya7a4",
+          "originalUrl": "https://x.com/Kling_ai/status/2132722395429642551"
         },
         "mentions": [
           {
@@ -30162,11 +30714,24 @@
         "officialReports": [],
         "publicId": "b4363c02-4f32-469b-b35d-5b81dc5232c6",
         "related": [],
-        "reportCount": 9,
+        "reportCount": 10,
         "sourceCount": 5,
         "status": "active",
         "summary": null,
         "timeline": [
+          {
+            "id": "q71jc7v3bz5avgqq4bowya7a4",
+            "originalUrl": "https://x.com/Kling_ai/status/2132722395429642551",
+            "publishedAt": "2026-12-15T06:20:17.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-kling",
+              "name": "可灵 Kling AI"
+            },
+            "summary": "Kling 4.5 Preview 现已在 NadouPro 上线。\n单次生成最长 45 秒，动作表现更突破，角色表演更细腻，提示词理解与叙事能力更强。\n支持升级的多语言对白、音乐与音效；可先用成本更低的 480p Draft Mode 草稿，再生成 1080p 成片。",
+            "title": "Kling 4.5 Preview 上线 NadouPro"
+          },
           {
             "id": "rkybf5bom5qewb98n9lzblhdd",
             "originalUrl": "https://x.com/Kling_ai/status/2132707881090953470",
@@ -30313,14 +30878,14 @@
           }
         ],
         "whyHot": {
-          "newParticipants6h": 5,
+          "newParticipants6h": 0,
           "observationComplete": true,
           "participants48h": 11,
           "rank": 5,
-          "recentReports24h": 9
+          "recentReports24h": 10
         }
       },
-      "summary": "Kling 4.5 Preview 上线 Higgsfield",
+      "summary": "Kling 4.5 Preview 上线 NadouPro",
       "timeline": [
         {
           "at": "2026-12-14T15:01:09Z",
@@ -30465,10 +31030,26 @@
           ],
           "summary": "Kling 4.5 Preview 已在 Higgsfield 上线。 支持动漫、2D 和风格化 3D 动画，单次生成最长 45 秒，具备真实物理、富有表现力的表演和角色一致性。 部分国家可免费试用。",
           "title": "Kling 4.5 Preview 上线 Higgsfield"
+        },
+        {
+          "at": "2026-12-15T06:20:17Z",
+          "sourceUrl": "https://aihot.news/items/q71jc7v3bz5avgqq4bowya7a4",
+          "sources": [
+            {
+              "name": "X：可灵 Kling AI (@Kling_ai)",
+              "url": "https://x.com/Kling_ai/status/2132722395429642551"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/q71jc7v3bz5avgqq4bowya7a4"
+            }
+          ],
+          "summary": "Kling 4.5 Preview 现已在 NadouPro 上线。 单次生成最长 45 秒，动作表现更突破，角色表演更细腻，提示词理解与叙事能力更强。 支持升级的多语言对白、音乐与音效；可先用成本更低的 480p Draft Mode 草稿，再生成 1080p 成片。",
+          "title": "Kling 4.5 Preview 上线 NadouPro"
         }
       ],
       "title": "可灵发布 Kling 4.5 Preview 视频模型",
-      "updatedAt": "2026-12-15T05:29:29Z",
+      "updatedAt": "2026-12-15T06:30:29Z",
       "upstreamCategory": null
     },
     {
@@ -30477,7 +31058,7 @@
         "url": "https://aihot.news/items/i61lr1grz1yxgikhrvdru95ba"
       },
       "category": "科技",
-      "feedOrder": 1,
+      "feedOrder": 3,
       "format": "article",
       "id": "aihot-item-i61lr1grz1yxgikhrvdru95ba",
       "origin": "aihot",
@@ -30509,7 +31090,7 @@
         "url": "https://aihot.news/items/c3q0k2k4aux7z1zp2mtot3kmq"
       },
       "category": "科技",
-      "feedOrder": 4,
+      "feedOrder": 6,
       "format": "article",
       "id": "aihot-item-c3q0k2k4aux7z1zp2mtot3kmq",
       "origin": "aihot",
@@ -30541,7 +31122,7 @@
         "url": "https://aihot.news/items/p8yrbqauhsf7lgdlyhwu1td5n"
       },
       "category": "科技",
-      "feedOrder": 5,
+      "feedOrder": 7,
       "format": "article",
       "id": "aihot-item-p8yrbqauhsf7lgdlyhwu1td5n",
       "origin": "aihot",
@@ -30573,7 +31154,7 @@
         "url": "https://aihot.news/items/dxbp8fpzkmsfsjygj5wwse77x"
       },
       "category": "科技",
-      "feedOrder": 7,
+      "feedOrder": 9,
       "format": "article",
       "id": "aihot-item-dxbp8fpzkmsfsjygj5wwse77x",
       "origin": "aihot",
@@ -30605,7 +31186,7 @@
         "url": "https://aihot.news/items/smjrtakw0zn4pt8hbr0w6t9m7"
       },
       "category": "科技",
-      "feedOrder": 8,
+      "feedOrder": 10,
       "format": "article",
       "id": "aihot-item-smjrtakw0zn4pt8hbr0w6t9m7",
       "origin": "aihot",
@@ -30637,7 +31218,7 @@
         "url": "https://aihot.news/items/zzfov1yql6cbzflmogq3cu1o6"
       },
       "category": "科技",
-      "feedOrder": 9,
+      "feedOrder": 11,
       "format": "article",
       "id": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "origin": "aihot",
@@ -30669,7 +31250,7 @@
         "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
       },
       "category": "科技",
-      "feedOrder": 10,
+      "feedOrder": 12,
       "format": "article",
       "id": "aihot-item-bmyeqhrjzv7kug05nh2vpkmmo",
       "origin": "aihot",
@@ -30701,7 +31282,7 @@
         "url": "https://aihot.news/items/ghgd7hpdd79w9y3f80qibegx3"
       },
       "category": "科技",
-      "feedOrder": 11,
+      "feedOrder": 13,
       "format": "article",
       "id": "aihot-item-ghgd7hpdd79w9y3f80qibegx3",
       "origin": "aihot",
@@ -30733,7 +31314,7 @@
         "url": "https://aihot.news/items/c0fwbn35w4nkyphcrn93g7c5l"
       },
       "category": "科技",
-      "feedOrder": 12,
+      "feedOrder": 14,
       "format": "article",
       "id": "aihot-item-c0fwbn35w4nkyphcrn93g7c5l",
       "origin": "aihot",
@@ -30765,7 +31346,7 @@
         "url": "https://aihot.news/items/em31sb0pwouj6z09m64go6lzb"
       },
       "category": "科技",
-      "feedOrder": 13,
+      "feedOrder": 15,
       "format": "article",
       "id": "aihot-item-em31sb0pwouj6z09m64go6lzb",
       "origin": "aihot",
@@ -30797,7 +31378,7 @@
         "url": "https://aihot.news/items/uyzps2a3zb3z3ejw7g2991lay"
       },
       "category": "科技",
-      "feedOrder": 14,
+      "feedOrder": 16,
       "format": "article",
       "id": "aihot-item-uyzps2a3zb3z3ejw7g2991lay",
       "origin": "aihot",
@@ -30829,7 +31410,7 @@
         "url": "https://aihot.news/items/oa9pxaczgofbue8lw0a2xropy"
       },
       "category": "科技",
-      "feedOrder": 15,
+      "feedOrder": 17,
       "format": "article",
       "id": "aihot-item-oa9pxaczgofbue8lw0a2xropy",
       "origin": "aihot",
@@ -30861,7 +31442,7 @@
         "url": "https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o"
       },
       "category": "科技",
-      "feedOrder": 16,
+      "feedOrder": 18,
       "format": "article",
       "id": "aihot-item-l9iqjr2b24van64fqxwfdbu8o",
       "origin": "aihot",
@@ -30893,7 +31474,7 @@
         "url": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2"
       },
       "category": "科技",
-      "feedOrder": 17,
+      "feedOrder": 19,
       "format": "article",
       "id": "aihot-item-jzgpu4ylpv71667cqkn2damj2",
       "origin": "aihot",
@@ -30925,7 +31506,7 @@
         "url": "https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp"
       },
       "category": "科技",
-      "feedOrder": 18,
+      "feedOrder": 20,
       "format": "article",
       "id": "aihot-item-ec2ud6y2b664nfiovn7rlzpsp",
       "origin": "aihot",
@@ -30957,7 +31538,7 @@
         "url": "https://aihot.news/items/plh9wc09o6hvzwp09jqr0ga9h"
       },
       "category": "科技",
-      "feedOrder": 19,
+      "feedOrder": 21,
       "format": "article",
       "id": "aihot-item-plh9wc09o6hvzwp09jqr0ga9h",
       "origin": "aihot",
@@ -30989,7 +31570,7 @@
         "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
       },
       "category": "科技",
-      "feedOrder": 20,
+      "feedOrder": 22,
       "format": "article",
       "id": "aihot-item-q9n0abof5x8p52jx77ixuaccb",
       "origin": "aihot",
@@ -31021,7 +31602,7 @@
         "url": "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l"
       },
       "category": "科技",
-      "feedOrder": 21,
+      "feedOrder": 23,
       "format": "article",
       "id": "aihot-item-hvw8vgsunz0boqvvgue1ujs3l",
       "origin": "aihot",
@@ -31053,7 +31634,7 @@
         "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
       },
       "category": "科技",
-      "feedOrder": 22,
+      "feedOrder": 24,
       "format": "article",
       "id": "aihot-item-ev9g69z9olqfe5llgm7rdbn37",
       "origin": "aihot",
@@ -31085,7 +31666,7 @@
         "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
       },
       "category": "科技",
-      "feedOrder": 23,
+      "feedOrder": 25,
       "format": "article",
       "id": "aihot-item-znqcu4aylkpngn8lw72topfp6",
       "origin": "aihot",
@@ -31117,7 +31698,7 @@
         "url": "https://aihot.news/items/rqo0td8eic709x0h41ab4p7iy"
       },
       "category": "科技",
-      "feedOrder": 25,
+      "feedOrder": 27,
       "format": "article",
       "id": "aihot-item-rqo0td8eic709x0h41ab4p7iy",
       "origin": "aihot",
@@ -31149,7 +31730,7 @@
         "url": "https://aihot.news/items/u6hvs5td40v3gdd4s3frj82pj"
       },
       "category": "科技",
-      "feedOrder": 27,
+      "feedOrder": 29,
       "format": "article",
       "id": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
       "origin": "aihot",
@@ -31174,6 +31755,202 @@
       "title": "DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用",
       "updatedAt": "2026-12-14T12:06:05Z",
       "upstreamCategory": "ai-models"
+    },
+    {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/story/e1d88347-af98-4fed-b767-57040332c38e"
+      },
+      "category": "科技",
+      "format": "event",
+      "heat": 62,
+      "hotRank": 10,
+      "id": "aihot-e1d88347-af98-4fed-b767-57040332c38e",
+      "origin": "aihot",
+      "overview": "路透社报道称，黑客利用微软 IIS 软件近期曝光的漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 80 个美国联邦、州和地方机构。",
+      "publishedAt": "2026-12-14T23:16:26Z",
+      "readerObservedAt": 1797325564.831348,
+      "readerSourceVersion": "24fe6783deae433a20a670013025d66c9bd7138c52e01c4be9df9171b84efaa0",
+      "reason": "",
+      "related": [],
+      "reportCount": 1,
+      "sourceCount": 1,
+      "sourceUrl": "https://aihot.news/story/e1d88347-af98-4fed-b767-57040332c38e",
+      "sources": [
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/story/e1d88347-af98-4fed-b767-57040332c38e"
+        },
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/041/828.htm"
+        }
+      ],
+      "storyDetail": {
+        "developments": [
+          {
+            "factId": "fSoLlrg2UlX8",
+            "firstReportAt": "2026-12-14T23:16:26.903Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "c3q0k2k4aux7z1zp2mtot3kmq",
+              "originalUrl": "https://www.ithome.com/1/041/828.htm",
+              "publishedAt": "2026-12-14T23:16:26.903Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "rss-ithome",
+                "name": "IT之家·人工智能"
+              },
+              "summary": "路透社报道称，黑客利用微软 IIS 软件近期曝光的漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 80 个美国联邦、州和地方机构。",
+              "title": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击"
+            },
+            "title": "美国约80个政府机构遭利用IIS漏洞的AI黑客攻击"
+          }
+        ],
+        "digest": null,
+        "digestUpdatedAt": null,
+        "enIndexable": false,
+        "excerpt": {
+          "itemId": "c3q0k2k4aux7z1zp2mtot3kmq",
+          "sourceId": "rss-ithome",
+          "sourceName": "IT之家·人工智能",
+          "text": "路透社报道称，黑客利用微软 IIS 软件近期曝光的漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 80 个美国联邦、州和地方机构。"
+        },
+        "firstReportAt": "2026-12-14T23:16:26.903Z",
+        "heat": [
+          {
+            "heat": 44.1,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 42.9,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 51.4,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 60.7,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 59,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 57.3,
+            "hour": "2026-12-15T05:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 55.7,
+            "hour": "2026-12-15T06:00:00.000Z",
+            "participants": 7
+          },
+          {
+            "heat": 65.1,
+            "hour": "2026-12-15T07:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 63.3,
+            "hour": "2026-12-15T08:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 61.5,
+            "hour": "2026-12-15T09:00:00.000Z",
+            "participants": 8
+          }
+        ],
+        "latest": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击",
+        "latestAt": "2026-12-14T23:16:26.903Z",
+        "latestReport": {
+          "id": "c3q0k2k4aux7z1zp2mtot3kmq",
+          "originalUrl": "https://www.ithome.com/1/041/828.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/microsoft",
+            "names": [
+              "微软"
+            ]
+          }
+        ],
+        "officialReports": [],
+        "publicId": "e1d88347-af98-4fed-b767-57040332c38e",
+        "related": [],
+        "reportCount": 1,
+        "sourceCount": 1,
+        "status": "active",
+        "summary": null,
+        "timeline": [
+          {
+            "id": "c3q0k2k4aux7z1zp2mtot3kmq",
+            "originalUrl": "https://www.ithome.com/1/041/828.htm",
+            "publishedAt": "2026-12-14T23:16:26.903Z",
+            "selected": true,
+            "source": {
+              "firstParty": false,
+              "id": "rss-ithome",
+              "name": "IT之家·人工智能"
+            },
+            "summary": "路透社报道称，黑客利用微软 IIS 软件近期曝光的漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 80 个美国联邦、州和地方机构。",
+            "title": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击"
+          }
+        ],
+        "title": "美国约80个政府机构遭利用IIS漏洞的AI黑客攻击",
+        "topics": [
+          {
+            "name": "Microsoft / Copilot",
+            "slug": "microsoft"
+          },
+          {
+            "name": "安全对齐",
+            "slug": "safety"
+          },
+          {
+            "name": "行业动态",
+            "slug": "industry"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 1,
+          "observationComplete": true,
+          "participants48h": 8,
+          "rank": 10,
+          "recentReports24h": 1
+        }
+      },
+      "summary": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击",
+      "timeline": [
+        {
+          "at": "2026-12-14T23:16:26Z",
+          "sourceUrl": "https://aihot.news/items/c3q0k2k4aux7z1zp2mtot3kmq",
+          "sources": [
+            {
+              "name": "IT之家·人工智能",
+              "url": "https://www.ithome.com/1/041/828.htm"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/c3q0k2k4aux7z1zp2mtot3kmq"
+            }
+          ],
+          "summary": "路透社报道称，黑客利用微软 IIS 软件近期曝光的漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 80 个美国联邦、州和地方机构。",
+          "title": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击"
+        }
+      ],
+      "title": "美国约80个政府机构遭利用IIS漏洞的AI黑客攻击",
+      "updatedAt": "2026-12-14T23:16:26Z",
+      "upstreamCategory": null
     },
     {
       "canonical": {
@@ -32277,29 +33054,29 @@
   "hotEvents": [
     {
       "format": "event",
-      "heat": 403,
+      "heat": 473,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/628686ae-fc7b-4791-ae43-4432834cb19e",
       "summary": "OpenAI 推出 Skydive：语音操控电脑，后台监听也计额度",
       "title": "OpenAI 推出 Skydive：语音操控 Mac 电脑",
-      "updatedAt": "2026-12-15T01:48:38Z"
+      "updatedAt": "2026-12-15T07:03:53Z"
     },
     {
       "format": "event",
-      "heat": 372,
+      "heat": 353,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751",
-      "summary": "Unsloth 发布 DeepSeek V4.1-Flash-1214 GGUF",
+      "summary": "Unsloth 推出 DeepSeek V4.1-Flash-1214 动态量化 GGUF，64GB 内存可部署",
       "title": "DeepSeek 发布 V4.1-Flash-1214，强化电脑操作与并行工具调用",
-      "updatedAt": "2026-12-15T01:52:15Z"
+      "updatedAt": "2026-12-15T08:10:35Z"
     },
     {
       "format": "event",
-      "heat": 187,
+      "heat": 181,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -32310,7 +33087,7 @@
     },
     {
       "format": "event",
-      "heat": 98,
+      "heat": 90,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -32321,30 +33098,19 @@
     },
     {
       "format": "event",
-      "heat": 92,
+      "heat": 85,
       "hotRank": 5,
       "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
-      "summary": "Kling 4.5 Preview 上线 Higgsfield",
+      "summary": "Kling 4.5 Preview 上线 NadouPro",
       "title": "可灵发布 Kling 4.5 Preview 视频模型",
-      "updatedAt": "2026-12-15T05:29:29Z"
+      "updatedAt": "2026-12-15T06:30:29Z"
     },
     {
       "format": "event",
-      "heat": 85,
+      "heat": 80,
       "hotRank": 6,
-      "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/4385e527-d75e-4e45-9917-da455d9e9446",
-      "summary": "Perplexity 企业估值达 350 亿美元，2026 年营收大增 4.5 倍",
-      "title": "Perplexity 年终数据：营收增 4.5 倍，估值 350 亿美元",
-      "updatedAt": "2026-12-15T04:24:28Z"
-    },
-    {
-      "format": "event",
-      "heat": 77,
-      "hotRank": 7,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
@@ -32354,7 +33120,18 @@
     },
     {
       "format": "event",
-      "heat": 74,
+      "heat": 78,
+      "hotRank": 7,
+      "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/4385e527-d75e-4e45-9917-da455d9e9446",
+      "summary": "Perplexity 企业估值达 350 亿美元，2026 年营收大增 4.5 倍",
+      "title": "Perplexity 年终数据：营收增 4.5 倍，估值 350 亿美元",
+      "updatedAt": "2026-12-15T04:24:28Z"
+    },
+    {
+      "format": "event",
+      "heat": 78,
       "hotRank": 8,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
@@ -32365,29 +33142,29 @@
     },
     {
       "format": "event",
-      "heat": 65,
+      "heat": 67,
       "hotRank": 9,
-      "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
-      "summary": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试",
-      "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
-      "updatedAt": "2026-12-14T22:46:46Z"
-    },
-    {
-      "format": "event",
-      "heat": 62,
-      "hotRank": 10,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "summary": "OpenAI 将 Work 智能体整合进 ChatGPT 界面",
       "title": "ChatGPT 合并 Chat 与 Work，升级推理与浏览器",
       "updatedAt": "2026-12-15T02:25:15Z"
+    },
+    {
+      "format": "event",
+      "heat": 62,
+      "hotRank": 10,
+      "id": "aihot-e1d88347-af98-4fed-b767-57040332c38e",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/e1d88347-af98-4fed-b767-57040332c38e",
+      "summary": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击",
+      "title": "美国约80个政府机构遭利用IIS漏洞的AI黑客攻击",
+      "updatedAt": "2026-12-14T23:16:26Z"
     }
   ],
   "sync": {
-    "checkedAt": "2026-12-15T06:03:37Z",
+    "checkedAt": "2026-12-15T09:06:04Z",
     "primary": {
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
@@ -32398,7 +33175,7 @@
       "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd": "aihot-item-m45y70fihwvelokee5fkw08gu",
       "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6": "aihot-item-znqcu4aylkpngn8lw72topfp6",
       "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34": "aihot-item-c0fwbn35w4nkyphcrn93g7c5l",
-      "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2": "aihot-item-omdd7n1xsp0qi35qgnikjyhml"
+      "aihot-e1d88347-af98-4fed-b767-57040332c38e": "aihot-item-c3q0k2k4aux7z1zp2mtot3kmq"
     },
     "ranked": [
       "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
@@ -32406,21 +33183,26 @@
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
-      "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
+      "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
-      "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
-      "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34"
+      "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
+      "aihot-e1d88347-af98-4fed-b767-57040332c38e"
     ],
     "retry": {
-      "016318981a7c3e4f982c7d10b43617ebd6d086e11f53c79cbfd7f2ce09402e9c": "2026-12-16T06:03:37Z",
-      "14939e20987c5e2351fa717ecfe8dcb1003800797e8664d174436aa1275f1aac": "2026-12-15T09:03:37Z",
+      "14939e20987c5e2351fa717ecfe8dcb1003800797e8664d174436aa1275f1aac": "2026-12-15T12:06:04Z",
       "1976c1b5bcd9dc499345ac014e712df735bb3177be22efca9666025d2900cf12": "2026-12-16T06:03:37Z",
-      "39bcbc74505a65daee6c76566334237dd6e985f0adb4563ef979640399e4578c": "2026-12-15T09:03:37Z",
+      "39bcbc74505a65daee6c76566334237dd6e985f0adb4563ef979640399e4578c": "2026-12-15T12:06:04Z",
+      "41de24b941d8bcc3ddd08a36f1ebfc159e94d31d5def3c2a920dbaad67487d14": "2026-12-15T12:06:04Z",
+      "4c9562ea489937db077967672d1e7c436ae3843f926c72a7d3ea6aae0766249a": "2026-12-16T09:06:04Z",
       "5561cff2b6ae034204a13a990a79ff5daac941be55a487455fcc3d8d7a8db789": "2026-12-16T06:03:37Z",
+      "5666cb3252785d2df6701c2f4ae1bf8361c4db1e0dfd1c6cb7398e9275ab66c2": "2026-12-15T12:06:04Z",
+      "580153ccaf08d79dff8c4f23dbf7b49927d9a707f6baff3560926d645f207e27": "2026-12-15T12:06:04Z",
+      "6883345a398aca38b04eec3af85e9593170ab6f43b5a2b204776b944c3033f8e": "2026-12-16T09:06:04Z",
       "692fdaf0bbc3aec02b2a9397d4780d0f1b2813ae196dcbc86382033cf81708c2": "2026-12-16T06:03:37Z",
-      "795c7148761836f4ad86d6540191a02c68fb02f63157d388fbfdadea6380e74a": "2026-12-15T09:03:37Z",
+      "69ebf310b02915996dcf1e635c0107c1361e8f0754b9d7ea0e97a87985a064c5": "2026-12-15T12:06:04Z",
       "a945de2d5b3f027bd7093f4da410a39dfd625406e74eb4636730e76e919df1e4": "2026-12-16T06:03:37Z",
+      "abb28ad4363140abaaed8b457540dcdf61d1a5c3958082711815915e26b56e5c": "2026-12-15T12:06:04Z",
       "bb80902578d0d1928e5d2063a936c63dec149cfdf9dbfc22d48757112b410352": "2026-12-16T06:03:37Z"
     },
     "selected": [
@@ -32451,5 +33233,5 @@
       "aihot-item-x0elp4jpmq1w5lgk4dchajgeh"
     ]
   },
-  "updatedAt": "2026-12-15T05:29:29Z"
+  "updatedAt": "2026-12-15T08:10:35Z"
 }
