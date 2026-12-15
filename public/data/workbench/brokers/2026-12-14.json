@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updatedAt": "2026-12-14T09:05:14+08:00",
+  "updatedAt": "2026-12-15T09:47:51+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -21,48 +21,88 @@
     {
       "name": "中金公司",
       "status": "verified",
-      "judgment": "中金公司预计电力设备行业内外需求可相互支撑，海外业务的订单与盈利有望同步增长。",
-      "reason": "该机构认为国内特高压需求景气延续，此前承压的配用电环节也可能好转。",
-      "publishedAt": "2026-12-14T07:45+08:00",
-      "sourceName": "财联社",
-      "sourceUrl": "https://www.cls.cn/detail/2560820",
-      "sourceType": "媒体转述",
-      "meetingTitle": "券商晨会精华：震荡持续，注重结构",
-      "sourceSection": "电力设备内需有底筑根基，出海有势启新篇",
-      "judgmentLocator": "订单与盈利双增",
-      "reasonLocator": "特高压高景气延续",
+      "theme": "制造业库销比",
+      "judgment": "中金公司认为，电子行业以外的企业实际补库有限。如果出口增速回落，工业企业可能面临去库存压力。",
+      "reason": "中金改进价格调整方法后发现，实际库存同比增速大致走平。此前数年的库存积累叠加收入偏弱，制造业库存相对销售额仍处高位。",
+      "publishedAt": "2026-12-14",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850557464425/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会焦点",
+      "sourceSection": "晨会焦点",
+      "judgmentLocator": "工业部门或面临一定去库压力",
+      "reasonLocator": "当前制造业库销比仍处于历史高位",
+      "supplementaryTopics": [
+        {
+          "title": "电力设备内需有底筑根基，出海有势启新篇",
+          "summary": "中金公司预计电力设备行业内外需求可相互支撑，海外业务的订单与盈利有望同步增长。该机构认为国内特高压需求景气延续，此前承压的配用电环节也可能好转。",
+          "sourceName": "财联社 · 媒体转述",
+          "sourceUrl": "https://www.cls.cn/detail/2560820",
+          "publishedAt": "2026-12-14T07:45+08:00",
+          "locator": "订单与盈利双增 · 特高压高景气延续"
+        }
+      ],
       "wechatAccount": "中金点睛",
       "accountEntryUrl": "https://www.cicc.com/insights"
     },
     {
       "name": "中信建投",
       "status": "verified",
-      "judgment": "中信建投判断市场反弹进入验证期，短期主要表现为窄幅震荡。",
-      "reason": "该机构指出，大盘成长仍面临机构减仓压力，美国价格压力及数据中心建设由预期转入实际也带来扰动。",
-      "publishedAt": "2026-12-14T07:45+08:00",
-      "sourceName": "财联社",
-      "sourceUrl": "https://www.cls.cn/detail/2560820",
-      "sourceType": "媒体转述",
-      "meetingTitle": "券商晨会精华：震荡持续，注重结构",
-      "sourceSection": "震荡持续，注重结构",
-      "judgmentLocator": "以窄幅震荡为主",
-      "reasonLocator": "美国价格压力仍未缓解",
-      "wechatAccount": "中信建投证券研究",
-      "accountEntryUrl": "https://www.csc108.com/doc/zxjtzqgfyxgs2022ndwhjssjbg.pdf#page=22"
+      "theme": "AI 资本开支如何打平",
+      "judgment": "中信建投认为，AI 产业仍在发展，但算力基建扩张过快，可能需要放慢节奏。",
+      "reason": "上游资本开支增长得快，下游应用收入却还不足以覆盖高昂的算力成本。美元流动性趋紧也给融资带来压力。",
+      "publishedAt": "2026-12-14",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850551180181/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会纪要",
+      "sourceSection": "晨会纪要",
+      "judgmentLocator": "过快的算力基建或需暂时冷静一下",
+      "reasonLocator": "上游资本开支和下游费用收入背离",
+      "supplementaryTopics": [
+        {
+          "title": "震荡持续，注重结构",
+          "summary": "中信建投判断市场反弹进入验证期，短期主要表现为窄幅震荡。该机构指出，大盘成长仍面临机构减仓压力，美国价格压力及数据中心建设由预期转入实际也带来扰动。",
+          "sourceName": "财联社 · 媒体转述",
+          "sourceUrl": "https://www.cls.cn/detail/2560820",
+          "publishedAt": "2026-12-14T07:45+08:00",
+          "locator": "以窄幅震荡为主 · 美国价格压力仍未缓解"
+        }
+      ],
+      "wechatAccount": "中信建投证券研究"
     },
     {
       "name": "华泰证券",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "AI 链净出口",
+      "judgment": "华泰证券测算，AI 相关产品拉动了出口金额增长，但这条产业链的贸易逆差反而扩大。",
+      "reason": "加工贸易在相关出口中占比较高，出口增加也带动了进口。华泰估算，剔除价格变化后，逆差仍较上年同期扩大。",
+      "publishedAt": "2026-12-14",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850558998057/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "今日早参",
+      "sourceSection": "今日早参",
+      "judgmentLocator": "实际贸易逆差均较去年同期扩大",
+      "reasonLocator": "加工贸易在AI 链出口中占比较高",
       "wechatAccount": "华泰睿思",
       "accountEntryUrl": "https://inst.htsc.com/research"
     },
     {
       "name": "国泰海通",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
-      "wechatAccount": "国泰海通证券研究",
-      "accountEntryUrl": "https://www.jintiankansha.com/t/tNwSHXscVE"
+      "status": "verified",
+      "theme": "资金再配置",
+      "judgment": "国泰海通预计，低利率环境下，资金仍会在不同资产间转移，但调整速度可能比此前慢。",
+      "reason": "此前的推动力来自高息存款到期和股市赚钱效应。随着利率走低，资金重新配置更多取决于各类资产之间的回报比较。",
+      "publishedAt": "2026-12-14",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850553522485/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "国泰海通晨报",
+      "sourceSection": "国泰海通晨报",
+      "judgmentLocator": "驱动的慢搬家",
+      "reasonLocator": "低利率比价+资金再配置",
+      "wechatAccount": "国泰海通证券研究"
     }
   ]
 }

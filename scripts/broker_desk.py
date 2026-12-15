@@ -64,12 +64,15 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
         candidates.append({"name":name, "sourceUrl":item.source_url, "sourceName":item.source_name,
                            "sourceType":item.source_type,"publishedAt":stamp,"page":page_hash,
                            "title":item.title,"evidence":item.evidence})
+        previous = prior.get(name,{})
+        upgrade = previous.get("status") == "verified"
         drafts.append(dict(name=name,sourceUrl=item.source_url,theme="",judgment="",reason="",
-                           judgmentQuote="",reasonQuote=""))
+                           judgmentQuote="",reasonQuote="",**({"keepEarlierTopic":False} if upgrade else {})))
         excerpt = item.evidence[:850]
         if len(excerpt) < len(item.evidence):
             excerpt += "\n〔下文见本批次 packet.json 同一机构〕"
-        lines.append(f"{name} · {item.source_type} · {item.source_name} · {stamp}\n"
+        old = f"已刊 {previous['judgment']}\n" if upgrade else ""
+        lines.append(f"{name} · {item.source_type} · {item.source_name} · {stamp}\n{old}"
                      f"{item.title}\n{item.source_url}\n{excerpt}")
     packet = dict(date=target.isoformat(),asOf=now.isoformat(),prior=digest(prior),candidates=candidates)
     notice = dict(date=target.isoformat(),asOf=now.isoformat(),checked=len(trace),
@@ -84,6 +87,23 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
     if trace and all("error" in result for result in trace.values()):
         raise ValueError("所有晨会入口均未能读取，保留已核实记录，检查 receipt.json")
     return notice
+
+
+def keep_earlier_topic(row, prior):
+    """Only a previously validated, distinct item may be carried forward, never text from a draft."""
+    if (prior.get("status") != "verified" or prior.get("sourceType") != "媒体转述"
+            or prior["name"] != row["name"]
+            or OWN_OR_MEDIA[row["sourceType"]] <= OWN_OR_MEDIA["媒体转述"]
+            or prior["sourceUrl"] == row["sourceUrl"] or prior["judgment"] == row["judgment"]
+            or prior["publishedAt"][:10] != row["publishedAt"][:10]):
+        raise ValueError("补充主题必须是同一券商的当日已刊转述且与新稿不同")
+    row["supplementaryTopics"] = [{
+        "title":prior.get("theme") or prior.get("sourceSection") or "同日其他观点",
+        "summary":prior["judgment"] + prior["reason"],
+        "sourceName":prior["sourceName"] + " · 媒体转述", "sourceUrl":prior["sourceUrl"],
+        "publishedAt":prior["publishedAt"],
+        "locator":prior["judgmentLocator"] + " · " + prior["reasonLocator"],
+    }]
 
 
 def review(target, decisions, *, apply=False, work=PRIVATE, dest=DESTINATION, now=None):
@@ -121,6 +141,8 @@ def review(target, decisions, *, apply=False, work=PRIVATE, dest=DESTINATION, no
         row = validate_summary(draft,item)
         if not row:
             raise ValueError(f"{name} 判断或依据缺少本机构独立定位词，或含未核实数字")
+        if draft.get("keepEarlierTopic") is True:
+            keep_earlier_topic(row,prior.get(name,{}))
         approved[name] = row
     if not approved:
         raise ValueError("没有新稿，不需要更新晨会档案")

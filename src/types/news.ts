@@ -709,6 +709,8 @@ export const FIXED_BROKER_NAMES = [
 export type FixedBrokerName = (typeof FIXED_BROKER_NAMES)[number];
 
 export interface BrokerTopicItem {
+  locator?: string;
+  publishedAt?: string;
   title?: string;
   topic?: string;
   judgment?: string;
