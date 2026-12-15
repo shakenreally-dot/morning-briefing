@@ -16,6 +16,7 @@ from cloud_media import payload, photos, archived_picture
 from daily_reading import write_json, good_url
 from edition_quality import check_edition_payload, digest, visible_text, verify_article, image_file
 from editorial_archive import check_edition, rank_reviewed_edition
+from editor_proof import write_proof
 from event_topics import article_id
 from news_desk import front_page_ids
 from news_photos import source_photo
@@ -264,6 +265,7 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
             raise ValueError('重复稿件')
         articles[sid],review[sid] = article,score
         stories.append(story)
+    new_ids = set(articles)
     retain_reviewed(prior,day,data,staging,stories,articles,review)
     number = old.get('issueNumber') or f"第 {max(int(re.search('[0-9]+',m['issueNumber'])[0]) for m in dates.values())+1:03d} 期"
     meta = dict(id=day,date=day,preview=False,since=batch['since'],cutoff=batch['cutoff'],
@@ -275,6 +277,8 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
                            'selectionAudit':[{'stage':'editor-reviewed','url':r['primarySourceUrl']} for r in stories]},packet)
     check_edition(edition)
     print(check_edition_payload(edition,articles,staging))
+    if not apply:
+        write_proof(folder,[s for s in edition['events'] if s['id'] in new_ids],articles)
     reading = data/'workbench/reading'
     packets = {path:merge_readers(path,day,articles) for path in
                (reading/f'{day}.json',reading/f'{day}-revision.json')}
