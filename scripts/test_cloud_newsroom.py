@@ -119,7 +119,7 @@ class HarvesterTests(unittest.TestCase):
         cutoff = datetime(2026,12,14,10,tzinfo=BEIJING)
         rows = [dict(url=f'https://example.org/{i}',title=f'原件{i}',source='来源',exact_time=True,
                      published=(cutoff+timedelta(seconds=int(i==35))).isoformat(),
-                     blocks=[{'kind':'paragraph','text':'正文'*110},
+                     blocks=[{'kind':'paragraph','text':f'第{i}篇独立稿件'+'正文'*110},
                              {'kind':'image','photo':{'src':f'https://example.org/{i}.jpg'}}]) for i in range(104)]
         rows[0]['exact_time'] = False
         audit = [{'id':'aihot-daily','generatedAt':cutoff.isoformat()}]
@@ -139,6 +139,11 @@ class HarvesterTests(unittest.TestCase):
             self.assertEqual((len(next_batch['candidates']),len(next_batch['failed']),next_batch['unread']),(94,2,8))
             self.assertEqual(next_batch['candidates'][:27],first['candidates'])
             self.assertEqual(len((folder/'shortlist-new.txt').read_text().splitlines()),67)
+            handoff = (folder/'brief.txt').read_text()
+            self.assertIn('本轮新增 67',handoff)
+            self.assertIn('原件28',handoff)
+            self.assertNotIn(first['candidates'][0]['id'],handoff)
+            self.assertEqual((folder/'brief.txt').stat().st_mode&0o777,0o600)
             self.assertEqual(len({args.args[0]['url'] for args in read.call_args_list}),96)
             self.assertEqual(read.call_count,96)
             load.assert_called_once()
