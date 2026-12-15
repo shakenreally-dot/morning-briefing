@@ -13,6 +13,7 @@ from broker_mornings import (
     load_excerpts, merge_feed, read_page, save_feed, validate_summary,
 )
 from edition_quality import digest
+import broker_references
 from workbench_features import ROOT, atomic_json, read_json
 
 PRIVATE = ROOT / "logs" / "newsroom"
@@ -42,7 +43,8 @@ def choose(excerpts, prior):
     return {name: best[name] for name in BROKERS if name in best}
 
 
-def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTINATION, now=None, reader=None):
+def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTINATION, now=None, reader=None,
+            check_columns=False):
     now = now or datetime.now(SHANGHAI)
     if target > now.date():
         raise ValueError("不能提前采集尚未到来的晨会")
@@ -65,6 +67,9 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
         candidates.append({"name":name, "sourceUrl":item.source_url, "sourceName":item.source_name,
                            "sourceType":item.source_type,"publishedAt":stamp,"page":page_hash,
                            "title":item.title,"evidence":item.evidence})
+        reference = broker_references.find(item,now,folder,trace,reader) if check_columns else None
+        if reference:
+            candidates[-1]["reference"] = reference
         previous = prior.get(name,{})
         upgrade = previous.get("status") == "verified"
         drafts.append(dict(name=name,sourceUrl=item.source_url,theme="",judgment="",reason="",
@@ -75,6 +80,10 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
         old = f"已刊 {previous['judgment']}\n" if upgrade else ""
         lines.append(f"{name} · {item.source_type} · {item.source_name} · {stamp}\n{old}"
                      f"{item.title}\n{item.source_url}\n{excerpt}")
+        if reference:
+            ref = reference["metadata"]
+            lines.append(f"《{ref['title']}》 · 研报日期 {ref.get('reportDate','未披露')} · "
+                         f"{ref['column']}专栏 {ref['columnDate']}\n{ref['url']}")
     packet = dict(date=target.isoformat(),asOf=now.isoformat(),prior=digest(prior),candidates=candidates)
     notice = dict(date=target.isoformat(),asOf=now.isoformat(),checked=len(trace),
                   toReview=list(chosen),covered=[n for n,r in prior.items() if r["status"]=="verified"],
@@ -195,6 +204,10 @@ def review(target, decisions, *, apply=False, work=PRIVATE, dest=DESTINATION, no
         row = validate_summary(draft,item)
         if not row:
             raise ValueError(f"{name} 判断或依据缺少本机构独立定位词，或含未核实数字")
+        if record.get("reference") and not draft.get("omitReference"):
+            ref = broker_references.supported(row,record["reference"],folder,target,as_of)
+            if ref:
+                row["reportReference"] = ref
         if draft.get("keepEarlierTopic") is True:
             keep_earlier_topic(row,prior.get(name,{}))
         approved[name] = row
@@ -233,7 +246,7 @@ def main():
     elif args.mode == "collect":
         if args.apply or args.input:
             parser.error("采集不会写入公开档案")
-        collect(args.date,sources=args.source,pending_only=args.pending_only)
+        collect(args.date,sources=args.source,pending_only=args.pending_only,check_columns=True)
     else:
         if args.pending_only or args.source:
             parser.error("复核使用本轮原件，不重新抓取")
