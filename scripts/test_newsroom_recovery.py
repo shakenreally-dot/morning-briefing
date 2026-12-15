@@ -121,6 +121,45 @@ class RecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'不完整'):
                 cloud_features.probe()
 
+    def test_probe_checks_scores_only_when_needed_and_detects_departures(self):
+        now = datetime.now(timezone.utc).isoformat()
+        rows = [dict(rank=i,title=str(i),storyPublicId=str(i),latestAt=now) for i in range(1,11)]
+        events = [dict(id='aihot-'+r['storyPublicId'],hotRank=r['rank'],heat=50-r['rank'],
+                       title=r['title'],storyDetail={'latestAt':now}) for r in rows]
+        articles = [dict(id=x,format='article',readerSourceVersion=x,timelineAt=now) for x in ('a','b')]
+        old = {'sync':{'ranked':[e['id'] for e in events],'selected':['a','b']},'events':events+articles}
+        cache = cloud_features.PublicationFeatureCache(self.folder/'cache.json')
+        scores = {r['storyPublicId']:50-r['rank'] for r in rows}
+        def fetch(route,**kwargs):
+            if route==HOT:return {'items':rows,'count':10}
+            self.assertEqual(route,'/hot')
+            self.assertFalse(kwargs['required'])
+            return scores
+        cache.fetch = Mock(side_effect=fetch)
+        with patch.object(cloud_features,'ROOT',self.folder),patch.object(cloud_features,'read_json',return_value=old), \
+                patch.object(cloud_features,'PublicationFeatureCache',return_value=cache), \
+                patch.object(cloud_features,'aihot_articles',return_value=articles):
+            self.assertFalse(cloud_features.probe())
+            scores['1'] += 12
+            self.assertTrue(cloud_features.probe())
+            self.assertEqual(read_json(self.folder/'logs/featured-probe.json')['heatChanges'],['aihot-1'])
+            del scores['9']
+            with self.assertRaisesRegex(ValueError,'热度'):
+                cloud_features.probe()
+            cache.fetch.reset_mock()
+            articles.reverse()
+            self.assertTrue(cloud_features.probe())
+            cache.fetch.assert_called_once_with(HOT)
+            articles.pop()
+            self.assertTrue(cloud_features.probe())
+            receipt = read_json(self.folder/'logs/featured-probe.json')
+            self.assertTrue(receipt['selectionChanged'])
+            self.assertEqual(receipt['removedFromSelection'],['a'])
+            self.assertEqual(receipt['itemChanges'],[])
+            rows[3]['storyPublicId']=''
+            with self.assertRaisesRegex(ValueError,'列表读取不完整'):
+                cloud_features.probe()
+
     def test_amendment_keeps_existing_verified_readers_without_a_network_call(self):
         day = '2026-12-14'
         edition = read_json(DATA/'issues'/f'{day}.json')

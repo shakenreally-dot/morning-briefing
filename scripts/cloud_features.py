@@ -12,8 +12,8 @@ from check_publication import PublicationFeatureCache
 from event_topics import item_id, linked_story, aihot_reports
 from source_articles import (archive_load, archive_save, cached, extract, source_author,
                              translate, rich_slots, is_foreign)
-from cloud_media import localize, photos
-from edition_quality import visible_text, digest
+from cloud_media import localize, photos, separate_credit
+from edition_quality import visible_text, digest, incomplete_body
 from urllib.parse import urlsplit
 from workbench_features import (DATA, HOT, ROOT, aihot_features, aihot_articles, read_json,
                                 moment, stamp, atomic_json, with_intraday, url_key, hyperlink)
@@ -30,10 +30,17 @@ def reviewed_translation(body, pages=None):
     sid = item_id(body['detailUrl'])
     if not sid:
         return body
-    words = list(dict.fromkeys(obj[key] for obj,key in rich_slots(blocks) if is_foreign(obj[key])))
+    def untranslated_quotes(doc):
+        return [s for s in (doc.get('aihotPage') or {}).get('sections',[])
+                if s.get('kind')=='quoted-post' and s.get('blocks') and not s.get('disclosure')
+                and any(is_foreign(obj[key]) for obj,key in rich_slots(s['blocks']))]
+    quoted = untranslated_quotes(body)
+    material = [blocks,*(s['blocks'] for s in quoted)]
+    words = list(dict.fromkeys(obj[key] for obj,key in rich_slots(material) if is_foreign(obj[key])))
     if not words:
         return body
-    template = dict(source=body['detailUrl'], original=body['originalUrl'], digest=digest(blocks),
+    template = dict(source=body['detailUrl'], original=body['originalUrl'],
+                    digest=digest([blocks,quoted] if quoted else blocks),
                     text=words, translator='', translation=['']*len(words), reviewed=False)
     filename = sid + '.zh.json'
     decision = read_json(pages/filename, {}) if pages else {}
@@ -47,9 +54,17 @@ def reviewed_translation(body, pages=None):
             or any(not isinstance(t,str) or not t.strip() for t in values)):
         raise ValueError(f'{sid} 译稿与原文段落或版本不符')
     pairs = dict(zip(words,values))
-    translated = translate(blocks,lambda rows:[pairs[line] for line in rows])
+    def render(group):
+        return translate(group,lambda rows:[pairs[line] for line in rows])
+    translated = render(blocks)
     if not re.search('[一-龥]',visible_text(translated)):
         raise ValueError(f'{sid} 未取得中文译文')
+    if quoted:
+        body = deepcopy(body)
+        for section in untranslated_quotes(body):
+            original = section['blocks']
+            section['blocks'] = render(original)
+            section['disclosure'] = {'heading':'查看被引用的原帖','blocks':original}
     return dict(body,bodyBlocks=translated,originalBodyBlocks=blocks,bodyLanguage='zh',
                 translationByline=decision['translator'].strip(),readingKind='aihot-translation')
 
@@ -59,7 +74,27 @@ def retry_later(row, previous, now):
     # material or error text is ever sent to the public feed.
     retry = (previous.get('sync') or {}).get('retry') or {}
     until = moment(retry.get(row.get('readerSourceVersion')))
-    return bool(until and now < until <= now+timedelta(hours=6))
+    return bool(until and now < until <= now+timedelta(hours=24))
+
+
+def retry_at(reason, now):
+    # A second network attempt within hours cannot establish image permissions,
+    # resolve a paywall, or recover a table that the publisher did not syndicate.
+    slow = ('第三方图片','会员文章','正文含订阅','正文缺少可展开')
+    return stamp(now + timedelta(hours=24 if reason.startswith(slow) else 3))
+
+
+def development_version(report):
+    return digest({k:report.get(k) for k in
+                   ('articleId','sourceUrl','originalUrl','title','publishedAt','summary')})
+
+
+def due_developments(gaps, previous, now, pages):
+    for key,report in gaps.items():
+        if not retry_later({'readerSourceVersion':development_version(report)},previous,now):
+            yield key,report
+        elif pages and (pages/(item_id(report['sourceUrl'])+'.html')).is_file():
+            yield key,report
 
 
 def reusable_detail(state, row, now):
@@ -216,7 +251,17 @@ def recent_articles(articles, old, now):
     return [s for s in articles if moment(s['timelineAt']) >= since and not link_title(s)]
 
 
-def probe(cache_file=CACHE):
+def public_marks(cache, pages, now, route, name, decode):
+    page = pages/name if pages else None
+    if page and page.is_file():
+        if abs(now.timestamp()-page.stat().st_mtime)>1800:
+            raise ValueError(f'{name} 已过本轮时效，须重新读取公开页面')
+        return decode(page.read_bytes())
+    result = cache.fetch(route, accept='text/html', decode=decode, required=False)
+    return {} if cache.entries.get(route,{}).get('failures') else (result or {})
+
+
+def probe(cache_file=CACHE, *, pages=None):
     """Repair runs read official lists only. A changed story or feed item merits a full sync."""
     cache = PublicationFeatureCache(cache_file)
     cache.retry_delays = (1,3)
@@ -224,11 +269,13 @@ def probe(cache_file=CACHE):
     index = {e['id']:e for e in old['events']}
     now = datetime.now(timezone.utc)
     try:
-        chart = (cache.fetch(HOT) or {}).get('items',[])
+        feed = cache.fetch(HOT) or {}
+        chart = feed.get('items',[])
         entries = recent_articles(aihot_articles(cache,[]),old,now)
         if (cache.incomplete() or not entries or len(chart)<10 or
+                feed.get('count',len(chart))!=len(chart) or
                 [e.get('rank') for e in chart[:10]]!=list(range(1,11)) or
-                len({e.get('storyPublicId') for e in chart[:10]})!=10):
+                len({e.get('storyPublicId') for e in chart[:10] if e.get('storyPublicId')})!=10):
             raise ValueError('精选列表读取不完整，不能认定没有更新')
         ranks = []
         for r in chart[:10]:
@@ -239,12 +286,26 @@ def probe(cache_file=CACHE):
                     not moment(r.get('latestAt')) or
                     moment(detail.get('latestAt'))!=moment(r.get('latestAt'))):
                 ranks.append(key)
-        items = [entry['id'] for entry in entries
-                 if not index.get(entry['id'],{}).get('readerWithdrawn') and
-                 not retry_later(entry,old,now) and
+        eligible = [entry for entry in entries if not index.get(entry['id'],{}).get('readerWithdrawn')
+                    and not retry_later(entry,old,now)]
+        items = [entry['id'] for entry in eligible if
                  entry['readerSourceVersion']!=index.get(entry['id'],{}).get('readerSourceVersion')]
-        receipt = dict(checkedAt=stamp(now),changed=bool(ranks or items), hotChanges=ranks,
-                       itemChanges=items,checkedItems=len(entries), network=cache.network_log)
+        sync = old.get('sync') or {}
+        ids = [e['id'] for e in eligible]
+        reordered = 'selected' in sync and ids!=sync['selected']
+        departed = [key for key in sync.get('selected',[]) if key not in ids]
+        # If any list already moved the full sync will check heat. Only read the
+        # public chart here when changes in its displayed scores could be missed.
+        scores = []
+        if sync.get('ranked') and not (ranks or items or reordered):
+            ranked = [r['storyPublicId'] for r in chart[:10]]
+            heat = public_marks(cache,pages,now,'/hot','hot.html',chart_heat)
+            if not same_chart(heat,ranked):
+                raise ValueError('官方热度缺失或与榜单不符，须用同批 hot.html 核对')
+            scores = ['aihot-'+key for key in ranked if heat[key]!=index['aihot-'+key].get('heat')]
+        receipt = dict(checkedAt=stamp(now),changed=bool(ranks or items or reordered or scores),
+                       hotChanges=ranks,heatChanges=scores,itemChanges=items,selectionChanged=reordered,
+                       removedFromSelection=departed,checkedItems=len(entries), network=cache.network_log)
     except (ValueError,OSError,KeyError,TypeError) as exc:
         atomic_json(ROOT/'logs/featured-probe.json',dict(checkedAt=stamp(now),error=str(exc)[:220],
                     network=cache.network_log,unavailable=sorted(cache.unavailable)),mode=0o600)
@@ -252,7 +313,8 @@ def probe(cache_file=CACHE):
     finally:
         cache.save()
     atomic_json(ROOT/'logs/featured-probe.json',receipt,mode=0o600)
-    print('精选列表对照',{'changed':receipt['changed'],'hotChanges':len(ranks),'itemChanges':len(items)})
+    print('精选列表对照',{'changed':receipt['changed'],'hotChanges':len(ranks),
+                     'heatChanges':len(scores),'itemChanges':len(items),'selectionChanged':reordered})
     return receipt['changed']
 
 
@@ -267,16 +329,8 @@ def collect(cache, old, *, now, limit=45, pages=None):
     if not selected or cache.unavailable or any(v.get('failures') for k,v in cache.entries.items()
             if k in cache.attempted and (k == HOT or k.startswith('/api/v1/items?'))):
         raise ValueError("AIHOT 时间轴或热点未完整刷新，不单独覆盖其中一项")
-    def marks(route,name,decode):
-        page = pages/name if pages else None
-        if page and page.is_file():
-            if abs(now.timestamp()-page.stat().st_mtime)>1800:
-                raise ValueError(f'{name} 已过本轮时效，须重新读取公开页面')
-            return decode(page.read_bytes())
-        result = cache.fetch(route, accept='text/html', decode=decode, required=False)
-        return {} if cache.entries.get(route,{}).get('failures') else (result or {})
-    home = marks('/','home.html',homepage_marks)
-    heats = marks('/hot','hot.html',chart_heat)
+    home = public_marks(cache,pages,now,'/','home.html',homepage_marks)
+    heats = public_marks(cache,pages,now,'/hot','hot.html',chart_heat)
     ids = [r['id'].removeprefix('aihot-') for r in top]
     if heats and not same_chart(heats, ids):
         # Do not mix scores from a different ranking refresh.
@@ -528,10 +582,11 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
         if not body:
             pending.append([key,url,'请核对公开文章页' if empty_page else '详情待复查'])
             continue
-        if any(re.search(r'getty[ -]?images|©\s*(?:AFP|Reuters)\b',
-                         ' '.join(str(p.get(k) or '') for k in
-                                  ('imageUrl','url','src','credit','caption','alt')),re.I)
-               for p in photos(body)):
+        if reason := incomplete_body(body.get('bodyBlocks') or []):
+            pending.append([key,url,reason])
+            continue
+        if (separate_credit(body.get('bodyBlocks') or [],document=body)
+                or separate_credit(body.get('originalBodyBlocks') or [])):
             pending.append([key,url,'第三方图片单独核实使用范围'])
             continue
         original = body.get('originalUrl')
@@ -558,7 +613,7 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
     return found, pending
 
 
-def complete_selection(snapshot, previous, archive, original, found, *, now, apply):
+def complete_selection(snapshot, previous, archive, original, found, *, now, apply, pending=(), gaps=None):
     """Keep ten complete ranked stories, and publish only verified timeline items.
 
     An unrelated inaccessible post must never suppress a new ranking. Conversely
@@ -591,11 +646,20 @@ def complete_selection(snapshot, previous, archive, original, found, *, now, app
         incomplete.append('timeline')
     prior_retry = (previous.get('sync') or {}).get('retry') or {}
     retry = {}
+    reasons = {key:reason for key,_,reason in pending}
     for k in sorted(held):
         version = index[k].get('readerSourceVersion')
         if version:
             retry[version] = (prior_retry[version] if retry_later(index[k],previous,now)
-                              else stamp(now + timedelta(hours=3)))
+                              else retry_at(reasons.get(k,''),now))
+    for key,report in (gaps or {}).items():
+        if key in found and key not in blocked:
+            continue
+        version = development_version(report)
+        if retry_later({'readerSourceVersion':version},previous,now):
+            retry[version] = prior_retry[version]
+        elif key in reasons or key in blocked:
+            retry[version] = retry_at(reasons.get(key,''),now)
     if retry:
         sync['retry'] = retry
     # Preserve a historical entry under its own old version, never with the
@@ -653,11 +717,11 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
         original = archive_load()
         archive = dict(original)
         gaps = development_gaps(snapshot,archive)
-        extras = dict(list(gaps.items())[:5])
+        extras = dict(list(due_developments(gaps,previous,now,pages))[:5])
         found, pending = readers(cache, snapshot, targets, changed, limit, archive, pages=pages, extras=extras)
         selection = snapshot['sync']
         incomplete, failures, held, media, blocked = complete_selection(
-            snapshot,previous,archive,original,found,now=now,apply=apply)
+            snapshot,previous,archive,original,found,now=now,apply=apply,pending=pending,gaps=gaps)
         queue = repair_queue(snapshot,pending,incomplete,held)
         snapshot = with_intraday(DATA, snapshot)
     except (ValueError, OSError, KeyError, TypeError) as exc:

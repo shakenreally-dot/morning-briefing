@@ -48,6 +48,19 @@ def visible_text(blocks):
                    for b in blocks if b.get('kind') in {'paragraph', 'quote', 'list'}).strip()
 
 
+def incomplete_body(blocks):
+    """Recognise navigation or collapsed sections left behind by a static extraction."""
+    text = visible_text(blocks)
+    toggles = sum(bool(re.fullmatch(r'[▶►▸▾▼]+',(b.get('text') or '').strip())) for b in blocks)
+    if toggles >= 2 or (not any(b.get('kind')=='table' for b in blocks) and re.search(
+            r'(?:此表可交互|点击(?:表格)?单元格.{0,10}(?:证据|详情)|this table is interactive)',text,re.I)):
+        return '正文缺少可展开内容或交互表格，请核对发布方原文'
+    if re.search(r'(?:订阅后(?:即可)?阅读(?:全文|剩余)|登录后(?:即可)?阅读(?:全文|剩余)|'
+                 r'subscribe to (?:read|unlock) (?:the rest|the full (?:article|story)))',text,re.I):
+        return '正文含订阅或登录截断提示'
+    return ''
+
+
 def verify_article(story, article, *, update=False):
     sid = story['id']
     authority = story['authority']['url']
@@ -62,6 +75,8 @@ def verify_article(story, article, *, update=False):
     text = visible_text(blocks)
     signed = article.get('verification') or {}
     original = article.get('originalBodyBlocks') or blocks
+    if reason := incomplete_body(original) or incomplete_body(blocks):
+        raise ValueError(f'{sid} {reason}')
     if (not signed.get('lastText') or signed['lastText'] != visible_text(original)[-40:]
             or signed.get('sourceDigest') != digest(original)
             or signed.get('publishedDigest') != digest(blocks) or not signed.get('locator')
@@ -202,8 +217,13 @@ def check_release(data: Path, day: str, *, archive_only=False):
         raise ValueError('精选应归档完整且不重复的官方十榜')
     index = {item['id']: item for item in snapshot['events']}
     if any(x['id'] not in index or index[x['id']].get('hotRank') != x['hotRank']
+           or index[x['id']].get('heat') != x.get('heat')
            or index[x['id']]['title'] != x['title'] for x in ranked):
         raise ValueError('排行榜与精选详情快照不同步')
+    scores = [x['heat'] for x in ranked if 'heat' in x]
+    if (any(type(v) is not int or v<0 for v in scores) or scores!=sorted(scores,reverse=True)
+            or any('heat' not in x for x in ranked[:len(scores)])):
+        raise ValueError('官方热度与名次不一致')
     synced = snapshot.get('sync') or {}
     if not synced.get('selected') or not synced.get('checkedAt') or synced.get('ranked') != [x['id'] for x in ranked]:
         raise ValueError('缺少同期热点与时间轴收录清单')
