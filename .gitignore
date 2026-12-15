@@ -13,3 +13,4 @@ data/*.sqlite3-shm
 public/data/workbench/feature-cards.json
 public/data/workbench/market-dates.json
 public/data/workbench/feature-details/
+public/data/workbench/story-readers/

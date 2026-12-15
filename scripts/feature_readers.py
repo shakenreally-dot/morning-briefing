@@ -134,7 +134,7 @@ def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
         atomic_json(reader_dir / filename, stable_publication_metadata(event))
         published_files.add(filename)
         cards.append(card)
-    atomic_json(folder / "feature-cards.json", {**snapshot, "events": cards})
+    atomic_json(folder / "feature-cards.json", {**snapshot, "events": cards}, compact=True)
     # An event report can be independently readable without adding it to a feed.
     for event_id, record in archive.items():
         if event_id in withdrawn or not SAFE_ID.fullmatch(event_id) or event_id+'.json' in published_files:
@@ -178,4 +178,6 @@ def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
 
 
 if __name__ == "__main__":
+    from story_readers import publish_stories
     publish_readers(DATA / "workbench")
+    publish_stories(DATA / "workbench")

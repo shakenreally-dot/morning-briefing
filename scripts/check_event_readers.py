@@ -178,5 +178,7 @@ if __name__ == "__main__":
     status = verify(date=args.date, require_daily_fulltext=args.require_daily_fulltext or args.release,
                     write_status=args.write_status)
     if args.release:
+        from story_readers import check_stories
+        check_stories(DATA / "workbench", status["date"])
         from edition_quality import check_release
         check_release(DATA, status["date"])

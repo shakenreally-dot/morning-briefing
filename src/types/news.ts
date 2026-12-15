@@ -789,6 +789,7 @@ export type ReadingBodyType = 'synthesis' | 'licensed' | 'reported' | 'brief' | 
 
 export interface ReadingArticle {
   sourceLinkOnly?: boolean;
+  readerWithdrawn?: boolean;
   editionLocalBody?: boolean;
   originalBodyBlocks?: AihotBlock[];
   primaryArticleId?: string;

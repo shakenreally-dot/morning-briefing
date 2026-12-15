@@ -53,6 +53,7 @@ import {
   hasStoryMark,
   historicalFeaturedStoryId,
   homeHref,
+  individualReaderId,
   isCompanyLinkedFeatureId,
   isValidFeatureId,
   loadMarks,
@@ -68,10 +69,12 @@ import {
   readEditionIndex,
   readEditionMarket,
   readEditionReading,
+  readStoryReading,
   readEventDetail,
   readEventIndex,
   readFeatureDetail,
   readHistoricalFeature,
+  readPublishedRevision,
   readReaderFingerprint,
   readResearchIndexSnapshot,
   readResearchSnapshot,
@@ -79,6 +82,7 @@ import {
   safeLink,
   readUpdates,
   readWorkbenchFeatures,
+  sameRecentRelease,
   resolveExplicitTopicEventId,
   resolveFeatureEventId,
   resolveHistoricalTopicEventId,
@@ -352,6 +356,7 @@ export function App() {
   const latestKnown = useRef<IssueMeta | null>(null);
   const refreshing = useRef(false);
   const lastCheck = useRef(Date.now());
+  const lastRelease = useRef<{ version: string; time: number } | undefined>(undefined);
   const lastViewedEditionRef = useRef<string | undefined>(undefined);
   const readerFingerprintRef = useRef<string | null>(null);
   const readerVersionRef = useRef(0);
@@ -370,6 +375,7 @@ export function App() {
     setReaderVersion(readerVersionRef.current);
     setEventDetails(invalidateDetailCache);
     setFeatureDetails(invalidateDetailCache);
+    setReadingByDate({});
   }, []);
 
   const verifiedResearchIndex = useMemo(
@@ -393,7 +399,8 @@ export function App() {
   );
   const latestMarketId = preliminaryMarketEntries[0]?.id ?? homeId;
 
-  const editionId =
+  const waitingForMarketDate = route.kind === 'market' && !route.edition && !researchIndexLoaded;
+  const editionId = waitingForMarketDate ? undefined :
     route.edition ??
     (route.kind === 'market'
       ? latestMarketId
@@ -458,19 +465,6 @@ export function App() {
       (!isResearchOnlyRoute || sidecarsChecked),
   );
 
-  const activeContextRef = useRef({
-    routeKind: route.kind,
-    editionId,
-    calendarDate: resolvedCalendarDate,
-    researchIndex,
-  });
-  activeContextRef.current = {
-    routeKind: route.kind,
-    editionId,
-    calendarDate: resolvedCalendarDate,
-    researchIndex,
-  };
-
   const marketEntries = useMemo(
     () => buildMarketEditionEntries(index, verifiedResearchIndex, issue),
     [ index, issue, verifiedResearchIndex],
@@ -525,7 +519,12 @@ export function App() {
       ? findStory(issueUpdates?.events ?? [], route.id)
       : undefined;
   const activeStory = morningStory ?? hourlyStory;
-  const editionBody = editionReaderState(activeStory, issue?.date ? readingByDate[issue.date] : undefined);
+  const singleId = individualReaderId(activeStory);
+  const singleUrl = singleId ? activeStory?.authority?.url : undefined;
+  const readingKey = resolvedCalendarDate && singleId
+    ? resolvedCalendarDate + '/' + singleId : resolvedCalendarDate;
+  const selectedReading = readingKey ? readingByDate[readingKey] : undefined;
+  const editionBody = editionReaderState(activeStory, selectedReading);
   const feedsReady = editionId ? checkedUpdates.has(editionId) : false;
   const researchReady = resolvedCalendarDate ? resolvedCalendarDate in researchByDate : true;
   const legacyPending =
@@ -1125,8 +1124,15 @@ export function App() {
     }
   }, [activeEvent, activeFeature, activePrimaryArticle, activeStory, brokersByDate, bundle, companyLinkedPending, editionId, eventDetailPending, featureDetailPending, featuresLoading, historicalFeaturePending, isBriefingDetail, isMissingEditionArchive, issue?.date, marketsByDate, primaryArticlePending, readingByDate, readyDetail, resolvedCalendarDate, route.id, route.kind]);
 
-  // Initial parallel async loads: Workbench Features + Daily Briefing Index + Boards
+  // Keep the feature archive off the critical path for the morning paper and market.
+  const linksToFeatures = useMemo(() => {
+    const content = singleId && selectedReading?.articles?.[singleId];
+    return content && (content.aihotPage || JSON.stringify(content.bodyBlocks ?? []).includes('aihot.news/'));
+  }, [selectedReading, singleId]);
+  const needFeatures = searchOpen || ['home', 'feature', 'event', 'models', 'saved'].includes(route.kind)
+    || Boolean(isBriefingDetail && activeStory && (!singleId || linksToFeatures));
   useEffect(() => {
+    if (!needFeatures || !featuresLoading) return;
     const controller = new AbortController();
 
     void readWorkbenchFeatures(controller.signal)
@@ -1139,6 +1145,11 @@ export function App() {
         if (!controller.signal.aborted) setFeaturesLoading(false);
       });
 
+    return () => controller.abort();
+  }, [needFeatures, featuresLoading]);
+
+  useEffect(() => {
+    const controller = new AbortController();
     void readEventIndex(controller.signal)
       .then((idx) => {
         if (!controller.signal.aborted && idx) setEventIndex(idx);
@@ -1184,9 +1195,11 @@ export function App() {
     return () => controller.abort();
   }, []);
 
-  // Load current Daily Briefing edition bundle (missing-safe for 9:00 pre-edition research dates)
+  // The morning market desk has no paper yet. Do not request known missing files.
+  const onlyMorningDesk = (route.kind === 'market' || route.kind === 'broker') &&
+    (!indexLoaded || !researchIndexLoaded || isPreEdition);
   useEffect(() => {
-    if (!editionId || bundle || missingEditions.has(editionId)) return;
+    if (!editionId || bundle || onlyMorningDesk || missingEditions.has(editionId)) return;
     const controller = new AbortController();
     void readEdition(editionId, controller.signal)
       .then((selected) => {
@@ -1204,11 +1217,11 @@ export function App() {
         setMissingEditions((previous) => new Set(previous).add(editionId));
       });
     return () => controller.abort();
-  }, [editionId, bundle, missingEditions]);
+  }, [editionId, bundle, missingEditions, onlyMorningDesk]);
 
   // Load intraday updates for current edition
   useEffect(() => {
-    if (!editionId) return;
+    if (!editionId || onlyMorningDesk) return;
     const controller = new AbortController();
     void readUpdates(editionId, controller.signal).then((data) => {
       if (controller.signal.aborted) return;
@@ -1216,7 +1229,7 @@ export function App() {
       setCheckedUpdates((previous) => new Set(previous).add(editionId));
     });
     return () => controller.abort();
-  }, [editionId]);
+  }, [editionId, onlyMorningDesk]);
 
   // Load Broker Morning Briefings, 9:00 Research Snapshots & Reading Full-Text data per date
   const issueDate = issue?.date ?? resolvedCalendarDate;
@@ -1233,56 +1246,63 @@ export function App() {
     return () => controller.abort();
   }, [issueDate, marketsByDate, route.kind]);
 
+  const needsBrokers = Boolean(issueDate && !(issueDate in brokersByDate));
+  const needsResearch = Boolean(issueDate && !(issueDate in researchByDate));
   useEffect(() => {
-    if (!issueDate) return;
+    if (!issueDate || !needsBrokers) return;
     const controller = new AbortController();
-
-    if (!(issueDate in brokersByDate)) {
-      void readBrokerBriefs(issueDate, controller.signal)
-        .then((data) => {
-          if (controller.signal.aborted) return;
-          setBrokersByDate((prev) => ({ ...prev, [issueDate]: data }));
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setBrokersByDate((prev) => ({ ...prev, [issueDate]: null }));
-          }
-        });
-    }
-
-    if (!(issueDate in researchByDate)) {
-      void readResearchSnapshot(issueDate, controller.signal)
-        .then((data) => {
-          if (controller.signal.aborted) return;
-          setResearchByDate((prev) => ({ ...prev, [issueDate]: data }));
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setResearchByDate((prev) => ({ ...prev, [issueDate]: null }));
-          }
-        });
-    }
-
-    return () => controller.abort();
-  }, [brokersByDate, issueDate, researchByDate]);
-
-  // Finishing a small broker or research request must not cancel the longer article download.
-  const needsEditionReading = Boolean(issueDate && !(issueDate in readingByDate));
-  useEffect(() => {
-    if (!issueDate || !needsEditionReading) return;
-    const controller = new AbortController();
-    void readEditionReading(issueDate, controller.signal)
+    void readBrokerBriefs(issueDate, controller.signal)
       .then((data) => {
         if (controller.signal.aborted) return;
-        setReadingByDate((prev) => ({ ...prev, [issueDate]: data }));
+        setBrokersByDate((prev) => ({ ...prev, [issueDate]: data }));
       })
       .catch(() => {
         if (!controller.signal.aborted) {
-          setReadingByDate((prev) => ({ ...prev, [issueDate]: null }));
+          setBrokersByDate((prev) => ({ ...prev, [issueDate]: null }));
         }
       });
     return () => controller.abort();
-  }, [issueDate, needsEditionReading]);
+  }, [issueDate, needsBrokers]);
+
+  useEffect(() => {
+    if (!issueDate || !needsResearch) return;
+    const controller = new AbortController();
+    void readResearchSnapshot(issueDate, controller.signal)
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setResearchByDate((prev) => ({ ...prev, [issueDate]: data }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setResearchByDate((prev) => ({ ...prev, [issueDate]: null }));
+        }
+      });
+    return () => controller.abort();
+  }, [issueDate, needsResearch]);
+
+  // Finishing a small broker or research request must not cancel the longer article download.
+  const needsEditionReading = selectedReading === undefined && (
+    Boolean(isBriefingDetail && activeStory) || route.kind === 'market-news' ||
+    (route.kind === 'market' && !isPreEdition && Boolean(issue?.events.some(story => story.section === 'A3')))
+  );
+  useEffect(() => {
+    if (!issueDate || !readingKey || !needsEditionReading) return;
+    const controller = new AbortController();
+    const reading = singleId && singleUrl
+      ? readStoryReading(issueDate, singleId, singleUrl, controller.signal)
+      : readEditionReading(issueDate, controller.signal);
+    void reading
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setReadingByDate((prev) => ({ ...prev, [readingKey]: data }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setReadingByDate((prev) => ({ ...prev, [readingKey]: null }));
+        }
+      });
+    return () => controller.abort();
+  }, [issueDate, needsEditionReading, readingKey, singleId, singleUrl, readerVersion]);
 
   // Redirect promoted intraday updates or hourly stories to canonical URL
   useEffect(() => {
@@ -1322,33 +1342,51 @@ export function App() {
     return () => controller.abort();
   }, [bundle, editionId, feedsReady, index, legacyPending, navigate, route.id]);
 
-  // Manual & periodic refresh across Workbench Features, Daily Briefing, Research Index, Brokers & Reading
+  const activeContext = {
+    routeKind: route.kind, editionId, calendarDate: resolvedCalendarDate, researchIndex,
+    readingKey, singleId, singleUrl, selectedReading, needFeatures,
+    failed: Boolean(error || (needFeatures && !featuresLoading && !featuresData) ||
+      (activeStory && editionBody === 'missing') ||
+      (route.kind === 'market' && !activeBrokerSnap && !activeResearchSnap)),
+  };
+  const activeContextRef = useRef(activeContext);
+  activeContextRef.current = activeContext;
+
+  // Manual & periodic refresh across Workbench Features, Daily Briefing Index and market.
   const refresh = useCallback(
     async (manual = false) => {
       if (refreshing.current) return;
       refreshing.current = true;
       lastCheck.current = Date.now();
       try {
+        const release = manual ? null : await readPublishedRevision();
+        if (!activeContextRef.current.failed && sameRecentRelease(lastRelease.current, release, Date.now())) return;
         const {
           routeKind,
           editionId: currentEditionId,
           calendarDate: currentCalendarDate,
           researchIndex: currentResearchIndex,
+          readingKey: currentReadingKey, singleId: storyId, singleUrl: storyUrl,
+          selectedReading: openReading,
         } = activeContextRef.current;
 
+        let complete = true;
         const featuresPromise = Promise.all([
           readWorkbenchFeatures().then((f) => {
             if (f) setFeaturesData(f);
+            else complete = false;
             setFeaturesLoading(false);
           }),
           readEventIndex()
             .then((idx) => {
               if (idx) setEventIndex(idx);
+              else complete = false;
             })
             .catch(() => {}),
           readReaderFingerprint()
             .then((fp) => {
               if (fp) applyReaderFingerprint(fp);
+              else complete = false;
             })
             .catch(() => {}),
         ]);
@@ -1382,19 +1420,24 @@ export function App() {
         addTargetDate(currentCalendarDate);
 
         const refreshDateSidecars = async (date: string) => {
-          const [researchSnap, brokerSnap, readingSnap, marketSnap] = await Promise.all([
+          const [researchSnap, brokerSnap, marketSnap] = await Promise.all([
             readResearchSnapshot(date),
             readBrokerBriefs(date),
-            readEditionReading(date),
             routeKind === 'market' || routeKind === 'market-news'
               ? readEditionMarket(date)
               : Promise.resolve(undefined),
           ]);
-          setResearchByDate((previous) => ({ ...previous, [date]: researchSnap }));
-          setBrokersByDate((previous) => ({ ...previous, [date]: brokerSnap }));
-          setReadingByDate((previous) => ({ ...previous, [date]: readingSnap ?? previous[date] ?? null }));
+          setResearchByDate((previous) => ({ ...previous, [date]: researchSnap ?? previous[date] ?? null }));
+          setBrokersByDate((previous) => ({ ...previous, [date]: brokerSnap ?? previous[date] ?? null }));
           if (marketSnap !== undefined) {
-            setMarketsByDate((previous) => ({ ...previous, [date]: marketSnap }));
+            setMarketsByDate((previous) => ({ ...previous, [date]: marketSnap ?? previous[date] ?? null }));
+          }
+          if (date === currentCalendarDate && currentReadingKey && openReading !== undefined &&
+              (manual || openReading === null || !storyId)) {
+            const packet = storyId && storyUrl ? await readStoryReading(date,storyId,storyUrl)
+              : await readEditionReading(date);
+            if (packet) setReadingByDate(prev => ({ ...prev, [currentReadingKey]: packet }));
+            else complete = false;
           }
         };
 
@@ -1440,7 +1483,8 @@ export function App() {
           return copy;
         });
 
-        if (currentEditionId && currentEditionId !== latest.id) {
+        if (currentEditionId && currentEditionId !== latest.id &&
+            (nextIndex.some(entry => entry.id === currentEditionId) || !effectiveResearchDates.includes(currentEditionId))) {
           const [currentEd, currentHourly] = await Promise.all([
             readEdition(currentEditionId).catch(() => null),
             readUpdates(currentEditionId),
@@ -1464,6 +1508,8 @@ export function App() {
 
         await Promise.all([sidecarsPromise, featuresPromise, marketBoardPromise]);
 
+        lastRelease.current = complete && release && nextResearchSnap !== null
+          ? { version: release, time: Date.now() } : undefined;
         setIndex(nextIndex);
         if (!known) setHomeId(latest.id);
         latestKnown.current = latest;
@@ -2687,7 +2733,7 @@ export function App() {
           .map((story) => ({ story, edition: issue.id, update: true }))
       : [];
   const currentBrokers = brokersByDate[issue.date] ?? null;
-  const currentReading = readingByDate[issue.date] ?? null;
+  const currentReading = selectedReading ?? null;
   const activeReadingArticle = findReadingArticle(currentReading, activeStory);
   const { excludedStoryIds: currentBrokerExcluded } = resolveBrokerLedger(
     issue.date,
@@ -2751,7 +2797,7 @@ export function App() {
                     <p>这篇报道的正文暂时无法加载。</p>
                     <button type="button" className="reading-retry" onClick={() => setReadingByDate((prev) => {
                       const next = { ...prev };
-                      delete next[issue.date];
+                      delete next[readingKey ?? issue.date];
                       return next;
                     })}><RotateCw size={16} aria-hidden="true" />重新载入全文</button>
                     {safeLink(selectedItem.story.authority?.url) && (
