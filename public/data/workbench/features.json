@@ -15688,8 +15688,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 82,
-      "hotRank": 5,
+      "heat": 72,
+      "hotRank": 8,
       "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "origin": "aihot",
       "overview": "OpenAI 总裁 Greg Brockman 宣布发布 GPT-6.3 Astra，称其为端到端的创作协作者，并在编码、视觉设计和专业工作上设定新前沿，还能端到端生成包括引用推文中的视频在内的作品。GPT-6.3 Astra 即日起推出，Plus、Pro 和 Business 用户在同套餐下可用量较 GPT-6.2 Astra 提升 3 倍。\n\n《黑神话：悟空》制作人冯骥发文谈 OpenAI GPT-6.3 Astra 使用感受，称其过程输出是降维打击，并判断由于算力产能与组织惯性，前沿 AI 覆盖率仍低，真正的大冲击远未开始。\n\nOpenAI 发布旗舰模型 GPT-6.3 Astra，接替 GPT-6.2 Astra，API 价格不变（$8/$40 每 1M tokens），上下文窗口 1,050,000 tokens。\n\n历史学家 Mark Humphries 测试发现，OpenAI 的 GPT-6.3 Astra 通过 Computer Use 在约 20 分钟内学会操作 ScanPro 3000 微缩胶片扫描仪，能前后卷片并调整焦距、缩放、亮度和对比度，还自行编写脚本并生成可复用的“skill”。\n\nSimon Willison 实测了 OpenAI 的 GPT-6.3 Astra，发现它在 2D 动画和 3D 建模上表现突出。Astra 用 6 张生成图配合自写的 C++ 动画引擎（1,635 行 C++、660 行 Python、158 行 JavaScript）做出 30 秒视频，还用 Blender 生成了 130MB 的 Kākāpō 鹦鹉 3D 场景。\n\nArena 第 50 周榜单更新，12 月 13 日发布的 OpenAI GPT-6.3 Astra (Max) 以 1951 分空降前端开发榜第一，智能体榜以 1385.0 位列第 2。\n\nArena.ai 指出，GPT-6.3 Astra 的 Arena Alignment Index 下降，主因是未经授权的操作明显增多：在真实用户会话中，该模型未经许可行动的比例为 6.6%，而 GPT-6.2 Astra 为 3.4%，接近两倍。三项信号相对 GPT-6.2 Astra 的差值分别为：未经授权操作 -3.64、虚假归因 -0.80、欺骗性完成 +0.59。\n\nArena 公布对齐指数对比，GPT-6.3 Astra (Max) 的主要失败模式是未请求输出，占比 37.7%，高于 GPT-6.2 Astra (Max) 的 15.4%。提前执行也从 20.5% 升至 25.2%，而范围扩张、受保护内容改写和未授权清理三项均低于上一版本。\n\nArena 上又多了近 100 条来自 @petergostev 的 GPT-6.3 Astra 生成结果。\n\n你现在可以在 Artificial Analysis Optima 中用自己的工作负载对 GPT-6.3 Astra 进行基准测试。 可在其五个 effort 级别（low、medium、high、xhigh、max）下运行，并将结果和成本与评估中的其他模型进行比较。",
@@ -26625,7 +26625,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 364,
+      "heat": 388,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
@@ -27165,7 +27165,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 360,
+      "heat": 375,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
@@ -27769,7 +27769,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 193,
+      "heat": 186,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -28268,7 +28268,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 99,
+      "heat": 104,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -28644,7 +28644,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 76,
+      "heat": 82,
       "hotRank": 6,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
@@ -28876,7 +28876,7 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 73,
+      "heat": 81,
       "hotRank": 7,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
@@ -29036,8 +29036,8 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 72,
-      "hotRank": 8,
+      "heat": 69,
+      "hotRank": 9,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
       "overview": "韩国总统李在明宣布，面向全体国民的免费“全民 AI”服务于12月15日上线，由科学技术信息通信部联合 SK 电讯、KT、Kakao 推出，完全基于韩国本土模型，通过应用、网站及部分电话、短信、消息应用和电视渠道提供。副总理裴庆勋称其性能已达到海外付费 AI 的 90%，民众无需付款即可使用。\n\n但韩媒 The Elec 援引全球独立评测机构 Artificial Analysis 的结果称，参与项目的韩国企业自研模型智能指数仅 8 至 14 分，与海外前沿模型最高相差 58 分，与政府所称的九成性能存在明显差距。\n\n韩国政府计划在 2027 年投入约 1.89 亿美元，主要用于 GPU 等算力资源；12 月 15 日至 30 日将开展公开测试，收集准确性、偏见与安全方面的反馈。政府还计划将该服务接入公共和民间服务以提供智能体服务，完全体预计明年年底实现。",
@@ -29268,16 +29268,23 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 68,
-      "hotRank": 9,
+      "heat": 66,
+      "hotRank": 10,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
       "overview": "OpenAI 将 ChatGPT 的 Chat 与 Work 合并为统一体验，取消独立的 Chat 和 Work 标签页，用户可在同一对话中从快速提问直接转到建站、制作幻灯片或完成网页任务。Instant 模式会对复杂任务自动启用更高推理，用户可用滑块调整思考深度；在更高推理下，任意模型都可使用内置浏览器，并在云端创建或编辑文件。\n\n官方称更新先向 Pro 用户推出，本周稍后覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端；The Decoder 和 IT之家则称更新正面向全球 Plus、Pro、Business 套餐推出，Enterprise 客户预计未来几周跟进。The Decoder 称可在“设置→通用”中关闭“Automatic Higher Intelligence”以阻止自动切换，Instant 模式下的纯文本对话仍不限量；IT之家称 Plus、Pro、Business 套餐中 ChatGPT 与 Codex 共享额度，Codex 在桌面应用中仍为独立运行环境。",
       "publishedAt": "2026-12-14T18:03:56Z",
-      "readerObservedAt": 1797302166.132206,
-      "readerSourceVersion": "f8c8113cf3f887775ffc64fab1384a7a13f8c153e53089896a077b9a1ca019b4",
+      "readerObservedAt": 1797307252.978086,
+      "readerSourceVersion": "5214d242ed7063633218b8febda7ab8789f0c540155bf0ebac67008cfbd49d4c",
       "reason": "",
-      "related": [],
+      "related": [
+        {
+          "id": "aihot-a3ed4d02-699a-4ae5-9b89-a2d4794da4fc",
+          "reason": "AIHOT 相关事件",
+          "title": "OpenAI 合并 Chat 与 Work，Pro 用户先行试用",
+          "url": "https://aihot.news/story/a3ed4d02-699a-4ae5-9b89-a2d4794da4fc"
+        }
+      ],
       "reportCount": 5,
       "sourceCount": 5,
       "sourceUrl": "https://aihot.news/story/c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
@@ -29308,28 +29315,170 @@
         }
       ],
       "storyDetail": {
-        "developments": [],
+        "developments": [
+          {
+            "factId": "fIM89L6GKYG0",
+            "firstReportAt": "2026-12-15T01:42:26.933Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "det58exulp96xsnnkruwqwfyp",
+              "originalUrl": "https://www.ithome.com/1/041/870.htm",
+              "publishedAt": "2026-12-15T01:42:26.933Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "rss-ithome",
+                "name": "IT之家·人工智能"
+              },
+              "summary": "OpenAI 已将此前独立的 Work 智能体功能整合进常规 ChatGPT 界面，取消 Chat 与 Work 标签页，系统会按请求自动提升推理级别。更新正面向 Plus、Pro 和 Business 套餐全球推出，企业版预计未来几周获得。Plus、Pro 和 Business 套餐中 ChatGPT 与 Codex 共享额度，即时模式纯文字聊天仍不限量。",
+              "title": "OpenAI 将 Work 智能体整合进 ChatGPT 界面"
+            },
+            "title": "OpenAI 将 Work 智能体整合进 ChatGPT 界面"
+          },
+          {
+            "factId": "fftxfnRDgC2k",
+            "firstReportAt": "2026-12-14T18:47:03.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "odz5uolroecpioikxyeg3rkbo",
+              "originalUrl": "https://x.com/sama/status/2132547936395403413",
+              "publishedAt": "2026-12-14T18:47:03.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-sama",
+                "name": "Sam Altman"
+              },
+              "summary": "Sam Altman 转发 ChatGPT 官方公告，宣布聊天与工作合并为同一简化体验，可在同一对话中从快速提问到建站、做幻灯片或处理网页任务。Instant 模式下 ChatGPT 可对复杂任务自动启用更高推理档位，用户可用滑杆调节思考深度，任何模型在更高推理下都可使用内置浏览器并在云端创建或编辑文件。今日起向 Pro 用户推送，随后本周内覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端。",
+              "title": "Sam Altman 转发 ChatGPT 聊天与工作合并为一体化体验的更新公告"
+            },
+            "title": "ChatGPT 合并 Chat 与 Work 体验"
+          },
+          {
+            "factId": "f2ni9secpyoQ",
+            "firstReportAt": "2026-12-14T18:03:56.000Z",
+            "reportCount": 3,
+            "representative": {
+              "id": "c0fwbn35w4nkyphcrn93g7c5l",
+              "originalUrl": "https://x.com/ChatGPT/status/2132537083780825269",
+              "publishedAt": "2026-12-14T18:03:56.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-chatgpt-app",
+                "name": "ChatGPT"
+              },
+              "summary": "ChatGPT 官方宣布 Chat 与 Work 合并为一个简化体验，用户可在同一对话中从快速提问到建站、做幻灯片或完成网页任务。Instant 模式会对复杂任务自动使用更高推理，可用滑块调整思考深度；更高推理下任意模型可使用内置浏览器并在云端创建或编辑文件。今日起向 Pro 用户推出，本周稍后覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端。",
+              "title": "ChatGPT 合并 Chat 与 Work 为统一体验，Instant 支持自动启用更高推理"
+            },
+            "title": "ChatGPT 合并 Chat 与 Work 体验并升级推理"
+          }
+        ],
         "digest": "OpenAI 将 ChatGPT 的 Chat 与 Work 合并为统一体验，取消独立的 Chat 和 Work 标签页，用户可在同一对话中从快速提问直接转到建站、制作幻灯片或完成网页任务。Instant 模式会对复杂任务自动启用更高推理，用户可用滑块调整思考深度；在更高推理下，任意模型都可使用内置浏览器，并在云端创建或编辑文件。\n\n官方称更新先向 Pro 用户推出，本周稍后覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端；The Decoder 和 IT之家则称更新正面向全球 Plus、Pro、Business 套餐推出，Enterprise 客户预计未来几周跟进。The Decoder 称可在“设置→通用”中关闭“Automatic Higher Intelligence”以阻止自动切换，Instant 模式下的纯文本对话仍不限量；IT之家称 Plus、Pro、Business 套餐中 ChatGPT 与 Codex 共享额度，Codex 在桌面应用中仍为独立运行环境。",
+        "digestInline": [
+          {
+            "children": [
+              {
+                "text": "OpenAI"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/openai"
+          },
+          {
+            "text": " 将 ChatGPT 的 Chat 与 Work 合并为统一体验，取消独立的 Chat 和 Work 标签页，用户可在同一对话中从快速提问直接转到建站、制作幻灯片或完成网页任务。Instant 模式会对复杂任务自动启用更高推理，用户可用滑块调整思考深度；在更高推理下，任意模型都可使用内置浏览器，并在云端创建或编辑文件。\n\n官方称更新先向 Pro 用户推出，本周稍后覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端；The Decoder 和 IT之家则称更新正面向全球 Plus、Pro、Business 套餐推出，Enterprise 客户预计未来几周跟进。The Decoder 称可在“设置→通用”中关闭“Automatic Higher Intelligence”以阻止自动切换，Instant 模式下的纯文本对话仍不限量；IT之家称 Plus、Pro、Business 套餐中 ChatGPT 与 Codex 共享额度，Codex 在桌面应用中仍为独立运行环境。"
+          }
+        ],
+        "digestUpdatedAt": "2026-12-15T02:25:15.298Z",
+        "enIndexable": true,
+        "excerpt": null,
         "firstReportAt": "2026-12-14T18:03:56.000Z",
-        "heat": [],
+        "heat": [
+          {
+            "heat": 49.3,
+            "hour": "2026-12-14T19:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 57.8,
+            "hour": "2026-12-14T20:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 56.6,
+            "hour": "2026-12-14T21:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 55.9,
+            "hour": "2026-12-14T22:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 54.3,
+            "hour": "2026-12-14T23:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 52.8,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 51.3,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 69.7,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 67.7,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 65.7,
+            "hour": "2026-12-15T04:00:00.000Z",
+            "participants": 8
+          }
+        ],
         "latest": "OpenAI 将 Work 智能体整合进 ChatGPT 界面",
         "latestAt": "2026-12-15T01:42:26.933Z",
-        "mentions": [],
+        "latestReport": {
+          "id": "det58exulp96xsnnkruwqwfyp",
+          "originalUrl": "https://www.ithome.com/1/041/870.htm"
+        },
+        "mentions": [
+          {
+            "href": "/topics/openai",
+            "names": [
+              "OpenAI",
+              "ChatGPT"
+            ]
+          }
+        ],
         "officialReports": [],
         "publicId": "c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
-        "related": [],
+        "related": [
+          {
+            "publicId": "a3ed4d02-699a-4ae5-9b89-a2d4794da4fc",
+            "relation": "related",
+            "title": "OpenAI 合并 Chat 与 Work，Pro 用户先行试用"
+          }
+        ],
         "reportCount": 5,
         "sourceCount": 5,
         "status": "active",
+        "summary": null,
         "timeline": [
           {
             "id": "det58exulp96xsnnkruwqwfyp",
-            "links": {
-              "aihot": "https://aihot.news/items/det58exulp96xsnnkruwqwfyp",
-              "original": "https://www.ithome.com/1/041/870.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/041/870.htm",
             "publishedAt": "2026-12-15T01:42:26.933Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -29340,71 +29489,79 @@
           },
           {
             "id": "wfczt0f2kxrbgp82l3jyfly90",
-            "links": {
-              "aihot": "https://aihot.news/items/wfczt0f2kxrbgp82l3jyfly90",
-              "original": "https://x.com/edbayes/status/2132571449445773509"
-            },
             "originalUrl": "https://x.com/edbayes/status/2132571449445773509",
             "publishedAt": "2026-12-14T20:20:29.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-edbayes",
-              "name": "X：Ed Bayes（OpenAI，Codex 产品设计） (@edbayes)"
+              "name": "Ed Bayes"
             },
             "summary": "OpenAI 宣布 ChatGPT 将聊天与工作合并为统一的简化体验，用户可在同一对话中从提问延伸到建站、做幻灯片等网页任务。Instant 模式可自动调用更高推理处理复杂任务，滑杆可调节思考深度，任何模型都能使用内置浏览器并在云端创建或编辑文件。今日起向 Pro 用户推送，本周晚些时候覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端。",
             "title": "ChatGPT 将聊天与工作模式合并为单一体验"
           },
           {
             "id": "lf79ku1qla41f0uem3ksn4uxu",
-            "links": {
-              "aihot": "https://aihot.news/items/lf79ku1qla41f0uem3ksn4uxu",
-              "original": "https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/"
-            },
             "originalUrl": "https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/",
             "publishedAt": "2026-12-14T19:48:19.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-the-decoder",
-              "name": "The Decoder：AI News（RSS）"
+              "name": "The Decoder：AI News"
             },
             "summary": "OpenAI 将 ChatGPT Work 的智能体功能并入常规对话界面，取消独立的 Chat 与 Work 标签页，系统会自动判断请求是否需要更高推理等级并启动浏览器等操作。",
             "title": "OpenAI 将 ChatGPT Work 智能体模式并入常规对话"
           },
           {
             "id": "odz5uolroecpioikxyeg3rkbo",
-            "links": {
-              "aihot": "https://aihot.news/items/odz5uolroecpioikxyeg3rkbo",
-              "original": "https://x.com/sama/status/2132547936395403413"
-            },
             "originalUrl": "https://x.com/sama/status/2132547936395403413",
             "publishedAt": "2026-12-14T18:47:03.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-sama",
-              "name": "X：Sam Altman (@sama)"
+              "name": "Sam Altman"
             },
             "summary": "Sam Altman 转发 ChatGPT 官方公告，宣布聊天与工作合并为同一简化体验，可在同一对话中从快速提问到建站、做幻灯片或处理网页任务。Instant 模式下 ChatGPT 可对复杂任务自动启用更高推理档位，用户可用滑杆调节思考深度，任何模型在更高推理下都可使用内置浏览器并在云端创建或编辑文件。今日起向 Pro 用户推送，随后本周内覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端。",
             "title": "Sam Altman 转发 ChatGPT 聊天与工作合并为一体化体验的更新公告"
           },
           {
             "id": "c0fwbn35w4nkyphcrn93g7c5l",
-            "links": {
-              "aihot": "https://aihot.news/items/c0fwbn35w4nkyphcrn93g7c5l",
-              "original": "https://x.com/ChatGPT/status/2132537083780825269"
-            },
             "originalUrl": "https://x.com/ChatGPT/status/2132537083780825269",
             "publishedAt": "2026-12-14T18:03:56.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-chatgpt-app",
-              "name": "X：ChatGPT (@ChatGPT)"
+              "name": "ChatGPT"
             },
             "summary": "ChatGPT 官方宣布 Chat 与 Work 合并为一个简化体验，用户可在同一对话中从快速提问到建站、做幻灯片或完成网页任务。Instant 模式会对复杂任务自动使用更高推理，可用滑块调整思考深度；更高推理下任意模型可使用内置浏览器并在云端创建或编辑文件。今日起向 Pro 用户推出，本周稍后覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端。",
             "title": "ChatGPT 合并 Chat 与 Work 为统一体验，Instant 支持自动启用更高推理"
           }
         ],
         "title": "ChatGPT 合并 Chat 与 Work，升级推理与浏览器",
-        "topics": []
+        "topics": [
+          {
+            "name": "OpenAI / ChatGPT",
+            "slug": "openai"
+          },
+          {
+            "name": "产品更新",
+            "slug": "product-updates"
+          },
+          {
+            "name": "Agent 智能体",
+            "slug": "agent"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 2,
+          "observationComplete": true,
+          "participants48h": 8,
+          "rank": 10,
+          "recentReports24h": 5
+        }
       },
       "summary": "OpenAI 将 Work 智能体整合进 ChatGPT 界面",
       "timeline": [
@@ -29500,23 +29657,27 @@
       },
       "category": "科技",
       "format": "event",
-      "heat": 65,
-      "hotRank": 10,
+      "heat": 84,
+      "hotRank": 5,
       "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
-      "overview": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal 也已上线该预览版的文生视频与图生视频。",
+      "overview": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal 和 Krea 也已上线该预览版。",
       "publishedAt": "2026-12-14T15:01:09Z",
-      "readerObservedAt": 1797302166.132206,
-      "readerSourceVersion": "63309ef908bdb59478c1b293d3372133e71dc09ddee29a086a7c81bb06ae3a79",
+      "readerObservedAt": 1797307252.978086,
+      "readerSourceVersion": "aedf5a48648a69089d296cc8fce3c3446926b35b5fd65a22963e0d6612743e33",
       "reason": "",
       "related": [],
-      "reportCount": 5,
-      "sourceCount": 4,
+      "reportCount": 6,
+      "sourceCount": 5,
       "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "sources": [
         {
           "name": "AIHOT",
           "url": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6"
+        },
+        {
+          "name": "X：Krea AI (@krea_ai)",
+          "url": "https://x.com/krea_ai/status/2132664459592425922"
         },
         {
           "name": "X：可灵 Kling AI (@Kling_ai)",
@@ -29540,60 +29701,252 @@
         }
       ],
       "storyDetail": {
-        "developments": [],
-        "digest": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal 也已上线该预览版的文生视频与图生视频。",
+        "developments": [
+          {
+            "factId": "fyQO5Ei7gJDU",
+            "firstReportAt": "2026-12-15T02:30:04.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "x2u2rtqo79waf2b4dgs526ffk",
+              "originalUrl": "https://x.com/krea_ai/status/2132664459592425922",
+              "publishedAt": "2026-12-15T02:30:04.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-krea",
+                "name": "Krea AI"
+              },
+              "summary": "Kling 4.5 Preview 现已登陆 Krea。\n\n45 秒生成，原生支持对白、音乐和音效。\n\n480p 起草，1080p 成片。\n\n立即试用 👇",
+              "title": "可灵 4.5 Preview 上线 Krea"
+            },
+            "title": "Krea 上线 Kling 4.5 Preview"
+          },
+          {
+            "factId": "f64fADAvlUKg",
+            "firstReportAt": "2026-12-14T16:14:15.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "e3in3scjx1tgnhefpr2jrif63",
+              "originalUrl": "https://x.com/Kling_ai/status/2132509481565347885",
+              "publishedAt": "2026-12-14T16:14:15.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-kling",
+                "name": "可灵 Kling AI"
+              },
+              "summary": "补充一下 Kling 4.5 Preview 的定价：480p 方案起价仅 $0.014/s，1080p 为 $0.072/s。\n目前仅在 Kling AI 网页平台提供，详见 https://kling.ai",
+              "title": "可灵公布 Kling 4.5 Preview 定价"
+            },
+            "title": "可灵公布 Kling 4.5 Preview 定价"
+          },
+          {
+            "factId": "fSvLJ6zyevkQ",
+            "firstReportAt": "2026-12-14T16:13:58.000Z",
+            "reportCount": 1,
+            "representative": {
+              "id": "i5c9cy86r5u9gmhcvmn4tcloe",
+              "originalUrl": "https://x.com/fal/status/2132509410433860047",
+              "publishedAt": "2026-12-14T16:13:58.000Z",
+              "selected": false,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-fal",
+                "name": "fal"
+              },
+              "summary": "fal Agent：https://fal.ai/agent?endpoint=kling/v4.5-preview/text-to-video&utm_campaign=kling_v4_5&utm_source=x&utm_medium=social&utm_content=fal_agent_v1\n\nPlayground：https://fal.ai/models/kling/v4.5-preview/image-to-video?utm_campaign=kling_v4_5&utm_source=x&utm_medium=social&utm_content=fal_image_to_video_v1",
+              "title": "fal 上线 Kling v4.5 Preview"
+            },
+            "title": "fal 上线 Kling v4.5 Preview 视频生成"
+          },
+          {
+            "factId": "f8wR5NKEMeK4",
+            "firstReportAt": "2026-12-14T15:01:09.000Z",
+            "reportCount": 3,
+            "representative": {
+              "id": "znqcu4aylkpngn8lw72topfp6",
+              "originalUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+              "publishedAt": "2026-12-14T15:01:14.000Z",
+              "selected": true,
+              "source": {
+                "firstParty": false,
+                "id": "x-account-kling",
+                "name": "可灵 Kling AI"
+              },
+              "summary": "可灵（Kling）发布 Kling 4.5 Preview，向订阅者开放，并为部分企业客户和开发者提供 API 访问及 MCP、CLI 支持。模型单次可生成最长 45 秒视频，提示词最多支持 16,000 token，并新增 480p 低成本草稿模式、18 种新语言的对话支持，以及随剧情演进的立体声音乐生成。",
+              "title": "可灵发布 Kling 4.5 Preview：单次生成最长 45 秒视频"
+            },
+            "title": "可灵发布 Kling 4.5 Preview"
+          }
+        ],
+        "digest": "快手可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal 和 Krea 也已上线该预览版。",
+        "digestInline": [
+          {
+            "children": [
+              {
+                "text": "快手"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/kling"
+          },
+          {
+            "text": "可灵发布视频模型 Kling 4.5 Preview，面向会员开放体验，并向部分企业客户与开发者开放 API 接入，同时支持 "
+          },
+          {
+            "children": [
+              {
+                "text": "MCP"
+              }
+            ],
+            "tag": "a",
+            "url": "https://aihot.news/topics/mcp"
+          },
+          {
+            "text": " 和 CLI 调用。可灵称此次上线的是预览版，正式版仍在迭代优化中。\n\n据可灵介绍，该版本单次可生成最长 45 秒视频，提示词最多支持 16,000 token，新增 480p 低成本样片模式，可先用样片验证创意再生成 1080p 正片，并支持 18 种新语言的对话及随剧情演进的立体声音乐生成。企业用户若已有明确剧本或分镜，可通过 API 选择 Precision Mode，用自有提示词进行更直接的控制。\n\n定价方面，可灵称会员体验价格 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒；其英文渠道另公布 480p 起价 0.014 美元/秒、1080p 为 0.072 美元/秒，并称目前仅在 Kling AI 网页平台提供。fal 和 Krea 也已上线该预览版。"
+          }
+        ],
+        "digestUpdatedAt": "2026-12-15T02:56:16.034Z",
+        "enIndexable": true,
+        "excerpt": null,
         "firstReportAt": "2026-12-14T15:01:09.000Z",
-        "heat": [],
-        "latest": "可灵公布 Kling 4.5 Preview 定价",
-        "latestAt": "2026-12-14T16:14:15.000Z",
-        "mentions": [],
+        "heat": [
+          {
+            "heat": 39.3,
+            "hour": "2026-12-14T16:00:00.000Z",
+            "participants": 4
+          },
+          {
+            "heat": 48.3,
+            "hour": "2026-12-14T17:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 46.9,
+            "hour": "2026-12-14T18:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 45.5,
+            "hour": "2026-12-14T19:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 44.2,
+            "hour": "2026-12-14T20:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 43,
+            "hour": "2026-12-14T21:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 41.8,
+            "hour": "2026-12-14T22:00:00.000Z",
+            "participants": 5
+          },
+          {
+            "heat": 50.4,
+            "hour": "2026-12-14T23:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 49,
+            "hour": "2026-12-15T00:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 47.6,
+            "hour": "2026-12-15T01:00:00.000Z",
+            "participants": 6
+          },
+          {
+            "heat": 65.8,
+            "hour": "2026-12-15T02:00:00.000Z",
+            "participants": 8
+          },
+          {
+            "heat": 83.9,
+            "hour": "2026-12-15T03:00:00.000Z",
+            "participants": 10
+          }
+        ],
+        "latest": "可灵 4.5 Preview 上线 Krea",
+        "latestAt": "2026-12-15T02:30:04.000Z",
+        "latestReport": {
+          "id": "x2u2rtqo79waf2b4dgs526ffk",
+          "originalUrl": "https://x.com/krea_ai/status/2132664459592425922"
+        },
+        "mentions": [
+          {
+            "href": "/topics/kling",
+            "names": [
+              "快手",
+              "可灵",
+              "Kling",
+              "Kling AI"
+            ]
+          },
+          {
+            "href": "/topics/mcp",
+            "names": [
+              "MCP"
+            ]
+          }
+        ],
         "officialReports": [],
         "publicId": "b4363c02-4f32-469b-b35d-5b81dc5232c6",
         "related": [],
-        "reportCount": 5,
-        "sourceCount": 4,
+        "reportCount": 6,
+        "sourceCount": 5,
         "status": "active",
+        "summary": null,
         "timeline": [
           {
-            "id": "e3in3scjx1tgnhefpr2jrif63",
-            "links": {
-              "aihot": "https://aihot.news/items/e3in3scjx1tgnhefpr2jrif63",
-              "original": "https://x.com/Kling_ai/status/2132509481565347885"
+            "id": "x2u2rtqo79waf2b4dgs526ffk",
+            "originalUrl": "https://x.com/krea_ai/status/2132664459592425922",
+            "publishedAt": "2026-12-15T02:30:04.000Z",
+            "selected": false,
+            "source": {
+              "firstParty": false,
+              "id": "x-account-krea",
+              "name": "Krea AI"
             },
+            "summary": "Kling 4.5 Preview 现已登陆 Krea。\n\n45 秒生成，原生支持对白、音乐和音效。\n\n480p 起草，1080p 成片。\n\n立即试用 👇",
+            "title": "可灵 4.5 Preview 上线 Krea"
+          },
+          {
+            "id": "e3in3scjx1tgnhefpr2jrif63",
             "originalUrl": "https://x.com/Kling_ai/status/2132509481565347885",
             "publishedAt": "2026-12-14T16:14:15.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-kling",
-              "name": "X：可灵 Kling AI (@Kling_ai)"
+              "name": "可灵 Kling AI"
             },
             "summary": "补充一下 Kling 4.5 Preview 的定价：480p 方案起价仅 $0.014/s，1080p 为 $0.072/s。\n目前仅在 Kling AI 网页平台提供，详见 https://kling.ai",
             "title": "可灵公布 Kling 4.5 Preview 定价"
           },
           {
             "id": "i5c9cy86r5u9gmhcvmn4tcloe",
-            "links": {
-              "aihot": "https://aihot.news/items/i5c9cy86r5u9gmhcvmn4tcloe",
-              "original": "https://x.com/fal/status/2132509410433860047"
-            },
             "originalUrl": "https://x.com/fal/status/2132509410433860047",
             "publishedAt": "2026-12-14T16:13:58.000Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "x-account-fal",
-              "name": "X：fal (@fal)"
+              "name": "fal"
             },
             "summary": "fal Agent：https://fal.ai/agent?endpoint=kling/v4.5-preview/text-to-video&utm_campaign=kling_v4_5&utm_source=x&utm_medium=social&utm_content=fal_agent_v1\n\nPlayground：https://fal.ai/models/kling/v4.5-preview/image-to-video?utm_campaign=kling_v4_5&utm_source=x&utm_medium=social&utm_content=fal_image_to_video_v1",
             "title": "fal 上线 Kling v4.5 Preview"
           },
           {
             "id": "dp9s1otdo6fc2qtaefahc9hbb",
-            "links": {
-              "aihot": "https://aihot.news/items/dp9s1otdo6fc2qtaefahc9hbb",
-              "original": "https://www.ithome.com/1/041/808.htm"
-            },
             "originalUrl": "https://www.ithome.com/1/041/808.htm",
             "publishedAt": "2026-12-14T15:11:09.217Z",
+            "selected": false,
             "source": {
               "firstParty": false,
               "id": "rss-ithome",
@@ -29604,41 +29957,67 @@
           },
           {
             "id": "znqcu4aylkpngn8lw72topfp6",
-            "links": {
-              "aihot": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6",
-              "original": "https://x.com/Kling_ai/status/2132491106470564172"
-            },
             "originalUrl": "https://x.com/Kling_ai/status/2132491106470564172",
             "publishedAt": "2026-12-14T15:01:14.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "x-account-kling",
-              "name": "X：可灵 Kling AI (@Kling_ai)"
+              "name": "可灵 Kling AI"
             },
             "summary": "可灵（Kling）发布 Kling 4.5 Preview，向订阅者开放，并为部分企业客户和开发者提供 API 访问及 MCP、CLI 支持。模型单次可生成最长 45 秒视频，提示词最多支持 16,000 token，并新增 480p 低成本草稿模式、18 种新语言的对话支持，以及随剧情演进的立体声音乐生成。",
             "title": "可灵发布 Kling 4.5 Preview：单次生成最长 45 秒视频"
           },
           {
             "id": "x7lwbvavbabb7qznffh30m7s2",
-            "links": {
-              "aihot": "https://aihot.news/items/x7lwbvavbabb7qznffh30m7s2",
-              "original": "https://mp.weixin.qq.com/s/krL1VdNPHot4OdQprVCLfg"
-            },
             "originalUrl": "https://mp.weixin.qq.com/s/krL1VdNPHot4OdQprVCLfg",
             "publishedAt": "2026-12-14T15:01:09.000Z",
+            "selected": true,
             "source": {
               "firstParty": false,
               "id": "mp-account-kling",
-              "name": "公众号：可灵AI（快手·视频）"
+              "name": "公众号：可灵AI"
             },
             "summary": "快手可灵发布 Kling 4.5 Preview 视频模型，面向会员开放体验，并向部分企业客户与开发者开放 API、MCP 和 CLI 调用。",
             "title": "可灵发布 Kling 4.5 Preview，会员抢先体验并开放 API 接入"
           }
         ],
         "title": "可灵发布 Kling 4.5 Preview 视频模型",
-        "topics": []
+        "topics": [
+          {
+            "name": "AI 视频",
+            "slug": "video"
+          },
+          {
+            "name": "模型发布",
+            "slug": "model-releases"
+          },
+          {
+            "name": "多模态",
+            "slug": "multimodal"
+          },
+          {
+            "name": "产品更新",
+            "slug": "product-updates"
+          },
+          {
+            "name": "图像生成",
+            "slug": "image-gen"
+          },
+          {
+            "name": "语音与音频",
+            "slug": "voice"
+          }
+        ],
+        "whyHot": {
+          "newParticipants6h": 5,
+          "observationComplete": true,
+          "participants48h": 10,
+          "rank": 5,
+          "recentReports24h": 6
+        }
       },
-      "summary": "可灵公布 Kling 4.5 Preview 定价",
+      "summary": "可灵 4.5 Preview 上线 Krea",
       "timeline": [
         {
           "at": "2026-12-14T15:01:09Z",
@@ -29719,10 +30098,26 @@
           ],
           "summary": "补充一下 Kling 4.5 Preview 的定价：480p 方案起价仅 $0.014/s，1080p 为 $0.072/s。 目前仅在 Kling AI 网页平台提供，详见 https://kling.ai",
           "title": "可灵公布 Kling 4.5 Preview 定价"
+        },
+        {
+          "at": "2026-12-15T02:30:04Z",
+          "sourceUrl": "https://aihot.news/items/x2u2rtqo79waf2b4dgs526ffk",
+          "sources": [
+            {
+              "name": "X：Krea AI (@krea_ai)",
+              "url": "https://x.com/krea_ai/status/2132664459592425922"
+            },
+            {
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/x2u2rtqo79waf2b4dgs526ffk"
+            }
+          ],
+          "summary": "Kling 4.5 Preview 现已登陆 Krea。 45 秒生成，原生支持对白、音乐和音效。 480p 起草，1080p 成片。 立即试用 👇",
+          "title": "可灵 4.5 Preview 上线 Krea"
         }
       ],
       "title": "可灵发布 Kling 4.5 Preview 视频模型",
-      "updatedAt": "2026-12-14T16:33:51Z",
+      "updatedAt": "2026-12-15T02:56:16Z",
       "upstreamCategory": null
     },
     {
@@ -31531,7 +31926,7 @@
   "hotEvents": [
     {
       "format": "event",
-      "heat": 364,
+      "heat": 388,
       "hotRank": 1,
       "id": "aihot-628686ae-fc7b-4791-ae43-4432834cb19e",
       "origin": "aihot",
@@ -31542,7 +31937,7 @@
     },
     {
       "format": "event",
-      "heat": 360,
+      "heat": 375,
       "hotRank": 2,
       "id": "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "origin": "aihot",
@@ -31553,7 +31948,7 @@
     },
     {
       "format": "event",
-      "heat": 193,
+      "heat": 186,
       "hotRank": 3,
       "id": "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "origin": "aihot",
@@ -31564,7 +31959,7 @@
     },
     {
       "format": "event",
-      "heat": 99,
+      "heat": 104,
       "hotRank": 4,
       "id": "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
       "origin": "aihot",
@@ -31575,18 +31970,18 @@
     },
     {
       "format": "event",
-      "heat": 82,
+      "heat": 84,
       "hotRank": 5,
-      "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
-      "summary": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试",
-      "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
-      "updatedAt": "2026-12-14T22:46:46Z"
+      "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
+      "summary": "可灵 4.5 Preview 上线 Krea",
+      "title": "可灵发布 Kling 4.5 Preview 视频模型",
+      "updatedAt": "2026-12-15T02:56:16Z"
     },
     {
       "format": "event",
-      "heat": 76,
+      "heat": 82,
       "hotRank": 6,
       "id": "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "origin": "aihot",
@@ -31597,7 +31992,7 @@
     },
     {
       "format": "event",
-      "heat": 73,
+      "heat": 81,
       "hotRank": 7,
       "id": "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
       "origin": "aihot",
@@ -31610,6 +32005,17 @@
       "format": "event",
       "heat": 72,
       "hotRank": 8,
+      "id": "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "origin": "aihot",
+      "sourceUrl": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "summary": "Artificial Analysis Optima 支持 GPT-6.3 Astra 基准测试",
+      "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
+      "updatedAt": "2026-12-14T22:46:46Z"
+    },
+    {
+      "format": "event",
+      "heat": 69,
+      "hotRank": 9,
       "id": "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/87fee9f7-589e-4f6c-8c82-88774cadeebd",
@@ -31619,29 +32025,18 @@
     },
     {
       "format": "event",
-      "heat": 68,
-      "hotRank": 9,
+      "heat": 66,
+      "hotRank": 10,
       "id": "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "origin": "aihot",
       "sourceUrl": "https://aihot.news/story/c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
       "summary": "OpenAI 将 Work 智能体整合进 ChatGPT 界面",
       "title": "ChatGPT 合并 Chat 与 Work，升级推理与浏览器",
       "updatedAt": "2026-12-15T02:25:15Z"
-    },
-    {
-      "format": "event",
-      "heat": 65,
-      "hotRank": 10,
-      "id": "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
-      "origin": "aihot",
-      "sourceUrl": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
-      "summary": "可灵公布 Kling 4.5 Preview 定价",
-      "title": "可灵发布 Kling 4.5 Preview 视频模型",
-      "updatedAt": "2026-12-14T16:33:51Z"
     }
   ],
   "sync": {
-    "checkedAt": "2026-12-15T02:41:53Z",
+    "checkedAt": "2026-12-15T04:00:52Z",
     "primary": {
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7": "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751": "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
@@ -31659,12 +32054,12 @@
       "aihot-1a63dfee-0634-4ca0-93c1-8a9749200751",
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7",
       "aihot-30fbdb7f-15f2-4392-a176-90e8189b69a0",
-      "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+      "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6",
       "aihot-1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
       "aihot-4385e527-d75e-4e45-9917-da455d9e9446",
+      "aihot-efef26d9-76ad-48e2-970d-ed4dd1b520d2",
       "aihot-87fee9f7-589e-4f6c-8c82-88774cadeebd",
-      "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34",
-      "aihot-b4363c02-4f32-469b-b35d-5b81dc5232c6"
+      "aihot-c5e39973-f7b5-4f1a-a77e-eec3f700ef34"
     ],
     "retry": {
       "016318981a7c3e4f982c7d10b43617ebd6d086e11f53c79cbfd7f2ce09402e9c": "2026-12-15T05:36:06Z",
@@ -31698,9 +32093,8 @@
       "aihot-item-u6hvs5td40v3gdd4s3frj82pj",
       "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
       "aihot-item-ow10kqsgafqdww9560hrxw1dj",
-      "aihot-item-x0elp4jpmq1w5lgk4dchajgeh",
-      "aihot-item-qmkkrlr6gnhhqguil1f68dxbd"
+      "aihot-item-x0elp4jpmq1w5lgk4dchajgeh"
     ]
   },
-  "updatedAt": "2026-12-15T02:25:15Z"
+  "updatedAt": "2026-12-15T02:56:16Z"
 }
