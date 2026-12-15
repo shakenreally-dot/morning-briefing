@@ -102,6 +102,40 @@ def bind_update_readers(folder, events, archive, withdrawn, decisions):
     return primaries
 
 
+def article_cover(event, public):
+    """Use the first eligible body image from this exact article for its feed card."""
+    from cloud_media import archived_picture, photos
+    from review_media import image_size
+    source = event.get('sourceUrl') or ''
+    original = event.get('originalUrl') or ''
+    if (event.get('format') != 'article' or event.get('origin') != 'aihot'
+            or event.get('media') or event.get('readerWithdrawn') or event.get('sourceLinkOnly')
+            or event.get('rightsReviewed') is not True or event.get('fullTextStatus') != 'complete'
+            or event.get('licenseName') != 'AIHOT 站内正文授权'
+            or not source.startswith('https://aihot.news/items/') or source != event.get('licenseEvidenceUrl')
+            or not original.startswith('https://')):
+        return None
+    for photo in photos(event.get('bodyBlocks',[])):
+        url = photo.get('imageUrl') or photo.get('url') or ''
+        label = ' '.join(str(photo.get(k) or '') for k in ('alt','caption'))
+        if (photo.get('rightsUrl') != source or not photo.get('rightsLabel') or photo.get('preview')
+                or (photo.get('editorialValue') or {}).get('placement') == 'omit'
+                or not url.startswith('https://') or not photo.get('src')
+                or re.search(r'二维码|点击关注|公众号名片|扫码|作者头像|QR code|avatar\b',label,re.I)):
+            continue
+        try:
+            raw, src = archived_picture(photo,url,original,public)
+            width,height = image_size(raw)
+        except (OSError,ValueError,TypeError):
+            continue
+        if width < 400 or height < 175 or not 0.72 <= width/height <= 2.8:
+            continue
+        return dict(kind='photo',src=src,sourceUrl=original,credit=photo['credit'],
+                    caption=photo.get('caption') or '原文配图',alt=photo.get('alt') or photo.get('caption') or
+                    (event['title'] + ' · 原文配图'),rightsLabel=photo['rightsLabel'],rightsUrl=source)
+    return None
+
+
 def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
     snapshot = json.loads((folder / "features.json").read_bytes())
     reader_dir = folder / "feature-details"
@@ -130,6 +164,8 @@ def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
         # inline typography and the full upstream page travel only on opening it.
         card = {key: value for key, value in event.items() if key not in READER_FIELDS}
         card["hasReaderFile"] = True
+        if photo := article_cover(event,folder.parent.parent):
+            card["media"] = photo
         filename = event_id + ".json"
         atomic_json(reader_dir / filename, stable_publication_metadata(event))
         published_files.add(filename)

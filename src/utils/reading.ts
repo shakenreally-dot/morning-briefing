@@ -923,6 +923,27 @@ export function isValidFeatureId(id?: string): id is string {
   return Boolean(id && validFeatureId.test(id));
 }
 
+/** Display a common verification time only for one complete ranking and its own article set. */
+export function verifiedFeatureSync(
+  sync: WorkbenchFeaturesData['sync'],
+  events: WorkbenchFeatureEvent[],
+  hot: WorkbenchFeatureEvent[] = [],
+): WorkbenchFeaturesData['sync'] {
+  if (!sync || typeof sync.checkedAt !== 'string' ||
+      !/T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:\d{2})$/.test(sync.checkedAt) ||
+      !Number.isFinite(Date.parse(sync.checkedAt)) ||
+      !Array.isArray(sync.ranked) || sync.ranked.length !== 10 || hot.length !== 10 ||
+      new Set(sync.ranked).size !== hot.length ||
+      !sync.ranked.every((id, i) => id === hot[i].id && hot[i].hotRank === i + 1) ||
+      !Array.isArray(sync.selected) || !sync.selected.length ||
+      new Set(sync.selected).size !== sync.selected.length) return undefined;
+  const readable = new Set(events.filter((item) =>
+    item.format === 'article' && item.fullTextStatus === 'complete' && item.hasReaderFile,
+  ).map((item) => item.id));
+  if (!sync.selected.every((id) => readable.has(id))) return undefined;
+  return { checkedAt: sync.checkedAt, selected: sync.selected, ranked: sync.ranked };
+}
+
 export async function readWorkbenchFeatures(
   signal?: AbortSignal,
 ): Promise<WorkbenchFeaturesData | null> {
@@ -946,13 +967,16 @@ export async function readWorkbenchFeatures(
           .map((event) => attachFeaturePhotos(event, photos))
       : [];
 
+  const events = sanitizeList(data.events);
+  const hotEvents = Array.isArray(data.hotEvents)
+    ? sanitizeList(data.hotEvents).map((ev) => (ev.origin ? ev : { ...ev, origin: 'aihot' }))
+    : undefined;
   return {
     aihotStatus: data.aihotStatus === 'available' || data.aihotStatus === 'unavailable' ? data.aihotStatus : undefined,
     updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : undefined,
-    events: sanitizeList(data.events),
-    hotEvents: Array.isArray(data.hotEvents)
-      ? sanitizeList(data.hotEvents).map((ev) => (ev.origin ? ev : { ...ev, origin: 'aihot' }))
-      : undefined,
+    sync: data.aihotStatus === 'available' ? verifiedFeatureSync(data.sync, events, hotEvents) : undefined,
+    events,
+    hotEvents,
   };
 }
 

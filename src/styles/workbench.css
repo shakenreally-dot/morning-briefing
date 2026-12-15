@@ -445,6 +445,12 @@
 .wb-hot-icon { color: var(--accent-coral-deep); flex: none; }
 .wb-hot-head h2 { font: 700 17px/1.2 var(--font-editorial); color: var(--ink-primary); }
 .wb-hot-count { font: 500 11.5px/1 var(--font-ui); color: var(--ink-muted); }
+.wb-sync-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 379px) {
+  .wb-hot-source-label { display: none; }
+  .wb-hot-title-wrap { gap: 5px; }
+  .wb-hot-head a { gap: 3px; font-size: 12px; }
+}
 .wb-hot-list { margin: 4px 0 0; padding: 0; list-style: none; }
 .wb-hot-toggle {
   display: flex; align-items: center; justify-content: center; gap: 5px;
@@ -597,7 +603,7 @@
   background: rgba(250, 249, 245, 0.92);
   box-shadow: 0 10px 26px -18px rgba(156, 74, 48, 0.28);
 }
-.wb-folio-card.is-read h3 a { color: var(--ink-muted); }
+.wb-folio-card.is-read h3 a { color: var(--ink-strong); }
 
 .wb-folio-head {
   display: flex;
@@ -696,9 +702,15 @@
   overflow-wrap: anywhere;
 }
 .wb-folio-photo {
-  width: clamp(104px, 14vw, 152px);
+  width: clamp(128px, 30%, 246px);
   flex: none;
 }
+.wb-folio-photo .news-photo-frame { background: var(--paper-card); border-radius: 4px; }
+.wb-folio-photo .news-photo-img { object-fit: contain; }
+.wb-folio-photo .news-photo-frame:hover .news-photo-img { transform: none; }
+.wb-folio-photo figcaption { font-size: 11.5px; text-align: right; }
+.wb-folio-photo figcaption a { position: relative; z-index: 2; text-decoration: none; }
+.wb-folio-photo figcaption a:hover { text-decoration: underline; }
 .wb-folio-reason {
   display: flex;
   align-items: baseline;
@@ -779,10 +791,12 @@
   .wb-feed-kicker { display: none; }
   .wb-feed-edition-link { flex: none; font-size: 12.5px; }
   .wb-feed-main { padding: 15px 14px 42px; }
-  .wb-feed-search { flex: 1 1 180px; }
+  .wb-feed-tools { flex-wrap: nowrap; gap: 9px; }
+  .wb-feed-search { flex: 1 1 0; }
+  .wb-feed-refresh { flex-shrink: 0; }
   .wb-feed-search input { width: 100%; }
   .wb-feed-search kbd { display: none; }
-  .wb-feed-categories { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 10px; }
+  .wb-feed-categories { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; }
   .wb-feed-categories button { white-space: nowrap; min-height: 40px; }
   .wb-hot { padding: 12px 12px 10px; }
   .wb-hot-item { font-size: 13.5px; padding: 8px 4px; gap: 8px; }
@@ -831,6 +845,9 @@
     padding: 14px 14px 12px;
   }
   .wb-folio-body { flex-direction: column; gap: 10px; }
+  .wb-folio-card.has-photo .wb-folio-copy { display: contents; }
+  .wb-folio-card.has-photo h3 { margin: 0; }
+  .wb-folio-card.has-photo .wb-folio-summary { order: 1; }
   .wb-folio-photo { width: 100%; max-width: 100%; }
 }
 @keyframes wb-detail-in { from { opacity: .78; transform: translateX(12px); } to { opacity: 1; transform: none; } }

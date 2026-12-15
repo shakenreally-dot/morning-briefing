@@ -53,7 +53,7 @@ test('rank expansion, search, timeline order and complete daily reading paths', 
   try {
     const { WorkbenchHome } = await server.ssrLoadModule('/src/components/WorkbenchHome.tsx');
     const { selectDailyFrontPageStories } = await server.ssrLoadModule('/src/utils/edition.ts');
-    const { featuredEntryHref, briefingStoryEntryHref } = await server.ssrLoadModule('/src/utils/reading.ts');
+    const { featuredEntryHref, briefingStoryEntryHref, verifiedFeatureSync } = await server.ssrLoadModule('/src/utils/reading.ts');
     const { renderInlineNodes, collectBlockImageKeys } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');
     const archived = './media/news/cover.png';
     const inline = [{tag:'img',photo:{src:archived,alt:'原图'}},{tag:'em',text:'原图图注'}];
@@ -114,8 +114,8 @@ test('rank expansion, search, timeline order and complete daily reading paths', 
     const older = {...article,id:'aihot-item-a',title:'较早报道',timelineAt:'2026-12-14T00:10:00Z',sourceUrl:'https://aihot.news/items/a'};
     const index = {features:{'aihot-item-b':'aihot-hot8'}};
     assert.equal(featuredEntryHref(article,index),'#feature/aihot-item-b');
-    const render = (hotExpanded, query='') => renderToStaticMarkup(createElement(WorkbenchHome,{
-      data:{events:[older,article,{...top[0],id:'aihot-old',title:'失效排名'}], hotEvents:top},
+    const render = (hotExpanded, query='', override={}) => renderToStaticMarkup(createElement(WorkbenchHome,{
+      data:{events:[older,article,{...top[0],id:'aihot-old',title:'失效排名'}], hotEvents:top,...override},
       eventIndex:index,filters:{hotExpanded,query,collapsedDays:[],category:''},
       savedFeatureIds:new Set(),loading:false,onOpenFeature:blank,onFilterChange:blank,onOpenBriefing:blank,onRefresh:blank,
     }));
@@ -127,6 +127,23 @@ test('rank expansion, search, timeline order and complete daily reading paths', 
     assert.doesNotMatch(expanded,/失效排名/);
     assert.match(folded,/较新报道[\s\S]*较早报道/);
     assert.match(render(false,'热点事件10'),/热点事件10/);
+    const snapshot = {checkedAt:'2026-12-14T16:04:25Z',ranked:top.map(item=>item.id),selected:[article.id]};
+    const sync = verifiedFeatureSync(snapshot,[article,older],top);
+    assert.equal(sync.checkedAt,snapshot.checkedAt);
+    for (const bad of [{checkedAt:'2026-12-13'}, {checkedAt:'not a date'}, {selected:[]},
+      {ranked:[...snapshot.ranked].reverse()},{selected:['missing']},{selected:[article.id,article.id]}]) {
+      assert.equal(verifiedFeatureSync({...snapshot,...bad},[article,older],top),undefined);
+    }
+    assert.equal(verifiedFeatureSync(snapshot,[{...article,fullTextStatus:'unavailable'}],top),undefined);
+    const current=render(false,'',{sync,events:[article,older,
+      {...older,id:'aihot-item-archived',timelineAt:'2026-12-10T04:00:00Z',title:'过往全文'},
+      {...older,id:'aihot-item-preview',fullTextStatus:'unavailable',timelineAt:'2026-12-09T04:00:00Z',title:'会员预览'},
+      {...older,id:'intraday-fresh',intraday:true,title:'盘中主稿'}]});
+    assert.match(current,/12\/15 00:04 同步/);
+    assert.match(current,/热榜与精选时间轴同步于北京时间 2026-12-15 00:04/);
+    assert.ok(current.includes('较新报道') && current.includes('过往全文') && current.includes('盘中主稿'));
+    assert.doesNotMatch(current,/较早报道|会员预览/);
+    assert.doesNotMatch(folded,/wb-sync-time/);
   } finally {
     await server.close();
   }

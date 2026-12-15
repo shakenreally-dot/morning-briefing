@@ -51,6 +51,34 @@ class DeskNotesTests(unittest.TestCase):
             self.assertIsNone(cloud_desk.featured_document(source,cards,changed))
         self.assertIsNone(cloud_desk.featured_document(source,{},archive))
 
+    def test_feed_cover_uses_exact_body_source_and_hash_without_changing_the_reader(self):
+        from feature_readers import article_cover
+        source,_,archive = self.feature()
+        record = archive['aihot-item-test']
+        record.update(origin='aihot',format='article',title='已核实的正文')
+        picture = record['bodyBlocks'][1]['photo']
+        picture.update(rightsUrl=source['detailUrl'],caption='',alt='')
+        original = deepcopy(record)
+        with patch('cloud_media.fetch',side_effect=AssertionError('network')):
+            cover = article_cover(record,DATA.parent)
+            self.assertEqual(record,original)
+            self.assertEqual(cover['src'],self.photo['src'])
+            self.assertEqual(cover['sourceUrl'],source['url'])
+            self.assertEqual(cover['rightsUrl'],source['detailUrl'])
+            self.assertTrue(cover['alt'] and cover['credit'] and cover['caption'])
+            for changes in [dict(rightsReviewed=False),dict(media=cover),dict(origin='briefing'),
+                            dict(sourceLinkOnly=True),dict(readerWithdrawn=True),dict(fullTextStatus='unavailable'),
+                            dict(originalUrl='https://example.org/other')]:
+                self.assertIsNone(article_cover({**record,**changes},DATA.parent))
+            for changes in [dict(rightsUrl='https://example.org/other'),dict(credit=''),dict(preview=True),
+                            dict(caption='关注公众号二维码'),dict(editorialValue={'placement':'omit'})]:
+                other = {**picture,**changes}
+                self.assertIsNone(article_cover({**record,'bodyBlocks':[{'photo':other}]},DATA.parent))
+            target = self.folder/picture['src']
+            target.parent.mkdir(parents=True)
+            target.write_bytes(self.raw + b'changed')
+            self.assertIsNone(article_cover(record,self.folder))
+
     def test_reuse_never_refetches_media_and_rejects_corrupted_files(self):
         source,cards,archive = self.feature()
         doc = dict(cloud_desk.featured_document(source,cards,archive),published='2026-12-14T08:00:00+08:00')
