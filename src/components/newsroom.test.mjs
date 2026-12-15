@@ -177,13 +177,76 @@ test('rank expansion, search, timeline order and complete daily reading paths', 
     const current=render(false,'',{sync,events:[article,older,
       {...older,id:'aihot-item-archived',timelineAt:'2026-12-10T04:00:00Z',title:'过往全文'},
       {...older,id:'aihot-item-preview',fullTextStatus:'unavailable',timelineAt:'2026-12-09T04:00:00Z',title:'会员预览'},
+      {...older,id:'intraday-legacy',intraday:true,hasReaderFile:undefined,title:'旧盘中导读'},
       {...older,id:'intraday-fresh',intraday:true,title:'盘中主稿'}]});
     assert.match(current,/12\/15 00:04 同步/);
     assert.match(current,/热榜与精选时间轴同步于北京时间 2026-12-15 00:04/);
     assert.ok(current.includes('较新报道') && current.includes('过往全文') && current.includes('盘中主稿'));
-    assert.doesNotMatch(current,/较早报道|会员预览/);
+    assert.doesNotMatch(current,/较早报道|会员预览|旧盘中导读/);
     assert.doesNotMatch(folded,/wb-sync-time/);
   } finally {
+    await server.close();
+  }
+});
+
+test('feed failover preserves one verified ranking and full reader bindings', async () => {
+  const server = await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true}});
+  const originalFetch = globalThis.fetch;
+  try {
+    const {readWorkbenchFeatures, readFeatureDetail, readEventDetail, featuredEntryHref} = await server.ssrLoadModule('/src/utils/reading.ts');
+    const article = {id:'aihot-item-news',format:'article',title:'报道',origin:'aihot',readerSourceVersion:'r1',
+      fullTextStatus:'complete',hasReaderFile:true,sourceUrl:'https://aihot.news/items/news',timelineAt:'2026-12-15T00:00:00Z'};
+    const hotEvents = Array.from({length:10},(_,i)=>({id:'aihot-story'+i,hotRank:i+1,heat:20-i,
+      origin:'aihot',format:'event',title:'热榜'+i,hasReaderFile:true}));
+    const sync = {ranked:hotEvents.map(e=>e.id),selected:[article.id],checkedAt:'2026-12-15T06:00:00Z',
+      primary:Object.fromEntries(hotEvents.map(e=>[e.id,article.id]))};
+    const good = {events:[...hotEvents,article],hotEvents,sync,aihotStatus:'available'};
+    const calls = [];
+    const route = (feed,cards,detail) => {
+      calls.length = 0;
+      globalThis.fetch = async input => {
+        const path = input.split('?')[0].split('/').pop();
+        if (path==='photos.json') return Response.json({photos:[]});
+        calls.push(path);
+        const response = {'feature-feed.json':feed,'feature-cards.json':cards,'aihot-item-news.json':detail}[path];
+        return response ? Response.json(response) : new Response('',{status:404});
+      };
+    };
+    route(good,null);
+    assert.equal((await readWorkbenchFeatures()).sync.checkedAt,sync.checkedAt);
+    assert.deepEqual(calls,['feature-feed.json']);
+    assert.equal(featuredEntryHref(hotEvents[0],null),'#event/aihot-story0');
+    const stale = {...good,sync:{...sync,checkedAt:'2026-12-14T17:04:00Z'}};
+    const preview = {...good,events:[...hotEvents,{...article,hasReaderFile:undefined}]};
+    for (const bad of [null,{},preview,stale,{...good,events:[...good.events,article]},
+      {...good,sync:{...sync,primary:{}}},{...good,sync:{...sync,ranked:[...sync.ranked].reverse()}},
+      {...good,hotEvents:[{...hotEvents[0],heat:21},...hotEvents.slice(1)]}]) {
+      route(bad,good);
+      const recovered = await readWorkbenchFeatures(undefined,Date.parse(sync.checkedAt));
+      assert.equal(recovered.events.at(-1).hasReaderFile,true);
+      assert.equal(recovered.sync.checkedAt,sync.checkedAt);
+      assert.deepEqual(calls,['feature-feed.json','feature-cards.json']);
+      route(bad,preview);
+      assert.equal(await readWorkbenchFeatures(undefined,Date.parse(sync.checkedAt)),null);
+      assert.deepEqual(calls,['feature-feed.json','feature-cards.json']);
+    }
+    const detail = {...article,bodyBlocks:[{kind:'paragraph',text:'原文'}]};
+    for (const change of [{readerWithdrawn:true},{bodyBlocks:[]},{sourceUrl:'wrong'},{readerSourceVersion:'r0'},
+      {id:'wrong'},{fullTextStatus:'unavailable'}]) {
+      route(null,null,{...detail,...change});
+      assert.equal(await readFeatureDetail(article.id,undefined,article),null);
+    }
+    route(null,null,detail);
+    assert.equal((await readFeatureDetail(article.id,undefined,article)).bodyBlocks[0].text,'原文');
+    const topic = {...hotEvents[0],primaryArticleId:article.id,reports:[{...article,articleId:article.id}]};
+    globalThis.fetch = async () => Response.json(topic);
+    assert.equal((await readEventDetail(topic.id,undefined,article.id)).primaryArticleId,article.id);
+    assert.equal(await readEventDetail(topic.id,undefined,'wrong'),null);
+    assert.equal(await readEventDetail('wrong',undefined,article.id),null);
+    topic.reports[0].fullTextStatus = 'unavailable';
+    assert.equal(await readEventDetail(topic.id,undefined,article.id),null);
+  } finally {
+    globalThis.fetch = originalFetch;
     await server.close();
   }
 });

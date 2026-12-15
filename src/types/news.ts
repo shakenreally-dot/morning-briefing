@@ -593,6 +593,8 @@ export interface WorkbenchFeatureEvent {
   title: string;
   format?: 'article' | 'event';
   hasReaderFile?: boolean;
+  readerSourceVersion?: string;
+  readerWithdrawn?: boolean;
   intraday?: boolean;
   feedOrder?: number;
   timelineAt?: string;
@@ -663,7 +665,7 @@ export interface WorkbenchFeatureEvent {
 export interface WorkbenchFeaturesData {
   updatedAt?: string;
   aihotStatus?: 'available' | 'unavailable';
-  sync?: { checkedAt: string; selected: string[]; ranked: string[] };
+  sync?: { checkedAt: string; selected: string[]; ranked: string[]; primary?: Record<string, string> };
   events: WorkbenchFeatureEvent[];
   hotEvents?: WorkbenchFeatureEvent[];
 }

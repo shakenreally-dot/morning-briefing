@@ -513,7 +513,7 @@ def verify_front_files(site: str, day: str, verified=None) -> None:
     sync = json.loads((desk/'feature-cards.json').read_bytes()).get('sync') or {}
     if not sync:
         return
-    required = {desk/'feature-cards.json',desk/'event-index.json'}
+    required = {desk/'feature-feed.json',desk/'feature-cards.json',desk/'event-index.json'}
     from story_readers import check_stories
     required.update(check_stories(desk, day))
     articles = {*sync['selected'],*sync['primary'].values()}

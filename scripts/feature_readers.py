@@ -165,6 +165,28 @@ def mark_reports(folder):
             atomic_json(path,event)
 
 
+# Only the separate reader needs these fields. Leave all search terms, source links,
+# cover credits, historical routes and article versions in the first-load index.
+DETAIL_METADATA = {
+    'bodyLanguage', 'bodyType', 'byline', 'guide', 'guideByline', 'fullTextReason',
+    'licenseName', 'licenseEvidenceLocator', 'licenseEvidenceUrl', 'readingKind',
+    'rightsReviewed', 'readerObservedAt', 'translationByline', 'related', 'relatedStory',
+}
+
+
+def feature_feed(snapshot):
+    rows = []
+    for card in snapshot['events']:
+        if not card.get('hasReaderFile'):
+            rows.append(card)
+            continue
+        item = {k:v for k,v in card.items() if k not in DETAIL_METADATA}
+        if item.get('overview') == item.get('summary'):
+            item.pop('overview', None)
+        rows.append(item)
+    return {**snapshot, 'events': rows}
+
+
 def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
     snapshot = json.loads((folder / "features.json").read_bytes())
     reader_dir = folder / "feature-details"
@@ -199,7 +221,9 @@ def publish_readers(folder: Path, archive_path: Path | None = None) -> None:
         atomic_json(reader_dir / filename, stable_publication_metadata(event))
         published_files.add(filename)
         cards.append(card)
-    atomic_json(folder / "feature-cards.json", {**snapshot, "events": cards}, compact=True)
+    published = {**snapshot, "events": cards}
+    atomic_json(folder / "feature-cards.json", published, compact=True)
+    atomic_json(folder / "feature-feed.json", feature_feed(published), compact=True)
     # An event report can be independently readable without adding it to a feed.
     for event_id, record in archive.items():
         if event_id in withdrawn or not SAFE_ID.fullmatch(event_id) or event_id+'.json' in published_files:

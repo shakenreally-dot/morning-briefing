@@ -429,6 +429,10 @@
   color: var(--accent-coral-deep); font-weight: 650;
 }
 .wb-feed-status { padding-block: 17px; color: var(--ink-muted); font: 13.5px var(--font-ui); }
+.wb-feed-status button {
+  padding: 10px 8px; min-height: 44px; color: var(--accent-coral-deep);
+  font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+}
 
 /* Untruncated AIHOT Hot Ranking Ledger */
 .wb-hot {
