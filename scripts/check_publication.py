@@ -399,11 +399,25 @@ def verify_front_files(site: str, day: str) -> None:
     required = {desk/'feature-cards.json',desk/'event-index.json'}
     from story_readers import check_stories
     required.update(check_stories(desk, day))
+    articles = {*sync['selected'],*sync['primary'].values()}
+    from feature_readers import SAFE_ID, matches_report
     for key in sync['ranked']:
-        required.add(desk/'events'/(key+'.json'))
+        path = desk/'events'/(key+'.json')
+        required.add(path)
+        event = json.loads(path.read_bytes())
+        developments = {(r.get('representative') or {}).get('id') for r in
+                        (event.get('storyDetail') or {}).get('developments',[])}
+        for report in event.get('reports',[]):
+            if report.get('id') not in developments or report.get('fullTextStatus') != 'complete':
+                continue
+            rid = report.get('articleId') or ''
+            if not SAFE_ID.fullmatch(rid) or not matches_report(
+                    report,json.loads((desk/'feature-details'/(rid+'.json')).read_bytes())):
+                raise PublicationError(f'{key} 事件进展与正文不一致')
+            articles.add(rid)
     from cloud_media import photos
     from edition_quality import image_file
-    for key in {*sync['selected'],*sync['primary'].values()}:
+    for key in articles:
         reader = desk/'feature-details'/(key+'.json')
         required.add(reader)
         for picture in photos(json.loads(reader.read_bytes())):
@@ -418,7 +432,6 @@ def verify_front_files(site: str, day: str) -> None:
     for card in json.loads((desk/'feature-cards.json').read_bytes())['events']:
         ref = card.get('canonical') or {}
         if card.get('intraday') and ref.get('date')==day and card.get('hasReaderFile'):
-            from feature_readers import SAFE_ID
             key = card['id']
             if not SAFE_ID.fullmatch(key):
                 raise PublicationError('无效的盘中阅读入口')

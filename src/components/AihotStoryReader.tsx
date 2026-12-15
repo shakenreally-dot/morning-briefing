@@ -568,7 +568,9 @@ export function AihotStoryReader({
     const matched =
       findFeatureEvent(allEvents, `aihot-item-${itemId}`) ??
       findFeatureEvent(allEvents, `company-item-${itemId}`);
-    const targetArticleId = mappedArticleId || matched?.id;
+    const targetArticleId = mappedArticleId ||
+      (!reportSourceMap?.has(itemId) && matched?.hasReaderFile && matched.fullTextStatus === 'complete'
+        ? matched.id : undefined);
     if (targetArticleId) {
       return (
         <a
@@ -589,8 +591,7 @@ export function AihotStoryReader({
         rel="noopener noreferrer"
         className={className}
       >
-        {text}
-        {withChevron && <ChevronRight size={14} className="ml-0.5 inline -translate-y-px" aria-hidden="true" />}
+        {text} <span className="whitespace-nowrap text-[12px] font-normal text-[var(--aihot-ink-4)]">来源 ↗</span>
       </a>
     );
   };
@@ -764,9 +765,12 @@ export function AihotStoryReader({
                     <span className="text-[12px] text-[var(--aihot-ink-4)]">
                       {formatMonthDayTime(latestDevPreview.firstReportAt)}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-[var(--aihot-ink-2)]">
-                      {latestDevPreview.title}
-                    </span>
+                    {renderItemLink(
+                      latestDevPreview.representative.id,
+                      latestDevPreview.title,
+                      'min-w-0 flex-1 text-[13.5px] font-medium leading-snug text-[var(--aihot-ink-2)] hover:text-[var(--aihot-accent)]',
+                      true,
+                    )}
                   </div>
                 )}
 

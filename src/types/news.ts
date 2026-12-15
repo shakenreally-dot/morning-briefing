@@ -676,6 +676,7 @@ export interface WorkbenchEventIndex {
 export interface WorkbenchEventReport {
   id: string;
   title: string;
+  fullTextStatus?: 'complete' | 'unavailable';
   sourceName: string;
   sourceUrl?: string;
   originalUrl?: string;

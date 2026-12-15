@@ -437,7 +437,7 @@ def scaffold(folder, day, selected, *, inspect_media=False):
 def main():
     os.environ.setdefault('NEWSROOM_EDITOR','dots')
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('mode', choices=('daily','intraday','featured','check','template'))
+    cli.add_argument('mode', choices=('daily','intraday','featured','developments','check','template'))
     cli.add_argument('--cutoff', type=datetime.fromisoformat)
     cli.add_argument('--limit',type=int,default=DEFAULT_LIMIT)
     cli.add_argument('--extend',action='store_true',help='从本轮未读稿续采到 --limit，不重读前一批')
@@ -470,6 +470,9 @@ def main():
     elif args.mode == 'featured':
         from cloud_features import sync
         sync(apply=args.apply, limit=min(70,args.limit),pages=args.pages)
+    elif args.mode == 'developments':
+        from cloud_features import supplement
+        print(supplement(apply=args.apply, limit=args.limit, pages=args.pages))
     elif args.mode == 'check':
         from edition_quality import check_release
         latest = max(e['date'] for e in read_json(DATA/'issues.json') if not e.get('preview'))
