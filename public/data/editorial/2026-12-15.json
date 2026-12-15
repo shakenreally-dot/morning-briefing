@@ -3,10 +3,11 @@
   "date": "2026-12-15",
   "preview": false,
   "since": "2026-12-14T00:00:00+08:00",
-  "cutoff": "2026-12-15T10:00:02.563384+08:00",
+  "cutoff": "2026-12-15T11:14:05.281382+08:00",
   "publish": "2026-12-15T10:00:02.563384+08:00",
   "issueNumber": "第 019 期",
-  "storyCount": 10,
+  "storyCount": 14,
+  "revisedAt": "2026-12-15T11:14:05.281382+08:00",
   "events": [
     {
       "id": "1ad11c5332df21e6",
@@ -88,6 +89,90 @@
       "frontPageRank": 1
     },
     {
+      "id": "db0dc8bb8f489155",
+      "eventId": "db0dc8bb8f489155",
+      "title": "OpenAI 在 Mac 上推出 Skydive，可用语音操作桌面应用",
+      "summary": "用户可在 ChatGPT 里口述任务，看着它点击、输入，并随时叫停。首批开放给部分地区的 Pro 用户和全球 Business Premium 用户，执行和监听都会占用原有额度。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-15T02:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "发布方同时给出了操作流程、开放范围和用量计算方法，便于判断这项功能能否用于日常工作。"
+      },
+      "authority": {
+        "label": "OpenAI",
+        "url": "https://openai.com/index/meet-skydive",
+        "keyword": "正文「Skydive 的工作原理」及其下方的每周用量列表",
+        "publishedAt": "2026-12-15T02:00:00+08:00"
+      },
+      "primarySourceUrl": "https://openai.com/index/meet-skydive",
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/meet-skydive",
+          "keyword": "正文「Skydive 的工作原理」及其下方的每周用量列表",
+          "publishedAt": "2026-12-15T02:00:00+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/b7e595fb1220f99e177e12f5.webp",
+        "imageUrl": "https://images.ctfassets.net/kftzwdyauwt9/5ON8TpNvUDmxxaoyZikbxL/83fc5ad49b8283ebe1a28876ed9550f6/skydive-macos-dock-hover.png?w=3840&q=90&fm=webp",
+        "sourceUrl": "https://openai.com/index/meet-skydive",
+        "sourceLocator": "正文第2图",
+        "caption": "macOS 程序坞里的 Skydive 入口",
+        "alt": "macOS 程序坞里的 Skydive 入口",
+        "credit": "OpenAI",
+        "width": 3840,
+        "height": 2160,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://openai.com/index/meet-skydive",
+        "rightsLocator": "正文第2图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "macOS 程序坞里的 Skydive 入口"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T02:00:00+08:00",
+        "reason": "发布方同时给出了操作流程、开放范围和用量计算方法，便于判断这项功能能否用于日常工作。",
+        "score": 93
+      },
+      "importance": 4,
+      "score": 4.65,
+      "frontPageRank": 2
+    },
+    {
       "id": "bd36232bce0dbf2a",
       "eventId": "bd36232bce0dbf2a",
       "title": "会宁震区道路已全部抢通，抢建板房和次生灾害监测继续",
@@ -140,7 +225,7 @@
       },
       "importance": 4,
       "score": 4.45,
-      "frontPageRank": 2
+      "frontPageRank": 3
     },
     {
       "id": "132faab9522725ea",
@@ -219,7 +304,7 @@
       },
       "importance": 4,
       "score": 4.4,
-      "frontPageRank": 3
+      "frontPageRank": 4
     },
     {
       "id": "4077386b86a424a2",
@@ -298,7 +383,7 @@
       },
       "importance": 4,
       "score": 4.4,
-      "frontPageRank": 4
+      "frontPageRank": 5
     },
     {
       "id": "612b0160ae4a6967",
@@ -353,7 +438,91 @@
       },
       "importance": 4,
       "score": 4.4,
-      "frontPageRank": 5
+      "frontPageRank": 6
+    },
+    {
+      "id": "95c4fcddb68c8e4f",
+      "eventId": "95c4fcddb68c8e4f",
+      "title": "Gemini 支持同时委派多项任务，挂断通话后仍可继续执行",
+      "summary": "用户可以在同一对话里交办几件事，查看进度并随时接手。新版智能体先在美国、加拿大、澳大利亚和韩国推出，Gemini Live 的移动端功能覆盖范围更广。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-15T01:04:10+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "发布说明区分了智能体与移动端实时对话的上线范围，读者能据此核对自己的设备与地区。"
+      },
+      "authority": {
+        "label": "Google Gemini",
+        "url": "https://x.com/GeminiApp/status/2132522045238051174",
+        "keyword": "官方说明「无需等待即可委派多项任务」和文末「免费」段",
+        "publishedAt": "2026-12-15T01:04:10+08:00"
+      },
+      "primarySourceUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+      "sources": [
+        {
+          "label": "Google Gemini",
+          "url": "https://x.com/GeminiApp/status/2132522045238051174",
+          "keyword": "官方说明「无需等待即可委派多项任务」和文末「免费」段",
+          "publishedAt": "2026-12-15T01:04:10+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/23340055883b0584f3c10e21.jpg",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2132521918427521024/img/epMdiKZ3IeVGCrBT.jpg",
+        "sourceUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+        "sourceLocator": "正文第1图",
+        "caption": "Google 发布的 Gemini 智能体功能演示封面",
+        "alt": "Google 发布的 Gemini 智能体功能演示封面",
+        "credit": "Google Gemini",
+        "width": 1200,
+        "height": 675,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 1,
+          "placement": "small",
+          "reason": "Google 发布的 Gemini 智能体功能演示封面"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T01:04:10+08:00",
+        "reason": "发布说明区分了智能体与移动端实时对话的上线范围，读者能据此核对自己的设备与地区。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 7
     },
     {
       "id": "0fac87a1ee6570a1",
@@ -432,7 +601,91 @@
       },
       "importance": 4,
       "score": 4.2,
-      "frontPageRank": 6
+      "frontPageRank": 8
+    },
+    {
+      "id": "a661ca6ff6a8a0f2",
+      "eventId": "a661ca6ff6a8a0f2",
+      "title": "可灵 4.5 预览版单次可生成最长 45 秒视频",
+      "summary": "创作者可以在一条提示里安排镜头次序、人物动作和叙事节奏。预览版先向订阅用户开放，部分企业和开发者可通过接口接入。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-14T23:01:14+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "生成长度和镜头安排直接影响视频制作流程，发布方提供了多组原始演示。"
+      },
+      "authority": {
+        "label": "可灵 AI",
+        "url": "https://x.com/Kling_ai/status/2132491106470564172",
+        "keyword": "发布说明「单次生成最长 45 秒」与「镜头顺序」",
+        "publishedAt": "2026-12-14T23:01:14+08:00"
+      },
+      "primarySourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+      "sources": [
+        {
+          "label": "可灵 AI",
+          "url": "https://x.com/Kling_ai/status/2132491106470564172",
+          "keyword": "发布说明「单次生成最长 45 秒」与「镜头顺序」",
+          "publishedAt": "2026-12-14T23:01:14+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/94ce2950326e356e224ef9fc.jpg",
+        "imageUrl": "https://pbs.twimg.com/media/HZgPMi2boAElo7b.jpg",
+        "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+        "sourceLocator": "正文第1图",
+        "caption": "可灵 4.5 预览版发布图",
+        "alt": "可灵 4.5 预览版发布图",
+        "credit": "可灵 AI",
+        "width": 1200,
+        "height": 480,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "可灵 4.5 预览版发布图"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-14",
+        "sourcePublished": "2026-12-14T23:01:14+08:00",
+        "reason": "生成长度和镜头安排直接影响视频制作流程，发布方提供了多组原始演示。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 9
     },
     {
       "id": "f1c7f23e254d40f1",
@@ -487,7 +740,7 @@
       },
       "importance": 4,
       "score": 4.2,
-      "frontPageRank": 7
+      "frontPageRank": 10
     },
     {
       "id": "95c23d3d233a1721",
@@ -542,7 +795,7 @@
       },
       "importance": 3,
       "score": 3.85,
-      "frontPageRank": 8
+      "frontPageRank": 11
     },
     {
       "id": "977f9865eaca9881",
@@ -621,7 +874,7 @@
       },
       "importance": 3,
       "score": 3.85,
-      "frontPageRank": 9
+      "frontPageRank": 12
     },
     {
       "id": "d0168bb58bd8265b",
@@ -700,7 +953,91 @@
       },
       "importance": 3,
       "score": 3.85,
-      "frontPageRank": 10
+      "frontPageRank": 13
+    },
+    {
+      "id": "8b46455bbf20d22f",
+      "eventId": "8b46455bbf20d22f",
+      "title": "Suno 更新音乐模型，支持更细的分段编曲指令",
+      "summary": "v6.1 可按段落指定人声接替和乐器进场，并改进对 MIDI 旋律的跟随。另一个版本 v6.1-wild 会给出差异更大的旋律，适合在同一提示下比较多种写法。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-15T00:53:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "同一发布中有两种用途不同的模型，官方演示展示了如何用方括号控制具体段落。"
+      },
+      "authority": {
+        "label": "Suno",
+        "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+        "keyword": "正文「制作提示」段及「v6.1-wild」段",
+        "publishedAt": "2026-12-15T00:53:00+08:00"
+      },
+      "primarySourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+      "sources": [
+        {
+          "label": "Suno",
+          "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+          "keyword": "正文「制作提示」段及「v6.1-wild」段",
+          "publishedAt": "2026-12-15T00:53:00+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/fde62c0b3ea0cdd70dc0cdc5.jpg",
+        "imageUrl": "https://cdn.sanity.io/images/cl7b1q1i/production/624052bf82e6c9019845d36bea0159971eabd9d2-5898x3318.jpg?w=1280&fit=max&auto=format",
+        "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+        "sourceLocator": "正文第1图",
+        "caption": "Suno 演示用方括号标注前奏、男女声和乐器段落",
+        "alt": "Suno 演示用方括号标注前奏、男女声和乐器段落",
+        "credit": "Suno",
+        "width": 1280,
+        "height": 720,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "Suno 演示用方括号标注前奏、男女声和乐器段落"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T00:53:00+08:00",
+        "reason": "同一发布中有两种用途不同的模型，官方演示展示了如何用方括号控制具体段落。",
+        "score": 73
+      },
+      "importance": 3,
+      "score": 3.65,
+      "frontPageRank": 14
     }
   ],
   "sources": [
@@ -828,15 +1165,35 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
+      "url": "https://openai.com/index/meet-skydive"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://x.com/Kling_ai/status/2132491106470564172"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://x.com/GeminiApp/status/2132522045238051174"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html"
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html"
+      "url": "https://www.news.cn/politics/20261214/fd6912aa9b04406f88194a1ebd99a830/c.html"
     },
     {
       "stage": "editor-reviewed",
       "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html"
     },
     {
       "stage": "editor-reviewed",
@@ -848,6 +1205,10 @@
     },
     {
       "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261215/b96c1fb47f904f1292099441cb5ca362/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.news.cn/tech/20261214/b0c3fcff58784b048b84b7a231314271/c.html"
     },
     {
@@ -856,27 +1217,23 @@
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://www.news.cn/politics/20261214/fd6912aa9b04406f88194a1ebd99a830/c.html"
-    },
-    {
-      "stage": "editor-reviewed",
-      "url": "https://www.news.cn/fortune/20261215/b96c1fb47f904f1292099441cb5ca362/c.html"
-    },
-    {
-      "stage": "editor-reviewed",
       "url": "https://www.news.cn/tech/20261215/d11974feacb44a768c01c53086a9d2d8/c.html"
     }
   ],
   "frontPageIds": [
     "1ad11c5332df21e6",
+    "db0dc8bb8f489155",
     "bd36232bce0dbf2a",
     "132faab9522725ea",
     "4077386b86a424a2",
     "612b0160ae4a6967",
+    "95c4fcddb68c8e4f",
     "0fac87a1ee6570a1",
+    "a661ca6ff6a8a0f2",
     "f1c7f23e254d40f1",
     "95c23d3d233a1721",
     "977f9865eaca9881",
-    "d0168bb58bd8265b"
+    "d0168bb58bd8265b",
+    "8b46455bbf20d22f"
   ]
 }

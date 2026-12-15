@@ -73,13 +73,19 @@ def source_excerpt(blocks):
 def prepare_notes(stories, docs, *, inspect_media=False):
     """Only request explicitly shortlisted pictures from known hosts, deduplicated by URL."""
     urls = {}
+    reused = {}
     planned = []
     if len(stories) != len(docs):
         raise ValueError('稿件与来源未逐一对应')
     for item, doc in zip(stories,docs):
         group = []
         for n,photo in enumerate(cloud_media.photos(doc['blocks'])):
-            group.append((photo_url(photo),item['pictures'][n]))
+            url = photo_url(photo)
+            group.append((url,item['pictures'][n]))
+            if inspect_media and doc.get('verifiedFeature'):
+                raw,local = cloud_media.archived_picture(photo,url,doc['url'])
+                w,h = image_size(raw)
+                reused[url] = dict(width=w,height=h,archive=local)
         preview = doc.get('preview')
         if preview and preview not in {url for url,_ in group}:
             group.append((preview,None))
@@ -89,7 +95,8 @@ def prepare_notes(stories, docs, *, inspect_media=False):
         planned.append(group)
     if inspect_media:
         with ThreadPoolExecutor(max_workers=4) as pool:
-            urls = dict(zip(urls,pool.map(inspect_url,urls)))
+            needed = [url for url in urls if url not in reused]
+            urls = {**reused,**dict(zip(needed,pool.map(inspect_url,needed)))}
     notes = []
     for item, doc, group in zip(stories,docs,planned):
         opening,ending = source_excerpt(doc['blocks'])

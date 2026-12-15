@@ -16513,6 +16513,3799 @@
           "reason": "资料图：2026年4月19日，北京亦庄半马中杭Y赛队的宇树H1机器人参赛。"
         }
       }
+    },
+    "db0dc8bb8f489155": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/meet-skydive",
+      "originalUrl": "https://openai.com/index/meet-skydive",
+      "byline": "OpenAI",
+      "publishedAt": "2026-12-15T02:00:00+08:00",
+      "licenseName": "AIHOT 站内正文及配图授权",
+      "licenseEvidenceUrl": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo",
+      "licenseEvidenceLocator": "正文 · AI 翻译（原发布方 OpenAI）",
+      "rightsReviewed": true,
+      "guide": "用户可在 ChatGPT 里口述任务，看着它点击、输入，并随时叫停。首批开放给部分地区的 Pro 用户和全球 Business Premium 用户，执行和监听都会占用原有额度。",
+      "guideSources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/meet-skydive",
+          "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "inline": [
+            {
+              "text": "Skydive 是电脑上的一款全新界面，能把话语变成操作。你只需说出或输入想要做的事，就能实时看到它发生，速度比 ChatGPT 现有的电脑操作能力"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "text": "快 10 倍以上"
+                    }
+                  ],
+                  "tag": "b"
+                },
+                {
+                  "text": "⁠"
+                }
+              ],
+              "tag": "a",
+              "url": "https://openai.com/index/meet-skydive/#a-new-era-of-computing"
+            },
+            {
+              "children": [
+                {
+                  "text": "。"
+                }
+              ],
+              "tag": "b"
+            },
+            {
+              "text": "你可以通过 macOS 版 ChatGPT 桌面应用使用 Skydive。"
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "快 10 倍以上⁠",
+              "url": "https://openai.com/index/meet-skydive/#a-new-era-of-computing"
+            }
+          ],
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "Skydive 是电脑上的一款全新界面，能把话语变成操作。你只需说出或输入想要做的事，就能实时看到它发生，速度比 ChatGPT 现有的电脑操作能力快 10 倍以上⁠。你可以通过 macOS 版 ChatGPT 桌面应用使用 Skydive。"
+        },
+        {
+          "inline": [
+            {
+              "text": "借助 Skydive，你可以看到屏幕上的内容，并在桌面应用中点击、输入和导航。你可以观察它的操作过程，随时给出反馈、调整方向。用语音使用 Skydive 时，只要开口说话，就能在电脑上完成任何任务。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "借助 Skydive，你可以看到屏幕上的内容，并在桌面应用中点击、输入和导航。你可以观察它的操作过程，随时给出反馈、调整方向。用语音使用 Skydive 时，只要开口说话，就能在电脑上完成任何任务。"
+        },
+        {
+          "inline": [
+            {
+              "text": "Skydive 的速度让你能跟上自己的思路。创意决策由你来做，执行交给 Skydive。看着想法逐步成形，你可以随时介入，进行引导、细化，或把它带向全新的方向。Skydive 还能在屏幕上叠加图形，告诉你它正在做什么、绘制简单的示意图，或在你们协作时对应用进行标注。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "Skydive 的速度让你能跟上自己的思路。创意决策由你来做，执行交给 Skydive。看着想法逐步成形，你可以随时介入，进行引导、细化，或把它带向全新的方向。Skydive 还能在屏幕上叠加图形，告诉你它正在做什么、绘制简单的示意图，或在你们协作时对应用进行标注。"
+        },
+        {
+          "inline": [
+            {
+              "text": "这得益于 "
+            },
+            {
+              "children": [
+                {
+                  "text": "GPT‑6 模型系列"
+                }
+              ],
+              "tag": "a",
+              "url": "https://openai.com/index/gpt-6-astra/"
+            },
+            {
+              "text": "近期在电脑操作速度、准确性和对齐方面的进展。这些突破让 Skydive 能在人类所需时间的一小部分内完成复杂任务。"
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "GPT‑6 模型系列",
+              "url": "https://openai.com/index/gpt-6-astra/"
+            }
+          ],
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "这得益于 GPT‑6 模型系列近期在电脑操作速度、准确性和对齐方面的进展。这些突破让 Skydive 能在人类所需时间的一小部分内完成复杂任务。"
+        },
+        {
+          "inline": [
+            {
+              "text": "Skydive 今天起在 macOS 版 ChatGPT 桌面应用中推出，面向欧洲经济区、英国和瑞士以外的所有 Pro 用户，以及全球所有 Business Premium 用户。我们正在努力尽快向这些地区的 Pro 用户以及 Windows 平台推出。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "Skydive 今天起在 macOS 版 ChatGPT 桌面应用中推出，面向欧洲经济区、英国和瑞士以外的所有 Pro 用户，以及全球所有 Business Premium 用户。我们正在努力尽快向这些地区的 Pro 用户以及 Windows 平台推出。"
+        },
+        {
+          "id": "sec-1",
+          "inline": [
+            {
+              "text": "Skydive 的工作原理"
+            }
+          ],
+          "kind": "heading",
+          "level": 2,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "Skydive 的工作原理"
+        },
+        {
+          "inline": [
+            {
+              "text": "首次使用 Skydive 时，点击 ChatGPT 桌面应用左下角、个人资料右侧的新图标。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "首次使用 Skydive 时，点击 ChatGPT 桌面应用左下角、个人资料右侧的新图标。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/e73c03a79450585d94f4aab0.webp",
+            "imageUrl": "https://images.ctfassets.net/kftzwdyauwt9/2LaaQFnFdEFT1Zd8U65sKK/8fed9d66c4e8fb2bf42c392b73e89992/skydive-chatgpt-entry-point.png?w=3840&q=90&fm=webp",
+            "sourceUrl": "https://openai.com/index/meet-skydive",
+            "sourceLocator": "正文第1图",
+            "caption": "从 ChatGPT 边栏打开 Skydive",
+            "alt": "从 ChatGPT 边栏打开 Skydive",
+            "credit": "OpenAI",
+            "width": 3840,
+            "height": 2160,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://openai.com/index/meet-skydive",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 1,
+              "placement": "small",
+              "reason": "从 ChatGPT 边栏打开 Skydive"
+            }
+          },
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "之后，你可以随时点击 ChatGPT 中的 Skydive 图标、程序坞中的同一图标，或使用键盘快捷键来开启会话。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "之后，你可以随时点击 ChatGPT 中的 Skydive 图标、程序坞中的同一图标，或使用键盘快捷键来开启会话。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/b7e595fb1220f99e177e12f5.webp",
+            "imageUrl": "https://images.ctfassets.net/kftzwdyauwt9/5ON8TpNvUDmxxaoyZikbxL/83fc5ad49b8283ebe1a28876ed9550f6/skydive-macos-dock-hover.png?w=3840&q=90&fm=webp",
+            "sourceUrl": "https://openai.com/index/meet-skydive",
+            "sourceLocator": "正文第2图",
+            "caption": "macOS 程序坞里的 Skydive 入口",
+            "alt": "macOS 程序坞里的 Skydive 入口",
+            "credit": "OpenAI",
+            "width": 3840,
+            "height": 2160,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://openai.com/index/meet-skydive",
+            "rightsLocator": "正文第2图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "macOS 程序坞里的 Skydive 入口"
+            }
+          },
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "要开始使用 Skydive，只需告诉它要做什么。你可以输入文字或使用语音，快速、自然地协作。Skydive 能跟上你的节奏，往往在你还在描述完整需求时，它就已经开始执行任务的第一步。你还可以在同一会话中切换文字和语音，不必固定使用某一种方式。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "要开始使用 Skydive，只需告诉它要做什么。你可以输入文字或使用语音，快速、自然地协作。Skydive 能跟上你的节奏，往往在你还在描述完整需求时，它就已经开始执行任务的第一步。你还可以在同一会话中切换文字和语音，不必固定使用某一种方式。"
+        },
+        {
+          "inline": [
+            {
+              "text": "Skydive 还能通过文字、绘图和标注与你交流，这些内容会显示在屏幕上的叠加层中。这带来了与软件协作的全新方式——例如，你可以让 Skydive 教你如何在照片编辑工具中使用图层蒙版，它可以在屏幕上圈出你应该点击的位置。它还能通过屏幕文字回应你，比逐轮语音更快地迭代。你甚至可以自定义文字的显示方式：只需让 Skydive 更改背景或文字的颜色。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "Skydive 还能通过文字、绘图和标注与你交流，这些内容会显示在屏幕上的叠加层中。这带来了与软件协作的全新方式——例如，你可以让 Skydive 教你如何在照片编辑工具中使用图层蒙版，它可以在屏幕上圈出你应该点击的位置。它还能通过屏幕文字回应你，比逐轮语音更快地迭代。你甚至可以自定义文字的显示方式：只需让 Skydive 更改背景或文字的颜色。"
+        },
+        {
+          "inline": [
+            {
+              "text": "你可以随时立即停止并退出 Skydive：点击屏幕上的停止按钮、连按两次 Esc 键，或使用开启会话时的同一键盘快捷键。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "你可以随时立即停止并退出 Skydive：点击屏幕上的停止按钮、连按两次 Esc 键，或使用开启会话时的同一键盘快捷键。"
+        },
+        {
+          "inline": [
+            {
+              "text": "发布时，所有可使用 Skydive 的 ChatGPT 用户都能以默认模型速度使用该功能。ChatGPT Pro 500 用户还可使用最快模式，速度更快，但消耗也更多。Skydive 在执行操作或监听时会占用你现有的 ChatGPT 和 Codex 用量额度——以下是各套餐把全部额度都用于 Skydive 时可使用的时间："
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "发布时，所有可使用 Skydive 的 ChatGPT 用户都能以默认模型速度使用该功能。ChatGPT Pro 500 用户还可使用最快模式，速度更快，但消耗也更多。Skydive 在执行操作或监听时会占用你现有的 ChatGPT 和 Codex 用量额度——以下是各套餐把全部额度都用于 Skydive 时可使用的时间："
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Pro 100："
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": "每周 5 小时"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Pro 100：每周 5 小时"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Pro 200："
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": "每周 10 小时"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Pro 200：每周 10 小时"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Pro 500（默认）："
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": "每周 25 小时 "
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Pro 500（默认）：每周 25 小时"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Pro 500（最快）："
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": "每周 2.7 小时"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Pro 500（最快）：每周 2.7 小时"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Business Premium："
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": "每周 5 小时"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Business Premium：每周 5 小时"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "Pro 100：每周 5 小时",
+            "Pro 200：每周 10 小时",
+            "Pro 500（默认）：每周 25 小时",
+            "Pro 500（最快）：每周 2.7 小时",
+            "Business Premium：每周 5 小时"
+          ],
+          "kind": "list",
+          "ordered": false,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "你还可以自定义 Skydive 的鼠标速度——调慢一些，更容易追踪光标移动和点击等操作；调快一些，则让 Skydive 尽可能快地移动鼠标。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "你还可以自定义 Skydive 的鼠标速度——调慢一些，更容易追踪光标移动和点击等操作；调快一些，则让 Skydive 尽可能快地移动鼠标。"
+        },
+        {
+          "id": "sec-2",
+          "inline": [
+            {
+              "text": "计算的新时代"
+            }
+          ],
+          "kind": "heading",
+          "level": 2,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "计算的新时代"
+        },
+        {
+          "inline": [
+            {
+              "text": "Skydive 是 AI 操作电脑最快的方式，同时保持了前沿模型应有的高准确性和智能水平。为衡量操作速度，我们测试了模型看到新信息并据此点击的速度。结果发现，与使用同一模型搭配现有 ChatGPT 电脑操作功能（Fast 档的 GPT‑6.1 Terra）相比，Skydive 的响应速度在默认档位下"
+            },
+            {
+              "children": [
+                {
+                  "text": "快 17 倍"
+                }
+              ],
+              "tag": "b"
+            },
+            {
+              "text": "，在最快档位下"
+            },
+            {
+              "children": [
+                {
+                  "text": "快 26 倍"
+                }
+              ],
+              "tag": "b"
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "Skydive 是 AI 操作电脑最快的方式，同时保持了前沿模型应有的高准确性和智能水平。为衡量操作速度，我们测试了模型看到新信息并据此点击的速度。结果发现，与使用同一模型搭配现有 ChatGPT 电脑操作功能（Fast 档的 GPT‑6.1 Terra）相比，Skydive 的响应速度在默认档位下快 17 倍，在最快档位下快 26 倍。"
+        },
+        {
+          "inline": [
+            {
+              "text": "为了解 Skydive 完成实际工作的表现，我们在 "
+            },
+            {
+              "children": [
+                {
+                  "text": "OSWorld 2.1"
+                },
+                {
+                  "text": "⁠"
+                }
+              ],
+              "tag": "a",
+              "url": "https://osworld-v2.xlang.ai/"
+            },
+            {
+              "text": " 上进行了评估。该基准测试要求 AI 在桌面软件中完成任务。我们同时考察了任务耗时和是否成功完成。"
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "OSWorld 2.1⁠",
+              "url": "https://osworld-v2.xlang.ai/"
+            }
+          ],
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "为了解 Skydive 完成实际工作的表现，我们在 OSWorld 2.1⁠ 上进行了评估。该基准测试要求 AI 在桌面软件中完成任务。我们同时考察了任务耗时和是否成功完成。"
+        },
+        {
+          "inline": [
+            {
+              "text": "虽然准确率与现有 ChatGPT 电脑操作功能中的同一模型（GPT‑6.1 Terra）相近，但 Skydive 每个任务耗时约 2 分钟，而此前需要 11 分钟——这意味着它完成这些任务的"
+            },
+            {
+              "children": [
+                {
+                  "text": "速度提升超过 5 倍"
+                }
+              ],
+              "tag": "b"
+            },
+            {
+              "children": [
+                {
+                  "text": "。"
+                }
+              ],
+              "tag": "b"
+            },
+            {
+              "text": "作为参照，报告的人类平均耗时为每个任务 1.6 小时。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "虽然准确率与现有 ChatGPT 电脑操作功能中的同一模型（GPT‑6.1 Terra）相近，但 Skydive 每个任务耗时约 2 分钟，而此前需要 11 分钟——这意味着它完成这些任务的速度提升超过 5 倍。作为参照，报告的人类平均耗时为每个任务 1.6 小时。"
+        },
+        {
+          "id": "sec-3",
+          "inline": [
+            {
+              "text": "我们的构建方式"
+            }
+          ],
+          "kind": "heading",
+          "level": 2,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "我们的构建方式"
+        },
+        {
+          "inline": [
+            {
+              "text": "为了让 Skydive 尽可能快，我们从零重建了电脑操作实现的每一个部分。我们优化了推理栈，以尽可能快的速度向模型流式传输实时音频和图像，并重建了连接模型与电脑的软件，重点提升速度和实时控制能力。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "为了让 Skydive 尽可能快，我们从零重建了电脑操作实现的每一个部分。我们优化了推理栈，以尽可能快的速度向模型流式传输实时音频和图像，并重建了连接模型与电脑的软件，重点提升速度和实时控制能力。"
+        },
+        {
+          "inline": [
+            {
+              "text": "在以往的电脑操作版本中，模型会循环执行：请求截图、把截图发送给模型，再请求新截图以查看操作后的结果。Skydive 则改为发送整个桌面的实时视频流，让模型能持续看到屏幕，包括操作执行期间。对着 Skydive 说话时，你的声音会以音频 token 流的形式直接进入模型。Skydive 应用中的图像、视频和音频绝不会被存储或保留。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "在以往的电脑操作版本中，模型会循环执行：请求截图、把截图发送给模型，再请求新截图以查看操作后的结果。Skydive 则改为发送整个桌面的实时视频流，让模型能持续看到屏幕，包括操作执行期间。对着 Skydive 说话时，你的声音会以音频 token 流的形式直接进入模型。Skydive 应用中的图像、视频和音频绝不会被存储或保留。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/5b5e1d5d267c9ecef4697df5.webp",
+            "imageUrl": "https://images.ctfassets.net/kftzwdyauwt9/kelmdpx32kKDJ1PzZTPnX/9521875fc7cd549bdc03e5a3707488ec/meet-skydive-filmstrip-desktop-light.png?w=3840&q=90&fm=webp",
+            "sourceUrl": "https://openai.com/index/meet-skydive",
+            "sourceLocator": "正文第3图",
+            "caption": "OpenAI 对比逐次请求截图与连续接收画面、语音两种操作方式",
+            "alt": "OpenAI 对比逐次请求截图与连续接收画面、语音两种操作方式",
+            "credit": "OpenAI",
+            "width": 1650,
+            "height": 993,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://openai.com/index/meet-skydive",
+            "rightsLocator": "正文第3图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 1,
+              "placement": "small",
+              "reason": "OpenAI 对比逐次请求截图与连续接收画面、语音两种操作方式"
+            }
+          },
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "这些更新显著提升了速度，让模型能够理解时间的流逝，并为实时音视频协作创造了新的可能。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "这些更新显著提升了速度，让模型能够理解时间的流逝，并为实时音视频协作创造了新的可能。"
+        },
+        {
+          "id": "sec-4",
+          "inline": [
+            {
+              "text": "为 Skydive 打造更快的安全体系"
+            }
+          ],
+          "kind": "heading",
+          "level": 2,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "为 Skydive 打造更快的安全体系"
+        },
+        {
+          "inline": [
+            {
+              "text": "由于 Skydive 的运行速度非常快，我们重新设计了安全系统以跟上节奏。我们的防护机制能够实时检查 Skydive 即将说出或执行的内容。如果发现不安全的情况，防护机制可以在响应发出或操作执行之前将其拦截或停止。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "由于 Skydive 的运行速度非常快，我们重新设计了安全系统以跟上节奏。我们的防护机制能够实时检查 Skydive 即将说出或执行的内容。如果发现不安全的情况，防护机制可以在响应发出或操作执行之前将其拦截或停止。"
+        },
+        {
+          "inline": [
+            {
+              "text": "为保护你的隐私，在使用 Skydive 应用期间，我们不会以任何理由保存屏幕图像或视频，也不会保存麦克风音频。如果安全检查标记出问题，我们可能会保留向 Skydive 发出的提示或所说内容的文字记录、屏幕内容的文字摘要，以及 Skydive 的操作记录。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "为保护你的隐私，在使用 Skydive 应用期间，我们不会以任何理由保存屏幕图像或视频，也不会保存麦克风音频。如果安全检查标记出问题，我们可能会保留向 Skydive 发出的提示或所说内容的文字记录、屏幕内容的文字摘要，以及 Skydive 的操作记录。"
+        },
+        {
+          "inline": [
+            {
+              "text": "Skydive 旨在与你并肩工作。你可以调整其光标速度或随时打断它——Skydive 始终优先处理用户输入而非智能体输入，因此你随时可以移动鼠标接管控制。在执行某些操作（如发送消息或永久删除文件）之前，它还会请求你确认，并暂停几秒钟。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "Skydive 旨在与你并肩工作。你可以调整其光标速度或随时打断它——Skydive 始终优先处理用户输入而非智能体输入，因此你随时可以移动鼠标接管控制。在执行某些操作（如发送消息或永久删除文件）之前，它还会请求你确认，并暂停几秒钟。"
+        },
+        {
+          "inline": [
+            {
+              "text": "更多细节可参阅 "
+            },
+            {
+              "children": [
+                {
+                  "text": "GPT‑6.1 Terra 系统卡"
+                },
+                {
+                  "text": "⁠"
+                }
+              ],
+              "tag": "a",
+              "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive"
+            },
+            {
+              "text": "中的 Skydive 附录。"
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "GPT‑6.1 Terra 系统卡⁠",
+              "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive"
+            }
+          ],
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "更多细节可参阅 GPT‑6.1 Terra 系统卡⁠中的 Skydive 附录。"
+        },
+        {
+          "id": "sec-5",
+          "inline": [
+            {
+              "text": "局限性"
+            }
+          ],
+          "kind": "heading",
+          "level": 2,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "局限性"
+        },
+        {
+          "inline": [
+            {
+              "text": "Skydive 和你一样，仍需等待应用和网站响应。如果页面加载缓慢，或应用渲染预览需要时间，这可能会限制 Skydive 的速度。部分应用还可能限制用户的操作速度。我们计划持续打磨和改进这款产品。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "Skydive 和你一样，仍需等待应用和网站响应。如果页面加载缓慢，或应用渲染预览需要时间，这可能会限制 Skydive 的速度。部分应用还可能限制用户的操作速度。我们计划持续打磨和改进这款产品。"
+        },
+        {
+          "id": "sec-6",
+          "inline": [
+            {
+              "text": "可用范围"
+            }
+          ],
+          "kind": "heading",
+          "level": 2,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "可用范围"
+        },
+        {
+          "inline": [
+            {
+              "text": "Skydive 今天起在 macOS 版 ChatGPT 桌面应用中推出，面向欧洲经济区、瑞士和英国以外的所有 Pro 用户，以及全球所有 Business Premium 用户。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "Skydive 今天起在 macOS 版 ChatGPT 桌面应用中推出，面向欧洲经济区、瑞士和英国以外的所有 Pro 用户，以及全球所有 Business Premium 用户。"
+        },
+        {
+          "inline": [
+            {
+              "text": "要试用 Skydive，请将 Mac 版 "
+            },
+            {
+              "children": [
+                {
+                  "text": "ChatGPT 桌面应用"
+                },
+                {
+                  "text": "⁠"
+                }
+              ],
+              "tag": "a",
+              "url": "https://learn.chatgpt.com/docs/app"
+            },
+            {
+              "text": "更新至最新版本。"
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "ChatGPT 桌面应用⁠",
+              "url": "https://learn.chatgpt.com/docs/app"
+            }
+          ],
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "要试用 Skydive，请将 Mac 版 ChatGPT 桌面应用⁠更新至最新版本。"
+        },
+        {
+          "id": "sec-7",
+          "inline": [
+            {
+              "text": "展望未来"
+            }
+          ],
+          "kind": "heading",
+          "level": 2,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "展望未来"
+        },
+        {
+          "inline": [
+            {
+              "text": "长期以来，要把一个想法呈现在屏幕上，就得知道该打开哪款软件、点击哪些按钮、使用哪些快捷键。Skydive 让任何人都能更轻松地操作电脑、使用任何软件。它替你完成烂熟于心的步骤，教你从未尝试过的操作，并让你在想要的时刻随时接管控制，从而加速工作流程。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "长期以来，要把一个想法呈现在屏幕上，就得知道该打开哪款软件、点击哪些按钮、使用哪些快捷键。Skydive 让任何人都能更轻松地操作电脑、使用任何软件。它替你完成烂熟于心的步骤，教你从未尝试过的操作，并让你在想要的时刻随时接管控制，从而加速工作流程。"
+        },
+        {
+          "inline": [
+            {
+              "text": "来听听 Danny Kurtzman 和 Steve Way 讲述 Skydive 如何赋能人们。他们是挚友、创意人，也是 The Good Bad Things 的联合创始人——这个平台致力于改写关于残障的叙事。他们一起用幽默、讲故事和坦率的对话，改变世界看待残障的方式，并证明未来属于残障人士。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo"
+            }
+          ],
+          "text": "来听听 Danny Kurtzman 和 Steve Way 讲述 Skydive 如何赋能人们。他们是挚友、创意人，也是 The Good Bad Things 的联合创始人——这个平台致力于改写关于残障的叙事。他们一起用幽默、讲故事和坦率的对话，改变世界看待残障的方式，并证明未来属于残障人士。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "Skydive 是电脑上的一款全新界面，能把话语变成操作。你只需说出或输入想要做的事，就能实时看到它发生，速度比 ChatGPT 现有的电脑操作能力快 10 倍以上⁠。你可以通过 macOS 版 ChatGPT 桌面应用使用 Skydive。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "借助 Skydive，你可以看到屏幕上的内容，并在桌面应用中点击、输入和导航。你可以观察它的操作过程，随时给出反馈、调整方向。用语音使用 Skydive 时，只要开口说话，就能在电脑上完成任何任务。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "Skydive 的速度让你能跟上自己的思路。创意决策由你来做，执行交给 Skydive。看着想法逐步成形，你可以随时介入，进行引导、细化，或把它带向全新的方向。Skydive 还能在屏幕上叠加图形，告诉你它正在做什么、绘制简单的示意图，或在你们协作时对应用进行标注。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "这得益于 GPT‑6 模型系列近期在电脑操作速度、准确性和对齐方面的进展。这些突破让 Skydive 能在人类所需时间的一小部分内完成复杂任务。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "Skydive 今天起在 macOS 版 ChatGPT 桌面应用中推出，面向欧洲经济区、英国和瑞士以外的所有 Pro 用户，以及全球所有 Business Premium 用户。我们正在努力尽快向这些地区的 Pro 用户以及 Windows 平台推出。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "Skydive 的工作原理",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "首次使用 Skydive 时，点击 ChatGPT 桌面应用左下角、个人资料右侧的新图标。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "之后，你可以随时点击 ChatGPT 中的 Skydive 图标、程序坞中的同一图标，或使用键盘快捷键来开启会话。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "要开始使用 Skydive，只需告诉它要做什么。你可以输入文字或使用语音，快速、自然地协作。Skydive 能跟上你的节奏，往往在你还在描述完整需求时，它就已经开始执行任务的第一步。你还可以在同一会话中切换文字和语音，不必固定使用某一种方式。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "Skydive 还能通过文字、绘图和标注与你交流，这些内容会显示在屏幕上的叠加层中。这带来了与软件协作的全新方式——例如，你可以让 Skydive 教你如何在照片编辑工具中使用图层蒙版，它可以在屏幕上圈出你应该点击的位置。它还能通过屏幕文字回应你，比逐轮语音更快地迭代。你甚至可以自定义文字的显示方式：只需让 Skydive 更改背景或文字的颜色。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "你可以随时立即停止并退出 Skydive：点击屏幕上的停止按钮、连按两次 Esc 键，或使用开启会话时的同一键盘快捷键。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "发布时，所有可使用 Skydive 的 ChatGPT 用户都能以默认模型速度使用该功能。ChatGPT Pro 500 用户还可使用最快模式，速度更快，但消耗也更多。Skydive 在执行操作或监听时会占用你现有的 ChatGPT 和 Codex 用量额度——以下是各套餐把全部额度都用于 Skydive 时可使用的时间：",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "你还可以自定义 Skydive 的鼠标速度——调慢一些，更容易追踪光标移动和点击等操作；调快一些，则让 Skydive 尽可能快地移动鼠标。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "计算的新时代",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "Skydive 是 AI 操作电脑最快的方式，同时保持了前沿模型应有的高准确性和智能水平。为衡量操作速度，我们测试了模型看到新信息并据此点击的速度。结果发现，与使用同一模型搭配现有 ChatGPT 电脑操作功能（Fast 档的 GPT‑6.1 Terra）相比，Skydive 的响应速度在默认档位下快 17 倍，在最快档位下快 26 倍。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "为了解 Skydive 完成实际工作的表现，我们在 OSWorld 2.1⁠ 上进行了评估。该基准测试要求 AI 在桌面软件中完成任务。我们同时考察了任务耗时和是否成功完成。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "虽然准确率与现有 ChatGPT 电脑操作功能中的同一模型（GPT‑6.1 Terra）相近，但 Skydive 每个任务耗时约 2 分钟，而此前需要 11 分钟——这意味着它完成这些任务的速度提升超过 5 倍。作为参照，报告的人类平均耗时为每个任务 1.6 小时。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "我们的构建方式",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "为了让 Skydive 尽可能快，我们从零重建了电脑操作实现的每一个部分。我们优化了推理栈，以尽可能快的速度向模型流式传输实时音频和图像，并重建了连接模型与电脑的软件，重点提升速度和实时控制能力。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "在以往的电脑操作版本中，模型会循环执行：请求截图、把截图发送给模型，再请求新截图以查看操作后的结果。Skydive 则改为发送整个桌面的实时视频流，让模型能持续看到屏幕，包括操作执行期间。对着 Skydive 说话时，你的声音会以音频 token 流的形式直接进入模型。Skydive 应用中的图像、视频和音频绝不会被存储或保留。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "这些更新显著提升了速度，让模型能够理解时间的流逝，并为实时音视频协作创造了新的可能。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "为 Skydive 打造更快的安全体系",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "由于 Skydive 的运行速度非常快，我们重新设计了安全系统以跟上节奏。我们的防护机制能够实时检查 Skydive 即将说出或执行的内容。如果发现不安全的情况，防护机制可以在响应发出或操作执行之前将其拦截或停止。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "为保护你的隐私，在使用 Skydive 应用期间，我们不会以任何理由保存屏幕图像或视频，也不会保存麦克风音频。如果安全检查标记出问题，我们可能会保留向 Skydive 发出的提示或所说内容的文字记录、屏幕内容的文字摘要，以及 Skydive 的操作记录。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "Skydive 旨在与你并肩工作。你可以调整其光标速度或随时打断它——Skydive 始终优先处理用户输入而非智能体输入，因此你随时可以移动鼠标接管控制。在执行某些操作（如发送消息或永久删除文件）之前，它还会请求你确认，并暂停几秒钟。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "更多细节可参阅 GPT‑6.1 Terra 系统卡⁠中的 Skydive 附录。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "局限性",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "Skydive 和你一样，仍需等待应用和网站响应。如果页面加载缓慢，或应用渲染预览需要时间，这可能会限制 Skydive 的速度。部分应用还可能限制用户的操作速度。我们计划持续打磨和改进这款产品。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "可用范围",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "Skydive 今天起在 macOS 版 ChatGPT 桌面应用中推出，面向欧洲经济区、瑞士和英国以外的所有 Pro 用户，以及全球所有 Business Premium 用户。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "要试用 Skydive，请将 Mac 版 ChatGPT 桌面应用⁠更新至最新版本。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "展望未来",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "长期以来，要把一个想法呈现在屏幕上，就得知道该打开哪款软件、点击哪些按钮、使用哪些快捷键。Skydive 让任何人都能更轻松地操作电脑、使用任何软件。它替你完成烂熟于心的步骤，教你从未尝试过的操作，并让你在想要的时刻随时接管控制，从而加速工作流程。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        },
+        {
+          "text": "来听听 Danny Kurtzman 和 Steve Way 讲述 Skydive 如何赋能人们。他们是挚友、创意人，也是 The Good Bad Things 的联合创始人——这个平台致力于改写关于残障的叙事。他们一起用幽默、讲故事和坦率的对话，改变世界看待残障的方式，并证明未来属于残障人士。",
+          "sources": [
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive",
+              "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo",
+        "locator": "正文「Skydive 的工作原理」及其下方的每周用量列表",
+        "lastText": "一起用幽默、讲故事和坦率的对话，改变世界看待残障的方式，并证明未来属于残障人士。",
+        "sourceDigest": "05cf07e86bf028ec20831d8c15348060582127b272d92ba8bc84bad09ef39a2f",
+        "publishedDigest": "05cf07e86bf028ec20831d8c15348060582127b272d92ba8bc84bad09ef39a2f"
+      },
+      "translationByline": "AIHOT · AI 翻译",
+      "upstreamTranslation": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/b7e595fb1220f99e177e12f5.webp",
+        "imageUrl": "https://images.ctfassets.net/kftzwdyauwt9/5ON8TpNvUDmxxaoyZikbxL/83fc5ad49b8283ebe1a28876ed9550f6/skydive-macos-dock-hover.png?w=3840&q=90&fm=webp",
+        "sourceUrl": "https://openai.com/index/meet-skydive",
+        "sourceLocator": "正文第2图",
+        "caption": "macOS 程序坞里的 Skydive 入口",
+        "alt": "macOS 程序坞里的 Skydive 入口",
+        "credit": "OpenAI",
+        "width": 3840,
+        "height": 2160,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://openai.com/index/meet-skydive",
+        "rightsLocator": "正文第2图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "macOS 程序坞里的 Skydive 入口"
+        }
+      }
+    },
+    "a661ca6ff6a8a0f2": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "可灵 AI",
+      "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+      "originalUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+      "byline": "可灵 AI",
+      "publishedAt": "2026-12-14T23:01:14+08:00",
+      "licenseName": "AIHOT 站内正文及配图授权",
+      "licenseEvidenceUrl": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6",
+      "licenseEvidenceLocator": "正文 · AI 翻译（原发布方 可灵 AI）",
+      "rightsReviewed": true,
+      "guide": "创作者可以在一条提示里安排镜头次序、人物动作和叙事节奏。预览版先向订阅用户开放，部分企业和开发者可通过接口接入。",
+      "guideSources": [
+        {
+          "name": "可灵 AI",
+          "url": "https://x.com/Kling_ai/status/2132491106470564172",
+          "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "inline": [
+            {
+              "text": "Kling 4.5 Preview 来了！现已向订阅用户开放，并为部分企业客户和开发者提供 API 访问，同时支持 MCP 和 CLI。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "Kling 4.5 Preview 来了！现已向订阅用户开放，并为部分企业客户和开发者提供 API 访问，同时支持 MCP 和 CLI。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/94ce2950326e356e224ef9fc.jpg",
+            "imageUrl": "https://pbs.twimg.com/media/HZgPMi2boAElo7b.jpg",
+            "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+            "sourceLocator": "正文第1图",
+            "caption": "可灵 4.5 预览版发布图",
+            "alt": "可灵 4.5 预览版发布图",
+            "credit": "可灵 AI",
+            "width": 1200,
+            "height": 480,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "可灵 4.5 预览版发布图"
+            }
+          },
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "Kling 4.5 Preview 来了！现已向订阅用户开放，并为部分企业客户和开发者提供 API 访问，同时支持 MCP 和 CLI。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "Kling 4.5 Preview 来了！现已向订阅用户开放，并为部分企业客户和开发者提供 API 访问，同时支持 MCP 和 CLI。"
+        },
+        {
+          "inline": [
+            {
+              "text": "本次发布"
+            },
+            {
+              "children": [
+                {
+                  "text": "在遵循创作意图方面实现了重大飞跃。"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "模型能更精准地捕捉镜头运动、动作、表演和声音中的细微之处，即使在复杂场景中也能输出更一致的结果。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "本次发布在遵循创作意图方面实现了重大飞跃。模型能更精准地捕捉镜头运动、动作、表演和声音中的细微之处，即使在复杂场景中也能输出更一致的结果。"
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "以下是 Kling 4.5 Preview 的新特性："
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "以下是 Kling 4.5 Preview 的新特性："
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "单次生成最长 45 秒，提示词理解与叙事能力更强。"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "Kling 4.5 Preview 单次可生成"
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "最长 45 秒"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "的视频，让创作者有更多空间铺陈故事、展开动作、推向转折点。"
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "模型能更精准地遵循复杂提示词。即使一条最长 16,000 token 的提示词同时指定了镜头顺序、视觉细节、角色动作和叙事节奏，模型也能将这些要求贯彻到最终视频中。"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "它还能在保留创作者核心意图的同时，补全未指定的细节。拥有明确剧本或分镜的企业用户可通过 API 选择"
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "text": "精准模式"
+                            }
+                          ],
+                          "tag": "em"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "，借助自己的提示词实现更直接的控制。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "单次生成最长 45 秒，提示词理解与叙事能力更强。Kling 4.5 Preview 单次可生成最长 45 秒的视频，让创作者有更多空间铺陈故事、展开动作、推向转折点。模型能更精准地遵循复杂提示词。即使一条最长 16,000 token 的提示词同时指定了镜头顺序、视觉细节、角色动作和叙事节奏，模型也能将这些要求贯彻到最终视频中。它还能在保留创作者核心意图的同时，补全未指定的细节。拥有明确剧本或分镜的企业用户可通过 API 选择精准模式，借助自己的提示词实现更直接的控制。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "运动表现实现突破，角色表演更细腻。"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "我们大幅提升了模型处理运动的能力，无论是高速移动的主体还是大幅度的动作。复杂的镜头运动——包括跟拍、环绕和穿越镜头——依然稳定可控，让大场面更具视觉冲击力，同时保持关键动作清晰。角色通过表情、语气和手势传达情绪变化。对话中，角色会自然地倾听、停顿并相互回应。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "运动表现实现突破，角色表演更细腻。我们大幅提升了模型处理运动的能力，无论是高速移动的主体还是大幅度的动作。复杂的镜头运动——包括跟拍、环绕和穿越镜头——依然稳定可控，让大场面更具视觉冲击力，同时保持关键动作清晰。角色通过表情、语气和手势传达情绪变化。对话中，角色会自然地倾听、停顿并相互回应。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "对话、音乐和音效全面升级，支持的语言和口音范围大幅扩展。"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "多语言对话具备精准的口型同步、自然的表达和富有表现力的演绎。音乐涵盖多种风格，从烘托细腻情绪的克制配乐，到推动大场面的强劲节奏。层次丰富的环境音和动作音效营造出逼真的空间感，让关键时刻更具冲击力。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "对话、音乐和音效全面升级，支持的语言和口音范围大幅扩展。多语言对话具备精准的口型同步、自然的表达和富有表现力的演绎。音乐涵盖多种风格，从烘托细腻情绪的克制配乐，到推动大场面的强劲节奏。层次丰富的环境音和动作音效营造出逼真的空间感，让关键时刻更具冲击力。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "新增"
+                        },
+                        {
+                          "children": [
+                            {
+                              "text": "草稿模式"
+                            }
+                          ],
+                          "tag": "em"
+                        },
+                        {
+                          "text": "："
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "先用成本更低的"
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "480p 草稿"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "测试创意，或尝试不同的场景拍摄方式。确定方向后，再生成"
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "1080p"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "的最终视频。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "新增草稿模式：先用成本更低的480p 草稿测试创意，或尝试不同的场景拍摄方式。确定方向后，再生成1080p的最终视频。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "单次生成最长 45 秒，提示词理解与叙事能力更强。Kling 4.5 Preview 单次可生成最长 45 秒的视频，让创作者有更多空间铺陈故事、展开动作、推向转折点。模型能更精准地遵循复杂提示词。即使一条最长 16,000 token 的提示词同时指定了镜头顺序、视觉细节、角色动作和叙事节奏，模型也能将这些要求贯彻到最终视频中。它还能在保留创作者核心意图的同时，补全未指定的细节。拥有明确剧本或分镜的企业用户可通过 API 选择精准模式，借助自己的提示词实现更直接的控制。",
+            "运动表现实现突破，角色表演更细腻。我们大幅提升了模型处理运动的能力，无论是高速移动的主体还是大幅度的动作。复杂的镜头运动——包括跟拍、环绕和穿越镜头——依然稳定可控，让大场面更具视觉冲击力，同时保持关键动作清晰。角色通过表情、语气和手势传达情绪变化。对话中，角色会自然地倾听、停顿并相互回应。",
+            "对话、音乐和音效全面升级，支持的语言和口音范围大幅扩展。多语言对话具备精准的口型同步、自然的表达和富有表现力的演绎。音乐涵盖多种风格，从烘托细腻情绪的克制配乐，到推动大场面的强劲节奏。层次丰富的环境音和动作音效营造出逼真的空间感，让关键时刻更具冲击力。",
+            "新增草稿模式：先用成本更低的480p 草稿测试创意，或尝试不同的场景拍摄方式。确定方向后，再生成1080p的最终视频。"
+          ],
+          "kind": "list",
+          "ordered": false,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "模型遵循物理规律，呈现动作带来的后果。在多步骤任务中，它会延续初始条件并描绘每个中间阶段，让观众能看清过程，理解最终结果是如何产生的。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "模型遵循物理规律，呈现动作带来的后果。在多步骤任务中，它会延续初始条件并描绘每个中间阶段，让观众能看清过程，理解最终结果是如何产生的。"
+        },
+        {
+          "inline": [
+            {
+              "text": "Kling 现在能用音乐更深入地讲述故事。它生成的旋律、节奏、伴奏和人声会随剧情和情绪变化而演进。双声道立体声让各个音乐声部拥有清晰的位置感和纵深感。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "Kling 现在能用音乐更深入地讲述故事。它生成的旋律、节奏、伴奏和人声会随剧情和情绪变化而演进。双声道立体声让各个音乐声部拥有清晰的位置感和纵深感。"
+        },
+        {
+          "inline": [
+            {
+              "text": "模型能理解不同语言的指令，把握对话上下文，并生成数十种语言的对话。即使说话者在对话中途切换语言，回复也能承接上一句的内容，发音自然，口型同步准确。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "模型能理解不同语言的指令，把握对话上下文，并生成数十种语言的对话。即使说话者在对话中途切换语言，回复也能承接上一句的内容，发音自然，口型同步准确。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132461124209852416%2Fimg%2FSXcP56VS6tX6vRws.jpg&mode=thumb&exp=1801440000&sig=e0fe59e2bc0a96fc",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132461124209852416%2Fvid%2Favc1%2F320x562%2F4Q0Hguie5-4GEE1N.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=fc5a3a76e80ec595"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132481732029136896%2Fimg%2FQJwRMsdI4Cbl3498.jpg&mode=thumb&exp=1801440000&sig=b6696b700d9afb5c",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132481732029136896%2Fvid%2Favc1%2F634x360%2FfgeuPE71dMzahNiN.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=f7e6125abb8af23f"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "随剧情演进的音乐。"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "旋律、节奏、伴奏和人声会随剧情与情绪变化而调整。双声道立体声让每个音乐声部在混音中各有其位，并具有纵深感。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "随剧情演进的音乐。旋律、节奏、伴奏和人声会随剧情与情绪变化而调整。双声道立体声让每个音乐声部在混音中各有其位，并具有纵深感。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "随剧情演进的音乐。旋律、节奏、伴奏和人声会随剧情与情绪变化而调整。双声道立体声让每个音乐声部在混音中各有其位，并具有纵深感。"
+          ],
+          "kind": "list",
+          "ordered": false,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ]
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132482795473956865%2Fimg%2F4iPc-fkKmHZFTnoT.jpg&mode=thumb&exp=1801440000&sig=28befbd04d51342c",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132482795473956865%2Fvid%2Favc1%2F640x360%2F6mDIz403WPWvIUfk.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=ae95f990dd7d80fb"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "无缝多语言对话。"
+                        }
+                      ],
+                      "tag": "strong"
+                    },
+                    {
+                      "text": "模型能理解跨语言的指令，并可生成数十种语言的对话。即使说话者切换语言，回复也能保持上下文连贯，发音自然，口型同步准确。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "无缝多语言对话。模型能理解跨语言的指令，并可生成数十种语言的对话。即使说话者切换语言，回复也能保持上下文连贯，发音自然，口型同步准确。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "无缝多语言对话。模型能理解跨语言的指令，并可生成数十种语言的对话。即使说话者切换语言，回复也能保持上下文连贯，发音自然，口型同步准确。"
+          ],
+          "kind": "list",
+          "ordered": false,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "而这只是开始。在正式发布之前，我们会继续打磨 Kling 4.5。下面详细介绍从运动、角色表演到摄影和声音的各项改进。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "而这只是开始。在正式发布之前，我们会继续打磨 Kling 4.5。下面详细介绍从运动、角色表演到摄影和声音的各项改进。"
+        },
+        {
+          "id": "sec-1",
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "单次生成 45 秒视频"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "heading",
+          "level": 3,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "单次生成 45 秒视频"
+        },
+        {
+          "inline": [
+            {
+              "text": "现在，你可以"
+            },
+            {
+              "children": [
+                {
+                  "text": "单次生成最长 45 秒的视频"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "，有足够空间铺陈故事、展开动作、推向转折点。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "现在，你可以单次生成最长 45 秒的视频，有足够空间铺陈故事、展开动作、推向转折点。"
+        },
+        {
+          "inline": [
+            {
+              "text": "序列越长，每个镜头顺畅衔接下一个镜头、动作遵循你的指令、声音保持同步就越重要。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "序列越长，每个镜头顺畅衔接下一个镜头、动作遵循你的指令、声音保持同步就越重要。"
+        },
+        {
+          "inline": [
+            {
+              "text": "每条提示词"
+            },
+            {
+              "children": [
+                {
+                  "text": "最长可达 16,000 token"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "，你可以一次性指定镜头顺序、视觉细节、角色动作和叙事节奏。模型会在整段视频中贯彻这些要求。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "每条提示词最长可达 16,000 token，你可以一次性指定镜头顺序、视觉细节、角色动作和叙事节奏。模型会在整段视频中贯彻这些要求。"
+        },
+        {
+          "inline": [
+            {
+              "text": "当你留出发挥空间时，它会补全镜头、动作和场景细节，自然地衔接故事节点，同时保留你的核心创作意图。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "当你留出发挥空间时，它会补全镜头、动作和场景细节，自然地衔接故事节点，同时保留你的核心创作意图。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132488119094276096%2Fimg%2Fgfz8wcOmbdDsZfX7.jpg&mode=thumb&exp=1801440000&sig=3256d11287445280",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132488119094276096%2Fvid%2Favc1%2F844x360%2F1yUlm1RaHBOSeHak.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=fd8438c9c775d51b"
+        },
+        {
+          "id": "sec-2",
+          "inline": [
+            {
+              "text": "大场面与复杂运动"
+            }
+          ],
+          "kind": "heading",
+          "level": 3,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "大场面与复杂运动"
+        },
+        {
+          "inline": [
+            {
+              "text": "镜头运动会根据主体和周围环境进行调整。即使动作加快，跟拍、环绕和穿越镜头依然稳定可控。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "镜头运动会根据主体和周围环境进行调整。即使动作加快，跟拍、环绕和穿越镜头依然稳定可控。"
+        },
+        {
+          "inline": [
+            {
+              "text": "无论是远景、中景还是低角度镜头，你都能感受到场景的规模，同时清楚看到每个角色的位置和移动方式。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "无论是远景、中景还是低角度镜头，你都能感受到场景的规模，同时清楚看到每个角色的位置和移动方式。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132462993686589440%2Fimg%2F9LvKfOLJpROcTq59.jpg&mode=thumb&exp=1801440000&sig=4995794533578d0c",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132462993686589440%2Fvid%2Favc1%2F644x360%2FlT8XngL_6dXwN7AQ.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=274a19b8e9d1fffa"
+        },
+        {
+          "inline": [
+            {
+              "text": "旋转和跳跃动作衔接流畅。镜头会随动作调整，即使在高速运动中也能保持"
+            },
+            {
+              "children": [
+                {
+                  "text": "关键姿态和运动轨迹"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "清晰。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "旋转和跳跃动作衔接流畅。镜头会随动作调整，即使在高速运动中也能保持关键姿态和运动轨迹清晰。"
+        },
+        {
+          "id": "sec-3",
+          "inline": [
+            {
+              "text": "复杂叙事与镜头编排"
+            }
+          ],
+          "kind": "heading",
+          "level": 3,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "复杂叙事与镜头编排"
+        },
+        {
+          "inline": [
+            {
+              "text": "在视觉叙事中，镜头如何衔接往往比镜头数量更重要。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "在视觉叙事中，镜头如何衔接往往比镜头数量更重要。"
+        },
+        {
+          "inline": [
+            {
+              "text": "构图和机位会随故事节奏变化。镜头会推近捕捉角色的反应，或拉远展现更广阔的场景。每个剪辑点都连接动作与反应，随着故事展开逐步营造张力。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "构图和机位会随故事节奏变化。镜头会推近捕捉角色的反应，或拉远展现更广阔的场景。每个剪辑点都连接动作与反应，随着故事展开逐步营造张力。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132466933857763328%2Fimg%2FP52bQmZexxCyFaQc.jpg&mode=thumb&exp=1801440000&sig=8029c78f71a23c07",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132466933857763328%2Fvid%2Favc1%2F634x360%2FumnfyeDdEZ4qdsnQ.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=523a1ff5e797721b"
+        },
+        {
+          "blocks": [
+            {
+              "inline": [
+                {
+                  "text": "由 @おのふみ 创作"
+                }
+              ],
+              "kind": "paragraph",
+              "text": "由 @おのふみ 创作"
+            }
+          ],
+          "kind": "quote",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "由 @おのふみ 创作"
+        },
+        {
+          "inline": [
+            {
+              "text": "色调、光线、质感和美术风格在各个剪辑点之间保持一致，即使视角变化，也能保持整段序列的观感。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "色调、光线、质感和美术风格在各个剪辑点之间保持一致，即使视角变化，也能保持整段序列的观感。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132466180015394816%2Fimg%2F2ssNU_fGg0Fs4r4O.jpg&mode=thumb&exp=1801440000&sig=d13682ff28780db4",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132466180015394816%2Fvid%2Favc1%2F636x360%2Fh3nk_skxYR3ALSLa.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=eeea49a44695c2f8"
+        },
+        {
+          "blocks": [
+            {
+              "inline": [
+                {
+                  "text": "由 "
+                },
+                {
+                  "children": [
+                    {
+                      "text": "@koldo2k"
+                    }
+                  ],
+                  "tag": "a",
+                  "url": "https://x.com/koldo2k"
+                },
+                {
+                  "text": " 创作"
+                }
+              ],
+              "kind": "paragraph",
+              "links": [
+                {
+                  "text": "@koldo2k",
+                  "url": "https://x.com/koldo2k"
+                }
+              ],
+              "text": "由 @koldo2k 创作"
+            }
+          ],
+          "kind": "quote",
+          "links": [
+            {
+              "text": "@koldo2k",
+              "url": "https://x.com/koldo2k"
+            }
+          ],
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "由 @koldo2k 创作"
+        },
+        {
+          "id": "sec-4",
+          "inline": [
+            {
+              "text": "音乐、音效与多语言对话"
+            }
+          ],
+          "kind": "heading",
+          "level": 3,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "音乐、音效与多语言对话"
+        },
+        {
+          "inline": [
+            {
+              "text": "声音在叙事中扮演更主动的角色。音乐涵盖更广泛的风格，从烘托细腻情绪的克制配乐，到推动大场面的强劲节奏。层次丰富的环境音和动作音效营造出逼真的空间感，让关键时刻更具冲击力。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "声音在叙事中扮演更主动的角色。音乐涵盖更广泛的风格，从烘托细腻情绪的克制配乐，到推动大场面的强劲节奏。层次丰富的环境音和动作音效营造出逼真的空间感，让关键时刻更具冲击力。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132467263601340416%2Fimg%2Fw447KyXW6816FUSs.jpg&mode=thumb&exp=1801440000&sig=9e9f6f9f065e44be",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132467263601340416%2Fvid%2Favc1%2F644x360%2Fw6kiMTM6Mx9HXxy0.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=976d4806a6a72f20"
+        },
+        {
+          "blocks": [
+            {
+              "inline": [
+                {
+                  "text": "由 "
+                },
+                {
+                  "children": [
+                    {
+                      "text": "@Initial"
+                    }
+                  ],
+                  "tag": "a",
+                  "url": "https://x.com/Initial"
+                },
+                {
+                  "text": "-C&G 创作"
+                }
+              ],
+              "kind": "paragraph",
+              "links": [
+                {
+                  "text": "@Initial",
+                  "url": "https://x.com/Initial"
+                }
+              ],
+              "text": "由 @Initial-C&G 创作"
+            }
+          ],
+          "kind": "quote",
+          "links": [
+            {
+              "text": "@Initial",
+              "url": "https://x.com/Initial"
+            }
+          ],
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "由 @Initial-C&G 创作"
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "更精准的口型同步和更具表现力的人声演绎"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "让对话更自然，也能呈现角色情绪的细微变化。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "更精准的口型同步和更具表现力的人声演绎让对话更自然，也能呈现角色情绪的细微变化。"
+        },
+        {
+          "inline": [
+            {
+              "text": "本次发布"
+            },
+            {
+              "children": [
+                {
+                  "text": "新增支持 18 种语言"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "，包括法语、阿拉伯语、意大利语和泰语。这些语言与中文、英语、日语、韩语、西班牙语、德语、葡萄牙语和印地语一同得到支持。更丰富的方言和口音有助于让每个角色的声音体现其出身背景。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "本次发布新增支持 18 种语言，包括法语、阿拉伯语、意大利语和泰语。这些语言与中文、英语、日语、韩语、西班牙语、德语、葡萄牙语和印地语一同得到支持。更丰富的方言和口音有助于让每个角色的声音体现其出身背景。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132481965542789120%2Fimg%2FrSevs0gqVOypcOVY.jpg&mode=thumb&exp=1801440000&sig=2c3e260fb2e75d47",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132481965542789120%2Fvid%2Favc1%2F542x360%2FYGwLTzbHtDN5LHvE.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=a75621d0d8b165dc"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/d7ed65f27f5171a2d556f2b6.jpg",
+            "imageUrl": "https://pbs.twimg.com/media/HZghTdYaYAAna4M.jpg",
+            "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+            "sourceLocator": "正文第2图",
+            "caption": "可灵列出的语种、方言与口音支持范围",
+            "alt": "可灵列出的语种、方言与口音支持范围",
+            "credit": "可灵 AI",
+            "width": 1199,
+            "height": 383,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+            "rightsLocator": "正文第2图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 1,
+              "placement": "small",
+              "reason": "可灵列出的语种、方言与口音支持范围"
+            }
+          },
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "Kling 4.5 Preview 支持的语言、方言和口音"
+                }
+              ],
+              "tag": "em"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "Kling 4.5 Preview 支持的语言、方言和口音"
+        },
+        {
+          "id": "sec-5",
+          "inline": [
+            {
+              "text": "更细腻的角色表演"
+            }
+          ],
+          "kind": "heading",
+          "level": 3,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "更细腻的角色表演"
+        },
+        {
+          "inline": [
+            {
+              "text": "角色的目光、面部表情、语气和肢体语言配合得更加自然。情绪会逐渐浮现，从含蓄克制到充分表达。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "角色的目光、面部表情、语气和肢体语言配合得更加自然。情绪会逐渐浮现，从含蓄克制到充分表达。"
+        },
+        {
+          "inline": [
+            {
+              "text": "角色之间的倾听、停顿和回应时机更加自然。片刻的沉默或恰到好处的反应，能让角色关系显得更可信。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "角色之间的倾听、停顿和回应时机更加自然。片刻的沉默或恰到好处的反应，能让角色关系显得更可信。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2132469267870416896%2Fimg%2F32cxPFpODE-VVN3u.jpg&mode=thumb&exp=1801440000&sig=a1f0bb31b0459fcd",
+          "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "",
+          "url": "https://aihot.news/api/img-proxy?u=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2132469267870416896%2Fvid%2Favc1%2F634x360%2F-O60ny_jbq5BReGi.mp4%3Ftag%3D29&mode=x-video&exp=1801440000&sig=ba29f9bfd5e15da1"
+        },
+        {
+          "id": "sec-6",
+          "inline": [
+            {
+              "text": "推出草稿模式"
+            }
+          ],
+          "kind": "heading",
+          "level": 3,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "推出草稿模式"
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "草稿模式"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "让你以更低的成本探索创作方向。先用"
+            },
+            {
+              "children": [
+                {
+                  "text": "480p"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "尝试不同的故事情节、角色动作和镜头设置，确定方向后再生成"
+            },
+            {
+              "children": [
+                {
+                  "text": "1080p"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "的最终视频。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "草稿模式让你以更低的成本探索创作方向。先用480p尝试不同的故事情节、角色动作和镜头设置，确定方向后再生成1080p的最终视频。"
+        },
+        {
+          "inline": [
+            {
+              "text": "拥有明确剧本或分镜的企业用户可通过 "
+            },
+            {
+              "children": [
+                {
+                  "text": "API 选择精准模式"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "，用详细的提示词精细调整镜头和叙事。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "拥有明确剧本或分镜的企业用户可通过 API 选择精准模式，用详细的提示词精细调整镜头和叙事。"
+        },
+        {
+          "id": "sec-7",
+          "inline": [
+            {
+              "text": "下一步计划"
+            }
+          ],
+          "kind": "heading",
+          "level": 3,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "下一步计划"
+        },
+        {
+          "inline": [
+            {
+              "text": "我们希望模型既能帮你探索逐渐成形的创意，也能在你目标明确时紧密遵循你的指令。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "我们希望模型既能帮你探索逐渐成形的创意，也能在你目标明确时紧密遵循你的指令。"
+        },
+        {
+          "inline": [
+            {
+              "text": "我们正在扩展视听风格的范围，并为你提供更大的灵活性，让你按自己的方式讲述故事。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "我们正在扩展视听风格的范围，并为你提供更大的灵活性，让你按自己的方式讲述故事。"
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "敬请期待正式发布。"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6"
+            }
+          ],
+          "text": "敬请期待正式发布。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "Kling 4.5 Preview 来了！现已向订阅用户开放，并为部分企业客户和开发者提供 API 访问，同时支持 MCP 和 CLI。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "Kling 4.5 Preview 来了！现已向订阅用户开放，并为部分企业客户和开发者提供 API 访问，同时支持 MCP 和 CLI。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "本次发布在遵循创作意图方面实现了重大飞跃。模型能更精准地捕捉镜头运动、动作、表演和声音中的细微之处，即使在复杂场景中也能输出更一致的结果。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "以下是 Kling 4.5 Preview 的新特性：",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "模型遵循物理规律，呈现动作带来的后果。在多步骤任务中，它会延续初始条件并描绘每个中间阶段，让观众能看清过程，理解最终结果是如何产生的。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "Kling 现在能用音乐更深入地讲述故事。它生成的旋律、节奏、伴奏和人声会随剧情和情绪变化而演进。双声道立体声让各个音乐声部拥有清晰的位置感和纵深感。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "模型能理解不同语言的指令，把握对话上下文，并生成数十种语言的对话。即使说话者在对话中途切换语言，回复也能承接上一句的内容，发音自然，口型同步准确。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "而这只是开始。在正式发布之前，我们会继续打磨 Kling 4.5。下面详细介绍从运动、角色表演到摄影和声音的各项改进。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "单次生成 45 秒视频",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "现在，你可以单次生成最长 45 秒的视频，有足够空间铺陈故事、展开动作、推向转折点。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "序列越长，每个镜头顺畅衔接下一个镜头、动作遵循你的指令、声音保持同步就越重要。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "每条提示词最长可达 16,000 token，你可以一次性指定镜头顺序、视觉细节、角色动作和叙事节奏。模型会在整段视频中贯彻这些要求。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "当你留出发挥空间时，它会补全镜头、动作和场景细节，自然地衔接故事节点，同时保留你的核心创作意图。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "大场面与复杂运动",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "镜头运动会根据主体和周围环境进行调整。即使动作加快，跟拍、环绕和穿越镜头依然稳定可控。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "无论是远景、中景还是低角度镜头，你都能感受到场景的规模，同时清楚看到每个角色的位置和移动方式。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "旋转和跳跃动作衔接流畅。镜头会随动作调整，即使在高速运动中也能保持关键姿态和运动轨迹清晰。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "复杂叙事与镜头编排",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "在视觉叙事中，镜头如何衔接往往比镜头数量更重要。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "构图和机位会随故事节奏变化。镜头会推近捕捉角色的反应，或拉远展现更广阔的场景。每个剪辑点都连接动作与反应，随着故事展开逐步营造张力。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "由 @おのふみ 创作",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "色调、光线、质感和美术风格在各个剪辑点之间保持一致，即使视角变化，也能保持整段序列的观感。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "由 @koldo2k 创作",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "音乐、音效与多语言对话",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "声音在叙事中扮演更主动的角色。音乐涵盖更广泛的风格，从烘托细腻情绪的克制配乐，到推动大场面的强劲节奏。层次丰富的环境音和动作音效营造出逼真的空间感，让关键时刻更具冲击力。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "由 @Initial-C&G 创作",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "更精准的口型同步和更具表现力的人声演绎让对话更自然，也能呈现角色情绪的细微变化。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "本次发布新增支持 18 种语言，包括法语、阿拉伯语、意大利语和泰语。这些语言与中文、英语、日语、韩语、西班牙语、德语、葡萄牙语和印地语一同得到支持。更丰富的方言和口音有助于让每个角色的声音体现其出身背景。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "Kling 4.5 Preview 支持的语言、方言和口音",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "更细腻的角色表演",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "角色的目光、面部表情、语气和肢体语言配合得更加自然。情绪会逐渐浮现，从含蓄克制到充分表达。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "角色之间的倾听、停顿和回应时机更加自然。片刻的沉默或恰到好处的反应，能让角色关系显得更可信。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "推出草稿模式",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "草稿模式让你以更低的成本探索创作方向。先用480p尝试不同的故事情节、角色动作和镜头设置，确定方向后再生成1080p的最终视频。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "拥有明确剧本或分镜的企业用户可通过 API 选择精准模式，用详细的提示词精细调整镜头和叙事。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "下一步计划",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "我们希望模型既能帮你探索逐渐成形的创意，也能在你目标明确时紧密遵循你的指令。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "我们正在扩展视听风格的范围，并为你提供更大的灵活性，让你按自己的方式讲述故事。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        },
+        {
+          "text": "敬请期待正式发布。",
+          "sources": [
+            {
+              "name": "可灵 AI",
+              "url": "https://x.com/Kling_ai/status/2132491106470564172",
+              "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6",
+        "locator": "发布说明「单次生成最长 45 秒」与「镜头顺序」",
+        "lastText": "风格的范围，并为你提供更大的灵活性，让你按自己的方式讲述故事。敬请期待正式发布。",
+        "sourceDigest": "edc260ee8dc650723689c1cd229b8435f592ef4ebc677e7642c9252454eec408",
+        "publishedDigest": "edc260ee8dc650723689c1cd229b8435f592ef4ebc677e7642c9252454eec408"
+      },
+      "translationByline": "AIHOT · AI 翻译",
+      "upstreamTranslation": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/94ce2950326e356e224ef9fc.jpg",
+        "imageUrl": "https://pbs.twimg.com/media/HZgPMi2boAElo7b.jpg",
+        "sourceUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+        "sourceLocator": "正文第1图",
+        "caption": "可灵 4.5 预览版发布图",
+        "alt": "可灵 4.5 预览版发布图",
+        "credit": "可灵 AI",
+        "width": 1200,
+        "height": 480,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://x.com/Kling_ai/status/2132491106470564172",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "可灵 4.5 预览版发布图"
+        }
+      }
+    },
+    "95c4fcddb68c8e4f": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "Google Gemini",
+      "sourceUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+      "originalUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+      "byline": "Google Gemini",
+      "publishedAt": "2026-12-15T01:04:10+08:00",
+      "licenseName": "AIHOT 站内正文及配图授权",
+      "licenseEvidenceUrl": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb",
+      "licenseEvidenceLocator": "正文 · AI 翻译（原发布方 Google Gemini）",
+      "rightsReviewed": true,
+      "guide": "用户可以在同一对话里交办几件事，查看进度并随时接手。新版智能体先在美国、加拿大、澳大利亚和韩国推出，Gemini Live 的移动端功能覆盖范围更广。",
+      "guideSources": [
+        {
+          "name": "Google Gemini",
+          "url": "https://x.com/GeminiApp/status/2132522045238051174",
+          "locator": "官方说明「无需等待即可委派多项任务」和文末「免费」段"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "inline": [
+            {
+              "text": "新功能："
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
+            }
+          ],
+          "text": "新功能："
+        },
+        {
+          "inline": [
+            {
+              "text": "把所有内容都放在一个持续的对话中：快速提问、从上次中断的地方继续，并在单个对话中交接任务——当 Gemini 在后台工作或等待你的输入时，会有视觉提示。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
+            }
+          ],
+          "text": "把所有内容都放在一个持续的对话中：快速提问、从上次中断的地方继续，并在单个对话中交接任务——当 Gemini 在后台工作或等待你的输入时，会有视觉提示。"
+        },
+        {
+          "inline": [
+            {
+              "text": "在关键时刻获得主动帮助：在聊天中醒来即可看到量身定制的晨间简报，还会收到关于紧急更新和未了事项的安静提醒，确保没有任何事情被遗漏。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
+            }
+          ],
+          "text": "在关键时刻获得主动帮助：在聊天中醒来即可看到量身定制的晨间简报，还会收到关于紧急更新和未了事项的安静提醒，确保没有任何事情被遗漏。"
+        },
+        {
+          "inline": [
+            {
+              "text": "无需等待即可委派多项任务：你可以一次交接许多任务——从寻找省钱方案，到致电本地商家，再到使用 Google Pay 结账——然后让 Gemini 接手处理。实时查看 Gemini 的进度，并可随时介入。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
+            }
+          ],
+          "text": "无需等待即可委派多项任务：你可以一次交接许多任务——从寻找省钱方案，到致电本地商家，再到使用 Google Pay 结账——然后让 Gemini 接手处理。实时查看 Gemini 的进度，并可随时介入。"
+        },
+        {
+          "inline": [
+            {
+              "text": "免提交谈，或将你看到的内容变成完成的工作，尽在 Gemini Live：Gemini Live 现在是唯一可以让你把事情聊清楚、展示你所看到的内容，并交接在你挂断后仍会继续执行的任务的地方，免费支持 70 多种语言和方言。对准摄像头或共享屏幕，即可比较产品、整理空间，或将眼前的内容变成 Doc 或 Sheet。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
+            }
+          ],
+          "text": "免提交谈，或将你看到的内容变成完成的工作，尽在 Gemini Live：Gemini Live 现在是唯一可以让你把事情聊清楚、展示你所看到的内容，并交接在你挂断后仍会继续执行的任务的地方，免费支持 70 多种语言和方言。对准摄像头或共享屏幕，即可比较产品、整理空间，或将眼前的内容变成 Doc 或 Sheet。"
+        },
+        {
+          "inline": [
+            {
+              "text": "第一天即可使用你的 Google 账号：它与你的 @Gmail 和 Calendar 原生协作——无需将它们连接到第三方应用。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
+            }
+          ],
+          "text": "第一天即可使用你的 Google 账号：它与你的 @Gmail 和 Calendar 原生协作——无需将它们连接到第三方应用。"
+        },
+        {
+          "inline": [
+            {
+              "text": "免费：新的 Gemini 智能体今天开始推出，并将在未来几天内逐步扩大范围，覆盖美国、加拿大、澳大利亚和韩国，支持 Android、iOS、网页、macOS 和 Windows。Gemini Live 中新的智能体功能也正在 @Android 和 iOS 上向 190 多个国家/地区推出。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb"
+            }
+          ],
+          "text": "免费：新的 Gemini 智能体今天开始推出，并将在未来几天内逐步扩大范围，覆盖美国、加拿大、澳大利亚和韩国，支持 Android、iOS、网页、macOS 和 Windows。Gemini Live 中新的智能体功能也正在 @Android 和 iOS 上向 190 多个国家/地区推出。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/23340055883b0584f3c10e21.jpg",
+            "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2132521918427521024/img/epMdiKZ3IeVGCrBT.jpg",
+            "sourceUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+            "sourceLocator": "正文第1图",
+            "caption": "Google 发布的 Gemini 智能体功能演示封面",
+            "alt": "Google 发布的 Gemini 智能体功能演示封面",
+            "credit": "Google Gemini",
+            "width": 1200,
+            "height": 675,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 1,
+              "placement": "small",
+              "reason": "Google 发布的 Gemini 智能体功能演示封面"
+            }
+          }
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新功能：",
+          "sources": [
+            {
+              "name": "Google Gemini",
+              "url": "https://x.com/GeminiApp/status/2132522045238051174",
+              "locator": "官方说明「无需等待即可委派多项任务」和文末「免费」段"
+            }
+          ]
+        },
+        {
+          "text": "把所有内容都放在一个持续的对话中：快速提问、从上次中断的地方继续，并在单个对话中交接任务——当 Gemini 在后台工作或等待你的输入时，会有视觉提示。",
+          "sources": [
+            {
+              "name": "Google Gemini",
+              "url": "https://x.com/GeminiApp/status/2132522045238051174",
+              "locator": "官方说明「无需等待即可委派多项任务」和文末「免费」段"
+            }
+          ]
+        },
+        {
+          "text": "在关键时刻获得主动帮助：在聊天中醒来即可看到量身定制的晨间简报，还会收到关于紧急更新和未了事项的安静提醒，确保没有任何事情被遗漏。",
+          "sources": [
+            {
+              "name": "Google Gemini",
+              "url": "https://x.com/GeminiApp/status/2132522045238051174",
+              "locator": "官方说明「无需等待即可委派多项任务」和文末「免费」段"
+            }
+          ]
+        },
+        {
+          "text": "无需等待即可委派多项任务：你可以一次交接许多任务——从寻找省钱方案，到致电本地商家，再到使用 Google Pay 结账——然后让 Gemini 接手处理。实时查看 Gemini 的进度，并可随时介入。",
+          "sources": [
+            {
+              "name": "Google Gemini",
+              "url": "https://x.com/GeminiApp/status/2132522045238051174",
+              "locator": "官方说明「无需等待即可委派多项任务」和文末「免费」段"
+            }
+          ]
+        },
+        {
+          "text": "免提交谈，或将你看到的内容变成完成的工作，尽在 Gemini Live：Gemini Live 现在是唯一可以让你把事情聊清楚、展示你所看到的内容，并交接在你挂断后仍会继续执行的任务的地方，免费支持 70 多种语言和方言。对准摄像头或共享屏幕，即可比较产品、整理空间，或将眼前的内容变成 Doc 或 Sheet。",
+          "sources": [
+            {
+              "name": "Google Gemini",
+              "url": "https://x.com/GeminiApp/status/2132522045238051174",
+              "locator": "官方说明「无需等待即可委派多项任务」和文末「免费」段"
+            }
+          ]
+        },
+        {
+          "text": "第一天即可使用你的 Google 账号：它与你的 @Gmail 和 Calendar 原生协作——无需将它们连接到第三方应用。",
+          "sources": [
+            {
+              "name": "Google Gemini",
+              "url": "https://x.com/GeminiApp/status/2132522045238051174",
+              "locator": "官方说明「无需等待即可委派多项任务」和文末「免费」段"
+            }
+          ]
+        },
+        {
+          "text": "免费：新的 Gemini 智能体今天开始推出，并将在未来几天内逐步扩大范围，覆盖美国、加拿大、澳大利亚和韩国，支持 Android、iOS、网页、macOS 和 Windows。Gemini Live 中新的智能体功能也正在 @Android 和 iOS 上向 190 多个国家/地区推出。",
+          "sources": [
+            {
+              "name": "Google Gemini",
+              "url": "https://x.com/GeminiApp/status/2132522045238051174",
+              "locator": "官方说明「无需等待即可委派多项任务」和文末「免费」段"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb",
+        "locator": "官方说明「无需等待即可委派多项任务」和文末「免费」段",
+        "lastText": "能体功能也正在 @Android 和 iOS 上向 190 多个国家/地区推出。",
+        "sourceDigest": "bb021bbed396f6227b0eb03f63339abf623cb97124818090dae4ae131181585d",
+        "publishedDigest": "bb021bbed396f6227b0eb03f63339abf623cb97124818090dae4ae131181585d"
+      },
+      "translationByline": "AIHOT · AI 翻译",
+      "upstreamTranslation": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/23340055883b0584f3c10e21.jpg",
+        "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2132521918427521024/img/epMdiKZ3IeVGCrBT.jpg",
+        "sourceUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+        "sourceLocator": "正文第1图",
+        "caption": "Google 发布的 Gemini 智能体功能演示封面",
+        "alt": "Google 发布的 Gemini 智能体功能演示封面",
+        "credit": "Google Gemini",
+        "width": 1200,
+        "height": 675,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://x.com/GeminiApp/status/2132522045238051174",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 1,
+          "placement": "small",
+          "reason": "Google 发布的 Gemini 智能体功能演示封面"
+        }
+      }
+    },
+    "8b46455bbf20d22f": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "Suno",
+      "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+      "originalUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+      "byline": "Suno",
+      "publishedAt": "2026-12-15T00:53:00+08:00",
+      "licenseName": "AIHOT 站内正文及配图授权",
+      "licenseEvidenceUrl": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37",
+      "licenseEvidenceLocator": "正文 · AI 翻译（原发布方 Suno）",
+      "rightsReviewed": true,
+      "guide": "v6.1 可按段落指定人声接替和乐器进场，并改进对 MIDI 旋律的跟随。另一个版本 v6.1-wild 会给出差异更大的旋律，适合在同一提示下比较多种写法。",
+      "guideSources": [
+        {
+          "name": "Suno",
+          "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+          "locator": "正文「制作提示」段及「v6.1-wild」段"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "inline": [
+            {
+              "text": "v6.1 今天起向订阅用户推送，其中的具体改进来自我们过去几个月收集的社区反馈。v6.1 建立在 "
+            },
+            {
+              "children": [
+                {
+                  "text": "v6"
+                }
+              ],
+              "tag": "a",
+              "url": "https://suno.com/auth/session-recovery?return_to=%2Fblog%2Fintroducing-v6&public=1"
+            },
+            {
+              "text": " 打下的基础之上，这一代模型是我们与行业合作伙伴 WMG、BMG 和 Believe 共同开发的。以下是你可以期待的改进："
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "v6",
+              "url": "https://suno.com/auth/session-recovery?return_to=%2Fblog%2Fintroducing-v6&public=1"
+            }
+          ],
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ],
+          "text": "v6.1 今天起向订阅用户推送，其中的具体改进来自我们过去几个月收集的社区反馈。v6.1 建立在 v6 打下的基础之上，这一代模型是我们与行业合作伙伴 WMG、BMG 和 Believe 共同开发的。以下是你可以期待的改进："
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "更干净、更清晰的声音"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ],
+          "text": "更干净、更清晰的声音"
+        },
+        {
+          "inline": [
+            {
+              "text": "关于 v6，我们收到的最常见反馈之一就是音频发闷，以及长歌曲中音质下降。我们调整了模型，着重保证音质稳定，让你的曲目从头到尾都更清晰。你会听到："
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ],
+          "text": "关于 v6，我们收到的最常见反馈之一就是音频发闷，以及长歌曲中音质下降。我们调整了模型，着重保证音质稳定，让你的曲目从头到尾都更清晰。你会听到："
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "text": "人声更干净：跨语言的歌词发音更准确、更清晰。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "人声更干净：跨语言的歌词发音更准确、更清晰。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "text": "音色更好：乐器输出的声音更清晰、更有力。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "音色更好：乐器输出的声音更清晰、更有力。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "text": "质量更稳定：在 v6 中，有些歌曲会偏离你的提示词，并在结尾处出现错误。v6.1 生成的作品从第一秒到最后一秒都能更好地保持质量。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "质量更稳定：在 v6 中，有些歌曲会偏离你的提示词，并在结尾处出现错误。v6.1 生成的作品从第一秒到最后一秒都能更好地保持质量。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "text": "分轨串音更少：升级后的模型能把分轨分离得更干净，人声与乐器之间的串音更少。这样把歌曲导入 Studio 或你的 DAW 继续打磨会更方便。"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "分轨串音更少：升级后的模型能把分轨分离得更干净，人声与乐器之间的串音更少。这样把歌曲导入 Studio 或你的 DAW 继续打磨会更方便。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "人声更干净：跨语言的歌词发音更准确、更清晰。",
+            "音色更好：乐器输出的声音更清晰、更有力。",
+            "质量更稳定：在 v6 中，有些歌曲会偏离你的提示词，并在结尾处出现错误。v6.1 生成的作品从第一秒到最后一秒都能更好地保持质量。",
+            "分轨串音更少：升级后的模型能把分轨分离得更干净，人声与乐器之间的串音更少。这样把歌曲导入 Studio 或你的 DAW 继续打磨会更方便。"
+          ],
+          "kind": "list",
+          "ordered": false,
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "对每一次输出有更多控制"
+                }
+              ],
+              "tag": "strong"
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ],
+          "text": "对每一次输出有更多控制。"
+        },
+        {
+          "inline": [
+            {
+              "text": "v6.1 能更好地理解更长、更详细的提示词，尤其是在针对歌曲某个特定部分写提示词时。同样，我们也改进了 MIDI 条件控制——如果你用特定旋律或乐谱作为提示，v6.1 会更贴近你的文件。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ],
+          "text": "v6.1 能更好地理解更长、更详细的提示词，尤其是在针对歌曲某个特定部分写提示词时。同样，我们也改进了 MIDI 条件控制——如果你用特定旋律或乐谱作为提示，v6.1 会更贴近你的文件。"
+        },
+        {
+          "inline": [
+            {
+              "text": "我们还更新了模型，让它更好地响应方括号中的指令——我们称之为制作提示。如果你想让歌曲在某个特定时刻发生某件事，可以把它写在方括号里，v6.1 的执行效果比以往任何模型都更好。这也有助于在 Suno 上做出更好的二重唱，两个声音会在该接上的地方接上。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ],
+          "text": "我们还更新了模型，让它更好地响应方括号中的指令——我们称之为制作提示。如果你想让歌曲在某个特定时刻发生某件事，可以把它写在方括号里，v6.1 的执行效果比以往任何模型都更好。这也有助于在 Suno 上做出更好的二重唱，两个声音会在该接上的地方接上。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/fde62c0b3ea0cdd70dc0cdc5.jpg",
+            "imageUrl": "https://cdn.sanity.io/images/cl7b1q1i/production/624052bf82e6c9019845d36bea0159971eabd9d2-5898x3318.jpg?w=1280&fit=max&auto=format",
+            "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+            "sourceLocator": "正文第1图",
+            "caption": "Suno 演示用方括号标注前奏、男女声和乐器段落",
+            "alt": "Suno 演示用方括号标注前奏、男女声和乐器段落",
+            "credit": "Suno",
+            "width": 1280,
+            "height": 720,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "Suno 演示用方括号标注前奏、男女声和乐器段落"
+            }
+          },
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "V6.1-wild 用一点可预测性换取更大的发挥空间"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ],
+          "text": "V6.1-wild 用一点可预测性换取更大的发挥空间"
+        },
+        {
+          "inline": [
+            {
+              "text": "除了包含上述 v6.1 的改进之外，v6.1-wild 还比 v6-wild 给你更多探索空间。v6-wild 带来了乐器、音调和音色的多样性，而 v6.1-wild 更进一步，每次创作都能生成更多变的旋律，让每一版都给你惊喜。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ],
+          "text": "除了包含上述 v6.1 的改进之外，v6.1-wild 还比 v6-wild 给你更多探索空间。v6-wild 带来了乐器、音调和音色的多样性，而 v6.1-wild 更进一步，每次创作都能生成更多变的旋律，让每一版都给你惊喜。"
+        },
+        {
+          "inline": [
+            {
+              "text": "v6.1-wild 更适合小众曲风：你的朋克歌曲会有粗粝的人声，你的极简实验曲目会保留乐器之间的留白。"
+            }
+          ],
+          "kind": "paragraph",
+          "sources": [
+            {
+              "locator": "正文 · AI 翻译",
+              "name": "AIHOT",
+              "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+            }
+          ],
+          "text": "v6.1-wild 更适合小众曲风：你的朋克歌曲会有粗粝的人声，你的极简实验曲目会保留乐器之间的留白。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "v6.1 今天起向订阅用户推送，其中的具体改进来自我们过去几个月收集的社区反馈。v6.1 建立在 v6 打下的基础之上，这一代模型是我们与行业合作伙伴 WMG、BMG 和 Believe 共同开发的。以下是你可以期待的改进：",
+          "sources": [
+            {
+              "name": "Suno",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+              "locator": "正文「制作提示」段及「v6.1-wild」段"
+            }
+          ]
+        },
+        {
+          "text": "更干净、更清晰的声音",
+          "sources": [
+            {
+              "name": "Suno",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+              "locator": "正文「制作提示」段及「v6.1-wild」段"
+            }
+          ]
+        },
+        {
+          "text": "关于 v6，我们收到的最常见反馈之一就是音频发闷，以及长歌曲中音质下降。我们调整了模型，着重保证音质稳定，让你的曲目从头到尾都更清晰。你会听到：",
+          "sources": [
+            {
+              "name": "Suno",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+              "locator": "正文「制作提示」段及「v6.1-wild」段"
+            }
+          ]
+        },
+        {
+          "text": "对每一次输出有更多控制。",
+          "sources": [
+            {
+              "name": "Suno",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+              "locator": "正文「制作提示」段及「v6.1-wild」段"
+            }
+          ]
+        },
+        {
+          "text": "v6.1 能更好地理解更长、更详细的提示词，尤其是在针对歌曲某个特定部分写提示词时。同样，我们也改进了 MIDI 条件控制——如果你用特定旋律或乐谱作为提示，v6.1 会更贴近你的文件。",
+          "sources": [
+            {
+              "name": "Suno",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+              "locator": "正文「制作提示」段及「v6.1-wild」段"
+            }
+          ]
+        },
+        {
+          "text": "我们还更新了模型，让它更好地响应方括号中的指令——我们称之为制作提示。如果你想让歌曲在某个特定时刻发生某件事，可以把它写在方括号里，v6.1 的执行效果比以往任何模型都更好。这也有助于在 Suno 上做出更好的二重唱，两个声音会在该接上的地方接上。",
+          "sources": [
+            {
+              "name": "Suno",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+              "locator": "正文「制作提示」段及「v6.1-wild」段"
+            }
+          ]
+        },
+        {
+          "text": "V6.1-wild 用一点可预测性换取更大的发挥空间",
+          "sources": [
+            {
+              "name": "Suno",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+              "locator": "正文「制作提示」段及「v6.1-wild」段"
+            }
+          ]
+        },
+        {
+          "text": "除了包含上述 v6.1 的改进之外，v6.1-wild 还比 v6-wild 给你更多探索空间。v6-wild 带来了乐器、音调和音色的多样性，而 v6.1-wild 更进一步，每次创作都能生成更多变的旋律，让每一版都给你惊喜。",
+          "sources": [
+            {
+              "name": "Suno",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+              "locator": "正文「制作提示」段及「v6.1-wild」段"
+            }
+          ]
+        },
+        {
+          "text": "v6.1-wild 更适合小众曲风：你的朋克歌曲会有粗粝的人声，你的极简实验曲目会保留乐器之间的留白。",
+          "sources": [
+            {
+              "name": "Suno",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+              "locator": "正文「制作提示」段及「v6.1-wild」段"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37",
+        "locator": "正文「制作提示」段及「v6.1-wild」段",
+        "lastText": "适合小众曲风：你的朋克歌曲会有粗粝的人声，你的极简实验曲目会保留乐器之间的留白。",
+        "sourceDigest": "efb61eab9fe14096f9a4961aeb11c43ce3892a5dfab1284d15a17bca66fe605f",
+        "publishedDigest": "efb61eab9fe14096f9a4961aeb11c43ce3892a5dfab1284d15a17bca66fe605f"
+      },
+      "translationByline": "AIHOT · AI 翻译",
+      "upstreamTranslation": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/fde62c0b3ea0cdd70dc0cdc5.jpg",
+        "imageUrl": "https://cdn.sanity.io/images/cl7b1q1i/production/624052bf82e6c9019845d36bea0159971eabd9d2-5898x3318.jpg?w=1280&fit=max&auto=format",
+        "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+        "sourceLocator": "正文第1图",
+        "caption": "Suno 演示用方括号标注前奏、男女声和乐器段落",
+        "alt": "Suno 演示用方括号标注前奏、男女声和乐器段落",
+        "credit": "Suno",
+        "width": 1280,
+        "height": 720,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "Suno 演示用方括号标注前奏、男女声和乐器段落"
+        }
+      }
     }
   }
 }

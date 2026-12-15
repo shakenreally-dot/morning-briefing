@@ -8,7 +8,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import unquote, urlsplit
 import re
 
-from edition_quality import image_type
+from edition_quality import image_file, image_type
 from source_articles import fetch
 from workbench_features import ROOT
 
@@ -90,6 +90,19 @@ def photos(obj):
     elif isinstance(obj,list):
         for child in obj:
             yield from photos(child)
+
+
+def archived_picture(photo, url, origin, public=None):
+    """Reuse bytes only when URL, publisher, source credit and content address match."""
+    if (photo.get('sourceUrl') != origin or not photo.get('credit')
+            or (photo.get('imageUrl') or photo.get('url')) != url):
+        raise ValueError('归档图片与发布方原图不符')
+    src = photo.get('src')
+    data = image_file(public or ROOT/'public',src).read_bytes()
+    expected = './media/news/' + sha256(data).hexdigest()[:24] + '.' + image_type(data)
+    if src != expected:
+        raise ValueError('归档原图内容与文件名不符')
+    return data,src
 
 
 def localize(records, public, *, apply=False):

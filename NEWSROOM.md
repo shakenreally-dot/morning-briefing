@@ -64,6 +64,7 @@ cat "$desk/shortlist.txt"
 脚本从前一日零时收至本轮运行时点，验证同日 AIHOT 生成时间，按来源交替取稿，排除近期重复、超时、无正文和缺乏确切时间的稿件。短名单末尾的图数是文内图，`+` 表示还有候选题图。检查 `batch.json` 的来源回执和失败原因。短名单中的候选还需审稿。
 
 - 合刊至少 **10 个不同事件，逐篇能在本站直接读完整来源正文**。头条计入总数，多于十篇保留所有合格稿。兼顾财经、产业与 AI，优先有新事实和读者价值的报道。同一事件只占一个名额，避免旧闻、传闻堆砌、行情碎片和空洞点评。已注明范围的短公告可随完整表格刊发。
+- 有同日精选时，日常采集自动复用与当日 AIHOT 正式日报逐条匹配的站内全文和原图。只把取得确切原文时刻、原链接、有效版本及完整授权的候选列入 `shortlist-featured.txt`。这些稿已计入主短名单，不重复评分。产品公告优先写清服务对象、地区、费用或实际限制，并在正文保留原发布方和译者。
 - 先看当日要闻、财经和科技原稿。新华网首页与分栏交叉取稿，转载稿依原作者和图源分别核对。第一轮够稿即停。若审核后不足十篇、缺少头图或缺乏行业覆盖，且 `batch.json` 的 unread 大于零，运行 `python3 scripts/cloud_desk.py daily --extend --limit 96`。这会沿用同批次的截稿时间和已读稿，只处理未读链接，累计最多检查 96 条。只需读 `$desk/shortlist-new.txt` 给新增稿打分，原编号仍能用于审稿模板。
 - 上游迟发、已刊记录变化、旧批次不可用或需要更新截稿时间时，重新执行 `python3 scripts/cloud_desk.py daily --limit 96`。新一轮可用 `--extra logs/sources.json` 加入已核实的来源。补充数组的每项含 `url, title, source, topic, region, published, exact_time`，时间为带时区的 ISO 字符串，附对应 `detailUrl` 可核对 AIHOT。严禁用导读、搜索结果、重复转载或未来时点凑数。仍有缺口交已有班次补查。
 - 一次性批量初评，结合图片和证据余量多留几份替补。将入选编号用空格隔开传给 `python3 scripts/cloud_desk.py template --prepare-media --ids 编号1 编号2 …`。模板生成在 `$desk/review-template.json`。同时读取 `review-notes.json`，按编号核对原始链接、文首文末、区块数与图片。脚本仅为入选稿读取已知图床的图片，复用本轮原图缓存，自动填入段落定位和测得的原图尺寸。候选题图另列为 preview，核实后才能用于 hero。新图床或异常文件保留错误信息。脚本不代填许可、评分和审核决定。将选稿结果另存为 `$desk/review.json`，重建模板不会覆盖审稿记录。
@@ -91,6 +92,27 @@ python3 scripts/newsroom_edition.py "$desk/review.json"
 python3 scripts/newsroom_edition.py "$desk/review.json" --apply
 python3 scripts/cloud_desk.py featured --apply
 ```
+
+### 合刊后补齐有价值的 AIHOT 新闻
+
+10:00 合刊及精选同步结束，或补查班次刚修复精选后，查看当期已刊的来源。如果有重要的 AIHOT 事件漏选，先复用已经核实的同日正文，不重新抓所有财经站点。已收录、没有新的材料或没有可核实的同日精选就跳过。不要为补足类别数量降低质量，也不要为同一事件重复发稿。
+
+```sh
+day=$(TZ=Asia/Shanghai date +%F)
+reuse="logs/newsroom/reuse/$day/daily"
+python3 scripts/cloud_desk.py daily --from-featured
+cat "$reuse/shortlist-featured.txt"
+```
+
+只给新入选的不同事件打分，执行 `python3 scripts/cloud_desk.py template --from-featured --prepare-media --ids 编号1 编号2`。根据同目录 `review-notes.json` 核实首尾、图文及署名，按上表填模板，保留 `amend` 和 `fromFeatured`，另存 `$reuse/review.json`。可在 region 填「国内」或「海外」。依次执行以下命令。
+
+```sh
+python3 scripts/newsroom_edition.py "$reuse/review.json"
+python3 scripts/newsroom_edition.py "$reuse/review.json" --apply
+python3 scripts/cloud_desk.py check
+```
+
+这个命令使用独立的补刊目录，只追加新稿并核对原有稿件及图片。单次补刊可以少于十篇，整期仍须至少十篇。合并为同一次发布并核对原链接和新增链接。遇到稿件修订、撤稿、图片内容或作者不符时，不得沿用旧审稿结果。
 
 ## 精选与时间轴
 
