@@ -1,0 +1,882 @@
+{
+  "id": "2026-12-15",
+  "date": "2026-12-15",
+  "preview": false,
+  "since": "2026-12-14T00:00:00+08:00",
+  "cutoff": "2026-12-15T10:00:02.563384+08:00",
+  "publish": "2026-12-15T10:00:02.563384+08:00",
+  "issueNumber": "第 019 期",
+  "storyCount": 10,
+  "events": [
+    {
+      "id": "1ad11c5332df21e6",
+      "eventId": "1ad11c5332df21e6",
+      "title": "11月社零同比增长0.5%，剔除汽车后增长2.8%",
+      "summary": "11月社零总额为44096亿元，同比增速较10月的0.4%略升。剔除汽车后增长2.8%，餐饮收入增长0.8%，乡村增速高于城镇。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-15T10:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "消费是宏观数据核心，正文和总额及分项图均为发布方原件。"
+      },
+      "authority": {
+        "label": "国家统计局",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html",
+        "keyword": "11月份，社会消费品零售总额44096亿元",
+        "publishedAt": "2026-12-15T10:00:00+08:00"
+      },
+      "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html",
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html",
+          "keyword": "11月份，社会消费品零售总额44096亿元",
+          "publishedAt": "2026-12-15T10:00:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/1fa8a655d25176f86ae34d78.png",
+        "imageUrl": "https://www.stats.gov.cn/sj/zxfb/202612/W020261215318298553484_ORIGIN.png",
+        "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html",
+        "sourceLocator": "发布方正文第1张原图",
+        "caption": "社会消费品零售总额同比增长速度",
+        "alt": "社会消费品零售总额同比增长速度",
+        "credit": "国家统计局",
+        "width": 2212,
+        "height": 1520,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html",
+        "rightsLocator": "发布方正文第1张原图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "社会消费品零售总额同比增长速度"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T10:00:00+08:00",
+        "reason": "消费是宏观数据核心，正文和总额及分项图均为发布方原件。",
+        "score": 95
+      },
+      "importance": 5,
+      "score": 4.75,
+      "frontPageRank": 1
+    },
+    {
+      "id": "bd36232bce0dbf2a",
+      "eventId": "bd36232bce0dbf2a",
+      "title": "会宁震区道路已全部抢通，抢建板房和次生灾害监测继续",
+      "summary": "新华社首日见闻显示，截至12月14日19时30分许，受灾地区所有道路已全部抢通，电力和通信基本恢复。板房搭建及房屋安全鉴定仍在进行。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-14T23:31:09+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "接续前一期救援报道，新增晚间恢复和后续安置现场核实。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/politics/20261214/fd6912aa9b04406f88194a1ebd99a830/c.html",
+        "keyword": "截至19时30分许",
+        "publishedAt": "2026-12-14T23:31:09+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261214/fd6912aa9b04406f88194a1ebd99a830/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/politics/20261214/fd6912aa9b04406f88194a1ebd99a830/c.html",
+          "keyword": "截至19时30分许",
+          "publishedAt": "2026-12-14T23:31:09+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-14",
+        "sourcePublished": "2026-12-14T23:31:09+08:00",
+        "reason": "接续前一期救援报道，新增晚间恢复和后续安置现场核实。",
+        "score": 89
+      },
+      "importance": 4,
+      "score": 4.45,
+      "frontPageRank": 2
+    },
+    {
+      "id": "132faab9522725ea",
+      "eventId": "132faab9522725ea",
+      "title": "11月工业增加值增长4.6%，电子设备制造增长21.9%",
+      "summary": "11月规上工业增加值实际同比增长4.6%，环比增长0.31%。规模以上工业企业产品销售率为96.4%，同比下降0.6个百分点。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-15T10:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "供给端强弱有别，公布了行业明细、销售率及原图。"
+      },
+      "authority": {
+        "label": "国家统计局",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html",
+        "keyword": "11月份，规模以上工业增加值同比实际增长4.6%",
+        "publishedAt": "2026-12-15T10:00:00+08:00"
+      },
+      "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html",
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html",
+          "keyword": "11月份，规模以上工业增加值同比实际增长4.6%",
+          "publishedAt": "2026-12-15T10:00:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/fd15c4aecfc8c523ea95157e.png",
+        "imageUrl": "https://www.stats.gov.cn/sj/zxfb/202612/W020261215323777338760_ORIGIN.png",
+        "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html",
+        "sourceLocator": "发布方正文第1张原图",
+        "caption": "规模以上工业增加值同比增长速度",
+        "alt": "规模以上工业增加值同比增长速度",
+        "credit": "国家统计局",
+        "width": 2296,
+        "height": 1192,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html",
+        "rightsLocator": "发布方正文第1张原图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "规模以上工业增加值同比增长速度"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T10:00:00+08:00",
+        "reason": "供给端强弱有别，公布了行业明细、销售率及原图。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 3
+    },
+    {
+      "id": "4077386b86a424a2",
+      "eventId": "4077386b86a424a2",
+      "title": "前11月地产投资下降22.1%，二手房网签面积仍增长",
+      "summary": "前11月新建商品房销售面积同比下降14.6%，房企到位资金下降22.5%；同期二手房网签面积增长11.7%。不同统计范围的成交数据不可相加。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-15T10:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "新房、存量交易与房企融资呈分化，三张发布方原图可查。"
+      },
+      "authority": {
+        "label": "国家统计局",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html",
+        "keyword": "全国房地产开发投资60761亿元",
+        "publishedAt": "2026-12-15T10:00:00+08:00"
+      },
+      "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html",
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html",
+          "keyword": "全国房地产开发投资60761亿元",
+          "publishedAt": "2026-12-15T10:00:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/4980a0bd04532db0ec6459c3.png",
+        "imageUrl": "https://www.stats.gov.cn/sj/zxfb/202612/W020261215319396139360_ORIGIN.png",
+        "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html",
+        "sourceLocator": "发布方正文第1张原图",
+        "caption": "全国房地产开发投资增速",
+        "alt": "全国房地产开发投资增速",
+        "credit": "国家统计局",
+        "width": 2216,
+        "height": 1376,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html",
+        "rightsLocator": "发布方正文第1张原图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "全国房地产开发投资增速"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T10:00:00+08:00",
+        "reason": "新房、存量交易与房企融资呈分化，三张发布方原图可查。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 4
+    },
+    {
+      "id": "612b0160ae4a6967",
+      "eventId": "612b0160ae4a6967",
+      "title": "11月末社融存量同比增长7%，政府债券余额增14.3%",
+      "summary": "央行公布，11月末社会融资规模存量为470.67万亿元。前11个月累计新增社融30.21万亿元，同比少增3.18万亿元；期末M2同比增长7.1%。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-14T17:00:01+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "完整原始统计，区分期末存量、年内增量及广义货币。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121415432414320/index.html",
+        "keyword": "社会融资规模存量同比增长7%",
+        "publishedAt": "2026-12-14T17:00:01+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121415432414320/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121415432414320/index.html",
+          "keyword": "社会融资规模存量同比增长7%",
+          "publishedAt": "2026-12-14T17:00:01+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-14",
+        "sourcePublished": "2026-12-14T17:00:01+08:00",
+        "reason": "完整原始统计，区分期末存量、年内增量及广义货币。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 5
+    },
+    {
+      "id": "0fac87a1ee6570a1",
+      "eventId": "0fac87a1ee6570a1",
+      "title": "卫星互联网低轨31组卫星进入预定轨道",
+      "summary": "12月14日，卫星互联网低轨31组卫星从海南商业航天发射场发射并进入预定轨道。新华社发布现场图集，配图保留原摄影署名。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-14T17:05:26+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "商业航天组网实质进展，原发电稿与署名图集完整。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/tech/20261214/858fb0c8d5aa4c5f93de8ee94a015e25/c.html",
+        "keyword": "卫星顺利进入预定轨道",
+        "publishedAt": "2026-12-14T17:05:26+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/tech/20261214/858fb0c8d5aa4c5f93de8ee94a015e25/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/tech/20261214/858fb0c8d5aa4c5f93de8ee94a015e25/c.html",
+          "keyword": "卫星顺利进入预定轨道",
+          "publishedAt": "2026-12-14T17:05:26+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/109a9988ce1e9e4028fa7c01.png",
+        "imageUrl": "https://www.news.cn/tech/20261214/858fb0c8d5aa4c5f93de8ee94a015e25/kooD3S2UXApyaCUR.jpeg",
+        "sourceUrl": "https://www.news.cn/tech/20261214/858fb0c8d5aa4c5f93de8ee94a015e25/c.html",
+        "sourceLocator": "发布方正文第7张原图",
+        "caption": "12月14日，卫星互联网低轨31组卫星在海南商业航天发射场发射升空。",
+        "alt": "12月14日，卫星互联网低轨31组卫星在海南商业航天发射场发射升空。",
+        "credit": "新华社发（刘建秋摄）",
+        "width": 1002,
+        "height": 603,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/tech/20261214/858fb0c8d5aa4c5f93de8ee94a015e25/c.html",
+        "rightsLocator": "发布方正文第7张原图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "12月14日，卫星互联网低轨31组卫星在海南商业航天发射场发射升空。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-14",
+        "sourcePublished": "2026-12-14T17:05:26+08:00",
+        "reason": "商业航天组网实质进展，原发电稿与署名图集完整。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 6
+    },
+    {
+      "id": "f1c7f23e254d40f1",
+      "eventId": "f1c7f23e254d40f1",
+      "title": "商务部与联合国贸发会议发布两份G20经贸报告",
+      "summary": "商务部与联合国贸发会议在迈阿密联合发布两份报告，回顾投资规则与经贸合作十年变化，指出议题已延伸至数字贸易、供应链韧性和可持续发展。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-15T08:10:33+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "与峰会一般动态不同，两份实质报告已经联合发布；日期按北京时间核验。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/fortune/20261215/b96c1fb47f904f1292099441cb5ca362/c.html",
+        "keyword": "中国商务部14日与联合国贸发会议",
+        "publishedAt": "2026-12-15T08:10:33+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261215/b96c1fb47f904f1292099441cb5ca362/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/fortune/20261215/b96c1fb47f904f1292099441cb5ca362/c.html",
+          "keyword": "中国商务部14日与联合国贸发会议",
+          "publishedAt": "2026-12-15T08:10:33+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T08:10:33+08:00",
+        "reason": "与峰会一般动态不同，两份实质报告已经联合发布；日期按北京时间核验。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 7
+    },
+    {
+      "id": "95c23d3d233a1721",
+      "eventId": "95c23d3d233a1721",
+      "title": "腾讯WorkBuddy接入第三方应用分享，确认后才发送",
+      "summary": "WorkBuddy开放平台允许已接入应用将文字、链接和文件预填进AI会话，用户确认后才发送。能力覆盖五端，已列出的四个应用在PC端完成接入。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-14T15:26:51+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "AI办公链路有实际产品变化，写清五端支持和已接入渠道的区别。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/tech/20261214/b0c3fcff58784b048b84b7a231314271/c.html",
+        "keyword": "第三方应用分享接入",
+        "publishedAt": "2026-12-14T15:26:51+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/tech/20261214/b0c3fcff58784b048b84b7a231314271/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/tech/20261214/b0c3fcff58784b048b84b7a231314271/c.html",
+          "keyword": "第三方应用分享接入",
+          "publishedAt": "2026-12-14T15:26:51+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-14",
+        "sourcePublished": "2026-12-14T15:26:51+08:00",
+        "reason": "AI办公链路有实际产品变化，写清五端支持和已接入渠道的区别。",
+        "score": 77
+      },
+      "importance": 3,
+      "score": 3.85,
+      "frontPageRank": 8
+    },
+    {
+      "id": "977f9865eaca9881",
+      "eventId": "977f9865eaca9881",
+      "title": "邢台一人公司社区对接县域工厂，AI服务从产线订单切入",
+      "summary": "新华社走访邢台产业集群，记录小团队承接机器人二次开发、以路演对接轴承企业的做法。当地把产线场景向团队开放，不要求中小企业自建研发组。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-14T08:54:10+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "记录产业端具体订单与对接机制，有原视频和图文可回查。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/tech/20261214/e0ccd57209794d34a051969dedfc33fa/c.html",
+        "keyword": "她们入驻园区的第一个订单",
+        "publishedAt": "2026-12-14T08:54:10+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/tech/20261214/e0ccd57209794d34a051969dedfc33fa/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/tech/20261214/e0ccd57209794d34a051969dedfc33fa/c.html",
+          "keyword": "她们入驻园区的第一个订单",
+          "publishedAt": "2026-12-14T08:54:10+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/1b5b4ed591786a78eacc5507.png",
+        "imageUrl": "https://www.news.cn/tech/20261214/e0ccd57209794d34a051969dedfc33fa/20261214e0ccd57209794d34a051969dedfc33fa_05910369d1764c9f9389052139c0c45f.png",
+        "sourceUrl": "https://www.news.cn/tech/20261214/e0ccd57209794d34a051969dedfc33fa/c.html",
+        "sourceLocator": "发布方正文第5张原图",
+        "caption": "新华社《一人公司破壁记》视频原题图。",
+        "alt": "新华社《一人公司破壁记》视频原题图。",
+        "credit": "新华社音视频部（摄制：陈雷、田晓丽）",
+        "width": 1017,
+        "height": 572,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/tech/20261214/e0ccd57209794d34a051969dedfc33fa/c.html",
+        "rightsLocator": "发布方正文第5张原图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "新华社《一人公司破壁记》视频原题图。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-14",
+        "sourcePublished": "2026-12-14T08:54:10+08:00",
+        "reason": "记录产业端具体订单与对接机制，有原视频和图文可回查。",
+        "score": 77
+      },
+      "importance": 3,
+      "score": 3.85,
+      "frontPageRank": 9
+    },
+    {
+      "id": "d0168bb58bd8265b",
+      "eventId": "d0168bb58bd8265b",
+      "title": "北京人形机器人半马拟取消竞速组遥控，明年4月举行",
+      "summary": "北京拟于明年4月18日举办人形机器人半马，竞速组将取消遥控，比赛关门时间压缩到2小时。单台机器人须独立跑完全程，不能更换备用机。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-15T09:11:41+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "北京12月14日发布会新增自主运行与完赛规则，原稿配资料图并注明拍摄日期。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/tech/20261215/d11974feacb44a768c01c53086a9d2d8/c.html",
+        "keyword": "竞速组全面取消遥控操作",
+        "publishedAt": "2026-12-15T09:11:41+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/tech/20261215/d11974feacb44a768c01c53086a9d2d8/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/tech/20261215/d11974feacb44a768c01c53086a9d2d8/c.html",
+          "keyword": "竞速组全面取消遥控操作",
+          "publishedAt": "2026-12-15T09:11:41+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-15",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/1290ea9a2a5a2653d45c8312.jpg",
+        "imageUrl": "https://www.news.cn/tech/20261215/d11974feacb44a768c01c53086a9d2d8/20261215d11974feacb44a768c01c53086a9d2d8_5c2ebaa8301d4476b50fe72c7ca908f5.JPG",
+        "sourceUrl": "https://www.news.cn/tech/20261215/d11974feacb44a768c01c53086a9d2d8/c.html",
+        "sourceLocator": "发布方正文第1张原图",
+        "caption": "资料图：2026年4月19日，北京亦庄半马中杭Y赛队的宇树H1机器人参赛。",
+        "alt": "资料图：2026年4月19日，北京亦庄半马中杭Y赛队的宇树H1机器人参赛。",
+        "credit": "新华社记者 翟一凡 摄",
+        "width": 1024,
+        "height": 708,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/tech/20261215/d11974feacb44a768c01c53086a9d2d8/c.html",
+        "rightsLocator": "发布方正文第1张原图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "资料图：2026年4月19日，北京亦庄半马中杭Y赛队的宇树H1机器人参赛。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-14",
+        "sourcePublished": "2026-12-15T09:11:41+08:00",
+        "reason": "北京12月14日发布会新增自主运行与完赛规则，原稿配资料图并注明拍摄日期。",
+        "score": 77
+      },
+      "importance": 3,
+      "score": 3.85,
+      "frontPageRank": 10
+    }
+  ],
+  "sources": [
+    {
+      "count": 22,
+      "generatedAt": "2026-12-15T00:00:00.419Z",
+      "id": "aihot-daily"
+    },
+    {
+      "count": 6,
+      "id": "pbc",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "nbs",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "csrc",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "fed",
+      "status": "正常"
+    },
+    {
+      "count": 2,
+      "id": "ecb",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "sec",
+      "status": "正常"
+    },
+    {
+      "count": 3,
+      "id": "cnbc-markets",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "wsj-markets",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "ft-markets",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "sina-finance",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "openai",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "anthropic",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "google-ai",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "deepmind",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "nvidia",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "techcrunch-ai",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "cnbc-tech",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "mfa",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "ithome",
+      "status": "正常"
+    },
+    {
+      "count": 20,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 4,
+      "id": "finance/"
+    },
+    {
+      "count": 19,
+      "id": "tech/"
+    },
+    {
+      "count": 12,
+      "id": "politics/"
+    },
+    {
+      "count": 45,
+      "id": "xinhua-home"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121415432414320/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/tech/20261214/858fb0c8d5aa4c5f93de8ee94a015e25/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/tech/20261214/b0c3fcff58784b048b84b7a231314271/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/tech/20261214/e0ccd57209794d34a051969dedfc33fa/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261214/fd6912aa9b04406f88194a1ebd99a830/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261215/b96c1fb47f904f1292099441cb5ca362/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/tech/20261215/d11974feacb44a768c01c53086a9d2d8/c.html"
+    }
+  ],
+  "frontPageIds": [
+    "1ad11c5332df21e6",
+    "bd36232bce0dbf2a",
+    "132faab9522725ea",
+    "4077386b86a424a2",
+    "612b0160ae4a6967",
+    "0fac87a1ee6570a1",
+    "f1c7f23e254d40f1",
+    "95c23d3d233a1721",
+    "977f9865eaca9881",
+    "d0168bb58bd8265b"
+  ]
+}
