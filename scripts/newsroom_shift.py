@@ -212,7 +212,7 @@ class Shift:
                          export['reviewInstructions'],coverage=coverage)
             if load_export(path)['batch'] != export['batch']:
                 raise ValueError('恢复盘中派工单时批次变化')
-        incomplete = interrupted or any(coverage.get(k) for k in ('failed','held','remaining','withheldLinks'))
+        incomplete = interrupted or any(coverage.get(k) for k in ('failed','held','remaining','withheldLinks','originals'))
         note = '只审新信息。按编号复核选稿及前稿，禁止重写晨报'
         if incomplete:
             note += '。仅部分覆盖，核对 coverage，处理已采稿，暂停项不重试'

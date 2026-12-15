@@ -113,7 +113,7 @@ class IntradayPacketTests(TestCase):
         with patch.object(scan,'fetch_source',source):
             scan.scan(self.now,self.seen,export_path=self.export)
         proof = packet.load(self.export)
-        self.assertEqual(proof['coverage'],dict(ok=['nbs'],held=['stopped'],failed={'finance':'OSError'},
+        self.assertEqual(proof['coverage'],dict(ok=['nbs'],held=['stopped'],failed={'finance':'OSError'},originals={},
                                                withheldLinks=1,remaining=[]))
         self.assertEqual(self.columns,[('nbs',None)])
         self.assertEqual(self.reads,['https://nbs.test/0'])
@@ -145,7 +145,7 @@ class IntradayPacketTests(TestCase):
 
     def test_finance_uses_publisher_time_and_drops_unverifiable_or_late_reports(self):
         atomic_json(self.config,[dict(id='xinhua')])
-        def listing(section, first, end):
+        def listing(section, first, end, **kwargs):
             return [dict(title='待核原始稿',url='https://www.news.cn/'+section, region='国内',
                          topic='财经',source='新华网',published=self.day,exact_time=False)],dict(count=1)
         def original(row, raw):
@@ -170,6 +170,27 @@ class IntradayPacketTests(TestCase):
                     patch('cloud_desk.publisher_row',unavailable):
                 scan.scan(self.now,self.seen,export_path=self.export)
                 self.assertTrue(all(r['channel']=='xinhua' for r in packet.load(self.export)['candidates']))
+
+    def test_focus_distinguishes_access_hold_listing_and_article_errors(self):
+        from urllib.error import HTTPError
+        atomic_json(self.config,[dict(id='xinhua')])
+        channel = 'xinhua-fortune'
+        url = 'https://www.news.cn/fortune/20261215/'+'a'*32+'/c.html'
+        wanted = {url:dict(channel=channel)}
+        def focused():
+            scan.collect(self.now-timedelta(hours=17),self.now,set(),focus=wanted)
+        with patch('cloud_desk.xinhua',side_effect=HTTPError(url,403,'denied',None,None)) as listing:
+            with self.assertRaisesRegex(RuntimeError, 'xinhua-fortune.*HTTP 403'):
+                focused()
+            listing.assert_called_once()
+        with patch('cloud_desk.xinhua',return_value=([],dict(count=4))):
+            with self.assertRaisesRegex(ValueError,'未再列出'):
+                focused()
+        with patch('cloud_desk.xinhua',return_value=([dict(url=url,topic='财经')],dict(count=1))), \
+                patch('source_articles.fetch',side_effect=TimeoutError):
+            with self.assertRaisesRegex(ValueError,'原文.*TimeoutError'):
+                focused()
+        self.assertFalse(self.seen.exists() or self.today.exists())
 
     def test_batch_foreign_urls_and_changed_source_are_rejected_before_writes(self):
         with self.assertRaisesRegex(ValueError,'批次'):

@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 
 test('Morning briefings are readable before the paper, with one topic and an attributed source', async () => {
   const server = await createServer({
-    server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true },
+    server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps: { noDiscovery: true },
   });
   const realFetch = globalThis.fetch;
   try {
