@@ -2223,5 +2223,131 @@
         }
       }
     }
+  },
+  "2026-12-16": {
+    "newsroom": {
+      "review": {
+        "d45b7e372b6c2dbe": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 5,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "月更与基线重置有实质变化，平台统计覆盖至10月；12月15日精选中核准的数据发布版，非专题分析。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-15T08:00:00+08:00"
+        },
+        "3681d10be0013ba1": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "MIT FutureTech 合作的独立科研调查。与 ATLAS 2.0 非同一报告；自报工时不代表产出。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-15T23:00:00+08:00"
+        },
+        "c5aed2515ead2fc7": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "原始 ATLAS 2.0 样本覆盖151国，给出多个时点的职业使用分布；不与另一份科研调查混计。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-15T22:00:00+08:00"
+        },
+        "520da783f1f02bbd": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "记者实地看到的产品是遥控演示，可据此区分实机、自动化能力和商业交付计划。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T04:28:45+08:00"
+        },
+        "0ded43d7358d47c0": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 3,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "当日正式交易公告，操作量和利率可核有实质时点，不把净投放与操作量混算。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T09:20:30+08:00"
+        },
+        "5eee2ab9e8e72045": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 2,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "采用央行原始公告，与新华网同日汇价稿合并；仅作12月16日晨间新事实。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T09:25:02+08:00"
+        },
+        "5c5b842902f260e8": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "12月15日纽约收盘，补足行情栏没有的板块广度和领跌分布；不是仅重复股指数值。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-16T06:36:29+08:00"
+        },
+        "224be797ada68f9e": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 3,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "新增发布独立的普惠金融年度指标报告，使用完整官方网页新闻及附件入口，不把公告冒充报告PDF全文。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-15T18:00:02+08:00"
+        },
+        "8be797b336916784": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "发布方宣布正式迁移日程和本地项目处理条件，改善使用可得性，非新版模型推出。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-15T08:00:00+08:00"
+        },
+        "996e5d577045b68c": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 3,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "12月15日发稿的产业实地数据，区分两个县域样本和本地季节性，不推断全国。",
+          "eventDate": "2026-12-15",
+          "sourcePublished": "2026-12-16T08:18:18+08:00"
+        }
+      }
+    }
   }
 }
