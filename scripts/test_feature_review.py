@@ -43,6 +43,164 @@ class ReviewTests(TestCase):
     def finish(self, **options):
         return review.finish(self.folder,self.batch,self.now,self.previous,self.original,self.public,**options)
 
+    def partial(self):
+        self.previous['sync']['checkedAt'] = stamp(self.now-timedelta(hours=10))
+        self.previous['events'][0].update(timelineAt=stamp(self.now-timedelta(hours=12)))
+        for view,base in [(self.previous,80),(self.s,120)]:
+            view['hotEvents'] = [dict(id=k,hotRank=i,heat=base-i) for i,k in enumerate(self.order,1)]
+        self.sync['primary'] = {k:v for k,v in self.primary.items() if k!=self.order[7]}
+        self.preview.update(complete=False,incomplete=[self.order[7]],hot=10,primary=9)
+        self.s['events'] = deepcopy(self.previous['events'])
+        self.sync['selected'] = ['prior']
+        for pos,k in enumerate(['one','two']):
+            key = 'aihot-item-'+k
+            src = self.archive.pop(k)
+            src.update(id=key,readerSourceVersion='rev-'+k,sourceName='出版方',byline='编辑',
+                       rightsReviewed=True,licenseEvidenceUrl=src['sourceUrl'],licenseName='授权')
+            self.archive[key] = src
+            self.s['events'].append(dict(id=key,origin='aihot',format='article',sourceUrl=src['sourceUrl'],
+                originalUrl=src['originalUrl'],readerSourceVersion='rev-'+k,
+                timelineAt=stamp(self.now-timedelta(minutes=pos+10)),updatedAt=stamp(self.now)))
+            self.sync['selected'].append(key)
+        self.stage()
+
+    def test_one_missing_rank_never_blocks_review_of_independent_unpublished_readers(self):
+        self.partial()
+        self.assertEqual(self.preview['timelineNumbers'],[1,2])
+        self.assertIn('仅时间轴可送审序号 1 2',(self.folder/'brief.txt').read_text())
+        with self.assertRaisesRegex(ValueError,'最新采集'):
+            self.finish(high=[1])
+        with patch('cloud_media.fetch',side_effect=AssertionError('offline')):
+            out,archive,files,receipt = self.finish(timeline_only=True,high=[1])
+        self.assertEqual(out['hotEvents'],self.previous['hotEvents'])
+        self.assertEqual(out['events'][:-1],self.previous['events'])
+        for k in ('checkedAt','ranked','primary'):
+            self.assertEqual(out['sync'][k],self.previous['sync'][k])
+        self.assertEqual(out['sync']['timelineCheckedAt'],self.sync['checkedAt'])
+        self.assertEqual(out['sync']['selected'],['aihot-item-one','prior'])
+        self.assertEqual(set(archive)-set(self.original),{'aihot-item-one'})
+        self.assertTrue(receipt['timelineOnly'])
+        self.assertFalse(files or receipt['complete'])
+        self.assertEqual(receipt['batch'],self.batch)
+        self.assertEqual(receipt['requestedEffort'],{'aihot-item-one':'high'})
+
+    def test_restricted_changed_or_unconfirmed_text_is_never_a_timeline_alternative(self):
+        self.partial()
+        for changed in [dict(rightsReviewed=False),dict(licenseName=''),dict(readerSourceVersion='earlier'),
+                        dict(bodyLanguage='original'),dict(byline=''),dict(sourceLinkOnly=True),
+                        dict(originalUrl='https://example.org/changed'),
+                        dict(bodyBlocks=[dict(kind='paragraph',text='订阅后阅读剩余正文')])]:
+            current = self.archive['aihot-item-one']
+            with self.subTest(changed=changed), patch.dict(current,changed):
+                self.stage()
+                self.assertEqual(self.preview['timelineNumbers'],[2])
+                with self.assertRaisesRegex(ValueError,'全新时间轴'):
+                    self.finish(timeline_only=True,high=[1])
+        self.archive['prior'] = dict(self.original['prior'],readerWithdrawn=True)
+        self.stage()
+        self.assertFalse(self.preview['timelineReady'])
+
+    def test_timeline_review_respects_heat_freshness_and_published_versions(self):
+        self.partial()
+        self.preview['evidenceAt'] = stamp(self.now-timedelta(minutes=31))
+        self.stage()
+        with self.assertRaisesRegex(ValueError,'半小时'):
+            self.finish(timeline_only=True,high=[1])
+        self.preview['evidenceAt'] = stamp(self.now)
+        for changed in [dict(heatCount=9),dict(mediaFailures={'a':'b'}),dict(incomplete=['timeline'])]:
+            with patch.dict(self.preview,changed):
+                self.stage()
+                self.assertFalse(self.preview['timelineReady'])
+        with patch.dict(self.previous['sync'],timelineCheckedAt=stamp(self.now)):
+            self.stage()
+            self.assertFalse(self.preview['timelineReady'])
+        with patch.dict(self.s['hotEvents'][-1],heat=200):
+            self.stage()
+            self.assertFalse(self.preview['timelineReady'])
+        self.original['aihot-item-one'] = dict(self.archive['aihot-item-one'],title='旧稿')
+        self.stage()
+        self.assertEqual(self.preview['timelineNumbers'],[2])
+        with self.assertRaisesRegex(ValueError,'全新时间轴'):
+            self.finish(timeline_only=True,medium=[1])
+
+    def test_partial_timeline_requires_an_identical_preview_and_preserves_existing_chart(self):
+        self.partial()
+        dest = self.public/'data/workbench/features.json'
+        atomic_json(dest,self.previous)
+        with patch.object(cf,'ROOT',self.root),patch.object(cf,'DATA',self.public/'data'),\
+             patch.object(cf,'DESK',dest.parent),patch.object(cf,'archive_load',return_value=self.original),\
+             patch.object(cf,'archive_save') as save,patch('builtins.print'):
+            with self.assertRaisesRegex(ValueError,'先用'):
+                cf.release(self.batch,medium=[1],timeline_only=True,apply=True)
+            self.assertFalse(cf.release(self.batch,medium=[1],timeline_only=True)['applied'])
+            with self.assertRaisesRegex(ValueError,'相同核稿序号'):
+                cf.release(self.batch,high=[1],timeline_only=True,apply=True)
+            save.assert_not_called()
+            self.assertEqual(read_json(dest),self.previous)
+            self.assertTrue(cf.release(self.batch,medium=[1],timeline_only=True,apply=True)['applied'])
+            self.assertEqual(read_json(dest)['hotEvents'],self.previous['hotEvents'])
+            self.assertEqual(read_json(dest)['sync']['checkedAt'],self.previous['sync']['checkedAt'])
+            self.assertEqual(read_json(dest)['sync']['selected'],['aihot-item-one','prior'])
+            save.assert_called_once()
+
+    def test_incomplete_real_sync_writes_a_reviewable_receipt_but_not_a_new_chart(self):
+        self.partial()
+        dest = self.public/'data/workbench/features.json'
+        atomic_json(dest,self.previous)
+        held = [self.order[7]]
+        def read(cache,snapshot,targets,changed,limit,archive,**kwargs):
+            archive.update(self.archive)
+            return ['aihot-item-one','aihot-item-two'],[]
+        with patch.object(cf,'ROOT',self.root),patch.object(cf,'DATA',self.public/'data'),\
+             patch.object(cf,'DESK',dest.parent),patch.object(cf,'archive_load',return_value=self.original),\
+             patch.object(cf,'archive_save') as save, patch.object(cf,'datetime') as clock,\
+             patch.object(cf,'collect',return_value=(self.s,[],set(),45)),\
+             patch.object(cf,'readers',side_effect=read),patch.object(cf,'development_gaps',return_value={}),\
+             patch.object(cf,'repair_queue',return_value=[]),patch.object(cf,'with_intraday',return_value=self.s),\
+             patch.object(cf,'complete_selection',return_value=(held,{},[],{},[])),patch('builtins.print'):
+            clock.now.return_value=self.now
+            with self.assertRaisesRegex(ValueError,'--timeline-only'):
+                cf.sync(apply=True,cache_file=self.root/'cache.json')
+            receipt=read_json(self.record)
+            self.assertFalse(receipt['complete'] or receipt['applied'])
+            self.assertEqual(receipt['timelineNumbers'],[1,2])
+            self.assertIn('batch',receipt)
+            self.assertEqual(read_json(dest),self.previous)
+            save.assert_not_called()
+            self.assertTrue(cf.release(receipt['batch'],medium=[1],timeline_only=True)['timelineOnly'])
+            self.s['hotEvents'].pop()
+            with self.assertRaisesRegex(ValueError,'十条热度'):
+                cf.sync(cache_file=self.root/'cache.json')
+            self.assertNotIn('batch',read_json(self.record))
+            with self.assertRaisesRegex(ValueError,'最新采集'):
+                cf.release(receipt['batch'],medium=[1],timeline_only=True,apply=True)
+            save.assert_not_called()
+
+    def test_rank_labels_do_not_slide_up_a_slot_after_a_missing_reader(self):
+        self.partial()
+        self.archive['main8']=dict(self.original['main8'],title='第九条修订稿')
+        self.stage()
+        brief=(self.folder/'brief.txt').read_text()
+        self.assertIn('主稿 9 · 第九条修订稿',brief)
+        self.assertEqual(self.preview['timelineNumbers'],[2,3])
+        with self.assertRaisesRegex(ValueError,'全新时间轴'):
+            self.finish(timeline_only=True,high=[1])
+
+    def test_media_hold_does_not_request_external_files_or_block_unrelated_photos(self):
+        import cloud_media
+        from newsroom_network import check_destination
+        for url in ('https://pbs.twimg.com/photo.jpg','https://video.twimg.com/media.mp4',
+                    'https://media.twitter.com/photo.jpg','https://x.com/post'):
+            with self.assertRaises(PermissionError):
+                check_destination(url)
+            with patch('cloud_media.fetch') as fetch,self.assertRaisesRegex(ValueError,'受限媒体'):
+                cloud_media.payload(url,trusted=True)
+            fetch.assert_not_called()
+            self.assertTrue(cloud_media.held_media([dict(kind='video',url=url)]))
+            self.assertTrue(cloud_media.held_media([dict(kind='image',photo={'imageUrl':url})]))
+        self.assertFalse(cloud_media.held_media(dict(sourceUrl='https://x.com/example')))
+        self.assertFalse(cloud_media.held_media(dict(photo={'src':'https://www.news.cn/image.jpg'})))
+
     def test_select_one_keep_the_other_private_and_avoid_a_second_lookup(self):
         self.assertEqual(self.count,2)
         self.assertEqual((self.folder/'brief.txt').stat().st_mode & 0o077,0)

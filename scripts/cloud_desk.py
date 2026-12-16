@@ -15,7 +15,7 @@ from aihot_daily_source import dated_report
 from aihot_daily_page import checked_issue
 from aihot_feed import ItemMarkup, published_detail, aihot_item_path
 from daily_pipeline import fetch_source
-from cloud_media import photos, archived_picture, separate_credit
+from cloud_media import held_media, photos, archived_picture, separate_credit
 from edition_quality import MIN_STORIES, digest, visible_text, incomplete_body
 from desk_reads import ArticleReads
 from desk_brief import brief, enough, text_key
@@ -255,7 +255,7 @@ def featured_document(row, approved, archive, public=None):
 def current_features(day, data=DATA):
     snap = read_json(data/'workbench/features.json',{}) or {}
     sync = snap.get('sync') or {}
-    checked = moment(sync.get('checkedAt'))
+    checked = moment(sync.get('timelineCheckedAt') or sync.get('checkedAt'))
     if not checked or checked.astimezone(BEIJING).date()!=day:
         return {}
     ids = set(sync.get('selected') or [])
@@ -451,6 +451,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 raise ValueError('原文时刻不明或超出窗口')
             doc['published'] = at.astimezone(BEIJING).isoformat()
             text = visible_text(doc['blocks'])
+            if not doc.get('verifiedFeature') and held_media(doc['blocks']):
+                raise ValueError('受限媒体，本轮不取件')
             if reason := incomplete_body(doc['blocks']):
                 raise ValueError(reason)
             if separate_credit(doc['blocks']):
@@ -572,6 +574,7 @@ def main():
     cli.add_argument('--medium',nargs='+',type=int,default=[],help='Astra Mid 核准的精选序号')
     cli.add_argument('--high',nargs='+',type=int,default=[],help='Astra High 核准的精选序号')
     cli.add_argument('--hold-all',action='store_true',help='全部新稿待补，仍需核实十榜和时间轴')
+    cli.add_argument('--timeline-only',action='store_true',help='保留原十榜及采样时间，只增补本批已核准的新时间轴全文')
     cli.add_argument('--translate-label',action='append',nargs=3,default=[],metavar=('NUMBER','EN','ZH'),
                      help='High 核准的中文译文列表小标题补译，保留原文及归属')
     cli.add_argument('--apply',action='store_true',help='Write the checked featured snapshot in this checkout')
@@ -584,13 +587,15 @@ def main():
         cli.error('--from-daily 仅供 daily 和 template 单独配合 --cutoff 与 --ids 使用')
     if args.ids and args.mode!='template' and not args.from_daily:
         cli.error('--ids 仅用于 template 或 daily --from-daily')
-    if args.batch or args.medium or args.high or args.hold_all or args.translate_label:
+    if args.timeline_only and (not (args.medium or args.high) or args.hold_all or args.translate_label):
+        cli.error('--timeline-only 需用 --medium 或 --high 指明已核准的新时间轴稿件')
+    if args.batch or args.medium or args.high or args.hold_all or args.translate_label or args.timeline_only:
         if (args.mode!='featured' or not args.batch or args.pages or args.extra or args.ids or
                 args.watch_feed or args.cutoff or args.extend or args.from_featured or args.prepare_media):
             cli.error('核准序号必须与 featured --batch 批号同用，不能另带采集参数')
         from cloud_features import release
         release(args.batch,medium=args.medium,high=args.high,hold_all=args.hold_all,apply=args.apply,
-                labels=args.translate_label)
+                labels=args.translate_label,timeline_only=args.timeline_only)
         return
     if args.from_featured and (args.mode not in ('daily','template') or args.extra or args.extend):
         cli.error('--from-featured 仅供 daily 与 template 单独使用')
