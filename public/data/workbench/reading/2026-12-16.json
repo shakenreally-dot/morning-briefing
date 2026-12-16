@@ -5372,6 +5372,3459 @@
         "sourceDigest": "138635c70fe83d082d807111fd105f4abcdce1ab800ec3467789e2b32cd5b278",
         "publishedDigest": "138635c70fe83d082d807111fd105f4abcdce1ab800ec3467789e2b32cd5b278"
       }
+    },
+    "b56d6877563cbbc3": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "Google",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "byline": "The Lyria Team",
+      "publishedAt": "2026-12-16T02:00:00+08:00",
+      "licenseName": "Google 原发布方作品既有全文及原图使用授权（用户 2026-12-09 确认）",
+      "licenseEvidenceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "licenseEvidenceLocator": "change a single section or instrument",
+      "rightsReviewed": true,
+      "guide": "Lyria 4 先规划带时间戳的歌曲结构，再围绕用户录音生成最长五分钟的音乐。Gemini 应用先向符合条件的 Ultra 订阅者开放预览，Gemini API 目前仅支持上传器乐录音。",
+      "guideSources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "locator": "change a single section or instrument"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "深入理解音乐，编辑能力出色，音质达到录音室水准。专为与音乐人协作而设计，从最初的灵感到最终成曲，全程相伴。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/video_6456_wagtailvideo-9ghv09s0.width-1400.format-webp.webp",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Lyria 4 博客题头动画：彩色音符波形层层叠叠，在点阵五线谱上跳动，上方是“Lyria 4”字标。",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_header_16x9.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "今天，我们推出最新的音乐模型 Lyria 4。我们希望它像录音室里的一位创作伙伴一样与你合作。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "一首歌很少能一次录成。它要在反复推敲中逐渐成形：哼出一段抓耳的旋律，打出一组有律动的鼓点，重写一段主歌，再不断调整编曲，直到各部分严丝合缝。早期的 AI 音乐模型跳过了这一切。你输入提示词，得到一段音频，只要有哪里不对，就得从头再来。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Lyria 4 改变了这一点。它在生成前先规划整首歌，围绕你自己的录音展开创作，让你只改一个段落或一种乐器，同时保留已经满意的全部内容。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Google Flow Music",
+              "url": "https://flowmusic.google/"
+            },
+            {
+              "text": "Gemini API",
+              "url": "http://ai.google.dev/gemini-api/docs/models/lyria-4"
+            },
+            {
+              "text": "Google AI Studio",
+              "url": "http://aistudio.google.com/new_music?model=lyria-4"
+            },
+            {
+              "text": "Gemini for business",
+              "url": "https://cloud.google.com/gemini"
+            }
+          ],
+          "text": "从今天起，Lyria 4 陆续登陆 Google Flow Music、Gemini API 和 Google AI Studio，并在 Gemini 应用中向符合条件的 Google AI Ultra 订阅者逐步开放（后续将扩大使用范围并开放更多功能）。Gemini 企业版也已通过 API 提供非公开预览。"
+        },
+        {
+          "embed": true,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "与 Mathame 一起用 Lyria 4 制作一首曲子",
+          "url": "https://www.youtube.com/embed/7xRooahzm-8"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "在第一个音符响起之前，先规划整首歌"
+        },
+        {
+          "kind": "paragraph",
+          "text": "要编辑一首歌，又不破坏其中已经满意的部分，模型首先要理解音乐是怎样构成的。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "我们为 Lyria 4 开发了强大的音乐理解能力。分析音频时，它会把曲目划分为带时间戳的段落，识别各段的乐器、过渡、速度（每分钟节拍数，BPM）、风格和歌词。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "在写出第一个音符之前，Lyria 4 就会利用这种理解能力，为时长 45 秒至 5 分钟的曲目拟出结构清晰的歌曲大纲，列出从前奏、渐强铺垫到主歌、副歌、桥段和尾奏的各个部分，以及速度、配器、风格和歌词。由于这份底层方案始终保留结构和时间戳，你可以通过对话把握创作方向，试听后再修改特定段落、乐器或歌词。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "生成音频前，Lyria 4 会拟出一份带时间戳的结构化歌曲方案，为每个段落确定速度、配器、过渡和歌词。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/19149c65d9688f3f2e53112a.webp",
+            "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_song-plan.width-2000.format-webp.webp",
+            "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+            "sourceLocator": "正文第1图",
+            "caption": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。",
+            "alt": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。",
+            "credit": "Google（原发布页配图）",
+            "width": 2000,
+            "height": 1125,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。"
+            }
+          }
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "从你自己的录音开始"
+        },
+        {
+          "kind": "paragraph",
+          "text": "歌曲很少始于一段文字。起点通常是某种声音：你编排的一组鼓点、用手机录下的一段吉他乐句，或是脑海里挥之不去的一段旋律。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "1",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-1"
+            },
+            {
+              "text": "2",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-2"
+            },
+            {
+              "text": "3",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-3"
+            }
+          ],
+          "text": "有了音频参考功能，你可以直接将这些录音导入 Lyria 4。上传一条分轨，例如一段鼓点、吉他循环、合成器声部或人声录音〔1〕，再围绕它逐一叠加新的乐器或人声，也可以直接以这段录音为基础生成整首曲子。你还可以把哼唱的旋律〔2〕或 5 至 20 秒的风格片段作为创作起点，将哼唱的旋律或人声短句转成乐器演奏，或从一段嗓音录音出发，按这种演唱风格生成原创歌曲〔3〕。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Lyria 4 波形动画：一段上传的简短参考音频逐渐扩展成层次丰富的完整编曲。",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_asset_reference-to-audio_16-9.mp4"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "段落编辑、分轨编辑与曲风转换"
+        },
+        {
+          "kind": "paragraph",
+          "text": "通过与音乐人密切合作，我们更深入地了解了他们在反复打磨歌曲时的需求。Lyria 4 将编辑能力直接融入模型，把生成过程与带时间戳的大纲关联起来，让你能重做特定片段，而不必从头生成。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "1",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-1"
+            }
+          ],
+          "text": "当一首曲子已经接近你想要的效果时，你可以只重做特定时段，比如改写某段歌词，或重新设计一段器乐演奏，其余部分保持不变。借助提示词控制的分轨编辑，你可以围绕人声或旋律提取、替换乐器声部或重新配器，也可以在保留人声〔1〕的同时换掉伴奏编排，制作翻唱版本。你还可以改变整首曲子的风格，把海岛流行乐的律动变成节奏布鲁斯（R&B），或将一首原声抒情曲改成电子舞曲混音版。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Lyria 4 曲风转换动画：《Feels So Right》在 Garage、海岛流行乐和 R&B 等风格间切换，核心旋律和人声保持不变。",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_asset_Genre_flips_16-9.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "曲风转换：用新风格重新演绎整首曲子，从海岛流行乐自然过渡到 R&B，同时完整保留原来的旋律和人声。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Lyria 4 波形动画演示人声轨的局部重绘：突出显示并重新生成指定片段，前后部分保持不变。",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_asset_edit-inpaint_16-9.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "局部重绘：在曲目中选定一个时段，重写歌词或重塑器乐段落，不必重新生成歌曲的其余部分。"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Lyria 4 分轨编辑动画：以《Oyadance》为例，分离并轮换不同的乐器和人声分轨，同时与混音中的其余部分保持同步。",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_asset_Stem_swaps_16-9.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "分轨替换：围绕人声或旋律，分离、替换单个乐器声部或重新配器，同时保持曲目其余部分不变。"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "更有表现力的歌词、多语种演唱与更长的作品"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Lyria 4 注重词曲创作和演唱的表现力。它生成生动细腻的歌词，力求避开陈词滥调，同时让歌词紧扣节奏和韵律。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "借助歌词翻译功能，你可以在英语、西班牙语、法语、意大利语、葡萄牙语和日语等语言间翻译一段副歌或整首歌，同时保留歌手的音色、原有旋律和节奏起伏。曲目以 48 kHz 采样率渲染，时长最长可达 5 分钟，不同长度的作品都能呈现更丰富的音乐表现和人声效果。你可以把一段 15 秒的合成器动机或哼唱的抓耳乐句扩展成完整编曲，自然地铺陈出前奏、渐强段、桥段和尾奏。"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "在 Google 各款产品中的开放情况"
+        },
+        {
+          "kind": "paragraph",
+          "text": "我们打造 Lyria 4，既想让经验丰富的音乐人能在录音室里做更细致的控制，也希望任何想试试新点子的人都能轻松上手："
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Google Flow Music",
+                      "url": "https://flowmusic.google/"
+                    }
+                  ],
+                  "text": "Google Flow Music：今天起开放的协作式录音室。音乐人和艺术家可以导入自己的录音，通过对话引导歌曲结构，编辑分轨和段落，并将作品导出，接入数字音频工作站（DAW）的制作流程。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Gemini API",
+                      "url": "https://aistudio.google.com/docs/music-generation"
+                    },
+                    {
+                      "text": "Google AI Studio",
+                      "url": "https://aistudio.google.com/new_music?model=lyria-4"
+                    },
+                    {
+                      "text": "Gemini for business",
+                      "url": "https://cloud.google.com/gemini"
+                    }
+                  ],
+                  "text": "Gemini API、Google AI Studio 和 Gemini 企业版：通过 Gemini API 和 Google AI Studio 中的 Music Playground，可使用生成与编辑功能，包括上传器乐录音（人声上传即将推出）。Gemini 企业版也通过 API 提供非公开预览，未来几个月将扩大开放范围。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Gemini app",
+                      "url": "http://gemini.google/"
+                    }
+                  ],
+                  "text": "Gemini 应用：从今天起，符合条件的 Google AI Ultra 订阅者将陆续获得早期预览资格，体验 Lyria 4 提升后的音乐表现力和音频上传功能（未来几个月将加入编辑功能并扩大开放范围）。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "YouTube：在 Dream Track 中使用 Lyria 4 为短视频和长视频定制配乐。这项功能正在 Shorts 中逐步推出，不久也将登陆 Studio。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "Google Flow Music：今天起开放的协作式录音室。音乐人和艺术家可以导入自己的录音，通过对话引导歌曲结构，编辑分轨和段落，并将作品导出，接入数字音频工作站（DAW）的制作流程。",
+            "Gemini API、Google AI Studio 和 Gemini 企业版：通过 Gemini API 和 Google AI Studio 中的 Music Playground，可使用生成与编辑功能，包括上传器乐录音（人声上传即将推出）。Gemini 企业版也通过 API 提供非公开预览，未来几个月将扩大开放范围。",
+            "Gemini 应用：从今天起，符合条件的 Google AI Ultra 订阅者将陆续获得早期预览资格，体验 Lyria 4 提升后的音乐表现力和音频上传功能（未来几个月将加入编辑功能并扩大开放范围）。",
+            "YouTube：在 Dream Track 中使用 Lyria 4 为短视频和长视频定制配乐。这项功能正在 Shorts 中逐步推出，不久也将登陆 Studio。"
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "以负责任的方式生成音乐"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Magenta",
+              "url": "https://magenta.withgoogle.com/"
+            },
+            {
+              "text": "Music AI Sandbox",
+              "url": "https://deepmind.google/blog/music-ai-sandbox-now-with-new-features-and-broader-access/?googsrc=ai-uk"
+            }
+          ],
+          "text": "十年前推出 Magenta 以来，我们通过 YouTube 的 Music AI Incubator 和 Music AI Sandbox 与音乐人和艺术家交流，一直致力于开发能支持他们发挥创造力的技术。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "以下是音乐人、制作人和音乐科技开发者测试 Lyria 4 后的感受："
+        },
+        {
+          "kind": "quote",
+          "text": "“在最初试用 Lyria 4 模型时，它输出音频的稳定性和出色的音质立刻给我留下了深刻印象。” François K，DJ、制作人"
+        },
+        {
+          "kind": "quote",
+          "text": "“AI 工具让你拓宽视野。你可以用和平时完全不同的风格去尝试同一个想法，从中获得灵感。” Matteo Giovanelli，Mathame 成员"
+        },
+        {
+          "kind": "quote",
+          "text": "“作为制作人和作曲人，我认为 Lyria 给音乐创作带来了一次令人振奋的演进。它让艺术家能够突破创作边界、探索声音的新可能，让 AI 成为创造力的延伸，而非替代品。” Patrick Jordan-Patrikios，制作人、词曲作者"
+        },
+        {
+          "kind": "quote",
+          "text": "“Lyria 4 提供了更精细的控制，帮助人们塑造、打磨某些由人创作的声音，最终把客户的艺术构想变成现实。这正是我们在 Splice 开发技术的方式：改善制作人和音乐人的创作过程。每个人都应该有能力把脑海中的歌变成现实，这是一大步。” Kakul Srivastava，Splice 首席执行官"
+        },
+        {
+          "kind": "quote",
+          "text": "“Lyria 4 是一次巨大飞跃！人声和乐器的音质令人难以置信，还有令人惊叹的新编辑能力。感觉就像音乐界的 Nano Banana。太棒了！” Kevin Griffin，词曲作者、Better Than Ezra 创始人、SoundBreak 首席执行官"
+        },
+        {
+          "kind": "quote",
+          "text": "“借助 Lyria，SyncIt 帮助每一位球迷成为词曲作者，让全球最大的体育品牌不仅能为每座体育场打造一首助威曲，也能为每一位支持者打造一首。” Nathan Duvall，SyncIt 首席执行官"
+        },
+        {
+          "kind": "quote",
+          "text": "“让艺术家和词曲作者提前使用 Lyria 4 这样的创新工具，体现了我们对负责任创新的承诺。我们相信，技术应该服务于艺术，让人更好地发挥创造力。无论是为桥段寻找灵感、试写一段预副歌，还是探索新的音乐构想，Lyria 4 这样的工具都能帮助艺术家和词曲作者按自己的意愿拓展创作可能。我们坚信，技术必须服务于艺术，而尊重创作者的权利是负责任创新的根本。” Sebastian Hentzschel，BMG 首席运营官"
+        },
+        {
+          "kind": "quote",
+          "text": "“我们与 Google 合作，是为了确保旗下艺术家有机会用最新工具探索自身的创造力。我们支持艺术家自由试用 Lyria 4 这样的工具，创作出独具个人特色的音乐作品。” Believe"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "SynthID",
+              "url": "https://deepmind.google/models/synthid/"
+            },
+            {
+              "text": "SynthID detection portal",
+              "url": "https://synthid.com/"
+            }
+          ],
+          "text": "从一开始，我们就以负责任的方式构建 Lyria 4。为提高透明度，每一首生成或编辑过的曲目都带有听不出来的 SynthID 音频水印。任何人都可以使用 Gemini 应用的音频验证功能或前往我们的 SynthID 检测门户查验。我们还将继续支持整个生态系统采用可相互兼容的内容溯源标准。负责任的做法是基础，也始终贯穿 Lyria 4 的设计和训练。我们使用的是 YouTube 和 Google 根据我们的服务条款、合作伙伴协议及适用法律有权使用的材料。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "4",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-4"
+            }
+          ],
+          "text": "为保护原创表达，提示词如果提到某位艺术家，模型只会将其作为宽泛的灵感来源〔4〕。此外，我们使用过滤器将输出与现有内容进行比对。用户必须遵守服务条款和生成式 AI 禁止使用政策，不得侵犯他人的知识产权和隐私权。我们将继续与音乐人、词曲作者及行业伙伴紧密合作，审慎完善我们的创作工具和政策。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "尽管 Lyria 4 是我们最新的音乐模型，仍有一些局限是我们正在积极研究的课题。段落编辑、分轨编辑、曲风转换、翻唱和音频参考已经取得不错的效果，但在密集混音中微调极短的局部片段、精细调整混音、处理复杂的拍号变化，以及让某些语言的歌词发音准确等方面，仍有提升空间。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "deepmind.google",
+              "url": "https://deepmind.google/models/lyria/"
+            },
+            {
+              "text": "Google Flow Music",
+              "url": "https://flowmusic.google/"
+            },
+            {
+              "text": "Google AI Studio",
+              "url": "https://aistudio.google.com/"
+            },
+            {
+              "text": "Lyria 4 Prompt Guide",
+              "url": "https://deepmind.google/models/lyria/prompt-guide/"
+            }
+          ],
+          "text": "我们很期待看到音乐人、故事创作者和开发者用 Lyria 4 创作出什么。你可以在 deepmind.google 了解模型，在 Google Flow Music 试用，在 Google AI Studio 开始开发，或查阅《Lyria 4 提示词指南》了解提示技巧。"
+        },
+        {
+          "id": "footnote-1",
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "1",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-source-1"
+            }
+          ],
+          "text": "〔1〕API 不允许上传含有人声的音频。"
+        },
+        {
+          "id": "footnote-2",
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "2",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-source-2"
+            }
+          ],
+          "text": "〔2〕能否上传演唱、哼唱和说话录音因产品和地区而异；Gemini API 目前仅支持上传器乐录音。"
+        },
+        {
+          "id": "footnote-3",
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "3",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-source-3"
+            }
+          ],
+          "text": "〔3〕部分功能（包括人声上传）的开放情况因产品和地区而异。"
+        },
+        {
+          "id": "footnote-4",
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "4",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-source-4"
+            }
+          ],
+          "text": "〔4〕不同产品对提示词的处理方式有所不同；在 Gemini API 中，提及某些艺术家或歌曲的提示词会被拦截。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "深入理解音乐，编辑能力出色，音质达到录音室水准。专为与音乐人协作而设计，从最初的灵感到最终成曲，全程相伴。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "Lyria 4 博客题头动画：彩色音符波形层层叠叠，在点阵五线谱上跳动，上方是“Lyria 4”字标。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "今天，我们推出最新的音乐模型 Lyria 4。我们希望它像录音室里的一位创作伙伴一样与你合作。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "一首歌很少能一次录成。它要在反复推敲中逐渐成形：哼出一段抓耳的旋律，打出一组有律动的鼓点，重写一段主歌，再不断调整编曲，直到各部分严丝合缝。早期的 AI 音乐模型跳过了这一切。你输入提示词，得到一段音频，只要有哪里不对，就得从头再来。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "Lyria 4 改变了这一点。它在生成前先规划整首歌，围绕你自己的录音展开创作，让你只改一个段落或一种乐器，同时保留已经满意的全部内容。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "从今天起，Lyria 4 陆续登陆 Google Flow Music、Gemini API 和 Google AI Studio，并在 Gemini 应用中向符合条件的 Google AI Ultra 订阅者逐步开放（后续将扩大使用范围并开放更多功能）。Gemini 企业版也已通过 API 提供非公开预览。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "与 Mathame 一起用 Lyria 4 制作一首曲子",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "在第一个音符响起之前，先规划整首歌",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "要编辑一首歌，又不破坏其中已经满意的部分，模型首先要理解音乐是怎样构成的。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "我们为 Lyria 4 开发了强大的音乐理解能力。分析音频时，它会把曲目划分为带时间戳的段落，识别各段的乐器、过渡、速度（每分钟节拍数，BPM）、风格和歌词。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "在写出第一个音符之前，Lyria 4 就会利用这种理解能力，为时长 45 秒至 5 分钟的曲目拟出结构清晰的歌曲大纲，列出从前奏、渐强铺垫到主歌、副歌、桥段和尾奏的各个部分，以及速度、配器、风格和歌词。由于这份底层方案始终保留结构和时间戳，你可以通过对话把握创作方向，试听后再修改特定段落、乐器或歌词。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "生成音频前，Lyria 4 会拟出一份带时间戳的结构化歌曲方案，为每个段落确定速度、配器、过渡和歌词。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "从你自己的录音开始",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "歌曲很少始于一段文字。起点通常是某种声音：你编排的一组鼓点、用手机录下的一段吉他乐句，或是脑海里挥之不去的一段旋律。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "有了音频参考功能，你可以直接将这些录音导入 Lyria 4。上传一条分轨，例如一段鼓点、吉他循环、合成器声部或人声录音〔1〕，再围绕它逐一叠加新的乐器或人声，也可以直接以这段录音为基础生成整首曲子。你还可以把哼唱的旋律〔2〕或 5 至 20 秒的风格片段作为创作起点，将哼唱的旋律或人声短句转成乐器演奏，或从一段嗓音录音出发，按这种演唱风格生成原创歌曲〔3〕。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "Lyria 4 波形动画：一段上传的简短参考音频逐渐扩展成层次丰富的完整编曲。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "段落编辑、分轨编辑与曲风转换",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "通过与音乐人密切合作，我们更深入地了解了他们在反复打磨歌曲时的需求。Lyria 4 将编辑能力直接融入模型，把生成过程与带时间戳的大纲关联起来，让你能重做特定片段，而不必从头生成。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "当一首曲子已经接近你想要的效果时，你可以只重做特定时段，比如改写某段歌词，或重新设计一段器乐演奏，其余部分保持不变。借助提示词控制的分轨编辑，你可以围绕人声或旋律提取、替换乐器声部或重新配器，也可以在保留人声〔1〕的同时换掉伴奏编排，制作翻唱版本。你还可以改变整首曲子的风格，把海岛流行乐的律动变成节奏布鲁斯（R&B），或将一首原声抒情曲改成电子舞曲混音版。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "Lyria 4 曲风转换动画：《Feels So Right》在 Garage、海岛流行乐和 R&B 等风格间切换，核心旋律和人声保持不变。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "曲风转换：用新风格重新演绎整首曲子，从海岛流行乐自然过渡到 R&B，同时完整保留原来的旋律和人声。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "Lyria 4 波形动画演示人声轨的局部重绘：突出显示并重新生成指定片段，前后部分保持不变。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "局部重绘：在曲目中选定一个时段，重写歌词或重塑器乐段落，不必重新生成歌曲的其余部分。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "Lyria 4 分轨编辑动画：以《Oyadance》为例，分离并轮换不同的乐器和人声分轨，同时与混音中的其余部分保持同步。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "分轨替换：围绕人声或旋律，分离、替换单个乐器声部或重新配器，同时保持曲目其余部分不变。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "更有表现力的歌词、多语种演唱与更长的作品",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "Lyria 4 注重词曲创作和演唱的表现力。它生成生动细腻的歌词，力求避开陈词滥调，同时让歌词紧扣节奏和韵律。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "借助歌词翻译功能，你可以在英语、西班牙语、法语、意大利语、葡萄牙语和日语等语言间翻译一段副歌或整首歌，同时保留歌手的音色、原有旋律和节奏起伏。曲目以 48 kHz 采样率渲染，时长最长可达 5 分钟，不同长度的作品都能呈现更丰富的音乐表现和人声效果。你可以把一段 15 秒的合成器动机或哼唱的抓耳乐句扩展成完整编曲，自然地铺陈出前奏、渐强段、桥段和尾奏。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "在 Google 各款产品中的开放情况",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "我们打造 Lyria 4，既想让经验丰富的音乐人能在录音室里做更细致的控制，也希望任何想试试新点子的人都能轻松上手：",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "以负责任的方式生成音乐",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "十年前推出 Magenta 以来，我们通过 YouTube 的 Music AI Incubator 和 Music AI Sandbox 与音乐人和艺术家交流，一直致力于开发能支持他们发挥创造力的技术。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "以下是音乐人、制作人和音乐科技开发者测试 Lyria 4 后的感受：",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "“在最初试用 Lyria 4 模型时，它输出音频的稳定性和出色的音质立刻给我留下了深刻印象。” François K，DJ、制作人",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "“AI 工具让你拓宽视野。你可以用和平时完全不同的风格去尝试同一个想法，从中获得灵感。” Matteo Giovanelli，Mathame 成员",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "“作为制作人和作曲人，我认为 Lyria 给音乐创作带来了一次令人振奋的演进。它让艺术家能够突破创作边界、探索声音的新可能，让 AI 成为创造力的延伸，而非替代品。” Patrick Jordan-Patrikios，制作人、词曲作者",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "“Lyria 4 提供了更精细的控制，帮助人们塑造、打磨某些由人创作的声音，最终把客户的艺术构想变成现实。这正是我们在 Splice 开发技术的方式：改善制作人和音乐人的创作过程。每个人都应该有能力把脑海中的歌变成现实，这是一大步。” Kakul Srivastava，Splice 首席执行官",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "“Lyria 4 是一次巨大飞跃！人声和乐器的音质令人难以置信，还有令人惊叹的新编辑能力。感觉就像音乐界的 Nano Banana。太棒了！” Kevin Griffin，词曲作者、Better Than Ezra 创始人、SoundBreak 首席执行官",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "“借助 Lyria，SyncIt 帮助每一位球迷成为词曲作者，让全球最大的体育品牌不仅能为每座体育场打造一首助威曲，也能为每一位支持者打造一首。” Nathan Duvall，SyncIt 首席执行官",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "“让艺术家和词曲作者提前使用 Lyria 4 这样的创新工具，体现了我们对负责任创新的承诺。我们相信，技术应该服务于艺术，让人更好地发挥创造力。无论是为桥段寻找灵感、试写一段预副歌，还是探索新的音乐构想，Lyria 4 这样的工具都能帮助艺术家和词曲作者按自己的意愿拓展创作可能。我们坚信，技术必须服务于艺术，而尊重创作者的权利是负责任创新的根本。” Sebastian Hentzschel，BMG 首席运营官",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "“我们与 Google 合作，是为了确保旗下艺术家有机会用最新工具探索自身的创造力。我们支持艺术家自由试用 Lyria 4 这样的工具，创作出独具个人特色的音乐作品。” Believe",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "从一开始，我们就以负责任的方式构建 Lyria 4。为提高透明度，每一首生成或编辑过的曲目都带有听不出来的 SynthID 音频水印。任何人都可以使用 Gemini 应用的音频验证功能或前往我们的 SynthID 检测门户查验。我们还将继续支持整个生态系统采用可相互兼容的内容溯源标准。负责任的做法是基础，也始终贯穿 Lyria 4 的设计和训练。我们使用的是 YouTube 和 Google 根据我们的服务条款、合作伙伴协议及适用法律有权使用的材料。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "为保护原创表达，提示词如果提到某位艺术家，模型只会将其作为宽泛的灵感来源〔4〕。此外，我们使用过滤器将输出与现有内容进行比对。用户必须遵守服务条款和生成式 AI 禁止使用政策，不得侵犯他人的知识产权和隐私权。我们将继续与音乐人、词曲作者及行业伙伴紧密合作，审慎完善我们的创作工具和政策。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "尽管 Lyria 4 是我们最新的音乐模型，仍有一些局限是我们正在积极研究的课题。段落编辑、分轨编辑、曲风转换、翻唱和音频参考已经取得不错的效果，但在密集混音中微调极短的局部片段、精细调整混音、处理复杂的拍号变化，以及让某些语言的歌词发音准确等方面，仍有提升空间。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "我们很期待看到音乐人、故事创作者和开发者用 Lyria 4 创作出什么。你可以在 deepmind.google 了解模型，在 Google Flow Music 试用，在 Google AI Studio 开始开发，或查阅《Lyria 4 提示词指南》了解提示技巧。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "〔1〕API 不允许上传含有人声的音频。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "〔2〕能否上传演唱、哼唱和说话录音因产品和地区而异；Gemini API 目前仅支持上传器乐录音。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "〔3〕部分功能（包括人声上传）的开放情况因产品和地区而异。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        },
+        {
+          "text": "〔4〕不同产品对提示词的处理方式有所不同；在 Gemini API 中，提及某些艺术家或歌曲的提示词会被拦截。",
+          "sources": [
+            {
+              "name": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+              "locator": "change a single section or instrument"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "locator": "change a single section or instrument",
+        "lastText": "ing certain artists or songs are blocked",
+        "sourceDigest": "3aac0421f16e103021ac4c79ccd8066655766a3da987f9b0f7c5c75202bd5bc6",
+        "publishedDigest": "0fc3983061844142c9d9758dbb11dcf4938ba32bf79799c19ac193708c5753cd"
+      },
+      "originalBodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Deep musical understanding, exceptional editing, and studio-grade sound — built to collaborate with musicians from first spark to finished track."
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "poster": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/video_6456_wagtailvideo-9ghv09s0.width-1400.format-webp.webp",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Animated Lyria 4 blog header featuring the \"Lyria 4\" wordmark over colorful, layered musical note waveforms pulsing across a dotted staff grid.",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_header_16x9.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Today, we're introducing Lyria 4, our newest music model, built to work like a collaborator in the studio."
+        },
+        {
+          "kind": "paragraph",
+          "text": "A song rarely arrives in one take. It takes shape through a back-and-forth creative process: a hummed hook, a drum groove, a rewritten verse, an arrangement you adjust until it locks in. Early AI music models skipped all of that. You typed a prompt, got a clip, and started over if anything was off."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Lyria 4 changes that. It plans a song before it generates, builds around your own recordings, and lets you change a single section or instrument while keeping everything that already works."
+        },
+        {
+          "inline": [
+            {
+              "text": "Starting today, it's rolling out in "
+            },
+            {
+              "children": [
+                {
+                  "text": "Google Flow Music"
+                }
+              ],
+              "tag": "a",
+              "url": "https://flowmusic.google/"
+            },
+            {
+              "text": ", the "
+            },
+            {
+              "children": [
+                {
+                  "text": "Gemini API"
+                }
+              ],
+              "tag": "a",
+              "url": "http://ai.google.dev/gemini-api/docs/models/lyria-4"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "children": [
+                {
+                  "text": "Google AI Studio"
+                }
+              ],
+              "tag": "a",
+              "url": "http://aistudio.google.com/new_music?model=lyria-4"
+            },
+            {
+              "text": ", and the Gemini app for eligible Google AI Ultra subscribers (broader access and feature availability coming). It’s also in private preview in "
+            },
+            {
+              "children": [
+                {
+                  "text": "Gemini for business"
+                }
+              ],
+              "tag": "a",
+              "url": "https://cloud.google.com/gemini"
+            },
+            {
+              "text": " via the API."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Google Flow Music",
+              "url": "https://flowmusic.google/"
+            },
+            {
+              "text": "Gemini API",
+              "url": "http://ai.google.dev/gemini-api/docs/models/lyria-4"
+            },
+            {
+              "text": "Google AI Studio",
+              "url": "http://aistudio.google.com/new_music?model=lyria-4"
+            },
+            {
+              "text": "Gemini for business",
+              "url": "https://cloud.google.com/gemini"
+            }
+          ],
+          "text": "Starting today, it's rolling out in Google Flow Music, the Gemini API, Google AI Studio, and the Gemini app for eligible Google AI Ultra subscribers (broader access and feature availability coming). It’s also in private preview in Gemini for business via the API."
+        },
+        {
+          "embed": true,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Making a track with Mathame and Lyria 4",
+          "url": "https://www.youtube.com/embed/7xRooahzm-8"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "A song plan before the first note"
+        },
+        {
+          "kind": "paragraph",
+          "text": "To edit a song without breaking what already works, a model first needs to understand how music is put together."
+        },
+        {
+          "kind": "paragraph",
+          "text": "We developed Lyria 4 with strong music understanding. When it analyzes audio, it breaks the track into timestamped sections and identifies the instruments, transitions, tempo (BPM), styling, and lyrics in each part."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Before creating a single note, Lyria 4 uses that understanding to help map out a structured song outline: sections from intro and build-up to verse, chorus, bridge, and outro, alongside BPM, instrumentation, styling, and lyrics for tracks from 45 seconds up to five minutes. Because that underlying plan stays structured and timestamped, you can steer the direction conversationally and revise specific sections, instruments, or lyrics after you listen."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Before generating audio, Lyria 4 maps out a structured, timestamped song plan — defining BPM, instrumentation, transitions, and lyrics for every section."
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/19149c65d9688f3f2e53112a.webp",
+            "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_song-plan.width-2000.format-webp.webp",
+            "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+            "sourceLocator": "正文第1图",
+            "caption": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。",
+            "alt": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。",
+            "credit": "Google（原发布页配图）",
+            "width": 2000,
+            "height": 1125,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。"
+            }
+          }
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Your own recordings as a starting point"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Songs rarely start as a paragraph of text. They usually start with a sound: a drum pattern you programmed, a guitar riff recorded on your phone, or a melody stuck in your head."
+        },
+        {
+          "inline": [
+            {
+              "text": "With audio references, you can bring those recordings directly into Lyria 4. Upload a single stem — like a drum beat, guitar loop, synth line, or vocal take\n\n"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "text": "1"
+                    }
+                  ],
+                  "tag": "sup"
+                }
+              ],
+              "tag": "a",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-1"
+            },
+            {
+              "text": "\n — and layer new instruments or vocals around it one by one, or generate a full track anchored to that clip. You can also use a hummed melody\n\n"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "text": "2"
+                    }
+                  ],
+                  "tag": "sup"
+                }
+              ],
+              "tag": "a",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-2"
+            },
+            {
+              "text": "\n or 5-to-20-second style clip as an anchor, transform a hummed melody or vocal riff into an instrument, or start from a voice recording to generate an original song in that vocal style\n\n"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "text": "3"
+                    }
+                  ],
+                  "tag": "sup"
+                }
+              ],
+              "tag": "a",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-3"
+            },
+            {
+              "text": "\n."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "1",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-1"
+            },
+            {
+              "text": "2",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-2"
+            },
+            {
+              "text": "3",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-3"
+            }
+          ],
+          "text": "With audio references, you can bring those recordings directly into Lyria 4. Upload a single stem — like a drum beat, guitar loop, synth line, or vocal take 1 — and layer new instruments or vocals around it one by one, or generate a full track anchored to that clip. You can also use a hummed melody 2 or 5-to-20-second style clip as an anchor, transform a hummed melody or vocal riff into an instrument, or start from a voice recording to generate an original song in that vocal style 3 ."
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Animated Lyria 4 waveform visualization showing a short uploaded audio reference clip expanding into a full, multi-layered musical arrangement.",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_asset_reference-to-audio_16-9.mp4"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Section editing, stem editing, and genre swap"
+        },
+        {
+          "kind": "paragraph",
+          "text": "By working closely with musicians, we gained a deeper understanding of what they want when iterating on a song. Lyria 4 makes editing native to the model itself, tying generation to a timestamped outline so you can rework specific moments instead of regenerating from scratch."
+        },
+        {
+          "inline": [
+            {
+              "text": "When a track is close to what you want, you can rework a specific window — rewriting a section's lyrics or reshaping an instrumental passage — while keeping the rest of the song unchanged. With prompt-controlled stem editing, you can extract, swap, or re-orchestrate instruments around vocals or melodies, or create covers that preserve the vocals\n\n"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "text": "1"
+                    }
+                  ],
+                  "tag": "sup"
+                }
+              ],
+              "tag": "a",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-1"
+            },
+            {
+              "text": "\n while replacing the backing arrangement. You can also flip an entire track into a new genre, moving an Island Pop groove into R&B, or turning an acoustic ballad into an electronic club mix."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "1",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-1"
+            }
+          ],
+          "text": "When a track is close to what you want, you can rework a specific window — rewriting a section's lyrics or reshaping an instrumental passage — while keeping the rest of the song unchanged. With prompt-controlled stem editing, you can extract, swap, or re-orchestrate instruments around vocals or melodies, or create covers that preserve the vocals 1 while replacing the backing arrangement. You can also flip an entire track into a new genre, moving an Island Pop groove into R&B, or turning an acoustic ballad into an electronic club mix."
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Animated Lyria 4 genre-flip graphic shifting the track \"Feels So Right\" across styles—including Garage, Island Pop, and R&B—while keeping the core melody and vocals locked.",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_asset_Genre_flips_16-9.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Genre flips: Reimagine an entire track in a new style, moving seamlessly from Island Pop to R&B, while keeping the original melody and vocals intact."
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Animated Lyria 4 waveform graphic demonstrating in-painting on a vocal track, highlighting and regenerating a targeted section while leaving the surrounding song unchanged.",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_asset_edit-inpaint_16-9.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "In-painting: Select a specific window in a track to rework lyrics or reshape an instrumental passage without regenerating the rest of the song."
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "text": "Animated Lyria 4 stem-editing graphic for \"Oyadance,\" isolating and cycling through alternate instrument and vocal stem layers while keeping the rest of the mix synced.",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/lyria_blog_asset_Stem_swaps_16-9.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Stem swaps: Isolate, replace, or re-orchestrate individual instrument layers around a vocal or melody while keeping the rest of the track locked in."
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Expressive lyrics, global vocals, and longer compositions"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Lyria 4 focuses on expressive songwriting and vocal delivery. It generates vivid, nuanced lyrics designed to avoid predictable phrasing while helping to stay locked to rhythm and meter."
+        },
+        {
+          "kind": "paragraph",
+          "text": "With lyric translation, you can translate a chorus or full song across languages, including English, Spanish, French, Italian, Portuguese, and Japanese, while keeping the singer's vocal timbre, melody, and rhythmic cadence intact. Tracks render in 48kHz audio with richer musicality and vocals across lengths up to five minutes, so you can extend a 15-second synth motif or hummed hook into a complete arrangement with a natural intro, build-up, bridge, and outro."
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Availability across Google products"
+        },
+        {
+          "kind": "paragraph",
+          "text": "We built Lyria 4 to give experienced musicians deeper studio control while keeping the workflow approachable for anyone playing with an idea:"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "text": "Google Flow Music"
+                            }
+                          ],
+                          "tag": "b"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://flowmusic.google/"
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": ":"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " A collaborative studio environment (available today) where musicians and artists can bring in their own recordings, guide song structure conversationally, edit stems and sections, and export into a DAW workflow."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Google Flow Music",
+                      "url": "https://flowmusic.google/"
+                    }
+                  ],
+                  "text": "Google Flow Music: A collaborative studio environment (available today) where musicians and artists can bring in their own recordings, guide song structure conversationally, edit stems and sections, and export into a DAW workflow."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "text": "Gemini API"
+                            }
+                          ],
+                          "tag": "b"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://aistudio.google.com/docs/music-generation"
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": ","
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "text": "Google AI Studio"
+                            }
+                          ],
+                          "tag": "b"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://aistudio.google.com/new_music?model=lyria-4"
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": ", and"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "text": "Gemini for business"
+                            }
+                          ],
+                          "tag": "b"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://cloud.google.com/gemini"
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": ":"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Access generation and editing capabilities, including instrumental uploads (vocal uploads coming soon), via the Gemini API and the Music Playground in Google AI Studio, alongside private preview in Gemini for business via the API, with broader availability in the coming months."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Gemini API",
+                      "url": "https://aistudio.google.com/docs/music-generation"
+                    },
+                    {
+                      "text": "Google AI Studio",
+                      "url": "https://aistudio.google.com/new_music?model=lyria-4"
+                    },
+                    {
+                      "text": "Gemini for business",
+                      "url": "https://cloud.google.com/gemini"
+                    }
+                  ],
+                  "text": "Gemini API, Google AI Studio, and Gemini for business: Access generation and editing capabilities, including instrumental uploads (vocal uploads coming soon), via the Gemini API and the Music Playground in Google AI Studio, alongside private preview in Gemini for business via the API, with broader availability in the coming months."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "text": "Gemini app"
+                            }
+                          ],
+                          "tag": "b"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "http://gemini.google/"
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": ":"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Rolling out today as an early preview for eligible Google AI Ultra subscribers, with Lyria 4's upgraded musicality and audio uploads (editing capabilities and broader access will be available in the coming months)."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Gemini app",
+                      "url": "http://gemini.google/"
+                    }
+                  ],
+                  "text": "Gemini app: Rolling out today as an early preview for eligible Google AI Ultra subscribers, with Lyria 4's upgraded musicality and audio uploads (editing capabilities and broader access will be available in the coming months)."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "YouTube:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Use Lyria 4 in Dream Track to create custom soundtracks across short-form and long-form content, rolling out now in Shorts and soon in Studio."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "YouTube: Use Lyria 4 in Dream Track to create custom soundtracks across short-form and long-form content, rolling out now in Shorts and soon in Studio."
+                }
+              ]
+            }
+          ],
+          "items": [
+            "Google Flow Music: A collaborative studio environment (available today) where musicians and artists can bring in their own recordings, guide song structure conversationally, edit stems and sections, and export into a DAW workflow.",
+            "Gemini API, Google AI Studio, and Gemini for business: Access generation and editing capabilities, including instrumental uploads (vocal uploads coming soon), via the Gemini API and the Music Playground in Google AI Studio, alongside private preview in Gemini for business via the API, with broader availability in the coming months.",
+            "Gemini app: Rolling out today as an early preview for eligible Google AI Ultra subscribers, with Lyria 4's upgraded musicality and audio uploads (editing capabilities and broader access will be available in the coming months).",
+            "YouTube: Use Lyria 4 in Dream Track to create custom soundtracks across short-form and long-form content, rolling out now in Shorts and soon in Studio."
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "A responsible approach to music generation"
+        },
+        {
+          "inline": [
+            {
+              "text": "Since launching "
+            },
+            {
+              "children": [
+                {
+                  "text": "Magenta"
+                }
+              ],
+              "tag": "a",
+              "url": "https://magenta.withgoogle.com/"
+            },
+            {
+              "text": " a decade ago, and engaging with musicians and artists through YouTube's Music AI Incubator and "
+            },
+            {
+              "children": [
+                {
+                  "text": "Music AI Sandbox"
+                }
+              ],
+              "tag": "a",
+              "url": "https://deepmind.google/blog/music-ai-sandbox-now-with-new-features-and-broader-access/?googsrc=ai-uk"
+            },
+            {
+              "text": ", we've focused on developing technology that supports their creativity."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Magenta",
+              "url": "https://magenta.withgoogle.com/"
+            },
+            {
+              "text": "Music AI Sandbox",
+              "url": "https://deepmind.google/blog/music-ai-sandbox-now-with-new-features-and-broader-access/?googsrc=ai-uk"
+            }
+          ],
+          "text": "Since launching Magenta a decade ago, and engaging with musicians and artists through YouTube's Music AI Incubator and Music AI Sandbox, we've focused on developing technology that supports their creativity."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Here is what musicians, producers, and music-tech builders are saying after testing Lyria 4:"
+        },
+        {
+          "kind": "quote",
+          "text": "Based on early tests of the Lyria 4 model, I was immediately impressed with the consistency, as well as the excellent quality of its audio outputs. François K DJ and producer"
+        },
+        {
+          "kind": "quote",
+          "text": "AI tools ask you to widen your perspective. You can try the same idea in a completely different style of what you do normally and be inspired. Matteo Giovanelli Mathame"
+        },
+        {
+          "kind": "quote",
+          "text": "As a producer and composer, I see Lyria as an incredibly exciting evolution in music creation, empowering artists to push creative boundaries, explore new sonic possibilities and use AI as an extension of their creativity, rather than a replacement for it. Patrick Jordan-Patrikios Producer and songwriter"
+        },
+        {
+          "kind": "quote",
+          "text": "Lyria 4 brings more granular control to help shape and refine specific, human-made sounds, ultimately bringing our customers' artistic visions to life. That's how we build technology at Splice: to enhance the creative process for producers and musicians. Everyone deserves the power to make the song in their head a reality, and this is a huge step forward. Kakul Srivastava CEO, Splice"
+        },
+        {
+          "kind": "quote",
+          "text": "Lyria 4 is a giant leap forward! Incredible vocal and instrument quality, and amazing new editing capabilities. It feels like the Nano Banana of music. Bravo! Kevin Griffin, Songwriter founder of Better Than Ezra, and CEO of SoundBreak"
+        },
+        {
+          "kind": "quote",
+          "text": "With Lyria, SyncIt helps turn every fan into a songwriter, giving the world's biggest sports brands an anthem for every supporter, not just every stadium. Nathan Duvall CEO, SyncIt"
+        },
+        {
+          "kind": "quote",
+          "text": "Providing artists and songwriters with early access to innovative tools like Lyria 4 reflects our commitment to responsible innovation. We believe technology should serve the art and empower human creativity. Whether it’s finding inspiration for a bridge, experimenting with a pre-chorus or exploring new musical ideas, tools like Lyria 4 can help artists and writers expand their creative possibilities on their own terms. We firmly believe that technology must serve the art and that respect for creators’ rights is fundamental to responsible innovation. Sebastian Hentzschel COO, BMG"
+        },
+        {
+          "kind": "quote",
+          "text": "Our partnership with Google is about ensuring our artists have access to the latest tools to explore their creativity. We support our artists' freedom to experiment with tools like Lyria 4 to shape their own unique musical creative outputs. Believe"
+        },
+        {
+          "inline": [
+            {
+              "text": "We’re building Lyria 4 responsibly from the ground up. Every generated or edited track carries an imperceptible "
+            },
+            {
+              "children": [
+                {
+                  "text": "SynthID"
+                }
+              ],
+              "tag": "a",
+              "url": "https://deepmind.google/models/synthid/"
+            },
+            {
+              "text": " audio watermark to support transparency, which anyone can check using audio verification in the Gemini app or at our "
+            },
+            {
+              "children": [
+                {
+                  "text": "SynthID detection portal"
+                }
+              ],
+              "tag": "a",
+              "url": "https://synthid.com/"
+            },
+            {
+              "text": ", and we continue to support interoperable provenance standards across the ecosystem. Responsibility is foundational, and remains integral in the design and training of Lyria 4, using materials that YouTube and Google has a right to use under our terms of service, partner agreements, and applicable law."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "SynthID",
+              "url": "https://deepmind.google/models/synthid/"
+            },
+            {
+              "text": "SynthID detection portal",
+              "url": "https://synthid.com/"
+            }
+          ],
+          "text": "We’re building Lyria 4 responsibly from the ground up. Every generated or edited track carries an imperceptible SynthID audio watermark to support transparency, which anyone can check using audio verification in the Gemini app or at our SynthID detection portal, and we continue to support interoperable provenance standards across the ecosystem. Responsibility is foundational, and remains integral in the design and training of Lyria 4, using materials that YouTube and Google has a right to use under our terms of service, partner agreements, and applicable law."
+        },
+        {
+          "inline": [
+            {
+              "text": "To protect original expression, if a prompt names an artist, the model takes that as broad inspiration\n\n"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "text": "4"
+                    }
+                  ],
+                  "tag": "sup"
+                }
+              ],
+              "tag": "a",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-4"
+            },
+            {
+              "text": "\n. Additionally, we employ filters to check outputs against existing content and users must adhere to the Terms of Service and Gen AI prohibited use policies, which prohibit violating others' intellectual property and privacy rights. We will continue to work closely with musicians, songwriters, and industry partners so our creative tools and policies evolve thoughtfully."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "4",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-4"
+            }
+          ],
+          "text": "To protect original expression, if a prompt names an artist, the model takes that as broad inspiration 4 . Additionally, we employ filters to check outputs against existing content and users must adhere to the Terms of Service and Gen AI prohibited use policies, which prohibit violating others' intellectual property and privacy rights. We will continue to work closely with musicians, songwriters, and industry partners so our creative tools and policies evolve thoughtfully."
+        },
+        {
+          "kind": "paragraph",
+          "text": "While Lyria 4 is our newest music model yet, some limitations remain active areas of research. While section editing, stem edits, genre swaps, covers, and audio references deliver strong results, very short local tweaks inside a dense mix, fine-grained mixing adjustments, complex time-signature shifts, and lyric pronunciation across certain languages are still improving."
+        },
+        {
+          "inline": [
+            {
+              "text": "We’re excited to see what musicians, storytellers, and developers create with Lyria 4. Explore the model on "
+            },
+            {
+              "children": [
+                {
+                  "text": "deepmind.google"
+                }
+              ],
+              "tag": "a",
+              "url": "https://deepmind.google/models/lyria/"
+            },
+            {
+              "text": ", try it in "
+            },
+            {
+              "children": [
+                {
+                  "text": "Google Flow Music"
+                }
+              ],
+              "tag": "a",
+              "url": "https://flowmusic.google/"
+            },
+            {
+              "text": ", start building in "
+            },
+            {
+              "children": [
+                {
+                  "text": "Google AI Studio"
+                }
+              ],
+              "tag": "a",
+              "url": "https://aistudio.google.com/"
+            },
+            {
+              "text": ", or explore prompting tips in the "
+            },
+            {
+              "children": [
+                {
+                  "text": "Lyria 4 Prompt Guide"
+                }
+              ],
+              "tag": "a",
+              "url": "https://deepmind.google/models/lyria/prompt-guide/"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "deepmind.google",
+              "url": "https://deepmind.google/models/lyria/"
+            },
+            {
+              "text": "Google Flow Music",
+              "url": "https://flowmusic.google/"
+            },
+            {
+              "text": "Google AI Studio",
+              "url": "https://aistudio.google.com/"
+            },
+            {
+              "text": "Lyria 4 Prompt Guide",
+              "url": "https://deepmind.google/models/lyria/prompt-guide/"
+            }
+          ],
+          "text": "We’re excited to see what musicians, storytellers, and developers create with Lyria 4. Explore the model on deepmind.google, try it in Google Flow Music, start building in Google AI Studio, or explore prompting tips in the Lyria 4 Prompt Guide."
+        },
+        {
+          "id": "footnote-1",
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "1",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-source-1"
+            }
+          ],
+          "text": "1 Uploads with vocals are not permitted on the API"
+        },
+        {
+          "id": "footnote-2",
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "2",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-source-2"
+            }
+          ],
+          "text": "2 Vocal, humming and voice-recording uploads vary by product and region; the Gemini API currently supports instrumental uploads only."
+        },
+        {
+          "id": "footnote-3",
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "3",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-source-3"
+            }
+          ],
+          "text": "3 Availability of certain features, including vocal uploads, varies by product and region"
+        },
+        {
+          "id": "footnote-4",
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "4",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/#footnote-source-4"
+            }
+          ],
+          "text": "4 Prompt handling varies by product; on the Gemini API, prompts referencing certain artists or songs are blocked"
+        }
+      ],
+      "translationByline": "小噜编译（Astra 核译）",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/19149c65d9688f3f2e53112a.webp",
+        "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_song-plan.width-2000.format-webp.webp",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "sourceLocator": "正文第1图",
+        "caption": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。",
+        "alt": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。",
+        "credit": "Google（原发布页配图）",
+        "width": 2000,
+        "height": 1125,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。"
+        }
+      }
+    },
+    "5efddc4eda891ef0": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "Google DeepMind",
+      "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "originalUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "byline": "Felix Yu、Sarah McCarthy",
+      "publishedAt": "2026-12-16T05:00:00+08:00",
+      "licenseName": "Google 原发布方作品既有全文及原图使用授权（用户 2026-12-09 确认）",
+      "licenseEvidenceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "licenseEvidenceLocator": "ties for the top spot",
+      "rightsReviewed": true,
+      "guide": "谷歌称，新模型在 Artificial Analysis 决策指数上得 79 分，端到端 API 延迟降至 120 至 170 毫秒。每百万输入 token 仍收 0.10 美元，输出免费；企业版目前为公开预览。",
+      "guideSources": [
+        {
+          "name": "Google DeepMind",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "locator": "ties for the top spot"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 在 Artificial Analysis 决策指数上的得分提高了 13 分，处于领先水平，原生支持文本、图像、音频、视频和 PDF。它比 Gemini Decision 1 更快，每百万输入 token 的价格仍为 0.10 美元。现已可在 Google AI Studio 和 Gemini 企业版中使用。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/09950a6d0670a6d0db47f915.webp",
+            "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup.width-2200.format-webp.webp",
+            "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+            "sourceLocator": "正文第1图",
+            "caption": "蓝色背景上写着“Gemini Decision 2”。",
+            "alt": "蓝色背景上写着“Gemini Decision 2”。",
+            "credit": "Google DeepMind（原发布页配图）",
+            "width": 2200,
+            "height": 1236,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "蓝色背景上写着“Gemini Decision 2”。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Gemini Decisions API",
+              "url": "https://aistudio.google.com/docs/decisions-api"
+            },
+            {
+              "text": "Google AI Studio",
+              "url": "https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2"
+            },
+            {
+              "text": "Gemini for business",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+            }
+          ],
+          "text": "今天，我们发布了最新的决策模型 Gemini Decision 2。它在 Artificial Analysis 决策指数上处于领先水平，提高了原生多模态任务和长上下文任务的准确率，运行速度也快于 Gemini Decision 1。即日起，你可以在 Google AI Studio 中通过 Gemini Decisions API 使用该模型，也可以在 Gemini 企业版中参加公开预览。价格不变，每百万输入 token 收费 0.10 美元，输出 token 免费。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "生成式模型逐词写出文本，而决策模型接收你的输入（文本、图像、音频、视频或 PDF）和预先设定的问题，一步就能直接返回各选项的概率分数。针对同一份输入，你可以在毫秒级时间内提出数百道是非题、选择题或按评分标准打分的问题。自上个月我们推出 Gemini Decisions API 以来，谷歌内部各团队和外部开发者已通过该 API 为超过 300 亿次决策打分。"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "更快，也更准确"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 在 Artificial Analysis 决策指数上以 79 分并列第一。它还将 API 的端到端延迟降至 120 至 170 毫秒。在我们的各项评测中，提升最大的领域是多步推理、256K 长上下文评测、按标准评分、多语言理解和原生多模态任务。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/e1750febd31876fc8bb2773f.webp",
+            "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__table__light_.width-2000.format-webp.webp",
+            "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+            "sourceLocator": "正文第2图",
+            "caption": "Gemini Decision 2 与其他模型的基准测试对照表。除另有说明外，分数均为准确率。",
+            "alt": "Gemini Decision 2 与其他模型的基准测试对照表。除另有说明外，分数均为准确率。",
+            "credit": "Google DeepMind（原发布页配图）",
+            "width": 2000,
+            "height": 1125,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+            "rightsLocator": "正文第2图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "Gemini Decision 2 与其他模型的基准测试对照表。除另有说明外，分数均为准确率。"
+            }
+          }
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "实际应用有哪些改进"
+        },
+        {
+          "kind": "paragraph",
+          "text": "以下五个领域的实际提升最为显著："
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "长文档和对话记录评估：推理能力增强后，你可以在一次请求中对总长不超过 256K token 的合同、PDF 和智能体多轮交互记录执行数十项合规检查和按标准评分的检查。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "图像和视频判断：视觉定位和视频理解能力增强后，智能体可以在点击前核实屏幕状态，并直接为视频帧打分。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "复杂、知识密集型任务：在 AA-Omniscience-Decision 和 MMLU-Pro 等基准测试中得分提高，使模型能够快速为技术内容评分，并为复杂查询选择处理路径。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "智能体路由与工具选择：更准确地判断如何使用工具，让智能体能够决定何时调用工具、将查询转给速度更快的 Gemini 模型，或转入更深入的推理。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "上下文排序与检索：排序准确率提高后，搜索和检索增强生成（RAG）流程可以在一次请求中对候选文档或商品重新排序。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "长文档和对话记录评估：推理能力增强后，你可以在一次请求中对总长不超过 256K token 的合同、PDF 和智能体多轮交互记录执行数十项合规检查和按标准评分的检查。",
+            "图像和视频判断：视觉定位和视频理解能力增强后，智能体可以在点击前核实屏幕状态，并直接为视频帧打分。",
+            "复杂、知识密集型任务：在 AA-Omniscience-Decision 和 MMLU-Pro 等基准测试中得分提高，使模型能够快速为技术内容评分，并为复杂查询选择处理路径。",
+            "智能体路由与工具选择：更准确地判断如何使用工具，让智能体能够决定何时调用工具、将查询转给速度更快的 Gemini 模型，或转入更深入的推理。",
+            "上下文排序与检索：排序准确率提高后，搜索和检索增强生成（RAG）流程可以在一次请求中对候选文档或商品重新排序。"
+          ],
+          "kind": "list",
+          "ordered": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "下面演示如何只调用一次 API，就针对同一段视频评估是非题（noul）、选择题（choice）和按标准评分的问题（score）："
+        },
+        {
+          "kind": "code",
+          "text": "from google import genai\r\n\r\n\r\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\r\n\r\n\r\nresult = client.decisions.create(\r\n    model=\"gemini-decision-2\",\r\n    input=[\r\n        {\r\n            \"type\": \"video\",\r\n            \"uri\": \"https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4\",\r\n            \"mime_type\": \"video/mp4\",\r\n            \"resolution\": \"low\",\r\n        },\r\n    ],\r\n    questions={\r\n        \"has_fire\": {\r\n            \"type\": \"noul\",\r\n            \"instructions\": \"Does the video show fire or flames?\",\r\n        },\r\n        \"format\": {\r\n            \"type\": \"choice\",\r\n            \"instructions\": \"Classify the video format.\",\r\n            \"criteria\": {\r\n                \"advertisement\": \"Product ad or commercial.\",\r\n                \"tutorial\": \"How-to guide or walkthrough.\",\r\n                \"news\": \"News report or interview.\",\r\n            },\r\n        },\r\n        \"action_intensity\": {\r\n            \"type\": \"score\",\r\n            \"instructions\": \"Rate the visual action intensity of the clip.\",\r\n            \"criteria\": [\r\n                \"Calm scene with minimal motion.\",\r\n                \"Moderate movement or cuts.\",\r\n                \"Fast-paced action with dramatic effects.\",\r\n            ],\r\n        },\r\n    },\r\n)\r\n\r\n\r\nprint(\"has_fire:\", round(result.answers[\"has_fire\"].noul, 2))\r\nprint(\"format:\", result.answers[\"format\"].choice)\r\nintensity = result.answers[\"action_intensity\"]\r\nprint(f\"intensity={intensity.score:.2f} confidence={intensity.confidence:.2f}\")"
+        },
+        {
+          "kind": "paragraph",
+          "text": "看看 Gemini Decision 2 的实际表现："
+        },
+        {
+          "kind": "heading",
+          "level": 4,
+          "text": "审核 100 份 PDF 合同"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "text": "演示审核 100 份 PDF 合同的 MP4 视频。",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/pdf-contracts-gd2-1080p60.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 在不到 1 秒内扫描了 100 份 PDF 协议，标出 97 份已签署、3 份未签署的合同，并逐一打开有问题的文件，高亮显示缺少供应商签名的位置。"
+        },
+        {
+          "kind": "heading",
+          "level": 4,
+          "text": "来电分流"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "text": "演示来电分流的 MP4 视频。",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/call-router-gd2-1080p60_final.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "来电分流工具使用 Gemini Decision 2，只需一次前向计算就能将客服来电音频分为账单、信息技术、配送和销售四类，完成转接，无须先单独将语音转成文字。"
+        },
+        {
+          "kind": "heading",
+          "level": 4,
+          "text": "高速公路红色汽车计数器"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "text": "演示红色汽车计数器的 MP4 视频。",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/highway_red_car_fullframe_1080p30_endcard.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 并行执行 10 项是非判断，在视频中寻找红色汽车。它在 9.7 秒内为 2,330 次决策打分，数出了驶过的全部 10 辆红色汽车（10/10）。"
+        },
+        {
+          "kind": "heading",
+          "level": 4,
+          "text": "多模态决策分流"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "text": "演示多模态决策分流的 MP4 视频。",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/gemini_decision_2_live_1080p30_endcard.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 评估四种多模态场景，并行处理是非题、四选一问题和按评分标准进行的检查，据此触发后续工具调用。"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "谷歌各团队如何使用 Gemini Decision 2 开发应用"
+        },
+        {
+          "kind": "paragraph",
+          "text": "谷歌各团队正将 Gemini Decision 2 用于大规模生产系统，取代定制分类器和较慢的生成式模型检查："
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "评估 YouTube 推荐内容的质量：YouTube 使用 Decisions API 为推荐系统大规模评估内容质量信号。与调用生成式模型相比，经过校准的概率能让 YouTube 更快获得更准确的质量信号。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "为谷歌购物筛选更好的报价：谷歌购物检索团队使用 Decisions API，优先选择可靠且价格有竞争力的报价，而不是运费高或总价更高的商品。它把一段包含 10 多项质量偏好的长指令归结为一个判断：这个报价对买家来说合适吗？"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "评估 YouTube 推荐内容的质量：YouTube 使用 Decisions API 为推荐系统大规模评估内容质量信号。与调用生成式模型相比，经过校准的概率能让 YouTube 更快获得更准确的质量信号。",
+            "为谷歌购物筛选更好的报价：谷歌购物检索团队使用 Decisions API，优先选择可靠且价格有竞争力的报价，而不是运费高或总价更高的商品。它把一段包含 10 多项质量偏好的长指令归结为一个判断：这个报价对买家来说合适吗？"
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "早期用户如何使用 Gemini Decision 2"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Google AI Studio",
+              "url": "https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2"
+            },
+            {
+              "text": "Gemini for business",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+            }
+          ],
+          "text": "在我们的抢先体验计划中，已有团队通过 Google AI Studio 中的 Gemini API 和 Gemini 企业版，将 Gemini Decision 2 用于生产流程："
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "筛选篇幅长、格式多样的文档：团队同时对聊天记录、电子邮件、手机照片和多页 PDF 并行开展政策检查和分类筛查。更可靠的置信度分数可自动排除明显不匹配的项目，减少后续人工复核。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "审核通话录音：运营团队直接根据录音为客户通话评分，一步完成质量检查、合规问题标记和来电分流，无须先运行单独的语音转文字系统。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "视觉检查和严重程度分级：工程团队检查图像和视频，评定问题的严重程度并减少误报。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "筛选篇幅长、格式多样的文档：团队同时对聊天记录、电子邮件、手机照片和多页 PDF 并行开展政策检查和分类筛查。更可靠的置信度分数可自动排除明显不匹配的项目，减少后续人工复核。",
+            "审核通话录音：运营团队直接根据录音为客户通话评分，一步完成质量检查、合规问题标记和来电分流，无须先运行单独的语音转文字系统。",
+            "视觉检查和严重程度分级：工程团队检查图像和视频，评定问题的严重程度并减少误报。"
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "今天就开始开发"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Google AI Studio",
+              "url": "https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2"
+            }
+          ],
+          "text": "Gemini Decision 2 每百万输入 token 收费 0.10 美元，输出 token 免费。Google AI Studio 另提供用于原型开发的免费档。无论你评估多少个问题，每次请求中的共享输入只计费一次，不收取输出 token 费用，也不会产生随推理 token 用量变化的费用。"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Google AI Studio",
+                      "url": "https://aistudio.google.com/api-keys"
+                    },
+                    {
+                      "text": "Decisions API Playground",
+                      "url": "https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground?fullscreenApplet=true"
+                    },
+                    {
+                      "text": "Decisions API documentation",
+                      "url": "https://aistudio.google.com/docs/decisions-api"
+                    }
+                  ],
+                  "text": "初次使用 Gemini Decision 的开发者：在 Google AI Studio 中获取 API 密钥，在 Decisions API Playground 中测试提示词，并阅读 Decisions API 文档中的 Python、JavaScript 和 REST 指南。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "migration guide",
+                      "url": "https://aistudio.google.com/docs/decisions-api#calibration-migration"
+                    }
+                  ],
+                  "text": "现有 Gemini Decision 用户：将模型代码更新为 gemini-decision-2，并遵循迁移指南。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Gemini for business",
+                      "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+                    }
+                  ],
+                  "text": "企业团队：通过 Google Cloud 上的 Gemini Decisions API，在 Gemini 企业版中试用公开预览版 Gemini Decision 2。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "OpenRouter",
+                      "url": "https://openrouter.ai/google/gemini-decision-2"
+                    },
+                    {
+                      "text": "LangChain",
+                      "url": "https://docs.langchain.com/oss/python/integrations/providers/google"
+                    },
+                    {
+                      "text": "Vercel",
+                      "url": "https://ai-sdk.dev/providers/ai-sdk-providers/google"
+                    },
+                    {
+                      "text": "LiteLLM",
+                      "url": "https://docs.litellm.ai/docs/providers/gemini"
+                    },
+                    {
+                      "text": "Pydantic AI",
+                      "url": "https://pydantic.dev/docs/ai/models/google/"
+                    },
+                    {
+                      "text": "Pipecat",
+                      "url": "https://docs.pipecat.ai/api-reference/server/classifiers/google"
+                    },
+                    {
+                      "text": "LiveKit",
+                      "url": "https://docs.livekit.io/agents/integrations/google/"
+                    },
+                    {
+                      "text": "OpenCode",
+                      "url": "https://opencode.ai/"
+                    }
+                  ],
+                  "text": "使用第三方框架的开发者：除了 google-genai SDK 外，Gemini Decision 2 还支持 OpenRouter、LangChain、Vercel、LiteLLM、Pydantic AI、Pipecat、LiveKit 和 OpenCode。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "初次使用 Gemini Decision 的开发者：在 Google AI Studio 中获取 API 密钥，在 Decisions API Playground 中测试提示词，并阅读 Decisions API 文档中的 Python、JavaScript 和 REST 指南。",
+            "现有 Gemini Decision 用户：将模型代码更新为 gemini-decision-2，并遵循迁移指南。",
+            "企业团队：通过 Google Cloud 上的 Gemini Decisions API，在 Gemini 企业版中试用公开预览版 Gemini Decision 2。",
+            "使用第三方框架的开发者：除了 google-genai SDK 外，Gemini Decision 2 还支持 OpenRouter、LangChain、Vercel、LiteLLM、Pydantic AI、Pipecat、LiveKit 和 OpenCode。"
+          ],
+          "kind": "list",
+          "ordered": false
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "Gemini Decision 2 在 Artificial Analysis 决策指数上的得分提高了 13 分，处于领先水平，原生支持文本、图像、音频、视频和 PDF。它比 Gemini Decision 1 更快，每百万输入 token 的价格仍为 0.10 美元。现已可在 Google AI Studio 和 Gemini 企业版中使用。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "今天，我们发布了最新的决策模型 Gemini Decision 2。它在 Artificial Analysis 决策指数上处于领先水平，提高了原生多模态任务和长上下文任务的准确率，运行速度也快于 Gemini Decision 1。即日起，你可以在 Google AI Studio 中通过 Gemini Decisions API 使用该模型，也可以在 Gemini 企业版中参加公开预览。价格不变，每百万输入 token 收费 0.10 美元，输出 token 免费。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "生成式模型逐词写出文本，而决策模型接收你的输入（文本、图像、音频、视频或 PDF）和预先设定的问题，一步就能直接返回各选项的概率分数。针对同一份输入，你可以在毫秒级时间内提出数百道是非题、选择题或按评分标准打分的问题。自上个月我们推出 Gemini Decisions API 以来，谷歌内部各团队和外部开发者已通过该 API 为超过 300 亿次决策打分。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "更快，也更准确",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "Gemini Decision 2 在 Artificial Analysis 决策指数上以 79 分并列第一。它还将 API 的端到端延迟降至 120 至 170 毫秒。在我们的各项评测中，提升最大的领域是多步推理、256K 长上下文评测、按标准评分、多语言理解和原生多模态任务。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "实际应用有哪些改进",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "以下五个领域的实际提升最为显著：",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "下面演示如何只调用一次 API，就针对同一段视频评估是非题（noul）、选择题（choice）和按标准评分的问题（score）：",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "from google import genai\r\n\r\n\r\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\r\n\r\n\r\nresult = client.decisions.create(\r\n    model=\"gemini-decision-2\",\r\n    input=[\r\n        {\r\n            \"type\": \"video\",\r\n            \"uri\": \"https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4\",\r\n            \"mime_type\": \"video/mp4\",\r\n            \"resolution\": \"low\",\r\n        },\r\n    ],\r\n    questions={\r\n        \"has_fire\": {\r\n            \"type\": \"noul\",\r\n            \"instructions\": \"Does the video show fire or flames?\",\r\n        },\r\n        \"format\": {\r\n            \"type\": \"choice\",\r\n            \"instructions\": \"Classify the video format.\",\r\n            \"criteria\": {\r\n                \"advertisement\": \"Product ad or commercial.\",\r\n                \"tutorial\": \"How-to guide or walkthrough.\",\r\n                \"news\": \"News report or interview.\",\r\n            },\r\n        },\r\n        \"action_intensity\": {\r\n            \"type\": \"score\",\r\n            \"instructions\": \"Rate the visual action intensity of the clip.\",\r\n            \"criteria\": [\r\n                \"Calm scene with minimal motion.\",\r\n                \"Moderate movement or cuts.\",\r\n                \"Fast-paced action with dramatic effects.\",\r\n            ],\r\n        },\r\n    },\r\n)\r\n\r\n\r\nprint(\"has_fire:\", round(result.answers[\"has_fire\"].noul, 2))\r\nprint(\"format:\", result.answers[\"format\"].choice)\r\nintensity = result.answers[\"action_intensity\"]\r\nprint(f\"intensity={intensity.score:.2f} confidence={intensity.confidence:.2f}\")",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "看看 Gemini Decision 2 的实际表现：",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "审核 100 份 PDF 合同",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "演示审核 100 份 PDF 合同的 MP4 视频。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "Gemini Decision 2 在不到 1 秒内扫描了 100 份 PDF 协议，标出 97 份已签署、3 份未签署的合同，并逐一打开有问题的文件，高亮显示缺少供应商签名的位置。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "来电分流",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "演示来电分流的 MP4 视频。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "来电分流工具使用 Gemini Decision 2，只需一次前向计算就能将客服来电音频分为账单、信息技术、配送和销售四类，完成转接，无须先单独将语音转成文字。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "高速公路红色汽车计数器",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "演示红色汽车计数器的 MP4 视频。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "Gemini Decision 2 并行执行 10 项是非判断，在视频中寻找红色汽车。它在 9.7 秒内为 2,330 次决策打分，数出了驶过的全部 10 辆红色汽车（10/10）。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "多模态决策分流",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "演示多模态决策分流的 MP4 视频。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "Gemini Decision 2 评估四种多模态场景，并行处理是非题、四选一问题和按评分标准进行的检查，据此触发后续工具调用。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "谷歌各团队如何使用 Gemini Decision 2 开发应用",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "谷歌各团队正将 Gemini Decision 2 用于大规模生产系统，取代定制分类器和较慢的生成式模型检查：",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "早期用户如何使用 Gemini Decision 2",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "在我们的抢先体验计划中，已有团队通过 Google AI Studio 中的 Gemini API 和 Gemini 企业版，将 Gemini Decision 2 用于生产流程：",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "今天就开始开发",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        },
+        {
+          "text": "Gemini Decision 2 每百万输入 token 收费 0.10 美元，输出 token 免费。Google AI Studio 另提供用于原型开发的免费档。无论你评估多少个问题，每次请求中的共享输入只计费一次，不收取输出 token 费用，也不会产生随推理 token 用量变化的费用。",
+          "sources": [
+            {
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+              "locator": "ties for the top spot"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+        "locator": "ties for the top spot",
+        "lastText": "enCode, alongside the google-genai SDKs.",
+        "sourceDigest": "632ab3d29bcd38d7bfb884437100afc7b31859548b853be075f59faee07b467d",
+        "publishedDigest": "b9411510a2090dab556f9757bd6095e46014676ab61fe8126b4011866a62f946"
+      },
+      "originalBodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 is frontier on the Artificial Analysis Decision Index, up 13 points, with native text, image, audio, video, and PDF support. It’s faster than Gemini Decision 1, at the same $0.10 per 1M input tokens. Available now in Google AI Studio and Gemini for business."
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/09950a6d0670a6d0db47f915.webp",
+            "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup.width-2200.format-webp.webp",
+            "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+            "sourceLocator": "正文第1图",
+            "caption": "蓝色背景上写着“Gemini Decision 2”。",
+            "alt": "蓝色背景上写着“Gemini Decision 2”。",
+            "credit": "Google DeepMind（原发布页配图）",
+            "width": 2200,
+            "height": 1236,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "蓝色背景上写着“Gemini Decision 2”。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "text": "Today, we're releasing Gemini Decision 2, our latest decision model. It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1. You can access it today through the "
+            },
+            {
+              "children": [
+                {
+                  "text": "Gemini Decisions API"
+                }
+              ],
+              "tag": "a",
+              "url": "https://aistudio.google.com/docs/decisions-api"
+            },
+            {
+              "text": " in "
+            },
+            {
+              "children": [
+                {
+                  "text": "Google AI Studio"
+                }
+              ],
+              "tag": "a",
+              "url": "https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2"
+            },
+            {
+              "text": " and in public preview in "
+            },
+            {
+              "children": [
+                {
+                  "text": "Gemini for business"
+                }
+              ],
+              "tag": "a",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+            },
+            {
+              "text": ", at the same price of $0.10 per 1M input tokens with $0 output tokens."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Gemini Decisions API",
+              "url": "https://aistudio.google.com/docs/decisions-api"
+            },
+            {
+              "text": "Google AI Studio",
+              "url": "https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2"
+            },
+            {
+              "text": "Gemini for business",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+            }
+          ],
+          "text": "Today, we're releasing Gemini Decision 2, our latest decision model. It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1. You can access it today through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business, at the same price of $0.10 per 1M input tokens with $0 output tokens."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Unlike generative models that write out text word by word, a decision model takes your input (text, images, audio, video, or PDFs) along with fixed questions and directly returns probability scores for each option in one step. You can ask hundreds of yes/no, multiple-choice, or rubric-scoring questions against one shared input in milliseconds. Since we launched the Gemini Decisions API last month, teams across Google and external developers have scored more than 30 billion decisions through the API."
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Faster and more accurate"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It also lowers end-to-end API latency to 120-170 ms. Across our evaluations, it displays the largest gains on multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding, and native multimodal tasks."
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/e1750febd31876fc8bb2773f.webp",
+            "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__table__light_.width-2000.format-webp.webp",
+            "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+            "sourceLocator": "正文第2图",
+            "caption": "Gemini Decision 2 与其他模型的基准测试对照表。除另有说明外，分数均为准确率。",
+            "alt": "Gemini Decision 2 与其他模型的基准测试对照表。除另有说明外，分数均为准确率。",
+            "credit": "Google DeepMind（原发布页配图）",
+            "width": 2000,
+            "height": 1125,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+            "rightsLocator": "正文第2图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "Gemini Decision 2 与其他模型的基准测试对照表。除另有说明外，分数均为准确率。"
+            }
+          }
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "What improves in practice"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Five areas see the biggest practical jump:"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Long-context document and transcript evaluation:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Better reasoning lets you run dozens of compliance and rubric checks over contracts, PDFs, and multi-turn agent histories with up to 256K tokens in a single request."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Long-context document and transcript evaluation: Better reasoning lets you run dozens of compliance and rubric checks over contracts, PDFs, and multi-turn agent histories with up to 256K tokens in a single request."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Image and video judgment:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Stronger visual grounding and video understanding allow agents to verify screen state before clicking and score video frames directly."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Image and video judgment: Stronger visual grounding and video understanding allow agents to verify screen state before clicking and score video frames directly."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Complex, knowledge-intensive tasks:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Higher scores on benchmarks like AA-Omniscience-Decision and MMLU-Pro enable fast grading of technical content and routing complex queries."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Complex, knowledge-intensive tasks: Higher scores on benchmarks like AA-Omniscience-Decision and MMLU-Pro enable fast grading of technical content and routing complex queries."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Agentic routing and tool selection:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Better tool-use judgment lets agents decide when to call a tool, route a query to a faster Gemini model, or escalate to deeper reasoning."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Agentic routing and tool selection: Better tool-use judgment lets agents decide when to call a tool, route a query to a faster Gemini model, or escalate to deeper reasoning."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "In-context ranking and retrieval:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Stronger ranking accuracy enables search and RAG pipelines to rerank candidate documents or products in a single request."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "In-context ranking and retrieval: Stronger ranking accuracy enables search and RAG pipelines to rerank candidate documents or products in a single request."
+                }
+              ]
+            }
+          ],
+          "items": [
+            "Long-context document and transcript evaluation: Better reasoning lets you run dozens of compliance and rubric checks over contracts, PDFs, and multi-turn agent histories with up to 256K tokens in a single request.",
+            "Image and video judgment: Stronger visual grounding and video understanding allow agents to verify screen state before clicking and score video frames directly.",
+            "Complex, knowledge-intensive tasks: Higher scores on benchmarks like AA-Omniscience-Decision and MMLU-Pro enable fast grading of technical content and routing complex queries.",
+            "Agentic routing and tool selection: Better tool-use judgment lets agents decide when to call a tool, route a query to a faster Gemini model, or escalate to deeper reasoning.",
+            "In-context ranking and retrieval: Stronger ranking accuracy enables search and RAG pipelines to rerank candidate documents or products in a single request."
+          ],
+          "kind": "list",
+          "ordered": true
+        },
+        {
+          "kind": "paragraph",
+          "text": "Here is how to evaluate a video across yes/no (noul), multiple-choice (choice), and rubric-scoring (score) questions in one API call:"
+        },
+        {
+          "kind": "code",
+          "text": "from google import genai\r\n\r\n\r\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\r\n\r\n\r\nresult = client.decisions.create(\r\n    model=\"gemini-decision-2\",\r\n    input=[\r\n        {\r\n            \"type\": \"video\",\r\n            \"uri\": \"https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4\",\r\n            \"mime_type\": \"video/mp4\",\r\n            \"resolution\": \"low\",\r\n        },\r\n    ],\r\n    questions={\r\n        \"has_fire\": {\r\n            \"type\": \"noul\",\r\n            \"instructions\": \"Does the video show fire or flames?\",\r\n        },\r\n        \"format\": {\r\n            \"type\": \"choice\",\r\n            \"instructions\": \"Classify the video format.\",\r\n            \"criteria\": {\r\n                \"advertisement\": \"Product ad or commercial.\",\r\n                \"tutorial\": \"How-to guide or walkthrough.\",\r\n                \"news\": \"News report or interview.\",\r\n            },\r\n        },\r\n        \"action_intensity\": {\r\n            \"type\": \"score\",\r\n            \"instructions\": \"Rate the visual action intensity of the clip.\",\r\n            \"criteria\": [\r\n                \"Calm scene with minimal motion.\",\r\n                \"Moderate movement or cuts.\",\r\n                \"Fast-paced action with dramatic effects.\",\r\n            ],\r\n        },\r\n    },\r\n)\r\n\r\n\r\nprint(\"has_fire:\", round(result.answers[\"has_fire\"].noul, 2))\r\nprint(\"format:\", result.answers[\"format\"].choice)\r\nintensity = result.answers[\"action_intensity\"]\r\nprint(f\"intensity={intensity.score:.2f} confidence={intensity.confidence:.2f}\")"
+        },
+        {
+          "kind": "paragraph",
+          "text": "See Gemini Decision 2 in action:"
+        },
+        {
+          "kind": "heading",
+          "level": 4,
+          "text": "100 PDF Contract Audit"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "text": "an MP4 showing 100 PDF Contract Audit",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/pdf-contracts-gd2-1080p60.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 scans 100 PDF agreements in under 1 second to flag 97 signed and 3 unsigned contracts drilling into each flagged file and highlighting missing vendor signatures."
+        },
+        {
+          "kind": "heading",
+          "level": 4,
+          "text": "Call Router"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "text": "an MP4 showing Call Router",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/call-router-gd2-1080p60_final.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Call Router classifies incoming customer support audio across Billing, IT, Shipping, and Sales in a single forward pass with Gemini Decision 2 routing handoffs without a separate speech-to-text step."
+        },
+        {
+          "kind": "heading",
+          "level": 4,
+          "text": "Highway Red Car Counter"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "text": "an MP4 showing red car counter",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/highway_red_car_fullframe_1080p30_endcard.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 evaluates 10 parallel yes/no checks looking for red cars in a video scoring 2,330 decisions in 9.7 seconds to count 10/10 passing red cars."
+        },
+        {
+          "kind": "heading",
+          "level": 4,
+          "text": "Multimodal Decision Triage"
+        },
+        {
+          "embed": false,
+          "kind": "video",
+          "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "text": "an MP4 showing Multimodal Decision Triage",
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/gemini_decision_2_live_1080p30_endcard.mp4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gemini Decision 2 evaluates four multimodal scenarios running yes/no, 4-option choices and rubric checks in parallel to trigger downstream tool calls."
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "How teams at Google are building with Gemini Decision 2"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Teams across Google are adopting Gemini Decision 2 to replace custom classifiers and slower generative checks across large-scale production systems:"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Content quality for YouTube recommendations:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " YouTube uses the Decisions API to evaluate content quality signals at scale for its recommendation system. Calibrated probabilities give YouTube faster, more accurate quality signals than generative calls."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Content quality for YouTube recommendations: YouTube uses the Decisions API to evaluate content quality signals at scale for its recommendation system. Calibrated probabilities give YouTube faster, more accurate quality signals than generative calls."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Selecting better offers in Shopping:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " The Google Shopping retrieval team uses the Decisions API to prefer reliable, competitively priced offers over listings with high shipping fees or higher total prices. It turns a long instruction with more than 10 quality preferences into one decision: Is this offer good for buyers?"
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Selecting better offers in Shopping: The Google Shopping retrieval team uses the Decisions API to prefer reliable, competitively priced offers over listings with high shipping fees or higher total prices. It turns a long instruction with more than 10 quality preferences into one decision: Is this offer good for buyers?"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "Content quality for YouTube recommendations: YouTube uses the Decisions API to evaluate content quality signals at scale for its recommendation system. Calibrated probabilities give YouTube faster, more accurate quality signals than generative calls.",
+            "Selecting better offers in Shopping: The Google Shopping retrieval team uses the Decisions API to prefer reliable, competitively priced offers over listings with high shipping fees or higher total prices. It turns a long instruction with more than 10 quality preferences into one decision: Is this offer good for buyers?"
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "How early adopters are using Gemini Decision 2"
+        },
+        {
+          "inline": [
+            {
+              "text": "Across our Early Access Program on "
+            },
+            {
+              "children": [
+                {
+                  "text": "Google AI Studio"
+                }
+              ],
+              "tag": "a",
+              "url": "https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2"
+            },
+            {
+              "text": " via Gemini API and "
+            },
+            {
+              "children": [
+                {
+                  "text": "Gemini for business"
+                }
+              ],
+              "tag": "a",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+            },
+            {
+              "text": ", teams are already using Gemini Decision 2 on production workflows:"
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Google AI Studio",
+              "url": "https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2"
+            },
+            {
+              "text": "Gemini for business",
+              "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+            }
+          ],
+          "text": "Across our Early Access Program on Google AI Studio via Gemini API and Gemini for business, teams are already using Gemini Decision 2 on production workflows:"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Sorting through long, mixed documents:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Teams run parallel policy and triage checks at once across chat threads, emails, smartphone photos, and multi-page PDFs. More reliable confidence scores clear obvious non-matches automatically and cut manual follow-up reviews."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Sorting through long, mixed documents: Teams run parallel policy and triage checks at once across chat threads, emails, smartphone photos, and multi-page PDFs. More reliable confidence scores clear obvious non-matches automatically and cut manual follow-up reviews."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Reviewing audio calls:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Operations teams score customer calls directly from audio recordings. They get quality checks, compliance flags, and call routing in one step, without running a separate speech-to-text system first."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Reviewing audio calls: Operations teams score customer calls directly from audio recordings. They get quality checks, compliance flags, and call routing in one step, without running a separate speech-to-text system first."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Visual checks and severity grading:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Engineering teams inspect images and video to grade issue severity and cut false alarms."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "text": "Visual checks and severity grading: Engineering teams inspect images and video to grade issue severity and cut false alarms."
+                }
+              ]
+            }
+          ],
+          "items": [
+            "Sorting through long, mixed documents: Teams run parallel policy and triage checks at once across chat threads, emails, smartphone photos, and multi-page PDFs. More reliable confidence scores clear obvious non-matches automatically and cut manual follow-up reviews.",
+            "Reviewing audio calls: Operations teams score customer calls directly from audio recordings. They get quality checks, compliance flags, and call routing in one step, without running a separate speech-to-text system first.",
+            "Visual checks and severity grading: Engineering teams inspect images and video to grade issue severity and cut false alarms."
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Start building today"
+        },
+        {
+          "inline": [
+            {
+              "text": "Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output tokens, with a no-cost tier in "
+            },
+            {
+              "children": [
+                {
+                  "text": "Google AI Studio"
+                }
+              ],
+              "tag": "a",
+              "url": "https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2"
+            },
+            {
+              "text": " for prototyping. Your shared input is billed once per request regardless of how many questions you evaluate, with no output-token charges or variable thinking-token bills."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Google AI Studio",
+              "url": "https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2"
+            }
+          ],
+          "text": "Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output tokens, with a no-cost tier in Google AI Studio for prototyping. Your shared input is billed once per request regardless of how many questions you evaluate, with no output-token charges or variable thinking-token bills."
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "New to Gemini Decision"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": ": Grab an API key in "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "Google AI Studio"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://aistudio.google.com/api-keys"
+                    },
+                    {
+                      "text": ", test your prompts in the "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "Decisions API Playground"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground?fullscreenApplet=true"
+                    },
+                    {
+                      "text": ", and read the Python, JavaScript, and REST guides in the "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "Decisions API documentation"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://aistudio.google.com/docs/decisions-api"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Google AI Studio",
+                      "url": "https://aistudio.google.com/api-keys"
+                    },
+                    {
+                      "text": "Decisions API Playground",
+                      "url": "https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground?fullscreenApplet=true"
+                    },
+                    {
+                      "text": "Decisions API documentation",
+                      "url": "https://aistudio.google.com/docs/decisions-api"
+                    }
+                  ],
+                  "text": "New to Gemini Decision: Grab an API key in Google AI Studio, test your prompts in the Decisions API Playground, and read the Python, JavaScript, and REST guides in the Decisions API documentation."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Existing Gemini Decision users:"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": " Update your model code to gemini-decision-2 and follow the "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "migration guide"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://aistudio.google.com/docs/decisions-api#calibration-migration"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "migration guide",
+                      "url": "https://aistudio.google.com/docs/decisions-api#calibration-migration"
+                    }
+                  ],
+                  "text": "Existing Gemini Decision users: Update your model code to gemini-decision-2 and follow the migration guide."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Enterprise teams"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": ": Try Gemini Decision 2 in public preview in "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "Gemini for business"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+                    },
+                    {
+                      "text": " via the Gemini Decisions API on Google Cloud."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "Gemini for business",
+                      "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+                    }
+                  ],
+                  "text": "Enterprise teams: Try Gemini Decision 2 in public preview in Gemini for business via the Gemini Decisions API on Google Cloud."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "inline": [
+                    {
+                      "children": [
+                        {
+                          "text": "Developers using third-party frameworks"
+                        }
+                      ],
+                      "tag": "b"
+                    },
+                    {
+                      "text": ": Gemini Decision 2 works with "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "OpenRouter"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://openrouter.ai/google/gemini-decision-2"
+                    },
+                    {
+                      "text": ", "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "LangChain"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://docs.langchain.com/oss/python/integrations/providers/google"
+                    },
+                    {
+                      "text": ", "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "Vercel"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://ai-sdk.dev/providers/ai-sdk-providers/google"
+                    },
+                    {
+                      "text": ", "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "LiteLLM"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://docs.litellm.ai/docs/providers/gemini"
+                    },
+                    {
+                      "text": ", "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "Pydantic AI"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://pydantic.dev/docs/ai/models/google/"
+                    },
+                    {
+                      "text": ", "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "Pipecat"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://docs.pipecat.ai/api-reference/server/classifiers/google"
+                    },
+                    {
+                      "text": ", "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "LiveKit"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://docs.livekit.io/agents/integrations/google/"
+                    },
+                    {
+                      "text": ", and "
+                    },
+                    {
+                      "children": [
+                        {
+                          "text": "OpenCode"
+                        }
+                      ],
+                      "tag": "a",
+                      "url": "https://opencode.ai/"
+                    },
+                    {
+                      "text": ", alongside the google-genai SDKs."
+                    }
+                  ],
+                  "kind": "paragraph",
+                  "links": [
+                    {
+                      "text": "OpenRouter",
+                      "url": "https://openrouter.ai/google/gemini-decision-2"
+                    },
+                    {
+                      "text": "LangChain",
+                      "url": "https://docs.langchain.com/oss/python/integrations/providers/google"
+                    },
+                    {
+                      "text": "Vercel",
+                      "url": "https://ai-sdk.dev/providers/ai-sdk-providers/google"
+                    },
+                    {
+                      "text": "LiteLLM",
+                      "url": "https://docs.litellm.ai/docs/providers/gemini"
+                    },
+                    {
+                      "text": "Pydantic AI",
+                      "url": "https://pydantic.dev/docs/ai/models/google/"
+                    },
+                    {
+                      "text": "Pipecat",
+                      "url": "https://docs.pipecat.ai/api-reference/server/classifiers/google"
+                    },
+                    {
+                      "text": "LiveKit",
+                      "url": "https://docs.livekit.io/agents/integrations/google/"
+                    },
+                    {
+                      "text": "OpenCode",
+                      "url": "https://opencode.ai/"
+                    }
+                  ],
+                  "text": "Developers using third-party frameworks: Gemini Decision 2 works with OpenRouter, LangChain, Vercel, LiteLLM, Pydantic AI, Pipecat, LiveKit, and OpenCode, alongside the google-genai SDKs."
+                }
+              ]
+            }
+          ],
+          "items": [
+            "New to Gemini Decision: Grab an API key in Google AI Studio, test your prompts in the Decisions API Playground, and read the Python, JavaScript, and REST guides in the Decisions API documentation.",
+            "Existing Gemini Decision users: Update your model code to gemini-decision-2 and follow the migration guide.",
+            "Enterprise teams: Try Gemini Decision 2 in public preview in Gemini for business via the Gemini Decisions API on Google Cloud.",
+            "Developers using third-party frameworks: Gemini Decision 2 works with OpenRouter, LangChain, Vercel, LiteLLM, Pydantic AI, Pipecat, LiveKit, and OpenCode, alongside the google-genai SDKs."
+          ],
+          "kind": "list",
+          "ordered": false
+        }
+      ],
+      "translationByline": "小噜编译（Astra 核译）",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/09950a6d0670a6d0db47f915.webp",
+        "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup.width-2200.format-webp.webp",
+        "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+        "sourceLocator": "正文第1图",
+        "caption": "蓝色背景上写着“Gemini Decision 2”。",
+        "alt": "蓝色背景上写着“Gemini Decision 2”。",
+        "credit": "Google DeepMind（原发布页配图）",
+        "width": 2200,
+        "height": 1236,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "蓝色背景上写着“Gemini Decision 2”。"
+        }
+      }
     }
   }
 }
