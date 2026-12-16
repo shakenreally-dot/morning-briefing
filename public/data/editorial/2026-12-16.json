@@ -1,0 +1,874 @@
+{
+  "id": "2026-12-16",
+  "date": "2026-12-16",
+  "preview": false,
+  "since": "2026-12-15T00:00:00+08:00",
+  "cutoff": "2026-12-16T10:03:46.294359+08:00",
+  "publish": "2026-12-16T10:03:46.294359+08:00",
+  "issueNumber": "第 020 期",
+  "storyCount": 10,
+  "events": [
+    {
+      "id": "c5aed2515ead2fc7",
+      "eventId": "c5aed2515ead2fc7",
+      "title": "谷歌分析6000万次AI交互，工作用途向更多职业扩散",
+      "summary": "人均使用AI最多的一组职业占全球劳动力的10%，其工作相关AI对话占比从4月的69%降至63%。研究涵盖151国，观察的是谷歌产品内的使用分布，并非岗位替代率。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "A2",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-15T22:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "原始 ATLAS 2.0 样本覆盖151国，给出多个时点的职业使用分布；不与另一份科研调查混计。"
+      },
+      "authority": {
+        "label": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+        "keyword": "63%, down from 69%",
+        "publishedAt": "2026-12-15T22:00:00+08:00"
+      },
+      "primarySourceUrl": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "sources": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+          "keyword": "63%, down from 69%",
+          "publishedAt": "2026-12-15T22:00:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/aec3aa37cda50cdb63521950.webp",
+        "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero-chart-1-square.width-2000.format-webp.webp",
+        "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+        "sourceLocator": "正文第2图",
+        "caption": "不同职业的AI使用情况",
+        "alt": "不同职业的AI使用情况",
+        "credit": "Google ATLAS 2.0 原文图表",
+        "width": 1200,
+        "height": 1200,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+        "rightsLocator": "正文第2图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "不同职业的AI使用情况"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T22:00:00+08:00",
+        "reason": "原始 ATLAS 2.0 样本覆盖151国，给出多个时点的职业使用分布；不与另一份科研调查混计。",
+        "score": 95
+      },
+      "importance": 5,
+      "score": 4.75,
+      "frontPageRank": 1
+    },
+    {
+      "id": "d45b7e372b6c2dbe",
+      "eventId": "d45b7e372b6c2dbe",
+      "title": "Anthropic 经济指数改为月更，Claude 使用扩展到更多任务",
+      "summary": "新序列统计至2026年10月。最常见1%的任务所占对话份额从两年前约32%降至26%；抽样和分类方法调整后，历史趋势应在新序列内部比较。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-15T08:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "月更与基线重置有实质变化，平台统计覆盖至10月；12月15日精选中核准的数据发布版，非专题分析。"
+      },
+      "authority": {
+        "label": "Anthropic",
+        "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+        "keyword": "fresh baseline / most common 1%",
+        "publishedAt": "2026-12-15T08:00:00+08:00"
+      },
+      "primarySourceUrl": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+          "keyword": "fresh baseline / most common 1%",
+          "publishedAt": "2026-12-15T08:00:00+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/ltgqsp0wdbym7xv16crdk44ml",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/a07d0b55b4c7383faff66233.webp",
+        "imageUrl": "https://assets.claude.com/130d3a3af7f0f96dc1424a78ab673ef9b5601a29.png?w=2560&q=70&fm=webp&fit=max",
+        "sourceUrl": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+        "sourceLocator": "正文第1图",
+        "caption": "Claude 的使用正在向最常见的 1% 任务之外扩散。2024 年 10 月至 2026 年 10 月，从最常见的 1% 任务到最不常见的 90% 任务，各组任务在对话中的占比。",
+        "alt": "Claude 的使用正在向最常见的 1% 任务之外扩散。2024 年 10 月至 2026 年 10 月，从最常见的 1% 任务到最不常见的 90% 任务，各组任务在对话中的占比。",
+        "credit": "Anthropic 经济学团队",
+        "width": 1878,
+        "height": 1191,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "Claude 的使用正在向最常见的 1% 任务之外扩散。2024 年 10 月至 2026 年 10 月，从最常见的 1% 任务到最不常见的 90% 任务，各组任务在对话中的占比。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T08:00:00+08:00",
+        "reason": "月更与基线重置有实质变化，平台统计覆盖至10月；12月15日精选中核准的数据发布版，非专题分析。",
+        "score": 93
+      },
+      "importance": 4,
+      "score": 4.65,
+      "frontPageRank": 2
+    },
+    {
+      "id": "3681d10be0013ba1",
+      "eventId": "3681d10be0013ba1",
+      "title": "谷歌等调查科研人员：使用AI者自报平均每周省8小时",
+      "summary": "研究团队调查了全球1600多名在职科学家。约半数受访者称，核验AI输出会用去所省时间的四分之一以上；节省工时不等于研究成果同比例增加。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-15T23:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "MIT FutureTech 合作的独立科研调查。与 ATLAS 2.0 非同一报告；自报工时不代表产出。"
+      },
+      "authority": {
+        "label": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+        "keyword": "an average of 8 hours a week / verifying outputs",
+        "publishedAt": "2026-12-15T23:00:00+08:00"
+      },
+      "primarySourceUrl": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "sources": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+          "keyword": "an average of 8 hours a week / verifying outputs",
+          "publishedAt": "2026-12-15T23:00:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/c8a7eed2026def8ad803b44b.webp",
+        "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/AI_use_in_scientific_work__2784x.width-2000.format-webp.webp",
+        "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+        "sourceLocator": "正文第2图",
+        "caption": "以每周工作40小时计，科研人员使用AI节省的时间及其再分配",
+        "alt": "以每周工作40小时计，科研人员使用AI节省的时间及其再分配",
+        "credit": "Google 原文图表",
+        "width": 2000,
+        "height": 1125,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+        "rightsLocator": "正文第2图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "以每周工作40小时计，科研人员使用AI节省的时间及其再分配"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T23:00:00+08:00",
+        "reason": "MIT FutureTech 合作的独立科研调查。与 ATLAS 2.0 非同一报告；自报工时不代表产出。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 3
+    },
+    {
+      "id": "5c5b842902f260e8",
+      "eventId": "5c5b842902f260e8",
+      "title": "美股三大指数收跌，标普500十一大板块全部下挫",
+      "summary": "道指跌1.62%，标普500和纳指分别跌1.30%和0.87%。能源、材料板块各跌2.41%和2.21%，跌幅最小的房地产板块也回落0.14%。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-16T06:36:29+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "12月15日纽约收盘，补足行情栏没有的板块广度和领跌分布；不是仅重复股指数值。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/fortune/20261216/ecc39ceaccec45a8b94a86766c274d0b/c.html",
+        "keyword": "十一大板块全线下跌",
+        "publishedAt": "2026-12-16T06:36:29+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261216/ecc39ceaccec45a8b94a86766c274d0b/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/fortune/20261216/ecc39ceaccec45a8b94a86766c274d0b/c.html",
+          "keyword": "十一大板块全线下跌",
+          "publishedAt": "2026-12-16T06:36:29+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-16T06:36:29+08:00",
+        "reason": "12月15日纽约收盘，补足行情栏没有的板块广度和领跌分布；不是仅重复股指数值。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 4
+    },
+    {
+      "id": "8be797b336916784",
+      "eventId": "8be797b336916784",
+      "title": "Claude Science 并入网页版和桌面端，独立应用分批停用",
+      "summary": "Pro、Max、Ultra 和 Team 的独立应用可用至12月16日，企业版至明年1月8日。项目保存在原电脑或服务器上，不会被自动迁移，停用也不会删除原有工作。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-15T08:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "发布方宣布正式迁移日程和本地项目处理条件，改善使用可得性，非新版模型推出。"
+      },
+      "authority": {
+        "label": "Anthropic",
+        "url": "https://claude.com/blog/claude-science-easier-to-use-and-share",
+        "keyword": "standalone Claude Science app / not in your Claude account",
+        "publishedAt": "2026-12-15T08:00:00+08:00"
+      },
+      "primarySourceUrl": "https://claude.com/blog/claude-science-easier-to-use-and-share",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://claude.com/blog/claude-science-easier-to-use-and-share",
+          "keyword": "standalone Claude Science app / not in your Claude account",
+          "publishedAt": "2026-12-15T08:00:00+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/my59g573l92nnt148lublmykn",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T08:00:00+08:00",
+        "reason": "发布方宣布正式迁移日程和本地项目处理条件，改善使用可得性，非新版模型推出。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 5
+    },
+    {
+      "id": "0ded43d7358d47c0",
+      "eventId": "0ded43d7358d47c0",
+      "title": "央行开展535亿元隔夜逆回购，操作利率1.25%",
+      "summary": "12月16日，一级交易商投标535亿元，全部中标。央行按固定利率、数量招标操作，公告金额是当日操作量，不是扣除到期量后的净投放。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-16T09:20:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "当日正式交易公告，操作量和利率可核有实质时点，不把净投放与操作量混算。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121608502130845/index.html",
+        "keyword": "全额满足了一级交易商需求",
+        "publishedAt": "2026-12-16T09:20:30+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121608502130845/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121608502130845/index.html",
+          "keyword": "全额满足了一级交易商需求",
+          "publishedAt": "2026-12-16T09:20:30+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T09:20:30+08:00",
+        "reason": "当日正式交易公告，操作量和利率可核有实质时点，不把净投放与操作量混算。",
+        "score": 83
+      },
+      "importance": 4,
+      "score": 4.15,
+      "frontPageRank": 6
+    },
+    {
+      "id": "224be797ada68f9e",
+      "eventId": "224be797ada68f9e",
+      "title": "央行发布2025年普惠金融调查，城乡居民购买投资理财产品比例上升",
+      "summary": "央行结合问卷调查和指标填报，观察金融服务的使用、可得性和质量。公募基金产品种类增加，个人养老金产品供给力度加大，网页未披露理财购买比例升幅。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-15T18:00:02+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "新增发布独立的普惠金融年度指标报告，使用完整官方网页新闻及附件入口，不把公告冒充报告PDF全文。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121514500148849/index.html",
+        "keyword": "城乡居民购买投资理财产品的比例上升",
+        "publishedAt": "2026-12-15T18:00:02+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121514500148849/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121514500148849/index.html",
+          "keyword": "城乡居民购买投资理财产品的比例上升",
+          "publishedAt": "2026-12-15T18:00:02+08:00"
+        },
+        {
+          "label": "中国人民银行报告附件",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121514500148849/2026121514462297620.pdf",
+          "keyword": "中国普惠金融指标体系分析报告（2025年）"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-15T18:00:02+08:00",
+        "reason": "新增发布独立的普惠金融年度指标报告，使用完整官方网页新闻及附件入口，不把公告冒充报告PDF全文。",
+        "score": 83
+      },
+      "importance": 4,
+      "score": 4.15,
+      "frontPageRank": 7
+    },
+    {
+      "id": "520da783f1f02bbd",
+      "eventId": "520da783f1f02bbd",
+      "title": "Tuesday Labs 展示家用机器人 Voxel，计划明年在员工家中测试",
+      "summary": "记者在旧金山看到的是遥控演示，Voxel 还不能自主收拾房间。公司给出的价格为2万美元，计划2028年交付，尚无家庭场景成功率数据。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-16T04:28:45+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "记者实地看到的产品是遥控演示，可据此区分实机、自动化能力和商业交付计划。"
+      },
+      "authority": {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+        "keyword": "teleoperated robot / employee homes",
+        "publishedAt": "2026-12-16T04:28:45+08:00"
+      },
+      "primarySourceUrl": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+          "keyword": "teleoperated robot / employee homes",
+          "publishedAt": "2026-12-16T04:28:45+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/062b01b9c4cbe45bb0d5011e.webp",
+        "imageUrl": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_2429-rotated-e1797361385625.jpg?w=668",
+        "sourceUrl": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+        "sourceLocator": "正文第1图",
+        "caption": "Tuesday Labs 首席执行官 Ros Shinkle 与她的机器人 Voxel",
+        "alt": "Tuesday Labs 首席执行官 Ros Shinkle 与她的机器人 Voxel",
+        "credit": "Tim Fernholz / TechCrunch",
+        "width": 668,
+        "height": 679,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 1,
+          "placement": "small",
+          "reason": "Tuesday Labs 首席执行官 Ros Shinkle 与她的机器人 Voxel"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T04:28:45+08:00",
+        "reason": "记者实地看到的产品是遥控演示，可据此区分实机、自动化能力和商业交付计划。",
+        "score": 81
+      },
+      "importance": 4,
+      "score": 4.05,
+      "frontPageRank": 8
+    },
+    {
+      "id": "5eee2ab9e8e72045",
+      "eventId": "5eee2ab9e8e72045",
+      "title": "12月16日人民币对美元中间价报6.7061",
+      "summary": "中国外汇交易中心同时公布，1欧元对人民币7.2133元，100日元对人民币4.1445元。这些是银行间外汇市场中间价，不是银行面向客户的实际兑换价。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-16T09:25:02+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "采用央行原始公告，与新华网同日汇价稿合并；仅作12月16日晨间新事实。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026121609024646457/index.html",
+        "keyword": "100日元对人民币4.1445元",
+        "publishedAt": "2026-12-16T09:25:02+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026121609024646457/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026121609024646457/index.html",
+          "keyword": "100日元对人民币4.1445元",
+          "publishedAt": "2026-12-16T09:25:02+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 2,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T09:25:02+08:00",
+        "reason": "采用央行原始公告，与新华网同日汇价稿合并；仅作12月16日晨间新事实。",
+        "score": 78
+      },
+      "importance": 4,
+      "score": 3.9,
+      "frontPageRank": 9
+    },
+    {
+      "id": "996e5d577045b68c",
+      "eventId": "996e5d577045b68c",
+      "title": "云南观鸟游升温，百花岭住宿餐饮等收入近1500万元",
+      "summary": "百花岭鸟塘观鸟门票年销售额为77万元，住宿、餐饮、研学等关联产业提供了200多个就业岗位。盈江的旺季则集中在10月至次年6月，雨季民宿仍有空置。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-16T08:18:18+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "12月15日发稿的产业实地数据，区分两个县域样本和本地季节性，不推断全国。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/fortune/20261216/636207e6431549b0a5a7e88f432922cb/c.html",
+        "keyword": "鸟塘观鸟门票年销售额77万元",
+        "publishedAt": "2026-12-16T08:18:18+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261216/636207e6431549b0a5a7e88f432922cb/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/fortune/20261216/636207e6431549b0a5a7e88f432922cb/c.html",
+          "keyword": "鸟塘观鸟门票年销售额77万元",
+          "publishedAt": "2026-12-16T08:18:18+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/b202415f8d65835132f11b4d.jpg",
+        "imageUrl": "https://www.news.cn/fortune/20261216/636207e6431549b0a5a7e88f432922cb/20261216636207e6431549b0a5a7e88f432922cb_21a77c8038da44bfa33a2b925f899041.JPG",
+        "sourceUrl": "https://www.news.cn/fortune/20261216/636207e6431549b0a5a7e88f432922cb/c.html",
+        "sourceLocator": "正文第1图",
+        "caption": "2026年2月6日，“犀鸟巡护队”队员在云南省盈江县太平镇石梯村巡护期间记录犀鸟活动信息。",
+        "alt": "2026年2月6日，“犀鸟巡护队”队员在云南省盈江县太平镇石梯村巡护期间记录犀鸟活动信息。",
+        "credit": "新华社记者高咏薇 摄",
+        "width": 768,
+        "height": 1024,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/fortune/20261216/636207e6431549b0a5a7e88f432922cb/c.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 1,
+          "placement": "small",
+          "reason": "2026年2月6日，“犀鸟巡护队”队员在云南省盈江县太平镇石梯村巡护期间记录犀鸟活动信息。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-15",
+        "sourcePublished": "2026-12-16T08:18:18+08:00",
+        "reason": "12月15日发稿的产业实地数据，区分两个县域样本和本地季节性，不推断全国。",
+        "score": 72
+      },
+      "importance": 3,
+      "score": 3.6,
+      "frontPageRank": 10
+    }
+  ],
+  "sources": [
+    {
+      "count": 22,
+      "generatedAt": "2026-12-16T00:00:00.484Z",
+      "id": "aihot-daily"
+    },
+    {
+      "count": 5,
+      "id": "pbc",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "nbs",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "csrc",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "fed",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "ecb",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "sec",
+      "reason": "URLError",
+      "status": "采集失败"
+    },
+    {
+      "count": 4,
+      "id": "cnbc-markets",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "wsj-markets",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "ft-markets",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "sina-finance",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "openai",
+      "status": "正常"
+    },
+    {
+      "count": 2,
+      "id": "anthropic",
+      "status": "正常"
+    },
+    {
+      "count": 4,
+      "id": "google-ai",
+      "status": "正常"
+    },
+    {
+      "count": 3,
+      "id": "deepmind",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "nvidia",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "techcrunch-ai",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "cnbc-tech",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "mfa",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "ithome",
+      "status": "正常"
+    },
+    {
+      "count": 20,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 3,
+      "id": "finance/"
+    },
+    {
+      "count": 13,
+      "id": "tech/"
+    },
+    {
+      "count": 18,
+      "id": "politics/"
+    },
+    {
+      "count": 38,
+      "id": "xinhua-home"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121608502130845/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026121609024646457/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261216/ecc39ceaccec45a8b94a86766c274d0b/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121514500148849/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://claude.com/blog/claude-science-easier-to-use-and-share"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261216/636207e6431549b0a5a7e88f432922cb/c.html"
+    }
+  ],
+  "frontPageIds": [
+    "c5aed2515ead2fc7",
+    "d45b7e372b6c2dbe",
+    "3681d10be0013ba1",
+    "5c5b842902f260e8",
+    "8be797b336916784",
+    "0ded43d7358d47c0",
+    "224be797ada68f9e",
+    "520da783f1f02bbd",
+    "5eee2ab9e8e72045",
+    "996e5d577045b68c"
+  ]
+}
