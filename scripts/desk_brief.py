@@ -111,3 +111,78 @@ def brief(packet, lines, start=0, failed_start=0):
                (' · 日报条目 ' + row['dailyItem'] if row.get('dailyItem') else '')
                for row,line in zip(rows[start:],lines[start:]))
     return '\n'.join(out)
+
+
+def account_for_candidates(packet, edition, decisions):
+    """Reconcile ALL rows, including carried ones. A missing decision is never a rejection."""
+    from hashlib import sha256
+    rows = {r['id']:r for r in packet['candidates']}
+    if (packet.get('mode')!='daily' or len(rows)!=len(packet['candidates'])
+            or any(not re.fullmatch('[a-f0-9]{16}',k) for k in rows)):
+        raise ValueError('只核对合刊短名单，每项须有唯一稿件编号')
+    if decisions.get('batch')!=digest(packet) or not isinstance(decisions.get('outcomes'),list):
+        raise ValueError('核稿记录与本批不符，按最新模板复核，勿套用旧记录')
+    if edition and (edition.get('date')!=packet['date'] or edition.get('preview')):
+        raise ValueError('须对照同日正刊')
+    front = set(edition.get('frontPageIds',[]))
+    issued = {sha256(s['authority']['url'].encode()).hexdigest()[:16] for s in edition.get('events',[])
+              if s.get('id') in front and s.get('authority',{}).get('url')}
+    status = {k:('已刊','') for k in rows if k in issued}
+    seen = set()
+    for item in decisions['outcomes']:
+        if not isinstance(item,list) or len(item)!=3 or not all(isinstance(f,str) and f.strip() for f in item):
+            raise ValueError('每项填写编号、决定和具体依据或同题编号')
+        key,kind,reason = item
+        if key in seen or key not in rows or kind not in ('同题','剔除','待补'):
+            raise ValueError('编号重复、非本批稿件或决定不符')
+        seen.add(key)
+        if key not in issued:
+            status[key] = kind,reason
+    for key,(kind,ref) in status.items():
+        if kind=='同题' and (ref==key or ref not in issued and
+                         (ref not in rows or status.get(ref,('',))[0]=='同题')):
+            raise ValueError('同题须直指已刊或本批代表稿，不能自指或串联')
+    counts = dict.fromkeys(['已刊','同题','剔除','待补','未判'],0)
+    todo = []
+    for key,row in rows.items():
+        kind,reason = status.get(key,('未判',''))
+        counts[kind]+=1
+        if kind in ('未判','待补'):
+            ref = row.get('dailyItem') or ''
+            if not re.fullmatch('[A-Za-z0-9_-]{1,80}', ref):
+                ref = ''
+            todo.append(dict(id=key,status=kind,reason=reason,dailyItem=ref,
+                             illustrated=bool(row.get('pictures') or row.get('preview'))))
+    return dict(date=packet['date'],cutoff=packet['cutoff'],batch=decisions['batch'],total=len(rows),counts=counts,
+                unread=packet['unread'],failed=len(packet['failed']),
+                openPictures=sum(t['status']=='未判' and t['illustrated'] for t in todo),todo=todo)
+
+
+def reconcile(folder, data):
+    """Private, offline review accounting. Does not publish, grade or request a source."""
+    import json
+    from datetime import date
+    from workbench_features import atomic_json
+    packet = json.loads((folder/'batch.json').read_bytes())
+    day = date.fromisoformat(packet['date']).isoformat()
+    issue = data/'issues'/(day+'.json')
+    edition = json.loads(issue.read_bytes()) if issue.exists() else {}
+    empty = dict(batch=digest(packet),outcomes=[])
+    atomic_json(folder/'outcomes-template.json',empty,mode=0o600)
+    path = folder/'outcomes.json'
+    result = account_for_candidates(packet,edition,json.loads(path.read_bytes()) if path.exists() else empty)
+    atomic_json(folder/'open-review.json',result,mode=0o600)
+    return result
+
+
+if __name__ == '__main__':
+    from argparse import ArgumentParser
+    from pathlib import Path
+    from workbench_features import DATA
+    cli = ArgumentParser(description='离线清点正刊与本批全部审稿记录')
+    cli.add_argument('folder',type=Path)
+    result = reconcile(cli.parse_args().folder,DATA)
+    print({k:v for k,v in result.items() if k not in ('todo','batch')})
+    if result['counts']['未判']:
+        print('尚有未判稿件，按 open-review.json 补齐。本命令不影响已核稿独立发布。')
+        raise SystemExit(2)

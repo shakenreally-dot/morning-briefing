@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 import re
 
 from edition_quality import image_file, image_type
+from newsroom_network import held_source
 from source_articles import fetch
 from workbench_features import ROOT
 
@@ -16,7 +17,7 @@ PICTURES = ROOT/'logs/newsroom/images'
 # These publishers are part of the existing newsroom. Additional domains require
 # an editor's source check. Never automatically follow arbitrary reader content.
 IMAGE_HOSTS = (
-    'img.ithome.com', 'pbs.twimg.com', 'www.news.cn', 'news.cn', 'www.gov.cn',
+    'img.ithome.com', 'www.news.cn', 'news.cn', 'www.gov.cn',
     'static.pib.gov.in', 'techcrunch.com', 'the-decoder.com', 'www.danshapiro.com',
     'danshapiro.com', 'dam.mediacorp.sg', 'images.unsplash.com', 'assets.claude.com', 'openrouter.ai',
 )
@@ -66,6 +67,8 @@ def store_bytes(path: Path, data: bytes):
 
 def payload(url, *, trusted=False):
     target = urlsplit(url)
+    if held_source(url):
+        raise ValueError('受限媒体，本轮不取件')
     if (target.scheme != 'https' or not target.hostname or target.port not in (None,443)
             or target.username is not None or not target.path.strip('/')):
         raise ValueError('需要可核对的 HTTPS 图片原址')
@@ -90,6 +93,25 @@ def photos(obj):
     elif isinstance(obj,list):
         for child in obj:
             yield from photos(child)
+
+
+def held_media(obj):
+    """A newly collected article with a held asset stays pending in its entirety."""
+    if isinstance(obj,list):
+        return any(held_media(row) for row in obj)
+    if not isinstance(obj,dict):
+        return False
+    if obj.get('kind') in ('video','image','audio') or isinstance(obj.get('photo'),dict):
+        for row in (obj,obj.get('photo')):
+            if not isinstance(row,dict):
+                continue
+            for field in ('url','src','imageUrl','poster','posterUrl','thumbnailUrl'):
+                try:
+                    if isinstance(row.get(field),str) and held_source(row[field]):
+                        return True
+                except ValueError:
+                    return True
+    return any(held_media(v) for v in obj.values() if isinstance(v,(dict,list)))
 
 
 def separate_credit(blocks, *, document=None):

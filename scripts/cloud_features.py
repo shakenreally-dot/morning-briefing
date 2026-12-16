@@ -12,7 +12,7 @@ from check_publication import PublicationFeatureCache
 from event_topics import item_id, linked_story, aihot_reports
 from source_articles import (archive_load, archive_save, cached, extract, source_author,
                              translate, rich_slots, is_foreign)
-from cloud_media import localize, photos, separate_credit
+from cloud_media import held_media, localize, photos, separate_credit
 from desk_reads import ArticleReads
 from edition_quality import visible_text, digest, incomplete_body
 from feature_review import finish, has_changes, stage, store_images
@@ -723,6 +723,9 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
             continue
         if not detail or state.get('failures') or detail.get('detailUrl') != url:
             detail = {}
+        if held_media(detail):
+            pending.append([key,url,'受限媒体，本轮不取件'])
+            continue
         try:
             body = reviewed_translation(attributed_details(detail),pages)
         except (ValueError, KeyError, TypeError) as exc:
@@ -861,16 +864,18 @@ def repair_queue(snapshot, pending, incomplete, held):
     return sorted(jobs,key=lambda r:r['rank'] is None)
 
 
-def release(code, *, medium=(), high=(), hold_all=False, apply=False, labels=()):
+def release(code, *, medium=(), high=(), hold_all=False, apply=False, labels=(), timeline_only=False):
     path = DESK / 'features.json'
     folder = ROOT/'logs/featured'
     previous, original = read_json(path), archive_load()
     snapshot,archive,files,receipt = finish(
         folder,code,datetime.now(timezone.utc),previous,original,DATA.parent,
-        medium=medium,high=high,hold_all=hold_all,labels=labels)
+        medium=medium,high=high,hold_all=hold_all,labels=labels,timeline_only=timeline_only)
     if apply and receipt['reviewCount']:
         verified = read_json(folder/'decision.json',{})
-        if (verified.get('batch')!=code or verified.get('requestedEffort')!=receipt['requestedEffort']
+        if (verified.get('batch')!=code or bool(verified.get('timelineOnly'))!=timeline_only
+                or verified.get('timelineAdded')!=receipt.get('timelineAdded')
+                or verified.get('requestedEffort')!=receipt['requestedEffort']
                 or verified.get('declined')!=receipt['declined']
                 or verified.get('translatedLabels')!=receipt['translatedLabels']):
             raise ValueError('请先用同批次和相同核稿序号预检，再加 --apply 写入')
@@ -941,6 +946,13 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
         atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
         raise ValueError(receipt['error'])
     if incomplete or failures or not selection['selected']:
+        if incomplete and not failures and selection['selected'] and set(incomplete)<=set(selection['ranked']):
+            code,count = stage(ROOT/'logs/featured',snapshot,previous,archive,original,receipt)
+            if receipt.get('timelineReady'):
+                receipt.update(batch=code,reviewCount=count)
+                atomic_json(ROOT/'logs/featured-review.json',receipt,mode=0o600)
+                raise ValueError(f'十榜缺稿，保留原榜。仅可按 brief 核准全新时间轴稿，'
+                                 f'用 featured --batch {code} --timeline-only 指定通过的序号')
         atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
         raise ValueError('正文或原图不全，保留上期快照，按 logs/featured-review.json 补采')
     code,count = stage(ROOT/'logs/featured',snapshot,previous,archive,original,receipt)

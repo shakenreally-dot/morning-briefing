@@ -9,9 +9,10 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
 
-# Dot declined these publisher documentation hosts on 2026-12-15. Do not request
-# them through a catalog, a story link, a retry or a redirect. No alternate host.
-HELD_HOSTS = frozenset({'api-docs.deepseek.com', 'platform.minimax.io'})
+# Dot declined two documentation sources and later a request for X media.
+# Avoid outbound requests to those sources, including redirects and retries.
+HELD_HOSTS = frozenset({'api-docs.deepseek.com', 'platform.minimax.io',
+                        'twimg.com', 'twitter.com', 'x.com'})
 
 
 def held_source(url):

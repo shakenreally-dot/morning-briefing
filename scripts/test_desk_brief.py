@@ -1,7 +1,12 @@
 """The first pass must be inexpensive and leave all editorial decisions to Dot."""
 import unittest
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
 
-from desk_brief import brief, compare, distinct, enough, text_key
+from desk_brief import account_for_candidates, brief, compare, distinct, enough, reconcile, text_key
+from edition_quality import digest
 
 
 def row(number,title,body=None,pictures=0):
@@ -9,6 +14,41 @@ def row(number,title,body=None,pictures=0):
 
 
 class DeskBriefTest(unittest.TestCase):
+    def test_accounting_exposes_open_pictures_and_never_credits_unaudited_candidates(self):
+        link = 'https://example.org/story'
+        published = sha256(link.encode()).hexdigest()[:16]
+        day = '2026-12-16'
+        old = dict(date=day,frontPageIds=['lead'],events=[dict(id='lead',authority=dict(url=link))])
+        all_rows = [dict(row(1,'头条'),id=published),dict(row(2,'有文内图',pictures=3),dailyItem='real_id'),
+                    dict(row(3,'备选题图'),preview=True),row(4,'同题转载'),row(5,'退稿'),row(6,'待核')]
+        batch = dict(date=day,cutoff=day+'T10:00:00+08:00',mode='daily',candidates=all_rows,
+                     unread=3,failed=[dict(error='refused')])
+        decisions = dict(batch=digest(batch),outcomes=[[all_rows[3]['id'],'同题',published],
+            [all_rows[4]['id'],'剔除','无新事实'],[all_rows[5]['id'],'待补','待核第二张图的原始出处']])
+        result = account_for_candidates(batch,old,decisions)
+        self.assertEqual(result['counts'],dict(已刊=1,同题=1,剔除=1,待补=1,未判=2))
+        self.assertEqual(result['openPictures'],2)
+        self.assertEqual(result['todo'][0]['dailyItem'],'real_id')
+        self.assertEqual(result['total'],sum(result['counts'].values()))
+        with TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            (folder/'issues').mkdir()
+            (folder/'issues'/f'{day}.json').write_text(json.dumps(old))
+            (folder/'batch.json').write_text(json.dumps(batch))
+            self.assertEqual(reconcile(folder,folder)['counts']['未判'],5)
+            record=folder/'outcomes.json'
+            record.write_text(json.dumps(decisions))
+            self.assertEqual(reconcile(folder,folder),result)
+            self.assertEqual(json.loads(record.read_bytes()),decisions)
+            self.assertEqual((folder/'open-review.json').stat().st_mode & 0o077,0)
+        for outcomes in [decisions['outcomes']*2,[[all_rows[1]['id'],'同题',all_rows[1]['id']]],
+                         [[all_rows[2]['id'],'同题',all_rows[3]['id']],decisions['outcomes'][0]],
+                         [[all_rows[2]['id'],'剔除','']],[[all_rows[2]['id'],'已刊','自报']]]:
+            with self.subTest(outcomes=outcomes),self.assertRaises(ValueError):
+                account_for_candidates(batch,old,dict(decisions,outcomes=outcomes))
+        with self.assertRaisesRegex(ValueError,'本批'):
+            account_for_candidates(dict(batch,unread=0),old,decisions)
+
     def test_duplicates_do_not_fill_the_early_stop_or_photo_target(self):
         rows = [row(n, f'独立发布第{n}项',pictures=int(n<5)) for n in range(21)]
         self.assertFalse(enough(rows))
