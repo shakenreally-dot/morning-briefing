@@ -14,14 +14,14 @@ import re
 from cloud_desk import WORK, key, current_features, featured_document
 from cloud_media import payload, photos, archived_picture
 from daily_reading import write_json, good_url
-from edition_quality import check_edition_payload, digest, visible_text, verify_article, image_file
+from edition_quality import MIN_STORIES, check_edition_payload, digest, visible_text, verify_article, image_file
 from editorial_archive import check_edition, rank_reviewed_edition
 from editor_proof import write_proof
 from event_topics import article_id
 from news_desk import front_page_ids
 from news_photos import source_photo
 from source_articles import archive_load, archive_save
-from workbench_features import DATA, read_json, BEIJING, url_key
+from workbench_features import DATA, read_json, BEIJING, moment, url_key
 
 
 def from_packet(edition, packet):
@@ -156,13 +156,17 @@ def prepare(entry, doc, day, prior, public):
 
 def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
     day = date.fromisoformat(decisions['date']).isoformat()
-    if decisions.get('fromFeatured') is True:
+    modes = ('fromFeatured','fromDaily')
+    if any(k in decisions and not isinstance(decisions[k],bool) for k in modes) or all(
+            decisions.get(k) for k in modes):
+        raise ValueError('补刊来源不明确')
+    if any(decisions.get(k) for k in modes):
         if decisions.get('amend') is not True:
-            raise ValueError('精选补刊不可覆盖当期原有稿件')
-        work = work/'reuse'
+            raise ValueError('补刊不可覆盖当期原有稿件')
+        work = work/('items' if decisions.get('fromDaily') else 'reuse')
     folder = work/day/'daily'
     batch = read_json(folder/'batch.json')
-    if bool((batch or {}).get('fromFeatured')) != bool(decisions.get('fromFeatured')):
+    if any(bool((batch or {}).get(k)) != bool(decisions.get(k)) for k in modes):
         raise ValueError('补刊批次不一致')
     if (not batch or batch['date'] != day or not any(s.get('id')=='aihot-daily' and s.get('generatedAt')
                                                      for s in batch['sources'])):
@@ -178,8 +182,12 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
     if day < max(dates):
         raise ValueError('只允许编订当期或更新刊期')
     old = read_json(data/'issues'/f'{day}.json',{}) or {}
-    if batch.get('fromFeatured') and not old.get('events'):
+    if any(batch.get(k) for k in modes) and not old.get('events'):
         raise ValueError('没有可补充的既有晨报')
+    if batch.get('fromDaily') and (day not in dates or old.get('preview') or old.get('date')!=day
+            or len(set(old.get('frontPageIds',[]))) < MIN_STORIES or not moment(old.get('cutoff'))
+            or moment(batch['cutoff']) != moment(old['cutoff']) or moment(batch.get('since')) != moment(old.get('since'))):
+        raise ValueError('日报补稿须保留正刊的刊期和原始窗口')
     prior = {s['id']:s for s in old.get('events',[])}
     if old and datetime.fromisoformat(batch['cutoff']) < datetime.fromisoformat(old['cutoff']):
         raise ValueError('不可用较早的候选批次覆盖已发布版本')
@@ -239,6 +247,16 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
         if item['id'] not in valid_ids or not re.fullmatch('[a-f0-9]{16}',item['id']):
             raise ValueError('非本轮候选')
         doc = read_json(folder/'sources'/(item['id']+'.json'))
+        if batch.get('fromDaily') or batch.get('fromFeatured'):
+            if (item.get('replace') or item['id'] in prior or
+                    any(url_key(doc['url'])==url_key(r['authority']['url']) for r in prior.values())):
+                raise ValueError('补刊只可新增稿件')
+        if batch.get('fromDaily'):
+            public_id = next(r.get('dailyItem') for r in batch['candidates'] if r['id']==item['id'])
+            if (not public_id or doc.get('source_id')!='aihot-daily'
+                    or doc.get('detailUrl')!='https://aihot.news/items/'+public_id
+                    or (batch.get('dailyItems') or {}).get(public_id) != doc['url']):
+                raise ValueError('日报条目号或发布方链接已变化，须重新采集')
         if doc.get('verifiedFeature') or batch.get('fromFeatured'):
             if approved is None:
                 approved = current_features(date.fromisoformat(day),data)
@@ -249,8 +267,6 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
                     or any(actual.get(k)!=doc.get(k) for k in
                            ('sourcePage','byline','source','upstreamTranslation'))):
                 raise ValueError('精选稿的正文、版本或署名已变化，请重新复核')
-            if batch.get('fromFeatured') and (item.get('replace') or item['id'] in prior):
-                raise ValueError('精选补刊只可新增稿件')
         if (key(doc['url']) != item['id'] or not doc.get('exact_time') or
                 not datetime.fromisoformat(batch['since']) <= datetime.fromisoformat(doc['published']) <= datetime.fromisoformat(batch['cutoff'])):
             raise ValueError('来源链接或发表时间与采集窗口不符')

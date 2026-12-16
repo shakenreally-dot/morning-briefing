@@ -25,6 +25,8 @@ def description(row, rank):
                + (' · 译审核对原文、口径和注释' if translated else ''))
     if pictures:
         summary += ' · '+ '、'.join(hosts) + ' / ' + ('、'.join(credits) or '查署名')
+    if row.get('byline'):
+        summary += ' · 稿件署名 ' + re.sub(r'\s+', ' ', str(row['byline']))[:96]
     clean = re.sub(r'\s+',' ',content)
     return (summary + f"\n{row['sourceUrl']}  {row.get('originalUrl','')}"
             + '\n首末定位 '+clean[:36]+' … '+clean[-36:])

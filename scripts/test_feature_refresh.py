@@ -11,6 +11,32 @@ from cloud_media import publisher_image
 
 
 class FeatureRefreshTests(TestCase):
+    def test_author_requires_identical_original_prose_and_never_changes_photo_credit(self):
+        url = 'https://www.ithome.com/1/010/234.htm'
+        channel = 'IT之家·人工智能'
+        original = 'IT之家 12 月 16 日消息，' + '今日公布了一项研究结果。'*15
+        html = ('<body><span id="author_baidu">作者：原作者</span><article><p>'
+                +original+'</p></article></body>').encode()
+        row = dict(title='新闻标题', originalUrl=url)
+        article = dict(originalUrl=url, bodyLanguage='zh', byline=channel, sourceName=channel,
+                       aihotPage={'byline':channel}, bodyBlocks=[
+                           dict(kind='paragraph',text=original.replace(' ','')),
+                           dict(kind='image', photo={'credit':'摄影者'})])
+        fetch = Mock(return_value=html)
+        result = cf.bind_ithome_author(article,row,fetch)
+        fetch.assert_called_once_with(url)
+        self.assertEqual(result['byline'],'原作者')
+        self.assertEqual(result['aihotPage'],{'byline':channel})
+        self.assertEqual(article['byline'],channel)
+        self.assertEqual(result['bodyBlocks'][1]['photo']['credit'],'摄影者')
+        for target in [dict(article, byline='其他署名'), dict(article,originalUrl=url+'?changed'),
+                       dict(article,translationByline='译者')]:
+            self.assertIs(cf.bind_ithome_author(target,row,fetch),target)
+        fetch.assert_called_once_with(url)
+        changed = html.replace(b'</p>',b' revision</p>')
+        self.assertIs(cf.bind_ithome_author(article,row,lambda _:changed),article)
+        self.assertIs(cf.bind_ithome_author(article,row,Mock(side_effect=ValueError())),article)
+
     def setUp(self):
         self.now = datetime.now(timezone.utc)
         self.page = 'https://aihot.news/items/'
