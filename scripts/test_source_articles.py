@@ -8,6 +8,35 @@ ORIGINAL = 'https://example.org/press/release'
 
 
 class SourceArticles(unittest.TestCase):
+    def test_google_lead_video_and_fallback_are_not_a_second_article_image(self):
+        base = 'https://storage.googleapis.com/gweb-uniblog-publish-prod/'
+        clip, poster = base+'original_videos/intro.mp4', base+'images/intro.webp'
+        url = 'https://blog.google/news/story/'
+        html = f'''<body><section class="uni-article-hero">
+          <div class="uni-article-hero__meta-wrapper"><p>{'Introductory text. '*9}</p></div>
+          <div class="uni-article-hero__media-slot">
+          <uni-video-player video-provider="self-hosted" video-url="{clip}"
+            poster-image-url="{poster}" aria-label="Music clip"></uni-video-player>
+          <img class="uni-article-hero__image" src="/fallback.png"></div></section>
+          <div class="article-container__content"><p>{'Original article text. '*12}</p>
+          <uni-youtube-player-article video-id="Abcdefg_123"></uni-youtube-player-article>
+          <uni-quote-media-carousel quote="Quoted material" author-name="Author"></uni-quote-media-carousel>
+          </div><p class="uni-footnotes__text" id="fn-1">Sample size.</p></body>'''
+        rows = extract(html.encode(), url)
+        self.assertEqual([r['kind'] for r in rows], ['paragraph','video','paragraph','video','quote','paragraph'])
+        self.assertEqual(rows[1], {'kind':'video','embed':False,'sourceUrl':url,'url':clip,
+                                   'poster':poster,'text':'Music clip'})
+        self.assertEqual(rows[-1]['id'], 'fn-1')
+        self.assertEqual(rows[3]['url'], 'https://www.youtube.com/embed/Abcdefg_123')
+        without = html.replace('uni-video-player','span')
+        self.assertEqual(extract(without.encode(),url)[1]['photo']['src'], 'https://blog.google/fallback.png')
+        remote = html.replace(poster, 'https://example.org/unrelated.webp')
+        self.assertNotIn('poster', extract(remote.encode(), url)[1])
+        for other in ['http://example.org/a.mp4', base+'original_videos/../a.mp4',
+                      'https://storage.googleapis.com/unrelated/original_videos/lead.mp4', '']:
+            with self.assertRaisesRegex(ValueError,'题头视频'):
+                extract(html.replace(clip,other).encode(),url)
+
     def test_source_order_and_relative_media(self):
         raw = b'''<html><body><main><article><p>An original publication. This is an introduction
           to the source with sufficient text to establish the document scope.</p><figure>

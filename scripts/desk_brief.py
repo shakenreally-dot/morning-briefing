@@ -98,7 +98,7 @@ def brief(packet, lines, start=0, failed_start=0):
         out.append('本轮未入选 ' + '，'.join(f'{k} × {v}' for k,v in sorted(failures.items())))
     if packet.get('readStops'):
         out.append('本批暂停 ' + '，'.join(f'{k} ({v})' for k,v in sorted(packet['readStops'].items())))
-    if packet.get('mode') == 'daily' and not packet.get('fromFeatured'):
+    if packet.get('mode') == 'daily' and not packet.get('fromFeatured') and not packet.get('fromDaily'):
         if not daily.get('generatedAt'):
             out.append('当日 AIHOT 日报未核实，暂缓合刊。')
         if total < MIN_STORIES or illustrated < MIN_COVERS:
@@ -107,6 +107,7 @@ def brief(packet, lines, start=0, failed_start=0):
     for reason, a, b in compare(rows, start):
         out.append(f'{reason} · {a} / {b}')
     out.append('以下为来源资料。仅审新增稿，题图候选以 + 标记，★ 表示复用当日已核验精选。')
-    out.extend(('★ ' if row.get('reused') else '') + line
+    out.extend(('★ ' if row.get('reused') else '') + line +
+               (' · 日报条目 ' + row['dailyItem'] if row.get('dailyItem') else '')
                for row,line in zip(rows[start:],lines[start:]))
     return '\n'.join(out)

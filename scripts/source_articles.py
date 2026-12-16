@@ -22,6 +22,16 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / 'logs/article-sources'
 ARCHIVE = ROOT / 'data/source-articles.json.gz'
 PUBLISHER_PARSER_VERSION = 3
+GOOGLE_PUBLICATIONS = {'deepmind.google', 'blog.google'}
+
+
+class PublisherEvidenceError(ValueError):
+    """Do not fall back to a syndicated copy when a known part of the original is missing."""
+
+
+def publisher_version(url):
+    # Only these layouts changed. Don't invalidate unrelated verified readers.
+    return 4 if urlsplit(url or '').hostname in GOOGLE_PUBLICATIONS else PUBLISHER_PARSER_VERSION
 
 
 def fetch(url):
@@ -291,6 +301,30 @@ def source_author(raw):
     return ''
 
 
+def google_hero(nodes, url):
+    """The self-hosted lead clip sits outside article-container__content."""
+    def has(node, name):
+        return name in (node.attrs.get('class') or '').split()
+
+    players = [player for slot in nodes if has(slot, 'uni-article-hero__media-slot')
+               for player in slot.walk() if player.tag == 'uni-video-player']
+    if not players:
+        image = next((n for n in nodes if n.tag == 'img' and has(n, 'uni-article-hero__image')), None)
+        return list(blocks_for(image, url)) if image else []
+    player = players[0]
+    prefix = r'https://storage\.googleapis\.com/gweb-uniblog-publish-prod/'
+    src = asset(player, 'video-url')
+    if (len(players) != 1 or asset(player, 'video-provider') != 'self-hosted' or
+            not re.fullmatch(prefix + r'original_videos/[\w.-]+\.mp4', src, re.I)):
+        raise PublisherEvidenceError('题头视频的来源或版本待核实')
+    block = dict(kind='video', url=src, sourceUrl=url, embed=False,
+                 text=plain(asset(player, 'aria-label', 'video-title')))
+    poster = asset(player, 'poster-image-url')
+    if re.fullmatch(prefix + r'images/[\w.-]+\.(?:webp|png|jpe?g)', poster, re.I):
+        block['poster'] = poster
+    return [block]
+
+
 def extract(raw, url):
     if raw.startswith(b'%PDF-'):
         from source_pdf import extract_pdf
@@ -372,11 +406,10 @@ def extract(raw, url):
         lead = next((n for n in nodes if matches(n,'ecl-page-header__description-container')), None)
         if lead:
             out = [*blocks_for(lead,url),*out]
-    if host in {'deepmind.google', 'blog.google'} and matches(scope,'article-container__content'):
+    if host in GOOGLE_PUBLICATIONS and matches(scope,'article-container__content'):
         standfirst = next((n for n in nodes if matches(n,'uni-article-hero__meta-wrapper')),None)
         deck = next((n for n in standfirst.walk() if n.tag == 'p' and len(plain(n.text()))>100),None) if standfirst else None
-        hero = next((n for n in nodes if n.tag == 'img' and matches(n, 'uni-article-hero__image')),None)
-        out = [*(blocks_for(deck,url) if deck else []),*(blocks_for(hero,url) if hero else []),*out]
+        out = [*(blocks_for(deck,url) if deck else []), *google_hero(nodes, url), *out]
         for note in nodes:
             if matches(note,'uni-footnotes__text') and plain(note.text()):
                 out.append({'kind':'paragraph','id':asset(note,'id'),'text':plain(note.text()),
@@ -750,7 +783,7 @@ def single_record(record, seed, rss, translator, *, online=False, reviewed=None)
                 result['originalBodyBlocks'] = blocks
             if detail.get('aihotPage'):
                 result['aihotPage'] = detail['aihotPage']
-            result['publisherParserVersion'] = PUBLISHER_PARSER_VERSION
+            result['publisherParserVersion'] = publisher_version(orig)
             return result
         except (OSError,ValueError,RuntimeError) as e:
             reason.append(f'出版方：{e}')
@@ -948,7 +981,7 @@ def main():
         if (old and not record.get('readerWithdrawn') and old.get('fullTextStatus')=='complete'
                 and old.get('originalUrl')==actual and actual not in reviewed
                 and old.get('sourceReaderVersion')==3
-                and old.get('publisherParserVersion',PUBLISHER_PARSER_VERSION)==PUBLISHER_PARSER_VERSION
+                and old.get('publisherParserVersion',PUBLISHER_PARSER_VERSION)==publisher_version(actual)
                 and old.get('readerSourceVersion')==record.get('readerSourceVersion')
                 and (not args.online or old.get('verifiedDate')==today)):
             return sid,{**old,**archive_metadata(record)}

@@ -13,6 +13,7 @@ from event_topics import item_id, linked_story, aihot_reports
 from source_articles import (archive_load, archive_save, cached, extract, source_author,
                              translate, rich_slots, is_foreign)
 from cloud_media import localize, photos, separate_credit
+from desk_reads import ArticleReads
 from edition_quality import visible_text, digest, incomplete_body
 from feature_review import finish, has_changes, stage, store_images
 from urllib.parse import urlsplit
@@ -242,12 +243,15 @@ def ready(record, article):
                  record['readerSourceVersion']==article.get('readerSourceVersion')))
 
 
-def publisher_copy(record):
+ITHOME_REPORT = re.compile(r'https://www\.ithome\.com/\d+/\d+/\d+\.htm')
+
+
+def publisher_copy(record, read=cached):
     url = record.get('originalUrl','')
-    if not re.fullmatch(r'https://www\.ithome\.com/\d+/\d+/\d+\.htm',url):
+    if not ITHOME_REPORT.fullmatch(url or ''):
         return {}
     try:
-        raw = cached(url)
+        raw = read(url)
         author = source_author(raw)
         blocks = extract(raw,url)
     except (OSError,ValueError):
@@ -255,7 +259,30 @@ def publisher_copy(record):
     if not author or not re.search(r'IT之家\s*\d+\s*月',visible_text(blocks)):
         return {}
     return dict(bodyBlocks=blocks,bodyLanguage='zh',sourceName='IT之家',byline=author,originalUrl=url,
-                licenseEvidenceUrl=url,licenseName='来源授权',licenseEvidenceLocator=record['title']+'，作者 '+author)
+                licenseEvidenceUrl=url,licenseName='来源授权',
+                licenseEvidenceLocator=(record.get('title') or 'IT之家原稿')+'，作者 '+author)
+
+
+def bind_ithome_author(body, record, read):
+    """Resolve a channel-only byline before the private review snapshot is signed."""
+    url = body.get('originalUrl') or ''
+    if (not ITHOME_REPORT.fullmatch(url)
+            or record.get('originalUrl') != url or body.get('bodyLanguage') not in ('zh', 'zh-CN')
+            or not body.get('aihotPage') or body.get('translationByline')
+            or not re.fullmatch(r'IT之家(?:[·・].+)?', body.get('byline') or '')):
+        return body
+    original = publisher_copy(record, read=read)
+    author = original.get('byline', '')
+    if not author or author.startswith('IT之家'):
+        return body
+
+    def text(blocks):
+        return re.sub(r'\s+', '', visible_text(blocks))
+    prose = text(body.get('bodyBlocks') or [])
+    if len(prose) < 100 or prose != text(original['bodyBlocks']):
+        return body
+    # Preserve the upstream channel, licensing evidence and all image credits.
+    return {**body, 'byline':author}
 
 
 def choose_primaries(snapshot, archive, preferred=None):
@@ -617,6 +644,7 @@ def supplement(*, pages=None, apply=False, limit=5):
 
 
 def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, extras=None):
+    publisher_reads = ArticleReads()
     index = {r['id']:r for r in snapshot['events']}
     reports = {r['articleId']:r for key in snapshot['sync']['ranked']
                for r in aihot_reports(index[key]['storyDetail'])}
@@ -704,7 +732,7 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
             continue
         if not body.get('bodyBlocks') or body.get('bodyLanguage') not in ('zh','zh-CN'):
             if not optional:
-                body = publisher_copy(record) or body
+                body = publisher_copy(record, read=publisher_reads.read) or body
         if not body:
             pending.append([key,url,'请核对公开文章页' if empty_page else '详情待复查'])
             continue
@@ -725,6 +753,7 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
             reason = '译稿待核对' if body.get('bodyBlocks') else '沿发布方补采正文'
             pending.append([key, url, reason])
             continue
+        body = bind_ithome_author(body, record, publisher_reads.read)
         body.update(fullTextStatus='complete', rightsReviewed=True)
         entry = {'id':key,'sourceUrl':url,'title':record.get('title') or body['aihotPage']['title'],
                  'publishedAt':record.get('publishedAt') or (body.get('aihotPage') or {}).get('publishedAt'),**body}

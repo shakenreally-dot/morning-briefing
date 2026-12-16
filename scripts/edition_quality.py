@@ -101,6 +101,9 @@ def verify_article(story, article, *, update=False):
         for src, zh in zip(original,blocks):
             if list(photos(src)) != list(photos(zh)):
                 raise ValueError(f'{sid} 译文没有保留对应段落的来源配图')
+            if src['kind'] in ('video', 'audio') and any(
+                    src.get(k) != zh.get(k) for k in ('url', 'sourceUrl', 'embed', 'poster')):
+                raise ValueError(f'{sid} 译文没有保留原始影音及其出处')
             if (len(re.findall('[a-zA-Z]+',src.get('text',''))) >= 9 and src['kind'] in ('paragraph','quote')
                     and not re.search(r'[\u3400-\u9fff]',zh.get('text',''))):
                 raise ValueError(f'{sid} 有整段英文尚未翻译')

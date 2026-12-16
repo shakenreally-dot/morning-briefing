@@ -63,6 +63,21 @@ class EditionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'译文'):
             check_edition_payload(self.issue,{**self.articles,sid:article},DATA.parent)
 
+    def test_translation_keeps_video_url_and_attribution(self):
+        sid = next(s for s in self.front if self.articles[s].get('originalBodyBlocks'))
+        article = copy.deepcopy(self.articles[sid])
+        story = next(s for s in self.issue['events'] if s['id'] == sid)
+        video = dict(kind='video',url='https://example.org/one.mp4',embed=False,sourceUrl=article['originalUrl'])
+        article['originalBodyBlocks'].insert(0, video)
+        article['bodyBlocks'].insert(0, {**video, 'text':'第一段演示'})
+        article['verification'].update(sourceDigest=digest(article['originalBodyBlocks']),
+                                       publishedDigest=digest(article['bodyBlocks']))
+        self.assertTrue(verify_article(story,article))
+        article['bodyBlocks'][0]['url'] = 'https://example.org/two.mp4'
+        article['verification']['publishedDigest'] = digest(article['bodyBlocks'])
+        with self.assertRaisesRegex(ValueError, '影音'):
+            verify_article(story,article)
+
     def test_duplicate_event_and_missing_images_stop_publication(self):
         issue = copy.deepcopy(self.issue)
         stories = {s['id']:s for s in issue['events']}
@@ -83,6 +98,36 @@ class EditionTests(unittest.TestCase):
 
 
 class HarvesterTests(unittest.TestCase):
+    def test_google_uses_original_instant_not_listing_date_or_last_modification(self):
+        url = 'https://deepmind.google/blog/decision/'
+        row = dict(url=url, title='Release', source='Google', published='2026-12-15T17:55:00+08:00')
+        html = '''<head><link rel="canonical" href="https://blog.google/decision/">
+          <meta property="article:published_time" content="2026-12-15">
+          <meta name="published_time" content="2026-12-15T21:00:00+00:00">
+          <script type="application/ld+json">{"@graph":[
+            {"@type":"NewsArticle","mainEntityOfPage":"https://blog.google/decision/",
+             "datePublished":"2026-12-15T21:00:00Z","dateModified":"2026-12-15T22:01:00Z"},
+            {"@type":"Article","url":"https://blog.google/other","datePublished":"2026-12-01T01:00:00Z"}
+          ]}</script></head>'''
+        raw = (html+'<body><article><p>'+('Original news text. '*20)+'</p></article></body>').encode()
+        source = cloud_desk.publisher_row(row.copy(),raw)
+        self.assertEqual(source['published'],'2026-12-16T05:00:00+08:00')
+        self.assertEqual(source['publicationEvidence']['listedAt'], row['published'])
+        self.assertEqual(set(source['publicationEvidence']['fields']), {'published_time','datePublished'})
+        source.update(digest=digest(source['blocks']))
+        self.assertIn('列表时间不同',cloud_desk.review_copy(source))
+        day_only = dict(url=url)
+        cloud_desk.google_publication_time(cloud_desk.markup(
+            b'<meta name="published_time" content="2026-12-15">'),day_only)
+        self.assertNotIn('published',day_only)
+        conflict = raw.replace(b'21:00:00Z', b'20:30:00Z')
+        upstream = dict(originalUrl=url, bodyLanguage='zh',translationByline='译者',
+                        bodyBlocks=[dict(kind='paragraph',text='简译')])
+        with patch.object(cloud_desk,'published_detail',return_value=upstream), \
+                self.assertRaisesRegex(ValueError, '时刻相互冲突'):
+            cloud_desk.candidate(dict(row,detailUrl='https://aihot.news/items/testentry'),
+                                 read=lambda _:conflict)
+
     def test_ignored_broken_items_never_replace_a_dated_aihot_source(self):
         from types import SimpleNamespace
         at = datetime(2026,12,14,10,tzinfo=BEIJING)

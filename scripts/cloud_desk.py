@@ -16,11 +16,12 @@ from aihot_daily_page import checked_issue
 from aihot_feed import ItemMarkup, published_detail, aihot_item_path
 from daily_pipeline import fetch_source
 from cloud_media import photos, archived_picture, separate_credit
-from edition_quality import digest, visible_text, incomplete_body
+from edition_quality import MIN_STORIES, digest, visible_text, incomplete_body
 from desk_reads import ArticleReads
 from desk_brief import brief, enough, text_key
 from review_media import private_text, review_copy
-from source_articles import cached, extract, source_author, archive_load
+from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
+                             source_author, archive_load)
 from workbench_features import (AihotCache, DATA, ROOT, BEIJING, atomic_json, read_json,
                                 moment, plain, url_key, hyperlink, maps)
 
@@ -93,6 +94,49 @@ def mix_sources(ai, groups):
     return interleave([ai, other[::3], other[1::3], other[2::3]])
 
 
+def google_publication_time(nodes, row):
+    """Resolve the publication instant on Google articles, never the update or feed clock."""
+    identities = {url_key(row['url'])}
+    for node in nodes:
+        if node.tag == 'link' and node.attrs.get('rel') == 'canonical':
+            link = node.attrs.get('href') or ''
+            if link.startswith('https://') and urlsplit(link).hostname in GOOGLE_PUBLICATIONS:
+                identities.add(url_key(link))
+
+    fields = []
+    for node in nodes:
+        if node.tag == 'meta':
+            key_ = node.attrs.get('property') or node.attrs.get('name')
+            if key_ in ('article:published_time', 'published_time'):
+                fields.append((key_, node.attrs.get('content')))
+        elif node.tag == 'script' and node.attrs.get('type') == 'application/ld+json':
+            try:
+                raw = json.loads(''.join(c for c in node.children if isinstance(c, str)))
+            except ValueError:
+                continue
+            group = raw.get('@graph', [raw]) if isinstance(raw, dict) else raw
+            for article in maps(group):
+                if article.get('@type') not in ('NewsArticle', 'Article', 'BlogPosting'):
+                    continue
+                main = article.get('mainEntityOfPage') or article.get('url')
+                if isinstance(main, dict):
+                    main = main.get('@id')
+                if isinstance(main, str) and url_key(main) in identities:
+                    fields.append(('datePublished', article.get('datePublished')))
+
+    values = [(key_, value, at) for key_, value in fields if (at := moment(value))]
+    if not values:
+        return
+    if len({at for _, _, at in values}) != 1:
+        raise PublisherEvidenceError('发布方的原始发表时刻相互冲突，须核对版本')
+    at = values[0][2]
+    evidence = {'fields': {key_: value for key_, value, _ in values}}
+    if moment(row.get('published')) not in (None, at):
+        evidence['listedAt'] = row['published']
+    row.update(published=at.astimezone(BEIJING).isoformat(), exact_time=True,
+               publicationEvidence=evidence)
+
+
 def publisher_row(row, raw):
     nodes = markup(raw)
     url = row['url']
@@ -116,6 +160,8 @@ def publisher_row(row, raw):
                       re.fullmatch(r'\d{4}-\d\d-\d\d \d\d:\d\d:\d\d', plain(n.text()))), '')
         if stamp:
             row.update(published=datetime.fromisoformat(stamp).replace(tzinfo=BEIJING).isoformat(), exact_time=True)
+    elif host in GOOGLE_PUBLICATIONS:
+        google_publication_time(nodes, row)
     elif at := moment(attrs.get('article:published_time')):
         row.update(published=at.astimezone(BEIJING).isoformat(), exact_time=True)
     return dict(row, byline=byline or '', preview=hyperlink(attrs.get('og:image')),
@@ -195,8 +241,12 @@ def featured_document(row, approved, archive, public=None):
     blocks = article_and_gallery(article)
     for photo in photos(blocks):
         archived_picture(photo,photo.get('imageUrl') or photo.get('url'),article['originalUrl'],public)
+    byline = page.get('byline') or article.get('byline') or article['sourceName']
+    if (urlsplit(article['originalUrl']).hostname == 'www.ithome.com'
+            and byline.startswith('IT之家') and article.get('byline')):
+        byline = article['byline']
     return dict(row,blocks=blocks,published=at.isoformat(),exact_time=True,source=article['sourceName'],
-                byline=page.get('byline') or article.get('byline') or article['sourceName'],
+                byline=byline,
                 sourcePage=detail,guide=article.get('guide'),reason=article.get('reason'),
                 upstreamTranslation=article.get('translationByline'),
                 verifiedFeature=dict(id=sid,version=card['readerSourceVersion']))
@@ -243,6 +293,8 @@ def candidate(source, archive=None, *, read=None):
                     doc = publisher_row(row, read(row['url']))
                     doc['translationCandidate'] = data['bodyBlocks']
                     return doc
+                except PublisherEvidenceError:
+                    raise
                 except (OSError,ValueError):
                     pass
             return {**row,'blocks':article_and_gallery(data),
@@ -301,23 +353,44 @@ def previous_urls(day, mode, data=DATA):
     return result
 
 
+def daily_selection(rows, item_ids):
+    """Resolve public handoff IDs against the dated issue, never an editor-supplied URL."""
+    picked = []
+    for item in item_ids:
+        expected = 'https://aihot.news/items/' + item
+        matches = [r for r in rows if r.get('detailUrl') == expected]
+        if len(matches) != 1:
+            raise ValueError(f'当日正式日报中未能唯一确认条目 {item}')
+        picked.append(matches[0])
+    return picked
+
+
 def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK, extend=False,
-            from_featured=False):
+            from_featured=False, daily_items=None):
     day = cutoff.date()
     since = datetime.combine(day if mode == 'intraday' else day - timedelta(days=1),time.min,BEIJING)
-    folder = (work/'reuse' if from_featured else work)/day.isoformat()/mode
+    targeted = daily_items is not None
+    if targeted and (from_featured or not daily_items or len(daily_items)>limit or
+                     any(not isinstance(i,str) or not re.fullmatch('[A-Za-z0-9_-]{1,80}', i) for i in daily_items)
+                     or len(set(daily_items)) != len(daily_items)):
+        raise ValueError('请在采集上限内逐一指定不同的 AIHOT 公开条目号')
+    folder = (work/'reuse' if from_featured else work/'items' if targeted else work)/day.isoformat()/mode
     prior = previous_urls(day,mode)
     approved = current_features(day) if mode=='daily' else {}
-    if from_featured:
+    if from_featured or targeted:
         if mode!='daily' or extend or extra is not None:
-            raise ValueError('仅支持为当天已发布的合刊增补精选')
+            raise ValueError('仅支持为当天已发布的合刊独立补稿')
         old = read_json(DATA/'issues'/(day.isoformat()+'.json'),{}) or {}
-        if not old.get('events') or not approved or old.get('date')!=day.isoformat():
+        if (not old.get('events') or old.get('preview') or (from_featured and not approved)
+                or old.get('date')!=day.isoformat()):
             raise ValueError('缺少同日精选或当期晨报，先核对正式版本')
+        if targeted and (moment(old.get('cutoff')) != cutoff or
+                         len(set(old.get('frontPageIds',[]))) < MIN_STORIES):
+            raise ValueError('按条目补稿须沿用已达标正刊的完整截点')
         prior.update(url_key(e['authority']['url']) for e in old['events'])
     prior_hash = digest(sorted(prior))
     carried = []
-    if from_featured:
+    if from_featured or targeted:
         from check_publication import PublicationFeatureCache
         cache = PublicationFeatureCache(work/'aihot.json')
         cache.retry_delays = (1,3)
@@ -327,6 +400,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 raise ValueError('当日 AIHOT 日报未能重新核实')
         finally:
             cache.save()
+        if targeted:
+            rows = daily_selection(rows, daily_items)
         audit = [state,*[row for row in old.get('sources',[]) if row.get('id')!='aihot-daily']]
     elif extend:
         batch = read_json(folder/'batch.json',{}) or {}
@@ -355,9 +430,17 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             continue
         included.setdefault(url_key(url),row)
     archive = archive_load() if any(s.get('detailUrl') for s in included.values()) else {}
-    reads = ArticleReads(batch.get('readStops') if extend else None)
+    stopped = {}
+    if targeted:
+        for root in (work,work/'reuse',work/'items'):
+            earlier = read_json(root/day.isoformat()/mode/'batch.json',{}) or {}
+            if earlier.get('date') == day.isoformat():
+                stopped.update(earlier.get('readStops') or {})
+    reads = ArticleReads(batch.get('readStops') if extend else stopped)
 
     def prepare(row):
+        ref = aihot_item_path(row.get('detailUrl'))
+        handoff = {'dailyItem':ref.rsplit('/',1)[-1]} if ref and row.get('source_id')=='aihot-daily' else {}
         try:
             doc = featured_document(row,approved,archive) if approved else None
             if not doc and from_featured:
@@ -380,16 +463,16 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             return dict(id=sid, title=doc['title'], source=doc['source'], time=doc['published'],
                         length=len(text), textKey=text_key(text), pictures=sum(1 for _ in photos(doc['blocks'])),
                         preview=bool(doc.get('preview')), lead=plain(text)[:116],
-                        reused=bool(doc.get('verifiedFeature')),channel=doc.get('source_id',''))
+                        reused=bool(doc.get('verifiedFeature')),channel=doc.get('source_id',''),**handoff)
         except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as err:
-            return {'url':row['url'],'error':str(err)[:120]}
+            return {'url':row['url'],'error':str(err)[:120],**handoff}
     results = list(carried)
     todo = list(included.values())
     budget = min(len(todo),limit-len(carried))
     with ThreadPoolExecutor(max_workers=6) as pool:
         for i in range(0,budget,14):
             results.extend(pool.map(prepare,todo[i:min(i+14,budget)]))
-            if (not extend and limit<=DEFAULT_LIMIT and enough(results)
+            if (not extend and not targeted and limit<=DEFAULT_LIMIT and enough(results)
                     and i+14 >= len(extra or [])):
                 break
     usable = [r for r in results if 'id' in r]
@@ -400,6 +483,9 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
               'remainingDigest':digest(remaining)}
     if from_featured:
         packet['fromFeatured'] = True
+    if targeted:
+        packet['fromDaily'] = True
+        packet['dailyItems'] = {i:r['url'] for i,r in zip(daily_items,rows)}
     if reads.stopped:
         packet['readStops'] = dict(sorted(reads.stopped.items()))
     atomic_json(folder/'remaining.json',dict(batch=digest(packet), prior=prior_hash, rows=remaining),mode=0o600)
@@ -424,7 +510,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
           f"跳过受限来源 {stats['skipped']} 次。")
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
           f"{packet['unread']} 条未读。{folder}/brief.txt")
-    if mode=='daily' and ((not from_featured and len(usable)<10) or not audit[0].get('generatedAt')):
+    if mode=='daily' and ((not from_featured and not targeted and len(usable)<MIN_STORIES)
+                          or not audit[0].get('generatedAt')):
         raise ValueError("候选不足或 AIHOT 日报未就绪，查看 batch.json 补采，保留上一版")
     return packet
 
@@ -463,6 +550,8 @@ def scaffold(folder, day, selected, *, inspect_media=False):
     review = {'date':day,'amend':False,'stories':stories}
     if batch.get('fromFeatured'):
         review.update(amend=True,fromFeatured=True)
+    if batch.get('fromDaily'):
+        review.update(amend=True,fromDaily=True)
     atomic_json(output,review,mode=0o600)
     return output
 
@@ -475,7 +564,8 @@ def main():
     cli.add_argument('--limit',type=int,default=DEFAULT_LIMIT)
     cli.add_argument('--extend',action='store_true',help='从本轮未读稿续采到 --limit，不重读前一批')
     cli.add_argument('--from-featured',action='store_true',help='用同日精选的已核全文及图片补刊，保留常规采集批次')
-    cli.add_argument('--ids',nargs='+',help='Shortlisted document IDs for the review template')
+    cli.add_argument('--from-daily',action='store_true',help='按同日正式日报条目号定向补稿，沿用正刊完整截点')
+    cli.add_argument('--ids',nargs='+',help='daily --from-daily 指定公开条目号，template 指定短名单稿件编号')
     cli.add_argument('--extra',type=Path,help='Reviewed source URLs and metadata as a JSON array')
     cli.add_argument('--pages',type=Path,help='Public AIHOT article HTML saved by the editor')
     cli.add_argument('--batch',help='本轮精选预检给出的批号，使用本地原件，不再联网')
@@ -488,6 +578,12 @@ def main():
     cli.add_argument('--watch-feed', action='store_true',help='Compare live hot and selected lists during the check')
     cli.add_argument('--prepare-media',action='store_true',help='在审稿模板生成时读取入选图像尺寸并缓存原图')
     args = cli.parse_args()
+    if args.from_daily and (args.mode not in ('daily','template') or args.from_featured or args.extra
+                            or args.extend or not args.ids or not args.cutoff or args.pages or args.apply
+                            or args.watch_feed or args.batch):
+        cli.error('--from-daily 仅供 daily 和 template 单独配合 --cutoff 与 --ids 使用')
+    if args.ids and args.mode!='template' and not args.from_daily:
+        cli.error('--ids 仅用于 template 或 daily --from-daily')
     if args.batch or args.medium or args.high or args.hold_all or args.translate_label:
         if (args.mode!='featured' or not args.batch or args.pages or args.extra or args.ids or
                 args.watch_feed or args.cutoff or args.extend or args.from_featured or args.prepare_media):
@@ -512,7 +608,11 @@ def main():
         if not args.ids:
             cli.error('请通过 --ids 指定短名单中的稿件编号')
         day = cutoff.date().isoformat()
-        root = WORK/'reuse' if args.from_featured else WORK
+        root = WORK/'reuse' if args.from_featured else WORK/'items' if args.from_daily else WORK
+        if args.from_daily:
+            batch = read_json(root/day/'daily/batch.json',{}) or {}
+            if not batch.get('fromDaily') or moment(batch.get('cutoff')) != cutoff:
+                cli.error('缺少对应截点的日报补稿采集批次')
         print(scaffold(root/day/'daily',day,args.ids,inspect_media=args.prepare_media))
     elif args.mode == 'featured':
         from cloud_features import sync
@@ -532,7 +632,7 @@ def main():
                 raise SystemExit(2)
     else:
         collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None,
-                extend=args.extend,from_featured=args.from_featured)
+                extend=args.extend,from_featured=args.from_featured,daily_items=args.ids if args.from_daily else None)
 
 
 if __name__ == '__main__':
