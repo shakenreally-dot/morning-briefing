@@ -6,7 +6,7 @@
   "cutoff": "2026-12-16T10:03:46.294359+08:00",
   "publish": "2026-12-16T10:03:46.294359+08:00",
   "issueNumber": "第 020 期",
-  "storyCount": 10,
+  "storyCount": 12,
   "events": [
     {
       "id": "c5aed2515ead2fc7",
@@ -172,6 +172,174 @@
       "frontPageRank": 2
     },
     {
+      "id": "5efddc4eda891ef0",
+      "eventId": "5efddc4eda891ef0",
+      "title": "谷歌发布 Gemini Decision 2，决策指数提高 13 分至并列第一",
+      "summary": "谷歌称，新模型在 Artificial Analysis 决策指数上得 79 分，端到端 API 延迟降至 120 至 170 毫秒。每百万输入 token 仍收 0.10 美元，输出免费；企业版目前为公开预览。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-16T05:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "与 Lyria 4 为不同产品发布，具体披露决策基准、延迟及使用与计费边界。"
+      },
+      "authority": {
+        "label": "Google DeepMind",
+        "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+        "keyword": "ties for the top spot",
+        "publishedAt": "2026-12-16T05:00:00+08:00"
+      },
+      "primarySourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "sources": [
+        {
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "keyword": "ties for the top spot",
+          "publishedAt": "2026-12-16T05:00:00+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/vbj99a725hztidz61bhr44jg9",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/09950a6d0670a6d0db47f915.webp",
+        "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup.width-2200.format-webp.webp",
+        "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+        "sourceLocator": "正文第1图",
+        "caption": "蓝色背景上写着“Gemini Decision 2”。",
+        "alt": "蓝色背景上写着“Gemini Decision 2”。",
+        "credit": "Google DeepMind（原发布页配图）",
+        "width": 2200,
+        "height": 1236,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "蓝色背景上写着“Gemini Decision 2”。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T05:00:00+08:00",
+        "reason": "与 Lyria 4 为不同产品发布，具体披露决策基准、延迟及使用与计费边界。",
+        "score": 89
+      },
+      "importance": 4,
+      "score": 4.45,
+      "frontPageRank": 3
+    },
+    {
+      "id": "b56d6877563cbbc3",
+      "eventId": "b56d6877563cbbc3",
+      "title": "谷歌发布 Lyria 4，可保留原录音、单独重做歌曲段落或分轨",
+      "summary": "Lyria 4 先规划带时间戳的歌曲结构，再围绕用户录音生成最长五分钟的音乐。Gemini 应用先向符合条件的 Ultra 订阅者开放预览，Gemini API 目前仅支持上传器乐录音。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-16T02:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "谷歌正式发布新音乐模型，支持保留原录音的局部编辑，并明确分产品开放和人声上传边界。"
+      },
+      "authority": {
+        "label": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "keyword": "change a single section or instrument",
+        "publishedAt": "2026-12-16T02:00:00+08:00"
+      },
+      "primarySourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "sources": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "keyword": "change a single section or instrument",
+          "publishedAt": "2026-12-16T02:00:00+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/ssgeznz3f2afa7a2dpstpjgmd",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-16",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/19149c65d9688f3f2e53112a.webp",
+        "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_song-plan.width-2000.format-webp.webp",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "sourceLocator": "正文第1图",
+        "caption": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。",
+        "alt": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。",
+        "credit": "Google（原发布页配图）",
+        "width": 2000,
+        "height": 1125,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "Lyria 4 为《Cool Right Down》（48 秒，每分钟 92 拍）制作的歌曲方案图：全曲配器提示旁列出带时间戳的第一段主歌、预副歌和副歌，各段配有声音提示和歌词。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T02:00:00+08:00",
+        "reason": "谷歌正式发布新音乐模型，支持保留原录音的局部编辑，并明确分产品开放和人声上传边界。",
+        "score": 89
+      },
+      "importance": 4,
+      "score": 4.45,
+      "frontPageRank": 4
+    },
+    {
       "id": "3681d10be0013ba1",
       "eventId": "3681d10be0013ba1",
       "title": "谷歌等调查科研人员：使用AI者自报平均每周省8小时",
@@ -248,7 +416,7 @@
       },
       "importance": 4,
       "score": 4.4,
-      "frontPageRank": 3
+      "frontPageRank": 5
     },
     {
       "id": "5c5b842902f260e8",
@@ -303,7 +471,7 @@
       },
       "importance": 4,
       "score": 4.4,
-      "frontPageRank": 4
+      "frontPageRank": 6
     },
     {
       "id": "8be797b336916784",
@@ -363,7 +531,7 @@
       },
       "importance": 4,
       "score": 4.2,
-      "frontPageRank": 5
+      "frontPageRank": 7
     },
     {
       "id": "0ded43d7358d47c0",
@@ -418,7 +586,7 @@
       },
       "importance": 4,
       "score": 4.15,
-      "frontPageRank": 6
+      "frontPageRank": 8
     },
     {
       "id": "224be797ada68f9e",
@@ -478,7 +646,7 @@
       },
       "importance": 4,
       "score": 4.15,
-      "frontPageRank": 7
+      "frontPageRank": 9
     },
     {
       "id": "520da783f1f02bbd",
@@ -557,7 +725,7 @@
       },
       "importance": 4,
       "score": 4.05,
-      "frontPageRank": 8
+      "frontPageRank": 10
     },
     {
       "id": "5eee2ab9e8e72045",
@@ -612,7 +780,7 @@
       },
       "importance": 4,
       "score": 3.9,
-      "frontPageRank": 9
+      "frontPageRank": 11
     },
     {
       "id": "996e5d577045b68c",
@@ -691,7 +859,7 @@
       },
       "importance": 3,
       "score": 3.6,
-      "frontPageRank": 10
+      "frontPageRank": 12
     }
   ],
   "sources": [
@@ -820,6 +988,18 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026"
     },
     {
@@ -828,11 +1008,11 @@
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
+      "url": "https://www.news.cn/fortune/20261216/ecc39ceaccec45a8b94a86766c274d0b/c.html"
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
+      "url": "https://claude.com/blog/claude-science-easier-to-use-and-share"
     },
     {
       "stage": "editor-reviewed",
@@ -840,19 +1020,15 @@
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026121609024646457/index.html"
-    },
-    {
-      "stage": "editor-reviewed",
-      "url": "https://www.news.cn/fortune/20261216/ecc39ceaccec45a8b94a86766c274d0b/c.html"
-    },
-    {
-      "stage": "editor-reviewed",
       "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121514500148849/index.html"
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://claude.com/blog/claude-science-easier-to-use-and-share"
+      "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026121609024646457/index.html"
     },
     {
       "stage": "editor-reviewed",
@@ -862,6 +1038,8 @@
   "frontPageIds": [
     "c5aed2515ead2fc7",
     "d45b7e372b6c2dbe",
+    "5efddc4eda891ef0",
+    "b56d6877563cbbc3",
     "3681d10be0013ba1",
     "5c5b842902f260e8",
     "8be797b336916784",
