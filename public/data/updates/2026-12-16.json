@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-16",
+  "updatedAt": "2026-12-16T17:00+08:00",
+  "events": [
+    {
+      "id": "8c7cc906b587d9b6",
+      "title": "前11个月职工医保缴费收入同比增长6.9%，达2.22万亿元",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-16T14:09+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.2,
+      "importance": 5,
+      "summary": "国家税务总局12月16日公布，前11个月职工医保缴费人数达2.75亿人，同比增长1.6%。缴费收入增幅高于缴费人数增幅，两个指标均为职工医保口径。",
+      "authority": {
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261216/68cab1ce6ba5419684d7222699b4938f/c.html",
+        "keyword": "前11个月我国职工医保费收入同比增长6.9%"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-16T17:00+08:00",
+      "eventId": "8c7cc906b587d9b6",
+      "sources": [
+        {
+          "label": "新华网 · 新华网财经",
+          "url": "https://www.news.cn/fortune/20261216/68cab1ce6ba5419684d7222699b4938f/c.html",
+          "publishedAt": "2026-12-16T14:09+08:00",
+          "angle": "前11个月职工医保缴费收入同比增长6.9%，达2.22万亿元"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-16",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T14:09:08+08:00",
+        "reason": "同日发布的独立全国职工医保缴费数据。",
+        "score": 84
+      }
+    },
+    {
+      "id": "a3fd620fee23fb15",
+      "title": "国开行前11个月发放基础设施贷款超1.4万亿元",
+      "topic": "财经",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-16T11:22+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 4.4,
+      "importance": 5,
+      "summary": "国家开发银行向新华社披露，今年前11个月基础设施投融资占比进一步提升。另有3650亿元政策性金融工具于10月底投放完毕，全部用于补充项目资本金。",
+      "authority": {
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261216/cea90e8fdb5b4f44b37210e8c985e173/c.html",
+        "keyword": "前11个月国开行发放基础设施贷款超1.4万亿元"
+      },
+      "timeline": [],
+      "section": "A2",
+      "newsJudgment": {
+        "kind": "news",
+        "impact": 2,
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "summaryEdited": true,
+      "addedAt": "2026-12-16T17:00+08:00",
+      "eventId": "a3fd620fee23fb15",
+      "sources": [
+        {
+          "label": "新华网 · 新华网财经",
+          "url": "https://www.news.cn/fortune/20261216/cea90e8fdb5b4f44b37210e8c985e173/c.html",
+          "publishedAt": "2026-12-16T11:22+08:00",
+          "angle": "国开行前11个月发放基础设施贷款超1.4万亿元"
+        }
+      ],
+      "relatedEvents": [],
+      "issueDate": "2026-12-16",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T11:22:13+08:00",
+        "reason": "同日披露的独立金融投放数据，区分贷款与政策工具。",
+        "score": 88
+      }
+    }
+  ],
+  "sourceAdditions": {}
+}
