@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-16",
+  "updatedAt": "2026-12-16T09:04:27+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "theme": "商业化预期",
+      "judgment": "中信证券判断，若人工智能商业回报迟迟未兑现，硬件股的调整可能波及整个美股科技板块。",
+      "reason": "算力资产扩张快于用户付费增长。按中信证券的样本测算，终端收入扣除运营成本后，仅够覆盖新增资产约一半的年折旧。",
+      "publishedAt": "2026-12-16T08:48+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1538450.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | 加息预期或再放缓 太空算力提速 聚焦商业航天主线",
+      "sourceSection": "科网泡沫的教训，AI回报的裂痕",
+      "judgmentLocator": "调整或从硬件股蔓延至整个美股科技板块",
+      "reasonLocator": "终端收入仅能覆盖新增资产年折旧约一半",
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "theme": "消费税改革",
+      "judgment": "中信建投认为，部分消费税品目征收环节后移，短期对财政收入的直接影响有限，不能等同于地方已获得新增税收。",
+      "reason": "此次调整涉及的品目约占消费税收入的6%，收入归属暂时不变。地方促消费激励能否增强，还取决于后续收入划分。",
+      "publishedAt": "2026-12-16",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850728390402/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会纪要",
+      "sourceSection": "晨会纪要",
+      "judgmentLocator": "短期财政直接影响相对有限",
+      "reasonLocator": "涉及品目约占消费税收入的6%，收入归属暂维持不变",
+      "wechatAccount": "中信建投证券研究"
+    },
+    {
+      "name": "华泰证券",
+      "status": "verified",
+      "theme": "传统家电",
+      "judgment": "华泰证券认为，2027年传统家电企业的经营有望企稳，利润改善幅度还要看原材料成本和汇率压力能否缓解。",
+      "reason": "内销面临补贴退坡，但较低的比较基数、旧家电换新需求以及海外业务增长，可能抵消部分压力。",
+      "publishedAt": "2026-12-16T08:30+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103484137.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "2027年家电板块的投资逻辑将逐步转向盈利能力修复与成长业务兑现",
+      "judgmentLocator": "或进一步打开盈利修复空间",
+      "reasonLocator": "低基数、存量换新需求及海外业务增长",
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "verified",
+      "theme": "中美关系",
+      "judgment": "国泰海通预计，2027年中美关系整体趋缓，关税压力可能减轻，但部分科技领域的制裁摩擦仍可能加剧。",
+      "reason": "国泰海通把美国政府分治作为推演前提，认为财政政策受到更多掣肘，政治博弈升温，贸易和科技领域的压力可能出现分化。",
+      "publishedAt": "2026-12-16T08:48+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1538450.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | 加息预期或再放缓 太空算力提速 聚焦商业航天主线",
+      "sourceSection": "2027年蓝色浪潮、加息周期与中美关系展望",
+      "judgmentLocator": "局部科技制裁摩擦或加剧",
+      "reasonLocator": "美国政府分治，预计财政钝化、博弈升温",
+      "wechatAccount": "国泰海通证券研究"
+    }
+  ]
+}
