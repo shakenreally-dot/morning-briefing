@@ -5,6 +5,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 import json
+import os
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -118,8 +119,10 @@ def main():
         if (story.get("research", {}).get("reasons") and (story.get("researchMeta") or {}).get("kind") in {"cn_on_us", "us_on_cn"}
                 and datetime.fromisoformat(story["published"]).astimezone(SHANGHAI) <= cutoff):
             by_url.setdefault(story["authority"]["url"], story)
-    load_dotenv()
-    config = detect_llm_config()
+    config = None
+    if os.environ.get('NEWSROOM_EDITOR')!='dots' and not args.review:
+        load_dotenv()
+        config = detect_llm_config()
     reviews = json.loads(args.review.read_text()) if args.review else {}
     if not isinstance(reviews, dict):
         raise ValueError("机构观点编订稿须按原文 URL 索引")

@@ -68,7 +68,7 @@ class ShiftTests(TestCase):
         with self.assertRaises(ValueError):
             shift.dispatch('daily')
         with self.assertRaises(ValueError):
-            shift.dispatch('research')
+            shift.dispatch('intraday')
         (shift.out/'desk.txt').write_text('外部修改')
         with self.assertRaises(ValueError):
             shift.dispatch()
@@ -89,6 +89,9 @@ class ShiftTests(TestCase):
         self.published(shift)
         shift.brokers = Mock(return_value=assignment('pending','晚到原件'))
         shift.feed = Mock(return_value=assignment('review','名次变化'))
+        shift.markets = Mock(return_value=assignment('unchanged','三地已齐'))
+        shift.research = Mock(return_value=assignment('empty','无新增'))
+        shift.panels = Mock(return_value=assignment('review','核榜'))
         with patch('newsroom_shift.check_edition_payload',return_value={'full':14}), \
                 patch('newsroom_shift.check_release',side_effect=ValueError('时间轴缺正文')):
             result = shift.dispatch()
@@ -96,6 +99,9 @@ class ShiftTests(TestCase):
         self.assertEqual(result['desks']['daily']['action'],'unchanged')
         shift.brokers.assert_called_once()
         shift.feed.assert_called_once()
+        shift.markets.assert_called_once()
+        shift.research.assert_called_once()
+        shift.panels.assert_called_once()
         self.run.assert_not_called()
 
     def test_live_under_target_is_an_explicit_followup_not_an_automatic_recrawl(self):
@@ -120,6 +126,7 @@ class ShiftTests(TestCase):
                      candidates=[dict(id='0000000000000001',preview=True)])
         atomic_json(path,batch)
         shift.brokers = shift.feed = Mock(return_value=assignment('unchanged','已核'))
+        shift.markets = shift.research = shift.panels = Mock(return_value=assignment('unchanged','已核'))
         with patch('newsroom_shift.check_edition_payload',return_value=dict(full=14)), \
                 patch('newsroom_shift.check_release',return_value={'full':14}) as archive:
             task = shift.dispatch()['desks']['daily']

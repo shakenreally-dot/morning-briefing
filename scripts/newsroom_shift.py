@@ -20,16 +20,16 @@ from workbench_features import BEIJING, DATA, ROOT, atomic_json, moment, plain
 
 
 SLOTS = {
-    '0900': ('brokers', 'markets', 'research'),
+    '0900': ('brokers', 'markets', 'research', 'panels'),
     '1000': ('daily', 'brokers', 'feed'),
     '1200': ('feed',),
-    '1247': ('daily', 'brokers', 'feed'),
+    '1247': ('daily', 'brokers', 'feed', 'markets', 'research', 'panels'),
     '1700-feed': ('feed',),
     '1700-news': ('intraday',),
-    '1753': ('daily', 'brokers', 'feed'),
+    '1753': ('daily', 'brokers', 'feed', 'markets', 'research', 'panels'),
 }
 LABELS = dict(brokers='券商晨会', markets='收盘核价', research='机构观点', daily='新闻合刊',
-              feed='热榜及时间轴', intraday='盘中')
+              feed='热榜及时间轴', intraday='盘中', panels='模型五榜与公司动态')
 WORK = ROOT / 'logs' / 'newsroom'
 
 
@@ -131,6 +131,20 @@ class Shift:
         count = int(listing.splitlines()[-1].split()[1])
         return assignment('review' if count else 'empty', '独立核对机构及原文，不计作晨会',
                           [f'shifts/{self.slot}/research.txt'] if count else [], candidates=count)
+
+    def panels(self):
+        message = json.loads(self.run('panel_desk.py', 'collect'))
+        packet = load(self.base/'panels/stage.json')
+        if (packet.pop('batch')!=message['batch'] or digest(packet)!=message['batch']
+                or message['report']!=packet['report']
+                or moment(packet['observedAt']).astimezone(BEIJING).date()!=self.at.date()
+                or set(message['report'])!={'boards','companies'}):
+            raise ValueError('模型或公司动态批次、日期或回执不匹配')
+        states = {k:v['status'] for k,v in message['report'].items()}
+        state = 'pending' if 'blocked' in states.values() else 'review' if 'review' in states.values() else 'unchanged'
+        return assignment(state,'分组核对五榜和十五家动态。只审 review 项，blocked 另记，旧版不能计为新核。'
+                          '按手册用 panel_desk.py review --batch 批号 --confirm 组名。',
+                          ['panels/brief.txt'],**message)
 
     def markets(self):
         message = json.loads(self.run('market_closes.py', 'collect'))
@@ -421,7 +435,7 @@ class Shift:
             with ThreadPoolExecutor(max_workers=2) as pool:
                 pending = {key:pool.submit(self.checkpoint, key) for key in ('brokers','daily')}
                 result['desks'].update({name:job.result() for name,job in pending.items()})
-            tasks = ('feed',)
+            tasks = tuple(name for name in tasks if name not in pending)
         for name in tasks:
             result['desks'][name] = self.checkpoint(name)
         if result['desks'].get('daily',{}).get('counts',{}).get('published'):

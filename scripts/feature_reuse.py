@@ -5,7 +5,7 @@ from copy import deepcopy
 from hashlib import sha256
 from time import time
 
-from cloud_media import held_media, separate_credit
+from cloud_media import held_media
 from edition_quality import verify_article
 from event_topics import article_id, item_id
 from feature_readers import link_only_decisions
@@ -46,7 +46,7 @@ def _matches(body, original, url):
         current = extract(path.read_bytes(),url)
     else:
         return False
-    return (not held_media(current) and not separate_credit(current)
+    return (not held_media(current)
             and _source_blocks(current)==_source_blocks(original))
 
 
@@ -77,9 +77,7 @@ def reuse_edition_translation(body, record, archive, pages=None):
         sections = (body.get('aihotPage') or {}).get('sections',[])
         if (sum(s['kind']=='body' for s in sections)!=1
                 or any(s['kind'] in ('quoted-post','gallery') for s in sections)
-                or held_media(body) or held_media(edition)
-                or separate_credit(body['bodyBlocks'],document=body)
-                or separate_credit(edition['bodyBlocks'],document=edition)):
+                or held_media(body) or held_media(edition)):
             return body
         # Reapply publication checks including rights, both digests, the closing
         # text, section order, photo placement, author and translation completeness.
