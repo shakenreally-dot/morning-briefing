@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "updatedAt": "2026-12-17T12:48:31+08:00",
+  "updatedAt": "2026-12-17T17:55:27+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -22,17 +22,27 @@
     {
       "name": "中金公司",
       "status": "verified",
-      "theme": "AI短剧从国内平台加速走向海外市场",
-      "judgment": "中金公司认为，随着监管落地、生成式人工智能技术提升和制作成本下降，AI短剧有望向更长时长和更多场景拓展。",
-      "reason": "10月红果总榜前五均为AI短剧，字节旗下海外短剧平台PineDrama同期月活跃用户超过4500万。",
-      "publishedAt": "2026-12-17T08:30+08:00",
-      "sourceName": "第一财经",
-      "sourceUrl": "https://www.yicai.com/news/103494176.html",
-      "sourceType": "媒体转述",
-      "meetingTitle": "券商晨会观点速递",
-      "sourceSection": "AI短剧的创意空间有望迎来二次爆发 短剧生态也将进一步完善",
-      "judgmentLocator": "并开始向更高时长和更广泛的场景延伸",
-      "reasonLocator": "字节旗下PineDrama也在海外快速放量，10月MAU超4500万",
+      "theme": "美元走势韧性的背后",
+      "judgment": "中金公司预计，2027年美元指数将前高后低。",
+      "reason": "就当前美元韧性，中金公司认为，美联储转向加息、AI投资支撑美国内需，抬高了美元资产的相对回报；这并非其对后期回落原因的断言。",
+      "publishedAt": "2026-12-17",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850839879434/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会焦点",
+      "sourceSection": "晨会焦点",
+      "judgmentLocator": "美元指数将呈现前高后低",
+      "reasonLocator": "提高了美元资产的相对回报",
+      "supplementaryTopics": [
+        {
+          "title": "AI短剧从国内平台加速走向海外市场",
+          "summary": "中金公司认为，随着监管落地、生成式人工智能技术提升和制作成本下降，AI短剧有望向更长时长和更多场景拓展。10月红果总榜前五均为AI短剧，字节旗下海外短剧平台PineDrama同期月活跃用户超过4500万。",
+          "sourceName": "第一财经 · 媒体转述",
+          "sourceUrl": "https://www.yicai.com/news/103494176.html",
+          "publishedAt": "2026-12-17T08:30+08:00",
+          "locator": "并开始向更高时长和更广泛的场景延伸 · 字节旗下PineDrama也在海外快速放量，10月MAU超4500万"
+        }
+      ],
       "wechatAccount": "中金点睛",
       "accountEntryUrl": "https://www.cicc.com/insights"
     },
