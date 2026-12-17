@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-17",
+  "updatedAt": "2026-12-17T09:03:51+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "theme": "选样扩容与权重约束共同重塑持仓",
+      "judgment": "中信证券认为，红利策略正从单看股息率，转向同时考察现金回报、盈利质量和组合效率。",
+      "reason": "12月14日生效的红利低波调样后，银行股权重据测算仍接近六成，但内部结构变化，消费现金流资产的覆盖面扩大。",
+      "publishedAt": "2026-12-17T08:30+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103494176.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "建议沿三条线索配置红利资产",
+      "judgmentLocator": "从静态高股息向着现金回报、盈利质量与组合效率延伸",
+      "reasonLocator": "调样后银行股权重仍接近六成但结构上有变化，消费现金流资产扩容",
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "verified",
+      "theme": "AI短剧从国内平台加速走向海外市场",
+      "judgment": "中金公司认为，随着监管落地、生成式人工智能技术提升和制作成本下降，AI短剧有望向更长时长和更多场景拓展。",
+      "reason": "10月红果总榜前五均为AI短剧，字节旗下海外短剧平台PineDrama同期月活跃用户超过4500万。",
+      "publishedAt": "2026-12-17T08:30+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103494176.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "AI短剧的创意空间有望迎来二次爆发 短剧生态也将进一步完善",
+      "judgmentLocator": "并开始向更高时长和更广泛的场景延伸",
+      "reasonLocator": "字节旗下PineDrama也在海外快速放量，10月MAU超4500万",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "theme": "11 月经济数据总体平稳，对债市边际影响有限",
+      "judgment": "中信建投判断，11月经济数据对债市的新增影响有限，基本面支持债市的方向未变。",
+      "reason": "前11个月固定资产投资同比下降8.9%，投资增速较前月回落，消费增速则保持平稳，内外需分化延续。",
+      "publishedAt": "2026-12-17",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850814686523/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会纪要",
+      "sourceSection": "晨会纪要",
+      "judgmentLocator": "对债市影响较小，支持性方向未变",
+      "reasonLocator": "固定资产投资完成额同比下降8.9%，投资增速较前月下滑，消费增速平稳",
+      "wechatAccount": "中信建投证券研究"
+    },
+    {
+      "name": "华泰证券",
+      "status": "verified",
+      "theme": "交易型资金接力仍显不足",
+      "judgment": "华泰证券认为，科技板块企稳、消费等低配置方向的赚钱效应持续扩散，可能是市场走出震荡的重要条件。",
+      "reason": "公募科技持仓仍较集中。剔除价格影响后，上周主动偏股基金增配食品饮料和汽车的幅度居前，但增配消费的主力仍是非科技偏好基金。",
+      "publishedAt": "2026-12-17T08:24+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2564399",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：等待资金共振行情",
+      "sourceSection": "等待资金共振行情",
+      "judgmentLocator": "两者共振或是市场走出震荡格局的重要条件",
+      "reasonLocator": "但加仓消费的主力仍为非科技偏好基金",
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "国泰海通证券研究"
+    }
+  ]
+}
