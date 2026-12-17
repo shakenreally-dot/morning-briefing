@@ -16,6 +16,7 @@ from cloud_media import held_media, localize, photos, separate_credit
 from desk_reads import ArticleReads
 from edition_quality import visible_text, digest, incomplete_body
 from feature_review import finish, has_changes, stage, store_images
+from feature_reuse import reuse_edition_translation
 from urllib.parse import urlsplit
 from workbench_features import (DATA, HOT, ROOT, aihot_features, aihot_articles, read_json,
                                 moment, stamp, atomic_json, with_intraday, url_key, hyperlink)
@@ -289,6 +290,8 @@ def choose_primaries(snapshot, archive, preferred=None):
     rows = {e['id']:e for e in snapshot['events']}
     chosen = {}
     for key in snapshot['sync']['ranked']:
+        if key not in rows:  # Listing only. No event detail or primary may be inferred.
+            continue
         reports = {r['articleId']:r for r in aihot_reports(rows[key]['storyDetail'])}
         candidates = [rid for rid,report in reports.items()
                       if ready(report,archive.get(rid,{})) and
@@ -440,6 +443,31 @@ def reviewed_rank(row, previous, sync, cache, now):
     return saved
 
 
+def prime_timeline(cache, selected, old, now, limit, pages):
+    """Spend part of the existing reader budget before an event outage can pause all requests."""
+    known = {row['id'] for row in old.get('events',[])}
+    # Reserve ten primary reads when possible, and one independent reader
+    # even for a small repair budget. Never duplicate a failed or no-store read.
+    budget = min(10,limit,max(1,limit-10))
+    cache.primed_items = {}
+    for row in selected:
+        if len(cache.primed_items)>=budget or cache.state.get('pauseUntil',0)>cache.now:
+            break
+        url = row['sourceUrl']
+        sid = item_id(url)
+        if (row['id'] in known or not sid or retry_later(row,old,now)
+                or (pages and (pages/(sid+'.html')).is_file())
+                or urlsplit(row.get('originalUrl') or '').hostname in ('404media.co','www.404media.co')):
+            continue
+        route = '/items/'+sid
+        state = cache.entries.get(route,{})
+        if state.get('checkAfter',0)>cache.now or reusable_detail(state,row,cache.now):
+            continue
+        cache.primed_items[route] = cache.fetch(route,accept='text/html',decode=published_detail,required=False)
+        if 'AIHOT returned no public item detail' in cache.entries.get(route,{}).get('lastError',''):
+            break
+
+
 def collect(cache, old, *, now, limit=45, pages=None):
     observed = {}
     previous = {row['id']:row for row in old.get('events',[])}
@@ -454,29 +482,47 @@ def collect(cache, old, *, now, limit=45, pages=None):
         if saved:
             reused.append(saved['id'])
         return saved
-    top = aihot_features(cache, limit=10, include_readers=False, observed=observed,reviewed_detail=reuse)
+    selected, home, heats = [], {}, {}
+    def prepare(ranked):
+        nonlocal selected,home,heats
+        ids = [r.get('storyPublicId') for r in ranked]
+        if (len(ids)!=10 or any(not isinstance(k,str) or not re.fullmatch(r'[\w-]+',k)
+                                for k in ids) or len(set(ids))!=10):
+            raise ValueError('官方热点榜编号不完整或重复，保留上次已发布快照')
+        # Timeline entries are independent articles. Their event navigation
+        # fields are stripped below, so they do not require event details.
+        selected = recent_articles(aihot_articles(cache,[]),old,now)
+        if not selected or cache.unavailable or any(v.get('failures') for k,v in cache.entries.items()
+                if k in cache.attempted and (k == HOT or k.startswith('/api/v1/items?'))):
+            raise ValueError('AIHOT 时间轴或热点未完整刷新，不单独覆盖其中一项')
+        home = public_marks(cache,pages,now,'/','home.html',homepage_marks)
+        heats = public_marks(cache,pages,now,'/hot','hot.html',chart_heat)
+        if not same_chart(heats,ids):
+            heats = home['heat'] if same_chart(home.get('heat',{}),ids[:5]) else {}
+            return False
+        prime_timeline(cache,selected,old,now,limit,pages)
+        return True
+    top = aihot_features(cache, limit=10, include_readers=False, observed=observed,
+                         reviewed_detail=reuse,prepare_review=prepare)
     if len({e['id'] for e in top}) != 10 or any(e.get('readerWithdrawn') for e in top):
         raise ValueError("官方热点榜不完整，保留上次已发布快照")
-    selected = recent_articles(aihot_articles(cache,top), old, now)
-    # Freshness is mandatory on the ranking and selected pages. Detail fetches may
-    # reuse a recent verified version only when it covers the ranked latest update.
-    if not selected or cache.unavailable or any(v.get('failures') for k,v in cache.entries.items()
-            if k in cache.attempted and (k == HOT or k.startswith('/api/v1/items?'))):
-        raise ValueError("AIHOT 时间轴或热点未完整刷新，不单独覆盖其中一项")
-    home = public_marks(cache,pages,now,'/','home.html',homepage_marks)
-    heats = public_marks(cache,pages,now,'/hot','hot.html',chart_heat)
-    ids = [r['id'].removeprefix('aihot-') for r in top]
-    if heats and not same_chart(heats, ids):
-        # Do not mix scores from a different ranking refresh.
-        heats = {}
-    if not heats and same_chart(home.get('heat',{}),ids[:5]):
-        heats = home['heat']
+    if not selected:
+        prepare([{'storyPublicId':r['id'].removeprefix('aihot-')} for r in top])
     rows = {key: {k:v for k,v in row.items() if k not in ('hotRank','heat','rank')}
             for key,row in previous.items() if not row.get('intraday') and not link_title(row)}
     report_groups = []
     ranked = []
+    cache.detail_gaps = []
+    def missing(event, reason):
+        key = event['id']
+        # Only the slot and score are attested. Drop any old version so it
+        # cannot supply a primary, detail, or a new verification timestamp.
+        rows.pop(key,None)
+        ranked.append(dict(id=key,hotRank=event['hotRank'],heat=heats[key.removeprefix('aihot-')]))
+        cache.detail_gaps.append(dict(id=key,rank=event['hotRank'],reason=reason))
     try_story_pages = True
-    for event in top:
+    def confirm(event):
+        nonlocal try_story_pages
         key = event['id']
         parent = key.removeprefix('aihot-')
         prior = previous.get(key, {})
@@ -491,7 +537,8 @@ def collect(cache, old, *, now, limit=45, pages=None):
         page = pages/(parent+'.html') if pages and re.fullmatch(r'[\w-]+',parent) else None
         if page and page.is_file():
             detail = same_story_page(parent,page,story,now,cache.entries.get(route,{}))
-        elif (not detail or not within_review_window(checked,now)) and try_story_pages:
+        elif ((not detail or not within_review_window(checked,now)) and try_story_pages
+              and cache.state.get('pauseUntil',0)<=cache.now):
             # Heat can advance independently of the API's last report. Keep the real
             # last sample and its review time when an optional refresh times out.
             important = not detail and any(older.get(k) for k in ('heat','developments','officialReports'))
@@ -507,8 +554,12 @@ def collect(cache, old, *, now, limit=45, pages=None):
             verified_at = checked
         detail = matching_detail(parent,current,story,detail,cache.entries.get(route,{}),older)
         if not detail:
-            raise ValueError(f"{key} 缺少可核验的热点详情，保留原榜。核对 {event['sourceUrl']} 后按手册补 {parent}.html")
+            state = cache.entries.get(route,{})
+            reason = ('已撤下' if state.get('gone') else '受限' if state.get('restricted')
+                      else state.get('lastError') or '缺少可核验的热点详情')
+            raise ValueError(f'{key} 热点详情未核实，{reason}')
         event['storyDetail'] = add_official_links(detail,story)
+        group = list({r['articleId']:r for r in aihot_reports(event['storyDetail'])}.values())
         verified[key] = dict(listing=list_identity(current),version=version,
                              body=digest(event['storyDetail']),verifiedAt=verified_at)
         if version == prior.get('readerSourceVersion') and prior.get('readerObservedAt'):
@@ -520,7 +571,17 @@ def collect(cache, old, *, now, limit=45, pages=None):
         rows[key] = event
         ranked.append({k:v for k,v in event.items() if k in
                        ('title','sourceUrl','origin','format','id','hotRank','heat','updatedAt','summary')})
-        report_groups.append(list({r['articleId']:r for r in aihot_reports(event['storyDetail'])}.values()))
+        report_groups.append(group)
+    for event in top:
+        if event.get('detailGap'):
+            missing(event,event['detailGap'])
+            continue
+        try:
+            confirm(event)
+        except (OSError,ValueError,KeyError,TypeError,AttributeError) as exc:
+            if len(heats)!=10:
+                raise
+            missing(event,str(exc)[:140])
     items = []
     for row in selected:
         key = row['id']
@@ -559,7 +620,7 @@ def collect(cache, old, *, now, limit=45, pages=None):
                 'updatedAt':max(r.get('updatedAt','') for r in rows.values()),
                 'sync':{'checkedAt':stamp(now), 'selected':selected_ids, 'ranked':[e['id'] for e in top],
                         'verifiedDetails':verified}}
-    cache.reused_details = reused
+    cache.reused_details = [k for k in reused if k in verified]
     return snapshot, [(k,targets[k]) for k in queue if k not in delayed], set(items), limit
 
 
@@ -646,11 +707,12 @@ def supplement(*, pages=None, apply=False, limit=5):
 def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, extras=None):
     publisher_reads = ArticleReads()
     index = {r['id']:r for r in snapshot['events']}
-    reports = {r['articleId']:r for key in snapshot['sync']['ranked']
+    ranked = [key for key in snapshot['sync']['ranked'] if key in index]
+    reports = {r['articleId']:r for key in ranked
                for r in aihot_reports(index[key]['storyDetail'])}
     parents = {}
     covered = set()
-    for parent in snapshot['sync']['ranked']:
+    for parent in ranked:
         for report in aihot_reports(index[parent]['storyDetail']):
             rid = report['articleId']
             parents.setdefault(rid,set()).add(parent)
@@ -658,8 +720,10 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
                     and (rid not in index or ready(index[rid],archive.get(rid,{})))):
                 covered.add(parent)
     selected = set(snapshot['sync'].get('selected',[]))
-    found, pending, attempts = [], [], 0
-    empty_page = False
+    primed = vars(cache).get('primed_items',{}) if cache else {}
+    found, pending, attempts = [], [], len(primed)
+    empty_page = any('AIHOT returned no public item detail' in cache.entries.get(k,{}).get('lastError','')
+                     for k in primed)
     extras = extras or {}
     deferred = set()
     queue = list(targets)
@@ -691,21 +755,32 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
         route = '/items/' + item_id(url)
         state = cache.entries.get(route, {})
         detail = reusable_detail(state,record,cache.now)
-        if (not provided and not detail
-                and (attempts >= limit or cache.state.get('pauseUntil', 0) > cache.now)):
-            pending.append([key, url, '本轮读取上限，等待续采'])
+        paused = cache.state.get('pauseUntil', 0) > cache.now
+        if (not provided and not detail and route not in primed
+                and (attempts >= limit or paused)):
+            pending.append([key,url,'上游暂停，等待续采' if paused else '本轮读取上限，等待续采'])
             continue
         if provided:
+            if state.get('gone') or state.get('restricted'):
+                pending.append([key,url,'已撤下或限制访问'])
+                continue
             if abs(cache.now - page.stat().st_mtime) > 21600:
                 pending.append([key,url,'本地条目已过期，重新核实公开页'])
                 continue
-            detail = published_detail(page.read_bytes())
-            if detail.get('detailUrl')!=url:
-                raise ValueError(f'{key} 公开页面编号不符')
+            try:
+                detail = published_detail(page.read_bytes())
+                if detail.get('detailUrl')!=url:
+                    raise ValueError('公开页面编号不符')
+            except (OSError,TypeError,ValueError,KeyError) as exc:
+                pending.append([key,url,'公开页需复核，'+str(exc)[:70]])
+                continue
             state = {}
-        elif not detail and not empty_page:
-            attempts += 1
-            detail = cache.fetch(route, accept='text/html', decode=published_detail, required=False)
+        elif not detail and (not empty_page or route in primed):
+            if route in primed:
+                detail = primed[route]
+            else:
+                attempts += 1
+                detail = cache.fetch(route, accept='text/html', decode=published_detail, required=False)
             state = cache.entries.get(route, {})
             version = record.get('readerSourceVersion')
             if (detail and detail.get('detailUrl')==url and version and not state.get('failures')):
@@ -721,17 +796,19 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
             archive[key] = {'id': key, 'sourceUrl':url, 'readerWithdrawn':True}
             pending.append([key, url, '已撤下或限制访问'])
             continue
+        if state.get('failures') and cache.state.get('pauseUntil',0)>cache.now:
+            pending.append([key,url,'上游暂停，等待续采'])
+            continue
         if not detail or state.get('failures') or detail.get('detailUrl') != url:
             detail = {}
         if held_media(detail):
             pending.append([key,url,'受限媒体，本轮不取件'])
             continue
         try:
-            body = reviewed_translation(attributed_details(detail),pages)
-        except (ValueError, KeyError, TypeError) as exc:
-            if not optional:
-                raise
-            pending.append([key,url,'进展译文需复核：'+str(exc)[:70]])
+            body = reuse_edition_translation(attributed_details(detail),record,archive,pages)
+            body = reviewed_translation(body,pages)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            pending.append([key,url,'译文需复核，'+str(exc)[:70]])
             continue
         if not body.get('bodyBlocks') or body.get('bodyLanguage') not in ('zh','zh-CN'):
             if not optional:
@@ -748,10 +825,8 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
             continue
         original = body.get('originalUrl')
         if record.get('originalUrl') and original and url_key(record['originalUrl']) != url_key(original):
-            if optional:
-                pending.append([key,url,'进展的原稿链接不符'])
-                continue
-            raise ValueError(f'{key} 原文链接与收录记录不一致')
+            pending.append([key,url,'原文链接与收录记录不一致'])
+            continue
         if not original or not body.get('bodyBlocks') or body.get('bodyLanguage') not in ('zh','zh-CN'):
             reason = '译稿待核对' if body.get('bodyBlocks') else '沿发布方补采正文'
             pending.append([key, url, reason])
@@ -908,6 +983,14 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
             evidence.extend(datetime.fromtimestamp((pages/name).stat().st_mtime,timezone.utc)
                             for name in ('home.html','hot.html') if (pages/name).is_file())
         snapshot, targets, changed, limit = collect(cache, previous, now=now, limit=limit, pages=pages)
+        for route in (HOT,'/hot'):
+            if route=='/hot' and pages and (pages/'hot.html').is_file():
+                continue
+            verified = cache.entries.get(route,{}).get('verified')
+            if verified:
+                evidence.append(datetime.fromtimestamp(verified,timezone.utc))
+        if any(not timedelta()<=now-at<=timedelta(minutes=30) for at in evidence):
+            raise ValueError('榜单或热度证据已过本轮半小时有效期，保留上次已发布快照')
         original = archive_load()
         archive = dict(original)
         gaps = development_gaps(snapshot,archive)
@@ -938,6 +1021,9 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
                'pending':pending, 'incomplete':incomplete, 'mediaFailures':failures,'primary':len(snapshot['sync']['primary']),
                'checkedAt':stamp(now), 'evidenceAt':stamp(min(evidence)),
                'reusedDetails':getattr(cache,'reused_details',[]),
+               'reusedEditionTranslations':[k for k in found if archive.get(k,{}).get('editionTranslationSource')],
+               'detailGaps':getattr(cache,'detail_gaps',[]), 'pauseUntil':cache.state.get('pauseUntil'),
+               'unavailable':sorted(cache.unavailable),
                'network':cache.network_log, 'notices':cache.messages,
                'complete':bool(selection['selected']) and not incomplete and not failures,
                'applied':False}
@@ -946,11 +1032,18 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
         atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)
         raise ValueError(receipt['error'])
     if incomplete or failures or not selection['selected']:
-        if incomplete and not failures and selection['selected'] and set(incomplete)<=set(selection['ranked']):
+        if incomplete and not failures and set(incomplete)<=set(selection['ranked'])|{'timeline'}:
             code,count = stage(ROOT/'logs/featured',snapshot,previous,archive,original,receipt)
-            if receipt.get('timelineReady'):
-                receipt.update(batch=code,reviewCount=count)
+            if receipt.get('dispatchNumbers'):
+                receipt.update(batch=code,reviewCount=count,reviewOnly=not receipt['timelineReady'])
                 atomic_json(ROOT/'logs/featured-review.json',receipt,mode=0o600)
+                if not apply:
+                    print('保留原榜，独立时间轴核准后用 --timeline-only，其他稿仅核实补证'
+                          if receipt['timelineReady'] else '保留原榜，仅可离线核稿补证，本批不能发布',
+                          {k:receipt[k] for k in ('batch','dispatchNumbers','timelineNumbers','detailGaps','pauseUntil')})
+                    return receipt
+                if receipt['reviewOnly']:
+                    raise ValueError(f'本批 {code} 仅可离线核稿补证，不能发布')
                 raise ValueError(f'十榜缺稿，保留原榜。仅可按 brief 核准全新时间轴稿，'
                                  f'用 featured --batch {code} --timeline-only 指定通过的序号')
         atomic_json(ROOT / 'logs/featured-review.json', receipt, mode=0o600)

@@ -19,7 +19,8 @@ from cloud_media import held_media, photos, archived_picture, separate_credit
 from edition_quality import MIN_STORIES, digest, visible_text, incomplete_body
 from desk_reads import ArticleReads
 from desk_brief import brief, carry_outcomes, enough, reconcile, text_key
-from newsroom_network import add_process_holds, checked_holds, check_destination
+from newsroom_handoff import holds_for, paused, save_holds, saved_holds
+from newsroom_network import add_process_holds, checked_holds, check_destination, held_source
 from review_media import private_text, review_copy
 from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
                              source_author, archive_load)
@@ -314,20 +315,36 @@ def candidate(source, archive=None, *, read=None):
 
 
 def load_sources(since, cutoff, mode, *, catalog=None):
+    def endpoint(spec):
+        return 'https://www.news.cn/'+spec if isinstance(spec,str) else spec['url']
+
     def pull(spec):
         try:
             if isinstance(spec,str):
                 return xinhua(spec,since,cutoff)
-            return fetch_source({**spec, 'maxPerIssue': 7}, since,cutoff)
+            rows, state = fetch_source({**spec, 'maxPerIssue': 7}, since,cutoff)
+            if str(state.get('reason','')) in {str(code) for code in ArticleReads.STOP}:
+                state['stopHost'] = urlsplit(endpoint(spec)).hostname
+            return rows, state
         except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError) as exc:
             source_id = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
-            return [], {'id':source_id, 'error':str(exc)[:120]}
+            state = {'id':source_id, 'error':str(exc)[:120]}
+            if getattr(exc,'code',None) in ArticleReads.STOP:
+                state.update(stopHost=urlsplit(endpoint(spec)).hostname,reason=str(exc.code))
+            return [], state
     sources = [s for s in read_json(ROOT/'config/sources.json') if s['id'] in SOURCES]
     with ThreadPoolExecutor(max_workers=6) as pool:
         desks = [*sources, *XINHUA]
         if mode == 'daily':
             desks.append('')
-        jobs = [pool.submit(pull,s) for s in desks]
+        # Skip a paused listing before scheduling work, even if the feed lives on another host.
+        skipped, jobs = [], []
+        for spec in desks:
+            if held_source(endpoint(spec)):
+                name = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
+                skipped.append(dict(id=name,status='停采',count=0,reason='交接停采，未请求'))
+            else:
+                jobs.append(pool.submit(pull,spec))
         cache = AihotCache(WORK/'aihot.json')
         cache.retry_delays = (1,3)
         try:
@@ -338,11 +355,11 @@ def load_sources(since, cutoff, mode, *, catalog=None):
             cache.save()
         if cache.network_log:
             status['network'] = cache.network_log
-        groups, audit = [],[status]
+        groups, audit = [],[status,*skipped]
         for job in jobs:
             rows, state = job.result()
             groups.append(rows)
-            audit.append({k: state[k] for k in ('id','status','count','reason','error') if k in state})
+            audit.append({k: state[k] for k in ('id','status','count','reason','error','stopHost') if k in state})
     # Interleave outlets so a busy source cannot crowd domestic or AI releases out.
     return mix_sources(ai,groups), audit
 
@@ -395,11 +412,19 @@ def index_items(catalog, included, prior):
 
 
 def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK, extend=False,
-            from_featured=False, daily_items=None, held_domains=()):
+            from_featured=False, daily_items=None, held_domains=(), prioritize=()):
     day = cutoff.date()
     since = datetime.combine(day if mode == 'intraday' else day - timedelta(days=1),time.min,BEIJING)
     targeted = daily_items is not None
     ordinary = mode=='daily' and not from_featured and not targeted
+    focus = set(prioritize)
+    if focus and (not ordinary or extend or len(focus)!=len(prioritize)
+                  or any(not re.fullmatch('[a-f0-9]{16}',k) for k in focus)):
+        raise ValueError('重建普通批仅可按已交接的不同稿件编号查找')
+    if mode=='daily':
+        source_folder = work/day.isoformat()/'daily'
+        held_domains = save_holds(source_folder,held_domains)
+        add_process_holds(held_domains)
     catalog = []
     if targeted and (from_featured or not daily_items or len(daily_items)>limit or
                      any(not isinstance(i,str) or not re.fullmatch('[A-Za-z0-9_-]{1,80}', i) for i in daily_items)
@@ -465,18 +490,24 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         index = index_items(catalog,included,prior)
     priority = {r['id'] for r in (index or []) if r['kind']=='分栏' and r.get('id')}
     archive = archive_load() if any(s.get('detailUrl') for s in included.values()) else {}
-    stopped = {}
+    stopped = {s['stopHost']:int(s['reason']) for s in audit if s.get('stopHost')}
     if targeted:
         for root in (work,work/'reuse',work/'items'):
             earlier = read_json(root/day.isoformat()/mode/'batch.json',{}) or {}
             if earlier.get('date') == day.isoformat():
                 stopped.update(earlier.get('readStops') or {})
-    reads = ArticleReads(batch.get('readStops') if extend else stopped)
+    if extend:
+        stopped.update(batch.get('readStops') or {})
+    reads = ArticleReads(stopped)
+    restricted = checked_holds([*held_domains,*stopped])
 
     def prepare(row):
         ref = aihot_item_path(row.get('detailUrl'))
         handoff = {'dailyItem':ref.rsplit('/',1)[-1]} if ref and row.get('source_id')=='aihot-daily' else {}
         try:
+            if paused(row,restricted):
+                reads.note('skipped')
+                raise PermissionError('交接或目录停采，未取正文、缓存和替代入口')
             doc = featured_document(row,approved,archive) if approved else None
             if not doc and from_featured:
                 raise ValueError('没有同版本、授权、精确时刻和完整图文的精选稿')
@@ -505,6 +536,9 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             return {'url':row['url'],'error':str(err)[:120],**handoff}
     results = list(carried)
     todo = list(included.values())
+    if focus:
+        todo.sort(key=lambda row:key(row['url']) not in focus)
+        priority.update(focus)
     budget = min(len(todo),limit-len(carried))
     with ThreadPoolExecutor(max_workers=6) as pool:
         for i in range(0,budget,14):
@@ -530,6 +564,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         packet['dailyItems'] = {i:r['url'] for i,r in zip(daily_items,rows)}
     if reads.stopped:
         packet['readStops'] = dict(sorted(reads.stopped.items()))
+        if mode=='daily':
+            save_holds(source_folder,reads.stopped)
     forwarded = carry_outcomes(folder,batch,packet) if ordinary and extend else None
     atomic_json(folder/'remaining.json',dict(batch=digest(packet), prior=prior_hash, rows=remaining),mode=0o600)
     atomic_json(folder/'batch.json',packet,mode=0o600)
@@ -571,11 +607,15 @@ def scaffold(folder, day, selected, *, inspect_media=False):
     candidates = {r['id'] for r in batch['candidates']}
     if batch.get('date') != day:
         raise ValueError('候选批次与所选刊期不匹配')
+    stops = checked_holds([*saved_holds(folder),*holds_for(batch)])
+    add_process_holds(stops)
     stories, docs = [], []
     for key_ in dict.fromkeys(selected):
         if key_ not in candidates or not re.fullmatch('[a-f0-9]{16}',key_):
             raise ValueError(f'不在本轮候选中 {key_}')
         doc = read_json(folder/'sources'/(key_+'.json'))
+        if paused(doc,stops):
+            raise ValueError('该稿属于本批停采范围，不能继续取件')
         if doc.get('digest') != digest(doc['blocks']) or key(doc['url']) != key_:
             raise ValueError(f'原件已变更，请重新采集 {key_}')
         docs.append(doc)
@@ -640,6 +680,7 @@ def main():
     cli.add_argument('--extend',action='store_true',help='从本轮未读稿续采到 --limit，不重读前一批')
     cli.add_argument('--next',action='store_true',help='普通批按清点结果续读一组，沿用原截点和停采范围')
     cli.add_argument('--hold-domain',action='append',default=[],help='沿用上班停采域名，可以重复传入')
+    cli.add_argument('--prioritize',nargs='+',default=[],help='交接待补编号，仅改变当期现有候选的核对顺序')
     cli.add_argument('--from-featured',action='store_true',help='用同日精选的已核全文及图片补刊，保留常规采集批次')
     cli.add_argument('--from-daily',action='store_true',help='按同日正式日报条目号定向补稿，沿用正刊完整截点')
     cli.add_argument('--ids',nargs='+',help='daily --from-daily 指定公开条目号，template 指定短名单稿件编号')
@@ -661,6 +702,8 @@ def main():
         cli.error('--next 只用于普通 daily 原批，不另传上限、批号、写入或其他来源')
     if args.hold_domain and args.mode!='daily':
         cli.error('--hold-domain 仅用于 daily 采集')
+    if args.prioritize and args.mode!='daily':
+        cli.error('--prioritize 仅用于 daily 交接')
     if args.from_daily and (args.mode not in ('daily','template') or args.from_featured or args.extra
                             or args.extend or not args.ids or not args.cutoff or args.pages or args.apply
                             or args.watch_feed or args.batch):
@@ -692,6 +735,7 @@ def main():
     holds = set(args.hold_domain)
     if args.mode=='daily':
         folder = WORK/cutoff.date().isoformat()/'daily'
+        holds.update(saved_holds(folder))
         if (folder/'batch.json').exists():
             prior = json.loads((folder/'batch.json').read_bytes())
             if prior.get('date')==cutoff.date().isoformat():
@@ -712,6 +756,7 @@ def main():
     if args.limit<1:
         cli.error('采集上限须为正数')
     if args.mode == 'template':
+        add_process_holds(saved_holds(WORK/cutoff.date().isoformat()/'daily'))
         if not args.ids:
             cli.error('请通过 --ids 指定短名单中的稿件编号')
         day = cutoff.date().isoformat()
@@ -740,7 +785,7 @@ def main():
     else:
         collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None,
                 extend=args.extend,from_featured=args.from_featured,daily_items=args.ids if args.from_daily else None,
-                held_domains=holds)
+                held_domains=holds,prioritize=args.prioritize)
 
 
 if __name__ == '__main__':

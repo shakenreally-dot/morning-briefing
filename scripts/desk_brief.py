@@ -285,6 +285,9 @@ def reconcile(folder, data):
     atomic_json(folder/'outcomes-template.json',empty,mode=0o600)
     result = account_for_candidates(packet,edition,decisions)
     atomic_json(folder/'open-review.json',result,mode=0o600)
+    if not packet.get('fromDaily') and not packet.get('fromFeatured'):
+        from newsroom_handoff import handoff, saved_holds
+        atomic_json(folder/'handoff.json',handoff(packet,result,saved_holds(folder)),mode=0o600)
     return result
 
 
