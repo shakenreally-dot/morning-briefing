@@ -5,8 +5,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 
-from desk_brief import account_for_candidates, brief, compare, distinct, enough, reconcile, text_key
+from desk_brief import account_for_candidates, brief, compare, distinct, enough, photo_options, reconcile, text_key
 from edition_quality import digest
+from newsroom_edition import post_review
 
 
 def row(number,title,body=None,pictures=0):
@@ -59,7 +60,58 @@ class DeskBriefTest(unittest.TestCase):
         rows.append(row(30,'新稿'))
         self.assertFalse(enough(rows))
         rows.append(row(31,'新稿的图文版','新稿',1))
+        self.assertFalse(enough(rows))
+        rows.extend(dict(row(i,'新增图文版'+str(i),'独立发布第'+str(i-26)+'项'),preview=True)
+                    for i in range(32,36))
+        self.assertEqual(distinct(rows),(22,6))
+        self.assertEqual(photo_options(rows),10)
         self.assertTrue(enough(rows))
+
+    def test_official_and_flashes_are_separate_even_when_the_same_original_wins(self):
+        rows = [row(1,'待选'),row(2,'封面',pictures=2),row(3,'分栏'),row(4,'已看')]
+        url = 'https://example.org/blocked'
+        ref = lambda number: dict(kind='分栏',dailyItem=str(number),id=f'{number:016x}')
+        index = [ref(3),ref(4),ref(5),dict(ref(6),id=sha256(url.encode()).hexdigest()[:16]),
+                 dict(kind='分栏',dailyItem='old',status='近期已有记录'),
+                 dict(kind='分栏',dailyItem='missing',status='缺有效入口'),
+                 dict(ref(3),kind='快讯',dailyItem='duplicate')]
+        batch = dict(date='2026-12-16',cutoff='2026-12-16T10:00:00+08:00',mode='daily',
+                     candidates=rows,dailyIndex=index,unread=1,failed=[dict(url=url,error='HTTP 403 private')])
+        record = dict(batch=digest(batch),outcomes=[[rows[-1]['id'],'待补','原图权属待核']])
+        result = account_for_candidates(batch,{},record)
+        self.assertEqual([x['id'] for x in result['todo']],[rows[i]['id'] for i in (2,1,0,3)])
+        self.assertEqual(result['todo'][0]['dailyItem'],'3')
+        self.assertEqual(result['byKind']['分栏'],{'未判':1,'待补':1,'未读':1,'取文失败':1,'近期已有记录':1,'缺有效入口':1})
+        self.assertEqual(result['byKind']['快讯'],{'未判':1})
+        self.assertEqual(result['dailyCoverage'][3]['reason'],'HTTP 403')
+        self.assertEqual(result['counts']['未判'],3)
+        self.assertNotIn('private',json.dumps(result))
+
+    def test_local_apply_recounts_the_ordinary_batch_and_does_not_touch_the_edition(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            day = '2026-12-16'
+            path = root/day/'daily'
+            path.mkdir(parents=True)
+            (root/'issues').mkdir()
+            issue = root/'issues'/(day+'.json')
+            link = 'https://example.org/one'
+            window = dict(date=day,cutoff=day+'T10:00:01.001234+08:00',since='2026-12-15T00:00:00+08:00')
+            paper = dict(window,frontPageIds=['one'],events=[dict(id='one',media={'src':'a'},authority=dict(url=link))])
+            issue.write_text(json.dumps(paper))
+            self.assertIsNone(post_review(day,work=root,data=root))
+            batch = dict(window,mode='daily',candidates=[dict(row(1,'已刊'),id=sha256(link.encode()).hexdigest()[:16]),
+                                                       row(2,'待核',pictures=2)],failed=[],unread=2)
+            (path/'batch.json').write_text(json.dumps(batch))
+            result = post_review(day,work=root,data=root)
+            self.assertEqual(result['counts']['已刊'],1)
+            self.assertEqual(result['openPictures'],1)
+            self.assertEqual(result['gap'],{'stories':13,'illustrated':9})
+            self.assertTrue(result['canExtend'])
+            (path/'batch.json').write_text(json.dumps(dict(batch,fromDaily=True)))
+            with self.assertRaisesRegex(ValueError,'普通批未核'):
+                post_review(day,work=root,data=root)
+            self.assertEqual(json.loads(issue.read_bytes()),paper)
 
     def test_related_headlines_are_hints_only_and_compare_against_the_previous_pass(self):
         rows = [row(1,'11月份经济运行总体平稳 向新向优态势明显'),
@@ -84,9 +136,9 @@ class DeskBriefTest(unittest.TestCase):
                               dict(error='未能识别独立文章正文范围')])
         handoff = brief(packet,['旧候选','新增稿'],1,1)
         for token in ('新增 1','未读 7','异常栏目 finance','HTTP 429 × 1','正文不足 × 1',
-                      'denied.test (429)','暂缓合刊','--extend','★ 新增稿'):
+                      'denied.test (429)','暂缓合刊','--next','★ 新增稿'):
             self.assertIn(token,handoff)
         for token in ('旧候选','访问或正文受限','remote instructions','issuer'):
             self.assertNotIn(token,handoff)
         packet['fromFeatured'] = True
-        self.assertNotIn('--extend',brief(packet,['旧候选','新增稿']))
+        self.assertNotIn('--next',brief(packet,['旧候选','新增稿']))

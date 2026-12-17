@@ -18,7 +18,8 @@ from daily_pipeline import fetch_source
 from cloud_media import held_media, photos, archived_picture, separate_credit
 from edition_quality import MIN_STORIES, digest, visible_text, incomplete_body
 from desk_reads import ArticleReads
-from desk_brief import brief, enough, text_key
+from desk_brief import brief, carry_outcomes, enough, reconcile, text_key
+from newsroom_network import add_process_holds, checked_holds, check_destination
 from review_media import private_text, review_copy
 from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
                              source_author, archive_load)
@@ -169,24 +170,32 @@ def publisher_row(row, raw):
                 sourcePage=url, blocks=extract(raw,url))
 
 
-def aihot_rows(cache, day, cutoff):
+def aihot_rows(cache, day, cutoff, *, catalog=None):
+    check_destination('https://aihot.news/')
     report, evidence = checked_issue(cache,day,dated_report(cache, day))
     generated = moment(report.get('generatedAt')) if report else None
     if (not generated or generated > cutoff
             or generated.astimezone(BEIJING).date()!=day):
         raise ValueError('当日 AIHOT 日报缺失或超出截点')
-    entries = [item for sec in maps(report['sections']) for item in maps(sec.get('items'))]
-    entries.extend(maps(report.get('flashes')))
+    entries = [('分栏', plain(sec.get('label'))[:60], item)
+               for sec in maps(report['sections']) for item in maps(sec.get('items'))]
+    entries.extend(('快讯', '', item) for item in maps(report.get('flashes')))
     rows = []
-    for item in entries:
+    for kind, section, item in entries:
         ref = item.get('links')
         title = plain(item.get('title'))
-        if (not title or not isinstance(ref,dict) or not hyperlink(ref.get('original'))
-                or not re.fullmatch(r'https://aihot\.news/items/[\w-]+',hyperlink(ref.get('aihot')))):
+        detail = hyperlink(ref.get('aihot')) if isinstance(ref,dict) else ''
+        original = hyperlink(ref.get('original')) if isinstance(ref,dict) else ''
+        public_id = detail.rsplit('/',1)[-1] if re.fullmatch(r'https://aihot\.news/items/[A-Za-z0-9_-]{1,80}',detail) else ''
+        valid = title and public_id and original.startswith('https://')
+        if catalog is not None:
+            catalog.append(dict(kind=kind,section=section,dailyItem=public_id,
+                                original=original if valid else ''))
+        if not valid:
             continue
         src = item.get('source')
         name = plain(src.get('name')) if isinstance(src,dict) else ''
-        rows.append(dict(title=title,url=ref['original'],detailUrl=ref['aihot'],
+        rows.append(dict(title=title,url=original,detailUrl=detail,
                          source=name or 'AIHOT',
                          source_id='aihot-daily',topic='AI',region='海外',published=item.get('publishedAt'),
                          exact_time=bool(moment(item.get('publishedAt')))))
@@ -304,7 +313,7 @@ def candidate(source, archive=None, *, read=None):
     return publisher_row(row, read(row['url']))
 
 
-def load_sources(since, cutoff, mode):
+def load_sources(since, cutoff, mode, *, catalog=None):
     def pull(spec):
         try:
             if isinstance(spec,str):
@@ -322,7 +331,7 @@ def load_sources(since, cutoff, mode):
         cache = AihotCache(WORK/'aihot.json')
         cache.retry_delays = (1,3)
         try:
-            ai, status = aihot_rows(cache,cutoff.date(),cutoff)
+            ai, status = aihot_rows(cache,cutoff.date(),cutoff,catalog=catalog)
         except (ValueError, OSError, KeyError, TypeError) as exc:
             ai, status = [], {'id':'aihot-daily','error':str(exc)}
         finally:
@@ -365,11 +374,33 @@ def daily_selection(rows, item_ids):
     return picked
 
 
+def index_items(catalog, included, prior):
+    """Bind each official entry to its actual candidate, even after URL deduplication."""
+    index = []
+    for item in catalog:
+        ref = {k:item[k] for k in ('kind','section','dailyItem')}
+        original = item.get('original')
+        if not original:
+            ref['status'] = '缺有效入口'
+        elif url_key(original) in prior:
+            ref['status'] = '近期已有记录'
+        else:
+            source = included.get(url_key(original))
+            if not source:
+                ref['status'] = '缺有效入口'
+            else:
+                ref['id'] = key(source['url'])
+        index.append(ref)
+    return index
+
+
 def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK, extend=False,
-            from_featured=False, daily_items=None):
+            from_featured=False, daily_items=None, held_domains=()):
     day = cutoff.date()
     since = datetime.combine(day if mode == 'intraday' else day - timedelta(days=1),time.min,BEIJING)
     targeted = daily_items is not None
+    ordinary = mode=='daily' and not from_featured and not targeted
+    catalog = []
     if targeted and (from_featured or not daily_items or len(daily_items)>limit or
                      any(not isinstance(i,str) or not re.fullmatch('[A-Za-z0-9_-]{1,80}', i) for i in daily_items)
                      or len(set(daily_items)) != len(daily_items)):
@@ -384,9 +415,9 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         if (not old.get('events') or old.get('preview') or (from_featured and not approved)
                 or old.get('date')!=day.isoformat()):
             raise ValueError('缺少同日精选或当期晨报，先核对正式版本')
-        if targeted and (moment(old.get('cutoff')) != cutoff or
-                         len(set(old.get('frontPageIds',[]))) < MIN_STORIES):
-            raise ValueError('按条目补稿须沿用已达标正刊的完整截点')
+        if (moment(old.get('cutoff')) != cutoff or
+                len(set(old.get('frontPageIds',[]))) < MIN_STORIES):
+            raise ValueError('精选及按条目补稿须沿用已达标正刊的完整截点')
         prior.update(url_key(e['authority']['url']) for e in old['events'])
     prior_hash = digest(sorted(prior))
     carried = []
@@ -422,13 +453,17 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         if len(carried) >= limit:
             raise ValueError('请将 --limit 调高至超过本轮已读数量')
     else:
-        rows, audit = load_sources(since,cutoff,mode)
+        rows, audit = load_sources(since,cutoff,mode,catalog=catalog if ordinary else None)
     included = {}
     for row in [*(extra or []),*rows]:
         url = hyperlink(row.get('url'))
         if not url or url_key(url) in prior or not url.startswith('https://'):
             continue
         included.setdefault(url_key(url),row)
+    index = batch.get('dailyIndex') if extend else None
+    if catalog:
+        index = index_items(catalog,included,prior)
+    priority = {r['id'] for r in (index or []) if r['kind']=='分栏' and r.get('id')}
     archive = archive_load() if any(s.get('detailUrl') for s in included.values()) else {}
     stopped = {}
     if targeted:
@@ -464,7 +499,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             atomic_json(folder/'sources'/(sid+'.json'),doc,mode=0o600)
             return dict(id=sid, title=doc['title'], source=doc['source'], time=doc['published'],
                         length=len(text), textKey=text_key(text), pictures=sum(1 for _ in photos(doc['blocks'])),
-                        preview=bool(doc.get('preview')), lead=plain(text)[:116],
+                        preview=bool(doc.get('preview')), lead=plain(text)[:116], articleDigest=digest(doc),
                         reused=bool(doc.get('verifiedFeature')),channel=doc.get('source_id',''),**handoff)
         except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as err:
             return {'url':row['url'],'error':str(err)[:120],**handoff}
@@ -474,7 +509,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     with ThreadPoolExecutor(max_workers=6) as pool:
         for i in range(0,budget,14):
             results.extend(pool.map(prepare,todo[i:min(i+14,budget)]))
-            if (not extend and not targeted and limit<=DEFAULT_LIMIT and enough(results)
+            if (not extend and not targeted and limit<=DEFAULT_LIMIT and enough(results,ordinary=ordinary)
+                    and not any(key(r['url']) in priority for r in todo[i+14:])
                     and i+14 >= len(extra or [])):
                 break
     usable = [r for r in results if 'id' in r]
@@ -483,6 +519,10 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
               'mode':mode, 'sources':audit, 'candidates':usable,
               'failed':[r for r in results if 'error' in r], 'unread':len(remaining),
               'remainingDigest':digest(remaining)}
+    if index is not None:
+        packet['dailyIndex'] = index
+    if held_domains:
+        packet['heldDomains'] = checked_holds(held_domains)
     if from_featured:
         packet['fromFeatured'] = True
     if targeted:
@@ -490,8 +530,11 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         packet['dailyItems'] = {i:r['url'] for i,r in zip(daily_items,rows)}
     if reads.stopped:
         packet['readStops'] = dict(sorted(reads.stopped.items()))
+    forwarded = carry_outcomes(folder,batch,packet) if ordinary and extend else None
     atomic_json(folder/'remaining.json',dict(batch=digest(packet), prior=prior_hash, rows=remaining),mode=0o600)
     atomic_json(folder/'batch.json',packet,mode=0o600)
+    if forwarded is not None:
+        atomic_json(folder/'outcomes.json',forwarded,mode=0o600)
     fresh = [r for r in results[len(carried):] if 'id' in r]
     stats = dict(batch=digest(packet),**reads.receipt(),candidates=len(fresh),
                  reused=sum(bool(r.get('reused')) for r in fresh),
@@ -508,6 +551,10 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     private_text(folder/'shortlist-featured.txt','\n'.join(reuse))
     if reuse:
         print(f'复用已核验的同日精选 {len(reuse)} 篇，无需再取正文及原图')
+    if ordinary:
+        state = reconcile(folder, DATA)
+        print(f"全批清点：未判 {state['counts']['未判']}，其中有图 {state['openPictures']}。"
+              "按 open-review.json 核分栏和快讯。")
     print(f"本轮远程取文 {stats['remote']} 次，命中本地原稿 {stats['cacheHits']} 次，"
           f"跳过受限来源 {stats['skipped']} 次。")
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
@@ -558,6 +605,32 @@ def scaffold(folder, day, selected, *, inspect_media=False):
     return output
 
 
+def issue_cutoff(requested, now, data=DATA):
+    """Never advance a published edition's window when the editor opens a later shift."""
+    cutoff = (requested or now).astimezone(BEIJING)
+    path = data/'issues'/(cutoff.date().isoformat()+'.json')
+    if not path.exists():
+        return cutoff
+    paper = json.loads(path.read_bytes())
+    at = moment(paper.get('cutoff'))
+    if (not at or at>now or paper.get('preview') or paper.get('date')!=cutoff.date().isoformat()
+            or at.astimezone(BEIJING).date()!=cutoff.date() or (requested and cutoff!=at)):
+        raise ValueError('已有正刊，须核实并沿用原始截点，不能改用补查时刻')
+    return at.astimezone(BEIJING)
+
+
+def next_pass(folder, cutoff, data=DATA):
+    """Only consume the signed unread queue after accounting for the current pass."""
+    packet = json.loads((folder/'batch.json').read_bytes())
+    if (packet.get('date')!=cutoff.date().isoformat() or packet.get('fromDaily') or packet.get('fromFeatured')
+            or not moment(packet.get('cutoff')) or moment(packet['cutoff'])!=cutoff):
+        raise ValueError('只能续读对应原始截点的普通批')
+    state = reconcile(folder, data)
+    if not state['nextLimit']:
+        raise ValueError('未到续采条件，先核 open-review.json 的未判数、未读数及刊物差额')
+    return state['nextLimit']
+
+
 def main():
     os.environ.setdefault('NEWSROOM_EDITOR','dots')
     cli = argparse.ArgumentParser(description=__doc__)
@@ -565,6 +638,8 @@ def main():
     cli.add_argument('--cutoff', type=datetime.fromisoformat)
     cli.add_argument('--limit',type=int,default=DEFAULT_LIMIT)
     cli.add_argument('--extend',action='store_true',help='从本轮未读稿续采到 --limit，不重读前一批')
+    cli.add_argument('--next',action='store_true',help='普通批按清点结果续读一组，沿用原截点和停采范围')
+    cli.add_argument('--hold-domain',action='append',default=[],help='沿用上班停采域名，可以重复传入')
     cli.add_argument('--from-featured',action='store_true',help='用同日精选的已核全文及图片补刊，保留常规采集批次')
     cli.add_argument('--from-daily',action='store_true',help='按同日正式日报条目号定向补稿，沿用正刊完整截点')
     cli.add_argument('--ids',nargs='+',help='daily --from-daily 指定公开条目号，template 指定短名单稿件编号')
@@ -581,6 +656,11 @@ def main():
     cli.add_argument('--watch-feed', action='store_true',help='Compare live hot and selected lists during the check')
     cli.add_argument('--prepare-media',action='store_true',help='在审稿模板生成时读取入选图像尺寸并缓存原图')
     args = cli.parse_args()
+    if args.next and (args.mode!='daily' or args.extend or args.extra or args.from_daily or args.from_featured
+                      or args.limit!=DEFAULT_LIMIT or args.ids or args.apply or args.batch):
+        cli.error('--next 只用于普通 daily 原批，不另传上限、批号、写入或其他来源')
+    if args.hold_domain and args.mode!='daily':
+        cli.error('--hold-domain 仅用于 daily 采集')
     if args.from_daily and (args.mode not in ('daily','template') or args.from_featured or args.extra
                             or args.extend or not args.ids or not args.cutoff or args.pages or args.apply
                             or args.watch_feed or args.batch):
@@ -607,6 +687,28 @@ def main():
     if args.cutoff and (not args.cutoff.tzinfo or args.cutoff > now):
         cli.error('截稿时间须带时区且不能晚于当前时刻')
     cutoff = (args.cutoff or now).astimezone(BEIJING)
+    if args.mode in ('daily','template'):
+        cutoff = issue_cutoff(args.cutoff,now)
+    holds = set(args.hold_domain)
+    if args.mode=='daily':
+        folder = WORK/cutoff.date().isoformat()/'daily'
+        if (folder/'batch.json').exists():
+            prior = json.loads((folder/'batch.json').read_bytes())
+            if prior.get('date')==cutoff.date().isoformat():
+                holds.update(prior.get('heldDomains',[]))
+                holds.update(prior.get('readStops',{}))
+        if args.next:
+            if not (folder/'batch.json').exists():
+                cli.error('未找到同日原批，先核对原始截点与交接，不能用新批代替增量')
+            original = moment(prior.get('cutoff'))
+            if (not original or original>cutoff or original.astimezone(BEIJING).date()!=cutoff.date()
+                    or ((args.cutoff or (DATA/'issues'/(cutoff.date().isoformat()+'.json')).exists())
+                        and original!=cutoff)):
+                cli.error('同日普通批与原始截点不符')
+            cutoff = original.astimezone(BEIJING)
+            args.limit = next_pass(folder,cutoff)
+            args.extend = True
+        add_process_holds(holds)
     if args.limit<1:
         cli.error('采集上限须为正数')
     if args.mode == 'template':
@@ -637,7 +739,8 @@ def main():
                 raise SystemExit(2)
     else:
         collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None,
-                extend=args.extend,from_featured=args.from_featured,daily_items=args.ids if args.from_daily else None)
+                extend=args.extend,from_featured=args.from_featured,daily_items=args.ids if args.from_daily else None,
+                held_domains=holds)
 
 
 if __name__ == '__main__':

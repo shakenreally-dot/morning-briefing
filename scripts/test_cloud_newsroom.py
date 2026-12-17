@@ -216,6 +216,139 @@ class HarvesterTests(unittest.TestCase):
             expanded = cloud_desk.collect(cutoff,limit=96,work=Path(tmp))
             self.assertEqual(expanded,next_batch)
 
+    def test_main_items_survive_early_stop_and_extension_keeps_only_proven_decisions(self):
+        cutoff = datetime(2026,12,14,10,0,0,123456,tzinfo=BEIJING)
+        rows = [dict(url=f'https://example.org/{i}',title=f'独立事件{i}',source='样例',exact_time=True,
+                     published=cutoff.isoformat(), preview=f'https://example.org/{i}.jpg',
+                     blocks=[{'kind':'paragraph','text':f'材料{i}'+'独立正文'*80}]) for i in range(70)]
+        def load(*args,catalog):
+            for label,idx,kind in [('late',35,'分栏'),('flash',67,'快讯'),('old',70,'分栏')]:
+                catalog.append(dict(kind=kind,section='重要栏目',dailyItem=label,
+                                    original=f'https://example.org/{idx}?utm_source=test'))
+            return rows,[dict(id='aihot-daily',generatedAt=cutoff.isoformat())]
+        with TemporaryDirectory() as tmp, patch.object(cloud_desk,'load_sources',side_effect=load) as sources, \
+                patch.object(cloud_desk,'current_features',return_value={}), \
+                patch.object(cloud_desk,'previous_urls',return_value={'https://example.org/70'}), \
+                patch.object(cloud_desk,'candidate',side_effect=lambda row,_,**kw:dict(row)) as get:
+            folder = Path(tmp)/'2026-12-14/daily'
+            batch = cloud_desk.collect(cutoff,work=Path(tmp))
+            self.assertEqual(len(batch['candidates']),42)
+            states = read_json(folder/'open-review.json')
+            self.assertEqual([x['status'] for x in states['dailyCoverage']],['未判','未读','近期已有记录'])
+            self.assertEqual(states['openPictures'],42)
+            self.assertEqual(states['todo'][0]['id'],batch['candidates'][35]['id'])
+            self.assertNotIn('dailyIndex',str(batch['sources']))
+            decisions = [[batch['candidates'][1]['id'],'待补','缺署名']]
+            record = dict(batch=digest(batch),outcomes=decisions)
+            (folder/'outcomes.json').write_text(json.dumps(record))
+            changed = cloud_desk.collect(cutoff,work=Path(tmp),extend=True,limit=56)
+            self.assertEqual(read_json(folder/'outcomes.json'),dict(batch=digest(changed),outcomes=decisions))
+            self.assertEqual(read_json(folder/'open-review.json')['counts']['未判'],55)
+            self.assertEqual(get.call_count,56)
+            sources.assert_called_once()
+            original = folder/'sources'/(batch['candidates'][1]['id']+'.json')
+            original.write_text(json.dumps(dict(read_json(original),byline='署名已变')))
+            with self.assertRaisesRegex(ValueError,'原件或署名'):
+                cloud_desk.collect(cutoff,work=Path(tmp),extend=True,limit=96)
+            self.assertEqual(read_json(folder/'batch.json'),changed)
+
+    def test_daily_supplements_use_the_original_publication_window(self):
+        cutoff = datetime(2026,12,14,10,0,0,234567,tzinfo=BEIJING)
+        later = cutoff+timedelta(hours=5)
+        with TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            self.assertEqual(cloud_desk.issue_cutoff(None,later,data),later)
+            (data/'issues').mkdir()
+            path = data/'issues/2026-12-14.json'
+            path.write_text(json.dumps(dict(date='2026-12-14',cutoff=cutoff.isoformat())))
+            self.assertEqual(cloud_desk.issue_cutoff(None,later,data),cutoff)
+            self.assertEqual(cloud_desk.issue_cutoff(cutoff,later,data),cutoff)
+            with self.assertRaisesRegex(ValueError,'截点'):
+                cloud_desk.issue_cutoff(later,later,data)
+
+    def test_unpublished_58_reviewed_38_failed_and_44_unread_resume_in_bounded_passes(self):
+        from desk_brief import reconcile
+        cutoff = datetime(2026,12,17,10,0,0,897193,tzinfo=BEIJING)
+        rows = [dict(url=f'https://example.org/{i}',title=f'样本{i}',source='固定栏目',exact_time=i>=38,
+                     published=cutoff.isoformat(),blocks=[{'kind':'paragraph','text':str(i)+'公开样本'*65}])
+                for i in range(140)]
+        receipts = [dict(id='aihot-daily',generatedAt=cutoff.isoformat())]
+        with TemporaryDirectory() as tmp, patch.object(cloud_desk,'load_sources',return_value=(rows,receipts)) as directory, \
+                patch.object(cloud_desk,'previous_urls',return_value=set()), \
+                patch.object(cloud_desk,'current_features',return_value={}), \
+                patch.object(cloud_desk,'candidate',side_effect=lambda row,_,**kw:dict(row)) as read:
+            root = Path(tmp)
+            folder = root/'2026-12-17/daily'
+            batch = cloud_desk.collect(cutoff,limit=96,work=root)
+            self.assertEqual((len(batch['candidates']),len(batch['failed']),batch['unread']),(58,38,44))
+            with self.assertRaisesRegex(ValueError,'未判'):
+                cloud_desk.next_pass(folder,cutoff,data=root)
+            # Replay a handoff produced by the previous release, before full-document fingerprints.
+            for row in batch['candidates']:
+                row.pop('articleDigest')
+            (folder/'batch.json').write_text(json.dumps(batch))
+            rest = read_json(folder/'remaining.json')
+            (folder/'remaining.json').write_text(json.dumps(dict(rest,batch=digest(batch))))
+            target = batch['candidates'][-1]['id']
+            answers = [[row['id'],'同题',target] if i<5 else
+                       [row['id'],'剔除','系旧闻'] if i<24 else [row['id'],'待补','尚待整期预检']
+                       for i,row in enumerate(batch['candidates'])]
+            path = folder/'outcomes.json'
+            path.write_text(json.dumps(dict(batch=digest(batch),outcomes=answers)))
+            (folder/'review.json').write_text('原审稿结果')
+            for cap,added,left in [(120,24,20),(140,20,0)]:
+                limit = cloud_desk.next_pass(folder,cutoff,data=root)
+                self.assertEqual(limit,cap)
+                batch = cloud_desk.collect(cutoff,limit=limit,extend=True,work=root)
+                self.assertEqual(batch['cutoff'],cutoff.isoformat())
+                self.assertEqual(batch['unread'],left)
+                state = reconcile(folder,root)
+                self.assertEqual(state['counts']['未判'],added)
+                self.assertEqual(read_json(path)['outcomes'],answers)
+                self.assertFalse(state['canExtend'])
+                answers.extend([r['id'],'待补','证据待核'] for r in batch['candidates'][-added:])
+                path.write_text(json.dumps(dict(batch=digest(batch),outcomes=answers)))
+            self.assertIsNone(reconcile(folder,root)['nextLimit'])
+            self.assertEqual((folder/'review.json').read_text(),'原审稿结果')
+            self.assertEqual(len({x.args[0]['url'] for x in read.call_args_list}),140)
+            self.assertEqual(read.call_count,140)
+            directory.assert_called_once()
+
+    def test_transferred_holds_block_domains_subdomains_and_redirect_destinations(self):
+        import newsroom_network as net
+        with patch.object(net,'HELD_HOSTS',net.HELD_HOSTS),patch.object(net,'build_opener') as socket:
+            net.add_process_holds(['held.example','test.example'])
+            for url in ('https://held.example/item','https://images.held.example/a','https://x.com/'):
+                with self.assertRaises(PermissionError):
+                    net.check_destination(url)
+            self.assertFalse(net.held_source('https://other.example.org/'))
+            for bad in ('https://held.example/?s=1','*.example','--option','bad/host',''):
+                with self.assertRaises(ValueError):
+                    net.add_process_holds([bad])
+            socket.assert_not_called()
+
+    def test_next_cli_propagates_the_exact_cutoff_and_holds_without_starting_a_new_collection(self):
+        import newsroom_network as net
+        from workbench_features import atomic_json
+        cutoff = datetime(2026,11,7,10,0,0,897193,tzinfo=BEIJING)
+        day = cutoff.date().isoformat()
+        with TemporaryDirectory() as tmp, patch.object(net,'HELD_HOSTS',net.HELD_HOSTS), \
+                patch.object(cloud_desk,'WORK',Path(tmp)),patch.object(cloud_desk,'collect') as collect, \
+                patch('sys.argv',['cloud_desk.py','daily','--next','--cutoff',cutoff.isoformat(),
+                                  '--hold-domain','second.example']):
+            folder = Path(tmp)/day/'daily'
+            batch = dict(mode='daily',date=day,cutoff=cutoff.isoformat(),candidates=[],failed=[{}]*96,unread=44,
+                         readStops={'first.example':403},heldDomains=['earlier.example'])
+            atomic_json(folder/'batch.json',batch)
+            cloud_desk.main()
+            collect.assert_called_once()
+            self.assertEqual(collect.call_args.args[:3],(cutoff,'daily',120))
+            self.assertTrue(collect.call_args.kwargs['extend'])
+            self.assertEqual(collect.call_args.kwargs['held_domains'],
+                             {'first.example','second.example','earlier.example'})
+            for site in ('first','second','earlier'):
+                self.assertTrue(net.held_source(f'https://{site}.example/article'))
+
     def test_real_item_time_is_used_when_daily_omits_it(self):
         row = dict(url='https://example.org/article', detailUrl='https://aihot.news/items/example',
                    published=None, exact_time=False, source='Example')

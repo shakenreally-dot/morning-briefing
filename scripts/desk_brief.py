@@ -3,10 +3,48 @@ from __future__ import annotations
 
 from collections import Counter
 from difflib import SequenceMatcher
+from hashlib import sha256
+import json
 import re
 import unicodedata
 
 from edition_quality import MIN_STORIES, MIN_COVERS, digest
+
+# Match the illustrated hand-edited editions. These are review goals, never
+# permission to lower a verification standard or to hold a ready edition.
+TARGET_STORIES = 14
+TARGET_ILLUSTRATED = 10
+FIRST_EXTENSION = 96
+FOLLOWUP_SIZE = 24
+
+
+def photo_options(rows):
+    """Potential covers per distinct body. A preview still needs rights and a real file."""
+    return len({r.get('textKey') or r['id'] for r in rows
+                if 'id' in r and (r.get('pictures') or r.get('preview'))})
+
+
+def gaps(total, illustrated):
+    return dict(stories=max(0, TARGET_STORIES-total), illustrated=max(0, TARGET_ILLUSTRATED-illustrated))
+
+
+def published_progress(edition):
+    front = set(edition['frontPageIds'])
+    illustrated = sum(bool(row.get('media')) for row in edition['events'] if row['id'] in front)
+    return dict(illustratedStories=illustrated, gap=gaps(len(front),illustrated))
+
+
+def next_limit(packet, *, open_reviews=0, on_target=False):
+    """96 is a checkpoint, not a stopping rule. No new URLs beyond the original queue."""
+    if (not packet.get('unread') or packet.get('fromDaily') or packet.get('fromFeatured')
+            or packet.get('mode')!='daily' or on_target):
+        return None
+    done = len(packet['candidates'])+len(packet.get('failed',[]))
+    if done < FIRST_EXTENSION:
+        return FIRST_EXTENSION
+    if open_reviews:
+        return None
+    return done + min(FOLLOWUP_SIZE, packet['unread'])
 
 
 def text_key(text):
@@ -22,9 +60,9 @@ def distinct(rows):
     return len(keys(False)), len(keys(True))
 
 
-def enough(rows):
+def enough(rows, *, ordinary=True):
     total, illustrated = distinct(rows)
-    return total >= 22 and illustrated >= 6
+    return total >= 22 and (photo_options(rows) >= TARGET_ILLUSTRATED if ordinary else illustrated >= 6)
 
 
 def title_terms(title):
@@ -72,7 +110,7 @@ def compare(rows, start):
 def failure_group(reason):
     if code := re.search(r'HTTP(?: Error)?\s+(\d{3})', reason):
         return 'HTTP ' + code[1]
-    for pattern, label in [('时刻|时间|窗口','时间不符或不详'),('订阅|会员|登录','访问或正文受限'),
+    for pattern, label in [('时刻|时间|窗口','时间不符或不详'),('受限|暂停|订阅|会员|登录','访问或正文受限'),
                            ('图片|图源','图源待核'),('版本|授权','版本或授权待核'),
                            ('短讯|正文|表格|摘要','正文不足'),('timeout|timed out','超时')]:
         if re.search(pattern,reason,re.I):
@@ -101,21 +139,43 @@ def brief(packet, lines, start=0, failed_start=0):
     if packet.get('mode') == 'daily' and not packet.get('fromFeatured') and not packet.get('fromDaily'):
         if not daily.get('generatedAt'):
             out.append('当日 AIHOT 日报未核实，暂缓合刊。')
-        if total < MIN_STORIES or illustrated < MIN_COVERS:
+        if total < MIN_STORIES or photo_options(rows) < MIN_COVERS:
             out.append('先核实独立事件与可用题图。' +
-                       ('不足时用 --extend 续采未读来源。' if packet['unread'] else '不足时另补已核实来源。'))
+                       ('不足时按清点结果用 --next 续采未读来源。' if packet['unread'] else '不足时另补已核实来源。'))
     for reason, a, b in compare(rows, start):
         out.append(f'{reason} · {a} / {b}')
-    out.append('以下为来源资料。仅审新增稿，题图候选以 + 标记，★ 表示复用当日已核验精选。')
+    if packet.get('dailyIndex') is not None:
+        out.append(f'含候选题图按正文去重共 {photo_options(rows)} 篇，尚未核图权。'
+                   '本段仅列增量，全批未判和正式分栏、快讯逐条查 open-review.json。')
+    out.append('以下为来源资料。已核且未变的不重审，题图候选以 + 标记，★ 表示复用当日已核验精选。')
     out.extend(('★ ' if row.get('reused') else '') + line +
                (' · 日报条目 ' + row['dailyItem'] if row.get('dailyItem') else '')
                for row,line in zip(rows[start:],lines[start:]))
     return '\n'.join(out)
 
 
+def daily_coverage(packet, status):
+    """Keep the official list independent of which links reached the review packet."""
+    failures = {sha256(r['url'].encode()).hexdigest()[:16]:failure_group(r.get('error',''))
+                for r in packet['failed'] if r.get('url')}
+    candidates = {row['id'] for row in packet['candidates']}
+    details = []
+    for ref in packet['dailyIndex']:
+        key = ref.get('id')
+        if ref.get('status'):
+            kind, reason = ref['status'], ''
+        elif key in candidates:
+            kind, reason = status.get(key,('未判',''))
+        elif key in failures:
+            kind, reason = '取文失败', failures[key]
+        else:
+            kind, reason = '未读', ''
+        details.append(dict(ref, status=kind, reason=reason))
+    return details
+
+
 def account_for_candidates(packet, edition, decisions):
     """Reconcile ALL rows, including carried ones. A missing decision is never a rejection."""
-    from hashlib import sha256
     rows = {r['id']:r for r in packet['candidates']}
     if (packet.get('mode')!='daily' or len(rows)!=len(packet['candidates'])
             or any(not re.fullmatch('[a-f0-9]{16}',k) for k in rows)):
@@ -153,14 +213,66 @@ def account_for_candidates(packet, edition, decisions):
                 ref = ''
             todo.append(dict(id=key,status=kind,reason=reason,dailyItem=ref,
                              illustrated=bool(row.get('pictures') or row.get('preview'))))
-    return dict(date=packet['date'],cutoff=packet['cutoff'],batch=decisions['batch'],total=len(rows),counts=counts,
-                unread=packet['unread'],failed=len(packet['failed']),
-                openPictures=sum(t['status']=='未判' and t['illustrated'] for t in todo),todo=todo)
+    result = dict(date=packet['date'],cutoff=packet['cutoff'],batch=decisions['batch'],total=len(rows),counts=counts,
+                  published=bool(front),
+                  unread=packet['unread'],failed=len(packet['failed']),
+                  openPictures=sum(t['status']=='未判' and t['illustrated'] for t in todo),todo=todo)
+    if front:
+        result.update(published_progress(edition))
+    result['nextLimit'] = next_limit(packet,open_reviews=counts['未判'],
+                                    on_target=bool(front) and not any(result['gap'].values()))
+    result['canExtend'] = result['nextLimit'] is not None
+    if 'dailyIndex' in packet:
+        coverage = daily_coverage(packet, status)
+        result['dailyCoverage'] = coverage
+        main = {r['id'] for r in coverage if r['kind']=='分栏' and r.get('id')}
+        result['byKind'] = {kind:dict(Counter(r['status'] for r in coverage if r['kind']==kind))
+                            for kind in ('分栏','快讯')}
+        official = {r['id']:r['dailyItem'] for r in reversed(coverage) if r.get('id')}
+        for row in todo:
+            if not row['dailyItem']:
+                row['dailyItem'] = official.get(row['id'],'')
+        todo.sort(key=lambda t:(t['status']!='未判',t['id'] not in main,not t['illustrated']))
+    return result
+
+
+def carry_outcomes(folder, before, after):
+    """Rebind decisions on a verified append only. Never carry an approval or change a source."""
+    path = folder/'outcomes.json'
+    if not path.exists():
+        return None
+    record = json.loads(path.read_bytes())
+    original = before['candidates']
+    if (record.get('batch') != digest(before) or not isinstance(record.get('outcomes'),list)
+            or any(before.get(k)!=after.get(k) for k in
+                   ('mode','date','since','cutoff','sources','fromDaily','fromFeatured','dailyIndex'))
+            or after['candidates'][:len(original)] != original):
+        raise ValueError('续采不能复用另一批的核稿记录，请先核对原批与原始截点')
+    ids = {r['id'] for r in original}
+    for result in record['outcomes']:
+        if (not isinstance(result,list) or len(result)!=3 or result[0] not in ids
+                or result[1] not in ('同题','待补','剔除') or not all(isinstance(x,str) and x.strip() for x in result)):
+            raise ValueError('续采前须核实原批每项决定')
+    for row in original:
+        sid = row['id']
+        if not re.fullmatch('[a-f0-9]{16}',sid):
+            raise ValueError('原批编号无效')
+        doc = json.loads((folder/'sources'/(sid+'.json')).read_bytes())
+        if not row.get('articleDigest'):
+            # Earlier shifts did not bind the byline. Only carry non-approval
+            # dispositions, and require all available source evidence to still match.
+            from edition_quality import visible_text
+            if (sha256(doc['url'].encode()).hexdigest()[:16]!=sid or doc['digest']!=digest(doc['blocks'])
+                    or text_key(visible_text(doc['blocks']))!=row['textKey'] or doc['published']!=row['time']
+                    or doc['title']!=row['title'] or doc['source']!=row['source']):
+                raise ValueError('旧批正文、时刻或出处变化，须重新核稿')
+        elif digest(doc) != row['articleDigest']:
+            raise ValueError('原件或署名、图文有变化，不能沿用原核稿记录')
+    return dict(batch=digest(after),outcomes=record['outcomes'])
 
 
 def reconcile(folder, data):
     """Private, offline review accounting. Does not publish, grade or request a source."""
-    import json
     from datetime import date
     from workbench_features import atomic_json
     packet = json.loads((folder/'batch.json').read_bytes())
@@ -168,9 +280,10 @@ def reconcile(folder, data):
     issue = data/'issues'/(day+'.json')
     edition = json.loads(issue.read_bytes()) if issue.exists() else {}
     empty = dict(batch=digest(packet),outcomes=[])
-    atomic_json(folder/'outcomes-template.json',empty,mode=0o600)
     path = folder/'outcomes.json'
-    result = account_for_candidates(packet,edition,json.loads(path.read_bytes()) if path.exists() else empty)
+    decisions = json.loads(path.read_bytes()) if path.exists() else empty
+    atomic_json(folder/'outcomes-template.json',empty,mode=0o600)
+    result = account_for_candidates(packet,edition,decisions)
     atomic_json(folder/'open-review.json',result,mode=0o600)
     return result
 
@@ -182,7 +295,7 @@ if __name__ == '__main__':
     cli = ArgumentParser(description='离线清点正刊与本批全部审稿记录')
     cli.add_argument('folder',type=Path)
     result = reconcile(cli.parse_args().folder,DATA)
-    print({k:v for k,v in result.items() if k not in ('todo','batch')})
+    print({k:v for k,v in result.items() if k not in ('todo','batch','dailyCoverage')})
     if result['counts']['未判']:
         print('尚有未判稿件，按 open-review.json 补齐。本命令不影响已核稿独立发布。')
         raise SystemExit(2)

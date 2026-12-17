@@ -122,7 +122,8 @@ class DeskNotesTests(unittest.TestCase):
         source['title'] = '当前日报'
         cutoff = datetime(2026,12,14,11,tzinfo=BEIJING)
         state = dict(id='aihot-daily',generatedAt=cutoff.isoformat())
-        existing = {'date':self.day,'events':[{'authority':{'url':'https://example.org/already'}}]}
+        existing = {'date':self.day,'cutoff':cutoff.isoformat(),'frontPageIds':list(range(10)),
+                    'events':[{'authority':{'url':'https://example.org/already'}}]}
         folder = self.folder/self.day/'daily'
         folder.mkdir(parents=True)
         (folder/'batch.json').write_text('untouched')
@@ -134,6 +135,8 @@ class DeskNotesTests(unittest.TestCase):
                 patch.object(cloud_desk,'candidate',side_effect=AssertionError('must not request the article')), \
                 patch.object(cloud_desk,'load_sources',side_effect=AssertionError('must not refresh the full desk')):
             result = cloud_desk.collect(cutoff,work=self.folder,from_featured=True)
+            with self.assertRaisesRegex(ValueError,'原始|截点'):
+                cloud_desk.collect(cutoff+timedelta(seconds=1),work=self.folder,from_featured=True)
         self.assertEqual((folder/'batch.json').read_text(),'untouched')
         self.assertTrue(result['fromFeatured'])
         self.assertEqual(len(result['candidates']),1)

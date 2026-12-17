@@ -58,6 +58,22 @@ class DatedPageTests(TestCase):
         self.assertNotIn('retrievedVia',proof)
         self.assertEqual(len(self.net.calls),1)
 
+    def test_private_catalog_separates_sections_and_flashes_without_losing_invalid_links(self):
+        def item(key, url):
+            return dict(title='API 标题',links=dict(aihot='https://aihot.news/items/'+key,original=url))
+        primary = {'report':dict(date=self.day.isoformat(),generatedAt=self.issue['generatedAt'],
+                    sections=[dict(label='行业动态',items=[item('a','https://example.org/a'),item('b','')])],
+                    flashes=[item('flash','https://example.org/b')])}
+        catalog = []
+        rows,proof = aihot_rows(self.cache(primary,403),self.day,self.cutoff,catalog=catalog)
+        self.assertEqual(len(rows),2)
+        self.assertEqual([x['kind'] for x in catalog],['分栏','分栏','快讯'])
+        self.assertEqual([x['dailyItem'] for x in catalog],['a','b','flash'])
+        self.assertEqual(catalog[0]['section'],'行业动态')
+        self.assertFalse(catalog[1]['original'])
+        self.assertFalse('dailyIndex' in proof or 'dailyItem' in str(proof))
+        self.assertEqual(len(self.net.calls),1)
+
     def test_no_fallback_on_hold_removal_wrong_date_or_rate_limit(self):
         wait = HTTPError('https://aihot.news'+self.api,502,'wait',{'Retry-After':'360'},None)
         for fault in (401,403,404,410,429,451,503,wait,{'report':dict(date='2026-12-14')}):
