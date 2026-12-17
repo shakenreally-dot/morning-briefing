@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "updatedAt": "2026-12-17T10:01:36+08:00",
+  "updatedAt": "2026-12-17T12:48:31+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -72,17 +72,17 @@
     {
       "name": "国泰海通",
       "status": "verified",
-      "theme": "房企发债新规落地，信用修复几何",
-      "judgment": "国泰海通认为，发债新规有助于改善房企融资环境，但行业净融资短期内能否转正仍需观察。",
-      "reason": "今年前11个月，地产债发行量同比下降7.9%，行业净偿还规模扩大至472亿元。新规仍严格限制募集资金用途，项目资金改善未必能转化为集团偿债能力的提升。",
-      "publishedAt": "2026-12-17T09:16+08:00",
-      "sourceName": "智通财经",
-      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1539046.html",
-      "sourceType": "媒体转述",
-      "meetingTitle": "券商晨会精华 | 欧日央行或跟进加息 红利扩容底仓提效 聚焦红利与AI主线",
-      "sourceSection": "房企发债新规落地，信用修复几何",
-      "judgmentLocator": "短期内行业净融资能否转正仍需观察",
-      "reasonLocator": "行业净偿还规模扩大至472亿元",
+      "theme": "房企发债新规打开增量融资通道",
+      "judgment": "国泰海通认为，项目储备优质、此前融资受限的房企存量债可能迎来估值修复，但行业净融资拐点仍待观察。",
+      "reason": "发债新规为房企打开了新增融资渠道，原先受融资约束的房企有望受益。",
+      "publishedAt": "2026-12-17",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850817478816/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "国泰海通晨报",
+      "sourceSection": "国泰海通晨报",
+      "judgmentLocator": "存量债估值修复机会",
+      "reasonLocator": "房企发债新规打开增量融资通道",
       "wechatAccount": "国泰海通证券研究"
     }
   ]
