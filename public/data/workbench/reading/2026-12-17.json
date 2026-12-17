@@ -5779,6 +5779,181 @@
         "sourceDigest": "e1197215562b9be4d9617c1a3e6544b3ad82d8656176e7aa747e41c21a4e74d1",
         "publishedDigest": "e1197215562b9be4d9617c1a3e6544b3ad82d8656176e7aa747e41c21a4e74d1"
       }
+    },
+    "0f3fcad75124c056": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+      "originalUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+      "byline": "彭韵佳",
+      "publishedAt": "2026-12-17T00:13:42+08:00",
+      "licenseName": "用户 12 月 17 日确认既有来源原文及随文配图刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+      "licenseEvidenceLocator": "两种方式连接；潜在的激发能传递路线",
+      "rightsReviewed": true,
+      "guide": "研究团队发现，两套光系统既能直接相连，也能借助捕光天线搭桥。研究展示了能量在二者之间传递的潜在路径，尚未证明能提高作物产量。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+          "locator": "两种方式连接；潜在的激发能传递路线"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "记者12月17日从中国科学院植物研究所获悉，中国科学院植物研究所韩广业研究团队与合作者利用冷冻电镜技术，成功解析了嗜热蓝藻、莱茵衣藻和挪威云杉三种代表性光合生物中光系统I-光系统II（PSI-PSII）超大复合体的精细结构，首次系统揭示了从原核蓝藻到真核绿藻及陆生植物两个光系统的多样性组装机制，并阐明了两个光系统之间潜在的激发能溢出传递途径。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/004aaefd522cd7534cd6f091.png",
+            "imageUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/20261217d90075e0fb574979a7f954d173237e57_88167c642e114e369148ee719acb5b3f.png",
+            "sourceUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+            "sourceLocator": "正文第2块配图与第3块紧随图注",
+            "caption": "三种光合生物中PSI-PSII超大复合体组装模式图。",
+            "alt": "三种光合生物中PSI-PSII超大复合体组装模式图。",
+            "credit": "中国科学院植物研究所供图",
+            "width": 1024,
+            "height": 621,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+            "rightsLocator": "正文第2块配图与第3块紧随图注",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "三种光合生物中PSI-PSII超大复合体组装模式图。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "text": "  三种光合生物中PSI-PSII超大复合体组装模式图。（中国科学院植物研究所供图）"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "三种光合生物中PSI-PSII超大复合体组装模式图。（中国科学院植物研究所供图）"
+        },
+        {
+          "kind": "paragraph",
+          "text": "在能进行光合作用、释放氧气的生物体内，类囊体膜上有两个关键“光能工厂”——PSI和PSII，负责把太阳光能转化为生物可以利用的化学能。光照环境千变万化，为了不让能量“过载”，光合生物进化出一种“能量溢出”的自我调节办法：让PSI和PSII结合成一个超大复合体，灵活调配激发能。但这一机制具体怎么运转，长期以来一直是学界尚未完全破解的难题。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "研究发现，不同光合生物中的PSI-PSII超大复合体主要通过“直接连接型”和“捕光天线桥接型”两种方式连接，呈现出多样的超分子组装特征。研究人员进一步追踪了两个光系统之间潜在的激发能传递路线。分析表明，在莱茵衣藻中，激发能主要通过PSII外周CP26、N-LHCII与PSI外围LHCI的叶绿素分子进行传递；而在挪威云杉中，激发能不仅能够借助外围捕光天线由PSII传递至PSI，还具备通过两个光系统核心叶绿素分子之间直接传递的潜能。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "“这项研究不仅让我们看清了光合生物在漫长演化中如何‘随机应变’地适应不同光环境，更为未来人工调节植物体内的光能分配提供了新蓝图。”论文共同通讯作者、中国科学院植物研究所研究员韩广业表示，研究有望为人工优化光系统间的能量分配，提高作物、饲草和林木的光能利用效率及抗逆性提供重要理论依据和设计思路。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "相关研究成果在线发表于《自然》杂志。（记者彭韵佳）"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "记者12月17日从中国科学院植物研究所获悉，中国科学院植物研究所韩广业研究团队与合作者利用冷冻电镜技术，成功解析了嗜热蓝藻、莱茵衣藻和挪威云杉三种代表性光合生物中光系统I-光系统II（PSI-PSII）超大复合体的精细结构，首次系统揭示了从原核蓝藻到真核绿藻及陆生植物两个光系统的多样性组装机制，并阐明了两个光系统之间潜在的激发能溢出传递途径。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+              "locator": "两种方式连接；潜在的激发能传递路线"
+            }
+          ]
+        },
+        {
+          "text": "三种光合生物中PSI-PSII超大复合体组装模式图。（中国科学院植物研究所供图）",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+              "locator": "两种方式连接；潜在的激发能传递路线"
+            }
+          ]
+        },
+        {
+          "text": "在能进行光合作用、释放氧气的生物体内，类囊体膜上有两个关键“光能工厂”——PSI和PSII，负责把太阳光能转化为生物可以利用的化学能。光照环境千变万化，为了不让能量“过载”，光合生物进化出一种“能量溢出”的自我调节办法：让PSI和PSII结合成一个超大复合体，灵活调配激发能。但这一机制具体怎么运转，长期以来一直是学界尚未完全破解的难题。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+              "locator": "两种方式连接；潜在的激发能传递路线"
+            }
+          ]
+        },
+        {
+          "text": "研究发现，不同光合生物中的PSI-PSII超大复合体主要通过“直接连接型”和“捕光天线桥接型”两种方式连接，呈现出多样的超分子组装特征。研究人员进一步追踪了两个光系统之间潜在的激发能传递路线。分析表明，在莱茵衣藻中，激发能主要通过PSII外周CP26、N-LHCII与PSI外围LHCI的叶绿素分子进行传递；而在挪威云杉中，激发能不仅能够借助外围捕光天线由PSII传递至PSI，还具备通过两个光系统核心叶绿素分子之间直接传递的潜能。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+              "locator": "两种方式连接；潜在的激发能传递路线"
+            }
+          ]
+        },
+        {
+          "text": "“这项研究不仅让我们看清了光合生物在漫长演化中如何‘随机应变’地适应不同光环境，更为未来人工调节植物体内的光能分配提供了新蓝图。”论文共同通讯作者、中国科学院植物研究所研究员韩广业表示，研究有望为人工优化光系统间的能量分配，提高作物、饲草和林木的光能利用效率及抗逆性提供重要理论依据和设计思路。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+              "locator": "两种方式连接；潜在的激发能传递路线"
+            }
+          ]
+        },
+        {
+          "text": "相关研究成果在线发表于《自然》杂志。（记者彭韵佳）",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+              "locator": "两种方式连接；潜在的激发能传递路线"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+        "locator": "两种方式连接；潜在的激发能传递路线",
+        "lastText": "性提供重要理论依据和设计思路。相关研究成果在线发表于《自然》杂志。（记者彭韵佳）",
+        "sourceDigest": "83dd96c5c5c8163f6e0aa3f83d80d8d931f2ca200b3d07bb8d8ea594f9348652",
+        "publishedDigest": "83dd96c5c5c8163f6e0aa3f83d80d8d931f2ca200b3d07bb8d8ea594f9348652"
+      },
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/004aaefd522cd7534cd6f091.png",
+        "imageUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/20261217d90075e0fb574979a7f954d173237e57_88167c642e114e369148ee719acb5b3f.png",
+        "sourceUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+        "sourceLocator": "正文第2块配图与第3块紧随图注",
+        "caption": "三种光合生物中PSI-PSII超大复合体组装模式图。",
+        "alt": "三种光合生物中PSI-PSII超大复合体组装模式图。",
+        "credit": "中国科学院植物研究所供图",
+        "width": 1024,
+        "height": 621,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+        "rightsLocator": "正文第2块配图与第3块紧随图注",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "三种光合生物中PSI-PSII超大复合体组装模式图。"
+        }
+      }
     }
   }
 }
