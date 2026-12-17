@@ -2373,5 +2373,179 @@
         }
       }
     }
+  },
+  "2026-12-17": {
+    "newsroom": {
+      "review": {
+        "daf9d1cc8eb89969": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "七部门发布正式计划，基层医师与儿科配置有明确可追溯指标，是目标不是现状。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T20:42:48+08:00"
+        },
+        "425201a888f9af9b": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 4
+          },
+          "reason": "新华社16日刊载的供需数据；负荷纪录是15日，未把媒体发表时刻认作能源局原件时刻。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T17:00:46+08:00"
+        },
+        "f46379e01a68079c": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 4,
+            "relevance": 3,
+            "evidence": 5
+          },
+          "reason": "执法部门公布联合侦破结果，查扣规模和单位可逐项核实，不演绎作案方式。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T15:32:47+08:00"
+        },
+        "82c960500bae17b2": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-17",
+          "sourcePublished": "2026-12-17T04:00:00+08:00",
+          "reason": "两款模型由官方同次发布，落地范围和商用对象有别，原件展示了可对照的多组测试。"
+        },
+        "335969767565b9b4": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 5,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-17",
+          "sourcePublished": "2026-12-17T08:16:30+08:00",
+          "reason": "同日两项独立研究报告高压下纪录级超导转变温度，不等同常压应用。"
+        },
+        "cf141fdc12f8c7b1": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T08:00:00+08:00",
+          "reason": "从单台设备扩展到设备群，有直接发布方证据，仍区分预览与商业落地。"
+        },
+        "e50c70def44da33e": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 3,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T23:31:34+08:00",
+          "reason": "公布全国累计执行及多项生育支持数据，人数与人次分清。"
+        },
+        "296c1e8517cf0d02": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T22:50:39+08:00",
+          "reason": "直接报道救灾安置和复学的具体增量，区分计划与完成。"
+        },
+        "472a13cd5b8ace52": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T02:00:00+08:00",
+          "reason": "从单次生成推进到同一对话制作多镜头视频，首批使用条件有官方脚注。"
+        },
+        "92daed8ebb75b5d7": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 3,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T17:30:00+08:00",
+          "reason": "新一期跨年招标安排，金额和起止日期直接来自正式通知，尚非实际投放。"
+        },
+        "709a3cd4c5827a22": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 3,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-17T07:14:23+08:00",
+          "reason": "公约多边议程的具体政策建议，尚未实施，公共治理报道。"
+        },
+        "5b355b9799081f73": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T22:30:00+08:00",
+          "reason": "两次通过短期增持获得投票权的披露执法和解，信息来自监管公告。"
+        },
+        "08d72cb1de54812e": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 3,
+            "relevance": 3,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-17T07:23:22+08:00",
+          "reason": "遴选程序有本轮新进展，未对未公开的投票结果作推断。"
+        },
+        "f1b0b9582c217702": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 3,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-17",
+          "sourcePublished": "2026-12-17T09:20:30+08:00",
+          "reason": "原发操作公告披露当日明确规模与利率，未披露净投放或政策转向。"
+        }
+      }
+    }
   }
 }
