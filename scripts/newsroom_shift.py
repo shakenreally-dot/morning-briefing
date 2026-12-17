@@ -71,7 +71,7 @@ def assignment(action, note, sources=(), **counts):
 
 class Shift:
     def __init__(self, slot, now, *, work=WORK, data=DATA, run=run_script,
-                 daily_cutoff=None, held_domains=(), handoff=None, first_daily=False):
+                 daily_cutoff=None, held_domains=(), handoff=None, first_daily=False, resume_published=False):
         self.at = scheduled(slot, now)
         self.now = now.astimezone(BEIJING)
         self.day = self.at.date().isoformat()
@@ -81,6 +81,9 @@ class Shift:
         self.daily_cutoff = daily_cutoff
         self.held_domains = checked_holds(held_domains)
         self.handoff, self.first_daily = handoff, first_daily
+        self.resume_published = resume_published
+        if resume_published and (not (daily_cutoff or handoff) or first_daily):
+            raise ValueError('重建已刊普通批必须沿用原截点或交接单')
         if (daily_cutoff is not None or handoff or first_daily) and slot not in ('1247','1753'):
             raise ValueError('仅既有补查班可传早班截点和停采范围')
         if self.held_domains and 'daily' not in SLOTS[slot]:
@@ -143,7 +146,8 @@ class Shift:
         states = {k:v['status'] for k,v in message['report'].items()}
         state = 'pending' if 'blocked' in states.values() else 'review' if 'review' in states.values() else 'unchanged'
         return assignment(state,'分组核对五榜和十五家动态。只审 review 项，blocked 另记，旧版不能计为新核。'
-                          '按手册用 panel_desk.py review --batch 批号 --confirm 组名。',
+                          '按手册用 panel_desk.py review --batch 批号 --confirm 组名。个别动态有问题时按'
+                          '同批 activities.json 用 --hold-activity 编号，核其余各条。',
                           ['panels/brief.txt'],**message)
 
     def markets(self):
@@ -179,10 +183,11 @@ class Shift:
                 raise ValueError('普通批与原刊窗口不符或误用定向小批，须核实交接')
             state = reconcile(folder, self.data)
             stats.update(ordinary='已清点', outcomes=state['counts'], openPictures=state['openPictures'],
+                         pendingPictures=state['pendingPictures'], pictureFollowup=state['pictureFollowup'],
                          unread=state['unread'], failed=state['failed'], canExtend=state['canExtend'],
                          nextLimit=state['nextLimit'],
                          readStops=batch.get('readStops',{}))
-            needs_review |= bool(state['counts']['未判'])
+            needs_review |= bool(state['counts']['未判'] or state['pendingPictures'])
         note = (f"{paper['issueNumber']} 已刊 {counts['full']} 篇全文、{illustrated} 篇有图，"
                 f"原截点 {paper['cutoff']}。保留已核稿。")
         if needs_review:
@@ -190,7 +195,8 @@ class Shift:
                      f"{missing['illustrated']} 篇有图。")
             if stats['ordinary']=='已清点':
                 note += (f"普通批未判 {state['counts']['未判']}，其中有图 {state['openPictures']}。"
-                         "先查 daily/open-review.json 的 todo 和 dailyCoverage，优先分栏与有图未判。")
+                         f"待补有图 {state['pendingPictures']}，按 pictureFollowup 回收逐稿补证。"
+                         "核 daily/open-review.json 的 todo 和 dailyCoverage，已审无变化的不重评。")
             else:
                 note += ("普通批未核。先查同刊逐项交接，确有缺失且允许采集才按原截点重建一次。"
                          "定向结果不能代替普通批。")
@@ -215,7 +221,28 @@ class Shift:
                     or paper['id'] != self.day):
                 raise ValueError('晨报版本或日期异常，必须核对原刊')
             counts = check_edition_payload(paper, reading['articles'], self.data.parent)
-            return self.published_daily(paper, counts)
+            task = self.published_daily(paper, counts)
+            if (self.resume_published and task['counts']['ordinary']=='未核'
+                    and (task['action']=='review' or (record and (record['focus'] or record['unread'])))):
+                cutoff = self.original_time(moment(paper['cutoff']))
+                args = [arg for host in self.held_domains for arg in ('--hold-domain',host)]
+                if record and record['focus']:
+                    args += ['--prioritize',*record['focus']]
+                try:
+                    self.run('cloud_desk.py','daily','--cutoff',cutoff.isoformat(),*args)
+                except RuntimeError as error:
+                    if '候选不足或 AIHOT 日报未就绪' not in str(error):
+                        raise
+                batch = load(folder/'batch.json')
+                generated = moment(next((s.get('generatedAt') for s in batch['sources']
+                                         if s['id']=='aihot-daily'),None))
+                if (not generated or generated>cutoff or generated.astimezone(BEIJING).date()!=self.at.date()
+                        or not set(self.held_domains)<=set(holds_for(batch))):
+                    raise ValueError('重建时原窗口、停采范围或正式日报不符，保留原刊')
+                task = self.published_daily(paper,counts)
+                task['counts']['reconstructed'] = True
+                task['note'] += ' 原窗重新取件，按本批 open-review.json 比对已刊及待补，旧批决定不能自动核准。'
+            return task
         if (self.data / 'issues' / f'{self.day}.json').exists():
             raise ValueError('已存在原刊但缺编订稿，按修订流程核对，禁止重建')
         resume = self.slot in ('1247','1753') and (folder/'batch.json').exists()
@@ -299,8 +326,13 @@ class Shift:
 
     def feed(self):
         # Probe independently, even when the day's morning issue is missing or delayed.
-        from cloud_features import probe
-        changed = probe()
+        from cloud_features import probe, ChartUnavailable
+        try:
+            changed = probe()
+        except ChartUnavailable as error:
+            return assignment('review',str(error)+'。若精选流可正常读取且未暂停，运行 '
+                              'cloud_desk.py featured --independent-feed。新批只按 timelineNumbers 核准，'
+                              '用 --timeline-only 保留原榜。',chartProblem=error.diagnostic)
         report = load(ROOT / 'logs' / 'featured-probe.json')
         if report.get('changed') is not changed or report.get('error'):
             raise ValueError('精选列表与探测回执不符')
@@ -472,18 +504,32 @@ def main():
     cli.add_argument('--retry', choices=LABELS, help='仅重查本轮失败或待补的一项')
     cli.add_argument('--daily-cutoff',type=datetime.fromisoformat,help='补查未刊日报时传同日早班的原始截点')
     cli.add_argument('--handoff',type=Path,help='交接回执里的普通批 handoff.json，仅恢复截点、停采域和定位编号')
+    cli.add_argument('--resume-published',action='store_true',help='已确认查漏获准且保留全部停采范围时，按原窗恢复缺失的已刊普通批')
     cli.add_argument('--first-daily',action='store_true',help='补查确认同日尚未有效首采才可开启新窗口')
     cli.add_argument('--hold-domain',action='append',default=[],help='沿用早班明确停采的域名，可重复')
     args = cli.parse_args()
     os.environ['NEWSROOM_EDITOR'] = 'dots'
     shift = Shift(args.slot, datetime.now(BEIJING),daily_cutoff=args.daily_cutoff,held_domains=args.hold_domain,
-                  handoff=args.handoff,first_daily=args.first_daily)
-    if args.saved and (args.retry or args.handoff or args.daily_cutoff or args.hold_domain or args.first_daily):
+                  handoff=args.handoff,first_daily=args.first_daily,resume_published=args.resume_published)
+    if args.saved and (args.retry or args.handoff or args.daily_cutoff or args.hold_domain or args.first_daily or args.resume_published):
         cli.error('--saved 只读本班已完成组，不可与采集参数同用')
     result = shift.saved_only() if args.saved else shift.dispatch(args.retry)
     for key, task in result['desks'].items():
         print(key, task['action'], task['note'], task['counts'])
     print('私有材料', shift.out if args.saved else shift.out / 'desk.txt')
+    if not args.saved:
+        # Once per isolated shift, not each retry. This is a triage aid and must
+        # never prevent delivery of a valid assignment to another editor.
+        from workbench_audit import audit, persist, EXCEPTIONS
+        try:
+            if not (shift.out/'baseline.json').exists():
+                start = audit(shift.data,WORK,datetime.now(BEIJING),shift.slot)
+                persist(start,WORK,shift.now)
+                print('开班待核分项',list(start['followup']))
+        except EXCEPTIONS as error:
+            print('开班检查须单独核对',type(error).__name__)
+        print('交班前必须执行 python3 scripts/workbench_audit.py --slot',shift.slot,'--close。'
+              '按 followup.json 逐项处理。未判和待补分开。归档不能证明上线。')
     if result.get('archive',{}).get('error') or any(
             t['action'] in ('failed','pending') for t in result['desks'].values()):
         print('仅部分完成，继续处理独立合格组。遇拒绝须停止对应操作，不可自动重试。')

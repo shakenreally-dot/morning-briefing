@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 from datetime import datetime, timedelta
 import json
 from math import isfinite
+from urllib.parse import urlsplit
 
 from edition_quality import digest
 from newsroom_network import open_news
@@ -22,6 +24,70 @@ FRESH_FOR = timedelta(minutes=55)
 
 def current(data=DATA):
     return {k: read_json(data/path, {}) or {} for k,path in OUTPUTS.items()}
+
+
+def identity(url):
+    key = item_path(url)
+    if key:
+        return key
+    parsed = urlsplit(url)
+    if parsed.scheme not in ('https','http') or not parsed.hostname:
+        raise ValueError('公司动态网址无效')
+    return parsed.hostname.lower().removeprefix('www.')+parsed.path.rstrip('/')+(
+        '?'+parsed.query if parsed.query else '')
+
+
+def activities(news):
+    """Number unique stories, including milestones and repeated appearances."""
+    rows = {}
+    for company in news['companies']:
+        for name in ('updates','timeline'):
+            for row in company[name]:
+                key = identity(row['url'])
+                index = rows.setdefault(key,dict(number=len(rows)+1,title=row['title'],
+                                                url=row['url'],positions=[],sources=[]))
+                index['positions'].append([company['id'],name])
+    for story in news.get('linkedArticles',[]):
+        key = identity(story['sourceUrl'])
+        if key not in rows:
+            raise ValueError('公司动态有无对应入口的详情')
+        rows[key]['sources'].extend(r['url'] for r in story.get('sources',[]) if r.get('url'))
+    return list(rows.values())
+
+
+def withhold(news, numbers):
+    """Remove a held item wherever it occurs. Never edit its text or attribution."""
+    if not numbers:
+        return news
+    rows = activities(news)
+    if (len(numbers)!=len(set(numbers)) or
+            any(type(n)!=int or not 1<=n<=len(rows) for n in numbers)):
+        raise ValueError('暂缓编号必须在本批内且不重复')
+    blocked = {identity(rows[n-1]['url']) for n in numbers}
+    for n in numbers:
+        for url in rows[n-1]['sources']:
+            link = urlsplit(url)
+            if link.hostname not in ('aihot.news','www.aihot.news') and link.path.strip('/'):
+                blocked.add(identity(url))
+    # Also exclude a reference to a held item, including across multiple companies.
+    while True:
+        related = {identity(r['url']) for r in rows if any(identity(u) in blocked for u in r['sources'])}
+        if related<=blocked:
+            break
+        blocked.update(related)
+    filtered = deepcopy(news)
+    for company in filtered['companies']:
+        for name in ('updates','timeline'):
+            company[name] = [r for r in company[name] if identity(r['url']) not in blocked]
+    if 'linkedArticles' in filtered:
+        filtered['linkedArticles'] = [a for a in filtered['linkedArticles']
+                                      if identity(a['sourceUrl']) not in blocked]
+    if not any(c['updates'] for c in filtered['companies']):
+        raise ValueError('不能将全部公司更新清空')
+    if any(identity(r['url']) in blocked or any(identity(u) in blocked for u in r['sources'])
+           for r in activities(filtered)):
+        raise ValueError('暂缓条目仍有引用')
+    return filtered
 
 
 def check_panel(kind, candidate, old, now):
@@ -127,6 +193,12 @@ def collect(folder, now, data=DATA):
     packet = prepare(now,old,dict(boards=boards,companies=companies),cache)
     packet['batch'] = digest(packet)
     atomic_json(folder/'stage.json',packet,mode=0o600)
+    if packet['report']['companies']['status']=='review':
+        try:
+            listed = activities(companies)
+        except (ValueError,KeyError,TypeError,AttributeError):
+            listed = []
+        atomic_json(folder/'activities.json',dict(batch=packet['batch'],items=listed),mode=0o600)
     compact = {k:packet[k] for k in ('batch','observedAt','report','pauseUntil')}
     lines = [json.dumps(compact,ensure_ascii=False)]
     for entry in boards.get('categories',[]):
@@ -140,7 +212,7 @@ def collect(folder, now, data=DATA):
     return compact
 
 
-def confirm(folder, now, code, sections, *, data=DATA, apply=False):
+def confirm(folder, now, code, sections, *, data=DATA, apply=False, held=()):
     packet = read_json(folder/'stage.json',{}) or {}
     if not code or packet.pop('batch',None)!=code or code!=digest(packet):
         raise ValueError('模型批号或原件已变')
@@ -149,15 +221,33 @@ def confirm(folder, now, code, sections, *, data=DATA, apply=False):
         raise ValueError('模型核验批次过期')
     if not sections or len(set(sections))!=len(sections) or not set(sections)<=OUTPUTS.keys():
         raise ValueError('须逐组列明核准项且不得重复')
+    if held and 'companies' not in sections:
+        raise ValueError('暂缓编号只用于公司动态')
     old = current(data)
+    accepted = {}
     for k in sections:
         if packet['report'][k]['status']!='review' or packet['base'][k]!=digest(old[k]):
             raise ValueError(k+' 未就绪、未变化或底稿已变')
         check_panel(k,packet['proposals'][k],old[k],now)
+        accepted[k] = packet['proposals'][k]
+    result = dict(batch=code,accepted=sections,applied=apply)
+    if 'companies' in sections:
+        proposal = accepted['companies']
+        before = activities(proposal)
+        news = accepted['companies'] = withhold(proposal,held)
+        check_panel('companies',news,{},now)
+        after = activities(news)
+        kept = {identity(r['url']) for r in after}
+        result.update(held=sorted(held),omitted=[r['number'] for r in before if identity(r['url']) not in kept],
+                      visible=len(after),articles=len(news.get('linkedArticles',[])),companiesHash=digest(news))
+        if digest(news)==packet['base']['companies']:
+            raise ValueError('暂缓后没有可发布的变化')
     if apply:
         for k in sections:
-            atomic_json(data/OUTPUTS[k],packet['proposals'][k])
-    return dict(batch=code,accepted=sections,applied=apply)
+            atomic_json(data/OUTPUTS[k],accepted[k])
+        if 'companies' in sections:
+            atomic_json(folder/'company-review.json',result,mode=0o600)
+    return result
 
 
 def main():
@@ -165,16 +255,17 @@ def main():
     p.add_argument('command',choices=['collect','review'])
     p.add_argument('--batch')
     p.add_argument('--confirm',nargs='+',choices=list(OUTPUTS))
+    p.add_argument('--hold-activity',nargs='+',type=int,default=[],help='本批 activities.json 中需暂缓的公司条目编号')
     p.add_argument('--apply',action='store_true')
     args = p.parse_args()
     now = datetime.now(BEIJING)
     folder = ROOT/'logs/newsroom'/now.date().isoformat()/'panels'
     if args.command=='collect':
-        if args.batch or args.confirm or args.apply:
+        if args.batch or args.confirm or args.apply or args.hold_activity:
             p.error('采集不写档案')
         response = collect(folder,now)
     else:
-        response = confirm(folder,now,args.batch,args.confirm,apply=args.apply)
+        response = confirm(folder,now,args.batch,args.confirm,apply=args.apply,held=args.hold_activity)
     print(json.dumps(response,ensure_ascii=False))
 
 

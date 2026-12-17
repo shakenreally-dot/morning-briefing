@@ -30,8 +30,9 @@ def gaps(total, illustrated):
 
 def published_progress(edition):
     front = set(edition['frontPageIds'])
-    illustrated = sum(bool(row.get('media')) for row in edition['events'] if row['id'] in front)
-    return dict(illustratedStories=illustrated, gap=gaps(len(front),illustrated))
+    covers = [row['media'] for row in edition['events'] if row['id'] in front and row.get('media')]
+    distinct = {p['src'] for p in covers if p.get('src')}
+    return dict(illustratedStories=len(covers), distinctCovers=len(distinct), gap=gaps(len(front),len(distinct)))
 
 
 def next_limit(packet, *, open_reviews=0, on_target=False):
@@ -217,7 +218,8 @@ def account_for_candidates(packet, edition, decisions):
     result = dict(date=packet['date'],cutoff=packet['cutoff'],batch=decisions['batch'],total=len(rows),counts=counts,
                   published=bool(front),
                   unread=packet['unread'],failed=len(packet['failed']),
-                  openPictures=sum(t['status']=='未判' and t['illustrated'] for t in todo),todo=todo)
+                  openPictures=sum(t['status']=='未判' and t['illustrated'] for t in todo),
+                  pendingPictures=sum(t['status']=='待补' and t['illustrated'] for t in todo),todo=todo)
     if front:
         result.update(published_progress(edition))
     result['nextLimit'] = next_limit(packet,open_reviews=counts['未判'],
@@ -234,6 +236,8 @@ def account_for_candidates(packet, edition, decisions):
             if not row['dailyItem']:
                 row['dailyItem'] = official.get(row['id'],'')
         todo.sort(key=lambda t:(t['status']!='未判',t['id'] not in main,not t['illustrated']))
+    # "All scored" does not imply that the illustrated candidates were resolved.
+    result['pictureFollowup'] = [t['id'] for t in todo if t['illustrated'] and t['status']=='待补']
     return result
 
 
