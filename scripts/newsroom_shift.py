@@ -9,8 +9,10 @@ import os
 import subprocess
 import sys
 
-from desk_brief import distinct
+from desk_brief import (TARGET_STORIES, TARGET_ILLUSTRATED, distinct, next_limit, photo_options,
+                        published_progress, reconcile)
 from edition_quality import MIN_COVERS, MIN_STORIES, check_edition_payload, check_release, digest
+from newsroom_network import checked_holds
 from review_media import private_text
 from workbench_features import BEIJING, DATA, ROOT, atomic_json, moment, plain
 
@@ -66,13 +68,25 @@ def assignment(action, note, sources=(), **counts):
 
 
 class Shift:
-    def __init__(self, slot, now, *, work=WORK, data=DATA, run=run_script):
+    def __init__(self, slot, now, *, work=WORK, data=DATA, run=run_script,
+                 daily_cutoff=None, held_domains=()):
         self.at = scheduled(slot, now)
         self.now = now.astimezone(BEIJING)
         self.day = self.at.date().isoformat()
         self.slot, self.data, self.run = slot, data, run
         self.base = work / self.day
         self.out = self.base / 'shifts' / slot
+        self.daily_cutoff = daily_cutoff
+        self.held_domains = checked_holds(held_domains)
+        if (daily_cutoff is not None or self.held_domains) and slot not in ('1247','1753'):
+            raise ValueError('仅既有补查班可传早班截点和停采范围')
+
+    def original_time(self, stamp):
+        if (not stamp or stamp.tzinfo is None or stamp > self.now
+                or stamp.astimezone(BEIJING).date()!=self.at.date()
+                or (self.daily_cutoff is not None and self.daily_cutoff!=stamp)):
+            raise ValueError('交接必须沿用本期已核实的原始截点，不能另改时间')
+        return stamp.astimezone(BEIJING)
 
     def brokers(self):
         self.run('broker_desk.py', 'collect', '--date', self.day)
@@ -128,6 +142,40 @@ class Shift:
                           '按手册逐市场核价。当期新建须先复核，不改历史，不写私有备选',
                           ['markets/brief.txt'], **message)
 
+    def published_daily(self, paper, counts):
+        """Check publication and outstanding editorial work separately, without web requests."""
+        cutoff = self.original_time(moment(paper.get('cutoff')))
+        folder = self.base/'daily'
+        stats = dict(counts, published=True, issue=paper['issueNumber'], cutoff=paper['cutoff'],
+                     **published_progress(paper), ordinary='未核')
+        illustrated, missing = stats['illustratedStories'], stats['gap']
+        needs_review = any(missing.values())
+        if (folder/'batch.json').is_file():
+            batch = load(folder/'batch.json')
+            if (batch.get('date')!=self.day or batch.get('mode')!='daily' or batch.get('fromDaily')
+                    or batch.get('fromFeatured') or moment(batch.get('cutoff'))!=cutoff
+                    or moment(batch.get('since'))!=moment(paper.get('since'))):
+                raise ValueError('普通批与原刊窗口不符或误用定向小批，须核实交接')
+            state = reconcile(folder, self.data)
+            stats.update(ordinary='已清点', outcomes=state['counts'], openPictures=state['openPictures'],
+                         unread=state['unread'], failed=state['failed'], canExtend=state['canExtend'],
+                         nextLimit=state['nextLimit'],
+                         readStops=batch.get('readStops',{}))
+            needs_review |= bool(state['counts']['未判'])
+        note = (f"{paper['issueNumber']} 已刊 {counts['full']} 篇全文、{illustrated} 篇有图，"
+                f"原截点 {paper['cutoff']}。保留已核稿。")
+        if needs_review:
+            note += (f"只查漏，距手工版参考量还差 {missing['stories']} 篇、"
+                     f"{missing['illustrated']} 篇有图。")
+            if stats['ordinary']=='已清点':
+                note += (f"普通批未判 {state['counts']['未判']}，其中有图 {state['openPictures']}。"
+                         "先查 daily/open-review.json 的 todo 和 dailyCoverage，优先分栏与有图未判。")
+            else:
+                note += ("普通批未核。先查同刊逐项交接，确有缺失且允许采集才按原截点重建一次。"
+                         "定向结果不能代替普通批。")
+            note += '不重审未变稿，不重试受限源，不凑数。无可办项只记缺口。'
+        return assignment('review' if needs_review else 'unchanged', note, **stats)
+
     def daily(self):
         edition = self.data / 'editorial' / f'{self.day}.json'
         if edition.exists():
@@ -137,43 +185,66 @@ class Shift:
                     or paper['id'] != self.day):
                 raise ValueError('晨报版本或日期异常，必须核对原刊')
             counts = check_edition_payload(paper, reading['articles'], self.data.parent)
-            return assignment('unchanged', '同日正刊全文与原图已核，勿重采。精选更新后另查同日可补稿', **counts)
+            return self.published_daily(paper, counts)
         if (self.data / 'issues' / f'{self.day}.json').exists():
             raise ValueError('已存在原刊但缺编订稿，按修订流程核对，禁止重建')
         folder = self.base / 'daily'
-        args = ('cloud_desk.py', 'daily', '--cutoff', self.now.isoformat())
-        try:
-            self.run(*args)
-        except RuntimeError as error:
-            # collect saves a recoverable packet before reporting too few candidates.
-            if '候选不足或 AIHOT 日报未就绪' not in str(error):
-                raise
-        def inspect():
+        resume = self.slot in ('1247','1753') and (folder/'batch.json').exists()
+        if resume:
+            cutoff = self.original_time(moment(load(folder/'batch.json').get('cutoff')))
+        else:
+            cutoff = self.original_time(self.daily_cutoff or self.now)
+        holds = [part for host in self.held_domains for part in ('--hold-domain',host)]
+        args = ('cloud_desk.py', 'daily', '--cutoff', cutoff.isoformat(), *holds)
+        def inspect(*extra, saved=False):
+            if not saved:
+                try:
+                    self.run(*args,*extra)
+                except RuntimeError as error:
+                    # Both passes can save valid packets with fewer than ten stories.
+                    if '候选不足或 AIHOT 日报未就绪' not in str(error):
+                        raise
             batch = load(folder / 'batch.json')
             source = next((s for s in batch['sources'] if s['id']=='aihot-daily'), {})
             generated = moment(source.get('generatedAt'))
-            if (batch.get('mode')!='daily' or batch.get('fromFeatured') or batch['date'] != self.day
-                    or moment(batch['cutoff']) != self.now or not generated or generated > self.now
+            if (batch.get('mode')!='daily' or batch.get('fromFeatured') or batch.get('fromDaily')
+                    or batch['date'] != self.day
+                    or moment(batch['cutoff']) != cutoff or not generated or generated > cutoff
                     or generated.astimezone(BEIJING).date() != self.at.date()):
                 raise ValueError('未核实同批当日 AIHOT 日报，禁用滚动流或旧稿代替。查 daily/batch.json')
             return batch, distinct(batch['candidates'])
-        batch, (total, pics) = inspect()
+        batch, (total, pics) = inspect(saved=resume)
+        state = reconcile(folder,self.data) if resume else None
         sections = [(folder/'brief.txt').read_text()]
-        if (total < MIN_STORIES or pics < MIN_COVERS) and batch['unread']:
-            self.run(*args, '--extend', '--limit', '96')
-            batch, (total, pics) = inspect()
+        processed = {r['id'] for r in batch['candidates']}
+        from cloud_desk import key
+        processed.update(key(r['url']) for r in batch.get('failed',[]) if r.get('url'))
+        missing_main = any(r['kind']=='分栏' and r.get('id') and r['id'] not in processed
+                           for r in batch.get('dailyIndex',[]))
+        limit = state['nextLimit'] if resume else next_limit(batch)
+        if (limit and ((resume and not state['counts']['未判']) or total < TARGET_STORIES
+                       or photo_options(batch['candidates']) < TARGET_ILLUSTRATED or missing_main)):
+            batch, (total, pics) = inspect('--extend', '--limit', str(limit))
             sections.append((folder/'brief.txt').read_text())
         private_text(self.out / 'news.txt', '\n\n'.join(sections))
-        short = total < MIN_STORIES or pics < MIN_COVERS
+        short = total < MIN_STORIES or photo_options(batch['candidates']) < MIN_COVERS
         daily = next(s for s in batch['sources'] if s['id']=='aihot-daily')
         via = daily.get('retrievedVia','official-daily-api')
         note = '素材不足，查同题来源或补采' if short else '按事件初筛，正文去重数不等于独立事件数'
+        note += '。先看全批 open-review.json。按编号核分栏和有图未判。够首发可先刊，交班前按已刊结果再清点'
+        if resume:
+            note += '。已接回早班原批，保留原审稿记录，仅核未决与新增'
+        elif self.daily_cutoff:
+            note += '。按交接截点恢复首发，重建批次不冒充早班原批'
+        note += '。未够首发且仍有可读余量，完成本组清点后按 nextLimit 用 daily --next，不停在 96 条'
         if via=='official-daily-page':
             note += f"。接口 {daily['apiError']}，已核当日正式日报网页 {daily['page']}，仅收取有原文链接的分栏稿"
         return assignment('pending' if short else 'review',
                           note, [f'shifts/{self.slot}/news.txt'], distinctTexts=total, withBodyPhoto=pics,
                           dailySource=via, generatedAt=daily['generatedAt'],
-                          extended=len(sections)==2, unread=batch['unread'], batch=digest(batch))
+                          extended=len(sections)==2, unread=batch['unread'], batch=digest(batch),
+                          photoOptions=photo_options(batch['candidates']), cutoff=batch['cutoff'], published=False,
+                          resumed=resume, holdDomains=batch.get('heldDomains',[]), readStops=batch.get('readStops',{}))
 
     def feed(self):
         # Probe independently, even when the day's morning issue is missing or delayed.
@@ -264,6 +335,11 @@ class Shift:
                     or result.get('materials') != digest((self.out/'desk.txt').read_text())
                     or result.get('signature') != digest({k:v for k,v in result.items() if k!='signature'})):
                 raise ValueError('不能复用其他班次的派工单')
+            earlier = result['desks'].get('daily',{}).get('counts',{}).get('cutoff')
+            if earlier and self.daily_cutoff is not None:
+                self.original_time(moment(earlier))
+            if retry=='daily' and earlier and not self.daily_cutoff:
+                self.daily_cutoff = self.original_time(moment(earlier))
             if not retry:
                 return result
             if retry not in tasks or result['desks'][retry]['action'] not in ('failed', 'pending'):
@@ -283,7 +359,7 @@ class Shift:
             tasks = ('feed',)
         for name in tasks:
             result['desks'][name] = self.inspect(name)
-        if 'daily' in result['desks'] and result['desks']['daily']['action']=='unchanged':
+        if result['desks'].get('daily',{}).get('counts',{}).get('published'):
             try:
                 result['archive'] = check_release(self.data, self.day, archive_only=True)
             except Exception as exc:
@@ -314,9 +390,11 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('slot', choices=SLOTS)
     cli.add_argument('--retry', choices=LABELS, help='仅重查本轮失败或待补的一项')
+    cli.add_argument('--daily-cutoff',type=datetime.fromisoformat,help='补查未刊日报时传同日早班的原始截点')
+    cli.add_argument('--hold-domain',action='append',default=[],help='沿用早班明确停采的域名，可重复')
     args = cli.parse_args()
     os.environ['NEWSROOM_EDITOR'] = 'dots'
-    shift = Shift(args.slot, datetime.now(BEIJING))
+    shift = Shift(args.slot, datetime.now(BEIJING),daily_cutoff=args.daily_cutoff,held_domains=args.hold_domain)
     result = shift.dispatch(args.retry)
     for key, task in result['desks'].items():
         print(key, task['action'], task['note'], task['counts'])

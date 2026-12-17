@@ -14,6 +14,7 @@ import re
 from cloud_desk import WORK, key, current_features, featured_document
 from cloud_media import payload, photos, archived_picture
 from daily_reading import write_json, good_url
+from desk_brief import reconcile
 from edition_quality import MIN_STORIES, check_edition_payload, digest, visible_text, verify_article, image_file
 from editorial_archive import check_edition, rank_reviewed_edition
 from editor_proof import write_proof
@@ -184,18 +185,26 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
     old = read_json(data/'issues'/f'{day}.json',{}) or {}
     if any(batch.get(k) for k in modes) and not old.get('events'):
         raise ValueError('没有可补充的既有晨报')
-    if batch.get('fromDaily') and (day not in dates or old.get('preview') or old.get('date')!=day
+    if old and (day not in dates or old.get('preview') or old.get('date')!=day
             or len(set(old.get('frontPageIds',[]))) < MIN_STORIES or not moment(old.get('cutoff'))
-            or moment(batch['cutoff']) != moment(old['cutoff']) or moment(batch.get('since')) != moment(old.get('since'))):
+            or not moment(old.get('since')) or moment(batch['cutoff']) != moment(old['cutoff'])
+            or moment(batch.get('since')) != moment(old['since'])):
         raise ValueError('日报补稿须保留正刊的刊期和原始窗口')
     prior = {s['id']:s for s in old.get('events',[])}
-    if old and datetime.fromisoformat(batch['cutoff']) < datetime.fromisoformat(old['cutoff']):
-        raise ValueError('不可用较早的候选批次覆盖已发布版本')
     if old and decisions.get('amend') is not True:
         raise ValueError('已有原刊，须指定 amend 并继续保留原链接')
     # Invalid and preview packets never leave partly published media behind.
     with TemporaryDirectory() as staging:
-        return assemble(decisions, batch, day, folder, index, dates, old, prior, data, Path(staging), apply)
+        try:
+            return assemble(decisions, batch, day, folder, index, dates, old, prior, data, Path(staging), apply)
+        except ValueError as error:
+            # Show the next bounded recovery step at the actual preflight failure.
+            # This is an instruction only. The publisher never fetches extra stories.
+            if (not apply and not old and batch.get('unread') and
+                    any(s in str(error) for s in ('正刊至少','封面不足','头条需要可用'))):
+                raise ValueError(f'{error}。原批仍有 {batch["unread"]} 条未读。保留已核稿，先清点普通批，'
+                                 '按 nextLimit 运行 daily --next 续读，合并合格增量后重做首发预检。') from error
+            raise
 
 
 def retain_reviewed(prior, day, data, staging, stories, articles, review):
@@ -241,12 +250,15 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
     stories, articles, review = [], {}, {}
     if not decisions.get('stories'):
         raise ValueError('没有待编审的新增或替换新闻，无须重新发布')
-    valid_ids = {s['id'] for s in batch['candidates']}
+    valid_ids = {s['id']:s for s in batch['candidates']}
     approved = archive = None
     for item in decisions['stories']:
         if item['id'] not in valid_ids or not re.fullmatch('[a-f0-9]{16}',item['id']):
             raise ValueError('非本轮候选')
         doc = read_json(folder/'sources'/(item['id']+'.json'))
+        fingerprint = valid_ids[item['id']].get('articleDigest')
+        if fingerprint and digest(doc)!=fingerprint:
+            raise ValueError('采集后的原件、署名或配图发生变化，请重新核对')
         if batch.get('fromDaily') or batch.get('fromFeatured'):
             if (item.get('replace') or item['id'] in prior or
                     any(url_key(doc['url'])==url_key(r['authority']['url']) for r in prior.values())):
@@ -330,9 +342,37 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
     return edition
 
 
+def post_review(day, *, work=WORK, data=DATA):
+    """Recount the ordinary packet after a local apply, including targeted supplements."""
+    folder = work/day/'daily'
+    if not (folder/'batch.json').exists():
+        print('普通批未核，先查同日交接。定向补稿不代表普通批已清点。')
+        return None
+    batch = json.loads((folder/'batch.json').read_bytes())
+    issue = json.loads((data/'issues'/(day+'.json')).read_bytes())
+    if (batch.get('date')!=day or batch.get('fromDaily') or batch.get('fromFeatured')
+            or moment(batch.get('cutoff'))!=moment(issue.get('cutoff'))
+            or moment(batch.get('since'))!=moment(issue.get('since'))):
+        raise ValueError('普通批未核，须对照正刊原始窗口')
+    state = reconcile(folder, data)
+    print('本地写入后普通批清点',state['counts'],'有图未判',state['openPictures'],
+          '未读',state['unread'],'失败',state['failed'],'分栏与快讯',state.get('byKind','未核'))
+    if state['counts']['未判']:
+        print('仍有未判，按普通批 open-review.json 补核。不可将已刊数量当作已清全批。')
+    if any(state.get('gap',{}).values()):
+        print('仍有查漏空间',state['gap'],'允许同批增量',state['canExtend'],
+              '只审未决或有新证据的稿件，保留无图硬新闻，不凑数。')
+    return state
+
+
 if __name__ == '__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('review',type=Path)
     cli.add_argument('--apply',action='store_true')
     args=cli.parse_args()
-    make_edition(json.loads(args.review.read_bytes()),apply=args.apply)
+    edition = make_edition(json.loads(args.review.read_bytes()),apply=args.apply)
+    if args.apply:
+        try:
+            post_review(edition['date'])
+        except (OSError, TypeError, ValueError, KeyError) as exc:
+            print(f'本地刊物已写入，普通批尚未核清，请核对后只重跑清点。{type(exc).__name__} {str(exc)[:150]}')

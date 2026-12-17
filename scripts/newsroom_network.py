@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from http.client import IncompleteRead
+import re
 import ssl
 from time import sleep
 from urllib.error import HTTPError, URLError
@@ -13,6 +14,23 @@ from urllib.request import HTTPRedirectHandler, build_opener
 # Avoid outbound requests to those sources, including redirects and retries.
 HELD_HOSTS = frozenset({'api-docs.deepseek.com', 'platform.minimax.io',
                         'twimg.com', 'twitter.com', 'x.com'})
+
+
+def checked_holds(hosts):
+    """Only bare public domain names. A handoff can add a hold but cannot remove one."""
+    checked = set()
+    for name in hosts:
+        if (not isinstance(name,str) or len(name)>253 or not re.fullmatch(
+                r'(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}',name.lower())):
+            raise ValueError('停采范围请逐项传域名，不传网址或参数')
+        checked.add(name.lower())
+    return sorted(checked)
+
+
+def add_process_holds(hosts):
+    """Only for a single cloud_desk CLI process, including its worker threads and redirects."""
+    global HELD_HOSTS
+    HELD_HOSTS = HELD_HOSTS.union(checked_holds(hosts))
 
 
 def held_source(url):

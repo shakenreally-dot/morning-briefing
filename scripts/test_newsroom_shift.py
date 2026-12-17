@@ -73,10 +73,20 @@ class ShiftTests(TestCase):
         with self.assertRaises(ValueError):
             shift.dispatch()
 
+    def published(self, shift, total=14, pictured=10):
+        rows = [dict(id=str(i), media={'src':str(i)} if i < pictured else None,
+                     authority=dict(url='https://example.org/'+str(i))) for i in range(total)]
+        paper = dict(date=shift.day,id=shift.day,frontPageIds=[r['id'] for r in rows],events=rows,
+                     cutoff=shift.day+'T10:01:01.123456+08:00',since='2026-12-14T00:00:00+08:00',
+                     issueNumber='第 019 期')
+        atomic_json(self.data / 'editorial/2026-12-15.json',paper)
+        atomic_json(self.data / 'issues/2026-12-15.json',paper)
+        atomic_json(self.data / 'workbench/reading/2026-12-15-revision.json',dict(date=shift.day,articles={}))
+        return paper
+
     def test_live_issue_skips_rescoring_but_still_checks_brokers_and_heat(self):
         shift = self.make('1753')
-        atomic_json(self.data / 'editorial/2026-12-15.json',dict(date=shift.day,id=shift.day))
-        atomic_json(self.data / 'workbench/reading/2026-12-15-revision.json',dict(date=shift.day,articles={}))
+        self.published(shift)
         shift.brokers = Mock(return_value=assignment('pending','晚到原件'))
         shift.feed = Mock(return_value=assignment('review','名次变化'))
         with patch('newsroom_shift.check_edition_payload',return_value={'full':14}), \
@@ -87,6 +97,64 @@ class ShiftTests(TestCase):
         shift.brokers.assert_called_once()
         shift.feed.assert_called_once()
         self.run.assert_not_called()
+
+    def test_live_under_target_is_an_explicit_followup_not_an_automatic_recrawl(self):
+        for total,pics in ((10,5),(12,7),(14,9),(13,10)):
+            shift = self.make('1247')
+            paper = self.published(shift,total,pics)
+            with patch('newsroom_shift.check_edition_payload',return_value=dict(full=total,images=42)):
+                task = shift.daily()
+            self.assertEqual(task['action'],'review')
+            self.assertTrue(task['counts']['published'])
+            self.assertEqual(task['counts']['ordinary'],'未核')
+            self.assertEqual(task['counts']['gap'],dict(stories=14-total,illustrated=10-pics))
+            self.assertIn(paper['cutoff'],task['note'])
+            self.assertIn('只查漏',task['note'])
+        self.run.assert_not_called()
+
+    def test_even_an_illustrated_edition_cannot_hide_unreviewed_items_or_use_a_targeted_batch(self):
+        shift = self.make('1753')
+        paper = self.published(shift)
+        path = shift.base/'daily/batch.json'
+        batch = dict(mode='daily',date=shift.day,cutoff=paper['cutoff'],since=paper['since'],failed=[],unread=0,
+                     candidates=[dict(id='0000000000000001',preview=True)])
+        atomic_json(path,batch)
+        shift.brokers = shift.feed = Mock(return_value=assignment('unchanged','已核'))
+        with patch('newsroom_shift.check_edition_payload',return_value=dict(full=14)), \
+                patch('newsroom_shift.check_release',return_value={'full':14}) as archive:
+            task = shift.dispatch()['desks']['daily']
+            self.assertEqual(task['action'],'review')
+            self.assertEqual(task['counts']['openPictures'],1)
+            archive.assert_called_once()
+            for change in (dict(fromDaily=True),dict(fromFeatured=True),dict(cutoff=self.now.isoformat())):
+                atomic_json(path,{**batch,**change})
+                with self.assertRaisesRegex(ValueError,'普通批'):
+                    shift.daily()
+        self.run.assert_not_called()
+
+    def test_extension_tracks_illustrated_stories_and_keeps_a_short_recovery_packet(self):
+        for first, photos, after, expected in [(10,3,15,'review'),(16,9,18,'review'),(7,5,9,'pending')]:
+            shift = self.make()
+            folder = shift.base/'daily'
+            def write(*args):
+                extended = '--extend' in args
+                count = after if extended else first
+                candidates = [dict(id=str(i),pictures=8 if i < (12 if extended else photos) else 0)
+                              for i in range(count)]
+                source = dict(id='aihot-daily',generatedAt='2026-12-15T00:08:00Z')
+                atomic_json(folder/'batch.json',dict(mode='daily',date=shift.day,cutoff=self.now.isoformat(),
+                            sources=[source],candidates=candidates,unread=3))
+                (folder/'brief.txt').write_text('续采' if extended else '首批')
+                if count<10:
+                    raise RuntimeError('候选不足或 AIHOT 日报未就绪')
+            self.run.reset_mock()
+            self.run.side_effect = write
+            task = shift.daily()
+            self.assertEqual(task['action'],expected)
+            self.assertTrue(task['counts']['extended'])
+            self.assertEqual(task['counts']['distinctTexts'],after)
+            self.assertEqual(self.run.call_count,2)
+            self.assertEqual(self.run.call_args.args[-3:],('--extend','--limit','96'))
 
     def test_no_replacement_if_only_original_survived(self):
         shift = self.make()
@@ -152,6 +220,49 @@ class ShiftTests(TestCase):
             atomic_json(folder/'batch.json',batch)
             with self.assertRaisesRegex(ValueError,'AIHOT'):
                 shift.daily()
+
+    def test_missed_edition_prefers_the_bound_morning_packet_never_the_noon_clock(self):
+        shift = self.make('1247')
+        early = self.now.replace(hour=10,minute=0,second=0,microsecond=897193)
+        folder = shift.base/'daily'
+        packet = dict(mode='daily',date=shift.day,cutoff=early.isoformat(),unread=44,
+                      candidates=[dict(id=f'{i:016x}',pictures=1) for i in range(58)],
+                      failed=[dict(error='正文不足')]*38,
+                      sources=[dict(id='aihot-daily',generatedAt='2026-12-15T00:00:00Z')])
+        atomic_json(folder/'batch.json',packet)
+        (folder/'brief.txt').write_text('旧班仍有原件')
+        first = shift.daily()
+        self.assertTrue(first['counts']['resumed'])
+        self.run.assert_not_called()
+        decisions = [[r['id'],'待补','待整期预检'] for r in packet['candidates']]
+        atomic_json(folder/'outcomes.json',dict(batch=digest(packet),outcomes=decisions))
+        result = shift.daily()
+        self.run.assert_called_once_with('cloud_desk.py','daily','--cutoff',early.isoformat(),'--extend','--limit','120')
+        self.assertEqual(result['counts']['cutoff'],early.isoformat())
+        self.assertFalse(result['counts']['published'])
+        shift.daily_cutoff = self.now
+        with self.assertRaisesRegex(ValueError,'原始截点'):
+            shift.daily()
+
+    def test_isolated_noon_shift_rebuilds_only_as_of_verified_earlier_cutoff(self):
+        stamp = self.now.replace(hour=10,minute=0,second=0,microsecond=897193)
+        shift = Shift('1247',self.now,data=self.data,work=self.base/'work',run=self.run,
+                      daily_cutoff=stamp,held_domains=['held.example'])
+        folder = shift.base/'daily'
+        def save(*args):
+            atomic_json(folder/'batch.json',dict(mode='daily',date=shift.day,cutoff=stamp.isoformat(),unread=0,
+                candidates=[dict(id=f'{i:016x}',pictures=1) for i in range(15)],
+                sources=[dict(id='aihot-daily',generatedAt='2026-12-15T00:00:00Z')]))
+            (folder/'brief.txt').write_text('重建')
+        self.run.side_effect = save
+        result = shift.daily()
+        self.assertFalse(result['counts']['resumed'])
+        self.run.assert_called_once_with('cloud_desk.py','daily','--cutoff',stamp.isoformat(),
+                                        '--hold-domain','held.example')
+        for invalid in (stamp.replace(day=14),stamp.replace(hour=18),stamp.replace(tzinfo=None)):
+            shift.daily_cutoff = invalid
+            self.assertEqual(shift.inspect('daily')['action'],'failed')
+        self.assertEqual(self.run.call_count,1)
 
     def test_intraday_cutoff_is_fixed_and_export_only(self):
         shift = self.make('1700-news')
