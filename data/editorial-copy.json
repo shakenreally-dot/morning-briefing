@@ -2377,17 +2377,65 @@
   "2026-12-17": {
     "newsroom": {
       "review": {
-        "0f3fcad75124c056": {
+        "431116a2cf3bcabb": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 3,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "发稿给出此前未核的在轨观测和项目阶段，同时区分观测截点和后续安排。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-17T09:08:53+08:00"
+        },
+        "9d3f64d101a2f904": {
           "role": "front",
           "factors": {
             "reach": 4,
             "change": 4,
-            "relevance": 3,
+            "relevance": 5,
             "evidence": 5
           },
-          "reason": "同日公开的一手科研报道，对三种代表性光合生物的两个光系统形成机制作比较；分清潜在通路和产量效果。",
+          "reason": "监管回应与旅客直接相关，首次发布范围和不确定性均有明确原文依据。",
           "eventDate": "2026-12-17",
-          "sourcePublished": "2026-12-17T00:13:42+08:00"
+          "sourcePublished": "2026-12-17T09:16:10+08:00"
+        },
+        "45f16bc93b5dbe41": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "两家主要开发者加入既有框架是独立新进展，保留自愿性质与执行期限边界。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-17T09:22:57+08:00"
+        },
+        "def00afbb3ce7e55": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 5
+          },
+          "reason": "纽约联储行长对政策展望及AI价格压力有公开表述，非美联储决议或承诺。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T02:15:05+08:00"
+        },
+        "f82b3d6ff373e04a": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 3,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "reason": "用户操作受影响是明确新事实，区分故障范围以及未获证实的成因。",
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-17T05:06:02+08:00"
         },
         "82c960500bae17b2": {
           "role": "front",
@@ -2496,6 +2544,18 @@
           "eventDate": "2026-12-16",
           "sourcePublished": "2026-12-16T17:30:00+08:00",
           "reason": "新一期跨年招标安排，金额和起止日期直接来自正式通知，尚非实际投放。"
+        },
+        "0f3fcad75124c056": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 3,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-17",
+          "sourcePublished": "2026-12-17T00:13:42+08:00",
+          "reason": "同日公开的一手科研报道，对三种代表性光合生物的两个光系统形成机制作比较；分清潜在通路和产量效果。"
         },
         "709a3cd4c5827a22": {
           "role": "front",
