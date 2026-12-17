@@ -2377,41 +2377,17 @@
   "2026-12-17": {
     "newsroom": {
       "review": {
-        "daf9d1cc8eb89969": {
+        "0f3fcad75124c056": {
           "role": "front",
           "factors": {
             "reach": 4,
             "change": 4,
-            "relevance": 4,
-            "evidence": 5
-          },
-          "reason": "七部门发布正式计划，基层医师与儿科配置有明确可追溯指标，是目标不是现状。",
-          "eventDate": "2026-12-16",
-          "sourcePublished": "2026-12-16T20:42:48+08:00"
-        },
-        "425201a888f9af9b": {
-          "role": "front",
-          "factors": {
-            "reach": 5,
-            "change": 4,
-            "relevance": 5,
-            "evidence": 4
-          },
-          "reason": "新华社16日刊载的供需数据；负荷纪录是15日，未把媒体发表时刻认作能源局原件时刻。",
-          "eventDate": "2026-12-16",
-          "sourcePublished": "2026-12-16T17:00:46+08:00"
-        },
-        "f46379e01a68079c": {
-          "role": "front",
-          "factors": {
-            "reach": 3,
-            "change": 4,
             "relevance": 3,
             "evidence": 5
           },
-          "reason": "执法部门公布联合侦破结果，查扣规模和单位可逐项核实，不演绎作案方式。",
-          "eventDate": "2026-12-16",
-          "sourcePublished": "2026-12-16T15:32:47+08:00"
+          "reason": "同日公开的一手科研报道，对三种代表性光合生物的两个光系统形成机制作比较；分清潜在通路和产量效果。",
+          "eventDate": "2026-12-17",
+          "sourcePublished": "2026-12-17T00:13:42+08:00"
         },
         "82c960500bae17b2": {
           "role": "front",
@@ -2424,6 +2400,18 @@
           "eventDate": "2026-12-17",
           "sourcePublished": "2026-12-17T04:00:00+08:00",
           "reason": "两款模型由官方同次发布，落地范围和商用对象有别，原件展示了可对照的多组测试。"
+        },
+        "425201a888f9af9b": {
+          "role": "front",
+          "factors": {
+            "reach": 5,
+            "change": 4,
+            "relevance": 5,
+            "evidence": 4
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T17:00:46+08:00",
+          "reason": "新华社16日刊载的供需数据；负荷纪录是15日，未把媒体发表时刻认作能源局原件时刻。"
         },
         "335969767565b9b4": {
           "role": "front",
@@ -2485,6 +2473,18 @@
           "sourcePublished": "2026-12-16T02:00:00+08:00",
           "reason": "从单次生成推进到同一对话制作多镜头视频，首批使用条件有官方脚注。"
         },
+        "daf9d1cc8eb89969": {
+          "role": "front",
+          "factors": {
+            "reach": 4,
+            "change": 4,
+            "relevance": 4,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T20:42:48+08:00",
+          "reason": "七部门发布正式计划，基层医师与儿科配置有明确可追溯指标，是目标不是现状。"
+        },
         "92daed8ebb75b5d7": {
           "role": "front",
           "factors": {
@@ -2532,6 +2532,18 @@
           "eventDate": "2026-12-16",
           "sourcePublished": "2026-12-17T07:23:22+08:00",
           "reason": "遴选程序有本轮新进展，未对未公开的投票结果作推断。"
+        },
+        "f46379e01a68079c": {
+          "role": "front",
+          "factors": {
+            "reach": 3,
+            "change": 4,
+            "relevance": 3,
+            "evidence": 5
+          },
+          "eventDate": "2026-12-16",
+          "sourcePublished": "2026-12-16T15:32:47+08:00",
+          "reason": "执法部门公布联合侦破结果，查扣规模和单位可逐项核实，不演绎作案方式。"
         },
         "f1b0b9582c217702": {
           "role": "front",
