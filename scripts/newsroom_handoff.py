@@ -45,7 +45,8 @@ def handoff(packet, state, extra=()):
             packet.get('fromFeatured') or packet.get('fromDaily')):
         raise ValueError('须用同日普通批的清点结果交接')
     # Prefer work that was already in review. Never infer approval from a pending decision.
-    ids = [row['id'] for row in state['todo'] if row['status'] == '待补']
+    ids = [row['id'] for row in sorted(state['todo'],key=lambda t:not t.get('illustrated'))
+           if row['status'] == '待补']
     body = dict(v=1, cutoff=packet['cutoff'], batch=state['batch'], holds=checked_holds([*holds_for(packet),*extra]),
                 focus=ids, unread=packet['unread'])
     return dict(body, checksum=digest(body))

@@ -591,7 +591,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         print(f'复用已核验的同日精选 {len(reuse)} 篇，无需再取正文及原图')
     if ordinary:
         state = reconcile(folder, DATA)
-        print(f"全批清点：未判 {state['counts']['未判']}，其中有图 {state['openPictures']}。"
+        print(f"全批清点：未判 {state['counts']['未判']}，其中有图 {state['openPictures']}，另有待补有图 {state['pendingPictures']}。"
               "按 open-review.json 核分栏和快讯。")
     print(f"本轮远程取文 {stats['remote']} 次，命中本地原稿 {stats['cacheHits']} 次，"
           f"跳过受限来源 {stats['skipped']} 次。")
@@ -693,12 +693,16 @@ def main():
     cli.add_argument('--high',nargs='+',type=int,default=[],help='Astra High 核准的精选序号')
     cli.add_argument('--hold-all',action='store_true',help='全部新稿待补，仍需核实十榜和时间轴')
     cli.add_argument('--timeline-only',action='store_true',help='保留原十榜及采样时间，只增补本批已核准的新时间轴全文')
+    cli.add_argument('--independent-feed',action='store_true',help='单独读取官方精选流，冻结时间轴审稿，不读取或更新热榜')
     cli.add_argument('--translate-label',action='append',nargs=3,default=[],metavar=('NUMBER','EN','ZH'),
                      help='High 核准的中文译文列表小标题补译，保留原文及归属')
     cli.add_argument('--apply',action='store_true',help='Write the checked featured snapshot in this checkout')
     cli.add_argument('--watch-feed', action='store_true',help='Compare live hot and selected lists during the check')
     cli.add_argument('--prepare-media',action='store_true',help='在审稿模板生成时读取入选图像尺寸并缓存原图')
     args = cli.parse_args()
+    if args.independent_feed and (args.mode!='featured' or args.batch or args.apply or args.extra
+            or args.watch_feed or args.ids or args.extend or args.cutoff or args.from_featured):
+        cli.error('--independent-feed 仅供 featured 预检，核准用 --batch 和 --timeline-only')
     if args.next and (args.mode!='daily' or args.extend or args.extra or args.from_daily or args.from_featured
                       or args.limit!=DEFAULT_LIMIT or args.ids or args.apply or args.batch):
         cli.error('--next 只用于普通 daily 原批，不另传上限、批号、写入或其他来源')
@@ -770,7 +774,8 @@ def main():
         print(scaffold(root/day/'daily',day,args.ids,inspect_media=args.prepare_media))
     elif args.mode == 'featured':
         from cloud_features import sync
-        sync(apply=args.apply, limit=min(70,args.limit),pages=args.pages)
+        sync(apply=args.apply,limit=min(70,args.limit),pages=args.pages,
+             independent=args.independent_feed,recover_feed=not args.apply)
     elif args.mode == 'developments':
         from cloud_features import supplement
         print(supplement(apply=args.apply, limit=args.limit, pages=args.pages))

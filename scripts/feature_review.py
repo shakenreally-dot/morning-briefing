@@ -112,17 +112,38 @@ def evidence_line(info):
     return result+f" · 脚注线索 {len(info['footnoteMarkers'])} · 视频记录 {len(info['videos'])}"
 
 
+def feed_fingerprint(events):
+    return digest([[r.get(k) for k in ('id','readerSourceVersion','sourceUrl','originalUrl','timelineAt')]
+                   for r in events])
+
+
 def timeline_additions(snapshot, previous, rows, original, proof):
     """Find only brand new readers. Never blend two versions of a ranked story."""
     old = previous.get('sync') or {}
     sync = snapshot['sync']
     checked = moment(sync.get('checkedAt'))
     prior = moment(old.get('timelineCheckedAt') or old.get('checkedAt'))
+    separate = proof.get('independentFeed') is True
     if (not checked or not prior or checked <= prior or checked != moment(proof.get('checkedAt'))
-            or proof.get('heatCount') != 10 or proof.get('mediaFailures')
+            or proof.get('mediaFailures')
             or set(proof.get('incomplete',[])) - set(sync['ranked'])):
         return []
-    for view in (previous,snapshot):
+    if separate:
+        evidence = moment(proof.get('evidenceAt'))
+        if (not evidence or not timedelta()<=checked-evidence<=timedelta(minutes=30)
+                or proof.get('complete') is not False or proof.get('heatCount')!=0
+                or not proof.get('verifiedFeedPages') or proof.get('feedFingerprint')!=feed_fingerprint(snapshot['events'])
+                or proof.get('retainedChartAt')!=old.get('checkedAt')
+                or snapshot.get('hotEvents')!=[] or sync.get('ranked')!=[] or sync.get('primary')!={}
+                or set(sync['selected'])!={r['id'] for r in snapshot['events']}
+                or len(sync['selected'])!=len(snapshot['events'])
+                or any(r.get('heat') is not None or r.get('rank') is not None
+                       or r.get('timeBasis') not in ('discovered','published','timeline')
+                       for r in snapshot['events'])):
+            return []
+    elif proof.get('heatCount')!=10:
+        return []
+    for view in ([previous] if separate else [previous,snapshot]):
         hot = view.get('hotEvents') or []
         ranks = view['sync'].get('ranked') or []
         if (len(ranks)!=10 or len(set(ranks))!=10 or [e['id'] for e in hot]!=ranks
@@ -225,6 +246,8 @@ def stage(folder, snapshot, previous, archive, original, receipt):
     if additions:
         numbers = ' '.join(map(str,receipt['timelineNumbers']))
         lines.append('仅时间轴可送审序号 '+numbers+'。只在榜单缺稿时用 --timeline-only，须逐项核准。')
+    if receipt.get('independentFeed'):
+        lines.append('独立精选流，未核新榜。只准按 timelineNumbers 核准时间轴，不回写旧热度和旧榜时间。')
     if not receipt.get('complete'):
         lines.append('缺榜期间，其余可审主稿先核实补证，不能发布半榜或混入独立时间轴。')
     index = []
@@ -393,7 +416,10 @@ def finish(folder, code, now, previous, original, public, *, medium=(), high=(),
     if (not at or not chart or not timedelta()<=now-at<=timedelta(minutes=30)
             or not timedelta()<=now-chart<=timedelta(minutes=30)):
         raise ValueError('热榜批次超出半小时有效期，须重新核对')
-    if data['preview'].get('heatCount')!=10:
+    separate = data['preview'].get('independentFeed') is True
+    if separate and not timeline_only:
+        raise ValueError('独立时间轴批次不能更新榜单')
+    if not separate and data['preview'].get('heatCount')!=10:
         raise ValueError('官方热度未齐，请用同一轮热榜原页复核')
     chosen = selected_keys(keys,medium,high,hold_all)
     if timeline_only:

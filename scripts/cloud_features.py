@@ -15,10 +15,10 @@ from source_articles import (archive_load, archive_save, cached, extract, source
 from cloud_media import held_media, localize, photos, separate_credit
 from desk_reads import ArticleReads
 from edition_quality import visible_text, digest, incomplete_body
-from feature_review import finish, has_changes, stage, store_images
+from feature_review import feed_fingerprint, finish, has_changes, stage, store_images
 from feature_reuse import reuse_edition_translation
 from urllib.parse import urlsplit
-from workbench_features import (DATA, HOT, ROOT, aihot_features, aihot_articles, read_json,
+from workbench_features import (DATA, HOT, ITEMS, ROOT, aihot_features, aihot_articles, read_json,
                                 moment, stamp, atomic_json, with_intraday, url_key, hyperlink)
 
 CACHE = ROOT / 'logs/desk-cache.json'
@@ -156,6 +156,24 @@ def same_chart(heat, ranked):
         return False
     scores = [heat[k] for k in ranked]
     return all(type(v) is int and v >= 0 for v in scores) and scores == sorted(scores,reverse=True)
+
+
+class ChartUnavailable(ValueError):
+    """A valid independent feed was read before the chart comparison failed."""
+    def __init__(self, heat, ranked, selected):
+        self.selected = selected
+        self.diagnostic = chart_diagnostic(heat,ranked)
+        super().__init__('未核齐同一版十条热度，'+self.diagnostic['reason']+'。保留原榜，另审独立精选流')
+
+
+def chart_diagnostic(heat, ranked):
+    missing = [k for k in ranked if k not in heat]
+    extra = [k for k in heat if k not in ranked]
+    reason = ('榜页未读到热度，检查返回状态和公开页是否完整' if not heat
+              else '榜页未读齐十条热度' if len(heat)<10
+              else '两份事件编号有差异' if missing or extra
+              else '相同事件的热度与名次不符')
+    return dict(reason=reason,official=len(ranked),visible=len(heat),missing=missing,extra=extra)
 
 
 def same_story_page(parent, page, api, now, state):
@@ -366,7 +384,7 @@ def probe(cache_file=CACHE, *, pages=None):
             ranked = [r['storyPublicId'] for r in chart[:10]]
             heat = public_marks(cache,pages,now,'/hot','hot.html',chart_heat)
             if not same_chart(heat,ranked):
-                raise ValueError('官方热度缺失或与榜单不符，须用同批 hot.html 核对')
+                raise ChartUnavailable(heat,ranked,entries)
             scores = ['aihot-'+key for key in ranked if heat[key]!=index['aihot-'+key].get('heat')]
         receipt = dict(checkedAt=stamp(now),changed=bool(ranks or items or reordered or scores),
                        hotChanges=ranks,heatChanges=scores,itemChanges=items,selectionChanged=reordered,
@@ -498,12 +516,15 @@ def collect(cache, old, *, now, limit=45, pages=None):
         home = public_marks(cache,pages,now,'/','home.html',homepage_marks)
         heats = public_marks(cache,pages,now,'/hot','hot.html',chart_heat)
         if not same_chart(heats,ids):
-            heats = home['heat'] if same_chart(home.get('heat',{}),ids[:5]) else {}
             return False
         prime_timeline(cache,selected,old,now,limit,pages)
         return True
+    def paired(ranked):
+        if not prepare(ranked):
+            raise ChartUnavailable(heats,[r['storyPublicId'] for r in ranked],selected)
+        return True
     top = aihot_features(cache, limit=10, include_readers=False, observed=observed,
-                         reviewed_detail=reuse,prepare_review=prepare)
+                         reviewed_detail=reuse,prepare_review=paired)
     if len({e['id'] for e in top}) != 10 or any(e.get('readerWithdrawn') for e in top):
         raise ValueError("官方热点榜不完整，保留上次已发布快照")
     if not selected:
@@ -967,7 +988,59 @@ def release(code, *, medium=(), high=(), hold_all=False, apply=False, labels=(),
     return receipt
 
 
-def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
+def independent_feed(cache, previous, now, limit, pages=None, failure=None):
+    """Read only the official selected feed. An unavailable ranking is never synthesized."""
+    if cache.state.get('pauseUntil',0)>cache.now:
+        raise ValueError('上游暂停，不能续采独立时间轴')
+    items = failure.selected if failure else recent_articles(aihot_articles(cache,[]),previous,now)
+    routes = sorted(r for r in cache.attempted if r==ITEMS or r.startswith(ITEMS+'&cursor='))
+    if not items or ITEMS not in routes:
+        raise ValueError('本轮没有完整的独立精选流')
+    times = [now]
+    for route in routes:
+        state = cache.entries.get(route,{})
+        verified = cache.now if route in cache.fresh_reads else state.get('verified',0)
+        if (route in cache.unavailable or any(state.get(k) for k in ('failures','restricted','gone'))
+                or not verified or not 0<=cache.now-verified<=1800):
+            raise ValueError('独立精选流有缺页、限制或过期，禁止使用旧缓存冒充当前观测')
+        times.append(datetime.fromtimestamp(verified,timezone.utc))
+    original = archive_load()
+    archive = dict(original)
+    known = {r['id'] for r in previous['events']} | set(original)
+    origins = {url_key(r['originalUrl']) for r in previous['events'] if r.get('originalUrl')}
+    rows = [row for row in items if row['id'] not in known and row.get('originalUrl')
+            and url_key(row['originalUrl']) not in origins and not retry_later(row,previous,now)
+            and timedelta()<=now-moment(row['timelineAt'])<=timedelta(hours=48)]
+    if len(set(r['id'] for r in rows))!=len(rows):
+        raise ValueError('独立精选流重复编号')
+    targets = [(r['id'],r['sourceUrl']) for r in rows]
+    keys = [k for k,_ in targets]
+    snapshot = dict(events=rows,hotEvents=[],sync=dict(checkedAt=stamp(now),ranked=[],primary={},selected=keys))
+    found,pending = readers(cache,snapshot,targets,set(keys),limit,archive,pages=pages)
+    incomplete,failures,held,media,blocked = complete_selection(
+        snapshot,previous,archive,original,found,now=now,apply=False,pending=pending)
+    selected = set(snapshot['sync']['selected'])
+    snapshot['events'] = [r for r in snapshot['events'] if r['id'] in selected]
+    receipt = dict(independentFeed=True,complete=False,changed=False,applied=False,
+                   checkedAt=stamp(now),evidenceAt=stamp(min(times)),verifiedFeedPages=len(routes),
+                   feedFingerprint=feed_fingerprint(snapshot['events']),checkedItems=len(items),
+                   chartProblem=failure.diagnostic if failure else {'reason':'本批只核独立精选流'},
+                   retainedChartAt=previous['sync']['checkedAt'],hot=0,heatCount=0,primary=0,
+                   selected=len(selected),newOrChanged=keys,fetched=len(found),pending=pending,
+                   held=held,heldMedia=media,blockedImages=blocked,mediaFailures=failures,
+                   incomplete=incomplete,developments=[],network=cache.network_log,notices=cache.messages,
+                   pauseUntil=cache.state.get('pauseUntil'),unavailable=sorted(cache.unavailable))
+    code,count = stage(ROOT/'logs/featured',snapshot,previous,archive,original,receipt)
+    receipt.update(batch=code,reviewCount=count,reviewOnly=not receipt['timelineReady'])
+    atomic_json(ROOT/'logs/featured-review.json',receipt,mode=0o600)
+    print('保留原榜，本批只可按 --timeline-only 核准全新时间轴稿',
+          {k:receipt[k] for k in ('chartProblem','batch','dispatchNumbers','timelineNumbers','pauseUntil')})
+    return receipt
+
+
+def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None, independent=False, recover_feed=False):
+    if apply and (independent or recover_feed):
+        raise ValueError('独立时间轴必须先派审再按批号核准')
     cache = PublicationFeatureCache(cache_file)
     cache.retry_delays = (1, 3)
     now = datetime.now(timezone.utc)
@@ -976,11 +1049,18 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None):
     atomic_json(ROOT/'logs/featured-review.json',dict(checkedAt=stamp(now),complete=False,
                 applied=False,status='collecting'),mode=0o600)
     try:
+        if independent:
+            return independent_feed(cache,previous,now,limit,pages)
         evidence = [now]
         if pages:
             evidence.extend(datetime.fromtimestamp((pages/name).stat().st_mtime,timezone.utc)
                             for name in ('home.html','hot.html') if (pages/name).is_file())
-        snapshot, targets, changed, limit = collect(cache, previous, now=now, limit=limit, pages=pages)
+        try:
+            snapshot, targets, changed, limit = collect(cache, previous, now=now, limit=limit, pages=pages)
+        except ChartUnavailable as error:
+            if not recover_feed:
+                raise
+            return independent_feed(cache,previous,now,limit,pages,error)
         for route in (HOT,'/hot'):
             if route=='/hot' and pages and (pages/'hot.html').is_file():
                 continue

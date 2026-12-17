@@ -118,6 +118,29 @@ class ShiftTests(TestCase):
             self.assertIn('只查漏',task['note'])
         self.run.assert_not_called()
 
+    def test_authorized_published_recovery_keeps_the_exact_window_and_holds_once(self):
+        paper = self.published(self.make('1247'),15,5)
+        at = datetime.fromisoformat(paper['cutoff'])
+        opts = dict(data=self.data,work=self.base/'work',run=self.run,resume_published=True)
+        with self.assertRaisesRegex(ValueError,'原截点'):
+            Shift('1247',self.now,**opts)
+        with patch('newsroom_shift.check_edition_payload',return_value=dict(full=15)):
+            with self.assertRaisesRegex(ValueError,'原始截点'):
+                Shift('1247',self.now,daily_cutoff=self.now,**opts).daily()
+            self.run.assert_not_called()
+            shift = Shift('1247',self.now,daily_cutoff=at,held_domains=['held.example'],**opts)
+            batch = dict(mode='daily',date=shift.day,cutoff=paper['cutoff'],since=paper['since'],failed=[],unread=0,
+                         sources=[dict(id='aihot-daily',generatedAt='2026-12-15T00:08:00Z')],
+                         candidates=[dict(id='0000000000000001',preview=True)],heldDomains=['held.example'])
+            self.run.side_effect=lambda *args:atomic_json(shift.base/'daily/batch.json',batch)
+            task = shift.daily()
+            self.assertTrue(task['counts']['reconstructed'])
+            self.assertEqual(task['counts']['openPictures'],1)
+            self.assertEqual(shift.daily()['counts']['ordinary'],'已清点')
+            self.run.assert_called_once_with('cloud_desk.py','daily','--cutoff',at.isoformat(),
+                                             '--hold-domain','held.example')
+            self.assertEqual(load(self.data/'issues/2026-12-15.json'),paper)
+
     def test_even_an_illustrated_edition_cannot_hide_unreviewed_items_or_use_a_targeted_batch(self):
         shift = self.make('1753')
         paper = self.published(shift)

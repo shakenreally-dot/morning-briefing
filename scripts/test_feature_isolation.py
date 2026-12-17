@@ -143,6 +143,55 @@ class IsolatedFeatures(TestCase):
         self.assertFalse(any(k.startswith(('/items/','/api/v1/stories/')) for k in self.calls))
         self.assertEqual(read_json(self.dest),self.before)
 
+    def test_mixed_chart_can_dispatch_independent_feed_without_one_more_list_read(self):
+        self.heat['new'] = self.heat.pop('event10')
+        result = cf.sync(recover_feed=True)
+        self.assertEqual(result['timelineNumbers'],[1,2])
+        self.assertEqual(result['chartProblem']['missing'],['event10'])
+        self.assertEqual(result['chartProblem']['extra'],['new'])
+        self.assertEqual(self.calls.count(ITEMS),1)
+        self.assertFalse(any(r.startswith('/api/v1/stories/') for r in self.calls))
+        self.assertFalse(result['complete'] or result['applied'] or result['primaryNumbers'])
+        self.assertEqual(result['heatCount'],0)
+        with self.assertRaises(ValueError):
+            cf.release(result['batch'],high=[1])
+        decision = cf.release(result['batch'],timeline_only=True,high=[1])
+        self.assertEqual(decision['timelineAdded'],['aihot-item-independent'])
+        self.assertEqual(decision['retainedChartAt'],self.before['sync']['checkedAt'])
+        self.assertEqual(read_json(self.dest),self.before)
+
+    def test_empty_page_is_diagnosed_separately(self):
+        self.heat.clear()
+        result = cf.sync(recover_feed=True)
+        self.assertIn('未读到热度',result['chartProblem']['reason'])
+        self.assertEqual(result['timelineNumbers'],[1,2])
+
+    def test_explicit_feed_reads_no_chart_and_honours_pauses_and_expired_lists(self):
+        self.cache.state['pauseUntil']=self.cache.now+600
+        with self.assertRaisesRegex(ValueError,'暂停'):
+            cf.sync(independent=True)
+        self.assertEqual(self.calls,[])
+        self.cache.state['pauseUntil']=0
+        self.cache.entries[ITEMS] = dict(verified=self.cache.now-1900,checkAfter=self.cache.now+30,
+                                       payload=dict(items=[self.item(k) for k in self.news]))
+        with self.assertRaises(ValueError):
+            cf.sync(independent=True)
+        self.assertNotIn('batch',read_json(self.receipt))
+        self.cache.entries.clear()
+        result = cf.sync(independent=True)
+        self.assertEqual(self.calls,[ITEMS,'/items/independent','/items/another'])
+        self.assertEqual(result['timelineNumbers'],[1,2])
+        self.assertEqual(read_json(self.dest),self.before)
+
+    def test_verified_empty_does_not_advance_timeline(self):
+        self.news = ['event1','event2']
+        result = cf.sync(independent=True)
+        self.assertEqual(result['timelineNumbers'],[])
+        self.assertFalse(result['timelineReady'])
+        with self.assertRaises(ValueError):
+            cf.release(result['batch'],timeline_only=True,high=[1])
+        self.assertEqual(read_json(self.dest),self.before)
+
     def test_partial_or_duplicate_ids_stop_before_any_other_reads(self):
         self.chart[9]['storyPublicId'] = self.chart[8]['storyPublicId']
         with self.assertRaisesRegex(ValueError,'重复'):
