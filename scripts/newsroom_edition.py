@@ -15,6 +15,8 @@ from cloud_desk import WORK, key, current_features, featured_document
 from cloud_media import payload, photos, archived_picture
 from daily_reading import write_json, good_url
 from desk_brief import reconcile
+from newsroom_handoff import holds_for, paused, saved_holds
+from newsroom_network import add_process_holds
 from edition_quality import MIN_STORIES, check_edition_payload, digest, visible_text, verify_article, image_file
 from editorial_archive import check_edition, rank_reviewed_edition
 from editor_proof import write_proof
@@ -157,6 +159,7 @@ def prepare(entry, doc, day, prior, public):
 
 def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
     day = date.fromisoformat(decisions['date']).isoformat()
+    add_process_holds(saved_holds(work/day/'daily'))
     modes = ('fromFeatured','fromDaily')
     if any(k in decisions and not isinstance(decisions[k],bool) for k in modes) or all(
             decisions.get(k) for k in modes):
@@ -172,6 +175,7 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
     if (not batch or batch['date'] != day or not any(s.get('id')=='aihot-daily' and s.get('generatedAt')
                                                      for s in batch['sources'])):
         raise ValueError('缺少同日 AIHOT 日报回执')
+    add_process_holds(holds_for(batch))
     generated = next(s['generatedAt'] for s in batch['sources'] if s.get('id')=='aihot-daily')
     generated = datetime.fromisoformat(generated.replace('Z','+00:00')).astimezone(BEIJING)
     if generated.date().isoformat()!=day or generated>datetime.fromisoformat(batch['cutoff']):
@@ -256,6 +260,8 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
         if item['id'] not in valid_ids or not re.fullmatch('[a-f0-9]{16}',item['id']):
             raise ValueError('非本轮候选')
         doc = read_json(folder/'sources'/(item['id']+'.json'))
+        if paused(doc,holds_for(batch)):
+            raise ValueError('该稿在本批停采范围内，须先核实来源使用条件')
         fingerprint = valid_ids[item['id']].get('articleDigest')
         if fingerprint and digest(doc)!=fingerprint:
             raise ValueError('采集后的原件、署名或配图发生变化，请重新核对')

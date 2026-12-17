@@ -1,6 +1,8 @@
 """Short bounded retries for idempotent public GETs. Respect upstream limits and access decisions."""
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from http.client import IncompleteRead
 import re
 import ssl
@@ -14,6 +16,18 @@ from urllib.request import HTTPRedirectHandler, build_opener
 # Avoid outbound requests to those sources, including redirects and retries.
 HELD_HOSTS = frozenset({'api-docs.deepseek.com', 'platform.minimax.io',
                         'twimg.com', 'twitter.com', 'x.com'})
+_batch_guard = ContextVar('newsroom_batch_guard', default=None)
+
+
+def source_domains(host):
+    """Only link the configured feed and its publisher. Never infer a whole shared platform."""
+    # config/sources.json: wsj-markets and wsj-world use the same Dow Jones RSS host.
+    if host in ('wsj.com', 'www.wsj.com', 'feeds.content.dowjones.io'):
+        return ('wsj.com', 'feeds.content.dowjones.io')
+    if host == 'www.ft.com':
+        return ('ft.com',)
+    # mp.weixin.qq.com is the verified WeChat article host. Do not expand it to qq.com.
+    return (host,)
 
 
 def checked_holds(hosts):
@@ -23,7 +37,9 @@ def checked_holds(hosts):
         if (not isinstance(name,str) or len(name)>253 or not re.fullmatch(
                 r'(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}',name.lower())):
             raise ValueError('停采范围请逐项传域名，不传网址或参数')
-        checked.add(name.lower())
+        host = name.lower()
+        checked.add(host)
+        checked.update(source_domains(host))
     return sorted(checked)
 
 
@@ -33,9 +49,28 @@ def add_process_holds(hosts):
     HELD_HOSTS = HELD_HOSTS.union(checked_holds(hosts))
 
 
+def matching_domain(host, domains):
+    """Return the closest held domain, matching DNS label boundaries."""
+    while host:
+        if host in domains:
+            return host
+        host = host.partition('.')[2]
+    return None
+
+
 def held_source(url):
     host = (urlsplit(url).hostname or '').lower().rstrip('.')
-    return any(host == blocked or host.endswith('.'+blocked) for blocked in HELD_HOSTS)
+    return matching_domain(host, HELD_HOSTS) is not None
+
+
+@contextmanager
+def batch_guard(check):
+    """Check each retry and redirect against this article batch, never another worker's batch."""
+    token = _batch_guard.set(check)
+    try:
+        yield
+    finally:
+        _batch_guard.reset(token)
 
 
 def check_destination(url):
@@ -43,6 +78,9 @@ def check_destination(url):
     if (parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username is not None
             or parsed.password is not None or held_source(url)):
         raise PermissionError('该地址暂不采集')
+    guard = _batch_guard.get()
+    if guard is not None:
+        guard(parsed.hostname.rstrip('.'))
 
 
 class NewsRedirects(HTTPRedirectHandler):

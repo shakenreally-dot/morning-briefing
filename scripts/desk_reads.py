@@ -3,9 +3,15 @@ from __future__ import annotations
 
 from collections import Counter
 from threading import Lock
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
+from newsroom_network import batch_guard, check_destination, matching_domain, source_domains
 from source_articles import cached, fetch, SourceHold
+
+
+class _BatchStop(SourceHold):
+    """A previously refused destination, including one reached through a redirect."""
 
 
 class ArticleReads:
@@ -13,26 +19,44 @@ class ArticleReads:
     STOP = {401, 403, 429, 451, 503}
 
     def __init__(self, previous=None):
-        self.stopped = {host:code for host,code in (previous or {}).items() if code in self.STOP}
+        self.stopped = {}
+        self.domains = {}
         self.locks = {}
         self.control = Lock()
         self.count = Counter()
+        for host,code in (previous or {}).items():
+            if code in self.STOP:
+                self._stop(host.lower().rstrip('.'),code)
+
+    def _stop(self, host, code):
+        with self.control:
+            # Receipts retain the actual refusal, while enforcement covers the verified aliases.
+            self.stopped[host] = code
+            self.domains.update(dict.fromkeys(source_domains(host),code))
+
+    def _check(self, host):
+        with self.control:
+            code = self.domains.get(matching_domain(host,self.domains))
+        if code is not None:
+            raise _BatchStop(code, f'{host} 本批暂停访问，HTTP {code}')
 
     def note(self, event):
         with self.control:
             self.count[event] += 1
 
     def read(self, url):
-        host = urlsplit(url).hostname
+        host = (urlsplit(url).hostname or '').rstrip('.')
         if not host:
             raise ValueError('原稿缺少来源主机名')
         with self.control:
-            lock = self.locks.setdefault(host, Lock())
-        # Restrict concurrency per host, while unrelated publishers still run in parallel.
-        with lock:
-            if host in self.stopped:
+            lock = self.locks.setdefault(source_domains(host)[0], Lock())
+        # Serialize the feed and its publisher, while unrelated outlets still run in parallel.
+        with lock, batch_guard(self._check):
+            try:
+                check_destination(url)  # A fresh cache entry cannot override a new hold.
+            except (PermissionError, _BatchStop):
                 self.note('skipped')
-                raise SourceHold(self.stopped[host], f'{host} 本批暂停访问，HTTP {self.stopped[host]}')
+                raise
             requested = False
 
             def get(source):
@@ -43,10 +67,15 @@ class ArticleReads:
 
             try:
                 body = cached(url, fetcher=get, strict=True)
+            except _BatchStop:
+                self.note('skipped')
+                raise
             except (OSError, ValueError) as exc:
                 code = getattr(exc, 'code', None)
                 if code in self.STOP:
-                    self.stopped[host] = code
+                    # HTTPError reports the final URL, which may differ from the requesting host.
+                    target = urlsplit(exc.filename or url).hostname if isinstance(exc,HTTPError) else host
+                    self._stop((target or host).rstrip('.'),code)
                 self.note('remoteErrors' if requested else 'cacheErrors')
                 raise
             if not requested:

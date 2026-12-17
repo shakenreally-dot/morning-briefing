@@ -8,8 +8,10 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
+from urllib.request import Request
 
 import cloud_desk as desk
+import newsroom_network as net
 import source_articles
 from desk_reads import ArticleReads
 from review_media import private_text, review_copy
@@ -25,6 +27,73 @@ class DeskReadTests(unittest.TestCase):
         scope.start()
         self.addCleanup(scope.stop)
         self.day = datetime(2026,12,15,10,tzinfo=BEIJING)
+
+    def test_handoff_stops_publisher_feed_redirects_and_warm_cache(self):
+        feed = 'https://feeds.content.dowjones.io/public/rss/RSSMarketsMain'
+        article = 'https://www.wsj.com/story'
+        with patch.object(net,'HELD_HOSTS',net.HELD_HOSTS), patch.object(net,'build_opener') as opener:
+            hosts = net.checked_holds(['WSJ.com','www.ft.com','mp.weixin.qq.com'])
+            self.assertEqual(net.checked_holds(hosts),hosts)
+            self.assertIn('feeds.content.dowjones.io',hosts)
+            self.assertIn('wsj.com',net.checked_holds(['feeds.content.dowjones.io']))
+            net.add_process_holds(hosts)
+            reads = ArticleReads()
+            urls = (feed,article,'https://FT.COM./markets','https://www.ft.com/story',
+                    'https://mp.weixin.qq.com/s/msg','https://a.wsj.com/story')
+            with patch('desk_reads.cached',return_value=b'old copy') as cache:
+                for url in urls:
+                    with self.assertRaises(PermissionError):
+                        reads.read(url)
+                    with self.assertRaises(PermissionError):
+                        net.open_news(Request(url),timeout=1)
+                    with self.assertRaises(PermissionError):
+                        net.NewsRedirects().redirect_request(Request('https://other.test/'),None,302,'',{},url)
+                self.assertEqual(reads.receipt()['skipped'],len(urls))
+                cache.assert_not_called()
+                opener.assert_not_called()
+            for allowed in ('other.dowjones.io','finance.qq.com','www.jintiankansha.com',
+                            'wsj.com.example.org','notft.com','www.microsoft.com'):
+                self.assertFalse(net.held_source('https://'+allowed+'/'))
+
+    def test_same_outlet_refusal_is_shared_across_aliases_and_batch_resume_only(self):
+        urls = ['https://www.wsj.com/a','https://feeds.content.dowjones.io/b','https://wsj.com/c']
+        reads = ArticleReads()
+        def refuse(url):
+            raise HTTPError(url,403,'refused',{},None)
+        with patch('desk_reads.fetch',side_effect=refuse) as fetch:
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                jobs = [pool.submit(reads.read,url) for url in urls]
+            self.assertTrue(all(job.exception().code==403 for job in jobs))
+            self.assertEqual(fetch.call_count,1)
+            stopped = reads.receipt()['stopped']
+            self.assertEqual(len(stopped),1)
+            resumed = ArticleReads(stopped)
+            for url in urls:
+                with self.assertRaisesRegex(source_articles.SourceHold,'本批暂停'):
+                    resumed.read(url)
+            self.assertEqual(fetch.call_count,1)
+        with patch('desk_reads.fetch',return_value=b'new edition'):
+            self.assertEqual(ArticleReads().read('https://www.wsj.com/new'),b'new edition')
+
+    def test_redirect_refusal_blocks_final_outlet_without_stopping_redirector(self):
+        target = 'https://www.wsj.com/article'
+        feed = 'https://feeds.content.dowjones.io/rss'
+        def fetch(url):
+            if url.endswith('/a'):
+                raise HTTPError(target,429,'limited',{},None)
+            if url.endswith('/b'):
+                net.NewsRedirects().redirect_request(Request(url),None,302,'',{},feed)
+                self.fail('redirect to a stopped publisher was allowed')
+            return b'other outlet'
+        reads = ArticleReads()
+        with patch('desk_reads.fetch',side_effect=fetch):
+            with self.assertRaises(HTTPError):
+                reads.read('https://other.test/a')
+            with self.assertRaisesRegex(source_articles.SourceHold,'本批暂停'):
+                reads.read('https://other.test/b')
+            self.assertEqual(reads.read('https://other.test/c'),b'other outlet')
+            self.assertEqual(reads.receipt()['stopped'],{'www.wsj.com':429})
+            net.check_destination(feed)  # The batch guard must not leak after a read.
 
     def test_one_refusal_stops_the_outlet_and_keeps_other_publishers(self):
         for code in (401,403,429,451,503):

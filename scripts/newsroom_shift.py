@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 
@@ -13,6 +14,7 @@ from desk_brief import (TARGET_STORIES, TARGET_ILLUSTRATED, distinct, next_limit
                         published_progress, reconcile)
 from edition_quality import MIN_COVERS, MIN_STORIES, check_edition_payload, check_release, digest
 from newsroom_network import checked_holds
+from newsroom_handoff import holds_for, save_holds, verify
 from review_media import private_text
 from workbench_features import BEIJING, DATA, ROOT, atomic_json, moment, plain
 
@@ -69,7 +71,7 @@ def assignment(action, note, sources=(), **counts):
 
 class Shift:
     def __init__(self, slot, now, *, work=WORK, data=DATA, run=run_script,
-                 daily_cutoff=None, held_domains=()):
+                 daily_cutoff=None, held_domains=(), handoff=None, first_daily=False):
         self.at = scheduled(slot, now)
         self.now = now.astimezone(BEIJING)
         self.day = self.at.date().isoformat()
@@ -78,8 +80,13 @@ class Shift:
         self.out = self.base / 'shifts' / slot
         self.daily_cutoff = daily_cutoff
         self.held_domains = checked_holds(held_domains)
-        if (daily_cutoff is not None or self.held_domains) and slot not in ('1247','1753'):
+        self.handoff, self.first_daily = handoff, first_daily
+        if (daily_cutoff is not None or handoff or first_daily) and slot not in ('1247','1753'):
             raise ValueError('仅既有补查班可传早班截点和停采范围')
+        if self.held_domains and 'daily' not in SLOTS[slot]:
+            raise ValueError('只有合刊班次可传正刊停采范围')
+        if first_daily and (daily_cutoff or handoff):
+            raise ValueError('已有截点或交接，不能另开首采')
 
     def original_time(self, stamp):
         if (not stamp or stamp.tzinfo is None or stamp > self.now
@@ -177,6 +184,15 @@ class Shift:
         return assignment('review' if needs_review else 'unchanged', note, **stats)
 
     def daily(self):
+        # Parse only here. A missing/invalid daily handoff must not block the other desks.
+        folder = self.base / 'daily'
+        record = None
+        if self.handoff:
+            record = load(self.handoff)
+            self.daily_cutoff = self.original_time(verify(record,self.now))
+            self.held_domains = checked_holds([*self.held_domains,*record['holds']])
+        if self.held_domains:
+            save_holds(folder,self.held_domains)
         edition = self.data / 'editorial' / f'{self.day}.json'
         if edition.exists():
             paper = load(edition)
@@ -188,11 +204,16 @@ class Shift:
             return self.published_daily(paper, counts)
         if (self.data / 'issues' / f'{self.day}.json').exists():
             raise ValueError('已存在原刊但缺编订稿，按修订流程核对，禁止重建')
-        folder = self.base / 'daily'
         resume = self.slot in ('1247','1753') and (folder/'batch.json').exists()
         if resume:
-            cutoff = self.original_time(moment(load(folder/'batch.json').get('cutoff')))
+            saved = load(folder/'batch.json')
+            cutoff = self.original_time(moment(saved.get('cutoff')))
+            if record and record['batch'] != digest(saved):
+                raise ValueError('同目录已有不同批次，先核实交接，不能混用核稿结果')
+            self.held_domains = checked_holds([*self.held_domains,*holds_for(saved)])
         else:
+            if self.slot in ('1247','1753') and not (self.daily_cutoff or self.first_daily):
+                raise ValueError('跨班无原批，须核实交接单或原截点。仅确认从未首采才用 --first-daily')
             cutoff = self.original_time(self.daily_cutoff or self.now)
         holds = [part for host in self.held_domains for part in ('--hold-domain',host)]
         args = ('cloud_desk.py', 'daily', '--cutoff', cutoff.isoformat(), *holds)
@@ -213,7 +234,8 @@ class Shift:
                     or generated.astimezone(BEIJING).date() != self.at.date()):
                 raise ValueError('未核实同批当日 AIHOT 日报，禁用滚动流或旧稿代替。查 daily/batch.json')
             return batch, distinct(batch['candidates'])
-        batch, (total, pics) = inspect(saved=resume)
+        focus = record['focus'] if record and not resume else []
+        batch, (total, pics) = inspect(*(['--prioritize',*focus] if focus else []),saved=resume)
         state = reconcile(folder,self.data) if resume else None
         sections = [(folder/'brief.txt').read_text()]
         processed = {r['id'] for r in batch['candidates']}
@@ -222,10 +244,17 @@ class Shift:
         missing_main = any(r['kind']=='分栏' and r.get('id') and r['id'] not in processed
                            for r in batch.get('dailyIndex',[]))
         limit = state['nextLimit'] if resume else next_limit(batch)
+        interrupted = ''
         if (limit and ((resume and not state['counts']['未判']) or total < TARGET_STORIES
                        or photo_options(batch['candidates']) < TARGET_ILLUSTRATED or missing_main)):
-            batch, (total, pics) = inspect('--extend', '--limit', str(limit))
-            sections.append((folder/'brief.txt').read_text())
+            try:
+                batch, (total, pics) = inspect('--extend', '--limit', str(limit))
+                sections.append((folder/'brief.txt').read_text())
+            except (RuntimeError,subprocess.TimeoutExpired) as error:
+                # Only release the previously validated batch to reviewers if still intact.
+                if not total or digest(load(folder/'batch.json'))!=digest(batch):
+                    raise
+                interrupted = plain(str(error))[:180]
         private_text(self.out / 'news.txt', '\n\n'.join(sections))
         short = total < MIN_STORIES or photo_options(batch['candidates']) < MIN_COVERS
         daily = next(s for s in batch['sources'] if s['id']=='aihot-daily')
@@ -236,15 +265,23 @@ class Shift:
             note += '。已接回早班原批，保留原审稿记录，仅核未决与新增'
         elif self.daily_cutoff:
             note += '。按交接截点恢复首发，重建批次不冒充早班原批'
-        note += '。未够首发且仍有可读余量，完成本组清点后按 nextLimit 用 daily --next，不停在 96 条'
+            if focus:
+                missing = set(focus)-{r['id'] for r in batch['candidates']}
+                note += f'。交接待补 {len(focus)} 件，本批未找回 {len(missing)}，须按新原件重核'
+        if interrupted:
+            note += f'。续采中断，保留未变原批派审。不得自动重试，先核原因与允许范围。{interrupted}'
+        else:
+            note += '。未够首发且仍有可读余量，完成本组清点后按 nextLimit 用 daily --next，不停在 96 条'
         if via=='official-daily-page':
             note += f"。接口 {daily['apiError']}，已核当日正式日报网页 {daily['page']}，仅收取有原文链接的分栏稿"
         return assignment('pending' if short else 'review',
                           note, [f'shifts/{self.slot}/news.txt'], distinctTexts=total, withBodyPhoto=pics,
                           dailySource=via, generatedAt=daily['generatedAt'],
-                          extended=len(sections)==2, unread=batch['unread'], batch=digest(batch),
+                          extended=len(sections)==2, extensionError=interrupted, unread=batch['unread'], batch=digest(batch),
                           photoOptions=photo_options(batch['candidates']), cutoff=batch['cutoff'], published=False,
-                          resumed=resume, holdDomains=batch.get('heldDomains',[]), readStops=batch.get('readStops',{}))
+                          resumed=resume, holdDomains=checked_holds([*self.held_domains,*holds_for(batch)]),
+                          handoffMissing=sorted(set(focus)-{r['id'] for r in batch['candidates']}),
+                          readStops=batch.get('readStops',{}))
 
     def feed(self):
         # Probe independently, even when the day's morning issue is missing or delayed.
@@ -254,7 +291,8 @@ class Shift:
         if report.get('changed') is not changed or report.get('error'):
             raise ValueError('精选列表与探测回执不符')
         return assignment('review' if changed else 'unchanged',
-                          ('有变化，按手册运行 cloud_desk.py featured 生成短名单，按批号和通过的序号离线入档'
+                          ('有变化，运行 cloud_desk.py featured。按当批 dispatchNumbers 和 evidence.json '
+                           '交冻结原件。reviewOnly 仅核实，timelineReady 只准另核独立时间轴，缺榜不发半榜'
                            if changed else '榜单与时间轴未变，核查到期待补进展'),
                           ranks=len(report['hotChanges']), heat=len(report['heatChanges']),
                           items=len(report['itemChanges']), order=report['selectionChanged'],
@@ -314,6 +352,33 @@ class Shift:
             # One unavailable source must not silence another desk's assignments.
             return assignment('failed', f'{type(exc).__name__} {plain(str(exc))[:250]}')
 
+    def checkpoint(self, name):
+        task = self.inspect(name)
+        record = dict(slot=self.slot,scheduled=self.at.isoformat(),desk=name,task=task)
+        atomic_json(self.out/(name+'.ready.json'),dict(record,checksum=digest(record)),mode=0o600)
+        return task
+
+    def saved_only(self):
+        """Read complete checkpoints after an interruption. Never invoke a collector or a retry."""
+        tasks = {}
+        for name in SLOTS[self.slot]:
+            try:
+                record = load(self.out/(name+'.ready.json'))
+                checksum = record.pop('checksum')
+                if (record['slot']!=self.slot or record['scheduled']!=self.at.isoformat()
+                        or record['desk']!=name or checksum!=digest(record)):
+                    raise ValueError('不属于本班或已变更')
+                task = record['task']
+                if task['sources'] and task['summaryHash'] != digest((self.out/(name+'.brief.txt')).read_text()):
+                    raise ValueError('短名单已变更')
+                if name=='daily' and task['counts'].get('batch') and (
+                        digest(load(self.base/'daily/batch.json'))!=task['counts']['batch']):
+                    raise ValueError('普通批已变更')
+                tasks[name] = task
+            except (OSError,ValueError,KeyError,TypeError,AttributeError):
+                tasks[name] = assignment('failed','本班没有可验证的完整分组回执，未触发采集')
+        return dict(desks=tasks)
+
     def dispatch(self, retry=None):
         # The scheduled cloud host is Linux. The OS drops this local lock even on interruption.
         import fcntl
@@ -354,11 +419,11 @@ class Shift:
         # Keep the two AIHOT operations sequential. The broker and daily sources are independent.
         if 'daily' in tasks and 'brokers' in tasks:
             with ThreadPoolExecutor(max_workers=2) as pool:
-                pending = {key:pool.submit(self.inspect, key) for key in ('brokers','daily')}
+                pending = {key:pool.submit(self.checkpoint, key) for key in ('brokers','daily')}
                 result['desks'].update({name:job.result() for name,job in pending.items()})
             tasks = ('feed',)
         for name in tasks:
-            result['desks'][name] = self.inspect(name)
+            result['desks'][name] = self.checkpoint(name)
         if result['desks'].get('daily',{}).get('counts',{}).get('published'):
             try:
                 result['archive'] = check_release(self.data, self.day, archive_only=True)
@@ -389,19 +454,25 @@ class Shift:
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('slot', choices=SLOTS)
+    cli.add_argument('--saved',action='store_true',help='仅在本地离线核对已完成的分组回执，绝不执行采集')
     cli.add_argument('--retry', choices=LABELS, help='仅重查本轮失败或待补的一项')
     cli.add_argument('--daily-cutoff',type=datetime.fromisoformat,help='补查未刊日报时传同日早班的原始截点')
+    cli.add_argument('--handoff',type=Path,help='交接回执里的普通批 handoff.json，仅恢复截点、停采域和定位编号')
+    cli.add_argument('--first-daily',action='store_true',help='补查确认同日尚未有效首采才可开启新窗口')
     cli.add_argument('--hold-domain',action='append',default=[],help='沿用早班明确停采的域名，可重复')
     args = cli.parse_args()
     os.environ['NEWSROOM_EDITOR'] = 'dots'
-    shift = Shift(args.slot, datetime.now(BEIJING),daily_cutoff=args.daily_cutoff,held_domains=args.hold_domain)
-    result = shift.dispatch(args.retry)
+    shift = Shift(args.slot, datetime.now(BEIJING),daily_cutoff=args.daily_cutoff,held_domains=args.hold_domain,
+                  handoff=args.handoff,first_daily=args.first_daily)
+    if args.saved and (args.retry or args.handoff or args.daily_cutoff or args.hold_domain or args.first_daily):
+        cli.error('--saved 只读本班已完成组，不可与采集参数同用')
+    result = shift.saved_only() if args.saved else shift.dispatch(args.retry)
     for key, task in result['desks'].items():
         print(key, task['action'], task['note'], task['counts'])
-    print('私有材料', shift.out / 'desk.txt')
+    print('私有材料', shift.out if args.saved else shift.out / 'desk.txt')
     if result.get('archive',{}).get('error') or any(
             t['action'] in ('failed','pending') for t in result['desks'].values()):
-        print('仅部分完成，继续处理独立合格组。核实缺口后仅重查对应项。')
+        print('仅部分完成，继续处理独立合格组。遇拒绝须停止对应操作，不可自动重试。')
         return 2
     return 0
 

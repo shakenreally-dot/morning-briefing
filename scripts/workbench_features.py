@@ -514,7 +514,7 @@ def aihot_articles(cache: AihotCache, events: list[dict]) -> list[dict]:
 
 
 def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_readers=True, observed=None,
-                   reviewed_detail=None) -> list[dict]:
+                   reviewed_detail=None, prepare_review=None) -> list[dict]:
     hot = cache.fetch(HOT)
     ranked = sorted(maps((hot or {}).get("items")), key=lambda row: _number(row.get("rank")) or 999)[:limit]
     if reviewed_detail and (len(ranked)!=limit or cache.entries.get(HOT,{}).get('failures')
@@ -525,6 +525,12 @@ def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_r
         raise ValueError("AIHOT ranked feed contains a gap")
     if hot and "count" in hot and hot["count"] != len(hot["items"]):
         raise ValueError("AIHOT ranked feed is truncated")
+    # Only the private desk may keep a listing without its story, and only
+    # after checking the complete chart and independently preparing the feed.
+    partial = (not include_readers and reviewed_detail and observed is not None
+               and prepare_review and prepare_review(ranked))
+    if prepare_review and not partial:
+        raise ValueError('未核齐同一版十条热度，停止本轮详情请求并保留已发布快照')
     output, seen = [], set()
     for row in ranked:
         story_id = plain(row.get("storyPublicId"))
@@ -540,14 +546,28 @@ def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_r
                 seen.update((story_id,reused['id']))
                 continue
         route = "/api/v1/stories/" + quote(story_id, safe="")
-        payload = cache.fetch(route, detail=True)
-        if reviewed_detail and (not payload or cache.entries.get(route,{}).get('failures')
-                                or payload['story'].get('publicId')!=story_id):
+        paused = partial and cache.state.get('pauseUntil',0)>cache.now
+        payload = None if paused else cache.fetch(route, detail=True)
+        story = payload.get('story') if isinstance(payload,dict) else None
+        if reviewed_detail and (not isinstance(story,dict) or cache.entries.get(route,{}).get('failures')
+                                or story.get('publicId')!=story_id):
+            if partial:
+                state = cache.entries.get(route,{})
+                reason = ('上游暂停，未发请求' if paused else
+                          '已撤下' if state.get('gone') else '受限' if state.get('restricted') else
+                          state.get('lastError') or '详情缺失或编号不符')
+                output.append(dict(id='aihot-'+story_id, hotRank=row['rank'], detailGap=reason))
+                continue
             raise ValueError(f"官方热点榜不完整，第 {row['rank']} 名详情未核实，停止后续详情请求")
         if payload:
             if observed is not None:
                 observed[payload["story"].get("publicId",story_id)] = (row, payload["story"])
-            feature = _feature_from_story(payload["story"], row, row.get("rank"))
+            try:
+                feature = _feature_from_story(payload["story"], row, row.get("rank"))
+            except (KeyError,TypeError,ValueError,AttributeError):
+                if not partial:
+                    raise
+                feature = None
         elif cache.entries.get(route, {}).get("gone"):
             # The rank is independently attested by the hot list. A withdrawn
             # detail must remove its text, without renumbering or dropping the card.
@@ -566,6 +586,9 @@ def aihot_features(cache: AihotCache, limit: int = MAX_AI_FEATURES, *, include_r
         else:
             continue
         if not feature:
+            if partial:
+                output.append(dict(id='aihot-'+story_id,hotRank=row['rank'],detailGap='事件详情无效'))
+                continue
             if payload["story"].get("status") in ("active", "settled"):
                 raise ValueError("invalid active story in hot feed")
             continue
