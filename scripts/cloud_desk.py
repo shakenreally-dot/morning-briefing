@@ -521,8 +521,9 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 raise ValueError('受限媒体，本轮不取件')
             if reason := incomplete_body(doc['blocks']):
                 raise ValueError(reason)
-            if separate_credit(doc['blocks']):
-                raise ValueError('第三方图片单独核实使用范围')
+            # A named agency on an in-article photograph is an attribution to keep.
+            # Selection still requires verification of each original asset and its position.
+            named_credit = separate_credit(doc['blocks'])
             if len(text) < 200 and not any(b['kind']=='table' for b in doc['blocks']):
                 raise ValueError('短讯或正文不完整')
             doc['digest'] = digest(doc['blocks'])
@@ -531,7 +532,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             return dict(id=sid, title=doc['title'], source=doc['source'], time=doc['published'],
                         length=len(text), textKey=text_key(text), pictures=sum(1 for _ in photos(doc['blocks'])),
                         preview=bool(doc.get('preview')), lead=plain(text)[:116], articleDigest=digest(doc),
-                        reused=bool(doc.get('verifiedFeature')),channel=doc.get('source_id',''),**handoff)
+                        reused=bool(doc.get('verifiedFeature')),channel=doc.get('source_id',''),
+                        **({'namedPhotoCredit':True} if named_credit else {}),**handoff)
         except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as err:
             return {'url':row['url'],'error':str(err)[:120],**handoff}
     results = list(carried)

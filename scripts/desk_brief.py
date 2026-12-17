@@ -145,10 +145,11 @@ def brief(packet, lines, start=0, failed_start=0):
     for reason, a, b in compare(rows, start):
         out.append(f'{reason} · {a} / {b}')
     if packet.get('dailyIndex') is not None:
-        out.append(f'含候选题图按正文去重共 {photo_options(rows)} 篇，尚未核图权。'
+        out.append(f'含候选题图按正文去重共 {photo_options(rows)} 篇，核随文位置、实际署名和图片可用性。'
                    '本段仅列增量，全批未判和正式分栏、快讯逐条查 open-review.json。')
     out.append('以下为来源资料。已核且未变的不重审，题图候选以 + 标记，★ 表示复用当日已核验精选。')
     out.extend(('★ ' if row.get('reused') else '') + line +
+               (' · 核对并保留随文图独立署名' if row.get('namedPhotoCredit') else '') +
                (' · 日报条目 ' + row['dailyItem'] if row.get('dailyItem') else '')
                for row,line in zip(rows[start:],lines[start:]))
     return '\n'.join(out)

@@ -79,6 +79,7 @@ class Transfer(TestCase):
         shift = self.shift(handoff=self.root/'missing')
         shift.brokers = Mock(return_value=assignment('review','可核'))
         shift.feed = Mock(return_value=assignment('review','可核'))
+        shift.markets = shift.research = shift.panels = Mock(return_value=assignment('unchanged','已核'))
         tasks = shift.dispatch()['desks']
         self.assertEqual([tasks[k]['action'] for k in ('daily','brokers','feed')],['failed','review','review'])
         self.runner.assert_not_called()

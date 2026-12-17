@@ -7,7 +7,7 @@ from hashlib import sha256
 import re
 from urllib.parse import urlsplit
 
-from cloud_media import PICTURES, held_media, photos, store_bytes
+from cloud_media import PICTURES, held_media, photos, separate_credit, store_bytes
 from edition_quality import digest, image_type, visible_text, incomplete_body
 from newsroom_network import held_source
 from review_media import private_text
@@ -187,6 +187,9 @@ def description(row, rank):
                + (' · 译审核对原文、口径和注释' if translated else ''))
     if pictures:
         summary += ' · '+ '、'.join(hosts) + ' / ' + ('、'.join(credits) or '查署名')
+    if (separate_credit(row['bodyBlocks'],document=row)
+            or separate_credit(row.get('originalBodyBlocks') or [])):
+        summary += ' · 独立署名随文图须核原件位置并保留实际署名，勿只填站名'
     if row.get('byline'):
         summary += ' · 稿件署名 ' + re.sub(r'\s+', ' ', str(row['byline']))[:96]
     clean = re.sub(r'\s+',' ',content)

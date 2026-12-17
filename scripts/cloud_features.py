@@ -819,10 +819,8 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
         if reason := incomplete_body(body.get('bodyBlocks') or []):
             pending.append([key,url,reason])
             continue
-        if (separate_credit(body.get('bodyBlocks') or [],document=body)
-                or separate_credit(body.get('originalBodyBlocks') or [])):
-            pending.append([key,url,'第三方图片单独核实使用范围'])
-            continue
+        # The user's source agreements cover the article's own embedded images,
+        # including separately credited ones. Keep the actual credit for the editor.
         original = body.get('originalUrl')
         if record.get('originalUrl') and original and url_key(record['originalUrl']) != url_key(original):
             pending.append([key,url,'原文链接与收录记录不一致'])

@@ -215,6 +215,81 @@ async function verifyCloses(page, snapshot) {
   return count;
 }
 
+async function verifyPanels(page, metrics) {
+  const board = desk('leaderboard');
+  const companies = desk('companies');
+  const fmt = new Intl.NumberFormat('zh-CN',{minimumFractionDigits:1,maximumFractionDigits:2});
+  await page.goto(site+'#models',{waitUntil:'domcontentloaded'});
+  await page.locator('#models-category tbody tr').first().waitFor();
+  assert.equal(await page.locator('.models-tabs [role=tab]').count(),5,'模型五榜入口不全');
+  metrics.modelRows = 0;
+  metrics.boardAt = board.updatedAt;
+  for (const c of board.categories) {
+    const tab = page.locator('#models-tab-'+c.id);
+    await tab.click();
+    await page.waitForFunction(id=>document.getElementById(id)?.getAttribute('aria-selected')==='true',
+      'models-tab-'+c.id);
+    const rows = await page.locator('#models-category tbody tr').evaluateAll(rs=>rs.map(r=>[
+      Number(r.querySelector('td')?.innerText),
+      r.querySelector('.models-name a')?.textContent.trim(),r.querySelector('.models-name a')?.href,
+      r.querySelector('.models-score')?.innerText.trim()]));
+    const top = c.rows.slice(0,5);
+    assert.equal(top.length,Math.min(5,c.sourceTotal),c.id+' 模型榜缺行');
+    assert.deepEqual(rows,top.map(m=>[m.rank,m.model,m.modelUrl,fmt.format(m.score)]),c.id+' 榜位、分数或来源不匹配');
+    metrics.modelRows += rows.length;
+  }
+  const cards = page.locator('.models-company-card');
+  await cards.first().waitFor();
+  assert.equal(await cards.count(),15,'公司栏目数不符');
+  const clean = s=>s.replace(/\s/gu,'');
+  const visible = await cards.evaluateAll(list=>list.map(c=>({
+    name:c.querySelector('h3')?.innerText, url:c.querySelector('h3 a')?.href,
+    links:[...c.querySelectorAll('.models-company-previews a')].map(a=>[a.innerText,a.getAttribute('href')]),
+  })));
+  for (const [i,c] of companies.companies.entries()) {
+    const row = visible[i];
+    assert.equal(clean(row.name),clean(c.name),'公司名称或顺序');
+    assert.equal(row.url,c.sourceUrl,c.id+' 公司来源');
+    const updates = c.updates.slice(0,2);
+    assert.deepEqual(row.links.map(([s])=>clean(s)),updates.map(u=>clean(u.title)),c.id+' 公司动态');
+    for (const [j,[,href]] of row.links.entries()) {
+      assert.ok(href===updates[j].url || /^#(?:feature|event|story|update)\//.test(href),
+        c.id+' 公司动态链接异常 '+href);
+    }
+  }
+  metrics.companies = visible.length;
+  metrics.companyAt = companies.updatedAt;
+  metrics.companyLinks = visible.reduce((n,c)=>n+c.links.length,0);
+  const toggle = page.locator('.models-timeline-trigger').first();
+  if (companies.companies.some(c=>c.timeline?.length)) {
+    await toggle.click();
+    await page.locator('.models-timeline[role=region]').first().waitFor();
+  }
+}
+
+async function verifyResearch(page,metrics) {
+  const target = [metrics.marketDay,metrics.closeDay,day].filter(Boolean).sort().at(-1);
+  const index = desk('research/index');
+  const articles = index.includes(target) ? desk('research/'+target).events : [];
+  await page.goto(site+'#market/'+target,{waitUntil:'domcontentloaded'});
+  const area = page.locator('section[aria-labelledby=market-research-heading]');
+  await area.waitFor();
+  await page.waitForFunction(()=>!document.querySelector('section[aria-labelledby=market-research-heading]')
+    ?.innerText.includes('正在载入'));
+  if (articles.length) await area.locator('h3 a').first().waitFor();
+  const links = await area.locator('h3 a').evaluateAll(ls=>ls.map(a=>[a.innerText,a.hash]));
+  for (const [title,hash] of links) {
+    assert.ok(title && hash.startsWith('#story/'+target+'/'),target+' 机构观点入口缺失 '+hash);
+  }
+  if (!links.length) assert.match(await area.innerText(),/本期没有可核对/,'机构观点空态异常');
+  metrics.research = links.length;
+  metrics.researchDay = target;
+  metrics.researchArchived = articles.length;
+  await page.goto(site+'#saved',{waitUntil:'domcontentloaded'});
+  await page.getByRole('heading',{name:'我的收藏'}).first().waitFor();
+  metrics.saved = true;
+}
+
 async function checkScreen(browser, mobile) {
   const context = await browser.newContext({
     viewport:mobile ? {width:390,height:844} : {width:1366,height:900},
@@ -336,6 +411,10 @@ async function checkScreen(browser, mobile) {
       step = '三地收盘 '+metrics.closeDay;
       metrics.indices = await verifyCloses(page,desk('markets/'+metrics.closeDay));
     }
+    step = '机构观点与收藏入口';
+    await verifyResearch(page,metrics);
+    step = '模型五榜与公司动态';
+    await verifyPanels(page,metrics);
     step = '复核发布版本';
     await verifyVersion(page);
     console.log('实页核对',JSON.stringify(metrics));
@@ -359,6 +438,8 @@ try {
         '，精选时间轴 '+v.selected+'，盘中 '+v.updates+(v.updateDay?'（'+v.updateDay+'）':'')+
         '，券商 '+v.brokers+(v.marketDay?'（'+v.marketDay+'）':'')+
         (v.closeDay?'，收盘指数 '+v.indices+'（'+v.closeDay+' 刊）':'')+
+        '，机构观点 '+v.research+'，模型五榜 '+v.modelRows+' 行（'+v.boardAt+'），公司 '+v.companies+
+        ' 家（'+v.companyAt+'），收藏入口已核'+
         '，原图解码 '+v.images+' 次（同图跨入口分别核对）').join('\n')+'\n');
   }
 } finally {
