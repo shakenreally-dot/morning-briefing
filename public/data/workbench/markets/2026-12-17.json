@@ -1,0 +1,212 @@
+{
+  "asOfDate": "2026-12-16",
+  "generatedAt": "2026-12-17T09:02:48+08:00",
+  "markets": [
+    {
+      "closedReason": "",
+      "english": "A-SHARES",
+      "indices": [
+        {
+          "change": "-5.42",
+          "close": "3,622.14",
+          "name": "上证指数",
+          "pct": -0.15,
+          "sourceUrl": "https://qt.gtimg.cn/q=sh000001",
+          "symbol": "000001.SH",
+          "tradingDate": "2026-12-16",
+          "previousClose": 3627.56,
+          "quotedAtLocal": "20261216161427"
+        },
+        {
+          "change": "+34.32",
+          "close": "10,806.19",
+          "name": "深证成指",
+          "pct": 0.32,
+          "sourceUrl": "https://qt.gtimg.cn/q=sz399001",
+          "symbol": "399001.SZ",
+          "tradingDate": "2026-12-16",
+          "previousClose": 10771.87,
+          "quotedAtLocal": "20261216161424"
+        },
+        {
+          "change": "+30.05",
+          "close": "2,359.21",
+          "name": "创业板指",
+          "pct": 1.29,
+          "sourceUrl": "https://qt.gtimg.cn/q=sz399006",
+          "symbol": "399006.SZ",
+          "tradingDate": "2026-12-16",
+          "previousClose": 2329.16,
+          "quotedAtLocal": "20261216161439"
+        },
+        {
+          "change": "-0.01",
+          "close": "1,343.79",
+          "name": "科创 50",
+          "pct": -0.0,
+          "sourceUrl": "https://qt.gtimg.cn/q=sh000688",
+          "symbol": "000688.SH",
+          "tradingDate": "2026-12-16",
+          "previousClose": 1343.8,
+          "quotedAtLocal": "20261216161409"
+        }
+      ],
+      "key": "cn",
+      "label": "A股",
+      "missingIndices": [],
+      "news": [
+        {
+          "tag": "午市观点",
+          "title": "半导体、机器人午间活跃，旅游零售偏弱",
+          "summary": "据人民财讯午评，半导体、机器人板块表现较活跃，酒店餐饮、旅游景区和零售等板块涨幅靠后。",
+          "sourceLabel": "证券时报·人民财讯｜任丽珺",
+          "sourceUrl": "https://www.stcn.com/article/detail/4383197.html",
+          "publishedAt": "2026-12-16T11:35:00+08:00"
+        },
+        {
+          "tag": "收盘观点",
+          "title": "沪指午后转跌，创业板指收涨1.29%",
+          "summary": "沪指收跌0.15%，沪深两市成交14017亿元。澎湃新闻援引Wind数据显示，沪深京三市共3942只股票下跌，指数表现与个股涨跌分化。",
+          "sourceLabel": "澎湃新闻｜徐宏文",
+          "sourceUrl": "https://m.thepaper.cn/newsDetail_forward_34712164",
+          "publishedAt": "2026-12-16T15:27:00+08:00"
+        }
+      ],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-16",
+      "sessionNoteSource": {
+        "label": "21世纪经济报道",
+        "url": "https://m.21jingji.com/article/20261216/herald/bdec934c63ab9b0e59c691891ea0ea0f.html",
+        "locator": "2026-12-16 收盘 上证3622.14、深证10806.19、创业板2359.21、科创50 1343.79"
+      }
+    },
+    {
+      "closedReason": "",
+      "english": "US EQUITIES",
+      "indices": [
+        {
+          "change": "+342.07",
+          "close": "23,448.50",
+          "name": "纳斯达克",
+          "pct": 1.48,
+          "sourceUrl": "https://qt.gtimg.cn/q=usIXIC",
+          "symbol": "IXIC",
+          "tradingDate": "2026-12-16",
+          "previousClose": 23106.43,
+          "quotedAtLocal": "2026-12-16 17:15:59"
+        },
+        {
+          "change": "+80.62",
+          "close": "6,974.08",
+          "name": "标普 500",
+          "pct": 1.17,
+          "sourceUrl": "https://qt.gtimg.cn/q=usINX",
+          "symbol": "SPX",
+          "tradingDate": "2026-12-16",
+          "previousClose": 6893.46,
+          "quotedAtLocal": "2026-12-16 16:36:38"
+        },
+        {
+          "change": "+202.91",
+          "close": "47,916.42",
+          "name": "道琼斯",
+          "pct": 0.43,
+          "sourceUrl": "https://qt.gtimg.cn/q=usDJI",
+          "symbol": "DJI",
+          "tradingDate": "2026-12-16",
+          "previousClose": 47713.51,
+          "quotedAtLocal": "2026-12-16 16:36:46"
+        },
+        {
+          "change": "+524.20",
+          "close": "26,252.68",
+          "name": "纳斯达克 100",
+          "pct": 2.04,
+          "sourceUrl": "https://qt.gtimg.cn/q=usNDX",
+          "symbol": "NDX",
+          "tradingDate": "2026-12-16",
+          "previousClose": 25728.48,
+          "quotedAtLocal": "2026-12-16 17:15:59",
+          "reference": {
+            "label": "纳斯达克指数公司",
+            "url": "https://indexes.nasdaq.com/index/History/NDX",
+            "locator": "2026-12-16 当地收盘  26,252.68，较前收增加524.20点"
+          }
+        }
+      ],
+      "key": "us",
+      "label": "美股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-16",
+      "sessionNoteSource": {
+        "label": "美联社｜三大指数",
+        "url": "https://apnews.com/article/06c2cab741b294aee574c10ebe5e6073",
+        "locator": "2026-12-16 当地收盘 S&P 500 6974.08、道指47916.42、纳斯达克综合23448.50"
+      }
+    },
+    {
+      "closedReason": "",
+      "english": "HONG KONG",
+      "indices": [
+        {
+          "change": "-169.55",
+          "close": "21,956.81",
+          "name": "恒生指数",
+          "pct": -0.77,
+          "sourceUrl": "https://qt.gtimg.cn/q=hkHSI",
+          "symbol": "HSI",
+          "tradingDate": "2026-12-16",
+          "previousClose": 22126.36,
+          "quotedAtLocal": "2026/12/16 18:31:25"
+        },
+        {
+          "change": "-39.59",
+          "close": "3,556.93",
+          "name": "恒生科技",
+          "pct": -1.1,
+          "sourceUrl": "https://qt.gtimg.cn/q=hkHSTECH",
+          "symbol": "HSTECH",
+          "tradingDate": "2026-12-16",
+          "previousClose": 3596.52,
+          "quotedAtLocal": "2026/12/16 16:08:48"
+        },
+        {
+          "change": "-47.70",
+          "close": "7,487.92",
+          "name": "恒生国企",
+          "pct": -0.63,
+          "sourceUrl": "https://qt.gtimg.cn/q=hkHSCEI",
+          "symbol": "HSCEI",
+          "tradingDate": "2026-12-16",
+          "previousClose": 7535.62,
+          "quotedAtLocal": "2026/12/16 16:08:48"
+        }
+      ],
+      "key": "hk",
+      "label": "港股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-16",
+      "sessionNoteSource": {
+        "label": "新华社",
+        "url": "https://www.news.cn/fortune/20261216/2610d5a9064941cbb78239c63ab7c98a/c.html",
+        "locator": "2026-12-16 恒指21956.81、恒生科技3556.93、国企7487.92"
+      }
+    }
+  ],
+  "missingMarkets": [],
+  "editionDate": "2026-12-17",
+  "archivedFrom": "当期公开指数收盘数据，按市场交易日核对"
+}
