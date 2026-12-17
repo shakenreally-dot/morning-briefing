@@ -1,0 +1,1082 @@
+{
+  "id": "2026-12-17",
+  "date": "2026-12-17",
+  "preview": false,
+  "since": "2026-12-16T00:00:00+08:00",
+  "cutoff": "2026-12-17T10:00:00.897193+08:00",
+  "publish": "2026-12-17T10:00:00.897193+08:00",
+  "issueNumber": "第 021 期",
+  "storyCount": 14,
+  "events": [
+    {
+      "id": "82c960500bae17b2",
+      "eventId": "82c960500bae17b2",
+      "title": "谷歌发布两款 Gemini Live 模型，Duplex 1 可同时看、听、说",
+      "summary": "全双工版能边说边看画面，主要针对英语优化；生产版面向语音智能体，支持70多种语言。谷歌在原文中分别说明了两款模型的部署和适用范围。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-17T04:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "两款模型由官方同次发布，落地范围和商用对象有别，原件展示了可对照的多组测试。"
+      },
+      "authority": {
+        "label": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "keyword": "pushing the frontier；over 70 languages",
+        "publishedAt": "2026-12-17T04:00:00+08:00"
+      },
+      "primarySourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "sources": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "keyword": "pushing the frontier；over 70 languages",
+          "publishedAt": "2026-12-17T04:00:00+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/au5oijc16fue2ullwb7olq9b3",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/9d97e070defba1d2364d1d43.webp",
+        "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-.width-2200.format-webp_PnZaNLM.webp",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "sourceLocator": "正文第1图",
+        "caption": "Gemini Live 1 与 Gemini Live Duplex 1 发布题图",
+        "alt": "Gemini Live 1 与 Gemini Live Duplex 1 发布题图",
+        "credit": "Google 发布原图",
+        "width": 2200,
+        "height": 1237,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "Gemini Live 1 与 Gemini Live Duplex 1 发布题图"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-17",
+        "sourcePublished": "2026-12-17T04:00:00+08:00",
+        "reason": "两款模型由官方同次发布，落地范围和商用对象有别，原件展示了可对照的多组测试。",
+        "score": 95
+      },
+      "importance": 5,
+      "score": 4.75,
+      "frontPageRank": 1
+    },
+    {
+      "id": "425201a888f9af9b",
+      "eventId": "425201a888f9af9b",
+      "title": "新华社援引国家能源局：全国冬季用电负荷首次达到14.53亿千瓦",
+      "summary": "两轮寒潮推动用电负荷一周内先后越过13亿和14亿千瓦。纪录出现在12月15日；新华社16日援引国家能源局消息称，各地供应平稳，电煤库存可用30天。",
+      "summaryEdited": true,
+      "topic": "产业",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-16T17:00:46+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "新华社16日刊载的供需数据；负荷纪录是15日，未把媒体发表时刻认作能源局原件时刻。"
+      },
+      "authority": {
+        "label": "新华社（据国家能源局）",
+        "url": "https://www.news.cn/energy/20261216/6a31b8116de841aaafd00c669c828834/c.html",
+        "keyword": "14.53亿千瓦；30天",
+        "publishedAt": "2026-12-16T17:00:46+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/energy/20261216/6a31b8116de841aaafd00c669c828834/c.html",
+      "sources": [
+        {
+          "label": "新华社（据国家能源局）",
+          "url": "https://www.news.cn/energy/20261216/6a31b8116de841aaafd00c669c828834/c.html",
+          "keyword": "14.53亿千瓦；30天",
+          "publishedAt": "2026-12-16T17:00:46+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T17:00:46+08:00",
+        "reason": "新华社16日刊载的供需数据；负荷纪录是15日，未把媒体发表时刻认作能源局原件时刻。",
+        "score": 91
+      },
+      "importance": 4,
+      "score": 4.55,
+      "frontPageRank": 2
+    },
+    {
+      "id": "335969767565b9b4",
+      "eventId": "335969767565b9b4",
+      "title": "吉林大学两团队在高压下观测到270K及以上超导转变",
+      "summary": "两项独立研究同日发表于《自然》，一组在十余组样品中重复验证。另一组以氘替换氢后，转变温度降低约72K。实验在高压下完成，并非室温常压超导。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-17T08:16:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "同日两项独立研究报告高压下纪录级超导转变温度，不等同常压应用。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/tech/20261217/7f44c0ed23f04fc0aa8ce119fb2ada65/c.html",
+        "keyword": "270开尔文；72开尔文",
+        "publishedAt": "2026-12-17T08:16:30+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/tech/20261217/7f44c0ed23f04fc0aa8ce119fb2ada65/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/tech/20261217/7f44c0ed23f04fc0aa8ce119fb2ada65/c.html",
+          "keyword": "270开尔文；72开尔文",
+          "publishedAt": "2026-12-17T08:16:30+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-17",
+        "sourcePublished": "2026-12-17T08:16:30+08:00",
+        "reason": "同日两项独立研究报告高压下纪录级超导转变温度，不等同常压应用。",
+        "score": 89
+      },
+      "importance": 4,
+      "score": 4.45,
+      "frontPageRank": 3
+    },
+    {
+      "id": "cf141fdc12f8c7b1",
+      "eventId": "cf141fdc12f8c7b1",
+      "title": "Anthropic 与 Arm 将模型硬件标准从单台设备扩展至联网设备群",
+      "summary": "获授权的智能体可通过同一接口协调不同厂商的机器人和摄像头，低功耗传感器也能直接接入。该标准仍在研究预览阶段，尚未正式开源。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-16T08:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "从单台设备扩展到设备群，有直接发布方证据，仍区分预览与商业落地。"
+      },
+      "authority": {
+        "label": "Anthropic",
+        "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "keyword": "large fleets；preparing to make the standard open source",
+        "publishedAt": "2026-12-16T08:00:00+08:00"
+      },
+      "primarySourceUrl": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "keyword": "large fleets；preparing to make the standard open source",
+          "publishedAt": "2026-12-16T08:00:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/02a1ac0ffb848017dd5542fa.jpg",
+        "imageUrl": "https://assets.claude.com/d21ec8a92c5f5f5fe61cfaa1dde688b9598de4e4.jpg",
+        "sourceUrl": "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "sourceLocator": "原发布页题图",
+        "caption": "模型硬件标准与设备接入报道题图",
+        "alt": "模型硬件标准与设备接入报道题图",
+        "credit": "Anthropic 发布原图",
+        "width": 1200,
+        "height": 630,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "rightsLocator": "原发布页题图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "模型硬件标准与设备接入报道题图"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T08:00:00+08:00",
+        "reason": "从单台设备扩展到设备群，有直接发布方证据，仍区分预览与商业落地。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 4
+    },
+    {
+      "id": "e50c70def44da33e",
+      "eventId": "e50c70def44da33e",
+      "title": "全国两年累计审核发放育儿补贴超6000万人次",
+      "summary": "国家卫健委在杭州通报全国生育支持进展。17个省份的生育津贴覆盖产假天数达到158天，申领办理时限已缩短至10个工作日。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-16T23:31:34+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "公布全国累计执行及多项生育支持数据，人数与人次分清。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/politics/20261216/553cfbfacd364782aaaebd1e9689c1ce/c.html",
+        "keyword": "6000万人次；158天",
+        "publishedAt": "2026-12-16T23:31:34+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261216/553cfbfacd364782aaaebd1e9689c1ce/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/politics/20261216/553cfbfacd364782aaaebd1e9689c1ce/c.html",
+          "keyword": "6000万人次；158天",
+          "publishedAt": "2026-12-16T23:31:34+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T23:31:34+08:00",
+        "reason": "公布全国累计执行及多项生育支持数据，人数与人次分清。",
+        "score": 86
+      },
+      "importance": 4,
+      "score": 4.3,
+      "frontPageRank": 5
+    },
+    {
+      "id": "296c1e8517cf0d02",
+      "eventId": "296c1e8517cf0d02",
+      "title": "甘肃会宁震后2000余套板房运抵，28所学校恢复线下教学",
+      "summary": "全县计划设77个活动板房安置点，供水供电同步施工。此前停课的32所学校中，另有4所转为线上教学。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-16T22:50:39+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "直接报道救灾安置和复学的具体增量，区分计划与完成。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/politics/20261216/ef40f7dad3a940e3a553d2cef50bdcf9/c.html",
+        "keyword": "2000余套；28所",
+        "publishedAt": "2026-12-16T22:50:39+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261216/ef40f7dad3a940e3a553d2cef50bdcf9/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/politics/20261216/ef40f7dad3a940e3a553d2cef50bdcf9/c.html",
+          "keyword": "2000余套；28所",
+          "publishedAt": "2026-12-16T22:50:39+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/2fa0a87b995102152d799e61.jpg",
+        "imageUrl": "https://www.news.cn/politics/20261216/ef40f7dad3a940e3a553d2cef50bdcf9/20261216ef40f7dad3a940e3a553d2cef50bdcf9_00864b9b3e5745d4a42c200ac1767342.jpg",
+        "sourceUrl": "https://www.news.cn/politics/20261216/ef40f7dad3a940e3a553d2cef50bdcf9/c.html",
+        "sourceLocator": "正文第1图",
+        "caption": "这是12月16日在会宁县老君坡镇谢家岔村拍摄的活动板房建设现场（无人机照片）。新华社记者 郎兵兵 摄",
+        "alt": "这是12月16日在会宁县老君坡镇谢家岔村拍摄的活动板房建设现场（无人机照片）。新华社记者 郎兵兵 摄",
+        "credit": "新华社记者 郎兵兵 摄",
+        "width": 1004,
+        "height": 669,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/politics/20261216/ef40f7dad3a940e3a553d2cef50bdcf9/c.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "这是12月16日在会宁县老君坡镇谢家岔村拍摄的活动板房建设现场（无人机照片）。新华社记者 郎兵兵 摄"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T22:50:39+08:00",
+        "reason": "直接报道救灾安置和复学的具体增量，区分计划与完成。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 6
+    },
+    {
+      "id": "472a13cd5b8ace52",
+      "eventId": "472a13cd5b8ace52",
+      "title": "谷歌 Flow 开放新版创作智能体抢先体验，可制作最长60秒多镜头视频",
+      "summary": "首批仅面向符合条件的成年 Google AI Ultra 桌面网页版用户。预览期内，规划和执行代码不另收费，生成图片和视频仍按标准扣减 Flow 点数。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "公司公告",
+      "published": "2026-12-16T02:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "从单次生成推进到同一对话制作多镜头视频，首批使用条件有官方脚注。"
+      },
+      "authority": {
+        "label": "Google AI",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+        "keyword": "up to 60s；early 2027；standard Flow credits",
+        "publishedAt": "2026-12-16T02:00:00+08:00"
+      },
+      "primarySourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "sources": [
+        {
+          "label": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "keyword": "up to 60s；early 2027；standard Flow credits",
+          "publishedAt": "2026-12-16T02:00:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/db84c18a529032e33732aa36.png",
+        "imageUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_2784x1566.width-1300.png",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+        "sourceLocator": "原发布页题图",
+        "caption": "Google Flow 创作智能体的同稿发布题图",
+        "alt": "Google Flow 创作智能体的同稿发布题图",
+        "credit": "Google 发布原图",
+        "width": 1300,
+        "height": 731,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+        "rightsLocator": "原发布页题图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "Google Flow 创作智能体的同稿发布题图"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T02:00:00+08:00",
+        "reason": "从单次生成推进到同一对话制作多镜头视频，首批使用条件有官方脚注。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 7
+    },
+    {
+      "id": "daf9d1cc8eb89969",
+      "eventId": "daf9d1cc8eb89969",
+      "title": "七部门发布基层卫生五年规划，明确2030年县级医师派驻目标",
+      "summary": "规划提出，基本实现服务人口超过5000人的乡镇卫生院和社区卫生服务中心均有县级及以上医院中高级职称医师长期派驻。2030年基层机构提供儿科诊疗的比例目标为98%及以上。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-16T20:42:48+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "七部门发布正式计划，基层医师与儿科配置有明确可追溯指标，是目标不是现状。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/politics/20261216/bbbf3d5d62724aaca7ec92cd6ada8fc0/c.html",
+        "keyword": "基本实现；98%以上",
+        "publishedAt": "2026-12-16T20:42:48+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261216/bbbf3d5d62724aaca7ec92cd6ada8fc0/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/politics/20261216/bbbf3d5d62724aaca7ec92cd6ada8fc0/c.html",
+          "keyword": "基本实现；98%以上",
+          "publishedAt": "2026-12-16T20:42:48+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T20:42:48+08:00",
+        "reason": "七部门发布正式计划，基层医师与儿科配置有明确可追溯指标，是目标不是现状。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 8
+    },
+    {
+      "id": "92daed8ebb75b5d7",
+      "eventId": "92daed8ebb75b5d7",
+      "title": "中央国库拟招标500亿元跨年定存，期限21天",
+      "summary": "财政部、央行定于12月21日上午向参与银行招标，采用多重价位中标。存款当日起息，明年1月11日到期，遇节假日顺延。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-16T17:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "新一期跨年招标安排，金额和起止日期直接来自正式通知，尚非实际投放。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026121616505376232/index.html",
+        "keyword": "500亿元；21天",
+        "publishedAt": "2026-12-16T17:30:00+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026121616505376232/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026121616505376232/index.html",
+          "keyword": "500亿元；21天",
+          "publishedAt": "2026-12-16T17:30:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T17:30:00+08:00",
+        "reason": "新一期跨年招标安排，金额和起止日期直接来自正式通知，尚非实际投放。",
+        "score": 83
+      },
+      "importance": 4,
+      "score": 4.15,
+      "frontPageRank": 9
+    },
+    {
+      "id": "709a3cd4c5827a22",
+      "eventId": "709a3cd4c5827a22",
+      "title": "《禁止生物武器公约》工作组建议设立三项机制",
+      "summary": "工作组协商一致通过报告，建议设立遵约与核查开放式工作组、国际合作机制和科技咨询机制。报告将交2027年审议大会审议。",
+      "summaryEdited": true,
+      "topic": "国际",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-17T07:14:23+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "公约多边议程的具体政策建议，尚未实施，公共治理报道。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/world/20261217/3b68261d8716419e8938c0951372f59a/c.html",
+        "keyword": "协商一致；三项机制",
+        "publishedAt": "2026-12-17T07:14:23+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261217/3b68261d8716419e8938c0951372f59a/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/world/20261217/3b68261d8716419e8938c0951372f59a/c.html",
+          "keyword": "协商一致；三项机制",
+          "publishedAt": "2026-12-17T07:14:23+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-17T07:14:23+08:00",
+        "reason": "公约多边议程的具体政策建议，尚未实施，公共治理报道。",
+        "score": 80
+      },
+      "importance": 4,
+      "score": 4.0,
+      "frontPageRank": 10
+    },
+    {
+      "id": "5b355b9799081f73",
+      "eventId": "5b355b9799081f73",
+      "title": "RTW 两度增持争取投票权却未披露，与美国证交会和解",
+      "summary": "美国证交会认定，RTW 在迈心诺董事改选前两度把实益持股从约2.8%增至近10%，同时做空对冲新增头寸，取得投票权后又平仓。RTW 同意支付20万美元民事罚款，未承认监管认定的事实。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "海外",
+      "role": "机构发布",
+      "published": "2026-12-16T22:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "两次通过短期增持获得投票权的披露执法和解，信息来自监管公告。"
+      },
+      "authority": {
+        "label": "美国证券交易委员会",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+        "keyword": "from approximately 2.8 percent to nearly 10 percent；$200,000",
+        "publishedAt": "2026-12-16T22:30:00+08:00"
+      },
+      "primarySourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+      "sources": [
+        {
+          "label": "美国证券交易委员会",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+          "keyword": "from approximately 2.8 percent to nearly 10 percent；$200,000",
+          "publishedAt": "2026-12-16T22:30:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T22:30:00+08:00",
+        "reason": "两次通过短期增持获得投票权的披露执法和解，信息来自监管公告。",
+        "score": 77
+      },
+      "importance": 3,
+      "score": 3.85,
+      "frontPageRank": 11
+    },
+    {
+      "id": "08d72cb1de54812e",
+      "eventId": "08d72cb1de54812e",
+      "title": "安理会就下任联合国秘书长人选举行第十一轮意向性投票",
+      "summary": "目前仍有7名候选人，闭门投票结果不对外公布。古特雷斯表示，若年底前未能完成任命，安理会和联大应作临时安排。",
+      "summaryEdited": true,
+      "topic": "国际",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-17T07:23:22+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "遴选程序有本轮新进展，未对未公开的投票结果作推断。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/world/20261217/eed6166da94944c396aa3462f9161893/c.html",
+        "keyword": "第十一轮；7名候选人",
+        "publishedAt": "2026-12-17T07:23:22+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261217/eed6166da94944c396aa3462f9161893/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/world/20261217/eed6166da94944c396aa3462f9161893/c.html",
+          "keyword": "第十一轮；7名候选人",
+          "publishedAt": "2026-12-17T07:23:22+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-17T07:23:22+08:00",
+        "reason": "遴选程序有本轮新进展，未对未公开的投票结果作推断。",
+        "score": 75
+      },
+      "importance": 3,
+      "score": 3.75,
+      "frontPageRank": 12
+    },
+    {
+      "id": "f46379e01a68079c",
+      "eventId": "f46379e01a68079c",
+      "title": "中澳联合侦破跨境烟草走私案，查获卷烟逾1亿支",
+      "summary": "公安部16日披露，内地、香港及澳大利亚执法部门参与行动，另查获烟叶逾1万公斤和电子烟2.1万余支。查扣分阶段进行，并非一天完成。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-16T15:32:47+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "执法部门公布联合侦破结果，查扣规模和单位可逐项核实，不演绎作案方式。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/legal/20261216/b8a7eb2328be40698aa7b22b56595fea/c.html",
+        "keyword": "1亿支；2.1万余支",
+        "publishedAt": "2026-12-16T15:32:47+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/legal/20261216/b8a7eb2328be40698aa7b22b56595fea/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/legal/20261216/b8a7eb2328be40698aa7b22b56595fea/c.html",
+          "keyword": "1亿支；2.1万余支",
+          "publishedAt": "2026-12-16T15:32:47+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T15:32:47+08:00",
+        "reason": "执法部门公布联合侦破结果，查扣规模和单位可逐项核实，不演绎作案方式。",
+        "score": 73
+      },
+      "importance": 3,
+      "score": 3.65,
+      "frontPageRank": 13
+    },
+    {
+      "id": "f1b0b9582c217702",
+      "eventId": "f1b0b9582c217702",
+      "title": "央行以1.25%利率开展2625亿元隔夜逆回购",
+      "summary": "中国人民银行12月17日以固定利率、数量招标方式开展隔夜逆回购，投标量与中标量均为2625亿元，一级交易商需求获全额满足。公告未列到期量，不能据此计算净投放。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-17T09:20:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "原发操作公告披露当日明确规模与利率，未披露净投放或政策转向。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121708493232826/index.html",
+        "keyword": "固定利率、数量招标；全额满足了一级交易商需求",
+        "publishedAt": "2026-12-17T09:20:30+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121708493232826/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121708493232826/index.html",
+          "keyword": "固定利率、数量招标；全额满足了一级交易商需求",
+          "publishedAt": "2026-12-17T09:20:30+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-17",
+        "sourcePublished": "2026-12-17T09:20:30+08:00",
+        "reason": "原发操作公告披露当日明确规模与利率，未披露净投放或政策转向。",
+        "score": 72
+      },
+      "importance": 3,
+      "score": 3.6,
+      "frontPageRank": 14
+    }
+  ],
+  "sources": [
+    {
+      "count": 22,
+      "generatedAt": "2026-12-17T00:00:00.343Z",
+      "id": "aihot-daily"
+    },
+    {
+      "count": 0,
+      "id": "wsj-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 7,
+      "id": "pbc",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "nbs",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "csrc",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "fed",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "ecb",
+      "status": "正常"
+    },
+    {
+      "count": 2,
+      "id": "sec",
+      "status": "正常"
+    },
+    {
+      "count": 5,
+      "id": "cnbc-markets",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "sina-finance",
+      "status": "正常"
+    },
+    {
+      "count": 4,
+      "id": "openai",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "anthropic",
+      "status": "正常"
+    },
+    {
+      "count": 3,
+      "id": "google-ai",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "deepmind",
+      "reason": "4",
+      "status": "采集失败"
+    },
+    {
+      "count": 0,
+      "id": "nvidia",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "techcrunch-ai",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "cnbc-tech",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "mfa",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "ithome",
+      "status": "正常"
+    },
+    {
+      "count": 25,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 4,
+      "id": "finance/"
+    },
+    {
+      "count": 15,
+      "id": "tech/"
+    },
+    {
+      "count": 17,
+      "id": "politics/"
+    },
+    {
+      "count": 34,
+      "id": "xinhua-home"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261216/bbbf3d5d62724aaca7ec92cd6ada8fc0/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/energy/20261216/6a31b8116de841aaafd00c669c828834/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/legal/20261216/b8a7eb2328be40698aa7b22b56595fea/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/tech/20261217/7f44c0ed23f04fc0aa8ce119fb2ada65/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261216/553cfbfacd364782aaaebd1e9689c1ce/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261216/ef40f7dad3a940e3a553d2cef50bdcf9/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026121616505376232/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261217/3b68261d8716419e8938c0951372f59a/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261217/eed6166da94944c396aa3462f9161893/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121708493232826/index.html"
+    }
+  ],
+  "frontPageIds": [
+    "82c960500bae17b2",
+    "425201a888f9af9b",
+    "335969767565b9b4",
+    "cf141fdc12f8c7b1",
+    "e50c70def44da33e",
+    "296c1e8517cf0d02",
+    "472a13cd5b8ace52",
+    "daf9d1cc8eb89969",
+    "92daed8ebb75b5d7",
+    "709a3cd4c5827a22",
+    "5b355b9799081f73",
+    "08d72cb1de54812e",
+    "f46379e01a68079c",
+    "f1b0b9582c217702"
+  ]
+}
