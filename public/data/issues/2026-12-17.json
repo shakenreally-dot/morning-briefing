@@ -6,7 +6,7 @@
   "cutoff": "2026-12-17T10:00:00.897193+08:00",
   "publish": "2026-12-17T10:00:00.897193+08:00",
   "issueNumber": "第 021 期",
-  "storyCount": 15,
+  "storyCount": 20,
   "events": [
     {
       "id": "82c960500bae17b2",
@@ -93,6 +93,85 @@
       "frontPageRank": 1
     },
     {
+      "id": "def00afbb3ce7e55",
+      "eventId": "def00afbb3ce7e55",
+      "title": "纽约联储行长称明年或需继续加息，AI 热潮推高物价",
+      "summary": "威廉姆斯预计，通胀率到2029年才会回到2%。他认为，关税和能源价格的影响终将减弱，AI 供应链恢复供需平衡却需要较长时间。他没有给出加息次数。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "A2",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-16T02:15:05+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "纽约联储行长对政策展望及AI价格压力有公开表述，非美联储决议或承诺。"
+      },
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+        "keyword": "some further tightening of the stance of policy",
+        "publishedAt": "2026-12-16T02:15:05+08:00"
+      },
+      "primarySourceUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+          "keyword": "some further tightening of the stance of policy",
+          "publishedAt": "2026-12-16T02:15:05+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/6fb7db83b66d5dfa2f196963.jpg",
+        "imageUrl": "https://image.cnbcfm.com/api/v1/image/108229868-1763741665578-108229868-1763730430401-gettyimages-2233025951-WILLIAMS_ECNY.jpeg?v=1797362798",
+        "sourceUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+        "sourceLocator": "正文第1图",
+        "caption": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。",
+        "alt": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。",
+        "credit": "David Dee Delgado | Bloomberg | Getty Images",
+        "width": 3702,
+        "height": 2467,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-16T02:15:05+08:00",
+        "reason": "纽约联储行长对政策展望及AI价格压力有公开表述，非美联储决议或承诺。",
+        "score": 95
+      },
+      "importance": 5,
+      "score": 4.75,
+      "frontPageRank": 2
+    },
+    {
       "id": "425201a888f9af9b",
       "eventId": "425201a888f9af9b",
       "title": "新华社援引国家能源局：全国冬季用电负荷首次达到14.53亿千瓦",
@@ -145,7 +224,86 @@
       },
       "importance": 4,
       "score": 4.55,
-      "frontPageRank": 2
+      "frontPageRank": 3
+    },
+    {
+      "id": "45f16bc93b5dbe41",
+      "eventId": "45f16bc93b5dbe41",
+      "title": "亚马逊、微软加入白宫自愿性 AI 安全协议",
+      "summary": "两家公司同意在模型训练和部署阶段监测安全风险。首批六家签署方同意在12月底前公布内部控制实施计划，亚马逊和微软是否遵循相同时间表尚未明确。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-17T09:22:57+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "两家主要开发者加入既有框架是独立新进展，保留自愿性质与执行期限边界。"
+      },
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+        "keyword": "joined a voluntary White House AI safety pact",
+        "publishedAt": "2026-12-17T09:22:57+08:00"
+      },
+      "primarySourceUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+          "keyword": "joined a voluntary White House AI safety pact",
+          "publishedAt": "2026-12-17T09:22:57+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/57b09809a099982421c83715.jpg",
+        "imageUrl": "https://image.cnbcfm.com/api/v1/image/106682664-1598633439397-gettyimages-697897004-AFP_PQ15Z.jpeg?v=1756504778",
+        "sourceUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+        "sourceLocator": "正文第1图",
+        "caption": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。",
+        "alt": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。",
+        "credit": "Nicholas Kamm | AFP | Getty Images",
+        "width": 3648,
+        "height": 2432,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-17T09:22:57+08:00",
+        "reason": "两家主要开发者加入既有框架是独立新进展，保留自愿性质与执行期限边界。",
+        "score": 91
+      },
+      "importance": 4,
+      "score": 4.55,
+      "frontPageRank": 4
     },
     {
       "id": "335969767565b9b4",
@@ -200,7 +358,62 @@
       },
       "importance": 4,
       "score": 4.45,
-      "frontPageRank": 3
+      "frontPageRank": 5
+    },
+    {
+      "id": "9d3f64d101a2f904",
+      "eventId": "9d3f64d101a2f904",
+      "title": "民航局回应充电宝乘机新规：拟每人限带两个，施行日期未定",
+      "summary": "征求意见稿拟要求充电宝在机上保持关闭。民航局表示，将给生产企业和旅客留出过渡期，境内购置的充电宝在过渡期后才须符合新国标。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-17T09:16:10+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "监管回应与旅客直接相关，首次发布范围和不确定性均有明确原文依据。"
+      },
+      "authority": {
+        "label": "人民日报",
+        "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+        "keyword": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定",
+        "publishedAt": "2026-12-17T09:16:10+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+      "sources": [
+        {
+          "label": "人民日报",
+          "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+          "keyword": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定",
+          "publishedAt": "2026-12-17T09:16:10+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-17",
+        "sourcePublished": "2026-12-17T09:16:10+08:00",
+        "reason": "监管回应与旅客直接相关，首次发布范围和不确定性均有明确原文依据。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 6
     },
     {
       "id": "cf141fdc12f8c7b1",
@@ -279,7 +492,7 @@
       },
       "importance": 4,
       "score": 4.4,
-      "frontPageRank": 4
+      "frontPageRank": 7
     },
     {
       "id": "e50c70def44da33e",
@@ -334,7 +547,7 @@
       },
       "importance": 4,
       "score": 4.3,
-      "frontPageRank": 5
+      "frontPageRank": 8
     },
     {
       "id": "296c1e8517cf0d02",
@@ -413,7 +626,7 @@
       },
       "importance": 4,
       "score": 4.2,
-      "frontPageRank": 6
+      "frontPageRank": 9
     },
     {
       "id": "472a13cd5b8ace52",
@@ -492,7 +705,7 @@
       },
       "importance": 4,
       "score": 4.2,
-      "frontPageRank": 7
+      "frontPageRank": 10
     },
     {
       "id": "daf9d1cc8eb89969",
@@ -547,7 +760,7 @@
       },
       "importance": 4,
       "score": 4.2,
-      "frontPageRank": 8
+      "frontPageRank": 11
     },
     {
       "id": "92daed8ebb75b5d7",
@@ -602,7 +815,7 @@
       },
       "importance": 4,
       "score": 4.15,
-      "frontPageRank": 9
+      "frontPageRank": 12
     },
     {
       "id": "0f3fcad75124c056",
@@ -681,7 +894,7 @@
       },
       "importance": 4,
       "score": 4.0,
-      "frontPageRank": 10
+      "frontPageRank": 13
     },
     {
       "id": "709a3cd4c5827a22",
@@ -736,7 +949,7 @@
       },
       "importance": 4,
       "score": 4.0,
-      "frontPageRank": 11
+      "frontPageRank": 14
     },
     {
       "id": "5b355b9799081f73",
@@ -791,7 +1004,7 @@
       },
       "importance": 3,
       "score": 3.85,
-      "frontPageRank": 12
+      "frontPageRank": 15
     },
     {
       "id": "08d72cb1de54812e",
@@ -846,7 +1059,7 @@
       },
       "importance": 3,
       "score": 3.75,
-      "frontPageRank": 13
+      "frontPageRank": 16
     },
     {
       "id": "f46379e01a68079c",
@@ -901,7 +1114,86 @@
       },
       "importance": 3,
       "score": 3.65,
-      "frontPageRank": 14
+      "frontPageRank": 17
+    },
+    {
+      "id": "431116a2cf3bcabb",
+      "eventId": "431116a2cf3bcabb",
+      "title": "重庆大学团队披露“神农开物4号”在轨水生系统运行情况",
+      "summary": "截至12月15日，约3.5升密闭水体中的鱼虾已在轨运行13天，下传画面显示活动状态良好。团队仍在分析水质与物质循环，陆生模块尚未启动。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-17T09:08:53+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "发稿给出此前未核的在轨观测和项目阶段，同时区分观测截点和后续安排。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+        "keyword": "截至15日，载荷已在轨运行13天；将择机启动陆生模块",
+        "publishedAt": "2026-12-17T09:08:53+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+          "keyword": "截至15日，载荷已在轨运行13天；将择机启动陆生模块",
+          "publishedAt": "2026-12-17T09:08:53+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/e6ce117fd6284d7a350b2aa6.jpg",
+        "imageUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/20261217c7108b5aa03d4913a68eccedf0ad19e6_XxjnzxC000006_20261216_CBMFN0A002.jpg",
+        "sourceUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+        "sourceLocator": "正文第2图",
+        "caption": "“神农开物4号”水生生态系统在轨运行画面。",
+        "alt": "“神农开物4号”水生生态系统在轨运行画面。",
+        "credit": "新华社发",
+        "width": 823,
+        "height": 870,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+        "rightsLocator": "正文第2图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "“神农开物4号”水生生态系统在轨运行画面。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-17T09:08:53+08:00",
+        "reason": "发稿给出此前未核的在轨观测和项目阶段，同时区分观测截点和后续安排。",
+        "score": 72
+      },
+      "importance": 3,
+      "score": 3.6,
+      "frontPageRank": 18
     },
     {
       "id": "f1b0b9582c217702",
@@ -956,7 +1248,86 @@
       },
       "importance": 3,
       "score": 3.6,
-      "frontPageRank": 15
+      "frontPageRank": 19
+    },
+    {
+      "id": "f82b3d6ff373e04a",
+      "eventId": "f82b3d6ff373e04a",
+      "title": "嘉信理财确认 Thinkorswim 桌面端故障，网页和手机端运行正常",
+      "summary": "用户周三上午报告问题，嘉信理财当天下午确认已知悉桌面端故障。公司称自有手机应用也未受影响，未暗示此次故障与网络攻击有关。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-17T05:06:02+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "用户操作受影响是明确新事实，区分故障范围以及未获证实的成因。"
+      },
+      "authority": {
+        "label": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+        "keyword": "the desktop version of its online trading platform",
+        "publishedAt": "2026-12-17T05:06:02+08:00"
+      },
+      "primarySourceUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+          "keyword": "the desktop version of its online trading platform",
+          "publishedAt": "2026-12-17T05:06:02+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/7ebc6fd9e9cd44a7c361b362.jpg",
+        "imageUrl": "https://image.cnbcfm.com/api/v1/image/107208281-1678799381376-gettyimages-1248203645-AFP_33BA7HL.jpeg?v=1679069068",
+        "sourceUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+        "sourceLocator": "正文第1图",
+        "caption": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。",
+        "alt": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。",
+        "credit": "Patrick T. Fallon | AFP | Getty Images",
+        "width": 7895,
+        "height": 5263,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-16",
+        "sourcePublished": "2026-12-17T05:06:02+08:00",
+        "reason": "用户操作受影响是明确新事实，区分故障范围以及未获证实的成因。",
+        "score": 72
+      },
+      "importance": 3,
+      "score": 3.6,
+      "frontPageRank": 20
     }
   ],
   "sources": [
@@ -1086,7 +1457,23 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
-      "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html"
+      "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html"
     },
     {
       "stage": "editor-reviewed",
@@ -1126,6 +1513,10 @@
     },
     {
       "stage": "editor-reviewed",
+      "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.news.cn/world/20261217/3b68261d8716419e8938c0951372f59a/c.html"
     },
     {
@@ -1147,8 +1538,11 @@
   ],
   "frontPageIds": [
     "82c960500bae17b2",
+    "def00afbb3ce7e55",
     "425201a888f9af9b",
+    "45f16bc93b5dbe41",
     "335969767565b9b4",
+    "9d3f64d101a2f904",
     "cf141fdc12f8c7b1",
     "e50c70def44da33e",
     "296c1e8517cf0d02",
@@ -1160,6 +1554,8 @@
     "5b355b9799081f73",
     "08d72cb1de54812e",
     "f46379e01a68079c",
-    "f1b0b9582c217702"
+    "431116a2cf3bcabb",
+    "f1b0b9582c217702",
+    "f82b3d6ff373e04a"
   ]
 }

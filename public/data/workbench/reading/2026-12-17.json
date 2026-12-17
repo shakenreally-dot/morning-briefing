@@ -5954,6 +5954,2317 @@
           "reason": "三种光合生物中PSI-PSII超大复合体组装模式图。"
         }
       }
+    },
+    "431116a2cf3bcabb": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+      "originalUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+      "byline": "吴燕霞、周思宇、杨仕彦",
+      "publishedAt": "2026-12-17T09:08:53+08:00",
+      "licenseName": "采集来源原文及随文配图授权",
+      "licenseEvidenceUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+      "licenseEvidenceLocator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块",
+      "rightsReviewed": true,
+      "guide": "截至12月15日，约3.5升密闭水体中的鱼虾已在轨运行13天，下传画面显示活动状态良好。团队仍在分析水质与物质循环，陆生模块尚未启动。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+          "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社重庆12月16日电（记者吴燕霞、周思宇、杨仕彦）鱼在水中游，虾在水底潜，水草伸展枝叶，微生物悄悄分解“废弃物”……如果不说明场景，你或许会以为这是一个普通的生态鱼缸，而它实则正在距地球数百公里的太空稳定运行。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记者15日从重庆大学获悉，该校科研团队牵头研制的“神农开物4号”小型太空水陆双生态系统实验载荷日前顺利入轨。目前，由鱼、虾、水草和微生物共同组成的水生生态系统运行状态良好，水质保持稳定。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "在这个水体容积仅约3.5升的太空“小鱼缸”里，鱼虾如何呼吸？排泄物怎么处理？无人换水、人工清理的条件下，它们依靠什么维持存续？"
+        },
+        {
+          "inline": [
+            {
+              "text": "　　"
+            },
+            {
+              "children": [
+                {
+                  "text": "太空鱼缸里，大家都是“合伙人”"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "太空鱼缸里，大家都是“合伙人”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "12月2日，“神农开物4号”载荷由快舟十一号遥十运载火箭在酒泉卫星发射中心发射升空，随北京紫微宇通科技有限公司研制的迪迩六号、迪迩十一号空间试验器组合体进入预定轨道。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "据介绍，“神农开物4号”载荷采用水生、陆生双模块并行设计，两个模块共享气体环境和光照条件，营养循环相对独立。其中，水生模块以约3.5升密闭水体为实验空间，构建由鱼类、虾类、水草及微生物组成的多营养级生态循环链。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/30638312a0a3e577c526539b.jpg",
+            "imageUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/20261217c7108b5aa03d4913a68eccedf0ad19e6_XxjnzxC000006_20261216_CBMFN0A001.jpg",
+            "sourceUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+            "sourceLocator": "正文第1图",
+            "caption": "“神农开物4号”载荷总体结构示意图。",
+            "alt": "“神农开物4号”载荷总体结构示意图。",
+            "credit": "新华社发",
+            "width": 780,
+            "height": 555,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 1,
+              "information": 2,
+              "placement": "large",
+              "reason": "“神农开物4号”载荷总体结构示意图。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "text": "“把鱼和虾一起送上天，不是为了养‘太空宠物’。”重庆大学航空航天学院院长、“神农开物4号”总设计师兼总指挥谢更新说，团队的核心目标，是验证在微重力、强辐射等极端环境下，微型水生生态系统能不能自已运转起来。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "在这个小小的水下世界里，每个成员都有自己的“岗位”：水草通过光合作用产生氧气，供鱼虾呼吸；鱼虾产生的排泄物由微生物分解转化为水草可以吸收利用的养分；虾还会吃掉残饵和碎屑，充当水底的“清道夫”。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "一边呼吸，一边净化，一边生长，鱼、虾、草、微生物共同构成一个微型生态循环。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "为了让“团队”稳定工作，载荷还配备了水循环净化和环境监测系统。水泵带动水体流经过滤模块，过滤材料吸附饲料残渣、鱼粪等，同时为有益微生物提供生长场所。传感器则持续监测水温、溶解氧、酸碱度、氨氮等指标，科研人员根据数据和鱼虾状态定量投喂、调控系统运行。"
+        },
+        {
+          "inline": [
+            {
+              "text": "　　"
+            },
+            {
+              "children": [
+                {
+                  "text": "太空养鱼虾，要闯几道关？"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "太空养鱼虾，要闯几道关？"
+        },
+        {
+          "kind": "paragraph",
+          "text": "在地球上，水往低处流，鱼粪和残饵自然沉底，氧气和养分也能通过水体对流逐渐混匀。但到了微重力环境，这些熟悉的规律发生了变化。水不再自然沉浮，气泡更容易聚集，排泄物和残饵也可能漂浮在水中，水质更难保持稳定。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "更棘手的是，太空鱼缸不能像家里的鱼缸一样随时换水、增氧，也没有人每天清理维护。鱼要呼吸，虾要觅食，水草要进行光合作用，微生物要分解废物，任何一个环节出现问题，都可能影响整个生态系统。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/e6ce117fd6284d7a350b2aa6.jpg",
+            "imageUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/20261217c7108b5aa03d4913a68eccedf0ad19e6_XxjnzxC000006_20261216_CBMFN0A002.jpg",
+            "sourceUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+            "sourceLocator": "正文第2图",
+            "caption": "“神农开物4号”水生生态系统在轨运行画面。",
+            "alt": "“神农开物4号”水生生态系统在轨运行画面。",
+            "credit": "新华社发",
+            "width": 823,
+            "height": 870,
+            "captionReviewed": true,
+            "aspect": "portrait",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+            "rightsLocator": "正文第2图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "“神农开物4号”水生生态系统在轨运行画面。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "text": "团队科研人员介绍，考验甚至从发射前就已开始。按照原计划，“神农开物4号”在发射场的静置时间最多为7天，但由于发射推迟，实际静置时间达到35天。期间，载荷始终处于密闭状态，没有外界气体交换，仅有微弱补光，水生生态系统只能依靠水草光合作用产生氧气。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "火箭发射时，鱼缸结构、水体、鱼虾和空气还要共同承受复杂的振动考验。科研团队通过多轮地面振动试验、优化装置结构、筛选和提前训练生物个体等方式，为这群特殊的“太空居民”保驾护航。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "截至15日，载荷已在轨运行13天。下传画面显示，鱼虾活动状态良好，水草和微生物群落运行平稳。科研团队正结合连续影像和监测数据，分析水质变化、生物行为及系统物质循环情况。"
+        },
+        {
+          "inline": [
+            {
+              "text": "　　"
+            },
+            {
+              "children": [
+                {
+                  "text": "从月面绿叶到太空鱼虾，探索如何在太空生活"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "从月面绿叶到太空鱼虾，探索如何在太空生活"
+        },
+        {
+          "kind": "paragraph",
+          "text": "2019年，团队研制的嫦娥四号生物科普试验载荷在月球背面培育出人类第一片月球绿叶。2025年，“神农开物2号”在轨构建植物、蝴蝶和微生物组成的闭环生态系统，让一只蝴蝶在太空成功破蛹成蝶、自由飞翔。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "从一片绿叶，到一只蝴蝶，再到如今的多生物共生，科研探索在不断升级。研究对象从植物、昆虫拓展到鱼类和甲壳类动物，研究重点从验证单个生命能否在太空完成生长发育，转向观察多个物种能否在密闭环境中长期协同运行。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "“把生物送入太空只是第一步，更难的是让多种生物在无人操作的密闭、微重力和强辐射等极端环境中形成稳定的生态关系。”谢更新说。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "按照试验计划，“神农开物4号”目前首先开展水生生态系统运行与稳定性验证，待具备实验条件后，将择机启动陆生模块，开展植物生长、昆虫发育等实验，为未来空间站、月球基地及深空探测中的生态生命保障系统提供参考。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社重庆12月16日电（记者吴燕霞、周思宇、杨仕彦）鱼在水中游，虾在水底潜，水草伸展枝叶，微生物悄悄分解“废弃物”……如果不说明场景，你或许会以为这是一个普通的生态鱼缸，而它实则正在距地球数百公里的太空稳定运行。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "记者15日从重庆大学获悉，该校科研团队牵头研制的“神农开物4号”小型太空水陆双生态系统实验载荷日前顺利入轨。目前，由鱼、虾、水草和微生物共同组成的水生生态系统运行状态良好，水质保持稳定。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "在这个水体容积仅约3.5升的太空“小鱼缸”里，鱼虾如何呼吸？排泄物怎么处理？无人换水、人工清理的条件下，它们依靠什么维持存续？",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "太空鱼缸里，大家都是“合伙人”",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "12月2日，“神农开物4号”载荷由快舟十一号遥十运载火箭在酒泉卫星发射中心发射升空，随北京紫微宇通科技有限公司研制的迪迩六号、迪迩十一号空间试验器组合体进入预定轨道。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "据介绍，“神农开物4号”载荷采用水生、陆生双模块并行设计，两个模块共享气体环境和光照条件，营养循环相对独立。其中，水生模块以约3.5升密闭水体为实验空间，构建由鱼类、虾类、水草及微生物组成的多营养级生态循环链。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "“把鱼和虾一起送上天，不是为了养‘太空宠物’。”重庆大学航空航天学院院长、“神农开物4号”总设计师兼总指挥谢更新说，团队的核心目标，是验证在微重力、强辐射等极端环境下，微型水生生态系统能不能自已运转起来。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "在这个小小的水下世界里，每个成员都有自己的“岗位”：水草通过光合作用产生氧气，供鱼虾呼吸；鱼虾产生的排泄物由微生物分解转化为水草可以吸收利用的养分；虾还会吃掉残饵和碎屑，充当水底的“清道夫”。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "一边呼吸，一边净化，一边生长，鱼、虾、草、微生物共同构成一个微型生态循环。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "为了让“团队”稳定工作，载荷还配备了水循环净化和环境监测系统。水泵带动水体流经过滤模块，过滤材料吸附饲料残渣、鱼粪等，同时为有益微生物提供生长场所。传感器则持续监测水温、溶解氧、酸碱度、氨氮等指标，科研人员根据数据和鱼虾状态定量投喂、调控系统运行。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "太空养鱼虾，要闯几道关？",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "在地球上，水往低处流，鱼粪和残饵自然沉底，氧气和养分也能通过水体对流逐渐混匀。但到了微重力环境，这些熟悉的规律发生了变化。水不再自然沉浮，气泡更容易聚集，排泄物和残饵也可能漂浮在水中，水质更难保持稳定。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "更棘手的是，太空鱼缸不能像家里的鱼缸一样随时换水、增氧，也没有人每天清理维护。鱼要呼吸，虾要觅食，水草要进行光合作用，微生物要分解废物，任何一个环节出现问题，都可能影响整个生态系统。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "团队科研人员介绍，考验甚至从发射前就已开始。按照原计划，“神农开物4号”在发射场的静置时间最多为7天，但由于发射推迟，实际静置时间达到35天。期间，载荷始终处于密闭状态，没有外界气体交换，仅有微弱补光，水生生态系统只能依靠水草光合作用产生氧气。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "火箭发射时，鱼缸结构、水体、鱼虾和空气还要共同承受复杂的振动考验。科研团队通过多轮地面振动试验、优化装置结构、筛选和提前训练生物个体等方式，为这群特殊的“太空居民”保驾护航。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "截至15日，载荷已在轨运行13天。下传画面显示，鱼虾活动状态良好，水草和微生物群落运行平稳。科研团队正结合连续影像和监测数据，分析水质变化、生物行为及系统物质循环情况。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "从月面绿叶到太空鱼虾，探索如何在太空生活",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "2019年，团队研制的嫦娥四号生物科普试验载荷在月球背面培育出人类第一片月球绿叶。2025年，“神农开物2号”在轨构建植物、蝴蝶和微生物组成的闭环生态系统，让一只蝴蝶在太空成功破蛹成蝶、自由飞翔。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "从一片绿叶，到一只蝴蝶，再到如今的多生物共生，科研探索在不断升级。研究对象从植物、昆虫拓展到鱼类和甲壳类动物，研究重点从验证单个生命能否在太空完成生长发育，转向观察多个物种能否在密闭环境中长期协同运行。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "“把生物送入太空只是第一步，更难的是让多种生物在无人操作的密闭、微重力和强辐射等极端环境中形成稳定的生态关系。”谢更新说。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        },
+        {
+          "text": "按照试验计划，“神农开物4号”目前首先开展水生生态系统运行与稳定性验证，待具备实验条件后，将择机启动陆生模块，开展植物生长、昆虫发育等实验，为未来空间站、月球基地及深空探测中的生态生命保障系统提供参考。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+              "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+        "locator": "截至15日，载荷已在轨运行13天；将择机启动陆生模块",
+        "lastText": "、昆虫发育等实验，为未来空间站、月球基地及深空探测中的生态生命保障系统提供参考。",
+        "sourceDigest": "50e7a3501aa43022a1956132a2004505db3a60ef835bc8b333107f33d786ed8f",
+        "publishedDigest": "50e7a3501aa43022a1956132a2004505db3a60ef835bc8b333107f33d786ed8f"
+      },
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/e6ce117fd6284d7a350b2aa6.jpg",
+        "imageUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/20261217c7108b5aa03d4913a68eccedf0ad19e6_XxjnzxC000006_20261216_CBMFN0A002.jpg",
+        "sourceUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+        "sourceLocator": "正文第2图",
+        "caption": "“神农开物4号”水生生态系统在轨运行画面。",
+        "alt": "“神农开物4号”水生生态系统在轨运行画面。",
+        "credit": "新华社发",
+        "width": 823,
+        "height": 870,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/tech/20261217/c7108b5aa03d4913a68eccedf0ad19e6/c.html",
+        "rightsLocator": "正文第2图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "“神农开物4号”水生生态系统在轨运行画面。"
+        }
+      }
+    },
+    "9d3f64d101a2f904": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "人民日报",
+      "sourceUrl": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+      "originalUrl": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+      "byline": "邱超奕",
+      "publishedAt": "2026-12-17T09:16:10+08:00",
+      "licenseName": "采集来源原文及随文配图授权",
+      "licenseEvidenceUrl": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+      "licenseEvidenceLocator": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定",
+      "rightsReviewed": true,
+      "guide": "征求意见稿拟要求充电宝在机上保持关闭。民航局表示，将给生产企业和旅客留出过渡期，境内购置的充电宝在过渡期后才须符合新国标。",
+      "guideSources": [
+        {
+          "name": "人民日报",
+          "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+          "locator": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "《中国民航局关于旅客携带充电宝乘机的规定（征求意见稿）》日前引发关注。针对相关疑问，中国民航局作出回应。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "2025年6月，中国民航局曾下发通知禁止旅客携带无3C标识、3C标识不清晰及被召回型号或批次的充电宝乘坐境内航班。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "此次新的征求意见稿提出，禁止携带没有3C标识、3C标识不清晰、已被召回型号批次或3C认证证书全被撤销品牌的充电宝乘坐境内航班或境内始发的国际（地区）航班，且自2027年某月某日起，所有旅客携带境内购买的充电宝均须符合新国标，即《移动电源安全技术规范》（GB 47372—2026）。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "中国民航局为何推出新的征求意见稿？旅客手里的充电宝还能带上飞机吗？"
+        },
+        {
+          "kind": "paragraph",
+          "text": "中国民航局介绍，充电宝乘机携带规则进一步收紧，主要有四方面考量：一是尽管去年的限制措施实施以来有效遏制了充电宝机上起火冒烟多发势头，但机上起火冒烟事件仍时有发生，安全形势依然严峻；二是堵塞安全漏洞，此前已有规定明确不得在飞行过程中使用充电宝给电子设备充电，但执行中发现存在旅客在机上给充电宝充电的情况，因此征求意见稿明确充电宝在机上全程不得使用且在机上应始终关闭；三是明晰判定标准，明确每名旅客携带充电宝数量不超过2个，同时建立有3C标识但不符合要求的充电宝清单，便于旅客自主查验以及一线统一执行；四是强化政策协同，针对原有标准安全指标不足的情况，征求意见稿设置合理过渡期，过渡期后旅客携带境内购置的充电宝应当符合充电宝新国标要求。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "据了解，此次征求意见稿中的施行日期尚未最终确定，具体时间以正式发布的规定为准。中国民航局会广泛听取各方意见，为生产制造企业和广大旅客预留合理过渡期。（邱超奕）"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "《中国民航局关于旅客携带充电宝乘机的规定（征求意见稿）》日前引发关注。针对相关疑问，中国民航局作出回应。",
+          "sources": [
+            {
+              "name": "人民日报",
+              "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+              "locator": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定"
+            }
+          ]
+        },
+        {
+          "text": "2025年6月，中国民航局曾下发通知禁止旅客携带无3C标识、3C标识不清晰及被召回型号或批次的充电宝乘坐境内航班。",
+          "sources": [
+            {
+              "name": "人民日报",
+              "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+              "locator": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定"
+            }
+          ]
+        },
+        {
+          "text": "此次新的征求意见稿提出，禁止携带没有3C标识、3C标识不清晰、已被召回型号批次或3C认证证书全被撤销品牌的充电宝乘坐境内航班或境内始发的国际（地区）航班，且自2027年某月某日起，所有旅客携带境内购买的充电宝均须符合新国标，即《移动电源安全技术规范》（GB 47372—2026）。",
+          "sources": [
+            {
+              "name": "人民日报",
+              "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+              "locator": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定"
+            }
+          ]
+        },
+        {
+          "text": "中国民航局为何推出新的征求意见稿？旅客手里的充电宝还能带上飞机吗？",
+          "sources": [
+            {
+              "name": "人民日报",
+              "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+              "locator": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定"
+            }
+          ]
+        },
+        {
+          "text": "中国民航局介绍，充电宝乘机携带规则进一步收紧，主要有四方面考量：一是尽管去年的限制措施实施以来有效遏制了充电宝机上起火冒烟多发势头，但机上起火冒烟事件仍时有发生，安全形势依然严峻；二是堵塞安全漏洞，此前已有规定明确不得在飞行过程中使用充电宝给电子设备充电，但执行中发现存在旅客在机上给充电宝充电的情况，因此征求意见稿明确充电宝在机上全程不得使用且在机上应始终关闭；三是明晰判定标准，明确每名旅客携带充电宝数量不超过2个，同时建立有3C标识但不符合要求的充电宝清单，便于旅客自主查验以及一线统一执行；四是强化政策协同，针对原有标准安全指标不足的情况，征求意见稿设置合理过渡期，过渡期后旅客携带境内购置的充电宝应当符合充电宝新国标要求。",
+          "sources": [
+            {
+              "name": "人民日报",
+              "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+              "locator": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定"
+            }
+          ]
+        },
+        {
+          "text": "据了解，此次征求意见稿中的施行日期尚未最终确定，具体时间以正式发布的规定为准。中国民航局会广泛听取各方意见，为生产制造企业和广大旅客预留合理过渡期。（邱超奕）",
+          "sources": [
+            {
+              "name": "人民日报",
+              "url": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+              "locator": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/tech/20261217/9361717a404645f9af59d7307048a119/c.html",
+        "locator": "每名旅客携带充电宝数量不超过2个；施行日期尚未最终确定",
+        "lastText": "中国民航局会广泛听取各方意见，为生产制造企业和广大旅客预留合理过渡期。（邱超奕）",
+        "sourceDigest": "1035b251d3bb5cc04f4837692cabc0bad55202b17d613d3f538791ccd2b4ce12",
+        "publishedDigest": "1035b251d3bb5cc04f4837692cabc0bad55202b17d613d3f538791ccd2b4ce12"
+      }
+    },
+    "45f16bc93b5dbe41": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+      "originalUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+      "byline": "Shikhar Gupta",
+      "publishedAt": "2026-12-17T09:22:57+08:00",
+      "licenseName": "采集来源原文及随文配图授权",
+      "licenseEvidenceUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+      "licenseEvidenceLocator": "joined a voluntary White House AI safety pact",
+      "rightsReviewed": true,
+      "guide": "两家公司同意在模型训练和部署阶段监测安全风险。首批六家签署方同意在12月底前公布内部控制实施计划，亚马逊和微软是否遵循相同时间表尚未明确。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+          "locator": "joined a voluntary White House AI safety pact"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "要点"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "亚马逊和微软已加入白宫牵头的一项自愿性人工智能安全协议，另有六家科技公司于9月签署该协议。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "协议要求开发先进人工智能模型的公司在训练和部署期间监测模型的安全风险，成立内部团队处理问题，引入独立审计人员，并由董事会下设委员会负责监督。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "谷歌、Anthropic、Meta、OpenAI 和英伟达于9月29日签署了协议，埃隆·马斯克也代表 SpaceX 的人工智能部门签字。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "亚马逊和微软已加入白宫牵头的一项自愿性人工智能安全协议，另有六家科技公司于9月签署该协议。",
+            "协议要求开发先进人工智能模型的公司在训练和部署期间监测模型的安全风险，成立内部团队处理问题，引入独立审计人员，并由董事会下设委员会负责监督。",
+            "谷歌、Anthropic、Meta、OpenAI 和英伟达于9月29日签署了协议，埃隆·马斯克也代表 SpaceX 的人工智能部门签字。"
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/57b09809a099982421c83715.jpg",
+            "imageUrl": "https://image.cnbcfm.com/api/v1/image/106682664-1598633439397-gettyimages-697897004-AFP_PQ15Z.jpeg?v=1756504778",
+            "sourceUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+            "sourceLocator": "正文第1图",
+            "caption": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。",
+            "alt": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。",
+            "credit": "Nicholas Kamm | AFP | Getty Images",
+            "width": 3648,
+            "height": 2432,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Amazon",
+              "url": "https://www.cnbc.com/quotes/AMZN/"
+            },
+            {
+              "text": "Microsoft",
+              "url": "https://www.cnbc.com/quotes/MSFT/"
+            },
+            {
+              "text": "in September",
+              "url": "https://www.cnbc.com/2026/09/29/tech-white-house-ai-lunch-trump.html"
+            },
+            {
+              "text": "Donald Trump",
+              "url": "https://www.cnbc.com/donald-trump/"
+            }
+          ],
+          "text": "美国总统唐纳德·特朗普表示已批准亚马逊和微软加入后，两家公司加入了白宫这项自愿性人工智能安全协议。另外六家科技公司已于9月签署协议。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "a Truth Social post",
+              "url": "https://truthsocial.com/@realDonaldTrump/posts/117798663181191821"
+            }
+          ],
+          "text": "特朗普在真相社交平台发帖称：“我和全球最重要的科技公司领导人于9月签署的历史性《白宫超级智能协议》取得了巨大成功。”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "特朗普9月指示联邦行政部门各机构在官方交流中用“超级智能”替代“人工智能”。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "亚马逊表示支持这一协议，计划通过前沿模型论坛与其他签署方合作制定行业安全标准。微软总裁兼副董事长布拉德·史密斯表示，微软已成为签署方，并承诺落实协议。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "亚马逊首席全球事务及法务官戴维·扎波尔斯基在发给 CNBC 的声明中说，协议强调“有力的内部控制、独立评估和监督，正是以我们现有的工作方式为基础”。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Google",
+              "url": "https://www.cnbc.com/quotes/GOOGL/"
+            },
+            {
+              "text": "Anthropic",
+              "url": "https://www.cnbc.com/quotes/ANT/"
+            },
+            {
+              "text": "Meta",
+              "url": "https://www.cnbc.com/quotes/META/"
+            },
+            {
+              "text": "Nvidia",
+              "url": "https://www.cnbc.com/quotes/NVDA/"
+            },
+            {
+              "text": "Elon Musk",
+              "url": "https://www.cnbc.com/elon-musk/"
+            }
+          ],
+          "text": "谷歌、Anthropic、Meta、OpenAI 和英伟达于9月29日签署了协议，埃隆·马斯克也代表 SpaceX 的人工智能部门签字。特朗普当时形容协议“具有道德约束力”。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "协议呼吁开发先进人工智能模型的企业在训练和部署过程中监测模型的安全风险，并成立内部团队处理问题。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "White House said",
+              "url": "https://x.com/RapidResponse47/status/2128666188636942365"
+            }
+          ],
+          "text": "白宫表示，首批六家签署方12月3日同意设立内部安全团队、聘请外部审计人员，并在12月31日前公布实施内部控制的计划。它们还承诺在1月31日前落实最低内部控制标准，并表示将争取在该日之前召开独立董事会委员会会议，审查合规情况。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "特朗普周三未说明亚马逊和微软是否遵循相同时间表。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "on Dec. 8",
+              "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html"
+            }
+          ],
+          "text": "微软的史密斯12月8日呼吁国会在2027年上半年通过人工智能安全立法。他提议授权联邦政府推迟发布被认定为过于危险的先进人工智能模型，并表示政府测试应当补充白宫协议列出的保障措施。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "特朗普在真相社交平台表示：“超级智能工作组和超级智能企业之间，以及与消费者、公共利益团体、关键基础设施提供方和宗教组织之间的这种关键协调，正确保美国在超级智能领域继续引领全球。”"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Jay Clayton",
+              "url": "https://www.cnbc.com/jay-clayton/"
+            }
+          ],
+          "text": "由美国国家情报总监杰伊·克莱顿担任主席的联邦人工智能专项组“超级智能工作组”12月3日与协议首批签署方会面，讨论这些企业将如何履行安全承诺。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "要点",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "美国总统唐纳德·特朗普表示已批准亚马逊和微软加入后，两家公司加入了白宫这项自愿性人工智能安全协议。另外六家科技公司已于9月签署协议。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "特朗普在真相社交平台发帖称：“我和全球最重要的科技公司领导人于9月签署的历史性《白宫超级智能协议》取得了巨大成功。”",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "特朗普9月指示联邦行政部门各机构在官方交流中用“超级智能”替代“人工智能”。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "亚马逊表示支持这一协议，计划通过前沿模型论坛与其他签署方合作制定行业安全标准。微软总裁兼副董事长布拉德·史密斯表示，微软已成为签署方，并承诺落实协议。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "亚马逊首席全球事务及法务官戴维·扎波尔斯基在发给 CNBC 的声明中说，协议强调“有力的内部控制、独立评估和监督，正是以我们现有的工作方式为基础”。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "谷歌、Anthropic、Meta、OpenAI 和英伟达于9月29日签署了协议，埃隆·马斯克也代表 SpaceX 的人工智能部门签字。特朗普当时形容协议“具有道德约束力”。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "协议呼吁开发先进人工智能模型的企业在训练和部署过程中监测模型的安全风险，并成立内部团队处理问题。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "白宫表示，首批六家签署方12月3日同意设立内部安全团队、聘请外部审计人员，并在12月31日前公布实施内部控制的计划。它们还承诺在1月31日前落实最低内部控制标准，并表示将争取在该日之前召开独立董事会委员会会议，审查合规情况。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "特朗普周三未说明亚马逊和微软是否遵循相同时间表。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "微软的史密斯12月8日呼吁国会在2027年上半年通过人工智能安全立法。他提议授权联邦政府推迟发布被认定为过于危险的先进人工智能模型，并表示政府测试应当补充白宫协议列出的保障措施。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "特朗普在真相社交平台表示：“超级智能工作组和超级智能企业之间，以及与消费者、公共利益团体、关键基础设施提供方和宗教组织之间的这种关键协调，正确保美国在超级智能领域继续引领全球。”",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        },
+        {
+          "text": "由美国国家情报总监杰伊·克莱顿担任主席的联邦人工智能专项组“超级智能工作组”12月3日与协议首批签署方会面，讨论这些企业将如何履行安全承诺。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+              "locator": "joined a voluntary White House AI safety pact"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+        "locator": "joined a voluntary White House AI safety pact",
+        "lastText": "ould carry out their safety commitments.",
+        "sourceDigest": "9dfc37da87626bd2665a771d62ebdeacf973833fb6222c22b43c58726ed3dcd0",
+        "publishedDigest": "d3fcd4a981bd8b055ee9c4425cfe0d13e918b74f3709156106fa99f71efcfdff"
+      },
+      "originalBodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Key Points"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Amazon and Microsoft have joined a voluntary White House AI safety pact that six other tech companies signed in September."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "The pact calls on companies developing advanced AI models to monitor them for safety risks during training and deployment, set up internal teams to address problems, bring in independent auditors and give a board committee oversight."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Google, Anthropic, Meta, OpenAI and Nvidia signed the accord on Sep. 29, along with Elon Musk, who signed for SpaceX's AI unit."
+                }
+              ]
+            }
+          ],
+          "items": [
+            "Amazon and Microsoft have joined a voluntary White House AI safety pact that six other tech companies signed in September.",
+            "The pact calls on companies developing advanced AI models to monitor them for safety risks during training and deployment, set up internal teams to address problems, bring in independent auditors and give a board committee oversight.",
+            "Google, Anthropic, Meta, OpenAI and Nvidia signed the accord on Sep. 29, along with Elon Musk, who signed for SpaceX's AI unit."
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/57b09809a099982421c83715.jpg",
+            "imageUrl": "https://image.cnbcfm.com/api/v1/image/106682664-1598633439397-gettyimages-697897004-AFP_PQ15Z.jpeg?v=1756504778",
+            "sourceUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+            "sourceLocator": "正文第1图",
+            "caption": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。",
+            "alt": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。",
+            "credit": "Nicholas Kamm | AFP | Getty Images",
+            "width": 3648,
+            "height": 2432,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "Amazon"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/quotes/AMZN/"
+            },
+            {
+              "text": " and "
+            },
+            {
+              "children": [
+                {
+                  "text": "Microsoft"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/quotes/MSFT/"
+            },
+            {
+              "text": " have joined a voluntary White House AI safety pact that six other tech companies signed "
+            },
+            {
+              "children": [
+                {
+                  "text": "in September"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/2026/09/29/tech-white-house-ai-lunch-trump.html"
+            },
+            {
+              "text": " after President "
+            },
+            {
+              "children": [
+                {
+                  "text": "Donald Trump"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/donald-trump/"
+            },
+            {
+              "text": " said that he had given both companies the go-ahead to do so."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Amazon",
+              "url": "https://www.cnbc.com/quotes/AMZN/"
+            },
+            {
+              "text": "Microsoft",
+              "url": "https://www.cnbc.com/quotes/MSFT/"
+            },
+            {
+              "text": "in September",
+              "url": "https://www.cnbc.com/2026/09/29/tech-white-house-ai-lunch-trump.html"
+            },
+            {
+              "text": "Donald Trump",
+              "url": "https://www.cnbc.com/donald-trump/"
+            }
+          ],
+          "text": "Amazon and Microsoft have joined a voluntary White House AI safety pact that six other tech companies signed in September after President Donald Trump said that he had given both companies the go-ahead to do so."
+        },
+        {
+          "inline": [
+            {
+              "text": "\"The Historic White House Accord on Super Intelligence, which was signed by me and the leaders of the World's most important Technology Companies in September, has been a resounding success,\" Trump said in "
+            },
+            {
+              "children": [
+                {
+                  "text": "a Truth Social post"
+                }
+              ],
+              "tag": "a",
+              "url": "https://truthsocial.com/@realDonaldTrump/posts/117798663181191821"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "a Truth Social post",
+              "url": "https://truthsocial.com/@realDonaldTrump/posts/117798663181191821"
+            }
+          ],
+          "text": "\"The Historic White House Accord on Super Intelligence, which was signed by me and the leaders of the World's most important Technology Companies in September, has been a resounding success,\" Trump said in a Truth Social post."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Trump directed executive branch agencies in September to use \"super intelligence\" in place of \"artificial intelligence\" in official communications."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Amazon said it supports the accord and plans to work with other signatories through the Frontier Model Forum to develop industry safety standards. Microsoft President and Vice Chair Brad Smith said that Microsoft had been added as a signatory and was committed to implementing the accord."
+        },
+        {
+          "kind": "paragraph",
+          "text": "David Zapolsky, Amazon's chief global affairs and legal officer, said in a statement to CNBC that the accord's focus on \"strong internal controls, independent assessment, and oversight builds on how we already work.\""
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "Google"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/quotes/GOOGL/"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "children": [
+                {
+                  "text": "Anthropic"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/quotes/ANT/"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "children": [
+                {
+                  "text": "Meta"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/quotes/META/"
+            },
+            {
+              "text": ", OpenAI and "
+            },
+            {
+              "children": [
+                {
+                  "text": "Nvidia"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/quotes/NVDA/"
+            },
+            {
+              "text": " signed the accord on Sept. 29, along with "
+            },
+            {
+              "children": [
+                {
+                  "text": "Elon Musk"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/elon-musk/"
+            },
+            {
+              "text": ", who signed for SpaceX's AI unit. Trump described the pact at the time as \"morally binding.\""
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Google",
+              "url": "https://www.cnbc.com/quotes/GOOGL/"
+            },
+            {
+              "text": "Anthropic",
+              "url": "https://www.cnbc.com/quotes/ANT/"
+            },
+            {
+              "text": "Meta",
+              "url": "https://www.cnbc.com/quotes/META/"
+            },
+            {
+              "text": "Nvidia",
+              "url": "https://www.cnbc.com/quotes/NVDA/"
+            },
+            {
+              "text": "Elon Musk",
+              "url": "https://www.cnbc.com/elon-musk/"
+            }
+          ],
+          "text": "Google, Anthropic, Meta, OpenAI and Nvidia signed the accord on Sept. 29, along with Elon Musk, who signed for SpaceX's AI unit. Trump described the pact at the time as \"morally binding.\""
+        },
+        {
+          "kind": "paragraph",
+          "text": "The pact calls on companies developing advanced AI models to monitor them for safety risks during training and deployment, and set up internal teams to address problems."
+        },
+        {
+          "inline": [
+            {
+              "text": "The six original signatories agreed on Dec. 3 to set up internal safety teams, hire outside auditors and publish plans for implementing internal controls by Dec. 31, the "
+            },
+            {
+              "children": [
+                {
+                  "text": "White House said"
+                }
+              ],
+              "tag": "a",
+              "url": "https://x.com/RapidResponse47/status/2128666188636942365"
+            },
+            {
+              "text": ". They also committed to putting minimum internal control standards in place by Jan. 31 and said they would aim to have independent board committees meet by then to review compliance."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "White House said",
+              "url": "https://x.com/RapidResponse47/status/2128666188636942365"
+            }
+          ],
+          "text": "The six original signatories agreed on Dec. 3 to set up internal safety teams, hire outside auditors and publish plans for implementing internal controls by Dec. 31, the White House said. They also committed to putting minimum internal control standards in place by Jan. 31 and said they would aim to have independent board committees meet by then to review compliance."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Trump on Wednesday did not say whether Amazon and Microsoft would follow the same timetable."
+        },
+        {
+          "inline": [
+            {
+              "text": "Microsoft's Smith called on Congress "
+            },
+            {
+              "children": [
+                {
+                  "text": "on Dec. 8"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html"
+            },
+            {
+              "text": " to pass AI safety legislation in the first half of 2027. He proposed giving the federal government authority to delay the release of advanced AI models deemed too dangerous and said government testing should complement the safeguards outlined in the White House accord."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "on Dec. 8",
+              "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html"
+            }
+          ],
+          "text": "Microsoft's Smith called on Congress on Dec. 8 to pass AI safety legislation in the first half of 2027. He proposed giving the federal government authority to delay the release of advanced AI models deemed too dangerous and said government testing should complement the safeguards outlined in the White House accord."
+        },
+        {
+          "kind": "paragraph",
+          "text": "\"This very critical coordination among the Super Intelligence Force and the Super Intelligence Companies, as well as with Consumers, Public Interest Groups, Critical Infrastructure Providers, and Religious Organizations, is ensuring that America continues to lead the World in Super Intelligence,\" said Trump on Truth Social."
+        },
+        {
+          "inline": [
+            {
+              "text": "The Super Intelligence Force, a federal AI task force chaired by Director of National Intelligence "
+            },
+            {
+              "children": [
+                {
+                  "text": "Jay Clayton"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/jay-clayton/"
+            },
+            {
+              "text": ", met with the accord's original signatories on Dec. 3 to discuss how they would carry out their safety commitments."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Jay Clayton",
+              "url": "https://www.cnbc.com/jay-clayton/"
+            }
+          ],
+          "text": "The Super Intelligence Force, a federal AI task force chaired by Director of National Intelligence Jay Clayton, met with the accord's original signatories on Dec. 3 to discuss how they would carry out their safety commitments."
+        }
+      ],
+      "translationByline": "Shakenbench 编译",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/57b09809a099982421c83715.jpg",
+        "imageUrl": "https://image.cnbcfm.com/api/v1/image/106682664-1598633439397-gettyimages-697897004-AFP_PQ15Z.jpeg?v=1756504778",
+        "sourceUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+        "sourceLocator": "正文第1图",
+        "caption": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。",
+        "alt": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。",
+        "credit": "Nicholas Kamm | AFP | Getty Images",
+        "width": 3648,
+        "height": 2432,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "2017年6月19日，特朗普与微软首席执行官萨提亚·纳德拉在华盛顿白宫举行的美国技术委员会圆桌会议上握手（资料图）。"
+        }
+      }
+    },
+    "def00afbb3ce7e55": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+      "originalUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+      "byline": "Jeff Cox",
+      "publishedAt": "2026-12-16T02:15:05+08:00",
+      "licenseName": "采集来源原文及随文配图授权",
+      "licenseEvidenceUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+      "licenseEvidenceLocator": "some further tightening of the stance of policy",
+      "rightsReviewed": true,
+      "guide": "威廉姆斯预计，通胀率到2029年才会回到2%。他认为，关税和能源价格的影响终将减弱，AI 供应链恢复供需平衡却需要较长时间。他没有给出加息次数。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+          "locator": "some further tightening of the stance of policy"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "要点"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "纽约联储行长约翰·威廉姆斯表示，明年继续加息“很可能是合适的”。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "威廉姆斯认为，经济有望强劲而平稳地增长，失业率继续下降，通胀率到2029年回到美联储2%的目标水平。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "威廉姆斯说，人工智能推高通胀的效应使美联储的工作更为复杂，也影响了房地产市场。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "纽约联储行长约翰·威廉姆斯表示，明年继续加息“很可能是合适的”。",
+            "威廉姆斯认为，经济有望强劲而平稳地增长，失业率继续下降，通胀率到2029年回到美联储2%的目标水平。",
+            "威廉姆斯说，人工智能推高通胀的效应使美联储的工作更为复杂，也影响了房地产市场。"
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/6fb7db83b66d5dfa2f196963.jpg",
+            "imageUrl": "https://image.cnbcfm.com/api/v1/image/108229868-1763741665578-108229868-1763730430401-gettyimages-2233025951-WILLIAMS_ECNY.jpeg?v=1797362798",
+            "sourceUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+            "sourceLocator": "正文第1图",
+            "caption": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。",
+            "alt": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。",
+            "credit": "David Dee Delgado | Bloomberg | Getty Images",
+            "width": 3702,
+            "height": 2467,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "inflation",
+              "url": "https://www.cnbc.com/inflation/"
+            }
+          ],
+          "text": "纽约联储行长约翰·威廉姆斯周二表示，他相信通胀率将继续缓慢下降，但也认为美联储需要继续加息。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "威廉姆斯表示，在他设想的一种情景下，经济增长强劲且稳定，失业率继续下行，最低可能降至3.75%，通胀率到2029年回到美联储2%的目标水平。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "他没有具体说明自己认为联邦公开市场委员会需要调整几次利率，但确实暗示货币政策将进一步收紧。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "威廉姆斯在为全球相互依存中心央行家学院研讨会准备的讲话中说：“我的展望基于这样一个假设：为实现我们的双重使命目标，明年很可能适宜进一步适度收紧政策立场。”"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "a quarter percentage point rate hike",
+              "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+            }
+          ],
+          "text": "在他发表上述言论前不到一周，联邦公开市场委员会刚批准加息0.25个百分点，将美联储关键隔夜借款利率区间上调至4%至4.25%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "在加息的同时，据 CNBC 报道，联邦公开市场委员会官员预计2027年还将至少加息两次，并进一步上调了对中性利率的估计。中性利率既不刺激也不抑制经济增长。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "artificial intelligence",
+              "url": "https://www.cnbc.com/ai-artificial-intelligence/"
+            }
+          ],
+          "text": "威廉姆斯用了很大篇幅谈论人工智能对经济的影响，指出它推升通胀的效应增加了美联储的工作难度，也波及房地产市场。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "他说：“我们正在经历一种可以称为双轨经济的局面：一边是人工智能带动支出强劲增长，另一边是住宅投资和与人工智能无关的建筑物投资走弱。”"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Tariffs",
+              "url": "https://www.cnbc.com/2026/11/26/us-tariffs-hike-trade-agreement.html"
+            }
+          ],
+          "text": "他说，关税也在继续影响通胀，这反映了美国总统唐纳德·特朗普近期对美国主要贸易伙伴加征关税的影响。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "威廉姆斯说，经济相对强劲，但警告通胀仍然高企。他说：“简而言之，通胀实在太高了。”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "他说：“我预计关税和能源价格对通胀的影响最终会减弱。不过，人工智能热潮带来的价格压力现在显然已成为持续推动通胀的因素。人工智能供应链的供需可能需要相当长的时间才能恢复平衡。”"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "a high probability",
+              "url": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool"
+            }
+          ],
+          "text": "市场定价显示，美联储下次于1月26日至27日开会时再次加息0.25个百分点的概率很高。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "要点",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "纽约联储行长约翰·威廉姆斯周二表示，他相信通胀率将继续缓慢下降，但也认为美联储需要继续加息。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "威廉姆斯表示，在他设想的一种情景下，经济增长强劲且稳定，失业率继续下行，最低可能降至3.75%，通胀率到2029年回到美联储2%的目标水平。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "他没有具体说明自己认为联邦公开市场委员会需要调整几次利率，但确实暗示货币政策将进一步收紧。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "威廉姆斯在为全球相互依存中心央行家学院研讨会准备的讲话中说：“我的展望基于这样一个假设：为实现我们的双重使命目标，明年很可能适宜进一步适度收紧政策立场。”",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "在他发表上述言论前不到一周，联邦公开市场委员会刚批准加息0.25个百分点，将美联储关键隔夜借款利率区间上调至4%至4.25%。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "在加息的同时，据 CNBC 报道，联邦公开市场委员会官员预计2027年还将至少加息两次，并进一步上调了对中性利率的估计。中性利率既不刺激也不抑制经济增长。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "威廉姆斯用了很大篇幅谈论人工智能对经济的影响，指出它推升通胀的效应增加了美联储的工作难度，也波及房地产市场。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "他说：“我们正在经历一种可以称为双轨经济的局面：一边是人工智能带动支出强劲增长，另一边是住宅投资和与人工智能无关的建筑物投资走弱。”",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "他说，关税也在继续影响通胀，这反映了美国总统唐纳德·特朗普近期对美国主要贸易伙伴加征关税的影响。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "威廉姆斯说，经济相对强劲，但警告通胀仍然高企。他说：“简而言之，通胀实在太高了。”",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "他说：“我预计关税和能源价格对通胀的影响最终会减弱。不过，人工智能热潮带来的价格压力现在显然已成为持续推动通胀的因素。人工智能供应链的供需可能需要相当长的时间才能恢复平衡。”",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        },
+        {
+          "text": "市场定价显示，美联储下次于1月26日至27日开会时再次加息0.25个百分点的概率很高。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+              "locator": "some further tightening of the stance of policy"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+        "locator": "some further tightening of the stance of policy",
+        "lastText": "hike when the Fed next meets Jan. 26-27.",
+        "sourceDigest": "8c2248a98a64433c3d53a4bff6d03796752a6d4dda87d24da6f286c106bb4fdd",
+        "publishedDigest": "0c1641ad79cf8b508e2229459d34bb565287730c52e95ca16c025f341a95f796"
+      },
+      "originalBodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Key Points"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "New York Federal Reserve President John Williams said more interest-rate hikes \"will likely be appropriate next year.\""
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Williams said he foresees a scenario where economic growth is strong and stable, unemployment continues to fall and inflation gets back to the Fed's 2% target by 2029."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Williams said the inflationary effects of AI have complicated the Fed's job and impacted the real estate market."
+                }
+              ]
+            }
+          ],
+          "items": [
+            "New York Federal Reserve President John Williams said more interest-rate hikes \"will likely be appropriate next year.\"",
+            "Williams said he foresees a scenario where economic growth is strong and stable, unemployment continues to fall and inflation gets back to the Fed's 2% target by 2029.",
+            "Williams said the inflationary effects of AI have complicated the Fed's job and impacted the real estate market."
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/6fb7db83b66d5dfa2f196963.jpg",
+            "imageUrl": "https://image.cnbcfm.com/api/v1/image/108229868-1763741665578-108229868-1763730430401-gettyimages-2233025951-WILLIAMS_ECNY.jpeg?v=1797362798",
+            "sourceUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+            "sourceLocator": "正文第1图",
+            "caption": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。",
+            "alt": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。",
+            "credit": "David Dee Delgado | Bloomberg | Getty Images",
+            "width": 3702,
+            "height": 2467,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "text": "New York Federal Reserve President John Williams expressed confidence Tuesday that "
+            },
+            {
+              "children": [
+                {
+                  "text": "inflation"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/inflation/"
+            },
+            {
+              "text": " will continue to drift lower, but said he also sees the central bank needing to continue to raise interest rates."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "inflation",
+              "url": "https://www.cnbc.com/inflation/"
+            }
+          ],
+          "text": "New York Federal Reserve President John Williams expressed confidence Tuesday that inflation will continue to drift lower, but said he also sees the central bank needing to continue to raise interest rates."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Williams said he foresees a scenario where economic growth is strong and stable, unemployment continues to fall to as low as 3.75% and inflation eventually gets back to the Fed's 2% target by 2029."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Though he did not specify how many moves he thinks the Federal Open Market Committee will need to make, he did indicate additional monetary policy tightening is on the horizon."
+        },
+        {
+          "kind": "paragraph",
+          "text": "\"My outlook is based on an assumption that some further tightening of the stance of policy will likely be appropriate next year to support the achievement of our dual mandate goals,\" Williams said in prepared remarks for the Global Interdependence Center's College of Central Bankers Symposium."
+        },
+        {
+          "inline": [
+            {
+              "text": "The comments come less than a week after the FOMC approved "
+            },
+            {
+              "children": [
+                {
+                  "text": "a quarter percentage point rate hike"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+            },
+            {
+              "text": ", taking the central bank's key overnight borrowing rate to a range between 4% and 4.25%."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "a quarter percentage point rate hike",
+              "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+            }
+          ],
+          "text": "The comments come less than a week after the FOMC approved a quarter percentage point rate hike, taking the central bank's key overnight borrowing rate to a range between 4% and 4.25%."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Along with the rate hike, FOMC officials indicated they see at least two more increases ahead in 2027 while further raising expectations for what they consider the neutral rate that neither boosts nor restricts growth."
+        },
+        {
+          "inline": [
+            {
+              "text": "Williams spoke at length about the impact that "
+            },
+            {
+              "children": [
+                {
+                  "text": "artificial intelligence"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/ai-artificial-intelligence/"
+            },
+            {
+              "text": " is having on the economy, noting that its inflationary effects have complicated the Fed's job and impacted the real estate market."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "artificial intelligence",
+              "url": "https://www.cnbc.com/ai-artificial-intelligence/"
+            }
+          ],
+          "text": "Williams spoke at length about the impact that artificial intelligence is having on the economy, noting that its inflationary effects have complicated the Fed's job and impacted the real estate market."
+        },
+        {
+          "kind": "paragraph",
+          "text": "\"We are experiencing what can be called a two-track economy, with AI fueling robust spending on one side and weaker residential investment and non-AI related structures investment on the other,\" he said."
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "Tariffs"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/2026/11/26/us-tariffs-hike-trade-agreement.html"
+            },
+            {
+              "text": " also continue to impact inflation, he said, reflecting recently added duties from President Donald Trump on major U.S. trading partners."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Tariffs",
+              "url": "https://www.cnbc.com/2026/11/26/us-tariffs-hike-trade-agreement.html"
+            }
+          ],
+          "text": "Tariffs also continue to impact inflation, he said, reflecting recently added duties from President Donald Trump on major U.S. trading partners."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Williams said the economy was relatively strong but warned that inflation remained elevated. \"Simply put, inflation is much too high,\" he said."
+        },
+        {
+          "kind": "paragraph",
+          "text": "\"I expect the effects from tariffs and energy prices on inflation eventually to abate. However, pricing pressures resulting from the AI boom have now clearly become a persistent driver of inflation,\" he said. \"It will likely take quite some time for demand and supply to come back into balance in the AI supply chain.\""
+        },
+        {
+          "inline": [
+            {
+              "text": "Markets are pricing in "
+            },
+            {
+              "children": [
+                {
+                  "text": "a high probability"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool"
+            },
+            {
+              "text": " of another quarter-point hike when the Fed next meets Jan. 26-27."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "a high probability",
+              "url": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool"
+            }
+          ],
+          "text": "Markets are pricing in a high probability of another quarter-point hike when the Fed next meets Jan. 26-27."
+        }
+      ],
+      "translationByline": "Shakenbench 编译",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/6fb7db83b66d5dfa2f196963.jpg",
+        "imageUrl": "https://image.cnbcfm.com/api/v1/image/108229868-1763741665578-108229868-1763730430401-gettyimages-2233025951-WILLIAMS_ECNY.jpeg?v=1797362798",
+        "sourceUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+        "sourceLocator": "正文第1图",
+        "caption": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。",
+        "alt": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。",
+        "credit": "David Dee Delgado | Bloomberg | Getty Images",
+        "width": 3702,
+        "height": 2467,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "2025年9月4日，纽约联储行长兼首席执行官约翰·威廉姆斯在纽约经济俱乐部的一场活动上发言（资料图）。"
+        }
+      }
+    },
+    "f82b3d6ff373e04a": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+      "originalUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+      "byline": "Davis Giangiulio",
+      "publishedAt": "2026-12-17T05:06:02+08:00",
+      "licenseName": "采集来源原文及随文配图授权",
+      "licenseEvidenceUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+      "licenseEvidenceLocator": "the desktop version of its online trading platform",
+      "rightsReviewed": true,
+      "guide": "用户周三上午报告问题，嘉信理财当天下午确认已知悉桌面端故障。公司称自有手机应用也未受影响，未暗示此次故障与网络攻击有关。",
+      "guideSources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+          "locator": "the desktop version of its online trading platform"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "要点"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "嘉信理财表示，已知悉 Thinkorswim 桌面平台出现问题。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "这款在线交易平台的用户周三上午报告了问题，公司当天下午在 X 上发帖确认已知悉相关情况。"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "嘉信理财称，Thinkorswim 的网页版和手机应用均运行正常。"
+                }
+              ]
+            }
+          ],
+          "items": [
+            "嘉信理财表示，已知悉 Thinkorswim 桌面平台出现问题。",
+            "这款在线交易平台的用户周三上午报告了问题，公司当天下午在 X 上发帖确认已知悉相关情况。",
+            "嘉信理财称，Thinkorswim 的网页版和手机应用均运行正常。"
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/7ebc6fd9e9cd44a7c361b362.jpg",
+            "imageUrl": "https://image.cnbcfm.com/api/v1/image/107208281-1678799381376-gettyimages-1248203645-AFP_33BA7HL.jpeg?v=1679069068",
+            "sourceUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+            "sourceLocator": "正文第1图",
+            "caption": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。",
+            "alt": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。",
+            "credit": "Patrick T. Fallon | AFP | Getty Images",
+            "width": 7895,
+            "height": 5263,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Charles Schwab",
+              "url": "https://www.cnbc.com/quotes/SCHW/"
+            }
+          ],
+          "text": "嘉信理财周三表示，其在线交易平台 Thinkorswim 的桌面版出现故障。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "嘉信理财称，该平台的手机应用和网页版均运行正常。公司还表示，嘉信理财自有的手机应用也没有问题。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "post on X",
+              "url": "https://x.com/charlesschwab/status/2133286736943890708?s=43"
+            }
+          ],
+          "text": "这款在线交易平台的用户周三上午报告了问题，公司当天下午在 X 上发帖确认已知悉相关情况。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "bank transactions",
+              "url": "https://www.cnbc.com/2026/11/16/jpmorgan-chase-technical-issue.html"
+            },
+            {
+              "text": "air travel",
+              "url": "https://www.cnbc.com/2026/11/17/apple-microsoft-faa-jpmorgan-outages.html"
+            },
+            {
+              "text": "401(k) accounts",
+              "url": "https://www.cnbc.com/make-it/2026/12/15/principal-401k-outage-what-to-do.html"
+            },
+            {
+              "text": "artificial intelligence models",
+              "url": "https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html"
+            }
+          ],
+          "text": "过去一个月，多个领域和行业接连出现服务中断，影响了银行交易、航空出行和401(k)退休账户的访问，本次事件就发生在这一背景下。此前一系列事件加剧了人们的担忧：能力更强的人工智能模型可能会利用网络安全基础设施中已有的薄弱环节。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "嘉信理财并未暗示 Thinkorswim 周三出现的问题与网络攻击有任何关联。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Thinkorswim 是一款颇受活跃投资者、尤其是期权交易者欢迎的应用。德美利证券于2009年收购 Thinkorswim，后于2020年被嘉信理财收购。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "要点",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+              "locator": "the desktop version of its online trading platform"
+            }
+          ]
+        },
+        {
+          "text": "嘉信理财周三表示，其在线交易平台 Thinkorswim 的桌面版出现故障。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+              "locator": "the desktop version of its online trading platform"
+            }
+          ]
+        },
+        {
+          "text": "嘉信理财称，该平台的手机应用和网页版均运行正常。公司还表示，嘉信理财自有的手机应用也没有问题。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+              "locator": "the desktop version of its online trading platform"
+            }
+          ]
+        },
+        {
+          "text": "这款在线交易平台的用户周三上午报告了问题，公司当天下午在 X 上发帖确认已知悉相关情况。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+              "locator": "the desktop version of its online trading platform"
+            }
+          ]
+        },
+        {
+          "text": "过去一个月，多个领域和行业接连出现服务中断，影响了银行交易、航空出行和401(k)退休账户的访问，本次事件就发生在这一背景下。此前一系列事件加剧了人们的担忧：能力更强的人工智能模型可能会利用网络安全基础设施中已有的薄弱环节。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+              "locator": "the desktop version of its online trading platform"
+            }
+          ]
+        },
+        {
+          "text": "嘉信理财并未暗示 Thinkorswim 周三出现的问题与网络攻击有任何关联。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+              "locator": "the desktop version of its online trading platform"
+            }
+          ]
+        },
+        {
+          "text": "Thinkorswim 是一款颇受活跃投资者、尤其是期权交易者欢迎的应用。德美利证券于2009年收购 Thinkorswim，后于2020年被嘉信理财收购。",
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+              "locator": "the desktop version of its online trading platform"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+        "locator": "the desktop version of its online trading platform",
+        "lastText": "d in 2020, acquired Thinkorswim in 2009.",
+        "sourceDigest": "94c370f89dbc9eb18e133b73f8ac5c3a0bd2c673a02978cc32a85ba465365d5e",
+        "publishedDigest": "b66d45826e51bf207424815ff346fd3042aa14cfab032397bde0582ec62ca97f"
+      },
+      "originalBodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Key Points"
+        },
+        {
+          "entries": [
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Charles Schwab said it is aware of an issue with Thinkorswim's desktop platform."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Users of the online trading platform reported issues Wednesday morning, and the company confirmed in an afternoon post on X that it was aware of the issues."
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Schwab said Thinkorswim's web and mobile app versions are functioning normally."
+                }
+              ]
+            }
+          ],
+          "items": [
+            "Charles Schwab said it is aware of an issue with Thinkorswim's desktop platform.",
+            "Users of the online trading platform reported issues Wednesday morning, and the company confirmed in an afternoon post on X that it was aware of the issues.",
+            "Schwab said Thinkorswim's web and mobile app versions are functioning normally."
+          ],
+          "kind": "list",
+          "ordered": false
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/7ebc6fd9e9cd44a7c361b362.jpg",
+            "imageUrl": "https://image.cnbcfm.com/api/v1/image/107208281-1678799381376-gettyimages-1248203645-AFP_33BA7HL.jpeg?v=1679069068",
+            "sourceUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+            "sourceLocator": "正文第1图",
+            "caption": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。",
+            "alt": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。",
+            "credit": "Patrick T. Fallon | AFP | Getty Images",
+            "width": 7895,
+            "height": 5263,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "Charles Schwab"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/quotes/SCHW/"
+            },
+            {
+              "text": " is experiencing issues with the desktop version of its online trading platform Thinkorswim, the company said Wednesday. "
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Charles Schwab",
+              "url": "https://www.cnbc.com/quotes/SCHW/"
+            }
+          ],
+          "text": "Charles Schwab is experiencing issues with the desktop version of its online trading platform Thinkorswim, the company said Wednesday."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Schwab said both the mobile app and web versions are functioning normally. It added that there are no issues with Charles Schwab's own mobile app."
+        },
+        {
+          "inline": [
+            {
+              "text": "Users of the online trading platform reported issues Wednesday morning, and the company confirmed in an afternoon "
+            },
+            {
+              "children": [
+                {
+                  "text": "post on X"
+                }
+              ],
+              "tag": "a",
+              "url": "https://x.com/charlesschwab/status/2133286736943890708?s=43"
+            },
+            {
+              "text": "  that it was aware of the issues. "
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "post on X",
+              "url": "https://x.com/charlesschwab/status/2133286736943890708?s=43"
+            }
+          ],
+          "text": "Users of the online trading platform reported issues Wednesday morning, and the company confirmed in an afternoon post on X that it was aware of the issues."
+        },
+        {
+          "inline": [
+            {
+              "text": "The incident comes amid a flurry of outages over the past month across sectors and industries that have affected "
+            },
+            {
+              "children": [
+                {
+                  "text": "bank transactions"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/2026/11/16/jpmorgan-chase-technical-issue.html"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "children": [
+                {
+                  "text": "air travel"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/2026/11/17/apple-microsoft-faa-jpmorgan-outages.html"
+            },
+            {
+              "text": ", and access to "
+            },
+            {
+              "children": [
+                {
+                  "text": "401(k) accounts"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/make-it/2026/12/15/principal-401k-outage-what-to-do.html"
+            },
+            {
+              "text": ". The instances have increased fears regarding the potential for enhanced "
+            },
+            {
+              "children": [
+                {
+                  "text": "artificial intelligence models"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html"
+            },
+            {
+              "text": " to exploit existing weaknesses in cybersecurity infrastructure. "
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "bank transactions",
+              "url": "https://www.cnbc.com/2026/11/16/jpmorgan-chase-technical-issue.html"
+            },
+            {
+              "text": "air travel",
+              "url": "https://www.cnbc.com/2026/11/17/apple-microsoft-faa-jpmorgan-outages.html"
+            },
+            {
+              "text": "401(k) accounts",
+              "url": "https://www.cnbc.com/make-it/2026/12/15/principal-401k-outage-what-to-do.html"
+            },
+            {
+              "text": "artificial intelligence models",
+              "url": "https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html"
+            }
+          ],
+          "text": "The incident comes amid a flurry of outages over the past month across sectors and industries that have affected bank transactions, air travel, and access to 401(k) accounts. The instances have increased fears regarding the potential for enhanced artificial intelligence models to exploit existing weaknesses in cybersecurity infrastructure."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Schwab did not imply that the Thinkorswim issues on Wednesday were in any way related to a cyberattack."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Thinkorswim is a popular application for active investors, especially options traders. TD Ameritrade, which Schwab purchased in 2020, acquired Thinkorswim in 2009."
+        }
+      ],
+      "translationByline": "Shakenbench 编译",
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/7ebc6fd9e9cd44a7c361b362.jpg",
+        "imageUrl": "https://image.cnbcfm.com/api/v1/image/107208281-1678799381376-gettyimages-1248203645-AFP_33BA7HL.jpeg?v=1679069068",
+        "sourceUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+        "sourceLocator": "正文第1图",
+        "caption": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。",
+        "alt": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。",
+        "credit": "Patrick T. Fallon | AFP | Getty Images",
+        "width": 7895,
+        "height": 5263,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.cnbc.com/2026/12/16/charles-schwab-thinkorswim-trading-platform-issue.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "2023年3月13日，美国加利福尼亚州托伦斯市一家嘉信理财分行外的标识（资料图）。"
+        }
+      }
     }
   }
 }
