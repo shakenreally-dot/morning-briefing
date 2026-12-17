@@ -50,6 +50,7 @@ import {
   segmentNaturalParagraphs,
 } from '../utils/prose';
 import { DataGraphicCard } from './DataGraphicCard';
+import { readerBlocks } from '../utils/translatedLists';
 import { ImportanceBadge } from './ImportanceBadge';
 import { EvidenceTimeline } from './EvidenceTimeline';
 import { JumpToBody, PicturePreview, ReaderPhotos } from './ReaderPhotos';
@@ -642,7 +643,7 @@ export function StoryDetail({
   const hasLicensedFullText = isLicensed || readingArticle?.fullTextStatus === 'complete';
   const licensedBodyBlocks =
     hasLicensedFullText && Array.isArray(readingArticle?.bodyBlocks) && readingArticle.bodyBlocks.length > 0
-      ? readingArticle.bodyBlocks
+      ? readerBlocks(readingArticle)
       : [];
   const readingParagraphs = hasLicensedFullText && licensedBodyBlocks.length === 0
     ? normalizeReadingParagraphs(readingArticle?.paragraphs)

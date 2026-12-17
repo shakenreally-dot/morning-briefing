@@ -24,6 +24,7 @@ from event_topics import article_id
 from news_desk import front_page_ids
 from news_photos import source_photo
 from source_articles import archive_load, archive_save
+from translated_lists import translated_lists
 from workbench_features import DATA, read_json, BEIJING, moment, url_key
 
 
@@ -107,6 +108,7 @@ def prepare(entry, doc, day, prior, public):
                 block.update(replacement)
             elif replacement is not None or block['kind'] not in ('image','video','audio','code'):
                 raise ValueError(f'{sid} 译文缺段')
+        blocks = translated_lists(original,blocks)
     images = list(photos(original))
     translated_images = list(photos(blocks))
     photo_info = entry.get('pictures',[])

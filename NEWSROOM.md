@@ -105,6 +105,7 @@ cat "$desk/brief.txt"
 - 首发尚未刊出、原批不可用且上游已恢复时，确定原截点后才执行 `python3 scripts/cloud_desk.py daily --cutoff "$cutoff" --limit 96` 并附交接的停采域名。若本期尚无有效截点，才用实际首采时刻。新一轮可用 `--extra logs/sources.json` 加入已核实的来源。补充数组的每项含 `url, title, source, topic, region, published, exact_time`，时间为带时区的 ISO 字符串，附对应 `detailUrl` 可核对 AIHOT。严禁用导读、搜索结果、重复转载或未来时点凑数。仍有缺口交已有班次补查。
 - 一次性批量初评，结合图片和证据余量多留几份替补。将入选编号用空格隔开传给 `python3 scripts/cloud_desk.py template --prepare-media --ids 编号1 编号2 …`。模板生成在 `$desk/review-template.json`。同时读取 `review-notes.json`，按编号核对原始链接、文首文末、区块数与图片。脚本仅为入选稿读取已知图床的图片，复用本轮原图缓存，自动填入段落定位和测得的原图尺寸。候选题图另列为 preview，核实后才能用于 hero。新图床或异常文件保留错误信息。脚本不代填许可、评分和审核决定。将选稿结果另存为 `$desk/review.json`，重建模板不会覆盖审稿记录。
 - 只对入选稿和必要替补打开 `$desk/sources/编号.json` 与原文页。核首段和文末、作者、时刻、图表、每张图片与原链接。识别订阅提示、截断和无关栏目。脚本自动保留原文顺序，中文稿无需重写正文。候选已有中文译本时先复用并核对，长篇翻译只处理变化的区块。
+- 达到首发条件后继续核对有图候选。对照第 018、019 期，争取至少 10 篇配图稿。把尚可补证的原图、译文、时点或许可按编号交给原核稿人，分别统计有题图、正文有图、当日首发的篇数和去重原图数。不要用站点标识、通用卡片或重复稿补数。
 
 ### 核稿清点
 
@@ -138,7 +139,7 @@ cat "$desk/brief.txt"
 | section, publisher, byline | 财经 A2、科技 B1、国际时政 C1。核实来源名与原作者。 |
 | eventDate, factors, reason | 事件日为当日或前一日。覆盖面、变化程度、相关性、证据各打 0 至 5 的整数分，依次乘 7、5、4、4 后相加。主版至少 65 分且证据不低于 4 分。写清具体入选理由。 |
 | license, locator, reviewed | 既有授权名称、原文可检索的段落或表名，核实后将 reviewed 设为 true。授权依据另有页面时填写 evidenceUrl 与 evidenceLocator。 |
-| translation, translator | 英文必须有完整中文译文与编译署名。数组逐块对应原文，包括小标题，图、视频、音频、代码填 null，表格、列表和带有段内图片的段落保留同类型结构及原图字段。原文在详情内可展开对照。已提供完整中文的 AIHOT 页面保留其翻译署名。 |
+| translation, translator | 英文必须有完整中文译文与编译署名。数组逐块对应原文，包括小标题，图、视频、音频、代码填 null，表格、列表和带有段内图片的段落保留同类型结构及原图字段。列表的 `items` 和实际显示的 `entries` 必须逐项对应中文，保留原始链接与媒体。复杂排版须逐项核译，手机与桌面验收可见正文，折叠原稿不能充当中文正文。原文在详情内可展开对照。已提供完整中文的 AIHOT 页面保留其翻译署名。 |
 | pictures, cover | 按模板逐一复核文内图、独立图集与段落内配图，依原次序填写 caption、credit、locator、真实 width、height 和 placement（large 或 small）。cover 以 0 起算，指定用于日报的文内图。 |
 | hero | 来源页另有题图时填写同样的图片字段及 imageUrl。来自另一篇同题原件的图片须提供 sourceUrl，且将其原件以 label、url、keyword 加入 sources 数组。 |
 | amend, replace, retainPhoto | 当期补刊在根部指定 amend 为 true，只填写新增或替换项。脚本离线复核并沿用其余原刊文章、配图与评分。原链接仅有导读或已损坏时，须补齐对应正文。改用同一新闻的授权来源时将原编号填入该稿 replace。核对后可用 retainPhoto 沿用原图。 |
