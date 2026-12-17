@@ -6,7 +6,7 @@
   "cutoff": "2026-12-17T10:00:00.897193+08:00",
   "publish": "2026-12-17T10:00:00.897193+08:00",
   "issueNumber": "第 021 期",
-  "storyCount": 14,
+  "storyCount": 15,
   "events": [
     {
       "id": "82c960500bae17b2",
@@ -605,6 +605,85 @@
       "frontPageRank": 9
     },
     {
+      "id": "0f3fcad75124c056",
+      "eventId": "0f3fcad75124c056",
+      "title": "我国科研团队揭示三种光合生物如何调配光能",
+      "summary": "研究团队发现，两套光系统既能直接相连，也能借助捕光天线搭桥。研究展示了能量在二者之间传递的潜在路径，尚未证明能提高作物产量。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-17T00:13:42+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "同日公开的一手科研报道，对三种代表性光合生物的两个光系统形成机制作比较；分清潜在通路和产量效果。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+        "keyword": "两种方式连接；潜在的激发能传递路线",
+        "publishedAt": "2026-12-17T00:13:42+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+          "keyword": "两种方式连接；潜在的激发能传递路线",
+          "publishedAt": "2026-12-17T00:13:42+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-17",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/004aaefd522cd7534cd6f091.png",
+        "imageUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/20261217d90075e0fb574979a7f954d173237e57_88167c642e114e369148ee719acb5b3f.png",
+        "sourceUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+        "sourceLocator": "正文第2块配图与第3块紧随图注",
+        "caption": "三种光合生物中PSI-PSII超大复合体组装模式图。",
+        "alt": "三种光合生物中PSI-PSII超大复合体组装模式图。",
+        "credit": "中国科学院植物研究所供图",
+        "width": 1024,
+        "height": 621,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html",
+        "rightsLocator": "正文第2块配图与第3块紧随图注",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "三种光合生物中PSI-PSII超大复合体组装模式图。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 3,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-17",
+        "sourcePublished": "2026-12-17T00:13:42+08:00",
+        "reason": "同日公开的一手科研报道，对三种代表性光合生物的两个光系统形成机制作比较；分清潜在通路和产量效果。",
+        "score": 80
+      },
+      "importance": 4,
+      "score": 4.0,
+      "frontPageRank": 10
+    },
+    {
       "id": "709a3cd4c5827a22",
       "eventId": "709a3cd4c5827a22",
       "title": "《禁止生物武器公约》工作组建议设立三项机制",
@@ -657,7 +736,7 @@
       },
       "importance": 4,
       "score": 4.0,
-      "frontPageRank": 10
+      "frontPageRank": 11
     },
     {
       "id": "5b355b9799081f73",
@@ -712,7 +791,7 @@
       },
       "importance": 3,
       "score": 3.85,
-      "frontPageRank": 11
+      "frontPageRank": 12
     },
     {
       "id": "08d72cb1de54812e",
@@ -767,7 +846,7 @@
       },
       "importance": 3,
       "score": 3.75,
-      "frontPageRank": 12
+      "frontPageRank": 13
     },
     {
       "id": "f46379e01a68079c",
@@ -822,7 +901,7 @@
       },
       "importance": 3,
       "score": 3.65,
-      "frontPageRank": 13
+      "frontPageRank": 14
     },
     {
       "id": "f1b0b9582c217702",
@@ -877,7 +956,7 @@
       },
       "importance": 3,
       "score": 3.6,
-      "frontPageRank": 14
+      "frontPageRank": 15
     }
   ],
   "sources": [
@@ -954,10 +1033,9 @@
       "status": "正常"
     },
     {
-      "count": 0,
+      "count": 4,
       "id": "deepmind",
-      "reason": "4",
-      "status": "采集失败"
+      "status": "正常"
     },
     {
       "count": 0,
@@ -1001,26 +1079,22 @@
       "id": "politics/"
     },
     {
-      "count": 34,
+      "count": 38,
       "id": "xinhua-home"
     }
   ],
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
-      "url": "https://www.news.cn/politics/20261216/bbbf3d5d62724aaca7ec92cd6ada8fc0/c.html"
-    },
-    {
-      "stage": "editor-reviewed",
-      "url": "https://www.news.cn/energy/20261216/6a31b8116de841aaafd00c669c828834/c.html"
-    },
-    {
-      "stage": "editor-reviewed",
-      "url": "https://www.news.cn/legal/20261216/b8a7eb2328be40698aa7b22b56595fea/c.html"
+      "url": "https://www.news.cn/20261217/d90075e0fb574979a7f954d173237e57/c.html"
     },
     {
       "stage": "editor-reviewed",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/energy/20261216/6a31b8116de841aaafd00c669c828834/c.html"
     },
     {
       "stage": "editor-reviewed",
@@ -1044,6 +1118,10 @@
     },
     {
       "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261216/bbbf3d5d62724aaca7ec92cd6ada8fc0/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026121616505376232/index.html"
     },
     {
@@ -1060,6 +1138,10 @@
     },
     {
       "stage": "editor-reviewed",
+      "url": "https://www.news.cn/legal/20261216/b8a7eb2328be40698aa7b22b56595fea/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121708493232826/index.html"
     }
   ],
@@ -1073,6 +1155,7 @@
     "472a13cd5b8ace52",
     "daf9d1cc8eb89969",
     "92daed8ebb75b5d7",
+    "0f3fcad75124c056",
     "709a3cd4c5827a22",
     "5b355b9799081f73",
     "08d72cb1de54812e",
