@@ -75,8 +75,66 @@ async function verifyVersion(page) {
   assert.equal((await res.text()).trim(),expected,'页面检查期间部署版本不符');
 }
 
+async function checkTranslatedLists(page, path, copy) {
+  if (!copy.editionLocalBody || !copy.originalBodyBlocks?.length) return;
+  const expectedItems = [];
+  let listIndex = 0;
+  // Follow OrderedBodyBlocks in DOM order, including lists nested under a quote or another item.
+  function collect(blocks, parent) {
+    for (const [i,block] of blocks.entries()) {
+      const position = parent+'第'+(i+1)+'块';
+      if (block.kind==='quote') collect(block.blocks ?? [],position+'引用内');
+      if (block.kind!=='list') continue;
+      const list = listIndex++;
+      for (const [j,text] of (block.items ?? []).entries()) {
+        if (typeof text==='string' && /[\u3400-\u9fff]/u.test(text)) {
+          expectedItems.push({list,item:j,text,label:position+'列表第'+(j+1)+'项'});
+        }
+      }
+      for (const [j,entry] of (block.entries ?? []).entries()) {
+        collect(entry.blocks ?? [],position+'第'+(j+1)+'项内');
+      }
+    }
+  }
+  collect(copy.bodyBlocks,'中文正文');
+  if (!expectedItems.length) return;
+  // The original lives in a sibling <details>. It cannot satisfy this check even when expanded.
+  const body = page.locator('[data-reader-body] > .aihot-reader-root > .aihot-prose:visible').first();
+  await body.waitFor({state:'visible'}); // visit() has already waited for the target hash.
+  const {route,lists} = await body.evaluate(el=>{
+    function visibleItem(li) {
+      if (!li.getClientRects().length || getComputedStyle(li).visibility!=='visible') return [];
+      const text = li.innerText.replace(/\s/gu,'');
+      if (!li.querySelector('a[href],sup')) return [text];
+      // Ignore only explicit source-link arrows and numeric superscript references. Never
+      // strip numbers from the prose or accept unrendered text from a hidden descendant.
+      const nodes = document.createTreeWalker(li,NodeFilter.SHOW_TEXT);
+      let all = '', linked = '', plain = '';
+      while (nodes.nextNode()) {
+        const {data,parentElement} = nodes.currentNode;
+        const word = data.replace(/\s/gu,'');
+        all += word;
+        if (word==='↗' && parentElement.closest('a[href]')?.innerText.trim()==='↗') continue;
+        linked += word;
+        const note = parentElement.closest('sup')?.innerText.trim();
+        if (!note || !/^(?:\d{1,3}|[⁰¹²³⁴⁵⁶⁷⁸⁹]{1,3}|\[\d{1,3}\]|〔\d{1,3}〕)$/u.test(note)) plain += word;
+      }
+      return all===text ? [text,linked,plain] : [text];
+    }
+    return {route:location.hash,
+      lists:[...el.querySelectorAll('ol,ul')].map(list=>[...list.querySelectorAll(':scope > li')].map(visibleItem))};
+  });
+  assert.equal(route,path,'译稿正文路由不符 '+path);
+  for (const {list,item,text,label} of expectedItems) {
+    const rendered = lists[list]?.[item];
+    assert.ok(rendered?.[0],path+' '+label+' 未渲染或不可见');
+    assert.ok(rendered.includes(text.replace(/\s/gu,'')),path+' '+label+' 渲染与译文不符');
+  }
+}
+
 async function inspectReader(page, path, copy) {
   const proof = readingProof(copy);
+  await checkTranslatedLists(page,path,copy);
   await page.waitForFunction(({path, markers})=>{
     if (location.hash !== path) return false;
     const text = [...document.querySelectorAll('.aihot-prose')].filter(p=>p.getClientRects().length)
