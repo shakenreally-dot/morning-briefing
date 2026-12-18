@@ -1,0 +1,217 @@
+{
+  "asOfDate": "2026-12-17",
+  "generatedAt": "2026-12-18T09:06:01+08:00",
+  "markets": [
+    {
+      "closedReason": "",
+      "english": "A-SHARES",
+      "indices": [
+        {
+          "change": "-6.10",
+          "close": "3,616.04",
+          "name": "上证指数",
+          "pct": -0.17,
+          "sourceUrl": "https://qt.gtimg.cn/q=sh000001",
+          "symbol": "000001.SH",
+          "tradingDate": "2026-12-17",
+          "previousClose": 3622.14,
+          "quotedAtLocal": "20261217161427"
+        },
+        {
+          "change": "+7.04",
+          "close": "10,813.23",
+          "name": "深证成指",
+          "pct": 0.07,
+          "sourceUrl": "https://qt.gtimg.cn/q=sz399001",
+          "symbol": "399001.SZ",
+          "tradingDate": "2026-12-17",
+          "previousClose": 10806.19,
+          "quotedAtLocal": "20261217161400"
+        },
+        {
+          "change": "+7.26",
+          "close": "2,366.47",
+          "name": "创业板指",
+          "pct": 0.31,
+          "sourceUrl": "https://qt.gtimg.cn/q=sz399006",
+          "symbol": "399006.SZ",
+          "tradingDate": "2026-12-17",
+          "previousClose": 2359.21,
+          "quotedAtLocal": "20261217161415"
+        },
+        {
+          "change": "-3.67",
+          "close": "1,340.12",
+          "name": "科创 50",
+          "pct": -0.27,
+          "sourceUrl": "https://qt.gtimg.cn/q=sh000688",
+          "symbol": "000688.SH",
+          "tradingDate": "2026-12-17",
+          "previousClose": 1343.79,
+          "quotedAtLocal": "20261217161409",
+          "reference": {
+            "label": "新华财经科创板收盘播报",
+            "url": "https://www.cnfin.com/gs-lb/detail/20261217/4510387_1.html",
+            "locator": "12月17日截至收盘：科创50报1340.12，跌0.27%"
+          }
+        }
+      ],
+      "key": "cn",
+      "label": "A股",
+      "missingIndices": [],
+      "news": [
+        {
+          "tag": "午市观点",
+          "title": "深成指、创业板指冲高回落，沪指午盘跌0.12%",
+          "summary": "深成指、创业板指盘中一度涨逾1%，午盘分别涨0.16%、0.20%。沪深两市半日成交8954亿元，较前一交易日同期减少78亿元。",
+          "sourceLabel": "财联社",
+          "sourceUrl": "https://api3.cls.cn/share/article/2564607?app=&os=web&sv=834",
+          "publishedAt": "2026-12-17T11:31:40+08:00"
+        },
+        {
+          "tag": "收盘观点",
+          "title": "沪深两市全天成交约1.35万亿元，较前日减少503亿元",
+          "summary": "沪指收跌0.17%，深成指涨0.07%，创业板指涨0.31%。机器人、网络安全、消费电子板块较活跃，光伏板块偏弱。",
+          "sourceLabel": "财联社·盘面直播",
+          "sourceUrl": "https://api3.cls.cn/share/article/2564806?app=&os=web&sv=872",
+          "publishedAt": "2026-12-17T15:02:15+08:00"
+        }
+      ],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-17",
+      "sessionNoteSource": {
+        "label": "新华财经（沪深创三指数）",
+        "url": "https://www.cnfin.com/gs-lb/detail/20261217/4510396_1.html",
+        "locator": "12月17日截至收盘：3616.04、10813.23、2366.47"
+      }
+    },
+    {
+      "closedReason": "",
+      "english": "US EQUITIES",
+      "indices": [
+        {
+          "change": "+971.68",
+          "close": "24,420.18",
+          "name": "纳斯达克",
+          "pct": 4.14,
+          "sourceUrl": "https://qt.gtimg.cn/q=usIXIC",
+          "symbol": "IXIC",
+          "tradingDate": "2026-12-17",
+          "previousClose": 23448.5,
+          "quotedAtLocal": "2026-12-17 17:15:59"
+        },
+        {
+          "change": "+222.52",
+          "close": "7,196.60",
+          "name": "标普 500",
+          "pct": 3.19,
+          "sourceUrl": "https://qt.gtimg.cn/q=usINX",
+          "symbol": "SPX",
+          "tradingDate": "2026-12-17",
+          "previousClose": 6974.08,
+          "quotedAtLocal": "2026-12-17 17:04:54"
+        },
+        {
+          "change": "+1,057.37",
+          "close": "48,973.79",
+          "name": "道琼斯",
+          "pct": 2.21,
+          "sourceUrl": "https://qt.gtimg.cn/q=usDJI",
+          "symbol": "DJI",
+          "tradingDate": "2026-12-17",
+          "previousClose": 47916.42,
+          "quotedAtLocal": "2026-12-17 17:04:58"
+        },
+        {
+          "change": "+1,153.61",
+          "close": "27,406.29",
+          "name": "纳斯达克 100",
+          "pct": 4.39,
+          "sourceUrl": "https://qt.gtimg.cn/q=usNDX",
+          "symbol": "NDX",
+          "tradingDate": "2026-12-17",
+          "previousClose": 26252.68,
+          "quotedAtLocal": "2026-12-17 17:15:59",
+          "reference": {
+            "label": "纳斯达克指数官网",
+            "url": "https://beta.indexes.nasdaq.com/Index/History/NDX",
+            "locator": "12/17/2026 NDX 27,406.29，变动1,125.22点"
+          }
+        }
+      ],
+      "key": "us",
+      "label": "美股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-17",
+      "sessionNoteSource": {
+        "label": "新华社（道指、标普500、纳指）",
+        "url": "https://www.xinhuanet.com/fortune/20261218/0636ed41ec6641fa862c00792cba96d1/c.html",
+        "locator": "纽约12月17日收盘：48973.79、7196.60、24420.18"
+      }
+    },
+    {
+      "closedReason": "",
+      "english": "HONG KONG",
+      "indices": [
+        {
+          "change": "-84.14",
+          "close": "21,872.67",
+          "name": "恒生指数",
+          "pct": -0.38,
+          "sourceUrl": "https://qt.gtimg.cn/q=hkHSI",
+          "symbol": "HSI",
+          "tradingDate": "2026-12-17",
+          "previousClose": 21956.81,
+          "quotedAtLocal": "2026/12/17 18:31:09"
+        },
+        {
+          "change": "-2.96",
+          "close": "3,553.97",
+          "name": "恒生科技",
+          "pct": -0.08,
+          "sourceUrl": "https://qt.gtimg.cn/q=hkHSTECH",
+          "symbol": "HSTECH",
+          "tradingDate": "2026-12-17",
+          "previousClose": 3556.93,
+          "quotedAtLocal": "2026/12/17 16:09:34"
+        },
+        {
+          "change": "-15.18",
+          "close": "7,472.74",
+          "name": "恒生国企",
+          "pct": -0.2,
+          "sourceUrl": "https://qt.gtimg.cn/q=hkHSCEI",
+          "symbol": "HSCEI",
+          "tradingDate": "2026-12-17",
+          "previousClose": 7487.92,
+          "quotedAtLocal": "2026/12/17 16:09:34"
+        }
+      ],
+      "key": "hk",
+      "label": "港股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-17",
+      "sessionNoteSource": {
+        "label": "新华社港股收盘",
+        "url": "https://www2.xinhuanet.com/fortune/20261217/6c625a4699ea4d1796ab02fb92835036/c.html",
+        "locator": "12月17日恒指21872.67、国企7472.74、科技3553.97"
+      }
+    }
+  ],
+  "missingMarkets": [],
+  "editionDate": "2026-12-18",
+  "archivedFrom": "当期公开指数收盘数据，按市场交易日核对"
+}
