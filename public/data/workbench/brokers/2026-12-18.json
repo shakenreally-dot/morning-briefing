@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "updatedAt": "2026-12-18T09:07:50+08:00",
+  "updatedAt": "2026-12-18T10:01:34+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -39,17 +39,27 @@
     {
       "name": "中信建投",
       "status": "verified",
-      "theme": "射频电源",
-      "judgment": "中信建投认为，国内射频电源供应商有望从供应单一产品发展为覆盖多类半导体工艺电源的平台型企业。",
-      "reason": "国内企业正将业务拓展至ESC电源、RPS和直流及脉冲直流电源等产品。",
-      "publishedAt": "2026-12-18T07:52+08:00",
-      "sourceName": "财联社",
-      "sourceUrl": "https://www.cls.cn/detail/2565572",
-      "sourceType": "媒体转述",
-      "meetingTitle": "券商晨会精华：重新认识射频电源成长空间，从新机配套到存量替换与平台化成长",
-      "sourceSection": "重新认识射频电源成长空间·从新机配套到存量替换与平台化成长",
-      "judgmentLocator": "国产企业未来有望从单品供应商成长为平台型电源企业",
-      "reasonLocator": "ESC电源、RPS、DC/Pulsed DC等产品延伸",
+      "theme": "香港人民币黄金期货",
+      "judgment": "中信建投认为，实物黄金买卖产生的套期保值需求有望延伸至香港人民币黄金期货市场。",
+      "reason": "港交所拟推出的新合约依托上海黄金交易所的黄金账户，实物交割将通过该所国际板指定金库进行。",
+      "publishedAt": "2026-12-18",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850901837959/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会纪要",
+      "sourceSection": "晨会纪要",
+      "judgmentLocator": "实金购销中形成套保需求，有望延伸至香港人民币黄金期货市场",
+      "reasonLocator": "新合约依托上金所黄金账户，实物交割走国际板指定金库",
+      "supplementaryTopics": [
+        {
+          "title": "射频电源",
+          "summary": "中信建投认为，国内射频电源供应商有望从供应单一产品发展为覆盖多类半导体工艺电源的平台型企业。国内企业正将业务拓展至ESC电源、RPS和直流及脉冲直流电源等产品。",
+          "sourceName": "财联社 · 媒体转述",
+          "sourceUrl": "https://www.cls.cn/detail/2565572",
+          "publishedAt": "2026-12-18T07:52+08:00",
+          "locator": "国产企业未来有望从单品供应商成长为平台型电源企业 · ESC电源、RPS、DC/Pulsed DC等产品延伸"
+        }
+      ],
       "wechatAccount": "中信建投证券研究"
     },
     {
