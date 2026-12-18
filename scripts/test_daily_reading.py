@@ -507,6 +507,7 @@ class DailyReadingTests(unittest.TestCase):
         reading.write_json(self.path, {"date": DAY, "articles": before})
         cache = AihotCache(self.public / "cache.json")
         with (patch.dict("os.environ", {"NEWSROOM_EDITOR": "dots"}),
+              patch("workbench_features.selected_items", return_value=[]),
               patch("workbench_features.read_published_item", return_value=upstream)):
             historic = reading.build(DAY, self.public, now=START + timedelta(days=1), detail_cache=cache)["articles"]
             self.assertEqual({key: historic[key] for key in before}, before)

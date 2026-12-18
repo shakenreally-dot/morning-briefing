@@ -12,7 +12,7 @@ import re
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from newsroom_network import open_news, public_get
+from newsroom_network import check_destination, open_news, public_get
 from aihot_feed import (
     Element, ItemMarkup, aihot_item_path, attributed_details, detail_url, published_detail,
     table_block, visible_links, inline_of, INLINE_TAGS,
@@ -57,6 +57,7 @@ class SourceHold(ValueError):
 
 
 def cached(url, *, fetcher=None, strict=False):
+    check_destination(url)
     folder = CACHE
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / ((aihot_item_path(url).split('/')[-1] or hashlib.sha256(url.encode()).hexdigest()) + '.html')
@@ -71,6 +72,9 @@ def cached(url, *, fetcher=None, strict=False):
     if not path.exists() or time.time()-path.stat().st_mtime > 86400:
         try:
             raw = (fetcher or fetch)(url)
+        except PermissionError:
+            # Never fall back to stale bytes after a blocked redirect.
+            raise
         except OSError as exc:
             status = getattr(exc,'code',None)
             retry.write_text(json.dumps({'reason':str(exc),'status':status}),encoding='utf-8')

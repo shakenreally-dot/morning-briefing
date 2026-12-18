@@ -20,6 +20,7 @@ from pathlib import Path
 import urllib.request
 from zoneinfo import ZoneInfo
 
+from newsroom_network import open_news
 from market_archive import CLOSE, MARKET_MORNING, bind_current_market, bind_market
 
 APP_ROOT = Path(__file__).resolve().parent.parent
@@ -40,7 +41,7 @@ UA = (
 
 def fetch_text(url: str, encoding: str = "utf-8", timeout: int = 12) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with open_news(req, timeout=timeout) as resp:
         return resp.read().decode(encoding, errors="replace")
 
 

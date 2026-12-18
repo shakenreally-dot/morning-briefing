@@ -99,6 +99,8 @@ def main():
     parser.add_argument("--retry-missing", action="store_true", help="仅补查本期未入稿或待编订的快照")
     parser.add_argument("--review", type=Path, help="接收云端编辑按原文URL编写的机构判断和逐项定位词")
     args = parser.parse_args()
+    from newsroom_handoff import activate_holds
+    activate_holds()
     cutoff = as_of_time(args.as_of, args.date)
     day = args.date.isoformat()
     path = PUBLIC_DATA / MARKET_RESEARCH / f"{day}.json"

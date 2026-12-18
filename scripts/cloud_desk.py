@@ -19,7 +19,7 @@ from cloud_media import held_media, photos, archived_picture, separate_credit
 from edition_quality import MIN_STORIES, digest, visible_text, incomplete_body
 from desk_reads import ArticleReads
 from desk_brief import brief, carry_outcomes, enough, reconcile, text_key
-from newsroom_handoff import holds_for, paused, save_holds, saved_holds
+from newsroom_handoff import activate_holds, holds_for, paused, save_holds, saved_holds
 from newsroom_network import add_process_holds, checked_holds, check_destination, held_source
 from review_media import private_text, review_copy
 from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
@@ -785,8 +785,13 @@ def main():
     if args.next and (args.mode!='daily' or args.extend or args.extra or args.from_daily or args.from_featured
                       or args.limit!=DEFAULT_LIMIT or args.ids or args.apply or args.batch):
         cli.error('--next 只用于普通 daily 原批，不另传上限、批号、写入或其他来源')
-    if args.hold_domain and args.mode!='daily':
-        cli.error('--hold-domain 仅用于 daily 采集')
+    if args.hold_domain and args.mode not in ('daily','featured','developments','check'):
+        cli.error('当前模式不接受 --hold-domain')
+    # Check the private same-day holds before collection or the early --batch release branch.
+    if args.mode in ('featured','developments') or (args.mode=='check' and (args.watch_feed or args.hold_domain)):
+        activate_holds(WORK,extra=args.hold_domain)
+    elif args.mode in ('daily','template'):
+        activate_holds(WORK)
     if args.prioritize and args.mode!='daily':
         cli.error('--prioritize 仅用于 daily 交接')
     if args.from_daily and (args.mode not in ('daily','template') or args.from_featured or args.extra

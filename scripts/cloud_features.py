@@ -14,6 +14,7 @@ from source_articles import (archive_load, archive_save, cached, extract, source
                              translate, rich_slots, is_foreign)
 from cloud_media import held_media, localize, photos, separate_credit
 from desk_reads import ArticleReads
+from newsroom_network import held_source
 from edition_quality import visible_text, digest, incomplete_body
 from feature_review import feed_fingerprint, finish, has_changes, stage, store_images
 from feature_reuse import reuse_edition_translation
@@ -254,6 +255,8 @@ def add_official_links(detail, story):
 
 def ready(record, article):
     return (article.get('fullTextStatus')=='complete' and bool(article.get('bodyBlocks'))
+            and not held_media(article)
+            and not any(held_source(article.get(k) or '') for k in ('sourceUrl','detailUrl','licenseEvidenceUrl'))
             and article.get('bodyLanguage') in ('zh','zh-CN') and not article.get('readerWithdrawn')
             and not record.get('readerWithdrawn') and not article.get('sourceLinkOnly')
             and article.get('sourceUrl') == record.get('sourceUrl') and bool(article.get('originalUrl'))
@@ -267,7 +270,7 @@ ITHOME_REPORT = re.compile(r'https://www\.ithome\.com/\d+/\d+/\d+\.htm')
 
 def publisher_copy(record, read=cached):
     url = record.get('originalUrl','')
-    if not ITHOME_REPORT.fullmatch(url or ''):
+    if not ITHOME_REPORT.fullmatch(url or '') or held_source(url):
         return {}
     try:
         raw = read(url)
@@ -1144,4 +1147,6 @@ if __name__ == '__main__':
     cli.add_argument('--apply',action='store_true')
     cli.add_argument('--limit',type=int,default=45,choices=range(1,81),metavar='1..80')
     opts = cli.parse_args()
+    from newsroom_handoff import activate_holds
+    activate_holds()
     sync(apply=opts.apply,limit=opts.limit)

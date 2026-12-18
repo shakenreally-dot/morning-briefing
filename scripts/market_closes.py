@@ -212,6 +212,8 @@ if __name__=='__main__':
     cli.add_argument('--source',nargs=4,action='append',default=[],metavar=('MARKET_OR_SYMBOL','TITLE','URL','LOCATOR'))
     cli.add_argument('--apply',action='store_true')
     args = cli.parse_args()
+    from newsroom_handoff import activate_holds
+    activate_holds()
     now = datetime.now(SHANGHAI)
     day = now.date()
     if args.mode=='collect':
