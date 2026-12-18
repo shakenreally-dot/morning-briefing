@@ -13,6 +13,9 @@ from daily_reading import write_json
 from edition_quality import check_updates, digest, verify_article
 from editorial_archive import rank_reviewed_edition
 from newsroom_edition import merge_readers, prepare
+from newsroom_handoff import intraday_holds
+from newsroom_network import add_process_holds, check_destination
+from desk_reads import ArticleReads
 from workbench_features import BEIJING, DATA, atomic_json, moment, read_json
 
 
@@ -29,6 +32,8 @@ def current(data, day):
 
 
 def template(day, *, data=DATA, work=WORK):
+    add_process_holds(intraday_holds(work/day))
+    reads = ArticleReads()
     sheet,_,active = current(data,day)
     folder = work/day/'updates'
     inputs = {}
@@ -46,8 +51,9 @@ def template(day, *, data=DATA, work=WORK):
         if (not when or when.astimezone(BEIJING).date().isoformat()!=day or not story.get('exact_time')
                 or token in inputs or not url.startswith('https://')):
             raise ValueError(f'{sid} 早于当天、同源重复或缺少可核实的原件和时刻')
+        check_destination(url)
         doc = candidate(dict(title=story['title'], source=ref['label'], published=story['published'],
-                             exact_time=True,url=url,topic=story['topic'],region=story['region']))
+                             exact_time=True,url=url,topic=story['topic'],region=story['region']), read=reads.read)
         observed = moment(doc.get('published'))
         if not observed or when.replace(second=0,microsecond=0)!=observed.replace(second=0,microsecond=0):
             raise ValueError(f'{sid} 原文与盘中认定的时刻不一致')
@@ -74,6 +80,7 @@ def template(day, *, data=DATA, work=WORK):
 
 def attach(review, day, *, apply=False, data=DATA, work=WORK):
     folder = work/day/'updates'
+    add_process_holds(intraday_holds(work/day))
     receipt = read_json(folder/'batch.json')
     sheet,paths,active = current(data,day)
     if (review.get('kind')!='intraday' or day!=review.get('date') or receipt.get('date')!=day
@@ -93,6 +100,7 @@ def attach(review, day, *, apply=False, data=DATA, work=WORK):
             token = item['id']
             target = by_key[token]
             sid = target['id']
+            check_destination(target['authority']['url'])
             doc = read_json(folder/'sources'/(token+'.json'))
             if (sid in active or target['authority']['url']!=doc['url'] or item.get('replace')
                     or any(item[k]!=target[k] for k in ('title','summary','section'))):
