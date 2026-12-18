@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "updatedAt": "2026-12-18T12:53:25+08:00",
+  "updatedAt": "2026-12-18T17:56:39+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -22,17 +22,27 @@
     {
       "name": "中金公司",
       "status": "verified",
-      "theme": "能源基建链",
-      "judgment": "中金公司预计，2027年能源基建链的增长机会将更集中于特定环节，看好液冷和电源领域的新技术与新应用。",
-      "reason": "中金公司预计，AI基础设施需求仍有增长韧性，但中长期项目落地节奏可能波动。",
-      "publishedAt": "2026-12-18T07:52+08:00",
-      "sourceName": "财联社",
-      "sourceUrl": "https://www.cls.cn/detail/2565572",
-      "sourceType": "媒体转述",
-      "meetingTitle": "券商晨会精华：重新认识射频电源成长空间，从新机配套到存量替换与平台化成长",
-      "sourceSection": "寻找AIDC能源基建结构性增长机会",
-      "judgmentLocator": "能源基建链将更加重视结构性增长",
-      "reasonLocator": "AI基础设施需求仍具增长韧性，中长期落地节奏有所波动",
+      "theme": "新船市场",
+      "judgment": "中金公司预计，2027年新船市场短期或受上年高基数影响，各船型表现可能分化。老旧船舶更新带来的订单需求有望延长本轮造船景气周期。",
+      "reason": "2026年前11个月，全球新船订单较上年同期增加近六成，抬高了次年同期的比较基数。",
+      "publishedAt": "2026-12-18",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850925022091/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "晨会焦点",
+      "sourceSection": "晨会焦点",
+      "judgmentLocator": "新船市场或短期受高基数承压",
+      "reasonLocator": "全球新签订单同比增长近六成",
+      "supplementaryTopics": [
+        {
+          "title": "能源基建链",
+          "summary": "中金公司预计，2027年能源基建链的增长机会将更集中于特定环节，看好液冷和电源领域的新技术与新应用。中金公司预计，AI基础设施需求仍有增长韧性，但中长期项目落地节奏可能波动。",
+          "sourceName": "财联社 · 媒体转述",
+          "sourceUrl": "https://www.cls.cn/detail/2565572",
+          "publishedAt": "2026-12-18T07:52+08:00",
+          "locator": "能源基建链将更加重视结构性增长 · AI基础设施需求仍具增长韧性，中长期落地节奏有所波动"
+        }
+      ],
       "wechatAccount": "中金点睛",
       "accountEntryUrl": "https://www.cicc.com/insights"
     },
