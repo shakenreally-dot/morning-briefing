@@ -338,8 +338,14 @@ async function checkScreen(browser, mobile) {
     await contents.click();
     assert.deepEqual(await allHrefs(page.locator('#edition-contents a')),paths,'速读与正刊顺序不一致');
     await contents.click();
-    assert.ok(edition.events.find(e=>e.id===edition.frontPageIds[0])?.media,'缺少头条图');
-    for (const row of edition.events.filter(e=>e.media && edition.frontPageIds.includes(e.id))) {
+    const illustrated = edition.events.filter(e=>e.media && edition.frontPageIds.includes(e.id));
+    assert.ok(new Set(illustrated.map(e=>e.media.src)).size>=3,'本期不同题图不足三张');
+    if (!illustrated.some(e=>e.id===edition.frontPageIds[0])) {
+      const lead = page.locator('main [aria-label="当期头条"]');
+      assert.equal(await lead.locator('a.wb-stretched-link').getAttribute('href'),paths[0],'头条顺序错误');
+      assert.equal(await lead.locator('figure, img').count(),0,'无图头条出现额外配图');
+    }
+    for (const row of illustrated) {
       const image = page.locator('main .wb-stretched-card').filter({
         has:page.locator('a[href="#story/'+day+'/'+row.id+'"]'),
       }).locator('figure img').first();
