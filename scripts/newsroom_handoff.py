@@ -1,13 +1,15 @@
 """Small, offline, same-day routing hints. Never approvals, article bodies or arbitrary URLs."""
 from __future__ import annotations
 
+from datetime import datetime
 import json
+import os
 import re
 from urllib.parse import urlsplit
 
 from edition_quality import digest
-from newsroom_network import checked_holds, matching_domain
-from workbench_features import BEIJING, atomic_json, moment
+from newsroom_network import add_process_holds, checked_holds, matching_domain
+from workbench_features import BEIJING, ROOT, atomic_json, moment
 
 
 def saved_holds(folder):
@@ -21,29 +23,59 @@ def saved_holds(folder):
 
 
 def save_holds(folder, hosts):
-    merged = checked_holds([*saved_holds(folder),*hosts])
-    if merged:
+    # The standalone feed and daily worker can add new stops concurrently.
+    import fcntl
+    if not hosts:
+        return saved_holds(folder)
+    folder.mkdir(parents=True,exist_ok=True)
+    fd = os.open(folder,os.O_RDONLY)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX)
+        merged = checked_holds([*saved_holds(folder),*hosts])
         atomic_json(folder/'holds.json',merged,mode=0o600)
-    return merged
+        return merged
+    finally:
+        os.close(fd)
 
 
 def holds_for(packet):
-    return checked_holds([*packet.get('heldDomains', []), *(packet.get('readStops') or {})])
+    hosts, stops = packet.get('heldDomains', []), packet.get('readStops', {})
+    if not isinstance(hosts,list) or not isinstance(stops,dict):
+        raise ValueError('普通批停采记录格式无效')
+    return checked_holds([*hosts, *stops])
 
 
-def intraday_holds(base, extra=()):
-    """Keep intraday holds through a failed start or an explicitly authorized retry."""
+def day_holds(base):
+    """Read only the current private desk's stops, including any recorded after dispatch."""
     daily = base/'daily'
-    # WSJ and the configured Dow Jones feeds remain paused for this desk,
-    # including in a new checkout with no private morning files.
-    hosts = ['wsj.com', *saved_holds(daily), *extra]
+    if (daily/'handoff-unverified.json').exists():
+        raise ValueError('交接尚未核实，暂停取件')
+    hosts = saved_holds(daily) + saved_holds(base/'intraday')
     path = daily/'batch.json'
     if path.exists():
         batch = json.loads(path.read_bytes())
         if not isinstance(batch,dict) or batch.get('date') != base.name:
-            raise ValueError('普通批停采范围与盘中日期不符')
+            raise ValueError('普通批停采范围与班次日期不符')
         hosts.extend(holds_for(batch))
-    return save_holds(base/'intraday', hosts)
+    return checked_holds(hosts)
+
+
+def activate_holds(work=ROOT/'logs/newsroom', *, extra=()):
+    """Child and standalone CLIs read the same private files. Never export a host list."""
+    day = datetime.now(BEIJING).date().isoformat()
+    if os.environ.get('NEWSROOM_SHIFT_DAY',day) != day:
+        raise ValueError('班次已跨日，须核对停采范围')
+    base = work/day
+    hosts = day_holds(base)
+    if extra:
+        hosts = save_holds(base/'daily', [*hosts,*extra])
+    add_process_holds(hosts)
+
+
+def intraday_holds(base, extra=()):
+    """Keep intraday holds through a failed start or an explicitly authorized retry."""
+    # Keep the existing intraday baseline, including in a fresh checkout.
+    return save_holds(base/'intraday', ['wsj.com', *day_holds(base), *extra])
 
 
 def paused(row, hosts):

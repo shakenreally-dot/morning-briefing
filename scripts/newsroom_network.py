@@ -44,7 +44,7 @@ def checked_holds(hosts):
 
 
 def add_process_holds(hosts):
-    """Only for a single cloud_desk CLI process, including its worker threads and redirects."""
+    """Only for a single newsroom CLI process, including its worker threads and redirects."""
     global HELD_HOSTS
     HELD_HOSTS = HELD_HOSTS.union(checked_holds(hosts))
 

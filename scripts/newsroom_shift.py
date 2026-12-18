@@ -14,8 +14,8 @@ from urllib.parse import urlsplit
 from desk_brief import (TARGET_STORIES, TARGET_ILLUSTRATED, distinct, next_limit, photo_options,
                         published_progress, reconcile)
 from edition_quality import MIN_COVERS, MIN_STORIES, check_edition_payload, check_release, digest
-from newsroom_network import checked_holds, held_source, matching_domain
-from newsroom_handoff import holds_for, intraday_holds, save_holds, verify
+from newsroom_network import add_process_holds, checked_holds, held_source, matching_domain
+from newsroom_handoff import day_holds, holds_for, intraday_holds, save_holds, verify
 from review_media import private_text
 from workbench_features import BEIJING, DATA, ROOT, atomic_json, moment, plain
 
@@ -55,11 +55,22 @@ def scheduled(slot, now):
     return at
 
 
-def run_script(name, *args, timeout=300):
-    # No shell interpolation, model calls or --apply. A stalled channel cannot hold up all desks.
+def run_script(name, *args, timeout=300, day=None):
+    # The CLI handlers use private same-day files. Keep domains out of child argv and timeout errors.
+    if day and '--hold-domain' in args:
+        stored = set(day_holds(WORK/day))
+        clean = []
+        tokens = iter(args)
+        for token in tokens:
+            if token != '--hold-domain':
+                clean.append(token)
+            elif next(tokens,None) not in stored:
+                raise ValueError('停采记录与子任务不符，暂停取件')
+        args = clean
     result = subprocess.run([sys.executable, str(ROOT / 'scripts' / name), *map(str,args)],
                             cwd=ROOT, capture_output=True, text=True, timeout=timeout,
-                            env={**os.environ, 'NEWSROOM_EDITOR':'dots'})
+                            env={**os.environ, 'NEWSROOM_EDITOR':'dots',
+                                 **({'NEWSROOM_SHIFT_DAY':day} if day else {})})
     if result.returncode:
         reason = (result.stderr or result.stdout or '无诊断信息').strip().splitlines()[-1]
         raise RuntimeError(f'{name} 退出 {result.returncode}，{reason[:200]}')
@@ -76,7 +87,10 @@ class Shift:
         self.at = scheduled(slot, now)
         self.now = now.astimezone(BEIJING)
         self.day = self.at.date().isoformat()
-        self.slot, self.data, self.run = slot, data, run
+        self.slot, self.data, self._runner = slot, data, run
+        self.hold_error = False
+        self.record = None
+        self.holds_prepared = False
         self.base = work / self.day
         self.out = self.base / 'shifts' / slot
         self.daily_cutoff = daily_cutoff
@@ -87,8 +101,6 @@ class Shift:
             raise ValueError('重建已刊普通批必须沿用原截点或交接单')
         if (daily_cutoff is not None or handoff or first_daily) and slot not in ('1247','1753'):
             raise ValueError('仅既有补查班可传早班截点和停采范围')
-        if self.held_domains and 'daily' not in SLOTS[slot] and slot != '1700-news':
-            raise ValueError('只有合刊与盘中班次可传停采范围')
         if first_daily and (daily_cutoff or handoff):
             raise ValueError('已有截点或交接，不能另开首采')
 
@@ -98,6 +110,42 @@ class Shift:
                 or (self.daily_cutoff is not None and self.daily_cutoff!=stamp)):
             raise ValueError('交接必须沿用本期已核实的原始截点，不能另改时间')
         return stamp.astimezone(BEIJING)
+
+    def prepare_holds(self):
+        # Resolve once, before the broker worker can start. Never trust an unverified handoff.
+        folder = self.base/'daily'
+        if self.handoff and self.record is None:
+            # A later retry or standalone command must not mistake a failed handoff for no holds.
+            pending = folder/'handoff-unverified.json'
+            atomic_json(pending,dict(pending=True),mode=0o600)
+            if self.held_domains:
+                save_holds(folder,self.held_domains)
+            record = load(self.handoff)
+            self.daily_cutoff = self.original_time(verify(record,self.now))
+            batch = folder/'batch.json'
+            if batch.exists() and digest(load(batch)) != record['batch']:
+                raise ValueError('同日交接与已存普通批不符')
+            issue = self.data/'editorial'/f'{self.day}.json'
+            if issue.exists():
+                self.original_time(moment(load(issue).get('cutoff')))
+            self.held_domains = save_holds(folder,[*self.held_domains,*record['holds']])
+            self.record = record
+            pending.unlink()
+        hosts = [*day_holds(self.base), *self.held_domains]
+        if hosts:
+            self.held_domains = save_holds(folder,hosts)
+            add_process_holds(self.held_domains)
+        self.holds_prepared = True
+
+    def require_holds(self):
+        if self.hold_error:
+            raise ValueError('无法核实同日停采范围，暂停联网取件')
+
+    def run(self, *args):
+        self.require_holds()
+        if self._runner is run_script:
+            return self._runner(*args,day=self.day)
+        return self._runner(*args)
 
     def brokers(self):
         self.run('broker_desk.py', 'collect', '--date', self.day)
@@ -205,15 +253,11 @@ class Shift:
         return assignment('review' if needs_review else 'unchanged', note, **stats)
 
     def daily(self):
-        # Parse only here. A missing/invalid daily handoff must not block the other desks.
+        self.require_holds()
+        if not self.holds_prepared:
+            self.prepare_holds()
         folder = self.base / 'daily'
-        record = None
-        if self.handoff:
-            record = load(self.handoff)
-            self.daily_cutoff = self.original_time(verify(record,self.now))
-            self.held_domains = checked_holds([*self.held_domains,*record['holds']])
-        if self.held_domains:
-            save_holds(folder,self.held_domains)
+        record = self.record
         edition = self.data / 'editorial' / f'{self.day}.json'
         if edition.exists():
             paper = load(edition)
@@ -327,6 +371,7 @@ class Shift:
 
     def feed(self):
         # Probe independently, even when the day's morning issue is missing or delayed.
+        self.require_holds()
         from cloud_features import probe, ChartUnavailable
         try:
             changed = probe()
@@ -460,6 +505,8 @@ class Shift:
             if retry=='daily' and earlier and not self.daily_cutoff:
                 self.daily_cutoff = self.original_time(moment(earlier))
             if not retry:
+                if self.handoff or self.held_domains:
+                    self.prepare_holds()
                 return result
             if retry not in tasks or result['desks'][retry]['action'] not in ('failed', 'pending'):
                 raise ValueError('只可重新检查本班次未完成的项目')
@@ -470,6 +517,13 @@ class Shift:
                 raise ValueError('尚无待补的派工单，先执行本班次')
             result = dict(slot=self.slot, scheduled=self.at.isoformat(), started=self.now.isoformat(),
                           editorRequest=editor_request(self.slot), desks={})
+        if self.slot != '1700-news':
+            try:
+                self.prepare_holds()
+                self.hold_error = False
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                # A verified archive or saved receipt can still be inspected offline.
+                self.hold_error = True
         # Keep the two AIHOT operations sequential. The broker and daily sources are independent.
         if 'daily' in tasks and 'brokers' in tasks:
             with ThreadPoolExecutor(max_workers=2) as pool:
@@ -477,6 +531,12 @@ class Shift:
                 result['desks'].update({name:job.result() for name,job in pending.items()})
             tasks = tuple(name for name in tasks if name not in pending)
         for name in tasks:
+            # Daily may have recorded further stops while the first two workers ran.
+            if name == 'feed' and not self.hold_error:
+                try:
+                    add_process_holds(day_holds(self.base))
+                except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                    self.hold_error = True
             result['desks'][name] = self.checkpoint(name)
         if result['desks'].get('daily',{}).get('counts',{}).get('published'):
             try:
@@ -523,7 +583,8 @@ def main():
         cli.error('--saved 只读本班已完成组，不可与采集参数同用')
     result = shift.saved_only() if args.saved else shift.dispatch(args.retry)
     for key, task in result['desks'].items():
-        print(key, task['action'], task['note'], task['counts'])
+        counts = {k:v for k,v in task['counts'].items() if k not in ('holdDomains','readStops')}
+        print(key, task['action'], task['note'], counts)
     print('私有材料', shift.out if args.saved else shift.out / 'desk.txt')
     if not args.saved:
         # Once per isolated shift, not each retry. This is a triage aid and must

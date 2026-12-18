@@ -29,7 +29,7 @@ from aihot_feed import (
     detail_block_text, dots_editorial_mode, group_reports, homepage_marks, published_detail, stable_publication_metadata,
 )
 from aihot_route_data import published_route_data
-from newsroom_network import public_get
+from newsroom_network import held_source, open_news, public_get
 from event_editor import match_story, story_sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -214,7 +214,7 @@ def references(rows) -> list[dict]:
 class AihotCache:
     """Small conditional-GET cache. Failed revalidation keeps the previous observation."""
 
-    def __init__(self, path: Path, *, now: datetime | None = None, opener=urlopen):
+    def __init__(self, path: Path, *, now: datetime | None = None, opener=open_news):
         self.path = path
         self.now = (now or datetime.now(timezone.utc)).timestamp()
         self.opener = opener
@@ -259,6 +259,9 @@ class AihotCache:
 
     def fetch(self, route: str, *, detail: bool = False, accept: str = "application/json", decode=None,
               required: bool = True):
+        if held_source(AIHOT + route):
+            self.unavailable.add(route)
+            return None
         old = self.entries.get(route, {})
         if self.now < max(old.get("checkAfter", 0), self.state.get("pauseUntil", 0)):
             return self._fallback(route, old, required=required)

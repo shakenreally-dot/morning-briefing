@@ -135,6 +135,8 @@ def separate_credit(blocks, *, document=None):
 
 def archived_picture(photo, url, origin, public=None):
     """Reuse bytes only when URL, publisher, source credit and content address match."""
+    if held_source(url) or held_source(origin):
+        raise ValueError('受限媒体，本轮不取件')
     if (photo.get('sourceUrl') != origin or not photo.get('credit')
             or (photo.get('imageUrl') or photo.get('url')) != url):
         raise ValueError('归档图片与发布方原图不符')

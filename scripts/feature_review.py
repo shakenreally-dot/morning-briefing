@@ -488,6 +488,8 @@ if __name__ == '__main__':
     cli.add_argument('--batch',required=True)
     cli.add_argument('--numbers',type=int,nargs='+',required=True)
     args = cli.parse_args()
+    from newsroom_handoff import activate_holds
+    activate_holds()
     try:
         result = frozen_rows(ROOT/'logs/featured',args.batch,args.numbers)
     except ValueError as exc:

@@ -258,6 +258,8 @@ def main():
     p.add_argument('--hold-activity',nargs='+',type=int,default=[],help='本批 activities.json 中需暂缓的公司条目编号')
     p.add_argument('--apply',action='store_true')
     args = p.parse_args()
+    from newsroom_handoff import activate_holds
+    activate_holds()
     now = datetime.now(BEIJING)
     folder = ROOT/'logs/newsroom'/now.date().isoformat()/'panels'
     if args.command=='collect':

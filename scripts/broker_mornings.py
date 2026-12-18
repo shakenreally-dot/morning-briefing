@@ -18,7 +18,7 @@ from daily_pipeline import (
     parse_datetime,
 )
 from research_editor import NUMBER, compact
-from newsroom_network import public_get
+from newsroom_network import check_destination, public_get
 from broker_references import COLUMNS, LINK, column_url, valid_metadata
 
 DESTINATION = PUBLIC_DATA / "workbench" / "brokers"
@@ -149,12 +149,14 @@ def allowed_host(url):
 
 class SafeRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_destination(newurl)
         if not allowed_host(newurl):
             raise URLError("重定向未指向已配置的出版方")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def read_page(url):
+    check_destination(url)
     if not (allowed_host(url) or LINK.fullmatch(url) or url in {column_url(n) for n in COLUMNS}):
         raise ValueError("不在公开晨会信息的来源范围")
     return public_get(lambda: _read_page(url))

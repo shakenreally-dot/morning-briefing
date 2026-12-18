@@ -238,6 +238,8 @@ def main():
     parser.add_argument("--apply",action="store_true")
     parser.add_argument("--input",type=Path)
     args = parser.parse_args()
+    from newsroom_handoff import activate_holds
+    activate_holds()
     if args.mode == "backfill":
         if args.source or args.apply or args.input:
             parser.error("历史回查只采集空位，不能写公开档案或传入指定稿件")

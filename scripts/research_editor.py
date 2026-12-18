@@ -11,6 +11,8 @@ from urllib.error import URLError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from newsroom_network import check_destination
+
 PUBLISHERS = {
     "eastmoney.com": "东方财富", "sina.com.cn": "新浪财经", "yicai.com": "第一财经",
     "cls.cn": "财联社", "stcn.com": "证券时报", "stockstar.com": "证券之星",
@@ -91,12 +93,14 @@ def allowed_url(url: str) -> bool:
 
 class PublisherRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_destination(newurl)
         if not allowed_url(newurl):
             raise URLError("重定向未指向已配置的公开出版方")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def public_article(url: str) -> tuple[str, str]:
+    check_destination(url)
     if not allowed_url(url):
         raise ValueError("不是已配置的公开研报信源")
     headers = {"User-Agent": "Mozilla/5.0 (compatible; MorningBriefing/1.0)", "Accept": "text/html"}
