@@ -172,6 +172,10 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
         work = work/('items' if decisions.get('fromDaily') else 'reuse')
     folder = work/day/'daily'
     batch = read_json(folder/'batch.json')
+    if (batch or {}).get('recoveryPlan') or 'recoveryBatch' in decisions:
+        if (not (batch or {}).get('recoveryPlan') or decisions.get('recoveryBatch')!=digest(batch)
+                or decisions.get('amend') or (data/'issues'/f'{day}.json').exists()):
+            raise ValueError('恢复批次不匹配或已有刊物，请按本批模板复核')
     if any(bool((batch or {}).get(k)) != bool(decisions.get(k)) for k in modes):
         raise ValueError('补刊批次不一致')
     if (not batch or batch['date'] != day or not any(s.get('id')=='aihot-daily' and s.get('generatedAt')

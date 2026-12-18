@@ -411,12 +411,65 @@ def index_items(catalog, included, prior):
     return index
 
 
+def recovery_sources(plan, since, cutoff, work, holds, limit):
+    """Resolve reviewed locators only. Do not import approval or raw text from the plan."""
+    if (not isinstance(plan,dict) or set(plan)!={'cutoff','generatedAt','holds','stories'}
+            or moment(plan['cutoff'])!=cutoff or not moment(plan['generatedAt'])
+            or not isinstance(plan['stories'],list) or not 0<len(plan['stories'])<=limit):
+        raise ValueError('定向恢复须提供原截点、同日正式日报时刻及有限的旧稿清单')
+    expected, direct = {}, {}
+    for item in plan['stories']:
+        if (not isinstance(item,dict) or set(item)-{'id','digest','published'} not in ({'url'},{'dailyItem'})
+                or not isinstance(item.get('id'),str) or not re.fullmatch('[a-f0-9]{16}',item['id'])
+                or item['id'] in expected or not isinstance(item.get('digest'),str)
+                or not re.fullmatch('[a-f0-9]{64}',item['digest'])
+                or not moment(item.get('published')) or not since<=moment(item['published'])<=cutoff):
+            raise ValueError('定向恢复编号重复、摘要无效或原稿时刻超窗')
+        sid=item['id']
+        expected[sid]=item
+        if 'dailyItem' in item:
+            if not isinstance(item['dailyItem'],str) or not re.fullmatch('[A-Za-z0-9_-]{1,80}',item['dailyItem']):
+                raise ValueError('日报条目号无效')
+            continue
+        url=item['url']
+        match=re.fullmatch(r'https://www[.]news[.]cn/([a-z/-]+)/([0-9]{8})/[a-f0-9]{32}/c[.]html',str(url))
+        topic=({**FRONT_SECTIONS,'politics':'时政'}.get(match[1]) if match else None)
+        if (not topic or key(url)!=sid or match[2] not in {since.strftime('%Y%m%d'),cutoff.strftime('%Y%m%d')}
+                or paused(item,holds) or held_source(url)):
+            raise ValueError('仅可恢复编号及日期匹配、未停采的新华网直链或正式日报条目')
+        direct[sid]=dict(url=url,title='',region='海外' if topic=='国际' else '国内',
+                         source='新华网',source_id='xinhua-'+topic,topic=topic)
+    cache=AihotCache(work/'aihot.json')
+    cache.retry_delays=()
+    try:
+        rows,state=aihot_rows(cache,cutoff.date(),cutoff)
+    finally:
+        cache.save()
+    if moment(state.get('generatedAt'))!=moment(plan['generatedAt']):
+        raise ValueError('正式日报生成时刻与原回执不符')
+    selected=[]
+    for sid,item in expected.items():
+        row=direct.get(sid) or daily_selection(rows,[item['dailyItem']])[0]
+        if (key(row['url'])!=sid or paused(row,holds) or held_source(row['url'])
+                or not re.fullmatch(r'https://[a-zA-Z0-9.-]+/[^ ]+',row['url'])):
+            raise ValueError('正式日报原件编号不符或已停采')
+        selected.append(row)
+    return selected,[state],expected
+
+
 def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK, extend=False,
-            from_featured=False, daily_items=None, held_domains=(), prioritize=()):
+            from_featured=False, daily_items=None, held_domains=(), prioritize=(), recovery=None):
     day = cutoff.date()
     since = datetime.combine(day if mode == 'intraday' else day - timedelta(days=1),time.min,BEIJING)
     targeted = daily_items is not None
     ordinary = mode=='daily' and not from_featured and not targeted
+    if recovery is not None:
+        if (not ordinary or extend or extra is not None or prioritize or not isinstance(recovery,dict)
+                or not isinstance(recovery.get('holds'),list)):
+            raise ValueError('定向恢复只用于未刊首发，须保留停采域，不得混入普通增量')
+        if ((DATA/'issues'/f'{day}.json').exists() or (work/day.isoformat()/'daily/batch.json').exists()):
+            raise ValueError('已有原刊或采集批次，禁止覆盖')
+        held_domains=checked_holds([*held_domains,*recovery['holds']])
     focus = set(prioritize)
     if focus and (not ordinary or extend or len(focus)!=len(prioritize)
                   or any(not re.fullmatch('[a-f0-9]{16}',k) for k in focus)):
@@ -459,6 +512,10 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         if targeted:
             rows = daily_selection(rows, daily_items)
         audit = [state,*[row for row in old.get('sources',[]) if row.get('id')!='aihot-daily']]
+    elif recovery is not None:
+        rows,audit,expected=recovery_sources(recovery,since,cutoff,work,held_domains,limit)
+        if any(url_key(r['url']) in prior for r in rows) or len({url_key(r['url']) for r in rows})!=len(rows):
+            raise ValueError('定向清单与已刊或同批原件重复')
     elif extend:
         batch = read_json(folder/'batch.json',{}) or {}
         rest = read_json(folder/'remaining.json',{}) or {}
@@ -508,10 +565,15 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             if paused(row,restricted):
                 reads.note('skipped')
                 raise PermissionError('交接或目录停采，未取正文、缓存和替代入口')
-            doc = featured_document(row,approved,archive) if approved else None
+            doc = featured_document(row,approved,archive) if approved and recovery is None else None
             if not doc and from_featured:
                 raise ValueError('没有同版本、授权、精确时刻和完整图文的精选稿')
-            doc = doc or candidate(row, archive, read=reads.read)
+            if recovery is None:
+                doc = doc or candidate(row, archive, read=reads.read)
+            else:
+                from newsroom_network import exact_sources
+                with exact_sources([row['url'],row.get('detailUrl')]):
+                    doc = candidate(row,archive,read=reads.read)
             at = moment(doc.get('published'))
             if not at or not since <= at <= cutoff or not doc.get('exact_time'):
                 raise ValueError('原文时刻不明或超出窗口')
@@ -528,6 +590,10 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 raise ValueError('短讯或正文不完整')
             doc['digest'] = digest(doc['blocks'])
             sid = key(doc['url'])
+            if recovery is not None:
+                proof=expected[key(row['url'])]
+                if sid!=proof['id'] or proof['digest']!=doc['digest'] or at!=moment(proof['published']):
+                    raise ValueError('原件编号、正文摘要或时刻变化，不得沿用旧审稿')
             atomic_json(folder/'sources'/(sid+'.json'),doc,mode=0o600)
             return dict(id=sid, title=doc['title'], source=doc['source'], time=doc['published'],
                         length=len(text), textKey=text_key(text), pictures=sum(1 for _ in photos(doc['blocks'])),
@@ -545,7 +611,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     with ThreadPoolExecutor(max_workers=6) as pool:
         for i in range(0,budget,14):
             results.extend(pool.map(prepare,todo[i:min(i+14,budget)]))
-            if (not extend and not targeted and limit<=DEFAULT_LIMIT and enough(results,ordinary=ordinary)
+            if (recovery is None and not extend and not targeted and limit<=DEFAULT_LIMIT and enough(results,ordinary=ordinary)
                     and not any(key(r['url']) in priority for r in todo[i+14:])
                     and i+14 >= len(extra or [])):
                 break
@@ -555,6 +621,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
               'mode':mode, 'sources':audit, 'candidates':usable,
               'failed':[r for r in results if 'error' in r], 'unread':len(remaining),
               'remainingDigest':digest(remaining)}
+    if recovery is not None:
+        packet['recoveryPlan']=digest(recovery)
     if index is not None:
         packet['dailyIndex'] = index
     if held_domains:
@@ -639,6 +707,8 @@ def scaffold(folder, day, selected, *, inspect_media=False):
     atomic_json(folder/'review-notes.json',notes,mode=0o600)
     output = folder/'review-template.json'
     review = {'date':day,'amend':False,'stories':stories}
+    if batch.get('recoveryPlan'):
+        review['recoveryBatch']=digest(batch)
     if batch.get('fromFeatured'):
         review.update(amend=True,fromFeatured=True)
     if batch.get('fromDaily'):
@@ -686,6 +756,7 @@ def main():
     cli.add_argument('--from-featured',action='store_true',help='用同日精选的已核全文及图片补刊，保留常规采集批次')
     cli.add_argument('--from-daily',action='store_true',help='按同日正式日报条目号定向补稿，沿用正刊完整截点')
     cli.add_argument('--ids',nargs='+',help='daily --from-daily 指定公开条目号，template 指定短名单稿件编号')
+    cli.add_argument('--recover-reviewed',type=Path,help='未刊首发按旧回执重新冻结，仅核正式日报与指定原件')
     cli.add_argument('--extra',type=Path,help='Reviewed source URLs and metadata as a JSON array')
     cli.add_argument('--pages',type=Path,help='Public AIHOT article HTML saved by the editor')
     cli.add_argument('--batch',help='本轮精选预检给出的批号，使用本地原件，不再联网')
@@ -700,6 +771,14 @@ def main():
     cli.add_argument('--watch-feed', action='store_true',help='Compare live hot and selected lists during the check')
     cli.add_argument('--prepare-media',action='store_true',help='在审稿模板生成时读取入选图像尺寸并缓存原图')
     args = cli.parse_args()
+    if args.recover_reviewed and (args.mode!='daily' or not args.cutoff or args.next or args.extend
+                                  or args.from_daily or args.from_featured or args.extra or args.prioritize):
+        cli.error('定向恢复只接受 daily 和明确原截点，不得混用其他采集模式')
+    recovery = None
+    if args.recover_reviewed:
+        recovery = json.loads(args.recover_reviewed.read_bytes())
+        if not isinstance(recovery,dict):
+            cli.error('定向恢复清单须为 JSON 对象')
     if args.independent_feed and (args.mode!='featured' or args.batch or args.apply or args.extra
             or args.watch_feed or args.ids or args.extend or args.cutoff or args.from_featured):
         cli.error('--independent-feed 仅供 featured 预检，核准用 --batch 和 --timeline-only')
@@ -792,7 +871,8 @@ def main():
     else:
         collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None,
                 extend=args.extend,from_featured=args.from_featured,daily_items=args.ids if args.from_daily else None,
-                held_domains=holds,prioritize=args.prioritize)
+                held_domains=holds,prioritize=args.prioritize,
+                recovery=recovery)
 
 
 if __name__ == '__main__':

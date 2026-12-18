@@ -73,7 +73,22 @@ def batch_guard(check):
         _batch_guard.reset(token)
 
 
+_exact_sources = ContextVar('exact_sources', default=None)
+
+
+@contextmanager
+def exact_sources(urls):
+    """A recovered article may not redirect to another article or source."""
+    token = _exact_sources.set(frozenset(u for u in urls if u))
+    try:
+        yield
+    finally:
+        _exact_sources.reset(token)
+
+
 def check_destination(url):
+    if _exact_sources.get() is not None and url not in _exact_sources.get():
+        raise PermissionError('定向恢复禁止请求清单以外的地址')
     parsed = urlsplit(url)
     if (parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username is not None
             or parsed.password is not None or held_source(url)):
