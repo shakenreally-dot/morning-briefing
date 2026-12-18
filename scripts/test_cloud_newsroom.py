@@ -28,6 +28,32 @@ class EditionTests(unittest.TestCase):
         self.assertEqual(metrics['front'],metrics['full'])
         self.assertGreaterEqual(metrics['illustrated'],3)
 
+    def test_text_lead_keeps_rank_and_three_distinct_covers(self):
+        from newsroom_edition import from_packet
+        issue = read_json(DATA/'editorial/2026-12-17.json')
+        articles = read_json(DATA/'workbench/reading/2026-12-17-revision.json')['articles']
+        text = [s for s in issue['events'] if not s.get('media')]
+        illustrated = [s for s in issue['events'] if s.get('media') and s['editionReview']['score'] < 91]
+
+        def ranked(count):
+            rows = illustrated[:count] + text[:10-count]
+            return from_packet({**issue,'events':rows},{'review':{s['id']:s['editionReview'] for s in rows}})
+
+        paper = ranked(3)
+        self.assertEqual(paper['frontPageIds'][0],text[0]['id'])
+        self.assertEqual(check_edition_payload(paper,articles,DATA.parent)['illustrated'],3)
+        with self.assertRaisesRegex(ValueError,'封面不足'):
+            check_edition_payload(ranked(2),articles,DATA.parent)
+        sid = text[0]['id']
+        stale = {**articles[sid],'primaryMedia':illustrated[0]['media']}
+        with self.assertRaisesRegex(ValueError,'详情图'):
+            check_edition_payload(paper,{**articles,sid:stale},DATA.parent)
+
+    def test_illustrated_lead_still_requires_matching_reader_media(self):
+        sid = self.front[0]
+        with self.assertRaisesRegex(ValueError,'详情图'):
+            check_edition_payload(self.issue,{**self.articles,sid:{**self.articles[sid],'primaryMedia':None}},DATA.parent)
+
     def test_three_guides_or_nine_reports_cannot_ship(self):
         for count in (3,9):
             with self.assertRaisesRegex(ValueError,'至少'):

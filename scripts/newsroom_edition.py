@@ -207,7 +207,7 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
             # Show the next bounded recovery step at the actual preflight failure.
             # This is an instruction only. The publisher never fetches extra stories.
             if (not apply and not old and batch.get('unread') and
-                    any(s in str(error) for s in ('正刊至少','封面不足','头条需要可用'))):
+                    any(s in str(error) for s in ('正刊至少','封面不足'))):
                 raise ValueError(f'{error}。原批仍有 {batch["unread"]} 条未读。保留已核稿，先清点普通批，'
                                  '按 nextLimit 运行 daily --next 续读，合并合格增量后重做首发预检。') from error
             raise

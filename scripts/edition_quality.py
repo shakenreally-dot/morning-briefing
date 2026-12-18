@@ -114,11 +114,11 @@ def verify_article(story, article, *, update=False):
     return digest(compact(text))
 
 
-def verify_photos(story, article, public, covers, images, *, lead=False):
+def verify_photos(story, article, public, covers, images):
     sid = story['id']
     cover = story.get('media')
-    if lead and not cover:
-        raise ValueError('头条需要可用的来源配图')
+    if not cover and article.get('primaryMedia'):
+        raise ValueError(f'{sid} 无题图稿件残留详情图')
     if cover:
         if (not source_photo(story, cover) or article.get('primaryMedia') != cover
                 or not cover.get('rightsLabel') or not good_url(cover.get('rightsUrl'))
@@ -159,7 +159,7 @@ def check_edition_payload(edition, articles, public):
         fingerprints.add(fingerprint)
         urls.add(key)
         identities.add(event)
-        verify_photos(story, article, public, covers, images, lead=rank==1)
+        verify_photos(story, article, public, covers, images)
     if len(covers) < MIN_COVERS:
         raise ValueError(f'封面不足 {MIN_COVERS} 张，请补采图文报道')
     return {'date': edition['date'], 'front': len(front), 'full': len(fingerprints),
