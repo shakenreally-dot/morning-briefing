@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "updatedAt": "2026-12-18T10:01:34+08:00",
+  "updatedAt": "2026-12-18T12:53:25+08:00",
   "brokers": [
     {
       "name": "中信证券",
@@ -82,17 +82,17 @@
     {
       "name": "国泰海通",
       "status": "verified",
-      "theme": "高端封装材料",
-      "judgment": "国泰海通认为，高端封装材料有望同时受益于需求增长和国产替代。",
-      "reason": "高性能逻辑芯片和高带宽存储芯片的需求增长有望带动封装材料用量上升。欧美和日本企业仍主导高端市场，国内企业正推进产品验证和产业化。",
-      "publishedAt": "2026-12-18T08:42+08:00",
-      "sourceName": "智通财经",
-      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1539634.html",
-      "sourceType": "媒体转述",
-      "meetingTitle": "券商晨会精华 | 稳市资金转向筑底 基建有望开门红 聚焦出海与红利主线",
-      "sourceSection": "半导体高端材料受益于下游需求增长及国产化替代",
-      "judgmentLocator": "高端封装材料迎来需求增长及国产替代双重机遇",
-      "reasonLocator": "目前高端封装材料市场仍主要由欧美及日本企业主导",
+      "theme": "高端半导体材料",
+      "judgment": "国泰海通认为，高端半导体材料受到需求增长和国产替代的双重驱动。",
+      "reason": "在需求端，AI 算力和存储芯片的发展推动晶圆制造及先进封装材料市场持续增长。",
+      "publishedAt": "2026-12-18",
+      "sourceName": "新浪财经研报库",
+      "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/1/rptid/850905364799/index.phtml",
+      "sourceType": "公开刊载",
+      "meetingTitle": "国泰海通晨报",
+      "sourceSection": "国泰海通晨报",
+      "judgmentLocator": "高端半导体材料迎来需求增长与国产替代双重驱动",
+      "reasonLocator": "AI 算力及存储芯片发展助力晶圆制造及先进封装材料市场持续增长",
       "wechatAccount": "国泰海通证券研究"
     }
   ]
