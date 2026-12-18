@@ -719,7 +719,8 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, *,
         if kind in ("aihot_originals", "aihot_daily"):
             from workbench_features import AihotCache
             from aihot_daily_source import CACHE, collect
-            cache = AihotCache(CACHE if kind == "aihot_daily" else APP_ROOT / "logs" / "desk-discovery-cache.json")
+            cache = AihotCache(CACHE if kind == "aihot_daily" else APP_ROOT / "logs" / "desk-discovery-cache.json",
+                               opener=open_news)
             try:
                 if kind == "aihot_daily":
                     state["digestOmissions"] = []
@@ -802,7 +803,7 @@ def publisher_excerpt(doc, title):
 
 def fetch_article_detail(item: dict) -> dict:
     """Read full article text and keep research evidence separate from discovery snippets."""
-    if item.get("_originalRead") or (item.get("source_id") == "deepseek" and urlsplit(item["url"]).fragment) or (item.get("source_id") == "minimax-models"
+    if item.get("_missingOriginal") or item.get("_originalRead") or (item.get("source_id") == "deepseek" and urlsplit(item["url"]).fragment) or (item.get("source_id") == "minimax-models"
             and urlsplit(item["url"]).path.rstrip("/") == "/docs/release-notes/models"):
         return item
     if item["topic"] == "研报":
@@ -839,6 +840,9 @@ def fetch_article_detail(item: dict) -> dict:
         body_text = " ".join(parts)[:2200]
         if len(body_text) > len(item.get("snippet", "")):
             item["snippet"] = (item.get("snippet", "") + " " + body_text).strip()[:2400]
+    except PermissionError:
+        # A denied redirect must not become an apparently successful source.
+        item["_missingOriginal"] = "PermissionError"
     except Exception:
         pass
     if item.get("topic") != "研报":

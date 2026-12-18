@@ -9,12 +9,13 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 from desk_brief import (TARGET_STORIES, TARGET_ILLUSTRATED, distinct, next_limit, photo_options,
                         published_progress, reconcile)
 from edition_quality import MIN_COVERS, MIN_STORIES, check_edition_payload, check_release, digest
-from newsroom_network import checked_holds
-from newsroom_handoff import holds_for, save_holds, verify
+from newsroom_network import checked_holds, held_source, matching_domain
+from newsroom_handoff import holds_for, intraday_holds, save_holds, verify
 from review_media import private_text
 from workbench_features import BEIJING, DATA, ROOT, atomic_json, moment, plain
 
@@ -86,8 +87,8 @@ class Shift:
             raise ValueError('重建已刊普通批必须沿用原截点或交接单')
         if (daily_cutoff is not None or handoff or first_daily) and slot not in ('1247','1753'):
             raise ValueError('仅既有补查班可传早班截点和停采范围')
-        if self.held_domains and 'daily' not in SLOTS[slot]:
-            raise ValueError('只有合刊班次可传正刊停采范围')
+        if self.held_domains and 'daily' not in SLOTS[slot] and slot != '1700-news':
+            raise ValueError('只有合刊与盘中班次可传停采范围')
         if first_daily and (daily_cutoff or handoff):
             raise ValueError('已有截点或交接，不能另开首采')
 
@@ -346,6 +347,7 @@ class Shift:
 
     def intraday(self):
         from intraday_packet import load as load_export, write as write_export
+        self.held_domains = intraday_holds(self.base, self.held_domains)
         if not (self.data / 'issues' / f'{self.day}.json').is_file():
             raise ValueError('当日晨报尚未入刊，盘中暂缓，交给补查核实')
         path = self.base / 'intraday' / 'scan.json'
@@ -356,7 +358,8 @@ class Shift:
             interrupted = '从已存组恢复'
         else:
             try:
-                self.run('intraday.py', '--as-of', self.at.isoformat(), '--export-review', path)
+                holds = [part for host in self.held_domains for part in ('--hold-domain', host)]
+                self.run('intraday.py', '--as-of', self.at.isoformat(), *holds, '--export-review', path)
             except (RuntimeError, subprocess.TimeoutExpired) as exc:
                 if not path.is_file():
                     raise
@@ -364,6 +367,11 @@ class Shift:
         export = load_export(path)
         if export['asOf'] != self.at.isoformat():
             raise ValueError('盘中导出不是本日 17 点批次')
+        for row in export['candidates']:
+            for url in (row.get('url'), row.get('clockUrl')):
+                if url and (held_source(url) or matching_domain(
+                        (urlsplit(url).hostname or '').rstrip('.'), self.held_domains)):
+                    raise ValueError('已存盘中批次涉及停采范围，暂停派工，不重采')
         n = len(export['candidates'])
         coverage = export.get('coverage', {})
         if (interrupted or coverage) and not coverage.get('ok'):
@@ -381,7 +389,7 @@ class Shift:
             raise ValueError('盘中短名单批次不符')
         return assignment('review' if n else 'pending' if incomplete else 'empty', note,
                           ['intraday/scan.brief.txt'] if n else [], candidates=n, batch=export['batch'],
-                          coverage=coverage, interrupted=interrupted)
+                          coverage=coverage, interrupted=interrupted, holdDomains=self.held_domains)
 
     def inspect(self, name):
         try:

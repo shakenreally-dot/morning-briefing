@@ -9,12 +9,13 @@ from pathlib import Path
 import re
 
 from daily_pipeline import (
-    CONFIG_PATH, PUBLIC_DATA, SHANGHAI, _build_base_story, call_llm_json,
+    APP_ROOT, CONFIG_PATH, PUBLIC_DATA, SHANGHAI, _build_base_story, call_llm_json,
     detect_llm_config, fetch_article_detail, fetch_source, load_dotenv, parse_datetime,
 )
 from event_editor import match_story, merge_stories
 from news_desk import confirm_release_times, evidence_timeline, judgment
-from newsroom_network import held_source
+from newsroom_network import add_process_holds, held_source
+from newsroom_handoff import intraday_holds
 import intraday_packet
 
 
@@ -456,8 +457,8 @@ def original_item(item):
 def collect(first, end, seen, *, focus=None, checkpoint=None):
     catalogs = [s for s in read_json(CONFIG_PATH) if s.get("topic") != "研报" and not s.get("researchKind")]
     if any(s['id']=='xinhua' for s in catalogs):
-        catalogs += [dict(id='xinhua-fortune', section='fortune/index.htm', kind='xinhua-desk'),
-                     dict(id='xinhua-finance', section='finance/', kind='xinhua-desk')]
+        catalogs += [dict(id='xinhua-fortune', url='https://www.news.cn/fortune/index.htm', section='fortune/index.htm', kind='xinhua-desk'),
+                     dict(id='xinhua-finance', url='https://www.news.cn/finance/', section='finance/', kind='xinhua-desk')]
     coverage = dict(ok=[], failed={}, originals={}, held=[s['id'] for s in catalogs if held_source(s.get('url',''))],
                     withheldLinks=0, remaining=[])
     catalogs = [s for s in catalogs if s['id'] not in coverage['held']]
@@ -555,11 +556,13 @@ def review_evidence(candidates):
                  clockUrl=(item.get('timestampSource') or {}).get('url')) for i,item in enumerate(candidates)]
 
 
-def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=None, batch_id=None):
+def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=None, batch_id=None, hold_domains=()):
     day = now.date().isoformat()
     morning_path = PUBLIC_DATA / "issues" / (day + ".json")
     raw = read_json(morning_path)
     if not raw:
+        if export_path is not None or cloud_votes is not None:
+            raise ValueError(f"{day} 晨报尚未入刊，盘中未采集")
         print(f"{day} 晨报尚未入刊，日间巡查跳过")
         return
     edition = read_json(PUBLIC_DATA / "editorial" / (day + ".json"), raw)
@@ -598,6 +601,8 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
         candidates = [by_url[url] for url in expected if url in cloud_votes]
     elif export_path is not None:
         def save_group(rows, coverage):
+            if hold_domains:
+                coverage = dict(coverage, holdDomains=list(hold_domains))
             intraday_packet.write(export_path, now, known_records, review_evidence(rows),
                                   SYSTEM, REVIEW_SYSTEM, coverage=coverage)
         candidates = collect(first, end, known_urls | checked, checkpoint=save_group)
@@ -679,6 +684,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hold-domain", action="append", default=[], help="沿用盘中停采域名，可重复")
     parser.add_argument("--as-of", help="ISO timestamp with time zone, for a delayed cloud trigger")
     parser.add_argument("--cache", type=Path, default=Path("logs/intraday-seen.json"))
     parser.add_argument("--from-export", type=Path, help="复查原导出中的选稿与时间依据，须提供同批 --review")
@@ -700,5 +706,13 @@ if __name__ == "__main__":
         if datetime.fromisoformat(packet["asOf"].replace("Z", "+00:00")) != moment:
             parser.error("云端复核稿与本次巡查时点不一致")
         votes = packet["votes"]
-    scan(moment.astimezone(SHANGHAI), args.cache, export_path=args.export_review, cloud_votes=votes,
+    base = APP_ROOT/'logs/newsroom'/moment.astimezone(SHANGHAI).date().isoformat()
+    if args.from_export:
+        previous = intraday_packet.load(args.from_export)
+        if previous['batch'] != packet.get('batch') or previous['asOf'] != moment.astimezone(SHANGHAI).isoformat():
+            parser.error('盘中复核稿与原导出批次或时点不同')
+        args.hold_domain.extend(previous.get('coverage', {}).get('holdDomains', []))
+    holds = intraday_holds(base, args.hold_domain)
+    add_process_holds(holds)
+    scan(moment.astimezone(SHANGHAI), args.cache, export_path=args.export_review, cloud_votes=votes, hold_domains=holds,
          from_export=args.from_export,batch_id=packet.get('batch') if args.from_export else None)

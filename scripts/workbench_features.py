@@ -331,6 +331,13 @@ class AihotCache:
                 self.messages.append(f"AIHOT {'资源' if required else '条目详情'}已限制（{code}）")
                 return None
             self.messages.append(f"AIHOT 暂时未能更新（HTTP {code}）")
+        except PermissionError:
+            # A held redirect must not silently fall back to an older cached response.
+            self.entries[route] = {"restricted": True, "verified": self.now, "checkAfter": self.now + 60}
+            self.network_log.append(dict(route=path, error="PermissionError"))
+            if required:
+                self.unavailable.add(route)
+            return None
         except (URLError, OSError, ValueError) as error:
             reason = type(error).__name__
             if isinstance(error, URLError):

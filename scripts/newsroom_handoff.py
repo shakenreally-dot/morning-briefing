@@ -31,6 +31,21 @@ def holds_for(packet):
     return checked_holds([*packet.get('heldDomains', []), *(packet.get('readStops') or {})])
 
 
+def intraday_holds(base, extra=()):
+    """Keep intraday holds through a failed start or an explicitly authorized retry."""
+    daily = base/'daily'
+    # WSJ and the configured Dow Jones feeds remain paused for this desk,
+    # including in a new checkout with no private morning files.
+    hosts = ['wsj.com', *saved_holds(daily), *extra]
+    path = daily/'batch.json'
+    if path.exists():
+        batch = json.loads(path.read_bytes())
+        if not isinstance(batch,dict) or batch.get('date') != base.name:
+            raise ValueError('普通批停采范围与盘中日期不符')
+        hosts.extend(holds_for(batch))
+    return save_holds(base/'intraday', hosts)
+
+
 def paused(row, hosts):
     # An AIHOT link, a local copy and the direct link refer to the same held story.
     for key in ('url', 'detailUrl', 'sourcePage', 'originalUrl'):
