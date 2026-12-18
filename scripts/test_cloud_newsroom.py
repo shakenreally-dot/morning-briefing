@@ -36,11 +36,12 @@ class EditionTests(unittest.TestCase):
         illustrated = [s for s in issue['events'] if s.get('media') and s['editionReview']['score'] < 91]
 
         def ranked(count):
-            rows = illustrated[:count] + text[:10-count]
+            rows = illustrated[:count] + text[:1]
             return from_packet({**issue,'events':rows},{'review':{s['id']:s['editionReview'] for s in rows}})
 
         paper = ranked(3)
         self.assertEqual(paper['frontPageIds'][0],text[0]['id'])
+        self.assertEqual(len(paper['frontPageIds']),4)
         self.assertEqual(check_edition_payload(paper,articles,DATA.parent)['illustrated'],3)
         with self.assertRaisesRegex(ValueError,'封面不足'):
             check_edition_payload(ranked(2),articles,DATA.parent)
@@ -54,10 +55,15 @@ class EditionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'详情图'):
             check_edition_payload(self.issue,{**self.articles,sid:{**self.articles[sid],'primaryMedia':None}},DATA.parent)
 
-    def test_three_guides_or_nine_reports_cannot_ship(self):
+    def test_short_issue_still_requires_distinct_events_complete_readers_and_covers(self):
         for count in (3,9):
-            with self.assertRaisesRegex(ValueError,'至少'):
-                check_edition_payload({**self.issue,'frontPageIds':self.front[:count]},self.articles,DATA.parent)
+            issue = {**self.issue,'frontPageIds':self.front[:count]}
+            self.assertEqual(check_edition_payload(issue,self.articles,DATA.parent)['full'],count)
+        for ids in ([],self.front[:3]+self.front[:1]):
+            with self.assertRaises(ValueError):
+                check_edition_payload({**self.issue,'frontPageIds':ids},self.articles,DATA.parent)
+        with self.assertRaisesRegex(ValueError,'封面不足'):
+            check_edition_payload({**self.issue,'frontPageIds':self.front[:2]},self.articles,DATA.parent)
         sid = self.front[0]
         lead = next(r for r in self.issue['events'] if r['id']==sid)
         for changes in ({'sourceLinkOnly': True},{'bodyBlocks':[]},{'rightsReviewed':False}):
