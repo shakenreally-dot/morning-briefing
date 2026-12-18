@@ -264,7 +264,7 @@ class Shift:
                 try:
                     self.run(*args,*extra)
                 except RuntimeError as error:
-                    # Both passes can save valid packets with fewer than ten stories.
+                    # An empty pass can still leave a packet for gap review.
                     if '候选不足或 AIHOT 日报未就绪' not in str(error):
                         raise
             batch = load(folder / 'batch.json')

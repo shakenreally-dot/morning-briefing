@@ -10,7 +10,7 @@ from daily_reading import good_url, valid_article
 from news_photos import source_photo
 from workbench_features import url_key
 
-MIN_STORIES = 10
+MIN_STORIES = 1  # Reject an empty issue. Distinct, verified covers are checked separately.
 MIN_COVERS = 3
 
 

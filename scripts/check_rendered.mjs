@@ -21,7 +21,8 @@ const cards = desk('feature-cards');
 const {sync} = cards;
 assert.equal(sync.ranked.length,10,'快照不是完整十榜');
 assert.ok(sync.selected.length,'缺少精选时间轴');
-assert.ok(edition.frontPageIds.length>=10,'本期晨报不足十个入口');
+assert.ok(edition.frontPageIds.length>0,'本期晨报没有入口');
+assert.equal(new Set(edition.frontPageIds).size,edition.frontPageIds.length,'本期晨报入口重复');
 const index = new Map(cards.events.map(x=>[x.id,x]));
 const article = id => desk('feature-details/' + id);
 const brokerDates = readdirSync(join(directory,'workbench/brokers'))

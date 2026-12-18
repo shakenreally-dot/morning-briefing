@@ -163,7 +163,7 @@ class ShiftTests(TestCase):
         self.run.assert_not_called()
 
     def test_extension_tracks_illustrated_stories_and_keeps_a_short_recovery_packet(self):
-        for first, photos, after, expected in [(10,3,15,'review'),(16,9,18,'review'),(7,5,9,'pending')]:
+        for first, photos, after, expected in [(10,3,15,'review'),(16,9,18,'review'),(7,5,9,'review'),(1,1,2,'pending')]:
             shift = self.make()
             folder = shift.base/'daily'
             def write(*args):
@@ -175,8 +175,6 @@ class ShiftTests(TestCase):
                 atomic_json(folder/'batch.json',dict(mode='daily',date=shift.day,cutoff=self.now.isoformat(),
                             sources=[source],candidates=candidates,unread=3))
                 (folder/'brief.txt').write_text('续采' if extended else '首批')
-                if count<10:
-                    raise RuntimeError('候选不足或 AIHOT 日报未就绪')
             self.run.reset_mock()
             self.run.side_effect = write
             task = shift.daily()
