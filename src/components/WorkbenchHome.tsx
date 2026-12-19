@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Flame, RefreshCw, Search, X } from 'lucide-react';
+import { SelectedTimeline, type SelectedIndex } from './SelectedTimeline';
 import { WorkbenchWordmark } from './WorkbenchWordmark';
 import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
 import type {
@@ -30,6 +31,7 @@ export interface FeaturedFilters {
 }
 
 interface WorkbenchHomeProps {
+  selectedIndex?: SelectedIndex | null;
   data: WorkbenchFeaturesData | null;
   eventIndex?: WorkbenchEventIndex | null;
   loading: boolean;
@@ -225,6 +227,7 @@ function collectHotRanking(data: WorkbenchFeaturesData | null): WorkbenchFeature
 }
 
 export function WorkbenchHome({
+  selectedIndex,
   data,
   eventIndex,
   loading,
@@ -250,7 +253,7 @@ export function WorkbenchHome({
   const syncDay = extractBeijingDay(checkedAt);
   const syncClock = formatBeijingClock(checkedAt);
   const syncLabel = syncDay && syncClock
-    ? '热榜与精选时间轴同步于北京时间 ' + syncDay + ' ' + syncClock
+    ? (selectedIndex ? '热榜同步于北京时间 ' : '热榜与精选时间轴同步于北京时间 ') + syncDay + ' ' + syncClock
     : '';
 
   // Combined deduplicated pool used when searching so separated hot events are searchable without duplicates.
@@ -409,7 +412,7 @@ export function WorkbenchHome({
         )}
 
         {data?.aihotStatus === 'unavailable' && (
-          <p className="wb-feed-status" role="status">AIHOT 精选暂不可用。</p>
+          <p className="wb-feed-status" role="status">{selectedIndex ? '本站全文与热榜暂不可用。' : 'AIHOT 精选暂不可用。'}</p>
         )}
 
         {!hasFilter && hotEvents.length > 0 && (
@@ -474,12 +477,17 @@ export function WorkbenchHome({
           </section>
         )}
 
-        <section aria-label="精选时间轴" className="wb-news-flow">
+        {selectedIndex && !filters.category && (
+          <SelectedTimeline index={selectedIndex} query={query}
+            events={data?.events ?? []} />
+        )}
+        <section aria-label={selectedIndex ? '本站全文与盘中' : '精选时间轴'} className="wb-news-flow">
+          {selectedIndex && <h2 className="wb-feed-day">本站全文与盘中</h2>}
           {loading && !data ? (
             <p role="status" className="wb-feed-status">正在载入精选…</p>
           ) : !data ? (
             <p role="status" className="wb-feed-status">
-              精选暂时无法载入。<button type="button" onClick={onRefresh}>重新载入</button>
+              {selectedIndex ? '本站全文暂时无法载入。' : '精选暂时无法载入。'}<button type="button" onClick={onRefresh}>重新载入</button>
             </p>
           ) : dayGroups.length === 0 ? (
             <p role="status" className="wb-feed-status">

@@ -76,7 +76,9 @@
 
 合刊和盘中首次预检会在当批材料目录写出 `proof.txt`。先核提示项，再对照原件复核标题、单位、时间和限定条件。新稿与补刊都只复核本次有变动的部分。表格、图中数字和换算参见[数字复核](NEWSROOM.md#数字复核)。稿件有改动，复跑预检。不得自动按提示改正文或判定合格。
 
-精选按[时间轴验收](NEWSROOM.md#精选与时间轴)运行 `python3 scripts/cloud_desk.py featured`。核本班 `featured-review.json`。读本批 `dispatchNumbers`、`detailGaps`、`pauseUntil` 和 `logs/featured/evidence.json`，按编号交冻结原件，缺稿仍派可审稿。无批号不派旧批。`reviewOnly` 只能补证。`timelineReady` 在缺榜时仅准逐项核准 `timelineNumbers`，按手册加 `--timeline-only`。整榜须十个主稿齐审，按 `featured --batch 批号` 指定实际 `--medium`、`--high` 通过序号，预检后同参加 `--apply`。完整批次全部暂缓用 `--hold-all`，无新增稿只用批号，不派工。回执分报未派原因、已派、回稿、待补、剔除、通过和实际上线，列榜单及时间轴各自时点。
+**官方精选来源卡单独同步。** 现有 feed 班次在探测后自动离线预检，查看 `desks.feed.counts.selectedIndex`，不写公开索引。主会话按[官方精选来源索引](NEWSROOM.md#官方精选来源索引)执行 `python3 scripts/selected_index.py`，附所有停采域。记录缺口，只在有变更时由主会话加 `--apply` 写入，走正常出刊验收。不等十榜或本站正文，不派 Astra、不译审、不写审批回执。核对官方 ID、时刻、先后顺序以及原站或无链接占位。缺页、暂停、受限和撤回按手册处理。上文及下文所述时间轴全文、审核和译审只指本站另制稿件。
+
+本站全文和热榜按[时间轴验收](NEWSROOM.md#精选与时间轴)运行 `python3 scripts/cloud_desk.py featured`。核本班 `featured-review.json`。读本批 `dispatchNumbers`、`detailGaps`、`pauseUntil` 和 `logs/featured/evidence.json`，按编号交冻结原件，缺稿仍派可审稿。无批号不派旧批。`reviewOnly` 只能补证。`timelineReady` 在缺榜时仅准逐项核准 `timelineNumbers`，按手册加 `--timeline-only`。整榜须十个主稿齐审，按 `featured --batch 批号` 指定实际 `--medium`、`--high` 通过序号，预检后同参加 `--apply`。完整批次全部暂缓用 `--hold-all`，无新增稿只用批号，不派工。回执分报未派原因、已派、回稿、待补、剔除、通过和实际上线，列榜单及时间轴各自时点。
 
 核对已上榜事件的独立进展和热度历史。详情超时按[手册](NEWSROOM.md#精选与时间轴)补当轮事件页，避免清空原有进展。原译漏一个列表小标题时，仅按 high 回稿在预检和写入时使用相同的 `--translate-label` 参数。
 

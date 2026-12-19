@@ -376,6 +376,31 @@ async function checkScreen(browser, mobile) {
       assert.equal(await hot.count(),10,'从热点返回后榜单丢失');
     }
     step = '精选时间轴';
+    const sourceIndex = desk('selected-index');
+    if (sourceIndex) {
+      const expectedRows = sourceIndex.items.flatMap(row=>{
+        const card = index.get('aihot-item-'+row.id);
+        if (card?.readerWithdrawn) return [];
+        const local = row.localVersion && card?.readerSourceVersion===row.localVersion &&
+          card.hasReaderFile && card.fullTextStatus==='complete' && card.format==='article' &&
+          card.origin==='aihot' && card.sourceUrl==='https://aihot.news/items/'+row.id;
+        const href = local ? '#feature/'+card.id : row.title ? 'https://aihot.news/items/'+row.id : null;
+        return [[row.id,row.timelineAt,href,local ? card.title : row.title || row.label || '']];
+      });
+      if (!expectedRows.some(row=>row[3])) expectedRows.length = 0;
+      const rows = page.locator('[data-selected-id]');
+      if (expectedRows.length) await rows.first().waitFor();
+      const actual = await rows.evaluateAll(items=>items.map(row=>[
+        row.dataset.selectedId,row.querySelector('time')?.dateTime,row.querySelector('a')?.getAttribute('href') || null,
+        row.querySelector('h3')?.innerText || '',
+      ]));
+      assert.equal(actual.length,expectedRows.length,'AIHOT 来源索引计数不符');
+      expectedRows.forEach(([id,at,href,title],i)=>{
+        assert.deepEqual(actual[i].slice(0,3),[id,at,href],'AIHOT 来源索引顺序、时间或入口不符');
+        assert.ok(title ? actual[i][3].startsWith(title) : !actual[i][3],'AIHOT 标题或占位不符');
+      });
+      metrics.sourceCards = expectedRows.length;
+    }
     const timeline = '.wb-news-flow a.wb-stretched-link';
     const selected = sync.selected.map(id=>index.get(id)).sort((a,b)=>{
       const diff = Math.floor(Date.parse(b.timelineAt)/60000)-Math.floor(Date.parse(a.timelineAt)/60000);

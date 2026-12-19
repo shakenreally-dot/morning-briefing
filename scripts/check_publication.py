@@ -238,6 +238,10 @@ def verify_workbench_archive() -> None:
         raise PublicationError("工作台没有正式刊期")
     workbench = ARCHIVE / "workbench"
     verify_market_research(workbench / "research")
+    selected = workbench/'selected-index.json'
+    if selected.is_file():
+        from selected_index import validate_index
+        validate_index(json.loads(selected.read_bytes()))
     from workbench_features import morning_dates
     from broker_mornings import BROKERS, existing_rows
     morning_index = workbench / "market-dates.json"
@@ -514,6 +518,8 @@ def verify_front_files(site: str, day: str, verified=None) -> None:
     if not sync:
         return
     required = {desk/'feature-feed.json',desk/'feature-cards.json',desk/'event-index.json'}
+    if (desk/'selected-index.json').is_file():
+        required.add(desk/'selected-index.json')
     from story_readers import check_stories
     required.update(check_stories(desk, day))
     articles = {*sync['selected'],*sync['primary'].values()}
