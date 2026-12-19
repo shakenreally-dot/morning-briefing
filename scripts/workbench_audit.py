@@ -177,7 +177,7 @@ def audit(data,work,now,slot=None,*,close=False):
             facts,problems = fn()
         except EXCEPTIONS as exc:
             facts,problems = {},[f'{type(exc).__name__} 检查{LABEL[key]}原件和归档']
-        if task.get('action')=='failed':
+        if task.get('action')=='failed' and facts.get('fetchStarted') is not False:
             problems.append('当班采集错误，核对派工单原话及暂停范围')
         if problems:
             queue[key] = list(dict.fromkeys(problems))
@@ -251,8 +251,15 @@ def audit(data,work,now,slot=None,*,close=False):
         problems = []
         if not task and not rows:
             problems.append('查 17 点班覆盖和原件，不能凭空白认定无新增')
-        if task and (not coverage.get('ok') or task['action']=='pending'
-                     or any(coverage.get(k) for k in ('failed','remaining','originals','withheldLinks','held'))):
+        # Match the recorded preflight failure, never infer it from today's files.
+        if (task.get('action')=='failed' and not brief
+                and task.get('note')=='ValueError 当日晨报尚未入刊，盘中暂缓，交给补查核实'):
+            return dict(published=len(rows),candidates=None,blockedBy='missing_issue',
+                        fetchStarted=False),['缺正刊，取件前暂缓，候选数未核']
+        if task and not coverage.get('ok'):
+            problems.append('盘中覆盖未核，核对派工单和取件阶段')
+        elif task and (task['action']=='pending'
+                       or any(coverage.get(k) for k in ('failed','remaining','originals','withheldLinks','held'))):
             problems.append('盘中部分覆盖，区分受限、失败和未读')
         if task and brief.get('candidates') and not rows:
             problems.append('有候选无入刊，按编号核两轮回稿与未采用依据')
