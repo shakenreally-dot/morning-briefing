@@ -3,10 +3,10 @@ from datetime import datetime, timedelta
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest import TestCase
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from desk_brief import account_for_candidates, published_progress
-from newsroom_shift import Shift, assignment
+from newsroom_shift import SLOTS, Shift, assignment
 from workbench_audit import (assess_chart, audit, current_packet, digest, editorial_gaps,
                              edition_facts, BEIJING, DATA, persist)
 from workbench_features import atomic_json, read_json
@@ -89,3 +89,47 @@ class QualityAudit(TestCase):
         (shift.out/'desk.txt').write_text('替换')
         with self.assertRaises(ValueError):
             current_packet(shift.out,'1200',self.now)
+
+    def intraday_audit(self, slot, desks, close=True):
+        now = self.now.replace(hour=17,minute=53)
+        packet = dict(started=now.isoformat(),desks=desks)
+        with patch('workbench_audit.current_packet',return_value=packet):
+            return audit(self.root/'data',self.work,now,slot,close=close)
+
+    def test_missing_issue_is_blocked_before_fetch_even_with_saved_updates(self):
+        run = Mock()
+        shift = Shift('1700-news',self.now.replace(hour=17),work=self.work,data=self.root/'data',run=run)
+        task = shift.inspect('intraday')
+        run.assert_not_called()
+        self.assertEqual(task['action'],'failed')
+        updates = self.root/'data/updates/2026-12-17.json'
+        for close in (False,True):
+            if close:
+                atomic_json(updates,dict(events=[dict(id='saved')]))
+                before = updates.read_bytes()
+            result = self.intraday_audit('1700-news',dict(intraday=task),close)
+            self.assertEqual(result['followup']['intraday'],['缺正刊，取件前暂缓，候选数未核'])
+            self.assertEqual(result['sections']['intraday'],dict(state='待核',candidates=None,
+                             published=int(close),blockedBy='missing_issue',fetchStarted=False))
+            if close:
+                self.assertEqual(updates.read_bytes(),before)
+
+    def test_failed_scan_and_partial_scan_are_distinct(self):
+        task = assignment('failed','RuntimeError 取件中断')
+        failed = self.intraday_audit('1700-news',dict(intraday=task))
+        self.assertNotIn('blockedBy',failed['sections']['intraday'])
+        self.assertNotIn('部分覆盖',str(failed['followup']['intraday']))
+        task = assignment('pending','',candidates=0,coverage=dict(ok=['a'],held=['b']))
+        partial = self.intraday_audit('1700-news',dict(intraday=task))
+        self.assertIn('部分覆盖',str(partial['followup']['intraday']))
+        self.assertEqual(partial['sections']['intraday']['candidates'],0)
+
+    def test_late_audit_does_not_assume_an_intraday_scan(self):
+        self.assertNotIn('intraday',SLOTS['1753'])
+        desks = {key:assignment('unchanged','') for key in SLOTS['1753']}
+        result = self.intraday_audit('1753',desks)
+        self.assertEqual(result['sections']['intraday'],dict(state='待核',published=0,candidates=None))
+        self.assertIn('不能凭空白认定无新增',str(result['followup']['intraday']))
+        atomic_json(self.root/'data/updates/2026-12-17.json',dict(events=[dict(id='saved')]))
+        self.assertEqual(self.intraday_audit('1753',desks)['sections']['intraday'],
+                         dict(state='仅档案',published=1,candidates=None))
