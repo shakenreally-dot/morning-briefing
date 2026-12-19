@@ -728,24 +728,61 @@ def supplement(*, pages=None, apply=False, limit=5):
     return {'approved':list(approved),'pending':pending,'applied':bool(approved and apply)}
 
 
-def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, extras=None):
-    publisher_reads = ArticleReads()
-    index = {r['id']:r for r in snapshot['events']}
-    ranked = [key for key in snapshot['sync']['ranked'] if key in index]
-    reports = {r['articleId']:r for key in ranked
-               for r in aihot_reports(index[key]['storyDetail'])}
+class RankAlternates:
+    """Only targets skipped because another report provisionally covered their ranks."""
+    def __init__(self, cache, pages):
+        self.cache, self.pages = cache, pages
+        self.index, self.reports, self.skipped = {}, {}, {}
+        self.remaining = 0
+        self.empty_page = False
+
+    def recover(self, snapshot, archive, found, pending, preferred, media, blocked, lost):
+        # Keep the original round-robin order. Never reset the budget, replay
+        # a failure, contact a publisher or download more images in this pass.
+        for key,(url,parents) in self.skipped.items():
+            if not lost:
+                break
+            if parents.isdisjoint(lost):
+                continue
+            extra, waiting = readers(self.cache,snapshot,[(key,url)],set(),self.remaining,
+                                     archive,pages=self.pages,backup=self)
+            pending.extend(waiting)
+            if not extra:
+                continue
+            found.extend(extra)
+            restore_publisher(archive[key])
+            urls = {p.get('imageUrl') or p.get('url') or p.get('src') for p in photos(archive[key])}
+            if not urls.intersection(media):
+                media.update(localize([archive[key]],DATA.parent,cache_only=True))
+            if urls.intersection(media):
+                blocked.add(key)
+                continue
+            available = {k:v for k,v in archive.items() if k not in blocked}
+            lost.difference_update(choose_primaries(snapshot,available,preferred))
+
+
+def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, extras=None,
+            alternates=None, backup=None):
+    publisher_reads = ArticleReads() if backup is None else None
+    if backup is None:
+        index = {r['id']:r for r in snapshot['events']}
+        ranked = [key for key in snapshot['sync']['ranked'] if key in index]
+        reports = {}
+    else:
+        index, reports, ranked = backup.index, backup.reports, []
     parents = {}
     covered = set()
     for parent in ranked:
         for report in aihot_reports(index[parent]['storyDetail']):
             rid = report['articleId']
+            reports[rid] = report
             parents.setdefault(rid,set()).add(parent)
             if (rid not in changed and ready(report,archive.get(rid,{}))
                     and (rid not in index or ready(index[rid],archive.get(rid,{})))):
                 covered.add(parent)
     selected = set(snapshot['sync'].get('selected',[]))
     primed = vars(cache).get('primed_items',{}) if cache else {}
-    found, pending, attempts = [], [], len(primed)
+    found, pending, attempts = [], [], len(primed) if backup is None else 0
     empty_page = any('AIHOT returned no public item detail' in cache.entries.get(k,{}).get('lastError','')
                      for k in primed)
     extras = extras or {}
@@ -758,6 +795,8 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
         page = pages / (item_id(url)+'.html') if pages else None
         provided = page is not None and page.is_file()
         if optional and not provided and (empty_page or attempts >= limit):
+            if alternates is not None and key not in selected:
+                alternates.skipped[key] = url,parents[key]
             continue
         if not optional and key in extras and key in parents and parents[key].issubset(covered):
             # Optional reading is last, within the existing total request budget.
@@ -767,7 +806,10 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
         if not provided and key not in changed and not optional:
             if ready(record, prior):
                 continue
-            if key not in selected and key in parents and parents[key].issubset(covered):
+            if (backup is None and key not in selected and key in parents
+                    and parents[key].issubset(covered)):
+                if alternates is not None:
+                    alternates.skipped[key] = url,parents[key]
                 continue
         if prior.get('readerWithdrawn'):
             continue
@@ -778,6 +820,19 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
             continue
         route = '/items/' + item_id(url)
         state = cache.entries.get(route, {})
+        if backup is not None:
+            if state.get('gone') or state.get('restricted'):
+                pending.append([key,url,'已撤下或限制访问'])
+                continue
+            if any(held_source(link or '') for link in (url,record.get('originalUrl'),reports[key].get('originalUrl'))):
+                pending.append([key,url,'候补来源停采，本轮不取件'])
+                continue
+            if any(row.get('sourceLinkOnly') or row.get('readerWithdrawn') for row in (record,reports[key],prior)):
+                pending.append([key,url,'候补来源或许可待核对'])
+                continue
+            if backup.empty_page:
+                pending.append([key,url,'请核对公开文章页'])
+                continue
         detail = reusable_detail(state,record,cache.now)
         paused = cache.state.get('pauseUntil', 0) > cache.now
         if (not provided and not detail and route not in primed
@@ -825,6 +880,12 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
             continue
         if not detail or state.get('failures') or detail.get('detailUrl') != url:
             detail = {}
+        if backup is not None and (detail.get('rightsReviewed') is False or detail.get('sourceLinkOnly')
+                or detail.get('readerWithdrawn') or held_source(detail.get('originalUrl') or '')
+                or detail.get('licenseName')!='AIHOT 站内正文授权'
+                or detail.get('licenseEvidenceUrl')!=url or not detail.get('licenseEvidenceLocator')):
+            pending.append([key,url,'候补来源或许可待核对' if detail else '详情待复查'])
+            continue
         if held_media(detail):
             pending.append([key,url,'受限媒体，本轮不取件'])
             continue
@@ -835,7 +896,7 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
             pending.append([key,url,'译文需复核，'+str(exc)[:70]])
             continue
         if not body.get('bodyBlocks') or body.get('bodyLanguage') not in ('zh','zh-CN'):
-            if not optional:
+            if not optional and backup is None:
                 body = publisher_copy(record, read=publisher_reads.read) or body
         if not body:
             pending.append([key,url,'请核对公开文章页' if empty_page else '详情待复查'])
@@ -853,7 +914,11 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
             reason = '译稿待核对' if body.get('bodyBlocks') else '沿发布方补采正文'
             pending.append([key, url, reason])
             continue
-        body = bind_ithome_author(body, record, publisher_reads.read)
+        if backup is None:
+            body = bind_ithome_author(body, record, publisher_reads.read)
+        elif held_source(original) or body.get('sourceLinkOnly') or body.get('rightsReviewed') is False:
+            pending.append([key,url,'候补来源或许可待核对'])
+            continue
         body.update(fullTextStatus='complete', rightsReviewed=True)
         entry = {'id':key,'sourceUrl':url,'title':record.get('title') or body['aihotPage']['title'],
                  'publishedAt':record.get('publishedAt') or (body.get('aihotPage') or {}).get('publishedAt'),**body}
@@ -865,10 +930,16 @@ def readers(cache, snapshot, targets, changed, limit, archive, *, pages=None, ex
         if record.get('readerSourceVersion'):
             entry['readerSourceVersion'] = record['readerSourceVersion']
         archive[key] = entry
+    if alternates is not None:
+        alternates.index, alternates.reports = index, reports
+    batch = alternates or backup
+    if batch is not None:
+        batch.remaining = limit - attempts
+        batch.empty_page |= empty_page
     return found, pending
 
 
-def complete_selection(snapshot, previous, archive, original, found, *, now, apply, pending=(), gaps=None):
+def complete_selection(snapshot, previous, archive, original, found, *, now, apply, pending=(), gaps=None, alternates=None):
     """Keep ten complete ranked stories, and publish only verified timeline items.
 
     An unrelated inaccessible post must never suppress a new ranking. Conversely
@@ -880,7 +951,7 @@ def complete_selection(snapshot, previous, archive, original, found, *, now, app
     wanted = [k for k in sync['selected'] if not index[k].get('readerWithdrawn')]
     preferred = {k:rid for k,rid in (previous.get('sync') or {}).get('primary',{}).items()
                  if k in index and old.get(k,{}).get('readerSourceVersion')==index[k].get('readerSourceVersion')}
-    choose_primaries(snapshot, archive, preferred)
+    provisional = choose_primaries(snapshot, archive, preferred)
     candidates = (set(found) | set(sync['primary'].values()) |
                   {k for k in wanted if ready(index[k],archive.get(k,{}))})
     for k in candidates:
@@ -894,6 +965,10 @@ def complete_selection(snapshot, previous, archive, original, found, *, now, app
                                             for p in photos(archive[k]))}
     available = {k:v for k,v in archive.items() if k not in blocked}
     choose_primaries(snapshot, available, preferred)
+    lost = provisional.keys() - sync['primary'].keys()
+    if lost and alternates is not None:
+        alternates.recover(snapshot,archive,found,pending,preferred,media,blocked,lost)
+        available = {k:v for k,v in archive.items() if k not in blocked}
     incomplete = [k for k in sync['ranked'] if k not in sync['primary']]
     sync['selected'] = [k for k in wanted if ready(index[k],available.get(k,{}))]
     held = set(wanted) - set(sync['selected'])
@@ -1076,10 +1151,12 @@ def sync(*, apply=False, limit=45, cache_file=CACHE, pages=None, independent=Fal
         archive = dict(original)
         gaps = development_gaps(snapshot,archive)
         extras = dict(list(due_developments(gaps,previous,now,pages))[:5])
-        found, pending = readers(cache, snapshot, targets, changed, limit, archive, pages=pages, extras=extras)
+        alternates = RankAlternates(cache,pages)
+        found, pending = readers(cache, snapshot, targets, changed, limit, archive, pages=pages,
+                                 extras=extras,alternates=alternates)
         selection = snapshot['sync']
         incomplete, failures, held, media, blocked = complete_selection(
-            snapshot,previous,archive,original,found,now=now,apply=False,pending=pending,gaps=gaps)
+            snapshot,previous,archive,original,found,now=now,apply=False,pending=pending,gaps=gaps,alternates=alternates)
         queue = repair_queue(snapshot,pending,incomplete,held)
         snapshot = with_intraday(DATA, snapshot)
     except (ValueError, OSError, KeyError, TypeError) as exc:

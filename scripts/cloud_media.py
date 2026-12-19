@@ -65,7 +65,7 @@ def store_bytes(path: Path, data: bytes):
     staged.replace(path)
 
 
-def payload(url, *, trusted=False):
+def payload(url, *, trusted=False, cache_only=False):
     target = urlsplit(url)
     if held_source(url):
         raise ValueError('受限媒体，本轮不取件')
@@ -75,7 +75,12 @@ def payload(url, *, trusted=False):
     if not trusted and target.hostname not in IMAGE_HOSTS:
         raise ValueError('新图床，等待编辑核对')
     cache = PICTURES/sha256(url.encode()).hexdigest()
-    raw = cache.read_bytes() if cache.is_file() else fetch(url)
+    if cache.is_file():
+        raw = cache.read_bytes()
+    elif cache_only:
+        raise ValueError('候补原图尚未缓存，等待核对')
+    else:
+        raw = fetch(url)
     kind = image_type(raw)
     if len(raw) < 1024:
         raise ValueError('图像过小，排除占位图')
@@ -148,7 +153,7 @@ def archived_picture(photo, url, origin, public=None):
     return data,src
 
 
-def localize(records, public, *, apply=False):
+def localize(records, public, *, apply=False, cache_only=False):
     refs = {}
     failed = {}
     for record in records:
@@ -163,7 +168,7 @@ def localize(records, public, *, apply=False):
     def store(url):
         try:
             paired = all(publisher_image(r,p,url) for r,p in refs[url]) if urlsplit(url).hostname not in IMAGE_HOSTS else False
-            raw, local = payload(url, trusted=paired)
+            raw, local = payload(url, trusted=paired, cache_only=cache_only)
             if apply and (not (public/local).is_file() or (public/local).read_bytes() != raw):
                 store_bytes(public/local,raw)
             return url,local,None
