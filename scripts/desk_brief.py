@@ -8,7 +8,7 @@ import json
 import re
 import unicodedata
 
-from edition_quality import MIN_STORIES, MIN_COVERS, digest
+from edition_quality import MIN_STORIES, COVER_TARGET, digest
 
 # Match the illustrated hand-edited editions. These are review goals, never
 # permission to lower a verification standard or to hold a ready edition.
@@ -140,9 +140,9 @@ def brief(packet, lines, start=0, failed_start=0):
     if packet.get('mode') == 'daily' and not packet.get('fromFeatured') and not packet.get('fromDaily'):
         if not daily.get('generatedAt'):
             out.append('当日 AIHOT 日报未核实，暂缓合刊。')
-        if total < MIN_STORIES or photo_options(rows) < MIN_COVERS:
-            out.append('先核实独立事件与可用题图。' +
-                       ('不足时按清点结果用 --next 续采未读来源。' if packet['unread'] else '不足时另补已核实来源。'))
+        if total < MIN_STORIES or photo_options(rows) < COVER_TARGET:
+            out.append('有合格版先发，题图差额留给补查。' +
+                       ('无合格稿时按清点结果用 --next 续采未读来源。' if packet['unread'] else '无合格稿时另补已核实来源。'))
     for reason, a, b in compare(rows, start):
         out.append(f'{reason} · {a} / {b}')
     if packet.get('dailyIndex') is not None:

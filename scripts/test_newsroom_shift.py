@@ -313,7 +313,7 @@ class ShiftTests(TestCase):
         self.run.assert_not_called()
 
     def test_extension_tracks_illustrated_stories_and_keeps_a_short_recovery_packet(self):
-        for first, photos, after, expected in [(10,3,15,'review'),(16,9,18,'review'),(7,5,9,'review'),(1,1,2,'pending')]:
+        for first, photos, after, expected in [(10,3,15,'review'),(16,9,18,'review'),(7,5,9,'review'),(1,0,1,'review'),(0,0,0,'pending')]:
             shift = self.make()
             folder = shift.base/'daily'
             def write(*args):
@@ -333,6 +333,20 @@ class ShiftTests(TestCase):
             self.assertEqual(task['counts']['distinctTexts'],after)
             self.assertEqual(self.run.call_count,2)
             self.assertEqual(self.run.call_args.args[-3:],('--extend','--limit','96'))
+
+    def test_ready_review_precedes_optional_extension(self):
+        shift = self.make('1247')
+        folder = shift.base/'daily'
+        atomic_json(folder/'batch.json',dict(mode='daily',date=shift.day,
+                    cutoff=self.now.replace(hour=10).isoformat(),unread=4,failed=[],
+                    sources=[dict(id='aihot-daily',generatedAt='2026-12-15T00:08:00Z')],
+                    candidates=[dict(id='b'*16,pictures=0)]))
+        (folder/'brief.txt').write_text('首批')
+        atomic_json(folder/'review.json',{'stories':[{'id':'b'*16}]})
+        job = shift.daily()
+        self.assertEqual(job['action'],'review')
+        self.assertFalse(job['counts']['extended'])
+        self.run.assert_not_called()
 
     def test_no_replacement_if_only_original_survived(self):
         shift = self.make()

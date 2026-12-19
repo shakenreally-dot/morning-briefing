@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 from desk_brief import (TARGET_STORIES, TARGET_ILLUSTRATED, distinct, next_limit, photo_options,
                         published_progress, reconcile)
-from edition_quality import MIN_COVERS, MIN_STORIES, check_edition_payload, check_release, digest
+from edition_quality import MIN_STORIES, check_edition_payload, check_release, digest
 from newsroom_network import add_process_holds, checked_holds, held_source, matching_domain
 from newsroom_handoff import day_holds, holds_for, intraday_holds, save_holds, verify
 from review_media import private_text
@@ -356,7 +356,7 @@ class Shift:
                            for r in batch.get('dailyIndex',[]))
         limit = state['nextLimit'] if resume else next_limit(batch)
         interrupted = ''
-        if (limit and ((resume and not state['counts']['未判']) or total < TARGET_STORIES
+        if (limit and not (folder/'review.json').exists() and ((resume and not state['counts']['未判']) or total < TARGET_STORIES
                        or photo_options(batch['candidates']) < TARGET_ILLUSTRATED or missing_main)):
             try:
                 batch, (total, pics) = inspect('--extend', '--limit', str(limit))
@@ -367,11 +367,11 @@ class Shift:
                     raise
                 interrupted = plain(str(error))[:180]
         private_text(self.out / 'news.txt', '\n\n'.join(sections))
-        short = total < MIN_STORIES or photo_options(batch['candidates']) < MIN_COVERS
+        short = total < MIN_STORIES
         daily = next(s for s in batch['sources'] if s['id']=='aihot-daily')
         via = daily.get('retrievedVia','official-daily-api')
         note = '素材不足，查同题来源或补采' if short else '按事件初筛，正文去重数不等于独立事件数'
-        note += '。先看全批 open-review.json。按编号核分栏和有图未判。够首发可先刊，交班前按已刊结果再清点'
+        note += '。合格版先刊，不等题图和普通批清零。按 open-review.json 交接未判、未读和待补编号'
         if resume:
             note += '。已接回早班原批，保留原审稿记录，仅核未决与新增'
         elif self.daily_cutoff:
