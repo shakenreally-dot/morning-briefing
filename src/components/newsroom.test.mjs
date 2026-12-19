@@ -94,6 +94,21 @@ test('the text-only speed read follows the issue order, including separate suppl
     const { BriefingMasthead } = await server.ssrLoadModule('/src/components/BriefingMasthead.tsx');
     const { editionLineup } = await server.ssrLoadModule('/src/utils/edition.ts');
     const { briefingStoryEntryHref } = await server.ssrLoadModule('/src/utils/reading.ts');
+    const { DailyBriefingPaper } = await server.ssrLoadModule('/src/components/DailyBriefingPaper.tsx');
+    const day = '2026-12-17';
+    const archive = JSON.parse(readFileSync('public/data/editorial/' + day + '.json','utf8'));
+    const lead = archive.events.find(row => !row.media && row.useEditionReader);
+    const issue = {...archive, events:[lead], storyCount:1, frontPageIds:[lead.id]};
+    const lineup = editionLineup(issue);
+    const props = {issue, issues:[issue], lineup, readIds:new Set(), skippedIds:new Set(), getSources:()=>[]};
+    const paper = renderToStaticMarkup(createElement(DailyBriefingPaper,props));
+    const contents = renderToStaticMarkup(createElement(BriefingMasthead,{
+      ...props, activeView:'paper', readCount:0, savedCount:0, stories:lineup.all, contentsOpen:true,
+    }));
+    for (const markup of [paper,contents]) {
+      assert.deepEqual([...markup.matchAll(/href="(#story\/[^"]+)"/g)].map(m=>m[1]),['#story/'+day+'/'+lead.id]);
+      assert.doesNotMatch(markup,/<img |<figure/);
+    }
     for (const day of ['2026-12-15','2026-12-09']) {
       const issue = JSON.parse(readFileSync('public/data/editorial/' + day + '.json','utf8'));
       const { front, supplements, all } = editionLineup(issue);
