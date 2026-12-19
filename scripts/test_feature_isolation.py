@@ -260,3 +260,129 @@ class IsolatedFeatures(TestCase):
         with self.assertRaises(ValueError):
             cf.release(receipt['batch'])
         self.assertTrue(cf.release(receipt['batch'],high=[1,2])['complete'])
+
+    def alternate(self, *, limit=4, good=False, held=False, restricted=False, pause=False,
+                  second_image=None, refusal=False, third=False, denied=False, cached=False):
+        """Two timeline items plus one primary, then at most one alternative."""
+        from hashlib import sha256
+        self.failures = {}
+        self.archive['aihot-item-event1']['originalUrl'] = 'https://example.org/earlier'
+        picture = 'https://www.news.cn/unit-test-one.png'
+        folder = self.root/'pictures'
+        folder.mkdir()
+        raw = b'\x89PNG\r\n\x1a\n' + b'0'*1024 + b'IEND'
+        (folder/sha256(picture.encode()).hexdigest()).write_bytes(raw if good else b'bad')
+        if cached:
+            (folder/sha256(second_image.encode()).hexdigest()).write_bytes(raw)
+        alt = '/items/backup'
+        if restricted:
+            self.cache.entries[alt] = dict(restricted=True,verified=self.cache.now)
+        if refusal:
+            self.failures[alt] = 429
+        def source(request,timeout):
+            response = self.open(request,timeout)
+            if request.full_url==AIHOT+'/api/v1/stories/event1':
+                data = json.loads(response.getvalue())
+                item = self.item('backup')
+                if held:
+                    item['links']['original'] = 'https://x.com/held'
+                data['story']['reports'].append(item)
+                if third:
+                    data['story']['reports'].append(self.item('third'))
+                response = BytesIO(json.dumps(data).encode())
+                response.headers = {}
+            if pause and request.full_url==AIHOT+'/items/another':
+                self.cache.state['pauseUntil'] = self.cache.now+300
+            return response
+        self.cache.opener = source
+        def detail(raw):
+            record = self.detail(raw)
+            url = picture if raw==b'event1' else second_image if raw==b'backup' else None
+            if url:
+                record['bodyBlocks'].append(dict(kind='image',photo=dict(src=url)))
+            if denied and raw==b'backup':
+                record['rightsReviewed'] = False
+            return record
+        with patch.object(cf,'published_detail',detail),patch('cloud_media.PICTURES',folder),\
+                patch('desk_reads.fetch',side_effect=AssertionError('publisher request')):
+            result = cf.sync(limit=limit)
+        self.assertEqual(read_json(self.dest),self.before)
+        self.assertFalse(result['applied'])
+        self.assertEqual(result['selected'],2)
+        self.assertEqual(len(result['timelineNumbers']),2)
+        self.assertEqual(self.calls.count('/items/event1'),1)
+        self.assertLessEqual(sum(r.startswith('/items/') for r in self.calls),limit)
+        if not good:
+            self.assertIn('aihot-item-event1',result['blockedImages'])
+            self.assertEqual(result['heldMedia'][picture],'未识别或截断的图片')
+        return result
+
+    def test_alternate_after_bad_image_with_remaining_budget(self):
+        receipt = self.alternate()
+        self.assertEqual(self.calls.count('/items/backup'),1)
+        self.assertTrue(receipt['complete'])
+        snapshot = read_json(self.root/'logs/featured/staged.json')['snapshot']
+        self.assertEqual(snapshot['sync']['primary']['aihot-event1'],'aihot-item-backup')
+        self.assertEqual(snapshot['sync']['selected'],['aihot-item-independent','aihot-item-another'])
+
+    def test_good_image_skips_alternate(self):
+        receipt = self.alternate(good=True)
+        self.assertTrue(receipt['complete'])
+        self.assertNotIn('/items/backup',self.calls)
+        self.assertFalse(receipt['next'])
+
+    def check_waiting(self,receipt,reason):
+        self.assertEqual(receipt['incomplete'],['aihot-event1'])
+        self.assertNotIn('/items/backup',self.calls)
+        self.assertEqual([(j['rank'],j['id'],j['reason']) for j in receipt['next']],
+                         [('aihot-event1','aihot-item-backup',reason)])
+
+    def test_exhausted_budget_keeps_alternate_job(self):
+        self.check_waiting(self.alternate(limit=3),'本轮读取上限，等待续采')
+
+    def test_alternate_respects_pause(self):
+        self.check_waiting(self.alternate(pause=True),'上游暂停，等待续采')
+
+    def test_alternate_respects_held_origin(self):
+        self.check_waiting(self.alternate(held=True),'候补来源停采，本轮不取件')
+
+    def test_alternate_respects_existing_refusal(self):
+        self.check_waiting(self.alternate(restricted=True),'已撤下或限制访问')
+
+    def test_alternate_preserves_rate_limit(self):
+        receipt = self.alternate(limit=5,refusal=True,third=True)
+        self.assertNotIn('/items/third',self.calls)
+        self.assertIn(('aihot-item-third','上游暂停，等待续采'),
+                      [(j['id'],j['reason']) for j in receipt['next']])
+        self.assertEqual(self.calls.count('/items/backup'),1)
+        self.assertGreater(receipt['pauseUntil'],self.cache.now)
+        self.assertEqual(receipt['incomplete'],['aihot-event1'])
+
+    def test_uncached_alternate_image_does_not_expand_access(self):
+        url = 'https://www.news.cn/uncached.png'
+        receipt = self.alternate(second_image=url)
+        self.assertIn('aihot-item-backup',receipt['blockedImages'])
+        self.assertEqual(receipt['incomplete'],['aihot-event1'])
+        self.assertIn(url,receipt['heldMedia'])
+
+    def test_alternate_denied_rights_do_not_reset_budget(self):
+        receipt = self.alternate(denied=True,third=True)
+        self.assertEqual(self.calls.count('/items/backup'),1)
+        self.assertNotIn('/items/third',self.calls)
+        self.assertEqual(receipt['incomplete'],['aihot-event1'])
+        self.assertEqual([(j['id'],j['reason']) for j in receipt['next']],
+                         [('aihot-item-backup','候补来源或许可待核对'),
+                          ('aihot-item-third','本轮读取上限，等待续采')])
+
+    def test_alternate_cached_image_stops_before_third(self):
+        url = 'https://www.news.cn/cached.png'
+        receipt = self.alternate(limit=5,second_image=url,cached=True,third=True)
+        self.assertTrue(receipt['complete'])
+        self.assertNotIn('/items/third',self.calls)
+        self.assertNotIn(url,receipt['heldMedia'])
+        self.assertEqual(self.calls.count('/items/backup'),1)
+
+    def test_alternate_with_held_image_stays_pending(self):
+        receipt = self.alternate(second_image='https://pbs.twimg.com/denied.png')
+        self.assertEqual(receipt['incomplete'],['aihot-event1'])
+        self.assertEqual([job['reason'] for job in receipt['next']],['受限媒体，本轮不取件'])
