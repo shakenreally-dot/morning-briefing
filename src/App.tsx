@@ -82,6 +82,7 @@ import {
   safeLink,
   readUpdates,
   readWorkbenchFeatures,
+  readJson,
   sameRecentRelease,
   resolveExplicitTopicEventId,
   resolveFeatureEventId,
@@ -122,6 +123,7 @@ import { MarketNewsDetail } from './components/MarketNewsDetail';
 import { ModelsPage } from './components/ModelsPage';
 import { SavedCollectionView } from './components/SavedCollectionView';
 import { SearchModal } from './components/SearchModal';
+import { validIndex, type SelectedIndex } from './components/SelectedTimeline';
 import { WorkbenchHome, type FeaturedFilters } from './components/WorkbenchHome';
 
 const READ_STORAGE = 'morning-broadsheet-read-v1';
@@ -300,6 +302,19 @@ export function App() {
 
   // Workbench Featured & Event state
   const [featuresData, setFeaturesData] = useState<WorkbenchFeaturesData | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<SelectedIndex | null>(null);
+  const refreshIndex = useCallback(async (signal?: AbortSignal) => {
+    const next = await readJson<unknown>('workbench/selected-index.json', signal);
+    if (!signal?.aborted && validIndex(next)) {
+      setSelectedIndex(old => old && Date.parse(old.checkedAt) > Date.parse(next.checkedAt) ? old : next);
+    }
+  }, []);
+  useEffect(() => {
+    if (route.kind !== 'home') return;
+    const controller = new AbortController();
+    void refreshIndex(controller.signal).catch(() => {});
+    return () => controller.abort();
+  }, [route.kind, refreshIndex]);
   const [featuresLoading, setFeaturesLoading] = useState(true);
   const acceptedFeaturesAt = useRef(0);
   const applyFeatures = useCallback((snapshot: WorkbenchFeaturesData | null) => {
@@ -2134,6 +2149,7 @@ export function App() {
         {skipLink}
         {sharedOverlays}
         <WorkbenchHome
+          selectedIndex={selectedIndex}
           data={featuresData}
           eventIndex={eventIndex}
           loading={featuresLoading}
@@ -2144,7 +2160,7 @@ export function App() {
           onToggleSaveFeature={toggleSaveFeature}
           onOpenFeature={openFeaturedEntry}
           onOpenBriefing={() => navigate(editionHref(lastViewedEditionRef.current), 'push')}
-          onRefresh={() => void refresh(true)}
+          onRefresh={() => { void refreshIndex(); void refresh(true); }}
         />
       </>
     );
