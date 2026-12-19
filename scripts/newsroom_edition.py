@@ -130,7 +130,7 @@ def prepare(entry, doc, day, prior, public):
         hero = entry['hero']
         image = hero.get('imageUrl') or doc.get('preview')
         covers.append(picture(image,hero.get('sourceUrl') or link,hero,public))
-    if covers:
+    if covers and entry.get('cover',0) is not None:
         story['media'] = covers[entry.get('cover',0)]
     elif entry.get('retainPhoto') and old.get('media'):
         story['media'] = old['media']
@@ -211,7 +211,7 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
             # Show the next bounded recovery step at the actual preflight failure.
             # This is an instruction only. The publisher never fetches extra stories.
             if (not apply and not old and batch.get('unread') and
-                    any(s in str(error) for s in ('正刊至少','封面不足'))):
+                    '正刊至少' in str(error)):
                 raise ValueError(f'{error}。原批仍有 {batch["unread"]} 条未读。保留已核稿，先清点普通批，'
                                  '按 nextLimit 运行 daily --next 续读，合并合格增量后重做首发预检。') from error
             raise

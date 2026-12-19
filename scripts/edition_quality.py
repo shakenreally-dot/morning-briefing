@@ -11,7 +11,7 @@ from news_photos import source_photo
 from workbench_features import url_key
 
 MIN_STORIES = 1  # Reject an empty issue. Distinct, verified covers are checked separately.
-MIN_COVERS = 3
+COVER_TARGET = 3  # Report the shortfall for follow-up. Never hold a verified issue for it.
 
 
 def digest(obj):
@@ -114,7 +114,7 @@ def verify_article(story, article, *, update=False):
     return digest(compact(text))
 
 
-def verify_photos(story, article, public, covers, images):
+def verify_photos(story, article, public, covers, images, *, optional_cover=False):
     sid = story['id']
     cover = story.get('media')
     if not cover and article.get('primaryMedia'):
@@ -134,7 +134,7 @@ def verify_photos(story, article, public, covers, images):
         if not photo.get('credit') or not good_url(photo.get('sourceUrl')) or not good_url(photo.get('imageUrl')):
             raise ValueError(f'{sid} 缺少正文图片署名或原图出处')
         images.add(image_file(public, photo.get('src')))
-        if not cover:
+        if not cover and not optional_cover:
             raise ValueError(f'{sid} 原文有图，请为卡片选择合适刊图')
 
 
@@ -159,11 +159,10 @@ def check_edition_payload(edition, articles, public):
         fingerprints.add(fingerprint)
         urls.add(key)
         identities.add(event)
-        verify_photos(story, article, public, covers, images)
-    if len(covers) < MIN_COVERS:
-        raise ValueError(f'封面不足 {MIN_COVERS} 张，请补采图文报道')
+        verify_photos(story, article, public, covers, images, optional_cover=True)
     return {'date': edition['date'], 'front': len(front), 'full': len(fingerprints),
-            'illustrated': len(covers), 'images': len(images)}
+            'illustrated': len(covers), 'images': len(images),
+            'coverGap': max(0, COVER_TARGET - len(covers))}
 
 
 def check_updates(edition, updates, articles, public):

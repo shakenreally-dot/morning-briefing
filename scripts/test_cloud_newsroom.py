@@ -43,27 +43,39 @@ class EditionTests(unittest.TestCase):
         self.assertEqual(paper['frontPageIds'][0],text[0]['id'])
         self.assertEqual(len(paper['frontPageIds']),4)
         self.assertEqual(check_edition_payload(paper,articles,DATA.parent)['illustrated'],3)
-        with self.assertRaisesRegex(ValueError,'封面不足'):
-            check_edition_payload(ranked(2),articles,DATA.parent)
+        for n in range(4):
+            result = check_edition_payload(ranked(n),articles,DATA.parent)
+            self.assertEqual((result['full'],result['coverGap']),(1+n,3-n))
         sid = text[0]['id']
         stale = {**articles[sid],'primaryMedia':illustrated[0]['media']}
         with self.assertRaisesRegex(ValueError,'详情图'):
             check_edition_payload(paper,{**articles,sid:stale},DATA.parent)
+
+    def test_optional_cover_does_not_skip_body_image_checks(self):
+        from cloud_media import photos
+        sid = self.front[0]
+        story = next(s for s in self.issue['events'] if s['id']==sid)
+        article = dict(self.articles[sid],primaryMedia=None)
+        self.assertTrue(list(photos(article['bodyBlocks'])))
+        paper = dict(self.issue,events=[dict(story,media=None)],frontPageIds=[sid])
+        self.assertEqual(check_edition_payload(paper,{sid:article},DATA.parent)['coverGap'],3)
+        with TemporaryDirectory() as tmp, self.assertRaisesRegex(ValueError,'缺少有效图片'):
+            check_edition_payload(paper,{sid:article},Path(tmp))
 
     def test_illustrated_lead_still_requires_matching_reader_media(self):
         sid = self.front[0]
         with self.assertRaisesRegex(ValueError,'详情图'):
             check_edition_payload(self.issue,{**self.articles,sid:{**self.articles[sid],'primaryMedia':None}},DATA.parent)
 
-    def test_short_issue_still_requires_distinct_events_complete_readers_and_covers(self):
+    def test_short_issue_still_requires_distinct_events_and_complete_readers(self):
         for count in (3,9):
             issue = {**self.issue,'frontPageIds':self.front[:count]}
             self.assertEqual(check_edition_payload(issue,self.articles,DATA.parent)['full'],count)
         for ids in ([],self.front[:3]+self.front[:1]):
             with self.assertRaises(ValueError):
                 check_edition_payload({**self.issue,'frontPageIds':ids},self.articles,DATA.parent)
-        with self.assertRaisesRegex(ValueError,'封面不足'):
-            check_edition_payload({**self.issue,'frontPageIds':self.front[:2]},self.articles,DATA.parent)
+        self.assertEqual(check_edition_payload({**self.issue,'frontPageIds':self.front[:2]},
+                                               self.articles,DATA.parent)['full'],2)
         sid = self.front[0]
         lead = next(r for r in self.issue['events'] if r['id']==sid)
         for changes in ({'sourceLinkOnly': True},{'bodyBlocks':[]},{'rightsReviewed':False}):

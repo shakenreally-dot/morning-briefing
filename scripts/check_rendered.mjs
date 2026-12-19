@@ -340,7 +340,7 @@ async function checkScreen(browser, mobile) {
     assert.deepEqual(await allHrefs(page.locator('#edition-contents a')),paths,'速读与正刊顺序不一致');
     await contents.click();
     const illustrated = edition.events.filter(e=>e.media && edition.frontPageIds.includes(e.id));
-    assert.ok(new Set(illustrated.map(e=>e.media.src)).size>=3,'本期不同题图不足三张');
+    metrics.coverGap = Math.max(0,3-new Set(illustrated.map(e=>e.media.src)).size);
     if (!illustrated.some(e=>e.id===edition.frontPageIds[0])) {
       const lead = page.locator('main [aria-label="当期头条"]');
       assert.equal(await lead.locator('a.wb-stretched-link').getAttribute('href'),paths[0],'头条顺序错误');
@@ -441,7 +441,7 @@ try {
   if (expected && process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY,
       '### 公网实页通过 · '+expected.slice(0,12)+'\n\n'+views.map(v=>
-        '- '+v.view+' · '+v.day+' 晨报 '+v.daily+'，热点 '+v.hot+'，独立进展 '+v.progress+
+        '- '+v.view+' · '+v.day+' 晨报 '+v.daily+'，待补题图 '+v.coverGap+'，热点 '+v.hot+'，独立进展 '+v.progress+
         '，精选时间轴 '+v.selected+'，盘中 '+v.updates+(v.updateDay?'（'+v.updateDay+'）':'')+
         '，券商 '+v.brokers+(v.marketDay?'（'+v.marketDay+'）':'')+
         (v.closeDay?'，收盘指数 '+v.indices+'（'+v.closeDay+' 刊）':'')+
