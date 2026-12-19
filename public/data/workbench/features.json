@@ -33998,6 +33998,38 @@
       "upstreamCategory": "paper"
     },
     {
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/uatkg2rrz6s7lrw1tcmzllznj"
+      },
+      "category": "科技",
+      "feedOrder": 54,
+      "format": "article",
+      "id": "aihot-item-uatkg2rrz6s7lrw1tcmzllznj",
+      "origin": "aihot",
+      "originalUrl": "https://www.ithome.com/1/043/810.htm",
+      "publishedAt": "2026-12-18T00:06:56Z",
+      "readerSourceVersion": "7106f0e3a439f6863ab34461d5e3b82d949e5d5e4d9f414fb0a1a4e60e2f8059",
+      "score": 83,
+      "sourceUrl": "https://aihot.news/items/uatkg2rrz6s7lrw1tcmzllznj",
+      "sources": [
+        {
+          "name": "IT之家·人工智能",
+          "url": "https://www.ithome.com/1/043/810.htm"
+        },
+        {
+          "name": "AIHOT",
+          "url": "https://aihot.news/items/uatkg2rrz6s7lrw1tcmzllznj"
+        }
+      ],
+      "summary": "据彭博社 17 日报道和 FTC 16 日公布的诉讼材料，谷歌内部文件显示公司曾计划为不满 13 岁用户默认开启 Gemini，高管要求员工别当“乖孩子”，把征求家长同意比作“减速带”。FTC 指控谷歌未经家长同意向儿童开放 Gemini，双方达成和解，谷歌同意支付 10 亿美元罚款并为学校提供不带 AI 聊天功能的搜索版本；截至今年 5 月，美国超过 99% 的儿童账户未开启 Gemini。",
+      "timeBasis": "discovered",
+      "timelineAt": "2026-12-18T00:38:01Z",
+      "title": "FTC 诉讼文件披露谷歌曾激进推广 Gemini，最终以 10 亿美元和解",
+      "updatedAt": "2026-12-18T00:38:01Z",
+      "upstreamCategory": "industry"
+    },
+    {
       "canonical": {
         "date": "2026-12-16",
         "id": "8c7cc906b587d9b6",
@@ -34289,571 +34321,6 @@
       "timelineAt": "2026-12-11T20:49:03Z",
       "title": "纽约联储公布新一轮美国国债购买安排",
       "updatedAt": "2026-12-11T20:49:03Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-11",
-        "id": "97f78ff5026d9e8d",
-        "kind": "update"
-      },
-      "category": "时政",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-97f78ff5026d9e8d",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-11T04:57:18Z",
-      "region": "国内",
-      "sources": [
-        {
-          "angle": "宁波电，记者方问禹、郑可意，第一段援引北仑区应急管理局",
-          "name": "新华社",
-          "publishedAt": "2026-12-11T04:57:18Z",
-          "url": "https://www.news.cn/20261211/783fadc442fd41dea4108d9c3a51fb04/c.html"
-        },
-        {
-          "angle": "早间公告披露相邻厂区起火与后续调查，未给伤亡统计",
-          "name": "人民财讯 · 公司早间公告转述",
-          "publishedAt": "2026-12-11T00:04:00Z",
-          "url": "https://finance.eastmoney.com/a/202612113953001077.html"
-        }
-      ],
-      "summary": "新华社援引宁波市北仑区应急管理局消息称，当地两家企业起火后已确认3人死亡、33人受伤。伤者正在医院接受救治，火灾原因仍在调查。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-11T04:57:18Z",
-      "title": "宁波北仑两企业火灾已致3人死亡、33人受伤",
-      "updatedAt": "2026-12-11T04:57:18Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-11",
-        "id": "2dc171adf56ba869",
-        "kind": "update"
-      },
-      "category": "财经",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-2dc171adf56ba869",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-11T03:31:50Z",
-      "region": "国内",
-      "sources": [
-        {
-          "angle": "新闻稿正文，含服务日期、覆盖范围及首批参与机构",
-          "name": "香港金融管理局",
-          "publishedAt": "2026-12-11T03:31:50Z",
-          "url": "https://www.hkma.gov.hk/chi/news-and-media/press-releases/2026/12/20261211-3/"
-        },
-        {
-          "angle": "独立带时发布的转述",
-          "name": "财联社 · 公告转述",
-          "url": "https://api3.cls.cn/share/article/2559455?os=ios&sv=847&app="
-        },
-        {
-          "angle": "可用地区名单",
-          "name": "香港金融管理局 · 附件一",
-          "url": "https://www.hkma.gov.hk/media/chi/doc/key-information/press-release/2026/20261211c3a1.pdf"
-        }
-      ],
-      "summary": "香港金管局与银联国际宣布，香港用户自12月14日起可使用参与机构的手机银行或电子钱包，扫描银联及合作网络商户的二维码，从账户经转数快即时付款。服务覆盖四十多个地区及逾一亿商户，首批有九家机构参与。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-11T03:31:50Z",
-      "title": "香港金管局与银联国际确定12月14日开通转数快扫码支付",
-      "updatedAt": "2026-12-11T03:31:50Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-11",
-        "id": "0d25fdb5a59a383e",
-        "kind": "update"
-      },
-      "category": "时政",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-0d25fdb5a59a383e",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-11T03:17:22Z",
-      "region": "海外",
-      "sources": [
-        {
-          "angle": "曼谷电，记者赵彩琳、常天童，正文第一段",
-          "name": "新华社",
-          "publishedAt": "2026-12-11T03:17:22Z",
-          "url": "https://www.news.cn/20261211/f174a52f3c504a0486264a76a88285b5/c.html"
-        },
-        {
-          "angle": "同日较早发布，对结果独立核对",
-          "name": "路透社 · 议会表决报道",
-          "publishedAt": "2026-12-11T03:14:58Z",
-          "url": "https://www.reuters.com/world/asia-pacific/thailands-parliament-convenes-no-confidence-vote-against-pm-17-ministers-2026-12-11/"
-        }
-      ],
-      "summary": "泰国国会下议院对针对总理阿努廷的不信任动议进行表决，动议未获通过。阿努廷继续担任总理。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-11T03:17:22Z",
-      "title": "泰国下议院否决对总理阿努廷的不信任动议",
-      "updatedAt": "2026-12-11T03:17:22Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-11",
-        "id": "660143a812280ca6",
-        "kind": "update"
-      },
-      "category": "财经",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-660143a812280ca6",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-11T01:30:00Z",
-      "region": "国内",
-      "sources": [
-        {
-          "angle": "国家统计局原公告及附表，09:30发布；新华网确认首次超过400公斤",
-          "name": "国家统计局",
-          "publishedAt": "2026-12-11T01:30:00Z",
-          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html"
-        },
-        {
-          "angle": "提供每亩402.7公斤及纪录口径",
-          "name": "新华社 · 首次突破400公斤",
-          "url": "https://www.news.cn/20261211/a24664e32226459d90e4537f1473f164/c.html"
-        }
-      ],
-      "summary": "国家统计局公布，2026年全国粮食总产量同比增长1.0%。全国平均亩产达到402.7公斤，首次突破400公斤。全国粮食播种面积同比增加0.2%，单位面积产量同比增加0.9%。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-11T01:30:00Z",
-      "title": "国家统计局公布全年粮食产量，全国亩产首次超过400公斤",
-      "updatedAt": "2026-12-11T01:30:00Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "68e1bd1904d35154",
-        "kind": "update"
-      },
-      "category": "时政",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-68e1bd1904d35154",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-10T04:55:07Z",
-      "region": "国内",
-      "sources": [
-        {
-          "angle": "国家天文台研究公告；12:55:07 已见公开报道",
-          "name": "中国科学院国家天文台",
-          "publishedAt": "2026-12-10T04:55:07Z",
-          "url": "https://nao.cas.cn/news/gd/202612/t20261210_8323550.html"
-        },
-        {
-          "angle": "摘要、图3与作者信息",
-          "name": "Nature · 王涛、苑海波等",
-          "url": "https://www.nature.com/articles/s41586-026-11364-z"
-        },
-        {
-          "angle": "12:55:07 公开报道；报道时间不作为论文首发时刻",
-          "name": "新浪财经 7×24",
-          "url": "https://finance.sina.com.cn/7x24/"
-        }
-      ],
-      "summary": "国家天文台、北京师范大学等机构的研究团队利用郭守敬望远镜和盖亚空间望远镜的巡天数据，重建银河系三维尘埃消光图，在太阳邻域识别出30个突破银盘的开放超泡。团队结合年轻星团的运动回溯，认为此前观测到的拉德克利夫波来自多个超泡在视线上的叠加，波状外形由它们不同的开口方向共同形成。研究发表于《自然》。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-10T04:55:07Z",
-      "title": "中国团队用三维尘埃图追溯银河系拉德克利夫波起源",
-      "updatedAt": "2026-12-10T04:55:07Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "e204c178bfd62e07",
-        "kind": "update"
-      },
-      "category": "时政",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-e204c178bfd62e07",
-      "intraday": true,
-      "media": {
-        "alt": "哥白尼气候变化服务局原始图表，比较 1940 年以来各年的全球月均地表气温距平。",
-        "aspect": "landscape",
-        "caption": "1940 年 1 月至 2026 年 11 月全球月均地表气温距平，以 1850–1900 年为基准。2026 年为黑线，2023、2024、2025 年分别为深红、橙、黄线，其余年份为灰线。数据来源：ERA5。",
-        "captionReviewed": true,
-        "credit": "C3S / ECMWF",
-        "editorialValue": {
-          "information": 2,
-          "placement": "large",
-          "quality": 2,
-          "reason": "图片与报道对象匹配，可补充现场或数据信息。",
-          "relevance": 2
-        },
-        "height": 1248,
-        "imageUrl": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
-        "kind": "photo",
-        "matchedHeadline": "哥白尼通报：11月全球均温首度比工业化前同期高出2摄氏度以上",
-        "rightsLabel": "哥白尼站点注明来源后允许转载",
-        "rightsLocator": "站点公开内容可在注明来源后转载，单件如有另行限制从其规定。图 2 标注数据 ERA5、制图 C3S / ECMWF，未列第三方署名或额外限制。",
-        "rightsUrl": "https://climate.copernicus.eu/disclaimer-and-privacy",
-        "sourceLocator": "Global temperature in November 2026，图 2 原始 PNG 与图注",
-        "sourceUrl": "https://climate.copernicus.eu/surface-air-temperature-november-2026",
-        "src": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_monthly_2t_anomaly_preindustrial_global_stacked.png",
-        "width": 1600
-      },
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-10T03:02:08Z",
-      "region": "海外",
-      "sources": [
-        {
-          "angle": "11 月地表气温通报；路透 11:02:08 已报道正式结果",
-          "name": "哥白尼气候变化服务局",
-          "publishedAt": "2026-12-10T03:02:08Z",
-          "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026"
-        },
-        {
-          "angle": "北京时间11:02:08发表；年度概率与气候服务局回应",
-          "name": "路透社",
-          "url": "https://www.reuters.com/sustainability/cop/this-year-could-be-hottest-yet-november-warming-exceeds-2-degrees-eu-climate-2026-12-10/"
-        },
-        {
-          "angle": "11:40:37；通报数值和单月与长周期口径",
-          "name": "新华社",
-          "url": "https://news.ifeng.com/c/8yjsAaPGEtg"
-        }
-      ],
-      "summary": "哥白尼气候变化服务局公布，11月全球平均地表气温为14.53摄氏度，比1850至1900年工业化前同期的估算均值高2.05摄氏度，是观测记录中首个升温超过2摄氏度的月份。单月异常值和长期气候升温采用不同的统计尺度。路透社援引该机构数据称，今年追平或超过最热年份纪录的概率已超过70%。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-10T03:02:08Z",
-      "title": "哥白尼通报：11月全球均温首度比工业化前同期高出2摄氏度以上",
-      "updatedAt": "2026-12-10T03:02:08Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "0a635518a8975686",
-        "kind": "update"
-      },
-      "category": "科技",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-0a635518a8975686",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-09T22:00:00Z",
-      "region": "海外",
-      "sources": [
-        {
-          "angle": "当地时间 12 月 9 日 17:00；公司说明将分阶段放缓施工",
-          "name": "WV MetroNews（刊载 Nscale 项目声明）",
-          "publishedAt": "2026-12-09T22:00:00Z",
-          "url": "https://wvmetronews.com/2026/12/09/nscale-temporarily-pausing-construction-at-sprawling-monarch-compute-campus-as-company-seeks-to-finalize-financing-for-data-centers/"
-        },
-        {
-          "angle": "首段、施工暂停方式与 Nscale 发言人关于融资和复工的说法",
-          "name": "路透社",
-          "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/"
-        },
-        {
-          "angle": "Anthropic Services Agreements：最高 446 亿美元及付款条件",
-          "name": "Nscale Limited · SEC EDGAR",
-          "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"
-        },
-        {
-          "angle": "双方终止收购并改为战略合作，首两段",
-          "name": "Nscale 与 Anyscale 联合公告",
-          "url": "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement"
-        }
-      ],
-      "summary": "Nscale 表示，已开始放缓西弗吉尼亚州 Monarch 数据中心的施工，预计在落实项目融资前分阶段暂停。公司发言人告诉路透社，预计 2027 年第一季度完成融资，之后复工。Nscale 的招股书披露，园区与 Anthropic 的算力服务协议最高约 446 亿美元，实际付款取决于交付及服务可用性。Nscale 与 Anyscale 也另行宣布终止收购协议，改为战略合作。",
-      "timeBasis": "discovered",
-      "timelineAt": "2026-12-10T02:19:00Z",
-      "title": "Nscale 放缓西弗吉尼亚州数据中心施工，等待融资落地",
-      "updatedAt": "2026-12-10T02:19:00Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "2651467d00b769c1",
-        "kind": "update"
-      },
-      "category": "时政",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-2651467d00b769c1",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-09T22:49:49Z",
-      "region": "海外",
-      "sources": [
-        {
-          "angle": "第 346 号记名表决，296 票对 126 票",
-          "name": "美国众议院书记官办公室",
-          "publishedAt": "2026-12-09T22:49:49Z",
-          "url": "https://clerk.house.gov/Votes/2026346"
-        },
-        {
-          "angle": "2026 年 12 月 9 日 17:49:49 ET，H.R. 11235",
-          "name": "美国众议院书记官办公室 · 议程记录",
-          "publishedAt": "2026-12-09T22:49:49Z",
-          "url": "https://clerk.house.gov/FloorSummary/ViewFloorActions"
-        },
-        {
-          "angle": "第 2 节，拟增订条款 §13152",
-          "name": "美国政府出版局 · H.R. 11235",
-          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11235ih/html/BILLS-119hr11235ih.htm"
-        },
-        {
-          "angle": "首段及对两个不同法案表决结果的区分",
-          "name": "美联社",
-          "url": "https://apnews.com/article/0f800dc2e57cda07fa98c65b73d61bdb"
-        }
-      ],
-      "summary": "美国众议院以 296 票赞成、126 票反对通过 H.R. 11235，拟限制国会议员、总统、副总统和联邦最高法院大法官买入个股。按议案文本，受约束人员出售股票前通常须提前 7 至 14 天公开通知。众议院已通过，仍待参议院处理。",
-      "timeBasis": "discovered",
-      "timelineAt": "2026-12-10T02:19:00Z",
-      "title": "H.R. 11235 获众议院表决通过，拟限制美国官员买入个股",
-      "updatedAt": "2026-12-10T02:19:00Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "72c59fa7ed16728e",
-        "kind": "update"
-      },
-      "category": "财经",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-72c59fa7ed16728e",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-09T23:48:00Z",
-      "region": "北美",
-      "sources": [
-        {
-          "angle": "众院通过临时拨款案、拨款期限与全年拨款范围",
-          "name": "美国众议院拨款委员会",
-          "url": "https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch"
-        },
-        {
-          "angle": "第343次表决，第1689号决议以344票对74票通过",
-          "name": "美国众议院书记官办公室",
-          "publishedAt": "2026-12-09T18:38:16Z",
-          "url": "https://clerk.house.gov/Votes/2026343"
-        },
-        {
-          "angle": "第300次程序表决，H.R. 2913以45票对50票未能推进",
-          "name": "美国参议院",
-          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00300.htm"
-        }
-      ],
-      "summary": "美国众议院以344票赞成、74票反对通过临时拨款案，通过第1689号决议对参议院此前提交的H.R. 1520修正案再作修改。众议院版本拟把多数联邦机构经费延至2027年3月19日，并为军事建设与退伍军人事务、国会部门提供全年拨款，文本仍待参议院审议。参议院另外以45票赞成、50票反对否决了启动审议另一套拨款方案所需的程序动议。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-09T23:48:00Z",
-      "title": "美国众议院通过临时拨款案，文本仍待参议院审议",
-      "updatedAt": "2026-12-09T23:48:00Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "b097c1f6fc14fe93",
-        "kind": "update"
-      },
-      "category": "时政",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-b097c1f6fc14fe93",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-09T23:23:00Z",
-      "region": "海外",
-      "sources": [
-        {
-          "angle": "12月9日20:23 巴西利亚时间官方通过简报",
-          "name": "巴西联邦参议院",
-          "publishedAt": "2026-12-09T23:23:00Z",
-          "url": "https://www12.senado.leg.br/noticias/senado-agora/"
-        },
-        {
-          "angle": "参议员当日审议报告和议案沿革",
-          "name": "巴西联邦参议院 · 议案卷宗",
-          "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171663"
-        },
-        {
-          "angle": "第一个小节及缴款比较；通过后等待总统审议",
-          "name": "Tela Viva · Fernando Lauterjung",
-          "url": "https://telaviva.com.br/09/12/2026/senado-aprova-regulacao-do-streaming-com-texto-colado-e-projeto-vai-a-sancao-presidencial/"
-        }
-      ],
-      "summary": "巴西参议院通过流媒体监管法案，议案将交总统审议。通过的版本要求部分服务提高巴西作品在片库中的占比，并设立用于巴西视听产业的行业缴款。巴西媒体 Tela Viva 对通过文本的梳理显示，点播及网络电视服务与视频分享平台适用不同缴款档次。总统仍可签署或否决相关条款。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-09T23:23:00Z",
-      "title": "巴西参议院通过流媒体监管法案，交总统审议",
-      "updatedAt": "2026-12-09T23:23:00Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "2473528e97407eec",
-        "kind": "update"
-      },
-      "category": "科技",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-2473528e97407eec",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-09T21:41:29Z",
-      "region": "北美",
-      "sources": [
-        {
-          "angle": "10-Q第4项，财务报告内控和补充核验结果",
-          "name": "NVIDIA Corporation · SEC EDGAR",
-          "publishedAt": "2026-12-09T21:41:29Z",
-          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
-        },
-        {
-          "angle": "申报编号和接受时点",
-          "name": "美国证券交易委员会",
-          "publishedAt": "2026-12-09T21:41:29Z",
-          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm"
-        }
-      ],
-      "summary": "英伟达向美国证券交易委员会补交截至10月25日的季度报告。公司披露财务报告内部控制存在重大缺陷，并称在执行补充核验程序后，认定这些缺陷未造成本季度或此前财务报表出现错报。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-09T21:41:29Z",
-      "title": "英伟达补交季度报告，说明内控核验结果",
-      "updatedAt": "2026-12-09T21:41:29Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "65886626ffe91bbb",
-        "kind": "update"
-      },
-      "category": "时政",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-65886626ffe91bbb",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-09T21:20:41Z",
-      "region": "北美",
-      "sources": [
-        {
-          "angle": "法案标题及国会资料",
-          "name": "美国国会",
-          "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730"
-        },
-        {
-          "angle": "当地2026年12月9日H.R. 8730的16:20:41口头表决",
-          "name": "美国众议院书记官办公室",
-          "publishedAt": "2026-12-09T21:20:41Z",
-          "url": "https://clerk.house.gov/FloorSummary/ViewBills?date=12%2F09%2F2026"
-        },
-        {
-          "angle": "原始提案标题与范围，供查阅背景",
-          "name": "美国政府出版局",
-          "url": "https://www.govinfo.gov/app/details/BILLS-119hr8730ih"
-        }
-      ],
-      "summary": "美国众议院通过口头表决批准H.R. 8730修订案。按众议院议事记录，法案拟限制与外国对手有关的联网汽车及相关软硬件在美国进口、制造、销售、转售或进入州际商业流通。该法案完成众议院表决，尚未成为法律。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-09T21:20:41Z",
-      "title": "美国众议院通过联网汽车安全法案修订版",
-      "updatedAt": "2026-12-09T21:20:41Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "5083c8820f366750",
-        "kind": "update"
-      },
-      "category": "财经",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-5083c8820f366750",
-      "intraday": true,
-      "newsValue": 4,
-      "origin": "briefing",
-      "publishedAt": "2026-12-09T21:15:00Z",
-      "region": "海外",
-      "sources": [
-        {
-          "angle": "Fourth Quarter Fiscal Year 2026 Financial Highlights及First Quarter Fiscal Year 2027 Business Outlook",
-          "name": "博通",
-          "publishedAt": "2026-12-09T21:15:00Z",
-          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026"
-        },
-        {
-          "angle": "发行时间美国东部16:15，营收、AI分项与下一季指引",
-          "name": "博通（经PR Newswire发行）",
-          "url": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html"
-        },
-        {
-          "angle": "独立报道核对业绩及财报后电话会补充。文案仅采用发行人书面结果",
-          "name": "路透社",
-          "url": "https://www.reuters.com/business/broadcom-forecasts-first-quarter-revenue-above-estimates-ai-demand-2026-12-09/"
-        }
-      ],
-      "summary": "博通公布截至11月1日的2026财年第四季度财报，营收为354.42亿美元，同比增长97%。其中AI半导体收入223亿美元，同比增长245%。博通预计2027财年第一季度营收约387亿美元，其中AI半导体约260亿美元。董事会另授权公司在2027年底前最多回购200亿美元股票。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-09T21:15:00Z",
-      "title": "博通第四财季营收同比增97%，AI半导体收入223亿美元",
-      "updatedAt": "2026-12-09T21:15:00Z"
-    },
-    {
-      "canonical": {
-        "date": "2026-12-10",
-        "id": "8855bc9babf29b29",
-        "kind": "update"
-      },
-      "category": "财经",
-      "exactTime": true,
-      "format": "article",
-      "id": "briefing-article-8855bc9babf29b29",
-      "intraday": true,
-      "newsValue": 5,
-      "origin": "briefing",
-      "publishedAt": "2026-12-09T19:00:00Z",
-      "region": "海外",
-      "sources": [
-        {
-          "angle": "FOMC声明首段：12比0表决及目标利率区间",
-          "name": "美联储",
-          "publishedAt": "2026-12-09T19:00:00Z",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
-        },
-        {
-          "angle": "表1的Federal funds rate和Core PCE inflation，包括9月对照行",
-          "name": "美联储12月经济预测",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
-        },
-        {
-          "angle": "表1的2027年底联邦基金利率及核心PCE通胀中位数",
-          "name": "美联储9月经济预测",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm"
-        }
-      ],
-      "summary": "美联储以12票赞成、0票反对将联邦基金利率目标区间上调25个基点，至4.00%—4.25%，并维持充足准备金政策。经济预测显示，官员对2027年底政策利率的预测中位数由9月的4.1%上调至4.6%，核心PCE通胀预测中位数由2.5%升至2.7%。这些预测取决于经济和政策判断。",
-      "timeBasis": "published",
-      "timelineAt": "2026-12-09T19:00:00Z",
-      "title": "美联储一致加息25个基点，上调2027年底利率预测",
-      "updatedAt": "2026-12-09T19:00:00Z"
     }
   ],
   "hotEvents": [
@@ -35015,13 +34482,13 @@
       "e0935ba42a70814065495c791776098e4e4a7d7120311a3716c14afd3de09a1b": "2026-12-15T16:20:31Z"
     },
     "selected": [
+      "aihot-item-uatkg2rrz6s7lrw1tcmzllznj",
       "aihot-item-ltgqsp0wdbym7xv16crdk44ml",
       "aihot-item-i61lr1grz1yxgikhrvdru95ba",
       "aihot-item-c3q0k2k4aux7z1zp2mtot3kmq",
       "aihot-item-p8yrbqauhsf7lgdlyhwu1td5n",
       "aihot-item-dxbp8fpzkmsfsjygj5wwse77x",
       "aihot-item-smjrtakw0zn4pt8hbr0w6t9m7",
-      "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "aihot-item-bmyeqhrjzv7kug05nh2vpkmmo",
       "aihot-item-ghgd7hpdd79w9y3f80qibegx3",
       "aihot-item-c0fwbn35w4nkyphcrn93g7c5l",
@@ -35032,6 +34499,7 @@
       "aihot-item-jzgpu4ylpv71667cqkn2damj2",
       "aihot-item-ec2ud6y2b664nfiovn7rlzpsp",
       "aihot-item-plh9wc09o6hvzwp09jqr0ga9h",
+      "aihot-item-zzfov1yql6cbzflmogq3cu1o6",
       "aihot-item-q9n0abof5x8p52jx77ixuaccb",
       "aihot-item-hvw8vgsunz0boqvvgue1ujs3l",
       "aihot-item-ev9g69z9olqfe5llgm7rdbn37",
@@ -35041,6 +34509,7 @@
       "aihot-item-o0itqrdje1lwwdp6gwlrs6g8h",
       "aihot-item-ow10kqsgafqdww9560hrxw1dj"
     ],
+    "timelineCheckedAt": "2026-12-19T04:48:13Z",
     "verifiedDetails": {
       "aihot-18301055-14a2-476f-909a-ef87c404f6f7": {
         "body": "106c371e7cf3fc1006fe1cdc1a6e3f0e3af6239c347f2c20314d7b0bfcd71c13",
@@ -35104,5 +34573,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-16T06:09:00Z"
+  "updatedAt": "2026-12-18T00:38:01Z"
 }
