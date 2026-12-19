@@ -399,9 +399,15 @@ export function App() {
           b !== undefined &&
           !(r && r.events.length > 0) &&
           !(b && b.brokers.length > 0);
+        if (bothCheckedAndEmpty && route.kind === 'market') {
+          // Keep the candidate while its dated close is loading. A failed read
+          // resolves to null, so an empty date cannot pin the latest route.
+          const close = marketsByDate[d];
+          return close === undefined || Boolean(close?.markets.length);
+        }
         return !bothCheckedAndEmpty;
       }),
-    [brokersByDate, researchByDate, researchIndex],
+    [brokersByDate, marketsByDate, researchByDate, researchIndex, route.kind],
   );
 
   const preliminaryMarketEntries = useMemo(
@@ -445,7 +451,14 @@ export function App() {
   const isKnownEdition = Boolean(matchedIndexMeta);
   const isResearchOnlyRoute =
     route.kind === 'market' || route.kind === 'broker' || route.kind === 'story';
-  const isPreEdition = canUsePreEditionSnapshot({
+  // A dated close can be published before either morning desk or the paper.
+  // Never use the rolling board or grant access to a broker/story from a close.
+  const datedClose = route.kind === 'market' && editionId ? marketsByDate[editionId] : null;
+  const hasStandaloneClose = Boolean(
+    indexLoaded && !bundle && !isKnownEdition && datedClose &&
+    datedClose.editionDate === editionId && datedClose.markets.length > 0,
+  );
+  const isPreEdition = hasStandaloneClose || canUsePreEditionSnapshot({
     editionId,
     hasBundle: Boolean(bundle),
     isKnownEdition,
@@ -465,7 +478,8 @@ export function App() {
       (researchIndexLoaded &&
         editionId &&
         editionId in researchByDate &&
-        editionId in brokersByDate),
+        editionId in brokersByDate &&
+        (route.kind !== 'market' || editionId in marketsByDate)),
   );
   const isMissingEditionArchive = Boolean(
     editionId &&
@@ -1212,7 +1226,8 @@ export function App() {
 
   // The morning market desk has no paper yet. Do not request known missing files.
   const onlyMorningDesk = (route.kind === 'market' || route.kind === 'broker') &&
-    (!indexLoaded || !researchIndexLoaded || isPreEdition);
+    (!indexLoaded || !researchIndexLoaded || isPreEdition ||
+      (route.kind === 'market' && !isKnownEdition && !sidecarsChecked));
   useEffect(() => {
     if (!editionId || bundle || onlyMorningDesk || missingEditions.has(editionId)) return;
     const controller = new AbortController();
@@ -2400,7 +2415,7 @@ export function App() {
                   <h1 id="market-edition-heading" tabIndex={-1}>
                     {editionId ? `未找到 ${editionId} 的股市档案` : '未找到该期股市档案'}
                   </h1>
-                  <p>该日期暂无已发布的晨间简报、9 点机构观点快照或券商晨会记录。</p>
+                  <p>该日期暂无已发布的晨间简报、收盘行情、机构观点或券商晨会记录。</p>
                   <div className="flex flex-wrap justify-center gap-3">
                     <button type="button" onClick={() => void refresh(true)}>
                       <RotateCw size={16} />
