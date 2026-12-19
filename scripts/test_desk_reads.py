@@ -118,6 +118,57 @@ class DeskReadTests(unittest.TestCase):
                 self.assertEqual(follow.receipt()['cacheHits'],1)
                 self.assertEqual(remote.call_count,2)
 
+    def _daily_preflight(self, urls, refuse):
+        spec = dict(id='google-ai', name='Fixture', section='AI', topic='AI', region='海外',
+                    kind='rss', url='https://listing.test/feed')
+        items = ''.join(f'<item><title>Research bulletin {i}</title><link>{url}</link>'
+                        f'<pubDate>{stamp}</pubDate></item>' for i,(url,stamp) in enumerate(urls))
+        def get(url, **kwargs):
+            if url == spec['url']:
+                return f'<rss><channel>{items}</channel></rss>'
+            return refuse(url)
+        with patch.object(desk,'read_json',return_value=[spec]), patch.object(desk,'AihotCache') as cache, \
+                patch.object(desk,'aihot_rows',return_value=([],dict(id='aihot-daily',generatedAt=self.day.isoformat()))), \
+                patch.object(desk,'xinhua',return_value=([],{})), patch.object(desk,'current_features',return_value={}), \
+                patch.object(desk,'previous_urls',return_value=set()), patch.object(desk,'DATA',self.root/'data'), \
+                patch('daily_pipeline.http_get',side_effect=get) as preview, \
+                patch('desk_reads.fetch',return_value=b'<html></html>') as body, \
+                patch.object(net,'build_opener',side_effect=AssertionError('offline')) as opener, \
+                patch('builtins.print'), self.assertRaisesRegex(ValueError,'候选不足'):
+            cache.return_value.network_log = []
+            desk.collect(self.day,work=self.root)
+        opener.assert_not_called()
+        folder = self.root/'2026-12-15/daily'
+        packet = read_json(folder/'batch.json')
+        self.assertEqual(read_json(folder/'holds.json',[]),sorted(packet.get('readStops',{})))
+        return packet, preview, body
+
+    def test_preflight_stops_same_outlet_before_more_previews_and_body_reads(self):
+        denied = [f'https://denied.test/{i}' for i in range(3)]
+        other = 'https://other.test/ok'
+        def refuse(url):
+            raise HTTPError(url,403,'refused',{},None)
+        packet, preview, body = self._daily_preflight(
+            [(url,'2026-12-15') for url in denied] + [(other,self.day.isoformat())],refuse)
+        self.assertEqual(preview.call_count,2)  # one listing and one denied preview
+        self.assertIn(preview.call_args.args[0],denied)
+        self.assertEqual(preview.call_args.kwargs,dict(timeout=9,max_bytes=1_800_000))
+        self.assertEqual(packet['readStops'],{'denied.test':403})
+        body.assert_called_once_with(other)
+
+    def test_preflight_redirect_stops_final_host_only(self):
+        link = 'https://relay.test/link'
+        target = 'https://final.test/article'
+        other = 'https://relay.test/unrelated'
+        def refuse(url):
+            net.NewsRedirects().redirect_request(Request(url),None,302,'',{},target)
+            raise HTTPError(target,429,'limited',{},None)
+        packet, preview, body = self._daily_preflight(
+            [(link,'2026-12-15'),(target,self.day.isoformat()),(other,self.day.isoformat())],refuse)
+        self.assertEqual(preview.call_count,2)
+        self.assertEqual(packet.get('readStops'),{'final.test':429})
+        body.assert_called_once_with(other)
+
     def test_missing_page_does_not_hide_another_story_or_use_stale_copy(self):
         gone = 'https://example.org/gone'
         good = 'https://example.org/good'
