@@ -17,13 +17,15 @@ from desk_brief import TARGET_ILLUSTRATED, TARGET_STORIES, published_progress, r
 from edition_quality import check_edition_payload, check_release, digest
 from newsroom_shift import SLOTS, WORK, scheduled
 from panel_desk import OUTPUTS, check_panel, withhold
+from selected_index import trusted_versions, validate_index
+from source_articles import ARCHIVE, archive_load
 from workbench_features import BEIJING, DATA, atomic_json, moment, read_json
 
 BROKERS = {'中信证券','中金公司','中信建投','华泰证券','国泰海通'}
-LABEL = dict(daily='正刊',hot='精选十榜',timeline='精选时间轴',intraday='盘中',
+LABEL = dict(daily='正刊',hot='精选十榜',timeline='本站全文时间轴',selectedIndex='官方精选来源索引',intraday='盘中',
              markets='三地收盘',brokers='券商晨会',research='机构观点',boards='模型五榜',
              companies='公司动态')
-SOURCE = dict(hot='feed', timeline='feed', boards='panels', companies='panels')
+SOURCE = dict(hot='feed', timeline='feed', selectedIndex='feed', boards='panels', companies='panels')
 EXCEPTIONS = (PublicationError,OSError,ValueError,TypeError,KeyError,IndexError,AttributeError,RuntimeError,AssertionError)
 
 
@@ -92,9 +94,19 @@ def assess_chart(data, task, started, now, review):
     tl_at = sync.get('timelineCheckedAt') or last
     a = dict(sample=last,primary=len(sync['primary']),heat=len([h for h in values if type(h) is int]))
     b = dict(sample=tl_at,count=len(rows),newest=max((t.astimezone(BEIJING).isoformat() for t in times if t),default=None))
-    probe = moment(task.get('counts',{}).get('checkedAt'))
-    same = bool(task.get('action')=='unchanged' and probe and started<=probe<=now)
-    for name,info,problems in [('榜单',a,hot),('时间轴',b,tl)]:
+    counts = task.get('counts',{})
+    probe = moment(counts.get('checkedAt'))
+    action = task.get('action')
+    # Shift.feed can promote an unchanged chart probe solely for the index.
+    preview = counts.get('selectedIndex')
+    if (probe and started<=probe<=now and isinstance(preview,dict) and 'chartProblem' not in counts
+            and ((action=='review' and preview.get('changed') is True)
+                 or (action=='pending' and preview.get('error')))
+            and counts.get('order') is False
+            and all(type(counts.get(k)) is int and counts[k]==0 for k in ('ranks','heat','items','removed'))):
+        action = 'unchanged'
+    same = bool(action=='unchanged' and probe and started<=probe<=now)
+    for name,info,problems in [('榜单',a,hot),('本站全文时间轴',b,tl)]:
         at = moment(info['sample'])
         if not at or at>now:
             problems.append(name+'采样时点无效')
@@ -105,7 +117,7 @@ def assess_chart(data, task, started, now, review):
         if same:
             info['verifiedUnchangedAt'] = probe.isoformat()
     checked = moment(review.get('checkedAt'))
-    if task.get('action')=='review':
+    if action=='review':
         if not checked or not started<=checked<=now:
             hot.append('有变化但无有效的本轮精选批次')
         else:
@@ -113,8 +125,45 @@ def assess_chart(data, task, started, now, review):
                      detailGaps=len(review.get('detailGaps',[])))
             b.update(ready=len(review.get('timelineNumbers',[])),dispatch=len(review.get('dispatchNumbers',[])))
             if review.get('primary')!=10 or review.get('heatCount')!=10:
-                hot.append('主稿或热度不齐，立刻查同版候补，独立核验时间轴')
+                hot.append('主稿或热度不齐，立刻查同版候补，独立核验本站全文时间轴')
     return (a,hot),(b,tl)
+
+
+def assess_selected_index(data, preview, started, now):
+    desk = data/'workbench'
+    actual = json.loads((desk/'selected-index.json').read_bytes())
+    if actual is None:
+        return dict(count=0),([] if preview is None else ['官方精选来源索引尚未写入'])
+    validate_index(actual)
+    rows = actual['items']
+    display = {k:sum(k in r for r in rows) for k in ('title','label','localVersion')}
+    if display['localVersion']:
+        cards = json.loads((desk/'features.json').read_bytes())['events']
+        archive = archive_load(data.parent.parent/'data'/ARCHIVE.name)
+        validate_index(actual,trusted_versions(cards,archive))
+    info = dict(sample=actual['checkedAt'],count=len(rows),display=display,visible=sum(display.values()),
+                timeOnly=len(rows)-sum(display.values()))
+    at = moment(info['sample'])
+    if at>now or any(moment(r['timelineAt'])>now for r in rows):
+        return info,['官方精选来源索引采样时点在未来']
+    if preview is None:
+        return info,(['官方精选来源索引存档超过一天'] if now-at>timedelta(days=1) else [])
+    probe = moment(preview.get('checkedAt'))
+    if (preview.get('error') or type(preview.get('changed')) is not bool
+            or not probe or not started<=probe<=now):
+        return info,['缺少本班有效的官方精选来源索引预检，查分页和时点']
+    if any(info[k]!=preview.get(k) for k in ('count','display','visible')):
+        return info,['官方精选来源索引条数或展示分类与预检不符']
+    # The signed preview predates --apply. An unchanged probe never rewrites the file.
+    if preview['changed']:
+        if at!=probe:
+            return info,['官方精选来源索引未落到本班预检版本，查实际写入']
+        info['archiveMatched'] = True
+    elif at>probe:
+        return info,['官方精选来源索引晚于无变更预检']
+    else:
+        info['verifiedUnchangedAt'] = probe.isoformat()
+    return info,[]
 
 
 def assess_panel(data,kind,task,stage,started,now,decision=None):
@@ -166,9 +215,17 @@ def audit(data,work,now,slot=None,*,close=False):
             started = moment(packet['started']).replace(microsecond=0)
         except EXCEPTIONS as exc:
             queue['shift'] = [f'{type(exc).__name__} 检查当班 assignments.json 和 --saved，不重抓通过项']
+    feed_counts = evidence.get('feed',{}).get('counts') or {}
+    preview = feed_counts.get('selectedIndex')
+    if 'selectedIndex' in feed_counts and not isinstance(preview,dict):
+        preview = {}
+
     def check(key,fn,due=True):
         owner = SOURCE.get(key,key)
         task = evidence.get(owner,{})
+        if key=='selectedIndex':
+            # Chart acquisition can fail even when the selected pages were complete.
+            task = preview or {}
         responsible = bool(slot and owner in SLOTS[slot])
         if not due:
             issues[key] = {'state':'未到时'}
@@ -269,6 +326,8 @@ def audit(data,work,now,slot=None,*,close=False):
     for n,k in enumerate(['hot','timeline']):
         check(k,lambda:assess_chart(data,evidence.get('feed',{}),started,now,
                                 read_json(work.parent/'featured-review.json',{}) or {})[n])
+    if 'selectedIndex' in feed_counts or (desk/'selected-index.json').exists():
+        check('selectedIndex',lambda:assess_selected_index(data,preview,started,now))
     check('markets',markets,now.hour>=9)
     check('brokers',brokers,now.hour>=9)
     check('research',research,now.hour>=9)
