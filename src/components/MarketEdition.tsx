@@ -114,7 +114,7 @@ export function MarketEdition({
             )}
             {isPreEdition && (
               <span className="font-ui border border-[var(--accent-coral)] bg-[var(--accent-coral-tint)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-coral-deep)]">
-                9点机构观点与晨会快照
+                {market && !research.length && !brokerData ? '收盘行情快照' : '9点机构观点与晨会快照'}
               </span>
             )}
           </div>

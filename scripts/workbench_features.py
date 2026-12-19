@@ -1289,9 +1289,9 @@ def build(data: Path, cache: AihotCache | None, as_of: date | None = None) -> di
 
 
 def morning_dates(data):
-    """A broker release can precede both the newspaper and institutional research."""
+    """A dated close, broker release or research snapshot can precede the paper."""
     desk = data / "workbench"
-    dates = {p.stem for folder in ("research","brokers")
+    dates = {p.stem for folder in ("research","brokers","markets")
              for p in (desk / folder).glob("????-??-??.json") if re.fullmatch(r"\d{4}-\d{2}-\d{2}",p.stem)}
     return sorted(dates, reverse=True)
 
