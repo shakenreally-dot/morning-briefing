@@ -365,10 +365,11 @@ class DeskTests(unittest.TestCase):
     def test_market_dates_include_standalone_morning_and_verify_before_publication(self):
         broker=self.dest/'workbench/brokers/2026-12-15.json'
         research=self.dest/'workbench/research/2026-12-14.json'
-        for file in (broker,research):
+        close=self.dest/'workbench/markets/2026-12-16.json'
+        for file in (broker,research,close):
             file.parent.mkdir(parents=True)
             file.write_text('{}')
-        self.assertEqual(morning_dates(self.dest),['2026-12-15','2026-12-14'])
+        self.assertEqual(morning_dates(self.dest),['2026-12-16','2026-12-15','2026-12-14'])
         with patch.object(check,'ARCHIVE',self.dest):
             self.assertIn('workbench/brokers/2026-12-15.json',check.morning_files('2026-12-14'))
             self.assertNotIn('workbench/research/2026-12-14.json',check.morning_files('2026-12-14'))
