@@ -314,7 +314,7 @@ def candidate(source, archive=None, *, read=None):
     return publisher_row(row, read(row['url']))
 
 
-def load_sources(since, cutoff, mode, *, catalog=None):
+def load_sources(since, cutoff, mode, reads=None, *, catalog=None):
     def endpoint(spec):
         return 'https://www.news.cn/'+spec if isinstance(spec,str) else spec['url']
 
@@ -322,7 +322,7 @@ def load_sources(since, cutoff, mode, *, catalog=None):
         try:
             if isinstance(spec,str):
                 return xinhua(spec,since,cutoff)
-            rows, state = fetch_source({**spec, 'maxPerIssue': 7}, since,cutoff)
+            rows, state = fetch_source({**spec, 'maxPerIssue': 7}, since,cutoff,reads)
             if str(state.get('reason','')) in {str(code) for code in ArticleReads.STOP}:
                 state['stopHost'] = urlsplit(endpoint(spec)).hostname
             return rows, state
@@ -499,6 +499,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         prior.update(url_key(e['authority']['url']) for e in old['events'])
     prior_hash = digest(sorted(prior))
     carried = []
+    reads = ArticleReads()
     if from_featured or targeted:
         from check_publication import PublicationFeatureCache
         cache = PublicationFeatureCache(work/'aihot.json')
@@ -535,7 +536,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         if len(carried) >= limit:
             raise ValueError('请将 --limit 调高至超过本轮已读数量')
     else:
-        rows, audit = load_sources(since,cutoff,mode,catalog=catalog if ordinary else None)
+        rows, audit = load_sources(since,cutoff,mode,reads if ordinary else None,
+                                   catalog=catalog if ordinary else None)
     included = {}
     for row in [*(extra or []),*rows]:
         url = hyperlink(row.get('url'))
@@ -555,8 +557,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 stopped.update(earlier.get('readStops') or {})
     if extend:
         stopped.update(batch.get('readStops') or {})
-    reads = ArticleReads(stopped)
-    restricted = checked_holds([*held_domains,*stopped])
+    reads.add_stops(stopped)
+    restricted = checked_holds([*held_domains,*stopped,*reads.stopped])
 
     def prepare(row):
         ref = aihot_item_path(row.get('detailUrl'))

@@ -711,7 +711,7 @@ def in_window(item: dict, earliest: datetime, cutoff: datetime) -> bool:
     return earliest.date() <= stamp.date() <= cutoff.date()
 
 
-def fetch_source(source: dict, earliest: datetime, cutoff: datetime, *,
+def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None, *,
                  only_urls: set[str] | None = None) -> tuple[list[dict], dict]:
     state = {k: source[k] for k in ("id", "name", "section", "url")}
     try:
@@ -771,7 +771,7 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, *,
                 and item["newsJudgment"]["kind"] == "model-release" and kind in ("rss", "html")))]
         if pending:
             with ThreadPoolExecutor(max_workers=3) as pool:
-                list(pool.map(fetch_article_detail, pending))
+                list(pool.map(lambda row: fetch_article_detail(row, reads=reads), pending))
         outside = [r for r in items if not in_window(r, earliest, cutoff)]
         items = [r for r in items if in_window(r, earliest, cutoff)]
         cap = int(source.get("maxPerIssue", 3))
@@ -801,7 +801,7 @@ def publisher_excerpt(doc, title):
     return None
 
 
-def fetch_article_detail(item: dict) -> dict:
+def fetch_article_detail(item: dict, *, reads=None) -> dict:
     """Read full article text and keep research evidence separate from discovery snippets."""
     if item.get("_missingOriginal") or item.get("_originalRead") or (item.get("source_id") == "deepseek" and urlsplit(item["url"]).fragment) or (item.get("source_id") == "minimax-models"
             and urlsplit(item["url"]).path.rstrip("/") == "/docs/release-notes/models"):
@@ -812,7 +812,9 @@ def fetch_article_detail(item: dict) -> dict:
     if "news.google.com/rss/articles/" in item.get("url", ""):
         return item
     try:
-        html = http_get(item["url"], timeout=9, max_bytes=1_800_000)
+        def get(url):
+            return http_get(url, timeout=9, max_bytes=1_800_000)
+        html = get(item["url"]) if reads is None else reads.read(item["url"], preflight=get)
         doc = PageMarkup(html)
         item["_originalRead"] = True
         if not item.get("exact_time"):

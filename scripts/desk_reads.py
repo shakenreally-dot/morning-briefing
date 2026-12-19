@@ -24,6 +24,10 @@ class ArticleReads:
         self.locks = {}
         self.control = Lock()
         self.count = Counter()
+        self.refused_links = {}
+        self.add_stops(previous)
+
+    def add_stops(self, previous):
         for host,code in (previous or {}).items():
             if code in self.STOP:
                 self._stop(host.lower().rstrip('.'),code)
@@ -44,7 +48,7 @@ class ArticleReads:
         with self.control:
             self.count[event] += 1
 
-    def read(self, url):
+    def read(self, url, *, preflight=None):
         host = (urlsplit(url).hostname or '').rstrip('.')
         if not host:
             raise ValueError('原稿缺少来源主机名')
@@ -54,6 +58,9 @@ class ArticleReads:
         with lock, batch_guard(self._check):
             try:
                 check_destination(url)  # A fresh cache entry cannot override a new hold.
+                # Do not replay a refused redirect, or stop unrelated links on the relay.
+                if url in self.refused_links:
+                    raise _BatchStop(self.refused_links[url], '本批暂停访问该链接')
             except (PermissionError, _BatchStop):
                 self.note('skipped')
                 raise
@@ -63,9 +70,12 @@ class ArticleReads:
                 nonlocal requested
                 requested = True
                 self.note('remote')
-                return fetch(source)
+                return preflight(source) if preflight is not None else fetch(source)
 
             try:
+                # Timestamp checks retain their original single GET and byte limit.
+                if preflight is not None:
+                    return get(url)
                 body = cached(url, fetcher=get, strict=True)
             except _BatchStop:
                 self.note('skipped')
@@ -76,6 +86,8 @@ class ArticleReads:
                     # HTTPError reports the final URL, which may differ from the requesting host.
                     target = urlsplit(exc.filename or url).hostname if isinstance(exc,HTTPError) else host
                     self._stop((target or host).rstrip('.'),code)
+                    if target and target.rstrip('.') != host:
+                        self.refused_links[url] = code
                 self.note('remoteErrors' if requested else 'cacheErrors')
                 raise
             if not requested:
