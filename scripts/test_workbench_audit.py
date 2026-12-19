@@ -67,6 +67,82 @@ class QualityAudit(TestCase):
         self.assertTrue(hot)
         self.assertFalse(independent)
 
+    def test_index_only_review_keeps_a_complete_unchanged_chart_probe(self):
+        old = (self.now-timedelta(days=2)).isoformat()
+        at = self.now.replace(hour=17,minute=53).isoformat()
+        keys = list('abcdefghij')
+        atomic_json(self.folder/'features.json',dict(events=[dict(id='a',timelineAt=old)],
+                    sync=dict(checkedAt=old,ranked=keys,primary={k:'r'+k for k in keys},selected=['a']),
+                    hotEvents=[dict(id=k,hotRank=i,heat=10-i) for i,k in enumerate(keys,1)]))
+        task = assignment('review','',checkedAt=at,ranks=0,heat=0,items=0,removed=0,order=False,
+                          selectedIndex=dict(changed=True,applied=False,checkedAt=at))
+        def check():
+            return self.intraday_audit('1753',dict(feed=task))
+        result = check()
+        self.assertIn('selectedIndex',result['followup'])
+        for name in ('hot','timeline'):
+            self.assertNotIn(name,result['followup'])
+            self.assertIn('verifiedUnchangedAt',result['sections'][name])
+        for delta in (dict(checkedAt=old),dict(ranks=1),dict(items=None),dict(chartProblem={})):
+            with self.subTest(delta=delta),patch.dict(task['counts'],delta):
+                self.assertTrue({'hot','timeline'}<=check()['followup'].keys())
+
+    def test_selected_index_requires_the_applied_file_not_the_preview(self):
+        at = self.now.replace(hour=17,minute=53).isoformat()
+        old = (self.now-timedelta(days=2)).isoformat()
+        path = self.folder/'selected-index.json'
+        rows = [dict(id='one',timelineAt=old,label='谷歌 · 发布'),dict(id='two',timelineAt=old)]
+        snapshot = dict(checkedAt=at,items=rows)
+        preview = dict(checkedAt=at,changed=True,applied=False,count=2,visible=1,
+                       display=dict(title=0,label=1,localVersion=0))
+        task = assignment('review','',checkedAt=at,selectedIndex=preview)
+        def check():
+            return self.intraday_audit('1753',dict(feed=task))
+        self.assertIn('selectedIndex',check()['followup'])
+        for bad in (None,dict(snapshot,checkedAt=old),dict(snapshot,checkedAt='2026-12-17T18:00:00+08:00'),
+                    dict(snapshot,items=rows[:1]),dict(snapshot,items=[rows[0],rows[0]]),
+                    dict(snapshot,items=[dict(id='one',timelineAt=old,title='谷歌发布大模型'),rows[1]])):
+            with self.subTest(bad=bad):
+                atomic_json(path,bad)
+                self.assertIn('selectedIndex',check()['followup'])
+        atomic_json(path,snapshot)
+        before = path.read_bytes()
+        for action in ('review','failed'):
+            task['action'] = action
+            result = check()
+            self.assertIn('hot',result['followup'])
+            self.assertIn('timeline',result['followup'])
+            self.assertNotIn('selectedIndex',result['followup'])
+            info = result['sections']['selectedIndex']
+            self.assertTrue(info['archiveMatched'])
+            self.assertEqual((info['count'],info['visible'],info['timeOnly']),(2,1,1))
+            self.assertFalse(result['liveVerified'])
+        for invalid in (None,dict(changed=None,error='ValueError'),dict(preview,checkedAt=old)):
+            task['counts']['selectedIndex'] = invalid
+            self.assertIn('selectedIndex',check()['followup'])
+        self.assertEqual(path.read_bytes(),before)
+
+    def test_unchanged_index_needs_its_own_current_probe_and_keeps_old_clock(self):
+        at = self.now.replace(hour=17,minute=53).isoformat()
+        old = (self.now-timedelta(days=2)).isoformat()
+        path = self.folder/'selected-index.json'
+        atomic_json(path,dict(checkedAt=old,items=[dict(id='one',timelineAt=old,label='谷歌 · 发布')]))
+        preview = dict(checkedAt=at,changed=False,applied=False,count=1,visible=1,
+                       display=dict(title=0,label=1,localVersion=0))
+        task = assignment('review','',checkedAt=at,ranks=10,selectedIndex=preview)
+        def check():
+            return self.intraday_audit('1753',dict(feed=task))
+        result = check()
+        self.assertNotIn('selectedIndex',result['followup'])
+        info = result['sections']['selectedIndex']
+        self.assertEqual(info['sample'],old)
+        self.assertIn('verifiedUnchangedAt',info)
+        self.assertNotIn('archiveMatched',info)
+        preview['checkedAt'] = old
+        self.assertIn('selectedIndex',check()['followup'])
+        del task['counts']['selectedIndex']
+        self.assertIn('selectedIndex',check()['followup'])
+
     def test_invalid_shift_never_hides_partial_results(self):
         result = audit(self.root/'data',self.work,self.now,'1247',close=True)
         self.assertIn('shift',result['followup'])
