@@ -24,6 +24,156 @@ class ShiftTests(TestCase):
     def make(self, slot='1000', now=None):
         return Shift(slot, now or self.now, data=self.data, work=self.base/'work', run=self.run)
 
+    def test_first_window_precedes_both_workers_and_survives_interruption(self):
+        import newsroom_network as net
+        start = self.now.replace(hour=10,minute=0,second=13,microsecond=897193)
+        shift = self.make(now=start)
+        folder = shift.base/'daily'
+        path = folder/'window.json'
+        atomic_json(shift.base/'intraday/holds.json',['earlier.example'])
+        shift.held_domains = ['explicit.example']
+        seen = {}
+        def stop(name,*args):
+            seen[name] = load(path) if path.exists() else None
+            raise KeyboardInterrupt
+        self.run.side_effect = stop
+        with patch.object(net,'HELD_HOSTS',net.HELD_HOSTS), self.assertRaises(KeyboardInterrupt):
+            shift.dispatch()
+        self.assertEqual(set(seen),{'broker_desk.py','cloud_desk.py'})
+        self.assertIsNotNone(seen['broker_desk.py'])
+        window = load(path)
+        self.assertTrue(all(record==window for record in seen.values()))
+        self.assertEqual(path.stat().st_mode & 0o777,0o600)
+        self.assertEqual(window.pop('checksum'),digest(window))
+        self.assertEqual(window['since'],'2026-12-14T00:00:00+08:00')
+        self.assertEqual(window['cutoff'],start.isoformat())
+        self.assertEqual(window['slot'],'1000')
+        self.assertEqual(window['heldDomains'],net.checked_holds([*net.HELD_HOSTS,'earlier.example','explicit.example']))
+        self.assertFalse(window['retryAuthorized'])
+        self.assertNotIn('batch',window)
+        self.assertFalse((folder/'batch.json').exists())
+        self.assertEqual(shift.saved_only()['desks']['daily']['action'],'failed')
+        self.assertTrue(any(c.args[:4]==('cloud_desk.py','daily','--cutoff',start.isoformat())
+                            for c in self.run.call_args_list))
+        self.run.reset_mock()
+        before = path.read_bytes()
+        with patch.object(net,'HELD_HOSTS',net.HELD_HOSTS):
+            self._assert_daily_isolated(self.make(),'平台拒绝')
+        self.assertEqual(path.read_bytes(),before)
+
+    def test_no_silent_window_on_unverified_late_shift_or_partial_receipt(self):
+        late = self.make('1247')
+        path = late.base/'daily/window.json'
+        with self.assertRaisesRegex(ValueError,'跨班无原批'):
+            late.daily()
+        self.assertFalse(path.exists())
+        early = self.make()
+        atomic_json(early.out/'daily.ready.json',dict(task=dict(action='failed')))
+        with self.assertRaisesRegex(ValueError,'原截点'):
+            early.daily()
+        self.run.assert_not_called()
+        self.assertFalse(path.exists())
+
+    def test_authorized_first_daily_cannot_replace_a_partial_window(self):
+        shift = Shift('1247',self.now,work=self.base/'work',data=self.data,run=self.run,first_daily=True)
+        path = shift.base/'daily/window.json'
+        self.run.side_effect = RuntimeError('interrupted')
+        with self.assertRaisesRegex(RuntimeError,'interrupted'):
+            shift.daily()
+        self.assertEqual(load(path)['cutoff'],self.now.isoformat())
+        atomic_json(path,dict(slot='1247'))
+        with self.assertRaisesRegex(ValueError,'平台拒绝'):
+            shift.daily()
+        self.assertEqual(load(path),dict(slot='1247'))
+        self.run.assert_called_once()
+
+    def test_legacy_failed_receipt_does_not_supply_a_new_cutoff(self):
+        shift = self.make()
+        # A complete old assignment can contain a failed desk with no original timestamp.
+        shift.out.mkdir(parents=True)
+        (shift.out/'desk.txt').write_text('fixture')
+        result = dict(slot='1000',scheduled=shift.at.isoformat(),materials=digest('fixture'),
+                      desks={key:assignment('failed','interrupted') for key in SLOTS['1000']})
+        atomic_json(shift.out/'assignments.json',dict(result,signature=digest(result)))
+        daily = shift.dispatch('daily')['desks']['daily']
+        self.assertEqual(daily['action'],'failed')
+        self.assertIn('原截点',daily['note'])
+        self.assertEqual(shift.saved_only()['desks']['daily'],daily)
+        self.run.assert_not_called()
+        self.assertFalse((shift.base/'daily/window.json').exists())
+
+    def _assert_daily_isolated(self, shift, reason):
+        others = [key for key in SLOTS[shift.slot] if key!='daily']
+        order = []
+        def finish(key):
+            order.append(key)
+            return assignment('unchanged','checked')
+        for key in others:
+            setattr(shift,key,Mock(side_effect=lambda key=key: finish(key)))
+        desks = shift.dispatch()['desks']
+        self.assertEqual(order,others)
+        self.assertTrue(all(desks[key]['action']=='unchanged' for key in others))
+        self.assertEqual(desks['daily']['action'],'failed')
+        self.assertIn(reason,desks['daily']['note'])
+        self.assertEqual(shift.saved_only()['desks'],desks)
+        self.run.assert_not_called()
+
+    def test_window_write_failure_isolated_before_independent_desks(self):
+        shift = Shift('1247',self.now,work=self.base/'work',data=self.data,run=self.run,first_daily=True)
+        path = shift.base/'daily/window.json'
+        writes = []
+        def save(dest,*args,**kwargs):
+            if dest==path:
+                writes.append(dest)
+                self.assertFalse(shift.brokers.called)
+                raise OSError('window unavailable')
+            return atomic_json(dest,*args,**kwargs)
+        with patch('newsroom_shift.atomic_json',side_effect=save):
+            self._assert_daily_isolated(shift,'window unavailable')
+        self.assertEqual(writes,[path])
+        self.assertFalse(path.exists())
+
+    def test_existing_window_blocks_only_daily(self):
+        shift = self.make()
+        path = shift.base/'daily/window.json'
+        atomic_json(path,dict(slot='1000',status='window-only'),mode=0o600)
+        before = path.read_bytes()
+        self._assert_daily_isolated(shift,'平台拒绝')
+        self.assertEqual(path.read_bytes(),before)
+        with self.assertRaisesRegex(ValueError,'平台拒绝'):
+            self.make().daily()
+        self.run.assert_not_called()
+
+    def test_saved_ordinary_batch_keeps_its_window(self):
+        shift = self.make('1247')
+        stamp = self.now.replace(hour=10,minute=0,microsecond=937122).isoformat()
+        folder = shift.base/'daily'
+        path = folder/'window.json'
+        atomic_json(path,dict(slot='1000',cutoff=stamp,status='window-only'),mode=0o600)
+        atomic_json(folder/'batch.json',dict(mode='daily',date=shift.day,cutoff=stamp,unread=0,
+                    candidates=[dict(id=f'{i:016x}',pictures=1) for i in range(15)],failed=[],
+                    sources=[dict(id='aihot-daily',generatedAt='2026-12-15T00:00:00Z')]))
+        (folder/'brief.txt').write_text('fixture')
+        before = path.read_bytes()
+        for key in SLOTS[shift.slot]:
+            if key!='daily':
+                setattr(shift,key,Mock(return_value=assignment('unchanged','checked')))
+        daily = shift.dispatch()['desks']['daily']
+        self.assertTrue(daily['counts']['resumed'])
+        self.assertEqual(daily['counts']['cutoff'],stamp)
+        self.assertEqual(path.read_bytes(),before)
+        with self.assertRaisesRegex(ValueError,'原截点'):
+            self.make().daily()
+        self.run.assert_not_called()
+
+    def test_window_interruption_is_not_a_desk_failure(self):
+        shift = self.make()
+        with patch('newsroom_shift.atomic_json',side_effect=KeyboardInterrupt), \
+                patch('newsroom_shift.ThreadPoolExecutor') as workers, self.assertRaises(KeyboardInterrupt):
+            shift.dispatch()
+        workers.assert_not_called()
+        self.run.assert_not_called()
+
     def test_beijing_boundary_and_two_independent_five_pm_shifts(self):
         early = datetime(2026,12,15,8,59,59,tzinfo=timezone.utc)
         for name in ('1700-feed','1700-news','1753'):

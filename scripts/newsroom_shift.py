@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
@@ -94,6 +94,8 @@ class Shift:
         self.base = work / self.day
         self.out = self.base / 'shifts' / slot
         self.daily_cutoff = daily_cutoff
+        self._window_error = None
+        self._pending_cutoff = None
         self.held_domains = checked_holds(held_domains)
         self.handoff, self.first_daily = handoff, first_daily
         self.resume_published = resume_published
@@ -252,6 +254,30 @@ class Shift:
             note += '不重审未变稿，不重试受限源，不凑数。无可办项只记缺口。'
         return assignment('review' if needs_review else 'unchanged', note, **stats)
 
+    def _first_window(self, retry=False):
+        """Private evidence only. Never read a start record as a batch or permission to retry."""
+        from newsroom_network import HELD_HOSTS
+        if self.slot in ('1247','1753') and not (self.daily_cutoff or self.first_daily):
+            raise ValueError('跨班无原批，须核实交接单或原截点。仅确认从未首采才用 --first-daily')
+        cutoff = self.original_time(self.daily_cutoff or self.now)
+        folder = self.base/'daily'
+        batch = folder/'batch.json'
+        if batch.exists():
+            if moment(load(batch).get('cutoff')) != cutoff:
+                raise ValueError('已有普通批，不能另改原截点')
+            return cutoff
+        path = folder/'window.json'
+        if path.exists() or path.is_symlink():
+            raise ValueError('已有启动记录但无普通批，须核实原截点和授权。平台拒绝后不可凭此记录重试')
+        if not self.daily_cutoff and (retry or any(self.out.glob('*.ready.json'))):
+            raise ValueError('已有班次记录但未核实原截点，不能重新首采')
+        since = (cutoff - timedelta(days=1)).replace(hour=0,minute=0,second=0,microsecond=0)
+        record = dict(date=self.day, slot=self.slot, since=since.isoformat(), cutoff=cutoff.isoformat(),
+                      heldDomains=checked_holds([*HELD_HOSTS,*self.held_domains]),
+                      status='window-only', retryAuthorized=False)
+        atomic_json(path,dict(record,checksum=digest(record)),mode=0o600)
+        return cutoff
+
     def daily(self):
         self.require_holds()
         if not self.holds_prepared:
@@ -298,9 +324,8 @@ class Shift:
                 raise ValueError('同目录已有不同批次，先核实交接，不能混用核稿结果')
             self.held_domains = checked_holds([*self.held_domains,*holds_for(saved)])
         else:
-            if self.slot in ('1247','1753') and not (self.daily_cutoff or self.first_daily):
-                raise ValueError('跨班无原批，须核实交接单或原截点。仅确认从未首采才用 --first-daily')
-            cutoff = self.original_time(self.daily_cutoff or self.now)
+            cutoff = self._pending_cutoff or self._first_window()
+            self._pending_cutoff = None
         holds = [part for host in self.held_domains for part in ('--hold-domain',host)]
         args = ('cloud_desk.py', 'daily', '--cutoff', cutoff.isoformat(), *holds)
         def inspect(*extra, saved=False):
@@ -437,6 +462,8 @@ class Shift:
                           coverage=coverage, interrupted=interrupted, holdDomains=self.held_domains)
 
     def inspect(self, name):
+        if name=='daily' and self._window_error is not None:
+            return assignment('failed',self._window_error)
         try:
             task = getattr(self, name)()
             # Keep this shift's own short copy even if a later slot uses the same checkout.
@@ -487,7 +514,10 @@ class Shift:
                 fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as exc:
                 raise ValueError('同一工作目录已有采集在运行，等待完成再读派工单') from exc
-            return self._dispatch(retry)
+            try:
+                return self._dispatch(retry)
+            finally:
+                self._pending_cutoff = self._window_error = None
 
     def _dispatch(self, retry):
         tasks = SLOTS[self.slot]
@@ -524,6 +554,17 @@ class Shift:
             except (OSError, ValueError, TypeError, KeyError, AttributeError):
                 # A verified archive or saved receipt can still be inspected offline.
                 self.hold_error = True
+        # Under shift.lock, before either worker can start. Never create a window for an
+        # unverified late shift, a saved batch, a published edition or a failed hold check.
+        try:
+            if ('daily' in tasks and not self.hold_error
+                    and (self.slot=='1000' or self.first_daily or self.daily_cutoff)
+                    and not (self.base/'daily/batch.json').exists()
+                    and not any((self.data/area/f'{self.day}.json').exists() for area in ('issues','editorial'))):
+                self._pending_cutoff = self._first_window(retry=bool(retry))
+        except Exception as exc:
+            # Keep the normal daily checkpoint but never retry the write or run the collector.
+            self._window_error = f'{type(exc).__name__} {plain(str(exc))[:250]}'
         # Keep the two AIHOT operations sequential. The broker and daily sources are independent.
         if 'daily' in tasks and 'brokers' in tasks:
             with ThreadPoolExecutor(max_workers=2) as pool:
