@@ -1,0 +1,195 @@
+{
+  "asOfDate": "2026-12-18",
+  "generatedAt": "2026-12-19T09:02:10+08:00",
+  "markets": [
+    {
+      "closedReason": "",
+      "english": "A-SHARES",
+      "indices": [
+        {
+          "change": "+3.70",
+          "close": "3,619.74",
+          "name": "上证指数",
+          "pct": 0.1,
+          "sourceUrl": "https://qt.gtimg.cn/q=sh000001",
+          "symbol": "000001.SH",
+          "tradingDate": "2026-12-18",
+          "previousClose": 3616.04,
+          "quotedAtLocal": "20261218161427"
+        },
+        {
+          "change": "-90.68",
+          "close": "10,722.55",
+          "name": "深证成指",
+          "pct": -0.84,
+          "sourceUrl": "https://qt.gtimg.cn/q=sz399001",
+          "symbol": "399001.SZ",
+          "tradingDate": "2026-12-18",
+          "previousClose": 10813.23,
+          "quotedAtLocal": "20261218161406"
+        },
+        {
+          "change": "-28.08",
+          "close": "2,338.39",
+          "name": "创业板指",
+          "pct": -1.19,
+          "sourceUrl": "https://qt.gtimg.cn/q=sz399006",
+          "symbol": "399006.SZ",
+          "tradingDate": "2026-12-18",
+          "previousClose": 2366.47,
+          "quotedAtLocal": "20261218161421"
+        },
+        {
+          "change": "+3.78",
+          "close": "1,343.90",
+          "name": "科创 50",
+          "pct": 0.28,
+          "sourceUrl": "https://qt.gtimg.cn/q=sh000688",
+          "symbol": "000688.SH",
+          "tradingDate": "2026-12-18",
+          "previousClose": 1340.12,
+          "quotedAtLocal": "20261218161409"
+        }
+      ],
+      "key": "cn",
+      "label": "A股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-18",
+      "sessionNoteSource": {
+        "label": "21财经 A股收评",
+        "url": "https://m.21jingji.com/article/20261218/herald/8b785b13edfba93dbd7986a3e2cfb35b.html",
+        "locator": "首段四项指数收盘及涨跌"
+      }
+    },
+    {
+      "closedReason": "",
+      "english": "US EQUITIES",
+      "indices": [
+        {
+          "change": "+468.00",
+          "close": "24,888.18",
+          "name": "纳斯达克",
+          "pct": 1.92,
+          "sourceUrl": "https://qt.gtimg.cn/q=usIXIC",
+          "symbol": "IXIC",
+          "tradingDate": "2026-12-18",
+          "previousClose": 24420.18,
+          "quotedAtLocal": "2026-12-18 17:15:59"
+        },
+        {
+          "change": "+104.73",
+          "close": "7,301.33",
+          "name": "标普 500",
+          "pct": 1.46,
+          "sourceUrl": "https://qt.gtimg.cn/q=usINX",
+          "symbol": "SPX",
+          "tradingDate": "2026-12-18",
+          "previousClose": 7196.6,
+          "quotedAtLocal": "2026-12-18 16:40:32"
+        },
+        {
+          "change": "+600.84",
+          "close": "49,574.63",
+          "name": "道琼斯",
+          "pct": 1.23,
+          "sourceUrl": "https://qt.gtimg.cn/q=usDJI",
+          "symbol": "DJI",
+          "tradingDate": "2026-12-18",
+          "previousClose": 48973.79,
+          "quotedAtLocal": "2026-12-18 16:40:41"
+        },
+        {
+          "change": "+420.47",
+          "close": "27,826.76",
+          "name": "纳斯达克 100",
+          "pct": 1.53,
+          "sourceUrl": "https://qt.gtimg.cn/q=usNDX",
+          "symbol": "NDX",
+          "tradingDate": "2026-12-18",
+          "previousClose": 27406.29,
+          "quotedAtLocal": "2026-12-18 17:15:59",
+          "reference": {
+            "label": "YCharts 纳斯达克100",
+            "url": "https://ycharts.com/indices/%5ENDX/level",
+            "locator": "12/18 16:27 收盘 27826.76，前收 27406.29"
+          }
+        }
+      ],
+      "key": "us",
+      "label": "美股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-18",
+      "sessionNoteSource": {
+        "label": "AP 美股收市",
+        "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-d4b680a5fa081093dd08a4b022ae55ac",
+        "locator": "On Friday 三大指数结算值及点差"
+      }
+    },
+    {
+      "closedReason": "",
+      "english": "HONG KONG",
+      "indices": [
+        {
+          "change": "+133.97",
+          "close": "22,006.64",
+          "name": "恒生指数",
+          "pct": 0.61,
+          "sourceUrl": "https://qt.gtimg.cn/q=hkHSI",
+          "symbol": "HSI",
+          "tradingDate": "2026-12-18",
+          "previousClose": 21872.67,
+          "quotedAtLocal": "2026/12/18 18:31:43"
+        },
+        {
+          "change": "-1.23",
+          "close": "3,552.74",
+          "name": "恒生科技",
+          "pct": -0.03,
+          "sourceUrl": "https://qt.gtimg.cn/q=hkHSTECH",
+          "symbol": "HSTECH",
+          "tradingDate": "2026-12-18",
+          "previousClose": 3553.97,
+          "quotedAtLocal": "2026/12/18 16:09:08"
+        },
+        {
+          "change": "+42.20",
+          "close": "7,514.94",
+          "name": "恒生国企",
+          "pct": 0.56,
+          "sourceUrl": "https://qt.gtimg.cn/q=hkHSCEI",
+          "symbol": "HSCEI",
+          "tradingDate": "2026-12-18",
+          "previousClose": 7472.74,
+          "quotedAtLocal": "2026/12/18 16:09:08"
+        }
+      ],
+      "key": "hk",
+      "label": "港股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "open",
+      "tradingDate": "2026-12-18",
+      "sessionNoteSource": {
+        "label": "新华网 港股收市",
+        "url": "https://www.news.cn/20261218/b2ede273b0b0470599fc0e64934cc9aa/c.html",
+        "locator": "正文首两段三项指数收盘及涨跌"
+      }
+    }
+  ],
+  "missingMarkets": [],
+  "editionDate": "2026-12-19",
+  "archivedFrom": "当期公开指数收盘数据，按市场交易日核对"
+}
