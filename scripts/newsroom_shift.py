@@ -397,20 +397,48 @@ class Shift:
     def feed(self):
         # Probe independently, even when the day's morning issue is missing or delayed.
         self.require_holds()
+        from selected_index import cached_index
+        try:
+            task = self._probe_feed()
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            # A failed chart may still have left complete, fresh selected pages.
+            task = assignment('failed', f'{type(exc).__name__} {plain(str(exc))[:250]}')
+        try:
+            preview = cached_index()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
+            preview = dict(applied=False, changed=None, error=type(exc).__name__)
+            task['note'] += '。来源索引未核，保留历史，单独离线核查缓存和停采范围'
+            if task['action']=='unchanged':
+                task['action']='pending'
+        else:
+            if preview.get('error'):
+                task['note'] += '。来源索引无可展示条目，保留旧版，按 selectedIndex.gaps 补核'
+                if task['action']=='unchanged':
+                    task['action']='pending'
+            elif preview['changed']:
+                task['note'] += '。来源索引有变化，主会话按手册核对后运行 python3 scripts/selected_index.py --apply，沿用停采域，不派审'
+                if task['action']=='unchanged':
+                    task['action']='review'
+            else:
+                task['note'] += '。来源索引未变，缺口见 selectedIndex.gaps'
+        task['counts']['selectedIndex'] = preview
+        return task
+
+    def _probe_feed(self):
         from cloud_features import probe, ChartUnavailable
         try:
             changed = probe()
         except ChartUnavailable as error:
-            return assignment('review',str(error)+'。若精选流可正常读取且未暂停，运行 '
+            return assignment('review',str(error)+'。仅另制本站全文且精选流可正常读取、未暂停时，运行 '
                               'cloud_desk.py featured --independent-feed。新批只按 timelineNumbers 核准，'
                               '用 --timeline-only 保留原榜。',chartProblem=error.diagnostic)
         report = load(ROOT / 'logs' / 'featured-probe.json')
         if report.get('changed') is not changed or report.get('error'):
             raise ValueError('精选列表与探测回执不符')
         return assignment('review' if changed else 'unchanged',
-                          ('有变化，运行 cloud_desk.py featured。按当批 dispatchNumbers 和 evidence.json '
+                          ('榜单或本站候选有变化，仅另制本站全文或主稿时运行 cloud_desk.py featured。按当批 dispatchNumbers 和 evidence.json '
                            '交冻结原件。reviewOnly 仅核实，timelineReady 只准另核独立时间轴，缺榜不发半榜'
-                           if changed else '榜单与时间轴未变，核查到期待补进展'),
+                           if changed else '榜单与本站候选未变，核查到期待补进展'),
                           ranks=len(report['hotChanges']), heat=len(report['heatChanges']),
                           items=len(report['itemChanges']), order=report['selectionChanged'],
                           removed=len(report['removedFromSelection']), checkedAt=report['checkedAt'])
