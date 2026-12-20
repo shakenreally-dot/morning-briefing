@@ -482,7 +482,6 @@ export function WorkbenchHome({
             events={data?.events ?? []} />
         )}
         <section aria-label={selectedIndex ? '本站全文与盘中' : '精选时间轴'} className="wb-news-flow">
-          {selectedIndex && <h2 className="wb-feed-day">本站全文与盘中</h2>}
           {loading && !data ? (
             <p role="status" className="wb-feed-status">正在载入精选…</p>
           ) : !data ? (

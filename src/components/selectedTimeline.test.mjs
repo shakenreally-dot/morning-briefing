@@ -33,6 +33,18 @@ test('home has an independent selected list and preserves verified local readers
     const projected = {...index,items:[{id:'z',timelineAt:at,localVersion:local.readerSourceVersion},
       {...second,label:'谷歌 · 发布 · Gemini'}]};
     assert.ok(validIndex(projected));
+    // A source timestamp alone must never replace a complete published article.
+    const exact = {...local, timelineAt:'2026-04-18T02:01:00Z', timeBasis:'discovered',
+      publishedAt:at, sources:[{name:'IT之家',url:'https://example.org/report'}], summary:'已刊摘要', upstreamCategory:'industry'};
+    const timeOnly = {...index,items:[{...second,id:'z',timelineAt:'2026-04-18T02:01:00.478Z'},
+      {...second,label:'谷歌 · 发布'}]};
+    const mixed = render({...data,events:[exact]},timeOnly);
+    const [drawer,main] = mixed.slice(mixed.indexOf('<details')).split('</details>');
+    assert.match(drawer,/<details class="wb-selected-index"><summary>AIHOT 官方精选索引 · 2 条/);
+    assert.doesNotMatch(drawer,/<article|#feature\/|在站内阅读全文/);
+    assert.match(main,/feed-day-2026-04-18.*10:01.*收录.*IT之家.*产业.*#feature\/aihot-item-z.*在站内阅读全文.*已刊摘要.*原文发表.*10:00.*阅读/);
+    assert.equal(mixed.match(/<article /g)?.length,1);
+    assert.doesNotMatch(main,/仅显示收录时间/);
     const projectedHtml = render(data,projected).split('aria-label="本站全文与盘中"')[0];
     assert.match(projectedHtml,/#feature\/aihot-item-z.*在站内阅读全文.*本站全文.*谷歌 · 发布 · Gemini/);
     assert.doesNotMatch(projectedHtml,/aihot\.news\/items\//);

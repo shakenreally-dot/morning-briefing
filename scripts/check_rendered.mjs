@@ -389,7 +389,22 @@ async function checkScreen(browser, mobile) {
       });
       if (!expectedRows.some(row=>row[3])) expectedRows.length = 0;
       const rows = page.locator('[data-selected-id]');
-      if (expectedRows.length) await rows.first().waitFor();
+      const drawer = page.locator('.wb-selected-index');
+      if (expectedRows.length) {
+        await drawer.waitFor();
+        assert.equal(await drawer.evaluate(el=>el.open),false,'来源索引不应默认覆盖新闻卡');
+        assert.equal(await rows.first().isVisible(),false,'来源时间行出现在主时间轴');
+        assert.equal(await rows.locator('article').count(),0,'来源索引重复渲染新闻卡');
+        const main = page.locator('.wb-day-section article a.wb-stretched-link');
+        const hrefs = await allHrefs(main);
+        assert.equal(new Set(hrefs).size,hrefs.length,'主时间轴出现重复新闻');
+        const first = main.first();
+        await first.waitFor();
+        assert.ok(await first.locator('xpath=ancestor::article').locator('.wb-folio-bookmark').isVisible(),
+          '主时间轴缺少收藏入口');
+        await drawer.locator('summary').click();
+        await rows.first().waitFor();
+      }
       const actual = await rows.evaluateAll(items=>items.map(row=>[
         row.dataset.selectedId,row.querySelector('time')?.dateTime,row.querySelector('a')?.getAttribute('href') || null,
         row.querySelector('h3')?.innerText || '',
@@ -420,6 +435,7 @@ async function checkScreen(browser, mobile) {
       const path = expectedRows.find(([, ,href])=>href?.startsWith('#feature/'))?.[2];
       metrics.sourceReaders = 0;
       if (path) await readLink('[data-selected-id] a',path,article(path.slice('#feature/'.length)),'sourceReaders','#home');
+      if (expectedRows.length && await drawer.evaluate(el=>el.open)) await drawer.locator('summary').click();
       metrics.sourceCards = expectedRows.length;
     }
     const timeline = '.wb-news-flow a.wb-stretched-link';
