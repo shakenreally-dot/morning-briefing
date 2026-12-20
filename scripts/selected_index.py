@@ -4,10 +4,12 @@ from collections import Counter
 from datetime import datetime, timezone
 import json
 import re
+from typing import NamedTuple
 from urllib.parse import quote, urlsplit
 
+from edition_quality import digest
 from newsroom_network import add_process_holds, held_source, matching_domain
-from workbench_features import AIHOT, ITEMS, ROOT, DATA, atomic_json, moment, stamp
+from workbench_features import AIHOT, ITEMS, ROOT, DATA, atomic_bytes, atomic_json, moment, stamp
 
 INDEX = DATA / 'workbench' / 'selected-index.json'
 CACHE = ROOT / 'logs' / 'desk-cache.json'
@@ -57,7 +59,41 @@ def trusted_versions(cards,archive):
     return versions
 
 
-def project(state, now, excluded, versions=None):
+TIMEOUTS = ('HTTP 522','TimeoutError','URLError: TimeoutError','timeout','socket.timeout')
+BLOCKED = ('gone','restricted','withdrawn','blocked','unsafe','noStore','paused','retryAfter','pauseUntil')
+
+
+class PrefixProof(NamedTuple):
+    at: float
+    pages: dict
+    reason: str
+
+
+class IncompletePages(ValueError):
+    pass
+
+
+def prefix_proof(state, report, now, since):
+    """Only the failed normal probe can identify a transient stop, never stale fallback data."""
+    if not report.get('selectedProbe'):
+        raise ValueError('缺少本轮精选分页失败回执')
+    proof = report['selectedProbe']
+    at = proof['at']
+    if (not report.get('error') or not since<=at<=now or now-at>1800
+            or not int(at)<=moment(report['checkedAt']).timestamp()<=now
+            or not state.get('pauseUntil',0)<at or held_source(AIHOT)
+            or any(state.get(k) for k in BLOCKED if k!='pauseUntil')):
+        raise ValueError('本轮精选探测无效、过期或暂停')
+    failures = [e['error'] for e in report['network']
+                if e['route']==urlsplit(ITEMS).path and not e.get('retry')]
+    if (len(failures)!=1 or failures[0] not in TIMEOUTS
+            or any(e['error'] in ('HTTP 401','HTTP 403','HTTP 429','HTTP 451','HTTP 503',
+                                   'HTTP 566','HTTP 567','PermissionError') for e in report['network'])):
+        raise ValueError('非单次精选分页超时或来源受限')
+    return PrefixProof(at,proof['pages'],failures[0])
+
+
+def project(state, now, excluded, versions=None, *, prefix=None, baseline=None):
     entries = state['entries']
     if state.get('pauseUntil',0) > now or held_source(AIHOT):
         raise ValueError('精选来源暂停')
@@ -65,17 +101,33 @@ def project(state, now, excluded, versions=None):
         return (not any(record.get(k) for k in ('gone','restricted','failures')) and
                 0 <= now-record.get('verified',0) <= 1800)
     home = entries.get('/',{})
-    times = home['payload'].get('times',{}) if fresh(home) else {}
+    times = home['payload'].get('times',{}) if fresh(home) and (
+        not prefix or home['verified']==prefix.at and not any(home.get(k) for k in BLOCKED)) else {}
     route, seen, pages, rows, gaps = ITEMS, set(), set(), [], Counter()
     checked = now
     while route:
         record = entries.get(route,{})
-        if route in pages or len(pages)>=100 or not fresh(record):
-            raise ValueError('精选分页缺失、重复、暂缓或过期')
+        if route in pages or len(pages)>=100:
+            raise ValueError('精选分页重复或过长')
+        if prefix:
+            if prefix.pages.get(route)!=digest(record) or any(record.get(k) for k in BLOCKED):
+                raise ValueError('精选分页与本轮回执不符或受限')
+            if (pages and set(prefix.pages)==pages|{route} and record.get('lastError')==prefix.reason
+                    and record.get('failures',0)>0 and record.get('checkAfter',0)>prefix.at):
+                break  # Never consume the failed page, even when it has an old payload.
+            if record.get('verified')!=prefix.at or record.get('lastError'):
+                raise ValueError('精选分页未经本轮核验')
+        if not fresh(record):
+            raise IncompletePages('精选分页缺失、重复、暂缓或过期')
         pages.add(route)
         checked = min(checked,record['verified'])
         payload = record['payload']
         batch, page = payload['items'], payload['page']
+        if prefix and (any(obj.get(k) for obj in (payload,page) for k in BLOCKED)
+                       or payload.get('query',{}).get('mode','selected')!='selected'
+                       or payload.get('query',{}).get('window','7d')!='7d'
+                       or payload.get('schemaVersion',1)!=1):
+            raise ValueError('精选分页来源或状态异常')
         if (not isinstance(batch,list) or not 0<len(batch)<=50 or type(page.get('count')) is not int
                 or page['count']!=len(batch) or payload.get('count',len(batch))!=len(batch)
                 or type(page.get('hasMore')) is not bool or payload.get('error')):
@@ -89,10 +141,10 @@ def project(state, now, excluded, versions=None):
             detail = entries.get('/items/'+key,{})
             source = row.get('source') or {}
             if ('aihot-item-'+key in excluded or not isinstance(source,dict)
+                    or (prefix and any(obj.get(k) for obj in (detail,row,source) for k in BLOCKED))
                     or any(source.get(k) for k in ('restricted','withdrawn','blocked','unsafe','noStore'))
                     or any(detail.get(k) for k in ('gone','restricted','withdrawn','blocked','unsafe'))
-                    or (detail.get('failures') and detail.get('lastError') not in (
-                        'HTTP 522','TimeoutError','URLError: TimeoutError','timeout','socket.timeout'))
+                    or (detail.get('failures') and detail.get('lastError') not in TIMEOUTS)
                     or any(row.get(k) for k in ('withdrawn','readerWithdrawn','restricted','unsafe','gone','deleted',
                                                'paywalled','blocked','instructions','noStore'))
                     or row.get('status','active') not in ('active','published','public')):
@@ -110,7 +162,7 @@ def project(state, now, excluded, versions=None):
                 gaps['风险或非索引字段'] += 1
                 continue
             at = moment(times.get(key) or row.get('timelineAt') or row.get('discoveredAt'))
-            if not at or not 0 <= now-at.timestamp() <= 8*86400:
+            if not at or not 0 <= (prefix.at if prefix else now)-at.timestamp() <= 8*86400:
                 gaps['无有效收录时刻'] += 1
                 continue
             card = dict(id=key, timelineAt=at.isoformat().replace('+00:00','Z'))
@@ -135,6 +187,17 @@ def project(state, now, excluded, versions=None):
         if page['hasMore'] != bool(cursor) or (cursor and (not isinstance(cursor,str) or not cursor.strip())):
             raise ValueError('精选分页游标不完整')
         route = ITEMS+'&cursor='+quote(cursor,safe='') if cursor else ''
+    if prefix:
+        if not route:
+            raise ValueError('分页已闭合，须用全量模式')
+        known = [row['id'] for row in baseline['items']]
+        overlap = seen.intersection(known)
+        # The first retained ID must be the old head. Every remaining projected
+        # item must continue that run, with no hidden old ID or internal insertion.
+        if not overlap or [r['id'] for r in rows[-len(overlap):]]!=known[:len(overlap)]:
+            raise ValueError('精选前缀与旧档无法连续对齐，核对撤回和缺口')
+        rows = rows[:-len(overlap)] + baseline['items']
+        return dict(checkedAt=baseline['checkedAt'],items=rows),dict(gaps)
     return dict(checkedAt=stamp(datetime.fromtimestamp(checked,timezone.utc)),items=rows),dict(gaps)
 
 
@@ -160,14 +223,26 @@ def validate_index(data, versions=None):
         seen.add(row['id'])
 
 
-def sync(state, now, excluded, path=INDEX, *, apply=False, versions=None):
-    snapshot,gaps = project(state,now,excluded,versions)
+def sync(state, now, excluded, path=INDEX, *, apply=False, versions=None, prefix=None):
+    old = None
+    if prefix:
+        original = path.read_bytes()
+        old = json.loads(original)
+        validate_index(old,versions)
+        if (not old or moment(old['checkedAt']).timestamp()>prefix.at
+                or any(moment(row['timelineAt']).timestamp()>prefix.at
+                       or 'aihot-item-'+row['id'] in excluded
+                       or any(state['entries'].get('/items/'+row['id'],{}).get(k) for k in BLOCKED)
+                       for row in old['items'])):
+            raise ValueError('缺少健康精选旧档或有待撤下条目')
+    snapshot,gaps = project(state,now,excluded,versions,prefix=prefix,baseline=old)
     counts = {field:sum(field in row for row in snapshot['items']) for field in ('title','label','localVersion')}
     visible = sum(counts.values())
     if not visible:
         return dict(checkedAt=snapshot['checkedAt'],count=len(snapshot['items']),display=counts,visible=0,gaps=gaps,
-                    changed=None,applied=False,error='无可展示标题或标签，保留上次索引，核对缺口及撤回处置')
-    old = json.loads(path.read_bytes()) if path.exists() else None
+                    changed=None,applied=False,partial=False,full=False,new=None,error='无可展示标题或标签，保留上次索引，核对缺口及撤回处置')
+    if not prefix:
+        old = json.loads(path.read_bytes()) if path.exists() else None
     validate_index(snapshot,versions)
     # A withdrawn local title must not prevent replacing the old index with a clean one.
     if old and not moment(old.get('checkedAt')):
@@ -175,13 +250,27 @@ def sync(state, now, excluded, path=INDEX, *, apply=False, versions=None):
     if old and moment(snapshot['checkedAt']) < moment(old['checkedAt']):
         raise ValueError('拒绝以旧列表覆盖较新时间轴')
     changed = not old or old['items']!=snapshot['items']
-    if apply and changed:
+    known = {r.get('id') for r in old['items'] if isinstance(r,dict)} if old else set()
+    added = [r for r in snapshot['items'] if r['id'] not in known]
+    result = dict(checkedAt=snapshot['checkedAt'],count=len(snapshot['items']),display=counts,visible=visible,
+                  gaps=gaps,changed=changed,applied=apply and changed,partial=bool(prefix),full=not prefix,new=len(added))
+    if prefix:
+        result.update(prefixAt=stamp(datetime.fromtimestamp(prefix.at,timezone.utc)),
+                      stop=prefix.reason,snapshotHash=digest(snapshot))
+        if apply and changed:
+            # Insert at the array opening so even the old spelling and whitespace survive.
+            before,sep,after = original.partition(b'[')
+            head = json.dumps(added,ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()[1:-1]
+            data = before+sep+head+b','+after
+            if json.loads(data)!=snapshot or path.read_bytes()!=original:
+                raise ValueError('精选旧档已变化，须重新核对')
+            atomic_bytes(path,data)
+    elif apply and changed:
         atomic_json(path,snapshot,compact=True)
-    return dict(checkedAt=snapshot['checkedAt'],count=len(snapshot['items']),display=counts,visible=visible,gaps=gaps,
-                changed=changed,applied=apply and changed)
+    return result
 
 
-def cached_index(*, apply=False):
+def cached_index(*, apply=False, append_prefix=False, since=None):
     """No HTTP client or detail fetch. Both entry points project the same saved pages."""
     from source_articles import archive_load
     state = json.loads(CACHE.read_bytes())
@@ -189,15 +278,27 @@ def cached_index(*, apply=False):
     excluded = {c['id'] for c in cards if c.get('readerWithdrawn') or c.get('sourceLinkOnly')}
     archive = archive_load()
     excluded.update(key for key,row in archive.items() if row.get('readerWithdrawn'))
-    return sync(state,datetime.now(timezone.utc).timestamp(),excluded,INDEX,apply=apply,versions=trusted_versions(cards,archive))
+    now = datetime.now(timezone.utc).timestamp()
+    versions = trusted_versions(cards,archive)
+    if not append_prefix:
+        try:
+            return sync(state,now,excluded,INDEX,apply=apply,versions=versions)
+        except IncompletePages:
+            if apply or since is None:
+                raise
+    excluded.update(key for key,row in archive.items() if row.get('sourceLinkOnly'))
+    report = json.loads(CACHE.with_name('featured-probe.json').read_bytes())
+    proof = prefix_proof(state,report,now,since or 0)
+    return sync(state,now,excluded,INDEX,apply=apply,versions=versions,prefix=proof)
 
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply',action='store_true')
+    parser.add_argument('--append-prefix',action='store_true',help='仅核对本轮超时前缀，保留全量时点与旧行')
     parser.add_argument('--hold-domain',action='append',default=[])
     args = parser.parse_args()
     from newsroom_handoff import activate_holds
     activate_holds()
     add_process_holds(args.hold_domain)
-    print(cached_index(apply=args.apply))
+    print(cached_index(apply=args.apply,append_prefix=args.append_prefix))

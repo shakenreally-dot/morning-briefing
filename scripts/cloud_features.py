@@ -393,7 +393,11 @@ def probe(cache_file=CACHE, *, pages=None):
                        hotChanges=ranks,heatChanges=scores,itemChanges=items,selectionChanged=reordered,
                        removedFromSelection=departed,checkedItems=len(entries), network=cache.network_log)
     except (ValueError,OSError,KeyError,TypeError) as exc:
+        # Bind an offline prefix to the pages actually attempted by this probe.
+        pages_seen = {route:digest(cache.entries.get(route)) for route in cache.attempted
+                      if route==ITEMS or route.startswith(ITEMS+'&cursor=')}
         atomic_json(ROOT/'logs/featured-probe.json',dict(checkedAt=stamp(now),error=str(exc)[:220],
+                    selectedProbe=dict(at=cache.now,pages=pages_seen),
                     network=cache.network_log,unavailable=sorted(cache.unavailable)),mode=0o600)
         raise
     finally:

@@ -148,6 +148,17 @@ def assess_selected_index(data, preview, started, now):
         return info,['官方精选来源索引采样时点在未来']
     if preview is None:
         return info,(['官方精选来源索引存档超过一天'] if now-at>timedelta(days=1) else [])
+    if preview.get('partial'):
+        prefix = moment(preview.get('prefixAt'))
+        added = preview.get('new')
+        if (not prefix or not started<=prefix<=now or preview.get('full') is not False
+                or type(added) is not int or not 0<=added<len(rows) or preview.get('changed') is not bool(added)
+                or preview.get('error') or at>prefix or preview.get('checkedAt')!=actual['checkedAt']
+                or any(info[k]!=preview.get(k) for k in ('count','display','visible'))
+                or digest(actual)!=preview.get('snapshotHash')):
+            return info,['精选前缀预检与实际档案不符，核对本班回执和写入']
+        info.update(partial=True,full=False,new=added,prefixAt=preview['prefixAt'],prefixMatched=True)
+        return info,['仅核对精选前缀，后续分页待核，保留上次全量时点']
     probe = moment(preview.get('checkedAt'))
     if (preview.get('error') or type(preview.get('changed')) is not bool
             or not probe or not started<=probe<=now):
