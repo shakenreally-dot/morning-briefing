@@ -17,6 +17,7 @@ from edition_quality import MIN_STORIES, check_edition_payload, check_release, d
 from newsroom_network import add_process_holds, checked_holds, held_source, matching_domain
 from newsroom_handoff import day_holds, holds_for, intraday_holds, save_holds, verify
 from review_media import private_text
+from research_packet import checked_packet
 from workbench_features import BEIJING, DATA, ROOT, atomic_json, moment, plain
 
 
@@ -178,13 +179,18 @@ class Shift:
         if earlier.get('date') == self.day and earlier.get('events') and not earlier.get('pendingReview'):
             return assignment('unchanged', '当日机构观点已核验，勿重复发稿')
         listing = self.run('market_research.py', '--show-sources', '--date', self.day,
-                           '--as-of', self.now.isoformat())
+                           '--as-of', self.now.isoformat(), '--slot', self.slot)
         if not listing.endswith(' 个有正文的候选'):
             raise ValueError('机构观点回执缺少核验数')
         private_text(self.out / 'research.txt', listing)
         count = int(listing.splitlines()[-1].split()[1])
-        return assignment('review' if count else 'empty', '独立核对机构及原文，不计作晨会',
-                          [f'shifts/{self.slot}/research.txt'] if count else [], candidates=count)
+        if not count:
+            return assignment('empty', '无机构观点候选', candidates=0)
+        batch = listing.splitlines()[0].removeprefix('批次 ')
+        checked_packet(self.out, self.slot, self.day, batch, self.now.isoformat(), count)
+        return assignment('review', '独立核对本班 research/<批次>.json，按原批号和网址离线审稿，不计作晨会',
+                          [f'shifts/{self.slot}/research.txt'], candidates=count, batch=batch,
+                          cutoff=self.now.isoformat())
 
     def panels(self):
         message = json.loads(self.run('panel_desk.py', 'collect'))
@@ -528,6 +534,10 @@ class Shift:
                 if name=='daily' and task['counts'].get('batch') and (
                         digest(load(self.base/'daily/batch.json'))!=task['counts']['batch']):
                     raise ValueError('普通批已变更')
+                if name=='research' and task['action']=='review':
+                    counts = task['counts']
+                    checked_packet(self.out, self.slot, self.day, counts['batch'], counts['cutoff'],
+                                   counts['candidates'])
                 tasks[name] = task
             except (OSError,ValueError,KeyError,TypeError,AttributeError):
                 tasks[name] = assignment('failed','本班没有可验证的完整分组回执，未触发采集')
