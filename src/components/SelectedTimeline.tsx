@@ -50,27 +50,40 @@ export function SelectedTimeline({ index, query, events }: {
           {extractBeijingDay(index.checkedAt)} {formatBeijingClock(index.checkedAt)}
         </time></small>
       </h2>
-      <ol className="wb-timeline-stream">
-        {rows.map(({id, title, timelineAt, localTitle, label}) => (
-          <li key={id} className="wb-tl-slot" data-selected-id={id}>
-            <div className="wb-tl-axis">
-              <time className="wb-tl-stamp" dateTime={timelineAt}>
-                <span className="wb-tl-time">{formatBeijingClock(timelineAt)}</span>
-                <span className="wb-tl-basis">{extractBeijingDay(timelineAt).slice(5)}</span>
-              </time>
-            </div>
-            <div className="wb-tl-cards is-single">
-              <article className="wb-folio-card wb-stretched-card">
-                {localTitle ? <h3><a href={'#feature/aihot-item-' + id}>
-                  {localTitle} <small>本站全文</small>
-                </a></h3> : label ? <h3>{label} <small>AIHOT 主题</small></h3> : title ? <h3><a className="wb-stretched-link"
-                  href={'https://aihot.news/items/' + id} target="_blank" rel="noopener noreferrer">
-                  {title} <small>AIHOT 原站 ↗</small>
-                </a></h3> : <span className="wb-folio-source">AIHOT 精选 · 仅显示收录时间</span>}
-              </article>
-            </div>
-          </li>
-        ))}
+      <ol className="wb-timeline-stream wb-selected-stream">
+        {rows.map(({id, title, timelineAt, localTitle, label}) => {
+          const stamp = (
+            <time className="wb-tl-stamp" dateTime={timelineAt}>
+              <span className="wb-tl-time">{formatBeijingClock(timelineAt)}</span>
+              <span className="wb-tl-basis">{extractBeijingDay(timelineAt).slice(5)}</span>
+            </time>
+          );
+          if (!localTitle && !title) {
+            return (
+              <li key={id} className="wb-selected-meta" data-selected-id={id}>
+                {stamp}
+                {label ? <h3>{label} <small>AIHOT 主题</small></h3> : <span>仅显示收录时间</span>}
+              </li>
+            );
+          }
+          return (
+            <li key={id} className="wb-tl-slot" data-selected-id={id}>
+              <div className="wb-tl-axis">{stamp}</div>
+              <div className="wb-tl-cards is-single">
+                <article className="wb-folio-card wb-stretched-card">
+                  <h3>{localTitle ? (
+                    <a href={'#feature/aihot-item-' + id}>{localTitle} <small>本站全文</small></a>
+                  ) : (
+                    <a className="wb-stretched-link" href={'https://aihot.news/items/' + id}
+                      target="_blank" rel="noopener noreferrer">
+                      {title} <small>AIHOT 原站 ↗</small>
+                    </a>
+                  )}</h3>
+                </article>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

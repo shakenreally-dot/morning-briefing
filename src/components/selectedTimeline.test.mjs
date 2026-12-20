@@ -39,6 +39,11 @@ test('home has an independent selected list and preserves verified local readers
     assert.doesNotMatch(render({events:[]},projected),/#feature\/aihot-item-z/);
     assert.doesNotMatch(render({events:[{...local,readerSourceVersion:'b'.repeat(64)}]},projected)
       .split('aria-label="本站全文与盘中"')[0],/#feature\/aihot-item-z/);
+    const sparse = render({events:[{...local, readerSourceVersion:'b'.repeat(64)}]}, {
+      ...projected, items:[second, projected.items[0], {...projected.items[1], id:'topic'}],
+    }).split('aria-label="AIHOT 精选时间轴"')[1].split('</section>')[0];
+    assert.match(sparse,/data-selected-id="a".*10:01.*仅显示收录时间.*data-selected-id="z".*10:00.*仅显示收录时间.*谷歌 · 发布 · Gemini/);
+    assert.doesNotMatch(sparse,/<article|wb-folio-card|<a |<button|在站内阅读全文/);
     const both=render(data);
     assert.match(both,/热榜同步于北京时间 2026-04-17 09:00.*旧榜事件.*AIHOT 原站.*本站全文与盘中.*#feature\/aihot-item-z/);
     assert.doesNotMatch(render({events:[{...local,readerWithdrawn:true}]}),/data-selected-id="z"|items\/z/);
