@@ -393,12 +393,33 @@ async function checkScreen(browser, mobile) {
       const actual = await rows.evaluateAll(items=>items.map(row=>[
         row.dataset.selectedId,row.querySelector('time')?.dateTime,row.querySelector('a')?.getAttribute('href') || null,
         row.querySelector('h3')?.innerText || '',
+        Boolean(row.querySelector('article, .wb-folio-card, a, button')), row.getBoundingClientRect().height,
       ]));
       assert.equal(actual.length,expectedRows.length,'AIHOT 来源索引计数不符');
+      const times = [];
       expectedRows.forEach(([id,at,href,title],i)=>{
         assert.deepEqual(actual[i].slice(0,3),[id,at,href],'AIHOT 来源索引顺序、时间或入口不符');
         assert.ok(title ? actual[i][3].startsWith(title) : !actual[i][3],'AIHOT 标题或占位不符');
+        if (!href) {
+          const [hasCardOrAction,height] = actual[i].slice(4);
+          assert.ok(!hasCardOrAction,id+' 无正文条目出现卡片或交互入口');
+          assert.ok(height>0 && height<=(title ? 120 : 56),id+' 精选行高度异常 '+height);
+          if (!title) times.push(i);
+        }
       });
+      for (const i of new Set([times[0], times[Math.floor(times.length/2)], times.at(-1)])) {
+        if (i === undefined) continue;
+        const row = rows.nth(i);
+        await row.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        assert.ok(await row.evaluate(el=>{
+          const box = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);
+          return el.contains(hit) && box.top>=0 && box.bottom<=innerHeight && el.innerText.includes('仅显示收录时间');
+        }), '精选收录时间行不可见 '+expectedRows[i][0]);
+      }
+      const path = expectedRows.find(([, ,href])=>href?.startsWith('#feature/'))?.[2];
+      metrics.sourceReaders = 0;
+      if (path) await readLink('[data-selected-id] a',path,article(path.slice('#feature/'.length)),'sourceReaders','#home');
       metrics.sourceCards = expectedRows.length;
     }
     const timeline = '.wb-news-flow a.wb-stretched-link';
