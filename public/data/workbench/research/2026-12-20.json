@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-20",
+  "events": [
+    {
+      "id": "e8620ecd67ea7d52",
+      "title": "中信证券：海外市场出现衰退交易，美国经济尚无明显衰退迹象",
+      "topic": "研报",
+      "region": "国内",
+      "role": "媒体转述",
+      "published": "2026-12-20T07:29+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "score": 8.0,
+      "importance": 4,
+      "summary": "中信证券认为，海外市场已开始交易衰退预期，但美国经济尚未显现明显的衰退迹象。美股从科技向必选消费、医疗保健等防御板块轮动，美国高收益债信用利差扩大。经合组织的美国综合领先指标继续上升，ISM 制造业和服务业 PMI 均显示扩张，失业率仍处历史较低水平。",
+      "authority": {
+        "label": "智通财经",
+        "url": "https://www.zhitongcaijing.com/content/detail/1540296.html",
+        "keyword": "海外市场已经出现“衰退交易”，但美国经济尚无明显衰退迹象"
+      },
+      "timeline": [],
+      "section": "A3",
+      "newsJudgment": {
+        "kind": "research",
+        "impact": 1,
+        "reason": "机构研究稿归入股市页。",
+        "required": false
+      },
+      "researchMeta": {
+        "kind": "cn_on_us",
+        "institution": "中信证券",
+        "targetEconomy": "美国经济",
+        "sourceType": "媒体援引"
+      },
+      "research": {
+        "judgment": "中信证券认为，海外市场已开始交易衰退预期，但美国经济尚未显现明显的衰退迹象。",
+        "reasons": [
+          "美股从科技向必选消费、医疗保健等防御板块轮动，美国高收益债信用利差扩大。",
+          "经合组织的美国综合领先指标继续上升，ISM 制造业和服务业 PMI 均显示扩张，失业率仍处历史较低水平。"
+        ],
+        "evidenceType": "媒体转述",
+        "evidenceUrl": "https://www.zhitongcaijing.com/content/detail/1540296.html",
+        "evidenceLocator": "海外市场已经出现“衰退交易”，但美国经济尚无明显衰退迹象",
+        "reasonLocators": [
+          "美国高收益债信用利差走阔",
+          "ISM制造业和服务业PMI均处于扩张区间"
+        ]
+      }
+    }
+  ],
+  "pendingReview": 0,
+  "matchedSources": 1
+}
