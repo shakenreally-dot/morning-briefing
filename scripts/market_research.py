@@ -17,6 +17,8 @@ from daily_pipeline import (
 )
 from intraday import read_json, save_json
 from news_sources import original_publish_time
+from newsroom_shift import WORK, scheduled
+import research_packet
 from research_editor import (
     STOCK_RATING, ResearchEvidence, apply_research_result, article_body, attach_evidence, public_article, publisher,
     publisher_index,
@@ -66,6 +68,7 @@ def read_indexed_report(entry, earliest, cutoff):
                 "section_name": "机构观点", "topic": "研报", "research_kind": kind,
                 "role": "媒体转述", "weight": 4, "region": "国内" if kind == "cn_on_us" else "海外",
                 "published": stamp.astimezone(SHANGHAI).isoformat(timespec="minutes"), "exact_time": exact,
+                "published_at": stamp.astimezone(SHANGHAI).isoformat(),
                 "snippet": body, "evidence": ResearchEvidence(direct, label, "媒体转述", body)}
     except (ValueError, OSError):
         return None
@@ -95,28 +98,51 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", type=date.fromisoformat, default=datetime.now(SHANGHAI).date())
     parser.add_argument("--as-of")
-    parser.add_argument("--show-sources", action="store_true", help="只读检查已核验候选和独立来源")
-    parser.add_argument("--retry-missing", action="store_true", help="仅补查本期未入稿或待编订的快照")
-    parser.add_argument("--review", type=Path, help="接收云端编辑按原文URL编写的机构判断和逐项定位词")
+    parser.add_argument("--slot", choices=("0900", "1247", "1753"), help="原采集班次")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--show-sources", action="store_true", help="显示候选，指定班次时冻结私有证据")
+    mode.add_argument("--retry-missing", action="store_true", help="仅补查本期未入稿或待编订的快照")
+    mode.add_argument("--review", type=Path, help="离线核对本班回稿，须含 packet 批号和按原文 URL 索引的 items")
     args = parser.parse_args()
     from newsroom_handoff import activate_holds
     activate_holds()
-    cutoff = as_of_time(args.as_of, args.date)
     day = args.date.isoformat()
+    now = datetime.now(SHANGHAI)
+    if args.review and not args.slot:
+        parser.error("审核须指定原采集 --slot 和本班冻结证据")
+    if args.slot:
+        if args.date != now.date() or not (args.review or (args.show_sources and args.as_of)):
+            parser.error("须使用同日原班截点采集或离线审核")
+        out = WORK / day / "shifts" / args.slot
+        start = scheduled(args.slot, now)
     path = PUBLIC_DATA / MARKET_RESEARCH / f"{day}.json"
     previous = read_json(path, {"date": day, "events": []})
+    if args.slot and previous.get("date") != day:
+        raise ValueError("机构观点已刊记录日期不符")
     if args.retry_missing and previous["events"] and not previous.get("pendingReview"):
         print(f"{day} 已有核验完成的研报")
         return
-    items = collect(cutoff)
+    reviews = {}
+    if args.review:
+        cutoff, items, reviews = research_packet.restore(
+            out, args.slot, start, now, as_of_time(args.as_of, args.date) if args.as_of else None,
+            previous, args.review)
+    else:
+        cutoff = as_of_time(args.as_of, args.date)
+        if args.slot and not start <= cutoff <= now:
+            raise ValueError("机构观点采集截点与班次不符")
+        items = collect(cutoff)
     if args.show_sources:
+        if args.slot and items:
+            print("批次", research_packet.freeze(out, args.slot, cutoff, previous, items))
         for item in items.values():
             print(item["published"], item["title"], item["url"])
         print(f"核验到 {len(items)} 个有正文的候选")
         return
     by_url = {story["authority"]["url"]: story for story in previous["events"]}
     # Existing reviewed reports are valid inputs even when an editorial provider is unavailable.
-    edition = read_json(PUBLIC_DATA / "editorial" / f"{day}.json", None) or read_json(PUBLIC_DATA / "issues" / f"{day}.json", {})
+    edition = {} if args.review else (read_json(PUBLIC_DATA / "editorial" / f"{day}.json", None)
+                                      or read_json(PUBLIC_DATA / "issues" / f"{day}.json", {}))
     for story in edition.get("events", []):
         if (story.get("research", {}).get("reasons") and (story.get("researchMeta") or {}).get("kind") in {"cn_on_us", "us_on_cn"}
                 and datetime.fromisoformat(story["published"]).astimezone(SHANGHAI) <= cutoff):
@@ -125,13 +151,8 @@ def main():
     if os.environ.get('NEWSROOM_EDITOR')!='dots' and not args.review:
         load_dotenv()
         config = detect_llm_config()
-    reviews = json.loads(args.review.read_text()) if args.review else {}
-    if not isinstance(reviews, dict):
-        raise ValueError("机构观点编订稿须按原文 URL 索引")
     for url, draft in reviews.items():
-        item = items.get(url)
-        if not item or not isinstance(draft, dict):
-            raise ValueError(f"未能在本轮已核验候选中找到编订稿来源：{url}")
+        item = items[url]
         story = apply_research_result(_build_base_story(item, False), draft, item["evidence"])
         if not story:
             raise ValueError(f"机构判断或依据未通过原文定位校验：{url}")
