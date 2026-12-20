@@ -604,6 +604,33 @@
   max-width: none;
 }
 
+/* Selected index entries have a timestamp and at most a headline. */
+.wb-selected-stream .wb-folio-card { min-height: 0; }
+.wb-selected-stream .wb-folio-card h3 { margin: 0; }
+.wb-selected-meta {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--rule-hairline);
+  font: 500 13px/1.45 var(--font-ui);
+  color: var(--ink-muted);
+}
+.wb-selected-meta .wb-tl-stamp {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0;
+}
+.wb-selected-meta h3 {
+  font: 650 15px/1.45 var(--font-ui);
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+.wb-selected-meta small { white-space: nowrap; font-weight: 500; color: var(--ink-muted); }
+.wb-selected-meta + .wb-tl-slot { margin-top: 12px; }
+
 /* Original Shaken Translucent Near-Square Editorial Folio Card (auto height, zero clipping) */
 .wb-folio-card {
   position: relative;
