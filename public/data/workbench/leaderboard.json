@@ -616,7 +616,7 @@
       "shownCount": 30,
       "sourceTotal": 88,
       "status": "available",
-      "updatedAt": "2026-12-19T06:05:00Z",
+      "updatedAt": "2026-12-20T00:08:00Z",
       "url": "https://aihot.news/leaderboard",
       "weights": {
         "专业办公": 19,
@@ -1175,7 +1175,7 @@
           "provider": "Meta",
           "rank": 27,
           "releaseDate": "2026-10-12",
-          "score": 67.0
+          "score": 67.1
         },
         {
           "coverage": {
@@ -1243,7 +1243,7 @@
       "shownCount": 30,
       "sourceTotal": 88,
       "status": "available",
-      "updatedAt": "2026-12-19T06:05:00Z",
+      "updatedAt": "2026-12-20T00:08:00Z",
       "url": "https://aihot.news/leaderboard/category/coding"
     },
     {
@@ -1492,7 +1492,7 @@
           "provider": "Anthropic",
           "rank": 12,
           "releaseDate": "2026-09-28",
-          "score": 71.6
+          "score": 71.5
         },
         {
           "coverage": {
@@ -1552,7 +1552,7 @@
           "provider": "OpenAI",
           "rank": 15,
           "releaseDate": "2026-09-22",
-          "score": 69.1
+          "score": 69.0
         },
         {
           "coverage": {
@@ -1861,7 +1861,7 @@
       "shownCount": 30,
       "sourceTotal": 88,
       "status": "available",
-      "updatedAt": "2026-12-19T06:05:00Z",
+      "updatedAt": "2026-12-20T00:08:00Z",
       "url": "https://aihot.news/leaderboard/category/reasoning"
     },
     {
@@ -2054,26 +2054,6 @@
         },
         {
           "coverage": {
-            "count": 9,
-            "percent": 100.0
-          },
-          "model": "Qwen4 Max",
-          "modelUrl": "https://aihot.news/leaderboard/qwen-4-max",
-          "pricing": {
-            "cachedInput": 0.5,
-            "currency": "CNY",
-            "input": 10.0,
-            "output": 30.0,
-            "unit": "per_million_tokens",
-            "url": "https://aihot.news/leaderboard/prices"
-          },
-          "provider": "Alibaba",
-          "rank": 10,
-          "releaseDate": "2026-11-16",
-          "score": 70.1
-        },
-        {
-          "coverage": {
             "count": 2,
             "percent": 29.0
           },
@@ -2089,8 +2069,28 @@
             "url": "https://aihot.news/leaderboard/prices"
           },
           "provider": "Mistral AI",
-          "rank": 11,
+          "rank": 10,
           "releaseDate": "2026-12-17",
+          "score": 70.1
+        },
+        {
+          "coverage": {
+            "count": 9,
+            "percent": 100.0
+          },
+          "model": "Qwen4 Max",
+          "modelUrl": "https://aihot.news/leaderboard/qwen-4-max",
+          "pricing": {
+            "cachedInput": 0.5,
+            "currency": "CNY",
+            "input": 10.0,
+            "output": 30.0,
+            "unit": "per_million_tokens",
+            "url": "https://aihot.news/leaderboard/prices"
+          },
+          "provider": "Alibaba",
+          "rank": 11,
+          "releaseDate": "2026-11-16",
           "score": 70.1
         },
         {
@@ -2333,7 +2333,7 @@
           "provider": "xAI",
           "rank": 23,
           "releaseDate": "2026-09-21",
-          "score": 66.9
+          "score": 66.8
         },
         {
           "coverage": {
@@ -2481,7 +2481,7 @@
       "shownCount": 30,
       "sourceTotal": 88,
       "status": "available",
-      "updatedAt": "2026-12-19T06:05:00Z",
+      "updatedAt": "2026-12-20T00:08:00Z",
       "url": "https://aihot.news/leaderboard/category/professional"
     },
     {
@@ -2530,7 +2530,7 @@
           "provider": "Google",
           "rank": 2,
           "releaseDate": "2026-11-18",
-          "score": 79.0
+          "score": 78.9
         },
         {
           "coverage": {
@@ -2871,7 +2871,7 @@
           "provider": "OpenAI",
           "rank": 19,
           "releaseDate": "2026-10-26",
-          "score": 68.6
+          "score": 68.5
         },
         {
           "coverage": {
@@ -3101,7 +3101,7 @@
       "shownCount": 30,
       "sourceTotal": 88,
       "status": "available",
-      "updatedAt": "2026-12-19T06:05:00Z",
+      "updatedAt": "2026-12-20T00:08:00Z",
       "url": "https://aihot.news/leaderboard/category/knowledge"
     }
   ],
@@ -3113,5 +3113,5 @@
     "url": "https://aihot.news/leaderboard"
   },
   "status": "available",
-  "updatedAt": "2026-12-19T06:05:00Z"
+  "updatedAt": "2026-12-20T00:08:00Z"
 }
