@@ -1,0 +1,51 @@
+{
+  "asOfDate": "2026-12-19",
+  "generatedAt": "2026-12-20T09:00:25+08:00",
+  "markets": [
+    {
+      "closedReason": "2026-12-19 为周末常规休市",
+      "english": "A-SHARES",
+      "indices": [],
+      "key": "cn",
+      "label": "A股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "2026-12-19 为周末常规休市",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "closed",
+      "tradingDate": "2026-12-18"
+    },
+    {
+      "closedReason": "2026-12-19 为周末常规休市",
+      "english": "US EQUITIES",
+      "indices": [],
+      "key": "us",
+      "label": "美股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "2026-12-19 为周末常规休市",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "closed",
+      "tradingDate": "2026-12-18"
+    },
+    {
+      "closedReason": "2026-12-19 为周末常规休市",
+      "english": "HONG KONG",
+      "indices": [],
+      "key": "hk",
+      "label": "港股",
+      "missingIndices": [],
+      "news": [],
+      "sectors": [],
+      "sessionNote": "2026-12-19 为周末常规休市",
+      "sourceNote": "腾讯证券 · 交易所当地收市后报价",
+      "status": "closed",
+      "tradingDate": "2026-12-18"
+    }
+  ],
+  "missingMarkets": [],
+  "editionDate": "2026-12-20",
+  "archivedFrom": "当期公开指数收盘数据，按市场交易日核对"
+}
