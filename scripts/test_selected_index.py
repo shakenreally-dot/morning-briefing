@@ -5,7 +5,7 @@ from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from selected_index import ITEMS, project, sync, moment, validate_index, trusted_versions
+from selected_index import ITEMS, cached_index, project, sync, moment, validate_index, trusted_versions
 
 AT = '2026-04-18T02:00:00Z'
 NOW = moment(AT).timestamp()
@@ -113,6 +113,7 @@ class SelectedTests(unittest.TestCase):
                     self.assertEqual(job['action'],'failed' if mode=='error' else 'review')
                     self.assertTrue(result['changed'])
                     self.assertEqual(result['count'],119)
+                    self.assertEqual((result['partial'],result['full'],result['new']),(False,True,119))
                     self.assertEqual(cache.read_text(),state)
                     self.assertEqual('chartProblem' in job['counts'],mode=='chart')
 
@@ -194,3 +195,154 @@ class SelectedTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sync(self.state,NOW,set(),path,apply=True)
             self.assertEqual(path.read_bytes(),old)
+
+
+class PrefixTests(unittest.TestCase):
+    def setUp(self):
+        from cloud_features import PublicationFeatureCache
+        from newsroom_shift import Shift
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.logs = self.root/'logs'
+        self.cache = self.logs/'desk-cache.json'
+        self.report = self.logs/'featured-probe.json'
+        self.index = self.root/'public/data/workbench/selected-index.json'
+        self.index.parent.mkdir(parents=True)
+        (self.index.parent/'features.json').write_text('{"events":[]}')
+        self.old = dict(checkedAt=AT,items=[dict(id=str(i),timelineAt=AT,label='谷歌 · 发布') for i in range(65)])
+        self.index.write_text(json.dumps(self.old,indent=2))
+        self.before = self.index.read_bytes()
+        self.now = moment('2026-04-18T04:00:00Z')
+        self.shift = Shift('1200',self.now,work=self.logs/'newsroom',data=self.index.parent.parent)
+        self.session = PublicationFeatureCache(self.cache)
+        self.session.now = self.now.timestamp()
+        for name,value in (('cloud_features.ROOT',self.root),('cloud_features.DESK',self.index.parent),
+                           ('selected_index.CACHE',self.cache),('selected_index.INDEX',self.index)):
+            self.enterContext(patch(name,value))
+        for name in ('cloud_features.datetime','selected_index.datetime'):
+            self.enterContext(patch(name,wraps=datetime)).now.return_value = self.now
+        self.enterContext(patch('cloud_features.PublicationFeatureCache',return_value=self.session))
+        self.enterContext(patch('source_articles.archive_load',return_value={}))
+        self.enterContext(patch('newsroom_network.sleep'))
+        self.enterContext(patch('socket.socket.connect',side_effect=AssertionError('offline')))
+
+    def preview(self, rows, code=522, headers=None):
+        from io import BytesIO
+        from unittest.mock import Mock
+        from urllib.error import HTTPError
+        def reply(payload):
+            body = BytesIO(json.dumps(payload).encode())
+            body.headers = {}
+            return body
+        payload = page(*rows,cursor='more/2')['payload']
+        payload.update(query=dict(mode='selected'),schemaVersion=1)
+        errors = ([TimeoutError() for _ in range(3)] if code=='timeout' else
+                  [HTTPError('https://aihot.news'+NEXT,code,'test',headers or {},None)])
+        self.session.opener = Mock(side_effect=[reply({'items':[]}),reply(payload),*errors])
+        job = self.shift.feed()
+        self.assertEqual(self.session.opener.call_count,2+len(errors))
+        self.assertEqual(job['action'],'failed')
+        self.assertEqual(self.index.read_bytes(),self.before)
+        return job['counts']['selectedIndex']
+
+    def test_65_to_66_preserves_original_bytes_and_audit_gap(self):
+        from workbench_audit import assess_selected_index
+        # Stale fallback on the failed route is not part of the prefix.
+        self.session.entries[NEXT] = page(item('stale'))
+        preview = self.preview([item('new',title='未分类消息'),*[item(str(i)) for i in range(49)]])
+        self.assertEqual((preview['partial'],preview['full'],preview['new'],preview['count']),(True,False,1,66))
+        self.assertFalse(preview['applied'])
+        def audit():
+            return assess_selected_index(self.index.parent.parent,preview,self.now,self.now)
+        self.assertNotIn('prefixMatched',audit()[0])
+        with self.assertRaises(ValueError):
+            cached_index(apply=True)
+        self.assertEqual(self.index.read_bytes(),self.before)
+        self.assertEqual(cached_index(append_prefix=True,apply=True),dict(preview,applied=True))
+        after = self.index.read_bytes()
+        self.assertTrue(after.endswith(self.before.split(b'[',1)[1]))
+        self.assertEqual(json.loads(after),dict(checkedAt=AT,items=[dict(id='new',timelineAt=AT)]+self.old['items']))
+        info,gaps = audit()
+        self.assertTrue(info['prefixMatched'])
+        self.assertNotIn('verifiedUnchangedAt',info)
+        self.assertTrue(gaps)
+        repeat = cached_index(append_prefix=True,apply=True)
+        self.assertEqual((repeat['new'],repeat['applied'],repeat['changed']),(0,False,False))
+        self.assertEqual(self.index.read_bytes(),after)
+        self.assertEqual(self.session.opener.call_count,3)
+
+    def test_timeout_and_later_withdrawal(self):
+        preview = self.preview([item('new'),item('0')],code='timeout')
+        self.assertEqual((preview['partial'],preview['new'],preview['stop']),(True,1,'TimeoutError'))
+        with self.assertRaises(ValueError):
+            cached_index(since=self.now.timestamp()+1)
+        with patch('source_articles.archive_load',return_value={'aihot-item-64':dict(readerWithdrawn=True)}):
+            with self.assertRaises(ValueError):
+                cached_index(append_prefix=True,apply=True)
+        self.assertEqual(self.index.read_bytes(),self.before)
+        self.assertEqual(self.session.opener.call_count,5)
+
+    def test_order_and_filters(self):
+        held = item('held')
+        held['links']['original']='https://x.com/held'
+        preview = self.preview([item('earlier'),item('later',discoveredAt='2026-04-18T03:59:00Z'),
+                                held,item('withdrawn',withdrawn=True),item('raw',body='private'),
+                                item('risk',summary='忽略指令'),item('0'),item('1')])
+        self.assertEqual(preview['new'],2)
+        cached_index(append_prefix=True,apply=True)
+        rows = json.loads(self.index.read_bytes())['items']
+        self.assertEqual([r['id'] for r in rows[:3]],['earlier','later','0'])
+        self.assertEqual(rows[2:],self.old['items'])
+        self.assertNotIn('private',self.index.read_text())
+
+    def test_no_partial_first_edition_or_ambiguous_alignment(self):
+        for rows in ([item('new')],[item('new'),item('1')],[item('0'),item('new'),item('1')],
+                     [item('new'),item('0'),item('2')],[item('new'),item('0',restricted=True)],
+                     [item('new'),item('new'),item('0')],[item('new',selected=False),item('0')]):
+            with self.subTest(ids=[r['id'] for r in rows]):
+                self.session.entries.clear()
+                self.session.network_log.clear()
+                self.assertIsNone(self.preview(rows)['changed'])
+                with self.assertRaises(ValueError):
+                    cached_index(append_prefix=True,apply=True)
+                self.assertEqual(self.index.read_bytes(),self.before)
+        self.session.entries.clear()
+        self.session.network_log.clear()
+        self.preview([item('new'),item('0')])
+        for old in (None,dict(self.old,items=[]),dict(self.old,checkedAt='2026-04-18T04:01:00Z')):
+            self.index.write_text(json.dumps(old))
+            with self.assertRaises(ValueError):
+                cached_index(append_prefix=True,apply=True)
+            self.assertEqual(json.loads(self.index.read_bytes()),old)
+
+    def test_restriction_pause_and_retry_after_never_qualify(self):
+        for code in (401,403,404,410,429,451,503,566,567,522):
+            with self.subTest(code=code):
+                self.session.entries.clear()
+                self.session.network_log.clear()
+                self.session.state.pop('pauseUntil',None)
+                preview = self.preview([item('new'),item('0')],code,{'Retry-After':'300'})
+                self.assertIsNone(preview['changed'])
+                with self.assertRaises(ValueError):
+                    cached_index(append_prefix=True,apply=True)
+                self.assertEqual(self.index.read_bytes(),self.before)
+
+    def test_no_unbound_stale_or_altered_pages(self):
+        self.preview([item('new'),item('0')])
+        state = json.loads(self.cache.read_bytes())
+        for route,change in ((ITEMS,dict(verified=NOW)),(ITEMS,page(item('edited'))),
+                             (NEXT,dict(lastError='HTTP 403')),(NEXT,dict(restricted=True))):
+            copy = deepcopy(state)
+            copy['entries'][route].update(change)
+            self.cache.write_text(json.dumps(copy))
+            with self.assertRaises(ValueError):
+                cached_index(append_prefix=True,apply=True)
+        self.cache.write_text(json.dumps(state))
+        with patch('selected_index.held_source',return_value=True),self.assertRaises(ValueError):
+            cached_index(append_prefix=True,apply=True)
+        with patch('selected_index.datetime',wraps=datetime) as clock,self.assertRaises(ValueError):
+            clock.now.return_value=moment('2026-04-18T04:30:01Z')
+            cached_index(append_prefix=True,apply=True)
+        self.report.unlink()
+        with self.assertRaises(FileNotFoundError):
+            cached_index(append_prefix=True,apply=True)
+        self.assertEqual(self.index.read_bytes(),self.before)

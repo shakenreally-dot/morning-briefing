@@ -155,6 +155,10 @@ def stable_json(value: dict) -> bytes:
 def atomic_json(path: Path, value: dict, mode: int = 0o644, *, compact=False) -> bool:
     data = (json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()
             if compact else stable_json(value))
+    return atomic_bytes(path, data, mode)
+
+
+def atomic_bytes(path: Path, data: bytes, mode: int = 0o644) -> bool:
     if path.is_file() and path.read_bytes() == data:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)

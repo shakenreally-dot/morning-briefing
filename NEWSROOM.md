@@ -238,7 +238,9 @@ python3 scripts/cloud_desk.py check
 
 首页先列 AIHOT 官方精选，再列本站全文与盘中。来源卡按官方精选流原顺序、原条目号展示。收录时刻优先用同轮首页标记，再用列表的 timelineAt 或 discoveredAt，不用本次运行时间或文章发表时间补位。来源索引独立于十榜、本站全文、翻译和 Astra 回执，不生成批准记录。下文所有审稿、主稿、译审和 `--timeline-only` 仅适用于另行制作的本站内容。
 
-既有 feed 班次在 `cloud_features.probe()` 保存缓存后自动离线预检，查看 `desks.feed.counts.selectedIndex`。热榜缺失也独立检查列表，热榜失败仍按原状态报告。预检只在原派工回执中记录统计，不写公开索引；复用派工单或 `--saved` 不会重跑。主会话写入前单独复核 `python3 scripts/selected_index.py`。它只读固定的 `logs/desk-cache.json` 中半小时内的官方 selected 分页和可用首页时间标记，不另取页面或正文，不接受外部文件或网址。每个当班停采域均须附 `--hold-domain 域名`。查看时点、条目数、缺口原因，变更时仅主会话运行 `python3 scripts/selected_index.py --apply` 并沿用所有停采域，原子更新 `public/data/workbench/selected-index.json`。不为来源卡运行全文采编。缓存缺失、暂停、断流、分页未闭合或回退时保留上次健康档案，记缺口，不称已同步。首次未同步时索引为 null，沿用原页面。来源明确撤回或新增限制时先停该项，若批次不可用须单列撤下处置，旧快照不能作为重发依据。
+既有 feed 班次在 `cloud_features.probe()` 保存缓存后自动离线预检，查看 `desks.feed.counts.selectedIndex`。热榜缺失也独立检查列表，热榜失败仍按原状态报告。预检只在原派工回执中记录统计，不写公开索引；复用派工单或 `--saved` 不会重跑。主会话写入前单独复核 `python3 scripts/selected_index.py`。它只读固定的 `logs/desk-cache.json` 中半小时内的官方 selected 分页和可用首页时间标记，不另取页面或正文，不接受外部文件或网址。每个当班停采域均须附 `--hold-domain 域名`。查看时点、条目数、缺口原因，变更时仅主会话运行 `python3 scripts/selected_index.py --apply` 并沿用所有停采域，原子更新 `public/data/workbench/selected-index.json`。不为来源卡运行全文采编。全量模式遇缓存缺失、暂停、断流、分页未闭合或回退时保留上次健康档案，记缺口，不称已同步。首次未同步时索引为 null，沿用原页面。来源明确撤回或新增限制时先停该项，若批次不可用须单列撤下处置，旧快照不能作为重发依据。
+
+仅当本班 `selectedIndex.partial=true`、`full=false` 时，主会话运行 `python3 scripts/selected_index.py --append-prefix`，沿用全部停采域。核对 `prefixAt`、`stop`、`new` 和缺口，确认有新增后再加 `--apply`。只用本轮失败回执 `logs/featured-probe.json` 可逐页核对的半小时内连续前缀。后页须为普通 522 或超时，无拒绝、限流或暂停。只在能连续对齐健康旧档首段时按官方顺序补入前方的新编号。旧行与全量 `checkedAt` 原样保留。交班核对 `prefixMatched`，后页仍待核，不宣称已全量同步，不重试，不改热榜或本站全文。没有本轮证据或对齐有歧义时不写。
 
 只为可明确识别的普通发布消息显示标题和按编号构造的 AIHOT 原站入口。分类不确定或详情单条 HTTP 522、连接超时时，仅保留安全来源时点，不显示标题或链接。详情明确受限或撤回仍排除。受限、已撤回、已知危险、带指令或地址不安全的项目不转存，按原因计数。禁止导入正文、HTML、媒体、签名链接或把来源卡当作本站全文。核对首页 `#home` 的来源顺序、北京时刻、原站入口与无链接占位，分别报告来源列表和热榜时点。同编号、同版本且已核实的本站全文可直接引用安全刊用标题并打开本站原稿。新稿只用固定词表生成主题标签，不给标签新增外链。预检核 `visible`，只有时点时保留旧版，按 `gaps` 查缺，不算同步。保留本站已刊全文、盘中与旧榜入口并复验。
 

@@ -410,9 +410,9 @@ class Shift:
             # A failed chart may still have left complete, fresh selected pages.
             task = assignment('failed', f'{type(exc).__name__} {plain(str(exc))[:250]}')
         try:
-            preview = cached_index()
+            preview = cached_index(since=self.now.timestamp() if task['action']=='failed' else None)
         except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
-            preview = dict(applied=False, changed=None, error=type(exc).__name__)
+            preview = dict(applied=False, changed=None, partial=False, full=False, new=None, error=type(exc).__name__)
             task['note'] += '。来源索引未核，保留历史，单独离线核查缓存和停采范围'
             if task['action']=='unchanged':
                 task['action']='pending'
@@ -421,6 +421,10 @@ class Shift:
                 task['note'] += '。来源索引无可展示条目，保留旧版，按 selectedIndex.gaps 补核'
                 if task['action']=='unchanged':
                     task['action']='pending'
+            elif preview.get('partial'):
+                task['note'] += f"。来源索引仅核前缀，可新增 {preview['new']} 条，分页待核，保留全量时点"
+                if preview['changed']:
+                    task['note'] += '。主会话沿用停采域，复核 python3 scripts/selected_index.py --append-prefix 后加 --apply，不派审'
             elif preview['changed']:
                 task['note'] += '。来源索引有变化，主会话按手册核对后运行 python3 scripts/selected_index.py --apply，沿用停采域，不派审'
                 if task['action']=='unchanged':
