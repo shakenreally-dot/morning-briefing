@@ -1,0 +1,335 @@
+{
+  "id": "2026-12-22",
+  "date": "2026-12-22",
+  "preview": false,
+  "since": "2026-12-21T09:30:00+08:00",
+  "cutoff": "2026-12-22T09:30:00+08:00",
+  "publish": "2026-12-22T09:30:00+08:00",
+  "issueNumber": "第 023 期",
+  "storyCount": 5,
+  "events": [
+    {
+      "id": "f292fe9579344dfe",
+      "eventId": "f292fe9579344dfe",
+      "title": "两部门下达36.6亿元冬春救助资金，惠及2152万人",
+      "summary": "新华社记者12月21日从财政部获悉，财政部、应急管理部近日下达中央冬春临时生活困难救助资金，重点向受灾严重、高寒寒冷等地区倾斜，要求地方细化分类分档救助标准。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-21T12:24:13+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "新华社向财政部核实了本轮资金规模、受惠人数和分配重点。报道对应中央资金下达，地方仍须按分类分档标准发放。原稿只署新华社电，未列记者姓名。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+        "keyword": "36.6亿元中央冬春临时生活困难救助资金",
+        "publishedAt": "2026-12-21T12:24:13+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+          "keyword": "36.6亿元中央冬春临时生活困难救助资金",
+          "publishedAt": "2026-12-21T12:24:13+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-22",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-21",
+        "sourcePublished": "2026-12-21T12:24:13+08:00",
+        "reason": "新华社向财政部核实了本轮资金规模、受惠人数和分配重点。报道对应中央资金下达，地方仍须按分类分档标准发放。原稿只署新华社电，未列记者姓名。",
+        "score": 91
+      },
+      "importance": 4,
+      "score": 4.55,
+      "frontPageRank": 1
+    },
+    {
+      "id": "c619aa70bd1b85cf",
+      "eventId": "c619aa70bd1b85cf",
+      "title": "央行开展2470亿元隔夜逆回购，操作利率为1.25%",
+      "summary": "12月22日，中国人民银行以固定利率、数量招标方式开展隔夜逆回购。投标量和中标量均为2470亿元，一级交易商的需求得到全额满足。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-22T09:20:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "央行当天的操作结果直接反映一级交易商获得的隔夜资金规模。公告附表分别列明期限、利率、投标量和中标量，未披露当日净投放额。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+        "keyword": "隔夜逆回购操作情况",
+        "publishedAt": "2026-12-22T09:20:30+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+          "keyword": "隔夜逆回购操作情况",
+          "publishedAt": "2026-12-22T09:20:30+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-22",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T09:20:30+08:00",
+        "reason": "央行当天的操作结果直接反映一级交易商获得的隔夜资金规模。公告附表分别列明期限、利率、投标量和中标量，未披露当日净投放额。",
+        "score": 83
+      },
+      "importance": 4,
+      "score": 4.15,
+      "frontPageRank": 2
+    },
+    {
+      "id": "8beb6d76e9cfa41a",
+      "eventId": "8beb6d76e9cfa41a",
+      "title": "谷歌撤下谈及AI搜索分流的云业务博文，为编辑疏漏致歉",
+      "summary": "谷歌向TechCrunch表示，云业务团队为特定抓取场景撰写的文章把适用范围说得过宽，与谷歌搜索的官方指引不符。原文曾称，使用AI搜索后，点击进入原始来源的人大幅减少。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-22T04:14:47+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "谷歌直接向报道该事件的媒体解释撤文原因，涉及网站经营者如何判断搜索流量变化。有关点击减少的说法来自已撤博文，缺少全网降幅数据。"
+      },
+      "authority": {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+        "keyword": "Google told TechCrunch it pulled the post",
+        "publishedAt": "2026-12-22T04:14:47+08:00"
+      },
+      "primarySourceUrl": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+          "keyword": "Google told TechCrunch it pulled the post",
+          "publishedAt": "2026-12-22T04:14:47+08:00"
+        },
+        {
+          "label": "AIHOT",
+          "url": "https://aihot.news/items/rr0j3jfeyqdcvctrgrg1ihnmr",
+          "angle": "当日条目"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-22",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T04:14:47+08:00",
+        "reason": "谷歌直接向报道该事件的媒体解释撤文原因，涉及网站经营者如何判断搜索流量变化。有关点击减少的说法来自已撤博文，缺少全网降幅数据。",
+        "score": 79
+      },
+      "importance": 4,
+      "score": 3.95,
+      "frontPageRank": 3
+    },
+    {
+      "id": "06a32505ce2e655b",
+      "eventId": "06a32505ce2e655b",
+      "title": "中央国库第28期商业银行定期存款中标总量1000亿元，利率1.30%",
+      "summary": "财政部、中国人民银行12月21日以利率招标、单一价位中标方式完成本期招投标。中标资金当日起息，2027年1月18日到期。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-21T10:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "本期招投标结果给出跨年存款规模、利率和到期日，便于判断银行资金期限。同期另一期采用多重价位中标，单一价位的利率只适用于本期。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+        "keyword": "利率招标、单一价位中标方式",
+        "publishedAt": "2026-12-21T10:30:00+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+          "keyword": "利率招标、单一价位中标方式",
+          "publishedAt": "2026-12-21T10:30:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-22",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-21",
+        "sourcePublished": "2026-12-21T10:30:00+08:00",
+        "reason": "本期招投标结果给出跨年存款规模、利率和到期日，便于判断银行资金期限。同期另一期采用多重价位中标，单一价位的利率只适用于本期。",
+        "score": 72
+      },
+      "importance": 3,
+      "score": 3.6,
+      "frontPageRank": 4
+    },
+    {
+      "id": "38d0aa3bf8cbeb80",
+      "eventId": "38d0aa3bf8cbeb80",
+      "title": "12月22日人民币汇率中间价公布，1美元对人民币6.7060元",
+      "summary": "中国外汇交易中心受中国人民银行授权，公布12月22日银行间外汇市场人民币汇率中间价。1欧元对人民币7.1751元，100日元对人民币4.1464元，1港元对人民币0.85631元。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-22T09:25:22+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "当日官方中间价为跨境结算和外汇市场提供参考，原公告列出多种货币的报价单位。仅列当日基准，不推断市场成交价或汇率走势。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+        "keyword": "1美元对人民币6.7060元",
+        "publishedAt": "2026-12-22T09:25:22+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+          "keyword": "1美元对人民币6.7060元",
+          "publishedAt": "2026-12-22T09:25:22+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-22",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 1,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T09:25:22+08:00",
+        "reason": "当日官方中间价为跨境结算和外汇市场提供参考，原公告列出多种货币的报价单位。仅列当日基准，不推断市场成交价或汇率走势。",
+        "score": 69
+      },
+      "importance": 3,
+      "score": 3.45,
+      "frontPageRank": 5
+    }
+  ],
+  "sources": [
+    {
+      "count": 20,
+      "id": "offline-recovery",
+      "status": "采集中断，覆盖未核实"
+    },
+    {
+      "generatedAt": "2026-12-22T00:00:00.429Z",
+      "id": "aihot-daily",
+      "reportDigest": "b182b2bd044019e1460c2a2921cc8fe3b76baa6146c0fc097728167fae117ea7",
+      "retrievedVia": "offline-cache",
+      "route": "/api/v1/dailies/2026-12-22"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html"
+    }
+  ],
+  "frontPageIds": [
+    "f292fe9579344dfe",
+    "c619aa70bd1b85cf",
+    "8beb6d76e9cfa41a",
+    "06a32505ce2e655b",
+    "38d0aa3bf8cbeb80"
+  ]
+}

@@ -1,0 +1,1200 @@
+{
+  "date": "2026-12-22",
+  "articles": {
+    "f292fe9579344dfe": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+      "originalUrl": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+      "byline": "新华社",
+      "publishedAt": "2026-12-21T12:24:13+08:00",
+      "licenseName": "用户于2026年12月17日确认的工作台既有来源原文刊登授权（新华网）",
+      "licenseEvidenceUrl": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+      "licenseEvidenceLocator": "36.6亿元中央冬春临时生活困难救助资金",
+      "rightsReviewed": true,
+      "guide": "新华社记者12月21日从财政部获悉，财政部、应急管理部近日下达中央冬春临时生活困难救助资金，重点向受灾严重、高寒寒冷等地区倾斜，要求地方细化分类分档救助标准。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+          "locator": "36.6亿元中央冬春临时生活困难救助资金"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月21日电 记者12月21日从财政部了解到，为加强受灾群众基本生活保障，确保受灾群众安全温暖过冬，财政部、应急管理部近日下达36.6亿元中央冬春临时生活困难救助资金，重点向受灾严重、高寒寒冷等地区倾斜，受惠人数达2152万，切实解决受灾群众基本生活困难，保障受灾群众安全温暖过冬。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "两部门要求地方有关部门充分认识做好冬春救助工作的重要意义，科学制定救助方案，细化完善分类分档救助标准，落实落细工作举措，强化资金监管，确保资金及时发放到位。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社北京12月21日电 记者12月21日从财政部了解到，为加强受灾群众基本生活保障，确保受灾群众安全温暖过冬，财政部、应急管理部近日下达36.6亿元中央冬春临时生活困难救助资金，重点向受灾严重、高寒寒冷等地区倾斜，受惠人数达2152万，切实解决受灾群众基本生活困难，保障受灾群众安全温暖过冬。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+              "locator": "36.6亿元中央冬春临时生活困难救助资金"
+            }
+          ]
+        },
+        {
+          "text": "两部门要求地方有关部门充分认识做好冬春救助工作的重要意义，科学制定救助方案，细化完善分类分档救助标准，落实落细工作举措，强化资金监管，确保资金及时发放到位。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+              "locator": "36.6亿元中央冬春临时生活困难救助资金"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
+        "locator": "36.6亿元中央冬春临时生活困难救助资金",
+        "lastText": "细化完善分类分档救助标准，落实落细工作举措，强化资金监管，确保资金及时发放到位。",
+        "sourceDigest": "e7948d2730e4f194595cd4194837f366d914f73c7d14140d7d6e67b6b722b8b1",
+        "publishedDigest": "e7948d2730e4f194595cd4194837f366d914f73c7d14140d7d6e67b6b722b8b1"
+      }
+    },
+    "c619aa70bd1b85cf": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "中国人民银行",
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+      "originalUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+      "byline": "刘婕",
+      "publishedAt": "2026-12-22T09:20:30+08:00",
+      "licenseName": "用户于2026年12月17日确认的工作台既有来源原文刊登授权（中国人民银行）",
+      "licenseEvidenceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+      "licenseEvidenceLocator": "隔夜逆回购操作情况",
+      "rightsReviewed": true,
+      "guide": "12月22日，中国人民银行以固定利率、数量招标方式开展隔夜逆回购。投标量和中标量均为2470亿元，一级交易商的需求得到全额满足。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+          "locator": "隔夜逆回购操作情况"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "inline": [
+            {
+              "text": "2026年12月22日中国人民银行以固定利率、数量招标方式开展了2470亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下："
+            }
+          ],
+          "kind": "paragraph",
+          "text": "2026年12月22日中国人民银行以固定利率、数量招标方式开展了2470亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下："
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "隔夜逆回购操作情况"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "隔夜逆回购操作情况"
+        },
+        {
+          "headers": [],
+          "kind": "table",
+          "rows": [
+            [
+              "期限",
+              "操作利率",
+              "投标量",
+              "中标量"
+            ],
+            [
+              "隔夜",
+              "1.25%",
+              "2470亿元",
+              "2470亿元"
+            ]
+          ],
+          "tableRows": [
+            {
+              "cells": [
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "期限"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "操作"
+                    },
+                    {
+                      "text": "利率"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "投标量"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "中标量"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                }
+              ],
+              "group": "tbody"
+            },
+            {
+              "cells": [
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "隔夜"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "1."
+                    },
+                    {
+                      "text": "25"
+                    },
+                    {
+                      "text": "%"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "2470"
+                    },
+                    {
+                      "text": "亿元"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "2470"
+                    },
+                    {
+                      "text": "亿元"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                }
+              ],
+              "group": "tbody"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "中国人民银行公开市场业务操作室"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "中国人民银行公开市场业务操作室"
+        },
+        {
+          "inline": [
+            {
+              "text": "二〇二六年十二月二十二日"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "二〇二六年十二月二十二日"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "2026年12月22日中国人民银行以固定利率、数量招标方式开展了2470亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下：",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+              "locator": "隔夜逆回购操作情况"
+            }
+          ]
+        },
+        {
+          "text": "隔夜逆回购操作情况",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+              "locator": "隔夜逆回购操作情况"
+            }
+          ]
+        },
+        {
+          "text": "中国人民银行公开市场业务操作室",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+              "locator": "隔夜逆回购操作情况"
+            }
+          ]
+        },
+        {
+          "text": "二〇二六年十二月二十二日",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+              "locator": "隔夜逆回购操作情况"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122208503927958/index.html",
+        "locator": "隔夜逆回购操作情况",
+        "lastText": "况如下：隔夜逆回购操作情况中国人民银行公开市场业务操作室二〇二六年十二月二十二日",
+        "sourceDigest": "b5316ea35eb6afe299bd6ed4b05881fc1aa0dca7c5ed22afb7cdc5c0f96f8fa3",
+        "publishedDigest": "b5316ea35eb6afe299bd6ed4b05881fc1aa0dca7c5ed22afb7cdc5c0f96f8fa3"
+      }
+    },
+    "8beb6d76e9cfa41a": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "TechCrunch",
+      "sourceUrl": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "originalUrl": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "byline": "Sarah Perez",
+      "publishedAt": "2026-12-22T04:14:47+08:00",
+      "licenseName": "用户于2026年12月17日确认的工作台既有来源原文刊登授权（TechCrunch）",
+      "licenseEvidenceUrl": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "licenseEvidenceLocator": "Google told TechCrunch it pulled the post",
+      "rightsReviewed": true,
+      "guide": "谷歌向TechCrunch表示，云业务团队为特定抓取场景撰写的文章把适用范围说得过宽，与谷歌搜索的官方指引不符。原文曾称，使用AI搜索后，点击进入原始来源的人大幅减少。",
+      "guideSources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+          "locator": "Google told TechCrunch it pulled the post"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "谷歌撤下了谷歌云博客上的一篇文章，并就其所说的“编辑疏漏”致歉。文章承认，有了AI搜索，点击链接前往原始来源的人“少得多了”。这篇文章原本是为了向出版商推介谷歌的云服务，却尤其引起了搜索引擎优化（SEO）从业者的关注。它似乎印证了人们对“AI概览”等AI搜索功能影响互联网的担忧，而谷歌自己一直对此持异议。",
+          "links": [
+            {
+              "text": "一篇文章",
+              "url": "https://web.archive.org/web/20261221010113/https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn"
+            }
+          ],
+          "inline": [
+            {
+              "text": "谷歌撤下了谷歌云博客上的"
+            },
+            {
+              "tag": "a",
+              "url": "https://web.archive.org/web/20261221010113/https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn",
+              "children": [
+                {
+                  "text": "一篇文章"
+                }
+              ]
+            },
+            {
+              "text": "，并就其所说的“编辑疏漏”致歉。文章承认，有了AI搜索，点击链接前往原始来源的人“少得多了”。这篇文章原本是为了向出版商推介谷歌的云服务，却尤其引起了搜索引擎优化（SEO）从业者的关注。它似乎印证了人们对“AI概览”等AI搜索功能影响互联网的担忧，而谷歌自己一直对此持异议。"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "在谷歌云撤下这篇博文之前，Search Engine Roundtable 率先报道了此事。",
+          "links": [
+            {
+              "text": "Search Engine Roundtable",
+              "url": "https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html"
+            }
+          ],
+          "inline": [
+            {
+              "text": "在谷歌云撤下这篇博文之前，"
+            },
+            {
+              "tag": "a",
+              "url": "https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html",
+              "children": [
+                {
+                  "text": "Search Engine Roundtable"
+                }
+              ]
+            },
+            {
+              "text": " 率先报道了此事。"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "谷歌告诉TechCrunch，公司之所以撤下这篇博文，是因为文章的表述与谷歌搜索的官方指引不符。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "谷歌一名发言人告诉TechCrunch：“这篇博文由我们的云网络团队撰写，面向关注AI智能体特定抓取场景的客户。但文章的表述过于宽泛，没有反映谷歌搜索的指引。谷歌搜索为数百万家网站带来大量流量，我们的搜索关系团队也会为网站所有者发布官方建议。为免引起混淆，我们撤下了这篇博文。对于这次编辑疏漏，我们深表歉意。”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "这篇谷歌云文章主要是一篇营销推介文。它以点击量下降为引子，向网站所有者推销谷歌云服务，称这能降低应对AI机器人抓取网站内容的成本。文章说，借助云端内容分发网络（Cloud CDN）及相关工具，网站可以向这些机器人提供每个页面的精简纯文本版本。这样既能降低传输成本，也便于AI系统阅读这些内容并在回答中引用。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "过去一年半，谷歌一直不认同那些显示AI回答损害网站流量的研究，同时强调来自AI功能的点击更有价值。例如，皮尤研究中心的一项研究发现，当搜索结果中出现“AI概览”时，用户点击链接的可能性更低。2025年7月，谷歌对皮尤研究中心的研究方法提出质疑。2025年8月，谷歌副总裁兼搜索业务负责人莉兹·里德（Liz Reid）表示，总体来看，谷歌搜索给网站带来的自然点击总量“与上年同期相比相对稳定”。",
+          "links": [
+            {
+              "text": "2025年7月，谷歌对皮尤研究中心的研究方法提出质疑",
+              "url": "https://9to5google.com/2025/07/23/google-ai-overview-link-click-study/?extended-comments=1"
+            },
+            {
+              "text": "2025年8月",
+              "url": "https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/"
+            }
+          ],
+          "inline": [
+            {
+              "text": "过去一年半，谷歌一直不认同那些显示AI回答损害网站流量的研究，同时强调来自AI功能的点击更有价值。例如，皮尤研究中心的一项研究发现，当搜索结果中出现“AI概览”时，用户点击链接的可能性更低。"
+            },
+            {
+              "tag": "a",
+              "url": "https://9to5google.com/2025/07/23/google-ai-overview-link-click-study/?extended-comments=1",
+              "children": [
+                {
+                  "text": "2025年7月，谷歌对皮尤研究中心的研究方法提出质疑"
+                }
+              ]
+            },
+            {
+              "text": "。"
+            },
+            {
+              "tag": "a",
+              "url": "https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/",
+              "children": [
+                {
+                  "text": "2025年8月"
+                }
+              ]
+            },
+            {
+              "text": "，谷歌副总裁兼搜索业务负责人莉兹·里德（Liz Reid）表示，总体来看，谷歌搜索给网站带来的自然点击总量“与上年同期相比相对稳定”。"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "不过，谷歌自己在10月的第三季度财报电话会议上承认，搜索广告收入增速正在放缓。这也让人想到一种可能，即AI回答同样导致传统搜索广告的点击量减少。这家科技巨头表示，将让“AI概览”和“AI模式”中的广告覆盖更多用户和查询，并将这些广告推向国际市场，此举可能是为了弥补增长放缓带来的缺口。",
+          "links": [
+            {
+              "text": "第三季度财报电话会议",
+              "url": "https://techcrunch.com/2026/10/28/google-expands-ai-search-ads-globally-as-core-ad-growth-slows/"
+            }
+          ],
+          "inline": [
+            {
+              "text": "不过，谷歌自己在10月的"
+            },
+            {
+              "tag": "a",
+              "url": "https://techcrunch.com/2026/10/28/google-expands-ai-search-ads-globally-as-core-ad-growth-slows/",
+              "children": [
+                {
+                  "text": "第三季度财报电话会议"
+                }
+              ]
+            },
+            {
+              "text": "上承认，搜索广告收入增速正在放缓。这也让人想到一种可能，即AI回答同样导致传统搜索广告的点击量减少。这家科技巨头表示，将让“AI概览”和“AI模式”中的广告覆盖更多用户和查询，并将这些广告推向国际市场，此举可能是为了弥补增长放缓带来的缺口。"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "这一事件凸显了谷歌搜索与云业务对外说法的脱节。搜索业务一方淡化了AI回答给网站流量造成的损害，甚至不认可记录这些流量降幅的研究。与此同时，谷歌云部门却以点击量确实下降为前提向客户推销产品，称“网站与爬虫之间的契约原本很简单”，如今却“正在瓦解”。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "值得注意的是，出版商潘斯克媒体公司（Penske Media Corporation）于2025年9月起诉谷歌，指控谷歌利用垄断地位迫使出版商接受AI使用其内容。潘斯克表示，除非彻底退出谷歌搜索，否则无法让自己的内容不出现在“AI概览”中。潘斯克提起诉讼的依据是，允许抓取内容以换取流量，是开放互联网的“基本交易”。但阿米特·梅塔（Amit Mehta）法官于2026年9月30日驳回了这起诉讼，裁定并不存在以允许抓取换取流量的合同。（潘斯克正在就此上诉。）",
+          "links": [
+            {
+              "text": "驳回了这起诉讼",
+              "url": "https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2025cv03192/284823/32/"
+            },
+            {
+              "text": "裁定",
+              "url": "https://www.reuters.com/legal/litigation/google-wins-dismissal-chegg-penske-media-lawsuits-over-ai-overviews-2026-10-01/"
+            }
+          ],
+          "inline": [
+            {
+              "text": "值得注意的是，出版商潘斯克媒体公司（Penske Media Corporation）于2025年9月起诉谷歌，指控谷歌利用垄断地位迫使出版商接受AI使用其内容。潘斯克表示，除非彻底退出谷歌搜索，否则无法让自己的内容不出现在“AI概览”中。潘斯克提起诉讼的依据是，允许抓取内容以换取流量，是开放互联网的“基本交易”。但阿米特·梅塔（Amit Mehta）法官于2026年9月30日"
+            },
+            {
+              "tag": "a",
+              "url": "https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2025cv03192/284823/32/",
+              "children": [
+                {
+                  "text": "驳回了这起诉讼"
+                }
+              ]
+            },
+            {
+              "text": "，"
+            },
+            {
+              "tag": "a",
+              "url": "https://www.reuters.com/legal/litigation/google-wins-dismissal-chegg-penske-media-lawsuits-over-ai-overviews-2026-10-01/",
+              "children": [
+                {
+                  "text": "裁定"
+                }
+              ]
+            },
+            {
+              "text": "并不存在以允许抓取换取流量的合同。（潘斯克正在就此上诉。）"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "考虑到法官的裁决，谷歌云博客使用“契约”正在“瓦解”这样的措辞，让这家科技巨头显得颇为尴尬。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "谷歌撤下了谷歌云博客上的一篇文章，并就其所说的“编辑疏漏”致歉。文章承认，有了AI搜索，点击链接前往原始来源的人“少得多了”。这篇文章原本是为了向出版商推介谷歌的云服务，却尤其引起了搜索引擎优化（SEO）从业者的关注。它似乎印证了人们对“AI概览”等AI搜索功能影响互联网的担忧，而谷歌自己一直对此持异议。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        },
+        {
+          "text": "在谷歌云撤下这篇博文之前，Search Engine Roundtable 率先报道了此事。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        },
+        {
+          "text": "谷歌告诉TechCrunch，公司之所以撤下这篇博文，是因为文章的表述与谷歌搜索的官方指引不符。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        },
+        {
+          "text": "谷歌一名发言人告诉TechCrunch：“这篇博文由我们的云网络团队撰写，面向关注AI智能体特定抓取场景的客户。但文章的表述过于宽泛，没有反映谷歌搜索的指引。谷歌搜索为数百万家网站带来大量流量，我们的搜索关系团队也会为网站所有者发布官方建议。为免引起混淆，我们撤下了这篇博文。对于这次编辑疏漏，我们深表歉意。”",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        },
+        {
+          "text": "这篇谷歌云文章主要是一篇营销推介文。它以点击量下降为引子，向网站所有者推销谷歌云服务，称这能降低应对AI机器人抓取网站内容的成本。文章说，借助云端内容分发网络（Cloud CDN）及相关工具，网站可以向这些机器人提供每个页面的精简纯文本版本。这样既能降低传输成本，也便于AI系统阅读这些内容并在回答中引用。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        },
+        {
+          "text": "过去一年半，谷歌一直不认同那些显示AI回答损害网站流量的研究，同时强调来自AI功能的点击更有价值。例如，皮尤研究中心的一项研究发现，当搜索结果中出现“AI概览”时，用户点击链接的可能性更低。2025年7月，谷歌对皮尤研究中心的研究方法提出质疑。2025年8月，谷歌副总裁兼搜索业务负责人莉兹·里德（Liz Reid）表示，总体来看，谷歌搜索给网站带来的自然点击总量“与上年同期相比相对稳定”。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        },
+        {
+          "text": "不过，谷歌自己在10月的第三季度财报电话会议上承认，搜索广告收入增速正在放缓。这也让人想到一种可能，即AI回答同样导致传统搜索广告的点击量减少。这家科技巨头表示，将让“AI概览”和“AI模式”中的广告覆盖更多用户和查询，并将这些广告推向国际市场，此举可能是为了弥补增长放缓带来的缺口。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        },
+        {
+          "text": "这一事件凸显了谷歌搜索与云业务对外说法的脱节。搜索业务一方淡化了AI回答给网站流量造成的损害，甚至不认可记录这些流量降幅的研究。与此同时，谷歌云部门却以点击量确实下降为前提向客户推销产品，称“网站与爬虫之间的契约原本很简单”，如今却“正在瓦解”。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        },
+        {
+          "text": "值得注意的是，出版商潘斯克媒体公司（Penske Media Corporation）于2025年9月起诉谷歌，指控谷歌利用垄断地位迫使出版商接受AI使用其内容。潘斯克表示，除非彻底退出谷歌搜索，否则无法让自己的内容不出现在“AI概览”中。潘斯克提起诉讼的依据是，允许抓取内容以换取流量，是开放互联网的“基本交易”。但阿米特·梅塔（Amit Mehta）法官于2026年9月30日驳回了这起诉讼，裁定并不存在以允许抓取换取流量的合同。（潘斯克正在就此上诉。）",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        },
+        {
+          "text": "考虑到法官的裁决，谷歌云博客使用“契约”正在“瓦解”这样的措辞，让这家科技巨头显得颇为尴尬。",
+          "sources": [
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+              "locator": "Google told TechCrunch it pulled the post"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+        "locator": "Google told TechCrunch it pulled the post",
+        "lastText": "aking” is a bad look for the tech giant.",
+        "sourceDigest": "b915cbcad0c5bccd9a9416eee79886f65ec74ff517841b46cf05b16dc498dd15",
+        "publishedDigest": "f168767177ef998d25820c33d7b1c693f4892a933169faa0d61bf44c38673ff3"
+      },
+      "originalBodyBlocks": [
+        {
+          "inline": [
+            {
+              "text": "Google is apologizing for what it calls an “editorial lapse” after taking down an "
+            },
+            {
+              "children": [
+                {
+                  "text": "article"
+                }
+              ],
+              "tag": "a",
+              "url": "https://web.archive.org/web/20261221010113/https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn"
+            },
+            {
+              "text": " on the Google Cloud blog that acknowledged that, with AI search, “far fewer people” were clicking through to the original source. The post, which was designed to market Google’s cloud services to publishers, attracted attention among the SEO community in particular, as it seemingly confirmed concerns about how AI Overviews and other AI search features have been impacting the web — concerns that Google itself has disputed."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "article",
+              "url": "https://web.archive.org/web/20261221010113/https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn"
+            }
+          ],
+          "text": "Google is apologizing for what it calls an “editorial lapse” after taking down an article on the Google Cloud blog that acknowledged that, with AI search, “far fewer people” were clicking through to the original source. The post, which was designed to market Google’s cloud services to publishers, attracted attention among the SEO community in particular, as it seemingly confirmed concerns about how AI Overviews and other AI search features have been impacting the web — concerns that Google itself has disputed."
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "Search Engine Roundtable"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html"
+            },
+            {
+              "text": " was the first to report on the Google Cloud blog post, before its removal."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Search Engine Roundtable",
+              "url": "https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html"
+            }
+          ],
+          "text": "Search Engine Roundtable was the first to report on the Google Cloud blog post, before its removal."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Google told TechCrunch it pulled the post because its framing didn’t reflect the company’s official Search guidance."
+        },
+        {
+          "kind": "paragraph",
+          "text": "“This post was written by our Cloud Networking team for customers focused on specific AI agent crawling use cases, but it was framed too broadly and didn’t reflect Google Search’s guidance,” a Google spokesperson told TechCrunch. “Search drives significant traffic to millions of websites, and our Search Relations team publishes official advice for site owners. We removed the post to avoid confusion, and we’re sorry for the editorial lapse.”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The Google Cloud article was largely a marketing pitch. The decline in clicks was the setup for selling website owners on Google’s cloud services as a cheaper way to handle the AI bots crawling their sites. Using Cloud CDN and related tools, sites could serve those bots a stripped-down text version of each page, which would cost less to deliver and would be easier for AI systems to read and cite in their answers, it said."
+        },
+        {
+          "inline": [
+            {
+              "text": "Over the past year and a half, Google has dismissed research showing that AI answers are hurting web traffic, while pointing out that clicks coming from AI features are of higher value. For instance, "
+            },
+            {
+              "children": [
+                {
+                  "text": "Google in July 2025 disputed Pew Research Center’s methodology"
+                }
+              ],
+              "tag": "a",
+              "url": "https://9to5google.com/2025/07/23/google-ai-overview-link-click-study/?extended-comments=1"
+            },
+            {
+              "text": " in a study that found users were less likely to click on links when their searches included AI Overviews. In "
+            },
+            {
+              "children": [
+                {
+                  "text": "August 2025"
+                }
+              ],
+              "tag": "a",
+              "url": "https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/"
+            },
+            {
+              "text": ", Google VP and head of Search, Liz Reid, said that overall, total organic click volume from Google Search to websites has been “relatively stable year-over-year.”"
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "Google in July 2025 disputed Pew Research Center’s methodology",
+              "url": "https://9to5google.com/2025/07/23/google-ai-overview-link-click-study/?extended-comments=1"
+            },
+            {
+              "text": "August 2025",
+              "url": "https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/"
+            }
+          ],
+          "text": "Over the past year and a half, Google has dismissed research showing that AI answers are hurting web traffic, while pointing out that clicks coming from AI features are of higher value. For instance, Google in July 2025 disputed Pew Research Center’s methodology in a study that found users were less likely to click on links when their searches included AI Overviews. In August 2025, Google VP and head of Search, Liz Reid, said that overall, total organic click volume from Google Search to websites has been “relatively stable year-over-year.”"
+        },
+        {
+          "inline": [
+            {
+              "text": "However, Google itself admitted "
+            },
+            {
+              "children": [
+                {
+                  "text": "during its third-quarter earnings call"
+                }
+              ],
+              "tag": "a",
+              "url": "https://techcrunch.com/2026/10/28/google-expands-ai-search-ads-globally-as-core-ad-growth-slows/"
+            },
+            {
+              "text": " in October that its Search ad revenue growth was slowing, raising the possibility that AI answers are also leading to fewer clicks on traditional search ads. The tech giant said it would scale ads in AI Overviews and AI Mode to more users and queries and bring those ads to international markets, presumably to help make up the difference."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "during its third-quarter earnings call",
+              "url": "https://techcrunch.com/2026/10/28/google-expands-ai-search-ads-globally-as-core-ad-growth-slows/"
+            }
+          ],
+          "text": "However, Google itself admitted during its third-quarter earnings call in October that its Search ad revenue growth was slowing, raising the possibility that AI answers are also leading to fewer clicks on traditional search ads. The tech giant said it would scale ads in AI Overviews and AI Mode to more users and queries and bring those ads to international markets, presumably to help make up the difference."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The episode highlights a disconnect in messaging between Google’s Search and Cloud businesses. On the one hand, the Search side of the business is downplaying the extent to which AI answers are hurting traffic to the web, even to the point of dismissing research documenting those declines. Meanwhile, Google’s Cloud division was marketing a product to its customers built on the premise that the decline in clicks is real, saying that “the contract between websites and crawlers was simple” and that it’s now “breaking.”"
+        },
+        {
+          "inline": [
+            {
+              "text": "Of note, the publisher Penske Media Corporation sued Google in September 2025, alleging that Google used its monopoly power to force publishers to accept AI use of their content and saying it couldn’t keep its content out of AI Overviews without leaving Google Search entirely. Penske’s case was built on the idea that exchanging access for traffic was the “fundamental bargain” of the open web. But Judge Amit Mehta "
+            },
+            {
+              "children": [
+                {
+                  "text": "dismissed the case"
+                }
+              ],
+              "tag": "a",
+              "url": "https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2025cv03192/284823/32/"
+            },
+            {
+              "text": " on September 30, 2026, "
+            },
+            {
+              "children": [
+                {
+                  "text": "ruling"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.reuters.com/legal/litigation/google-wins-dismissal-chegg-penske-media-lawsuits-over-ai-overviews-2026-10-01/"
+            },
+            {
+              "text": " that no crawl-for-traffic contract exists. (Penske is appealing the decision. )"
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "dismissed the case",
+              "url": "https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2025cv03192/284823/32/"
+            },
+            {
+              "text": "ruling",
+              "url": "https://www.reuters.com/legal/litigation/google-wins-dismissal-chegg-penske-media-lawsuits-over-ai-overviews-2026-10-01/"
+            }
+          ],
+          "text": "Of note, the publisher Penske Media Corporation sued Google in September 2025, alleging that Google used its monopoly power to force publishers to accept AI use of their content and saying it couldn’t keep its content out of AI Overviews without leaving Google Search entirely. Penske’s case was built on the idea that exchanging access for traffic was the “fundamental bargain” of the open web. But Judge Amit Mehta dismissed the case on September 30, 2026, ruling that no crawl-for-traffic contract exists. (Penske is appealing the decision. )"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Given the judge’s ruling, the Google Cloud blog’s choice of words regarding a “contract” that’s “breaking” is a bad look for the tech giant."
+        }
+      ],
+      "translationByline": "ChatGPT（AI 编译）"
+    },
+    "06a32505ce2e655b": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "中国人民银行",
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+      "originalUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+      "byline": "刘婕",
+      "publishedAt": "2026-12-21T10:30:00+08:00",
+      "licenseName": "用户于2026年12月17日确认的工作台既有来源原文刊登授权（中国人民银行）",
+      "licenseEvidenceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+      "licenseEvidenceLocator": "利率招标、单一价位中标方式",
+      "rightsReviewed": true,
+      "guide": "财政部、中国人民银行12月21日以利率招标、单一价位中标方式完成本期招投标。中标资金当日起息，2027年1月18日到期。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+          "locator": "利率招标、单一价位中标方式"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "财政部、中国人民银行于2026年12月21日以利率招标、单一价位中标方式进行了2026年中央国库现金管理商业银行定期存款（二十八期）招投标。招投标具体情况如下："
+        },
+        {
+          "headers": [],
+          "kind": "table",
+          "rows": [
+            [
+              "名称",
+              "中标总量",
+              "起息日",
+              "到期日",
+              "中标利率"
+            ],
+            [
+              "2026年中央国库现金 管理商业银行定期存款 （二十八期）",
+              "1000亿元",
+              "2026年 12月21日",
+              "2027年 1月18日",
+              "1.30%"
+            ]
+          ],
+          "tableRows": [
+            {
+              "cells": [
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "名称"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "中标总量"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "起息日"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "到期日"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "中标利率"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                }
+              ],
+              "group": "tbody"
+            },
+            {
+              "cells": [
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "2026年中央国库现金"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "管理商业银行定期存款"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "（二十八期）"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "1000亿元"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "2026年"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "12月21日"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "2027年"
+                    },
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "1月18日"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "1.30%"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                }
+              ],
+              "group": "tbody"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "中央国库现金管理操作室"
+        },
+        {
+          "kind": "paragraph",
+          "text": "二〇二六年十二月二十一日"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "财政部、中国人民银行于2026年12月21日以利率招标、单一价位中标方式进行了2026年中央国库现金管理商业银行定期存款（二十八期）招投标。招投标具体情况如下：",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+              "locator": "利率招标、单一价位中标方式"
+            }
+          ]
+        },
+        {
+          "text": "中央国库现金管理操作室",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+              "locator": "利率招标、单一价位中标方式"
+            }
+          ]
+        },
+        {
+          "text": "二〇二六年十二月二十一日",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+              "locator": "利率招标、单一价位中标方式"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125481/2026122109332018162/index.html",
+        "locator": "利率招标、单一价位中标方式",
+        "lastText": "八期）招投标。招投标具体情况如下：中央国库现金管理操作室二〇二六年十二月二十一日",
+        "sourceDigest": "bffeb6a8b570e385897b92462fb142b07547af0db7ee795b2cea95af35214680",
+        "publishedDigest": "bffeb6a8b570e385897b92462fb142b07547af0db7ee795b2cea95af35214680"
+      }
+    },
+    "38d0aa3bf8cbeb80": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "中国人民银行",
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+      "originalUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+      "byline": "杨帆",
+      "publishedAt": "2026-12-22T09:25:22+08:00",
+      "licenseName": "用户于2026年12月17日确认的工作台既有来源原文刊登授权（中国人民银行）",
+      "licenseEvidenceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+      "licenseEvidenceLocator": "1美元对人民币6.7060元",
+      "rightsReviewed": true,
+      "guide": "中国外汇交易中心受中国人民银行授权，公布12月22日银行间外汇市场人民币汇率中间价。1欧元对人民币7.1751元，100日元对人民币4.1464元，1港元对人民币0.85631元。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+          "locator": "1美元对人民币6.7060元"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "中国人民银行授权中国外汇交易中心公布，2026年12月22日银行间外汇市场人民币汇率中间价为1美元对人民币6.7060元，1欧元对人民币7.1751元，100日元对人民币4.1464元，1港元对人民币0.85631元，1英镑对人民币8.5642元，1澳大利亚元对人民币4.3511元，1新西兰元对人民币3.5998元，1新加坡元对人民币5.1546元，1瑞士法郎对人民币7.7427元，1加拿大元对人民币4.6658元，人民币1元对1.2035澳门元，人民币1元对0.62422林吉特，人民币1元对12.3378俄罗斯卢布，人民币1元对2.6433南非兰特，人民币1元对198.93韩元，人民币1元对0.54801阿联酋迪拉姆，人民币1元对0.55973沙特里亚尔，人民币1元对50.9100匈牙利福林，人民币1元对0.61661波兰兹罗提，人民币1元对1.0418丹麦克朗，人民币1元对1.5664瑞典克朗，人民币1元对1.4842挪威克朗，人民币1元对7.67724土耳其里拉，人民币1元对2.9755墨西哥比索，人民币1元对5.0972泰铢。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "中国外汇交易中心"
+        },
+        {
+          "kind": "paragraph",
+          "text": "2026年12月22日"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "中国人民银行授权中国外汇交易中心公布，2026年12月22日银行间外汇市场人民币汇率中间价为1美元对人民币6.7060元，1欧元对人民币7.1751元，100日元对人民币4.1464元，1港元对人民币0.85631元，1英镑对人民币8.5642元，1澳大利亚元对人民币4.3511元，1新西兰元对人民币3.5998元，1新加坡元对人民币5.1546元，1瑞士法郎对人民币7.7427元，1加拿大元对人民币4.6658元，人民币1元对1.2035澳门元，人民币1元对0.62422林吉特，人民币1元对12.3378俄罗斯卢布，人民币1元对2.6433南非兰特，人民币1元对198.93韩元，人民币1元对0.54801阿联酋迪拉姆，人民币1元对0.55973沙特里亚尔，人民币1元对50.9100匈牙利福林，人民币1元对0.61661波兰兹罗提，人民币1元对1.0418丹麦克朗，人民币1元对1.5664瑞典克朗，人民币1元对1.4842挪威克朗，人民币1元对7.67724土耳其里拉，人民币1元对2.9755墨西哥比索，人民币1元对5.0972泰铢。",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+              "locator": "1美元对人民币6.7060元"
+            }
+          ]
+        },
+        {
+          "text": "中国外汇交易中心",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+              "locator": "1美元对人民币6.7060元"
+            }
+          ]
+        },
+        {
+          "text": "2026年12月22日",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+              "locator": "1美元对人民币6.7060元"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122208564984878/index.html",
+        "locator": "1美元对人民币6.7060元",
+        "lastText": "墨西哥比索，人民币1元对5.0972泰铢。中国外汇交易中心2026年12月22日",
+        "sourceDigest": "6bc781e4a2865a78a7e4ec4fcc13072036676ec34594fbaa1d4ab50cdebdb24f",
+        "publishedDigest": "6bc781e4a2865a78a7e4ec4fcc13072036676ec34594fbaa1d4ab50cdebdb24f"
+      }
+    }
+  }
+}
