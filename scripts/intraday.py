@@ -564,7 +564,7 @@ def cloud_decisions(votes, batch, known, day):
             raise ValueError("云端复核稿格式无效")
         first, second = pair.get("first"), pair.get("second")
         if first is None or second is None:
-            decisions[i] = {"relation": "pending"}
+            decisions[i] = {"relation": "pending", "reason":"缺少初审或复核记录"}
             continue
         if not all(isinstance(row, dict) and row.get("relation") in RELATIONS for row in (first, second)):
             raise ValueError("云端复核稿缺少有效的关系判定")
@@ -711,7 +711,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
                 relation = row.get("relation")
                 if relation == "pending":
                     if from_export is not None:
-                        raise ValueError(f"所选盘中稿尚未通过两轮证据复核 {item['url']}")
+                        raise ValueError(f"所选盘中稿尚未通过两轮证据复核，{row.get('reason') or '请核对两轮记录'} {item['url']}")
                     continue
                 if relation == "skip":
                     if _body_available(item):

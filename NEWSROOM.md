@@ -24,6 +24,8 @@ npm ci --no-audit --no-fund
 
 09:30 运行 `python3 scripts/workbench_run.py selected`。15:00、21:00 已在该项命令中先做这一步。核对官网首页的事件、展开榜单、时间轴分组、收录时间与分页，不能拿扁平的最新列表顶替精选。只在同一版本可核实时展示完整十榜。若仅核到首页五条，明确记录未核部分。核对当次 `logs/selected-preview.json` 的 manifest 和 details，半小时内只应用这一次取材。
 
+若分组分页明确超时（例如 HTTP 522），没有停采或访问限制，可在同一批次先运行一次 `python3 scripts/selected_extend.py`。该命令用云端已安装的 Chrome 或 Chromium 浏览官网，核对首屏后顺序滚动，按实际可见卡片延长预览，再查新增条目详情。短帖按导语和来源核对。页面未标细分类时先标精选。遇加载失败保留已核的连续部分，拒绝、限流、与前段不符均停止。没有闭合或未核到七天边界就保留未完成标记，禁止将扁平接口的编号按时间填入。云端浏览器不能启动时保留原预览并记录原因。
+
 ```sh
 python3 scripts/selected_sync.py --from-preview --apply
 ```
@@ -34,7 +36,7 @@ python3 scripts/selected_sync.py --from-preview --apply
 
 09:30 运行 `python3 scripts/workbench_run.py market`。前一自然日按上交所与港交所日历分别核对。收盘用带交易日期的指数日线，休市给出依据，取数失败单列。A 股另查午评、收评和有事实依据的板块异动。已查过的机构和行情不要另起定时任务。缺稿可在本次核实过的栏目按 `market_shift.py collect --news-source 午评 原文网址` 等补入，重新取件须遵守当班停采要求。独立晨会原件的附加入口用 `broker_desk.py collect --source 原文网址`。保留已核稿，不把盘中价、旧稿、单篇研报或机构目录充作答案。
 
-先核实新浪公开刊载、财联社、智通财经和第一财经的日期与署名，按中信证券、中金公司、中信建投、华泰证券、国泰海通逐家复核。原稿优先，具名转述须完整保留该机构的原文小节。分别在 `$dir/markets` 和 `$dir/brokers` 对照 packet.json 与原页填写 review-template.json 的副本 review.json。行情 confirm 只填核准的 cn、hk，news 保留已核条目，补 summary 与原件定位 locator。晨会给出判断、理由和分开的原文定位，核完首末段和全部小节后才填 `fullTextVerified: true`。不完整的机构留待核，明确区分未发、来源故障和正文缺失。两组分别预检，分别应用。
+第一财经首页的新闻列表只作为线索，仍须在《券商晨会观点速递》原页核对具名正文。先核实新浪公开刊载、财联社、智通财经和第一财经的日期与署名，按中信证券、中金公司、中信建投、华泰证券、国泰海通逐家复核。原稿优先，具名转述须完整保留该机构的原文小节。分别在 `$dir/markets` 和 `$dir/brokers` 对照 packet.json 与原页填写 review-template.json 的副本 review.json。行情 confirm 只填核准的 cn、hk，news 保留已核条目，补 summary 与原件定位 locator。晨会给出判断、理由和分开的原文定位，核完首末段和全部小节后才填 `fullTextVerified: true`。不完整的机构留待核，明确区分未发、来源故障和正文缺失。两组分别预检，分别应用。
 
 ```sh
 python3 scripts/market_shift.py review

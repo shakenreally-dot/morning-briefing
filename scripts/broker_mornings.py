@@ -420,6 +420,34 @@ def zhitong_days(source, html):
     return days
 
 
+def yicai_latest(html, target):
+    """Homepage cards are leads only. The article must prove its byline and body."""
+    marker = re.search(r"\bvar\s+latestList\s*=\s*(?=\[)", html)
+    if not marker:
+        return
+    try:
+        cards, _ = json.JSONDecoder().raw_decode(html, marker.end())
+    except (ValueError, RecursionError):
+        return
+    for card in cards:
+        if not isinstance(card, dict) or card.get("NewsTitle") != "券商晨会观点速递":
+            continue
+        news_id = str(card.get("NewsID"))
+        if not re.fullmatch(r"[1-9][0-9]{0,15}", news_id):
+            continue
+        path = f"/news/{news_id}.html"
+        if card.get("url") not in (None, "", path, urljoin(YICAI, path)):
+            continue
+        try:
+            created = datetime.fromisoformat(card["CreateDate"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        if created.tzinfo:
+            created = created.astimezone(SHANGHAI)
+        if created.date() == target:
+            yield urljoin(YICAI, path)
+
+
 def discovery_matches(directory, target, *, page=None):
     source, html = page if page is not None else read_page(directory)
     matches = {}
@@ -446,6 +474,8 @@ def discovery_matches(directory, target, *, page=None):
             except (KeyError, ValueError, OverflowError, TypeError, AttributeError, OSError):
                 pass  # The visible links below are independently dated at the article.
     calendar = zhitong_days(source,html) if root_host == "www.zhitongcaijing.com" else {}
+    if root_host == "www.yicai.com" and directory == YICAI:
+        matches.update(dict.fromkeys(yicai_latest(html, target), 0))
     for href, title in PageMarkup(html).links:
         if not MEETING.search(title):
             continue
