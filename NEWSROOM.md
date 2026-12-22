@@ -54,6 +54,12 @@ python3 scripts/newsroom_edition.py "$dir/daily/review.json"
 python3 scripts/newsroom_edition.py "$dir/daily/review.json" --apply
 ```
 
+### 晨报中断后的离线复核
+
+若本班已留下原件但未生成 batch.json，先保留原云端私有目录和日志，停止被拒的操作，不请求 OpenRouter。运行 `python3 scripts/recover_morning.py --date "$day"`。优先读取本次 collect-daily.json 的失败回执。缺少回执时只可使用同次日志里含时区的实际采集起止时间，分别传给 `--started`、`--ended`。若只有经核实的启动时刻，原始目录仍在且已确认本次进程停止，可传 `--started 实际启动时间 --through-last-file`，此时只审至最后一份原件的实际落盘时间，执行结束时间仍记为未知。当班另有停采域时逐个附加 `--hold-domain 域名`。没有可靠时间依据时不得猜测。
+
+仅复核现存的原文缓存和本次来源文件。核对排除原因、数量和时窗后，同命令加 `--apply` 新建待审批次。沿用上文的 template 命令并去掉 `--prepare-media`，不得用 `--next` 续采。原件不足或无法核实的稿件留待补。按原标准核稿、预检及发布，回执写明采集中断、覆盖未核实、未读数未知，单列实际恢复与刊发数。
+
 ### 填写审稿文件
 
 对照 `review-notes.json` 里的 `publicationEvidence` 和 `videos`。前者列出原始发表时间的依据，`listedAt` 只在列表时点与原站不同时出现。核对原站时区、实际发表日和本期窗口。谷歌和 DeepMind 的题头可能是独立视频，按 `position` 查原稿区块和文内顺序，连同引语、列表、脚注逐项对齐。译文可以翻译视频说明，媒体地址、海报和出处必须保留。原页有关键内容未取到时，保留问题，不将缺段译稿当成全文。
