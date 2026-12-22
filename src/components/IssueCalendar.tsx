@@ -238,7 +238,7 @@ export function MobileIssueCalendar({
             }}
           />
           <p className="font-ui mt-3 border-t border-[var(--rule-hairline)] pt-2 text-[12px] leading-relaxed text-[var(--ink-muted)]">
-            每日北京时间 10:00 首轮采集<br />{coverage}
+            每日北京时间 09:30 开始采集<br />{coverage}
           </p>
         </div>
       )}

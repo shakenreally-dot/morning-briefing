@@ -24,7 +24,9 @@ npm ci --no-audit --no-fund
 
 09:30 运行 `python3 scripts/workbench_run.py selected`。15:00、21:00 已在该项命令中先做这一步。核对官网首页的事件、展开榜单、时间轴分组、收录时间与分页，不能拿扁平的最新列表顶替精选。只在同一版本可核实时展示完整十榜。若仅核到首页五条，明确记录未核部分。核对当次 `logs/selected-preview.json` 的 manifest 和 details，半小时内只应用这一次取材。
 
-若分组分页明确超时（例如 HTTP 522），没有停采或访问限制，可在同一批次先运行一次 `python3 scripts/selected_extend.py`。该命令用云端已安装的 Chrome 或 Chromium 浏览官网，核对首屏后顺序滚动，按实际可见卡片延长预览，再查新增条目详情。短帖按导语和来源核对。页面未标细分类时先标精选。遇加载失败保留已核的连续部分，拒绝、限流、与前段不符均停止。没有闭合或未核到七天边界就保留未完成标记，禁止将扁平接口的编号按时间填入。云端浏览器不能启动时保留原预览并记录原因。
+若分组分页明确超时（例如 HTTP 522），没有停采或访问限制，可在同一批次先运行一次 `python3 scripts/selected_extend.py`。该命令用云端已安装的 Chrome 或 Chromium 浏览官网，核对首屏后顺序滚动，按实际可见卡片延长预览，再查新增条目详情。短帖按导语和来源核对。页面未标细分类时先标精选。遇加载失败保留已核的连续部分，拒绝、限流、与前段不符均停止。没有闭合或未核到七天边界就保留未完成标记，禁止将扁平接口的编号按时间填入。终端无法启动浏览器时，优先用小噜现有的云端浏览器正常滚动。没有许可、遇到拒绝或无法取得可核实内容时保留原预览并记录原因，不重试被拒的下载或访问。
+
+有浏览器但无终端浏览器程序时，使用同班已打开官网的可见内容。工具允许读取页面结构时，可用 `scripts/selected_visible.mjs` 中的 `readVisibleTimeline` 逐屏读取。保留最新一组完整、连续且与已核记录匹配的卡片。私有文件 `logs/selected-visible.json` 按该脚本的输出格式保存 sourceUrl、checkedAt、previewAt、events、endReached 和 blocked。必须来自原页的实际标题、来源、带时区的收录时间和链接，禁止猜时间或把加载失败记为到达页尾。执行 `python3 scripts/selected_extend.py --from-visible` 核对，成功后按下方命令应用。
 
 ```sh
 python3 scripts/selected_sync.py --from-preview --apply

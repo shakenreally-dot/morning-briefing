@@ -128,7 +128,7 @@ export function Masthead({
             <span className="text-[var(--rule-strong)]" aria-hidden="true">
               |
             </span>
-            <span>每日北京时间 10:00 定时出刊</span>
+            <span>每日北京时间 09:30 开始采集</span>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
