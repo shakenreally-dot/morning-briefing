@@ -2,7 +2,8 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
 import selected_sync as sync
 
@@ -13,9 +14,11 @@ class SelectedSyncTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.out = Path(self.temp.name)
         self.now = datetime(2026,12,22,2,30,tzinfo=timezone.utc)
-        self.hot = dict(rank=1,storyPublicId='one',title='热点事件')
-        self.home = dict(hot=[self.hot],heat={'one':13},cards=[self.card('a',1)],nextCursor='more+')
-        self.responses = {'/':self.home, '/api/site/timeline?cursor=more%2B':
+        self.hot = [dict(rank=i,storyPublicId=f's{i}',title=f'热点事件{i}') for i in range(1,11)]
+        self.heat = {r['storyPublicId']:350-r['rank'] for r in self.hot}
+        self.home = dict(hot=self.hot[:5],heat=dict(self.heat),cards=[self.card('a',1)],nextCursor='more+')
+        self.cursor = '/api/site/timeline?cursor=more%2B'
+        self.responses = {'/':self.home, '/hot':sync.chart(self.hot,self.heat), self.cursor:
             dict(cards=[self.card('b',2)],nextCursor=None)}
         self.item = b'<script type="application/ld+json">{"@type":"NewsArticle","url":"https://aihot.news/items/a"}</script><article><h1>Example</h1><section><h2>AI \xe5\xaf\xbc\xe8\xaf\xbb</h2><p>First.</p></section></article>'
 
@@ -32,7 +35,7 @@ class SelectedSyncTest(unittest.TestCase):
         self.assertEqual([r['id'] for r in first['manifest']['events']],['aihot-item-a','aihot-item-b'])
         self.assertFalse(sync.publish(first,self.out,self.now,apply=False)['applied'])
         self.assertFalse((self.out/'manifest.json').exists())
-        self.assertEqual(len(sync.publish(first,self.out,self.now,apply=True)['pending']),3)
+        self.assertEqual(len(sync.publish(first,self.out,self.now,apply=True)['pending']),12)
         self.responses['/items/a']=self.item
         self.responses['/items/b']=self.item  # mismatched canonical must not be accepted
         second = sync.collect(self.fetch,self.now,self.out)
@@ -51,16 +54,190 @@ class SelectedSyncTest(unittest.TestCase):
         self.assertFalse(partial['manifest']['timelineComplete'])
         self.assertEqual(partial['manifest']['events'],first['manifest']['events'])
 
-    def test_repeated_cursor_rejected(self):
-        self.responses['/api/site/timeline?cursor=more%2B']=self.home
-        with self.assertRaises(ValueError):
-            sync.collect(self.fetch,self.now,self.out)
+    def saved(self):
+        first = sync.collect(self.fetch,self.now,self.out)
+        sync.publish(first,self.out,self.now,apply=True)
+        self.now += timedelta(minutes=5)
+        return first['manifest']
 
-    def test_same_chart_and_story_identity(self):
-        self.responses['/hot']=sync.chart([self.hot,dict(rank=2,title='另一事件',storyPublicId='two')],
-                                          {'one':13,'two':11})
-        self.assertEqual(len(sync.ranking(self.fetch,self.home)),2)
-        self.responses['/hot'][0]['heat']=15
-        self.assertEqual(len(sync.ranking(self.fetch,self.home)),1)
+    def test_repeated_cursor_keeps_verified_prefix(self):
+        self.responses[self.cursor]['nextCursor'] = 'more+'
+        packet = sync.collect(self.fetch,self.now,self.out)
+        self.assertFalse(packet['manifest']['timelineComplete'])
+        self.assertEqual(packet['manifest']['timelineVerifiedCount'],2)
+        self.assertIn('游标',packet['diagnostics']['timeline']['reason'])
+
+    def test_bad_later_page_retains_only_older_cards(self):
+        self.saved()
+        self.home['cards'] = [self.card('new',0),self.card('a',1)]
+        for bad in [None, {}, dict(cards=[self.card('c',1),{}],nextCursor=None),
+                    dict(cards=[self.card('a',1)],nextCursor=None),
+                    dict(cards=[self.card('c',0)],nextCursor=None)]:
+            self.responses[self.cursor] = bad
+            packet = sync.collect(self.fetch,self.now,self.out)
+            data = packet['manifest']
+            self.assertFalse(data['timelineComplete'])
+            self.assertEqual(data['timelineVerifiedCount'],2)
+            self.assertEqual([r['id'] for r in data['events']],['aihot-item-new','aihot-item-a','aihot-item-b'])
+            self.assertEqual([r['feedOrder'] for r in data['events']],[0,1,2])
+
+    def test_full_chart_is_single_source_when_heat_or_title_changes(self):
+        self.home['heat']['s1'] = 343
+        self.responses['/hot'][0]['title'] = '官网更新标题'
+        packet = sync.collect(self.fetch,self.now,self.out)
+        rows = packet['manifest']['hotEvents']
+        self.assertEqual((len(rows),rows[0]['title'],rows[0]['heat']),(10,'官网更新标题',349))
+        self.assertEqual(packet['diagnostics']['hot']['heatDifferences'],[dict(rank=1,home=343,full=349)])
+        self.assertEqual(packet['manifest']['hotCheckedAt'],sync.stamp(self.now))
+
+    def test_bad_chart_does_not_block_timeline_or_replace_ten_with_five(self):
+        original = self.saved()
+        self.home['cards'][0]['item']['title'] = '更正后的标题'
+        full = self.responses['/hot']
+        for bad in (None, full[:5], full[:9], [dict(full[0],heat=-1)]+full[1:],
+                    [dict(full[0],hotRank=2)]+full[1:], [dict(full[0],heat=0)]+full[1:],
+                    [dict(full[0],id='aihot-other',sourceUrl=sync.AIHOT+'/story/other')]+full[1:]):
+            self.responses['/hot'] = bad
+            packet = sync.collect(self.fetch,self.now,self.out)
+            data = packet['manifest']
+            self.assertEqual(packet['diagnostics']['hot']['status'],'retained')
+            self.assertEqual(data['hotEvents'],original['hotEvents'])
+            self.assertEqual(data['hotCheckedAt'],original['checkedAt'])
+            self.assertEqual(data['timelineCheckedAt'],sync.stamp(self.now))
+            self.assertEqual(data['events'][0]['title'],'更正后的标题')
+        self.assertTrue(sync.publish(packet,self.out,self.now,apply=True)['applied'])
+
+    def test_missing_home_or_invalid_timeline_still_updates_ranking(self):
+        previous = self.saved()
+        self.responses['/hot'][0]['heat'] = 350
+        for home in (None, b'invalid html',dict(self.home,cards=[{}])):
+            self.responses['/'] = home
+            packet = sync.collect(self.fetch,self.now,self.out)
+            data = packet['manifest']
+            self.assertEqual(data['events'],previous['events'])
+            self.assertEqual(data['timelineCheckedAt'],previous['checkedAt'])
+            self.assertEqual(data['hotEvents'][0]['heat'],350)
+            self.assertEqual(data['hotCheckedAt'],sync.stamp(self.now))
+            self.assertTrue(data['timelineComplete'])
+            self.assertEqual(packet['diagnostics']['timeline']['status'],'retained')
+        self.assertTrue(sync.publish(packet,self.out,self.now,apply=True)['applied'])
+
+    def test_no_observations_or_missing_cold_start_never_publish(self):
+        with patch.dict(self.responses,{'/':None}):
+            packet = sync.collect(self.fetch,self.now,self.out)
+            self.assertFalse(sync.publish(packet,self.out,self.now,apply=True)['applied'])
+            self.assertFalse((self.out/'manifest.json').exists())
+        self.saved()
+        before = (self.out/'manifest.json').read_bytes()
+        self.responses.clear()
+        packet = sync.collect(self.fetch,self.now,self.out)
+        self.assertFalse(sync.publish(packet,self.out,self.now,apply=True)['changed'])
+        self.assertEqual((self.out/'manifest.json').read_bytes(),before)
+
+    def test_retain_verified_reader_refresh_same_id_and_respect_withdrawal(self):
+        self.responses['/items/a'] = self.item
+        old = self.saved()
+        self.responses['/items/a'] = None
+        packet = sync.collect(self.fetch,self.now,self.out)
+        self.assertEqual(packet['diagnostics']['readers']['reused'],['aihot-item-a'])
+        self.assertEqual(packet['manifest']['events'],old['events'])
+        self.responses['/items/a'] = self.item.replace(b'First.',b'Updated.')
+        update = sync.collect(self.fetch,self.now,self.out)
+        self.assertNotEqual(update['manifest']['events'],old['events'])
+        self.assertTrue(sync.publish(update,self.out,self.now,apply=True)['changed'])
+        self.responses.pop('/items/a')
+        def missing(route,*args,**kwargs):
+            if route == '/items/a':
+                raise HTTPError(route,410,'gone',{},None)
+            return self.fetch(route,*args,**kwargs)
+        packet = sync.collect(missing,self.now,self.out)
+        self.assertFalse(packet['manifest']['events'][0]['hasReaderFile'])
+        sync.publish(packet,self.out,self.now,apply=True)
+        self.assertFalse((self.out/'items/a.json').exists())
+
+    def test_changed_card_or_corrupt_reader_cannot_reuse_old_detail(self):
+        self.responses['/items/a'] = self.item
+        self.saved()
+        self.responses.pop('/items/a')
+        self.home['cards'][0]['item']['reason'] = '推荐原因更新'
+        packet = sync.collect(self.fetch,self.now,self.out)
+        self.assertFalse(packet['manifest']['events'][0]['hasReaderFile'])
+        self.home['cards'][0]['item'].pop('reason')
+        path = self.out/'items/a.json'
+        path.write_bytes(path.read_bytes().replace(b'First.',b'Wrong.'))
+        packet = sync.collect(self.fetch,self.now,self.out)
+        self.assertFalse(packet['manifest']['events'][0]['hasReaderFile'])
+
+    def test_holds_pauses_and_restrictions_are_never_local_failures(self):
+        get = Mock()
+        with patch.object(sync,'held_source',return_value=True),self.assertRaises(PermissionError):
+            sync.collect(get,self.now,self.out)
+        get.assert_not_called()
+        for code in (401,403,429,503,566):
+            with patch.object(sync,'HTTP_STATE',self.out/'cache.json'), patch.object(
+                    sync,'open_news',side_effect=HTTPError('/',code,'stop',{},None)) as request:
+                fetch = sync.Fetch(self.now)
+                with self.assertRaises(PermissionError):
+                    sync.collect(fetch,self.now,self.out)
+                request.assert_called_once()
+                fetch.cache.state['pauseUntil'] = self.now.timestamp()+60
+                with self.assertRaises(PermissionError):
+                    sync.collect(fetch,self.now,self.out)
+                request.assert_called_once()
+
+    def test_story_identity(self):
         with patch.object(sync,'linked_story',return_value=dict(publicId='one',digest='综述')):
             self.assertEqual(sync.reader(b'', 'story','one')['storyDetail']['digest'],'综述')
+
+    def test_first_page_mode_does_not_touch_cursors_or_retained_tail(self):
+        self.saved()
+        get = Mock(side_effect=self.fetch)
+        packet = sync.collect(get,self.now,self.out,first_page=True)
+        paths = [c.args[0] for c in get.call_args_list]
+        self.assertNotIn(self.cursor,paths)
+        self.assertNotIn('/items/b',paths)
+        self.assertIn('/hot',paths)
+        self.assertIn('/items/a',paths)
+        self.assertTrue(packet['diagnostics']['timeline']['firstPageOnly'])
+        self.assertFalse(packet['manifest']['timelineComplete'])
+        self.assertEqual(packet['manifest']['timelineVerifiedCount'],1)
+        self.assertEqual(len(packet['manifest']['events']),2)
+
+    def test_cache_restrictions_do_not_expire_into_new_requests(self):
+        with patch.object(sync,'HTTP_STATE',self.out/'cache.json'),patch.object(sync,'open_news') as request:
+            fetch = sync.Fetch(self.now)
+            for route in ('/hot',self.cursor,'/items/a'):
+                fetch.cache.entries[route] = dict(restricted=True,checkAfter=0)
+                self.assertIsNone(fetch(route))
+            fetch.save()
+            fetch = sync.Fetch(self.now+timedelta(days=1))
+            for route in ('/hot',self.cursor,'/items/a'):
+                self.assertIsNone(fetch(route))
+            fetch.cache.entries['/'] = dict(restricted=True,checkAfter=0)
+            with self.assertRaises(PermissionError):
+                fetch('/')
+            request.assert_not_called()
+
+    def test_legacy_partial_has_no_assumed_count_or_promoted_time(self):
+        old = self.saved()
+        for field in ('hotCheckedAt','timelineCheckedAt','timelineVerifiedCount'):
+            del old[field]
+        old['timelineComplete'] = False
+        sync.atomic_json(self.out/'manifest.json',old)
+        self.responses['/'] = None
+        self.responses['/hot'][0]['heat'] += 1
+        packet = sync.collect(self.fetch,self.now,self.out)
+        self.assertNotIn('timelineVerifiedCount',packet['manifest'])
+        self.assertEqual(packet['manifest']['timelineCheckedAt'],old['checkedAt'])
+        self.assertEqual(packet['diagnostics']['timeline']['verifiedCount'],0)
+        self.assertTrue(sync.publish(packet,self.out,self.now,apply=True)['changed'])
+
+    def test_same_chart_preserves_its_time_while_timeline_updates(self):
+        old = self.saved()
+        self.home['cards'][0]['item']['summary'] = '更新后的导语'
+        packet = sync.collect(self.fetch,self.now,self.out)
+        self.assertEqual(packet['manifest']['hotCheckedAt'],old['checkedAt'])
+        self.assertEqual(packet['manifest']['timelineCheckedAt'],sync.stamp(self.now))
+        packet['diagnostics']['hot']['observedAt'] = sync.stamp(self.now-timedelta(minutes=31))
+        with self.assertRaises(ValueError):
+            sync.publish(packet,self.out,self.now,apply=True)

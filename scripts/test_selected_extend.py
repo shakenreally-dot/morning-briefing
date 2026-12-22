@@ -59,3 +59,27 @@ class ExtendSelected(TestCase):
         self.assertTrue(result['manifest']['timelineComplete'])
         self.assertEqual(len(result['manifest']['events']),1)
         fetch.assert_not_called()
+
+    def test_only_verified_prefix_must_match_and_unreached_tail_is_retained(self):
+        old = dict(self.a,id='aihot-item-old',timelineAt=stamp(self.now-timedelta(hours=3)))
+        self.preview['manifest'].update(events=[self.a,old],timelineVerifiedCount=1)
+        packet = extend(self.preview,self.proof,self.now,Mock(return_value=None))
+        feed = packet['manifest']
+        self.assertEqual([r['id'] for r in feed['events']],[self.a['id'],self.b['id'],old['id']])
+        self.assertEqual(feed['timelineVerifiedCount'],2)
+        self.assertFalse(feed['timelineComplete'])
+        complete = extend(self.preview,dict(self.proof,endReached=True),self.now,Mock(return_value=None))
+        self.assertEqual(len(complete['manifest']['events']),2)
+        self.assertTrue(complete['manifest']['timelineComplete'])
+
+    def test_first_page_only_or_unrelated_timeout_cannot_trigger_extension(self):
+        route = '/api/site/timeline?cursor=old'
+        state = dict(entries={route:dict(lastError='HTTP 522',failures=1,checkAfter=self.now.timestamp())})
+        for observation in (dict(status='retained'),dict(status='partial',firstPageOnly=True),
+                            dict(status='partial',failedRoute=route+'2')):
+            self.assertFalse(eligible(self.preview['manifest'],state,self.now,observation))
+        self.preview['diagnostics'] = dict(timeline=dict(status='partial',firstPageOnly=True))
+        get = Mock()
+        with self.assertRaises(ValueError):
+            extend(self.preview,self.proof,self.now,get)
+        get.assert_not_called()

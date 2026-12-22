@@ -36,6 +36,18 @@ class ScheduledWork(TestCase):
             self.assertIn(at.isoformat(),commands[1])
         self.assertEqual(editorial_gaps(dict(cutoff=self.now.isoformat(),full=3,distinctCovers=1,illustratedStories=1)),[])
 
+    def test_restricted_pagination_does_not_cancel_finance(self):
+        for slot in ('selected','1500','2100'):
+            _, commands = plan(slot,self.now.replace(hour=22), first_page=True)
+            self.assertEqual(commands[0], ('selected_sync.py','--first-page'))
+            if slot != 'selected':
+                self.assertEqual(commands[1][0], 'intraday.py')
+        for slot in ('market','daily'):
+            with self.assertRaises(ValueError):
+                plan(slot,self.now,first_page=True)
+        with self.assertRaises(ValueError):
+            plan('1500',self.now,replay=True,first_page=True)
+
     def test_only_public_candidate_pointers_cross_jobs(self):
         item = dict(url='https://www.cls.cn/detail/12345',title='行业',kind='sector',publishedAt='2026-12-22T14:00:00+08:00')
         packet = dict(date='2026-12-22',items=[item])
@@ -70,6 +82,17 @@ class ScheduledWork(TestCase):
         path = desk/'manifest.json'
         path.write_text(json.dumps(dict(checkedAt=self.now.isoformat(),hotEvents=[hot],events=[entry],timelineComplete=False)))
         self.assertEqual(selection_files(self.root),{path})
+        original = json.loads(path.read_bytes())
+        baseline = dict(original, hotCheckedAt=self.now.isoformat(), timelineVerifiedCount=1)
+        path.write_text(json.dumps(baseline))
+        self.assertEqual(selection_files(self.root),{path})
+        for invalid in ({'timelineVerifiedCount':True},{'timelineVerifiedCount':2},
+                        {'timelineComplete':True,'timelineVerifiedCount':0},
+                        {'timelineCheckedAt':'2026-12-24T00:00:00Z'},{'hotCheckedAt':'bad'}):
+            path.write_text(json.dumps({**baseline,**invalid}))
+            with self.assertRaises(PublicationError):
+                selection_files(self.root)
+        path.write_text(json.dumps(original))
         (desk/'items').mkdir()
         (desk/'items/xy.json').write_text('{}')
         with self.assertRaises(PublicationError):

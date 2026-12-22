@@ -248,6 +248,15 @@ def selection_files(desk: Path) -> set[Path]:
     data = json.loads(path.read_bytes())
     if not moment(data.get('checkedAt')) or type(data.get('timelineComplete')) is not bool:
         raise PublicationError('未核实 AIHOT 采集时刻或分页状态')
+    for key in ('hotCheckedAt','timelineCheckedAt'):
+        if key in data and (not moment(data[key]) or moment(data[key]) > moment(data['checkedAt'])):
+            raise PublicationError('AIHOT 分项时刻缺失或晚于本次采集')
+    if 'timelineVerifiedCount' in data:
+        verified = data['timelineVerifiedCount']
+        total = len(data.get('events') or [])
+        if (type(verified) is not int or not 0 <= verified <= total
+                or data['timelineComplete'] and verified != total):
+            raise PublicationError('AIHOT 时间轴核对数量与分页状态不符')
     for group, kind in [('hotEvents','event'),('events','article')]:
         if not data.get(group):
             raise PublicationError('未核实 AIHOT 榜单或时间轴')
