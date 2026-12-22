@@ -813,7 +813,7 @@ function attachFeaturePhotos(entry: WorkbenchFeatureEvent, catalog: NewsPhoto[])
 export async function readEdition(id: string, signal?: AbortSignal): Promise<EditionBundle> {
   const filename = encodeURIComponent(id) + '.json';
   const [raw, editorial, photos] = await Promise.all([
-    readJson<IssueData>('issues/' + filename, signal),
+    readJson<IssueData>('issues/' + filename, signal, true),
     readJson<IssueData>('editorial/' + filename, signal).catch(() => null),
     readNewsPhotos(signal),
   ]);

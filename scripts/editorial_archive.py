@@ -112,10 +112,8 @@ def rank_reviewed_edition(edition, stories, review):
 
 
 def rebuild(data=DATA, from_date=None):
-    verified = load(data / "research-editions.json")
-    copy_edits = load(data.parent.parent / "data/editorial-copy.json")
-    replay_path = data.parent.parent / "data/verified-news-replay.json"
-    replay = load(replay_path) if replay_path.exists() else {"entries": []}
+    from edition_quality import MORNING_START, check_public_morning
+    verified = None  # Load legacy inputs only for a legacy rebuild.
     directory = data / "editorial"
     directory.mkdir(exist_ok=True)
     history = []
@@ -123,11 +121,23 @@ def rebuild(data=DATA, from_date=None):
         if meta.get("preview"):
             continue
         key = meta["id"]
+        if key >= MORNING_START:
+            if not from_date or key >= from_date:
+                result = check_public_morning(data,key)
+                print(f"{key}：公开原刊与编订版复核一致，全文 {result['full']} 条")
+            continue
+        if from_date and from_date >= MORNING_START:
+            continue
         edition = load(data / "issues" / (key + ".json"))
         if from_date and key < from_date:
             old = directory / (key + ".json")
             history.extend({**s, "issueDate": edition["date"]} for s in (load(old) if old.exists() else edition)["events"])
             continue
+        if verified is None:
+            verified = load(data / "research-editions.json")
+            copy_edits = load(data.parent.parent / "data/editorial-copy.json")
+            replay_path = data.parent.parent / "data/verified-news-replay.json"
+            replay = load(replay_path) if replay_path.exists() else {"entries": []}
         since = (date.fromisoformat(edition["date"]) - timedelta(days=14)).isoformat()
         history = [s for s in history if s["issueDate"] >= since]
         if key not in verified and any(s["section"] == "A3" and not s.get("research") for s in edition["events"]):
@@ -209,6 +219,10 @@ if __name__ == "__main__":
     parser.add_argument("--from-date", help="只重建这一日起的编订版，沿用先前历史。")
     args = parser.parse_args()
     if args.check:
+        from edition_quality import MORNING_START, check_public_morning
+        for meta in load(DATA/'issues.json'):
+            if meta['id'] >= MORNING_START and not meta.get('preview'):
+                check_public_morning(DATA,meta['id'])
         for path in sorted((DATA / "editorial").glob("*.json")):
             check_edition(load(path))
     else:

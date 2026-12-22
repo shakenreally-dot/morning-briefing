@@ -1,7 +1,7 @@
 """Offline checks on the exact files a reader opens. Never downloads a publisher page."""
 from __future__ import annotations
 
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -197,6 +197,78 @@ def check_edition_payload(edition, articles, public):
             'coverGap': max(0, COVER_TARGET - len(covers))}
 
 
+def validate_public_morning(day, index, issue, editorial, base, revision, public):
+    """Replay approval and check the reader-facing edition without a private archive."""
+    from copy import deepcopy
+    from cloud_media import photos
+    from editorial_archive import check_edition, rank_reviewed_edition
+    from review_media import image_size
+
+    if date.fromisoformat(day).isoformat()!=day or day < MORNING_START:
+        raise ValueError('独立晨报核验仅支持新制刊期')
+    entries = [item for item in index if item.get('id') == day]
+    fields = ('id','date','preview','since','cutoff','publish','issueNumber','storyCount')
+    if (len(entries)!=1 or issue.get('id')!=day or issue.get('date')!=day
+            or issue.get('preview') is not False or not issue.get('issueNumber')
+            or type(issue.get('storyCount')) is not int or not moment(issue.get('publish'))
+            or any(k not in issue or entries[0].get(k)!=issue[k] for k in fields)):
+        raise ValueError('原刊和目录的刊号、日期、时间或稿件数不一致')
+    if issue != editorial:
+        raise ValueError('原刊和编订版不一致，不能用一份覆盖另一份')
+    check_edition(issue)
+    rows = issue['events']
+    review = {row['id']: row['editionReview'] for row in rows}
+    if rank_reviewed_edition(issue,deepcopy(rows),review)!=rows:
+        raise ValueError('刊内审稿分数、头条或排序无法复现')
+    audit = issue.get('selectionAudit',[])
+    if (not issue.get('sources') or len(audit)!=len(rows)
+            or any(r.get('stage')!='editor-reviewed' for r in audit)
+            or {r.get('url') for r in audit}!={r['authority']['url'] for r in rows}):
+        raise ValueError('当期采集回执或已审原文清单缺失')
+    if any(r.get('date')!=day or not isinstance(r.get('articles'),dict) for r in (base,revision)):
+        raise ValueError('两份阅读稿刊期或文章目录不一致')
+    readers = revision['articles']
+    for story in rows:
+        sid = story['id']
+        ref = story['authority']
+        article = readers.get(sid)
+        if not article or base['articles'].get(sid)!=article:
+            raise ValueError(f'{sid} 正刊两份阅读稿不一致或缺失')
+        if (not re.fullmatch('[0-9a-f]{16}',sid) or story.get('issueDate')!=day
+                or ref not in story.get('sources',[]) or story.get('primarySourceUrl')!=ref['url']
+                or ref.get('publishedAt')!=story['published'] or article.get('publishedAt')!=story['published']
+                or article.get('sourceName')!=ref.get('label') or article.get('guide')!=story['summary']
+                or (article.get('verification') or {}).get('locator')!=ref.get('keyword')):
+            raise ValueError(f'{sid} 阅读稿与正刊的出处、时间、定位或摘要不一致')
+        for block in article.get('bodyBlocks',[]):
+            if block.get('mediaGap') and not any(
+                    node.get('tag')=='a' and node.get('url')==ref['url'] for node in block.get('inline',[])):
+                raise ValueError(f'{sid} 缺失媒体未提供原文入口')
+        for photo in [story.get('media'),*photos(article.get('bodyBlocks',[]))]:
+            if not photo:
+                continue
+            path = image_file(public,photo.get('src'))
+            raw = path.read_bytes()
+            if (path.stem!=hashlib.sha256(raw).hexdigest()[:24]
+                    or image_size(raw)!=(photo.get('width'),photo.get('height'))):
+                raise ValueError(f'{sid} 来源图片内容或尺寸已变化')
+    return check_edition_payload(issue,readers,public)
+
+
+def check_public_morning(data, day):
+    """Require all five public inputs. Do not synthesize missing evidence."""
+    if date.fromisoformat(day).isoformat()!=day:
+        raise ValueError('刊期格式错误')
+    def read(path):
+        file = data/path
+        if file.is_symlink() or not file.is_file():
+            raise ValueError(f'缺少独立的公开晨报文件 {path}')
+        return json.loads(file.read_bytes())
+    return validate_public_morning(day,read('issues.json'),read(f'issues/{day}.json'),
+                                  read(f'editorial/{day}.json'),read(f'workbench/reading/{day}.json'),
+                                  read(f'workbench/reading/{day}-revision.json'),data.parent)
+
+
 def check_updates(edition, updates, articles, public):
     day = edition['date']
     if updates.get('date') != day:
@@ -227,7 +299,8 @@ def check_release(data: Path, day: str, *, archive_only=False):
     reading = load(f'workbench/reading/{day}-revision.json')
     if edition['date'] != day or reading['date'] != day:
         raise ValueError('当期刊号与正文归档不匹配')
-    result = check_edition_payload(edition, reading['articles'], data.parent)
+    result = (check_public_morning(data,day) if day >= MORNING_START
+              else check_edition_payload(edition, reading['articles'], data.parent))
     updates = {}
     merged = {}
     if (data/'updates'/f'{day}.json').is_file():
@@ -317,3 +390,11 @@ def check_release(data: Path, day: str, *, archive_only=False):
     result.update(hot=len(choices),selected=len(synced['selected']))
     print('出刊核对', json.dumps(result, ensure_ascii=False))
     return result
+
+
+if __name__ == '__main__':
+    import argparse
+    from workbench_features import DATA
+    cli = argparse.ArgumentParser(description='仅离线核验当期公开晨报、审稿记录、阅读稿和随文图片')
+    cli.add_argument('--morning', required=True, type=date.fromisoformat)
+    print(json.dumps(check_public_morning(DATA,cli.parse_args().morning.isoformat()),ensure_ascii=False))
