@@ -2,14 +2,14 @@
 from __future__ import annotations
 
 import argparse
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
 from threading import Lock
 
 from broker_mornings import (
-    BROKERS, DESTINATION, OWN_OR_MEDIA, SHANGHAI, SINA_TITLES, discover, existing_rows,
+    BROKERS, DESTINATION, OWN_OR_MEDIA, SHANGHAI, SINA_TITLES, complete_paragraphs, discover, existing_rows,
     load_excerpts, merge_feed, read_page, save_feed, validate_summary,
 )
 from edition_quality import digest
@@ -62,7 +62,7 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
     for name,item in chosen.items():
         body = pages[item.source_url]
         page_hash = sha256(body.encode()).hexdigest()
-        # Full pages and excerpts stay in the private checkout. Only short reviewed fields go live.
+        # Raw pages stay private. Full text requires an explicit editorial check at review.
         atomic_json(folder/"pages"/(page_hash+".json"),{"html":body},mode=0o600)
         stamp = item.day.isoformat() if item.date_only else item.published.isoformat()
         candidates.append({"name":name, "sourceUrl":item.source_url, "sourceName":item.source_name,
@@ -74,7 +74,7 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
         previous = prior.get(name,{})
         upgrade = previous.get("status") == "verified"
         drafts.append(dict(name=name,sourceUrl=item.source_url,theme="",judgment="",reason="",
-                           judgmentQuote="",reasonQuote="",**({"keepEarlierTopic":False} if upgrade else {})))
+                           judgmentQuote="",reasonQuote="",fullTextVerified=False,**({"keepEarlierTopic":False} if upgrade else {})))
         excerpt = item.evidence[:850]
         if len(excerpt) < len(item.evidence):
             excerpt += "\n〔下文见本批次 packet.json 同一机构〕"
@@ -170,7 +170,7 @@ def keep_earlier_topic(row, prior):
     }]
 
 
-def review(target, decisions, *, apply=False, work=PRIVATE, dest=DESTINATION, now=None):
+def review(target, decisions, *, apply=False, work=PRIVATE, dest=DESTINATION, now=None, full_text=False):
     folder, path = folder_at(work,target), archive_at(dest,target)
     prior = existing_rows(path,target)
     packet = read_json(folder/"packet.json") or {}
@@ -182,6 +182,12 @@ def review(target, decisions, *, apply=False, work=PRIVATE, dest=DESTINATION, no
     as_of = datetime.fromisoformat(packet["asOf"])
     if as_of.tzinfo is None or as_of > now or as_of.astimezone(SHANGHAI).date() < target:
         raise ValueError("晨会观察时间无效")
+    if full_text and (as_of.astimezone(SHANGHAI).date() != target
+                      or now.astimezone(SHANGHAI).date() != target
+                      or as_of.astimezone(SHANGHAI).time() < time(9, 30)):
+        raise ValueError("全文晨会须于北京时间当日 09:30 起采集并复核")
+    if not isinstance(decisions.get("items"),list):
+        raise ValueError("晨会复核缺少 items")
     candidates = {r["name"]:r for r in packet["candidates"]}
     approved = {}
     for draft in decisions.get("items",[]):
@@ -205,14 +211,18 @@ def review(target, decisions, *, apply=False, work=PRIVATE, dest=DESTINATION, no
         row = validate_summary(draft,item)
         if not row:
             raise ValueError(f"{name} 判断或依据缺少本机构独立定位词，或含未核实数字")
-        if record.get("reference") and not draft.get("omitReference"):
+        if full_text:
+            if draft.get("fullTextVerified") is not True:
+                raise ValueError(f"{name} 须对照公开原件确认完整晨会正文或完整转述小节")
+            row.update(fullTextVerified=True, paragraphs=complete_paragraphs(item))
+        if not full_text and record.get("reference") and not draft.get("omitReference"):
             ref = broker_references.supported(row,record["reference"],folder,target,as_of)
             if ref:
                 row["reportReference"] = ref
         if draft.get("keepEarlierTopic") is True:
             keep_earlier_topic(row,prior.get(name,{}))
         approved[name] = row
-    if not approved:
+    if not approved and not full_text:
         raise ValueError("没有新稿，不需要更新晨会档案")
     merged = merge_feed(prior,list(approved.values()))
     if any(row["name"] in approved and row["sourceUrl"] != approved[row["name"]]["sourceUrl"]
@@ -236,8 +246,11 @@ def main():
     parser.add_argument("--source",action="append",default=[],help="已知的当日晨会原件直达网址")
     parser.add_argument("--pending-only",action="store_true")
     parser.add_argument("--apply",action="store_true")
+    parser.add_argument("--full-text",action="store_true",help="复核当日完整晨会正文或媒体转述小节")
     parser.add_argument("--input",type=Path)
     args = parser.parse_args()
+    if args.full_text and args.mode != "review":
+        parser.error("--full-text 仅用于 review")
     from newsroom_handoff import activate_holds
     activate_holds()
     if args.mode == "backfill":
@@ -254,7 +267,7 @@ def main():
         if args.pending_only or args.source:
             parser.error("复核使用本轮原件，不重新抓取")
         src = args.input or folder_at(PRIVATE,args.date)/"review.json"
-        review(args.date,json.loads(src.read_bytes()),apply=args.apply)
+        review(args.date,json.loads(src.read_bytes()),apply=args.apply,full_text=args.full_text)
 
 
 if __name__ == "__main__":

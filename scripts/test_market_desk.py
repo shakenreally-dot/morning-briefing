@@ -71,7 +71,7 @@ class MarketDeskTests(unittest.TestCase):
                 patch.object(publication, "ARCHIVE", Path(tmp)),
             ):
                 publication.plan(args)
-            self.assertIn("cutoff=2026-12-08T09:10:00+08:00", output.read_text())
+            self.assertIn("cutoff=2026-12-08T09:30:00+08:00", output.read_text())
 
     def test_separate_cloud_editor_never_calls_configured_provider(self):
         with patch.dict(os.environ, {"NEWSROOM_EDITOR": "dots", "LLM_API_KEY": "example", "LLM_BASE_URL": "https://example.invalid"}):

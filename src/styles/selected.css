@@ -1,0 +1,19 @@
+.wb-selected-pending {
+  display: inline-block;
+  margin-inline-start: .65em;
+  color: var(--accent-coral-deep);
+  font: 500 12px/1.6 var(--font-ui);
+  white-space: nowrap;
+}
+.wb-selected-note {
+  font: 400 13px/1.6 var(--font-ui);
+  color: var(--ink-body);
+  margin: 12px 0;
+}
+.wb-folio-card[data-selected-id] .wb-folio-source {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.wb-folio-card[data-selected-id] .wb-folio-open {
+  flex: none;
+}

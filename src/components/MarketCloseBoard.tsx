@@ -52,7 +52,8 @@ export function MarketCloseBoard({
   const [activeKey, setActiveKey] = useState<MarketKey>('cn');
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const active = data?.markets.find((m) => m.key === activeKey) ?? data?.markets[0];
+  const markets = data?.markets.filter((row) => row.key === 'cn' || row.key === 'hk') ?? [];
+  const active = markets.find((m) => m.key === activeKey) ?? markets[0];
 
   // OpenMotion Tab Switch micro-transition (200ms gentle opacity + 10px x-settle)
   useEffect(() => {
@@ -86,7 +87,7 @@ export function MarketCloseBoard({
       aria-label="昨日股市收盘行情"
       className="mb-8 border border-[var(--rule-ink)] bg-[var(--paper-soft)]/70"
     >
-      {/* Top Bar: Masthead Kicker + A股 / 美股 / 港股 Toggle Buttons */}
+      {/* Top Bar: Masthead Kicker + A股 / 港股 Toggle Buttons */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-ink)] bg-[var(--paper-canvas)] px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-mono-num text-[11.5px] font-semibold tracking-[0.12em] uppercase text-[var(--accent-coral)]">
@@ -116,7 +117,7 @@ export function MarketCloseBoard({
           role="tablist"
           aria-label="切换股市市场"
         >
-          {data.markets.map((market) => {
+          {markets.map((market) => {
             const isSelected = market.key === active.key;
             return (
               <button
@@ -163,6 +164,12 @@ export function MarketCloseBoard({
             <p className="mt-1.5 max-w-lg text-[13.5px] text-[var(--ink-muted)]">
               {active.closedReason || `${formatDateCN(data.asOfDate)}为非交易日，暂无当日收盘数据。`}
             </p>
+            {sessionSource && (
+              <a className="mt-2 text-sm underline" href={sessionSource} target="_blank"
+                rel="noreferrer" title={active.sessionNoteSource?.locator}>
+                {active.sessionNoteSource?.label} · 休市安排
+              </a>
+            )}
           </div>
         ) : (
           <>
@@ -171,7 +178,7 @@ export function MarketCloseBoard({
               {active.indices.map((idx) => {
                 const isUp = idx.pct >= 0;
                 const colorClass = isUp ? 'text-[#b94a38]' : 'text-[#2f7d65]';
-                const reference = safeLink(idx.reference?.url);
+                const reference = safeLink(idx.reference?.url || idx.sourceUrl);
                 return (
                   <div
                     key={idx.symbol}
@@ -183,7 +190,7 @@ export function MarketCloseBoard({
                       </span>
                       {reference ? (
                         <a className="font-mono-num text-[11px] text-[var(--ink-soft)] underline underline-offset-2"
-                          href={reference} title={idx.reference?.locator} aria-label={idx.symbol+' · '+idx.reference?.label}
+                          href={reference} title={idx.reference?.locator} aria-label={idx.symbol+' · '+(idx.reference?.label || '收盘数据')}
                           target="_blank" rel="noopener noreferrer">{idx.symbol} ↗</a>
                       ) : (
                         <span className="font-mono-num text-[11px] text-[var(--ink-soft)]">{idx.symbol}</span>
@@ -212,20 +219,16 @@ export function MarketCloseBoard({
             </div>
 
             {/* Row 2: Two-Column Detail — Left: Major Sectors | Right: Intraday / Session News */}
-            {(active.sectors.length > 0 || active.news.length > 0) && (
+            {(active.key === 'cn' || active.sectors.length > 0 || active.news.length > 0) && (
             <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-0">
               {/* Left 5 cols: Major Sector Moves */}
-              <div className="lg:col-span-5 lg:border-r lg:border-[var(--rule-hairline)] lg:pr-6">
+              {active.sectors.length > 0 && <div className="lg:col-span-5 lg:border-r lg:border-[var(--rule-hairline)] lg:pr-6">
                 <div className="mb-3 flex items-baseline justify-between border-b border-[var(--rule-hairline)] pb-1.5">
                   <h3 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
                     主要板块涨跌幅
                   </h3>
                   <span className="text-[11.5px] text-[var(--ink-soft)]">红涨绿跌</span>
                 </div>
-
-                {!active.sectors.length && (
-                  <p className="py-2 text-[13.5px] text-[var(--ink-muted)]">缺少该交易日可核实的板块行情。</p>
-                )}
 
                 <ul className="space-y-2.5">
                   {active.sectors.map((sec) => {
@@ -269,27 +272,34 @@ export function MarketCloseBoard({
                     );
                   })}
                 </ul>
-              </div>
+              </div>}
 
               {/* Right 7 cols: Session News & Market Drivers */}
-              <div className="lg:col-span-7 lg:pl-6">
+              <div className={active.sectors.length ? 'lg:col-span-7 lg:pl-6' : 'lg:col-span-12'}>
                 <div className="mb-3 flex items-baseline justify-between border-b border-[var(--rule-hairline)] pb-1.5">
                   <h3 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
-                    昨日盘间与收盘要闻
+                    {active.key === 'cn' ? 'A股午评、收评与板块异动' : '昨日盘间与收盘要闻'}
                   </h3>
                   <span className="text-[11.5px] text-[var(--ink-soft)]">
                     {active.english} BRIEF
                   </span>
                 </div>
 
+                {active.key === 'cn' && (
+                  <div className="flex flex-wrap gap-x-4 text-xs text-[var(--ink-muted)]">
+                    {['午评', '收评', '板块异动'].filter(
+                      (tag) => !active.news.some((item) => item.tag === tag),
+                    ).map((tag) => <span key={tag}>{tag}待核</span>)}
+                  </div>
+                )}
                 {active.news.length > 0 ? (
                   <div className="divide-y divide-[var(--rule-hairline)]">
                     {active.news.map((item, i) => {
-                      const matchedMorning = editionId
+                      const matchedMorning = !item.locator && editionId
                         ? matchEditionStoryByNews(item, editionStories)
                         : undefined;
                       const matchedUpdate =
-                        !matchedMorning && editionId
+                        !item.locator && !matchedMorning && editionId
                           ? matchEditionStoryByNews(item, updateStories)
                           : undefined;
                       const matchedStory = matchedMorning ?? matchedUpdate;
@@ -317,7 +327,7 @@ export function MarketCloseBoard({
                           className={`py-3 first:pt-0 last:pb-0${internalHref ? ' wb-stretched-card' : ''}`}
                         >
                           <div className="mb-1 flex items-center gap-2">
-                            <span className="border border-[var(--accent-coral)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent-coral)]">
+                            <span className="shrink-0 border border-[var(--accent-coral)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent-coral)]">
                               {item.tag}
                             </span>
                             <h4 className="text-[14.5px] font-semibold leading-snug text-[var(--ink-primary)]">
@@ -374,6 +384,7 @@ export function MarketCloseBoard({
                                 <ArrowRight className="h-3.5 w-3.5" />
                               </span>
                             )}
+                            {item.publishedAt && <time dateTime={item.publishedAt}>{item.publishedAt.slice(11, 16)}</time>}
                             {safeLink(item.sourceUrl) && (
                               <a
                                 href={safeLink(item.sourceUrl)}
@@ -390,11 +401,7 @@ export function MarketCloseBoard({
                       );
                     })}
                   </div>
-                ) : (
-                  <p className="py-4 text-[13.5px] text-[var(--ink-muted)]">
-                    暂无当日盘间异动摘要，可结合上方指数与板块涨幅查阅下方财经报道。
-                  </p>
-                )}
+                ) : null}
               </div>
             </div>
 

@@ -255,9 +255,9 @@ def named_sections(blocks):
             else:
                 sections[name] = (title, [])
                 current = name
-        elif current and len(text) >= 26 and not re.match(r"原标题|风险提示|责任编辑|来源|文章来源|特别声明|免责声明", text):
+        elif current and text and not re.match(r"来源[：:]", text):
             sections[current][1].append(text)
-    return {name: (title, "\n".join(parts)[:4500]) for name, (title, parts) in sections.items() if parts}
+    return {name: (title, "\n".join(parts)) for name, (title, parts) in sections.items() if parts}
 
 
 def account_nickname(html, document):
@@ -285,7 +285,7 @@ def sina_excerpt(url, html, target, as_of, expected):
     # A report listing a day only is eligible after it can actually be read, never at an inferred clock time.
     if stamp > as_of:
         return []
-    text = "\n".join(MeetingMarkup(re.sub(r"<br\s*/?>", "</p><p>", body[1], flags=re.I)).blocks)[:11000]
+    text = "\n".join(MeetingMarkup(re.sub(r"<br\s*/?>", "</p><p>", body[1], flags=re.I)).blocks)
     if len(compact(text)) < 80 or not CUES.search(text) or RESTRICTED.search(text):
         return []
     return [MeetingExcerpt(name, target, stamp, title, text, "新浪财经研报库", url, "公开刊载", title, True)]
@@ -364,7 +364,7 @@ def load_excerpts(url, target, as_of, expected=None, *, page=None):
         name = next((name for name, info in BROKERS.items() if source_label in info["accounts"]), None)
     if not name or expected and expected != name or RESTRICTED.search(html):
         return []
-    text = "\n".join(line for line in document.blocks if len(line) >= 15)[:7500]
+    text = "\n".join(line for line in document.blocks if line and line != title)
     if len(compact(text)) < 80 or not CUES.search(text):
         return []
     publication_type = "微信公众号原文" if host == WECHAT else "券商官网同稿"
@@ -729,6 +729,16 @@ def validate_summary(row, item):
     }
 
 
+def complete_paragraphs(item):
+    """The editor checks the captured text against the page. Never take body text from a draft."""
+    paragraphs = [line.strip() for line in item.evidence.splitlines() if line.strip()]
+    if (not paragraphs or RESTRICTED.search(item.evidence)
+            or re.search(r"全文请|点击.{0,8}(?:阅读|查看)全文|仅展示部分|以下省略|登录后可见|[.。…]{3,}$", item.evidence)
+            or re.search(r"研报摘要|晨会摘要|节选|摘录", item.article_title or item.title)):
+        raise ValueError("所获晨会正文不完整")
+    return paragraphs
+
+
 def is_same_day(stamp, target):
     if not isinstance(stamp, str):
         return False
@@ -755,6 +765,13 @@ def existing_rows(path, target):
             or not is_same_day(row["publishedAt"], target)
         ):
             raise ValueError(f"{path} 内已核验晨会缺少同日证据")
+        if row.get("fullTextVerified") is True and (
+            row["status"] != "verified" or not isinstance(row.get("paragraphs"), list)
+            or not row["paragraphs"] or not all(isinstance(p,str) and p.strip() for p in row["paragraphs"])
+            or compact(row["reasonLocator"]) not in compact("".join(row["paragraphs"]))
+            or compact(row["judgmentLocator"]) not in compact(row.get("sourceSection", "") + "".join(row["paragraphs"]))
+        ):
+            raise ValueError(f"{path} 晨会正文或定位缺失")
         if not valid_metadata(row,target):
             raise ValueError(f"{path} 内署名报告的机构、日期或链接不符")
         rows[row["name"]] = row

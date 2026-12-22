@@ -19,7 +19,7 @@ class DirectedDailyTests(TestCase):
         self.tmp = TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.cut = datetime.fromisoformat('2030-02-14T10:00:00.827531+08:00')
+        self.cut = datetime.fromisoformat('2030-02-14T09:30:00+08:00')
         self.folder = self.root/'2030-02-14/daily'
         self.url = 'https://www.news.cn/fortune/20300214/'+'f'*32+'/c.html'
         self.blocks = [dict(kind='paragraph',text='核实原件。'*70)]

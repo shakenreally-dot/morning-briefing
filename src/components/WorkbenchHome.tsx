@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Flame, RefreshCw, Search, X } from 'lucide-react';
+import { selectedHref } from '../utils/selected';
+import '../styles/selected.css';
 import { SelectedTimeline, type SelectedIndex } from './SelectedTimeline';
 import { WorkbenchWordmark } from './WorkbenchWordmark';
 import { SafeStoryPhoto, selectEditorialPhoto } from './SafeStoryPhoto';
@@ -104,6 +106,7 @@ function eventSearchBlob(event: WorkbenchFeatureEvent): string {
         : '';
   return [
     event.title,
+    event.sourceName,
     event.originalTitle,
     event.summary,
     event.reason,
@@ -140,6 +143,8 @@ function collectCuratedTimeline(data: WorkbenchFeaturesData | null): WorkbenchFe
   const recent = sync ? Date.parse(sync.checkedAt) - 48 * 60 * 60 * 1000 : Infinity;
   const indexed = (data?.events ?? [])
     .filter((event) => {
+      if (event.selectedPage) return event.format === 'article';
+      if (data?.timelineComplete !== undefined && !event.intraday) return false;
       // Keep historical permalinks usable while omitting previews from the reading list.
       if (event.fullTextStatus !== 'complete' || !event.hasReaderFile || event.readerWithdrawn) return false;
       if (event.intraday === true && event.format !== 'event') return true;
@@ -443,8 +448,11 @@ export function WorkbenchHome({
                 return (
                   <li key={event.id}>
                     <a
-                      href={featuredEntryHref(event, eventIndex)}
-                      onClick={(click) => followLink(click, () => onOpenFeature(event))}
+                      data-selected-id={event.selectedPage ? event.id : undefined}
+                      href={event.selectedPage ? selectedHref(event) : featuredEntryHref(event, eventIndex)}
+                      target={event.selectedPage && !event.hasReaderFile ? '_blank' : undefined}
+                      rel="noopener noreferrer"
+                      onClick={event.selectedPage && !event.hasReaderFile ? undefined : (click) => followLink(click, () => onOpenFeature(event))}
                       className="wb-hot-item"
                     >
                       <span
@@ -453,7 +461,9 @@ export function WorkbenchHome({
                       >
                         {rankValue !== undefined ? `#${rankValue}` : '·'}
                       </span>
-                      <span className="wb-hot-text">{event.title}</span>
+                      <span className="wb-hot-text">{event.title}
+                        {event.selectedPage && !event.hasReaderFile && <small className="wb-selected-pending">详情待补 · AIHOT ↗</small>}
+                      </span>
                       <span className="wb-hot-trail">
                         {typeof event.heat === 'number' && (
                           <span className="wb-hot-heat">{event.heat} 热度</span>
@@ -477,6 +487,9 @@ export function WorkbenchHome({
           </section>
         )}
 
+        {data?.timelineComplete === false && (
+          <p className="wb-selected-note" role="status">AIHOT 时间轴未能完整载入，较早内容待核对。</p>
+        )}
         {selectedIndex && !filters.category && (
           <SelectedTimeline index={selectedIndex} query={query}
             events={data?.events ?? []} />
@@ -558,7 +571,8 @@ export function WorkbenchHome({
 
                           <div className={`wb-tl-cards${isMulti ? ' is-multi' : ' is-single'}`}>
                             {slot.items.map((event) => {
-                              const href = featuredEntryHref(event, eventIndex);
+                              const pending = event.selectedPage && !event.hasReaderFile;
+                              const href = event.selectedPage ? selectedHref(event) : featuredEntryHref(event, eventIndex);
                               const reason = event.reason?.trim();
                               const showReason =
                                 Boolean(reason) &&
@@ -568,14 +582,14 @@ export function WorkbenchHome({
                               const sources = collectFeatureSources(event).filter(
                                 ({ name }) => name.toUpperCase() !== 'AIHOT',
                               );
-                              const primarySource = sources[0]?.name || event.attribution?.name;
+                              const primarySource = event.sourceName || sources[0]?.name || event.attribution?.name;
                               const topic = topicOf(event);
                               const isSpecial = event.format === 'event';
                               const rawPhoto = selectEditorialPhoto(event.media, 'feed');
                               const photo = rawPhoto && !failedPhotos.has(rawPhoto.src) ? rawPhoto : undefined;
                               const saved = hasFeatureMark(savedFeatureIds, event);
                               const isRead = readFeatureIds ? hasFeatureMark(readFeatureIds, event) : false;
-                              const summaryText = buildConciseAbstract(event.summary, {
+                              const summaryText = event.selectedPage ? event.summary : buildConciseAbstract(event.summary, {
                                 title: event.title,
                                 maxChars: 175,
                                 maxSentences: 3,
@@ -595,6 +609,7 @@ export function WorkbenchHome({
                               return (
                                 <article
                                   key={event.id}
+                                  data-selected-id={event.selectedPage ? event.id : undefined}
                                   className={`wb-folio-card wb-stretched-card${isRead ? ' is-read' : ''}${photo ? ' has-photo' : ''}`}
                                 >
                                   <header className="wb-folio-head">
@@ -636,9 +651,12 @@ export function WorkbenchHome({
                                         <a
                                           href={href}
                                           className="wb-stretched-link"
-                                          onClick={(click) => followLink(click, () => onOpenFeature(event))}
+                                          target={pending ? '_blank' : undefined}
+                                          rel="noopener noreferrer"
+                                          onClick={pending ? undefined : (click) => followLink(click, () => onOpenFeature(event))}
                                         >
                                           {event.title}
+                                          {pending && <span className="sr-only">详情待补，直接前往 AIHOT</span>}
                                         </a>
                                       </h3>
                                       {summaryText && (
@@ -668,7 +686,7 @@ export function WorkbenchHome({
 
                                   {showReason && (
                                     <p className="wb-folio-reason">
-                                      <strong>编选注</strong>
+                                      <strong>{event.selectedPage ? '推荐理由' : '编选注'}</strong>
                                       <span>{reason}</span>
                                     </p>
                                   )}
@@ -688,7 +706,7 @@ export function WorkbenchHome({
                                                 : '精选'}
                                     </span>
                                     <span className="wb-folio-open" aria-hidden="true">
-                                      阅读 <ArrowRight size={13} />
+                                      {pending ? '详情待补 · AIHOT ↗' : <>阅读 <ArrowRight size={13} /></>}
                                     </span>
                                   </footer>
                                 </article>

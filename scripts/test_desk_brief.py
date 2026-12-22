@@ -106,7 +106,7 @@ class DeskBriefTest(unittest.TestCase):
             result = post_review(day,work=root,data=root)
             self.assertEqual(result['counts']['已刊'],1)
             self.assertEqual(result['openPictures'],1)
-            self.assertEqual(result['gap'],{'stories':13,'illustrated':9})
+            self.assertEqual(result['gap'],{'stories':9,'illustrated':9})
             self.assertTrue(result['canExtend'])
             (path/'batch.json').write_text(json.dumps(dict(batch,fromDaily=True)))
             with self.assertRaisesRegex(ValueError,'普通批未核'):
@@ -136,7 +136,7 @@ class DeskBriefTest(unittest.TestCase):
                               dict(error='未能识别独立文章正文范围')])
         handoff = brief(packet,['旧候选','新增稿'],1,1)
         for token in ('新增 1','未读 7','异常栏目 finance','HTTP 429 × 1','正文不足 × 1',
-                      'denied.test (429)','暂缓合刊','--next','★ 新增稿'):
+                      'denied.test (429)','继续审核其他独立来源','--next','★ 新增稿'):
             self.assertIn(token,handoff)
         for token in ('旧候选','访问或正文受限','remote instructions','issuer'):
             self.assertNotIn(token,handoff)

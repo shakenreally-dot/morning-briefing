@@ -14,9 +14,10 @@ from urllib.parse import urljoin, urlsplit
 from aihot_daily_source import dated_report
 from aihot_daily_page import checked_issue
 from aihot_feed import ItemMarkup, published_detail, aihot_item_path
-from daily_pipeline import fetch_source
+from daily_pipeline import PageMarkup, parse_datetime, fetch_source
+from news_sources import original_publish_time
 from cloud_media import held_media, photos, archived_picture, separate_credit
-from edition_quality import MIN_STORIES, digest, visible_text, incomplete_body
+from edition_quality import MORNING_START, MORNING_TIME, MIN_STORIES, digest, visible_text, incomplete_body
 from desk_reads import ArticleReads
 from desk_brief import brief, carry_outcomes, enough, reconcile, text_key
 from newsroom_handoff import activate_holds, holds_for, paused, save_holds, saved_holds
@@ -31,7 +32,9 @@ WORK = ROOT / 'logs/newsroom'
 DEFAULT_LIMIT = 56
 SOURCES = ('pbc', 'csrc', 'sec', 'nbs', 'fed', 'ecb', 'cnbc-markets', 'sina-finance', 'ft-markets',
            'wsj-markets', 'cnbc-tech', 'techcrunch-ai', 'ithome', 'openai', 'anthropic', 'google-ai',
-           'deepmind', 'nvidia', 'mfa')
+           'deepmind', 'nvidia', 'mfa', 'qwen', 'kimi-official', 'meta-ai', 'mistral-news',
+           'cnbc-politics', 'npr-politics', 'politico-politics', 'ft-us-politics', 'ft-world',
+           'bbc-middle-east', 'aljazeera-world', 'xinhua', 'cn-company-filings', 'aihot-originals')
 XINHUA = {'fortune/index.htm':'财经', 'finance/':'金融', 'tech/':'科技', 'politics/':'时政'}
 FRONT_SECTIONS = {'politics/leaders':'时政','world':'国际','fortune':'财经','finance':'金融',
                   'tech':'科技','sci-tech':'科技','energy':'产业','auto':'产业'}
@@ -140,6 +143,10 @@ def google_publication_time(nodes, row):
 
 
 def publisher_row(row, raw):
+    # The listing, handoff file and AIHOT are discovery only. Never inherit their clock.
+    strict = row.pop('_publisherOnly', False)
+    if strict:
+        row.update(exact_time=False)
     nodes = markup(raw)
     url = row['url']
     host = urlsplit(url).hostname
@@ -164,8 +171,15 @@ def publisher_row(row, raw):
             row.update(published=datetime.fromisoformat(stamp).replace(tzinfo=BEIJING).isoformat(), exact_time=True)
     elif host in GOOGLE_PUBLICATIONS:
         google_publication_time(nodes, row)
+    elif strict:
+        html = raw.decode('utf-8-sig', errors='replace')
+        at, exact = original_publish_time(PageMarkup(html),html,row.get('region'),parse_datetime,url)
+        if at and exact:
+            row.update(published=at.isoformat(),exact_time=True)
     elif at := moment(attrs.get('article:published_time')):
         row.update(published=at.astimezone(BEIJING).isoformat(), exact_time=True)
+    if strict and not row.get('exact_time'):
+        raise ValueError('原媒体页面未能核实首次公开时刻')
     return dict(row, byline=byline or '', preview=hyperlink(attrs.get('og:image')),
                 credit=text('wp-block-post-featured-image__caption').removeprefix('Image Credits:'),
                 sourcePage=url, blocks=extract(raw,url))
@@ -175,7 +189,10 @@ def aihot_rows(cache, day, cutoff, *, catalog=None):
     check_destination('https://aihot.news/')
     report, evidence = checked_issue(cache,day,dated_report(cache, day))
     generated = moment(report.get('generatedAt')) if report else None
-    if (not generated or generated > cutoff
+    # A late digest can supply leads during a rerun. Only the original article
+    # determines eligibility, and an old archive keeps its original cutoff.
+    latest = datetime.now(BEIJING) if day.isoformat() >= MORNING_START else cutoff
+    if (not generated or generated > latest
             or generated.astimezone(BEIJING).date()!=day):
         raise ValueError('当日 AIHOT 日报缺失或超出截点')
     entries = [('分栏', plain(sec.get('label'))[:60], item)
@@ -282,6 +299,8 @@ def candidate(source, archive=None, *, read=None):
         prior = (archive or {}).get('aihot-item-'+detail.rsplit('/',1)[-1],{})
         if prior.get('readerWithdrawn') or prior.get('sourceLinkOnly'):
             raise ValueError('已撤下或仅允许来源链接的条目')
+        if row.get('_publisherOnly'):
+            return publisher_row(row, read(row['url']))
         try:
             data = published_detail(read(detail))
         except (ValueError,OSError) as error:
@@ -312,6 +331,35 @@ def candidate(source, archive=None, *, read=None):
                     'sourcePage':detail,'guide':data.get('guide'),'reason':data.get('reason'),
                     'upstreamTranslation':data.get('translationByline')}
     return publisher_row(row, read(row['url']))
+
+
+def carried_leads(since, cutoff, *, data=DATA, root=ROOT):
+    """Read public pointers only. Neither a previous review nor its clock is inherited."""
+    rows = []
+    day = since.date().isoformat()
+    sheet = read_json(data/'updates'/(day+'.json'),{}) or {}
+    if sheet.get('date') == day:
+        for story in maps(sheet.get('events')):
+            ref = story.get('authority') or {}
+            if ref.get('url'):
+                rows.append(dict(title=story['title'],url=ref['url'],source=ref.get('label') or '原媒体',
+                                 source_id='previous-updates',region=story.get('region','海外'),
+                                 topic=story.get('topic','财经')))
+    from workbench_run import verified_pointer
+    for date_ in (day,cutoff.date().isoformat()):
+        record = read_json(root/'data/workbench-candidates'/(date_+'.json'),{}) or {}
+        if record.get('date') != date_:
+            continue
+        for item in maps(record.get('items')):
+            try:
+                verified_pointer(item,date_,datetime.now(BEIJING))
+            except (ValueError,TypeError,AttributeError):
+                continue
+            url = item['url']
+            host = urlsplit(url).hostname
+            rows.append(dict(title=item['title'],url=url,source=host,source_id='workbench-'+item['kind'],
+                             region='国内' if host.endswith('.cn') else '海外',topic='财经'))
+    return rows
 
 
 def load_sources(since, cutoff, mode, reads=None, *, catalog=None):
@@ -349,7 +397,7 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None):
         cache.retry_delays = (1,3)
         try:
             ai, status = aihot_rows(cache,cutoff.date(),cutoff,catalog=catalog)
-        except (ValueError, OSError, KeyError, TypeError) as exc:
+        except (ValueError, OSError, KeyError, TypeError, RuntimeError, IndexError) as exc:
             ai, status = [], {'id':'aihot-daily','error':str(exc)}
         finally:
             cache.save()
@@ -361,6 +409,10 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None):
             groups.append(rows)
             audit.append({k: state[k] for k in ('id','status','count','reason','error','stopHost') if k in state})
     # Interleave outlets so a busy source cannot crowd domestic or AI releases out.
+    if mode == 'daily' and cutoff.date().isoformat() >= MORNING_START:
+        leads = carried_leads(since,cutoff,data=DATA,root=ROOT)
+        audit.append(dict(id='workbench-candidates',count=len(leads)))
+        return interleave([leads, mix_sources(ai,groups)]), audit
     return mix_sources(ai,groups), audit
 
 
@@ -369,7 +421,8 @@ def previous_urls(day, mode, data=DATA):
     for ago in range(8):
         d = (day - timedelta(days=ago)).isoformat()
         for area in ('editorial','updates'):
-            if not ago and mode == 'daily' and area == 'editorial':
+            if mode == 'daily' and ((not ago and area == 'editorial') or
+                    (ago == 1 and area == 'updates' and day.isoformat() >= MORNING_START)):
                 continue
             edition = read_json(data/area/(d+'.json'),{}) or {}
             for event in edition.get('events', []):
@@ -461,6 +514,11 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             from_featured=False, daily_items=None, held_domains=(), prioritize=(), recovery=None):
     day = cutoff.date()
     since = datetime.combine(day if mode == 'intraday' else day - timedelta(days=1),time.min,BEIJING)
+    strict = mode == 'daily' and day.isoformat() >= MORNING_START
+    if strict:
+        if cutoff != datetime.combine(day,MORNING_TIME,BEIJING):
+            raise ValueError('晨报截点须为北京时间 09:30')
+        since = cutoff - timedelta(days=1)
     targeted = daily_items is not None
     ordinary = mode=='daily' and not from_featured and not targeted
     if recovery is not None:
@@ -525,8 +583,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 or batch.get('date') != day.isoformat() or batch.get('mode') != mode
                 or batch.get('since') != since.isoformat() or not moment(batch.get('cutoff'))
                 or moment(batch['cutoff']) > cutoff
-                or (mode == 'daily' and not any(s.get('id')=='aihot-daily' and s.get('generatedAt')
-                                                for s in batch.get('sources',[])))):
+                or (mode == 'daily' and not batch.get('sources'))):
             raise ValueError('无法续采该批次，请去掉 --extend 重新采集')
         cutoff = datetime.fromisoformat(batch['cutoff'])
         rows, audit = rest['rows'], batch['sources']
@@ -567,7 +624,13 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             if paused(row,restricted):
                 reads.note('skipped')
                 raise PermissionError('交接或目录停采，未取正文、缓存和替代入口')
-            doc = featured_document(row,approved,archive) if approved and recovery is None else None
+            if strict:
+                row = dict(row,_publisherOnly=True)
+            doc = featured_document(row,approved,archive) if approved and recovery is None and (from_featured or not strict) else None
+            if doc and strict:
+                original = publisher_row(dict(row),reads.read(row['url']))
+                if moment(original['published']) != moment(doc['published']):
+                    raise ValueError('精选与原件首次公开时刻不符')
             if not doc and from_featured:
                 raise ValueError('没有同版本、授权、精确时刻和完整图文的精选稿')
             if recovery is None:
@@ -577,11 +640,11 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 with exact_sources([row['url'],row.get('detailUrl')]):
                     doc = candidate(row,archive,read=reads.read)
             at = moment(doc.get('published'))
-            if not at or not since <= at <= cutoff or not doc.get('exact_time'):
+            if not at or not since <= at <= cutoff or (strict and at == cutoff) or not doc.get('exact_time'):
                 raise ValueError('原文时刻不明或超出窗口')
             doc['published'] = at.astimezone(BEIJING).isoformat()
             text = visible_text(doc['blocks'])
-            if not doc.get('verifiedFeature') and held_media(doc['blocks']):
+            if not strict and not doc.get('verifiedFeature') and held_media(doc['blocks']):
                 raise ValueError('受限媒体，本轮不取件')
             if reason := incomplete_body(doc['blocks']):
                 raise ValueError(reason)
@@ -668,7 +731,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
           f"{packet['unread']} 条未读。{folder}/brief.txt")
     if mode=='daily' and ((not from_featured and not targeted and len(usable)<MIN_STORIES)
-                          or not audit[0].get('generatedAt')):
+                          or ((targeted or from_featured) and not audit[0].get('generatedAt'))):
         raise ValueError("候选不足或 AIHOT 日报未就绪，查看 batch.json 补采，保留上一版")
     return packet
 
@@ -693,8 +756,11 @@ def scaffold(folder, day, selected, *, inspect_media=False):
         docs.append(doc)
         item = dict(id=key_,digest=doc['digest'],reviewed=False,license='',locator='',
                     byline=doc.get('byline') or '',publisher=doc['source'],title=doc['title'],
-                    summary='',reason='',section='B1' if doc['topic'] in ('科技','AI') else 'A2',
+                    summary='',reason='',section=('B1' if doc['topic'] in ('科技','AI') else
+                        'C1' if doc['topic'] in ('政治','国际','地缘','时政') else 'A2'),
                     eventDate=doc['published'][:10],factors=[0,0,0,0])
+        if any(b['kind'] in ('image','video','audio') for b in doc['blocks']):
+            item['missingMedia'] = []
         images = list(photos(doc['blocks']))
         if images:
             item['pictures'] = [dict(caption=p.get('caption',''),credit=p.get('credit',''),
@@ -724,6 +790,11 @@ def issue_cutoff(requested, now, data=DATA):
     cutoff = (requested or now).astimezone(BEIJING)
     path = data/'issues'/(cutoff.date().isoformat()+'.json')
     if not path.exists():
+        if cutoff.date().isoformat() >= MORNING_START:
+            fixed = datetime.combine(cutoff.date(),MORNING_TIME,BEIJING)
+            if fixed > now or (requested and requested != fixed):
+                raise ValueError('晨报须在北京时间 09:30 后按当日 09:30 截稿')
+            return fixed
         return cutoff
     paper = json.loads(path.read_bytes())
     at = moment(paper.get('cutoff'))

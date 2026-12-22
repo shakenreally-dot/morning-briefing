@@ -71,6 +71,33 @@ test('Morning briefings are readable before the paper, with one topic and an att
     assert.doesNotMatch(detail, /outdated-2022\.pdf/);
     assert.match(detail, /原稿的两处定位/);
     assert.ok(detail.includes('https://www.cls.cn/detail/123'));
+    const full = { ...row, fullTextVerified: true, sourceSection: '海工订单回暖', paragraphs: ['首段正文。', '最后一段。'] };
+    const renderDetail = (record) => renderToStaticMarkup(createElement(BrokerDetail, {
+      row: record, issue: { id: date, date },
+    }));
+    assert.match(renderDetail(full), /媒体转述 · 完整小节/);
+    assert.match(renderDetail(full), /最后一段/);
+    assert.doesNotMatch(renderDetail(full), /晨会原稿 · 全文/);
+    assert.match(renderDetail({ ...full, sourceType: '公开刊载' }), /晨会原稿 · 全文/);
+    assert.doesNotMatch(detail, /完整小节|原稿 · 全文/);
+    const { MarketEdition } = await server.ssrLoadModule('/src/components/MarketEdition.tsx');
+    const marketPage = (markets, missingMarkets = []) => renderToStaticMarkup(createElement(MarketEdition, {
+      issue: { id: date, date, events: [] }, market: { markets, missingMarkets, asOfDate: prior },
+      brokerData: archive, onOpenMarketNews() {}, isPreEdition: true,
+    }));
+    const historical = { key: 'us', label: '美股', status: 'open', tradingDate: prior, indices: [], sectors: [], news: [] };
+    const cn = { ...historical, key: 'cn', label: 'A股', news: [{
+      tag: '午评', title: 'A股早盘震荡回升', summary: '沪指早盘回升，消费板块带动指数上涨。',
+      sourceUrl: 'https://www.cls.cn/detail/123', sourceLabel: '财联社', locator: '消费板块带动',
+    }] };
+    const market = marketPage([historical, cn], ['hk', 'us']);
+    assert.doesNotMatch(market, /美股|三地收盘/);
+    assert.match(market, /港股缺少该期可核实的收盘快照/);
+    assert.match(market, /午评、收评与板块异动/);
+    assert.match(market, /收评待核/);
+    assert.match(market, /#market-news\/2026-12-15\/cn\/0/);
+    assert.match(marketPage([], ['cn', 'hk']), /A股、港股缺少该期可核实的收盘快照/);
+    assert.match(marketPage([{ ...cn, status: 'closed', news: [] }]), /A股昨日休市/);
   } finally {
     globalThis.fetch = realFetch;
     await server.close();

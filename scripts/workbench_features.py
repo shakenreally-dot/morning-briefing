@@ -1172,7 +1172,19 @@ def intraday_articles(data: Path, existing: list[dict], as_of: date | None = Non
         for ref in maps(entry.get("sources"))
     )
     rows, seen_ids, seen_urls = [], set(), set()
-    for day in recent_edition_dates(data, as_of):
+    days = set(recent_edition_dates(data, as_of))
+    # A reviewed finance shift has its own date even if there was no morning issue.
+    for path in sorted((data/'updates').glob('????-??-??.json'), reverse=True):
+        if path.stem in days or (as_of and path.stem > as_of.isoformat()):
+            continue
+        if len(days) >= RECENT_EDITIONS and path.stem < min(days):
+            break
+        sheet = read_json(path,{}) or {}
+        through = moment(sheet.get('financeThrough'))
+        if (through and through.astimezone(BEIJING).date().isoformat()==path.stem
+                and sheet.get('date')==path.stem and sheet.get('events')):
+            days.add(path.stem)
+    for day in sorted(days)[-RECENT_EDITIONS:]:
         raw = read_json(data / "issues" / f"{day}.json", {})
         edition = read_json(data / "editorial" / f"{day}.json", {})
         for article in maps(raw.get("events")) + maps(edition.get("events")):

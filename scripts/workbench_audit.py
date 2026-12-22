@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from check_publication import PublicationError, verify_market_snapshot
 from cloud_media import photos
 from desk_brief import TARGET_ILLUSTRATED, TARGET_STORIES, published_progress, reconcile
-from edition_quality import check_edition_payload, check_release, digest
+from edition_quality import MORNING_START, MORNING_LIMIT, check_edition_payload, check_release, digest
 from newsroom_shift import SLOTS, WORK, scheduled
 from panel_desk import OUTPUTS, check_panel, withhold
 from selected_index import trusted_versions, validate_index
@@ -23,7 +23,7 @@ from workbench_features import BEIJING, DATA, atomic_json, moment, read_json
 
 BROKERS = {'中信证券','中金公司','中信建投','华泰证券','国泰海通'}
 LABEL = dict(daily='正刊',hot='精选十榜',timeline='本站全文时间轴',selectedIndex='官方精选来源索引',intraday='盘中',
-             markets='三地收盘',brokers='券商晨会',research='机构观点',boards='模型五榜',
+             markets='收盘行情',brokers='券商晨会',research='机构观点',boards='模型五榜',
              companies='公司动态')
 SOURCE = dict(hot='feed', timeline='feed', selectedIndex='feed', boards='panels', companies='panels')
 EXCEPTIONS = (PublicationError,OSError,ValueError,TypeError,KeyError,IndexError,AttributeError,RuntimeError,AssertionError)
@@ -59,6 +59,12 @@ def edition_facts(data, day):
 
 def editorial_gaps(facts):
     gaps = []
+    if str(facts.get('cutoff') or '')[:10] >= MORNING_START:
+        if not 1 <= facts['full'] <= MORNING_LIMIT:
+            gaps.append('晨报应刊登一至十篇已核实的不同事件，含头条')
+        if facts['illustratedStories'] != facts['distinctCovers']:
+            gaps.append('复查重复题图')
+        return gaps
     if facts['full']<TARGET_STORIES:
         gaps.append(f"终版距手编参照差 {TARGET_STORIES-facts['full']} 篇，按价值追查遗漏")
     if facts['distinctCovers']<TARGET_ILLUSTRATED:
@@ -279,7 +285,7 @@ def audit(data,work,now,slot=None,*,close=False):
         verify_market_snapshot(path,day)
         snap = json.loads(path.read_bytes())
         available = {m['key']:m for m in snap['markets']}
-        missing = sorted({'cn','hk','us'}-set(available))
+        missing = sorted(({'cn','hk'} if day >= MORNING_START else {'cn','hk','us'})-set(available))
         problems = ['缺少市场 '+','.join(missing)] if missing else []
         for key,m in available.items():
             if m.get('missingIndices'):

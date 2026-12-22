@@ -21,6 +21,7 @@ from urllib.request import Request, urlopen
 
 from daily_pipeline import CUTOFF_CLOCK, SHANGHAI
 from market_archive import CLOSE
+from edition_quality import MORNING_START, check_morning, check_edition_payload
 from workbench_ai_panels import CATEGORIES as AI_CATEGORIES, COMPANIES as AI_COMPANIES, COMPANIES_PATH, LEADERBOARD_PATH
 from workbench_features import (
     AihotCache, atomic_json, build, discard_revoked_readers, restore_aihot_readers, stable_json, with_intraday,
@@ -79,6 +80,11 @@ def verify_body(raw: bytes, meta: dict) -> None:
         for story in events
     ):
         raise PublicationError(f"{meta['id']} 正文含空标题或摘要")
+    if not body.get('preview') and body['date'] >= MORNING_START:
+        try:
+            check_morning(body)
+        except (KeyError, ValueError, TypeError) as exc:
+            raise PublicationError(f"{meta['id']} 晨报时窗、原发时间或篇数不符") from exc
     if "frontPageIds" in body and body["frontPageIds"] != front_page_ids(events):
         raise PublicationError(f"{meta['id']} 新闻版面顺序或上限不符")
 
@@ -231,12 +237,55 @@ def verify_market_research(directory: Path) -> None:
             ids.add(story["id"])
 
 
+def selection_files(desk: Path) -> set[Path]:
+    """Verify the exact two types of AIHOT pages, independent of the publisher archive."""
+    from selected_sync import identity, digest, moment
+    folder = desk/'selected'
+    path = folder/'manifest.json'
+    if not path.is_file():
+        return set()
+    files, seen = {path}, set()
+    data = json.loads(path.read_bytes())
+    if not moment(data.get('checkedAt')) or type(data.get('timelineComplete')) is not bool:
+        raise PublicationError('未核实 AIHOT 采集时刻或分页状态')
+    for group, kind in [('hotEvents','event'),('events','article')]:
+        if not data.get(group):
+            raise PublicationError('未核实 AIHOT 榜单或时间轴')
+        for rank, card in enumerate(data[group],1):
+            section, key = identity(card)
+            if (not str(card.get('title') or '').strip() or card.get('format') != kind
+                    or card['id'] in seen or type(card.get('hasReaderFile')) is not bool):
+                raise PublicationError('精选有重号、空标题或详情类型错误')
+            seen.add(card['id'])
+            if kind == 'event':
+                if card.get('hotRank') != rank or type(card.get('heat')) is not int or card['heat'] < 0:
+                    raise PublicationError('热榜名次或热度与采集数量不符')
+            elif not moment(card.get('timelineAt')) or not card.get('sourceName') or not card.get('category'):
+                raise PublicationError('时间轴缺少时间、来源或分类')
+            detail = folder/section/(key+'.json')
+            if not card['hasReaderFile']:
+                if detail.exists():
+                    raise PublicationError('详情待补项目仍有过期公开文件')
+                continue
+            page = json.loads(detail.read_bytes())
+            version = page.pop('readerSourceVersion',None)
+            body = page.get('storyDetail' if kind == 'event' else 'aihotPage') or {}
+            if (page.get('id') != card['id'] or not body.get('title') or digest(page) != version
+                    or version != card.get('readerSourceVersion')
+                    or (kind == 'event' and body.get('publicId') != key)
+                    or (kind == 'article' and not body.get('sections'))):
+                raise PublicationError(f'{key} 详情或版本与所选卡片不一致')
+            files.add(detail)
+    return files
+
+
 def verify_workbench_archive() -> None:
     index = index_by_id((ARCHIVE / "issues.json").read_bytes())
     latest = next((key for key, edition in index.items() if not edition["preview"]), None)
     if not latest:
         raise PublicationError("工作台没有正式刊期")
     workbench = ARCHIVE / "workbench"
+    selection_files(workbench)
     verify_market_research(workbench / "research")
     selected = workbench/'selected-index.json'
     if selected.is_file():
@@ -248,8 +297,13 @@ def verify_workbench_archive() -> None:
     if morning_index.is_file() and json.loads(morning_index.read_bytes()) != morning_dates(ARCHIVE):
         raise PublicationError("晨会与机构观点的日期索引不同步")
     for path in (workbench / "brokers").glob("????-??-??.json"):
-        if path.stem >= latest and tuple(existing_rows(path,date.fromisoformat(path.stem))) != tuple(BROKERS):
-            raise PublicationError(f"{path.stem} 券商晨会缺少机构或顺序不符")
+        if path.stem >= min(latest, MORNING_START):
+            rows = existing_rows(path, date.fromisoformat(path.stem))
+            if tuple(rows) != tuple(BROKERS):
+                raise PublicationError(f"{path.stem} 券商晨会缺少机构或顺序不符")
+            if path.stem >= MORNING_START and any(row['status']=='verified' and
+                    not row.get('fullTextVerified') for row in rows.values()):
+                raise PublicationError(f"{path.stem} 已核晨会缺少完整原稿或转述")
     features = json.loads((ARCHIVE / FEATURES_PATH).read_bytes())
     if not isinstance(features, dict):
         raise PublicationError("精选文件格式无效")
@@ -265,12 +319,9 @@ def verify_workbench_archive() -> None:
     if with_intraday(ARCHIVE, features) != features:
         raise PublicationError("精选的盘中条目未与采编归档同步")
     verify_ai_panels()
-    brokers = json.loads((workbench / "brokers" / f"{latest}.json").read_bytes())
-    rows = brokers.get("brokers") or []
-    expected = {"中信证券", "中金公司", "中信建投", "华泰证券", "国泰海通"}
-    if (brokers.get("date") != latest or len(rows) != len(expected)
-            or {row.get("name") for row in rows} != expected):
-        raise PublicationError("当日晨会五家券商或刊期不完整")
+    # Separate morning jobs can complete in either order.
+    if latest < MORNING_START and not (workbench/'brokers'/(latest+'.json')).is_file():
+        raise PublicationError('历史晨会档案缺失')
     reading = json.loads((workbench / "reading" / f"{latest}.json").read_bytes())
     edition_path = ARCHIVE / "editorial" / f"{latest}.json"
     edition = json.loads((edition_path if edition_path.exists() else ARCHIVE / issue_path(latest)).read_bytes())
@@ -289,6 +340,8 @@ def verify_workbench_archive() -> None:
             or any(story["id"] not in articles and story.get("eventId") not in articles
                    for story in edition["events"])):
         raise PublicationError("当期条目缺少对应导读")
+    if latest >= MORNING_START:
+        check_edition_payload(edition, articles, ARCHIVE.parent)
     for market_path in (ARCHIVE / MARKET_ARCHIVE).glob("????-??-??.json"):
         verify_market_snapshot(market_path, market_path.stem)
 
@@ -316,6 +369,13 @@ def verify_market_snapshot(path: Path, edition_date: str) -> None:
                        for quote in quotes)):
             raise PublicationError(f"{path.name} 行情归档与市场交易日不符")
         keys.add(key)
+    if edition_date >= MORNING_START:
+        expected = {'cn','hk'}
+        if not keys <= expected or set(snapshot.get('missingMarkets', [])) != expected - keys:
+            raise PublicationError('只接受 A 股及港股，行情缺口须如实列明')
+        for row in snapshot['markets']:
+            if row['status']=='closed' and (not row.get('closedReason') or row.get('indices')):
+                raise PublicationError('休市须有依据且不得带入旧收盘数据')
 
 
 def fetch(site: str, path: str) -> bytes | None:
@@ -520,8 +580,13 @@ def verify_front_files(site: str, day: str, verified=None) -> None:
     required = {desk/'feature-feed.json',desk/'feature-cards.json',desk/'event-index.json'}
     if (desk/'selected-index.json').is_file():
         required.add(desk/'selected-index.json')
+    required.update(selection_files(desk))
     from story_readers import check_stories
     required.update(check_stories(desk, day))
+    for update in (ARCHIVE / 'updates').glob('????-??-??.json'):
+        if update.stem > day and json.loads(update.read_bytes()).get('financeThrough'):
+            required.add(update)
+            required.update(check_stories(desk, update.stem))
     articles = {*sync['selected'],*sync['primary'].values()}
     from feature_readers import SAFE_ID, matches_report
     for key in sync['ranked']:
@@ -666,7 +731,7 @@ def plan(args) -> None:
         raise PublicationError("工作流创建时间须包含时区")
     cutoff = created.astimezone(SHANGHAI)
     if (not args.target_date or args.target_date == cutoff.date().isoformat()) and cutoff.time() < CUTOFF_CLOCK:
-        write_report("本日早刊在北京时间09:10之后合并AIHOT日报、财经新闻和晨会材料。")
+        write_report("晨报按北京时间 09:30 截稿，独立于精选和股市。")
         if path := os.getenv("GITHUB_OUTPUT"):
             with open(path, "a", encoding="utf-8") as output:
                 print(f"state=wait\ntarget={cutoff.date()}\ncutoff={cutoff.isoformat()}", file=output)

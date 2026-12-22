@@ -8,11 +8,11 @@ import json
 import re
 import unicodedata
 
-from edition_quality import MIN_STORIES, COVER_TARGET, digest
+from edition_quality import MORNING_START, MORNING_LIMIT, MIN_STORIES, COVER_TARGET, digest
 
 # Match the illustrated hand-edited editions. These are review goals, never
 # permission to lower a verification standard or to hold a ready edition.
-TARGET_STORIES = 14
+TARGET_STORIES = MORNING_LIMIT
 TARGET_ILLUSTRATED = 10
 FIRST_EXTENSION = 96
 FOLLOWUP_SIZE = 24
@@ -32,7 +32,11 @@ def published_progress(edition):
     front = set(edition['frontPageIds'])
     covers = [row['media'] for row in edition['events'] if row['id'] in front and row.get('media')]
     distinct = {p['src'] for p in covers if p.get('src')}
-    return dict(illustratedStories=len(covers), distinctCovers=len(distinct), gap=gaps(len(front),len(distinct)))
+    gap = gaps(len(front),len(distinct))
+    if edition.get("date","") >= MORNING_START:
+        # Capacity, never a quota or an instruction to keep extending for photos.
+        gap = dict(stories=0, illustrated=0)
+    return dict(illustratedStories=len(covers), distinctCovers=len(distinct), gap=gap)
 
 
 def next_limit(packet, *, open_reviews=0, on_target=False):
@@ -138,8 +142,9 @@ def brief(packet, lines, start=0, failed_start=0):
     if packet.get('readStops'):
         out.append('本批暂停 ' + '，'.join(f'{k} ({v})' for k,v in sorted(packet['readStops'].items())))
     if packet.get('mode') == 'daily' and not packet.get('fromFeatured') and not packet.get('fromDaily'):
+        out.append('AI、财经、金融、地缘、政治合并按新闻价值排序，含头条和补稿至多 10 篇，无需填满。')
         if not daily.get('generatedAt'):
-            out.append('当日 AIHOT 日报未核实，暂缓合刊。')
+            out.append('当日 AIHOT 日报未核实，继续审核其他独立来源。')
         if total < MIN_STORIES or photo_options(rows) < COVER_TARGET:
             out.append('有合格版先发，题图差额留给补查。' +
                        ('无合格稿时按清点结果用 --next 续采未读来源。' if packet['unread'] else '无合格稿时另补已核实来源。'))
