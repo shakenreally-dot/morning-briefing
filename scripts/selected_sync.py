@@ -8,14 +8,16 @@ from hashlib import sha256
 import json
 import re
 from urllib.parse import quote
+from urllib.error import HTTPError
+from time import sleep
 
 from aihot_feed import homepage_marks, published_detail
 from aihot_route_data import published_route_data
 from cloud_features import chart_heat
 from event_topics import linked_story
 from newsroom_handoff import activate_holds
-from newsroom_network import exact_sources, held_source
-from workbench_features import (AIHOT, DATA, HOT, ROOT, AihotCache, atomic_json, moment,
+from newsroom_network import exact_sources, held_source, open_news
+from workbench_features import (AIHOT, DATA, ROOT, AihotCache, atomic_json, moment,
                                 plain, read_json, stable_json, stamp)
 
 OUT = DATA / 'workbench/selected'
@@ -45,18 +47,21 @@ def chart(rows, heat):
     return result
 
 
+def full_chart(raw):
+    entries = published_route_data(raw,'routes/hot','hot','entries')
+    rows = [dict(rank=r['rank'], storyPublicId=r['story']['publicId'], title=r['story']['title'])
+            for r in entries]
+    return chart(rows, chart_heat(raw))
+
+
 def ranking(fetch, home):
     visible = chart(home['hot'], home['heat'])
     if len(visible) >= 10:
         return visible
     try:
-        scores = fetch('/hot', chart_heat)
-        if scores:
-            full = fetch(HOT)
-            if full and len(full['items']) == full['count'] == len(scores):
-                rows = chart(full['items'], scores)
-                if rows[:len(visible)] == visible:
-                    return rows
+        rows = fetch('/hot', full_chart)
+        if rows and rows[:len(visible)] == visible:
+            return rows
     except (KeyError, ValueError, TypeError, AttributeError):
         pass  # Never combine mismatching editions of the two lists.
     return visible
@@ -222,9 +227,21 @@ def publish(snapshot, output, now, *, apply):
                 complete=manifest['timelineComplete'], readers=len(details), pending=pending)
 
 
+def get_page(request, *, timeout):
+    # Retry one transient CDN timeout on listing pages only, respecting Retry-After.
+    try:
+        return open_news(request, timeout=timeout)
+    except HTTPError as exc:
+        if timeout < 15 or exc.code != 522 or (exc.headers or {}).get('Retry-After'):
+            raise
+        exc.close()
+    sleep(2)
+    return open_news(request, timeout=timeout)
+
+
 class Fetch:
     def __init__(self, now):
-        self.cache = AihotCache(ROOT/'logs/selected-http.json', now=now)
+        self.cache = AihotCache(ROOT/'logs/selected-http-v2.json', now=now, opener=get_page)
         self.cache.retry_delays = (1,)
 
     def revoked(self, route):

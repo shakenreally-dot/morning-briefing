@@ -57,10 +57,10 @@ class SelectedSyncTest(unittest.TestCase):
             sync.collect(self.fetch,self.now,self.out)
 
     def test_same_chart_and_story_identity(self):
-        self.responses['/hot']={'one':13,'two':11}
-        self.responses[sync.HOT]=dict(count=2,items=[self.hot,dict(rank=2,title='另一事件',storyPublicId='two')])
+        self.responses['/hot']=sync.chart([self.hot,dict(rank=2,title='另一事件',storyPublicId='two')],
+                                          {'one':13,'two':11})
         self.assertEqual(len(sync.ranking(self.fetch,self.home)),2)
-        self.responses['/hot']['one']=15
+        self.responses['/hot'][0]['heat']=15
         self.assertEqual(len(sync.ranking(self.fetch,self.home)),1)
         with patch.object(sync,'linked_story',return_value=dict(publicId='one',digest='综述')):
             self.assertEqual(sync.reader(b'', 'story','one')['storyDetail']['digest'],'综述')
