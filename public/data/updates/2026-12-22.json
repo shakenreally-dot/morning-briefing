@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-22",
+  "events": [
+    {
+      "addedAt": "2026-12-22T15:00+08:00",
+      "authority": {
+        "keyword": "我国快递年业务量首次突破2000亿件",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html"
+      },
+      "eventId": "439b8466868fdf14",
+      "exact_time": true,
+      "financeSourceDigest": "16c90668b37b64049076cf06cb82b24372f90e2cc5ded46e2266af3c17736099",
+      "id": "439b8466868fdf14",
+      "importance": 5,
+      "issueDate": "2026-12-22",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-22T11:27:48+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.65,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "我国快递年业务量首次突破2000亿件",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-22T11:27:48+08:00",
+          "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html"
+        }
+      ],
+      "summary": "新华社记者12月22日从国家邮政局获悉，截至12月21日，我国快递年业务量首次突破2000亿件。第2000亿件快件是一批从浙江杭州发往内蒙古乌兰察布的算力服务器。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "我国快递年业务量首次突破2000亿件",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T11:27:48+08:00",
+        "reason": "全国快递年业务量首次突破2000亿件，近三期未报。新华社引述国家邮政局监测数据，原图与正文的统计截止日期和数值一致。",
+        "score": 93
+      },
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/e850d8425c557b4990aa4e56.jpg",
+        "imageUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/UB88h9T1uIWd8nP1.jpg",
+        "sourceUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "sourceLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
+        "caption": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
+        "alt": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
+        "credit": "新华社权威快报",
+        "width": 742,
+        "height": 1024,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "rightsLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 1,
+          "placement": "small",
+          "reason": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。"
+        }
+      }
+    }
+  ],
+  "financeGaps": [
+    "sina-finance",
+    "xinhua-finance",
+    "xinhua-fortune"
+  ],
+  "financeThrough": "2026-12-22T15:00:00+08:00",
+  "sourceAdditions": {},
+  "updatedAt": "2026-12-22T15:00+08:00"
+}

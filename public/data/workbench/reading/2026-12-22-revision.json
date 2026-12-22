@@ -1219,6 +1219,148 @@
         "sourceDigest": "6bc781e4a2865a78a7e4ec4fcc13072036676ec34594fbaa1d4ab50cdebdb24f",
         "publishedDigest": "6bc781e4a2865a78a7e4ec4fcc13072036676ec34594fbaa1d4ab50cdebdb24f"
       }
+    },
+    "439b8466868fdf14": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+      "originalUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+      "byline": "新华社记者 王聿昊",
+      "publishedAt": "2026-12-22T11:27:48+08:00",
+      "licenseName": "用户已确认工作台既有采集源可刊登对应原文及随文图片（2026-12-17）；新华网刊载新华社稿。",
+      "licenseEvidenceUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+      "licenseEvidenceLocator": "正文首段「新华社北京12月22日电（记者王聿昊）记者12月22日从国家邮政局获悉，国家邮政局监测数据显示，」",
+      "rightsReviewed": true,
+      "guide": "新华社记者12月22日从国家邮政局获悉，截至12月21日，我国快递年业务量首次突破2000亿件。第2000亿件快件是一批从浙江杭州发往内蒙古乌兰察布的算力服务器。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+          "locator": "正文首段「新华社北京12月22日电（记者王聿昊）记者12月22日从国家邮政局获悉，国家邮政局监测数据显示，」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月22日电（记者王聿昊）记者12月22日从国家邮政局获悉，国家邮政局监测数据显示，截至12月21日，我国快递年业务量首次突破2000亿件。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/e850d8425c557b4990aa4e56.jpg",
+            "imageUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/UB88h9T1uIWd8nP1.jpg",
+            "sourceUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+            "sourceLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
+            "caption": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
+            "alt": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
+            "credit": "新华社权威快报",
+            "width": 742,
+            "height": 1024,
+            "captionReviewed": true,
+            "aspect": "portrait",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+            "rightsLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 1,
+              "information": 1,
+              "placement": "small",
+              "reason": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "text": "一批由顺丰速运承运、从浙江杭州发往内蒙古乌兰察布的算力服务器，成为今年我国第2000亿件快件。快递企业为快件提供定制化包装、专车直送、全程可视化跟踪等服务，确保快件安全准时抵达。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "这一跨越多地流转的快件，成为我国快递业贯通山海、助力产业协同发展的缩影。国家邮政局数据显示，今年前11个月，中部、西部地区快递业务量占全国比重分别为20.9%和10.5%，比2025年分别提高1.1个和1个百分点，中西部寄递网络通达能力持续增强。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "国家邮政局相关负责人表示，将加快构建现代化寄递物流网络，深化与先进制造协同融合，持续提升服务产业的能力水平，推动东中西部寄递服务均衡发展，为加快建设全国统一大市场、推进区域协调发展、服务经济高质量发展提供坚实有力的寄递物流支撑。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社北京12月22日电（记者王聿昊）记者12月22日从国家邮政局获悉，国家邮政局监测数据显示，截至12月21日，我国快递年业务量首次突破2000亿件。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+              "locator": "正文首段「新华社北京12月22日电（记者王聿昊）记者12月22日从国家邮政局获悉，国家邮政局监测数据显示，」"
+            }
+          ]
+        },
+        {
+          "text": "一批由顺丰速运承运、从浙江杭州发往内蒙古乌兰察布的算力服务器，成为今年我国第2000亿件快件。快递企业为快件提供定制化包装、专车直送、全程可视化跟踪等服务，确保快件安全准时抵达。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+              "locator": "正文首段「新华社北京12月22日电（记者王聿昊）记者12月22日从国家邮政局获悉，国家邮政局监测数据显示，」"
+            }
+          ]
+        },
+        {
+          "text": "这一跨越多地流转的快件，成为我国快递业贯通山海、助力产业协同发展的缩影。国家邮政局数据显示，今年前11个月，中部、西部地区快递业务量占全国比重分别为20.9%和10.5%，比2025年分别提高1.1个和1个百分点，中西部寄递网络通达能力持续增强。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+              "locator": "正文首段「新华社北京12月22日电（记者王聿昊）记者12月22日从国家邮政局获悉，国家邮政局监测数据显示，」"
+            }
+          ]
+        },
+        {
+          "text": "国家邮政局相关负责人表示，将加快构建现代化寄递物流网络，深化与先进制造协同融合，持续提升服务产业的能力水平，推动东中西部寄递服务均衡发展，为加快建设全国统一大市场、推进区域协调发展、服务经济高质量发展提供坚实有力的寄递物流支撑。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+              "locator": "正文首段「新华社北京12月22日电（记者王聿昊）记者12月22日从国家邮政局获悉，国家邮政局监测数据显示，」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "locator": "正文首段「新华社北京12月22日电（记者王聿昊）记者12月22日从国家邮政局获悉，国家邮政局监测数据显示，」",
+        "lastText": "全国统一大市场、推进区域协调发展、服务经济高质量发展提供坚实有力的寄递物流支撑。",
+        "sourceDigest": "ceb9885fbce64e01df7b6832544d5b8b02824bb43aed6641a31531c0b12b2a3f",
+        "publishedDigest": "ceb9885fbce64e01df7b6832544d5b8b02824bb43aed6641a31531c0b12b2a3f"
+      },
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/e850d8425c557b4990aa4e56.jpg",
+        "imageUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/UB88h9T1uIWd8nP1.jpg",
+        "sourceUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "sourceLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
+        "caption": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
+        "alt": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
+        "credit": "新华社权威快报",
+        "width": 742,
+        "height": 1024,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "rightsLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 1,
+          "placement": "small",
+          "reason": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。"
+        }
+      }
     }
   }
 }
