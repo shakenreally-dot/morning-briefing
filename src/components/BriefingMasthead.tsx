@@ -10,6 +10,7 @@ interface BriefingMastheadProps extends EditionContentsProps {
   activeView: 'paper' | 'archive';
   readCount: number;
   compact?: boolean;
+  financeReader?: boolean;
   savedCount: number;
   onSelectIssue: (id: string) => void;
   onOpenArchive: () => void;
@@ -30,6 +31,7 @@ export function BriefingMasthead({
   contentsOpen,
   onContentsChange,
   compact = false,
+  financeReader = false,
   savedCount,
   onSelectIssue,
   onOpenArchive,
@@ -82,16 +84,16 @@ export function BriefingMasthead({
               }}
               className="font-serif-headline text-[1.125rem] font-semibold tracking-tight text-[var(--ink-primary)]"
             >
-              晨间简报
+              {financeReader ? '返回精选' : '晨间简报'}
             </button>
-            <span className="font-ui text-xs text-[var(--ink-muted)]">{issue.issueNumber} · {issue.date}</span>
+            <span className="font-ui text-xs text-[var(--ink-muted)]">{financeReader ? '财经精选' : issue.issueNumber} · {issue.date}</span>
           </div>
 
           <div className="font-ui flex items-center gap-3 text-[12px]">
-            <span className="text-[var(--ink-muted)]">
+            {!financeReader && totalCount > 0 && <span className="text-[var(--ink-muted)]">
               已读 <strong className="font-semibold text-[var(--ink-primary)]">{readCount}</strong>/
               {totalCount}
-            </span>
+            </span>}
             <button
               type="button"
               tabIndex={scrolled ? 0 : -1}
@@ -121,17 +123,17 @@ export function BriefingMasthead({
         <div className="wb-top-safe-left font-ui flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--rule-hairline)] pb-3 text-[12px] text-[var(--ink-muted)]">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="font-semibold tracking-[0.04em] text-[var(--ink-primary)]">
-              {issue.issueNumber}
+              {financeReader ? '财经精选' : issue.issueNumber}
             </span>
             <span className={compact ? 'text-[var(--rule-strong)]' : 'hidden text-[var(--rule-strong)] md:inline'} aria-hidden="true">
               |
             </span>
             {compact ? (
               <button type="button" onClick={onBackToPaper} className="hover:text-[var(--accent-coral-deep)]">
-                晨间简报 · {issue.date}
+                {financeReader ? '返回精选' : '晨间简报'} · {issue.date}
               </button>
-            ) : <span className="hidden md:inline">每日北京时间 10:00 首轮采集</span>}
-            {revised && (
+            ) : <span className="hidden md:inline">每日北京时间 09:30 开始采集</span>}
+            {!financeReader && revised && (
               <span className={`${compact ? '' : 'hidden md:inline'} font-semibold text-[var(--accent-coral-deep)]`}>
                 {revised} 增订
               </span>
@@ -140,7 +142,7 @@ export function BriefingMasthead({
 
           <div className="briefing-tools flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             {/* Reading Progress Indicator */}
-            <div
+            {!financeReader && totalCount > 0 && <div
               className="inline-flex items-center gap-1.5 border border-[var(--rule-hairline)] bg-[var(--paper-soft)] px-2 py-1 text-[11.5px]"
               title={`本期已读 ${readCount} / ${totalCount} 条（${readPct}%）`}
             >
@@ -156,7 +158,7 @@ export function BriefingMasthead({
                   }}
                 />
               </span>
-            </div>
+            </div>}
 
             <button
               type="button"

@@ -1879,6 +1879,10 @@ export function App() {
       window.history.back();
       return;
     }
+    if (standaloneUpdate || hourlyStory?.financeSourceDigest) {
+      navigate(homeHref(), 'replace');
+      return;
+    }
     navigate(
       activeStory?.section === 'A3' || isPreEdition
         ? marketHref(editionId)
@@ -2847,11 +2851,16 @@ export function App() {
           contentsOpen={contentsEdition === issue.id}
           onContentsChange={(open) => setContentsEdition(open ? issue.id : undefined)}
           compact={isBriefingDetail}
+          financeReader={Boolean(standaloneUpdate || hourlyStory?.financeSourceDigest)}
           savedCount={totalSavedCount}
           onSelectIssue={selectEdition}
           onOpenArchive={() => navigate(archiveHref(), 'push')}
           onOpenSaved={() => navigate(savedHref(), 'push')}
           onBackToPaper={() => {
+            if (standaloneUpdate || hourlyStory?.financeSourceDigest) {
+              navigate(homeHref(), 'push');
+              return;
+            }
             if (isPreEdition) {
               navigate(marketHref(issue.id), 'push');
               return;

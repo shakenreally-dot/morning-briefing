@@ -159,6 +159,7 @@ export interface Story {
   eventId?: string;
   aliases?: string[];
   relatedEvents?: RelatedEvent[];
+  financeSourceDigest?: string;
   updateKind?: 'development' | 'breaking' | 'supplement';
   addedAt?: string;
   timeline: TimelineEntry[];

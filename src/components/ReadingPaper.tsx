@@ -195,6 +195,7 @@ function StoryLink({
 }
 
 function updateLabel(story: Story) {
+  if (story.financeSourceDigest) return '财经精选';
   if (story.updateKind === 'supplement') return '日报补录';
   return story.updateKind === 'breaking' ? '突发' : '最新进展';
 }
@@ -758,9 +759,9 @@ export function StoryDetail({
         <div className="reading-kicker">
           <span>{unifiedSectionName}</span>
           {story.section === 'A3' && <span>研报与观点</span>}
-          {update && <span>{update}</span>}
+          {update && !story.financeSourceDigest && <span>{update}</span>}
           {story.replay && <span>{story.replay.label}</span>}
-          <ImportanceBadge story={story} size="sm" />
+          {!story.financeSourceDigest && <ImportanceBadge story={story} size="sm" />}
         </div>
         <h1 id="reading-story-heading" className="text-balance" tabIndex={-1}>
           <ArticleTitle title={story.title} />
