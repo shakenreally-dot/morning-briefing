@@ -1,6 +1,6 @@
 // Walk the real reader paths in an isolated browser. No login, writing or model calls.
 import assert from 'node:assert/strict';
-import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, appendFileSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright-core';
@@ -19,6 +19,8 @@ const edition = read('editorial/' + day);
 const reader = (date,id) => desk('story-readers/'+date+'/'+id).articles[id];
 const cards = desk('feature-cards');
 const {sync} = cards;
+const selection = existsSync(join(directory,'workbench/selected/manifest.json'))
+  ? desk('selected/manifest') : null;
 assert.equal(sync.ranked.length,10,'快照不是完整十榜');
 assert.ok(sync.selected.length,'缺少精选时间轴');
 assert.ok(edition.frontPageIds.length>0,'本期晨报没有入口');
@@ -184,13 +186,16 @@ async function back(page, original, selector) {
 async function verifyCloses(page, snapshot) {
   const path = '#market/'+snapshot.editionDate;
   await page.goto(site+path,{waitUntil:'domcontentloaded'});
+  const markets = snapshot.markets.filter(row=>row.key==='cn'||row.key==='hk');
+  if (markets.length < 2) await page.locator('[data-market-missing]').waitFor();
+  if (!markets.length) return 0;
   const board = page.locator('section[aria-label="昨日股市收盘行情"]');
   await board.waitFor({state:'visible'});
   const tabs = board.getByRole('tab');
   const panel = board.getByRole('tabpanel');
-  assert.equal(await tabs.count(),snapshot.markets.length,path+' 市场数不符');
+  assert.equal(await tabs.count(),markets.length,path+' 市场数不符');
   let count = 0;
-  for (const [i,market] of snapshot.markets.entries()) {
+  for (const [i,market] of markets.entries()) {
     const tab = tabs.nth(i);
     assert.ok((await tab.innerText()).includes(market.label),path+' 市场顺序不符');
     await tab.click();
@@ -209,6 +214,11 @@ async function verifyCloses(page, snapshot) {
       }
       if (item.reference) assert.ok(links.includes(item.reference.url),path+' 缺少指数出处');
       count++;
+    }
+    if (snapshot.editionDate >= '2026-12-22') {
+      for (const item of market.news || []) {
+        assert.ok(text.includes(item.tag) && text.includes(item.title.replace(/\s/g,'')),path+' 缺少 '+item.tag);
+      }
     }
     if (market.sessionNoteSource) assert.ok(links.includes(market.sessionNoteSource.url),path+' 缺少收盘出处');
     assert.ok(await board.evaluate(el=>el.scrollWidth-el.clientWidth<=1),path+' 行情横向溢出');
@@ -265,6 +275,55 @@ async function verifyPanels(page, metrics) {
   if (companies.companies.some(c=>c.timeline?.length)) {
     await toggle.click();
     await page.locator('.models-timeline[role=region]').first().waitFor();
+  }
+}
+
+async function verifySelection(page,metrics) {
+  const chart = '.wb-hot-item[data-selected-id]';
+  const stream = '.wb-folio-card[data-selected-id]';
+  await page.locator(chart).first().waitFor();
+  const hot = selection.hotEvents;
+  assert.equal(await page.locator(chart).count(),Math.min(5,hot.length));
+  if (hot.length>5) await page.locator('.wb-hot-toggle').click();
+  const timeline = [...selection.events].sort((a,b)=>
+    Math.floor(Date.parse(b.timelineAt)/60000)-Math.floor(Date.parse(a.timelineAt)/60000) ||
+    a.feedOrder-b.feedOrder);
+  metrics.pending = 0;
+  metrics.complete = selection.timelineComplete;
+  for (const [selector,rows,isStory] of [[chart,hot,true],[stream,timeline,false]]) {
+    const rendered = await page.locator(selector).evaluateAll(elements=>elements.map(el=>({
+      id:el.dataset.selectedId, text:el.innerText, heat:el.querySelector('.wb-hot-heat')?.innerText,
+      href:(el.matches('a')?el:el.querySelector('a.wb-stretched-link'))?.getAttribute('href'),
+    })));
+    assert.deepEqual(rendered.map(row=>row.id),rows.map(c=>c.id),'AIHOT 标题卡缺失、重复或错序');
+    for (const [i,card] of rows.entries()) {
+      const row = rendered[i];
+      const clean = s=>s.replace(/\s/gu,'');
+      assert.ok(clean(row.text).includes(clean(card.title)),card.id+' 未显示原标题');
+      if (isStory) assert.equal(clean(row.heat),card.heat+'热度',card.id+' 热度错误');
+      if (!card.hasReaderFile) {
+        assert.equal(row.href,card.sourceUrl);
+        assert.ok(row.text.includes('详情待补'),card.id+' 缺少直达说明');
+        metrics.pending++;
+        continue;
+      }
+      const path = (isStory?'#event/':'#feature/')+card.id;
+      assert.equal(row.href,path);
+      const key = card.id.slice(isStory?'aihot-'.length:'aihot-item-'.length);
+      const packet = desk('selected/'+(isStory?'story/':'items/')+key);
+      const title = (packet.storyDetail ?? packet.aihotPage).title;
+      const target = selector+'[data-selected-id="'+card.id+'"]'+(isStory?'':' a.wb-stretched-link');
+      await visit(page,page.locator(target),path);
+      await page.waitForFunction(({path,title})=>location.hash===path &&
+        [...document.querySelectorAll('.aihot-reader-root')].some(el=>el.getClientRects().length &&
+          el.innerText.replace(/\s/gu,'').includes(title.replace(/\s/gu,''))),{path,title});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),path+' 横向溢出');
+      metrics[isStory?'hot':'selected']++;
+      await back(page,'#home',selector);
+      if (isStory && hot.length>5 && await page.locator(chart).count()===5) {
+        await page.locator('.wb-hot-toggle').click();
+      }
+    }
   }
 }
 
@@ -360,94 +419,99 @@ async function checkScreen(browser, mobile) {
     }
     step = '精选十榜';
     await page.goto(site+'#home',{waitUntil:'domcontentloaded'});
-    const toggle = page.locator('.wb-hot-toggle');
-    const hot = page.locator('.wb-hot-item');
-    await toggle.waitFor();
-    assert.equal(await hot.count(),5,'热点应先展示五条');
-    await toggle.click();
-    assert.deepEqual(await allHrefs(hot),sync.ranked.map(id=>'#event/'+id),'十榜次序和主稿入口');
-    assert.deepEqual(await hot.evaluateAll(links=>links.map(el=>el.querySelector('.wb-hot-heat')?.innerText ?? '')),
-      cards.hotEvents.map(x=>typeof x.heat==='number'?x.heat+' 热度':''),'热度与快照不符');
-    await toggle.click();
-    assert.equal(await hot.count(),5,'热榜无法收起');
-    await toggle.click();
-    for (const id of sync.ranked) {
-      await readLink('.wb-hot-item','#event/'+id,article(sync.primary[id]),'hot','#home');
-      assert.equal(await hot.count(),10,'从热点返回后榜单丢失');
-    }
-    step = '精选时间轴';
-    const sourceIndex = desk('selected-index');
-    if (sourceIndex) {
-      const expectedRows = sourceIndex.items.flatMap(row=>{
-        const card = index.get('aihot-item-'+row.id);
-        if (card?.readerWithdrawn) return [];
-        const local = row.localVersion && card?.readerSourceVersion===row.localVersion &&
-          card.hasReaderFile && card.fullTextStatus==='complete' && card.format==='article' &&
-          card.origin==='aihot' && card.sourceUrl==='https://aihot.news/items/'+row.id;
-        const href = local ? '#feature/'+card.id : row.title ? 'https://aihot.news/items/'+row.id : null;
-        return [[row.id,row.timelineAt,href,local ? card.title : row.title || row.label || '']];
-      });
-      if (!expectedRows.some(row=>row[3])) expectedRows.length = 0;
-      const rows = page.locator('[data-selected-id]');
-      const drawer = page.locator('.wb-selected-index');
-      if (expectedRows.length) {
-        await drawer.waitFor();
-        assert.equal(await drawer.evaluate(el=>el.open),false,'来源索引不应默认覆盖新闻卡');
-        assert.equal(await rows.first().isVisible(),false,'来源时间行出现在主时间轴');
-        assert.equal(await rows.locator('article').count(),0,'来源索引重复渲染新闻卡');
-        const main = page.locator('.wb-day-section article a.wb-stretched-link');
-        const hrefs = await allHrefs(main);
-        assert.equal(new Set(hrefs).size,hrefs.length,'主时间轴出现重复新闻');
-        const first = main.first();
-        await first.waitFor();
-        assert.ok(await first.locator('xpath=ancestor::article').locator('.wb-folio-bookmark').isVisible(),
-          '主时间轴缺少收藏入口');
-        await drawer.locator('summary').click();
-        await rows.first().waitFor();
-      }
-      const actual = await rows.evaluateAll(items=>items.map(row=>[
-        row.dataset.selectedId,row.querySelector('time')?.dateTime,row.querySelector('a')?.getAttribute('href') || null,
-        row.querySelector('h3')?.innerText || '',
-        Boolean(row.querySelector('article, .wb-folio-card, a, button')), row.getBoundingClientRect().height,
-      ]));
-      assert.equal(actual.length,expectedRows.length,'AIHOT 来源索引计数不符');
-      const times = [];
-      expectedRows.forEach(([id,at,href,title],i)=>{
-        assert.deepEqual(actual[i].slice(0,3),[id,at,href],'AIHOT 来源索引顺序、时间或入口不符');
-        assert.ok(title ? actual[i][3].startsWith(title) : !actual[i][3],'AIHOT 标题或占位不符');
-        if (!href) {
-          const [hasCardOrAction,height] = actual[i].slice(4);
-          assert.ok(!hasCardOrAction,id+' 无正文条目出现卡片或交互入口');
-          assert.ok(height>0 && height<=(title ? 120 : 56),id+' 精选行高度异常 '+height);
-          if (!title) times.push(i);
-        }
-      });
-      for (const i of new Set([times[0], times[Math.floor(times.length/2)], times.at(-1)])) {
-        if (i === undefined) continue;
-        const row = rows.nth(i);
-        await row.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-        assert.ok(await row.evaluate(el=>{
-          const box = el.getBoundingClientRect();
-          const hit = document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);
-          return el.contains(hit) && box.top>=0 && box.bottom<=innerHeight && el.innerText.includes('仅显示收录时间');
-        }), '精选收录时间行不可见 '+expectedRows[i][0]);
-      }
-      const path = expectedRows.find(([, ,href])=>href?.startsWith('#feature/'))?.[2];
-      metrics.sourceReaders = 0;
-      if (path) await readLink('[data-selected-id] a',path,article(path.slice('#feature/'.length)),'sourceReaders','#home');
-      if (expectedRows.length && await drawer.evaluate(el=>el.open)) await drawer.locator('summary').click();
-      metrics.sourceCards = expectedRows.length;
-    }
     const timeline = '.wb-news-flow a.wb-stretched-link';
-    const selected = sync.selected.map(id=>index.get(id)).sort((a,b)=>{
-      const diff = Math.floor(Date.parse(b.timelineAt)/60000)-Math.floor(Date.parse(a.timelineAt)/60000);
-      return diff || a.feedOrder-b.feedOrder || Date.parse(b.timelineAt)-Date.parse(a.timelineAt);
-    });
-    const entries = selected.map(card=>'#feature/'+card.id);
-    const rowPaths = await allHrefs(page.locator(timeline));
-    assert.deepEqual(rowPaths.filter(h=>entries.includes(h)),entries,'精选时间轴漏稿、重复或时间错序');
-    for (const card of selected) {
-      await readLink(timeline,'#feature/'+card.id,article(card.id),'selected','#home');
+    if (selection) {
+      step = 'AIHOT 榜单、时间轴与两类站内详情';
+      await verifySelection(page,metrics);
+    } else {
+      const toggle = page.locator('.wb-hot-toggle');
+      const hot = page.locator('.wb-hot-item');
+      await toggle.waitFor();
+      assert.equal(await hot.count(),5,'热点应先展示五条');
+      await toggle.click();
+      assert.deepEqual(await allHrefs(hot),sync.ranked.map(id=>'#event/'+id),'十榜次序和主稿入口');
+      assert.deepEqual(await hot.evaluateAll(links=>links.map(el=>el.querySelector('.wb-hot-heat')?.innerText ?? '')),
+        cards.hotEvents.map(x=>typeof x.heat==='number'?x.heat+' 热度':''),'热度与快照不符');
+      await toggle.click();
+      assert.equal(await hot.count(),5,'热榜无法收起');
+      await toggle.click();
+      for (const id of sync.ranked) {
+        await readLink('.wb-hot-item','#event/'+id,article(sync.primary[id]),'hot','#home');
+        assert.equal(await hot.count(),10,'从热点返回后榜单丢失');
+      }
+      step = '精选时间轴';
+      const sourceIndex = desk('selected-index');
+      if (sourceIndex) {
+        const expectedRows = sourceIndex.items.flatMap(row=>{
+          const card = index.get('aihot-item-'+row.id);
+          if (card?.readerWithdrawn) return [];
+          const local = row.localVersion && card?.readerSourceVersion===row.localVersion &&
+            card.hasReaderFile && card.fullTextStatus==='complete' && card.format==='article' &&
+            card.origin==='aihot' && card.sourceUrl==='https://aihot.news/items/'+row.id;
+          const href = local ? '#feature/'+card.id : row.title ? 'https://aihot.news/items/'+row.id : null;
+          return [[row.id,row.timelineAt,href,local ? card.title : row.title || row.label || '']];
+        });
+        if (!expectedRows.some(row=>row[3])) expectedRows.length = 0;
+        const rows = page.locator('[data-selected-id]');
+        const drawer = page.locator('.wb-selected-index');
+        if (expectedRows.length) {
+          await drawer.waitFor();
+          assert.equal(await drawer.evaluate(el=>el.open),false,'来源索引不应默认覆盖新闻卡');
+          assert.equal(await rows.first().isVisible(),false,'来源时间行出现在主时间轴');
+          assert.equal(await rows.locator('article').count(),0,'来源索引重复渲染新闻卡');
+          const main = page.locator('.wb-day-section article a.wb-stretched-link');
+          const hrefs = await allHrefs(main);
+          assert.equal(new Set(hrefs).size,hrefs.length,'主时间轴出现重复新闻');
+          const first = main.first();
+          await first.waitFor();
+          assert.ok(await first.locator('xpath=ancestor::article').locator('.wb-folio-bookmark').isVisible(),
+            '主时间轴缺少收藏入口');
+          await drawer.locator('summary').click();
+          await rows.first().waitFor();
+        }
+        const actual = await rows.evaluateAll(items=>items.map(row=>[
+          row.dataset.selectedId,row.querySelector('time')?.dateTime,row.querySelector('a')?.getAttribute('href') || null,
+          row.querySelector('h3')?.innerText || '',
+          Boolean(row.querySelector('article, .wb-folio-card, a, button')), row.getBoundingClientRect().height,
+        ]));
+        assert.equal(actual.length,expectedRows.length,'AIHOT 来源索引计数不符');
+        const times = [];
+        expectedRows.forEach(([id,at,href,title],i)=>{
+          assert.deepEqual(actual[i].slice(0,3),[id,at,href],'AIHOT 来源索引顺序、时间或入口不符');
+          assert.ok(title ? actual[i][3].startsWith(title) : !actual[i][3],'AIHOT 标题或占位不符');
+          if (!href) {
+            const [hasCardOrAction,height] = actual[i].slice(4);
+            assert.ok(!hasCardOrAction,id+' 无正文条目出现卡片或交互入口');
+            assert.ok(height>0 && height<=(title ? 120 : 56),id+' 精选行高度异常 '+height);
+            if (!title) times.push(i);
+          }
+        });
+        for (const i of new Set([times[0], times[Math.floor(times.length/2)], times.at(-1)])) {
+          if (i === undefined) continue;
+          const row = rows.nth(i);
+          await row.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+          assert.ok(await row.evaluate(el=>{
+            const box = el.getBoundingClientRect();
+            const hit = document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);
+            return el.contains(hit) && box.top>=0 && box.bottom<=innerHeight && el.innerText.includes('仅显示收录时间');
+          }), '精选收录时间行不可见 '+expectedRows[i][0]);
+        }
+        const path = expectedRows.find(([, ,href])=>href?.startsWith('#feature/'))?.[2];
+        metrics.sourceReaders = 0;
+        if (path) await readLink('[data-selected-id] a',path,article(path.slice('#feature/'.length)),'sourceReaders','#home');
+        if (expectedRows.length && await drawer.evaluate(el=>el.open)) await drawer.locator('summary').click();
+        metrics.sourceCards = expectedRows.length;
+      }
+      const selected = sync.selected.map(id=>index.get(id)).sort((a,b)=>{
+        const diff = Math.floor(Date.parse(b.timelineAt)/60000)-Math.floor(Date.parse(a.timelineAt)/60000);
+        return diff || a.feedOrder-b.feedOrder || Date.parse(b.timelineAt)-Date.parse(a.timelineAt);
+      });
+      const entries = selected.map(card=>'#feature/'+card.id);
+      const rowPaths = await allHrefs(page.locator(timeline));
+      assert.deepEqual(rowPaths.filter(h=>entries.includes(h)),entries,'精选时间轴漏稿、重复或时间错序');
+      for (const card of selected) {
+        await readLink(timeline,'#feature/'+card.id,article(card.id),'selected','#home');
+      }
     }
     const updates = cards.events.filter(x=>x.intraday && x.hasReaderFile && x.canonical?.kind==='update');
     const updateDay = updates.map(x=>x.canonical.date).sort().at(-1);
@@ -471,13 +535,19 @@ async function checkScreen(browser, mobile) {
         await page.waitForFunction(b=>document.body.innerText.includes(b.name) &&
           document.body.innerText.includes(b.judgment) && document.body.innerText.includes(b.reason) &&
           [...document.links].some(a=>a.href===new URL(b.sourceUrl).href),row);
+        if (row.fullTextVerified) {
+          const body = (await page.locator('main').innerText()).replace(/\s/g,'');
+          for (const paragraph of row.paragraphs) {
+            assert.ok(body.includes(paragraph.replace(/\s/g,'')),path+' 缺少晨会原文段落');
+          }
+        }
         metrics.brokers++;
         await back(page,market,selector);
       }
     }
     if (closeFile) {
       metrics.closeDay = closeFile.slice(0,-5);
-      step = '三地收盘 '+metrics.closeDay;
+      step = '两地收盘 '+metrics.closeDay;
       metrics.indices = await verifyCloses(page,desk('markets/'+metrics.closeDay));
     }
     step = '机构观点与收藏入口';
@@ -504,7 +574,7 @@ try {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY,
       '### 公网实页通过 · '+expected.slice(0,12)+'\n\n'+views.map(v=>
         '- '+v.view+' · '+v.day+' 晨报 '+v.daily+'，待补题图 '+v.coverGap+'，热点 '+v.hot+'，独立进展 '+v.progress+
-        '，精选时间轴 '+v.selected+'，盘中 '+v.updates+(v.updateDay?'（'+v.updateDay+'）':'')+
+        '，精选时间轴 '+v.selected+(selection?'，待补 '+v.pending+'，分页'+(v.complete?'完整':'未闭合'):'')+'，盘中 '+v.updates+(v.updateDay?'（'+v.updateDay+'）':'')+
         '，券商 '+v.brokers+(v.marketDay?'（'+v.marketDay+'）':'')+
         (v.closeDay?'，收盘指数 '+v.indices+'（'+v.closeDay+' 刊）':'')+
         '，机构观点 '+v.research+'，模型五榜 '+v.modelRows+' 行（'+v.boardAt+'），公司 '+v.companies+

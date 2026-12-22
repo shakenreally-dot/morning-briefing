@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, time, timedelta
-from pathlib import Path
+from html import unescape
 import json
+from pathlib import Path
 import re
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 from broker_mornings import (
     MEDIA, MEDIA_PATHS, RESTRICTED, STOP_HTTP, MeetingMarkup, cls_article, host_for,
@@ -100,30 +102,41 @@ def extract_news(url, html, target, tag=None):
     stamp = publication_time(host, html, doc, cls)
     title = cls.get("title") or doc.meta.get("og:title") or next(
         (line for level, _, line in doc.headings if level == "h1"), "")
+    source = MEDIA[host]
+    if host == "finance.eastmoney.com":
+        heading = re.search(r'<div class="title">([^<]+)</div>', html)
+        if heading:
+            title = unescape(heading[1].strip())
+        credit = re.search(r"文章来源[：:]\s*([^<（）]{2,24})[）<]", html)
+        if credit:
+            source = credit[1].strip() + "（东方财富刊载）"
     if not stamp or stamp.date() != target or cls.get("isFree") is False or not title:
         raise ValueError("日期或公开正文不可核实")
     blocks = MeetingMarkup(cls["content"]).blocks if cls.get("content") else doc.blocks
+    if host == "finance.eastmoney.com" and 'id="ContentBody"' in html:
+        body = html.split('id="ContentBody"', 1)[1].partition(">")[2]
+        blocks = MeetingMarkup(body.split("<!-- 正文中部", 1)[0]).blocks
     story = []
     for line in blocks:
-        if re.match(r"责任编辑|海量资讯|新浪财经APP|新浪声明|版权声明|版权归属|免责声明|相关推荐|相关阅读|Copyright", line):
+        if re.match(r"（文章来源|打开微信|责任编辑|海量资讯|新浪财经APP|新浪声明|版权声明|版权归属|免责声明|相关推荐|相关阅读|Copyright", line):
             break
         if line and line != title:
             story.append(line)
     evidence = "\n".join(story)
     if (len(compact(evidence)) < 24 or RESTRICTED.search(evidence)
-            or not re.search(r"A股|沪指|沪深|上证|创业板|深证|两市|涨停", title + evidence)
+            or not re.search(r"A股|沪指|沪深|上证|创业板|深证|两市|涨停|跌停", title + evidence)
             or re.search(r"^(?:港股|美股|恒指|美市)", title)):
         raise ValueError("缺少A股交易日原文")
     valid = {
         "午评": time(11, 30) <= stamp.time() < time(15) and re.search(r"午评|午盘|午间|早盘收|午收", title),
-        "收评": stamp.time() >= time(15) and re.search(r"收评|收盘|收市|复盘", title),
+        "收评": stamp.time() >= time(15) and re.search(r"收评|收盘|收市|复盘|收涨|收跌", title),
         "板块异动": stamp.time() >= time(9, 25) and re.search(r"板块|概念|行业|题材|赛道", title + evidence)
                   and re.search(r"涨|跌|异动|拉升|走强|回落|跳水|反弹|活跃", title + evidence),
     }
     tag = tag or next((kind for kind in TAGS if valid[kind]), None)
     if not valid.get(tag):
         raise ValueError("稿件时点或类型与原文不符")
-    return dict(tag=tag, sourceUrl=url, sourceLabel=MEDIA[host], title=title,
+    return dict(tag=tag, sourceUrl=url, sourceLabel=source, title=title,
                 publishedAt=stamp.isoformat(timespec="seconds"), evidence=evidence)
 
 
@@ -142,6 +155,55 @@ def leads(target, folder):
             continue
 
 
+def directory_leads(target, get, errors):
+    """Eastmoney 股市直播 (406) and 大盘分析 (407). The list is discovery only."""
+    choices = {tag: [] for tag in TAGS}
+    stopped = False
+    for column, limit in [(406, 2), (407, 8)]:
+        if stopped or all(choices.values()):
+            break
+        for page in range(1, limit + 1):
+            url = ("https://np-listapi.eastmoney.com/comm/web/getNewsByColumns?"
+                   f"client=web&biz=web_news_col&column={column}&order=1&needInteractData=0"
+                   f"&page_index={page}&page_size=50&req_trace={uuid4()}"
+                   "&fields=code,showTime,title,mediaName,summary,image,url,uniqueUrl,Np_dst&types=1,20")
+            try:
+                rows = json.loads(get(url, timeout=6))["data"]["list"]
+                if not isinstance(rows, list) or not rows:
+                    break
+                cutoff = f"{target} 09:30"
+                for row in rows:
+                    stamp, title, code = row["showTime"], row["title"], str(row["code"])
+                    if (not stamp.startswith(str(target) + " ") or not re.fullmatch(r"\d{18}", code)
+                            or not code.startswith(target.strftime("%Y%m%d"))
+                            or not row["uniqueUrl"].endswith(f"/a/{code}.html")
+                            or re.search(r"美股|港股|日股|欧股|恒指|期货|ETF|债市|基金", title)):
+                        continue
+                    clock = stamp[11:16]
+                    if "11:30" <= clock < "15:00" and re.search(r"午评|午盘|午收", title):
+                        tag = "午评"
+                    elif clock >= "15:00" and re.search(r"收评|A股收盘|A股.{0,8}收[涨跌]", title):
+                        tag = "收评"
+                    elif ("09:30" <= clock <= "15:00" and re.search(r"板块|概念", title)
+                          and re.search(r"涨|跌|异动|拉升|走强|回落|跳水|反弹|活跃", title)):
+                        tag = "板块异动"
+                    else:
+                        continue
+                    # The finance edition uses the same immutable article ID across channels.
+                    direct = f"https://finance.eastmoney.com/a/{code}.html"
+                    if direct not in choices[tag] and len(choices[tag]) < 4:
+                        choices[tag].append(direct)
+                if (rows[-1]["showTime"] < cutoff or len(rows) < 50
+                        or column == 406 and len(choices["板块异动"]) >= 2
+                        or all(choices.values())):
+                    break
+            except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
+                errors.append(f"东方财富栏目 {column} 暂不可用 · {type(exc).__name__}")
+                stopped = True
+                break
+    return [(tag, url) for tag in TAGS for url in choices[tag]]
+
+
 def prior_snapshot(data, day):
     path = archive(data, day)
     if path.exists():
@@ -150,7 +212,8 @@ def prior_snapshot(data, day):
     return {}
 
 
-def collect(now, *, sources=(), work=WORK, data=DATA, candidates=CANDIDATES, get=fetch_text, reader=read_page):
+def collect(now, *, sources=(), work=WORK, data=DATA, candidates=CANDIDATES,
+            get=fetch_text, reader=read_page, directory=fetch_text):
     target = target_date(now)
     day = target + timedelta(days=1)
     prior = prior_snapshot(data, day)
@@ -178,7 +241,11 @@ def collect(now, *, sources=(), work=WORK, data=DATA, candidates=CANDIDATES, get
             errors.append(key + " 缺少可核实的昨日收盘数据")
     if markets.get("cn", {}).get("status") != "closed":
         seen = set()
-        for tag, url in [*sources, *leads(target, candidates)]:
+        auto = directory_leads(target, directory, errors) if directory else []
+        initial = [*sources, *list(leads(target, candidates))[:8]]
+        for pos, (tag, url) in enumerate([*initial, *auto]):
+            if pos >= len(initial) and any(a["tag"] == tag for a in articles):
+                continue
             if url in seen:
                 continue
             try:

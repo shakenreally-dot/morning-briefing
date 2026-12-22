@@ -14,6 +14,12 @@ class ScheduledWork(TestCase):
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.now = datetime(2026,12,23,9,32,tzinfo=BEIJING)
 
+    def test_unapproved_model_endpoint_is_never_an_article_source(self):
+        from newsroom_network import check_destination
+        for url in ('https://openrouter.ai/news', 'https://api.openrouter.ai/'):
+            with self.assertRaises(PermissionError):
+                check_destination(url)
+
     def test_separate_clocks(self):
         self.assertEqual(plan('daily',self.now)[1], [('cloud_desk.py','daily','--cutoff','2026-12-23T09:30:00+08:00')])
         self.assertEqual(plan('selected',self.now)[1],[('selected_sync.py',)])

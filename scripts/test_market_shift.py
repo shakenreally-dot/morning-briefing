@@ -42,6 +42,7 @@ class MarketShiftTests(unittest.TestCase):
         self.folder = root / "private" / str(DAY) / "markets"
 
     def collect(self, now=NOW, get=bars, **kwargs):
+        kwargs.setdefault("directory", None)
         return shift.collect(now, get=get, candidates=self.candidates, **kwargs, **self.opts)
 
     def decisions(self, confirm):
@@ -75,6 +76,32 @@ class MarketShiftTests(unittest.TestCase):
             shift.review(NOW, decisions, apply=True, **self.opts)
         self.collect()
         self.assertEqual(shift.review(NOW, self.decisions(["cn", "hk"]), **self.opts), trial)
+
+    def test_automatic_discovery_checks_article_body_date_and_credit(self):
+        pages, rows = {}, []
+        for i, (title, clock) in enumerate([("A股午评", "11:40"), ("A股收涨", "15:20"),
+                                            ("概念板块拉升", "13:30"), ("A股午评", "11:50")]):
+            code = f"20261221396000000{i}"
+            url = f"https://finance.eastmoney.com/a/{code}.html"
+            rows.append(dict(code=code, showTime=f"{TARGET} {clock}:00", uniqueUrl=url, title=title))
+            stamp = DAY if i == 0 else TARGET  # Wrong date on article overrides a plausible directory date.
+            pages[url] = (f'<div class="title">{title}</div><div>{stamp} {clock}</div>'
+                          f'<div id="ContentBody"><p>{BODY}</p><p>（文章来源：测试报社）</p></div>')
+        directory = Mock(return_value=json.dumps({"data": {"list": rows}}))
+        result = self.collect(directory=directory, reader=lambda url: (url, pages[url]))
+        directory.assert_called_once()
+        self.assertEqual(result["news"], list(shift.TAGS))
+        trial = shift.review(NOW, self.decisions(["cn"]), **self.opts)
+        articles = trial["markets"][0]["news"]
+        self.assertTrue(articles[0]["sourceUrl"].endswith("3.html"))
+        self.assertEqual(articles[0]["sourceLabel"], "测试报社（东方财富刊载）")
+
+    def test_directory_failure_retains_manually_supplied_sources(self):
+        directory = Mock(side_effect=PermissionError())
+        result = self.collect(directory=directory, reader=reader, sources=[("午评", URL.format(0))])
+        self.assertEqual(result["news"], ["午评"])
+        directory.assert_called_once()
+        self.assertIn("东方财富栏目", result["errors"][0])
 
     def test_stale_date_wrong_session_unverified_numbers_missing_evidence(self):
         for tag, i in [("午评", 1), ("收评", 0)]:
