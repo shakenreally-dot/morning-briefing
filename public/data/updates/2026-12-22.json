@@ -2,6 +2,116 @@
   "date": "2026-12-22",
   "events": [
     {
+      "addedAt": "2026-12-22T21:00+08:00",
+      "authority": {
+        "keyword": "支持民营企业融入和服务国家重大战略——国家发展改革委有关负责人就《关于完善民营企业参与国家重大项目建设长效机制的实施方案》答记者问",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261222/8ab342580b5148088e3ff5a60368530f/c.html"
+      },
+      "eventId": "006d92cbe2fad41c",
+      "exact_time": true,
+      "financeSourceDigest": "1e4a30371c81e50e37d32566250a093b423c70daf54cc90e0e95276b99ab67c4",
+      "id": "006d92cbe2fad41c",
+      "importance": 5,
+      "issueDate": "2026-12-22",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-22T20:54:01+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.75,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "八部门印发实施方案，完善民营企业参与国家重大项目建设长效机制",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-22T20:54:01+08:00",
+          "url": "https://www.news.cn/fortune/20261222/8ab342580b5148088e3ff5a60368530f/c.html"
+        }
+      ],
+      "summary": "据新华社报道，国家发展改革委有关负责人12月22日介绍，方案鼓励民营企业参与铁路、公路、机场、核电等领域国家重大项目，支持民营企业主动谋划发起人工智能、集成电路、具身智能、生物制造等领域重大项目。行业主管部门定期发布拟吸引民营企业参与的国家重大项目清单。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "八部门印发实施方案，完善民营企业参与国家重大项目建设长效机制",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T20:54:01+08:00",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "score": 95
+      }
+    },
+    {
+      "addedAt": "2026-12-22T21:00+08:00",
+      "authority": {
+        "keyword": "港交所推出先进制造指数 ",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261222/af2506741a8d4098b43469bcd91bb07c/c.html"
+      },
+      "eventId": "2bf89aeb8bd4d900",
+      "exact_time": true,
+      "financeSourceDigest": "203439da54a8e51e77cff2fe4675b88a6f6b669ddb51b270d662b4d131276c84",
+      "id": "2bf89aeb8bd4d900",
+      "importance": 5,
+      "issueDate": "2026-12-22",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-22T19:35:27+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 3.85,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "港交所推出先进制造指数，追踪40家符合港股通资格的H股公司",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-22T19:35:27+08:00",
+          "url": "https://www.news.cn/fortune/20261222/af2506741a8d4098b43469bcd91bb07c/c.html"
+        }
+      ],
+      "summary": "据新华社报道，港交所12月22日宣布推出先进制造指数。该指数追踪符合港股通资格、同时在内地A股上市的先进制造领域相关H股公司中市值最大的40家，涵盖半导体、通讯设备、汽车与零部件等行业。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "港交所推出先进制造指数，追踪40家符合港股通资格的H股公司",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T19:35:27+08:00",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "score": 77
+      }
+    },
+    {
       "addedAt": "2026-12-22T15:00+08:00",
       "authority": {
         "keyword": "我国快递年业务量首次突破2000亿件",
@@ -13,7 +123,44 @@
       "financeSourceDigest": "16c90668b37b64049076cf06cb82b24372f90e2cc5ded46e2266af3c17736099",
       "id": "439b8466868fdf14",
       "importance": 5,
+      "intradayReview": {
+        "eventDate": "2026-12-22",
+        "factors": {
+          "change": 5,
+          "evidence": 5,
+          "reach": 4,
+          "relevance": 5
+        },
+        "reason": "全国快递年业务量首次突破2000亿件，近三期未报。新华社引述国家邮政局监测数据，原图与正文的统计截止日期和数值一致。",
+        "role": "intraday",
+        "score": 93,
+        "sourcePublished": "2026-12-22T11:27:48+08:00"
+      },
       "issueDate": "2026-12-22",
+      "media": {
+        "alt": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
+        "aspect": "portrait",
+        "caption": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
+        "captionReviewed": true,
+        "credit": "新华社权威快报",
+        "editorialValue": {
+          "information": 1,
+          "placement": "small",
+          "quality": 1,
+          "reason": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
+          "relevance": 2
+        },
+        "height": 1024,
+        "imageUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/UB88h9T1uIWd8nP1.jpg",
+        "kind": "photo",
+        "rightsLabel": "来源配图",
+        "rightsLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
+        "rightsUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "sourceLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
+        "sourceUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "src": "./media/news/e850d8425c557b4990aa4e56.jpg",
+        "width": 742
+      },
       "newsJudgment": {
         "impact": 2,
         "kind": "news",
@@ -41,52 +188,16 @@
       "title": "我国快递年业务量首次突破2000亿件",
       "topic": "财经",
       "updateKind": "breaking",
-      "useEditionReader": true,
-      "intradayReview": {
-        "role": "intraday",
-        "factors": {
-          "reach": 4,
-          "change": 5,
-          "relevance": 5,
-          "evidence": 5
-        },
-        "eventDate": "2026-12-22",
-        "sourcePublished": "2026-12-22T11:27:48+08:00",
-        "reason": "全国快递年业务量首次突破2000亿件，近三期未报。新华社引述国家邮政局监测数据，原图与正文的统计截止日期和数值一致。",
-        "score": 93
-      },
-      "media": {
-        "kind": "photo",
-        "src": "./media/news/e850d8425c557b4990aa4e56.jpg",
-        "imageUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/UB88h9T1uIWd8nP1.jpg",
-        "sourceUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
-        "sourceLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
-        "caption": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
-        "alt": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。",
-        "credit": "新华社权威快报",
-        "width": 742,
-        "height": 1024,
-        "captionReviewed": true,
-        "aspect": "portrait",
-        "rightsLabel": "来源配图",
-        "rightsUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
-        "rightsLocator": "原文正文第1段与第2段之间，原图底部标「新华社权威快报」",
-        "editorialValue": {
-          "relevance": 2,
-          "quality": 1,
-          "information": 1,
-          "placement": "small",
-          "reason": "新华社权威快报图示：据国家邮政局监测，截至2026年12月21日，我国快递年业务量首次突破2000亿件。"
-        }
-      }
+      "useEditionReader": true
     }
   ],
   "financeGaps": [
+    "pbc",
     "sina-finance",
     "xinhua-finance",
     "xinhua-fortune"
   ],
-  "financeThrough": "2026-12-22T15:00:00+08:00",
+  "financeThrough": "2026-12-22T21:00:00+08:00",
   "sourceAdditions": {},
-  "updatedAt": "2026-12-22T15:00+08:00"
+  "updatedAt": "2026-12-22T21:00+08:00"
 }
