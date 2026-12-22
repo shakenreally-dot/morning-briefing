@@ -17,7 +17,9 @@ from daily_reading import write_json, good_url
 from desk_brief import reconcile
 from newsroom_handoff import holds_for, paused, saved_holds
 from newsroom_network import add_process_holds
-from edition_quality import MORNING_START, MORNING_LIMIT, MIN_STORIES, check_edition_payload, digest, visible_text, verify_article, image_file
+from edition_quality import (MORNING_START, MORNING_LIMIT, MIN_STORIES, check_edition_payload,
+                             check_public_morning, digest, image_file, validate_public_morning,
+                             verify_article, visible_text)
 from editorial_archive import check_edition, rank_reviewed_edition
 from editor_proof import write_proof
 from event_topics import article_id
@@ -223,9 +225,12 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
         raise ValueError('截点与刊期不一致')
     index = read_json(data/'issues.json')
     dates = {m['id']:m for m in index if not m.get('preview')}
-    if day < max(dates):
+    if dates and day < max(dates):
         raise ValueError('只允许编订当期或更新刊期')
     old = read_json(data/'issues'/f'{day}.json',{}) or {}
+    if day >= MORNING_START and (day in dates or any((data/area/f'{day}.json').exists()
+                                                   for area in ('issues','editorial'))):
+        check_public_morning(data,day)
     if any(batch.get(k) for k in modes) and not old.get('events'):
         raise ValueError('没有可补充的既有晨报')
     if old and (day not in dates or old.get('preview') or old.get('date')!=day
@@ -346,7 +351,7 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
         stories.append(story)
     new_ids = set(articles)
     retain_reviewed(prior,day,data,staging,stories,articles,review)
-    number = old.get('issueNumber') or f"第 {max(int(re.search('[0-9]+',m['issueNumber'])[0]) for m in dates.values())+1:03d} 期"
+    number = old.get('issueNumber') or f"第 {max((int(re.search('[0-9]+',m['issueNumber'])[0]) for m in dates.values()),default=0)+1:03d} 期"
     meta = dict(id=day,date=day,preview=False,since=batch['since'],cutoff=batch['cutoff'],
                 publish=old.get('publish') or batch['cutoff'],issueNumber=number,storyCount=len(stories))
     if old and meta['cutoff'] != meta['publish']:
@@ -354,35 +359,41 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
     packet = {'review':review}
     edition = from_packet({**meta,'events':stories,'sources':batch['sources'],
                            'selectionAudit':[{'stage':'editor-reviewed','url':r['primarySourceUrl']} for r in stories]},packet)
-    check_edition(edition)
-    print(check_edition_payload(edition,articles,staging))
-    if not apply:
-        write_proof(folder,[s for s in edition['events'] if s['id'] in new_ids],articles)
     reading = data/'workbench/reading'
     packets = {path:merge_readers(path,day,articles) for path in
                (reading/f'{day}.json',reading/f'{day}-revision.json')}
+    new_index = [meta,*[m for m in index if m['id']!=day]]
+    if day >= MORNING_START:
+        print(validate_public_morning(day,new_index,edition,edition,*packets.values(),staging))
+    else:
+        check_edition(edition)
+        print(check_edition_payload(edition,articles,staging))
     if not apply:
+        write_proof(folder,[s for s in edition['events'] if s['id'] in new_ids],articles)
         return edition
     for picture_path in (staging/'media/news').glob('*'):
         target = data.parent/'media/news'/picture_path.name
         target.parent.mkdir(parents=True,exist_ok=True)
         if not target.exists() or target.read_bytes() != picture_path.read_bytes():
             copyfile(picture_path,target)
-    archive = archive_load()
-    for story in stories:
-        art = articles[story['id']]
-        rid = article_id(art['sourceUrl'])
-        archive[rid] = {**art,'id':rid,'title':story['title'],'media':story.get('media')}
-    archive_save(archive)
-    copy_file = data.parent.parent / 'data/editorial-copy.json'
-    edits = json.loads(copy_file.read_bytes())
-    edits[day] = {**edits.get(day,{}),'newsroom':packet}
-    write_json(copy_file,edits)
+    if day < MORNING_START:
+        archive = archive_load()
+        for story in stories:
+            art = articles[story['id']]
+            rid = article_id(art['sourceUrl'])
+            archive[rid] = {**art,'id':rid,'title':story['title'],'media':story.get('media')}
+        archive_save(archive)
+        copy_file = data.parent.parent / 'data/editorial-copy.json'
+        edits = json.loads(copy_file.read_bytes())
+        edits[day] = {**edits.get(day,{}),'newsroom':packet}
+        write_json(copy_file,edits)
     write_json(data/'issues'/f'{day}.json',edition)
     write_json(data/'editorial'/f'{day}.json',edition)
     for path, contents in packets.items():
         write_json(path,contents)
-    write_json(data/'issues.json',[meta,*[m for m in index if m['id']!=day]])
+    write_json(data/'issues.json',new_index)
+    if day >= MORNING_START:
+        return edition
     from daily_pipeline import init_db
     with init_db() as db:
         db.execute("INSERT OR REPLACE INTO issues VALUES (?,?,?,?)",

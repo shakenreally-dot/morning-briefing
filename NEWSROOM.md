@@ -56,6 +56,12 @@ python3 scripts/newsroom_edition.py "$dir/daily/review.json"
 python3 scripts/newsroom_edition.py "$dir/daily/review.json" --apply
 ```
 
+出刊后运行 `python3 scripts/edition_quality.py --morning "$day"`。自 2026 年 12 月 22 日起，仅交付以下五份公开成品及当期核准媒体。刊期索引只能追加本期或更新本期的记录。两版新闻、刊内评分和阅读稿必须逐项一致，保留同日已核的财经稿。不得上传 SQLite、压缩原文库、旧版整库编辑文件、网页原件、日志或审稿工作目录。
+
+- `public/data/issues.json`
+- `public/data/issues/日期.json` 和 `public/data/editorial/日期.json`
+- `public/data/workbench/reading/日期.json` 和 `public/data/workbench/reading/日期-revision.json`
+
 ### 晨报中断后的离线复核
 
 若本班已留下原件但未生成 batch.json，先保留原云端私有目录和日志，停止被拒的操作，不请求 OpenRouter。运行 `python3 scripts/recover_morning.py --date "$day"`。优先读取本次 collect-daily.json 的失败回执。缺少回执时只可使用同次日志里含时区的实际采集起止时间，分别传给 `--started`、`--ended`。若只有经核实的启动时刻，原始目录仍在且已确认本次进程停止，可传 `--started 实际启动时间 --through-last-file`，此时只审至最后一份原件的实际落盘时间，执行结束时间仍记为未知。当班另有停采域时逐个附加 `--hold-domain 域名`。没有可靠时间依据时不得猜测。

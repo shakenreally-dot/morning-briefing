@@ -1257,10 +1257,13 @@ export function App() {
   const onlyMorningDesk = (route.kind === 'market' || route.kind === 'market-news' || route.kind === 'broker') &&
     (!indexLoaded || !researchIndexLoaded || isPreEdition ||
       ((route.kind === 'market' || route.kind === 'market-news') && !isKnownEdition && !sidecarsChecked));
+  // Changes to the update feed must not cancel a direct request for the morning issue.
+  const waitForUpdate = route.kind === 'update' && (!indexLoaded || !isKnownEdition);
+  const absentUpdate = waitForUpdate && indexLoaded && feedsReady && !standaloneUpdate;
   useEffect(() => {
     if (!editionId || bundle || onlyMorningDesk || missingEditions.has(editionId)) return;
-    if (route.kind === 'update' && (!indexLoaded || !isKnownEdition)) {
-      if (indexLoaded && feedsReady && !standaloneUpdate) {
+    if (waitForUpdate) {
+      if (absentUpdate) {
         setMissingEditions(previous => new Set(previous).add(editionId));
       }
       return;
@@ -1282,7 +1285,7 @@ export function App() {
         setMissingEditions((previous) => new Set(previous).add(editionId));
       });
     return () => controller.abort();
-  }, [editionId, bundle, missingEditions, onlyMorningDesk, route.kind, indexLoaded, isKnownEdition, feedsReady, standaloneUpdate]);
+  }, [editionId, bundle, missingEditions, onlyMorningDesk, waitForUpdate, absentUpdate]);
 
   // Load intraday updates for current edition
   useEffect(() => {
