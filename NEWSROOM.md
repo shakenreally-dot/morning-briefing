@@ -123,6 +123,24 @@ python3 scripts/newsroom_updates.py --date "$day" --review "$dir/updates/review.
 
 板块异动只交候选，不改当天股市。次日会自动读取前一天的财经增量。其他可复核候选按原发北京时间自然日分档，私有输入含 date 与 items 数组。每项只填公开的 title、url、publishedAt（带时区）、kind（sector 或 finance）。用 `python3 scripts/workbench_run.py candidates --input 文件` 核对，再加 `--apply` 合入 `data/workbench-candidates/日期.json`。这是公开仓库，仅存公开标题和直达地址，不传私有信息、独家材料或网页参数。
 
+## 分项交付
+
+在小噜云端应用本次已审结果后、生成站点归档前，运行对应命令。每一行都单独检查并交付。午、晚班先执行精选这一行，财经或候选可以随后独立提交。当天没有其他候选时无需生成候选文件。
+
+| 已核内容 | 交付命令 |
+| --- | --- |
+| 任一班的精选 | `python3 scripts/shift_delivery.py selected` |
+| 股市与晨会 | `python3 scripts/shift_delivery.py market` |
+| 晨报 | `python3 scripts/shift_delivery.py daily` |
+| 午班或晚班财经 | `python3 scripts/shift_delivery.py 1500` 或 `python3 scripts/shift_delivery.py 2100` |
+| 次日候选 | `python3 scripts/shift_delivery.py candidates --date 原发日期` |
+
+使用最新 main 的干净独立副本。默认对比尚未提交时的 HEAD。如果云端没有 .git，开工时留一份同一版本的干净主线副本，每行附加 `--original 干净副本路径`。日期以北京时间为准，跨日补交明确加 `--date YYYY-MM-DD`。已发生的变更才会生成独立的 `logs/delivery/批次/upload/` 目录，保留仓库相对路径。旁边的 receipt.json 仅供本地核对，列出建议分支名、分目录上传列表、字节数、文件摘要和需撤下的旧详情。没有变化时不建空 PR。清单只校验指定产品与部分字段，仍须逐个审查公开性、授权、正文、来源和图片。不得上传整个批次或 logs。
+
+1. 按清单在最新主线建 `newsroom/YYYY-MM-DD/分项-批号` 数据分支。只用已有且核实仅授权目标仓库的 GitHub 连接。若程序化写入可用，将 upload 内的文件按相对路径一次建树、提交并开 PR，核对清单内的删除。不得索取或移动本机凭据。连接不可用时，用已授权云端 GitHub 网页在同一数据分支按目录多选上传，并逐项核对需撤下的文件。网页也不可写时保留交付目录，报告未发布。
+2. 检查 PR 实际文件与清单一致。目标分支为 main，数据 PR 运行只读检查 Review newsroom data。它复核合并后的公开文件、既有刊期和其他栏目，禁止混入代码与私有文件。检查未运行、跳过或失败均不视为成功。合并前确认 PR 头未换、主线无冲突。若主线前进且同一文件变化，在最新副本按稿件编号重新合并、复核并重做清单；禁止整份覆盖。独立纠错需要另作复核并说明原因。
+3. 沿用现有的合并权限和下方发布验收。工作流不写仓库，不代替审稿，不增加任何定时器。禁止把“生成清单”“成功上传”或“PR 通过”当作正式站已更新。
+
 ## 发布验收
 
 只提交当前任务的有效数据、必要的阅读稿、候选公开指针及可刊媒体。上传前排除私有批次、日志、截图中的个人资料、凭据、数据库和编译目录。核对差异，保留其他任务的修改，禁止强推或覆盖已刊内容。下列检查通过后提交数据分支，按最新主线顺序合并。GitHub Pages 从主线完成归档构建，部署后核对版本和桌面、手机入口。详见[发布流程](.github/actions/publish-pages/action.yml)。

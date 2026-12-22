@@ -1,0 +1,29 @@
+name: Review newsroom data
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'newsroom/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require unchanged validation code before loading it
+        run: |
+          git diff --exit-code --no-renames --name-only HEAD^1 HEAD -- . \
+            ':(exclude)public/data/**' ':(exclude)public/media/news/**' ':(exclude)data/workbench-candidates/**'
+      - name: Verify the files in the proposed merge against the base
+        env:
+          DATA_BRANCH: ${{ github.head_ref }}
+        run: python3 scripts/shift_delivery.py --pr "$DATA_BRANCH"
