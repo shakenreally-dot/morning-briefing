@@ -211,7 +211,7 @@ class IntradayPacketTests(TestCase):
     def test_changed_context_and_pending_review_never_save_a_partial_cloud_batch(self):
         votes = {self.rows[i]['url']:self.vote for i in range(6)}
         votes[self.rows[-1]['url']] = {}
-        with self.assertRaisesRegex(ValueError,'两轮'):
+        with self.assertRaisesRegex(ValueError,'两轮.*缺少初审或复核记录'):
             self.recheck(votes)
         self.assertFalse(self.seen.exists() or self.today.exists())
         data = json.loads(self.issue.read_bytes())

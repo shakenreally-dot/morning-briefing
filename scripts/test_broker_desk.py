@@ -266,6 +266,33 @@ class DeskTests(unittest.TestCase):
         self.assertEqual([r["name"] for r in rows], list(b.BROKERS))
         self.assertTrue(all(r["status"] == "pending" for r in rows))
 
+    def test_yicai_homepage_embedded_cards_only_supply_leads(self):
+        card = dict(NewsTitle="券商晨会观点速递", NewsID=1234567, CreateDate="2026-12-15T08:25:56",
+                    NewsNotes=YT, url="/news/1234567.html")
+        def links(html):
+            return b.discovery_matches(b.YICAI, DAY, page=(b.YICAI, html))
+        def listing(cards):
+            return "<script>var latestList = " + json.dumps(cards) + "; var JGQ = [];</script>"
+        for bad in [dict(CreateDate="2026-12-14T08:25:56"), dict(CreateDate=None),
+                    dict(NewsTitle="其他新闻"), dict(NewsID="../123", url=""), dict(url="/news/987.html")]:
+            self.assertEqual(links(listing([dict(card, **bad)])), [])
+        anchor = '<a href="/brief/321.html">券商晨会观点速递</a>'
+        self.assertEqual(links("<script>var latestList = [bad]</script>" + anchor),
+                         [b.YICAI + "brief/321.html"])
+        home = listing([card, dict(card, url="")])
+        self.assertEqual(links(home + anchor), [NEWS, b.YICAI + "brief/321.html"])
+        self.assertEqual(links(listing([dict(card, url="")])), [NEWS])
+        for article in [home, YT.replace("08:29:35", ""), YT.replace("08:29:35", "09:01:00"),
+                        YT.replace("multi-text", "summary"), YT.replace(WHY, "登录后阅读"), YT]:
+            def reader(url):
+                return url, {b.YICAI: home, NEWS: article}.get(url, "")
+            rows = b.discover(DAY, NOW, [], {"华泰证券"}, reader=reader)
+            self.assertEqual([r.broker for r in rows], ["华泰证券"] if article == YT else [])
+            if rows:
+                self.assertEqual(rows[0].published.isoformat(), "2026-12-15T08:29:35+08:00")
+                self.assertIn(WHY, rows[0].evidence)
+                self.assertNotIn("其他机构", rows[0].evidence)
+
     def test_yicai_brief_requires_visible_matching_byline_and_numbered_body(self):
         news = NEWS.replace('/news/','/brief/')
         brief = ('<h1>2026/12/15</h1><div>广告</div><p><span>08:29</span>【券商晨会观点速递】'
