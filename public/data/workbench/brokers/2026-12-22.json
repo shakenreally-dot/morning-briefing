@@ -1,11 +1,25 @@
 {
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22T10:46:02+08:00",
+  "updatedAt": "2026-12-22T10:56:32+08:00",
   "brokers": [
     {
       "name": "中信证券",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "美国核心通胀",
+      "judgment": "据智通财经转述，中信证券预计美联储将在2027年1月再加息25个基点。",
+      "reason": "美国核心通胀回落缓慢，涨价范围较广。中信证券估算，核心通胀中枢还需下降约0.5个百分点，才能与2%的目标相符。",
+      "publishedAt": "2026-12-22T08:36+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1541000.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | 算力存储需求强劲 A股主线回归海外映射",
+      "sourceSection": "美核心通胀中枢需再降约0.5ppts，预计2027年1月再加息25bps",
+      "judgmentLocator": "其预计美联储2027年1月再加息25bps",
+      "reasonLocator": "核心通胀中枢需再降约0.5ppts才匹配2%目标",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "油价回落但海外流动性未有效放松，主因美国核心通胀粘性且扩散范围较广：核心通胀中枢需再降约0.5ppts才匹配2%目标；油价冲击与AI链涨价合计贡献核心PCE约0.6~0.7ppts，2027年影响料减弱，关税增量贡献或不足0.2ppts。租金通胀偏企稳，服务通胀更多源于非劳动力成本上涨的间接传导。其预计美联储2027年1月再加息25bps，十年美债收益率近期区间震荡、明年有望小幅下行。"
+      ],
       "wechatAccount": "中信证券研究",
       "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
     },
@@ -96,8 +110,22 @@
     },
     {
       "name": "国泰海通",
-      "status": "pending",
-      "pendingReason": "暂缺当日可核验晨会材料",
+      "status": "verified",
+      "theme": "数据中心DRAM需求",
+      "judgment": "据智通财经转述，国泰海通认为算力与存储行业景气度较高，美光已上调今后两年的数据中心DRAM需求预期。",
+      "reason": "美光27年的HBM已全部售罄，NAND价格环比上涨超过20%，带动相关收入增长18%。",
+      "publishedAt": "2026-12-22T08:36+08:00",
+      "sourceName": "智通财经",
+      "sourceUrl": "https://www.zhitongcaijing.com/content/detail/1541000.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华 | 算力存储需求强劲 A股主线回归海外映射",
+      "sourceSection": "Skydive落地、美光上调数据中心DRAM需求，算力与存储景气强劲",
+      "judgmentLocator": "算力与存储景气强劲",
+      "reasonLocator": "27年HBM已全部售罄，NAND价格环比涨逾20%带动收入增18%",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "12月15日OpenAI在Mac版ChatGPT推出语音操控Skydive，将音视频理解用于实时电脑操作，默认及最快模式的点击响应速度分别为原有功能的17倍和26倍；OSWorld 2.1测试中成功率基本不变，单项任务耗时由11分钟缩至约2分钟。美光FY27Q1收入636.1亿美元、同比增366%，Non-GAAP毛利率87%；上调27及28年数据中心DRAM需求预期，27年HBM已全部售罄，NAND价格环比涨逾20%带动收入增18%，但成本上升下预计FY27后三季度毛利率维持87%左右。"
+      ],
       "wechatAccount": "国泰海通证券研究"
     }
   ]
