@@ -81,9 +81,9 @@ function executable() {
 }
 
 export async function collectVisible(page, manifest, result) {
-  const prefix = manifest.events.slice(0, 20);
+  const prefix = manifest.events.slice(0, Math.min(20, manifest.timelineVerifiedCount ?? manifest.events.length));
   const cutoff = Date.parse(manifest.checkedAt) - 7 * 86400000;
-  if (prefix.length !== 20 || !Number.isFinite(cutoff)) throw new Error('预览首屏或时间不完整');
+  if (!prefix.length || !Number.isFinite(cutoff)) throw new Error('预览首屏或时间不完整');
 
   let stop;
   const failure = new Promise((_, reject) => { stop = reject; });
@@ -145,7 +145,9 @@ async function main() {
     await collectVisible(page, manifest, result);
   } catch (error) {
     console.error(error.message);
-    process.exitCode = !result.blocked && result.events.length > manifest.events.length ? 2 : 1;
+    // A carried tail from a previous batch is not evidence of this batch's coverage.
+    const verified = manifest.timelineVerifiedCount ?? manifest.events.length;
+    process.exitCode = !result.blocked && result.events.length > verified ? 2 : 1;
   } finally {
     await browser?.close();
   }

@@ -21,7 +21,10 @@ LEAD_HOSTS = {'cls.cn', 'sina.com.cn', 'zhitongcaijing.com', 'stcn.com', 'yicai.
               'stats.gov.cn', 'csrc.gov.cn', 'gov.cn', 'bbc.com', 'npr.org', 'ft.com', 'ecb.europa.eu'}
 
 
-def plan(slot, now, replay=False):
+def plan(slot, now, replay=False, *, first_page=False):
+    if first_page and (replay or slot not in ('selected','1500','2100')):
+        raise ValueError('仅实时精选及午晚班支持只核首页时间轴')
+    selection = ('selected_sync.py','--first-page') if first_page else ('selected_sync.py',)
     if now.tzinfo is None:
         raise ValueError('缺少时区')
     local = now.astimezone(BEIJING)
@@ -38,11 +41,11 @@ def plan(slot, now, replay=False):
     commands = {
         'market': [('broker_desk.py','collect'), ('market_shift.py','collect')],
         'daily': [('cloud_desk.py','daily','--cutoff',when)],
-        'selected': [('selected_sync.py',)],
+        'selected': [selection],
     }.get(slot)
     if commands is None:
         # No retroactive AIHOT snapshots. The rehearsal only exports dated source material.
-        commands = ([] if replay else [('selected_sync.py',)]) + [
+        commands = ([] if replay else [selection]) + [
             ('intraday.py','--finance','--as-of',when,'--export-review',path)]
     return at, commands
 
@@ -97,20 +100,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('slot', choices=[*CLOCKS,'candidates'])
     parser.add_argument('--replay', action='store_true')
+    parser.add_argument('--first-page', action='store_true',help='已知分页受限时仅核首页时间轴和独立榜页')
     parser.add_argument('--input', type=Path)
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--plan', action='store_true')
     args = parser.parse_args()
     now = datetime.now(BEIJING)
     if args.slot == 'candidates':
-        if not args.input or args.plan or args.replay:
+        if not args.input or args.plan or args.replay or args.first_page:
             parser.error('使用 candidates --input 文件 [--apply]')
         out = merge_leads(json.loads(args.input.read_bytes()),now,ROOT/'data/workbench-candidates',args.apply)
         print(out['date'],len(out['items']),'已保存' if args.apply else '仅预检')
         return 0
     if args.input or args.apply:
         parser.error('班次入口只采集，审稿和写入使用分项命令')
-    at, cmds = plan(args.slot,now,args.replay)
+    at, cmds = plan(args.slot,now,args.replay,first_page=args.first_page)
     print(json.dumps(dict(slot=args.slot,cutoff=at.isoformat(),commands=cmds,replay=args.replay),
                      ensure_ascii=False),flush=True)
     if args.plan:

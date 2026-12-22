@@ -282,6 +282,14 @@ async function verifySelection(page,metrics) {
   const chart = '.wb-hot-item[data-selected-id]';
   const stream = '.wb-folio-card[data-selected-id]';
   await page.locator(chart).first().waitFor();
+  const hotStamp = page.locator('.wb-hot-title-wrap time');
+  const feedStamp = page.locator('.wb-news-flow .wb-selected-note time');
+  assert.equal(await hotStamp.getAttribute('datetime'),selection.hotCheckedAt ?? selection.checkedAt);
+  assert.equal(await feedStamp.getAttribute('datetime'),selection.timelineCheckedAt ?? selection.checkedAt);
+  if (!selection.timelineComplete && selection.timelineVerifiedCount > 0) {
+    const status = await page.locator('.wb-news-flow .wb-selected-note').innerText();
+    assert.ok(status.includes('已核对前 '+selection.timelineVerifiedCount+' 条'),'时间轴核对范围未显示');
+  }
   const hot = selection.hotEvents;
   assert.equal(await page.locator(chart).count(),Math.min(5,hot.length));
   if (hot.length>5) await page.locator('.wb-hot-toggle').click();

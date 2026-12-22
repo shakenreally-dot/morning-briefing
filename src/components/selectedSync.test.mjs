@@ -22,13 +22,42 @@ test('AIHOT source order, title links, pending details and mixed finance updates
         hasReaderFile:false,sourceUrl:'https://aihot.news/items/c'}]};
     assert.equal(validSelection(manifest),true);
     assert.equal(validSelection({...manifest,hotEvents:[{...hot,sourceUrl:'https://other.example/'}]}),false);
-    const data = mergeSelection(manifest,{events:[{id:'briefing-article-f',title:'财经',origin:'briefing',
+    const archive = {events:[{id:'briefing-article-f',title:'财经',origin:'briefing',
       intraday:true,format:'article',fullTextStatus:'complete',hasReaderFile:true,
-      timelineAt:'2026-12-22T01:30:00Z',canonical:{kind:'update',date:'2026-12-22',id:'f'}}]});
-    const html = renderToStaticMarkup(createElement(WorkbenchHome,{data,filters:{category:'',query:'',collapsedDays:[]},
+      timelineAt:'2026-12-22T01:30:00Z',canonical:{kind:'update',date:'2026-12-22',id:'f'}}]};
+    const render = selection => renderToStaticMarkup(createElement(WorkbenchHome,{
+      data:mergeSelection(selection,archive), filters:{category:'',query:'',collapsedDays:[]},
       savedFeatureIds:new Set(), onToggleSaveFeature:()=>{}}));
+    const html = render(manifest);
     assert.match(html,/#event\/aihot-b.*热点.*312 热度.*https:\/\/aihot.news\/story\/d.*详情待补/);
     assert.match(html,/厂商.*模型.*收藏.*#feature\/aihot-item-a.*模型，发布！.*完整导语.*财经.*https:\/\/aihot.news\/items\/c.*详情待补/);
     assert.doesNotMatch(html,/仅显示收录时间|#feature\/aihot-item-c|#event\/aihot-d/);
+    assert.match(html,/热榜同步于北京时间 2026-12-22 10:00/);
+    assert.match(html,/精选时间轴 12\/22 10:00 同步/);
+
+    const newer = '2026-12-22T03:00:00Z';
+    const hotOnly = {...manifest,checkedAt:newer,hotCheckedAt:newer,timelineCheckedAt:at,
+      timelineComplete:false,timelineVerifiedCount:1};
+    assert.equal(validSelection(hotOnly),true);
+    const hotOnlyHtml = render(hotOnly);
+    assert.match(hotOnlyHtml,/热榜同步于北京时间 2026-12-22 11:00/);
+    assert.match(hotOnlyHtml,/精选时间轴 12\/22 10:00 同步/);
+    assert.match(hotOnlyHtml,/已核对前 1 条，较早内容待核对/);
+    assert.match(hotOnlyHtml,/待补单篇/);
+
+    const timelineOnly = {...manifest,checkedAt:newer,hotCheckedAt:at,timelineCheckedAt:newer,timelineVerifiedCount:2};
+    assert.equal(validSelection(timelineOnly),true);
+    const timelineOnlyHtml = render(timelineOnly);
+    assert.match(timelineOnlyHtml,/热榜同步于北京时间 2026-12-22 10:00/);
+    assert.match(timelineOnlyHtml,/精选时间轴 12\/22 11:00 同步/);
+    assert.doesNotMatch(timelineOnlyHtml,/较早内容待核对/);
+
+    const legacyPartial = render({...manifest,timelineComplete:false});
+    assert.match(legacyPartial,/时间轴未能完整载入，较早内容待核对/);
+    assert.doesNotMatch(legacyPartial,/已核对前/);
+    for (const bad of [{hotCheckedAt:'不明时间'}, {timelineCheckedAt:'2026-12-22'},
+      {timelineVerifiedCount:-1}, {timelineVerifiedCount:3}, {timelineVerifiedCount:1.5}]) {
+      assert.equal(validSelection({...hotOnly,...bad}),false);
+    }
   } finally { await server.close(); }
 });

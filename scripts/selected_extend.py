@@ -7,21 +7,30 @@ import json
 import subprocess
 
 from selected_sync import (AIHOT, KEY, PREVIEW, ROOT, OUT, Fetch, activate_holds, atomic_json, digest,
-                           held_source, identity, moment, plain, publish, reader)
+                           append_tail, held_source, identity, moment, plain, probe, publish, reader, valid_packet)
 
 
 VISIBLE = ROOT/'logs/selected-visible.json'
 TIMEOUTS = {'HTTP 522','TimeoutError','URLError: TimeoutError','socket.timeout'}
 
 
-def eligible(manifest, state, now):
+def eligible(manifest, state, now, observation=None):
+    if observation is not None and (observation.get('firstPageOnly') or observation.get('status')!='partial'
+                                    or not observation.get('failedRoute')):
+        return False
     start = moment(manifest.get('checkedAt'))
     if (not start or held_source(AIHOT) or manifest.get('timelineComplete') is not False
             or not timedelta() <= now-start <= timedelta(minutes=30)
-            or state.get('pauseUntil',0)>now.timestamp()):
+            or state.get('pauseUntil',0)>now.timestamp()
+            or state.get('entries',{}).get('/',{}).get('restricted')):
         return False
+    if observation:
+        failed = state.get('entries',{}).get(observation['failedRoute'],{})
+        if failed.get('lastError') not in TIMEOUTS or not failed.get('failures'):
+            return False
     pages = [record for route,record in state.get('entries',{}).items()
-             if route.startswith('/api/site/timeline?cursor=') and record.get('checkAfter',0)>=start.timestamp()]
+             if route.startswith('/api/site/timeline?cursor=') and
+             (record.get('restricted') or record.get('checkAfter',0)>=start.timestamp())]
     return (bool(pages) and any(r.get('lastError') in TIMEOUTS for r in pages)
             and not any(r.get('restricted') or r.get('gone') or
                         r.get('failures') and r.get('lastError') not in TIMEOUTS for r in pages))
@@ -30,6 +39,8 @@ def eligible(manifest, state, now):
 def extend(snapshot, proof, now, fetch):
     src = snapshot['manifest']
     old = src['events']
+    info = snapshot.get('diagnostics',{}).get('timeline',{})
+    verified = src.get('timelineVerifiedCount',len(old))
     start = moment(src['checkedAt'])
     at = moment(proof.get('checkedAt'))
     rows = proof.get('events')
@@ -37,7 +48,9 @@ def extend(snapshot, proof, now, fetch):
             or proof.get('previewAt')!=src['checkedAt'] or proof.get('sourceUrl')!=AIHOT+'/'
             or proof.get('blocked') is not False or held_source(AIHOT) or src['timelineComplete']
             or type(proof.get('endReached')) is not bool or not isinstance(rows,list)
-            or not old or not len(old)<=len(rows)<=2000):
+            or info.get('firstPageOnly') or info.get('status','partial') != 'partial'
+            or type(verified) is not int or not 0 < verified <= len(old)
+            or not verified<=len(rows)<=2000):
         raise ValueError('浏览器证据与本班、已有条数或访问状态不符')
     # Validate the entire observation before contacting any new detail URL.
     seen, cards, last = set(),[],at
@@ -50,7 +63,7 @@ def extend(snapshot, proof, now, fetch):
             raise ValueError('浏览器卡片标识、时间、次序或来源异常')
         seen.add(key)
         last = stamp
-        if i<len(old):
+        if i<verified:
             card = old[i]
             if (row['id']!=card['id'] or moment(card['timelineAt'])!=stamp
                     or plain(card['sourceName'])!=name or
@@ -63,13 +76,20 @@ def extend(snapshot, proof, now, fetch):
                               category='精选',sourceName=name,sourceUrl=AIHOT+'/items/'+key,
                               feedOrder=i,hasReaderFile=False))
     details = dict(snapshot['details'])
-    for card in cards[len(old):]:
+    tail = {card['id']:card for card in old[verified:]}
+    for card in cards[verified:]:
         folder,key = identity(card)
-        try:
-            data = fetch('/'+folder+'/'+key,lambda raw:reader(raw,folder,key),required=False)
-        except (ValueError,TypeError,KeyError,AttributeError,IndexError):
-            data = None
-        if data:
+        route = '/'+folder+'/'+key
+        data = probe(fetch,route,lambda raw:reader(raw,folder,key),required=False)
+        prior = tail.get(card['id'])
+        if (prior and prior.get('sourceName')==card['sourceName'] and prior.get('summary')==card['summary']
+                and (not card['title'] or prior['title']==card['title'])):
+            card['category'] = prior.get('category','精选')
+            if (data is None and prior.get('hasReaderFile') and
+                    getattr(fetch,'revoked',lambda _:False)(route) is not True
+                    and valid_packet(prior,details.get(card['id']))):
+                card.update(title=prior['title'],hasReaderFile=True,readerSourceVersion=prior['readerSourceVersion'])
+        if isinstance(data,dict) and isinstance(data.get('aihotPage'),dict) and plain(data['aihotPage'].get('title')):
             if not card['title']:
                 card['title'] = plain(data['aihotPage']['title'])
             packet = dict(id=card['id'],**data)
@@ -80,7 +100,22 @@ def extend(snapshot, proof, now, fetch):
             # A short post may display only its original text, with no heading.
             card['title'],card['summary'] = card['summary'],''
     complete = proof['endReached'] or last<start-timedelta(days=7)
-    return dict(manifest=dict(src,events=cards,timelineComplete=complete),details=details)
+    count = len(cards)
+    if not complete:
+        append_tail(cards,old[verified:],start-timedelta(days=7))
+    active = {c['id'] for c in cards+src.get('hotEvents',[]) if c.get('hasReaderFile')}
+    manifest = dict(src,events=cards,timelineComplete=complete,timelineVerifiedCount=count)
+    if count > verified or complete:
+        manifest['timelineCheckedAt'] = src['checkedAt']
+    timeline = dict(info,status='complete' if complete else 'partial',verifiedCount=count,
+                    retainedCount=len(cards)-count,visibleAt=proof['checkedAt'])
+    if 'addedCount' in info:
+        timeline['addedCount'] += sum(c['id'] not in tail for c in cards[verified:count])
+    if complete:
+        timeline.pop('reason',None)
+        timeline.pop('failedRoute',None)
+    return dict(manifest=manifest,details={k:v for k,v in details.items() if k in active},
+                diagnostics=dict(snapshot.get('diagnostics',{}),timeline=timeline))
 
 
 def main():
@@ -91,7 +126,7 @@ def main():
     now = datetime.now(timezone.utc)
     packet = json.loads(PREVIEW.read_bytes())
     fetch = Fetch(now)
-    if not eligible(packet['manifest'],fetch.cache.state,now):
+    if not eligible(packet['manifest'],fetch.cache.state,now,packet.get('diagnostics',{}).get('timeline')):
         raise ValueError('仅可在本批官网分页超时且未受限时补核，保留已有预览')
     if not args.from_visible:
         result = subprocess.run(['node','scripts/selected_visible.mjs'],cwd=ROOT,timeout=160)
@@ -106,7 +141,7 @@ def main():
         atomic_json(PREVIEW,extra,mode=0o600,compact=True)
         print(json.dumps(receipt,ensure_ascii=False))
     finally:
-        fetch.cache.save()
+        fetch.save()
 
 
 if __name__=='__main__':

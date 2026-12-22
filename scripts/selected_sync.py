@@ -5,6 +5,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+from http.client import IncompleteRead
 import json
 import re
 from urllib.parse import quote
@@ -27,9 +28,37 @@ CATEGORIES = {'ai-models':'模型', 'ai-products':'产品', 'industry':'产业',
               'paper':'论文', 'opinion':'观点', 'tip':'教程'}
 
 
+BAD_DATA = (ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError)
+WINDOW = timedelta(minutes=30)
+HTTP_STATE = ROOT/'logs/selected-http-v2.json'
+
+
+def probe(fetch, route, decode, *, required=True):
+    """Only transport/format failures are local. An access stop must propagate."""
+    if held_source(AIHOT + route):
+        raise PermissionError('AIHOT 已停采')
+    try:
+        return fetch(route, decode) if required else fetch(route, decode, required=False)
+    except PermissionError:
+        raise
+    except HTTPError as exc:
+        if exc.code in (401,403,451) and route != '/' and not (exc.headers or {}).get('Retry-After'):
+            return None if required else {}
+        if exc.code in (401,403,406,429,451,503,566,567) or (exc.headers or {}).get('Retry-After'):
+            raise PermissionError('AIHOT 暂停访问') from exc
+        if exc.code in (404,410):
+            return None if required else {}  # No fallback to a withdrawn detail.
+    except BAD_DATA + (OSError, EOFError, IncompleteRead):
+        pass
+    return None
+
+
 def homepage(raw):
     data = published_route_data(raw, 'routes/home', 'data')
-    data['heat'] = homepage_marks(raw)['heat']
+    try:
+        data['heat'] = homepage_marks(raw)['heat']
+    except BAD_DATA:
+        data['heat'] = {}  # The grouped timeline and visible story IDs still stand.
     return data
 
 
@@ -37,7 +66,8 @@ def chart(rows, heat):
     result = []
     for rank, row in enumerate(rows, 1):
         key = row['storyPublicId']
-        if (not KEY.fullmatch(key) or not plain(row['title']) or row['rank'] != rank
+        if (not KEY.fullmatch(key) or not plain(row['title']) or type(row['rank']) is not int
+                or row['rank'] != rank
                 or type(heat.get(key)) is not int or heat[key] < 0):
             raise ValueError('榜单缺少标题、名次或热度')
         result.append(dict(id='aihot-'+key, title=row['title'], origin='aihot', format='event',
@@ -54,17 +84,58 @@ def full_chart(raw):
     return chart(rows, chart_heat(raw))
 
 
-def ranking(fetch, home):
-    visible = chart(home['hot'], home['heat'])
-    if len(visible) >= 10:
-        return visible
+def validate_chart(rows):
+    if not isinstance(rows, list) or len(rows) != 10:
+        raise ValueError('完整榜不足或超过十条')
+    ids = set()
+    score = None
+    for rank, row in enumerate(rows, 1):
+        if (row['format'] != 'event' or row['origin'] != 'aihot' or row['id'] in ids
+                or not plain(row['title']) or type(row['hotRank']) is not int
+                or row['hotRank'] != rank or type(row['heat']) is not int or row['heat'] < 0
+                or score is not None and row['heat'] > score):
+            raise ValueError('完整榜标识、名次或热度无效')
+        identity(row)
+        ids.add(row['id'])
+        score = row['heat']
+
+
+def ranking(fetch, home, previous=(), *, report=None):
+    """Compare identity and rank only. Every field of a full chart comes from /hot."""
+    info = report if report is not None else {}
+    rows = probe(fetch, '/hot', full_chart)
+    visible = home.get('hot') or []
     try:
-        rows = fetch('/hot', full_chart)
-        if rows and rows[:len(visible)] == visible:
-            return rows
-    except (KeyError, ValueError, TypeError, AttributeError):
-        pass  # Never combine mismatching editions of the two lists.
-    return visible
+        validate_chart(rows)
+    except BAD_DATA:
+        reason = '完整榜不可用或未核齐十条'
+        if not previous:
+            try:
+                prefix = chart(visible, home['heat'])
+                if len(prefix) in (5, 10):
+                    info.update(status='home', reason=reason)
+                    return prefix
+            except BAD_DATA:
+                pass
+    else:
+        try:
+            matches = all(type(r['rank']) is int and r['rank'] == i+1
+                          and rows[i]['id'] == 'aihot-'+r['storyPublicId']
+                          for i,r in enumerate(visible))
+        except BAD_DATA:
+            matches = False
+        if matches:
+            heat = home.get('heat')
+            differences = []
+            for row in rows[:len(visible)]:
+                value = heat.get(row['id'].removeprefix('aihot-')) if isinstance(heat,dict) else None
+                if type(value) is int and value != row['heat']:
+                    differences.append(dict(rank=row['hotRank'], home=value, full=row['heat']))
+            info.update(status='full', compared=len(visible), heatDifferences=differences)
+            return [row.copy() for row in rows]
+        reason = '首页与完整榜事件编号或名次冲突'
+    info.update(status='retained' if previous else 'missing', reason=reason)
+    return [row.copy() for row in previous]
 
 
 def article(card):
@@ -80,42 +151,72 @@ def article(card):
                 category=CATEGORIES.get(row['category'], row['category']), upstreamCategory=row['category'])
 
 
-def timeline(fetch, home, now, previous):
-    """Use the site's grouped cards and cursor. The flat items API has a different order."""
+def append_tail(rows, previous, cutoff):
+    """Retain only older, in-window cards, never a missing ID inside the observed span."""
+    seen = {r['id'] for r in rows}
+    last = moment(rows[-1]['timelineAt'])
+    for prior in previous:
+        at = moment(prior['timelineAt'])
+        if prior['id'] not in seen and cutoff <= at <= last:
+            rows.append(dict(prior, feedOrder=len(rows)))
+            seen.add(prior['id'])
+            last = at
+
+
+def timeline(fetch, home, now, previous, *, report=None, first_page=False):
+    """Validate one grouped page at a time. Only a real end or the cutoff closes the window."""
+    info = report if report is not None else {}
     cutoff = now - timedelta(days=7)
     seen, cursors, rows = set(), set(), []
-    page = home
-    complete = False
-    while page:
-        cards = page['cards']
-        if not isinstance(cards, list) or (not cards and page.get('nextCursor')):
-            raise ValueError('精选分页损坏')
-        for card in cards:
-            row = article(card)
-            if moment(row['timelineAt']) < cutoff:
-                complete = True
-                break
-            if row['id'] not in seen:
-                rows.append(row)
+    page, last, complete = home, now, False
+    while True:
+        try:
+            cards, cursor = page['cards'], page['nextCursor']
+            if (not isinstance(cards,list) or not cards or page.get('error')
+                    or cursor is not None and (not isinstance(cursor,str) or not cursor.strip())):
+                raise ValueError('精选分页损坏')
+            batch = []
+            for card in cards:
+                row = article(card)
+                at = moment(row['timelineAt'])
+                if at > last or row['id'] in seen:
+                    raise ValueError('精选重复或时间倒序异常')
+                if at < cutoff:
+                    complete = True
+                    break
+                last = at
                 seen.add(row['id'])
-        cursor = page['nextCursor']
-        if complete or not cursor:
+                batch.append(dict(row, feedOrder=len(rows)+len(batch)))
+            rows.extend(batch)
+        except BAD_DATA:
+            info['reason'] = '精选首页不可用或损坏' if not rows else '后续分页不可用或损坏'
+            break
+        if complete or cursor is None:
             complete = True
             break
+        if first_page:
+            info['reason'] = '仅核对首页，未请求后续分页'
+            break
         if cursor in cursors or len(cursors) >= 100:
-            raise ValueError('精选游标循环或分页过长')
+            info['reason'] = '精选游标循环或分页过长'
+            break
         cursors.add(cursor)
-        page = fetch('/api/site/timeline?cursor='+quote(cursor,safe=''), json.loads)
+        route = '/api/site/timeline?cursor='+quote(cursor,safe='')
+        page = probe(fetch, route, json.loads)
+        if page is None:
+            if isinstance(fetch,Fetch) and fetch.revoked(route):
+                info['reason'] = '分页受限或已撤下，停止补页'
+            else:
+                info.update(reason='后续分页不可用', failedRoute=route)
+            break
+    info.update(verifiedCount=len(rows))
     if not rows:
-        raise ValueError('未读取到精选卡片')
+        info.update(status='retained' if previous else 'missing')
+        info.setdefault('reason','本轮未核到窗口内的卡片')
+        return [row.copy() for row in previous], False
+    info['status'] = 'complete' if complete else 'partial'
     if not complete:
-        # A timeout may only replace the confirmed prefix. Retain older published cards.
-        last = moment(rows[-1]['timelineAt'])
-        for prior in previous:
-            if prior['id'] not in seen and cutoff <= moment(prior['timelineAt']) <= last:
-                rows.append(prior.copy())
-    for order, row in enumerate(rows):
-        row['feedOrder'] = order
+        append_tail(rows, previous, cutoff)
     return rows, complete
 
 
@@ -149,55 +250,132 @@ def digest(payload):
     return sha256(stable_json(payload)).hexdigest()
 
 
-def collect(fetch, now, output):
+def observed_at(fetch, route, now):
+    if isinstance(fetch, Fetch):
+        when = fetch.cache.entries.get(route,{}).get('verified')
+        if when:
+            return stamp(datetime.fromtimestamp(when,timezone.utc))
+    return stamp(now)
+
+
+def valid_packet(card, packet):
+    folder,key = identity(card)
+    if not isinstance(packet,dict) or packet.get('id') != card['id']:
+        return False
+    fields = {k:v for k,v in packet.items() if k!='readerSourceVersion'}
+    body = packet.get('storyDetail' if folder=='story' else 'aihotPage')
+    return (isinstance(body,dict) and plain(body.get('title'))
+            and (body.get('publicId') == key if folder=='story' else bool(body.get('sections')))
+            and digest(fields) == packet.get('readerSourceVersion') == card.get('readerSourceVersion'))
+
+
+def collect(fetch, now, output, *, first_page=False):
+    if held_source(AIHOT):
+        raise PermissionError('AIHOT 已停采')
     old = read_json(output/'manifest.json', {})
-    home = fetch('/', homepage)
-    if not home:
-        raise ValueError('AIHOT 精选首页暂不可用，保留已刊档案')
-    hot = ranking(fetch, home)
-    rows, complete = timeline(fetch, home, now, old.get('events', []))
+    home = probe(fetch, '/', homepage)
+    if not isinstance(home,dict):
+        home = {}
+    chart_info, feed_info = {}, {}
+    hot = ranking(fetch, home, old.get('hotEvents',[]), report=chart_info)
+    rows, complete = timeline(fetch, home, now, old.get('events', []),
+                              report=feed_info, first_page=first_page)
+    if first_page:
+        feed_info['firstPageOnly'] = True
+    live_hot = chart_info['status'] in ('full','home')
+    verified = feed_info['verifiedCount']
+    if live_hot:
+        chart_info['observedAt'] = observed_at(fetch, '/hot' if chart_info['status']=='full' else '/', now)
+    if verified:
+        feed_info['observedAt'] = observed_at(fetch, '/', now)
+    else:
+        complete = old.get('timelineComplete',False)
     manifest = dict(checkedAt=stamp(now), hotEvents=hot, events=rows, timelineComplete=complete)
+    if verified or 'timelineVerifiedCount' in old:
+        manifest['timelineVerifiedCount'] = verified or old['timelineVerifiedCount']
     prior = {r['id']:r for r in old.get('events',[]) + old.get('hotEvents',[])}
+    fresh = {card['id'] for card in (hot if live_hot else []) + rows[:verified]}
+    feed_info.update(retainedCount=len(rows)-verified,
+                     addedCount=sum(r['id'] not in prior for r in rows[:verified]))
 
     def load(card):
         folder, key = identity(card)
         path = f'/{folder}/{key}'
-        try:
-            data = fetch(path, lambda raw: reader(raw, folder, key), required=False)
-        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
-            data = None
+        data = None
+        if card['id'] in fresh:
+            data = probe(fetch,path,lambda raw: reader(raw,folder,key),required=False)
+        if getattr(fetch,'revoked',lambda _:False)(path) is True:
+            return None, False
+        field = 'storyDetail' if folder=='story' else 'aihotPage'
+        if isinstance(data,dict) and field in data:
+            payload = {'id':card['id'],field:data[field]}
+            version = digest(payload)
+            packet = dict(**payload,readerSourceVersion=version)
+            if valid_packet(dict(card,readerSourceVersion=version),packet):
+                return packet, False
         before = prior.get(card['id'])
-        if (data is None and before and before.get('hasReaderFile') and
-                not getattr(fetch, 'revoked', lambda _:False)(path)
-                and before['title'] == card['title'] and before.get('summary') == card.get('summary')):
+        if (data is None and before and before.get('hasReaderFile')
+                and all(before.get(k)==card.get(k) for k in ('title','summary','reason','sourceName'))):
             cached = read_json(output/(path[1:]+'.json'))
-            if cached and cached.get('readerSourceVersion') == before.get('readerSourceVersion'):
-                return cached
-        if not data:
-            return None
-        payload = dict(id=card['id'], **data)
-        return dict(**payload, readerSourceVersion=digest(payload))
+            if valid_packet(before,cached):
+                return cached, True
+        return None, False
 
-    details = {}
+    details, reused = {}, []
     cards = hot + rows
+    cards.sort(key=lambda c: prior.get(c['id'],{}).get('hasReaderFile') is not False)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for card, packet in zip(cards, pool.map(load,cards)):
+        for card, (packet, cached) in zip(cards, pool.map(load,cards)):
             card['hasReaderFile'] = bool(packet)
             card.pop('readerSourceVersion',None)
             if packet:
                 card['readerSourceVersion'] = packet['readerSourceVersion']
                 details[card['id']] = packet
-    return dict(manifest=manifest, details=details)
+                if cached and card['id'] in fresh:
+                    reused.append(card['id'])
+    for key,field,info in [('hotCheckedAt','hotEvents',chart_info),('timelineCheckedAt','events',feed_info)]:
+        changed = manifest[field] != old.get(field) or (field=='events' and
+                  (complete != old.get('timelineComplete') or
+                   manifest.get('timelineVerifiedCount') != old.get('timelineVerifiedCount',len(rows))))
+        if changed and info.get('observedAt'):
+            manifest[key] = info['observedAt']
+        elif old.get(field):
+            manifest[key] = old.get(key,old['checkedAt'])
+    removed = [c['id'] for c in cards if not c['hasReaderFile'] and prior.get(c['id'],{}).get('hasReaderFile')]
+    return dict(manifest=manifest, details=details,
+                diagnostics=dict(hot=chart_info,timeline=feed_info,readers=dict(reused=reused,removed=removed)))
 
 
 def publish(snapshot, output, now, *, apply):
     manifest, details = snapshot['manifest'], snapshot['details']
     old = read_json(output/'manifest.json', {})
+    diagnostics = snapshot.get('diagnostics',{})
     at = moment(manifest['checkedAt'])
-    if (not at or not timedelta() <= now-at <= timedelta(minutes=30)
+    if (not at or not timedelta() <= now-at <= WINDOW
             or old and at < moment(old['checkedAt']) or held_source(AIHOT)):
         raise ValueError('精选快照过期、倒退或来源暂停')
-    changed = any(manifest[k] != old.get(k) for k in ('hotEvents','events','timelineComplete'))
+    for group in ('hot','timeline'):
+        field = group+'CheckedAt'
+        if field in manifest and (not moment(manifest[field]) or moment(manifest[field])>at):
+            raise ValueError('分项时间无效或晚于快照')
+        observed = diagnostics.get(group,{}).get('observedAt')
+        if observed and (not moment(observed) or not timedelta() <= now-moment(observed) <= WINDOW):
+            raise ValueError('分项采集已过期')
+    count = manifest.get('timelineVerifiedCount',len(manifest['events']))
+    if (type(count) is not int or not 0 <= count <= len(manifest['events'])
+            or manifest['timelineComplete'] and count!=len(manifest['events'])):
+        raise ValueError('时间轴已核数量不符')
+    if old and manifest['hotEvents'] and len(manifest['hotEvents']) < len(old.get('hotEvents',[])):
+        raise ValueError('拒绝用不完整榜单覆盖已核榜单')
+    if not manifest['hotEvents'] or not manifest['events']:
+        return dict(checkedAt=manifest['checkedAt'], changed=False, applied=False,
+                    hot=len(manifest['hotEvents']), selected=len(manifest['events']),
+                    complete=manifest['timelineComplete'], readers=len(details),
+                    pending=[c['sourceUrl'] for c in manifest['hotEvents']+manifest['events']
+                             if not c['hasReaderFile']], diagnostics=diagnostics,
+                    error='无已核榜单或时间轴可用，保留原档')
+    changed = (any(manifest[k] != old.get(k) for k in ('hotEvents','events','timelineComplete'))
+               or count != old.get('timelineVerifiedCount',len(old.get('events',[]))))
     pending, writes, revoked = [], [], []
     for card in manifest['hotEvents'] + manifest['events']:
         folder,key = identity(card)
@@ -208,10 +386,7 @@ def publish(snapshot, output, now, *, apply):
                 revoked.append(dest)
             continue
         packet = details[card['id']]
-        fields = {k:v for k,v in packet.items() if k!='readerSourceVersion'}
-        if (packet['id'] != card['id'] or digest(fields) != packet['readerSourceVersion']
-                or packet['readerSourceVersion'] != card['readerSourceVersion']
-                or not packet.get('storyDetail' if folder=='story' else 'aihotPage')):
+        if not valid_packet(card,packet):
             raise ValueError('精选详情版本不符')
         if read_json(dest) != packet:
             writes.append((dest,packet))
@@ -224,7 +399,8 @@ def publish(snapshot, output, now, *, apply):
             path.unlink(missing_ok=True)
     return dict(checkedAt=manifest['checkedAt'], changed=changed, applied=changed and apply,
                 hot=len(manifest['hotEvents']), selected=len(manifest['events']),
-                complete=manifest['timelineComplete'], readers=len(details), pending=pending)
+                complete=manifest['timelineComplete'], readers=len(details), pending=pending,
+                diagnostics=diagnostics)
 
 
 def get_page(request, *, timeout):
@@ -241,18 +417,48 @@ def get_page(request, *, timeout):
 
 class Fetch:
     def __init__(self, now):
-        self.cache = AihotCache(ROOT/'logs/selected-http-v2.json', now=now, opener=get_page)
+        self.cache = AihotCache(HTTP_STATE, now=now, opener=self.open)
         self.cache.retry_delays = (1,)
+        for route in self.cache.state.get('restrictedRoutes',[]):
+            self.cache.entries[route] = dict(restricted=True)
+
+    def save(self):
+        # Access decisions outlive the general cache's six-hour payload expiry.
+        self.cache.state['restrictedRoutes'] = sorted(
+            route for route,entry in self.cache.entries.items() if entry.get('restricted'))
+        self.cache.save()
+
+    def check(self):
+        if (held_source(AIHOT) or self.cache.entries.get('/',{}).get('restricted')
+                or self.cache.state.get('pauseUntil',0) > self.cache.now):
+            raise PermissionError('AIHOT 已停采或处于限流等待期')
+
+    def open(self, request, *, timeout):
+        self.check()
+        try:
+            return get_page(request,timeout=timeout)
+        except HTTPError as exc:
+            retry = (exc.headers or {}).get('Retry-After')
+            if retry or exc.code == 406:
+                self.cache.state['pauseUntil'] = max(self.cache.state.get('pauseUntil',0),
+                                                     self.cache.now+self.cache._retry_age(retry or ''))
+            raise
 
     def revoked(self, route):
         entry = self.cache.entries.get(route,{})
         return entry.get('gone') or entry.get('restricted')
 
     def __call__(self, route, decode=None, *, required=True):
+        self.check()
+        if self.cache.entries.get(route,{}).get('restricted'):
+            return None
         with exact_sources([AIHOT+route]):
             result = self.cache.fetch(route, decode=decode, required=required,
                 accept='application/json' if decode in (None,json.loads) else 'text/html')
-        if self.cache.entries.get(route,{}).get('failures') or self.revoked(route):
+        self.check()
+        entry = self.cache.entries.get(route,{})
+        if (entry.get('failures') or self.revoked(route)
+                or not 0 <= self.cache.now-entry.get('verified',self.cache.now) <= WINDOW.total_seconds()):
             return None
         return result
 
@@ -260,19 +466,28 @@ class Fetch:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply', action='store_true')
-    parser.add_argument('--from-preview',action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--from-preview',action='store_true')
+    mode.add_argument('--first-page',action='store_true',help='仅核对首页时间轴、独立榜页和相应详情，禁止补页')
     args = parser.parse_args()
     activate_holds()
     now = datetime.now(timezone.utc)
     if args.from_preview:
+        fetch = Fetch(now)
+        fetch.check()
         snapshot = json.loads(PREVIEW.read_bytes())
+        manifest = snapshot['manifest']
+        for card in manifest['hotEvents'] + manifest['events']:
+            folder,key = identity(card)
+            if card['hasReaderFile'] and fetch.revoked(f'/{folder}/{key}'):
+                raise ValueError('预览包含已撤下或受限详情，须重新核对')
     else:
         fetch = Fetch(now)
         try:
-            snapshot = collect(fetch, now, OUT)
+            snapshot = collect(fetch, now, OUT, first_page=args.first_page)
             atomic_json(PREVIEW,snapshot,mode=0o600,compact=True)
         finally:
-            fetch.cache.save()
+            fetch.save()
     receipt = publish(snapshot, OUT, datetime.now(timezone.utc), apply=args.apply)
     print(json.dumps(receipt,ensure_ascii=False))
 

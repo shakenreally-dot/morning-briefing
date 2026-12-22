@@ -140,7 +140,7 @@ function feedTimestampMs(event: WorkbenchFeatureEvent): number {
 function collectCuratedTimeline(data: WorkbenchFeaturesData | null): WorkbenchFeatureEvent[] {
   const sync = data?.sync;
   const selected = new Set(sync?.selected);
-  const recent = sync ? Date.parse(sync.checkedAt) - 48 * 60 * 60 * 1000 : Infinity;
+  const recent = sync ? Date.parse(sync.timelineCheckedAt ?? sync.checkedAt) - 48 * 60 * 60 * 1000 : Infinity;
   const indexed = (data?.events ?? [])
     .filter((event) => {
       if (event.selectedPage) return event.format === 'article';
@@ -254,12 +254,19 @@ export function WorkbenchHome({
   // Official AIHOT hot list (HotTopics displays top 5 official items; all hot items remain searchable)
   const hotEvents = useMemo(() => collectHotRanking(data), [data]);
   const visibleHot = filters.hotExpanded ? hotEvents : hotEvents.slice(0, 5);
-  const checkedAt = data?.sync?.checkedAt;
-  const syncDay = extractBeijingDay(checkedAt);
-  const syncClock = formatBeijingClock(checkedAt);
-  const syncLabel = syncDay && syncClock
-    ? (selectedIndex ? '热榜同步于北京时间 ' : '热榜与精选时间轴同步于北京时间 ') + syncDay + ' ' + syncClock
+  const sync = data?.sync;
+  const hasSelectedManifest = data?.timelineComplete !== undefined;
+  const hotCheckedAt = sync?.hotCheckedAt ?? sync?.checkedAt;
+  const hotDay = extractBeijingDay(hotCheckedAt);
+  const hotClock = formatBeijingClock(hotCheckedAt);
+  const hotLabel = hotDay && hotClock
+    ? (selectedIndex || hasSelectedManifest ? '热榜同步于北京时间 ' : '热榜与精选时间轴同步于北京时间 ') + hotDay + ' ' + hotClock
     : '';
+  const timelineCheckedAt = sync?.timelineCheckedAt ?? (hasSelectedManifest ? sync?.checkedAt : undefined);
+  const timelineDay = extractBeijingDay(timelineCheckedAt);
+  const timelineClock = formatBeijingClock(timelineCheckedAt);
+  const timelinePartial = data?.timelineComplete === false;
+  const timelineVerifiedCount = sync?.timelineVerifiedCount;
 
   // Combined deduplicated pool used when searching so separated hot events are searchable without duplicates.
   const searchablePool = useMemo(() => {
@@ -426,10 +433,10 @@ export function WorkbenchHome({
               <div className="wb-hot-title-wrap">
                 <Flame size={15} className="wb-hot-icon" aria-hidden="true" />
                 <h2 id="wb-hot-heading">当前热点</h2>
-                {syncLabel ? (
-                  <time className="wb-hot-count wb-sync-time" dateTime={checkedAt}
-                    title={syncLabel} aria-label={syncLabel}>
-                    {syncDay.slice(5).replace('-', '/')} {syncClock} 同步
+                {hotLabel ? (
+                  <time className="wb-hot-count wb-sync-time" dateTime={hotCheckedAt}
+                    title={hotLabel} aria-label={hotLabel}>
+                    {hotDay.slice(5).replace('-', '/')} {hotClock} 同步
                   </time>
                 ) : (
                   <span className="wb-hot-count">官方 {hotEvents.length} 项</span>
@@ -487,14 +494,27 @@ export function WorkbenchHome({
           </section>
         )}
 
-        {data?.timelineComplete === false && (
-          <p className="wb-selected-note" role="status">AIHOT 时间轴未能完整载入，较早内容待核对。</p>
-        )}
         {selectedIndex && !filters.category && (
           <SelectedTimeline index={selectedIndex} query={query}
             events={data?.events ?? []} />
         )}
         <section aria-label={selectedIndex ? '本站全文与盘中' : '精选时间轴'} className="wb-news-flow">
+          {((timelineDay && timelineClock) || timelinePartial) && (
+            <p className="wb-selected-note" role={timelinePartial ? 'status' : undefined}>
+              {timelineDay && timelineClock && (
+                <time className="wb-sync-time" dateTime={timelineCheckedAt}
+                  title={`精选时间轴同步于北京时间 ${timelineDay} ${timelineClock}`}>
+                  精选时间轴 {timelineDay.slice(5).replace('-', '/')} {timelineClock} 同步
+                </time>
+              )}
+              {timelinePartial && (
+                <>{timelineDay && timelineClock && ' · '}
+                  {timelineVerifiedCount ? `已核对前 ${timelineVerifiedCount} 条，较早内容待核对`
+                    : '时间轴未能完整载入，较早内容待核对'}
+                </>
+              )}
+            </p>
+          )}
           {loading && !data ? (
             <p role="status" className="wb-feed-status">正在载入精选…</p>
           ) : !data ? (

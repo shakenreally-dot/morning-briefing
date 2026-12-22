@@ -672,11 +672,18 @@ export interface WorkbenchFeatureEvent {
   aliases?: string[];
 }
 
+export interface WorkbenchSelectionStatus {
+  checkedAt: string;
+  hotCheckedAt?: string;
+  timelineCheckedAt?: string;
+  timelineVerifiedCount?: number;
+}
+
 export interface WorkbenchFeaturesData {
   timelineComplete?: boolean;
   updatedAt?: string;
   aihotStatus?: 'available' | 'unavailable';
-  sync?: { checkedAt: string; selected: string[]; ranked: string[]; primary?: Record<string, string> };
+  sync?: WorkbenchSelectionStatus & { selected: string[]; ranked: string[]; primary?: Record<string, string> };
   events: WorkbenchFeatureEvent[];
   hotEvents?: WorkbenchFeatureEvent[];
 }

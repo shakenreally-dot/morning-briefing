@@ -1,14 +1,23 @@
-import type { AihotPage, AihotStoryDetail, WorkbenchEventDetail, WorkbenchFeatureEvent, WorkbenchFeaturesData } from '../types/news';
+import type { AihotPage, AihotStoryDetail, WorkbenchEventDetail, WorkbenchFeatureEvent, WorkbenchFeaturesData, WorkbenchSelectionStatus } from '../types/news';
 import { eventHref, featureHref, readJson, readWorkbenchFeatures } from './reading';
 
 type Card = WorkbenchFeatureEvent;
-type Manifest = { checkedAt: string; events: Card[]; hotEvents: Card[]; timelineComplete: boolean };
+type Manifest = WorkbenchSelectionStatus & { events: Card[]; hotEvents: Card[]; timelineComplete: boolean };
 const root = 'workbench/selected/';
+
+function validTimestamp(value: unknown): boolean {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value));
+}
 
 export function validSelection(value: unknown): value is Manifest {
   const data = value as Manifest;
-  if (!data || !Number.isFinite(Date.parse(data.checkedAt)) || typeof data.timelineComplete !== 'boolean' ||
+  if (!data || !validTimestamp(data.checkedAt) || typeof data.timelineComplete !== 'boolean' ||
       !Array.isArray(data.events) || !Array.isArray(data.hotEvents) || !data.events.length || !data.hotEvents.length) return false;
+  if ([data.hotCheckedAt, data.timelineCheckedAt].some(at => at !== undefined &&
+      (!validTimestamp(at) || !/T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:\d{2})$/.test(at)))) return false;
+  const verifiedCount = data.timelineVerifiedCount;
+  if (verifiedCount !== undefined &&
+      (!Number.isSafeInteger(verifiedCount) || verifiedCount < 0 || verifiedCount > data.events.length)) return false;
   const seen = new Set<string>();
   const valid = (card: Card, story: boolean) => {
     const prefix = story ? 'aihot-' : 'aihot-item-';
@@ -36,7 +45,10 @@ export function mergeSelection(data: Manifest, archive: WorkbenchFeaturesData | 
   const current = new Set([...selected,...ranked]);
   const legacy = archive?.events.filter(card => !current.has(card.id)) ?? [];
   return { aihotStatus:'available', events:[...items,...legacy], hotEvents, timelineComplete:data.timelineComplete,
-    sync:{ checkedAt:data.checkedAt, selected, ranked } };
+    sync:{
+      checkedAt:data.checkedAt, hotCheckedAt:data.hotCheckedAt, timelineCheckedAt:data.timelineCheckedAt,
+      timelineVerifiedCount:data.timelineVerifiedCount, selected, ranked,
+    } };
 }
 
 export async function readSelection(signal?: AbortSignal, earliest = 0) {
