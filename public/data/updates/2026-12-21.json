@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-21",
+  "events": [
+    {
+      "addedAt": "2026-12-21T21:00+08:00",
+      "authority": {
+        "keyword": "亚投行将扩大2027年债券融资规模",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261221/010fc99d817d42b3aec394e97602c860/c.html"
+      },
+      "eventId": "2f12961e596190d5",
+      "exact_time": true,
+      "financeSourceDigest": "79a8399e5c45230af0e094778793a71330e26e781730455db081c7d363829aed",
+      "id": "2f12961e596190d5",
+      "importance": 5,
+      "issueDate": "2026-12-21",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-21T18:56:04+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 3.6,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "亚投行更新《可持续发展债券框架》",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-21T18:56:04+08:00",
+          "url": "https://www.news.cn/fortune/20261221/010fc99d817d42b3aec394e97602c860/c.html"
+        }
+      ],
+      "summary": "据新华社报道，亚洲基础设施投资银行更新了《可持续发展债券框架》，旨在进一步明确合格项目标准、项目筛选流程及影响力报告要求。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "亚投行更新《可持续发展债券框架》",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-21",
+        "sourcePublished": "2026-12-21T18:56:04+08:00",
+        "reason": "亚投行已更新可持续发展债券框架，涉及哪些项目符合条件、如何筛选及怎样报告项目影响，直接关系到债券投资者对资金用途的判断。新华社记者任军在第3段明确报道了这次更新，前两段所列2027年融资额仍属计划。",
+        "score": 72
+      }
+    }
+  ],
+  "financeGaps": [
+    "pbc",
+    "xinhua-finance",
+    "xinhua-fortune"
+  ],
+  "financeThrough": "2026-12-21T21:00:00+08:00",
+  "sourceAdditions": {},
+  "updatedAt": "2026-12-21T21:00+08:00"
+}
