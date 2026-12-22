@@ -1,6 +1,7 @@
 """Offline checks on the exact files a reader opens. Never downloads a publisher page."""
 from __future__ import annotations
 
+from datetime import datetime, time, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -8,8 +9,12 @@ import re
 
 from daily_reading import good_url, valid_article
 from news_photos import source_photo
-from workbench_features import url_key
+from workbench_features import BEIJING, moment, url_key
 
+# Older issues retain their originally published windows and article counts.
+MORNING_START = '2026-12-22'
+MORNING_LIMIT = 10
+MORNING_TIME = time(9, 30)
 MIN_STORIES = 1  # Reject an empty issue. Distinct, verified covers are checked separately.
 COVER_TARGET = 3  # Report the shortfall for follow-up. Never hold a verified issue for it.
 
@@ -45,7 +50,7 @@ def image_file(public, src):
 
 def visible_text(blocks):
     return ''.join(str(b.get('text') or '') + ''.join(map(str, b.get('items') or []))
-                   for b in blocks if b.get('kind') in {'paragraph', 'quote', 'list'}).strip()
+                   for b in blocks if not b.get('mediaGap') and b.get('kind') in {'paragraph', 'quote', 'list'}).strip()
 
 
 def incomplete_body(blocks):
@@ -94,6 +99,12 @@ def verify_article(story, article, *, update=False):
         raise ValueError(f'{sid} 疑似导读、单句或空正文')
     public_translation = (article.get('upstreamTranslation') == signed['sourcePage'] and
                           re.fullmatch(r'https://aihot\.news/items/[\w-]+', signed['sourcePage']))
+    if story.get('issueDate','') >= MORNING_START and not public_translation:
+        from source_articles import needs_translation
+        if needs_translation([b for b in blocks if not b.get('mediaGap')]):
+            raise ValueError(f'{sid} 英文稿需要逐段中文全译，含列表及表格')
+        if article.get('originalBodyBlocks') and not article.get('translationByline'):
+            raise ValueError(f'{sid} 中文全译缺少译者署名')
     if article.get('translationByline') and not public_translation:
         if not article.get('originalBodyBlocks') or [b.get('kind') for b in original] != [b.get('kind') for b in blocks]:
             raise ValueError(f'{sid} 缺少原文对照或译文段落不完整')
@@ -104,7 +115,7 @@ def verify_article(story, article, *, update=False):
             if src['kind'] in ('video', 'audio') and any(
                     src.get(k) != zh.get(k) for k in ('url', 'sourceUrl', 'embed', 'poster')):
                 raise ValueError(f'{sid} 译文没有保留原始影音及其出处')
-            if (len(re.findall('[a-zA-Z]+',src.get('text',''))) >= 9 and src['kind'] in ('paragraph','quote')
+            if (not src.get('mediaGap') and len(re.findall('[a-zA-Z]+',src.get('text',''))) >= 9 and src['kind'] in ('paragraph','quote')
                     and not re.search(r'[\u3400-\u9fff]',zh.get('text',''))):
                 raise ValueError(f'{sid} 有整段英文尚未翻译')
     if article.get('aihotPage') and not any(
@@ -138,7 +149,28 @@ def verify_photos(story, article, public, covers, images, *, optional_cover=Fals
             raise ValueError(f'{sid} 原文有图，请为卡片选择合适刊图')
 
 
+def check_morning(edition):
+    day = edition['date']
+    if day < MORNING_START:
+        return
+    cutoff = datetime.combine(datetime.fromisoformat(day).date(), MORNING_TIME, BEIJING)
+    since = cutoff - timedelta(days=1)
+    if moment(edition.get('since')) != since or moment(edition.get('cutoff')) != cutoff:
+        raise ValueError('晨报须沿用昨日 09:30 至今日 09:30 的北京时间窗口')
+    front = edition['frontPageIds']
+    stories = edition['events']
+    if (len(stories) > MORNING_LIMIT or len(front) != len(stories)
+            or set(front) != {s['id'] for s in stories}):
+        raise ValueError('晨报头条和补稿在内最多 10 篇，所有稿件须参与统一排序')
+    for story in stories:
+        at = moment(story.get('published'))
+        if (not story.get('exact_time') or not at or not since <= at < cutoff
+                or moment((story.get('editionReview') or {}).get('sourcePublished')) != at):
+            raise ValueError('原媒体首次公开时刻不明或超出晨报窗口')
+
+
 def check_edition_payload(edition, articles, public):
+    check_morning(edition)
     front = edition['frontPageIds']
     if len(set(front)) < MIN_STORIES or len(front) != len(set(front)):
         raise ValueError(f'正刊至少 {MIN_STORIES} 个不同事件，当前 {len(set(front))} 个')

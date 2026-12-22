@@ -416,8 +416,7 @@ class HarvesterTests(unittest.TestCase):
             packet = cloud_desk.collect(cutoff,'intraday',work=Path(tmp))
             self.assertEqual(len(packet['candidates']),2)
             self.assertEqual(len(packet['failed']),1)
-            with self.assertRaisesRegex(ValueError,'候选不足'):
-                cloud_desk.collect(cutoff,'daily',work=Path(tmp))
+            self.assertEqual(len(cloud_desk.collect(cutoff,'daily',work=Path(tmp))['candidates']),2)
 
     def test_lazy_picture_uses_real_url(self):
         html = '<body><article><p>'+('资料正文'*70)+'</p><img src="/pixel.png" data-original="https://img.ithome.com/newsuploadfiles/full.jpg"></article></body>'

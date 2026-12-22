@@ -14,7 +14,7 @@ export const BRIEFING_SECTIONS: BriefingSectionDefinition[] = [
     code: 'A',
     name: '金融与财经',
     english: 'FINANCE & RESEARCH',
-    tagline: '宏观金融、三地收盘行情、交叉投行研报与今日券商晨会',
+    tagline: '宏观金融、A 股和港股收盘行情、交叉投行研报与今日券商晨会',
     sourceSections: ['A2', 'A3'],
   },
   {
@@ -46,7 +46,7 @@ export const SECTIONS: SectionDefinition[] = [
     code: 'A2',
     name: '金融与财经',
     english: 'FINANCE & ECONOMY',
-    tagline: '央行政策、主权预算、宏观数据与三地股市昨日收盘行情',
+    tagline: '央行政策、主权预算、宏观数据与A 股和港股昨日收盘行情',
   },
   {
     code: 'A3',
@@ -115,12 +115,12 @@ export function formatCoverageWindow(since: string, cutoff: string): string {
   const sinceTrimmed = since?.trim();
   const cutoffTrimmed = cutoff?.trim();
   if (!sinceTrimmed || !cutoffTrimmed) {
-    return '9 点机构观点与晨会快照 · 当日晨间简报尚未出刊';
+    return '股市行情与券商晨会 · 当日晨间简报尚未出刊';
   }
   const s = new Date(sinceTrimmed);
   const c = new Date(cutoffTrimmed);
   if (Number.isNaN(s.valueOf()) || Number.isNaN(c.valueOf())) {
-    return '9 点机构观点与晨会快照 · 当日晨间简报尚未出刊';
+    return '股市行情与券商晨会 · 当日晨间简报尚未出刊';
   }
   return `采编窗口：北京时间 ${shortDayFormatter.format(s)} ${clockFormatter.format(s)} — ${shortDayFormatter.format(c)} ${clockFormatter.format(c)}`;
 }

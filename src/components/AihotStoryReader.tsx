@@ -505,7 +505,8 @@ export function AihotStoryReader({
       ),
     [story.developments, order],
   );
-  const hasDevelopments = hasStoryDevelopments(story, reportArticleMap, primaryArticleId);
+  const hasDevelopments = (!primaryContent && !primaryArticleId) && story.developments?.length === 1 ||
+    hasStoryDevelopments(story, reportArticleMap, primaryArticleId);
   const single = developments.length === 1;
 
   const hasPrimaryContent = Boolean(primaryContent);
@@ -584,7 +585,7 @@ export function AihotStoryReader({
       findFeatureEvent(allEvents, `aihot-item-${itemId}`) ??
       findFeatureEvent(allEvents, `company-item-${itemId}`);
     const targetArticleId = mappedArticleId ||
-      (!reportSourceMap?.has(itemId) && matched?.hasReaderFile && matched.fullTextStatus === 'complete'
+      (!reportSourceMap?.has(itemId) && matched?.hasReaderFile && (matched.selectedPage || matched.fullTextStatus === 'complete')
         ? matched.id : undefined);
     if (targetArticleId) {
       return (

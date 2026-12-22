@@ -153,11 +153,12 @@ export function readRoute(): ReadingRoute {
         kind === 'market-news' &&
         first &&
         validId.test(first) &&
-        (second === 'cn' || second === 'us' || second === 'hk') &&
+        (second === 'cn' || second === 'hk' || second === 'us') &&
         segments[3] !== undefined &&
         /^\d{1,3}$/.test(segments[3]) &&
         segments.length === 4
       ) {
+        if (second === 'us') return { kind: 'market', edition: first };
         return {
           kind: 'market-news',
           edition: first,
@@ -1157,7 +1158,7 @@ export async function readBrokerBriefs(
 }
 
 export async function readResearchIndexSnapshot(signal?: AbortSignal): Promise<string[] | null> {
-  // The 09:00 broker edition can be ready before both research and the daily paper.
+  // The 09:30 broker edition can be ready before both research and the daily paper.
   const merged = await readJson<unknown>('workbench/market-dates.json', signal, true);
   const list = Array.isArray(merged) || signal?.aborted ? merged :
     await readJson<unknown>('workbench/research/index.json', signal);
@@ -1226,7 +1227,7 @@ export function pickRicherStory(
 }
 
 /**
- * Merge 9:00 research snapshot stories with edition A3 research stories,
+ * Merge 9:30 research snapshot stories with edition A3 research stories,
  * deduplicating by story ID, aliases, eventId, and valid normalized source URLs,
  * prioritizing the copy with richer existing detail.
  */
@@ -1405,7 +1406,7 @@ function resolveIssueChronologicalTime(item: IssueMeta): number {
   }
   const isoDate = extractIssueCalendarDate(item.id, item.date);
   if (isoDate) {
-    const ts = Date.parse(`${isoDate}T10:00:00+08:00`);
+    const ts = Date.parse(`${isoDate}T09:30:00+08:00`);
     if (Number.isFinite(ts)) return ts;
   }
   return Number.NEGATIVE_INFINITY;
@@ -1470,7 +1471,7 @@ export function buildMarketEditionEntries(
     if (seenIds.has(rawDate) || coveredFormalDates.has(rawDate)) continue;
     seenIds.add(rawDate);
     coveredFormalDates.add(rawDate);
-    const ts = Date.parse(`${rawDate}T09:00:00+08:00`);
+    const ts = Date.parse(`${rawDate}T09:30:00+08:00`);
     entries.push({
       id: rawDate,
       date: rawDate,
@@ -1514,7 +1515,7 @@ export interface PreEditionCheckInput {
 
 /**
  * Determine whether a YYYY-MM-DD date without a published Daily Briefing edition
- * genuinely qualifies for a 9:00 pre-edition market snapshot.
+ * genuinely qualifies for a 9:30 pre-edition market snapshot.
  * Only returns true when the research index lists the date (and per-date fetches haven't
  * both resolved to 404/empty) OR real research / broker morning data for that date is loaded.
  * Never treats an arbitrary 404 edition (`missingEditions.has`) as a pre-edition snapshot.
@@ -1562,7 +1563,7 @@ export function createResearchOnlyIssue(date: string): IssueData {
     cutoff: '',
     since: '',
     publish: '',
-    issueNumber: '9点机构观点与晨会',
+    issueNumber: '行情与券商晨会',
     storyCount: 0,
     events: [],
     sources: [],

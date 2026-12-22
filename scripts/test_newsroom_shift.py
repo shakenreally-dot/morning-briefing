@@ -255,7 +255,7 @@ class ShiftTests(TestCase):
         self.run.assert_not_called()
 
     def test_live_under_target_is_an_explicit_followup_not_an_automatic_recrawl(self):
-        for total,pics in ((10,5),(12,7),(14,9),(13,10)):
+        for total,pics in ((7,5),(8,7),(10,9),(9,8)):
             shift = self.make('1247')
             paper = self.published(shift,total,pics)
             with patch('newsroom_shift.check_edition_payload',return_value=dict(full=total,images=42)):
@@ -263,7 +263,7 @@ class ShiftTests(TestCase):
             self.assertEqual(task['action'],'review')
             self.assertTrue(task['counts']['published'])
             self.assertEqual(task['counts']['ordinary'],'未核')
-            self.assertEqual(task['counts']['gap'],dict(stories=14-total,illustrated=10-pics))
+            self.assertEqual(task['counts']['gap'],dict(stories=10-total,illustrated=10-pics))
             self.assertIn(paper['cutoff'],task['note'])
             self.assertIn('只查漏',task['note'])
         self.run.assert_not_called()

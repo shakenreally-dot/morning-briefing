@@ -1,0 +1,134 @@
+"""Single entry point for the four cloud tasks. Collect only, never approve or deploy."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, time, timedelta
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from urllib.parse import urlsplit
+
+from newsroom_network import held_source, matching_domain
+from workbench_features import BEIJING, ROOT, atomic_json, moment
+
+
+CLOCKS = {'selected': (9, 30), 'market': (9, 30), 'daily': (9, 30), '1500': (15, 0), '2100': (21, 0)}
+LEAD_HOSTS = {'cls.cn', 'sina.com.cn', 'zhitongcaijing.com', 'stcn.com', 'yicai.com', 'thepaper.cn',
+              'eastmoney.com', 'news.cn', 'cnbc.com', 'federalreserve.gov', 'sec.gov', 'pbc.gov.cn',
+              'stats.gov.cn', 'csrc.gov.cn', 'gov.cn', 'bbc.com', 'npr.org', 'ft.com', 'ecb.europa.eu'}
+
+
+def plan(slot, now, replay=False):
+    if now.tzinfo is None:
+        raise ValueError('缺少时区')
+    local = now.astimezone(BEIJING)
+    at = datetime.combine(local.date(), time(*CLOCKS[slot]), BEIJING)
+    if replay:
+        if slot not in ('1500','2100'):
+            raise ValueError('回放仅用于已经结束的财经采集时段')
+        if at > local:
+            at -= timedelta(days=1)
+    if at > local:
+        raise ValueError('未到本次采集时刻')
+    when = at.isoformat()
+    path = f'logs/newsroom/{at.date()}/finance-{slot}.json'
+    commands = {
+        'market': [('broker_desk.py','collect'), ('market_shift.py','collect')],
+        'daily': [('cloud_desk.py','daily','--cutoff',when)],
+        'selected': [('selected_sync.py',)],
+    }.get(slot)
+    if commands is None:
+        # No retroactive AIHOT snapshots. The rehearsal only exports dated source material.
+        commands = ([] if replay else [('selected_sync.py',)]) + [
+            ('intraday.py','--finance','--as-of',when,'--export-review',path)]
+    return at, commands
+
+
+def verified_pointer(item, day, now):
+    if not isinstance(item,dict) or set(item) != {'url','kind','title','publishedAt'}:
+        raise ValueError('只交接公开的标题、网址、原发时间和类型')
+    if not all(isinstance(s,str) and s.strip() for s in item.values()):
+        raise ValueError('候选缺少必要字段')
+    url = urlsplit(item['url'])
+    at = datetime.fromisoformat(item['publishedAt'].replace('Z','+00:00'))
+    if (item['kind'] not in ('sector','finance') or len(item['title']) > 500
+            or not at.tzinfo or at > now or at.astimezone(BEIJING).date().isoformat() != day
+            or url.scheme != 'https' or url.port or url.username is not None or url.fragment
+            or url.query or not url.path.strip('/') or not matching_domain(url.hostname,LEAD_HOSTS)
+            or held_source(item['url'])):
+        raise ValueError('候选类型、原发时间或公开直达网址错误')
+    return item
+
+
+def merge_leads(packet, now, folder, apply=False):
+    day = packet['date']
+    if not isinstance(day,str) or datetime.fromisoformat(day).date().isoformat() != day:
+        raise ValueError('候选日期不正确')
+    path = folder / (day+'.json')
+    old = json.loads(path.read_bytes()) if path.is_file() else {'date': day, 'items': []}
+    if old.get('date') != day or not isinstance(packet.get('items'),list):
+        raise ValueError('候选文件与日期不符')
+    combined = {}
+    for item in [*old['items'], *packet['items']]:
+        row = verified_pointer(item,day,now)
+        if row['url'] in combined and row != combined[row['url']]:
+            raise ValueError('同一网址有不同的候选记录，须先回查')
+        combined[row['url']] = row
+    output = {'date':day, 'items':sorted(combined.values(), key=lambda x: (moment(x['publishedAt']),x['url']))}
+    if combined and apply:
+        atomic_json(path,output)
+    return output
+
+
+def execute(cmd, day):
+    env = {**os.environ,'NEWSROOM_EDITOR':'dots','NEWSROOM_SHIFT_DAY':str(day)}
+    try:
+        result = subprocess.run([sys.executable, str(ROOT/'scripts'/cmd[0]), *cmd[1:]],
+                                cwd=ROOT, timeout=1200, env=env, check=False)
+        return {'script':cmd[0], 'exit':result.returncode}
+    except (subprocess.TimeoutExpired,OSError) as exc:
+        return {'script':cmd[0], 'exit':2, 'error':type(exc).__name__}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('slot', choices=[*CLOCKS,'candidates'])
+    parser.add_argument('--replay', action='store_true')
+    parser.add_argument('--input', type=Path)
+    parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--plan', action='store_true')
+    args = parser.parse_args()
+    now = datetime.now(BEIJING)
+    if args.slot == 'candidates':
+        if not args.input or args.plan or args.replay:
+            parser.error('使用 candidates --input 文件 [--apply]')
+        out = merge_leads(json.loads(args.input.read_bytes()),now,ROOT/'data/workbench-candidates',args.apply)
+        print(out['date'],len(out['items']),'已保存' if args.apply else '仅预检')
+        return 0
+    if args.input or args.apply:
+        parser.error('班次入口只采集，审稿和写入使用分项命令')
+    at, cmds = plan(args.slot,now,args.replay)
+    print(json.dumps(dict(slot=args.slot,cutoff=at.isoformat(),commands=cmds,replay=args.replay),
+                     ensure_ascii=False),flush=True)
+    if args.plan:
+        return 0
+    folder = ROOT/'logs/newsroom'/str(at.date())
+    folder.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if args.slot == 'market':
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(lambda cmd:execute(cmd,at.date()),cmds))
+    else:
+        results = [execute(cmd,at.date()) for cmd in cmds]
+    record = dict(slot=args.slot,cutoff=at.isoformat(),started=now.isoformat(),
+                  ended=datetime.now(BEIJING).isoformat(),replay=args.replay,collection=results)
+    receipt = folder/('collect-'+args.slot+('-replay' if args.replay else '')+'.json')
+    atomic_json(receipt,record,mode=0o600)
+    print(json.dumps(record,ensure_ascii=False))
+    return 2 if any(result['exit'] for result in results) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

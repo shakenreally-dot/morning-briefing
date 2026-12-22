@@ -81,7 +81,6 @@ import {
   readRoute,
   safeLink,
   readUpdates,
-  readWorkbenchFeatures,
   readJson,
   sameRecentRelease,
   resolveExplicitTopicEventId,
@@ -123,6 +122,7 @@ import { MarketNewsDetail } from './components/MarketNewsDetail';
 import { ModelsPage } from './components/ModelsPage';
 import { SavedCollectionView } from './components/SavedCollectionView';
 import { SearchModal } from './components/SearchModal';
+import { readSelection, selectedArticle, selectedStory, selectedHref } from './utils/selected';
 import { validIndex, type SelectedIndex } from './components/SelectedTimeline';
 import { WorkbenchHome, type FeaturedFilters } from './components/WorkbenchHome';
 
@@ -321,6 +321,11 @@ export function App() {
     if (!snapshot?.sync) return false;
     const time = Date.parse(snapshot.sync.checkedAt);
     if (!Number.isFinite(time) || time < acceptedFeaturesAt.current) return false;
+    if (snapshot.timelineComplete !== undefined && time > acceptedFeaturesAt.current) {
+      // This feed can change independently of the archive's reader fingerprint.
+      setEventDetails(invalidateDetailCache);
+      setFeatureDetails(invalidateDetailCache);
+    }
     acceptedFeaturesAt.current = time;
     setFeaturesData(snapshot);
     return true;
@@ -339,7 +344,7 @@ export function App() {
   const [readerVersion, setReaderVersion] = useState(0);
   const [companyLinkedArticles, setCompanyLinkedArticles] = useState<WorkbenchFeatureEvent[] | null>(null);
 
-  // Daily Briefing & 9:00 Research Snapshot state
+  // Daily Briefing & 09:30 Research Snapshot state
   const [index, setIndex] = useState<IssueMeta[]>([]);
   const [indexLoaded, setIndexLoaded] = useState(false);
   const [researchIndex, setResearchIndex] = useState<string[]>([]);
@@ -418,7 +423,7 @@ export function App() {
           // Keep the candidate while its dated close is loading. A failed read
           // resolves to null, so an empty date cannot pin the latest route.
           const close = marketsByDate[d];
-          return close === undefined || Boolean(close?.markets.length);
+          return close === undefined || Boolean(close?.markets.length || close?.missingMarkets?.length);
         }
         return !bothCheckedAndEmpty;
       }),
@@ -468,10 +473,10 @@ export function App() {
     route.kind === 'market' || route.kind === 'broker' || route.kind === 'story';
   // A dated close can be published before either morning desk or the paper.
   // Never use the rolling board or grant access to a broker/story from a close.
-  const datedClose = route.kind === 'market' && editionId ? marketsByDate[editionId] : null;
+  const datedClose = (route.kind === 'market' || route.kind === 'market-news') && editionId ? marketsByDate[editionId] : null;
   const hasStandaloneClose = Boolean(
     indexLoaded && !bundle && !isKnownEdition && datedClose &&
-    datedClose.editionDate === editionId && datedClose.markets.length > 0,
+    datedClose.editionDate === editionId && (datedClose.markets.length > 0 || Boolean(datedClose.missingMarkets?.length)),
   );
   const isPreEdition = hasStandaloneClose || canUsePreEditionSnapshot({
     editionId,
@@ -481,8 +486,15 @@ export function App() {
     researchSnapshot: rawResearchEntry,
     brokerSnapshot: rawBrokerEntry,
   });
+  const issueUpdates = editionId ? updates[editionId] ?? null : null;
+  // A confirmed intraday article remains readable on a day with no newspaper.
+  const standaloneUpdate = route.kind === 'update' && !isKnownEdition && editionId &&
+    issueUpdates?.date === editionId && issueUpdates.events.some(item => item.id === route.id);
   const issue =
     bundle?.issue ??
+    (standaloneUpdate && editionId
+      ? { ...createResearchOnlyIssue(editionId), issueNumber: '财经精选' }
+      : undefined) ??
     (isPreEdition && isResearchOnlyRoute && editionId
       ? createResearchOnlyIssue(editionId)
       : undefined);
@@ -494,7 +506,7 @@ export function App() {
         editionId &&
         editionId in researchByDate &&
         editionId in brokersByDate &&
-        (route.kind !== 'market' || editionId in marketsByDate)),
+        ((route.kind !== 'market' && route.kind !== 'market-news') || editionId in marketsByDate)),
   );
   const isMissingEditionArchive = Boolean(
     editionId &&
@@ -525,7 +537,6 @@ export function App() {
     marketEntryIndex >= 0 ? marketEntries[marketEntryIndex + 1] : undefined;
   const nextMarketEdition =
     marketEntryIndex > 0 ? marketEntries[marketEntryIndex - 1] : undefined;
-  const issueUpdates = editionId ? updates[editionId] ?? null : null;
   const today = shanghaiDate();
   const latestId =
     index.find((item) => !item.preview && !item.id.startsWith('preview-'))?.id ?? index[0]?.id;
@@ -636,6 +647,7 @@ export function App() {
   }, [route.kind, eventIndex, activeFeature, featureId]);
 
   const activeEventId = route.kind === 'event' ? route.id : undefined;
+  const selectedEvent = featuresData?.hotEvents?.find(card => card.selectedPage && card.id === activeEventId);
   const rankedPrimaryId = activeEventId ? featuresData?.sync?.primary?.[activeEventId] : undefined;
   const eventDetailEntry = activeEventId ? eventDetails[activeEventId] : undefined;
   const eventDetailPending = Boolean(
@@ -724,7 +736,7 @@ export function App() {
 
   const eventDetailNeedFetch = Boolean(
     route.kind === 'event' &&
-      activeEventId &&
+      activeEventId && (!featuresLoading || !activeEventId.startsWith('aihot-')) &&
       isValidFeatureId(activeEventId) &&
       (!eventDetailEntry ||
         eventDetailEntry.status === 'loading' ||
@@ -740,7 +752,8 @@ export function App() {
         ? prev
         : { ...prev, [activeEventId]: { status: 'loading' } },
     );
-    void readEventDetail(activeEventId, controller.signal, rankedPrimaryId)
+    void (selectedEvent ? selectedStory(selectedEvent, controller.signal)
+      : readEventDetail(activeEventId, controller.signal, rankedPrimaryId))
       .then((detail) => {
         if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
         setEventDetails((prev) => {
@@ -765,7 +778,7 @@ export function App() {
         });
       });
     return () => controller.abort();
-  }, [activeEventId, eventDetailNeedFetch, readerVersion, rankedPrimaryId]);
+  }, [activeEventId, eventDetailNeedFetch, readerVersion, rankedPrimaryId, selectedEvent]);
 
   const featureDetailNeedFetch = Boolean(
     route.kind === 'feature' &&
@@ -785,7 +798,8 @@ export function App() {
         ? prev
         : { ...prev, [featureId]: { status: 'loading' } },
     );
-    void readFeatureDetail(featureId, controller.signal, cardFeature)
+    void (cardFeature?.selectedPage ? selectedArticle(cardFeature, controller.signal)
+      : readFeatureDetail(featureId, controller.signal, cardFeature))
       .then((detail) => {
         if (controller.signal.aborted || readerVersionRef.current !== fetchVersion) return;
         setFeatureDetails((prev) => {
@@ -1179,7 +1193,7 @@ export function App() {
     if (!needFeatures || !featuresLoading) return;
     const controller = new AbortController();
 
-    void readWorkbenchFeatures(controller.signal, acceptedFeaturesAt.current)
+    void readSelection(controller.signal, acceptedFeaturesAt.current)
       .then((data) => {
         if (controller.signal.aborted) return;
         applyFeatures(data);
@@ -1240,11 +1254,17 @@ export function App() {
   }, []);
 
   // The morning market desk has no paper yet. Do not request known missing files.
-  const onlyMorningDesk = (route.kind === 'market' || route.kind === 'broker') &&
+  const onlyMorningDesk = (route.kind === 'market' || route.kind === 'market-news' || route.kind === 'broker') &&
     (!indexLoaded || !researchIndexLoaded || isPreEdition ||
-      (route.kind === 'market' && !isKnownEdition && !sidecarsChecked));
+      ((route.kind === 'market' || route.kind === 'market-news') && !isKnownEdition && !sidecarsChecked));
   useEffect(() => {
     if (!editionId || bundle || onlyMorningDesk || missingEditions.has(editionId)) return;
+    if (route.kind === 'update' && (!indexLoaded || !isKnownEdition)) {
+      if (indexLoaded && feedsReady && !standaloneUpdate) {
+        setMissingEditions(previous => new Set(previous).add(editionId));
+      }
+      return;
+    }
     const controller = new AbortController();
     void readEdition(editionId, controller.signal)
       .then((selected) => {
@@ -1262,7 +1282,7 @@ export function App() {
         setMissingEditions((previous) => new Set(previous).add(editionId));
       });
     return () => controller.abort();
-  }, [editionId, bundle, missingEditions, onlyMorningDesk]);
+  }, [editionId, bundle, missingEditions, onlyMorningDesk, route.kind, indexLoaded, isKnownEdition, feedsReady, standaloneUpdate]);
 
   // Load intraday updates for current edition
   useEffect(() => {
@@ -1276,7 +1296,7 @@ export function App() {
     return () => controller.abort();
   }, [editionId, onlyMorningDesk]);
 
-  // Load Broker Morning Briefings, 9:00 Research Snapshots & Reading Full-Text data per date
+  // Load Broker Morning Briefings, 09:30 Research Snapshots & Reading Full-Text data per date
   const issueDate = issue?.date ?? resolvedCalendarDate;
   useEffect(() => {
     if ((route.kind !== 'market' && route.kind !== 'market-news') || !issueDate || issueDate in marketsByDate) return;
@@ -1418,7 +1438,7 @@ export function App() {
         let complete = true;
         let featuresAccepted = false;
         const featuresPromise = Promise.all([
-          readWorkbenchFeatures(undefined, acceptedFeaturesAt.current)
+          readSelection(undefined, acceptedFeaturesAt.current)
             .then((f) => {
               featuresAccepted = applyFeatures(f);
               if (!featuresAccepted) complete = false;
@@ -1764,6 +1784,12 @@ export function App() {
   };
 
   const openFeaturedEntry = (ev: WorkbenchFeatureEvent) => {
+    if (ev.selectedPage) {
+      if (ev.hasReaderFile && ev.format === 'event') openEventDetail(ev.id);
+      else if (ev.hasReaderFile) pushDetailWithReturn(selectedHref(ev));
+      else window.open(selectedHref(ev), '_blank', 'noopener,noreferrer');
+      return;
+    }
     if (ev.format === 'article' && ev.fullTextStatus === 'complete' && ev.hasReaderFile) {
       pushDetailWithReturn(featuredReadingHref(ev));
       return;
@@ -2149,7 +2175,7 @@ export function App() {
         {skipLink}
         {sharedOverlays}
         <WorkbenchHome
-          selectedIndex={selectedIndex}
+          selectedIndex={featuresLoading || featuresData?.timelineComplete !== undefined ? null : selectedIndex}
           data={featuresData}
           eventIndex={eventIndex}
           loading={featuresLoading}
@@ -2511,13 +2537,13 @@ export function App() {
   if (route.kind === 'market-news') {
     const targetEdition = editionId ?? route.edition ?? '';
     const targetDate = resolvedCalendarDate ?? targetEdition;
-    const marketKey = route.marketKey;
+    const marketKey = route.marketKey === 'us' ? undefined : route.marketKey;
     const newsIdx = route.newsIndex;
     const marketChecked = !targetDate || targetDate in marketsByDate;
     const readingChecked = !targetDate || targetDate in readingByDate;
     const closeSnap =
       (targetDate ? marketsByDate[targetDate] : null) ??
-      (market && targetDate && (market.editionDate === targetDate || market.asOfDate === targetDate)
+      (market && targetDate && (market.editionDate === targetDate)
         ? market
         : null);
     const matchedTab = marketKey ? closeSnap?.markets.find((m) => m.key === marketKey) : undefined;
@@ -2529,9 +2555,8 @@ export function App() {
       ? activeReadingSnap?.articles?.[closeReadingKey]
       : undefined;
 
-    const marketMetaMap: Record<MarketKey, { label: string; english: string }> = {
+    const marketMetaMap: Record<Exclude<MarketKey, 'us'>, { label: string; english: string }> = {
       cn: { label: 'A股', english: 'A-SHARES' },
-      us: { label: '美股', english: 'US EQUITIES' },
       hk: { label: '港股', english: 'HONG KONG' },
     };
     const effectiveTab =
@@ -2714,7 +2739,7 @@ export function App() {
                   ? `未找到 ${editionId} 对应的报刊或机构研究档案。`
                   : '该报道所属刊期暂不可用。'
                 : isPreEdition
-                  ? '当日晨间简报尚未发布，9 点机构观点与券商晨会快照已在股市页同步。'
+                  ? '当日晨间简报尚未发布，当天已核实的行情和券商晨会可在股市页查阅。'
                   : error?.text ?? '本期正文暂时无法读取'}
             </p>
             <div className="flex flex-wrap justify-center gap-3">

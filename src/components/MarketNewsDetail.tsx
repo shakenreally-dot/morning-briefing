@@ -215,7 +215,8 @@ export function MarketNewsDetail({
                   {marketTab.tradingDate && (
                     <time dateTime={marketTab.tradingDate}>交易日：{marketTab.tradingDate}</time>
                   )}
-                  {marketTab.sourceNote && <p>{marketTab.sourceNote}</p>}
+                  {item.publishedAt && <time dateTime={item.publishedAt}>发布于 {item.publishedAt.slice(11, 16)}</time>}
+                  {item.locator ? <p>原文定位 · {item.locator}</p> : marketTab.sourceNote && <p>{marketTab.sourceNote}</p>}
                 </li>
               </ul>
             ) : (

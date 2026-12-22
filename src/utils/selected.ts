@@ -1,0 +1,75 @@
+import type { AihotPage, AihotStoryDetail, WorkbenchEventDetail, WorkbenchFeatureEvent, WorkbenchFeaturesData } from '../types/news';
+import { eventHref, featureHref, readJson, readWorkbenchFeatures } from './reading';
+
+type Card = WorkbenchFeatureEvent;
+type Manifest = { checkedAt: string; events: Card[]; hotEvents: Card[]; timelineComplete: boolean };
+const root = 'workbench/selected/';
+
+export function validSelection(value: unknown): value is Manifest {
+  const data = value as Manifest;
+  if (!data || !Number.isFinite(Date.parse(data.checkedAt)) || typeof data.timelineComplete !== 'boolean' ||
+      !Array.isArray(data.events) || !Array.isArray(data.hotEvents) || !data.events.length || !data.hotEvents.length) return false;
+  const seen = new Set<string>();
+  const valid = (card: Card, story: boolean) => {
+    const prefix = story ? 'aihot-' : 'aihot-item-';
+    if (!card || typeof card.id !== 'string' || !card.id.startsWith(prefix) || seen.has(card.id) ||
+      card.format !== (story ? 'event' : 'article') || card.origin !== 'aihot' ||
+      typeof card.title !== 'string' || !card.title.trim() || typeof card.hasReaderFile !== 'boolean' ||
+      (card.hasReaderFile && !/^[a-f0-9]{64}$/.test(card.readerSourceVersion || ''))) return false;
+    seen.add(card.id);
+    const key = card.id.slice(prefix.length);
+    return /^[a-zA-Z0-9_-]{1,80}$/.test(key) &&
+      card.sourceUrl === 'https://aihot.news/' + (story ? 'story/' : 'items/') + key;
+  };
+  return data.hotEvents.every((card,i) => valid(card,true) && card.hotRank === i+1 &&
+      Number.isSafeInteger(card.heat) && card.heat! >= 0) &&
+    data.events.every(card => valid(card,false) && Number.isFinite(Date.parse(card.timelineAt || '')) &&
+      [card.sourceName, card.category, card.summary].every(value => typeof value === 'string'));
+}
+
+export function mergeSelection(data: Manifest, archive: WorkbenchFeaturesData | null): WorkbenchFeaturesData {
+  const mark = (card: Card): Card => ({ ...card, selectedPage: true });
+  const items = data.events.map(mark);
+  const hotEvents = data.hotEvents.map(mark);
+  const selected = items.map(card => card.id);
+  const ranked = hotEvents.map(card => card.id);
+  const current = new Set([...selected,...ranked]);
+  const legacy = archive?.events.filter(card => !current.has(card.id)) ?? [];
+  return { aihotStatus:'available', events:[...items,...legacy], hotEvents, timelineComplete:data.timelineComplete,
+    sync:{ checkedAt:data.checkedAt, selected, ranked } };
+}
+
+export async function readSelection(signal?: AbortSignal, earliest = 0) {
+  const [selection, archive] = await Promise.all([
+    readJson<unknown>(root+'manifest.json',signal,true),
+    readWorkbenchFeatures(signal),
+  ]);
+  if (validSelection(selection) && Date.parse(selection.checkedAt) >= earliest) return mergeSelection(selection,archive);
+  return archive?.sync && Date.parse(archive.sync.checkedAt) >= earliest ? archive : null;
+}
+
+export function selectedHref(card: Card) {
+  if (!card.hasReaderFile) return card.sourceUrl!;
+  return card.format === 'event' ? eventHref(card.id) : featureHref(card.id);
+}
+
+export async function selectedStory(card: Card, signal?: AbortSignal): Promise<WorkbenchEventDetail | null> {
+  if (!card.hasReaderFile) return null;
+  const key = card.id.slice('aihot-'.length);
+  const file = await readJson<{id:string; readerSourceVersion:string; storyDetail:AihotStoryDetail}>(
+    root+'story/'+key+'.json',signal,true);
+  if (!file || file.id !== card.id || file.readerSourceVersion !== card.readerSourceVersion ||
+      file.storyDetail?.publicId !== key || !file.storyDetail.title) return null;
+  return {id:card.id, title:file.storyDetail.title, storyDetail:file.storyDetail, sourceUrl:card.sourceUrl, reports:[]};
+}
+
+export async function selectedArticle(card: Card, signal?: AbortSignal): Promise<Card | null> {
+  if (!card.hasReaderFile) return null;
+  const key = card.id.slice('aihot-item-'.length);
+  const file = await readJson<{id:string; readerSourceVersion:string; aihotPage:AihotPage}>(
+    root+'items/'+key+'.json',signal,true);
+  if (!file || file.id !== card.id || file.readerSourceVersion !== card.readerSourceVersion ||
+      !file.aihotPage?.title || !Array.isArray(file.aihotPage.sections)) return null;
+  return {...card, title:file.aihotPage.title, aihotPage:file.aihotPage, originalUrl:file.aihotPage.source?.url,
+    fullTextStatus:'aihot-page'};
+}

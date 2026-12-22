@@ -55,7 +55,7 @@ PUBLIC_DATA = APP_ROOT / "public" / "data"
 ISSUES_DIR = PUBLIC_DATA / "issues"
 
 SHANGHAI = ZoneInfo("Asia/Shanghai")
-CUTOFF_CLOCK = time(9, 10)
+CUTOFF_CLOCK = time(9, 30)
 PUBLISH_CLOCK = time(10, 0)
 
 # Compliant SEC EDGAR User-Agent (fixes 403) & standard browser UA
@@ -1500,11 +1500,6 @@ def run_pipeline(
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         fetched = list(pool.map(lambda s: fetch_source(s, earliest, cutoff), sources))
-
-    if not preview:
-        for source, (items, status) in zip(sources, fetched):
-            if source.get("kind") == "aihot_daily" and not items:
-                raise SystemExit(f"AIHOT 当期日报采集未完成（{status.get('reason') or status['status']}），保留原档等待补查。")
 
     statuses = [st for _, st in fetched]
     raw_items = [it for rows, _ in fetched for it in rows]

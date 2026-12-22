@@ -18,6 +18,8 @@ def load(path):
 
 
 def check_edition(edition):
+    from edition_quality import check_morning
+    check_morning(edition)
     events = edition["events"]
     ids = {s["id"] for s in events}
     if len(ids) != len(events) or len(events) != edition["storyCount"]:

@@ -14,7 +14,8 @@ from urllib.request import HTTPRedirectHandler, build_opener
 
 # Dot declined two documentation sources and later a request for X media.
 # Avoid outbound requests to those sources, including redirects and retries.
-HELD_HOSTS = frozenset({'api-docs.deepseek.com', 'platform.minimax.io',
+# The cloud editor does not call external model routers or follow news links there.
+HELD_HOSTS = frozenset({'openrouter.ai', 'api-docs.deepseek.com', 'platform.minimax.io',
                         'twimg.com', 'twitter.com', 'x.com'})
 _batch_guard = ContextVar('newsroom_batch_guard', default=None)
 

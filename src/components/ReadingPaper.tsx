@@ -1287,7 +1287,7 @@ export function fallbackSources(item: StoryItem, updates: EditionUpdates | null)
 
 export function editionCoverage(issue: IssueData) {
   if (!issue.since?.trim() || !issue.cutoff?.trim()) {
-    return '9 点机构观点与晨会快照 · 当日晨间简报尚未出刊';
+    return '股市行情与券商晨会 · 当日晨间简报尚未出刊';
   }
   return formatCoverageWindow(issue.since, issue.cutoff);
 }

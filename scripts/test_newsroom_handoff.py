@@ -90,7 +90,7 @@ class Transfer(TestCase):
         def write(*args):
             if '--extend' in args:
                 raise RuntimeError('续采未完成')
-            atomic_json(folder/'batch.json',dict(self.packet,candidates=self.packet['candidates'][:10],failed=[]))
+            atomic_json(folder/'batch.json',dict(self.packet,candidates=self.packet['candidates'][:9],failed=[]))
             (folder/'brief.txt').write_text('已核当班窗口')
         self.runner.side_effect = write
         job = shift.checkpoint('daily')
@@ -112,7 +112,7 @@ class Transfer(TestCase):
                 patch.object(desk,'xinhua',return_value=([],{})), \
                 patch.object(desk,'fetch_source',side_effect=public) as fetch:
             _, audit = desk.load_sources(self.early-timedelta(days=1),self.early,'daily')
-        self.assertEqual({s['id'] for s in audit if s.get('status')=='停采'},{'ft-markets','wsj-markets'})
+        self.assertEqual({s['id'] for s in audit if s.get('status')=='停采'},{'ft-markets','ft-us-politics','ft-world','wsj-markets'})
         self.assertGreater(fetch.call_count,0)
 
     def test_no_detail_or_archive_for_a_held_article_and_focus_cannot_add_new_urls(self):

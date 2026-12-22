@@ -237,6 +237,35 @@ class DeskTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'已变化'):
                 desk.review(DAY,decisions,apply=True,**self.options)
 
+    def test_0930_requires_full_replay_of_only_the_named_section(self):
+        opts = {**self.options, "now": NOW.replace(minute=30)}
+        text = YT.replace(WHY, WHY + "订单仍需核对。" * 750 + "<br>短段落。<br>" + WHY)
+        desk.collect(DAY, reader=lambda url: (url, text if url == NEWS else ""),
+                     sources=[NEWS], **opts)
+        form = read_json(self.folder / "review-template.json")
+        draft = next(row for row in form["items"] if row["name"] == "华泰证券")
+        form["items"] = [draft]
+        draft.update(judgment="华泰证券看好海工需求。", reason="项目经济性改善可能推高订单。",
+                     judgmentQuote=TITLE, reasonQuote=WHY, paragraphs=["编辑提供的文本不得直接刊用"])
+        with self.assertRaisesRegex(ValueError, "确认完整"):
+            desk.review(DAY, form, full_text=True, **opts)
+        draft.update(fullTextVerified=True)
+        rows = desk.review(DAY, form, full_text=True, apply=True, **opts)
+        row = next(r for r in rows if r["name"] == "华泰证券")
+        self.assertEqual(row["sourceType"], "媒体转述")
+        self.assertIn("短段落。", row["paragraphs"])
+        self.assertGreater(len(row["paragraphs"][0]), 4500)
+        self.assertNotIn("其他机构", str(row["paragraphs"]))
+        self.assertNotIn("编辑提供", str(row["paragraphs"]))
+
+    def test_0930_keeps_all_five_slots_when_no_source_qualifies(self):
+        opts = {**self.options, "now": NOW.replace(minute=30)}
+        desk.collect(DAY, reader=lambda url: (url, ""), **opts)
+        form = read_json(self.folder / "review-template.json")
+        rows = desk.review(DAY, form, full_text=True, apply=True, **opts)
+        self.assertEqual([r["name"] for r in rows], list(b.BROKERS))
+        self.assertTrue(all(r["status"] == "pending" for r in rows))
+
     def test_yicai_brief_requires_visible_matching_byline_and_numbered_body(self):
         news = NEWS.replace('/news/','/brief/')
         brief = ('<h1>2026/12/15</h1><div>广告</div><p><span>08:29</span>【券商晨会观点速递】'

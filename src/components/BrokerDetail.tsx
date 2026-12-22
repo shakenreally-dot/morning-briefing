@@ -259,9 +259,19 @@ export function BrokerDetail({
                 {compiledParagraphs.length > 0 ? (
                   <section className="reading-section-block" aria-labelledby="broker-body-heading">
                     <h2 id="broker-body-heading" className="reading-section-title">
-                      晨会纪要正文
+                      {row.fullTextVerified
+                        ? row.sourceType === '媒体转述' ? '媒体转述 · 完整小节' : '晨会原稿 · 全文'
+                        : '晨会纪要正文'}
                     </h2>
                     <div className="reading-prose">
+                      {row.fullTextVerified && (
+                        <p className="font-ui mb-4 text-[13px] text-[var(--ink-muted)]">
+                          {row.sourceName}《{row.meetingTitle}》
+                          {row.sourceType === '媒体转述' && (
+                            <><br />{row.name} · {row.sourceSection}（媒体转述，非券商原稿）</>
+                          )}
+                        </p>
+                      )}
                       {compiledParagraphs.map((para, idx) => (
                         <p key={idx} className="reading-para-block">
                           <span>{para.text}</span>

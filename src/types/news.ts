@@ -230,7 +230,7 @@ export interface SectionDefinition {
 }
 
 /* ==========================================================================
-   A2 Market Closing Board (A-Shares / US Equities / Hong Kong)
+   A2 Market Closing Board (A-Shares / Hong Kong, with historical keys)
    ========================================================================== */
 export type MarketKey = 'cn' | 'us' | 'hk';
 
@@ -256,6 +256,8 @@ export interface MarketSectorMove {
 }
 
 export interface MarketSessionNews {
+  publishedAt?: string;
+  locator?: string;
   tag: string;
   title: string;
   summary: string;
@@ -285,6 +287,7 @@ export interface MarketSnapshot {
   editionDate?: string;
   archivedFrom?: string;
   missingMarkets?: MarketKey[];
+  unpricedNews?: MarketSessionNews[];
   markets: MarketTabData[];
 }
 
@@ -594,6 +597,7 @@ export interface AihotStoryDetail {
 }
 
 export interface WorkbenchFeatureEvent {
+  selectedPage?: boolean;
   id: string;
   title: string;
   format?: 'article' | 'event';
@@ -668,6 +672,7 @@ export interface WorkbenchFeatureEvent {
 }
 
 export interface WorkbenchFeaturesData {
+  timelineComplete?: boolean;
   updatedAt?: string;
   aihotStatus?: 'available' | 'unavailable';
   sync?: { checkedAt: string; selected: string[]; ranked: string[]; primary?: Record<string, string> };
@@ -737,6 +742,7 @@ export interface BrokerTopicItem {
 }
 
 export interface BrokerBriefItem {
+  fullTextVerified?: boolean;
   name: string;
   slug?: string;
   status: 'verified' | 'pending';

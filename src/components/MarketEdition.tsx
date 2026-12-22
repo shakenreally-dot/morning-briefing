@@ -11,7 +11,7 @@ import type {
 } from '../types/news';
 import { formatMastheadDate, formatStoryTime, sortDailyStories } from '../utils/edition';
 import { buildConciseAbstract } from '../utils/prose';
-import { marketHref, mergeMarketResearchStories, storyHref } from '../utils/reading';
+import { marketHref, mergeMarketResearchStories, safeLink, storyHref } from '../utils/reading';
 import { BrokerMorningPanel, resolveBrokerLedger, type ResolvedBrokerRow } from './BrokerMorningPanel';
 import { MarketCloseBoard } from './MarketCloseBoard';
 import { NewspaperColumns } from './NewspaperColumns';
@@ -72,18 +72,11 @@ export function MarketEdition({
   const research = sortDailyStories(
     mergeMarketResearchStories(issue.events, researchSnapshot, excludedStoryIds, readingData),
   );
-  const hasVerifiedBrokers = rows.some((row) => row.status === 'verified');
-  const marketNames = { cn: 'A股', hk: '港股', us: '美股' };
-  const preEditionCloseStatus =
-    researchLoading || brokerLoading
-      ? '当日日报尚未出刊，正在载入 9 点机构观点与券商晨会快照…'
-      : research.length > 0 && hasVerifiedBrokers
-        ? '当日日报尚未出刊，暂未留存当日三地收盘行情快照；下方已同步展示 9 点机构观点与券商晨会。'
-        : research.length > 0
-          ? '当日日报尚未出刊，暂未留存当日三地收盘行情快照；下方已同步展示 9 点机构观点快照。'
-          : hasVerifiedBrokers
-            ? '当日日报尚未出刊，暂未留存当日三地收盘行情快照；下方已同步展示当日券商晨会纪要。'
-            : '当日日报尚未出刊，暂未留存当日三地收盘行情快照。';
+  const marketNames = { cn: 'A股', hk: '港股' };
+  const missing = (['cn', 'hk'] as const).filter(
+    (key) => market && !market.markets.some((row) => row.key === key),
+  );
+  const preEditionCloseStatus = '当日日报尚未出刊，暂未留存昨日A股与港股收盘行情。';
   const editionLink = (
     target: MarketAdjacentEdition | undefined,
     label: string,
@@ -114,7 +107,7 @@ export function MarketEdition({
             )}
             {isPreEdition && (
               <span className="font-ui border border-[var(--accent-coral)] bg-[var(--accent-coral-tint)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-coral-deep)]">
-                {market && !research.length && !brokerData ? '收盘行情快照' : '9点机构观点与晨会快照'}
+                {market && !research.length && !brokerData ? '收盘行情快照' : '09:30 股市晨报'}
               </span>
             )}
           </div>
@@ -151,7 +144,7 @@ export function MarketEdition({
 
       <section aria-labelledby="market-close-heading" className="mt-6">
         <h2 id="market-close-heading" className="press-feed-heading font-serif-headline">
-          三地收盘行情
+          A股与港股收盘行情
         </h2>
         {market ? (
           <MarketCloseBoard
@@ -171,14 +164,23 @@ export function MarketEdition({
               ? '正在载入本期行情…'
               : isPreEdition
                 ? preEditionCloseStatus
-                : '本期未留存三地收盘行情快照。'}
+                : '本期未留存A股与港股收盘行情快照。'}
           </p>
         )}
-        {market?.missingMarkets?.length ? (
-          <p className="font-ui mb-5 text-[13px] text-[var(--ink-muted)]">
-            {market.missingMarkets.map((key) => marketNames[key]).join('、')}缺少该期可核实的收盘快照。
+        {missing.length > 0 && (
+          <p data-market-missing className="font-ui mb-5 text-[13px] text-[var(--ink-muted)]">
+            {missing.map((key) => marketNames[key]).join('、')}缺少该期可核实的收盘快照。
           </p>
-        ) : null}
+        )}
+        {missing.includes('cn') && market?.unpricedNews?.map((item) => (
+          <article key={item.sourceUrl} className="press-cell">
+            <h3>{item.tag} · {item.title}</h3>
+            <p>{item.summary}</p>
+            <a className="underline" href={safeLink(item.sourceUrl)} target="_blank" rel="noreferrer">
+              {item.sourceLabel} · {item.locator}
+            </a>
+          </article>
+        ))}
       </section>
 
       <BrokerMorningPanel
@@ -231,7 +233,7 @@ export function MarketEdition({
           </NewspaperColumns>
         ) : (
           <p className="font-ui mb-7 py-3 text-[14px] text-[var(--ink-muted)]">
-            {researchLoading ? '正在载入 9 点机构观点快照…' : '本期没有可核对的研报与机构观点。'}
+            {researchLoading ? '正在载入机构观点快照…' : '本期没有可核对的研报与机构观点。'}
           </p>
         )}
       </section>

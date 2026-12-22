@@ -19,8 +19,14 @@ from desk_reads import ArticleReads
 from workbench_features import BEIJING, DATA, atomic_json, moment, read_json
 
 
-def current(data, day):
+def current(data, day, work=WORK):
     sheet = read_json(data/'updates'/(day+'.json'),{}) or {}
+    pending = work/day/'updates/finance-pending.json'
+    if pending.exists():
+        draft = json.loads(pending.read_bytes())
+        if draft['previous'] != digest(sheet):
+            raise ValueError('自采后在站更新已变化，须重新核实')
+        sheet = draft['sheet']
     if sheet and sheet.get('date')!=day:
         raise ValueError('盘中稿与日期不符')
     reading = data/'workbench/reading'
@@ -34,7 +40,7 @@ def current(data, day):
 def template(day, *, data=DATA, work=WORK):
     add_process_holds(intraday_holds(work/day))
     reads = ArticleReads()
-    sheet,_,active = current(data,day)
+    sheet,_,active = current(data,day,work)
     folder = work/day/'updates'
     inputs = {}
     for story in sheet.get('events',[]):
@@ -53,7 +59,11 @@ def template(day, *, data=DATA, work=WORK):
             raise ValueError(f'{sid} 早于当天、同源重复或缺少可核实的原件和时刻')
         check_destination(url)
         doc = candidate(dict(title=story['title'], source=ref['label'], published=story['published'],
-                             exact_time=True,url=url,topic=story['topic'],region=story['region']), read=reads.read)
+                             exact_time=True,url=url,topic=story['topic'],region=story['region'],
+                             _publisherOnly=bool(story.get('financeSourceDigest'))), read=reads.read)
+        if story.get('financeSourceDigest') and (story['financeSourceDigest'] != digest(doc['blocks'])
+                                                or when != moment(doc.get('published'))):
+            raise ValueError(f'{sid} 自采原文或首发时刻已变化，须重新双审')
         observed = moment(doc.get('published'))
         if not observed or when.replace(second=0,microsecond=0)!=observed.replace(second=0,microsecond=0):
             raise ValueError(f'{sid} 原文与盘中认定的时刻不一致')
@@ -82,7 +92,7 @@ def attach(review, day, *, apply=False, data=DATA, work=WORK):
     folder = work/day/'updates'
     add_process_holds(intraday_holds(work/day))
     receipt = read_json(folder/'batch.json')
-    sheet,paths,active = current(data,day)
+    sheet,paths,active = current(data,day,work)
     if (review.get('kind')!='intraday' or day!=review.get('date') or receipt.get('date')!=day
             or receipt.get('sheetDigest')!=digest(sheet)):
         raise ValueError('盘中清单已变化，请重核新增稿件')
@@ -90,6 +100,8 @@ def attach(review, day, *, apply=False, data=DATA, work=WORK):
     if not todo or len(review['stories'])!=len(todo) or {r['id'] for r in review['stories']}!=todo:
         raise ValueError('审稿范围须与本轮盘中新增稿逐一对应')
     edition = read_json(data/'editorial'/(day+'.json'))
+    if not edition and sheet.get('financeThrough'):
+        edition = dict(date=day,events=[])
     if not edition or edition.get('date')!=day:
         raise ValueError('当天正刊尚未发布')
     by_key = {key(s['authority']['url']):s for s in sheet['events']}
@@ -102,6 +114,9 @@ def attach(review, day, *, apply=False, data=DATA, work=WORK):
             sid = target['id']
             check_destination(target['authority']['url'])
             doc = read_json(folder/'sources'/(token+'.json'))
+            if target.get('financeSourceDigest') and (target['financeSourceDigest'] != digest(doc['blocks'])
+                    or moment(target['published']) != moment(doc['published'])):
+                raise ValueError(f'{sid} 待发正文与自采复核依据不一致')
             if (sid in active or target['authority']['url']!=doc['url'] or item.get('replace')
                     or any(item[k]!=target[k] for k in ('title','summary','section'))):
                 raise ValueError(f'{sid} 不能变更已审稿件或覆盖其他正文')
@@ -111,6 +126,8 @@ def attach(review, day, *, apply=False, data=DATA, work=WORK):
             target['useEditionReader'] = True
             target['intradayReview'] = {**graded['editionReview'],'role':'intraday'}
             target['score'] = graded['score']
+            if target.get('financeSourceDigest'):
+                target['importance'] = max(target.get('importance',0),graded['importance'])
             if story.get('media'):
                 target['media']=story['media']
             bodies[sid]=article
@@ -147,6 +164,7 @@ def attach(review, day, *, apply=False, data=DATA, work=WORK):
             for path,packet in packets.items():
                 write_json(path,packet)
             write_json(data/'updates'/(day+'.json'),sheet)
+            (folder/'finance-pending.json').unlink(missing_ok=True)
     print({**result,'added':len(bodies),'applied':apply})
     return result
 

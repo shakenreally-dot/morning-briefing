@@ -12,12 +12,12 @@ import re
 
 
 from cloud_desk import WORK, key, current_features, featured_document
-from cloud_media import payload, photos, archived_picture
+from cloud_media import held_media, payload, photos, archived_picture
 from daily_reading import write_json, good_url
 from desk_brief import reconcile
 from newsroom_handoff import holds_for, paused, saved_holds
 from newsroom_network import add_process_holds
-from edition_quality import MIN_STORIES, check_edition_payload, digest, visible_text, verify_article, image_file
+from edition_quality import MORNING_START, MORNING_LIMIT, MIN_STORIES, check_edition_payload, digest, visible_text, verify_article, image_file
 from editorial_archive import check_edition, rank_reviewed_edition
 from editor_proof import write_proof
 from event_topics import article_id
@@ -56,6 +56,37 @@ def picture(url, origin, info, public, *, archived=None):
                 editorialValue={'relevance':2,'quality':2 if info['width']>=800 else 1,
                                 'information':2 if value=='large' else 1,'placement':value,
                                 'reason':info['caption']})
+
+
+def media_notices(entry, original, rendered, link):
+    """Replace only unavailable media in place, without editing surrounding text."""
+    names = {'image':'图片','video':'视频','audio':'音频'}
+    missing = {}
+    for item in entry.get('missingMedia',[]):
+        pos, reason = item.get('position'), item.get('reason')
+        if (type(pos) is not int or not 1 <= pos <= len(original) or pos in missing
+                or original[pos-1]['kind'] not in names or not isinstance(reason,str)
+                or not reason.strip() or len(reason)>120):
+            raise ValueError('缺失媒体须逐一注明正文媒体块位置及原因')
+        missing[pos] = reason.strip()
+    keep = []
+    for pos,block in enumerate(original,1):
+        keep.extend([pos not in missing for _ in photos(block)])
+        if pos not in missing:
+            if held_media(block):
+                raise ValueError(f'第 {pos} 块媒体受限，须标明缺失原因和位置')
+            continue
+        kind = block['kind']
+        for target in (original, rendered):
+            source = target[pos-1]
+            caption = (source.get('photo') or {}).get('caption') or source.get('text') or ''
+            label = (caption+' ' if caption else '') + f"【{names[kind]}未能展示，{missing[pos]}】"
+            target[pos-1] = dict(kind='paragraph',text=label+'查看原文',mediaGap=kind,
+                                  inline=[dict(text=label),dict(tag='a',url=link,text='查看原文')])
+    picture_info = entry.get('pictures',[])
+    if len(keep) != len(picture_info):
+        raise ValueError(f"{entry['id']} 需复核全部正文配图")
+    return [info for info,retained in zip(picture_info,keep) if retained]
 
 
 def prepare(entry, doc, day, prior, public):
@@ -109,15 +140,15 @@ def prepare(entry, doc, day, prior, public):
             elif replacement is not None or block['kind'] not in ('image','video','audio','code'):
                 raise ValueError(f'{sid} 译文缺段')
         blocks = translated_lists(original,blocks)
+    photo_info = media_notices(entry,original,blocks,link)
     images = list(photos(original))
     translated_images = list(photos(blocks))
-    photo_info = entry.get('pictures',[])
-    if len(images) != len(photo_info):
-        raise ValueError(f'{sid} 需复核全部正文配图')
     def image_refs(block):
         return [p.get('imageUrl') or p.get('url') or p.get('src') for p in photos(block)]
     if any(image_refs(src)!=image_refs(zh) for src,zh in zip(original,blocks)):
         raise ValueError(f'{sid} 译文不得丢失、移动或替换段落内的图片')
+    if translated and (not isinstance(entry.get('translator'),str) or not entry['translator'].strip()):
+        raise ValueError(f'{sid} 中文全译须有译者署名')
     covers = []
     for src,rendered,info in zip(images,translated_images,photo_info):
         photo = picture(src.get('imageUrl') or src.get('url') or src.get('src'),link,info,public,
@@ -178,13 +209,15 @@ def make_edition(decisions, *, apply=False, work=WORK, data=DATA):
             raise ValueError('恢复批次不匹配或已有刊物，请按本批模板复核')
     if any(bool((batch or {}).get(k)) != bool(decisions.get(k)) for k in modes):
         raise ValueError('补刊批次不一致')
-    if (not batch or batch['date'] != day or not any(s.get('id')=='aihot-daily' and s.get('generatedAt')
-                                                     for s in batch['sources'])):
-        raise ValueError('缺少同日 AIHOT 日报回执')
+    if not batch or batch.get('date') != day or not batch.get('sources'):
+        raise ValueError('缺少本刊采集回执')
     add_process_holds(holds_for(batch))
-    generated = next(s['generatedAt'] for s in batch['sources'] if s.get('id')=='aihot-daily')
-    generated = datetime.fromisoformat(generated.replace('Z','+00:00')).astimezone(BEIJING)
-    if generated.date().isoformat()!=day or generated>datetime.fromisoformat(batch['cutoff']):
+    generated = next((moment(s['generatedAt']) for s in batch['sources']
+                      if s.get('id')=='aihot-daily' and s.get('generatedAt')),None)
+    if any(batch.get(k) for k in modes) and not generated:
+        raise ValueError('定向日报补稿缺少同日 AIHOT 日报回执')
+    latest = datetime.now(BEIJING) if day >= MORNING_START else moment(batch['cutoff'])
+    if generated and (generated.astimezone(BEIJING).date().isoformat()!=day or generated>latest):
         raise ValueError('AIHOT 日期或生成时间与刊期不一致')
     if datetime.fromisoformat(batch['cutoff']).astimezone(BEIJING).date().isoformat()!=day:
         raise ValueError('截点与刊期不一致')
@@ -260,6 +293,8 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
     stories, articles, review = [], {}, {}
     if not decisions.get('stories'):
         raise ValueError('没有待编审的新增或替换新闻，无须重新发布')
+    if day >= MORNING_START and len(prior)+sum(not item.get('replace') for item in decisions['stories']) > MORNING_LIMIT:
+        raise ValueError('晨报头条和补稿在内最多 10 篇，请按重要性取舍')
     valid_ids = {s['id']:s for s in batch['candidates']}
     approved = archive = None
     for item in decisions['stories']:
@@ -271,6 +306,9 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
         fingerprint = valid_ids[item['id']].get('articleDigest')
         if fingerprint and digest(doc)!=fingerprint:
             raise ValueError('采集后的原件、署名或配图发生变化，请重新核对')
+        if doc.get('source_id')=='aihot-daily' and not any(
+                s.get('id')=='aihot-daily' and moment(s.get('generatedAt')) for s in batch['sources']):
+            raise ValueError('日报条目缺少 AIHOT 回执，请按独立来源重新采集')
         if batch.get('fromDaily') or batch.get('fromFeatured'):
             if (item.get('replace') or item['id'] in prior or
                     any(url_key(doc['url'])==url_key(r['authority']['url']) for r in prior.values())):
@@ -292,6 +330,7 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
                            ('sourcePage','byline','source','upstreamTranslation'))):
                 raise ValueError('精选稿的正文、版本或署名已变化，请重新复核')
         if (key(doc['url']) != item['id'] or not doc.get('exact_time') or
+                (day >= MORNING_START and moment(doc['published']) == moment(batch['cutoff'])) or
                 not datetime.fromisoformat(batch['since']) <= datetime.fromisoformat(doc['published']) <= datetime.fromisoformat(batch['cutoff'])):
             raise ValueError('来源链接或发表时间与采集窗口不符')
         story,article,score = prepare(item,doc,day,prior,staging)

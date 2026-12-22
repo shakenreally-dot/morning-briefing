@@ -21,6 +21,7 @@ import {
 } from '../utils/reading';
 
 export interface ResolvedBrokerRow {
+  fullTextVerified?: boolean;
   name: FixedBrokerName;
   slug: string;
   status: 'verified' | 'pending';
@@ -200,6 +201,7 @@ export function resolveBrokerLedger(
         summary: matched.summary?.trim(),
         body: matched.body?.trim(),
         paragraphs: matched.paragraphs,
+        fullTextVerified: matched.fullTextVerified === true && Boolean(matched.paragraphs?.length),
         judgment: matched.judgment?.trim(),
         reasons,
         publishedAt: matched.publishedAt,
@@ -432,7 +434,7 @@ export function BrokerMorningPanel({
                       {row.reasons.length === 1 ? (
                         <p className="line-clamp-4">
                           <span className="font-ui mr-1.5 text-[11px] font-semibold text-[var(--ink-muted)]">
-                            原因
+                            依据
                           </span>
                           {conciseReason || row.reasons[0]}
                         </p>
@@ -515,7 +517,9 @@ export function BrokerMorningPanel({
                           className="inline-flex items-center gap-1 font-medium text-[var(--ink-strong)]"
                           aria-hidden="true"
                         >
-                          <span>站内详读</span>
+                          <span>{row.fullTextVerified
+                            ? row.sourceType === '媒体转述' ? '阅读完整转述' : '阅读晨会全文'
+                            : '站内详读'}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </span>
                       )}
