@@ -1,0 +1,174 @@
+{
+  "asOfDate": "2026-12-21",
+  "editionDate": "2026-12-22",
+  "generatedAt": "2026-12-22T10:42:01.570836+08:00",
+  "markets": [
+    {
+      "english": "A-SHARES",
+      "indices": [
+        {
+          "change": "+4.52",
+          "close": "3,624.26",
+          "name": "上证指数",
+          "pct": 0.12,
+          "previousClose": 3619.74,
+          "previousDate": "2026-12-18",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sh000001 · day · 2026-12-21 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,2026-12-07,2026-12-21,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,2026-12-07,2026-12-21,15,",
+          "symbol": "000001.SH",
+          "tradingDate": "2026-12-21"
+        },
+        {
+          "change": "+110.48",
+          "close": "10,833.03",
+          "name": "深证成指",
+          "pct": 1.03,
+          "previousClose": 10722.55,
+          "previousDate": "2026-12-18",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sz399001 · day · 2026-12-21 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399001,day,2026-12-07,2026-12-21,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399001,day,2026-12-07,2026-12-21,15,",
+          "symbol": "399001.SZ",
+          "tradingDate": "2026-12-21"
+        },
+        {
+          "change": "+26.93",
+          "close": "2,365.32",
+          "name": "创业板指",
+          "pct": 1.15,
+          "previousClose": 2338.39,
+          "previousDate": "2026-12-18",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sz399006 · day · 2026-12-21 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,2026-12-07,2026-12-21,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,2026-12-07,2026-12-21,15,",
+          "symbol": "399006.SZ",
+          "tradingDate": "2026-12-21"
+        },
+        {
+          "change": "-13.92",
+          "close": "1,329.98",
+          "name": "科创 50",
+          "pct": -1.04,
+          "previousClose": 1343.9,
+          "previousDate": "2026-12-18",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sh000688 · day · 2026-12-21 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000688,day,2026-12-07,2026-12-21,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000688,day,2026-12-07,2026-12-21,15,",
+          "symbol": "000688.SH",
+          "tradingDate": "2026-12-21"
+        }
+      ],
+      "key": "cn",
+      "label": "A股",
+      "news": [
+        {
+          "locator": "三市成交额9056亿元，较上日放量655亿元",
+          "publishedAt": "2026-12-21T11:36:23+08:00",
+          "sourceLabel": "新浪财经转载",
+          "sourceUrl": "https://finance.sina.com.cn/stock/bxjj/2026-12-21/doc-inkeweav7765119.shtml",
+          "summary": "午间三市成交9056亿元，较上日增加655亿元。数据安全、影视院线和医疗服务涨幅居前，贵金属和白酒股普跌。",
+          "tag": "午评",
+          "title": "A股午评：超4600股上涨！创业板指涨1.65%，数据安全概念掀涨停潮"
+        },
+        {
+          "locator": "创业板指涨1.15%，北证50指数涨1.96%，科创50指数跌1.04%",
+          "publishedAt": "2026-12-21T15:36:50+08:00",
+          "sourceLabel": "新浪财经转载",
+          "sourceUrl": "https://finance.sina.com.cn/stock/bxjj/2026-12-21/doc-inkewqsw3066762.shtml",
+          "summary": "沪指收于3624.26点，涨0.12%。创业板指涨1.15%，科创50指数跌1.04%，三市全天成交13685亿元。",
+          "tag": "收评",
+          "title": "A股收评：超4700股上涨！创业板指涨超1%，数据安全板块掀涨停潮"
+        },
+        {
+          "locator": "量子科技、网络安全板块大涨，华为算力概念、CRO概念、AI漫剧",
+          "publishedAt": "2026-12-21T11:42:09+08:00",
+          "sourceLabel": "新浪财经转载",
+          "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-12-21/doc-inkewkkt7638858.shtml",
+          "summary": "午盘量子科技和网络安全板块大涨，华为算力、CRO和AI漫剧概念涨幅居前，贵金属板块走低。",
+          "tag": "板块异动",
+          "title": "A股午盘｜创业板指涨1.65% 量子科技、网络安全板块大涨"
+        }
+      ],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 未复权指数日线",
+      "status": "open",
+      "tradingDate": "2026-12-21"
+    },
+    {
+      "english": "HONG KONG",
+      "indices": [
+        {
+          "change": "+208.16",
+          "close": "22,214.80",
+          "name": "恒生指数",
+          "pct": 0.95,
+          "previousClose": 22006.64,
+          "previousDate": "2026-12-18",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "hkHSI · day · 2026-12-21 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSI,day,2026-12-07,2026-12-21,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSI,day,2026-12-07,2026-12-21,15,",
+          "symbol": "HSI",
+          "tradingDate": "2026-12-21"
+        },
+        {
+          "change": "+90.04",
+          "close": "3,642.78",
+          "name": "恒生科技",
+          "pct": 2.53,
+          "previousClose": 3552.74,
+          "previousDate": "2026-12-18",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "hkHSTECH · day · 2026-12-21 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSTECH,day,2026-12-07,2026-12-21,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSTECH,day,2026-12-07,2026-12-21,15,",
+          "symbol": "HSTECH",
+          "tradingDate": "2026-12-21"
+        },
+        {
+          "change": "+88.56",
+          "close": "7,603.50",
+          "name": "恒生国企",
+          "pct": 1.18,
+          "previousClose": 7514.94,
+          "previousDate": "2026-12-18",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "hkHSCEI · day · 2026-12-21 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSCEI,day,2026-12-07,2026-12-21,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSCEI,day,2026-12-07,2026-12-21,15,",
+          "symbol": "HSCEI",
+          "tradingDate": "2026-12-21"
+        }
+      ],
+      "key": "hk",
+      "label": "港股",
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 未复权指数日线",
+      "status": "open",
+      "tradingDate": "2026-12-21"
+    }
+  ],
+  "missingMarkets": []
+}
