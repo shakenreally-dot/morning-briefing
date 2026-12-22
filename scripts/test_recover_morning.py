@@ -109,6 +109,22 @@ class InterruptedMorning(TestCase):
         result = self.replay(started=self.run['started'],ended=self.run['ended'])
         self.assertTrue(result['offlineRecovery']['receiptMissing'])
 
+    def test_end_unknown_bounded_by_actual_last_source(self):
+        opts = dict(started=self.run['started'],through_last_file=True)
+        with self.assertRaises(ValueError):
+            self.replay(**opts)
+        self.receipt.unlink()
+        with self.assertRaises(ValueError):
+            self.replay(**opts,ended=self.run['ended'])
+        tick = self.path.stat().st_mtime_ns+456
+        os.utime(self.path,ns=(tick,tick))
+        packet = self.replay(**opts)
+        self.assertEqual(len(packet['candidates']),1)
+        proof = packet['offlineRecovery']
+        self.assertIsNone(proof['ended'])
+        self.assertTrue(proof['endUnknown'])
+        self.assertEqual(proof['lastSavedNs'],self.path.stat().st_mtime_ns)
+
     def test_edited_originals_are_rejected_even_if_digest_is_recomputed(self):
         saved = read_json(self.path)
         for item in (dict(saved,digest='0'*64),dict(saved,byline='别名'),

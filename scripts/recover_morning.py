@@ -37,12 +37,12 @@ def local_file(path):
     return path.read_bytes()
 
 
-def window(base, cutoff, now, started, ended):
+def window(base, cutoff, now, started, ended, through_last_file):
     receipt = base/'collect-daily.json'
     if receipt.exists() or receipt.is_symlink():
         record = json.loads(local_file(receipt))
         jobs = record.get('collection')
-        if (started or ended or record.get('slot') != 'daily' or record.get('replay') is not False
+        if (started or ended or through_last_file or record.get('slot') != 'daily' or record.get('replay') is not False
                 or moment(record.get('cutoff')) != cutoff or not isinstance(jobs,list) or len(jobs)!=1
                 or jobs[0].get('script')!='cloud_desk.py' or type(jobs[0].get('exit')) is not int
                 or jobs[0]['exit']==0):
@@ -51,7 +51,20 @@ def window(base, cutoff, now, started, ended):
         evidence = dict(basis='collect-daily.json',receiptDigest=digest(record))
     else:
         evidence = dict(basis='operator-log',receiptMissing=True)
-    start, end = moment(started),moment(ended)
+    if through_last_file:
+        if ended:
+            raise ValueError('不能将原件保存时间作为执行结束时间')
+        last = max((p.stat().st_mtime_ns for p in (base/'daily'/'sources').glob('*.json')
+                    if p.is_file() and not p.is_symlink() and re.fullmatch('[0-9a-f]{16}',p.stem)),default=None)
+        if not last:
+            raise ValueError('没有原件时间')
+        # Round up to a microsecond, never exclude the file establishing this bound.
+        seconds,ns = divmod(last,10**9)
+        end = datetime.fromtimestamp(seconds,BEIJING)+timedelta(microseconds=(ns+999)//1000)
+        evidence.update(lastSavedNs=last,verifiedThrough=end.isoformat(),endUnknown=True)
+    else:
+        end = moment(ended)
+    start = moment(started)
     if (not start or not end or not cutoff <= start < end <= now
             or end.astimezone(BEIJING).date()!=cutoff.date()
             or end-start>timedelta(minutes=21)):
@@ -167,7 +180,7 @@ def inspect(path, cache, start, end, cutoff, holds, leads, daily, seen):
     return row
 
 
-def recover(day, *, started=None, ended=None, hold_domains=(), apply=False,
+def recover(day, *, started=None, ended=None, through_last_file=False, hold_domains=(), apply=False,
             work=WORK, data=DATA, cache=CACHE, now=None):
     now = now or datetime.now(BEIJING)
     cutoff = datetime.combine(date.fromisoformat(day),MORNING_TIME,BEIJING)
@@ -181,7 +194,7 @@ def recover(day, *, started=None, ended=None, hold_domains=(), apply=False,
     if (any((data/k/(day+'.json')).exists() for k in ('issues','editorial'))
             or any(p.name not in ('sources','holds.json') or p.is_symlink() for p in folder.iterdir())):
         raise ValueError('已有刊物、批次或审稿文件，禁止覆盖')
-    start,end,proof = window(base,cutoff,now,started,ended)
+    start,end,proof = window(base,cutoff,now,started,ended,through_last_file)
     holds = checked_holds(['openrouter.ai',*day_holds(base),*hold_domains])
     since = cutoff-timedelta(days=1)
     leads = {(r['source_id'],r['url']) for r in carried_leads(since,cutoff,data=data)}
@@ -222,6 +235,7 @@ def main():
     cli.add_argument('--date',default=datetime.now(BEIJING).date().isoformat())
     cli.add_argument('--started')
     cli.add_argument('--ended')
+    cli.add_argument('--through-last-file',action='store_true')
     cli.add_argument('--hold-domain',action='append',default=[])
     cli.add_argument('--apply',action='store_true')
     args = cli.parse_args()
@@ -229,7 +243,8 @@ def main():
         if event.startswith(('socket.','urllib.','http.client.')):
             raise PermissionError('恢复命令禁止联网')
     sys.addaudithook(deny_network)
-    packet = recover(args.date,started=args.started,ended=args.ended,hold_domains=args.hold_domain,apply=args.apply)
+    packet = recover(args.date,started=args.started,ended=args.ended,
+                     through_last_file=args.through_last_file,hold_domains=args.hold_domain,apply=args.apply)
     print(json.dumps(dict(date=args.date,applied=args.apply,awaitingReview=len(packet['candidates']),
                           excluded=packet['failed'],coverage='未核实，未读数未知'),ensure_ascii=False))
 
