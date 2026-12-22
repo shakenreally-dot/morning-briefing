@@ -176,7 +176,31 @@
       },
       "importance": 4,
       "score": 3.95,
-      "frontPageRank": 3
+      "frontPageRank": 3,
+      "media": {
+        "alt": "AI Overviews",
+        "aspect": "landscape",
+        "caption": "Google 的 AI Overviews 示意图",
+        "captionReviewed": true,
+        "credit": "Google",
+        "editorialValue": {
+          "information": 1,
+          "placement": "small",
+          "quality": 2,
+          "reason": "Google 的 AI Overviews 示意图",
+          "relevance": 2
+        },
+        "height": 617,
+        "imageUrl": "https://techcrunch.com/wp-content/uploads/2024/05/Sundar-AI-Overviews-IO-2024.png?resize=1061,617",
+        "kind": "photo",
+        "rightsLabel": "来源配图",
+        "rightsLocator": "TechCrunch 原页标题上方题图，图注署名 IMAGE CREDITS: GOOGLE",
+        "rightsUrl": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+        "sourceLocator": "TechCrunch 原页标题上方题图，图注署名 IMAGE CREDITS: GOOGLE",
+        "sourceUrl": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+        "src": "./media/news/880e57dcd19e09053d4766f5.webp",
+        "width": 1061
+      }
     },
     {
       "id": "06a32505ce2e655b",
