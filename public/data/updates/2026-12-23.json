@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-23",
+  "events": [
+    {
+      "addedAt": "2026-12-23T15:00+08:00",
+      "authority": {
+        "keyword": "商务部新闻发言人就两起行政处罚案答记者问",
+        "label": "商务部网站 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261223/623e6120a45f4a9a8a36464bec59e600/c.html"
+      },
+      "eventId": "f6af9ca67304c6c1",
+      "exact_time": true,
+      "financeSourceDigest": "619afadad3057bd3b0ef16fa406f08cbda87eb45030948531756e114e2957042",
+      "id": "f6af9ca67304c6c1",
+      "importance": 5,
+      "issueDate": "2026-12-23",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-23T13:06:03+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.05,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "商务部处罚两家未经许可大量出口金属镓的在华日资企业",
+          "label": "商务部网站 · 新华网财经",
+          "publishedAt": "2026-12-23T13:06:03+08:00",
+          "url": "https://www.news.cn/fortune/20261223/623e6120a45f4a9a8a36464bec59e600/c.html"
+        }
+      ],
+      "summary": "商务部表示，信越（长汀）科技有限公司和赣州三德稀土产业有限公司规避中国出口管制措施，未经许可大量出口金属镓。商务部近日决定责令两家企业停止违法行为，没收违法所得，并分别罚款约4.45亿元和7355.18万元。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "商务部处罚两家未经许可大量出口金属镓的在华日资企业",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-23",
+        "sourcePublished": "2026-12-23T13:06:03+08:00",
+        "reason": "处罚直接涉及两家在华日资企业，对金属镓出口及相关企业合规具有行业影响。商务部已从立案调查推进至正式处罚，涉及没收违法所得和大额罚款，但未改变出口管制政策。事件与关键金属出口管制及中日经贸高度相关。新华网转载商务部网站原文，涉事企业、违法事实、处罚决定和金额均有明确依据。加权总分81分，证据5分，达到发布门槛。",
+        "score": 81
+      }
+    }
+  ],
+  "financeGaps": [
+    "pbc",
+    "sina-finance",
+    "xinhua-finance",
+    "xinhua-fortune"
+  ],
+  "financeThrough": "2026-12-23T15:00:00+08:00",
+  "sourceAdditions": {},
+  "updatedAt": "2026-12-23T15:00+08:00"
+}
