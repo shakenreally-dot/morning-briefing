@@ -2,6 +2,140 @@
   "date": "2026-12-23",
   "events": [
     {
+      "addedAt": "2026-12-23T21:00+08:00",
+      "authority": {
+        "keyword": "我国汽车行业又一强制性国标发布",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html"
+      },
+      "eventId": "f58436e4526313b7",
+      "exact_time": true,
+      "financeSourceDigest": "98712e3b9c535ef05233e3b8184108ccd2b3085302ce92f0bdf98934b4278f5d",
+      "id": "f58436e4526313b7",
+      "importance": 5,
+      "issueDate": "2026-12-23",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-23T18:56:52+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 5.0,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "汽车强制性国标发布，危险警告信号灯、挡位等须保留实体操纵件",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-23T18:56:52+08:00",
+          "url": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html"
+        }
+      ],
+      "summary": "市场监管总局（国家标准委）近日批准发布《汽车操纵件、指示器及信号装置的标志》强制性国家标准，将自2027年7月1日起实施，适用于载客、载货类汽车。新标准要求危险警告信号灯、挡位、除霜除雾等关键功能保留可触摸定位的实体操纵件，汽车故障和警报须始终位于显示首层。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "汽车强制性国标发布，危险警告信号灯、挡位等须保留实体操纵件",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-23",
+        "sourcePublished": "2026-12-23T18:56:52+08:00",
+        "reason": "强制性国标改变车企关键操纵件布局并列出实施日期，影响载货及载客车辆设计。",
+        "score": 100
+      }
+    },
+    {
+      "addedAt": "2026-12-23T21:00+08:00",
+      "authority": {
+        "keyword": "新华鲜报｜多项外汇政策再优化 利好小微企业和个人用汇",
+        "label": "新华社 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261223/174b0e7043dc4ff49707e555d06e72e5/c.html"
+      },
+      "eventId": "e1ab13052bfbae1c",
+      "exact_time": true,
+      "financeSourceDigest": "bb650e86332320d67924a8f89351ebd299409390ad385f7b9fde7bf3ff87c34a",
+      "id": "e1ab13052bfbae1c",
+      "importance": 5,
+      "issueDate": "2026-12-23",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-23T18:47:40+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.8,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "国家外汇管理局发布9项经常项目外汇便利化举措",
+          "label": "新华社 · 新华网财经",
+          "publishedAt": "2026-12-23T18:47:40+08:00",
+          "url": "https://www.news.cn/fortune/20261223/174b0e7043dc4ff49707e555d06e72e5/c.html"
+        }
+      ],
+      "summary": "国家外汇管理局12月23日发布通知，在全国范围推广跨境贸易高水平开放外汇收支便利化业务，支持边境贸易外汇收支采用轧差净额结算，并拓宽支付机构外汇业务范围。个人可委托他人代办的业务从结汇、购汇拓展至外汇收支和外币现钞等主要常见业务。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "国家外汇管理局发布9项经常项目外汇便利化举措",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-23",
+        "sourcePublished": "2026-12-23T18:47:40+08:00",
+        "reason": "外汇局正式发布经常项目便利化通知，改变企业跨境结算与个人委托代办范围，新华社原稿载明九项举措及发布日。",
+        "score": 96
+      },
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/4c9d1e6e51300425a4b93d87.jpg",
+        "imageUrl": "https://www.news.cn/fortune/20261223/174b0e7043dc4ff49707e555d06e72e5/20261223174b0e7043dc4ff49707e555d06e72e5_1d7c3b9a0bd44a9b826113b83037ea24.JPG",
+        "sourceUrl": "https://www.news.cn/fortune/20261223/174b0e7043dc4ff49707e555d06e72e5/c.html",
+        "sourceLocator": "正文第1图",
+        "caption": "12月15日，上汽通用汽车车辆在中国（上海）自由贸易试验区临港新片区海通临港码头装船。",
+        "alt": "12月15日，上汽通用汽车车辆在中国（上海）自由贸易试验区临港新片区海通临港码头装船。",
+        "credit": "新华社记者 方喆",
+        "width": 1022,
+        "height": 659,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/fortune/20261223/174b0e7043dc4ff49707e555d06e72e5/c.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "12月15日，上汽通用汽车车辆在中国（上海）自由贸易试验区临港新片区海通临港码头装船。"
+        }
+      }
+    },
+    {
       "addedAt": "2026-12-23T15:00+08:00",
       "authority": {
         "keyword": "商务部新闻发言人就两起行政处罚案答记者问",
@@ -13,6 +147,19 @@
       "financeSourceDigest": "619afadad3057bd3b0ef16fa406f08cbda87eb45030948531756e114e2957042",
       "id": "f6af9ca67304c6c1",
       "importance": 5,
+      "intradayReview": {
+        "eventDate": "2026-12-23",
+        "factors": {
+          "change": 4,
+          "evidence": 5,
+          "reach": 3,
+          "relevance": 5
+        },
+        "reason": "处罚直接涉及两家在华日资企业，对金属镓出口及相关企业合规具有行业影响。商务部已从立案调查推进至正式处罚，涉及没收违法所得和大额罚款，但未改变出口管制政策。事件与关键金属出口管制及中日经贸高度相关。新华网转载商务部网站原文，涉事企业、违法事实、处罚决定和金额均有明确依据。加权总分81分，证据5分，达到发布门槛。",
+        "role": "intraday",
+        "score": 81,
+        "sourcePublished": "2026-12-23T13:06:03+08:00"
+      },
       "issueDate": "2026-12-23",
       "newsJudgment": {
         "impact": 2,
@@ -41,20 +188,7 @@
       "title": "商务部处罚两家未经许可大量出口金属镓的在华日资企业",
       "topic": "财经",
       "updateKind": "breaking",
-      "useEditionReader": true,
-      "intradayReview": {
-        "role": "intraday",
-        "factors": {
-          "reach": 3,
-          "change": 4,
-          "relevance": 5,
-          "evidence": 5
-        },
-        "eventDate": "2026-12-23",
-        "sourcePublished": "2026-12-23T13:06:03+08:00",
-        "reason": "处罚直接涉及两家在华日资企业，对金属镓出口及相关企业合规具有行业影响。商务部已从立案调查推进至正式处罚，涉及没收违法所得和大额罚款，但未改变出口管制政策。事件与关键金属出口管制及中日经贸高度相关。新华网转载商务部网站原文，涉事企业、违法事实、处罚决定和金额均有明确依据。加权总分81分，证据5分，达到发布门槛。",
-        "score": 81
-      }
+      "useEditionReader": true
     }
   ],
   "financeGaps": [
@@ -63,7 +197,7 @@
     "xinhua-finance",
     "xinhua-fortune"
   ],
-  "financeThrough": "2026-12-23T15:00:00+08:00",
+  "financeThrough": "2026-12-23T21:00:00+08:00",
   "sourceAdditions": {},
-  "updatedAt": "2026-12-23T15:00+08:00"
+  "updatedAt": "2026-12-23T21:00+08:00"
 }
