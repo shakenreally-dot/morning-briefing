@@ -1,0 +1,779 @@
+{
+  "id": "2026-12-23",
+  "date": "2026-12-23",
+  "preview": false,
+  "since": "2026-12-22T09:30:00+08:00",
+  "cutoff": "2026-12-23T09:30:00+08:00",
+  "publish": "2026-12-23T09:30:00+08:00",
+  "issueNumber": "第 024 期",
+  "storyCount": 8,
+  "events": [
+    {
+      "id": "006d92cbe2fad41c",
+      "eventId": "006d92cbe2fad41c",
+      "title": "国家发展改革委解读民企参与国家重大项目新机制",
+      "summary": "国家发展改革委有关负责人就八部门实施方案答问，说明重大项目信息将分类分级发布，并就民企的参与渠道、公司治理、收益分配和股权退出等安排作出解释。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-22T20:54:01+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "八部门建立跨行业参与机制；原件分问答说明准入、权益和实施安排。"
+      },
+      "authority": {
+        "label": "新华网（新华社）",
+        "url": "https://www.news.cn/fortune/20261222/8ab342580b5148088e3ff5a60368530f/c.html",
+        "keyword": "正文「方案有哪些针对性的举措？」",
+        "publishedAt": "2026-12-22T20:54:01+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261222/8ab342580b5148088e3ff5a60368530f/c.html",
+      "sources": [
+        {
+          "label": "新华网（新华社）",
+          "url": "https://www.news.cn/fortune/20261222/8ab342580b5148088e3ff5a60368530f/c.html",
+          "keyword": "正文「方案有哪些针对性的举措？」",
+          "publishedAt": "2026-12-22T20:54:01+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-23",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T20:54:01+08:00",
+        "reason": "八部门建立跨行业参与机制；原件分问答说明准入、权益和实施安排。",
+        "score": 100
+      },
+      "importance": 5,
+      "score": 5.0,
+      "frontPageRank": 1
+    },
+    {
+      "id": "5da6a639bb58888c",
+      "eventId": "5da6a639bb58888c",
+      "title": "中央政治局常委会部署甘肃会宁抗震救灾",
+      "summary": "会议要求全力救治伤员并保障药品和医疗器械，做好受灾群众安置和冬季生活保障，同时完成灾情核查、损失评估和地质评估，制定恢复重建方案。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-22T13:48:49+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "中央层面发布会宁地震救灾部署，涉及伤员救治、安置、评估与重建。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/politics/leaders/20261222/d3cb20e0d3bd4c91a34f7a723e5473d8/c.html",
+        "keyword": "正文部署伤员救治、群众安置及灾情评估的段落",
+        "publishedAt": "2026-12-22T13:48:49+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/leaders/20261222/d3cb20e0d3bd4c91a34f7a723e5473d8/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/politics/leaders/20261222/d3cb20e0d3bd4c91a34f7a723e5473d8/c.html",
+          "keyword": "正文部署伤员救治、群众安置及灾情评估的段落",
+          "publishedAt": "2026-12-22T13:48:49+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-23",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T13:48:49+08:00",
+        "reason": "中央层面发布会宁地震救灾部署，涉及伤员救治、安置、评估与重建。",
+        "score": 96
+      },
+      "importance": 5,
+      "score": 4.8,
+      "frontPageRank": 2
+    },
+    {
+      "id": "1f365fd54bbd2c61",
+      "eventId": "1f365fd54bbd2c61",
+      "title": "工信部提出加快新一代通信网建设",
+      "summary": "工信部有关负责人提出加快卫星互联网建设并优化通信海缆布局。新华社报道，前三季度我国电信业务总量同比增长7.3%，第二阶段6G技术试验正在推进。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-23T09:15:58+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "工信部在报告会上给出通信网络建设方向，覆盖卫星互联网、海缆及产业应用。"
+      },
+      "authority": {
+        "label": "新华网（新华社）",
+        "url": "https://www.news.cn/tech/20261223/f36dbbe958a543a8a8644468e76ca8c1/c.html",
+        "keyword": "首段工信部有关负责人在报告会上介绍新一代通信网建设",
+        "publishedAt": "2026-12-23T09:15:58+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/tech/20261223/f36dbbe958a543a8a8644468e76ca8c1/c.html",
+      "sources": [
+        {
+          "label": "新华网（新华社）",
+          "url": "https://www.news.cn/tech/20261223/f36dbbe958a543a8a8644468e76ca8c1/c.html",
+          "keyword": "首段工信部有关负责人在报告会上介绍新一代通信网建设",
+          "publishedAt": "2026-12-23T09:15:58+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-23",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-23T09:15:58+08:00",
+        "reason": "工信部在报告会上给出通信网络建设方向，覆盖卫星互联网、海缆及产业应用。",
+        "score": 91
+      },
+      "importance": 4,
+      "score": 4.55,
+      "frontPageRank": 3
+    },
+    {
+      "id": "4f28525cabac4d26",
+      "eventId": "4f28525cabac4d26",
+      "title": "Cognition推出iPhone和iPad版Devin",
+      "summary": "新版Devin支持在手机或平板发起编程任务，并在需要决定时发送推送。开发者可在移动端审查和合并拉取请求；任务在云端继续运行，关闭应用不会中断。",
+      "summaryEdited": true,
+      "topic": "AI",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-23T00:41:50+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "移动端正式上线带来远程启动、推送及审查合并能力；原文给出平台、价格和公司披露口径。"
+      },
+      "authority": {
+        "label": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+        "keyword": "正文首段与复核拉取请求的段落",
+        "publishedAt": "2026-12-23T00:41:50+08:00"
+      },
+      "primarySourceUrl": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "keyword": "正文首段与复核拉取请求的段落",
+          "publishedAt": "2026-12-23T00:41:50+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-23",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/456bf3edb8f6d712e82058c1.webp",
+        "imageUrl": "https://techcrunch.com/wp-content/uploads/2026/05/Scott-wu-headshot-e1780070238342.png",
+        "sourceUrl": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+        "sourceLocator": "原文题图",
+        "caption": "Cognition 联合创始人兼首席执行官 Scott Wu",
+        "alt": "Cognition 联合创始人兼首席执行官 Scott Wu",
+        "credit": "Cognition",
+        "width": 1079,
+        "height": 903,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+        "rightsLocator": "原文题图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "Cognition 联合创始人兼首席执行官 Scott Wu"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-23T00:41:50+08:00",
+        "reason": "移动端正式上线带来远程启动、推送及审查合并能力；原文给出平台、价格和公司披露口径。",
+        "score": 89
+      },
+      "importance": 4,
+      "score": 4.45,
+      "frontPageRank": 4
+    },
+    {
+      "id": "479570f40b96a7f3",
+      "eventId": "479570f40b96a7f3",
+      "title": "人民银行开展1170亿元隔夜逆回购，利率1.25%",
+      "summary": "人民银行12月23日以固定利率、数量招标方式开展隔夜逆回购。公告表格显示，投标量和中标量均为1170亿元，一级交易商需求获得全额满足。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-23T09:20:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "央行在开盘前公布当日操作规模和价格；原表可独立核对。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122308492715676/index.html",
+        "keyword": "「隔夜逆回购操作情况」表",
+        "publishedAt": "2026-12-23T09:20:30+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122308492715676/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122308492715676/index.html",
+          "keyword": "「隔夜逆回购操作情况」表",
+          "publishedAt": "2026-12-23T09:20:30+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-23",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-23",
+        "sourcePublished": "2026-12-23T09:20:30+08:00",
+        "reason": "央行在开盘前公布当日操作规模和价格；原表可独立核对。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 5
+    },
+    {
+      "id": "439b8466868fdf14",
+      "eventId": "439b8466868fdf14",
+      "title": "我国快递年业务量首次突破2000亿件",
+      "summary": "国家邮政局监测显示，截至12月21日，我国快递年业务量首次突破2000亿件。第2000亿件快件是由杭州发往内蒙古乌兰察布的一批算力服务器。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-22T11:27:48+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "全国年业务量首次跨越整数里程碑，国家邮政局数据和代表性包裹均可定位。"
+      },
+      "authority": {
+        "label": "新华网（新华社）",
+        "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "keyword": "首段国家邮政局监测口径、第二段第2000亿件快件",
+        "publishedAt": "2026-12-22T11:27:48+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+      "sources": [
+        {
+          "label": "新华网（新华社）",
+          "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+          "keyword": "首段国家邮政局监测口径、第二段第2000亿件快件",
+          "publishedAt": "2026-12-22T11:27:48+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-23",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/e850d8425c557b4990aa4e56.jpg",
+        "imageUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/UB88h9T1uIWd8nP1.jpg",
+        "sourceUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "sourceLocator": "原文首段后",
+        "caption": "新华社权威快报",
+        "alt": "新华社权威快报",
+        "credit": "新华社",
+        "width": 742,
+        "height": 1024,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html",
+        "rightsLocator": "原文首段后",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 2,
+          "placement": "large",
+          "reason": "新华社权威快报"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T11:27:48+08:00",
+        "reason": "全国年业务量首次跨越整数里程碑，国家邮政局数据和代表性包裹均可定位。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 6
+    },
+    {
+      "id": "2bf89aeb8bd4d900",
+      "eventId": "2bf89aeb8bd4d900",
+      "title": "港交所推出先进制造指数，追踪40家H股公司",
+      "summary": "港交所宣布推出先进制造指数。指数追踪40家市值最大、符合港股通资格的先进制造相关H股公司，这些公司还须同时在内地A股市场上市。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-22T19:35:27+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "为内地先进制造企业在港股份新增基准，名单筛选条件明确。"
+      },
+      "authority": {
+        "label": "新华网（新华社）",
+        "url": "https://www.news.cn/fortune/20261222/af2506741a8d4098b43469bcd91bb07c/c.html",
+        "keyword": "正文第二段指数纳入范围与港股通要求",
+        "publishedAt": "2026-12-22T19:35:27+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261222/af2506741a8d4098b43469bcd91bb07c/c.html",
+      "sources": [
+        {
+          "label": "新华网（新华社）",
+          "url": "https://www.news.cn/fortune/20261222/af2506741a8d4098b43469bcd91bb07c/c.html",
+          "keyword": "正文第二段指数纳入范围与港股通要求",
+          "publishedAt": "2026-12-22T19:35:27+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-23",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-22T19:35:27+08:00",
+        "reason": "为内地先进制造企业在港股份新增基准，名单筛选条件明确。",
+        "score": 81
+      },
+      "importance": 4,
+      "score": 4.05,
+      "frontPageRank": 7
+    },
+    {
+      "id": "4fc9bf859695803b",
+      "eventId": "4fc9bf859695803b",
+      "title": "IMF批准20亿美元贷款，塞内加尔逾800名赛事员工仍未获酬",
+      "summary": "国际货币基金组织批准向塞内加尔提供20亿美元贷款，21日拨付首笔3.656亿美元。驻塞代表在22日采访中表示，资金进入国库，由塞内加尔政府决定优先支付哪些款项。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "A2",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-23T08:33:28+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "IMF贷款和首笔拨付为新事实；报道区分资金进入国库与员工获得报酬。"
+      },
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/economy/2026/12/23/imf-approves-2bn-loan-for-senegal-as-olympic-workers-await-pay?traffic_source=rss",
+        "keyword": "达喀尔电头后，驻塞内加尔代表德比奇的周二采访",
+        "publishedAt": "2026-12-23T08:33:28+08:00"
+      },
+      "primarySourceUrl": "https://www.aljazeera.com/economy/2026/12/23/imf-approves-2bn-loan-for-senegal-as-olympic-workers-await-pay?traffic_source=rss",
+      "sources": [
+        {
+          "label": "半岛电视台",
+          "url": "https://www.aljazeera.com/economy/2026/12/23/imf-approves-2bn-loan-for-senegal-as-olympic-workers-await-pay?traffic_source=rss",
+          "keyword": "达喀尔电头后，驻塞内加尔代表德比奇的周二采访",
+          "publishedAt": "2026-12-23T08:33:28+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-23",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/a68a12fa68bb450f61c271d2.jpg",
+        "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/10/2018-05-10T201735Z_1742953727_RC1198B7E170_RTRMADP_3_ARGENTINA-IMF-1792651017.jpg?resize=770%2C513&quality=80",
+        "sourceUrl": "https://www.aljazeera.com/economy/2026/12/23/imf-approves-2bn-loan-for-senegal-as-olympic-workers-await-pay?traffic_source=rss",
+        "sourceLocator": "导语后、达喀尔电头前",
+        "caption": "此前因未披露政府债务而暂停放贷的国际货币基金组织恢复对塞内加尔提供资金支持。资料图",
+        "alt": "此前因未披露政府债务而暂停放贷的国际货币基金组织恢复对塞内加尔提供资金支持。资料图",
+        "credit": "Yuri Gripas / Reuters",
+        "width": 770,
+        "height": 513,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.aljazeera.com/economy/2026/12/23/imf-approves-2bn-loan-for-senegal-as-olympic-workers-await-pay?traffic_source=rss",
+        "rightsLocator": "导语后、达喀尔电头前",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 2,
+          "placement": "large",
+          "reason": "此前因未披露政府债务而暂停放贷的国际货币基金组织恢复对塞内加尔提供资金支持。资料图"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-22",
+        "sourcePublished": "2026-12-23T08:33:28+08:00",
+        "reason": "IMF贷款和首笔拨付为新事实；报道区分资金进入国库与员工获得报酬。",
+        "score": 77
+      },
+      "importance": 3,
+      "score": 3.85,
+      "frontPageRank": 8
+    }
+  ],
+  "sources": [
+    {
+      "count": 0,
+      "id": "aihot-daily",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "csrc",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "wsj-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "openai",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-tech",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-us-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-world",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "aihot-originals",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "kimi-official",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 5,
+      "id": "pbc",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "nbs",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "fed",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "ecb",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "sec",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "sina-finance",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "anthropic",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "google-ai",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "deepmind",
+      "reason": "4",
+      "status": "采集失败"
+    },
+    {
+      "count": 0,
+      "id": "nvidia",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "qwen",
+      "status": "正常"
+    },
+    {
+      "count": 6,
+      "id": "techcrunch-ai",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "politico-politics",
+      "reason": "402",
+      "status": "采集失败"
+    },
+    {
+      "count": 7,
+      "id": "npr-politics",
+      "status": "正常"
+    },
+    {
+      "count": 5,
+      "id": "bbc-middle-east",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "aljazeera-world",
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "mfa",
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "xinhua",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "cn-company-filings",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "ithome",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "meta-ai",
+      "reason": "400",
+      "status": "采集失败"
+    },
+    {
+      "count": 1,
+      "id": "mistral-news",
+      "status": "正常"
+    },
+    {
+      "count": 29,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 3,
+      "id": "finance/"
+    },
+    {
+      "count": 17,
+      "id": "tech/"
+    },
+    {
+      "count": 13,
+      "id": "politics/"
+    },
+    {
+      "count": 25,
+      "id": "xinhua-home"
+    },
+    {
+      "count": 3,
+      "id": "workbench-candidates"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261222/8ab342580b5148088e3ff5a60368530f/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/leaders/20261222/d3cb20e0d3bd4c91a34f7a723e5473d8/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/tech/20261223/f36dbbe958a543a8a8644468e76ca8c1/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122308492715676/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261222/67aaa183ca214933b8953094c214a1f7/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261222/af2506741a8d4098b43469bcd91bb07c/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.aljazeera.com/economy/2026/12/23/imf-approves-2bn-loan-for-senegal-as-olympic-workers-await-pay?traffic_source=rss"
+    }
+  ],
+  "frontPageIds": [
+    "006d92cbe2fad41c",
+    "5da6a639bb58888c",
+    "1f365fd54bbd2c61",
+    "4f28525cabac4d26",
+    "479570f40b96a7f3",
+    "439b8466868fdf14",
+    "2bf89aeb8bd4d900",
+    "4fc9bf859695803b"
+  ]
+}
