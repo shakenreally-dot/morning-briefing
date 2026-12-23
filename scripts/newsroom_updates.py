@@ -38,7 +38,7 @@ def current(data, day, work=WORK):
 
 
 def template(day, *, data=DATA, work=WORK):
-    add_process_holds(intraday_holds(work/day))
+    add_process_holds(intraday_holds(work/day, today=datetime.now(BEIJING).date().isoformat()))
     reads = ArticleReads()
     sheet,_,active = current(data,day,work)
     folder = work/day/'updates'
@@ -90,7 +90,7 @@ def template(day, *, data=DATA, work=WORK):
 
 def attach(review, day, *, apply=False, data=DATA, work=WORK):
     folder = work/day/'updates'
-    add_process_holds(intraday_holds(work/day))
+    add_process_holds(intraday_holds(work/day, today=datetime.now(BEIJING).date().isoformat()))
     receipt = read_json(folder/'batch.json')
     sheet,paths,active = current(data,day,work)
     if (review.get('kind')!='intraday' or day!=review.get('date') or receipt.get('date')!=day

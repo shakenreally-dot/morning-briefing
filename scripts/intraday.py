@@ -801,7 +801,7 @@ if __name__ == "__main__":
         if previous['batch'] != packet.get('batch') or previous['asOf'] != moment.astimezone(SHANGHAI).isoformat():
             parser.error('盘中复核稿与原导出批次或时点不同')
         args.hold_domain.extend(previous.get('coverage', {}).get('holdDomains', []))
-    holds = intraday_holds(base, args.hold_domain)
+    holds = intraday_holds(base, args.hold_domain, today=datetime.now(SHANGHAI).date().isoformat())
     add_process_holds(holds)
     scan(moment.astimezone(SHANGHAI), args.cache, export_path=args.export_review, cloud_votes=votes, hold_domains=holds,
          from_export=args.from_export,finance=args.finance,batch_id=packet.get('batch') if args.from_export else None)

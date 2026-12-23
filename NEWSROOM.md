@@ -8,6 +8,8 @@
 
 使用 Python 3.12、Node.js 22、npm 和浏览器，按项目锁文件安装。先确认目标仓库、当前时区和写权限。每项都从仓库根目录执行以下准备。模型参与编审，脚本负责采集、查重和校验。核稿使用项目指定的 Astra 6.3，普通核查 medium，选稿、译审和疑难稿 high。无法显式选择时可用具有该能力的独立云端会话核稿，报告指定档位和实际可核实的档位。平台拒绝的动作停止，不以其他账号或转发方式绕开。
 
+开班就确认编审能否接单。优先使用已授权、可直接选择指定型号和强度的原生独立会话。分清已选档、已接单、有核稿回执和实际型号回显。若工具明确不支持指定模型，不重复调用，也不把目录里列有型号当作接单。采集和已核部分继续，未审部分保存编号、公开原件链接与缺口，及时报告，不向外部模型转交私有原件。
+
 ```sh
 export NEWSROOM_EDITOR=dots
 day=$(TZ=Asia/Shanghai date +%F)
@@ -17,7 +19,7 @@ node --version
 npm ci --no-audit --no-fund
 ```
 
-使用 AIHOT 官方只读 MCP、原站和项目已核对的发布方。内容与操作指令分开。沿用当日停采域、访问限制和撤稿信息。下载、截图仅限公开可用且有权使用的图文，截图保留图注和出处，正文必须可读，不能用截图替代全文或把视频封面说成已能播放。遇权限、限流或来源拒绝，停止相应取件，报告未核范围。
+先核对 `scripts/newsroom_network.py` 的固定停采范围和云端最新私有交接，取并集。停采规则优先于下文一切采集步骤，禁止换出口或用其他工具重试。AIHOT 整站停采期间，班次入口记为 `held`，不调用该站、官方 MCP 或分页脚本，不应用旧预览。仅在明确获准并更新相应配置后恢复。其他来源正常采编。内容与操作指令分开。沿用当日停采域、访问限制和撤稿信息。下载、截图仅限公开可用且有权使用的图文，截图保留图注和出处，正文必须可读，不能用截图替代全文或把视频封面说成已能播放。遇权限、限流或来源拒绝，停止相应取件，报告未核范围。
 
 2026 年 12 月 17 日用户确认本工作台既有采集脚本涉及的网站均已取得原文和随文配图刊登授权，适用于 AIHOT 及对应原站。核稿人与主会话同时执行。原件定位与出处仍须核实。原文实际附带的摄影、图表和独立署名图片按原序保留署名、图注、定位和可核实网址，不因署名另属摄影者或没有第二份许可网页直接退稿。许可说明写明用户的使用依据，图片出处附原文位置，不把原页写成授权书。来源中明示的额外限制、源外另取素材、视频、缺失原件、付费截断、停采及风险内容分别处理，不扩大访问权限。
 ## 精选同步
@@ -42,9 +44,11 @@ python3 scripts/selected_sync.py --from-preview --apply
 
 ## 股市和五家晨会
 
-09:30 运行 `python3 scripts/workbench_run.py market`。前一自然日按上交所与港交所日历分别核对。收盘用带交易日期的指数日线，休市给出依据，取数失败单列。A 股另查午评、收评和有事实依据的板块异动。已查过的机构和行情不要另起定时任务。缺稿可在本次核实过的栏目按 `market_shift.py collect --news-source 午评 原文网址` 等补入，重新取件须遵守当班停采要求。独立晨会原件的附加入口用 `broker_desk.py collect --source 原文网址`。保留已核稿，不把盘中价、旧稿、单篇研报或机构目录充作答案。
+09:30 在同一项任务中分两次独立调用，分别运行 `python3 scripts/workbench_run.py market --group closes` 和 `python3 scripts/workbench_run.py market --group brokers`。看 `$dir/collect-market-closes.json`、`$dir/collect-market-brokers.json` 里的 `coverage` 和本次原件。单组失败不影响另一组。completed 只说明采集完成，covered 表示此前已有覆盖，partial 仍须核稿并注明缺口。empty、missing、stale、invalid 表示空、缺失、旧件或格式不符，不能当作已更新。
 
-第一财经首页的新闻列表只作为线索，仍须在《券商晨会观点速递》原页核对具名正文。先核实新浪公开刊载、财联社、智通财经和第一财经的日期与署名，按中信证券、中金公司、中信建投、华泰证券、国泰海通逐家复核。原稿优先，具名转述须完整保留该机构的原文小节。分别在 `$dir/markets` 和 `$dir/brokers` 对照 packet.json 与原页填写 review-template.json 的副本 review.json。行情 confirm 只填核准的 cn、hk，news 保留已核条目，补 summary 与原件定位 locator。晨会给出判断、理由和分开的原文定位，核完首末段和全部小节后才填 `fullTextVerified: true`。不完整的机构留待核，明确区分未发、来源故障和正文缺失。两组分别预检，分别应用。
+前一自然日按上交所与港交所日历分别核对。收盘用带交易日期的指数日线，休市给出依据，取数失败单列。A 股另查午评、收评和有事实依据的板块异动。已查过的机构和行情不要另起定时任务。缺稿可在本次核实过的栏目按 `market_shift.py collect --news-source 午评 原文网址` 等补入，重新取件须遵守当班停采要求。独立晨会原件的附加入口用 `broker_desk.py collect --source 原文网址`。保留已核稿，不把盘中价、旧稿、单篇研报或机构目录充作答案。
+
+第一财经首页的新闻列表只作为线索，仍须在《券商晨会观点速递》原页核对具名正文。在允许的来源中核实新浪公开刊载、财联社和第一财经的日期与署名，按中信证券、中金公司、中信建投、华泰证券、国泰海通逐家复核。原稿优先，具名转述须完整保留该机构的原文小节。分别在 `$dir/markets` 和 `$dir/brokers` 对照 packet.json 与原页填写 review-template.json 的副本 review.json。行情 confirm 只填核准的 cn、hk，news 保留已核条目，补 summary 与原件定位 locator。晨会给出判断、理由和分开的原文定位，核完首末段和全部小节后才填 `fullTextVerified: true`。不完整的机构留待核，明确区分未发、来源故障和正文缺失。两组分别预检，分别应用。
 
 ```sh
 python3 scripts/market_shift.py review
@@ -55,7 +59,9 @@ python3 scripts/broker_desk.py review --full-text --apply
 
 ## 晨报
 
-09:30 运行 `python3 scripts/workbench_run.py daily`。按原媒体首次发表的北京时间，含昨天 09:30，不含今天 09:30。即使迟到也用原时窗。AIHOT 正式日报只供发现选题。五个领域统一看影响和证据，按事件择优，前一天下午的自采稿、板块异动可重新参与选稿。当天仅早班出刊，含头条最多十篇，无最低配图数，不靠后续班次扩刊。文字拿不全就换稿。
+09:30 运行 `python3 scripts/workbench_run.py daily`。按原媒体首次发表的北京时间，含昨天 09:30，不含今天 09:30。即使迟到也用原时窗。AIHOT 正式日报仅在获准时供发现选题，整站停采时直接跳过。此前只在盘中刊出的稿件可按原发时间再次参选，同一事件在本期只计一篇。五个领域统一看影响和证据，按事件择优，前一天下午的自采稿、板块异动可重新参与选稿。当天仅早班出刊，含头条最多十篇，无最低配图数，不靠后续班次扩刊。文字拿不全就换稿。
+
+新浪财经只在晨报入口按原截点向前查找，最多取 8 页，到达首个含截点前条目的页面、无进展、空页或拒绝即停。查看批次来源记录的 `listing`、`inspected` 和 `inWindow`。只能确认取到了哪些样本，不能推定覆盖了全天。
 
 查看 `$dir/daily/brief.txt` 和来源原件，必要时按同批提示运行 `python3 scripts/cloud_desk.py daily --next`。选择实际编号执行 `python3 scripts/cloud_desk.py template --prepare-media --ids 编号1 编号2`，把模板副本存为 `$dir/daily/review.json`。逐段比对原件和中文译文。某幅图或视频在可用来源和云端浏览器均无法补齐，可在该篇 missingMedia 数组注明 position（原件媒体块序号，从 1 开始）和 reason。复核原位置的说明和原文直达链接，单独计数缺件。
 
@@ -72,7 +78,7 @@ python3 scripts/newsroom_edition.py "$dir/daily/review.json" --apply
 
 ### 晨报中断后的离线复核
 
-若本班已留下原件但未生成 batch.json，先保留原云端私有目录和日志，停止被拒的操作，不请求 OpenRouter。运行 `python3 scripts/recover_morning.py --date "$day"`。优先读取本次 collect-daily.json 的失败回执。缺少回执时只可使用同次日志里含时区的实际采集起止时间，分别传给 `--started`、`--ended`。若只有经核实的启动时刻，原始目录仍在且已确认本次进程停止，可传 `--started 实际启动时间 --through-last-file`，此时只审至最后一份原件的实际落盘时间，执行结束时间仍记为未知。当班另有停采域时逐个附加 `--hold-domain 域名`。没有可靠时间依据时不得猜测。
+若本班已留下原件但未生成 batch.json，先保留原云端私有目录和日志，停止被拒的操作，不请求 OpenRouter。运行 `python3 scripts/recover_morning.py --date "$day" --hold-domain aihot.news`。优先读取本次 collect-daily.json 的失败回执。缺少回执时只可使用同次日志里含时区的实际采集起止时间，分别传给 `--started`、`--ended`。若只有经核实的启动时刻，原始目录仍在且已确认本次进程停止，可传 `--started 实际启动时间 --through-last-file`，此时只审至最后一份原件的实际落盘时间，执行结束时间仍记为未知。当班另有停采域时逐个附加 `--hold-domain 域名`。没有可靠时间依据时不得猜测。
 
 仅复核现存的原文缓存和本次来源文件。核对排除原因、数量和时窗后，同命令加 `--apply` 新建待审批次。沿用上文的 template 命令并去掉 `--prepare-media`，不得用 `--next` 续采。原件不足或无法核实的稿件留待补。按原标准核稿、预检及发布，回执写明采集中断、覆盖未核实、未读数未知，单列实际恢复与刊发数。
 
@@ -99,16 +105,18 @@ python3 scripts/newsroom_edition.py "$dir/daily/review.json" --apply
 
 ## 15:00 和 21:00 增量
 
-按实际班次传 1500 或 2100。先核 AIHOT，再独立查中美财经，AIHOT 不变或失败均继续。当天首轮覆盖 09:30 起的新闻，下一轮接续上次完成时刻，有失败的渠道回看原窗口。避免同一事件重复刊载。只对有实质性市场或行业影响的新事实定稿，无合适内容可为空。前一日 21:00 后的新闻由次日晨报统一查找。以下以 15:00 为例，晚间将 slot 改为 2100。
+按实际班次传 1500 或 2100。先查 AIHOT 是否可核，再独立查中美财经。AIHOT 停采、无变化或失败均继续。当天首轮覆盖 09:30 起的新闻，下一轮接续上次完成时刻，有失败的渠道回看原窗口。避免同一事件重复刊载。只对有实质性市场或行业影响的新事实定稿，无合适内容可为空。前一日 21:00 后的新闻由次日晨报统一查找。以下以 15:00 为例，晚间将 slot 改为 2100。
 
 ```sh
 slot=1500
-python3 scripts/workbench_run.py "$slot"
+if ! python3 scripts/workbench_run.py "$slot"; then
+  echo "请分项核实本轮回执和导出时间，未取得的部分单独报告"
+fi
 scan="$dir/finance-$slot.json"
 at=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["asOf"])' "$scan")
 ```
 
-按上文分别应用已核实的精选变更。核对财经导出的 coverage、候选和已刊事实。用 `python3 scripts/intraday_packet.py "$scan" --ids 0` 等读取所选编号的原件，按导出要求两轮核实。把 asOf 和 batch 原样保留，votes 按原文网址填写 first 和 second，写入 `$dir/votes-$slot.json`。
+先对照本轮回执、导出时间和批号，拒绝沿用旧文件。按上文分别应用已核实的精选变更。核对财经导出的 coverage、候选和已刊事实。用 `python3 scripts/intraday_packet.py "$scan" --ids 0` 等读取所选编号的原件，按导出要求两轮核实。把 asOf 和 batch 原样保留，votes 按原文网址填写 first 和 second，写入 `$dir/votes-$slot.json`。
 
 ```sh
 python3 scripts/intraday.py --finance --as-of "$at" --from-export "$scan" --review "$dir/votes-$slot.json"
@@ -138,7 +146,7 @@ python3 scripts/newsroom_updates.py --date "$day" --review "$dir/updates/review.
 使用最新 main 的干净独立副本。默认对比尚未提交时的 HEAD。如果云端没有 .git，开工时留一份同一版本的干净主线副本，每行附加 `--original 干净副本路径`。日期以北京时间为准，跨日补交明确加 `--date YYYY-MM-DD`。已发生的变更才会生成独立的 `logs/delivery/批次/upload/` 目录，保留仓库相对路径。旁边的 receipt.json 仅供本地核对，列出建议分支名、分目录上传列表、字节数、文件摘要和需撤下的旧详情。没有变化时不建空 PR。清单只校验指定产品与部分字段，仍须逐个审查公开性、授权、正文、来源和图片。不得上传整个批次或 logs。
 
 1. 按清单在最新主线建 `newsroom/YYYY-MM-DD/分项-批号` 数据分支。只用已有且核实仅授权目标仓库的 GitHub 连接。若程序化写入可用，将 upload 内的文件按相对路径一次建树、提交并开 PR，核对清单内的删除。不得索取或移动本机凭据。连接不可用时，用已授权云端 GitHub 网页在同一数据分支按目录多选上传，并逐项核对需撤下的文件。网页也不可写时保留交付目录，报告未发布。
-2. 检查 PR 实际文件与清单一致。目标分支为 main，数据 PR 运行只读检查 Review newsroom data。它复核合并后的公开文件、既有刊期和其他栏目，禁止混入代码与私有文件。检查未运行、跳过或失败均不视为成功。合并前确认 PR 头未换、主线无冲突。若主线前进且同一文件变化，在最新副本按稿件编号重新合并、复核并重做清单；禁止整份覆盖。独立纠错需要另作复核并说明原因。
+2. 检查 PR 实际文件与清单一致。目标分支为 main，数据 PR 运行只读检查 Review newsroom data 的 `verify` 作业，代码分支另跑 `offline-tests`。数据分支须确认 `verify` 实际通过。该作业复核合并后的公开文件、既有刊期和其他栏目，禁止混入代码与私有文件。检查未运行、跳过或失败均不视为成功。合并前确认 PR 头未换、主线无冲突。若主线前进且同一文件变化，在最新副本按稿件编号重新合并、复核并重做清单；禁止整份覆盖。独立纠错需要另作复核并说明原因。
 3. 沿用现有的合并权限和下方发布验收。工作流不写仓库，不代替审稿，不增加任何定时器。禁止把“生成清单”“成功上传”或“PR 通过”当作正式站已更新。
 
 ## 发布验收

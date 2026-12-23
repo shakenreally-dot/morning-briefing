@@ -42,7 +42,7 @@ from zoneinfo import ZoneInfo
 
 from event_editor import edit_events, read_issue_history, read_recent_updates, story_sources
 from market_archive import bind_current_market
-from newsroom_network import held_source, open_news
+from newsroom_network import check_destination, exact_sources, held_source, open_news
 from news_photos import attach_archive_covers, primary_photos, topical_terms
 from news_desk import CORPORATE, LAUNCH, MODEL, confirm_release_times, dated_background, front_page_ids, impact_key, judgment, publisher
 from news_sources import discovery, kimi_news, listed_filings, model_notes, original_publish_time, sec_filings
@@ -529,9 +529,17 @@ def read_eastmoney_report(source: dict, earliest: datetime, cutoff: datetime) ->
     return out
 
 
-def read_sina_api(source: dict, raw: str) -> list[dict]:
-    d = json.loads(raw)
-    rows = (d.get("result") or {}).get("data") or []
+SINA_LIST = "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=18&page=1"
+SINA_PAGE_LIMIT = 8
+
+
+def read_sina_api(source: dict, raw: str, *, morning=False) -> list[dict]:
+    result = json.loads(raw).get("result") or {}
+    if morning:
+        code = (result.get("status") or {}).get("code")
+        if code not in (None, 0, "0"):
+            raise urllib.error.HTTPError(source["url"], int(code), "Sina listing rejected", {}, None)
+    rows = result.get("data") or []
     out = []
     for r in rows:
         title = clean(r.get("title"))
@@ -574,7 +582,7 @@ def read_sina_api(source: dict, raw: str) -> list[dict]:
                 "topic": "研报" if research_kind else topic,
                 **({"research_kind": research_kind} if research_kind else {}),
                 "region": region,
-                "published": stamp.isoformat(timespec="minutes"),
+                "published": stamp.isoformat(timespec="seconds" if morning else "minutes"),
                 "exact_time": True,
                 "weight": int(source.get("weight", 2)),
                 "snippet": intro[:800],
@@ -582,6 +590,41 @@ def read_sina_api(source: dict, raw: str) -> list[dict]:
             }
         )
     return out
+
+
+def sina_morning_rows(source, earliest, cutoff, state):
+    """Seek the first page reaching the cutoff. This is a sample, not a 24-hour archive."""
+    listing = state["listing"] = {"pages": 0, "stop": "请求或解析失败"}
+    seen = {}
+    oldest = None
+    for page in range(1, SINA_PAGE_LIMIT + 1):
+        url = SINA_LIST[:-1] + str(page)
+        check_destination(url)  # Preserve any outer restriction before locking down redirects.
+        with exact_sources([url]):
+            raw = http_get(url, ua_mode=source.get("userAgent", "web"), timeout=5)
+        rows = read_sina_api(source, raw, morning=True)
+        listing["pages"] = page
+        if not rows:
+            listing["stop"] = "空页或无有效条目"
+            break
+        before = len(seen)
+        for row in rows:
+            seen.setdefault(row["url"], row)
+        stamps = [datetime.fromisoformat(row["published"]) for row in rows]
+        if before == len(seen) or (oldest is not None and min(stamps) >= oldest):
+            listing["stop"] = "列表无进展"
+            break
+        if oldest is None:
+            listing["latest"] = max(stamps).isoformat()
+        oldest = min(stamps)
+        listing["oldest"] = oldest.isoformat()
+        if oldest < cutoff:
+            listing["stop"] = "已取到窗口内样本" if any(earliest <= t < cutoff for t in stamps) else "已越过窗口"
+            break
+    else:
+        listing["stop"] = "达到翻页上限"
+    listing["inspected"] = len(seen)
+    return [row for row in seen.values() if earliest <= datetime.fromisoformat(row["published"]) < cutoff]
 
 
 def read_changelog_source(source: dict, raw: str) -> list[dict]:
@@ -734,6 +777,10 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
         elif kind == "eastmoney_report":
             rows = read_eastmoney_report(source, earliest, cutoff)
             inspected = len(rows)
+        elif (kind == "sina_api" and source["id"] == "sina-finance" and source.get("morningList") is True
+              and source["url"] == SINA_LIST and only_urls is None and cutoff.astimezone(SHANGHAI).time() == CUTOFF_CLOCK):
+            rows = sina_morning_rows(source, earliest, cutoff, state)
+            inspected = state["listing"]["inspected"]
         else:
             raw = http_get(source["url"], ua_mode=source.get("userAgent", "web"), timeout=10)
             if kind == "kimi_news":
@@ -782,6 +829,8 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
         items = items[:cap] + [r for r in discarded if r["newsJudgment"]["required"]]
         rejected = [{"url": r["url"], "stage": "original-time-outside-window"} for r in outside][:8] + [{"url": r["url"], "stage": "source-cap"} for r in discarded if not r["newsJudgment"]["required"]][:8]
         status = "正常" if (inspected > 0 or kind in ("rss", "sina_api", "eastmoney_report", "aihot_originals", "aihot_daily", "sec_filings", "listed_filings", "kimi_news")) else "栏目待核对"
+        if "listing" in state and not window_count:
+            status = "列表未覆盖有效窗口稿件"
         if kind == "aihot_daily" and not items:
             status = "当期日报无可用稿"
         return items, state | {"status": status, "count": len(items), "sampleDropped": rejected, "inspected": inspected, "inWindow": window_count}

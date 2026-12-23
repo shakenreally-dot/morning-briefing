@@ -144,6 +144,22 @@ class ShiftHolds(TestCase):
                 cloud_desk.main()
                 entry.assert_called_once()
 
+    def test_legacy_intraday_activates_holds_before_start_and_extension(self):
+        handoff.save_holds(self.folder,['private.example'])
+        atomic_json(self.folder/'batch.json',dict(date=self.base.name,readStops={'stop.example':403}))
+        for args in ([], ['--extend']):
+            with patch.object(net,'HELD_HOSTS',net.HELD_HOSTS),patch.object(cloud_desk,'WORK',self.work), \
+                    patch('sys.argv',['cloud_desk.py','intraday',*args]),patch.object(cloud_desk,'collect') as entry:
+                entry.side_effect = lambda *a,**k: self.assertTrue(
+                    {'private.example','stop.example','wsj.com','aihot.news'} <= net.HELD_HOSTS)
+                cloud_desk.main()
+                entry.assert_called_once()
+        atomic_json(self.folder/'handoff-unverified.json',dict(pending=True))
+        with patch.object(cloud_desk,'WORK',self.work),patch('sys.argv',['cloud_desk.py','intraday']), \
+                patch.object(cloud_desk,'collect') as entry, self.assertRaises(ValueError):
+            cloud_desk.main()
+        entry.assert_not_called()
+
     def test_originals_redirects_and_media_blocked_before_read(self):
         net.add_process_holds(['sina.com.cn','gtimg.cn','private.example'])
         url = 'https://stock.finance.sina.com.cn/abc'
