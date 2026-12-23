@@ -42,7 +42,7 @@ from zoneinfo import ZoneInfo
 
 from event_editor import edit_events, read_issue_history, read_recent_updates, story_sources
 from market_archive import bind_current_market
-from newsroom_network import open_news
+from newsroom_network import held_source, open_news
 from news_photos import attach_archive_covers, primary_photos, topical_terms
 from news_desk import CORPORATE, LAUNCH, MODEL, confirm_release_times, dated_background, front_page_ids, impact_key, judgment, publisher
 from news_sources import discovery, kimi_news, listed_filings, model_notes, original_publish_time, sec_filings
@@ -760,7 +760,9 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
             rows = [row for row in rows if row.get('url') in only_urls]
         if source.get("focus") == "models":
             rows = [r for r in rows if MODEL.search(r["title"])]
-        items = [r for r in rows if in_window(r, earliest, cutoff)]
+        # Filter syndicated links before even the publication-time preview queue.
+        from newsroom_handoff import paused
+        items = [r for r in rows if not paused(r, ()) and in_window(r, earliest, cutoff)]
         window_count = len(items)
         for item in items:
             item["newsJudgment"] = judgment(item)
@@ -1495,7 +1497,7 @@ def run_pipeline(
     earliest = cutoff - timedelta(hours=window_hours)
     issue_id = issue_date.isoformat()
 
-    sources = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    sources = [s for s in json.loads(CONFIG_PATH.read_text(encoding="utf-8")) if not held_source(s['url'])]
     print(f"[1/5] Fetching {len(sources)} authoritative sources ({earliest.isoformat()} -> {cutoff.isoformat()})...")
 
     with ThreadPoolExecutor(max_workers=8) as pool:

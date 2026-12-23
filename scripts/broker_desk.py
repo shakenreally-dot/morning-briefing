@@ -86,7 +86,8 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
             lines.append(f"《{ref['title']}》 · 研报日期 {ref.get('reportDate','未披露')} · "
                          f"{ref['column']}专栏 {ref['columnDate']}\n{ref['url']}")
     packet = dict(date=target.isoformat(),asOf=now.isoformat(),prior=digest(prior),candidates=candidates)
-    notice = dict(date=target.isoformat(),asOf=now.isoformat(),checked=len(trace),
+    checked = [entry for entry in trace.values() if not entry.get("held")]
+    notice = dict(date=target.isoformat(),asOf=now.isoformat(),checked=len(checked),held=len(trace)-len(checked),
                   toReview=list(chosen),covered=[n for n,r in prior.items() if r["status"]=="verified"],
                   pending=[n for n in BROKERS if n not in chosen and prior.get(n,{}).get("status")!="verified"],
                   errors=sum("error" in status for status in trace.values()),sources=trace)
@@ -95,7 +96,7 @@ def collect(target, *, sources=(), pending_only=False, work=PRIVATE, dest=DESTIN
     atomic_json(folder/"review-template.json",dict(packet=digest(packet),items=drafts),mode=0o600)
     private_text(folder/"shortlist.txt","\n\n".join(lines))
     print({k:v for k,v in notice.items() if k!="sources"})
-    if trace and all("error" in result for result in trace.values()):
+    if trace and all("error" in result for result in checked):
         raise ValueError("所有晨会入口均未能读取，保留已核实记录，检查 receipt.json")
     return notice
 

@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from urllib.error import HTTPError
+from urllib.request import Request
 import json
 import unittest
 
@@ -94,7 +95,8 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(set(found),{'中信证券',name})
             self.assertEqual(found['中信证券'].source_url,link)
             self.assertEqual(found[name].source_url,NEWS if others else ALT)
-            for url in (b.ZHITONG,b.YICAI,NEWS):
+            self.assertNotIn(b.ZHITONG,calls)
+            for url in (b.YICAI,NEWS):
                 self.assertEqual(url in calls,others)
             self.assertEqual(len(calls),len(set(calls)))
 
@@ -156,10 +158,23 @@ class DeskTests(unittest.TestCase):
             self.assertFalse(b.discover(DAY,NOW,[],{'华泰证券'},archived={'中金公司':old,'中信建投':duplicate},
                                         reader=fetch))
             self.assertIn(b.CLS,calls)
-            self.assertIn(b.ZHITONG,calls)
+            self.assertNotIn(b.ZHITONG,calls)
             self.assertEqual(b.YICAI in calls,status in (None,404))
             self.assertEqual(duplicate['sourceUrl'] in calls,status in (None,404))
             self.assertEqual(calls.count(NEWS),1)
+
+    def test_denied_roundup_cannot_be_reached_via_a_later_directory_redirect(self):
+        trace = {}
+        def fetch(url):
+            if url == b.CLS:
+                raise HTTPError(url, 429, "held", {}, None)
+            if url == b.YICAI:
+                b.SafeRedirects().redirect_request(Request(url), None, 302, "", {}, b.CLS)
+                self.fail("redirect to stopped host was followed")
+            return url, ""
+        b.discover(DAY, NOW, [], {"中信证券"}, reader=fetch, receipt=trace)
+        self.assertEqual(trace[b.CLS]["status"], 429)
+        self.assertIn("本批已停采", trace[b.YICAI]["error"])
 
     def test_numbered_brokers_do_not_leak_into_neighbours(self):
         rows=b.load_excerpts(NEWS,DAY,NOW,page=(NEWS,YT))

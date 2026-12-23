@@ -196,6 +196,53 @@ class ShiftHolds(TestCase):
         with patch('source_articles.CACHE',self.work),self.assertRaises(PermissionError):
             source_articles.cached(url,fetcher=Mock(side_effect=PermissionError()))
 
+    def test_cloud_holds_apply_before_submission_cache_and_redirects(self):
+        handoff.activate_holds(self.work)
+        rows = []
+        def mock_listing(spec, *args):
+            rows.append(spec['id'])
+            return [], dict(id=spec['id'], status='正常')
+        with patch.object(cloud_desk, 'AihotCache') as cache, patch.object(cloud_desk,'aihot_rows') as daily, \
+                patch.object(cloud_desk,'fetch_source',side_effect=mock_listing), \
+                patch.object(cloud_desk,'xinhua',return_value=([],{})):
+            _, audit = cloud_desk.load_sources(self.now-timedelta(days=1), self.now, 'daily')
+        self.assertTrue(rows)
+        self.assertFalse({'kimi-official','aihot-originals'}.intersection(rows))
+        self.assertTrue({'kimi-official','aihot-originals','aihot-daily'} <= {
+            r['id'] for r in audit if r.get('status') == '停采'})
+        cache.assert_not_called()
+        daily.assert_not_called()
+        with patch.object(net, 'build_opener') as opener, patch.object(net, 'sleep') as sleep:
+            for url in ('https://KIMI.COM./blog','https://sub.kimi.com/', 'https://aihot.news/',
+                        'https://cdn.aihot.news/',broker_mornings.ZHITONG, 'https://openrouter.ai/',
+                        'https://api-docs.deepseek.com/', 'https://platform.minimax.io/', 'https://x.com/'):
+                for handler in (net.NewsRedirects,broker_mornings.SafeRedirects):
+                    with self.assertRaises(PermissionError):
+                        net.public_get(lambda: handler().redirect_request(
+                            Request('https://other.example'),None,302,'',{},url))
+                with self.assertRaises(PermissionError):
+                    net.open_news(Request(url), timeout=1)
+            opener.assert_not_called()
+            sleep.assert_not_called()
+        self.assertFalse(net.held_source('https://notkimi.com/'))
+
+    def test_broker_queue_excludes_supplied_archived_and_directory_holds(self):
+        link = 'https://www.zhitongcaijing.com/content/detail/123.html'
+        previous = dict(status='verified',sourceType='媒体转述',sourceUrl=link,publishedAt=self.now.isoformat())
+        trace, batches = {}, []
+        def inspect(fn, entries):
+            groups = list(entries)
+            batches.extend(groups)
+            return map(fn, groups)
+        with patch.object(broker_mornings,'ThreadPoolExecutor') as pool:
+            pool.return_value.__enter__.return_value.map.side_effect = inspect
+            broker_mornings.discover(self.now.date(), self.now, [link], {'中信证券'},
+                                     archived={'中金公司':previous}, receipt=trace, reader=lambda url:(url,''))
+        self.assertTrue(batches)
+        self.assertFalse(any(net.held_source(url) for batch in batches for url in batch))
+        self.assertTrue(trace[link]['held'])
+        self.assertTrue(trace[broker_mornings.ZHITONG]['held'])
+
     def test_guarded_aihot_cache_including_fresh_entries(self):
         cache = PublicationFeatureCache(self.work/'cache.json')
         self.assertIs(cache.opener,net.open_news)

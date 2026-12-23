@@ -12,11 +12,13 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
 
-# Dot declined two documentation sources and later a request for X media.
+# The cloud did not identify a narrower safe path for the Kimi or Zhitong refusals.
 # Avoid outbound requests to those sources, including redirects and retries.
 # The cloud editor does not call external model routers or follow news links there.
 HELD_HOSTS = frozenset({'openrouter.ai', 'api-docs.deepseek.com', 'platform.minimax.io',
-                        'twimg.com', 'twitter.com', 'x.com'})
+                        'twimg.com', 'twitter.com', 'x.com', 'kimi.com', 'zhitongcaijing.com'})
+# AIHOT is paused across cloud shifts, including fresh clones without a handoff.
+CLOUD_HOLDS = frozenset({'aihot.news'})
 _batch_guard = ContextVar('newsroom_batch_guard', default=None)
 
 
@@ -61,6 +63,14 @@ def matching_domain(host, domains):
 
 def held_source(url):
     host = (urlsplit(url).hostname or '').lower().rstrip('.')
+    # urllib decodes escaped hosts, and DNS normalizes international dot characters.
+    if '%' in host:
+        return True
+    if not host.isascii():
+        try:
+            host = host.encode('idna').decode('ascii').lower().rstrip('.')
+        except UnicodeError:
+            return True
     return matching_domain(host, HELD_HOSTS) is not None
 
 
