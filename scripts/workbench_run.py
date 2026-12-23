@@ -11,7 +11,8 @@ import subprocess
 import sys
 from urllib.parse import urlsplit
 
-from newsroom_network import CLOUD_HOLDS, held_source, matching_domain
+from newsroom_handoff import day_holds
+from newsroom_network import AIHOT_GUIDE, CLOUD_HOLDS, held_source, matching_domain
 from workbench_features import BEIJING, ROOT, atomic_json, moment
 
 
@@ -217,15 +218,23 @@ def main():
     if args.group:
         cmds = [(MARKET_GROUPS[args.group], 'collect')]
     skipped = []
-    if ('aihot.news' in CLOUD_HOLDS or held_source('https://aihot.news/')):
-        skipped = [dict(script=c[0], status='held', exit=2, reason='AIHOT 停采，未启动')
+    folder = ROOT/'logs/newsroom'/str(at.date())
+    reason = None
+    if any(c[0] == 'selected_sync.py' for c in cmds):
+        try:
+            if (held_source('https://aihot.news/') or
+                    matching_domain('aihot.news', CLOUD_HOLDS | set(day_holds(folder)))):
+                reason = 'AIHOT 当班停采，未启动'
+        except (ValueError, OSError, TypeError):
+            reason = '停采交接无法核实，未启动精选'
+    if reason:
+        skipped = [dict(script=c[0], status='held', exit=2, reason=reason, guide=AIHOT_GUIDE)
                    for c in cmds if c[0] == 'selected_sync.py']
         cmds = [c for c in cmds if c[0] != 'selected_sync.py']
     print(json.dumps(dict(slot=args.slot,cutoff=at.isoformat(),commands=cmds,skipped=skipped,replay=args.replay),
                      ensure_ascii=False),flush=True)
     if args.plan:
         return 0
-    folder = ROOT/'logs/newsroom'/str(at.date())
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
     if args.slot == 'market':
         if args.group:
@@ -236,6 +245,10 @@ def main():
         results = skipped + [execute(cmd,at.date()) for cmd in cmds]
     record = dict(slot=args.slot,cutoff=at.isoformat(),started=now.isoformat(),
                   ended=datetime.now(BEIJING).isoformat(),replay=args.replay,collection=results)
+    if args.slot != 'market' and not args.replay:
+        record['aihotGuide'] = AIHOT_GUIDE
+        if any(r['exit'] and r['script'] in ('selected_sync.py','cloud_desk.py') for r in results):
+            print(f'AIHOT 异常先查 {AIHOT_GUIDE}，遵守当前停采和限流，继续独立栏目。')
     receipt = folder/('collect-'+args.slot+('-replay' if args.replay else '')+'.json')
     atomic_json(receipt,record,mode=0o600)
     print(json.dumps(record,ensure_ascii=False))

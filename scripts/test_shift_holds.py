@@ -145,7 +145,7 @@ class ShiftHolds(TestCase):
                 entry.assert_called_once()
 
     def test_legacy_intraday_activates_holds_before_start_and_extension(self):
-        handoff.save_holds(self.folder,['private.example'])
+        handoff.save_holds(self.folder,['private.example','aihot.news'])
         atomic_json(self.folder/'batch.json',dict(date=self.base.name,readStops={'stop.example':403}))
         for args in ([], ['--extend']):
             with patch.object(net,'HELD_HOSTS',net.HELD_HOSTS),patch.object(cloud_desk,'WORK',self.work), \
@@ -213,6 +213,7 @@ class ShiftHolds(TestCase):
             source_articles.cached(url,fetcher=Mock(side_effect=PermissionError()))
 
     def test_cloud_holds_apply_before_submission_cache_and_redirects(self):
+        handoff.save_holds(self.folder,['aihot.news'])
         handoff.activate_holds(self.work)
         rows = []
         def mock_listing(spec, *args):

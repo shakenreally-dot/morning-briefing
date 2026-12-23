@@ -17,7 +17,7 @@ from aihot_route_data import published_route_data
 from cloud_features import chart_heat
 from event_topics import linked_story
 from newsroom_handoff import activate_holds
-from newsroom_network import exact_sources, held_source, open_news
+from newsroom_network import AIHOT_GUIDE, exact_sources, held_source, open_news
 from workbench_features import (AIHOT, DATA, ROOT, AihotCache, atomic_json, moment,
                                 plain, read_json, stable_json, stamp)
 
@@ -489,7 +489,13 @@ def main():
         finally:
             fetch.save()
     receipt = publish(snapshot, OUT, datetime.now(timezone.utc), apply=args.apply)
+    receipt['aihotGuide'] = AIHOT_GUIDE
     print(json.dumps(receipt,ensure_ascii=False))
+    if not args.from_preview:
+        diag = snapshot.get('diagnostics', {})
+        if (not diag.get('hot',{}).get('observedAt') and
+                not diag.get('timeline',{}).get('observedAt')):
+            raise SystemExit(2)  # Retained content is not a fresh observation.
 
 
 if __name__ == '__main__':

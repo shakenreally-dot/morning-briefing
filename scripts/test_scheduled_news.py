@@ -52,7 +52,7 @@ class ScheduledNews(TestCase):
                 dict(self.record,url='https://www.zhitongcaijing.com/content/detail/1.html'),
                 dict(self.record,url='https://relay.example/a',originalUrl='https://m.aihot.news/a'),
                 dict(self.record,url='https://relay.example/b',sourcePage='https://held.example/b')]
-        handoff.save_holds(work/self.day/'daily', ['held.example'])
+        handoff.save_holds(work/self.day/'daily', ['held.example','aihot.news'])
         queued = []
         class Pool(ThreadPoolExecutor):
             def submit(self, fn, *args, **kwargs):

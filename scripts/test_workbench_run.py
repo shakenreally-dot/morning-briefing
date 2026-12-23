@@ -152,7 +152,21 @@ class ScheduledWork(TestCase):
         self.assertEqual(json.loads((folder / 'collect-market-closes.json').read_bytes())['status'], 'timeout')
         self.assertFalse((folder / 'collect-market.json').exists())
 
+    def test_clean_shift_starts_selection_and_records_official_guide(self):
+        with patch('subprocess.run', return_value=Mock(returncode=0)) as child:
+            self.assertEqual(self.invoke('selected'), 0)
+            self.assertEqual(Path(child.call_args.args[0][1]).name,'selected_sync.py')
+            receipt = json.loads((self.folder/'collect-selected.json').read_bytes())
+            self.assertEqual(receipt['aihotGuide'],'https://aihot.news/agent')
+
+    def test_unverified_handoff_stops_selection(self):
+        run.atomic_json(self.folder/'daily/handoff-unverified.json', {'pending':True})
+        with patch('subprocess.run') as child:
+            self.assertEqual(self.invoke('selected'), 2)
+            child.assert_not_called()
+
     def test_held_selection_never_launches_and_finance_still_runs(self):
+        run.atomic_json(self.folder/'daily/holds.json',['aihot.news'])
         self.now = self.now.replace(hour=21)
         with patch('subprocess.run', return_value=Mock(returncode=0)) as child:
             self.assertEqual(self.invoke('selected'), 2)

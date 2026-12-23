@@ -17,8 +17,10 @@ from urllib.request import HTTPRedirectHandler, build_opener
 # The cloud editor does not call external model routers or follow news links there.
 HELD_HOSTS = frozenset({'openrouter.ai', 'api-docs.deepseek.com', 'platform.minimax.io',
                         'twimg.com', 'twitter.com', 'x.com', 'kimi.com', 'zhitongcaijing.com'})
-# AIHOT is paused across cloud shifts, including fresh clones without a handoff.
-CLOUD_HOLDS = frozenset({'aihot.news'})
+# Only confirmed, ongoing cross-shift restrictions belong here. A dated
+# access failure stays in the private handoff, not in every future checkout.
+CLOUD_HOLDS = frozenset()
+AIHOT_GUIDE = 'https://aihot.news/agent'
 _batch_guard = ContextVar('newsroom_batch_guard', default=None)
 
 

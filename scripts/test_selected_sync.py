@@ -122,6 +122,19 @@ class SelectedSyncTest(unittest.TestCase):
             self.assertEqual(packet['diagnostics']['timeline']['status'],'retained')
         self.assertTrue(sync.publish(packet,self.out,self.now,apply=True)['applied'])
 
+    def test_cli_no_live_observations_reports_failure_and_guide(self):
+        packet = {'diagnostics': {'hot': {'status':'retained'},'timeline': {'status':'retained'}}}
+        with patch('sys.argv',['selected_sync.py']), patch.object(sync,'activate_holds'), \
+                patch.object(sync,'Fetch'), patch.object(sync,'atomic_json'), \
+                patch.object(sync,'collect',return_value=packet), \
+                patch.object(sync,'publish',return_value={'changed':False}), patch('builtins.print') as out:
+            with self.assertRaises(SystemExit) as status:
+                sync.main()
+            self.assertEqual(status.exception.code, 2)
+            self.assertIn('https://aihot.news/agent', out.call_args.args[0])
+            packet['diagnostics']['hot']['observedAt'] = sync.stamp(self.now)
+            sync.main()
+
     def test_no_observations_or_missing_cold_start_never_publish(self):
         with patch.dict(self.responses,{'/':None}):
             packet = sync.collect(self.fetch,self.now,self.out)
