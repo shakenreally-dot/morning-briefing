@@ -14,7 +14,8 @@ if (!values.local) assert.match(expected ?? '', /^[0-9a-f]{40}$/, '需要预期�
 const directory = 'dist/data';
 const read = name => JSON.parse(readFileSync(join(directory, name + '.json'),'utf8'));
 const desk = name => read('workbench/' + name);
-const day = read('issues').find(item => !item.preview).date;
+const papers = read('issues').filter(item => !item.preview && !item.id.startsWith('preview-'));
+const day = papers[0].date;
 const edition = read('editorial/' + day);
 const reader = (date,id) => desk('story-readers/'+date+'/'+id).articles[id];
 const cards = desk('feature-cards');
@@ -181,6 +182,54 @@ async function visit(page, locator, path) {
 async function back(page, original, selector) {
   await page.goBack();
   await page.waitForFunction(([path,sel])=>location.hash===path && document.querySelector(sel), [original,selector]);
+}
+
+// Simulate a new issue arriving while an undated edition is open. Keep
+// synthetic responses confined to the local build, never the public check.
+async function verifyIssueArrival(page) {
+  if (!values.local || !papers[1]) return;
+  await page.route('**/data/issues.json?*', route => route.fulfill({json:papers.slice(1)}), {times:1});
+  await page.goto(site+'?before-release#edition');
+  await page.waitForFunction(date => document.title.startsWith('晨间简报 · '+date+' '),papers[1].date);
+  const lead = page.locator('main a.wb-stretched-link').first();
+  const original = await lead.getAttribute('href');
+  await visit(page,lead,original);
+  await page.locator('#reading-story-heading').waitFor();
+  await page.evaluate(() => {
+    const now = Date.now();
+    Date.now = () => now + 121000;
+    window.dispatchEvent(new Event('online'));
+  });
+  await page.locator('.reading-new-edition').waitFor();
+  assert.equal(await page.evaluate(() => location.hash),original,'新刊打断了正在阅读的报道');
+  await back(page,'#edition','main a.wb-stretched-link');
+  assert.equal(await lead.getAttribute('href'),original,'返回日报未保留原刊');
+  await page.locator('button[aria-label="刷新最新一期"]').click();
+  await page.waitForFunction(date => document.title.startsWith('晨间简报 · '+date+' '),day);
+}
+
+// A dated link can work while the sidebar still takes readers back to yesterday.
+async function verifyLatestEntry(page, paths) {
+  const previous = papers[1];
+  if (!previous) return;
+  const rail = page.locator('.workbench-sidebar nav');
+  const oldPaper = async () => {
+    await page.goto(site+'#edition/'+previous.id,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(date => document.title.startsWith('晨间简报 · '+date+' '), previous.date);
+  };
+  const latest = async button => {
+    await button.click();
+    await page.waitForFunction(date => document.title.startsWith('晨间简报 · '+date+' '), day);
+    assert.deepEqual(await allHrefs(page.locator('main a.wb-stretched-link')),paths,'日报入口未打开最新正刊');
+  };
+  for (const button of [rail.getByText('日报',{exact:true}), page.locator('.wb-feed-edition-link')]) {
+    await oldPaper();
+    await rail.getByText('精选',{exact:true}).click();
+    await page.locator('.wb-feed-edition-link').waitFor();
+    await latest(button);
+  }
+  await oldPaper();
+  await latest(page.locator('button[aria-label="刷新最新一期"]'));
 }
 
 async function verifyCloses(page, snapshot) {
@@ -395,12 +444,16 @@ async function checkScreen(browser, mobile) {
   }
   try {
     await verifyVersion(page);
+    step = '阅读期间有新刊上线';
+    await verifyIssueArrival(page);
+    step = '往期返回最新正刊';
+    const paths = edition.frontPageIds.map(id=>'#story/'+day+'/'+id);
+    await verifyLatestEntry(page,paths);
     const paper = '#edition/'+day;
     step = paper;
     await page.goto(site+paper,{waitUntil:'domcontentloaded'});
     const story = 'main a.wb-stretched-link';
     await page.locator(story).first().waitFor();
-    const paths = edition.frontPageIds.map(id=>'#story/'+day+'/'+id);
     assert.deepEqual(await allHrefs(page.locator(story)),paths,'头版顺序或全文链接错误');
     const contents = page.locator('button[aria-controls="edition-contents"]');
     await contents.click();

@@ -5,6 +5,29 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
+test('the latest paper skips previews without removing them from the calendar', async t => {
+  const server = await createServer({ server:{ middlewareMode:true, hmr:false, ws:false },
+    appType:'custom', optimizeDeps:{ noDiscovery:true } });
+  t.after(() => server.close());
+  const { readEditionIndex } = await server.ssrLoadModule('/src/utils/reading.ts');
+  const { FloatingRailNav } = await server.ssrLoadModule('/src/components/FloatingRailNav.tsx');
+  const issue = date => ({id:date, date, cutoff:date+'T09:30:00+08:00', preview:false});
+  const previews = [{...issue('2026-12-25'),preview:true},
+    {...issue('2026-12-24'),id:'preview-2026-12-24'}];
+  const rows = [issue('2026-12-22'),...previews,issue('2026-12-23')];
+  const fetch = t.mock.method(globalThis,'fetch', async () => Response.json(rows));
+  const { list,latest } = await readEditionIndex();
+  assert.equal(list.length,4);
+  assert.equal(latest.id,'2026-12-23');
+  fetch.mock.mockImplementation(async () => Response.json(previews));
+  await assert.rejects(readEditionIndex(), /尚无已发布的正刊/);
+  const html = renderToStaticMarkup(createElement(FloatingRailNav, {
+    active:'featured', savedCount:0, currentEditionId:'2026-12-22',
+  }));
+  assert.match(html,/href="#edition"/);
+  assert.doesNotMatch(html,/href="#edition\//);
+});
+
 test('source photos are credited, deduplicated and accessible before the full body', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps:{ noDiscovery:true } });
   try {
