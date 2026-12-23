@@ -17,7 +17,7 @@ from workbench_features import BEIJING, atomic_json
 
 
 class ResearchFreezeTests(TestCase):
-    url = 'https://www.zhitongcaijing.com/content/detail/123456789.html'
+    url = 'https://www.cls.cn/detail/123456789'
     title = '中金公司：美国经济增速或将放缓'
     body = ('中金公司预计美国经济增速或将放缓，短期内企业投资意愿依然较低。'
             '由于居民消费需求持续减弱，研究团队认为企业可能延后扩产计划，具体情况仍需观察。'
@@ -27,7 +27,7 @@ class ResearchFreezeTests(TestCase):
                  reasons=[dict(text='居民消费需求持续减弱', quote='居民消费需求持续减弱')])
 
     def setUp(self):
-        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.root = Path(self.enterContext(TemporaryDirectory())).resolve()
         self.now = datetime(2026, 11, 23, 9, 0, 17, 123456, tzinfo=BEIJING)
         self.day = self.now.date().isoformat()
         self.data = self.root/'public/data'
@@ -133,7 +133,7 @@ class ResearchFreezeTests(TestCase):
                              ({self.url:self.draft | dict(judgment='美国经济增速为99%')}, '定位')]:
             with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
                 self.apply(decisions=dict(packet=self.batch, items=items))
-        atomic_json(self.work/self.day/'daily/holds.json', ['zhitongcaijing.com'])
+        atomic_json(self.work/self.day/'daily/holds.json', ['cls.cn'])
         with self.assertRaises(PermissionError):
             self.apply()
         self.assertFalse(self.path.parent.exists())

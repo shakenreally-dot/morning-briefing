@@ -57,7 +57,8 @@ class IsolatedFaultDrillsTest(unittest.TestCase):
             pub_data = root / "public" / "data"
             issues_dir = pub_data / "issues"
             cfg_path = root / "sources.json"
-            cfg_path.write_text(json.dumps([{"id": "cnbc-top", "name": "CNBC", "topic": "财经"}]), encoding="utf-8")
+            cfg_path.write_text(json.dumps([{"id": "cnbc-top", "name": "CNBC", "topic": "财经",
+                                             "url": "https://example.invalid"}]), encoding="utf-8")
 
             items = [
                 _sample_article(1, "https://example.invalid/a1", "Fed signals cautious rate path", "Federal Reserve officials indicated rates may stay steady."),
