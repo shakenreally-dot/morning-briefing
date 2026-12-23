@@ -18,7 +18,7 @@ from daily_pipeline import (
     parse_datetime,
 )
 from research_editor import NUMBER, compact
-from newsroom_network import check_destination, public_get
+from newsroom_network import batch_guard, check_destination, held_source, matching_domain, public_get
 from broker_references import COLUMNS, LINK, column_url, valid_metadata
 
 DESTINATION = PUBLIC_DATA / "workbench" / "brokers"
@@ -163,6 +163,7 @@ def read_page(url):
 
 
 def _read_page(url):
+    check_destination(url)  # Recheck before each retry.
     headers = {"User-Agent": "Mozilla/5.0 (compatible; MorningBriefing/1.0)", "Accept": "text/html"}
     with build_opener(SafeRedirects()).open(Request(url, headers=headers), timeout=8) as response:
         content_type = response.headers.get_content_type()
@@ -554,13 +555,31 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
     visited = set()
     result = []
 
+    stopped = {host_for(url) for url, note in trace.items() if note.get("status") in STOP_HTTP}
+
+    def check_stop(host):
+        if matching_domain(host, stopped):
+            raise PermissionError("晨会来源本批已停采")
+
+    def withheld(url):
+        if held_source(url) or matching_domain(host_for(url), stopped):
+            trace.setdefault(url, {"held": True})
+            return True
+        return False
+
     def read(source):
         try:
-            page = (reader or read_page)(source)
+            with batch_guard(check_stop):
+                check_destination(source)
+                page = (reader or read_page)(source)
             if host_for(page[0]) != host_for(source):
                 raise ValueError("来源跳转，需独立复核")
             return page
         except (ValueError, OSError, TypeError, OverflowError) as error:
+            if getattr(error, "code", None) in STOP_HTTP or isinstance(error, PermissionError):
+                stopped.add(host_for(source))
+                if getattr(error, "url", None):
+                    stopped.add(host_for(error.url))
             trace[source] = {"error":str(error)[:150],"status":getattr(error,"code",None)}
             return None
 
@@ -571,18 +590,16 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
                 page = read(link)
                 if page:
                     batch[link] = page
-                elif trace.get(link,{}).get("status") in STOP_HTTP:
+                elif matching_domain(host_for(link), stopped):
                     break
             return batch
 
         def fetch(urls):
-            stopped = {host_for(url) for url,note in trace.items() if note.get("status") in STOP_HTTP}
-            fresh = list(dict.fromkeys(url for url in urls if url not in visited))
+            fresh = list(dict.fromkeys(url for url in urls if url not in visited and not withheld(url)))
             visited.update(fresh)
             sites = {}
             for url in fresh:
-                if (host := host_for(url)) not in stopped:
-                    sites.setdefault(host,[]).append(url)
+                sites.setdefault(host_for(url),[]).append(url)
             loaded = {url:page for batch in pool.map(read_site,sites.values()) for url,page in batch.items()}
             return [(url,loaded[url]) for url in fresh if url in loaded]
 
@@ -610,6 +627,8 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
         if supplied:
             urls = []
             for link in supplied:
+                if withheld(link):
+                    continue
                 if host_for(link) in DIRECTORY_HOSTS:
                     try:
                         link = wechat_link(link)
@@ -626,7 +645,7 @@ def discover(target, as_of, supplied, needed, *, archived=None, receipt=None, pa
         pending.difference_update(item.broker for item in result)
         directories = [SINA_REPORTS] if any(n in SINA_TITLES for n in remaining) else []
         historic = target < as_of.astimezone(SHANGHAI).date()
-        known = known_roundups(archived,target) if pending else []
+        known = [u for u in known_roundups(archived,target) if not withheld(u)] if pending else []
         # A broker without an individual morning column will need the dated
         # roundup. Fetch its first index while waiting for the research library.
         if pending.difference(SINA_TITLES) and not known:

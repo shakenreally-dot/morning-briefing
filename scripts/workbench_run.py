@@ -11,10 +11,11 @@ import subprocess
 import sys
 from urllib.parse import urlsplit
 
-from newsroom_network import held_source, matching_domain
+from newsroom_network import CLOUD_HOLDS, held_source, matching_domain
 from workbench_features import BEIJING, ROOT, atomic_json, moment
 
 
+MARKET_GROUPS = {'brokers': 'broker_desk.py', 'closes': 'market_shift.py'}
 CLOCKS = {'selected': (9, 30), 'market': (9, 30), 'daily': (9, 30), '1500': (15, 0), '2100': (21, 0)}
 LEAD_HOSTS = {'cls.cn', 'sina.com.cn', 'zhitongcaijing.com', 'stcn.com', 'yicai.com', 'thepaper.cn',
               'eastmoney.com', 'news.cn', 'cnbc.com', 'federalreserve.gov', 'sec.gov', 'pbc.gov.cn',
@@ -39,7 +40,7 @@ def plan(slot, now, replay=False, *, first_page=False):
     when = at.isoformat()
     path = f'logs/newsroom/{at.date()}/finance-{slot}.json'
     commands = {
-        'market': [('broker_desk.py','collect'), ('market_shift.py','collect')],
+        'market': [(script,'collect') for script in MARKET_GROUPS.values()],
         'daily': [('cloud_desk.py','daily','--cutoff',when)],
         'selected': [selection],
     }.get(slot)
@@ -96,9 +97,33 @@ def execute(cmd, day):
         return {'script':cmd[0], 'exit':2, 'error':type(exc).__name__}
 
 
+def market_job(group, at, folder):
+    # Write in the worker itself. A blocked peer or interrupted join must never
+    # prevent a finished child from leaving its own private receipt.
+    script = MARKET_GROUPS[group]
+    receipt = folder / f'collect-market-{group}.json'
+    meta = dict(slot='market', group=group, script=script, cutoff=at.isoformat(),
+                started=datetime.now(BEIJING).isoformat())
+    atomic_json(receipt, dict(meta, status='running'), mode=0o600)
+    try:
+        result = execute((script, 'collect'), at.date())
+        code = result['exit']
+        status = ('interrupted' if code < 0 else 'timeout' if result.get('error') == 'TimeoutExpired'
+                  else 'failed' if code else 'completed')
+    except (KeyboardInterrupt, SystemExit, Exception) as exc:
+        # Child launch failures may include private URLs. Retain only the type.
+        result = dict(exit=2, error=type(exc).__name__)
+        status = 'interrupted' if isinstance(exc, (KeyboardInterrupt, SystemExit)) else 'failed'
+    record = {**meta, **result, 'status': status, 'ended': datetime.now(BEIJING).isoformat()}
+    atomic_json(receipt, record, mode=0o600)
+    print(json.dumps(record, ensure_ascii=False), flush=True)
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('slot', choices=[*CLOCKS,'candidates'])
+    parser.add_argument('--group', choices=MARKET_GROUPS, help='仅 market，可逐组独立启动与留存回执')
     parser.add_argument('--replay', action='store_true')
     parser.add_argument('--first-page', action='store_true',help='已知分页受限时仅核首页时间轴和独立榜页')
     parser.add_argument('--input', type=Path)
@@ -106,6 +131,8 @@ def main():
     parser.add_argument('--plan', action='store_true')
     args = parser.parse_args()
     now = datetime.now(BEIJING)
+    if args.group and args.slot != 'market':
+        parser.error('--group 仅用于 market')
     if args.slot == 'candidates':
         if not args.input or args.plan or args.replay or args.first_page:
             parser.error('使用 candidates --input 文件 [--apply]')
@@ -115,17 +142,27 @@ def main():
     if args.input or args.apply:
         parser.error('班次入口只采集，审稿和写入使用分项命令')
     at, cmds = plan(args.slot,now,args.replay,first_page=args.first_page)
-    print(json.dumps(dict(slot=args.slot,cutoff=at.isoformat(),commands=cmds,replay=args.replay),
+    groups = [args.group] if args.group else list(MARKET_GROUPS)
+    if args.group:
+        cmds = [(MARKET_GROUPS[args.group], 'collect')]
+    skipped = []
+    if ('aihot.news' in CLOUD_HOLDS or held_source('https://aihot.news/')):
+        skipped = [dict(script=c[0], status='held', exit=2, reason='AIHOT 停采，未启动')
+                   for c in cmds if c[0] == 'selected_sync.py']
+        cmds = [c for c in cmds if c[0] != 'selected_sync.py']
+    print(json.dumps(dict(slot=args.slot,cutoff=at.isoformat(),commands=cmds,skipped=skipped,replay=args.replay),
                      ensure_ascii=False),flush=True)
     if args.plan:
         return 0
     folder = ROOT/'logs/newsroom'/str(at.date())
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
     if args.slot == 'market':
+        if args.group:
+            return 2 if market_job(args.group, at, folder)['exit'] else 0
         with ThreadPoolExecutor(max_workers=2) as pool:
-            results = list(pool.map(lambda cmd:execute(cmd,at.date()),cmds))
+            results = list(pool.map(lambda group: market_job(group, at, folder), groups))
     else:
-        results = [execute(cmd,at.date()) for cmd in cmds]
+        results = skipped + [execute(cmd,at.date()) for cmd in cmds]
     record = dict(slot=args.slot,cutoff=at.isoformat(),started=now.isoformat(),
                   ended=datetime.now(BEIJING).isoformat(),replay=args.replay,collection=results)
     receipt = folder/('collect-'+args.slot+('-replay' if args.replay else '')+'.json')

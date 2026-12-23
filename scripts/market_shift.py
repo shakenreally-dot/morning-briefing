@@ -18,6 +18,7 @@ from check_publication import verify_market_snapshot
 from edition_quality import digest
 from fetch_market_and_arena import SHANGHAI, fetch_text, index_history, make_index
 from market_closes import SPECS, WORK, archive
+from newsroom_network import batch_guard, check_destination, held_source, matching_domain
 from research_editor import NUMBER, compact
 from workbench_features import DATA, ROOT, atomic_json, read_json
 
@@ -168,6 +169,7 @@ def directory_leads(target, get, errors):
                    f"&page_index={page}&page_size=50&req_trace={uuid4()}"
                    "&fields=code,showTime,title,mediaName,summary,image,url,uniqueUrl,Np_dst&types=1,20")
             try:
+                check_destination(url)
                 rows = json.loads(get(url, timeout=6))["data"]["list"]
                 if not isinstance(rows, list) or not rows:
                     break
@@ -191,7 +193,7 @@ def directory_leads(target, get, errors):
                         continue
                     # The finance edition uses the same immutable article ID across channels.
                     direct = f"https://finance.eastmoney.com/a/{code}.html"
-                    if direct not in choices[tag] and len(choices[tag]) < 4:
+                    if not held_source(direct) and direct not in choices[tag] and len(choices[tag]) < 4:
                         choices[tag].append(direct)
                 if (rows[-1]["showTime"] < cutoff or len(rows) < 50
                         or column == 406 and len(choices["板块异动"]) >= 2
@@ -221,17 +223,25 @@ def collect(now, *, sources=(), work=WORK, data=DATA, candidates=CANDIDATES,
     captures, markets, pages, articles, errors = {}, {}, {}, [], []
     held = set()
 
+    def check_stop(host):
+        if matching_domain(host, held):
+            raise PermissionError("行情来源本批已停采")
+
+    def guarded(read, url, **kwargs):
+        with batch_guard(check_stop):
+            check_destination(url)
+            try:
+                return read(url, **kwargs)
+            except OSError as exc:
+                if isinstance(exc, PermissionError) or getattr(exc, "code", None) in STOP_HTTP:
+                    held.add(host_for(url))
+                    if getattr(exc, "url", None):
+                        held.add(host_for(exc.url))
+                raise
+
     def capture(url, **kwargs):
-        host = host_for(url)
-        if host in held:
-            raise PermissionError()
-        try:
-            captures[url] = get(url, **kwargs)
-            return captures[url]
-        except OSError as exc:
-            if isinstance(exc, PermissionError) or getattr(exc, "code", None) in STOP_HTTP:
-                held.add(host)
-            raise
+        captures[url] = guarded(get, url, **kwargs)
+        return captures[url]
 
     for key in KEYS:
         row = market_row(key, target, now, capture)
@@ -239,10 +249,34 @@ def collect(now, *, sources=(), work=WORK, data=DATA, candidates=CANDIDATES,
             markets[key] = row
         else:
             errors.append(key + " 缺少可核实的昨日收盘数据")
+
+    def save_packet(notes):
+        packet = dict(date=str(day), asOf=now.isoformat(), prior=digest(prior), markets=markets, articles=articles,
+                      captures=captures, pages=pages, errors=notes)
+        drafts = [dict(tag=r["tag"], sourceUrl=r["sourceUrl"], summary="", locator="") for r in articles]
+        atomic_json(folder / "packet.json", packet, mode=0o600)
+        atomic_json(folder / "review-template.json", dict(packet=digest(packet), confirm=[], news=drafts), mode=0o600)
+
+    def eligible(rows):
+        for tag, url in rows:
+            try:
+                if held_source(url) or matching_domain(host_for(url), held):
+                    errors.append("原件停采，未入队")
+                    continue
+            except ValueError:
+                errors.append("原件地址无效")
+                continue
+            yield tag, url
+
     if markets.get("cn", {}).get("status") != "closed":
+        # Preserve replayable prices even if interrupted during news discovery.
+        save_packet([*errors, "报道采集尚未完成"])
         seen = set()
-        auto = directory_leads(target, directory, errors) if directory else []
-        initial = [*sources, *list(leads(target, candidates))[:8]]
+        def lookup(url, **kwargs):
+            return guarded(directory, url, **kwargs)
+
+        auto = directory_leads(target, lookup, errors) if directory else []
+        initial = [*eligible(sources), *list(eligible(leads(target, candidates)))[:8]]
         for pos, (tag, url) in enumerate([*initial, *auto]):
             if pos >= len(initial) and any(a["tag"] == tag for a in articles):
                 continue
@@ -250,27 +284,21 @@ def collect(now, *, sources=(), work=WORK, data=DATA, candidates=CANDIDATES,
                 continue
             try:
                 host = article_host(url)
-                if host in held:
+                if matching_domain(host, held):
                     continue
                 if len(seen) >= 20:
                     errors.append("本轮已核验20个链接，其余请定向补采")
                     break
                 seen.add(url)
-                final, html = reader(url)
+                final, html = guarded(reader, url)
                 if final != url:
                     raise ValueError("原文发生跳转")
                 item = extract_news(url, html, target, tag)
                 pages[url] = html
                 articles.append(item)
             except (OSError, ValueError, TypeError, OverflowError, AttributeError) as exc:
-                if isinstance(exc, PermissionError) or getattr(exc, "code", None) in STOP_HTTP:
-                    held.add(host_for(url))
                 errors.append(f"原件 {len(seen)} 未通过核验 · {type(exc).__name__}")
-    packet = dict(date=str(day), asOf=now.isoformat(), prior=digest(prior), markets=markets, articles=articles,
-                  captures=captures, pages=pages, errors=errors)
-    drafts = [dict(tag=r["tag"], sourceUrl=r["sourceUrl"], summary="", locator="") for r in articles]
-    atomic_json(folder / "packet.json", packet, mode=0o600)
-    atomic_json(folder / "review-template.json", dict(packet=digest(packet), confirm=[], news=drafts), mode=0o600)
+    save_packet(errors)
     return dict(date=str(day), available=list(markets), news=[r["tag"] for r in articles], errors=errors)
 
 

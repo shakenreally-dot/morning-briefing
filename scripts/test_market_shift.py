@@ -4,6 +4,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock
+from urllib.error import HTTPError
+from urllib.request import Request
+from newsroom_network import NewsRedirects
 
 import market_shift as shift
 from workbench_features import atomic_json, read_json
@@ -43,6 +46,7 @@ class MarketShiftTests(unittest.TestCase):
 
     def collect(self, now=NOW, get=bars, **kwargs):
         kwargs.setdefault("directory", None)
+        kwargs.setdefault("reader", reader)
         return shift.collect(now, get=get, candidates=self.candidates, **kwargs, **self.opts)
 
     def decisions(self, confirm):
@@ -137,6 +141,37 @@ class MarketShiftTests(unittest.TestCase):
         updated = shift.review(NOW, self.decisions(["hk"]), apply=True, **self.opts)
         self.assertEqual(len(updated["markets"][0]["news"]), 2)
         self.assertFalse(updated["missingMarkets"])
+
+    def test_held_leads_do_not_take_the_first_eight_places(self):
+        denied = "https://www.zhitongcaijing.com/content/detail/{}.html"
+        urls = [denied.format(n) for n in range(8)] + [URL.format(0)]
+        atomic_json(self.candidates / f"{TARGET}.json", dict(date=str(TARGET), items=[
+            dict(kind="sector", publishedAt=f"{TARGET}T12:00:00+08:00", url=url) for url in urls]))
+        read = Mock(side_effect=reader)
+        result = self.collect(reader=read, sources=[("午评", denied.format(10))])
+        read.assert_called_once_with(URL.format(0))
+        self.assertEqual(result["available"], ["cn", "hk"])
+        self.assertEqual(len(result["errors"]), 9)
+
+    def test_runtime_denial_blocks_a_later_redirect_to_the_same_publisher(self):
+        original = URL.format(1)
+        relay = "https://www.cls.cn/detail/1234"
+        def read(url):
+            if url == original:
+                raise HTTPError(url,403,"held",{},None)
+            NewsRedirects().redirect_request(Request(url),None,302,"",{},URL.format(2))
+            self.fail("followed a same-batch hold")
+        result = self.collect(reader=read, sources=[("收评", original), ("午评", relay)])
+        self.assertIn("PermissionError", result["errors"][-1])
+        self.assertEqual(result["available"], ["cn", "hk"])
+
+    def test_prices_can_be_replayed_after_interrupted_news(self):
+        with self.assertRaises(KeyboardInterrupt):
+            self.collect(directory=Mock(side_effect=KeyboardInterrupt))
+        snapshot = shift.review(NOW, self.decisions(["cn", "hk"]), **self.opts)
+        self.assertEqual(snapshot["missingMarkets"], [])
+        self.assertIn("报道采集尚未完成", read_json(self.folder / "packet.json")["errors"])
+        self.assertFalse(self.dest.exists())
 
     def test_calendar_by_market_no_stale_friday_fallback(self):
         get = Mock(side_effect=bars)

@@ -8,7 +8,7 @@ import re
 from urllib.parse import urlsplit
 
 from edition_quality import digest
-from newsroom_network import add_process_holds, checked_holds, matching_domain
+from newsroom_network import CLOUD_HOLDS, add_process_holds, checked_holds, held_source, matching_domain
 from workbench_features import BEIJING, ROOT, atomic_json, moment
 
 
@@ -69,19 +69,20 @@ def activate_holds(work=ROOT/'logs/newsroom', *, extra=()):
     hosts = day_holds(base)
     if extra:
         hosts = save_holds(base/'daily', [*hosts,*extra])
-    add_process_holds(hosts)
+    add_process_holds([*CLOUD_HOLDS, *hosts])
 
 
 def intraday_holds(base, extra=()):
     """Keep intraday holds through a failed start or an explicitly authorized retry."""
     # Keep the existing intraday baseline, including in a fresh checkout.
-    return save_holds(base/'intraday', ['wsj.com', *day_holds(base), *extra])
+    return save_holds(base/'intraday', ['wsj.com', *CLOUD_HOLDS, *day_holds(base), *extra])
 
 
 def paused(row, hosts):
     # An AIHOT link, a local copy and the direct link refer to the same held story.
     for key in ('url', 'detailUrl', 'sourcePage', 'originalUrl'):
-        if row.get(key) and matching_domain((urlsplit(row[key]).hostname or '').rstrip('.'), hosts):
+        if row.get(key) and (held_source(row[key]) or
+                             matching_domain((urlsplit(row[key]).hostname or '').rstrip('.'), hosts)):
             return True
     return False
 

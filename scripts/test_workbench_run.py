@@ -3,6 +3,10 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch, Mock
+from threading import Event
+import subprocess
+import workbench_run as run
 
 from check_publication import selection_files, PublicationError, verify_market_snapshot
 from workbench_audit import editorial_gaps
@@ -13,6 +17,63 @@ class ScheduledWork(TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.now = datetime(2026,12,23,9,32,tzinfo=BEIJING)
+
+    def invoke(self, *argv):
+        with patch.object(run, 'ROOT', self.root), patch('sys.argv', ['workbench_run.py', *argv]), \
+                patch.object(run, 'datetime', wraps=datetime) as clock, patch('builtins.print'):
+            clock.now.return_value = self.now
+            return run.main()
+
+    def test_group_receipts_survive_either_peer_being_killed(self):
+        folder = self.root / 'logs/newsroom/2026-12-23'
+        for lost, other in [('brokers','closes'), ('closes','brokers')]:
+            saved = Event()
+            def write(path, record, **kwargs):
+                original(path, record, **kwargs)
+                if record.get('group') == other and record['status'] == 'completed':
+                    saved.set()
+            def child(argv, **kwargs):
+                if Path(argv[1]).name != run.MARKET_GROUPS[lost]:
+                    return Mock(returncode=0)
+                if not saved.wait(3):
+                    raise TimeoutError()
+                return Mock(returncode=-9)
+            original = run.atomic_json
+            with patch.object(run, 'atomic_json', side_effect=write), patch('subprocess.run', side_effect=child):
+                self.assertEqual(self.invoke('market'), 2)
+            collection = json.loads((folder / 'collect-market.json').read_bytes())['collection']
+            for group, status in [(lost, 'interrupted'), (other, 'completed')]:
+                path = folder / f'collect-market-{group}.json'
+                record = json.loads(path.read_bytes())
+                self.assertIn(record, collection)
+                self.assertEqual(record['status'], status)
+                self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+                self.assertIn('ended', record)
+
+    def test_independent_group_invocations_never_launch_or_overwrite_peer(self):
+        folder = self.root / 'logs/newsroom/2026-12-23'
+        for group, error, status in [('closes', subprocess.TimeoutExpired('private', 1), 'timeout'),
+                                     ('brokers', RuntimeError('private'), 'failed')]:
+            with patch('subprocess.run', side_effect=error) as call:
+                self.assertEqual(self.invoke('market', '--group', group), 2)
+                call.assert_called_once()
+                self.assertEqual(Path(call.call_args.args[0][1]).name, run.MARKET_GROUPS[group])
+            record = json.loads((folder / f'collect-market-{group}.json').read_bytes())
+            self.assertEqual(record['status'], status)
+            self.assertNotIn('private', str(record))
+        self.assertEqual(json.loads((folder / 'collect-market-closes.json').read_bytes())['status'], 'timeout')
+        self.assertFalse((folder / 'collect-market.json').exists())
+
+    def test_held_selection_never_launches_and_finance_still_runs(self):
+        self.now = self.now.replace(hour=21)
+        with patch('subprocess.run', return_value=Mock(returncode=0)) as child:
+            self.assertEqual(self.invoke('selected'), 2)
+            child.assert_not_called()
+            self.assertEqual(self.invoke('2100'), 2)
+            child.assert_called_once()
+            self.assertEqual(Path(child.call_args.args[0][1]).name, 'intraday.py')
+        record = json.loads((self.root / 'logs/newsroom/2026-12-23/collect-2100.json').read_bytes())
+        self.assertEqual(record['collection'][0]['status'], 'held')
 
     def test_unapproved_model_endpoint_is_never_an_article_source(self):
         from newsroom_network import check_destination

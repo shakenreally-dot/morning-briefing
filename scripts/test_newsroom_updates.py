@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+import newsroom_network as net
 
 from cloud_desk import key
 from cloud_media import photos
@@ -16,6 +17,8 @@ from workbench_features import DATA, atomic_json, read_json, url_key
 
 class UpdateTests(unittest.TestCase):
     def setUp(self):
+        # CLI holds last for one process, not the next unrelated offline fixture.
+        self.enterContext(patch.object(net, 'HELD_HOSTS', net.HELD_HOSTS))
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)

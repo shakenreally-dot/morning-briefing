@@ -172,7 +172,7 @@ class SemanticEditorialTest(unittest.TestCase):
                 json.dumps({"events": [self.previous]}), encoding="utf-8"
             )
             config = data / "sources.json"
-            config.write_text('[{"id":"test"}]', encoding="utf-8")
+            config.write_text('[{"id":"test","url":"https://example.invalid/feed"}]', encoding="utf-8")
 
             def enrich(cfg, item, is_lead):
                 return daily_pipeline._build_base_story(item, is_lead)

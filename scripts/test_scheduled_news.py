@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
+import newsroom_network as net
 
 import cloud_desk as desk
 import intraday
@@ -17,6 +18,8 @@ from workbench_features import atomic_json, intraday_articles, read_json
 
 class ScheduledNews(TestCase):
     def setUp(self):
+        # CLI holds last for one process, not the next unrelated offline fixture.
+        self.enterContext(patch.object(net, 'HELD_HOSTS', net.HELD_HOSTS))
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
@@ -36,6 +39,56 @@ class ScheduledNews(TestCase):
         self.entry = dict(id=desk.key(self.url),title=self.title,section='A2',factors=[5,5,4,5],
                           summary=self.summary,reason='政策利率发生变化',reviewed=True,
                           license='离线测试',locator='正文首段',digest=digest(self.blocks))
+
+    def test_cold_cloud_cli_filters_feeds_and_article_queue(self):
+        import workbench_run as runner
+        import newsroom_handoff as handoff
+        import os
+        import subprocess
+        from concurrent.futures import ThreadPoolExecutor
+        now = self.cut + timedelta(minutes=3)
+        work = self.root/'logs/newsroom'
+        held = [dict(self.record,url='https://www.kimi.com/blog'),
+                dict(self.record,url='https://www.zhitongcaijing.com/content/detail/1.html'),
+                dict(self.record,url='https://relay.example/a',originalUrl='https://m.aihot.news/a'),
+                dict(self.record,url='https://relay.example/b',sourcePage='https://held.example/b')]
+        handoff.save_holds(work/self.day/'daily', ['held.example'])
+        queued = []
+        class Pool(ThreadPoolExecutor):
+            def submit(self, fn, *args, **kwargs):
+                if fn.__name__ == 'prepare':
+                    queued.append(args[0]['url'])
+                return super().submit(fn, *args, **kwargs)
+
+        def listing(spec, *args):
+            self.assertFalse(net.held_source(spec['url']))
+            return ([*held,self.record] if spec['id']=='fed' else []),dict(id=spec['id'],status='正常')
+        collect = desk.collect
+        def offline(argv, **kwargs):
+            self.assertEqual(Path(argv[1]).name, 'cloud_desk.py')
+            with patch.dict(os.environ,kwargs['env']), patch('sys.argv',argv[1:]):
+                desk.main()
+            return subprocess.CompletedProcess(argv, 0)
+
+        for module in (runner, desk, handoff):
+            clock = self.enterContext(patch.object(module,'datetime',wraps=datetime))
+            clock.now.return_value = now
+        for name, value in [('WORK',work),('DATA',self.data),('ThreadPoolExecutor',Pool)]:
+            self.enterContext(patch.object(desk,name,value))
+        self.enterContext(patch.object(desk,'collect',side_effect=lambda *a,**k:collect(*a,work=work,**k)))
+        self.enterContext(patch.object(desk,'fetch_source',side_effect=listing))
+        self.enterContext(patch.object(desk,'xinhua',return_value=([],{})))
+        self.enterContext(patch.object(desk,'candidate',return_value=self.doc))
+        self.enterContext(patch.object(desk,'carried_leads',return_value=[]))
+        self.enterContext(patch.object(desk,'AihotCache',side_effect=AssertionError('held cache')))
+        with patch.object(runner,'ROOT',self.root), patch('sys.argv',['workbench_run.py','daily']), \
+                patch('subprocess.run',side_effect=offline):
+            self.assertEqual(runner.main(),0)
+        self.assertEqual(queued,[self.url])
+        batch = read_json(work/self.day/'daily/batch.json')
+        self.assertEqual((len(batch['failed']),batch['unread']), (4,0))
+        self.assertEqual(batch['cutoff'],self.cut.isoformat())
+        self.assertFalse(self.data.exists())
 
     def test_morning_publisher_window_and_preflight_do_not_depend_on_aihot(self):
         rows = [dict(self.record,url=self.url+str(offset),

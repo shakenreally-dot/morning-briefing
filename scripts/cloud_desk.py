@@ -393,16 +393,19 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None):
                 skipped.append(dict(id=name,status='停采',count=0,reason='交接停采，未请求'))
             else:
                 jobs.append(pool.submit(pull,spec))
-        cache = AihotCache(WORK/'aihot.json')
-        cache.retry_delays = (1,3)
-        try:
-            ai, status = aihot_rows(cache,cutoff.date(),cutoff,catalog=catalog)
-        except (ValueError, OSError, KeyError, TypeError, RuntimeError, IndexError) as exc:
-            ai, status = [], {'id':'aihot-daily','error':str(exc)}
-        finally:
-            cache.save()
-        if cache.network_log:
-            status['network'] = cache.network_log
+        if held_source('https://aihot.news/'):
+            ai, status = [], dict(id='aihot-daily',status='停采',count=0,reason='交接停采，未请求')
+        else:
+            cache = AihotCache(WORK/'aihot.json')
+            cache.retry_delays = (1,3)
+            try:
+                ai, status = aihot_rows(cache,cutoff.date(),cutoff,catalog=catalog)
+            except (ValueError, OSError, KeyError, TypeError, RuntimeError, IndexError) as exc:
+                ai, status = [], {'id':'aihot-daily','error':str(exc)}
+            finally:
+                cache.save()
+            if cache.network_log:
+                status['network'] = cache.network_log
         groups, audit = [],[status,*skipped]
         for job in jobs:
             rows, state = job.result()
@@ -605,7 +608,6 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     if catalog:
         index = index_items(catalog,included,prior)
     priority = {r['id'] for r in (index or []) if r['kind']=='分栏' and r.get('id')}
-    archive = archive_load() if any(s.get('detailUrl') for s in included.values()) else {}
     stopped = {s['stopHost']:int(s['reason']) for s in audit if s.get('stopHost')}
     if targeted:
         for root in (work,work/'reuse',work/'items'):
@@ -668,7 +670,15 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as err:
             return {'url':row['url'],'error':str(err)[:120],**handoff}
     results = list(carried)
-    todo = list(included.values())
+    todo = []
+    for row in included.values():
+        if paused(row, restricted) or row['url'] in reads.refused_links:
+            reads.note('skipped')
+            results.append(dict(url=row['url'],error='停采，未入队'))
+        else:
+            todo.append(row)
+    archive = archive_load() if any(s.get('detailUrl') for s in todo) else {}
+    start_count = len(results)
     if focus:
         todo.sort(key=lambda row:key(row['url']) not in focus)
         priority.update(focus)
@@ -681,7 +691,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                     and i+14 >= len(extra or [])):
                 break
     usable = [r for r in results if 'id' in r]
-    remaining = todo[len(results)-len(carried):]
+    remaining = todo[len(results)-start_count:]
     packet = {'date':day.isoformat(), 'cutoff':cutoff.isoformat(), 'since':since.isoformat(),
               'mode':mode, 'sources':audit, 'candidates':usable,
               'failed':[r for r in results if 'error' in r], 'unread':len(remaining),

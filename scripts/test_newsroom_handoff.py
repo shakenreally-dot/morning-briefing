@@ -112,7 +112,7 @@ class Transfer(TestCase):
                 patch.object(desk,'xinhua',return_value=([],{})), \
                 patch.object(desk,'fetch_source',side_effect=public) as fetch:
             _, audit = desk.load_sources(self.early-timedelta(days=1),self.early,'daily')
-        self.assertEqual({s['id'] for s in audit if s.get('status')=='停采'},{'ft-markets','ft-us-politics','ft-world','wsj-markets'})
+        self.assertEqual({s['id'] for s in audit if s.get('status')=='停采'},{'ft-markets','ft-us-politics','ft-world','wsj-markets','kimi-official'})
         self.assertGreater(fetch.call_count,0)
 
     def test_no_detail_or_archive_for_a_held_article_and_focus_cannot_add_new_urls(self):
