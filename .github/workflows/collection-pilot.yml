@@ -1,0 +1,33 @@
+name: Public listing collection pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      hold:
+        description: '当日另停采的来源 ID，逗号分隔。可选 xinhua-fortune,sina-finance,fed,cnbc-markets'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            config
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check public lists and report counts only
+        shell: bash
+        env:
+          PILOT_HOLD: ${{ inputs.hold }}
+        run: python3 -B scripts/collection_pilot.py | tee -a "$GITHUB_STEP_SUMMARY"

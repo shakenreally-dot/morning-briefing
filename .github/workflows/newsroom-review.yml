@@ -27,3 +27,17 @@ jobs:
         env:
           DATA_BRANCH: ${{ github.head_ref }}
         run: python3 scripts/shift_delivery.py --pr "$DATA_BRANCH"
+
+  offline-tests:
+    if: github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'newsroom/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run the full offline test suite before merging code
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
