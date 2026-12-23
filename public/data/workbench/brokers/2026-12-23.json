@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-23",
+  "updatedAt": "2026-12-23T10:50:32+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "theme": "创新药首发价格机制",
+      "judgment": "中信证券认为，新定价机制有望改善国产创新药上市初期的回报，具备全球首创新药研发能力和高质量临床证据的企业或优先受益。",
+      "reason": "新机制按创新程度和临床价值评价药品，给予高水平创新药更大的定价自主权，并提供3—6年首发价格稳定期。",
+      "publishedAt": "2026-12-23T08:23+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103502391.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "创新药首发价格机制正式落地 源头创新有望获得更高定价",
+      "judgmentLocator": "有望改善国产创新药上市初期的商业化回报",
+      "reasonLocator": "量化评价药品创新程度及临床价值",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "中信证券研报称，2026年12月21日，国家医保局正式发布创新药等新上市药品首发价格形成机制，并确定10家省级医保部门作为首发价格受理单位，自2027年1月1日起试行。本次政策通过量化评价药品创新程度及临床价值，给予高水平创新药更大的定价自主权、3—6年首发价格稳定期及全国协同挂网支持。新政有望改善国产创新药上市初期的商业化回报，加速创新药行业供给侧结构优化，具备全球首创新药研发能力及高质量临床证据的企业有望优先受益。"
+      ],
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "verified",
+      "theme": "家庭智能中枢",
+      "judgment": "中金公司认为，具备本地算力的网络存储设备（AI NAS）可能率先从安防场景进入家庭。",
+      "reason": "安防已有付费用户，还能持续产生数据。云订阅涨价，加上隐私和设备兼容问题，促使用户转向买断设备、在本地存储数据。",
+      "publishedAt": "2026-12-23T07:00+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2569612",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：Physical Intelligence发布π1，具身模型原生多模态预训练趋势强化",
+      "sourceSection": "安防有望成为AI NAS切入的首发场景",
+      "judgmentLocator": "安防有望成为AI NAS切入的首发场景",
+      "reasonLocator": "云订阅涨价及隐私、兼容问题",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "AI NAS在存储之上叠加本地算力，正由数据仓库升级为本地智能数据中心，并开始承担家庭智能中枢的职能，看好AI NAS在家庭端的渗透前景。进入AI代理期，大模型补足了家庭智能中枢的意图理解能力，同时带来成本、隐私与数据积累三项新矛盾，指向本地算力、本地存储与开放协议的方案。掌握家庭数据的NAS厂商具备切入条件，但需在终端厂商完成本地化布局前建立设备接入能力与用户规模。安防兼具付费基础与数据来源属性，云订阅涨价及隐私、兼容问题推动用户转向买断制与本地存储；绿联HomeAgent等新品以NAS为底座，集成本地存储、AI识别与设备接入，随一机多用，本地方案的成本优势有望逐步显现。"
+      ],
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "theme": "固态电池安全国标",
+      "judgment": "中信建投预计，固态电池产业链中，设备企业有望率先体现业绩改善，随后是材料、电芯和整车企业。",
+      "reason": "安全国标有望统一测试和评价口径，降低验证成本。设备已从样机研发走向整线验收和批量交付，全固态电池仍以工程验证为主。",
+      "publishedAt": "2026-12-23T08:23+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103502391.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "固态电池安全国标启动，商业化进入工程验证与分层落地阶段",
+      "judgmentLocator": "产业链业绩预计按照设备、材料、电芯、整车依次兑现",
+      "reasonLocator": "设备端则由样机研发向整线验收",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "中信建投指出，2026年下半年固态电池政策脉络逐步清晰，术语分类、电解质标准、产业规划和安全规范共同构建产业化制度基础。12月固态电池安全国标启动，有望统一定义、安全测试和评价口径，降低下游验证成本。产业端，宁德时代、太蓝新能源等项目推进，标志行业加速进入中试建设、设备采购和试生产阶段；材料端进入产能建设期，设备端则由样机研发向整线验收、批量交付和复购演进。当前混合固液已率先实现量产交付，全固态仍以工程验证为主，产业链业绩预计按照设备、材料、电芯、整车依次兑现。"
+      ],
+      "wechatAccount": "中信建投证券研究"
+    },
+    {
+      "name": "华泰证券",
+      "status": "verified",
+      "theme": "生猪板块",
+      "judgment": "华泰证券认为，生猪行业正逐渐接近周期拐点，仍看好板块的投资机会。",
+      "reason": "旺季猪价仍在低位徘徊，行业持续亏损，产能较快退出。据涌益数据，11月新生仔猪数量同比转为下降，板块估值仍处低位。",
+      "publishedAt": "2026-12-23T08:23+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103502391.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "重申生猪板块的布局机会",
+      "judgmentLocator": "周期反转已悄然孕育",
+      "reasonLocator": "行业新生仔猪11月同比转负",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "华泰证券指出，猪价旺季底部震荡，行业延续较快速的亏损去产能，整轮亏损阶段的产能去化幅度有望较前两轮翻倍，且涌益口径行业新生仔猪11月同比转负，周期反转已悄然孕育，截至12月21日，畜禽养殖（长江）近五年PB-MRQ分位数27.5%，板块估值仍处较低位置，重申生猪板块的布局机会。"
+      ],
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "国泰海通证券研究"
+    }
+  ]
+}
