@@ -20,7 +20,7 @@ from cloud_media import held_media, photos, archived_picture, separate_credit
 from edition_quality import MORNING_START, MORNING_TIME, MIN_STORIES, digest, visible_text, incomplete_body
 from desk_reads import ArticleReads
 from desk_brief import brief, carry_outcomes, enough, reconcile, text_key
-from newsroom_handoff import activate_holds, holds_for, paused, save_holds, saved_holds
+from newsroom_handoff import activate_holds, holds_for, intraday_holds, paused, save_holds, saved_holds
 from newsroom_network import add_process_holds, checked_holds, check_destination, held_source
 from review_media import private_text, review_copy
 from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
@@ -370,7 +370,10 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None):
         try:
             if isinstance(spec,str):
                 return xinhua(spec,since,cutoff)
-            rows, state = fetch_source({**spec, 'maxPerIssue': 7}, since,cutoff,reads)
+            request = {**spec, 'maxPerIssue': 7}
+            if mode == 'daily' and spec['id'] == 'sina-finance':
+                request['morningList'] = True
+            rows, state = fetch_source(request, since,cutoff,reads)
             if str(state.get('reason','')) in {str(code) for code in ArticleReads.STOP}:
                 state['stopHost'] = urlsplit(endpoint(spec)).hostname
             return rows, state
@@ -410,7 +413,8 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None):
         for job in jobs:
             rows, state = job.result()
             groups.append(rows)
-            audit.append({k: state[k] for k in ('id','status','count','reason','error','stopHost') if k in state})
+            fields = ('id','status','count','reason','error','stopHost','listing','inspected','inWindow')
+            audit.append({k: state[k] for k in fields if k in state})
     # Interleave outlets so a busy source cannot crowd domestic or AI releases out.
     if mode == 'daily' and cutoff.date().isoformat() >= MORNING_START:
         leads = carried_leads(since,cutoff,data=DATA,root=ROOT)
@@ -709,8 +713,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         packet['dailyItems'] = {i:r['url'] for i,r in zip(daily_items,rows)}
     if reads.stopped:
         packet['readStops'] = dict(sorted(reads.stopped.items()))
-        if mode=='daily':
-            save_holds(source_folder,reads.stopped)
+        if mode=='daily' or (mode=='intraday' and day==datetime.now(BEIJING).date()):
+            save_holds(work/day.isoformat()/mode,reads.stopped)
     forwarded = carry_outcomes(folder,batch,packet) if ordinary and extend else None
     atomic_json(folder/'remaining.json',dict(batch=digest(packet), prior=prior_hash, rows=remaining),mode=0o600)
     atomic_json(folder/'batch.json',packet,mode=0o600)
@@ -873,7 +877,7 @@ def main():
     # Check the private same-day holds before collection or the early --batch release branch.
     if args.mode in ('featured','developments') or (args.mode=='check' and (args.watch_feed or args.hold_domain)):
         activate_holds(WORK,extra=args.hold_domain)
-    elif args.mode in ('daily','template'):
+    elif args.mode in ('daily','intraday','template'):
         activate_holds(WORK)
     if args.prioritize and args.mode!='daily':
         cli.error('--prioritize 仅用于 daily 交接')
@@ -906,6 +910,9 @@ def main():
     if args.mode in ('daily','template'):
         cutoff = issue_cutoff(args.cutoff,now)
     holds = set(args.hold_domain)
+    if args.mode=='intraday':
+        holds.update(intraday_holds(WORK/cutoff.date().isoformat(), args.hold_domain, today=now.date().isoformat()))
+        add_process_holds(holds)
     if args.mode=='daily':
         folder = WORK/cutoff.date().isoformat()/'daily'
         holds.update(saved_holds(folder))

@@ -38,7 +38,8 @@ def plan(slot, now, replay=False, *, first_page=False):
     if at > local:
         raise ValueError('未到本次采集时刻')
     when = at.isoformat()
-    path = f'logs/newsroom/{at.date()}/finance-{slot}.json'
+    suffix = '-replay' if replay else ''
+    path = f'logs/newsroom/{at.date()}/finance-{slot}{suffix}.json'
     commands = {
         'market': [(script,'collect') for script in MARKET_GROUPS.values()],
         'daily': [('cloud_desk.py','daily','--cutoff',when)],
@@ -97,15 +98,77 @@ def execute(cmd, day):
         return {'script':cmd[0], 'exit':2, 'error':type(exc).__name__}
 
 
+def market_coverage(group, path, previous, started, ended):
+    """Only count a fresh capture. Never copy raw links, source errors or article text."""
+    if not path.is_file():
+        return dict(status='missing')
+    # Ignore a change to the access time if another reader just checked the old packet.
+    current = path.stat()
+    if (previous is not None and os.path.samestat(previous,current)
+            and previous.st_mtime_ns == current.st_mtime_ns and previous.st_size == current.st_size):
+        return dict(status='stale')
+    packet = json.loads(path.read_bytes())
+    stamp = moment(packet['asOf'])
+    if not stamp or packet['date'] != path.parent.parent.name or not started <= stamp <= ended:
+        return dict(status='stale')
+    if group == 'brokers':
+        from broker_mornings import BROKERS
+        notice = json.loads((path.parent/'receipt.json').read_bytes())
+        if not isinstance(packet['candidates'],list) or not isinstance(notice['covered'],list):
+            raise ValueError('晨会原件格式不符')
+        names = [row['name'] for row in packet['candidates']]
+        covered = set(notice['covered'])
+        missing = [name for name in BROKERS if name not in names and name not in covered]
+        if (notice['date'] != packet['date'] or notice['asOf'] != packet['asOf']
+                or names != notice['toReview'] or len(names) != len(set(names))
+                or not (set(names) | covered) <= BROKERS.keys() or missing != notice['pending']
+                or any(type(notice[k]) is not int or notice[k] < 0 for k in ('checked','held','errors'))):
+            raise ValueError('晨会原件与回执不符')
+        collected = len(names)
+        counts = dict(checked=notice['checked'], held=notice['held'], errors=notice['errors'],
+                      covered=len(covered), missingBrokers=missing)
+    else:
+        from market_shift import KEYS, TAGS
+        rows, news, errors = packet['markets'], packet['articles'], packet['errors']
+        tags = [item['tag'] for item in news]
+        if (not rows.keys() <= set(KEYS) or not set(tags) <= set(TAGS)
+                or not isinstance(news,list) or not isinstance(errors,list)
+                or any(row['status'] not in ('open','closed') for row in rows.values())):
+            raise ValueError('行情原件格式不符')
+        closed = [key for key in KEYS if rows.get(key,{}).get('status') == 'closed']
+        missing = [key for key in KEYS if key not in rows]
+        gaps = [] if 'cn' in closed else [tag for tag in TAGS if tag not in tags]
+        collected = len(rows) + len(news)
+        counts = dict(markets=len(rows), closed=closed, articles=len(news), errors=len(errors),
+                      missingMarkets=missing, missingNews=gaps)
+        missing = missing + gaps
+    incomplete = missing or counts['errors'] or counts.get('held')
+    if collected:
+        status = 'partial' if incomplete else 'completed'
+    else:
+        status = 'empty' if incomplete else 'covered'
+    return dict(status=status, collected=collected, toReview=collected, missing=len(missing), **counts)
+
+
+def collection_failed(result):
+    coverage = result.get('coverage', {})
+    return (result['exit'] != 0 or coverage.get('errors',0) > 0
+            or coverage.get('status') in ('missing','invalid','stale','empty'))
+
+
 def market_job(group, at, folder):
     # Write in the worker itself. A blocked peer or interrupted join must never
     # prevent a finished child from leaving its own private receipt.
     script = MARKET_GROUPS[group]
     receipt = folder / f'collect-market-{group}.json'
+    path = folder / ('brokers' if group == 'brokers' else 'markets') / 'packet.json'
+    started = datetime.now(BEIJING)
     meta = dict(slot='market', group=group, script=script, cutoff=at.isoformat(),
-                started=datetime.now(BEIJING).isoformat())
+                started=started.isoformat())
     atomic_json(receipt, dict(meta, status='running'), mode=0o600)
+    previous = None
     try:
+        previous = path.stat() if path.is_file() else None
         result = execute((script, 'collect'), at.date())
         code = result['exit']
         status = ('interrupted' if code < 0 else 'timeout' if result.get('error') == 'TimeoutExpired'
@@ -114,7 +177,15 @@ def market_job(group, at, folder):
         # Child launch failures may include private URLs. Retain only the type.
         result = dict(exit=2, error=type(exc).__name__)
         status = 'interrupted' if isinstance(exc, (KeyboardInterrupt, SystemExit)) else 'failed'
-    record = {**meta, **result, 'status': status, 'ended': datetime.now(BEIJING).isoformat()}
+    ended = datetime.now(BEIJING)
+    try:
+        coverage = market_coverage(group, path, previous, started, ended)
+    except FileNotFoundError:
+        coverage = dict(status='missing')
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError, ImportError):
+        coverage = dict(status='invalid')
+    record = {**meta, **result, 'status': status if result['exit'] else coverage['status'],
+              'coverage': coverage, 'ended': ended.isoformat()}
     atomic_json(receipt, record, mode=0o600)
     print(json.dumps(record, ensure_ascii=False), flush=True)
     return record
@@ -158,7 +229,7 @@ def main():
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
     if args.slot == 'market':
         if args.group:
-            return 2 if market_job(args.group, at, folder)['exit'] else 0
+            return 2 if collection_failed(market_job(args.group, at, folder)) else 0
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(lambda group: market_job(group, at, folder), groups))
     else:
@@ -168,7 +239,7 @@ def main():
     receipt = folder/('collect-'+args.slot+('-replay' if args.replay else '')+'.json')
     atomic_json(receipt,record,mode=0o600)
     print(json.dumps(record,ensure_ascii=False))
-    return 2 if any(result['exit'] for result in results) else 0
+    return 2 if any(collection_failed(result) for result in results) else 0
 
 
 if __name__ == '__main__':

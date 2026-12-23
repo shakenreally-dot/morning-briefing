@@ -7,6 +7,7 @@ from unittest.mock import patch, Mock
 from threading import Event
 import subprocess
 import workbench_run as run
+from broker_mornings import BROKERS
 
 from check_publication import selection_files, PublicationError, verify_market_snapshot
 from workbench_audit import editorial_gaps
@@ -17,6 +18,24 @@ class ScheduledWork(TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.now = datetime(2026,12,23,9,32,tzinfo=BEIJING)
+        self.folder = self.root / 'logs/newsroom/2026-12-23'
+
+    def capture(self, group, *, count=5, errors=0, covered=(), stamp=None):
+        meta = dict(date=self.folder.name, asOf=stamp or self.now.isoformat())
+        if group == 'brokers':
+            names = list(BROKERS)[:count]
+            pending = [n for n in BROKERS if n not in names and n not in covered]
+            run.atomic_json(self.folder/'brokers/receipt.json', dict(**meta, toReview=names, pending=pending,
+                            covered=covered, errors=errors, held=0, checked=6, sources={'private':{}}))
+            packet = dict(**meta,candidates=[dict(name=name,evidence='private') for name in names])
+            run.atomic_json(self.folder/'brokers/packet.json', packet)
+        else:
+            rows = {key:dict(status='closed') for key in ('cn','hk')[:count]}
+            run.atomic_json(self.folder/'markets/packet.json', dict(**meta, markets=rows,
+                            articles=[], errors=['private']*errors, captures={'private':'private'}))
+
+    def receipt(self, group):
+        return json.loads((self.folder/f'collect-market-{group}.json').read_bytes())
 
     def invoke(self, *argv):
         with patch.object(run, 'ROOT', self.root), patch('sys.argv', ['workbench_run.py', *argv]), \
@@ -34,6 +53,7 @@ class ScheduledWork(TestCase):
                     saved.set()
             def child(argv, **kwargs):
                 if Path(argv[1]).name != run.MARKET_GROUPS[lost]:
+                    self.capture(other)
                     return Mock(returncode=0)
                 if not saved.wait(3):
                     raise TimeoutError()
@@ -49,6 +69,74 @@ class ScheduledWork(TestCase):
                 self.assertEqual(record['status'], status)
                 self.assertEqual(path.stat().st_mode & 0o777, 0o600)
                 self.assertIn('ended', record)
+
+    def test_zero_exit_requires_a_current_packet(self):
+        def check(status, writer):
+            def child(*args, **kwargs):
+                writer()
+                return Mock(returncode=0)
+            with patch('subprocess.run', side_effect=child):
+                self.assertEqual(self.invoke('market','--group','closes'), 2)
+            record = self.receipt('closes')
+            self.assertEqual((record['exit'],record['status']), (0,status))
+            self.assertNotIn('collected', record['coverage'])
+        check('missing',lambda: None)
+        self.capture('closes')
+        check('stale',lambda: None)
+        check('stale',lambda: self.capture('closes',stamp=self.now.replace(minute=31).isoformat()))
+        check('invalid',lambda: (self.folder/'markets/packet.json').write_text('private'))
+
+    def test_empty_market_and_usable_broker_packet_are_independent(self):
+        def child(argv, **kwargs):
+            if Path(argv[1]).name == run.MARKET_GROUPS['closes']:
+                self.capture('closes',count=0,errors=2)
+            else:
+                self.capture('brokers',count=2,errors=1)
+            return Mock(returncode=0)
+        with patch('subprocess.run', side_effect=child):
+            self.assertEqual(self.invoke('market'), 2)
+        a,b = self.receipt('closes'), self.receipt('brokers')
+        self.assertEqual((a['status'], a['coverage']['collected']), ('empty',0))
+        self.assertEqual(a['coverage']['missingMarkets'], ['cn','hk'])
+        self.assertEqual((b['status'], b['coverage']['toReview']), ('partial',2))
+        self.assertEqual((b['coverage']['errors'],b['coverage']['missing']), (1,3))
+        self.assertNotIn('private', (self.folder/'collect-market.json').read_text())
+
+    def test_zero_new_brokers_distinguishes_already_covered_from_no_capture(self):
+        for covered,status,code in [(list(BROKERS),'covered',0), ([], 'empty',2)]:
+            self.now = self.now.replace(second=self.now.second+1)
+            def child(*args, **kwargs):
+                self.capture('brokers',count=0,covered=covered)
+                return Mock(returncode=0)
+            with patch('subprocess.run',side_effect=child):
+                self.assertEqual(self.invoke('market','--group','brokers'), code)
+            record = self.receipt('brokers')
+            self.assertEqual((record['status'],record['coverage']['covered']), (status,len(covered)))
+
+    def test_partial_broker_candidates_remain_reviewable_without_five_names(self):
+        def child(*args, **kwargs):
+            self.capture('brokers',count=1)
+            return Mock(returncode=0)
+        with patch('subprocess.run',side_effect=child):
+            self.assertEqual(self.invoke('market','--group','brokers'), 0)
+        record = self.receipt('brokers')
+        self.assertEqual((record['status'],record['coverage']['toReview']), ('partial',1))
+        self.assertEqual(record['coverage']['missing'],4)
+
+    def test_interrupted_news_still_reports_current_prices(self):
+        def child(*args, **kwargs):
+            packet = dict(date=self.folder.name,asOf=self.now.isoformat(),markets={'cn':dict(status='open')},
+                          articles=[dict(tag='午评')],errors=['private'])
+            run.atomic_json(self.folder/'markets/packet.json',packet)
+            raise subprocess.TimeoutExpired('private', 1)
+        with patch('subprocess.run',side_effect=child):
+            self.assertEqual(self.invoke('market','--group','closes'), 2)
+        record = self.receipt('closes')
+        self.assertEqual(record['status'],'timeout')
+        self.assertEqual(record['coverage']['collected'],2)
+        self.assertEqual(record['coverage']['missingNews'],['收评','板块异动'])
+        self.assertEqual(record['coverage']['missingMarkets'],['hk'])
+        self.assertNotIn('private',str(record))
 
     def test_independent_group_invocations_never_launch_or_overwrite_peer(self):
         folder = self.root / 'logs/newsroom/2026-12-23'
@@ -92,6 +180,7 @@ class ScheduledWork(TestCase):
             self.assertEqual(at.day,22)
             self.assertEqual(len(commands),1)
             self.assertIn('--export-review',commands[0])
+            self.assertEqual(commands[0][-1],f'logs/newsroom/2026-12-22/finance-{slot}-replay.json')
             at, commands = plan(slot,self.now.replace(hour=22))
             self.assertEqual([c[0] for c in commands],['selected_sync.py','intraday.py'])
             self.assertIn(at.isoformat(),commands[1])

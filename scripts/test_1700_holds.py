@@ -113,6 +113,18 @@ class IntradaySafety(TestCase):
                 newsroom_updates.template(self.day,work=self.root,data=self.data)
             read.assert_not_called()
 
+    def test_prior_update_never_reads_newly_held_source(self):
+        today = datetime.now(newsroom_updates.BEIJING).date().isoformat()
+        handoff.save_holds(self.root/today/'daily',['test.example'])
+        sheet = dict(date=self.day,events=[dict(self.story,exact_time=True,published=self.now.isoformat(),
+                     region='国内',topic='财经',authority=dict(url='https://test.example/1',label='样本'))])
+        atomic_json(self.data/'updates'/f'{self.day}.json',sheet)
+        with patch.object(newsroom_updates,'candidate') as read, self.assertRaises(PermissionError):
+            newsroom_updates.template(self.day,work=self.root,data=self.data)
+        read.assert_not_called()
+        if self.day != today:
+            self.assertFalse((self.base/'intraday/holds.json').exists())
+
     def test_guarded_aihot_denial_cannot_use_stale_payload(self):
         from workbench_features import AihotCache
         cache = AihotCache(self.root/'cache.json',opener=net.open_news)
@@ -142,8 +154,15 @@ class IntradaySafety(TestCase):
                     patch.object(daily_pipeline,'load_dotenv'),patch.object(net,'HELD_HOSTS',net.HELD_HOSTS):
                 runpy.run_module('intraday',run_name='__main__')
                 self.assertTrue(net.held_source('https://extra.example/'))
+        today = datetime.now(daily_pipeline.SHANGHAI).date().isoformat()
+        work = self.root/'prior/logs/newsroom'
+        handoff.save_holds(work/today/'daily',['live.example'])
+        handoff.save_holds(work/self.day/'intraday',['prior.example'])
         run(self.root/'prior',['--hold-domain','extra.example','--export-review',str(self.scan)])
+        if today != self.day:
+            self.assertEqual(handoff.saved_holds(work/self.day/'intraday'),['prior.example'])
         packet = intraday_packet.load(self.scan)
+        self.assertTrue({'prior.example','live.example'} <= set(packet['coverage']['holdDomains']))
         vote = self.root/'votes.json'
         atomic_json(vote,dict(asOf=self.now.isoformat(),batch=packet['batch'],
                               votes={url:dict(first=dict(relation='skip'),second=dict(relation='skip'))}))
