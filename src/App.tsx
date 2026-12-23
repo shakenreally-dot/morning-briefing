@@ -56,6 +56,7 @@ import {
   individualReaderId,
   isCompanyLinkedFeatureId,
   isValidFeatureId,
+  latestFormalEdition,
   loadMarks,
   mapFeatureMark,
   mapStoryMark,
@@ -385,6 +386,7 @@ export function App() {
   const pendingFlipRef = useRef<PendingFlip | null>(null);
   const toastTimeout = useRef<number | null>(null);
   const latestKnown = useRef<IssueMeta | null>(null);
+  const latestRequest = useRef<AbortController | null>(null);
   const refreshing = useRef(false);
   const lastCheck = useRef(Date.now());
   const lastRelease = useRef<{ version: string; time: number } | undefined>(undefined);
@@ -446,10 +448,11 @@ export function App() {
         : undefined) ??
     homeId;
   useEffect(() => {
-    if (route.edition && index.some((item) => item.id === route.edition)) {
-      lastViewedEditionRef.current = route.edition;
+    const viewed = route.kind === 'edition' ? editionId : route.edition;
+    if (viewed && index.some((item) => item.id === viewed)) {
+      lastViewedEditionRef.current = viewed;
     }
-  }, [index, route.edition]);
+  }, [index, route.kind, route.edition, editionId]);
 
   const bundle = editionId ? bundles[editionId] : undefined;
   const matchedIndexMeta = useMemo(
@@ -538,8 +541,7 @@ export function App() {
   const nextMarketEdition =
     marketEntryIndex > 0 ? marketEntries[marketEntryIndex - 1] : undefined;
   const today = shanghaiDate();
-  const latestId =
-    index.find((item) => !item.preview && !item.id.startsWith('preview-'))?.id ?? index[0]?.id;
+  const latestId = latestFormalEdition(index)?.id;
   const isTodayLatest = Boolean(issue && !isPreEdition && issue.date === today && issue.id === latestId);
 
   const isBriefingDetail = route.kind === 'story' || route.kind === 'update';
@@ -922,6 +924,7 @@ export function App() {
 
   const navigate = useCallback(
     (href: string, method: 'push' | 'replace', state: object | null = null) => {
+      latestRequest.current?.abort();
       cancelActiveBookFlip();
       cancelEventAnchorRestoreRef.current?.();
       pendingFlipRef.current = null;
@@ -956,6 +959,7 @@ export function App() {
     const oldMode = window.history.scrollRestoration;
     window.history.scrollRestoration = 'manual';
     const onNavigation = () => {
+      latestRequest.current?.abort();
       cancelActiveBookFlip();
       cancelEventAnchorRestoreRef.current?.();
       pendingFlipRef.current = null;
@@ -993,6 +997,7 @@ export function App() {
       window.history.scrollRestoration = oldMode;
       window.removeEventListener('popstate', onNavigation);
       window.removeEventListener('hashchange', onNavigation);
+      latestRequest.current?.abort();
       cancelEventAnchorRestoreRef.current?.();
     };
   }, []);
@@ -1223,15 +1228,15 @@ export function App() {
       .catch(() => {});
 
     void readEditionIndex(controller.signal)
-      .then((list) => {
-        if (controller.signal.aborted) return;
-        latestKnown.current = list[0];
+      .then(({ list, latest }) => {
+        if (controller.signal.aborted || latestKnown.current) return;
+        latestKnown.current = latest;
         setIndex(list);
-        setHomeId(list[0].id);
+        setHomeId(latest.id);
         setIndexLoaded(true);
       })
       .catch((err: Error) => {
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || latestKnown.current) return;
         setIndexLoaded(true);
         setError({ text: err.message });
       });
@@ -1420,6 +1425,72 @@ export function App() {
   const activeContextRef = useRef(activeContext);
   activeContextRef.current = activeContext;
 
+  // Only an explicit request should move the reader. A background check can
+  // publish a notice while leaving the open paper and its return path intact.
+  const syncLatestEdition = useCallback(async (
+    { list, latest }: Awaited<ReturnType<typeof readEditionIndex>>,
+    openRequest?: AbortSignal,
+  ) => {
+    const [next, hourly] = await Promise.all([
+      readEdition(latest.id, openRequest),
+      readUpdates(latest.id, openRequest),
+    ]);
+    if (openRequest?.aborted) return;
+    const known = latestKnown.current;
+    if (known && (latest.date < known.date ||
+        (latest.date === known.date && latest.cutoff < known.cutoff))) {
+      throw new Error('公开目录仍在更新');
+    }
+    if (next.raw.preview || next.issue.preview || next.raw.cutoff !== latest.cutoff ||
+        next.raw.storyCount !== latest.storyCount || next.raw.date !== latest.date) {
+      throw new Error('报刊目录与正文尚未同步');
+    }
+    if (hourly) setUpdates(previous => ({ ...previous, [latest.id]: hourly }));
+    setCheckedUpdates(previous => new Set(previous).add(latest.id));
+    setBundles(previous => ({ ...previous, [latest.id]: next }));
+    setMissingEditions(previous => {
+      if (!previous.has(latest.id)) return previous;
+      const copy = new Set(previous);
+      copy.delete(latest.id);
+      return copy;
+    });
+    latestKnown.current = latest;
+    setIndex(list);
+    setIndexLoaded(true);
+    setError(undefined);
+    if (!known || openRequest) {
+      setHomeId(latest.id);
+      setNewIssue(undefined);
+    } else if (latest.id !== known.id) {
+      setNewIssue(latest);
+    }
+  }, []);
+
+  const openLatestEdition = () => {
+    restoreRef.current = null;
+    const known = latestKnown.current;
+    if (known) setHomeId(known.id);
+    setNewIssue(undefined);
+    navigate(editionHref(), route.kind === 'edition' && !route.edition ? 'replace' : 'push');
+    // Recheck just the paper, even if the periodic refresh is busy with other desks.
+    const controller = new AbortController();
+    latestRequest.current = controller;
+    const { signal } = controller;
+    void readEditionIndex(signal)
+      .then(async snapshot => {
+        await syncLatestEdition(snapshot, signal);
+        if (!signal.aborted && route.kind === 'edition') {
+          showToast(`最新正刊 · ${snapshot.latest.date} ${snapshot.latest.issueNumber}`);
+        }
+      })
+      .catch(() => {
+        if (!signal.aborted) showToast('暂时无法核对最新正刊，请稍后重试');
+      })
+      .finally(() => {
+        if (latestRequest.current === controller) latestRequest.current = null;
+      });
+  };
+
   // Manual & periodic refresh across Workbench Features, Daily Briefing Index and market.
   const refresh = useCallback(
     async (manual = false) => {
@@ -1465,7 +1536,7 @@ export function App() {
         const [nextResearchSnap, nextIndexResult] = await Promise.all([
           readResearchIndexSnapshot().catch(() => null),
           readEditionIndex().then(
-            (list) => ({ ok: true as const, list }),
+            (snapshot) => ({ ok: true as const, ...snapshot }),
             (err: Error) => ({ ok: false as const, err }),
           ),
         ]);
@@ -1476,7 +1547,7 @@ export function App() {
         }
         setResearchIndexLoaded(true);
 
-        const latestFromIndex = nextIndexResult.ok ? nextIndexResult.list[0] : latestKnown.current;
+        const latestFromIndex = nextIndexResult.ok ? nextIndexResult.latest : latestKnown.current;
         const targetDates = new Set<string>();
         const addTargetDate = (d?: string) => {
           if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) targetDates.add(d);
@@ -1522,37 +1593,9 @@ export function App() {
           throw nextIndexResult.err;
         }
 
-        const nextIndex = nextIndexResult.list;
-        setIndexLoaded(true);
-        const latest = nextIndex[0];
+        const { list: nextIndex, latest } = nextIndexResult;
         const known = latestKnown.current;
-        if (
-          known &&
-          (latest.date < known.date ||
-            (latest.date === known.date && latest.cutoff < known.cutoff))
-        ) {
-          await Promise.all([sidecarsPromise, featuresPromise, marketBoardPromise]);
-          throw new Error('公开目录仍在更新');
-        }
-
-        const [next, hourly] = await Promise.all([
-          readEdition(latest.id),
-          readUpdates(latest.id),
-        ]);
-        if (next.raw.cutoff !== latest.cutoff || next.raw.storyCount !== latest.storyCount) {
-          await Promise.all([sidecarsPromise, featuresPromise, marketBoardPromise]);
-          throw new Error('报刊目录与正文尚未同步');
-        }
-
-        if (hourly) setUpdates((previous) => ({ ...previous, [latest.id]: hourly }));
-        setCheckedUpdates((previous) => new Set(previous).add(latest.id));
-        setBundles((previous) => ({ ...previous, [latest.id]: next }));
-        setMissingEditions((previous) => {
-          if (!previous.has(latest.id)) return previous;
-          const copy = new Set(previous);
-          copy.delete(latest.id);
-          return copy;
-        });
+        await Promise.all([syncLatestEdition(nextIndexResult), sidecarsPromise, featuresPromise, marketBoardPromise]);
 
         if (currentEditionId && currentEditionId !== latest.id &&
             (nextIndex.some(entry => entry.id === currentEditionId) || !effectiveResearchDates.includes(currentEditionId))) {
@@ -1577,16 +1620,8 @@ export function App() {
           }
         }
 
-        await Promise.all([sidecarsPromise, featuresPromise, marketBoardPromise]);
-
         lastRelease.current = complete && release && nextResearchSnap !== null
           ? { version: release, time: Date.now() } : undefined;
-        setIndex(nextIndex);
-        if (!known) setHomeId(latest.id);
-        latestKnown.current = latest;
-        setError(undefined);
-        if (known && latest.id !== known.id) setNewIssue(latest);
-
         if (manual) {
           if (!featuresAccepted) {
             showToast(acceptedFeaturesAt.current
@@ -1604,7 +1639,7 @@ export function App() {
         refreshing.current = false;
       }
     },
-    [applyFeatures, applyReaderFingerprint, showToast],
+    [applyFeatures, applyReaderFingerprint, showToast, syncLatestEdition],
   );
 
   useEffect(() => {
@@ -1920,7 +1955,7 @@ export function App() {
     if (target === 'featured') {
       navigate(homeHref(), 'push');
     } else if (target === 'briefing') {
-      navigate(editionHref(lastViewedEditionRef.current), 'push');
+      openLatestEdition();
     } else if (target === 'market') {
       if (route.kind !== 'market' || isMissingEditionArchive) navigate(marketHref(), 'push');
     } else if (target === 'models') {
@@ -2192,7 +2227,7 @@ export function App() {
           readFeatureIds={readFeatureIds}
           onToggleSaveFeature={toggleSaveFeature}
           onOpenFeature={openFeaturedEntry}
-          onOpenBriefing={() => navigate(editionHref(lastViewedEditionRef.current), 'push')}
+          onOpenBriefing={openLatestEdition}
           onRefresh={() => { void refreshIndex(); void refresh(true); }}
         />
       </>
@@ -2434,7 +2469,7 @@ export function App() {
           onOpenEvent={openEventDetail}
           onOpenStory={openStoryDetail}
           onGoHome={() => navigate(homeHref(), 'push')}
-          onGoBriefing={() => navigate(editionHref(lastViewedEditionRef.current), 'push')}
+          onGoBriefing={openLatestEdition}
         />
       </>
     );
@@ -2770,7 +2805,7 @@ export function App() {
                   href={editionHref()}
                   onClick={(e) => {
                     e.preventDefault();
-                    navigate(editionHref(), 'replace');
+                    openLatestEdition();
                   }}
                 >
                   返回最新一期
@@ -2870,7 +2905,7 @@ export function App() {
             }
           }}
           onOpenSearch={() => setSearchOpen(true)}
-          onRefresh={() => void refresh(true)}
+          onOpenLatest={openLatestEdition}
         />
 
         {newIssue && newIssue.id !== issue.id && (

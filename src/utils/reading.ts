@@ -715,12 +715,19 @@ export function sortEditionIndexChronologically(list: IssueMeta[]): IssueMeta[] 
     .map((entry) => entry.item);
 }
 
-export async function readEditionIndex(signal?: AbortSignal): Promise<IssueMeta[]> {
-  const list = await readJson<IssueMeta[]>('issues.json', signal);
-  if (!Array.isArray(list) || !list[0]?.id || !list[0]?.cutoff) {
+export function latestFormalEdition(list: IssueMeta[]) {
+  return list.find(item => !item.preview && !item.id.startsWith('preview-'));
+}
+
+export async function readEditionIndex(signal?: AbortSignal) {
+  const entries = await readJson<IssueMeta[]>('issues.json', signal);
+  if (!Array.isArray(entries) || !entries[0]?.id || !entries[0]?.cutoff) {
     throw new Error('报刊目录暂时无法读取');
   }
-  return sortEditionIndexChronologically(list);
+  const list = sortEditionIndexChronologically(entries);
+  const latest = latestFormalEdition(list);
+  if (!latest) throw new Error('尚无已发布的正刊');
+  return { list, latest };
 }
 
 function validIssue(value: IssueData | null, id: string): value is IssueData {

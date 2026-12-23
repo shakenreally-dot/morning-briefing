@@ -17,7 +17,7 @@ interface BriefingMastheadProps extends EditionContentsProps {
   onOpenSaved: () => void;
   onBackToPaper: () => void;
   onOpenSearch: () => void;
-  onRefresh: () => void;
+  onOpenLatest: () => void;
 }
 
 export function BriefingMasthead({
@@ -38,7 +38,7 @@ export function BriefingMasthead({
   onOpenSaved,
   onBackToPaper,
   onOpenSearch,
-  onRefresh,
+  onOpenLatest,
 }: BriefingMastheadProps) {
   const [scrolled, setScrolled] = useState(false);
   const progress = useRef<HTMLDivElement>(null);
@@ -79,7 +79,8 @@ export function BriefingMasthead({
               type="button"
               tabIndex={scrolled ? 0 : -1}
               onClick={() => {
-                onBackToPaper();
+                if (financeReader) onBackToPaper();
+                else onOpenLatest();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="font-serif-headline text-[1.125rem] font-semibold tracking-tight text-[var(--ink-primary)]"
@@ -130,7 +131,7 @@ export function BriefingMasthead({
             </span>
             {compact ? (
               <button type="button" onClick={onBackToPaper} className="hover:text-[var(--accent-coral-deep)]">
-                {financeReader ? '返回精选' : '晨间简报'} · {issue.date}
+                {financeReader ? '返回精选' : '返回本期'} · {issue.date}
               </button>
             ) : <span className="hidden md:inline">每日北京时间 09:30 开始采集</span>}
             {!financeReader && revised && (
@@ -205,8 +206,8 @@ export function BriefingMasthead({
 
             <button
               type="button"
-              onClick={onRefresh}
-              title="检查最新一期和出刊后进展"
+              onClick={onOpenLatest}
+              title="刷新并打开最新正刊"
               aria-label="刷新最新一期"
               className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--rule-hairline)] px-2 py-1 text-[12px] text-[var(--ink-strong)] transition-colors hover:border-[var(--accent-coral)] hover:text-[var(--accent-coral-deep)]"
             >
@@ -249,7 +250,7 @@ export function BriefingMasthead({
             <h1 className="font-serif-headline sm:mt-1.5 text-[2.1rem] font-medium leading-[1.08] tracking-[0.12em] text-[var(--ink-primary)] sm:text-[3.3rem] lg:text-[3.85rem]">
               <button
                 type="button"
-                onClick={onBackToPaper}
+                onClick={onOpenLatest}
                 className="cursor-pointer transition-colors hover:text-[var(--accent-coral-deep)]"
               >
                 晨间简报

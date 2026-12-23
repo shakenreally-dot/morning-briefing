@@ -15,7 +15,7 @@ interface FloatingRailNavProps {
 export function FloatingRailNav({ active, savedCount, currentEditionId, reading, onSelect }: FloatingRailNavProps) {
   const items: { key: WorkbenchNavKey; label: string; icon: LucideIcon; href: string }[] = [
     { key: 'featured', label: '精选', icon: LayoutGrid, href: homeHref() },
-    { key: 'briefing', label: '日报', icon: Newspaper, href: editionHref(currentEditionId) },
+    { key: 'briefing', label: '日报', icon: Newspaper, href: editionHref() },
     { key: 'market', label: '股市', icon: ChartCandlestick, href: marketHref(currentEditionId) },
     { key: 'models', label: '模型榜', icon: BarChart3, href: modelsHref() },
     { key: 'saved', label: '收藏', icon: Bookmark, href: savedHref() },
