@@ -1,0 +1,513 @@
+{
+  "id": "2026-12-24",
+  "date": "2026-12-24",
+  "preview": false,
+  "since": "2026-12-23T09:30:00+08:00",
+  "cutoff": "2026-12-24T09:30:00+08:00",
+  "publish": "2026-12-24T09:30:00+08:00",
+  "issueNumber": "第 025 期",
+  "storyCount": 4,
+  "events": [
+    {
+      "id": "5967221a8d40cc58",
+      "eventId": "5967221a8d40cc58",
+      "title": "美方称中美贸易休战延至2027年7月10日，中方尚未确认",
+      "summary": "美国财政部和贸易代表办公室发表联合声明，称原定2027年1月10日到期的贸易休战将延长六个月。半岛电视台发稿时中方尚未确认。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-24T08:30:20+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "美中关税安排影响跨境贸易。标题只归因于美方，未把单方声明写成双方确认。"
+      },
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+        "keyword": "正文首段「US Treasury Secretary Scott Bessent and US Trade」",
+        "publishedAt": "2026-12-24T08:30:20+08:00"
+      },
+      "primarySourceUrl": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+      "sources": [
+        {
+          "label": "半岛电视台",
+          "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+          "keyword": "正文首段「US Treasury Secretary Scott Bessent and US Trade」",
+          "publishedAt": "2026-12-24T08:30:20+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-24",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-23",
+        "sourcePublished": "2026-12-24T08:30:20+08:00",
+        "reason": "美中关税安排影响跨境贸易。标题只归因于美方，未把单方声明写成双方确认。",
+        "score": 96
+      },
+      "importance": 5,
+      "score": 4.8,
+      "frontPageRank": 1
+    },
+    {
+      "id": "f58436e4526313b7",
+      "eventId": "f58436e4526313b7",
+      "title": "汽车新国标要求挡位、警告灯等关键功能保留实体操纵件",
+      "summary": "新国标自2027年7月1日起实施，适用于载客、载货汽车。挡位、警告灯、除霜除雾等功能须保留实体操纵件，故障和警报须在显示首层可见。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-23T18:56:52+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "强制性行业标准明确了汽车操纵件与显示设计的边界。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+        "keyword": "正文首段「新华社北京12月23日电（记者张钟仁、戴小河）记者23日从国家市场监督管理总局获悉，市场监管总局」",
+        "publishedAt": "2026-12-23T18:56:52+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+          "keyword": "正文首段「新华社北京12月23日电（记者张钟仁、戴小河）记者23日从国家市场监督管理总局获悉，市场监管总局」",
+          "publishedAt": "2026-12-23T18:56:52+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-24",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-23",
+        "sourcePublished": "2026-12-23T18:56:52+08:00",
+        "reason": "强制性行业标准明确了汽车操纵件与显示设计的边界。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 2
+    },
+    {
+      "id": "89f9425d7de17636",
+      "eventId": "89f9425d7de17636",
+      "title": "商务部发布2026年美国履行世贸组织规则义务情况报告",
+      "summary": "商务部世贸司负责人表示，报告继续就美方“对等关税”等单边措施对多边贸易体制的影响表达关切。此次发布的是年度报告，并非关税调整。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-24T09:25:51+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "在中美贸易议题上，区分中国商务部评估与美方延长休战的声明。"
+      },
+      "authority": {
+        "label": "商务部网站",
+        "url": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+        "keyword": "正文首段「12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介」",
+        "publishedAt": "2026-12-24T09:25:51+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+      "sources": [
+        {
+          "label": "商务部网站",
+          "url": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+          "keyword": "正文首段「12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介」",
+          "publishedAt": "2026-12-24T09:25:51+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-24",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-24",
+        "sourcePublished": "2026-12-24T09:25:51+08:00",
+        "reason": "在中美贸易议题上，区分中国商务部评估与美方延长休战的声明。",
+        "score": 79
+      },
+      "importance": 4,
+      "score": 3.95,
+      "frontPageRank": 3
+    },
+    {
+      "id": "3792ac05a0626d7a",
+      "eventId": "3792ac05a0626d7a",
+      "title": "央行开展585亿元隔夜逆回购，操作利率1.25%",
+      "summary": "当日隔夜逆回购投标量和中标量均为585亿元，已满足一级交易商需求。公告未列到期量，不能据此计算当日净投放。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-24T09:20:30+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "央行公告直接给出盘前资金面操作规模与利率。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+        "keyword": "正文首段「2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满」",
+        "publishedAt": "2026-12-24T09:20:30+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+          "keyword": "正文首段「2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满」",
+          "publishedAt": "2026-12-24T09:20:30+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-24",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-24",
+        "sourcePublished": "2026-12-24T09:20:30+08:00",
+        "reason": "央行公告直接给出盘前资金面操作规模与利率。",
+        "score": 72
+      },
+      "importance": 3,
+      "score": 3.6,
+      "frontPageRank": 4
+    }
+  ],
+  "sources": [
+    {
+      "count": 20,
+      "generatedAt": "2026-12-24T00:00:00.299Z",
+      "id": "aihot-daily"
+    },
+    {
+      "count": 0,
+      "id": "csrc",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "wsj-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "openai",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-tech",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-us-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-world",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "kimi-official",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 6,
+      "id": "pbc",
+      "inWindow": 6,
+      "inspected": 67,
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "nbs",
+      "inWindow": 1,
+      "inspected": 9,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "fed",
+      "inWindow": 0,
+      "inspected": 15,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "ecb",
+      "inWindow": 0,
+      "inspected": 15,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "sec",
+      "inWindow": 0,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "sina-finance",
+      "inWindow": 17,
+      "inspected": 18,
+      "listing": {
+        "inspected": 18,
+        "latest": "2026-12-24T09:31:06+08:00",
+        "oldest": "2026-12-24T09:17:24+08:00",
+        "pages": 1,
+        "stop": "已取到窗口内样本"
+      },
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "anthropic",
+      "inWindow": 0,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "google-ai",
+      "inWindow": 0,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "deepmind",
+      "inWindow": 0,
+      "inspected": 100,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "nvidia",
+      "inWindow": 0,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "qwen",
+      "inWindow": 0,
+      "inspected": 44,
+      "status": "正常"
+    },
+    {
+      "count": 3,
+      "id": "techcrunch-ai",
+      "inWindow": 3,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "politico-politics",
+      "reason": "402",
+      "status": "采集失败"
+    },
+    {
+      "count": 7,
+      "id": "npr-politics",
+      "inWindow": 8,
+      "inspected": 10,
+      "status": "正常"
+    },
+    {
+      "count": 5,
+      "id": "bbc-middle-east",
+      "inWindow": 5,
+      "inspected": 30,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "aljazeera-world",
+      "inWindow": 25,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "mfa",
+      "inWindow": 1,
+      "inspected": 8,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "xinhua",
+      "inWindow": 8,
+      "inspected": 23,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "aihot-originals",
+      "inWindow": 0,
+      "inspected": 0,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "cn-company-filings",
+      "inWindow": 0,
+      "inspected": 10,
+      "status": "正常"
+    },
+    {
+      "count": 2,
+      "id": "ithome",
+      "inWindow": 2,
+      "inspected": 60,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "meta-ai",
+      "reason": "400",
+      "status": "采集失败"
+    },
+    {
+      "count": 0,
+      "id": "mistral-news",
+      "inWindow": 0,
+      "inspected": 101,
+      "status": "正常"
+    },
+    {
+      "count": 29,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 3,
+      "id": "finance/"
+    },
+    {
+      "count": 14,
+      "id": "tech/"
+    },
+    {
+      "count": 13,
+      "id": "politics/"
+    },
+    {
+      "count": 25,
+      "id": "xinhua-home"
+    },
+    {
+      "count": 3,
+      "id": "workbench-candidates"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss"
+    }
+  ],
+  "frontPageIds": [
+    "5967221a8d40cc58",
+    "f58436e4526313b7",
+    "89f9425d7de17636",
+    "3792ac05a0626d7a"
+  ]
+}
