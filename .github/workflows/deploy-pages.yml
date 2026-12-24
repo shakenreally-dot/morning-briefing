@@ -41,6 +41,8 @@ jobs:
     outputs:
       retry: ${{ steps.inspect.outputs.retry }}
       revision: ${{ steps.inspect.outputs.revision }}
+      day: ${{ steps.inspect.outputs.day }}
+      old_version: ${{ steps.inspect.outputs.old_version }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,15 +82,20 @@ jobs:
         with:
           ref: main
 
-      - name: Confirm the inspected revision before retrying
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'schedule'
+        with:
+          python-version: '3.12'
+
+      - name: Confirm time, first attempt, main and public revision before retrying
         if: github.event_name == 'schedule'
         id: guard
         env:
           EXPECTED: ${{ needs.watch.outputs.revision }}
-        run: |
-          if [ "$(git rev-parse HEAD)" = "$EXPECTED" ]; then
-            echo "same=true" >> "$GITHUB_OUTPUT"
-          fi
+          WATCH_DAY: ${{ needs.watch.outputs.day }}
+          OLD_VERSION: ${{ needs.watch.outputs.old_version }}
+          WATCH_SCHEDULE: ${{ github.event.schedule }}
+        run: python3 scripts/shift_watch.py --confirm-retry
 
       - name: Publish archive and verify public pages
         if: github.event_name != 'schedule' || steps.guard.outputs.same == 'true'

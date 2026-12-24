@@ -75,3 +75,40 @@ class WatchTest(unittest.TestCase):
             for change in (dict(elapsed=89), dict(confirmed=False), dict(notified=True),
                            dict(unresolved=False)):
                 self.assertFalse(decide(**{**args, **change})["notify"])
+
+    def test_preflight_rechecks_after_queue_and_blocks_reruns(self):
+        from io import BytesIO
+        runs = [{"id": 41, "created_at": "2026-12-24T01:50:01Z"},
+                {"id": 44, "created_at": "2026-12-24T01:53:01Z"}]
+        self.assertFalse(watch.first_run(runs, START, 44))
+        env = dict(GITHUB_RUN_ATTEMPT="1", GITHUB_REPOSITORY=watch.REPO,
+                   WATCH_DAY="2026-12-24", WATCH_SCHEDULE="50 1 * * *",
+                   GITHUB_RUN_ID="41", GITHUB_EVENT_NAME="schedule",
+                   GITHUB_REF="refs/heads/main", EXPECTED=HEAD, OLD_VERSION=OLD)
+
+        def run(now=NOW, version=OLD, remote=HEAD, **change):
+            with patch.object(watch, "datetime", wraps=datetime) as clock, \
+                 patch.object(watch, "git", side_effect=[HEAD, remote]), \
+                 patch.object(watch, "urlopen", return_value=BytesIO(
+                     json.dumps(dict(workflow_runs=runs)).encode())), \
+                 patch.object(watch, "fetch", return_value=version.encode()):
+                clock.now.return_value = now
+                return watch.confirm_retry({**env, **change})
+        self.assertTrue(run())
+        self.assertFalse(run(GITHUB_RUN_ATTEMPT="2"))
+        self.assertFalse(run(GITHUB_RUN_ID="44"))
+        self.assertFalse(run(remote=OLD))
+        self.assertFalse(run(version=HEAD))
+        self.assertFalse(run(now=START + timedelta(hours=1)))
+        self.assertFalse(run(now=NOW + timedelta(days=1)))
+
+    def test_reading_body_and_revision(self):
+        day = "2026-12-24"
+        issue = {"events": [{"id": "item"}]}
+        with self.assertRaises(KeyError):
+            watch.verify_readers(day, issue, lambda path: b"")
+        base = b'{"articles":{"item":{"value":1}}}'
+        revision = b'{"articles":{"item":{"value":2}}}'
+        with patch.object(watch, "verify_article") as check:
+            watch.verify_readers(day, issue, lambda path: revision if "-revision" in path else base)
+            check.assert_called_once_with(issue["events"][0], {"value": 2})
