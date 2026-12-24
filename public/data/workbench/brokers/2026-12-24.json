@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-24",
+  "updatedAt": "2026-12-24T09:35:53+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "theme": "银行资金面格局展望积极",
+      "judgment": "中信证券预计银行板块资金面向好，行业有望获得绝对收益。",
+      "reason": "该机构认为，稳定回报型资金将持续偏好银行板块。",
+      "publishedAt": "2026-12-24T08:35+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103504285.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "银行资金面格局展望积极，行业绝对收益可期",
+      "judgmentLocator": "行业绝对收益可期",
+      "reasonLocator": "稳定回报型资金持续偏好板块",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "中信证券发布银行板块2027年投资策略称，展望2027年，银行资产负债表有望延续速度稳定、质量占优策略，助力银行业务长期可持续发展。预计资产负债收益率同步下行，带动息差微幅下降。零售部门风险缓释进行时，关注对公泛城投业务质量的边际变化，预计全年信用风险预期波动中趋稳。整体而言，预计2027/28年上市银行归母净利润增速3.6%/4.5%，景气度保持稳定。资金面格局展望积极，归因于稳定回报型资金持续偏好板块，“三稳”特征强化红利逻辑，行业绝对收益可期，可持续ROE水平是选股关键指标。"
+      ],
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "theme": "看好AI进入终端系统与桌面工作流带来的推理需求",
+      "judgment": "中信建投看好AI进入终端和桌面工作流带动推理需求。",
+      "reason": "苹果在中国大陆上线首批Apple智能功能，Qwen已进入Siri等应用。",
+      "publishedAt": "2026-12-24T08:35+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103504285.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "看好AI进入终端系统与桌面工作流带来的推理需求",
+      "judgmentLocator": "看好AI进入终端系统与桌面工作流带来的推理需求",
+      "reasonLocator": "苹果在中国大陆上线首批Apple智能功能",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "中信建投研报指出，看好AI进入终端系统与桌面工作流带来的推理需求，优先关注掌握应用入口的模型厂商和能按期交付算力的云厂商。苹果在中国大陆上线首批Apple智能功能，Qwen进入Siri、写作工具和视觉智能。Skydive登陆Mac及Windows，谷歌Gemini Helium降低了多步骤任务的推理开销。12月14日至20日，OpenRouter周用量环比增长23.11%，DeepSeek V4.1 Flash 1214版首周用量达110.12万亿Token。甲骨文云基础设施收入同比增长146%，并提前交付得州吉瓦级数据中心，推动算力订单转为云收入。"
+      ],
+      "wechatAccount": "中信建投证券研究"
+    },
+    {
+      "name": "华泰证券",
+      "status": "verified",
+      "theme": "食品饮料进入成本与提价的新一轮博弈期",
+      "judgment": "华泰证券判断食品饮料成本上行，顺价能力是2027年企业盈利分化的关键。",
+      "reason": "报告指出，包材、农产品和饲料链条对企业形成成本压力。",
+      "publishedAt": "2026-12-24T08:35+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103504285.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "食品饮料进入成本与提价的新一轮博弈期",
+      "judgmentLocator": "顺价能力成为2027年盈利分化的核心变量",
+      "reasonLocator": "成本沿包材—农产品—饲料三条链条向食品饮料传导",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "华泰证券指出，2026年中东冲突推升油价、厄尔尼诺削减农产品产量，成本沿包材—农产品—饲料三条链条向食品饮料传导，大众品企业成本压力自2026年下半年起持续攀升。梳理各细分板块，判断2027年成本压力看，速冻食品/调味品/零食（方便面）＞乳制品/软饮＞啤酒；而龙头顺价能力受板块需求与格局的共同影响，判断刚需属性强、格局较优的调味品、乳制品＞需求偏弱但格局集中的啤酒、速冻＞竞争激烈的软饮/零食。当前PPI与CPI剪刀差已进入周期底部，成本冲击正催生新一轮提价窗口，顺价能力成为2027年盈利分化的核心变量。"
+      ],
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "国泰海通证券研究"
+    }
+  ]
+}
