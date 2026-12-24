@@ -1,0 +1,740 @@
+{
+  "date": "2026-12-24",
+  "articles": {
+    "f58436e4526313b7": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+      "originalUrl": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+      "byline": "张钟仁、戴小河",
+      "publishedAt": "2026-12-23T18:56:52+08:00",
+      "licenseName": "签约来源刊登授权：原文或中文译文",
+      "licenseEvidenceUrl": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+      "licenseEvidenceLocator": "正文首段「新华社北京12月23日电（记者张钟仁、戴小河）记者23日从国家市场监督管理总局获悉，市场监管总局」",
+      "rightsReviewed": true,
+      "guide": "新国标自2027年7月1日起实施，适用于载客、载货汽车。挡位、警告灯、除霜除雾等功能须保留实体操纵件，故障和警报须在显示首层可见。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+          "locator": "正文首段「新华社北京12月23日电（记者张钟仁、戴小河）记者23日从国家市场监督管理总局获悉，市场监管总局」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月23日电（记者张钟仁、戴小河）记者23日从国家市场监督管理总局获悉，市场监管总局（国家标准委）近日批准发布《汽车操纵件、指示器及信号装置的标志》（GB 4094—2026）强制性国家标准。新规将自2027年7月1日起正式实施，适用于载客、载货类汽车。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "市场监管总局相关负责人介绍，新标准实现了自动紧急制动（AEB）关闭及故障等功能标志在不同车型上统一，还要求危险警告信号灯、挡位、除霜除雾、车载事故紧急呼叫系统、电动汽车驱动系统电源切断等关键功能必须保留实体操纵件，与大屏解绑，能触摸定位。此外，标准要求汽车故障和警报始终位于显示首层，不用操作即可识别。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社北京12月23日电（记者张钟仁、戴小河）记者23日从国家市场监督管理总局获悉，市场监管总局（国家标准委）近日批准发布《汽车操纵件、指示器及信号装置的标志》（GB 4094—2026）强制性国家标准。新规将自2027年7月1日起正式实施，适用于载客、载货类汽车。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+              "locator": "正文首段「新华社北京12月23日电（记者张钟仁、戴小河）记者23日从国家市场监督管理总局获悉，市场监管总局」"
+            }
+          ]
+        },
+        {
+          "text": "市场监管总局相关负责人介绍，新标准实现了自动紧急制动（AEB）关闭及故障等功能标志在不同车型上统一，还要求危险警告信号灯、挡位、除霜除雾、车载事故紧急呼叫系统、电动汽车驱动系统电源切断等关键功能必须保留实体操纵件，与大屏解绑，能触摸定位。此外，标准要求汽车故障和警报始终位于显示首层，不用操作即可识别。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+              "locator": "正文首段「新华社北京12月23日电（记者张钟仁、戴小河）记者23日从国家市场监督管理总局获悉，市场监管总局」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/fortune/20261223/386fb72c65a548e3893eabea87e278e6/c.html",
+        "locator": "正文首段「新华社北京12月23日电（记者张钟仁、戴小河）记者23日从国家市场监督管理总局获悉，市场监管总局」",
+        "lastText": "绑，能触摸定位。此外，标准要求汽车故障和警报始终位于显示首层，不用操作即可识别。",
+        "sourceDigest": "98712e3b9c535ef05233e3b8184108ccd2b3085302ce92f0bdf98934b4278f5d",
+        "publishedDigest": "98712e3b9c535ef05233e3b8184108ccd2b3085302ce92f0bdf98934b4278f5d"
+      }
+    },
+    "3792ac05a0626d7a": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "中国人民银行",
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+      "originalUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+      "byline": "中国人民银行公开市场业务操作室",
+      "publishedAt": "2026-12-24T09:20:30+08:00",
+      "licenseName": "签约来源刊登授权：原文或中文译文",
+      "licenseEvidenceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+      "licenseEvidenceLocator": "正文首段「2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满」",
+      "rightsReviewed": true,
+      "guide": "当日隔夜逆回购投标量和中标量均为585亿元，已满足一级交易商需求。公告未列到期量，不能据此计算当日净投放。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+          "locator": "正文首段「2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "inline": [
+            {
+              "text": "2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下："
+            }
+          ],
+          "kind": "paragraph",
+          "text": "2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下："
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "隔夜逆回购操作情况"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "隔夜逆回购操作情况"
+        },
+        {
+          "headers": [],
+          "kind": "table",
+          "rows": [
+            [
+              "期限",
+              "操作利率",
+              "投标量",
+              "中标量"
+            ],
+            [
+              "隔夜",
+              "1.25%",
+              "585亿元",
+              "585亿元"
+            ]
+          ],
+          "tableRows": [
+            {
+              "cells": [
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "期限"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "操作"
+                    },
+                    {
+                      "text": "利率"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "投标量"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "中标量"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                }
+              ],
+              "group": "tbody"
+            },
+            {
+              "cells": [
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "隔夜"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "1."
+                    },
+                    {
+                      "text": "25"
+                    },
+                    {
+                      "text": "%"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "585"
+                    },
+                    {
+                      "text": "亿元"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "585"
+                    },
+                    {
+                      "text": "亿元"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                }
+              ],
+              "group": "tbody"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "中国人民银行公开市场业务操作室"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "中国人民银行公开市场业务操作室"
+        },
+        {
+          "inline": [
+            {
+              "text": "二〇二六年十二月二十四日"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "二〇二六年十二月二十四日"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下：",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+              "locator": "正文首段「2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满」"
+            }
+          ]
+        },
+        {
+          "text": "隔夜逆回购操作情况",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+              "locator": "正文首段「2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满」"
+            }
+          ]
+        },
+        {
+          "text": "中国人民银行公开市场业务操作室",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+              "locator": "正文首段「2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满」"
+            }
+          ]
+        },
+        {
+          "text": "二〇二六年十二月二十四日",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+              "locator": "正文首段「2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026122408530453125/index.html",
+        "locator": "正文首段「2026年12月24日中国人民银行以固定利率、数量招标方式开展了585亿元隔夜逆回购操作，全额满」",
+        "lastText": "况如下：隔夜逆回购操作情况中国人民银行公开市场业务操作室二〇二六年十二月二十四日",
+        "sourceDigest": "13b277efa820b70c7f272792c41a8a63c169fdf4a4040561931eddcec893d44c",
+        "publishedDigest": "13b277efa820b70c7f272792c41a8a63c169fdf4a4040561931eddcec893d44c"
+      }
+    },
+    "89f9425d7de17636": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "商务部网站",
+      "sourceUrl": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+      "originalUrl": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+      "byline": "商务部世贸司",
+      "publishedAt": "2026-12-24T09:25:51+08:00",
+      "licenseName": "签约来源刊登授权：原文或中文译文",
+      "licenseEvidenceUrl": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+      "licenseEvidenceLocator": "正文首段「12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介」",
+      "rightsReviewed": true,
+      "guide": "商务部世贸司负责人表示，报告继续就美方“对等关税”等单边措施对多边贸易体制的影响表达关切。此次发布的是年度报告，并非关税调整。",
+      "guideSources": [
+        {
+          "name": "商务部网站",
+          "url": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+          "locator": "正文首段「12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介绍了有关情况。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "2023年以来，中方基于美国履行世贸组织规则义务的客观情况，连续发布美国履行世贸组织规则义务情况年度报告，表达对美国破坏多边贸易体制、实施贸易霸凌、操纵产业政策双重标准、扰乱全球产业链供应链等政策措施的关切。2025年报告发布以来，美国继续罔顾成员期待，与世贸组织规则义务背道而驰，奉行关税武器化、规则单边化、国家安全泛化等错误理念，通过关税威胁和对等贸易协定冲击国际贸易规则，特别是以所谓“对等关税”、“301条款”关税、“232条款”关税等单边措施延续全球关税战，严重损害了其他世贸组织成员正当权益，严重破坏了正常的国际贸易秩序，严重侵蚀了多边贸易体制的权威性和有效性。基于上述情况，商务部发布2026年报告，继续表达对美国相关政策措施的严重关切。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "以世贸组织为核心的多边贸易体制是经济全球化和国际贸易的基石。世贸组织是以规则为基础的国际组织，其有效运转依赖各成员在享有权利的同时充分履行义务，也需要成员之间相互监督、共同合作。当前多边贸易体制面临单边主义、保护主义、发展鸿沟、技术革新等多方面巨大挑战。中方希望通过2026年报告的发布，敦促美方切实纠正错误做法，遵守世贸组织规则，履行成员应尽义务，与包括中国在内的其他成员一道，共同维护多边贸易体制，推动世贸组织改革，营造稳定的全球贸易和投资环境，维护全球产业链供应链畅通。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介绍了有关情况。",
+          "sources": [
+            {
+              "name": "商务部网站",
+              "url": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+              "locator": "正文首段「12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介」"
+            }
+          ]
+        },
+        {
+          "text": "2023年以来，中方基于美国履行世贸组织规则义务的客观情况，连续发布美国履行世贸组织规则义务情况年度报告，表达对美国破坏多边贸易体制、实施贸易霸凌、操纵产业政策双重标准、扰乱全球产业链供应链等政策措施的关切。2025年报告发布以来，美国继续罔顾成员期待，与世贸组织规则义务背道而驰，奉行关税武器化、规则单边化、国家安全泛化等错误理念，通过关税威胁和对等贸易协定冲击国际贸易规则，特别是以所谓“对等关税”、“301条款”关税、“232条款”关税等单边措施延续全球关税战，严重损害了其他世贸组织成员正当权益，严重破坏了正常的国际贸易秩序，严重侵蚀了多边贸易体制的权威性和有效性。基于上述情况，商务部发布2026年报告，继续表达对美国相关政策措施的严重关切。",
+          "sources": [
+            {
+              "name": "商务部网站",
+              "url": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+              "locator": "正文首段「12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介」"
+            }
+          ]
+        },
+        {
+          "text": "以世贸组织为核心的多边贸易体制是经济全球化和国际贸易的基石。世贸组织是以规则为基础的国际组织，其有效运转依赖各成员在享有权利的同时充分履行义务，也需要成员之间相互监督、共同合作。当前多边贸易体制面临单边主义、保护主义、发展鸿沟、技术革新等多方面巨大挑战。中方希望通过2026年报告的发布，敦促美方切实纠正错误做法，遵守世贸组织规则，履行成员应尽义务，与包括中国在内的其他成员一道，共同维护多边贸易体制，推动世贸组织改革，营造稳定的全球贸易和投资环境，维护全球产业链供应链畅通。",
+          "sources": [
+            {
+              "name": "商务部网站",
+              "url": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+              "locator": "正文首段「12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/world/20261224/b2ce00fcfc9c4332a51664c86824fdf5/c.html",
+        "locator": "正文首段「12月24日，中国商务部发布《2026年美国履行世贸组织规则义务情况报告》。商务部世贸司负责人介」",
+        "lastText": "体制，推动世贸组织改革，营造稳定的全球贸易和投资环境，维护全球产业链供应链畅通。",
+        "sourceDigest": "35c320eeaac5aae853e8a661a1fe81ae2370cfd6db6f9a4fc98cdd7752abf144",
+        "publishedDigest": "35c320eeaac5aae853e8a661a1fe81ae2370cfd6db6f9a4fc98cdd7752abf144"
+      }
+    },
+    "5967221a8d40cc58": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "半岛电视台",
+      "sourceUrl": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+      "originalUrl": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+      "byline": "John Power",
+      "publishedAt": "2026-12-24T08:30:20+08:00",
+      "licenseName": "签约来源刊登授权：原文或中文译文",
+      "licenseEvidenceUrl": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+      "licenseEvidenceLocator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」",
+      "rightsReviewed": true,
+      "guide": "美国财政部和贸易代表办公室发表联合声明，称原定2027年1月10日到期的贸易休战将延长六个月。半岛电视台发稿时中方尚未确认。",
+      "guideSources": [
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+          "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "美国财政部长斯科特·贝森特和美国贸易代表杰米森·格里尔表示，休战期将延长至 2027 年 7 月 10 日。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "People wave Chinese and US flags near the Waldorf Astoria on the day of Chinese President Xi Jinping's arrival in the country, in Washington, DC, US, on September 23, 2026 [File: Kylie Cooper/Reuters] 【图片未能展示，路透社资料图的转载权限未核实，原图见来源页】查看原文",
+          "mediaGap": "image",
+          "inline": [
+            {
+              "text": "People wave Chinese and US flags near the Waldorf Astoria on the day of Chinese President Xi Jinping's arrival in the country, in Washington, DC, US, on September 23, 2026 [File: Kylie Cooper/Reuters] 【图片未能展示，路透社资料图的转载权限未核实，原图见来源页】"
+            },
+            {
+              "tag": "a",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "text": "查看原文"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "美国总统唐纳德·特朗普政府宣布，美国和中国已同意将两国的贸易休战期延长六个月。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "美国财政部长斯科特·贝森特和美国贸易代表杰米森·格里尔周三表示，这项协议的有效期将延长至 2027 年 7 月 10 日。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "贝森特和格里尔在一份联合声明中说：“在我们加大力度振兴关键产业之际，这样做可以避免经济受到不必要的干扰。”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "“我们始终把美国的安全、供应链的韧性和美国民众的经济福祉放在首位。确保美中关系在战略上保持稳定、平衡和公平，有助于实现这些目标。”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "贝森特和格里尔还说，特朗普政府将继续与中国合作，“建立一种既能让更多生产活动回到美国、又能维护我国国家安全的贸易关系”。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "中方尚未确认此次延期。中国驻华盛顿特区大使馆没有立即回应置评请求。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "上周，特朗普和中国国家主席习近平离开在佛罗里达州举行的二十国集团峰会时，未能就延长休战期达成协议。这项协议原定于 1 月 10 日到期。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "此次延期之际，随着 2027 年临近，华盛顿和北京仍在涉及技术和贸易的一系列问题上相持不下，其中包括为人工智能提供算力的先进芯片的出口问题。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "去年 10 月，习近平和特朗普在韩国举行的亚太经合组织峰会期间会晤，同意在美中贸易战中休战一年。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "在此之前，美中两国官员在瑞士日内瓦举行会谈，双方于同年 5 月宣布休战 90 天。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "根据这项临时协议，华盛顿将特朗普重返白宫以来宣布加征的关税累计税率从 145% 降至 30%，北京则将关税税率从 125% 降至 10%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "特朗普和习近平上一次同意延长休战期是在 9 月，当时习近平访问了白宫。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "美国财政部长斯科特·贝森特和美国贸易代表杰米森·格里尔表示，休战期将延长至 2027 年 7 月 10 日。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "People wave Chinese and US flags near the Waldorf Astoria on the day of Chinese President Xi Jinping's arrival in the country, in Washington, DC, US, on September 23, 2026 [File: Kylie Cooper/Reuters] 【图片未能展示，路透社资料图的转载权限未核实，原图见来源页】查看原文",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "美国总统唐纳德·特朗普政府宣布，美国和中国已同意将两国的贸易休战期延长六个月。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "美国财政部长斯科特·贝森特和美国贸易代表杰米森·格里尔周三表示，这项协议的有效期将延长至 2027 年 7 月 10 日。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "贝森特和格里尔在一份联合声明中说：“在我们加大力度振兴关键产业之际，这样做可以避免经济受到不必要的干扰。”",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "“我们始终把美国的安全、供应链的韧性和美国民众的经济福祉放在首位。确保美中关系在战略上保持稳定、平衡和公平，有助于实现这些目标。”",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "贝森特和格里尔还说，特朗普政府将继续与中国合作，“建立一种既能让更多生产活动回到美国、又能维护我国国家安全的贸易关系”。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "中方尚未确认此次延期。中国驻华盛顿特区大使馆没有立即回应置评请求。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "上周，特朗普和中国国家主席习近平离开在佛罗里达州举行的二十国集团峰会时，未能就延长休战期达成协议。这项协议原定于 1 月 10 日到期。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "此次延期之际，随着 2027 年临近，华盛顿和北京仍在涉及技术和贸易的一系列问题上相持不下，其中包括为人工智能提供算力的先进芯片的出口问题。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "去年 10 月，习近平和特朗普在韩国举行的亚太经合组织峰会期间会晤，同意在美中贸易战中休战一年。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "在此之前，美中两国官员在瑞士日内瓦举行会谈，双方于同年 5 月宣布休战 90 天。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "根据这项临时协议，华盛顿将特朗普重返白宫以来宣布加征的关税累计税率从 145% 降至 30%，北京则将关税税率从 125% 降至 10%。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        },
+        {
+          "text": "特朗普和习近平上一次同意延长休战期是在 9 月，当时习近平访问了白宫。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+        "locator": "正文首段「US Treasury Secretary Scott Bessent and US Trade」",
+        "lastText": " Chinese leader visited the White House.",
+        "sourceDigest": "be9c9eb422ecfc870ea73b538ac8000f53d896678e3391e5039af37cc4742681",
+        "publishedDigest": "3fe509f88e0bd254031f70e035bca00984c1d6085f730e01d7dd720d788cd8bf"
+      },
+      "originalBodyBlocks": [
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "US Treasury Secretary Scott Bessent and US Trade Representative Jamieson Greer say pause will extend to July 10, 2027."
+                }
+              ],
+              "tag": "em"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "US Treasury Secretary Scott Bessent and US Trade Representative Jamieson Greer say pause will extend to July 10, 2027."
+        },
+        {
+          "kind": "paragraph",
+          "text": "People wave Chinese and US flags near the Waldorf Astoria on the day of Chinese President Xi Jinping's arrival in the country, in Washington, DC, US, on September 23, 2026 [File: Kylie Cooper/Reuters] 【图片未能展示，路透社资料图的转载权限未核实，原图见来源页】查看原文",
+          "mediaGap": "image",
+          "inline": [
+            {
+              "text": "People wave Chinese and US flags near the Waldorf Astoria on the day of Chinese President Xi Jinping's arrival in the country, in Washington, DC, US, on September 23, 2026 [File: Kylie Cooper/Reuters] 【图片未能展示，路透社资料图的转载权限未核实，原图见来源页】"
+            },
+            {
+              "tag": "a",
+              "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+              "text": "查看原文"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "The United States and China have agreed to a six-month extension of their trade truce, the administration of US President Donald Trump has announced."
+        },
+        {
+          "kind": "paragraph",
+          "text": "US Treasury Secretary Scott Bessent and US Trade Representative Jamieson Greer said on Wednesday that the agreement would be extended to July 10, 2027."
+        },
+        {
+          "kind": "paragraph",
+          "text": "“This avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries,” Bessent and Greer said in a joint statement."
+        },
+        {
+          "kind": "paragraph",
+          "text": "“Our priority will always remain the security of the United States, the resilience of our supply chains and the economic prosperity of our citizens, which are advanced by ensuring strategic stability, balance and fairness in the US-China relationship.”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Bessent and Greer added that the Trump administration would continue to work with China to “deliver a trading relationship that brings more production back to the US, while safeguarding our national security”."
+        },
+        {
+          "kind": "paragraph",
+          "text": "China has yet to confirm the extension. The Chinese embassy in Washington, DC, did not immediately respond to a request for comment."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The deal had been due to expire on January 10, after Trump and Chinese President Xi Jinping left last week’s G20 summit in Florida without any agreement on extending the pause."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The extension comes as Washington and Beijing head into 2027 at loggerheads over a raft of issues spanning technology and trade, including the export of advanced chips used to power AI."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Xi and Trump agreed to a one-year truce in the US-China trade war in October last year during a meeting on the sidelines of the APEC summit in South Korea."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The truce followed a 90-day pause announced that May following talks between US and Chinese officials in Geneva, Switzerland."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Under the temporary agreement, Washington cut cumulative tariffs announced since Trump’s return to the White House from 145 percent to 30 percent, while Beijing reduced its tariff rate from 125 percent to 10 percent."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Trump and Xi last agreed to extend the truce in September, when the Chinese leader visited the White House."
+        }
+      ],
+      "translationByline": "小噜工作台编译"
+    }
+  }
+}
