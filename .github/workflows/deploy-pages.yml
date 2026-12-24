@@ -3,7 +3,18 @@ name: Deploy Static Broadsheet to GitHub Pages
 on:
   push:
     branches: ['main']
+  schedule:
+    # UTC. Beijing 09:50, 15:20, 21:20.
+    - cron: '50 1 * * *'
+    - cron: '20 7 * * *'
+    - cron: '20 13 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Publish main or perform read-only inspection'
+        type: choice
+        options: [publish, '0930', '1500', '2100']
+        default: publish
 
 env:
   NEWSROOM_EDITOR: ${{ vars.NEWSROOM_EDITOR }}
@@ -19,8 +30,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  watch:
+    if: >-
+      github.repository == 'shakenreally-dot/morning-briefing' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish'))
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      retry: ${{ steps.inspect.outputs.retry }}
+      revision: ${{ steps.inspect.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 25
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect shift receipts and public edition
+        id: inspect
+        env:
+          WATCH_SCHEDULE: ${{ github.event.schedule }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            python3 scripts/shift_watch.py
+          else
+            python3 scripts/shift_watch.py --slot "$MODE"
+          fi
+
   deploy:
-    if: github.ref == 'refs/heads/main'
+    needs: watch
+    if: >-
+      always() && !cancelled() && github.repository == 'shakenreally-dot/morning-briefing' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish') ||
+      (github.event_name == 'schedule' && needs.watch.result == 'success' && needs.watch.outputs.retry == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 65
     environment:
@@ -32,7 +80,18 @@ jobs:
         with:
           ref: main
 
+      - name: Confirm the inspected revision before retrying
+        if: github.event_name == 'schedule'
+        id: guard
+        env:
+          EXPECTED: ${{ needs.watch.outputs.revision }}
+        run: |
+          if [ "$(git rev-parse HEAD)" = "$EXPECTED" ]; then
+            echo "same=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish archive and verify public pages
+        if: github.event_name != 'schedule' || steps.guard.outputs.same == 'true'
         uses: ./.github/actions/publish-pages
 
       - name: Report deployment failure
