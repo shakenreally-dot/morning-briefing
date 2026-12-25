@@ -1,0 +1,356 @@
+{
+  "id": "2026-12-25",
+  "date": "2026-12-25",
+  "preview": false,
+  "since": "2026-12-24T09:30:00+08:00",
+  "cutoff": "2026-12-25T09:30:00+08:00",
+  "publish": "2026-12-25T09:30:00+08:00",
+  "issueNumber": "第 026 期",
+  "storyCount": 1,
+  "events": [
+    {
+      "id": "552082390fa0a074",
+      "eventId": "552082390fa0a074",
+      "title": "我国公布2027年八次飞行任务安排，嫦娥七号拟探月球南极",
+      "summary": "中国载人航天工程办公室公开征集八次飞行任务的标识。2027年计划实施嫦娥七号月球南极探测、揽月一号月面着陆和起飞试验，梦舟一号拟以无人方式首飞。",
+      "summaryEdited": true,
+      "topic": "科技",
+      "section": "B1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-24T19:44:41+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "公布八次任务的安排和标识征集，交代载人登月准备与月球南极探测的下一步，依据新华社对主管机构发布的具名报道。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/tech/20261224/0fa58059625c430b9f7e51cc748ef627/c.html",
+        "keyword": "正文首段「新华社北京12月24日电（李国利、任海根）我国明年将组织实施神舟二十五号载人飞行、神舟二十六号载」",
+        "publishedAt": "2026-12-24T19:44:41+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/tech/20261224/0fa58059625c430b9f7e51cc748ef627/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/tech/20261224/0fa58059625c430b9f7e51cc748ef627/c.html",
+          "keyword": "正文首段「新华社北京12月24日电（李国利、任海根）我国明年将组织实施神舟二十五号载人飞行、神舟二十六号载」",
+          "publishedAt": "2026-12-24T19:44:41+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-25",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/28d898e83d4f79fec34d893f.jpg",
+        "imageUrl": "https://www.news.cn/tech/20261224/0fa58059625c430b9f7e51cc748ef627/19bf83ac422f45c2b7d5eb479277208c.JPG",
+        "sourceUrl": "https://www.news.cn/tech/20261224/0fa58059625c430b9f7e51cc748ef627/c.html",
+        "sourceLocator": "正文第1图",
+        "caption": "我国2027年将组织实施八次飞行任务",
+        "alt": "我国2027年将组织实施八次飞行任务",
+        "credit": "新华社发（宋博 制图）",
+        "width": 600,
+        "height": 1416,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/tech/20261224/0fa58059625c430b9f7e51cc748ef627/c.html",
+        "rightsLocator": "正文第1图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 2,
+          "placement": "large",
+          "reason": "我国2027年将组织实施八次飞行任务"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-24",
+        "sourcePublished": "2026-12-24T19:44:41+08:00",
+        "reason": "公布八次任务的安排和标识征集，交代载人登月准备与月球南极探测的下一步，依据新华社对主管机构发布的具名报道。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 1
+    }
+  ],
+  "sources": [
+    {
+      "count": 8,
+      "generatedAt": "2026-12-25T00:00:00.322Z",
+      "id": "aihot-daily"
+    },
+    {
+      "count": 0,
+      "id": "csrc",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "wsj-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "openai",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-tech",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-us-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-world",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "kimi-official",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 7,
+      "id": "pbc",
+      "inWindow": 7,
+      "inspected": 60,
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "nbs",
+      "inWindow": 1,
+      "inspected": 9,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "fed",
+      "inWindow": 0,
+      "inspected": 15,
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "ecb",
+      "inWindow": 1,
+      "inspected": 15,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "sec",
+      "inWindow": 0,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "sina-finance",
+      "inWindow": 18,
+      "inspected": 18,
+      "listing": {
+        "inspected": 18,
+        "latest": "2026-12-25T09:29:22+08:00",
+        "oldest": "2026-12-25T09:15:34+08:00",
+        "pages": 1,
+        "stop": "已取到窗口内样本"
+      },
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "anthropic",
+      "inWindow": 0,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "google-ai",
+      "inWindow": 0,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "deepmind",
+      "reason": "4",
+      "status": "采集失败"
+    },
+    {
+      "count": 0,
+      "id": "nvidia",
+      "inWindow": 0,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "qwen",
+      "inWindow": 0,
+      "inspected": 44,
+      "status": "正常"
+    },
+    {
+      "count": 3,
+      "id": "techcrunch-ai",
+      "inWindow": 3,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "politico-politics",
+      "reason": "402",
+      "status": "采集失败"
+    },
+    {
+      "count": 3,
+      "id": "npr-politics",
+      "inWindow": 3,
+      "inspected": 10,
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "bbc-middle-east",
+      "inWindow": 1,
+      "inspected": 28,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "aljazeera-world",
+      "inWindow": 25,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "mfa",
+      "inWindow": 1,
+      "inspected": 8,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "xinhua",
+      "inWindow": 8,
+      "inspected": 23,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "aihot-originals",
+      "inWindow": 0,
+      "inspected": 0,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "cn-company-filings",
+      "inWindow": 0,
+      "inspected": 9,
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "ithome",
+      "inWindow": 1,
+      "inspected": 60,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "meta-ai",
+      "reason": "400",
+      "status": "采集失败"
+    },
+    {
+      "count": 0,
+      "id": "mistral-news",
+      "inWindow": 0,
+      "inspected": 101,
+      "status": "正常"
+    },
+    {
+      "count": 20,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 0,
+      "id": "finance/"
+    },
+    {
+      "count": 13,
+      "id": "tech/"
+    },
+    {
+      "count": 5,
+      "id": "politics/"
+    },
+    {
+      "count": 26,
+      "id": "xinhua-home"
+    },
+    {
+      "count": 0,
+      "id": "workbench-candidates"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/tech/20261224/0fa58059625c430b9f7e51cc748ef627/c.html"
+    }
+  ],
+  "frontPageIds": [
+    "552082390fa0a074"
+  ]
+}
