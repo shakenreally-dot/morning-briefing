@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
+from urllib.request import Request
 
 import cloud_desk as desk
 import morning_review as morning
@@ -208,3 +209,58 @@ class PrivateMorning(TestCase):
                 self.assertEqual(reads.refused_links,{url:code})
                 self.assertFalse(reads.stopped)
                 self.assertFalse(network.held_source('https://example.org/other'))
+
+    def test_listing_enforces_new_limit_before_next_section_but_not_other_outlets(self):
+        cut = datetime(2026,12,25,9,30,tzinfo=BEIJING)
+        first = 'https://listed.test/a'
+        def feed(url):
+            spec = dict(id='s',name='报',section='产业',kind='rss',url=url,morningRetry=True)
+            return fetch_source(spec,cut,cut,reads)[1]
+        for code,headers in [(429,{}),(503,{'Retry-After':'60'}),(502,{'Retry-After':'20'})]:
+            reads = ArticleReads(scope_links=True)
+            with patch('daily_pipeline.http_get',side_effect=[HTTPError(first,code,'wait',headers,None),
+                       '<rss><channel/></rss>']) as get:
+                self.assertEqual(feed(first)['reason'],str(code))
+                self.assertEqual(feed('https://listed.test/b')['status'],'停采')
+                self.assertEqual(get.call_count,1)
+                self.assertEqual(feed('https://other.test/b')['status'],'正常')
+                self.assertEqual(get.call_count,2)
+                reads = ArticleReads(reads.stopped,scope_links=True)
+                self.assertEqual(feed('https://listed.test/c')['status'],'停采')
+                self.assertEqual(get.call_count,2)
+
+    def test_listing_retry_and_redirect_check_the_destination_again(self):
+        reads = ArticleReads(scope_links=True)
+        url = 'https://feed.test/a'
+        def pause(_):
+            reads.refusal(url,HTTPError(url,429,'wait',{},None))
+        with patch.object(network,'sleep',side_effect=pause), patch('daily_pipeline.http_get',
+                   side_effect=TimeoutError()) as get, self.assertRaises(PermissionError):
+            listing_get({'morningRetry':True},url,reads=reads)
+        self.assertEqual(get.call_count,1)
+        relay = 'https://relay.test/one'
+        def redirect():
+            network.NewsRedirects().redirect_request(Request(relay),None,302,'',{},url)
+        with self.assertRaises(PermissionError):
+            reads.listing(relay,redirect)
+        self.assertEqual(reads.stopped,{'feed.test':429})
+        self.assertEqual(reads.listing('https://relay.test/two',lambda: 2),2)
+
+    def test_concurrent_xinhua_sections_share_limits_and_cache_opener_respects_them(self):
+        reads = ArticleReads(scope_links=True)
+        cut = datetime(2026,12,25,9,30,tzinfo=BEIJING)
+        def limited(url):
+            raise HTTPError(url,429,'limited',{},None)
+        with patch.object(desk,'read_json',return_value=[]), patch.object(desk,'carried_leads',return_value=[]), \
+                patch.object(desk,'aihot_rows',return_value=([],dict(id='aihot-daily'))), \
+                patch('source_articles.fetch',side_effect=limited) as get:
+            _,audit = desk.load_sources(cut,cut,'daily',reads,work=self.base)
+        self.assertEqual(get.call_count,1)
+        self.assertEqual(sum(row.get('status')=='停采' for row in audit),len(desk.XINHUA))
+        req = Request('https://aihot.news/test')
+        with patch('desk_reads.open_news',side_effect=HTTPError(req.full_url,429,'wait',{},None)) as opener:
+            with self.assertRaises(HTTPError):
+                reads.open_listing(req,timeout=10)
+            with self.assertRaises(PermissionError):
+                reads.open_listing(Request('https://aihot.news/other'),timeout=10)
+            self.assertEqual(opener.call_count,1)

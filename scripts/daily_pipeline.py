@@ -479,7 +479,7 @@ def read_rss_source(source: dict, raw: str) -> list[dict]:
     return out
 
 
-def read_eastmoney_report(source: dict, earliest: datetime, cutoff: datetime) -> list[dict]:
+def read_eastmoney_report(source: dict, earliest: datetime, cutoff: datetime, *, reads=None) -> list[dict]:
     """Fetch same-day Chinese brokerage macro research reports analyzing the US economy from Eastmoney."""
     begin_str = earliest.date().isoformat()
     end_str = cutoff.date().isoformat()
@@ -488,7 +488,7 @@ def read_eastmoney_report(source: dict, earliest: datetime, cutoff: datetime) ->
         f"{source['url']}?cb=&pageSize=50&beginTime={begin_str}&endTime={end_str}"
         f"&pageNo=1&fields=&qType={qtype}"
     )
-    raw = http_get(api_url, timeout=10)
+    raw = listing_get(source, api_url, reads=reads, timeout=10)
     data = json.loads(raw)
     rows = data.get("data") or []
     out = []
@@ -592,14 +592,18 @@ def read_sina_api(source: dict, raw: str, *, morning=False) -> list[dict]:
     return out
 
 
-def listing_get(source, url, **kwargs):
+def listing_get(source, url, *, reads=None, **kwargs):
     """Retry one failed GET only for the morning feed, never a refusal or an entire batch."""
+    def attempt():
+        if reads is not None:
+            return reads.listing(url,lambda: http_get(url,**kwargs))
+        return http_get(url,**kwargs)
     if source.get("morningRetry"):
-        return public_get(lambda: http_get(url, **kwargs))
-    return http_get(url, **kwargs)
+        return public_get(attempt)
+    return attempt()
 
 
-def sina_morning_rows(source, earliest, cutoff, state):
+def sina_morning_rows(source, earliest, cutoff, state, *, reads=None):
     """Seek the first page reaching the cutoff. This is a sample, not a 24-hour archive."""
     listing = state["listing"] = {"pages": 0, "stop": "请求或解析失败"}
     seen = {}
@@ -608,7 +612,7 @@ def sina_morning_rows(source, earliest, cutoff, state):
         url = SINA_LIST[:-1] + str(page)
         check_destination(url)  # Preserve any outer restriction before locking down redirects.
         with exact_sources([url]):
-            raw = listing_get(source, url, ua_mode=source.get("userAgent", "web"), timeout=5)
+            raw = listing_get(source, url, reads=reads, ua_mode=source.get("userAgent", "web"), timeout=5)
         rows = read_sina_api(source, raw, morning=True)
         listing["pages"] = page
         if not rows:
@@ -764,34 +768,37 @@ def in_window(item: dict, earliest: datetime, cutoff: datetime) -> bool:
 def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None, *,
                  only_urls: set[str] | None = None) -> tuple[list[dict], dict]:
     state = {k: source[k] for k in ("id", "name", "section", "url")}
+    limits = reads if source.get("morningRetry") and getattr(reads,"scope_links",False) else None
+    def preview(url, **kwargs):
+        return listing_get({}, url, reads=limits, **kwargs)
     try:
         kind = source["kind"]
         if kind in ("aihot_originals", "aihot_daily"):
             from workbench_features import AihotCache
             from aihot_daily_source import CACHE, collect
             cache = AihotCache(CACHE if kind == "aihot_daily" else APP_ROOT / "logs" / "desk-discovery-cache.json",
-                               opener=open_news)
+                               opener=limits.open_listing if limits else open_news)
             try:
                 if kind == "aihot_daily":
                     state["digestOmissions"] = []
                     rows = collect(source, earliest, cutoff, cache, audit=state["digestOmissions"],only_urls=only_urls)
                 else:
-                    rows = discovery(source, earliest, cutoff, cache, http_get, PageMarkup, parse_datetime,
+                    rows = discovery(source, earliest, cutoff, cache, preview, PageMarkup, parse_datetime,
                                      only_urls=only_urls)
             finally:
                 cache.save()
             inspected = len(rows)
         elif kind == "eastmoney_report":
-            rows = read_eastmoney_report(source, earliest, cutoff)
+            rows = read_eastmoney_report(source, earliest, cutoff, reads=limits)
             inspected = len(rows)
         elif (kind == "sina_api" and source["id"] == "sina-finance" and source.get("morningList") is True
               and source["url"] == SINA_LIST and only_urls is None and cutoff.astimezone(SHANGHAI).time() == CUTOFF_CLOCK):
-            rows = sina_morning_rows(source, earliest, cutoff, state)
+            rows = sina_morning_rows(source, earliest, cutoff, state, reads=limits)
             inspected = state["listing"]["inspected"]
         else:
-            raw = listing_get(source, source["url"], ua_mode=source.get("userAgent", "web"), timeout=10)
+            raw = listing_get(source, source["url"], reads=limits, ua_mode=source.get("userAgent", "web"), timeout=10)
             if kind == "kimi_news":
-                rows = kimi_news(source, raw, earliest, cutoff, http_get, PageMarkup, parse_datetime,
+                rows = kimi_news(source, raw, earliest, cutoff, preview, PageMarkup, parse_datetime,
                                  only_urls=only_urls)
                 inspected = len(rows)
             elif kind in ("model_notes", "sec_filings", "listed_filings"):
@@ -843,8 +850,8 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
         return items, state | {"status": status, "count": len(items), "sampleDropped": rejected, "inspected": inspected, "inWindow": window_count}
     except Exception as err:
         reason = getattr(err, "code", None) or type(err).__name__
-        if source.get('morningRetry') and getattr(reads,'scope_links',False):
-            reads.refusal(source['url'],err)
+        if limits and isinstance(err,PermissionError):
+            return [], state | {"status":"停采", "count":0, "reason":"本批访问限制"}
         if source.get('morningRetry') and isinstance(reason,int) and not 100 <= reason <= 599:
             reason = f"{type(err).__name__}({reason})"
         return [], state | {"status": "采集失败", "count": 0, "reason": str(reason)}

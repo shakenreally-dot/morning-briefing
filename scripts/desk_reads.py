@@ -6,7 +6,7 @@ from threading import Lock
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
-from newsroom_network import add_link_holds, batch_guard, check_destination, matching_domain, source_domains
+from newsroom_network import add_link_holds, batch_guard, check_destination, matching_domain, open_news, source_domains
 from source_articles import cached, fetch, SourceHold
 
 
@@ -30,7 +30,7 @@ class ArticleReads:
 
     def add_stops(self, previous):
         for host,code in (previous or {}).items():
-            if code in self.STOP:
+            if code in self.STOP or (self.scope_links and isinstance(code,int) and 400 <= code <= 599):
                 self._stop(host.lower().rstrip('.'),code)
 
     def _stop(self, host, code):
@@ -68,14 +68,34 @@ class ArticleReads:
         with self.control:
             self.count[event] += 1
 
-    def read(self, url, *, preflight=None):
+    def _lock(self, url):
         host = (urlsplit(url).hostname or '').rstrip('.')
         if not host:
             raise ValueError('原稿缺少来源主机名')
         with self.control:
-            lock = self.locks.setdefault(source_domains(host)[0], Lock())
+            return self.locks.setdefault(source_domains(host)[0], Lock())
+
+    def listing(self, url, operation):
+        """Publish a refusal before releasing the same outlet to another feed or preview."""
+        with self._lock(url), batch_guard(self._check):
+            try:
+                check_destination(url)
+                return operation()
+            except _BatchStop as exc:
+                # The stopped host may be a redirect destination, not the listing's host.
+                # Caches must not fall back to a stale response for a refused redirect.
+                raise PermissionError(str(exc)) from exc
+            except (OSError, ValueError) as exc:
+                self.refusal(url,exc)
+                raise
+
+    def open_listing(self, request, **kwargs):
+        # Check each HTTP attempt, even if the feed cache handles the error internally.
+        return self.listing(request.full_url,lambda: open_news(request,**kwargs))
+
+    def read(self, url, *, preflight=None):
         # Serialize the feed and its publisher, while unrelated outlets still run in parallel.
-        with lock, batch_guard(self._check):
+        with self._lock(url), batch_guard(self._check):
             try:
                 check_destination(url)  # A fresh cache entry cannot override a new hold.
                 # Do not replay a refused redirect, or stop unrelated links on the relay.

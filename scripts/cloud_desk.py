@@ -372,6 +372,8 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
     def pull(spec):
         try:
             if isinstance(spec,str):
+                if scoped:
+                    return reads.listing(endpoint(spec), lambda: xinhua(spec,since,cutoff))
                 return xinhua(spec,since,cutoff)
             request = {**spec, 'maxPerIssue': 7}
             if mode == 'daily':
@@ -385,9 +387,9 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
         except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError) as exc:
             source_id = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
             state = {'id':source_id, 'error':str(exc)[:120]}
-            if scoped:
-                reads.refusal(endpoint(spec),exc)
-            elif getattr(exc,'code',None) in ArticleReads.STOP:
+            if scoped and isinstance(exc,PermissionError):
+                state = dict(id=source_id,status='停采',count=0,reason='本批访问限制')
+            elif not scoped and getattr(exc,'code',None) in ArticleReads.STOP:
                 state.update(stopHost=urlsplit(endpoint(spec)).hostname,reason=str(exc.code))
             return [], state
     sources = [s for s in read_json(ROOT/'config/sources.json') if s['id'] in SOURCES]
@@ -406,7 +408,7 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
         if held_source('https://aihot.news/'):
             ai, status = [], dict(id='aihot-daily',status='停采',count=0,reason='交接停采，未请求')
         else:
-            cache = AihotCache(work/'aihot.json')
+            cache = AihotCache(work/'aihot.json',opener=reads.open_listing) if scoped else AihotCache(work/'aihot.json')
             cache.retry_delays = (1,3)
             try:
                 ai, status = aihot_rows(cache,cutoff.date(),cutoff,catalog=catalog)
