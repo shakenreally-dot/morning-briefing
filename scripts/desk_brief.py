@@ -42,7 +42,9 @@ def published_progress(edition):
 def next_limit(packet, *, open_reviews=0, on_target=False):
     """96 is a checkpoint, not a stopping rule. No new URLs beyond the original queue."""
     if (not packet.get('unread') or packet.get('fromDaily') or packet.get('fromFeatured')
-            or packet.get('mode')!='daily' or on_target):
+            or packet.get('mode')!='daily' or on_target or packet.get('recoveryPlan')
+            or packet.get('offlineRecovery')
+            or (packet.get('date','') >= MORNING_START and open_reviews)):
         return None
     done = len(packet['candidates'])+len(packet.get('failed',[]))
     if done < FIRST_EXTENSION:
@@ -199,6 +201,8 @@ def morning_progress(packet, state, published):
         action = 'unknown'
     elif unread:
         action = 'extend' if state['canExtend'] else 'verify'
+    elif packet.get('originalQueueMissing'):
+        action = 'unknown'
     elif counts['待补']:
         action = 'pending'
     elif not published:
@@ -286,7 +290,8 @@ def carry_outcomes(folder, before, after):
     original = before['candidates']
     if (record.get('batch') != digest(before) or not isinstance(record.get('outcomes'),list)
             or any(before.get(k)!=after.get(k) for k in
-                   ('mode','date','since','cutoff','sources','fromDaily','fromFeatured','dailyIndex'))
+                   ('mode','date','since','cutoff','sources','fromDaily','fromFeatured','dailyIndex',
+                    'originalQueueMissing'))
             or after['candidates'][:len(original)] != original):
         raise ValueError('续采不能复用另一批的核稿记录，请先核对原批与原始截点')
     ids = {r['id'] for r in original}

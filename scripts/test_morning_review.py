@@ -67,7 +67,18 @@ class MorningReview(TestCase):
         self.advance.assert_not_called()
         state = read_json(self.folder/'open-review.json')
         self.assertEqual(state['gap'],dict(stories=9,illustrated=0))
-        self.assertTrue(state['canExtend'])
+        self.assertFalse(state['canExtend'])
+        with self.assertRaisesRegex(ValueError,'未判'):
+            desk.next_pass(self.folder,self.cut,self.data)
+        with self.assertRaisesRegex(ValueError,'禁止覆盖'):
+            desk.collect(self.cut,work=self.root)
+        rest = read_json(self.folder/'remaining.json')
+        atomic_json(self.folder/'remaining.json',dict(rest,prior=digest([])))
+        with patch.object(desk,'previous_urls',return_value=set()), \
+                patch.object(desk,'current_features',return_value={}), patch.object(desk,'DATA',self.data), \
+                patch.object(desk,'candidate') as take, self.assertRaisesRegex(ValueError,'未判'):
+            desk.collect(self.cut,work=self.root,extend=True,limit=96)
+        take.assert_not_called()
 
     def test_replacements_after_decisions_and_no_infinite_retry(self):
         self.actions.extend([r['id'],'剔除','同一旧事实'] for r in self.rows[6:])
@@ -113,6 +124,29 @@ class MorningReview(TestCase):
         with self.assertRaisesRegex(ValueError,'未读队列'):
             self.run_review(advance=True)
         self.advance.assert_not_called()
+
+    def test_lost_first_queue_cannot_be_cleared_by_new_sample(self):
+        root = self.root/'replacement'
+        folder = root/self.day/'daily'
+        rows = [dict(d,source='示例') for d in self.docs[:2]]
+        with patch.object(desk,'load_sources',return_value=(rows,[dict(id='example')])), \
+                patch.object(desk,'candidate',side_effect=lambda r,_,**kw:dict(r)), \
+                patch.object(desk,'previous_urls',return_value=set()), \
+                patch.object(desk,'current_features',return_value={}), patch.object(desk,'DATA',self.data):
+            first = desk.collect(self.cut,limit=1,work=root)
+            self.assertTrue(first['originalQueueMissing'])
+            self.assertEqual(self.run_review_for(root)['morning']['action'],'extend')
+            second = desk.collect(self.cut,limit=96,extend=True,work=root)
+            self.assertTrue(second['originalQueueMissing'])
+            self.assertEqual(second['unread'],0)
+            atomic_json(folder/'outcomes.json',dict(batch=digest(second),outcomes=[
+                [second['candidates'][1]['id'],'剔除','旧闻']]))
+            state = self.run_review_for(root)
+            self.assertEqual(state['morning']['action'],'unknown')
+            self.assertFalse(state['morning']['complete'])
+
+    def run_review_for(self, root):
+        return morning.review(self.cut,work=root,data=self.data)
 
     def test_altered_or_held_copy_is_not_handed_to_reviewer(self):
         a,b = [r['id'] for r in self.rows[6:8]]
