@@ -8259,6 +8259,814 @@
         "sourceDigest": "525253336346216d68cacdd198f3f5d9e3bf011695585e799c61bf901553d893",
         "publishedDigest": "525253336346216d68cacdd198f3f5d9e3bf011695585e799c61bf901553d893"
       }
+    },
+    "692da6f34c29273d": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "半岛电视台",
+      "sourceUrl": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+      "originalUrl": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+      "byline": "Al Jazeera Staff",
+      "publishedAt": "2026-12-25T09:15:21+08:00",
+      "licenseName": "来源协议授权（原文、中文全译及随文图）",
+      "licenseEvidenceUrl": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+      "licenseEvidenceLocator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航",
+      "rightsReviewed": true,
+      "guide": "利比亚民族统一政府总理德贝巴12月24日宣布，的黎波里国际机场重新开放。一号航站楼已具备接待旅客的条件，政府公布其年旅客容量为600万人次；国内航班预计次日恢复，报道尚未证实实际首航。",
+      "guideSources": [
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+          "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "总理德拜巴说，1号航站楼已具备接待旅客的条件，2号航站楼也将开工建设。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/0e00d2d747e4c65394e0a1e6.jpg",
+            "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2db8f87ee8-1798158584.jpg?resize=770%2C513&quality=80",
+            "sourceUrl": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+            "sourceLocator": "正文第1图",
+            "caption": "2026年12月24日，利比亚民众在的黎波里市中心烈士广场庆祝独立75周年。画面并非机场现场。",
+            "alt": "2026年12月24日，利比亚民众在的黎波里市中心烈士广场庆祝独立75周年。画面并非机场现场。",
+            "credit": "Mahmud Turkia/AFP",
+            "width": 770,
+            "height": 513,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 1,
+              "information": 1,
+              "placement": "small",
+              "reason": "2026年12月24日，利比亚民众在的黎波里市中心烈士广场庆祝独立75周年。画面并非机场现场。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "text": "利比亚当局宣布，的黎波里国际机场已重新向商业航班开放。十多年前，这座机场因战事被迫关闭。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "据路透社报道，国际社会承认的利比亚民族统一政府总理阿卜杜勒·哈米德·德拜巴周四在一场通过电视转播的仪式上宣布，机场重新开放。他说，1号航站楼已准备好接待旅客。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "德拜巴还宣布，2号航站楼将开工建设。他说，建成后，机场的年旅客吞吐能力将达到2000万人次。据路透社报道，德拜巴说，新航站楼将由“利比亚、卡塔尔和土耳其三方投资合作伙伴”与一个企业联合体共同建设。该联合体由阿拉伯国家企业、利比亚本土企业和国际企业组成。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "交通部长穆罕默德·舒胡比说，承建方包括土耳其的奥兹门公司（Ozmen）和阿拉伯伊杰马承包公司（Arab Ejmaa Contracting Company）。他称这一项目是“航空运输领域的一个重要里程碑”。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "利比亚政府的Hakomitna平台称，1号航站楼年旅客吞吐能力为600万人次，设有37个值机柜台和7座登机廊桥。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "据《海湾新闻报》报道，国内航班预计将于周五恢复，其中包括飞往东部城市班加西的航班。政府官员和外国外交官出席了重开仪式。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "代理内政部长伊马德·特拉布尔西在一份视频声明中说，机场供全体利比亚人使用，不会成为“任何部落、家族、政党、派别或其他任何实体的财产”。"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "机场为何关闭？"
+        },
+        {
+          "kind": "paragraph",
+          "text": "这座机场位于的黎波里以南约25公里（16英里）处，曾是利比亚的主要航空枢纽，有航班飞往欧洲、中东和非洲各地。2014年7月，来自津坦、负责守卫机场的武装团体与试图夺取机场的“利比亚黎明”联盟交战，机场严重受损。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "多架飞机在炮击中被毁。据路透社当时报道，随后发生的一场大火烧毁了航站楼。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "toppled",
+              "url": "https://www.aljazeera.com/news/2011/12/27/libya-the-revolt-that-brought-down-gaddafi"
+            }
+          ],
+          "text": "2014年战斗爆发时，距北约支持的起义推翻穆阿迈尔·卡扎菲已有三年，利比亚当时正分裂为东西两个相互对立的政权。据路透社报道，机场内多达20架飞机受损。"
+        },
+        {
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "has repeatedly closed",
+              "url": "https://www.aljazeera.com/news/2020/1/23/libya-reopens-tripolis-mitiga-airport"
+            }
+          ],
+          "text": "此后，的黎波里居民和到访者一直依靠城东的米提加机场出行。这座机场原是空军基地，曾多次因战事关闭。德拜巴说，米提加机场今后将服务于飞往其他目的地的航班，也将承担其他任务。"
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "漫长的复航之路"
+        },
+        {
+          "kind": "paragraph",
+          "text": "此前虽曾多次宣布机场重新开放，但定期航班始终未能恢复。据《利比亚先驱报》当时报道，2017年，利比亚对立政权中设在的黎波里的一方曾在这座国际机场举行仪式，尽管当时仅修复了旧贵宾航站楼。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "据意大利新星通讯社（Agenzia Nova）和意大利新闻社（Italpress）报道，今年利比亚交通部将机场重开的目标时间定在第四季度，劳动部也开通了在线平台，招聘机场工作人员。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "利比亚媒体《中间报》（Al-Wasat）称，12月24日这一天恰逢独立日庆祝活动。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "11月，利比亚政府媒体平台称，德拜巴会见了意大利托斯卡纳机场公司（Toscana Aeroporti）的高管，讨论这座机场的管理和运营方案。该公司控股股东Corporacion America Italia的一名代表在重开仪式上发了言。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "据路透社报道，目前只有少数航空公司运营往返利比亚的航班，通航国家包括突尼斯、约旦、土耳其、埃及、沙特阿拉伯和苏丹。利比亚各航空公司的飞机仍被禁止进入欧盟领空。这项禁令于2014年出于安全考虑而实施。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "利比亚交通部称，国际民用航空组织已于10月解除对利比亚的空域限制。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "总理德拜巴说，1号航站楼已具备接待旅客的条件，2号航站楼也将开工建设。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "利比亚当局宣布，的黎波里国际机场已重新向商业航班开放。十多年前，这座机场因战事被迫关闭。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "据路透社报道，国际社会承认的利比亚民族统一政府总理阿卜杜勒·哈米德·德拜巴周四在一场通过电视转播的仪式上宣布，机场重新开放。他说，1号航站楼已准备好接待旅客。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "德拜巴还宣布，2号航站楼将开工建设。他说，建成后，机场的年旅客吞吐能力将达到2000万人次。据路透社报道，德拜巴说，新航站楼将由“利比亚、卡塔尔和土耳其三方投资合作伙伴”与一个企业联合体共同建设。该联合体由阿拉伯国家企业、利比亚本土企业和国际企业组成。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "交通部长穆罕默德·舒胡比说，承建方包括土耳其的奥兹门公司（Ozmen）和阿拉伯伊杰马承包公司（Arab Ejmaa Contracting Company）。他称这一项目是“航空运输领域的一个重要里程碑”。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "利比亚政府的Hakomitna平台称，1号航站楼年旅客吞吐能力为600万人次，设有37个值机柜台和7座登机廊桥。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "据《海湾新闻报》报道，国内航班预计将于周五恢复，其中包括飞往东部城市班加西的航班。政府官员和外国外交官出席了重开仪式。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "代理内政部长伊马德·特拉布尔西在一份视频声明中说，机场供全体利比亚人使用，不会成为“任何部落、家族、政党、派别或其他任何实体的财产”。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "机场为何关闭？",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "这座机场位于的黎波里以南约25公里（16英里）处，曾是利比亚的主要航空枢纽，有航班飞往欧洲、中东和非洲各地。2014年7月，来自津坦、负责守卫机场的武装团体与试图夺取机场的“利比亚黎明”联盟交战，机场严重受损。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "多架飞机在炮击中被毁。据路透社当时报道，随后发生的一场大火烧毁了航站楼。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "2014年战斗爆发时，距北约支持的起义推翻穆阿迈尔·卡扎菲已有三年，利比亚当时正分裂为东西两个相互对立的政权。据路透社报道，机场内多达20架飞机受损。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "此后，的黎波里居民和到访者一直依靠城东的米提加机场出行。这座机场原是空军基地，曾多次因战事关闭。德拜巴说，米提加机场今后将服务于飞往其他目的地的航班，也将承担其他任务。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "漫长的复航之路",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "此前虽曾多次宣布机场重新开放，但定期航班始终未能恢复。据《利比亚先驱报》当时报道，2017年，利比亚对立政权中设在的黎波里的一方曾在这座国际机场举行仪式，尽管当时仅修复了旧贵宾航站楼。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "据意大利新星通讯社（Agenzia Nova）和意大利新闻社（Italpress）报道，今年利比亚交通部将机场重开的目标时间定在第四季度，劳动部也开通了在线平台，招聘机场工作人员。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "利比亚媒体《中间报》（Al-Wasat）称，12月24日这一天恰逢独立日庆祝活动。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "11月，利比亚政府媒体平台称，德拜巴会见了意大利托斯卡纳机场公司（Toscana Aeroporti）的高管，讨论这座机场的管理和运营方案。该公司控股股东Corporacion America Italia的一名代表在重开仪式上发了言。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "据路透社报道，目前只有少数航空公司运营往返利比亚的航班，通航国家包括突尼斯、约旦、土耳其、埃及、沙特阿拉伯和苏丹。利比亚各航空公司的飞机仍被禁止进入欧盟领空。这项禁令于2014年出于安全考虑而实施。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        },
+        {
+          "text": "利比亚交通部称，国际民用航空组织已于10月解除对利比亚的空域限制。",
+          "sources": [
+            {
+              "name": "半岛电视台",
+              "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+        "locator": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航",
+        "lastText": "ctober, Libya’s Transport Ministry said.",
+        "sourceDigest": "e1bf80a202cf379553817b4c6eff05c1b8c9c12630a162210235fd4d34c8c8d4",
+        "publishedDigest": "a30bbae09b3aa5d24018d97423ec1768b029a21094045fbcc3e440c34681af84"
+      },
+      "originalBodyBlocks": [
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "Prime Minister Dbeibah says Terminal 1 is ready for passengers, with construction to begin on a second terminal."
+                }
+              ],
+              "tag": "em"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "Prime Minister Dbeibah says Terminal 1 is ready for passengers, with construction to begin on a second terminal."
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/0e00d2d747e4c65394e0a1e6.jpg",
+            "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2db8f87ee8-1798158584.jpg?resize=770%2C513&quality=80",
+            "sourceUrl": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+            "sourceLocator": "正文第1图",
+            "caption": "2026年12月24日，利比亚民众在的黎波里市中心烈士广场庆祝独立75周年。画面并非机场现场。",
+            "alt": "2026年12月24日，利比亚民众在的黎波里市中心烈士广场庆祝独立75周年。画面并非机场现场。",
+            "credit": "Mahmud Turkia/AFP",
+            "width": 770,
+            "height": 513,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+            "rightsLocator": "正文第1图",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 1,
+              "information": 1,
+              "placement": "small",
+              "reason": "2026年12月24日，利比亚民众在的黎波里市中心烈士广场庆祝独立75周年。画面并非机场现场。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "text": "Libya’s authorities have reopened Tripoli International Airport to commercial flights, more than a decade after fighting forced it to close."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Prime Minister Abdul Hamid Dbeibah, of the internationally recognised Government of National Unity, announced the reopening at a televised ceremony on Thursday, the Reuters news agency reported. He said Terminal 1 was ready to receive passengers."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Dbeibah also announced construction would start on Terminal 2, which he said would bring the airport’s total annual capacity to 20 million passengers. He said a “Libyan-Qatari-Turkish investment partnership” will build it, with a consortium of Arab, local and international companies, Reuters reported."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Transport Minister Mohamed Shuhoubi named Turkiye’s Ozmen and the Arab Ejmaa Contracting Company among the builders. He called the project “an important milestone in the field of air transport”."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The government’s Hakomitna platform said Terminal 1 has an annual capacity of six million passengers, with 37 check-in counters and seven boarding bridges."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Gulf News reported that domestic flights, including to Benghazi in the east, are expected to resume on Friday. Government figures and foreign diplomats attended the ceremony."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Acting Interior Minister Emad Trabulsi said in a video statement that the airport is for all Libyans and will not be the “property of any tribe, family, party, faction or any other entity”."
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "Why was the airport closed?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The airport, about 25km (16 miles) south of Tripoli, was once Libya’s main aviation hub, boasting flights to Europe, the Middle East and Africa. It was badly damaged in July 2014, when armed groups from Zintan, who guarded it, fought the Libya Dawn coalition, which wanted to seize it."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Planes were destroyed in the shelling, and Reuters reported at the time that a fire later destroyed the terminal."
+        },
+        {
+          "inline": [
+            {
+              "text": "The 2014 fighting came three years after the NATO-backed uprising that "
+            },
+            {
+              "children": [
+                {
+                  "text": "toppled"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.aljazeera.com/news/2011/12/27/libya-the-revolt-that-brought-down-gaddafi"
+            },
+            {
+              "text": " Muammar Gaddafi, as Libya split into rival eastern and western administrations. Up to 20 aircraft were damaged at the airport, Reuters said."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "toppled",
+              "url": "https://www.aljazeera.com/news/2011/12/27/libya-the-revolt-that-brought-down-gaddafi"
+            }
+          ],
+          "text": "The 2014 fighting came three years after the NATO-backed uprising that toppled Muammar Gaddafi, as Libya split into rival eastern and western administrations. Up to 20 aircraft were damaged at the airport, Reuters said."
+        },
+        {
+          "inline": [
+            {
+              "text": "Since then, residents and visitors to Tripoli have relied on Mitiga, a former military air base east of the city, which fighting "
+            },
+            {
+              "children": [
+                {
+                  "text": "has repeatedly closed"
+                }
+              ],
+              "tag": "a",
+              "url": "https://www.aljazeera.com/news/2020/1/23/libya-reopens-tripolis-mitiga-airport"
+            },
+            {
+              "text": ". Dbeibah said Mitiga would now serve other destinations and purposes."
+            }
+          ],
+          "kind": "paragraph",
+          "links": [
+            {
+              "text": "has repeatedly closed",
+              "url": "https://www.aljazeera.com/news/2020/1/23/libya-reopens-tripolis-mitiga-airport"
+            }
+          ],
+          "text": "Since then, residents and visitors to Tripoli have relied on Mitiga, a former military air base east of the city, which fighting has repeatedly closed. Dbeibah said Mitiga would now serve other destinations and purposes."
+        },
+        {
+          "kind": "heading",
+          "level": 2,
+          "text": "A long road back"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Despite previous reopening announcements, none led to regular flights. In 2017, a rival Tripoli administration held a ceremony at the international airport, though only the old VIP terminal had been restored, the Libya Herald reported at the time."
+        },
+        {
+          "kind": "paragraph",
+          "text": "This year, the Transport Ministry set the final quarter as its target, and the Labour Ministry opened an online platform to recruit airport staff, Italy’s Agenzia Nova and Italpress reported."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The Libyan outlet Al-Wasat said the December 24 date coincides with Independence Day celebrations."
+        },
+        {
+          "kind": "paragraph",
+          "text": "In November, the government’s media platform said Dbeibah met executives of Italy’s Toscana Aeroporti to discuss a plan to manage and operate the airport. A representative of its majority owner, Corporacion America Italia, spoke at the ceremony."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Few airlines currently serve Libya, with flights linking it to Tunisia, Jordan, Turkiye, Egypt, Saudi Arabia and Sudan, Reuters reported. Libyan airlines remain barred from European Union airspace, a restriction imposed in 2014 over safety concerns."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The International Civil Aviation Organization lifted its airspace restrictions on Libya in October, Libya’s Transport Ministry said."
+        }
+      ],
+      "translationByline": "ChatGPT（AI 翻译）"
+    },
+    "a1e8dff755370553": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+      "originalUrl": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+      "byline": "齐琪",
+      "publishedAt": "2026-12-24T17:31:14+08:00",
+      "licenseName": "来源协议授权",
+      "licenseEvidenceUrl": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+      "licenseEvidenceLocator": "新华社记者齐琪署名；题头发布时间，正文首段发布事实与第二段案例范围",
+      "rightsReviewed": true,
+      "guide": "12月24日，最高人民法院、国家金融监督管理总局发布一批金融纠纷多元化解典型案例，涉及数据资产质押担保贷款、建设工程分包保险理赔和批量互联网消费贷款，介绍行业调解组织参与诉前化解的具体做法。这批案例并非新增司法解释。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+          "locator": "新华社记者齐琪署名；题头发布时间，正文首段发布事实与第二段案例范围"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月24日电（记者齐琪）为推动金融纠纷行业调解积极融入社会矛盾纠纷预防化解网络，切实维护金融消费者合法权益，最高人民法院、国家金融监督管理总局12月24日发布一批金融纠纷多元化解典型案例。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "典型案例中，各地金融监管部门会同当地人民法院、综治中心，将调解服务主动下沉基层，大量矛盾纠纷在诉前妥善化解。针对新型数据资产质押担保贷款、建筑工程分包引发保险理赔争议等疑难复杂纠纷，行业调解组织精准攻坚、厘清争议、妥善化解。针对批量互联网消费贷款纠纷，聚焦处置痛点，打通借款人沟通堵点，探索分类处理新路径，做到案结事了人和。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "据悉，金融纠纷多元化解牢固树立“抓前端、治未病”理念，在个案办理的同时积极开展以案释法，寓宣教于调解全过程，普及金融法律知识。面对金融机构宣导合规经营理念，引导金融消费者树立理性消费意识，在定分止争中筑牢金融消费安全防线，持续提升金融纠纷源头治理水平。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社北京12月24日电（记者齐琪）为推动金融纠纷行业调解积极融入社会矛盾纠纷预防化解网络，切实维护金融消费者合法权益，最高人民法院、国家金融监督管理总局12月24日发布一批金融纠纷多元化解典型案例。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+              "locator": "新华社记者齐琪署名；题头发布时间，正文首段发布事实与第二段案例范围"
+            }
+          ]
+        },
+        {
+          "text": "典型案例中，各地金融监管部门会同当地人民法院、综治中心，将调解服务主动下沉基层，大量矛盾纠纷在诉前妥善化解。针对新型数据资产质押担保贷款、建筑工程分包引发保险理赔争议等疑难复杂纠纷，行业调解组织精准攻坚、厘清争议、妥善化解。针对批量互联网消费贷款纠纷，聚焦处置痛点，打通借款人沟通堵点，探索分类处理新路径，做到案结事了人和。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+              "locator": "新华社记者齐琪署名；题头发布时间，正文首段发布事实与第二段案例范围"
+            }
+          ]
+        },
+        {
+          "text": "据悉，金融纠纷多元化解牢固树立“抓前端、治未病”理念，在个案办理的同时积极开展以案释法，寓宣教于调解全过程，普及金融法律知识。面对金融机构宣导合规经营理念，引导金融消费者树立理性消费意识，在定分止争中筑牢金融消费安全防线，持续提升金融纠纷源头治理水平。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+              "locator": "新华社记者齐琪署名；题头发布时间，正文首段发布事实与第二段案例范围"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+        "locator": "新华社记者齐琪署名；题头发布时间，正文首段发布事实与第二段案例范围",
+        "lastText": "立理性消费意识，在定分止争中筑牢金融消费安全防线，持续提升金融纠纷源头治理水平。",
+        "sourceDigest": "7013bb042550288c7369706056a4ab44c162bace19b610ac05de3d5382abf77b",
+        "publishedDigest": "7013bb042550288c7369706056a4ab44c162bace19b610ac05de3d5382abf77b"
+      }
+    },
+    "91397781d3d65fe9": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+      "originalUrl": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+      "byline": "何晓、魏玉坤",
+      "publishedAt": "2026-12-24T18:41:49+08:00",
+      "licenseName": "来源协议授权",
+      "licenseEvidenceUrl": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+      "licenseEvidenceLocator": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措",
+      "rightsReviewed": true,
+      "guide": "新华社记者12月24日从国家发展改革委获悉，国家发展改革委等七部门近日联合印发通知，围绕公平竞争、涉企执法和投资融资支持等七个方面提出30项举措，涉及市场准入、政府采购及涉企收费监管。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+          "locator": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月24日电（记者何晓、魏玉坤）记者24日从国家发展改革委获悉，近日，国家发展改革委等七部门联合印发《关于深入贯彻民营经济促进法实施“法治护航民营经济”行动若干重点举措的通知》。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "通知围绕保障公平竞争、规范涉企执法、依法保护合法权益、完善投资融资支持机制、优化涉企服务、引导提升治理水平、营造浓厚氛围等七个方面提出30项针对性务实举措。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "通知明确，严格落实新出台的《公平竞争审查条例实施办法》，开展贯彻落实公平竞争审查制度专项行动；适时推进市场准入负面清单动态调整；推进招标投标法修订，深化人工智能在招标文件合规检测等重点场景的推广应用；推进政府采购法修订，保障民营企业依法平等参与政府采购等。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "通知提出，制定实施市场监督管理行政处罚裁量规定，推进执法标准跨区域衔接；坚持分类施策、宽严相济，依法依规、稳妥处理好社保费历史欠费问题；推进税收征收管理法修订，规范税务执法行为；深化规范涉企执法长效机制建设，不断提升涉企执法规范化水平等。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "通知还提出，制定实施涉企收费违法行为处理办法，健全涉企收费长效监管机制；制定完善新兴领域知识产权保护制度的实施意见；健全涉企网络侵权举报快速处置机制，提高研判、处置效率等。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社北京12月24日电（记者何晓、魏玉坤）记者24日从国家发展改革委获悉，近日，国家发展改革委等七部门联合印发《关于深入贯彻民营经济促进法实施“法治护航民营经济”行动若干重点举措的通知》。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+              "locator": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措"
+            }
+          ]
+        },
+        {
+          "text": "通知围绕保障公平竞争、规范涉企执法、依法保护合法权益、完善投资融资支持机制、优化涉企服务、引导提升治理水平、营造浓厚氛围等七个方面提出30项针对性务实举措。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+              "locator": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措"
+            }
+          ]
+        },
+        {
+          "text": "通知明确，严格落实新出台的《公平竞争审查条例实施办法》，开展贯彻落实公平竞争审查制度专项行动；适时推进市场准入负面清单动态调整；推进招标投标法修订，深化人工智能在招标文件合规检测等重点场景的推广应用；推进政府采购法修订，保障民营企业依法平等参与政府采购等。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+              "locator": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措"
+            }
+          ]
+        },
+        {
+          "text": "通知提出，制定实施市场监督管理行政处罚裁量规定，推进执法标准跨区域衔接；坚持分类施策、宽严相济，依法依规、稳妥处理好社保费历史欠费问题；推进税收征收管理法修订，规范税务执法行为；深化规范涉企执法长效机制建设，不断提升涉企执法规范化水平等。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+              "locator": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措"
+            }
+          ]
+        },
+        {
+          "text": "通知还提出，制定实施涉企收费违法行为处理办法，健全涉企收费长效监管机制；制定完善新兴领域知识产权保护制度的实施意见；健全涉企网络侵权举报快速处置机制，提高研判、处置效率等。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+              "locator": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+        "locator": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措",
+        "lastText": "产权保护制度的实施意见；健全涉企网络侵权举报快速处置机制，提高研判、处置效率等。",
+        "sourceDigest": "db59e71bc26e0fb9dccc63cc9e5abf07149e7430e1f7dde4683faa9418d840c5",
+        "publishedDigest": "db59e71bc26e0fb9dccc63cc9e5abf07149e7430e1f7dde4683faa9418d840c5"
+      }
+    },
+    "8f9ce157e0d66975": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+      "originalUrl": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+      "byline": "马卓言、万倩仪",
+      "publishedAt": "2026-12-24T19:47:27+08:00",
+      "licenseName": "来源协议授权（文字）；视频仅保留原站出处链接",
+      "licenseEvidenceUrl": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+      "licenseEvidenceLocator": "新华社记者马卓言、万倩仪，题头日期；正文第二块当日宣判与外交部答问",
+      "rightsReviewed": true,
+      "guide": "12月24日，闯入中国驻日本大使馆的日本自卫队官员被判处18个月监禁、缓刑4年。中国外交部发言人郭嘉昆在当日例行记者会上表示，中方对判决强烈不满，已向日方提出严正交涉。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+          "locator": "新华社记者马卓言、万倩仪，题头日期；正文第二块当日宣判与外交部答问"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社原站视频 【视频未能展示，原站视频不可嵌入，本站仅提供原文直达】查看原文",
+          "mediaGap": "video",
+          "inline": [
+            {
+              "text": "新华社原站视频 【视频未能展示，原站视频不可嵌入，本站仅提供原文直达】"
+            },
+            {
+              "tag": "a",
+              "url": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+              "text": "查看原文"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月24日电（记者马卓言、万倩仪）24日，闯入中国驻日本大使馆的日本自卫队官员被判处18个月监禁，缓刑4年。外交部发言人郭嘉昆在当日例行记者会上答问时说，中方对这一判决强烈不满，已向日方提出严正交涉。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "郭嘉昆表示，自卫队现役官员持刀侵闯中国驻日本大使馆、向中方外交人员发出暴力威胁，是国际社会前所未闻的恶性事件，严重违反《维也纳外交关系公约》，严重威胁中方外交人员人身安全和外交馆舍安全。此案事实十分清楚，性质极其恶劣，暴露出日本国内右翼势力猖獗、自卫队人员失管失教等诸多深层次问题。“日方判决避重就轻、敷衍了事，是在姑息纵容此类极端思想和暴力行径，国际社会必须高度警惕。”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "“一段时间以来，威胁中国驻日本使领馆安全的恶性事件仍时有发生。日方应深刻反思纠错，严惩涉事人员，向中方作出负责任的交代，杜绝此类事件再次发生。同时切实采取措施保障中国驻日使领馆人员、馆舍和在日中国公民安全。”郭嘉昆说。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社原站视频 【视频未能展示，原站视频不可嵌入，本站仅提供原文直达】查看原文",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+              "locator": "新华社记者马卓言、万倩仪，题头日期；正文第二块当日宣判与外交部答问"
+            }
+          ]
+        },
+        {
+          "text": "新华社北京12月24日电（记者马卓言、万倩仪）24日，闯入中国驻日本大使馆的日本自卫队官员被判处18个月监禁，缓刑4年。外交部发言人郭嘉昆在当日例行记者会上答问时说，中方对这一判决强烈不满，已向日方提出严正交涉。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+              "locator": "新华社记者马卓言、万倩仪，题头日期；正文第二块当日宣判与外交部答问"
+            }
+          ]
+        },
+        {
+          "text": "郭嘉昆表示，自卫队现役官员持刀侵闯中国驻日本大使馆、向中方外交人员发出暴力威胁，是国际社会前所未闻的恶性事件，严重违反《维也纳外交关系公约》，严重威胁中方外交人员人身安全和外交馆舍安全。此案事实十分清楚，性质极其恶劣，暴露出日本国内右翼势力猖獗、自卫队人员失管失教等诸多深层次问题。“日方判决避重就轻、敷衍了事，是在姑息纵容此类极端思想和暴力行径，国际社会必须高度警惕。”",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+              "locator": "新华社记者马卓言、万倩仪，题头日期；正文第二块当日宣判与外交部答问"
+            }
+          ]
+        },
+        {
+          "text": "“一段时间以来，威胁中国驻日本使领馆安全的恶性事件仍时有发生。日方应深刻反思纠错，严惩涉事人员，向中方作出负责任的交代，杜绝此类事件再次发生。同时切实采取措施保障中国驻日使领馆人员、馆舍和在日中国公民安全。”郭嘉昆说。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+              "locator": "新华社记者马卓言、万倩仪，题头日期；正文第二块当日宣判与外交部答问"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+        "locator": "新华社记者马卓言、万倩仪，题头日期；正文第二块当日宣判与外交部答问",
+        "lastText": "生。同时切实采取措施保障中国驻日使领馆人员、馆舍和在日中国公民安全。”郭嘉昆说。",
+        "sourceDigest": "b36e66949b1118a6ba970eb5dafb9d6803c8949f777fe5dd6063f77ce1f6c27e",
+        "publishedDigest": "b36e66949b1118a6ba970eb5dafb9d6803c8949f777fe5dd6063f77ce1f6c27e"
+      }
     }
   }
 }
