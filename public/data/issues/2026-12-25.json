@@ -6,8 +6,63 @@
   "cutoff": "2026-12-25T09:30:00+08:00",
   "publish": "2026-12-25T09:30:00+08:00",
   "issueNumber": "第 026 期",
-  "storyCount": 2,
+  "storyCount": 6,
   "events": [
+    {
+      "id": "91397781d3d65fe9",
+      "eventId": "91397781d3d65fe9",
+      "title": "七部门印发民营经济法治保障通知，提出30项举措",
+      "summary": "新华社记者12月24日从国家发展改革委获悉，国家发展改革委等七部门近日联合印发通知，围绕公平竞争、涉企执法和投资融资支持等七个方面提出30项举措，涉及市场准入、政府采购及涉企收费监管。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-24T18:41:49+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "已经印发的七部门通知披露具体举措；不将报道日期作为确切签发日，也不把举措写成已落地。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+        "keyword": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措",
+        "publishedAt": "2026-12-24T18:41:49+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html",
+          "keyword": "新华社记者何晓、魏玉坤；题头日期及首段获悉、第二段七方面30项举措",
+          "publishedAt": "2026-12-24T18:41:49+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-25",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-24",
+        "sourcePublished": "2026-12-24T18:41:49+08:00",
+        "reason": "已经印发的七部门通知披露具体举措；不将报道日期作为确切签发日，也不把举措写成已落地。",
+        "score": 86
+      },
+      "importance": 4,
+      "score": 4.3,
+      "frontPageRank": 1
+    },
     {
       "id": "552082390fa0a074",
       "eventId": "552082390fa0a074",
@@ -85,7 +140,62 @@
       },
       "importance": 4,
       "score": 4.2,
-      "frontPageRank": 1
+      "frontPageRank": 2
+    },
+    {
+      "id": "8f9ce157e0d66975",
+      "eventId": "8f9ce157e0d66975",
+      "title": "日本自卫队官员侵闯中国使馆案宣判，中方已向日方提出严正交涉",
+      "summary": "12月24日，闯入中国驻日本大使馆的日本自卫队官员被判处18个月监禁、缓刑4年。中国外交部发言人郭嘉昆在当日例行记者会上表示，中方对判决强烈不满，已向日方提出严正交涉。",
+      "summaryEdited": true,
+      "topic": "国际",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-24T19:47:27+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "同日宣判和中方外交表态均有原件依据；保留缓刑与表态归属，不写成终审或实际监禁。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+        "keyword": "新华社记者马卓言、万倩仪，题头日期；正文第二块当日宣判与外交部答问",
+        "publishedAt": "2026-12-24T19:47:27+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html",
+          "keyword": "新华社记者马卓言、万倩仪，题头日期；正文第二块当日宣判与外交部答问",
+          "publishedAt": "2026-12-24T19:47:27+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-25",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-24",
+        "sourcePublished": "2026-12-24T19:47:27+08:00",
+        "reason": "同日宣判和中方外交表态均有原件依据；保留缓刑与表态归属，不写成终审或实际监禁。",
+        "score": 79
+      },
+      "importance": 4,
+      "score": 3.95,
+      "frontPageRank": 3
     },
     {
       "id": "e3fcf50f81152e6d",
@@ -140,7 +250,117 @@
       },
       "importance": 4,
       "score": 3.95,
-      "frontPageRank": 2
+      "frontPageRank": 4
+    },
+    {
+      "id": "692da6f34c29273d",
+      "eventId": "692da6f34c29273d",
+      "title": "利比亚宣布的黎波里国际机场关闭12年后重开",
+      "summary": "利比亚民族统一政府总理德拜巴12月24日宣布，的黎波里国际机场重新开放。一号航站楼已具备接待旅客的条件，政府公布其年旅客容量为600万人次；国内航班预计次日恢复，报道尚未证实实际首航。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-25T09:15:21+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "关闭12年后宣布重开，是独立的交通基础设施变化；区分正式宣布与预计复航。"
+      },
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+        "keyword": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航",
+        "publishedAt": "2026-12-25T09:15:21+08:00"
+      },
+      "primarySourceUrl": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+      "sources": [
+        {
+          "label": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+          "keyword": "原文作者及 datePublished；首段宣布机场重新开放，后文分别说明航站楼容量与预计复航",
+          "publishedAt": "2026-12-25T09:15:21+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-25",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 5,
+          "relevance": 3,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-24",
+        "sourcePublished": "2026-12-25T09:15:21+08:00",
+        "reason": "关闭12年后宣布重开，是独立的交通基础设施变化；区分正式宣布与预计复航。",
+        "score": 74
+      },
+      "importance": 3,
+      "score": 3.7,
+      "frontPageRank": 5
+    },
+    {
+      "id": "a1e8dff755370553",
+      "eventId": "a1e8dff755370553",
+      "title": "最高法、国家金融监管总局发布金融纠纷多元化解典型案例",
+      "summary": "12月24日，最高人民法院、国家金融监督管理总局发布一批金融纠纷多元化解典型案例，涉及数据资产质押担保贷款、建设工程分包保险理赔和批量互联网消费贷款，介绍行业调解组织参与诉前化解的具体做法。这批案例并非新增司法解释。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-24T17:31:14+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "两部门新发布典型案例，说明金融消费者、机构与诉前化解的实际操作边界。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+        "keyword": "新华社记者齐琪署名；题头发布时间，正文首段发布事实与第二段案例范围",
+        "publishedAt": "2026-12-24T17:31:14+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html",
+          "keyword": "新华社记者齐琪署名；题头发布时间，正文首段发布事实与第二段案例范围",
+          "publishedAt": "2026-12-24T17:31:14+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-25",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 2,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-24",
+        "sourcePublished": "2026-12-24T17:31:14+08:00",
+        "reason": "两部门新发布典型案例，说明金融消费者、机构与诉前化解的实际操作边界。",
+        "score": 70
+      },
+      "importance": 3,
+      "score": 3.5,
+      "frontPageRank": 6
     }
   ],
   "sources": [
@@ -402,15 +622,35 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
-      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html"
+      "url": "https://www.news.cn/world/20261224/642ccc7d6b96455bb74a82d81f665e5c/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261224/c0974d0e34604c5a82f6b9faa44dcbe2/c.html"
     },
     {
       "stage": "editor-reviewed",
       "url": "https://www.news.cn/tech/20261224/0fa58059625c430b9f7e51cc748ef627/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/legal/20261224/f97abd07be704986a71e9646b265b263/c.html"
     }
   ],
   "frontPageIds": [
+    "91397781d3d65fe9",
     "552082390fa0a074",
-    "e3fcf50f81152e6d"
+    "8f9ce157e0d66975",
+    "e3fcf50f81152e6d",
+    "692da6f34c29273d",
+    "a1e8dff755370553"
   ]
 }
