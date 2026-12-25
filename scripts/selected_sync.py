@@ -230,6 +230,28 @@ def identity(card):
     return folder, key
 
 
+def visible_block(block):
+    """Check the text and structured children that AihotPageReader can display."""
+    if not isinstance(block,dict):
+        return False
+    if plain(block.get('text')):
+        return True
+    kind = block.get('kind')
+    if kind == 'list':
+        return any(map(plain,block.get('items',[]))) or any(
+            visible_block(child) for entry in block.get('entries',[]) if isinstance(entry,dict)
+            for child in entry.get('blocks',[]))
+    if kind == 'quote':
+        return any(map(visible_block,block.get('blocks',[])))
+    if kind == 'table':
+        return any(map(plain,block.get('headers',[]))) or any(
+            plain(cell) for row in block.get('rows',[]) for cell in row)
+    if kind == 'image':
+        photo = block.get('photo') or {}
+        return bool(plain(photo.get('src')) or plain(photo.get('url')))
+    return kind == 'video' and bool(plain(block.get('url')))
+
+
 def reader_content(packet, folder):
     if folder == 'story':
         story = packet['storyDetail']
@@ -242,17 +264,8 @@ def reader_content(packet, folder):
     for section in page.get('sections',[]):
         if section.get('kind') not in ('guide','body','quoted-post','reason'):
             continue
-        for block in section.get('blocks',[]):
-            if not isinstance(block,dict):
-                continue
-            if plain(block.get('text')) or any(map(plain,block.get('items',[]))):
-                return True
-            if block.get('kind') == 'table' and any(plain(cell) for row in block.get('rows',[]) for cell in row):
-                return True
-            if block.get('kind') == 'image' and plain((block.get('photo') or {}).get('src')):
-                return True
-            if block.get('kind') == 'video' and plain(block.get('url')):
-                return True
+        if any(map(visible_block,section.get('blocks',[]))):
+            return True
     return False
 
 
