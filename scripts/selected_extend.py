@@ -22,7 +22,7 @@ def eligible(manifest, state, now, observation=None):
     start = moment(manifest.get('checkedAt'))
     if (not start or held_source(AIHOT) or manifest.get('timelineComplete') is not False
             or not timedelta() <= now-start <= timedelta(minutes=30)
-            or state.get('pauseUntil',0)>now.timestamp()
+            or state.get('unscopedDenial') or state.get('pauseUntil',0)>now.timestamp()
             or state.get('entries',{}).get('/',{}).get('restricted')):
         return False
     if observation:
@@ -140,6 +140,7 @@ def main():
     now = datetime.now(timezone.utc)
     packet = json.loads(PREVIEW.read_bytes())
     fetch = Fetch(now)
+    fetch.check()
     if not eligible(packet['manifest'],fetch.cache.state,now,packet.get('diagnostics',{}).get('timeline')):
         raise ValueError('仅可在本批官网分页超时且未受限时补核，保留已有预览')
     if not args.from_visible:

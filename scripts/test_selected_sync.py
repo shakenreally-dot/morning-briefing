@@ -284,6 +284,22 @@ class SelectedSyncTest(unittest.TestCase):
                 self.assertIsNone(sync.probe(fetch,route,lambda raw:raw,required=False))
             self.assertEqual(request.call_count,2)
 
+    def test_unscoped_stop_survives_process_restart_and_payload_expiry(self):
+        with patch.object(sync,'HTTP_STATE',self.out/'cache.json'), patch.object(
+                sync,'open_news',side_effect=PermissionError('unknown')) as request:
+            fetch = sync.Fetch(self.now)
+            with self.assertRaises(PermissionError):
+                sync.probe(fetch,'/items/a',None,required=False)
+            fetch.save()
+            for days in (1,2):
+                restarted = sync.Fetch(self.now+timedelta(days=days))
+                with self.assertRaises(PermissionError):
+                    restarted.check()
+                with self.assertRaises(PermissionError):
+                    sync.current_preview({},restarted)
+                restarted.save()
+            request.assert_called_once()
+
     def test_reopen_preview_without_loading_blocked_copies_or_refreshing_time(self):
         self.responses['/items/a'] = self.item
         self.responses['/items/b'] = self.item.replace(b'/items/a',b'/items/b')
@@ -298,6 +314,21 @@ class SelectedSyncTest(unittest.TestCase):
         self.assertTrue(sync.publish(clean,self.out,self.now,apply=True)['applied'])
         self.assertFalse((self.out/'items/a.json').exists())
         self.assertTrue((self.out/'items/b.json').is_file())
+
+    def test_withdrawing_from_retained_listing_keeps_last_real_observation(self):
+        self.responses['/items/a'] = self.item
+        old = self.saved()
+        self.responses.clear()
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([sync.AIHOT+'/items/a'])
+            result = sync.collect(self.fetch,self.now,self.out)
+            sync.publish(result,self.out,self.now,apply=True)
+        public = sync.read_json(self.out/'manifest.json')
+        self.assertFalse(public['events'][0]['hasReaderFile'])
+        self.assertNotIn('readerSourceVersion',public['events'][0])
+        for key in ('checkedAt','hotCheckedAt','timelineCheckedAt','timelineComplete','timelineVerifiedCount'):
+            self.assertEqual(old[key],public[key])
+        self.assertFalse((self.out/'items/a.json').exists())
 
     def test_first_page_mode_does_not_touch_cursors_or_retained_tail(self):
         self.saved()

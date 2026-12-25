@@ -88,6 +88,39 @@ class Delivery(TestCase):
             with self.assertRaisesRegex(ValueError,'旧时间'):
                 self.changes(previous=previous)
 
+    def test_same_observation_does_not_authorize_coverage_or_card_changes(self):
+        prior = dict(self.item,hasReaderFile=True,readerSourceVersion='0'*64)
+        previous = {d.MANIFEST:json.dumps(dict(self.manifest,events=[prior])).encode(),
+                    d.SELECTED/'items/xy.json':b'old'}
+        self.assertEqual(set(self.changes(previous=previous)),set(previous))
+        for update in (dict(timelineComplete=True),dict(timelineVerifiedCount=0),
+                       dict(timelineCheckedAt='2026-12-22T09:45:00+08:00',events=[dict(self.item,title='改动')])):
+            self.put(d.MANIFEST,dict(self.manifest,**update))
+            with self.assertRaisesRegex(ValueError,'旧时间'):
+                self.changes(previous=previous)
+
+    def test_exact_withdrawal_preserves_overall_timestamp_and_sibling_reader_bytes(self):
+        from selected_sync import digest
+        packet = dict(id=self.hot['id'],storyDetail=dict(publicId='ab',title='事件',digest='原文'))
+        packet['readerSourceVersion'] = digest(packet)
+        active = dict(self.hot,hasReaderFile=True,readerSourceVersion=packet['readerSourceVersion'])
+        path = d.SELECTED/'story/ab.json'
+        current = dict(self.manifest,hotEvents=[active],hotCheckedAt=self.at,timelineCheckedAt=self.at)
+        prior = dict(self.item,hasReaderFile=True,readerSourceVersion='0'*64)
+        previous = {d.MANIFEST:json.dumps(dict(current,events=[prior])).encode(),
+                    path:self.put(path,packet),d.SELECTED/'items/xy.json':b'old'}
+        self.put(d.MANIFEST,current)
+        self.assertEqual(set(self.changes(previous=previous)),{d.MANIFEST,d.SELECTED/'items/xy.json'})
+        self.assertEqual(set(d.delta(self.root,'selected','2026-12-23',previous.get)),
+                         {d.MANIFEST,d.SELECTED/'items/xy.json'})
+        self.put(d.MANIFEST,dict(current,checkedAt='2026-12-22T02:00:00Z'))
+        with self.assertRaisesRegex(ValueError,'旧时间'):
+            self.changes(previous=previous)
+        self.put(d.MANIFEST,current)
+        (self.root/path).write_bytes(previous[path]+b'\n')
+        with self.assertRaisesRegex(ValueError,'旧时间'):
+            self.changes(previous=previous)
+
     def test_symlinks_are_not_public_products(self):
         real = self.root/d.MANIFEST
         real.rename(self.root/'private')

@@ -22,6 +22,7 @@ class ExtendSelected(TestCase):
         def ok(row,**options):
             return eligible(self.preview['manifest'],dict(entries={'/api/site/timeline?cursor=page2':row},**options),self.now)
         self.assertTrue(ok(record))
+        self.assertFalse(ok(record,unscopedDenial=True))
         self.assertFalse(ok(dict(record,restricted=True)))
         self.assertFalse(ok(dict(record,lastError='HTTP 429')))
         self.assertFalse(ok(record,pauseUntil=self.now.timestamp()+1))

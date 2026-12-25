@@ -113,16 +113,21 @@ def reader_additions(root, old, current, before):
     return files
 
 
-def only_reader_removals(previous, current):
+def only_reader_removals(root, previous, current, before):
     """Do not invent a fresh listing observation when withdrawing a reader."""
     if len(previous)!=len(current):
         return False
     for prior, card in zip(previous,current):
-        if prior == card:
+        section,key = identity(card)
+        path = SELECTED/section/(key+'.json')
+        if stable_json(prior) == stable_json(card):
+            if before(path) != (regular(root,path) if card['hasReaderFile'] else None):
+                return False
             continue
         expected = dict(prior,hasReaderFile=False)
         version = expected.pop('readerSourceVersion',None)
-        if prior.get('hasReaderFile') is not True or not version or card!=expected:
+        if (prior.get('hasReaderFile') is not True or not version
+                or stable_json(card)!=stable_json(expected) or before(path) is None):
             return False
     return True
 
@@ -155,17 +160,29 @@ def approved_paths(root, group, day, before):
             if at.astimezone(BEIJING).date() > target:
                 raise ValueError('补发日期早于原清单')
             return reader_additions(root, old, current, before)
-        if (at.astimezone(BEIJING).date() != target
-                or old and at < moment(old['checkedAt'])
+        if (at.astimezone(BEIJING).date() > target or old and at < moment(old['checkedAt'])
                 or len(current['hotEvents']) < len(old.get('hotEvents',[]))):
             raise ValueError('精选不是该日新批次或会覆盖完整榜')
+        unchanged_clocks = 0
         for key, field in [('hotCheckedAt','hotEvents'), ('timelineCheckedAt','events')]:
             previous = old.get(key,old.get('checkedAt'))
             if previous and moment(current.get(key,current['checkedAt'])) < moment(previous):
                 raise ValueError('不能回退分项同步时间')
-            if (previous and current.get(key,current['checkedAt']) == previous
-                    and not only_reader_removals(old[field],current[field])):
-                raise ValueError('变更的分项仍使用旧时间，请复核')
+            if previous and moment(current.get(key,current['checkedAt'])) == moment(previous):
+                unchanged_clocks += 1
+                coverage_changed = field=='events' and any(
+                    current.get(k)!=old.get(k) for k in ('timelineComplete','timelineVerifiedCount'))
+                if (coverage_changed or current.get(key,current['checkedAt']) != previous
+                        or not only_reader_removals(root,old[field],current[field],before)):
+                    raise ValueError('变更的分项仍使用旧时间，请复核')
+        if unchanged_clocks == 2:
+            # A removal never retimes the archive, even for a cross-day handoff.
+            if stable_json(dict(old,events=current['events'],hotEvents=current['hotEvents']))!=stable_json(current):
+                raise ValueError('旧时间只允许撤下详情，不能改动时间或核对范围')
+            if old == current and before(MANIFEST) != regular(root,MANIFEST):
+                raise ValueError('旧时间不重写原清单')
+        elif at.astimezone(BEIJING).date() != target:
+            raise ValueError('精选不是该日新批次')
         for card in current['hotEvents']+current['events']:
             if not card['hasReaderFile']:
                 section,key = identity(card)

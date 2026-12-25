@@ -495,7 +495,18 @@ def publish(snapshot, output, now, *, apply):
     if changed and apply:
         for dest,packet in writes:
             atomic_json(dest,packet,compact=True)
-        atomic_json(output/'manifest.json',manifest,compact=True)
+        product = manifest
+        if (old and revoked and not writes and all(
+                moment(manifest.get(clock,manifest['checkedAt'])) == moment(old.get(clock,old['checkedAt']))
+                for clock in ('hotCheckedAt','timelineCheckedAt'))):
+            # Retain the publication's clocks, not the time the withdrawal was processed.
+            product = dict(manifest,checkedAt=old['checkedAt'])
+            for clock in ('hotCheckedAt','timelineCheckedAt'):
+                if clock in old:
+                    product[clock] = old[clock]
+                else:
+                    product.pop(clock,None)
+        atomic_json(output/'manifest.json',product,compact=True)
         for path in revoked:
             path.unlink(missing_ok=True)
     return dict(checkedAt=manifest['checkedAt'], changed=changed, applied=changed and apply,
@@ -526,15 +537,21 @@ class Fetch:
 
     def save(self):
         # Access decisions outlive the general cache's six-hour payload expiry.
+        if self.unscoped_denial():
+            self.cache.state['unscopedDenial'] = True
         self.cache.state['restrictedRoutes'] = sorted(
             route for route,entry in self.cache.entries.items() if entry.get('restricted'))
         self.cache.save()
 
-    def check(self):
+    def unscoped_denial(self):
         # The cache records a transport-level PermissionError and returns None.
         # Unlike a confirmed per-page HTTP denial, its scope is unknown.
-        if any(row.get('error')=='PermissionError' for row in self.cache.network_log):
-            raise PermissionError('AIHOT 拒绝范围不明，本批暂停取件')
+        return self.cache.state.get('unscopedDenial') or any(
+            row.get('error')=='PermissionError' for row in self.cache.network_log)
+
+    def check(self):
+        if self.unscoped_denial():
+            raise PermissionError('AIHOT 拒绝范围不明，须先核实交接和恢复条件')
         if (held_source(AIHOT) or self.cache.entries.get('/',{}).get('restricted')
                 or self.cache.state.get('pauseUntil',0) > self.cache.now):
             raise PermissionError('AIHOT 已停采或处于限流等待期')
