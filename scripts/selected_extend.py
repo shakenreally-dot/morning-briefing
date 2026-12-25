@@ -7,7 +7,8 @@ import json
 import subprocess
 
 from selected_sync import (AIHOT, KEY, PREVIEW, ROOT, OUT, Fetch, activate_holds, atomic_json, digest,
-                           append_tail, held_source, identity, moment, plain, probe, publish, reader, valid_packet)
+                           append_tail, detail_blocked, held_source, identity, moment, plain, probe, publish,
+                           reader, valid_packet)
 
 
 VISIBLE = ROOT/'logs/selected-visible.json'
@@ -114,8 +115,20 @@ def extend(snapshot, proof, now, fetch):
     if complete:
         timeline.pop('reason',None)
         timeline.pop('failedRoute',None)
+    diagnostic = snapshot.get('diagnostics',{}).get('readers',{})
+    review = {uid:v for uid,v in diagnostic.get('review',{}).items() if uid in active}
+    blocked = set(diagnostic.get('blocked',[]))
+    for card in cards[verified:count]:
+        uid = card['id']
+        if card['hasReaderFile']:
+            if tail.get(uid,{}).get('readerSourceVersion') != card['readerSourceVersion']:
+                review[uid] = card['readerSourceVersion']
+        elif detail_blocked(fetch,card['sourceUrl'].removeprefix(AIHOT)):
+            blocked.add(uid)
+    pending = {c['id'] for c in cards+src.get('hotEvents',[]) if not c.get('hasReaderFile')}
+    readers = dict(diagnostic,review=review,blocked=sorted(blocked & pending))
     return dict(manifest=manifest,details={k:v for k,v in details.items() if k in active},
-                diagnostics=dict(snapshot.get('diagnostics',{}),timeline=timeline))
+                diagnostics=dict(snapshot.get('diagnostics',{}),timeline=timeline,readers=readers))
 
 
 def main():

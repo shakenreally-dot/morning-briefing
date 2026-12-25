@@ -41,6 +41,8 @@ class Delivery(TestCase):
         diff = d.delta(self.root,'selected',self.day,d.original(self.root,folder=orig))
         self.assertEqual(set(diff),{d.MANIFEST,gone})
         info = d.package(self.root,'selected',self.day,diff)
+        self.assertTrue(info['needsReaderReview'])
+        self.assertEqual(info['pendingReaders'],[self.hot['id'],self.item['id']])
         self.assertEqual(info['remove'],[str(gone)])
         base = self.root/info['directory']
         self.assertEqual([p.relative_to(base/'upload') for p in (base/'upload').rglob('*') if p.is_file()],[d.MANIFEST])
@@ -51,7 +53,11 @@ class Delivery(TestCase):
     def test_does_not_package_unchanged_or_older_data(self):
         old = {d.MANIFEST:(self.root/d.MANIFEST).read_bytes()}
         self.assertEqual(self.changes(previous=old),{})
-        self.assertEqual(d.package(self.root,'selected',self.day,{}),{'changed':False})
+        report = d.package(self.root,'selected',self.day,{})
+        self.assertFalse(report['changed'])
+        self.assertTrue(report['needsReaderReview'])
+        self.assertEqual(report['pendingReaders'],[self.hot['id'],self.item['id']])
+        self.assertFalse((self.root/'logs/delivery').exists())
         for fields in [dict(checkedAt='2026-12-22T02:00:00Z'),dict(hotEvents=[self.hot,self.hot])]:
             old[d.MANIFEST] = json.dumps({**self.manifest,**fields}).encode()
             with self.assertRaises(ValueError):

@@ -1,7 +1,8 @@
 from datetime import datetime,timedelta,timezone
 from unittest import TestCase
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
+import newsroom_network as network
 from selected_extend import eligible, extend
 from selected_sync import AIHOT, stamp
 
@@ -51,6 +52,18 @@ class ExtendSelected(TestCase):
             with self.assertRaises(ValueError):
                 extend(self.preview,dict(self.proof,**bad),self.now,read)
         read.assert_not_called()
+
+    def test_single_page_hold_does_not_cancel_other_visible_details(self):
+        c = dict(self.b,id='aihot-item-c',title='新条目')
+        get = Mock(return_value=dict(aihotPage=dict(title='原页标题')))
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([AIHOT+'/items/b'])
+            packet = extend(self.preview,dict(self.proof,events=[self.a,self.b,c]),self.now,get)
+        self.assertEqual([call.args[0] for call in get.call_args_list],['/items/c'])
+        self.assertEqual(list(packet['details']),['aihot-item-c'])
+        info = packet['diagnostics']['readers']
+        self.assertEqual(info['blocked'],['aihot-item-b'])
+        self.assertEqual(list(info['review']),['aihot-item-c'])
 
     def test_full_window_requires_seven_days_or_real_end(self):
         self.b['timelineAt']=stamp(self.now-timedelta(days=8))

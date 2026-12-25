@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 import selected_recovery as repair
+import newsroom_network as network
 import shift_delivery as d
 import shift_watch as watch
 
@@ -90,6 +91,30 @@ class RecoveryTest(unittest.TestCase):
         with patch.object(repair,'held_source',return_value=True),self.assertRaises(ValueError):
             self.apply()
         self.assertFalse((self.out/'items/i.json').exists())
+
+    def test_single_handoff_stop_does_not_cancel_recovery_or_publish_cached_copy(self):
+        self.fetch.reset_mock()
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds(['https://aihot.news/story/s'])
+            result = repair.collect(self.source,[self.story,self.item],self.fetch,self.now)
+            self.assertEqual([c.args[0] for c in self.fetch.call_args_list],['/items/i'])
+            self.assertEqual(result['failures'],{self.story:'withdrawn_or_restricted'})
+            self.assertEqual(list(result['details']),[self.item])
+            with self.assertRaises(ValueError):
+                self.apply()
+            self.preview = result
+            self.assertEqual(self.apply({self.item:self.review[self.item]})['pending'],[self.story])
+            receipt = d.package(self.root,'readers','2026-12-25',self.delta())
+            self.assertTrue(receipt['needsReaderReview'])
+            self.assertEqual(receipt['pendingReaders'],[self.story])
+            self.assertFalse((self.out/'story/s.json').exists())
+
+    def test_completed_recovery_reports_no_unresolved_pages(self):
+        self.apply()
+        receipt = d.package(self.root,'readers','2026-12-25',self.delta())
+        self.assertFalse(receipt['needsReaderReview'])
+        self.assertEqual(receipt['pendingReaders'],[])
+        self.assertTrue((self.out/'items/i.json').exists())
 
     def test_reject_empty_or_overwritten_page(self):
         self.apply()

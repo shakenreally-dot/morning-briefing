@@ -17,7 +17,7 @@ from aihot_route_data import published_route_data
 from cloud_features import chart_heat
 from event_topics import linked_story
 from newsroom_handoff import activate_holds
-from newsroom_network import AIHOT_GUIDE, exact_sources, held_source, open_news
+from newsroom_network import AIHOT_GUIDE, add_link_holds, exact_sources, held_source, open_news
 from workbench_features import (AIHOT, DATA, ROOT, AihotCache, atomic_json, moment,
                                 plain, read_json, stable_json, stamp)
 
@@ -33,8 +33,31 @@ WINDOW = timedelta(minutes=30)
 HTTP_STATE = ROOT/'logs/selected-http-v2.json'
 
 
+def load_detail_holds(path):
+    """Accept only exact AIHOT article URLs from the private handoff, never exceptions."""
+    if path.resolve() != path:
+        raise ValueError('精选停采记录不能使用链接')
+    if not path.exists():
+        return
+    urls = json.loads(path.read_bytes())
+    if not isinstance(urls,list) or any(
+            not isinstance(url,str) or not re.fullmatch(
+                re.escape(AIHOT)+r'/(?:story|items)/'+KEY.pattern, url) for url in urls):
+        raise ValueError('精选单页停采须逐条提供对应的专题或条目网址')
+    add_link_holds(urls)
+
+
+def detail_blocked(fetch, route):
+    """A confirmed page hold forbids this reader, including fallback to a past copy."""
+    if held_source(AIHOT):
+        raise PermissionError('AIHOT 已停采')
+    return held_source(AIHOT + route) or getattr(fetch,'revoked',lambda _:False)(route) is True
+
+
 def probe(fetch, route, decode, *, required=True):
-    """Only transport/format failures are local. An access stop must propagate."""
+    """Isolate a known detail hold. Listing, site and unscoped stops still propagate."""
+    if not required and detail_blocked(fetch,route):
+        return {}  # Like a single 403. None would permit reuse of the old page.
     if held_source(AIHOT + route):
         raise PermissionError('AIHOT 已停采')
     try:
@@ -341,7 +364,7 @@ def collect(fetch, now, output, *, first_page=False):
         data = None
         if card['id'] in fresh:
             data = probe(fetch,path,lambda raw: reader(raw,folder,key),required=False)
-        if getattr(fetch,'revoked',lambda _:False)(path) is True:
+        if detail_blocked(fetch,path):
             return None, False
         field = 'storyDetail' if folder=='story' else 'aihotPage'
         if isinstance(data,dict) and field in data:
@@ -379,8 +402,14 @@ def collect(fetch, now, output, *, first_page=False):
         elif old.get(field):
             manifest[key] = old.get(key,old['checkedAt'])
     removed = [c['id'] for c in cards if not c['hasReaderFile'] and prior.get(c['id'],{}).get('hasReaderFile')]
+    # A card-only review never clears a changed reader. Keep each version visible to the desk.
+    review = {uid:packet['readerSourceVersion'] for uid,packet in details.items()
+              if prior.get(uid,{}).get('readerSourceVersion') != packet['readerSourceVersion']}
+    blocked = [card['id'] for card in cards if not card['hasReaderFile']
+               and detail_blocked(fetch,card['sourceUrl'].removeprefix(AIHOT))]
     return dict(manifest=manifest, details=details,
-                diagnostics=dict(hot=chart_info,timeline=feed_info,readers=dict(reused=reused,removed=removed)))
+                diagnostics=dict(hot=chart_info,timeline=feed_info,
+                                 readers=dict(reused=reused,removed=removed,review=review,blocked=blocked)))
 
 
 def publish(snapshot, output, now, *, apply):
@@ -423,6 +452,8 @@ def publish(snapshot, output, now, *, apply):
                 revoked.append(dest)
             continue
         packet = details[card['id']]
+        if held_source(card['sourceUrl']):
+            raise ValueError('预览中仍有停采详情，请重新核对')
         if not valid_packet(card,packet):
             raise ValueError('精选详情版本不符')
         if read_json(dest) != packet:
@@ -454,6 +485,7 @@ def get_page(request, *, timeout):
 
 class Fetch:
     def __init__(self, now):
+        load_detail_holds(HTTP_STATE.with_name('selected-access.json'))
         self.cache = AihotCache(HTTP_STATE, now=now, opener=self.open)
         self.cache.retry_delays = (1,)
         for route in self.cache.state.get('restrictedRoutes',[]):
@@ -516,7 +548,7 @@ def main():
         manifest = snapshot['manifest']
         for card in manifest['hotEvents'] + manifest['events']:
             folder,key = identity(card)
-            if card['hasReaderFile'] and fetch.revoked(f'/{folder}/{key}'):
+            if card['hasReaderFile'] and detail_blocked(fetch,f'/{folder}/{key}'):
                 raise ValueError('预览包含已撤下或受限详情，须重新核对')
     else:
         fetch = Fetch(now)

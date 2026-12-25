@@ -267,8 +267,16 @@ def delta(root, group, day, before):
 
 
 def package(root, group, day, changes):
+    # Include unresolved readers in the private receipt, even for a fallback built from
+    # listings alone. No separate recovery files or approvals enter the upload.
+    followup = {}
+    if group in ('selected','readers'):
+        current = json.loads(changes[MANIFEST]) if MANIFEST in changes else read(root/MANIFEST)
+        pending = [card['id'] for field in ('hotEvents','events')
+                   for card in current[field] if not card['hasReaderFile']]
+        followup = dict(pendingReaders=pending,needsReaderReview=bool(pending))
     if not changes:
-        return {'changed':False}
+        return dict(changed=False,**followup)
     directory = root/'logs/delivery'
     if directory.resolve() != directory:
         raise ValueError('交付工作目录不能是符号链接')
@@ -284,7 +292,7 @@ def package(root, group, day, changes):
         dest.write_bytes(raw)
         groups[str(path.parent)].append(dict(name=path.name,bytes=len(raw),sha256=sha256(raw).hexdigest()))
     receipt = dict(changed=True,branch=f'newsroom/{day}/{group}-{batch.name.removeprefix(f"{day}-{group}-")}',
-                   directory=str(batch.relative_to(root)),uploadByFolder=groups,remove=removed)
+                   directory=str(batch.relative_to(root)),uploadByFolder=groups,remove=removed,**followup)
     atomic_json(batch/'receipt.json',receipt,mode=0o600)
     return receipt
 

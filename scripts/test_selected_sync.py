@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 
+import newsroom_network as network
 import selected_sync as sync
 
 
@@ -201,6 +202,72 @@ class SelectedSyncTest(unittest.TestCase):
     def test_story_identity(self):
         with patch.object(sync,'linked_story',return_value=dict(publicId='one',digest='综述')):
             self.assertEqual(sync.reader(b'', 'story','one')['storyDetail']['digest'],'综述')
+
+    def test_known_single_page_refusal_keeps_other_readers_in_review(self):
+        self.responses['/items/a'] = self.item
+        self.responses['/story/s6'] = dict(storyDetail=dict(publicId='s6',title='热点事件6',digest='正文'))
+        get = Mock(side_effect=self.fetch)
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([sync.AIHOT+'/story/s5'])
+            result = sync.collect(get,self.now,self.out,first_page=True)
+        self.assertNotIn('/story/s5',[call.args[0] for call in get.call_args_list])
+        self.assertNotIn(self.cursor,[call.args[0] for call in get.call_args_list])
+        hot = result['manifest']['hotEvents']
+        self.assertFalse(hot[4]['hasReaderFile'])
+        self.assertEqual([c['hotRank'] for c in hot],list(range(1,11)))
+        self.assertTrue(hot[5]['hasReaderFile'])
+        info = result['diagnostics']['readers']
+        self.assertEqual(info['blocked'],['aihot-s5'])
+        self.assertEqual(set(info['review']),{'aihot-item-a','aihot-s6'})
+        for uid,version in info['review'].items():
+            self.assertEqual(version,result['details'][uid]['readerSourceVersion'])
+
+    def test_new_hold_rejects_previously_read_page_and_preserves_retained_tail_without_body(self):
+        self.responses['/items/a'] = self.item
+        self.responses['/items/b'] = self.item.replace(b'/items/a',b'/items/b')
+        first = sync.collect(self.fetch,self.now,self.out)
+        sync.publish(first,self.out,self.now,apply=True)
+        self.assertTrue((self.out/'items/b.json').is_file())
+        get = Mock(side_effect=self.fetch)
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([sync.AIHOT+'/items/b'])
+            with self.assertRaisesRegex(ValueError,'停采'):
+                sync.publish(first,self.out,self.now,apply=True)
+            update = sync.collect(get,self.now,self.out,first_page=True)
+            info = update['diagnostics']['readers']
+            self.assertEqual(info['blocked'],['aihot-item-b'])
+            self.assertEqual(info['removed'],['aihot-item-b'])
+            self.assertEqual(info['review'],{})
+            self.assertNotIn('aihot-item-b',update['details'])
+            self.assertNotIn('/items/b',[call.args[0] for call in get.call_args_list])
+            sync.publish(update,self.out,self.now,apply=True)
+            self.assertTrue((self.out/'items/a.json').is_file())
+            self.assertFalse((self.out/'items/b.json').exists())
+
+    def test_private_access_file_accepts_only_exact_detail_pages_before_any_requests(self):
+        path = self.out/'selected-access.json'
+        with patch.object(sync,'HTTP_STATE',self.out/'cache.json'), patch.object(
+                network,'HELD_LINKS',frozenset()), patch.object(sync,'open_news') as request:
+            for record in ({},['https://other.test/items/a'],[sync.AIHOT+'/'],
+                           [sync.AIHOT+'/items/a?secret=1'],[sync.AIHOT+'/story/s/extra'],[0]):
+                sync.atomic_json(path,record)
+                with self.assertRaises(ValueError):
+                    sync.Fetch(self.now)
+            sync.atomic_json(path,[sync.AIHOT+'/items/a',sync.AIHOT+'/story/b'])
+            fetch = sync.Fetch(self.now)
+            for route in ('/items/a','/story/b'):
+                self.assertEqual(sync.probe(fetch,route,None,required=False),{})
+            self.assertFalse(network.held_source(sync.AIHOT+'/story/bb'))
+            self.assertFalse(network.held_source(sync.AIHOT))
+            request.assert_not_called()
+
+    def test_unknown_denial_and_site_backoff_still_stop(self):
+        for error in (PermissionError('unscoped'), HTTPError('/',429,'rate',{},None),
+                      HTTPError('/',403,'stop',{'Retry-After':'300'},None)):
+            with self.assertRaises(PermissionError):
+                sync.probe(Mock(side_effect=error),'/items/a',None,required=False)
+        with patch.object(network,'HELD_HOSTS',{'aihot.news'}), self.assertRaises(PermissionError):
+            sync.probe(Mock(),'/items/a',None,required=False)
 
     def test_first_page_mode_does_not_touch_cursors_or_retained_tail(self):
         self.saved()

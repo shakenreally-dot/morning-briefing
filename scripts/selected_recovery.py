@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from selected_sync import (AIHOT, OUT, ROOT, WINDOW, Fetch, activate_holds, atomic_json, digest,
-                           held_source, identity, moment, probe, reader, reader_content, stamp,
+                           detail_blocked, held_source, identity, moment, probe, reader, reader_content, stamp,
                            valid_packet)
 
 PREVIEW = ROOT/'logs/selected-recovery.json'
@@ -27,13 +27,14 @@ def collect(manifest, ids, fetch, now):
         card = pending[uid]
         folder, key = identity(card)
         route = f'/{folder}/{key}'
-        if fetch.revoked(route):
+        if detail_blocked(fetch,route):
             failures[uid] = 'withdrawn_or_restricted'
             continue
         result = probe(fetch, route, lambda raw: reader(raw, folder, key), required=False)
-        if not result or fetch.revoked(route):
+        blocked = detail_blocked(fetch,route)
+        if not result or blocked:
             entry = fetch.cache.entries.get(route, {})
-            failures[uid] = ('withdrawn_or_restricted' if fetch.revoked(route)
+            failures[uid] = ('withdrawn_or_restricted' if blocked
                              else entry.get('lastError') or 'no_verified_page')
             continue
         payload = dict(id=uid, **result)
