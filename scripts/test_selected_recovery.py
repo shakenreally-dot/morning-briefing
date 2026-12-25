@@ -108,6 +108,34 @@ class RecoveryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'详情为空'):
             self.delta()
 
+    def test_excerpt_only_story(self):
+        excerpt = dict(sourceName='媒体',text='原页摘录')
+        self.assertTrue(repair.reader_content(dict(storyDetail={'excerpt':excerpt}),'story'))
+        self.assertFalse(repair.reader_content(dict(storyDetail={'excerpt':dict(excerpt,text=' '),
+            'timeline':[{}]}),'story'))
+
+    def test_item_requires_visible_content(self):
+        def valid(block):
+            return repair.reader_content(dict(aihotPage={'sections':[dict(kind='body',blocks=[block])]}),'items')
+        for empty in ({},None,dict(kind='separator'),dict(kind='paragraph',text=' '),dict(kind='list',items=[' '])):
+            self.assertFalse(valid(empty))
+        for full in (dict(kind='image',photo={'src':'https://example.com/a.png'}),
+                     dict(kind='video',url='https://example.com/clip'),dict(kind='table',rows=[['表格']]),
+                     dict(kind='list',items=['列表项']),dict(kind='quote',text='引用')):
+            self.assertTrue(valid(full))
+
+    def test_rendered_table_headers_and_nested_image_lists(self):
+        from selected_sync import reader
+        template = ('<script type="application/ld+json">{"@type":"NewsArticle",'
+                    '"url":"https://aihot.news/items/i"}</script><article><h1>标题</h1>'
+                    '<section><h2>AI 导读</h2>%s</section></article>')
+        for html in ('<table><tr><th>列名</th></tr></table>',
+                     '<ul><li><img src="https://example.com/image.png"></li></ul>'):
+            self.assertTrue(reader((template % html).encode(),'items','i')['aihotPage']['sections'])
+        for html in ('<table><tr><th> </th></tr></table>', '<ul><li><hr></li></ul>'):
+            with self.assertRaises(ValueError):
+                reader((template % html).encode(),'items','i')
+
     def test_watch_repeated_id_not_repeated_count(self):
         head = 'a'*40
         before = dict(self.source,events=[dict(self.source['events'][0],id='aihot-item-other')])

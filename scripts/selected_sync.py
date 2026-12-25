@@ -230,14 +230,43 @@ def identity(card):
     return folder, key
 
 
+def visible_block(block):
+    """Check the text and structured children that AihotPageReader can display."""
+    if not isinstance(block,dict):
+        return False
+    if plain(block.get('text')):
+        return True
+    kind = block.get('kind')
+    if kind == 'list':
+        return any(map(plain,block.get('items',[]))) or any(
+            visible_block(child) for entry in block.get('entries',[]) if isinstance(entry,dict)
+            for child in entry.get('blocks',[]))
+    if kind == 'quote':
+        return any(map(visible_block,block.get('blocks',[])))
+    if kind == 'table':
+        return any(map(plain,block.get('headers',[]))) or any(
+            plain(cell) for row in block.get('rows',[]) for cell in row)
+    if kind == 'image':
+        photo = block.get('photo') or {}
+        return bool(plain(photo.get('src')) or plain(photo.get('url')))
+    return kind == 'video' and bool(plain(block.get('url')))
+
+
 def reader_content(packet, folder):
     if folder == 'story':
         story = packet['storyDetail']
-        return any(plain(story.get(k)) for k in ('digest','summary','excerpt')) or any(
-            isinstance(row, dict) and row for k in ('developments','timeline') for row in (story.get(k) or []))
+        excerpt = story.get('excerpt')
+        text = excerpt.get('text') if isinstance(excerpt,dict) else excerpt
+        return any(map(plain,(story.get('digest'),story.get('summary'),text))) or any(
+            isinstance(row,dict) and plain(row.get('title'))
+            for k in ('developments','timeline') for row in (story.get(k) or []))
     page = packet['aihotPage']
-    return any(s.get('blocks') and s.get('kind') in ('guide','body','quoted-post','reason')
-               for s in page.get('sections',[]))
+    for section in page.get('sections',[]):
+        if section.get('kind') not in ('guide','body','quoted-post','reason'):
+            continue
+        if any(map(visible_block,section.get('blocks',[]))):
+            return True
+    return False
 
 
 def reader(raw, folder, key):
