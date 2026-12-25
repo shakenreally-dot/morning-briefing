@@ -6,7 +6,7 @@
   "cutoff": "2026-12-25T09:30:00+08:00",
   "publish": "2026-12-25T09:30:00+08:00",
   "issueNumber": "第 026 期",
-  "storyCount": 1,
+  "storyCount": 2,
   "events": [
     {
       "id": "552082390fa0a074",
@@ -86,6 +86,61 @@
       "importance": 4,
       "score": 4.2,
       "frontPageRank": 1
+    },
+    {
+      "id": "e3fcf50f81152e6d",
+      "eventId": "e3fcf50f81152e6d",
+      "title": "国家统计局：12月中旬50种重要生产资料中32种降价",
+      "summary": "国家统计局监测的50种重要生产资料中，12月中旬有32种价格较上旬下降、15种上涨、3种持平。黑色和有色金属10种产品均下跌，铝锭跌幅9.7%；烧碱上涨3.4%，居涨幅首位。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-24T09:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "监测覆盖全国31个省区市、50种重要生产资料，国统局原页准确标记窗口起点，15涨32降3平及各品种涨跌可按原表逐行核算。"
+      },
+      "authority": {
+        "label": "国家统计局",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+        "keyword": "主表「2026年12月中旬流通领域重要生产资料市场价格变动情况」；附表「流通领域重要生产资料市场价格监测产品规格说明表」",
+        "publishedAt": "2026-12-24T09:30:00+08:00"
+      },
+      "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+          "keyword": "主表「2026年12月中旬流通领域重要生产资料市场价格变动情况」；附表「流通领域重要生产资料市场价格监测产品规格说明表」",
+          "publishedAt": "2026-12-24T09:30:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-25",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-24",
+        "sourcePublished": "2026-12-24T09:30:00+08:00",
+        "reason": "监测覆盖全国31个省区市、50种重要生产资料，国统局原页准确标记窗口起点，15涨32降3平及各品种涨跌可按原表逐行核算。",
+        "score": 79
+      },
+      "importance": 4,
+      "score": 3.95,
+      "frontPageRank": 2
     }
   ],
   "sources": [
@@ -93,6 +148,12 @@
       "count": 8,
       "generatedAt": "2026-12-25T00:00:00.322Z",
       "id": "aihot-daily"
+    },
+    {
+      "count": 0,
+      "id": "pbc",
+      "reason": "交接停采，未请求",
+      "status": "停采"
     },
     {
       "count": 0,
@@ -150,16 +211,51 @@
     },
     {
       "count": 0,
+      "id": "aljazeera-world",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "xinhua",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
       "id": "kimi-official",
       "reason": "交接停采，未请求",
       "status": "停采"
     },
     {
-      "count": 7,
-      "id": "pbc",
-      "inWindow": 7,
-      "inspected": 60,
-      "status": "正常"
+      "count": 0,
+      "id": "fortune/index.htm",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "finance/",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "tech/",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "politics/",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "xinhua-home",
+      "reason": "交接停采，未请求",
+      "status": "停采"
     },
     {
       "count": 1,
@@ -190,18 +286,14 @@
       "status": "正常"
     },
     {
-      "count": 7,
+      "count": 0,
       "id": "sina-finance",
-      "inWindow": 18,
-      "inspected": 18,
       "listing": {
-        "inspected": 18,
-        "latest": "2026-12-25T09:29:22+08:00",
-        "oldest": "2026-12-25T09:15:34+08:00",
-        "pages": 1,
-        "stop": "已取到窗口内样本"
+        "pages": 0,
+        "stop": "请求或解析失败"
       },
-      "status": "正常"
+      "reason": "URLError",
+      "status": "采集失败"
     },
     {
       "count": 0,
@@ -265,24 +357,10 @@
       "status": "正常"
     },
     {
-      "count": 7,
-      "id": "aljazeera-world",
-      "inWindow": 25,
-      "inspected": 25,
-      "status": "正常"
-    },
-    {
       "count": 1,
       "id": "mfa",
       "inWindow": 1,
       "inspected": 8,
-      "status": "正常"
-    },
-    {
-      "count": 7,
-      "id": "xinhua",
-      "inWindow": 8,
-      "inspected": 23,
       "status": "正常"
     },
     {
@@ -320,26 +398,6 @@
       "status": "正常"
     },
     {
-      "count": 20,
-      "id": "fortune/index.htm"
-    },
-    {
-      "count": 0,
-      "id": "finance/"
-    },
-    {
-      "count": 13,
-      "id": "tech/"
-    },
-    {
-      "count": 5,
-      "id": "politics/"
-    },
-    {
-      "count": 26,
-      "id": "xinhua-home"
-    },
-    {
       "count": 0,
       "id": "workbench-candidates"
     }
@@ -347,10 +405,15 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.news.cn/tech/20261224/0fa58059625c430b9f7e51cc748ef627/c.html"
     }
   ],
   "frontPageIds": [
-    "552082390fa0a074"
+    "552082390fa0a074",
+    "e3fcf50f81152e6d"
   ]
 }
