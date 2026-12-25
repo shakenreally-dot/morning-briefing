@@ -1,0 +1,174 @@
+{
+  "asOfDate": "2026-12-24",
+  "editionDate": "2026-12-25",
+  "generatedAt": "2026-12-25T09:31:04.243184+08:00",
+  "markets": [
+    {
+      "english": "A-SHARES",
+      "indices": [
+        {
+          "change": "+5.09",
+          "close": "3,583.72",
+          "name": "上证指数",
+          "pct": 0.14,
+          "previousClose": 3578.63,
+          "previousDate": "2026-12-23",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sh000001 · day · 2026-12-24 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,2026-12-10,2026-12-24,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,2026-12-10,2026-12-24,15,",
+          "symbol": "000001.SH",
+          "tradingDate": "2026-12-24"
+        },
+        {
+          "change": "+40.77",
+          "close": "10,478.06",
+          "name": "深证成指",
+          "pct": 0.39,
+          "previousClose": 10437.29,
+          "previousDate": "2026-12-23",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sz399001 · day · 2026-12-24 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399001,day,2026-12-10,2026-12-24,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399001,day,2026-12-10,2026-12-24,15,",
+          "symbol": "399001.SZ",
+          "tradingDate": "2026-12-24"
+        },
+        {
+          "change": "+10.71",
+          "close": "2,238.04",
+          "name": "创业板指",
+          "pct": 0.48,
+          "previousClose": 2227.33,
+          "previousDate": "2026-12-23",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sz399006 · day · 2026-12-24 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,2026-12-10,2026-12-24,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,2026-12-10,2026-12-24,15,",
+          "symbol": "399006.SZ",
+          "tradingDate": "2026-12-24"
+        },
+        {
+          "change": "+16.85",
+          "close": "1,263.06",
+          "name": "科创 50",
+          "pct": 1.35,
+          "previousClose": 1246.21,
+          "previousDate": "2026-12-23",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sh000688 · day · 2026-12-24 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000688,day,2026-12-10,2026-12-24,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000688,day,2026-12-10,2026-12-24,15,",
+          "symbol": "000688.SH",
+          "tradingDate": "2026-12-24"
+        }
+      ],
+      "key": "cn",
+      "label": "A股",
+      "news": [
+        {
+          "locator": "两市半日合计成交7807亿元",
+          "publishedAt": "2026-12-24T11:57:00+08:00",
+          "sourceLabel": "新华财经（东方财富刊载）",
+          "sourceUrl": "https://finance.eastmoney.com/a/202612243963221412.html",
+          "summary": "沪指午间下跌0.10%，深成指、创业板指分别上涨0.21%、0.10%。两市半日成交7807亿元，人形机器人板块领涨。",
+          "tag": "午评",
+          "title": "午评：创业板指冲高回落涨0.1% 机器人产业链领涨"
+        },
+        {
+          "locator": "刷新年内新低",
+          "publishedAt": "2026-12-24T16:45:00+08:00",
+          "sourceLabel": "财联社（东方财富刊载）",
+          "sourceUrl": "https://finance.eastmoney.com/a/202612243963394752.html",
+          "summary": "沪指、深成指、创业板指收涨0.14%、0.39%、0.48%。两市成交额1.2万亿元，机器人板块超过三十只成分股涨停。",
+          "tag": "收评",
+          "title": "【每日收评】三大指数震荡收红，两市成交额萎缩至1.2万亿，机器人产业链全线爆发"
+        },
+        {
+          "locator": "板块短线拉升",
+          "publishedAt": "2026-12-24T14:27:00+08:00",
+          "sourceLabel": "东方财富Choice数据（东方财富刊载）",
+          "sourceUrl": "https://finance.eastmoney.com/a/202612243963295661.html",
+          "summary": "盘中数据安全板块短线拉升，信雅达涨停，兆日科技、汇纳科技等跟涨。此条为盘中观察，不是收盘表现。",
+          "tag": "板块异动",
+          "title": "数据安全板块短线拉升 信雅达涨停"
+        }
+      ],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 未复权指数日线",
+      "status": "open",
+      "tradingDate": "2026-12-24"
+    },
+    {
+      "english": "HONG KONG",
+      "indices": [
+        {
+          "change": "+103.92",
+          "close": "22,697.41",
+          "name": "恒生指数",
+          "pct": 0.46,
+          "previousClose": 22593.49,
+          "previousDate": "2026-12-23",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "hkHSI · day · 2026-12-24 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSI,day,2026-12-10,2026-12-24,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSI,day,2026-12-10,2026-12-24,15,",
+          "symbol": "HSI",
+          "tradingDate": "2026-12-24"
+        },
+        {
+          "change": "+29.20",
+          "close": "3,621.78",
+          "name": "恒生科技",
+          "pct": 0.81,
+          "previousClose": 3592.58,
+          "previousDate": "2026-12-23",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "hkHSTECH · day · 2026-12-24 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSTECH,day,2026-12-10,2026-12-24,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSTECH,day,2026-12-10,2026-12-24,15,",
+          "symbol": "HSTECH",
+          "tradingDate": "2026-12-24"
+        },
+        {
+          "change": "+42.67",
+          "close": "7,748.94",
+          "name": "恒生国企",
+          "pct": 0.55,
+          "previousClose": 7706.27,
+          "previousDate": "2026-12-23",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "hkHSCEI · day · 2026-12-24 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSCEI,day,2026-12-10,2026-12-24,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hkHSCEI,day,2026-12-10,2026-12-24,15,",
+          "symbol": "HSCEI",
+          "tradingDate": "2026-12-24"
+        }
+      ],
+      "key": "hk",
+      "label": "港股",
+      "news": [],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 未复权指数日线",
+      "status": "open",
+      "tradingDate": "2026-12-24"
+    }
+  ],
+  "missingMarkets": []
+}
