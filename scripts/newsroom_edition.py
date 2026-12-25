@@ -361,7 +361,7 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
     if old and batch.get('originalQueueMissing'):
         # The archive drawer describes the first pass. Never mask it with
         # later outages. New article attribution is in the article itself.
-        sources = old['sources'] + [s for s in sources if s['id'] not in {r['id'] for r in old['sources']}]
+        sources = old['sources']
     edition = from_packet({**meta,'events':stories,'sources':sources,
                            'selectionAudit':[{'stage':'editor-reviewed','url':r['primarySourceUrl']} for r in stories]},packet)
     reading = data/'workbench/reading'

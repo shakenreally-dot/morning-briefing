@@ -74,6 +74,30 @@ class PublicMorning(TestCase):
         self.assertEqual([p.read_bytes() for p in self.paths],before)
         self.assertEqual(read_json(self.issue)['sources'][0]['status'],'采集中断，覆盖未核实')
 
+    def test_rebuilt_queue_never_exports_new_or_changed_collection_records(self):
+        first = self.publish()
+        url = 'https://example.org/new-report'
+        sid = key(url)
+        doc = read_json(self.folder/'sources'/(self.sid+'.json'))
+        doc.update(url=url,sourcePage=url,title='示例机构公布出口数据',
+                   blocks=[dict(kind='paragraph',text='出口产品分类与销售地区统计，保留原文和完整时间信息。'*15)])
+        doc['digest'] = digest(doc['blocks'])
+        atomic_json(self.folder/'sources'/(sid+'.json'),doc)
+        batch = read_json(self.folder/'batch.json')
+        batch.update(originalQueueMissing=True,candidates=[dict(id=sid,articleDigest=digest(doc))],
+                     sources=[dict(id='offline-recovery',status='停采'),dict(id='new-private',status='采集失败')])
+        atomic_json(self.folder/'batch.json',batch)
+        entry = dict(id=sid,digest=doc['digest'],title=doc['title'],section='A2',factors=[4,4,4,5],
+                     summary='本次出口数据分产品和地区披露，分类统计采用同一口径，并对照此前的同期数据，列明各个地区和不同产品的同比变化。',
+                     reason='出口结构变化',reviewed=True,license='离线测试',locator='正文首段')
+        amended = make_edition(dict(date=self.day,stories=[entry],amend=True),
+                               apply=True,data=self.data,work=self.work)
+        self.assertEqual(amended['sources'],first['sources'])
+        self.assertEqual(check_public_morning(self.data,self.day)['full'],2)
+        self.assertEqual(read_json(self.base)['articles'][sid]['sourceUrl'],url)
+        for path in self.paths:
+            self.assertNotIn('new-private',path.read_text())
+
     def test_required_inputs_and_index_must_agree(self):
         self.publish()
         for path in self.paths:
