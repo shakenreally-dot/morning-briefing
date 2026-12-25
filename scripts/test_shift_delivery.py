@@ -74,6 +74,20 @@ class Delivery(TestCase):
             with self.assertRaises(ValueError):
                 d.verify_pr(self.root,'other/main')
 
+    def test_unchanged_clock_allows_exact_removal_but_no_other_card_change(self):
+        self.manifest['hotCheckedAt'] = self.at
+        self.put(d.MANIFEST,self.manifest)
+        prior = dict(self.hot,hasReaderFile=True,readerSourceVersion='0'*64)
+        previous = {d.MANIFEST:json.dumps(dict(self.manifest,hotEvents=[prior])).encode(),
+                    d.SELECTED/'story/ab.json':b'old'}
+        changes = self.changes(previous=previous)
+        self.assertEqual(set(changes),set(previous))
+        self.assertIsNone(changes[d.SELECTED/'story/ab.json'])
+        for update in (dict(heat=500),dict(title='其他标题'),dict(readerSourceVersion='0'*64)):
+            self.put(d.MANIFEST,dict(self.manifest,hotEvents=[dict(self.hot,**update)]))
+            with self.assertRaisesRegex(ValueError,'旧时间'):
+                self.changes(previous=previous)
+
     def test_symlinks_are_not_public_products(self):
         real = self.root/d.MANIFEST
         real.rename(self.root/'private')

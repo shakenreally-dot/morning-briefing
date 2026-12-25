@@ -269,6 +269,36 @@ class SelectedSyncTest(unittest.TestCase):
         with patch.object(network,'HELD_HOSTS',{'aihot.news'}), self.assertRaises(PermissionError):
             sync.probe(Mock(),'/items/a',None,required=False)
 
+    def test_real_cache_propagates_unscoped_permission_but_isolates_http_403(self):
+        with patch.object(sync,'HTTP_STATE',self.out/'cache.json'),patch.object(
+                sync,'open_news',side_effect=PermissionError('unknown')) as request:
+            fetch = sync.Fetch(self.now)
+            for route in ('/items/a','/items/b'):
+                with self.assertRaises(PermissionError):
+                    sync.probe(fetch,route,lambda raw:raw,required=False)
+            request.assert_called_once()
+            request.reset_mock()
+            request.side_effect = [HTTPError('/',403,'no',{},None) for _ in range(2)]
+            fetch = sync.Fetch(self.now)
+            for route in ('/items/a','/items/b'):
+                self.assertIsNone(sync.probe(fetch,route,lambda raw:raw,required=False))
+            self.assertEqual(request.call_count,2)
+
+    def test_reopen_preview_without_loading_blocked_copies_or_refreshing_time(self):
+        self.responses['/items/a'] = self.item
+        self.responses['/items/b'] = self.item.replace(b'/items/a',b'/items/b')
+        original = sync.collect(self.fetch,self.now,self.out)
+        fetch = Mock()
+        fetch.revoked.side_effect = lambda route:route=='/items/a'
+        clean = sync.current_preview(original,fetch)
+        fetch.assert_not_called()
+        self.assertEqual(clean['manifest']['checkedAt'],original['manifest']['checkedAt'])
+        self.assertEqual(list(clean['details']),['aihot-item-b'])
+        self.assertTrue(original['manifest']['events'][0]['hasReaderFile'])
+        self.assertTrue(sync.publish(clean,self.out,self.now,apply=True)['applied'])
+        self.assertFalse((self.out/'items/a.json').exists())
+        self.assertTrue((self.out/'items/b.json').is_file())
+
     def test_first_page_mode_does_not_touch_cursors_or_retained_tail(self):
         self.saved()
         get = Mock(side_effect=self.fetch)

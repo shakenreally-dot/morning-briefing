@@ -7,7 +7,7 @@ import json
 import subprocess
 
 from selected_sync import (AIHOT, KEY, PREVIEW, ROOT, OUT, Fetch, activate_holds, atomic_json, digest,
-                           append_tail, detail_blocked, held_source, identity, moment, plain, probe, publish,
+                           append_tail, current_preview, detail_blocked, held_source, identity, moment, plain, probe, publish,
                            reader, valid_packet)
 
 
@@ -38,6 +38,7 @@ def eligible(manifest, state, now, observation=None):
 
 
 def extend(snapshot, proof, now, fetch):
+    snapshot = current_preview(snapshot,fetch)
     src = snapshot['manifest']
     old = src['events']
     info = snapshot.get('diagnostics',{}).get('timeline',{})

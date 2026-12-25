@@ -54,6 +54,39 @@ def detail_blocked(fetch, route):
     return held_source(AIHOT + route) or getattr(fetch,'revoked',lambda _:False)(route) is True
 
 
+def current_preview(snapshot, fetch):
+    """Reconcile late restrictions across both lists, without changing the source snapshot."""
+    if isinstance(fetch,Fetch):
+        fetch.check()
+    manifest = dict(snapshot['manifest'])
+    cleared = set()
+    for field in ('hotEvents','events'):
+        if field not in manifest:
+            continue
+        cards = []
+        for card in manifest[field]:
+            if card.get('hasReaderFile'):
+                folder,key = identity(card)
+                if detail_blocked(fetch,f'/{folder}/{key}'):
+                    cleared.add(card['id'])
+                    card = dict(card,hasReaderFile=False)
+                    card.pop('readerSourceVersion',None)
+            cards.append(card)
+        manifest[field] = cards
+    if not cleared:
+        return snapshot
+    diagnostics = snapshot.get('diagnostics',{})
+    info = diagnostics.get('readers',{})
+    def remaining(data):
+        return {uid:row for uid,row in data.items() if uid not in cleared}
+    readers = dict(info,blocked=sorted(cleared | set(info.get('blocked',[]))),
+                   clearedFromPreview=sorted(cleared | set(info.get('clearedFromPreview',[]))),
+                   review=remaining(info.get('review',{})),
+                   reused=[uid for uid in info.get('reused',[]) if uid not in cleared])
+    return dict(snapshot,manifest=manifest,details=remaining(snapshot['details']),
+                diagnostics=dict(diagnostics,readers=readers))
+
+
 def probe(fetch, route, decode, *, required=True):
     """Isolate a known detail hold. Listing, site and unscoped stops still propagate."""
     if not required and detail_blocked(fetch,route):
@@ -498,6 +531,10 @@ class Fetch:
         self.cache.save()
 
     def check(self):
+        # The cache records a transport-level PermissionError and returns None.
+        # Unlike a confirmed per-page HTTP denial, its scope is unknown.
+        if any(row.get('error')=='PermissionError' for row in self.cache.network_log):
+            raise PermissionError('AIHOT 拒绝范围不明，本批暂停取件')
         if (held_source(AIHOT) or self.cache.entries.get('/',{}).get('restricted')
                 or self.cache.state.get('pauseUntil',0) > self.cache.now):
             raise PermissionError('AIHOT 已停采或处于限流等待期')
@@ -543,13 +580,7 @@ def main():
     now = datetime.now(timezone.utc)
     if args.from_preview:
         fetch = Fetch(now)
-        fetch.check()
-        snapshot = json.loads(PREVIEW.read_bytes())
-        manifest = snapshot['manifest']
-        for card in manifest['hotEvents'] + manifest['events']:
-            folder,key = identity(card)
-            if card['hasReaderFile'] and detail_blocked(fetch,f'/{folder}/{key}'):
-                raise ValueError('预览包含已撤下或受限详情，须重新核对')
+        snapshot = current_preview(json.loads(PREVIEW.read_bytes()),fetch)
     else:
         fetch = Fetch(now)
         try:

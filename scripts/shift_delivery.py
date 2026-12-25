@@ -106,9 +106,25 @@ def reader_additions(root, old, current, before):
                 files.add(path)
             elif card['hasReaderFile'] and before(path) != regular(root, path):
                 raise ValueError('不得重写已刊详情')
+    if len(files) == 1 and before(MANIFEST) == regular(root,MANIFEST):
+        return set()  # No new approvals: report outstanding IDs without creating an empty PR.
     if len(files) == 1 or stable_json(old) != stable_json(current):
         raise ValueError('仅允许待补变为已核，保留原榜、时间轴、时间及已有详情')
     return files
+
+
+def only_reader_removals(previous, current):
+    """Do not invent a fresh listing observation when withdrawing a reader."""
+    if len(previous)!=len(current):
+        return False
+    for prior, card in zip(previous,current):
+        if prior == card:
+            continue
+        expected = dict(prior,hasReaderFile=False)
+        version = expected.pop('readerSourceVersion',None)
+        if prior.get('hasReaderFile') is not True or not version or card!=expected:
+            return False
+    return True
 
 
 def approved_paths(root, group, day, before):
@@ -147,7 +163,8 @@ def approved_paths(root, group, day, before):
             previous = old.get(key,old.get('checkedAt'))
             if previous and moment(current.get(key,current['checkedAt'])) < moment(previous):
                 raise ValueError('不能回退分项同步时间')
-            if previous and current[field] != old[field] and current.get(key,current['checkedAt']) == previous:
+            if (previous and current.get(key,current['checkedAt']) == previous
+                    and not only_reader_removals(old[field],current[field])):
                 raise ValueError('变更的分项仍使用旧时间，请复核')
         for card in current['hotEvents']+current['events']:
             if not card['hasReaderFile']:

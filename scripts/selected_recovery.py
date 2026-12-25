@@ -58,10 +58,13 @@ def apply(output, preview, approved, fetch, now):
     if (held_source(AIHOT) or digest(manifest) != preview['base'] or not isinstance(approved, dict)
             or not approved or not approved.keys() <= pending.keys() & preview['details'].keys()):
         raise ValueError('清单已变、停采或没有匹配的核稿记录')
-    writes = {}
+    writes, blocked = {}, []
     for uid, version in approved.items():
         card = pending[uid]
         folder, key = identity(card)
+        if detail_blocked(fetch,f'/{folder}/{key}'):
+            blocked.append(uid)
+            continue
         dest = output/folder/(key+'.json')
         candidate = preview['details'][uid]
         packet, at = candidate['packet'], moment(candidate['observedAt'])
@@ -75,8 +78,10 @@ def apply(output, preview, approved, fetch, now):
         writes[dest] = packet
     for dest, packet in writes.items():
         atomic_json(dest, packet, compact=True)
-    atomic_json(output/'manifest.json', manifest, compact=True)
-    return dict(added=list(approved), pending=list(missing(manifest)))
+    if writes:
+        atomic_json(output/'manifest.json', manifest, compact=True)
+    return dict(added=[packet['id'] for packet in writes.values()],blocked=blocked,
+                pending=list(missing(manifest)))
 
 
 def main():
