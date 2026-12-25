@@ -373,7 +373,10 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
         try:
             if isinstance(spec,str):
                 if scoped:
-                    return reads.listing(endpoint(spec), lambda: xinhua(spec,since,cutoff))
+                    rows,state = reads.listing(endpoint(spec), lambda: xinhua(spec,since,cutoff))
+                    if not rows:
+                        state.update(status='列表未覆盖有效窗口稿件',reason='未见当期日期线索')
+                    return rows,state
                 return xinhua(spec,since,cutoff)
             request = {**spec, 'maxPerIssue': 7}
             if mode == 'daily':

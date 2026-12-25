@@ -24,15 +24,18 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time, timedelta, timezone
 from email.utils import parsedate_to_datetime
+import gzip
 from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
+from io import BytesIO
 import json
 from math import isfinite
 import os
 from pathlib import Path
 import re
 import sqlite3
+from threading import Lock
 import time as pytime
 import urllib.error
 from urllib.parse import quote, urljoin, urlsplit
@@ -319,7 +322,21 @@ def http_get(url: str, *, ua_mode: str = "web", timeout: int = 10, max_bytes: in
         },
     )
     with open_news(req, timeout=timeout) as resp:
-        raw = resp.read(max_bytes)
+        # Some publishers send gzip even without content negotiation. Bound both
+        # the wire bytes and the decoded body before handing anything to a parser.
+        encoding = (resp.headers.get("Content-Encoding") or "identity").strip().lower()
+        if encoding in ("gzip", "x-gzip"):
+            wire = resp.read(max_bytes + 1)
+            if len(wire) > max_bytes:
+                raise ValueError("compressed response exceeds limit")
+            with gzip.GzipFile(fileobj=BytesIO(wire)) as stream:
+                raw = stream.read(max_bytes + 1)
+            if len(raw) > max_bytes:
+                raise ValueError("uncompressed response exceeds limit")
+        elif encoding in ("", "identity"):
+            raw = resp.read(max_bytes)
+        else:
+            raise ValueError("unsupported content encoding")
         charset = resp.headers.get_content_charset() or "utf-8"
         return raw.decode(charset, errors="replace")
 
@@ -668,7 +685,7 @@ def read_changelog_source(source: dict, raw: str) -> list[dict]:
     return out
 
 
-def read_html_source(source: dict, raw: str, earliest: datetime) -> tuple[list[dict], int]:
+def read_html_source(source: dict, raw: str, earliest: datetime, *, fetch=None) -> tuple[list[dict], int]:
     doc = PageMarkup(raw)
     pattern = re.compile(source["pattern"])
     exclude = re.compile(source.get("exclude", r"(?!)"))
@@ -702,7 +719,7 @@ def read_html_source(source: dict, raw: str, earliest: datetime) -> tuple[list[d
         checked_time = (None, False)
         art_title = None
         try:
-            html = http_get(url, ua_mode=source.get("userAgent", "web"), timeout=8, max_bytes=1_200_000)
+            html = (fetch or http_get)(url, ua_mode=source.get("userAgent", "web"), timeout=8, max_bytes=1_200_000)
             pdoc = PageMarkup(html)
             meta = pdoc.meta
             if source.get("topic") == "AI":
@@ -769,8 +786,19 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
                  only_urls: set[str] | None = None) -> tuple[list[dict], dict]:
     state = {k: source[k] for k in ("id", "name", "section", "url")}
     limits = reads if source.get("morningRetry") and getattr(reads,"scope_links",False) else None
+    failures = Counter()
+    control = Lock()
+
     def preview(url, **kwargs):
-        return listing_get({}, url, reads=limits, **kwargs)
+        # HTML and discovery previews use separate worker threads. Re-apply the
+        # morning guard per URL and keep a failed preview visible in the ledger.
+        try:
+            return listing_get({}, url, reads=limits, **kwargs)
+        except (OSError, ValueError, EOFError) as exc:
+            with control:
+                failures["skipped" if isinstance(exc, PermissionError) else "failed"] += 1
+            raise
+
     try:
         kind = source["kind"]
         if kind in ("aihot_originals", "aihot_daily"):
@@ -815,7 +843,7 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
                 rows = read_changelog_source(source, raw)
                 inspected = len(rows)
             else:
-                rows, inspected = read_html_source(source, raw, earliest)
+                rows, inspected = read_html_source(source, raw, earliest, fetch=preview)
 
         if only_urls is not None:
             rows = [row for row in rows if row.get('url') in only_urls]
@@ -847,6 +875,12 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
             status = "列表未覆盖有效窗口稿件"
         if kind == "aihot_daily" and not items:
             status = "当期日报无可用稿"
+        if limits and failures:
+            status = "部分预读未核实"
+            state["reason"] = f"预读失败 {failures['failed']}，受限跳过 {failures['skipped']}"
+        elif limits and kind == "html" and inspected and not rows:
+            status = "栏目待核对"
+            state["reason"] = "有链接但没有可核日期的条目"
         return items, state | {"status": status, "count": len(items), "sampleDropped": rejected, "inspected": inspected, "inWindow": window_count}
     except Exception as err:
         reason = getattr(err, "code", None) or type(err).__name__
