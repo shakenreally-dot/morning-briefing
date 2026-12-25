@@ -54,6 +54,19 @@ def access_limits(folder):
     return checked_holds(hosts),links
 
 
+def apply_access(folder):
+    """Apply the same restrictions in a new checkout and a staged, offline restore."""
+    hosts,links = access_limits(folder)
+    add_link_holds(links)
+    if (folder/'batch.json').exists():
+        batch = private_json(folder/'batch.json')
+        add_link_holds(batch.get('readLinkStops',{}))
+        if not set(batch.get('heldLinkIds',[])) <= {digest(url) for url in links}:
+            raise ValueError('交接缺少当班单链接限制，请先恢复停采依据')
+    add_process_holds(hosts)
+    return hosts
+
+
 def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
     """A missing mount must not silently start a fresh batch. Never export the path."""
     if date.fromisoformat(day).isoformat() != day:
@@ -84,13 +97,7 @@ def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
                  folder.parent/'article-sources'):
         if part.is_symlink():
             raise ValueError('晨报私有目录禁止使用链接')
-    hosts,links = access_limits(folder)
-    add_link_holds(links)
-    if (folder/'batch.json').exists():
-        batch = private_json(folder/'batch.json')
-        add_link_holds(batch.get('readLinkStops',{}))
-        if not set(batch.get('heldLinkIds',[])) <= {digest(url) for url in links}:
-            raise ValueError('交接缺少当班单链接限制，请先恢复停采依据')
+    hosts = apply_access(folder)
     hosts = checked_holds([*hosts,*day_holds(local/day),*day_holds(work/day)])
     add_process_holds(hosts)
     if writable:
