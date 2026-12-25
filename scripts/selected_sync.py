@@ -233,11 +233,27 @@ def identity(card):
 def reader_content(packet, folder):
     if folder == 'story':
         story = packet['storyDetail']
-        return any(plain(story.get(k)) for k in ('digest','summary','excerpt')) or any(
-            isinstance(row, dict) and row for k in ('developments','timeline') for row in (story.get(k) or []))
+        excerpt = story.get('excerpt')
+        text = excerpt.get('text') if isinstance(excerpt,dict) else excerpt
+        return any(map(plain,(story.get('digest'),story.get('summary'),text))) or any(
+            isinstance(row,dict) and plain(row.get('title'))
+            for k in ('developments','timeline') for row in (story.get(k) or []))
     page = packet['aihotPage']
-    return any(s.get('blocks') and s.get('kind') in ('guide','body','quoted-post','reason')
-               for s in page.get('sections',[]))
+    for section in page.get('sections',[]):
+        if section.get('kind') not in ('guide','body','quoted-post','reason'):
+            continue
+        for block in section.get('blocks',[]):
+            if not isinstance(block,dict):
+                continue
+            if plain(block.get('text')) or any(map(plain,block.get('items',[]))):
+                return True
+            if block.get('kind') == 'table' and any(plain(cell) for row in block.get('rows',[]) for cell in row):
+                return True
+            if block.get('kind') == 'image' and plain((block.get('photo') or {}).get('src')):
+                return True
+            if block.get('kind') == 'video' and plain(block.get('url')):
+                return True
+    return False
 
 
 def reader(raw, folder, key):
