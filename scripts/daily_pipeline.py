@@ -42,7 +42,7 @@ from zoneinfo import ZoneInfo
 
 from event_editor import edit_events, read_issue_history, read_recent_updates, story_sources
 from market_archive import bind_current_market
-from newsroom_network import check_destination, exact_sources, held_source, open_news
+from newsroom_network import check_destination, exact_sources, held_source, open_news, public_get
 from news_photos import attach_archive_covers, primary_photos, topical_terms
 from news_desk import CORPORATE, LAUNCH, MODEL, confirm_release_times, dated_background, front_page_ids, impact_key, judgment, publisher
 from news_sources import discovery, kimi_news, listed_filings, model_notes, original_publish_time, sec_filings
@@ -592,6 +592,13 @@ def read_sina_api(source: dict, raw: str, *, morning=False) -> list[dict]:
     return out
 
 
+def listing_get(source, url, **kwargs):
+    """Retry one failed GET only for the morning feed, never a refusal or an entire batch."""
+    if source.get("morningRetry"):
+        return public_get(lambda: http_get(url, **kwargs))
+    return http_get(url, **kwargs)
+
+
 def sina_morning_rows(source, earliest, cutoff, state):
     """Seek the first page reaching the cutoff. This is a sample, not a 24-hour archive."""
     listing = state["listing"] = {"pages": 0, "stop": "请求或解析失败"}
@@ -601,7 +608,7 @@ def sina_morning_rows(source, earliest, cutoff, state):
         url = SINA_LIST[:-1] + str(page)
         check_destination(url)  # Preserve any outer restriction before locking down redirects.
         with exact_sources([url]):
-            raw = http_get(url, ua_mode=source.get("userAgent", "web"), timeout=5)
+            raw = listing_get(source, url, ua_mode=source.get("userAgent", "web"), timeout=5)
         rows = read_sina_api(source, raw, morning=True)
         listing["pages"] = page
         if not rows:
@@ -782,7 +789,7 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
             rows = sina_morning_rows(source, earliest, cutoff, state)
             inspected = state["listing"]["inspected"]
         else:
-            raw = http_get(source["url"], ua_mode=source.get("userAgent", "web"), timeout=10)
+            raw = listing_get(source, source["url"], ua_mode=source.get("userAgent", "web"), timeout=10)
             if kind == "kimi_news":
                 rows = kimi_news(source, raw, earliest, cutoff, http_get, PageMarkup, parse_datetime,
                                  only_urls=only_urls)
@@ -836,6 +843,8 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
         return items, state | {"status": status, "count": len(items), "sampleDropped": rejected, "inspected": inspected, "inWindow": window_count}
     except Exception as err:
         reason = getattr(err, "code", None) or type(err).__name__
+        if source.get('morningRetry') and isinstance(reason,int) and not 100 <= reason <= 599:
+            reason = f"{type(err).__name__}({reason})"
         return [], state | {"status": "采集失败", "count": 0, "reason": str(reason)}
 
 

@@ -63,7 +63,6 @@ class ScheduledNews(TestCase):
         def listing(spec, *args):
             self.assertFalse(net.held_source(spec['url']))
             return ([*held,self.record] if spec['id']=='fed' else []),dict(id=spec['id'],status='正常')
-        collect = desk.collect
         def offline(argv, **kwargs):
             self.assertEqual(Path(argv[1]).name, 'cloud_desk.py')
             with patch.dict(os.environ,kwargs['env']), patch('sys.argv',argv[1:]):
@@ -75,7 +74,6 @@ class ScheduledNews(TestCase):
             clock.now.return_value = now
         for name, value in [('WORK',work),('DATA',self.data),('ThreadPoolExecutor',Pool)]:
             self.enterContext(patch.object(desk,name,value))
-        self.enterContext(patch.object(desk,'collect',side_effect=lambda *a,**k:collect(*a,work=work,**k)))
         self.enterContext(patch.object(desk,'fetch_source',side_effect=listing))
         self.enterContext(patch.object(desk,'xinhua',return_value=([],{})))
         self.enterContext(patch.object(desk,'candidate',return_value=self.doc))

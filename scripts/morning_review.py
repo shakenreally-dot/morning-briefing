@@ -7,10 +7,11 @@ import json
 import subprocess
 import sys
 
-from cloud_desk import WORK, key
+from cloud_desk import WORK
 from desk_brief import reconcile
 from edition_quality import MORNING_START, MORNING_TIME, check_public_morning, digest
 from newsroom_handoff import activate_holds, day_holds, paused
+from morning_store import checkpoint, morning_work, original_for_review, private_json
 from workbench_features import BEIJING, DATA, ROOT, atomic_json, moment
 
 # Raw fetch headers, private cache paths, editorial notes and credentials never
@@ -28,15 +29,7 @@ def packet_for_review(folder, batch, state, ids):
     items, missing = [], {}
     for sid in ids:
         try:
-            path = folder/'sources'/(sid+'.json')
-            if path.is_symlink() or path.parent.is_symlink():
-                raise ValueError
-            doc = json.loads(path.read_bytes())
-            if (digest(doc) != rows[sid]['articleDigest'] or key(doc['url']) != sid
-                    or not doc['blocks'] or digest(doc['blocks']) != doc['digest']
-                    or not doc['exact_time'] or not moment(batch['since']) <=
-                    moment(doc['published']) < moment(batch['cutoff'])):
-                raise ValueError
+            doc = original_for_review(folder,batch,rows[sid])
             if paused(doc, holds):
                 missing[sid] = '停采，未交稿'
                 continue
@@ -54,8 +47,8 @@ def packet_for_review(folder, batch, state, ids):
                 included=[r['id'] for r in items], missing=missing)
 
 
-def snapshot(folder, data, cutoff):
-    batch = json.loads((folder/'batch.json').read_bytes())
+def snapshot(folder, data, cutoff, *, persist=True):
+    batch = private_json(folder/'batch.json')
     day = cutoff.date().isoformat()
     if (day < MORNING_START or folder.parent.name != day or batch.get('date') != day
             or batch.get('fromDaily') or batch.get('fromFeatured') or batch.get('mode') != 'daily'
@@ -65,12 +58,12 @@ def snapshot(folder, data, cutoff):
     if (data/'issues'/(day+'.json')).exists():
         check_public_morning(data, day)
     if not batch.get('recoveryPlan') and not batch.get('offlineRecovery'):
-        rest = json.loads((folder/'remaining.json').read_bytes())
+        rest = private_json(folder/'remaining.json')
         if (not isinstance(rest.get('rows'), list) or rest.get('batch') != digest(batch)
                 or batch.get('remainingDigest') != digest(rest['rows'])
                 or type(batch.get('unread')) is not int or batch['unread'] != len(rest['rows'])):
             raise ValueError('原批与未读队列不符，暂停收班和续采')
-    state = reconcile(folder, data)
+    state = reconcile(folder, data,persist=persist)
     if state['batch'] != digest(batch):
         raise ValueError('清点期间批次发生变化，请重核')
     return batch, state
@@ -83,14 +76,16 @@ def advance_queue(cutoff):
                     '--cutoff', cutoff.isoformat()], cwd=ROOT, check=True, timeout=1200)
 
 
-def review(now, *, work=WORK, data=DATA, advance=False, ids=()):
+def review(now, *, work=WORK, data=DATA, advance=False, ids=(), expected=None):
     local = now.astimezone(BEIJING)
     cutoff = datetime.combine(local.date(), MORNING_TIME, BEIJING)
     if local < cutoff:
         raise ValueError('尚未到早班截点')
     folder = work/str(cutoff.date())/'daily'
     activate_holds(work)
-    batch, state = snapshot(folder, data, cutoff)
+    if expected is not None and (advance or ids):
+        raise ValueError('交接校验只读')
+    batch, state = snapshot(folder, data, cutoff, persist=expected is None)
     # Each pass must consume the original queue. Return to the editor immediately
     # on any new candidate. A run of inaccessible sources cannot spin forever.
     while advance and not ids and state['morning']['action'] == 'extend':
@@ -99,7 +94,14 @@ def review(now, *, work=WORK, data=DATA, advance=False, ids=()):
         batch, state = snapshot(folder, data, cutoff)
         if state['unread'] >= unread:
             raise ValueError('未读队列没有缩短，停止重复取件')
-    summary = {k:state[k] for k in ('batch','cutoff','counts','failed','unread','morning')}
+    summary = {k:state[k] for k in ('batch','cutoff','counts','failed','unread','morning','unresolved','unavailable')}
+    summary['checkpoint'] = checkpoint(folder,batch,state,data)
+    if expected is not None:
+        saved = private_json(folder/'morning-progress.json')
+        if (summary['checkpoint'] != expected or any(saved.get(k)!=v for k,v in summary.items())
+                or any(reason!='停采，未交稿' for reason in summary['unavailable'].values())):
+            raise ValueError('交接摘要、原件、限制或已刊版本不符，保留原批并检查差异')
+        return dict(summary,verified=True,originals=len(batch['candidates']))
     if ids or (advance and state['morning']['action'] == 'review'):
         if state['morning']['complete']:
             raise ValueError('本期已满或本批已审完')
@@ -115,11 +117,14 @@ if __name__ == '__main__':
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument('--advance',action='store_true',help='先交未判原件，无未判时只续读同批未读队列')
     mode.add_argument('--ids',nargs='+',help='按选稿顺序离线交付指定未判或待补稿件')
+    mode.add_argument('--verify',help='用前一任务的 checkpoint 只读核验交接，不采集、不覆盖进度')
     args = cli.parse_args()
     try:
-        status = review(datetime.now(BEIJING),advance=args.advance,ids=args.ids)
+        now = datetime.now(BEIJING)
+        work = morning_work(now.date().isoformat(),writable=args.verify is None)
+        status = review(now,work=work,advance=args.advance,ids=args.ids,expected=args.verify)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         print('早班未核完，不可收班', str(exc)[:180], file=sys.stderr)
         raise SystemExit(1)
     print(json.dumps(status,ensure_ascii=False,indent=2))
-    raise SystemExit(0 if status['morning']['complete'] else 2)
+    raise SystemExit(0 if status.get('verified') or status['morning']['complete'] else 2)

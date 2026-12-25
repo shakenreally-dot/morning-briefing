@@ -20,6 +20,7 @@ HELD_HOSTS = frozenset({'openrouter.ai', 'api-docs.deepseek.com', 'platform.mini
 # Only confirmed, ongoing cross-shift restrictions belong here. A dated
 # access failure stays in the private handoff, not in every future checkout.
 CLOUD_HOLDS = frozenset()
+HELD_LINKS = frozenset()
 AIHOT_GUIDE = 'https://aihot.news/agent'
 _batch_guard = ContextVar('newsroom_batch_guard', default=None)
 
@@ -54,6 +55,22 @@ def add_process_holds(hosts):
     HELD_HOSTS = HELD_HOSTS.union(checked_holds(hosts))
 
 
+def link_key(url):
+    p = urlsplit(url)
+    return (p.hostname or '').rstrip('.'),p.path or '/',p.query
+
+
+def add_link_holds(links):
+    """Apply a known individual refusal to that URL, including cache and redirects."""
+    global HELD_LINKS
+    for url in links:
+        p = urlsplit(url)
+        if (p.scheme not in ('https','http') or not p.hostname or p.username is not None
+                or p.password is not None or '%' in p.hostname):
+            raise ValueError('单链接停采须填写原地址')
+    HELD_LINKS = HELD_LINKS.union(link_key(url) for url in links)
+
+
 def matching_domain(host, domains):
     """Return the closest held domain, matching DNS label boundaries."""
     while host:
@@ -64,6 +81,8 @@ def matching_domain(host, domains):
 
 
 def held_source(url):
+    if HELD_LINKS and link_key(url) in HELD_LINKS:
+        return True
     host = (urlsplit(url).hostname or '').lower().rstrip('.')
     # urllib decodes escaped hosts, and DNS normalizes international dot characters.
     if '%' in host:

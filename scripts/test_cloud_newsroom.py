@@ -265,7 +265,8 @@ class HarvesterTests(unittest.TestCase):
         rows = [dict(url=f'https://example.org/{i}',title=f'独立事件{i}',source='样例',exact_time=True,
                      published=cutoff.isoformat(), preview=f'https://example.org/{i}.jpg',
                      blocks=[{'kind':'paragraph','text':f'材料{i}'+'独立正文'*80}]) for i in range(70)]
-        def load(*args,catalog):
+        def load(*args,catalog,work):
+            self.assertEqual(work,Path(tmp))
             for label,idx,kind in [('late',35,'分栏'),('flash',67,'快讯'),('old',70,'分栏')]:
                 catalog.append(dict(kind=kind,section='重要栏目',dailyItem=label,
                                     original=f'https://example.org/{idx}?utm_source=test'))
