@@ -528,6 +528,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         since = cutoff - timedelta(days=1)
     targeted = daily_items is not None
     ordinary = mode=='daily' and not from_featured and not targeted
+    if strict and ordinary and not extend and (work/day.isoformat()/'daily/batch.json').exists():
+        raise ValueError('已有原批，禁止覆盖。先核 morning_review.py 的未判和未读队列')
     if recovery is not None:
         if (not ordinary or extend or extra is not None or prioritize or not isinstance(recovery,dict)
                 or not isinstance(recovery.get('holds'),list)):
@@ -599,6 +601,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             raise ValueError('原批次已无未读来源，可去掉 --extend 用 --extra 补充已核实来源')
         if len(carried) >= limit:
             raise ValueError('请将 --limit 调高至超过本轮已读数量')
+        if strict and limit > next_pass(folder, cutoff, DATA):
+            raise ValueError('不得超过本轮续采上限')
     else:
         rows, audit = load_sources(since,cutoff,mode,reads if ordinary else None,
                                    catalog=catalog if ordinary else None)
@@ -702,6 +706,12 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
               'remainingDigest':digest(remaining)}
     if recovery is not None:
         packet['recoveryPlan']=digest(recovery)
+    if strict and ordinary:
+        # Never mistake a freshly sampled list after a lost handoff for the
+        # remainder of the first edition. Preserve this fact across --next.
+        lost = batch.get('originalQueueMissing') if extend else (DATA/'issues'/f'{day}.json').exists()
+        if lost:
+            packet['originalQueueMissing'] = True
     if index is not None:
         packet['dailyIndex'] = index
     if held_domains:
@@ -740,6 +750,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         state = reconcile(folder, DATA)
         print(f"全批清点：未判 {state['counts']['未判']}，其中有图 {state['openPictures']}，另有待补有图 {state['pendingPictures']}。"
               "按 open-review.json 核分栏和快讯。")
+        if 'morning' in state:
+            print('晨报采编', state['morning'], '接续执行 python3 scripts/morning_review.py --advance')
     print(f"本轮远程取文 {stats['remote']} 次，命中本地原稿 {stats['cacheHits']} 次，"
           f"跳过受限来源 {stats['skipped']} 次。")
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
@@ -825,6 +837,12 @@ def next_pass(folder, cutoff, data=DATA):
             or not moment(packet.get('cutoff')) or moment(packet['cutoff'])!=cutoff):
         raise ValueError('只能续读对应原始截点的普通批')
     state = reconcile(folder, data)
+    if packet.get('recoveryPlan') or packet.get('offlineRecovery'):
+        raise ValueError('离线恢复批不得续采')
+    if state.get('morning',{}).get('action') == 'full':
+        raise ValueError('本期已达十篇，不符合续采条件')
+    if packet['date'] >= MORNING_START and state['counts']['未判']:
+        raise ValueError('原批仍有未判候选，先审完再续采')
     if not state['nextLimit']:
         raise ValueError('未到续采条件，先核 open-review.json 的未判数、未读数及刊物差额')
     return state['nextLimit']

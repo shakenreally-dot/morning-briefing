@@ -236,6 +236,9 @@ def main():
     if args.plan:
         return 0
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if args.slot == 'daily' and (folder/'daily/batch.json').exists():
+        print('已存在今早原批，保留原件与未读队列。请运行 python3 scripts/morning_review.py --advance')
+        return 2
     if args.slot == 'market':
         if args.group:
             return 2 if collection_failed(market_job(args.group, at, folder)) else 0

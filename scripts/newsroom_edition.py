@@ -357,7 +357,12 @@ def assemble(decisions, batch, day, folder, index, dates, old, prior, data, stag
     if old and meta['cutoff'] != meta['publish']:
         meta['revisedAt'] = meta['cutoff']
     packet = {'review':review}
-    edition = from_packet({**meta,'events':stories,'sources':batch['sources'],
+    sources = batch['sources']
+    if old and batch.get('originalQueueMissing'):
+        # The archive drawer describes the first pass. Never mask it with
+        # later outages. New article attribution is in the article itself.
+        sources = old['sources']
+    edition = from_packet({**meta,'events':stories,'sources':sources,
                            'selectionAudit':[{'stage':'editor-reviewed','url':r['primarySourceUrl']} for r in stories]},packet)
     reading = data/'workbench/reading'
     packets = {path:merge_readers(path,day,articles) for path in
@@ -419,9 +424,11 @@ def post_review(day, *, work=WORK, data=DATA):
     state = reconcile(folder, data)
     print('本地写入后普通批清点',state['counts'],'有图未判',state['openPictures'],
           '未读',state['unread'],'失败',state['failed'],'分栏与快讯',state.get('byKind','未核'))
-    if state['counts']['未判']:
+    if 'morning' in state:
+        print('早班进度', state['morning'], '运行 morning_review.py 复核原批和实际余量。')
+    elif state['counts']['未判']:
         print('仍有未判，按普通批 open-review.json 补核。不可将已刊数量当作已清全批。')
-    if any(state.get('gap',{}).values()):
+    if 'morning' not in state and any(state.get('gap',{}).values()):
         print('仍有查漏空间',state['gap'],'允许同批增量',state['canExtend'],
               '只审未决或有新证据的稿件，保留无图硬新闻，不凑数。')
     return state
