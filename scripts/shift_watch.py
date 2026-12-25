@@ -12,11 +12,13 @@ import subprocess
 import time
 
 from check_publication import PAGES, PublicationError, fetch, index_by_id, verify_body, SHANGHAI
+from selected_recovery import missing
 
 REPO = "shakenreally-dot/morning-briefing"
 SLOTS = {"50 1 * * *": "0930", "20 7 * * *": "1500", "20 13 * * *": "2100"}
 STATES = {"running", "published", "unchanged", "partial", "failed"}
 SHA = re.compile(r"[0-9a-f]{40}")
+SELECTION = "public/data/workbench/selected/manifest.json"
 
 
 def git(*args):
@@ -101,6 +103,31 @@ def probe(day):
     return info
 
 
+def check_selected(start, head, version):
+    """Compare live IDs with main just before this slot. No new deployment trigger."""
+    if version != head:
+        return {"status": "version_unconfirmed"}
+    try:
+        live = json.loads(fetch(PAGES, SELECTION.removeprefix("public/")))
+        if live != json.loads(git("show", f"{head}:{SELECTION}")):
+            return {"status": "manifest_mismatch"}
+        pending = missing(live)
+        hot = sum(card["format"] == "event" for card in pending.values())
+        result = {"status": "pending" if pending else "complete", "hot": hot,
+                  "timeline": len(pending)-hot}
+        if pending:
+            # A repeated ID is a lead. Private handoffs determine actual eligible shifts.
+            before = git("rev-list", "-1", "--first-parent", "--before=" +
+                         (start-timedelta(seconds=1)).isoformat(), head)
+            result["alsoPendingBeforeShift"] = None
+            if SHA.fullmatch(before):
+                prior = json.loads(git("show", f"{before}:{SELECTION}"))
+                result["alsoPendingBeforeShift"] = len(pending.keys() & missing(prior).keys())
+        return result
+    except (ValueError, TypeError, KeyError, OSError, PublicationError, subprocess.SubprocessError):
+        return {"status": "unverified"}
+
+
 def eligible(repo, event, ref, elapsed, head, first, second, remote, ancestor):
     return (repo == REPO and event == "schedule" and ref == "refs/heads/main"
             and 20 <= elapsed < 60 and SHA.fullmatch(head) is not None
@@ -178,7 +205,9 @@ def inspect(slot):
                              remote, ancestor)
         except (subprocess.SubprocessError, IndexError):
             pass
+    selected = check_selected(start, head, site["version"])
     return {"day": day, "slot": slot, "checked": now.isoformat(), "main": head,
+            "selected": selected, "check_selected": selected["status"] != "complete",
             "receipts": status, "site": site, **assess(status, site), "redeploy": retry}
 
 

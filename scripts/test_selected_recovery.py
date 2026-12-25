@@ -1,0 +1,121 @@
+"""Targeted recovery keeps ranking, clocks, publication and review independent."""
+from datetime import datetime, timezone, timedelta
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock, patch
+
+import selected_recovery as repair
+import shift_delivery as d
+import shift_watch as watch
+
+
+class RecoveryTest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(TemporaryDirectory())).resolve()
+        self.out = self.root/d.SELECTED
+        self.out.mkdir(parents=True)
+        self.now = datetime(2026, 12, 25, 2, tzinfo=timezone.utc)
+        at = '2026-12-24T13:01:45Z'
+        self.story = 'aihot-s'
+        self.item = 'aihot-item-i'
+        self.source = dict(checkedAt=at,hotCheckedAt=at,timelineCheckedAt=at,
+            timelineComplete=False,timelineVerifiedCount=0,
+            hotEvents=[dict(id=self.story,title='事件',format='event',hotRank=1,heat=10,
+                            sourceUrl='https://aihot.news/story/s',hasReaderFile=False)],
+            events=[dict(id=self.item,title='旧卡',format='article',timelineAt=at,category='产品',
+                         sourceName='媒体',sourceUrl='https://aihot.news/items/i',hasReaderFile=False)])
+        self.old = {d.MANIFEST:json.dumps(self.source).encode()}
+        (self.root/d.MANIFEST).write_bytes(self.old[d.MANIFEST])
+        self.fetch = Mock()
+        self.fetch.cache.entries = {}
+        self.fetch.revoked.return_value = False
+        self.fetch.side_effect = lambda route, *args, **kwargs: {
+            '/story/s':dict(storyDetail=dict(title='事件',publicId='s',timeline=[{'title':'进展'}])),
+            '/items/i':dict(aihotPage=dict(title='旧卡',sections=[dict(kind='guide',blocks=[{'text':'正文'}])]))
+        }[route]
+        self.preview = repair.collect(self.source,[self.item,self.story],self.fetch,self.now)
+        self.review = {uid:r['packet']['readerSourceVersion'] for uid,r in self.preview['details'].items()}
+
+    def apply(self, review=None):
+        return repair.apply(self.out, self.preview, self.review if review is None else review,
+                            self.fetch, self.now)
+
+    def delta(self):
+        return d.delta(self.root, 'readers', '2026-12-25', self.old.get)
+
+    def test_exact_urls_no_pagination_partial_review_and_next_day_patch(self):
+        self.assertEqual([c.args[0] for c in self.fetch.call_args_list], ['/items/i','/story/s'])
+        self.assertEqual(self.apply({self.item:self.review[self.item]})['pending'],[self.story])
+        self.assertEqual(set(self.delta()),{d.MANIFEST,d.SELECTED/'items/i.json'})
+        self.assertEqual(json.loads((self.root/d.MANIFEST).read_bytes())['timelineVerifiedCount'],0)
+        self.assertFalse((self.out/'story/s.json').exists())
+        with self.assertRaises(ValueError):
+            self.apply()
+
+    def test_keep_normal_listing_rules(self):
+        self.apply()
+        self.assertEqual(len(self.delta()),3)
+        with self.assertRaisesRegex(ValueError,'旧时间'):
+            d.delta(self.root,'selected','2026-12-24',self.old.get)
+        data = json.loads((self.root/d.MANIFEST).read_bytes())
+        for change in [dict(checkedAt='2026-12-25T01:30:00Z'), dict(timelineVerifiedCount=1),
+                       dict(hotEvents=[dict(data['hotEvents'][0],heat=50)]),
+                       dict(events=[dict(data['events'][0],title='替换')])]:
+            repair.atomic_json(self.root/d.MANIFEST, dict(data,**change))
+            with self.assertRaises(ValueError):
+                self.delta()
+
+    def test_no_stale_wrong_or_missing_approval(self):
+        for review in ({},{'unknown':'v'},dict(self.review,**{self.story:'wrong'})):
+            with self.assertRaises(ValueError):
+                self.apply(review)
+        self.now += timedelta(minutes=31)
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.assertFalse((self.out/'items/i.json').exists())
+        self.assertEqual((self.root/d.MANIFEST).read_bytes(),self.old[d.MANIFEST])
+
+    def test_access_decisions_and_no_accidental_retry(self):
+        self.fetch.reset_mock()
+        self.fetch.revoked.side_effect = lambda path:path=='/story/s'
+        review = repair.collect(self.source,[self.story,self.item],self.fetch,self.now)
+        self.assertEqual(review['failures'],{self.story:'withdrawn_or_restricted'})
+        self.assertEqual(self.fetch.call_count,1)
+        with self.assertRaises(ValueError):
+            self.apply()
+        with self.assertRaises(ValueError):
+            repair.collect(self.source,['unknown'],self.fetch,self.now)
+        with patch.object(repair,'held_source',return_value=True),self.assertRaises(ValueError):
+            self.apply()
+        self.assertFalse((self.out/'items/i.json').exists())
+
+    def test_reject_empty_or_overwritten_page(self):
+        self.apply()
+        path = d.SELECTED/'story/s.json'
+        self.old[path] = b'{}'
+        with self.assertRaises(ValueError):
+            self.delta()
+        del self.old[path]
+        data = json.loads((self.root/d.MANIFEST).read_bytes())
+        packet = json.loads((self.root/path).read_bytes())
+        del packet['readerSourceVersion']
+        packet['storyDetail']['timeline'] = []
+        packet['readerSourceVersion'] = data['hotEvents'][0]['readerSourceVersion'] = repair.digest(packet)
+        repair.atomic_json(self.root/path,packet)
+        repair.atomic_json(self.root/d.MANIFEST,data)
+        with self.assertRaisesRegex(ValueError,'详情为空'):
+            self.delta()
+
+    def test_watch_repeated_id_not_repeated_count(self):
+        head = 'a'*40
+        before = dict(self.source,events=[dict(self.source['events'][0],id='aihot-item-other')])
+        raw = json.dumps(self.source)
+        with patch.object(watch,'fetch',return_value=raw), patch.object(
+                watch,'git',side_effect=[raw,'b'*40,json.dumps(before)]):
+            report = watch.check_selected(self.now,head,head)
+        self.assertEqual(report,dict(status='pending',hot=1,timeline=1,alsoPendingBeforeShift=1))
+        self.assertEqual(watch.check_selected(self.now,head,'unknown')['status'],'version_unconfirmed')
+        with patch.object(watch,'fetch',return_value=raw),patch.object(watch,'git',return_value='{}'):
+            self.assertEqual(watch.check_selected(self.now,head,head)['status'],'manifest_mismatch')

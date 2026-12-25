@@ -44,6 +44,23 @@ npm ci --no-audit --no-fund
 - 时间轴单独核实。后续页损坏或受限时发布已核连续卡片并保留可衔接的较早条目。报告本轮直读、沿用旧卡、相对上版新增三种数量。首页时间轴不可用时保留旧版，热榜仍可独立更新。分项显示各自上次实质变化时的核对时间，不将沿用旧版写成已查无变化。
 - 详情逐条核对，优先补上次待补项。撤回或明确受限的原件不可沿用。个别详情缺失保留卡片和 AIHOT 直达入口，禁止搁置其他已核内容。提交前检查所有待补入口、实质内容变化和旧详情撤下清单。
 
+### 逐条核稿与追补
+
+独立核稿时交付每一条的 AIHOT 对应原页、解析出的完整模块、来源链接与版本。核对原页身份、标题、日期、署名、概览、进展或条目正文、链接、风险和出处，保留归属与限定。AIHOT 本身仅有一条报道或导读时按实际模块核对。同步 AIHOT 不要求另行证明所有外站事实，不得自行补写。独立财经稿和晨报仍按各自原文标准。整批只核标题、禁止补旧稿、以外链不可访问一概退回均不合格。每条按实际证据决定，通过一条就纳入本批，不让单篇阻塞其他条目。
+
+每班从最新 main 和私有交接核对所有待补 ID，包括沿用的旧卡。下列命令不查榜单和分页，适用于单独补发。从同班可用的已有原件先审，确实缺少才按范围取件。先核停采、撤回、重试条件和在途 PR，明确受限的路径不请求，不用旧缓存补。每批只传当次可查的完整 ID。
+
+```sh
+python3 scripts/selected_recovery.py
+python3 scripts/selected_recovery.py --ids "$id1" "$id2"
+python3 scripts/selected_recovery.py --approved logs/approved-readers.json
+python3 scripts/shift_delivery.py readers
+```
+
+第一步只列待补 ID 与原页。第二步覆盖本次私有预览 `logs/selected-recovery.json`，逐条检查 details 和 failures。第三步须由独立核稿结果提供私有 JSON 对象，以完整 ID 为键、获准的 readerSourceVersion 字符串为值，仅含通过项。半小时内应用，清单或版本变化时重新核对。与常规精选分开交付。仅新增相应站内文件和清单上的可读标记、版本，保持原榜、热度、卡片、分页进度和时间。不得重写旧稿、改时钟或提交核稿记录。发布后按 ID 对照线上正文及版本，确认能从本站打开才销项。
+
+每项未补在私有交接中记录 ID、原页、首次和最近适用班次、连续班数、具体原因与证据、下一次允许条件。区分未取、访问限制、超时、解析失败、缺材料、核稿暂缓和发布失败。连续两个适用采编班仍缺时，按 WATCH.md 定向排查，复查及重试不重复计班。退榜单独归档，不计作已补。
+
 若分组分页明确超时（例如 HTTP 522），没有停采或访问限制，可在同一批次先运行一次 `python3 scripts/selected_extend.py`。该命令用云端已安装的 Chrome 或 Chromium 浏览官网，核对首屏后顺序滚动，按实际可见卡片延长预览，再查新增条目详情。短帖按导语和来源核对。页面未标细分类时先标精选。遇加载失败保留已核的连续部分，拒绝、限流、与前段不符均停止。没有闭合或未核到七天边界就保留未完成标记，禁止将扁平接口的编号按时间填入。终端无法启动浏览器时，优先用小噜现有的云端浏览器正常滚动。没有许可、遇到拒绝或无法取得可核实内容时保留原预览并记录原因，不重试被拒的下载或访问。
 
 有浏览器但无终端浏览器程序时，使用同班已打开官网的可见内容。工具允许读取页面结构时，可用 `scripts/selected_visible.mjs` 中的 `readVisibleTimeline` 逐屏读取。保留最新一组完整、连续且与已核记录匹配的卡片。私有文件 `logs/selected-visible.json` 按该脚本的输出格式保存 sourceUrl、checkedAt、previewAt、events、endReached 和 blocked。必须来自原页的实际标题、来源、带时区的收录时间和链接，禁止猜时间或把加载失败记为到达页尾。执行 `python3 scripts/selected_extend.py --from-visible` 核对，成功后按下方命令应用。
@@ -150,6 +167,7 @@ python3 scripts/newsroom_updates.py --date "$day" --review "$dir/updates/review.
 | 已核内容 | 交付命令 |
 | --- | --- |
 | 任一班的精选 | `python3 scripts/shift_delivery.py selected` |
+| 仅新增已核详情 | `python3 scripts/shift_delivery.py readers` |
 | 股市与晨会 | `python3 scripts/shift_delivery.py market` |
 | 晨报 | `python3 scripts/shift_delivery.py daily` |
 | 午班或晚班财经 | `python3 scripts/shift_delivery.py 1500` 或 `python3 scripts/shift_delivery.py 2100` |
