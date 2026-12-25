@@ -151,12 +151,6 @@
     },
     {
       "count": 0,
-      "id": "pbc",
-      "reason": "交接停采，未请求",
-      "status": "停采"
-    },
-    {
-      "count": 0,
       "id": "csrc",
       "reason": "交接停采，未请求",
       "status": "停采"
@@ -211,51 +205,16 @@
     },
     {
       "count": 0,
-      "id": "aljazeera-world",
-      "reason": "交接停采，未请求",
-      "status": "停采"
-    },
-    {
-      "count": 0,
-      "id": "xinhua",
-      "reason": "交接停采，未请求",
-      "status": "停采"
-    },
-    {
-      "count": 0,
       "id": "kimi-official",
       "reason": "交接停采，未请求",
       "status": "停采"
     },
     {
-      "count": 0,
-      "id": "fortune/index.htm",
-      "reason": "交接停采，未请求",
-      "status": "停采"
-    },
-    {
-      "count": 0,
-      "id": "finance/",
-      "reason": "交接停采，未请求",
-      "status": "停采"
-    },
-    {
-      "count": 0,
-      "id": "tech/",
-      "reason": "交接停采，未请求",
-      "status": "停采"
-    },
-    {
-      "count": 0,
-      "id": "politics/",
-      "reason": "交接停采，未请求",
-      "status": "停采"
-    },
-    {
-      "count": 0,
-      "id": "xinhua-home",
-      "reason": "交接停采，未请求",
-      "status": "停采"
+      "count": 7,
+      "id": "pbc",
+      "inWindow": 7,
+      "inspected": 60,
+      "status": "正常"
     },
     {
       "count": 1,
@@ -286,14 +245,18 @@
       "status": "正常"
     },
     {
-      "count": 0,
+      "count": 7,
       "id": "sina-finance",
+      "inWindow": 18,
+      "inspected": 18,
       "listing": {
-        "pages": 0,
-        "stop": "请求或解析失败"
+        "inspected": 18,
+        "latest": "2026-12-25T09:29:22+08:00",
+        "oldest": "2026-12-25T09:15:34+08:00",
+        "pages": 1,
+        "stop": "已取到窗口内样本"
       },
-      "reason": "URLError",
-      "status": "采集失败"
+      "status": "正常"
     },
     {
       "count": 0,
@@ -357,10 +320,24 @@
       "status": "正常"
     },
     {
+      "count": 7,
+      "id": "aljazeera-world",
+      "inWindow": 25,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
       "count": 1,
       "id": "mfa",
       "inWindow": 1,
       "inspected": 8,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "xinhua",
+      "inWindow": 8,
+      "inspected": 23,
       "status": "正常"
     },
     {
@@ -396,6 +373,26 @@
       "inWindow": 0,
       "inspected": 101,
       "status": "正常"
+    },
+    {
+      "count": 20,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 0,
+      "id": "finance/"
+    },
+    {
+      "count": 13,
+      "id": "tech/"
+    },
+    {
+      "count": 5,
+      "id": "politics/"
+    },
+    {
+      "count": 26,
+      "id": "xinhua-home"
     },
     {
       "count": 0,
