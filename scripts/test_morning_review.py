@@ -161,6 +161,13 @@ class MorningReview(TestCase):
         self.assertEqual(report['counts']['待补'],11)
         self.assertEqual(report['counts']['未判'],11)
         self.assertEqual(len(report['unavailable']),6)
+        resumed = self.run_review(expected=report['checkpoint'])
+        self.assertTrue(resumed['verified'])
+        self.assertFalse(resumed['morning']['complete'])
+        self.assertEqual((resumed['originals'],resumed['missing']),(17,6))
+        paths[0].write_text('已变化但仍不可用')
+        with self.assertRaises(ValueError):
+            self.run_review(expected=report['checkpoint'])
         self.actions.extend([r['id'],'剔除','旧事实'] for r in self.rows[12:])
         self.save()
         self.assertEqual(self.run_review()['morning']['action'],'extend')
@@ -168,6 +175,25 @@ class MorningReview(TestCase):
         paths[0].write_bytes(copies[0])
         self.assertEqual(self.run_review(advance=True)['packet']['included'],[self.rows[6]['id']])
         self.advance.assert_not_called()
+
+    def test_late_loss_of_previously_rejected_original_defers_only_that_item(self):
+        import desk_brief
+        self.actions.extend([r['id'],'剔除','旧事'] for r in self.rows[6:])
+        self.save()
+        path = self.folder/'sources'/(self.rows[6]['id']+'.json')
+        original = path.read_bytes()
+        path.unlink()
+        self.assertEqual(self.run_review()['counts']['待补'],6)
+        after = dict(self.batch,unread=0,remainingDigest=digest([]))
+        record = desk_brief.carry_outcomes(self.folder,self.batch,after)
+        atomic_json(self.folder/'batch.json',after)
+        atomic_json(self.folder/'remaining.json',dict(batch=digest(after),rows=[]))
+        atomic_json(self.folder/'outcomes.json',record)
+        state = self.run_review()
+        self.assertEqual(state['counts']['待补'],6)
+        self.assertEqual(state['morning']['action'],'pending')
+        path.write_bytes(original)
+        self.assertEqual(self.run_review()['counts']['待补'],5)
 
     def test_reopening_uses_real_files_and_matching_checkpoint(self):
         checkpoint = self.run_review(advance=True)['checkpoint']

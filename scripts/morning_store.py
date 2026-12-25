@@ -88,6 +88,7 @@ def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
     add_link_holds(links)
     if (folder/'batch.json').exists():
         batch = private_json(folder/'batch.json')
+        add_link_holds(batch.get('readLinkStops',{}))
         if not set(batch.get('heldLinkIds',[])) <= {digest(url) for url in links}:
             raise ValueError('交接缺少当班单链接限制，请先恢复停采依据')
     hosts = checked_holds([*hosts,*day_holds(local/day),*day_holds(work/day)])
@@ -119,6 +120,13 @@ def checkpoint(folder, batch, state, data):
     """Bind real inputs, not just the counts. Recomputed offline by the next task."""
     body = {'batch':digest(batch),'unavailable':state['unavailable'],
             'holds':day_holds(folder.parent),'counts':state['counts'],'morning':state['morning']}
+    # The verified originals are already bound by articleDigest. A missing or
+    # invalid copy also has to be stable between workers, even on a partial run.
+    for sid in state['unavailable']:
+        path = folder/'sources'/(sid+'.json')
+        if path.is_symlink() or path.parent.is_symlink():
+            raise ValueError('交接原件不能为链接')
+        body[sid] = sha256(path.read_bytes()).hexdigest() if path.is_file() else None
     for name in ('remaining','outcomes','access'):
         path = folder/(name+'.json')
         if path.exists() or path.is_symlink():

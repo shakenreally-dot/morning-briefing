@@ -23,7 +23,7 @@ from desk_reads import ArticleReads
 from desk_brief import brief, carry_outcomes, enough, reconcile, text_key
 from newsroom_handoff import activate_holds, holds_for, intraday_holds, paused, save_holds, saved_holds
 from morning_store import access_limits, collecting, morning_work
-from newsroom_network import add_process_holds, checked_holds, check_destination, held_source
+from newsroom_network import add_link_holds, add_process_holds, checked_holds, check_destination, held_source
 from review_media import private_text, review_copy
 from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
                              source_author, archive_load)
@@ -365,6 +365,7 @@ def carried_leads(since, cutoff, *, data=DATA, root=ROOT):
 
 
 def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
+    scoped = bool(reads and reads.scope_links)
     def endpoint(spec):
         return 'https://www.news.cn/'+spec if isinstance(spec,str) else spec['url']
 
@@ -378,13 +379,15 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
             if mode == 'daily' and spec['id'] == 'sina-finance':
                 request['morningList'] = True
             rows, state = fetch_source(request, since,cutoff,reads)
-            if str(state.get('reason','')) in {str(code) for code in ArticleReads.STOP}:
+            if not scoped and str(state.get('reason','')) in {str(code) for code in ArticleReads.STOP}:
                 state['stopHost'] = urlsplit(endpoint(spec)).hostname
             return rows, state
         except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError) as exc:
             source_id = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
             state = {'id':source_id, 'error':str(exc)[:120]}
-            if getattr(exc,'code',None) in ArticleReads.STOP:
+            if scoped:
+                reads.refusal(endpoint(spec),exc)
+            elif getattr(exc,'code',None) in ArticleReads.STOP:
                 state.update(stopHost=urlsplit(endpoint(spec)).hostname,reason=str(exc.code))
             return [], state
     sources = [s for s in read_json(ROOT/'config/sources.json') if s['id'] in SOURCES]
@@ -572,7 +575,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         prior.update(url_key(e['authority']['url']) for e in old['events'])
     prior_hash = digest(sorted(prior))
     carried = []
-    reads = ArticleReads()
+    reads = ArticleReads(scope_links=strict)
     if from_featured or targeted:
         from check_publication import PublicationFeatureCache
         cache = PublicationFeatureCache(work/'aihot.json')
@@ -630,6 +633,9 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 stopped.update(earlier.get('readStops') or {})
     if extend:
         stopped.update(batch.get('readStops') or {})
+        if strict:
+            reads.refused_links.update(batch.get('readLinkStops',{}))
+            add_link_holds(reads.refused_links)
     reads.add_stops(stopped)
     restricted = checked_holds([*held_domains,*stopped,*reads.stopped])
 
@@ -734,6 +740,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         packet['readStops'] = dict(sorted(reads.stopped.items()))
         if mode=='daily' or (mode=='intraday' and day==datetime.now(BEIJING).date()):
             save_holds(work/day.isoformat()/mode,reads.stopped)
+    if strict and reads.refused_links:
+        packet['readLinkStops'] = dict(reads.refused_links)
     forwarded = carry_outcomes(folder,batch,packet) if ordinary and extend else None
     atomic_json(folder/'remaining.json',dict(batch=digest(packet), prior=prior_hash, rows=remaining),mode=0o600)
     atomic_json(folder/'batch.json',packet,mode=0o600)
@@ -765,6 +773,10 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
           f"跳过受限来源 {stats['skipped']} 次。")
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
           f"{packet['unread']} 条未读。{folder}/brief.txt")
+    # A valid --next can consume only failed links. The parent reopens the
+    # checkpoint and continues until a candidate arrives or the queue is empty.
+    if strict and ordinary and extend:
+        return packet
     if mode=='daily' and ((not from_featured and not targeted and len(usable)<MIN_STORIES)
                           or ((targeted or from_featured) and not audit[0].get('generatedAt'))):
         raise ValueError("候选不足或 AIHOT 日报未就绪，查看 batch.json 补采，保留上一版")

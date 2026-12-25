@@ -843,6 +843,8 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
         return items, state | {"status": status, "count": len(items), "sampleDropped": rejected, "inspected": inspected, "inWindow": window_count}
     except Exception as err:
         reason = getattr(err, "code", None) or type(err).__name__
+        if source.get('morningRetry') and getattr(reads,'scope_links',False):
+            reads.refusal(source['url'],err)
         if source.get('morningRetry') and isinstance(reason,int) and not 100 <= reason <= 599:
             reason = f"{type(err).__name__}({reason})"
         return [], state | {"status": "采集失败", "count": 0, "reason": str(reason)}

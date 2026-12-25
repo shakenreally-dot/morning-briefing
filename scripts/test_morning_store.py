@@ -3,15 +3,18 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 import cloud_desk as desk
+import morning_review as morning
 import newsroom_network as network
 import workbench_run as run
-from daily_pipeline import listing_get
+from daily_pipeline import fetch_source, listing_get
+from desk_reads import ArticleReads
 from morning_store import collecting, morning_work
 from workbench_features import BEIJING, atomic_json, read_json
 
@@ -61,6 +64,32 @@ class PrivateMorning(TestCase):
         with patch.object(desk,'load_sources') as fresh, self.assertRaisesRegex(ValueError,'未归批'):
             desk.collect(cut,work=self.store)
         fresh.assert_not_called()
+
+    def test_all_failed_extension_keeps_last_two_rows_and_clean_json_output(self):
+        cut = datetime(2026,12,25,9,30,tzinfo=BEIJING)
+        rows = [dict(url=f'https://example.org/{i}',title='测试',source='通报') for i in range(98)]
+        def prepare(row,*args,**kwargs):
+            if int(row['url'].split('/')[-1]) < 96:
+                raise ValueError('原文窗外')
+            return dict(row,exact_time=True,published=self.day+'T09:22:00+08:00',
+                        blocks=[dict(kind='paragraph',text='模拟完整报道。'*50)])
+        def child(argv, **kwargs):
+            self.assertIs(kwargs['stdout'],sys.stderr)
+            self.assertIn('--next',argv)
+            self.assertIn(cut.isoformat(),argv)
+            desk.collect(cut,work=self.store,extend=True,limit=desk.next_pass(self.folder,cut,desk.DATA))
+        with patch.object(desk,'load_sources',return_value=(rows,[dict(id='example')])), \
+                patch.object(desk,'candidate',side_effect=prepare) as fetch, \
+                patch.object(desk,'previous_urls',return_value=set()),patch.object(desk,'current_features',return_value={}), \
+                patch.object(desk,'DATA',self.base/'empty'),patch('builtins.print'), \
+                patch.object(morning,'datetime',wraps=datetime) as clock,patch.object(morning.subprocess,'run',side_effect=child) as sub:
+            clock.now.return_value = cut
+            with self.assertRaisesRegex(ValueError,'候选不足'):
+                desk.collect(cut,work=self.store)
+            result = morning.review(cut,work=self.store,data=desk.DATA,advance=True)
+        self.assertEqual((sub.call_count,fetch.call_count),(2,98))
+        self.assertEqual((result['unread'],result['unresolved']),(0,96))
+        self.assertEqual(len(result['packet']['included']),2)
 
     def test_runner_persists_receipt_and_stops_second_collection(self):
         now = datetime(2026,12,25,10,45,tzinfo=BEIJING)
@@ -130,3 +159,52 @@ class PrivateMorning(TestCase):
             with self.assertRaises(TimeoutError):
                 listing_get({},url)
             self.assertEqual(fetch.call_count,1)
+
+    def test_new_item_refusal_and_unrelated_article_on_same_host(self):
+        for code in (402,403,503):
+            reads = ArticleReads(scope_links=True)
+            item = f'https://example.org/{code}'
+            other = item+'-other'
+            with patch('desk_reads.cached',side_effect=[HTTPError(item,code,'denied',{},None),b'other']) as get:
+                with self.assertRaises(HTTPError):
+                    reads.read(item)
+                with self.assertRaises(PermissionError):
+                    reads.read(item)
+                self.assertEqual(reads.read(other),b'other')
+                self.assertEqual(get.call_count,2)
+            self.assertFalse(reads.stopped)
+            self.assertEqual(reads.refused_links,{item:code})
+            with patch.object(network,'HELD_LINKS',frozenset()):
+                atomic_json(self.folder/'batch.json',dict(date=self.day,readLinkStops=reads.refused_links))
+                morning_work(self.day,self.local)
+                self.assertTrue(network.held_source(item))
+                self.assertFalse(network.held_source(other))
+
+    def test_real_rate_limits_still_stop_the_outlet(self):
+        for code,headers in [(429,{}),(503,{'Retry-After':'600'}),(403,{'Retry-After':'120'}),(451,{})]:
+            reads = ArticleReads(scope_links=True)
+            url = 'https://example.org/item'
+            with patch('desk_reads.cached',side_effect=HTTPError(url,code,'limited',headers,None)) as get:
+                with self.assertRaises(HTTPError):
+                    reads.read(url)
+                with self.assertRaisesRegex(ValueError,'暂停'):
+                    reads.read('https://example.org/other')
+                self.assertEqual(get.call_count,1)
+            self.assertEqual(reads.stopped,{'example.org':code})
+
+    def test_listing_refusal_scope_preserves_other_sections(self):
+        for code in (403,503,429):
+            reads = ArticleReads(scope_links=True)
+            url = f'https://example.org/section/{code}'
+            spec = dict(url=url,id='xinhua',kind='rss',name='栏目',section='财经',morningRetry=True)
+            cut = datetime(2026,12,25,9,30,tzinfo=BEIJING)
+            with patch('daily_pipeline.http_get',side_effect=HTTPError(url,code,'refused',{},None)):
+                rows,state = fetch_source(spec,cut,cut,reads)
+            self.assertEqual(state['reason'],str(code))
+            self.assertEqual(rows,[])
+            if code==429:
+                self.assertEqual(reads.stopped,{'example.org':429})
+            else:
+                self.assertEqual(reads.refused_links,{url:code})
+                self.assertFalse(reads.stopped)
+                self.assertFalse(network.held_source('https://example.org/other'))

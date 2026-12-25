@@ -348,9 +348,9 @@ def carry_outcomes(folder, before, after):
         sid = row['id']
         if not re.fullmatch('[a-f0-9]{16}',sid):
             raise ValueError('原批编号无效')
-        if sid in unavailable and not any(r[0]==sid and r[1]!='待补' for r in record['outcomes']):
-            # Missing unreviewed material must not prevent a different story
-            # from being collected. The immutable digest still binds this row.
+        if sid in unavailable and row.get('articleDigest'):
+            # The old decision is suspended by account_for_candidates until
+            # this exact original returns. Other rows can still be appended.
             continue
         doc = json.loads((folder/'sources'/(sid+'.json')).read_bytes())
         if not row.get('articleDigest'):

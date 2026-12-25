@@ -6,7 +6,7 @@ from threading import Lock
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
-from newsroom_network import batch_guard, check_destination, matching_domain, source_domains
+from newsroom_network import add_link_holds, batch_guard, check_destination, matching_domain, source_domains
 from source_articles import cached, fetch, SourceHold
 
 
@@ -18,7 +18,8 @@ class ArticleReads:
     # A missing individual article is not evidence that a whole outlet is closed.
     STOP = {401, 403, 429, 451, 503}
 
-    def __init__(self, previous=None):
+    def __init__(self, previous=None, *, scope_links=False):
+        self.scope_links = scope_links
         self.stopped = {}
         self.domains = {}
         self.locks = {}
@@ -37,6 +38,25 @@ class ArticleReads:
             # Receipts retain the actual refusal, while enforcement covers the verified aliases.
             self.stopped[host] = code
             self.domains.update(dict.fromkeys(source_domains(host),code))
+
+    def refusal(self, url, error):
+        """Keep explicit outlet limits. An isolated item failure cannot withdraw sibling URLs."""
+        code = getattr(error,'code',None)
+        final = (error.filename or url) if isinstance(error,HTTPError) else url
+        source = (urlsplit(url).hostname or '').rstrip('.')
+        target = (urlsplit(final).hostname or source).rstrip('.')
+        wait = (getattr(error,'headers',None) or {}).get('Retry-After')
+        if self.scope_links and code in (402,403,503) and not wait:
+            with self.control:
+                self.refused_links.update({url:code,final:code})
+                add_link_holds([url,final])
+        elif code in self.STOP or (self.scope_links and wait and isinstance(code,int)):
+            self._stop(target,code)
+            if target != source:
+                with self.control:
+                    self.refused_links[url] = code
+                    if self.scope_links:
+                        add_link_holds([url])
 
     def _check(self, host):
         with self.control:
@@ -81,13 +101,7 @@ class ArticleReads:
                 self.note('skipped')
                 raise
             except (OSError, ValueError) as exc:
-                code = getattr(exc, 'code', None)
-                if code in self.STOP:
-                    # HTTPError reports the final URL, which may differ from the requesting host.
-                    target = urlsplit(exc.filename or url).hostname if isinstance(exc,HTTPError) else host
-                    self._stop((target or host).rstrip('.'),code)
-                    if target and target.rstrip('.') != host:
-                        self.refused_links[url] = code
+                self.refusal(url,exc)
                 self.note('remoteErrors' if requested else 'cacheErrors')
                 raise
             if not requested:

@@ -73,7 +73,7 @@ def advance_queue(cutoff):
     if datetime.now(BEIJING).date() != cutoff.date():
         raise ValueError('禁止跨日续采')
     subprocess.run([sys.executable, str(ROOT/'scripts/cloud_desk.py'), 'daily', '--next',
-                    '--cutoff', cutoff.isoformat()], cwd=ROOT, check=True, timeout=1200)
+                    '--cutoff', cutoff.isoformat()], cwd=ROOT, stdout=sys.stderr, check=True, timeout=1200)
 
 
 def review(now, *, work=WORK, data=DATA, advance=False, ids=(), expected=None):
@@ -98,10 +98,10 @@ def review(now, *, work=WORK, data=DATA, advance=False, ids=(), expected=None):
     summary['checkpoint'] = checkpoint(folder,batch,state,data)
     if expected is not None:
         saved = private_json(folder/'morning-progress.json')
-        if (summary['checkpoint'] != expected or any(saved.get(k)!=v for k,v in summary.items())
-                or any(reason!='停采，未交稿' for reason in summary['unavailable'].values())):
+        if summary['checkpoint'] != expected or any(saved.get(k)!=v for k,v in summary.items()):
             raise ValueError('交接摘要、原件、限制或已刊版本不符，保留原批并检查差异')
-        return dict(summary,verified=True,originals=len(batch['candidates']))
+        missing = sum(reason!='停采，未交稿' for reason in summary['unavailable'].values())
+        return dict(summary,verified=True,originals=len(batch['candidates'])-missing,missing=missing)
     if ids or (advance and state['morning']['action'] == 'review'):
         if state['morning']['complete']:
             raise ValueError('本期已满或本批已审完')
