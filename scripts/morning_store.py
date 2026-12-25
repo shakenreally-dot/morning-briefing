@@ -67,6 +67,17 @@ def apply_access(folder):
     return hosts
 
 
+def require_access_copy(current, saved):
+    """A freshly registered hold in the checkout must survive a change of store."""
+    hosts,links = access_limits(current/'daily')
+    if not hosts and not links:
+        return
+    kept_hosts,kept_links = access_limits(saved/'daily')
+    if (not set(hosts) <= set(kept_hosts) | set(day_holds(saved))
+            or not set(links) <= set(kept_links)):
+        raise ValueError('当前另有停采域或单链接限制，请先核对最新依据')
+
+
 def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
     """A missing mount must not silently start a fresh batch. Never export the path."""
     if date.fromisoformat(day).isoformat() != day:
@@ -90,19 +101,20 @@ def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
         if marker.exists() or marker.is_symlink():
             if private_json(marker)!=identity:
                 raise ValueError('晨报目录与当班绑定不符')
-        elif writable:
-            atomic_json(marker,identity,mode=0o600)
     folder = work/day/'daily'
     for part in (folder.parent,folder,folder/'sources',folder/'review-packets',folder.parent/'intraday',
                  folder.parent/'article-sources'):
         if part.is_symlink():
             raise ValueError('晨报私有目录禁止使用链接')
+    if work != local and (writable or (folder/'batch.json').exists()):
+        require_access_copy(local/day,work/day)
     hosts = apply_access(folder)
     hosts = checked_holds([*hosts,*day_holds(local/day),*day_holds(work/day)])
     add_process_holds(hosts)
     if writable:
         save_holds(folder,hosts)
         if work != local:
+            atomic_json(marker,identity,mode=0o600)
             save_holds(local/day/'daily',hosts)
     return work
 

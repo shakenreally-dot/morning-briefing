@@ -172,8 +172,43 @@ class TransferTests(TestCase):
             atomic_json(path,dict(articles={sid:dict(copy='original'),'later':dict(copy='other')}))
             self.assertTrue(self.import_copy()['restored'])
 
+    def test_local_access_added_after_save_cannot_be_replaced_by_old_package(self):
+        for scope,target in [('url','https://example.org/added'),('domain','newer.test')]:
+            atomic_json(self.local/self.day/'daily/access.json',dict(date=self.day,limits=[
+                dict(scope=scope,target=target,reason='拒绝',evidence='重连前新增限制')]))
+            with self.assertRaisesRegex(ValueError,'另有停采'):
+                self.import_copy()
+            with self.assertRaisesRegex(ValueError,'另有停采'):
+                morning_work(self.day,self.local,writable=True)
+            self.assertFalse((self.new/self.day).exists())
+
+    def test_no_receipt_or_sensitive_fields_in_saved_or_restored_materials(self):
+        atomic_json(self.folder.parent/'collect-daily.json',dict(authorization='synthetic-private'))
+        self.capture()
+        self.assertNotIn('collect-daily',self.copy.read_text())
+        self.assertNotIn('synthetic-private',self.copy.read_text())
+        for key in ['Authorization','access_token','X-API-Key','Cookie','clientSecret']:
+            with self.assertRaisesRegex(ValueError,'敏感字段'):
+                transfer.checked_content(json.dumps([{'meta':{key:'dummy'}}]))
+        for text in ['https://demo.test/a?api%5Fkey=fake','https://demo.test/?x=1&amp;token=fake',
+                     'https://demo.test/a?key=fake','https://demo.test/?auth=fake',
+                     'https://name:dummy@demo.test/path','https://demo.test/?X-Amz-Signature=dummy']:
+            for obj in [[text],{text:403}]:
+                with self.assertRaisesRegex(ValueError,'访问凭据'):
+                    transfer.checked_content(json.dumps(obj))
+        self.modify(lambda value:value['files'].update({'daily/holds.json':'{"Authorization":"synthetic"}'}))
+        with self.assertRaisesRegex(ValueError,'敏感字段'):
+            self.import_copy()
+        self.assertFalse((self.new/self.day).exists())
+        path = self.folder/'morning-progress.json'
+        atomic_json(path,dict(read_json(path),extra={'Authorization':'dummy'}))
+        with self.assertRaisesRegex(ValueError,'敏感字段'):
+            transfer.save(self.now,self.old,self.data,self.expected)
+
     def test_untrusted_links_and_signals_are_not_exported(self):
-        (self.folder.parent/'collect-daily.json').symlink_to(self.folder/'batch.json')
+        parent = self.folder.parent/'intraday'
+        parent.mkdir()
+        (parent/'holds.json').symlink_to(self.folder/'holds.json')
         with self.assertRaisesRegex(ValueError,'链接'):
             self.capture()
         self.copy.unlink()

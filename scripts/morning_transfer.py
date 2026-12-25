@@ -4,16 +4,18 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 from hashlib import sha256
+from html import unescape
 import json
 import os
 from pathlib import Path
 import re
 import sys
 from tempfile import TemporaryDirectory
+from urllib.parse import unquote
 
 from edition_quality import digest
 from morning_review import review
-from morning_store import apply_access, collecting, morning_work, private_json
+from morning_store import apply_access, collecting, morning_work, private_json, require_access_copy
 from newsroom_handoff import day_holds
 from workbench_features import BEIJING, DATA, ROOT, atomic_bytes
 
@@ -21,10 +23,53 @@ from workbench_features import BEIJING, DATA, ROOT, atomic_bytes
 # No directory traversal or arbitrary source files. Raw HTML, media caches,
 # checkout metadata and unrelated drafts never belong to a morning handoff.
 REQUIRED = {'daily/batch.json', 'daily/remaining.json', 'daily/morning-progress.json'}
-OPTIONAL = {'daily/access.json', 'daily/holds.json', 'intraday/holds.json',
-            'daily/outcomes.json', 'collect-daily.json'}
+OPTIONAL = {'daily/access.json', 'daily/holds.json', 'intraday/holds.json', 'daily/outcomes.json'}
 LIMIT = 48 * 1024 * 1024
 HEX = re.compile(r'[a-f0-9]{64}')
+PRIVATE = {'authorization','proxyauthorization','cookie','setcookie','password','passwd','secret',
+           'apikey','xapikey','secretkey','privatekey','accesskey','accesskeyid','awsaccesskeyid',
+           'clientsecret','credential','credentials','token','authtoken','accesstoken','idtoken','refreshtoken',
+           'session','sessionid','sessionkey','xamzcredential','xamzsecuritytoken','xamzsignature',
+           'xgoogcredential','xgoogsignature','signature','sig','privatecache','rawheaders'}
+
+
+def sensitive(label):
+    key = re.sub(r'[^a-z0-9]', '',label.lower())
+    return key in PRIVATE or key.endswith(('authorization','apikey','authtoken','accesstoken',
+                                          'sessiontoken','password','secretkey'))
+
+
+def checked_content(raw):
+    """Fail closed on credential fields, URL parameters and embedded request headers."""
+    def fields(pairs):
+        out = {}
+        for k,v in pairs:
+            if k in out or sensitive(k):
+                raise ValueError('交接含重复或敏感字段，请先核实原件')
+            check_text(k)  # Link stops are keyed by URL.
+            out[k] = v
+        return out
+
+    def check_text(text):
+        if not isinstance(text,str):
+            return
+        value = unquote(unescape(text))
+        if (re.search(r'https?://[^/\s?#]*@|(?:authorization|cookie)\s*:\s*\S|\bbearer\s+[\w.~-]{8,}',value,re.I)
+                or any(sensitive(k) or k.lower() in {'key','auth','pwd','oauth','key-pair-id'}
+                       for k in re.findall(r'[?&#;]([\w.-]+)\s*=',value))):
+            raise ValueError('交接内容疑含访问凭据，禁止导出或恢复')
+
+    def scan(value):
+        if isinstance(value,dict):
+            for item in value.values():
+                scan(item)
+        elif isinstance(value,list):
+            for item in value:
+                scan(item)
+        else:
+            check_text(value)
+
+    scan(json.loads(raw,object_pairs_hook=fields))
 
 
 def members(batch):
@@ -81,7 +126,7 @@ def save(now, work, data, expected):
             size += len(raw)
             if size > LIMIT:
                 raise ValueError('交接材料过大，请保留本班原批')
-            json.loads(raw)
+            checked_content(raw)
             files[name] = raw.decode('utf-8')
         if state != check(now,work,data,expected):
             raise ValueError('打包时原批变化')
@@ -123,9 +168,10 @@ def restore(now, work, data, expected, path, checksum, *, local=ROOT/'logs/newsr
         for name, content in files.items():
             if not isinstance(content,str):
                 raise ValueError('交接数据类型不符')
-            json.loads(content)
+            checked_content(content)
             atomic_bytes(stage/day/name,content.encode(),mode=0o600)
         apply_access(stage/day/'daily')
+        require_access_copy(local/day,stage/day)
         if not set(day_holds(local/day)) <= set(day_holds(stage/day)):
             raise ValueError('当前另有停采，请先核对交接差异')
         state = check(now,stage,data,expected)
