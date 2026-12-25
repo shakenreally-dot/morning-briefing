@@ -1,0 +1,217 @@
+"""Offline rehearsal for an empty workspace after a lost cloud connection."""
+from datetime import datetime, timedelta
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+from cloud_desk import key
+from edition_quality import digest
+import morning_review
+from morning_store import morning_work
+import morning_transfer as transfer
+import newsroom_network as network
+from workbench_features import BEIJING, atomic_json, read_json
+
+
+def seed(root, cutoff):
+    """Create synthetic data in a NEW, disposable store; never use the live morning directory."""
+    day = cutoff.date().isoformat()
+    folder = root/day/'daily'
+    folder.mkdir(mode=0o700,parents=True,exist_ok=False)
+    rows = []
+    for i in range(9):
+        url = f'https://example.org/synthetic/{i}'
+        blocks = [dict(kind='paragraph',text=f'合成测试样本 {i}。'*40)]
+        doc = dict(url=url,blocks=blocks,digest=digest(blocks),exact_time=True,
+                   published=(cutoff-timedelta(hours=1)).isoformat(),title=f'演练 {i}',source='测试')
+        rows.append(dict(id=key(url),articleDigest=digest(doc)))
+        atomic_json(folder/'sources'/(key(url)+'.json'),doc,mode=0o600)
+    rest = [dict(url=f'https://example.org/untouched/{i}') for i in range(3)]
+    batch = dict(date=day,mode='daily',since=(cutoff-timedelta(days=1)).isoformat(),
+                 cutoff=cutoff.isoformat(),candidates=rows,sources=[dict(id='test')],
+                 unread=3,remainingDigest=digest(rest),failed=[dict(error='测试')],
+                 originalQueueMissing=True,readLinkStops={'https://example.org/held':403})
+    atomic_json(folder/'batch.json',batch,mode=0o600)
+    atomic_json(folder/'remaining.json',dict(batch=digest(batch),rows=rest),mode=0o600)
+    atomic_json(folder/'outcomes.json',dict(batch=digest(batch),outcomes=[
+        [rows[0]['id'],'剔除','演练旧稿'],[rows[1]['id'],'待补','演练时间待确认']]),mode=0o600)
+    atomic_json(folder/'holds.json',['blocked.test'],mode=0o600)
+    atomic_json(folder/'access.json',dict(date=day,limits=[
+        dict(scope='url',target='https://example.org/blocked',reason='拒绝',evidence='演练')]),mode=0o600)
+    return rows
+
+
+class TransferTests(TestCase):
+    def setUp(self):
+        self.tmp = Path(self.enterContext(TemporaryDirectory())).resolve()
+        self.old,self.new = self.tmp/'first',self.tmp/'second'
+        for p in [self.old,self.new]:
+            p.mkdir(mode=0o700)
+        self.data,self.local = self.tmp/'data',self.tmp/'repo/logs/newsroom'
+        self.now = datetime.now(BEIJING).replace(hour=12,minute=0,second=0,microsecond=0)
+        self.day = self.now.date().isoformat()
+        self.baseline = network.HELD_HOSTS
+        self.enterContext(patch.object(network,'HELD_HOSTS',self.baseline))
+        self.enterContext(patch.object(network,'HELD_LINKS',frozenset()))
+        self.enterContext(patch.dict(os.environ,NEWSROOM_MORNING_STORE=str(self.old),NEWSROOM_SHIFT_DAY=self.day))
+        self.enterContext(patch.object(morning_review,'advance_queue',side_effect=AssertionError('no collection')))
+        self.enterContext(patch.object(network,'build_opener',side_effect=AssertionError('offline')))
+        self.rows = seed(self.old,self.now.replace(hour=9,minute=30))
+        self.folder = self.old/self.day/'daily'
+        morning_work(self.day,self.local)
+        self.capture()
+
+    def capture(self):
+        self.state = morning_review.review(self.now,work=self.old,data=self.data,advance=True)
+        self.expected = self.state['checkpoint']
+        self.info = transfer.save(self.now,self.old,self.data,self.expected)
+        self.copy = self.new/self.info['file']
+        self.copy.write_bytes((self.old/self.info['file']).read_bytes())
+        self.sha = self.info['sha256']
+
+    def import_copy(self):
+        return transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,local=self.local)
+
+    def modify(self, edit):
+        payload = read_json(self.copy)
+        edit(payload)
+        atomic_json(self.copy,payload)
+        self.sha = sha256(self.copy.read_bytes()).hexdigest()
+
+    def test_restore_after_loss_and_resume_same_packet_without_network(self):
+        (self.folder/'unrelated-secret').write_text('NOT-IN-BUNDLE')
+        (self.folder/'sources'/'unrelated.json').write_text('NOT-IN-BUNDLE')
+        self.capture()
+        self.assertNotIn('NOT-IN-BUNDLE',self.copy.read_text())
+        self.assertNotIn(str(self.tmp),self.copy.read_text())
+        self.assertEqual((self.old/self.info['file']).stat().st_mode & 0o777,0o600)
+        self.old.rename(self.tmp/'unavailable')
+        network.HELD_LINKS = frozenset()
+        network.HELD_HOSTS = self.baseline
+        os.environ['NEWSROOM_MORNING_STORE'] = str(self.new)
+        self.assertEqual(morning_work(self.day,self.local),self.new)
+        restored = self.import_copy()
+        self.assertEqual((restored['originals'],restored['unread']),(9,3))
+        self.assertFalse(restored['morning']['complete'])
+        for url in ['https://blocked.test/a','https://example.org/held','https://example.org/blocked']:
+            self.assertTrue(network.held_source(url))
+        self.assertFalse(network.held_source('https://example.org/ok'))
+        for path in (self.new/self.day).rglob('*.json'):
+            self.assertEqual(path.stat().st_mode & 0o777,0o600)
+        self.assertTrue(morning_review.review(self.now,work=self.new,data=self.data,
+                                             expected=self.expected)['verified'])
+        again = morning_review.review(self.now,work=self.new,data=self.data,advance=True)
+        self.assertEqual(again['packet'],self.state['packet'])
+        self.assertEqual(again['counts'],self.state['counts'])
+        self.assertTrue((self.new/self.day/'daily'/again['packet']['file']).is_file())
+        with self.assertRaisesRegex(ValueError,'禁止覆盖'):
+            self.import_copy()
+
+    def test_wrong_checksum_old_checkpoint_wrong_day_and_unknown_member(self):
+        expected = self.expected
+        self.expected = 'a'*64
+        with self.assertRaisesRegex(ValueError,'checkpoint'):
+            self.import_copy()
+        self.expected = expected
+        self.copy.write_bytes(self.copy.read_bytes()+b' ')
+        with self.assertRaisesRegex(ValueError,'校验值'):
+            self.import_copy()
+        self.modify(lambda value:value.update(day='2000-01-01'))
+        with self.assertRaisesRegex(ValueError,'日期'):
+            self.import_copy()
+        self.capture()
+        self.modify(lambda value:value['files'].update({'../../unexpected.json':'{}'}))
+        with self.assertRaisesRegex(ValueError,'清单'):
+            self.import_copy()
+        self.assertFalse((self.new/self.day).exists())
+        self.assertFalse((self.new/'unexpected.json').exists())
+
+    def test_removed_decision_or_lost_original_fails_even_with_new_file_checksum(self):
+        for name in ['daily/outcomes.json','daily/sources/'+self.rows[-1]['id']+'.json',
+                     'daily/remaining.json','daily/access.json','daily/holds.json']:
+            self.capture()
+            self.modify(lambda value:value['files'].pop(name))
+            with self.assertRaises(ValueError):
+                self.import_copy()
+            self.assertFalse((self.new/self.day).exists())
+
+    def test_known_missing_stays_missing_and_does_not_obstruct_next_originals(self):
+        (self.folder/'sources'/(self.rows[2]['id']+'.json')).unlink()
+        self.capture()
+        result = self.import_copy()
+        self.assertEqual((result['originals'],result['missing']),(8,1))
+        self.assertFalse(result['morning']['complete'])
+
+    def test_refuse_stale_newer_edition_and_new_holds(self):
+        atomic_json(self.local/self.day/'daily/holds.json',['new.test'])
+        with self.assertRaisesRegex(ValueError,'另有停采'):
+            self.import_copy()
+        self.assertFalse((self.new/self.day).exists())
+        atomic_json(self.local/self.day/'daily/holds.json',[])
+        atomic_json(self.data/'issues'/(self.day+'.json'),dict(date=self.day,frontPageIds=[],events=[]))
+        with patch.object(morning_review,'check_public_morning'), self.assertRaises(ValueError):
+            self.import_copy()
+        self.assertFalse((self.new/self.day).exists())
+
+    def test_only_changes_to_this_morning_reader_invalidate_the_transfer(self):
+        sid = self.rows[1]['id']
+        folder = self.data/'workbench/reading'
+        atomic_json(self.data/'issues'/(self.day+'.json'),dict(date=self.day,frontPageIds=[sid],
+                    events=[dict(id=sid,authority=dict(url='https://example.org/synthetic/1'))]))
+        path = folder/(self.day+'.json')
+        atomic_json(path,dict(articles={sid:dict(copy='original')}))
+        with patch.object(morning_review,'check_public_morning'):
+            self.capture()
+            atomic_json(path,dict(articles={sid:dict(copy='changed')}))
+            with self.assertRaisesRegex(ValueError,'阅读稿'):
+                self.import_copy()
+            atomic_json(path,dict(articles={sid:dict(copy='original'),'later':dict(copy='other')}))
+            self.assertTrue(self.import_copy()['restored'])
+
+    def test_local_access_added_after_save_cannot_be_replaced_by_old_package(self):
+        for scope,target in [('url','https://example.org/added'),('domain','newer.test')]:
+            atomic_json(self.local/self.day/'daily/access.json',dict(date=self.day,limits=[
+                dict(scope=scope,target=target,reason='拒绝',evidence='重连前新增限制')]))
+            with self.assertRaisesRegex(ValueError,'另有停采'):
+                self.import_copy()
+            with self.assertRaisesRegex(ValueError,'另有停采'):
+                morning_work(self.day,self.local,writable=True)
+            self.assertFalse((self.new/self.day).exists())
+
+    def test_no_receipt_or_sensitive_fields_in_saved_or_restored_materials(self):
+        atomic_json(self.folder.parent/'collect-daily.json',dict(authorization='synthetic-private'))
+        self.capture()
+        self.assertNotIn('collect-daily',self.copy.read_text())
+        self.assertNotIn('synthetic-private',self.copy.read_text())
+        for key in ['Authorization','access_token','X-API-Key','Cookie','clientSecret']:
+            with self.assertRaisesRegex(ValueError,'敏感字段'):
+                transfer.checked_content(json.dumps([{'meta':{key:'dummy'}}]))
+        for text in ['https://demo.test/a?api%5Fkey=fake','https://demo.test/?x=1&amp;token=fake',
+                     'https://demo.test/a?key=fake','https://demo.test/?auth=fake',
+                     'https://name:dummy@demo.test/path','https://demo.test/?X-Amz-Signature=dummy']:
+            for obj in [[text],{text:403}]:
+                with self.assertRaisesRegex(ValueError,'访问凭据'):
+                    transfer.checked_content(json.dumps(obj))
+        self.modify(lambda value:value['files'].update({'daily/holds.json':'{"Authorization":"synthetic"}'}))
+        with self.assertRaisesRegex(ValueError,'敏感字段'):
+            self.import_copy()
+        self.assertFalse((self.new/self.day).exists())
+        path = self.folder/'morning-progress.json'
+        atomic_json(path,dict(read_json(path),extra={'Authorization':'dummy'}))
+        with self.assertRaisesRegex(ValueError,'敏感字段'):
+            transfer.save(self.now,self.old,self.data,self.expected)
+
+    def test_untrusted_links_and_signals_are_not_exported(self):
+        parent = self.folder.parent/'intraday'
+        parent.mkdir()
+        (parent/'holds.json').symlink_to(self.folder/'holds.json')
+        with self.assertRaisesRegex(ValueError,'链接'):
+            self.capture()
+        self.copy.unlink()
+        self.copy.symlink_to(self.old/self.info['file'])
+        with self.assertRaisesRegex(ValueError,'独立文件'):
+            self.import_copy()
