@@ -12,6 +12,7 @@ import sys
 from urllib.parse import urlsplit
 
 from newsroom_handoff import day_holds
+from morning_store import collecting, morning_work
 from newsroom_network import AIHOT_GUIDE, CLOUD_HOLDS, held_source, matching_domain
 from workbench_features import BEIJING, ROOT, atomic_json, moment
 
@@ -235,10 +236,23 @@ def main():
                      ensure_ascii=False),flush=True)
     if args.plan:
         return 0
+    if args.slot == 'daily':
+        try:
+            work = morning_work(str(at.date()),ROOT/'logs/newsroom',writable=True)
+        except (ValueError,OSError,TypeError):
+            print('请先核实晨报原批、私有目录和停采记录，未发起采集')
+            return 2
+        folder = work/str(at.date())
+        with collecting(folder):
+            if (folder/'daily/batch.json').exists():
+                print('已存在今早原批，保留原件与未读队列。请运行 python3 scripts/morning_review.py --advance')
+                return 2
+            return collect_slot(args,folder,at,cmds,groups,skipped,now)
+    return collect_slot(args,folder,at,cmds,groups,skipped,now)
+
+
+def collect_slot(args,folder,at,cmds,groups,skipped,now):
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
-    if args.slot == 'daily' and (folder/'daily/batch.json').exists():
-        print('已存在今早原批，保留原件与未读队列。请运行 python3 scripts/morning_review.py --advance')
-        return 2
     if args.slot == 'market':
         if args.group:
             return 2 if collection_failed(market_job(args.group, at, folder)) else 0

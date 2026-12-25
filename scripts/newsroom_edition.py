@@ -12,6 +12,7 @@ import re
 
 
 from cloud_desk import WORK, key, current_features, featured_document
+from morning_store import morning_work
 from cloud_media import held_media, payload, photos, archived_picture
 from daily_reading import write_json, good_url
 from desk_brief import reconcile
@@ -439,9 +440,11 @@ if __name__ == '__main__':
     cli.add_argument('review',type=Path)
     cli.add_argument('--apply',action='store_true')
     args=cli.parse_args()
-    edition = make_edition(json.loads(args.review.read_bytes()),apply=args.apply)
+    decisions = json.loads(args.review.read_bytes())
+    work = morning_work(date.fromisoformat(decisions['date']).isoformat(),writable=True)
+    edition = make_edition(decisions,apply=args.apply,work=work)
     if args.apply:
         try:
-            post_review(edition['date'])
+            post_review(edition['date'],work=work)
         except (OSError, TypeError, ValueError, KeyError) as exc:
             print(f'本地刊物已写入，普通批尚未核清，请核对后只重跑清点。{type(exc).__name__} {str(exc)[:150]}')

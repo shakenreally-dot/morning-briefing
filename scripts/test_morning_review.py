@@ -112,12 +112,109 @@ class MorningReview(TestCase):
         self.assertEqual(self.run_review()['morning']['action'],'pending')
         self.actions = [[r['id'],'剔除','原媒体首发早于截点'] for r in self.rows]
         self.save()
-        self.assertEqual(self.run_review()['morning']['action'],'exhausted')
+        self.assertEqual(self.run_review()['morning']['action'],'verify')
         result = account_for_candidates(self.batch,{},dict(batch=digest(self.batch),outcomes=self.actions))
         self.assertEqual(result['morning']['action'],'missing')
         batch = dict(self.batch,unread=None,recoveryPlan='offline')
         result = account_for_candidates(batch,{},dict(batch=digest(batch),outcomes=self.actions))
         self.assertEqual(result['morning']['action'],'unknown')
+
+    def test_failed_inputs_need_individual_evidence_before_close(self):
+        self.next.clear()
+        self.actions = [[r['id'],'剔除','与昨日主题重复'] for r in self.rows[1:]]
+        self.save()
+        s = self.run_review(advance=True)
+        self.assertFalse(s['morning']['complete'])
+        self.assertEqual(s['unresolved'],22)
+        gaps = read_json(self.folder/'open-review.json')['gaps']
+        self.assertEqual(len({g['id'] for g in gaps}),22)
+        record = read_json(self.folder/'outcomes.json')
+        evidence = [[g['id'],'窗外','核对原发为窗口前一日'] for g in gaps]
+        for wrong in (evidence+evidence[:1], [['unknown','窗外','窗口前']], [[gaps[0]['id'],'忽略','抓取失败']]):
+            atomic_json(self.folder/'outcomes.json',dict(record,gaps=wrong))
+            with self.assertRaises(ValueError):
+                self.run_review()
+        atomic_json(self.folder/'outcomes.json',dict(record,gaps=evidence[:-1]))
+        self.assertFalse(self.run_review()['morning']['complete'])
+        atomic_json(self.folder/'outcomes.json',dict(record,gaps=evidence))
+        self.assertEqual(self.run_review()['morning']['action'],'exhausted')
+
+    def test_listing_failure_alone_requires_verification(self):
+        self.next.clear()
+        self.actions = [[r['id'],'剔除','同一旧闻'] for r in self.rows[1:]]
+        self.save()
+        for source in [dict(id='sina-finance',status='采集失败',reason='URLError'),
+                       dict(id='aihot-daily',error='time out'),dict(id='ft-markets',status='停采')]:
+            b = dict(self.batch,failed=[],sources=[source])
+            decision = dict(batch=digest(b),outcomes=self.actions)
+            state = account_for_candidates(b,read_json(self.data/'issues'/f'{self.day}.json'),decision)
+            self.assertEqual(state['morning']['action'],'verify')
+            self.assertEqual(state['unresolved'],1)
+
+    def test_missing_first_six_do_not_block_ready_originals_or_extend(self):
+        paths = [self.folder/'sources'/(r['id']+'.json') for r in self.rows[6:12]]
+        copies = [p.read_bytes() for p in paths]
+        for p in paths:
+            p.unlink()
+        report = self.run_review(advance=True)
+        self.assertEqual(report['packet']['included'],[r['id'] for r in self.rows[12:18]])
+        self.assertEqual(report['counts']['待补'],11)
+        self.assertEqual(report['counts']['未判'],11)
+        self.assertEqual(len(report['unavailable']),6)
+        resumed = self.run_review(expected=report['checkpoint'])
+        self.assertTrue(resumed['verified'])
+        self.assertFalse(resumed['morning']['complete'])
+        self.assertEqual((resumed['originals'],resumed['missing']),(17,6))
+        paths[0].write_text('已变化但仍不可用')
+        with self.assertRaises(ValueError):
+            self.run_review(expected=report['checkpoint'])
+        self.actions.extend([r['id'],'剔除','旧事实'] for r in self.rows[12:])
+        self.save()
+        self.assertEqual(self.run_review()['morning']['action'],'extend')
+        self.assertEqual(desk.next_pass(self.folder,self.cut,self.data),96)
+        paths[0].write_bytes(copies[0])
+        self.assertEqual(self.run_review(advance=True)['packet']['included'],[self.rows[6]['id']])
+        self.advance.assert_not_called()
+
+    def test_late_loss_of_previously_rejected_original_defers_only_that_item(self):
+        import desk_brief
+        self.actions.extend([r['id'],'剔除','旧事'] for r in self.rows[6:])
+        self.save()
+        path = self.folder/'sources'/(self.rows[6]['id']+'.json')
+        original = path.read_bytes()
+        path.unlink()
+        self.assertEqual(self.run_review()['counts']['待补'],6)
+        after = dict(self.batch,unread=0,remainingDigest=digest([]))
+        record = desk_brief.carry_outcomes(self.folder,self.batch,after)
+        atomic_json(self.folder/'batch.json',after)
+        atomic_json(self.folder/'remaining.json',dict(batch=digest(after),rows=[]))
+        atomic_json(self.folder/'outcomes.json',record)
+        state = self.run_review()
+        self.assertEqual(state['counts']['待补'],6)
+        self.assertEqual(state['morning']['action'],'pending')
+        path.write_bytes(original)
+        self.assertEqual(self.run_review()['counts']['待补'],5)
+
+    def test_reopening_uses_real_files_and_matching_checkpoint(self):
+        checkpoint = self.run_review(advance=True)['checkpoint']
+        report = self.run_review(expected=checkpoint)
+        self.assertEqual(report['checkpoint'],checkpoint)
+        before = read_json(self.folder/'morning-progress.json')
+        (self.folder/'sources'/(self.rows[0]['id']+'.json')).unlink()
+        with self.assertRaises(ValueError):
+            self.run_review(expected=checkpoint)
+        self.assertEqual(read_json(self.folder/'morning-progress.json'),before)
+
+    def test_hold_all_does_not_loop_on_empty_packets(self):
+        self.next.clear()
+        self.save()
+        atomic_json(self.folder/'holds.json',['example.org'])
+        state = self.run_review(advance=True)
+        self.assertNotIn('packet',state)
+        self.assertEqual(state['morning']['action'],'pending')
+        self.assertFalse(state['morning']['complete'])
+        self.assertEqual(state['counts']['待补'],22)
+        self.advance.assert_not_called()
 
     def test_bad_queue_cannot_close_or_read(self):
         atomic_json(self.folder/'remaining.json',dict(batch=digest(self.batch),rows=[]))

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, time
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 import os
@@ -21,7 +22,8 @@ from edition_quality import MORNING_START, MORNING_TIME, MIN_STORIES, digest, vi
 from desk_reads import ArticleReads
 from desk_brief import brief, carry_outcomes, enough, reconcile, text_key
 from newsroom_handoff import activate_holds, holds_for, intraday_holds, paused, save_holds, saved_holds
-from newsroom_network import add_process_holds, checked_holds, check_destination, held_source
+from morning_store import access_limits, collecting, morning_work
+from newsroom_network import add_link_holds, add_process_holds, checked_holds, check_destination, held_source
 from review_media import private_text, review_copy
 from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
                              source_author, archive_load)
@@ -362,25 +364,32 @@ def carried_leads(since, cutoff, *, data=DATA, root=ROOT):
     return rows
 
 
-def load_sources(since, cutoff, mode, reads=None, *, catalog=None):
+def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
+    scoped = bool(reads and reads.scope_links)
     def endpoint(spec):
         return 'https://www.news.cn/'+spec if isinstance(spec,str) else spec['url']
 
     def pull(spec):
         try:
             if isinstance(spec,str):
+                if scoped:
+                    return reads.listing(endpoint(spec), lambda: xinhua(spec,since,cutoff))
                 return xinhua(spec,since,cutoff)
             request = {**spec, 'maxPerIssue': 7}
+            if mode == 'daily':
+                request['morningRetry'] = True
             if mode == 'daily' and spec['id'] == 'sina-finance':
                 request['morningList'] = True
             rows, state = fetch_source(request, since,cutoff,reads)
-            if str(state.get('reason','')) in {str(code) for code in ArticleReads.STOP}:
+            if not scoped and str(state.get('reason','')) in {str(code) for code in ArticleReads.STOP}:
                 state['stopHost'] = urlsplit(endpoint(spec)).hostname
             return rows, state
         except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError) as exc:
             source_id = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
             state = {'id':source_id, 'error':str(exc)[:120]}
-            if getattr(exc,'code',None) in ArticleReads.STOP:
+            if scoped and isinstance(exc,PermissionError):
+                state = dict(id=source_id,status='停采',count=0,reason='本批访问限制')
+            elif not scoped and getattr(exc,'code',None) in ArticleReads.STOP:
                 state.update(stopHost=urlsplit(endpoint(spec)).hostname,reason=str(exc.code))
             return [], state
     sources = [s for s in read_json(ROOT/'config/sources.json') if s['id'] in SOURCES]
@@ -399,7 +408,7 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None):
         if held_source('https://aihot.news/'):
             ai, status = [], dict(id='aihot-daily',status='停采',count=0,reason='交接停采，未请求')
         else:
-            cache = AihotCache(WORK/'aihot.json')
+            cache = AihotCache(work/'aihot.json',opener=reads.open_listing) if scoped else AihotCache(work/'aihot.json')
             cache.retry_delays = (1,3)
             try:
                 ai, status = aihot_rows(cache,cutoff.date(),cutoff,catalog=catalog)
@@ -530,6 +539,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     ordinary = mode=='daily' and not from_featured and not targeted
     if strict and ordinary and not extend and (work/day.isoformat()/'daily/batch.json').exists():
         raise ValueError('已有原批，禁止覆盖。先核 morning_review.py 的未判和未读队列')
+    if strict and ordinary and not extend and (work/day.isoformat()/'daily/sources').exists():
+        raise ValueError('已有未归批的原件，先核中断记录，禁止覆盖')
     if recovery is not None:
         if (not ordinary or extend or extra is not None or prioritize or not isinstance(recovery,dict)
                 or not isinstance(recovery.get('holds'),list)):
@@ -566,7 +577,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         prior.update(url_key(e['authority']['url']) for e in old['events'])
     prior_hash = digest(sorted(prior))
     carried = []
-    reads = ArticleReads()
+    reads = ArticleReads(scope_links=strict)
     if from_featured or targeted:
         from check_publication import PublicationFeatureCache
         cache = PublicationFeatureCache(work/'aihot.json')
@@ -593,7 +604,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 or batch.get('since') != since.isoformat() or not moment(batch.get('cutoff'))
                 or moment(batch['cutoff']) > cutoff
                 or (mode == 'daily' and not batch.get('sources'))):
-            raise ValueError('无法续采该批次，请去掉 --extend 重新采集')
+            raise ValueError('原批或去重依据有变化，禁止直接重新采集，核实交接后再继续')
         cutoff = datetime.fromisoformat(batch['cutoff'])
         rows, audit = rest['rows'], batch['sources']
         carried = [*batch['candidates'], *batch['failed']]
@@ -605,7 +616,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             raise ValueError('不得超过本轮续采上限')
     else:
         rows, audit = load_sources(since,cutoff,mode,reads if ordinary else None,
-                                   catalog=catalog if ordinary else None)
+                                   catalog=catalog if ordinary else None,work=work)
     included = {}
     for row in [*(extra or []),*rows]:
         url = hyperlink(row.get('url'))
@@ -624,6 +635,9 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                 stopped.update(earlier.get('readStops') or {})
     if extend:
         stopped.update(batch.get('readStops') or {})
+        if strict:
+            reads.refused_links.update(batch.get('readLinkStops',{}))
+            add_link_holds(reads.refused_links)
     reads.add_stops(stopped)
     restricted = checked_holds([*held_domains,*stopped,*reads.stopped])
 
@@ -707,6 +721,9 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     if recovery is not None:
         packet['recoveryPlan']=digest(recovery)
     if strict and ordinary:
+        _, blocked_links = access_limits(folder)
+        if blocked_links:
+            packet['heldLinkIds'] = sorted({digest(link) for link in blocked_links})
         # Never mistake a freshly sampled list after a lost handoff for the
         # remainder of the first edition. Preserve this fact across --next.
         lost = batch.get('originalQueueMissing') if extend else (DATA/'issues'/f'{day}.json').exists()
@@ -725,6 +742,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         packet['readStops'] = dict(sorted(reads.stopped.items()))
         if mode=='daily' or (mode=='intraday' and day==datetime.now(BEIJING).date()):
             save_holds(work/day.isoformat()/mode,reads.stopped)
+    if strict and reads.refused_links:
+        packet['readLinkStops'] = dict(reads.refused_links)
     forwarded = carry_outcomes(folder,batch,packet) if ordinary and extend else None
     atomic_json(folder/'remaining.json',dict(batch=digest(packet), prior=prior_hash, rows=remaining),mode=0o600)
     atomic_json(folder/'batch.json',packet,mode=0o600)
@@ -756,6 +775,10 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
           f"跳过受限来源 {stats['skipped']} 次。")
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
           f"{packet['unread']} 条未读。{folder}/brief.txt")
+    # A valid --next can consume only failed links. The parent reopens the
+    # checkpoint and continues until a candidate arrives or the queue is empty.
+    if strict and ordinary and extend:
+        return packet
     if mode=='daily' and ((not from_featured and not targeted and len(usable)<MIN_STORIES)
                           or ((targeted or from_featured) and not audit[0].get('generatedAt'))):
         raise ValueError("候选不足或 AIHOT 日报未就绪，查看 batch.json 补采，保留上一版")
@@ -893,10 +916,16 @@ def main():
     if args.hold_domain and args.mode not in ('daily','featured','developments','check'):
         cli.error('当前模式不接受 --hold-domain')
     # Check the private same-day holds before collection or the early --batch release branch.
+    work = WORK
+    if args.mode in ('daily','template'):
+        work = morning_work(datetime.now(BEIJING).date().isoformat(),WORK,writable=True)
+        if work != WORK:
+            import source_articles
+            source_articles.CACHE = work/str(datetime.now(BEIJING).date())/'article-sources'
     if args.mode in ('featured','developments') or (args.mode=='check' and (args.watch_feed or args.hold_domain)):
         activate_holds(WORK,extra=args.hold_domain)
     elif args.mode in ('daily','intraday','template'):
-        activate_holds(WORK)
+        activate_holds(work)
     if args.prioritize and args.mode!='daily':
         cli.error('--prioritize 仅用于 daily 交接')
     if args.from_daily and (args.mode not in ('daily','template') or args.from_featured or args.extra
@@ -932,7 +961,8 @@ def main():
         holds.update(intraday_holds(WORK/cutoff.date().isoformat(), args.hold_domain, today=now.date().isoformat()))
         add_process_holds(holds)
     if args.mode=='daily':
-        folder = WORK/cutoff.date().isoformat()/'daily'
+        folder = work/cutoff.date().isoformat()/'daily'
+        prior = None
         holds.update(saved_holds(folder))
         if (folder/'batch.json').exists():
             prior = json.loads((folder/'batch.json').read_bytes())
@@ -954,11 +984,11 @@ def main():
     if args.limit<1:
         cli.error('采集上限须为正数')
     if args.mode == 'template':
-        add_process_holds(saved_holds(WORK/cutoff.date().isoformat()/'daily'))
+        add_process_holds(saved_holds(work/cutoff.date().isoformat()/'daily'))
         if not args.ids:
             cli.error('请通过 --ids 指定短名单中的稿件编号')
         day = cutoff.date().isoformat()
-        root = WORK/'reuse' if args.from_featured else WORK/'items' if args.from_daily else WORK
+        root = work/'reuse' if args.from_featured else work/'items' if args.from_daily else work
         if args.from_daily:
             batch = read_json(root/day/'daily/batch.json',{}) or {}
             if not batch.get('fromDaily') or moment(batch.get('cutoff')) != cutoff:
@@ -982,10 +1012,17 @@ def main():
             if probe(pages=args.pages):
                 raise SystemExit(2)
     else:
-        collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None,
-                extend=args.extend,from_featured=args.from_featured,daily_items=args.ids if args.from_daily else None,
-                held_domains=holds,prioritize=args.prioritize,
-                recovery=recovery)
+        with collecting(folder) if args.mode=='daily' else nullcontext():
+            if args.mode=='daily' and args.extend and digest(prior)!=digest(read_json(folder/'batch.json')):
+                raise ValueError('原批已由另一任务推进，先回读进度')
+            try:
+                collect(cutoff,args.mode,args.limit, json.loads(args.extra.read_bytes()) if args.extra else None,
+                        work=work,extend=args.extend,from_featured=args.from_featured,
+                        daily_items=args.ids if args.from_daily else None,
+                        held_domains=holds,prioritize=args.prioritize,recovery=recovery)
+            finally:
+                if work != WORK:
+                    save_holds(WORK/str(cutoff.date())/'daily',saved_holds(folder))
 
 
 if __name__ == '__main__':

@@ -22,6 +22,8 @@
 
 ## 巡检与恢复
 
+早班巡检与到期复验先按[晨报私有目录和停采范围](NEWSROOM.md#晨报私有目录和停采范围)接回原有 `NEWSROOM_MORNING_STORE` 和最新 checkpoint。独立副本执行 `python3 scripts/morning_review.py --verify "$checkpoint"`，再实查本轮未读、未判、待补、unavailable 和 unresolved。交接验证通过只代表材料一致。核查旧失败是否被误扩为整站停采，禁止把已跳过的入口当作拒绝证据。单独记录手动批次，不覆盖原班缺口。
+
 **早班晨报**。GitHub 同时报告 site.dailyCount 和 check_daily_review。少于十篇或回执未确认时触发采编复查。这个信号只要求核实，不自动重新部署或通知用户。早班复查与到期复验均按[晨报审稿与收班](NEWSROOM.md#晨报审稿与收班)实查私有原批、逐稿原因和公网版本。先查是否有活跃执行者，不能重复开班。无活跃执行者且仍可推进时，接续原批，运行 `python3 scripts/morning_review.py --advance` 循环审稿、递补、补发。没有可靠原批按下文中断恢复，不能假定未读为零。完成后再核公开数据、双端正文与收班计数，同步更新 0930-daily 回执。已充分审完且确无合适稿件可少发，记录依据后停止，不要求凑足十篇。未完成且已有刊物记 partial，保留原因与恢复条件。仍缺刊按原有四类重大故障处理。午晚班不扩刊。
 
 每次检查报告的 `selected` 与 `check_selected`。热榜和时间轴分别计数，`alsoPendingBeforeShift` 是和本班开工前清单按 ID 求交的数量，空值表示没有可比历史。版本或清单不符、无数据时另行核对，不能记作零缺项。这些信号只用于追补，不触发 Pages 重部署或新增聊天告警。

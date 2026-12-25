@@ -207,13 +207,48 @@ def morning_progress(packet, state, published):
         action = 'pending'
     elif not published:
         action = 'missing'
+    elif state['unresolved'] or state['unavailable']:
+        action = 'verify'
     else:
         action = 'exhausted'
     return dict(printed=published, seats=MORNING_LIMIT-published, action=action,
                 complete=action in ('full','exhausted'))
 
 
-def account_for_candidates(packet, edition, decisions):
+def review_gaps(packet, decisions, issued):
+    """Reconcile gaps separately from candidate decisions. A failed request is not a rejection."""
+    gaps = {}
+    for group, rows in [('article',packet['failed']), ('listing',packet.get('sources',[]))]:
+        for i, row in enumerate(rows):
+            if (group == 'listing' and not row.get('error') and
+                    row.get('status') in (None,'正常')):
+                continue
+            ref = digest([group,i,row])[:16]
+            # Point back to the private record. Do not echo article URLs or remote errors.
+            gaps[ref] = dict(id=ref,kind=group,index=i,status='待核')
+    seen = set()
+    if not isinstance(decisions.get('gaps',[]),list):
+        raise ValueError('缺口记录必须是列表')
+    for item in decisions.get('gaps',[]):
+        if not isinstance(item,list) or len(item)!=3 or not all(isinstance(v,str) and v.strip() for v in item):
+            raise ValueError('每项缺口需有本批编号、结论和逐项依据')
+        ref, decision, proof = item
+        if ref in seen or ref not in gaps:
+            raise ValueError('缺口编号重复或与本批不符')
+        seen.add(ref)
+        if decision == '同题已刊':
+            if proof not in issued:
+                raise ValueError('同题缺口须指向本期已刊原稿编号')
+        elif decision in ('窗外','非报道'):
+            if gaps[ref]['kind'] != 'article':
+                raise ValueError('列表失败不能按单稿剔除')
+        elif decision not in ('待补','已核替代'):
+            raise ValueError('取件失败、停采或证据不足保留待补，不得按清零处理')
+        gaps[ref].update(status=decision,reason=proof)
+    return list(gaps.values())
+
+
+def account_for_candidates(packet, edition, decisions, *, unavailable=None):
     """Reconcile ALL rows, including carried ones. A missing decision is never a rejection."""
     rows = {r['id']:r for r in packet['candidates']}
     if (packet.get('mode')!='daily' or len(rows)!=len(packet['candidates'])
@@ -241,6 +276,11 @@ def account_for_candidates(packet, edition, decisions):
         if kind=='同题' and (ref==key or ref not in issued and
                          (ref not in rows or status.get(ref,('',))[0]=='同题')):
             raise ValueError('同题须直指已刊或本批代表稿，不能自指或串联')
+    # Only a temporary deferral. Never manufacture an editorial decision or
+    # discard a row. Once the exact original returns it is reviewable again.
+    for sid, reason in (unavailable or {}).items():
+        if sid not in issued:
+            status[sid] = '待补',reason
     counts = dict.fromkeys(['已刊','同题','剔除','待补','未判'],0)
     todo = []
     for key,row in rows.items():
@@ -264,6 +304,9 @@ def account_for_candidates(packet, edition, decisions):
     result['canExtend'] = result['nextLimit'] is not None
     if (packet['date'] >= MORNING_START and not packet.get('fromDaily')
             and not packet.get('fromFeatured')):
+        result['unavailable'] = unavailable or {}
+        result['gaps'] = review_gaps(packet,decisions,issued)
+        result['unresolved'] = sum(g['status'] in ('待核','待补') for g in result['gaps'])
         result['morning'] = morning_progress(packet, result, len(front))
     if 'dailyIndex' in packet:
         coverage = daily_coverage(packet, status)
@@ -292,17 +335,23 @@ def carry_outcomes(folder, before, after):
             or any(before.get(k)!=after.get(k) for k in
                    ('mode','date','since','cutoff','sources','fromDaily','fromFeatured','dailyIndex',
                     'originalQueueMissing'))
-            or after['candidates'][:len(original)] != original):
+            or after['candidates'][:len(original)] != original
+            or after['failed'][:len(before['failed'])] != before['failed']):
         raise ValueError('续采不能复用另一批的核稿记录，请先核对原批与原始截点')
     ids = {r['id'] for r in original}
     for result in record['outcomes']:
         if (not isinstance(result,list) or len(result)!=3 or result[0] not in ids
                 or result[1] not in ('同题','待补','剔除') or not all(isinstance(x,str) and x.strip() for x in result)):
             raise ValueError('续采前须核实原批每项决定')
+    unavailable = unavailable_originals(folder,before)
     for row in original:
         sid = row['id']
         if not re.fullmatch('[a-f0-9]{16}',sid):
             raise ValueError('原批编号无效')
+        if sid in unavailable and row.get('articleDigest'):
+            # The old decision is suspended by account_for_candidates until
+            # this exact original returns. Other rows can still be appended.
+            continue
         doc = json.loads((folder/'sources'/(sid+'.json')).read_bytes())
         if not row.get('articleDigest'):
             # Earlier shifts did not bind the byline. Only carry non-approval
@@ -314,10 +363,30 @@ def carry_outcomes(folder, before, after):
                 raise ValueError('旧批正文、时刻或出处变化，须重新核稿')
         elif digest(doc) != row['articleDigest']:
             raise ValueError('原件或署名、图文有变化，不能沿用原核稿记录')
-    return dict(batch=digest(after),outcomes=record['outcomes'])
+    carried = dict(batch=digest(after),outcomes=record['outcomes'])
+    if 'gaps' in record:
+        carried['gaps'] = record['gaps']
+    return carried
 
 
-def reconcile(folder, data):
+def unavailable_originals(folder, packet):
+    from morning_store import original_for_review
+    from newsroom_handoff import day_holds, paused
+    if (packet['date'] < MORNING_START or packet.get('fromDaily') or packet.get('fromFeatured')):
+        return {}
+    holds = day_holds(folder.parent)
+    unavailable = {}
+    for row in packet['candidates']:
+        try:
+            doc = original_for_review(folder,packet,row)
+            if paused(doc,holds):
+                unavailable[row['id']] = '停采，未交稿'
+        except (ValueError,TypeError,KeyError,OSError,AttributeError):
+            unavailable[row['id']] = '原件缺失或与采集证据不符'
+    return unavailable
+
+
+def reconcile(folder, data, *, persist=True):
     """Private, offline review accounting. Does not publish, grade or request a source."""
     from datetime import date
     from workbench_features import atomic_json
@@ -328,8 +397,12 @@ def reconcile(folder, data):
     empty = dict(batch=digest(packet),outcomes=[])
     path = folder/'outcomes.json'
     decisions = json.loads(path.read_bytes()) if path.exists() else empty
+    result = account_for_candidates(packet,edition,decisions,unavailable=unavailable_originals(folder,packet))
+    if not persist:
+        return result
+    if result.get('gaps'):
+        empty['gaps'] = []
     atomic_json(folder/'outcomes-template.json',empty,mode=0o600)
-    result = account_for_candidates(packet,edition,decisions)
     atomic_json(folder/'open-review.json',result,mode=0o600)
     if not packet.get('fromDaily') and not packet.get('fromFeatured'):
         from newsroom_handoff import handoff, saved_holds
