@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-25",
+  "events": [
+    {
+      "addedAt": "2026-12-25T15:00+08:00",
+      "authority": {
+        "keyword": "财政部：明年财政既要持续用力更要突出提效",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261225/59f0caa459244c47867217854c58d226/c.html"
+      },
+      "eventId": "d051b34a21cfe9f2",
+      "exact_time": true,
+      "financeSourceDigest": "60306b6a7e63a410d5c5412d9064bbb2251b69ae73abfbe66161c9de3ef18833",
+      "id": "d051b34a21cfe9f2",
+      "importance": 5,
+      "issueDate": "2026-12-25",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-25T11:38:57+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.65,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "财政部长蓝佛安提出2027年要扩大财政支出规模",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-25T11:38:57+08:00",
+          "url": "https://www.news.cn/fortune/20261225/59f0caa459244c47867217854c58d226/c.html"
+        }
+      ],
+      "summary": "财政部部长蓝佛安在全国财政工作会议上表示，2027年要扩大支出规模，对经济增长形成有力支撑。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "财政部长蓝佛安提出2027年要扩大财政支出规模",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 4,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-25T11:38:57+08:00",
+        "reason": "财政部长明确提出2027年扩大财政支出规模、加大对地方转移支付力度，政策方向具有全国性影响，具体增量尚未披露。",
+        "score": 93
+      }
+    }
+  ],
+  "financeGaps": [
+    "nbs",
+    "sina-finance",
+    "xinhua-finance",
+    "xinhua-fortune"
+  ],
+  "financeThrough": "2026-12-25T15:00:00+08:00",
+  "sourceAdditions": {},
+  "updatedAt": "2026-12-25T15:00+08:00"
+}

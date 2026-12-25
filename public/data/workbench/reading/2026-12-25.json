@@ -9067,6 +9067,55 @@
         "sourceDigest": "b36e66949b1118a6ba970eb5dafb9d6803c8949f777fe5dd6063f77ce1f6c27e",
         "publishedDigest": "b36e66949b1118a6ba970eb5dafb9d6803c8949f777fe5dd6063f77ce1f6c27e"
       }
+    },
+    "d051b34a21cfe9f2": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/fortune/20261225/59f0caa459244c47867217854c58d226/c.html",
+      "originalUrl": "https://www.news.cn/fortune/20261225/59f0caa459244c47867217854c58d226/c.html",
+      "byline": "申铖",
+      "publishedAt": "2026-12-25T11:38:57+08:00",
+      "licenseName": "沿用既有新华社来源刊用授权",
+      "licenseEvidenceUrl": "https://www.news.cn/fortune/20261225/59f0caa459244c47867217854c58d226/c.html",
+      "licenseEvidenceLocator": "正文首段「新华社北京12月25日电（记者申铖）财政部部长蓝佛安在12月24日至25日举行的全国财政工作会议」",
+      "rightsReviewed": true,
+      "guide": "财政部部长蓝佛安在全国财政工作会议上表示，2027年要扩大支出规模，对经济增长形成有力支撑。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/fortune/20261225/59f0caa459244c47867217854c58d226/c.html",
+          "locator": "正文首段「新华社北京12月25日电（记者申铖）财政部部长蓝佛安在12月24日至25日举行的全国财政工作会议」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月25日电（记者申铖）财政部部长蓝佛安在12月24日至25日举行的全国财政工作会议上表示，2027年财政政策更加积极有效，既要持续用力，用好用足政策空间；更要突出提效，精准发力、协同施策、强化管理。要扩大支出规模，对经济增长形成有力支撑。合理分配新增地方政府债务限额，债券资金使用更加聚焦。加强财政金融协同，放大财政资金乘数效应。优化支出结构，倾斜支持惠民生、保安全、增后劲等重点领域。加大对地方转移支付力度，多措并举增强地方自主财力和统筹能力。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社北京12月25日电（记者申铖）财政部部长蓝佛安在12月24日至25日举行的全国财政工作会议上表示，2027年财政政策更加积极有效，既要持续用力，用好用足政策空间；更要突出提效，精准发力、协同施策、强化管理。要扩大支出规模，对经济增长形成有力支撑。合理分配新增地方政府债务限额，债券资金使用更加聚焦。加强财政金融协同，放大财政资金乘数效应。优化支出结构，倾斜支持惠民生、保安全、增后劲等重点领域。加大对地方转移支付力度，多措并举增强地方自主财力和统筹能力。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261225/59f0caa459244c47867217854c58d226/c.html",
+              "locator": "正文首段「新华社北京12月25日电（记者申铖）财政部部长蓝佛安在12月24日至25日举行的全国财政工作会议」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/fortune/20261225/59f0caa459244c47867217854c58d226/c.html",
+        "locator": "正文首段「新华社北京12月25日电（记者申铖）财政部部长蓝佛安在12月24日至25日举行的全国财政工作会议」",
+        "lastText": "、增后劲等重点领域。加大对地方转移支付力度，多措并举增强地方自主财力和统筹能力。",
+        "sourceDigest": "60306b6a7e63a410d5c5412d9064bbb2251b69ae73abfbe66161c9de3ef18833",
+        "publishedDigest": "60306b6a7e63a410d5c5412d9064bbb2251b69ae73abfbe66161c9de3ef18833"
+      }
     }
   }
 }
