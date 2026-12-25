@@ -43,6 +43,15 @@ class ScheduledWork(TestCase):
             clock.now.return_value = self.now
             return run.main()
 
+    def test_daily_restart_preserves_ordinary_batch_and_receipt(self):
+        path = self.folder/'daily/batch.json'
+        run.atomic_json(path, {'unread':45})
+        with patch.object(run,'execute') as collect:
+            self.assertEqual(self.invoke('daily'),2)
+            collect.assert_not_called()
+        self.assertEqual(json.loads(path.read_bytes()),{'unread':45})
+        self.assertFalse((self.folder/'collect-daily.json').exists())
+
     def test_group_receipts_survive_either_peer_being_killed(self):
         folder = self.root / 'logs/newsroom/2026-12-23'
         for lost, other in [('brokers','closes'), ('closes','brokers')]:

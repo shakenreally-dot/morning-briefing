@@ -94,7 +94,7 @@ python3 scripts/broker_desk.py review --full-text --apply
 
 新浪财经只在晨报入口按原截点向前查找，最多取 8 页，到达首个含截点前条目的页面、无进展、空页或拒绝即停。查看批次来源记录的 `listing`、`inspected` 和 `inWindow`。只能确认取到了哪些样本，不能推定覆盖了全天。
 
-查看 `$dir/daily/brief.txt` 和来源原件，必要时按同批提示运行 `python3 scripts/cloud_desk.py daily --next`。选择实际编号执行 `python3 scripts/cloud_desk.py template --prepare-media --ids 编号1 编号2`，把模板副本存为 `$dir/daily/review.json`。逐段比对原件和中文译文。某幅图或视频在可用来源和云端浏览器均无法补齐，可在该篇 missingMedia 数组注明 position（原件媒体块序号，从 1 开始）和 reason。复核原位置的说明和原文直达链接，单独计数缺件。
+查看 `$dir/daily/brief.txt` 和来源原件，按下节循环核稿。选择实际编号执行 `python3 scripts/cloud_desk.py template --prepare-media --ids 编号1 编号2`，把模板副本存为 `$dir/daily/review.json`。逐段比对原件和中文译文。某幅图或视频在可用来源和云端浏览器均无法补齐，可在该篇 missingMedia 数组注明 position（原件媒体块序号，从 1 开始）和 reason。复核原位置的说明和原文直达链接，单独计数缺件。
 
 ```sh
 python3 scripts/newsroom_edition.py "$dir/daily/review.json"
@@ -106,6 +106,15 @@ python3 scripts/newsroom_edition.py "$dir/daily/review.json" --apply
 - `public/data/issues.json`
 - `public/data/issues/日期.json` 和 `public/data/editorial/日期.json`
 - `public/data/workbench/reading/日期.json` 和 `public/data/workbench/reading/日期-revision.json`
+
+### 晨报审稿与收班
+
+开工先查原批与认领人。普通批存在就接续，严禁重新采集覆盖。留存原始窗口、来源、停采清单、批次、未读队列、逐稿决定和已刊版本至早班复验结束。用最新主线同步同日已刊文件。首次可先交付合格稿，出刊后仍在同一早班内继续。
+
+1. 查看全批 brief.txt、open-review.json 及原件，按事件排出优先顺序。执行 `python3 scripts/morning_review.py --ids 编号1 编号2` 离线生成指定稿件原件包。也可用 `python3 scripts/morning_review.py --advance`，先给出一组未判稿，当前组大小只限制单次交接。仅在既有获准的云端核稿环境读取本次返回的 review-packets 文件。传递逐篇原文、署名、首次发表依据、原序图文块、原始链接和版本。只有网址、缩略图、摘要或跨会话读不到原件时不能算已审。缺件逐条核查，守停采范围。禁止上传私有包到仓库或外部模型。
+2. 对照全文和媒体核实，按本节预检并应用合格稿。已有正刊时在 review.json 设 `amend: true`，只加新事件，原有稿件、链接、截点与其他栏目保留。审核决定参考 outcomes-template.json 建立或更新同批 outcomes.json，保留本批已有决定。每项为 `[编号, 决定, 具体原因或代表稿编号]`。同题指向代表稿，剔除写明事实依据，待补写明证据缺口和恢复条件。未审不得作剔除。已刊由程序核对。禁止为填满空位降低质量。
+3. 每批及每次写入后重复执行 `python3 scripts/morning_review.py --advance`。review 继续审，个别退稿立即递补。没有未判且有空位时按原队列执行 daily --next，保留上批决定和停采限制。仅待补时看 pending 并按证据恢复，缺口未解不盲目反复取件。unknown、verify、missing 或报错均交接，缺刊另按巡检处理。离线恢复批遵循下一节，禁止联网续采。
+4. 收班和复查都执行 `python3 scripts/morning_review.py` 重新核账，不联网取新闻。退出 2 仍需处理，退出 1 核查原件、时窗和队列，均不可报完成。退出 0 仅表示本批已满十篇 full，或未读、未判和待补均清零 exhausted。后者须复核来源缺口、失败及剔除理由，确认没有值得继续处理的获准原件，不能把取件失败当成无新闻。最后再按分项交付和发布验收逐项对照线上版。仅全部通过后写 published，其他按 WATCH.md 记录。私有 morning-progress.json 和 open-review.json 留存当次计数、行动、编号和原因。禁止只凭旧文件收班。
 
 ### 晨报中断后的离线复核
 

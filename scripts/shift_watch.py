@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 import json
 import os
 from urllib.request import urlopen
-from edition_quality import verify_article
+from edition_quality import MORNING_LIMIT, verify_article
 import re
 import subprocess
 import time
@@ -96,7 +96,9 @@ def probe(day):
         else:
             raw = get(f"data/issues/{day}.json")
             verify_body(raw, entries[day])
-            verify_readers(day, json.loads(raw), get)
+            issue = json.loads(raw)
+            verify_readers(day, issue, get)
+            info["dailyCount"] = len(issue["events"])
             info["daily"] = "readable"
     except (ValueError, PublicationError, KeyError, TypeError, AttributeError, IndexError):
         info["daily"] = "unverified"
@@ -145,8 +147,14 @@ def assess(status, site):
         progress = "in_progress"
     else:
         progress = "reported"
+    # GitHub can see publication, never the private queue. Ask the morning
+    # reviewer for closeout evidence even if the receipt already says published.
+    review = "daily" in status and (status["daily"] != "published"
+                                   or site.get("dailyCount") != MORNING_LIMIT)
+    if review and progress == "reported":
+        progress = "follow_up"
     return {"progress": progress, "check_home": not site["home"],
-            "check_daily": site["daily"] != "readable"}
+            "check_daily_review": review, "check_daily": site["daily"] != "readable" or review}
 
 
 def first_run(runs, start, run_id):

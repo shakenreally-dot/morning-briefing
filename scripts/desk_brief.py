@@ -34,8 +34,8 @@ def published_progress(edition):
     distinct = {p['src'] for p in covers if p.get('src')}
     gap = gaps(len(front),len(distinct))
     if edition.get("date","") >= MORNING_START:
-        # Capacity, never a quota or an instruction to keep extending for photos.
-        gap = dict(stories=0, illustrated=0)
+        # Open seats permit further review. There is no minimum photo count.
+        gap['illustrated'] = 0
     return dict(illustratedStories=len(covers), distinctCovers=len(distinct), gap=gap)
 
 
@@ -142,10 +142,12 @@ def brief(packet, lines, start=0, failed_start=0):
     if packet.get('readStops'):
         out.append('本批暂停 ' + '，'.join(f'{k} ({v})' for k,v in sorted(packet['readStops'].items())))
     if packet.get('mode') == 'daily' and not packet.get('fromFeatured') and not packet.get('fromDaily'):
-        out.append('AI、财经、金融、地缘、政治合并按新闻价值排序，含头条和补稿至多 10 篇，无需填满。')
+        out.append('五类统一排序，含头条和补稿至多 10 篇。先发后按 morning_review.py 接续，未判先审，退稿递补，不凑数。')
         if not daily.get('generatedAt'):
             out.append('当日 AIHOT 日报未核实，继续审核其他独立来源。')
-        if total < MIN_STORIES or photo_options(rows) < COVER_TARGET:
+        if packet['date'] >= MORNING_START:
+            out.append('核稿先交原件。仍有未读且有空位时按清点结果用 --next 续采，未经清点不得收班。')
+        elif total < MIN_STORIES or photo_options(rows) < COVER_TARGET:
             out.append('有合格版先发，题图差额留给补查。' +
                        ('无合格稿时按清点结果用 --next 续采未读来源。' if packet['unread'] else '无合格稿时另补已核实来源。'))
     for reason, a, b in compare(rows, start):
@@ -179,6 +181,32 @@ def daily_coverage(packet, status):
             kind, reason = '未读', ''
         details.append(dict(ref, status=kind, reason=reason))
     return details
+
+
+def morning_progress(packet, state, published):
+    """A publication is not a closeout. Only a full issue or an exhausted review can close."""
+    counts = state['counts']
+    unread = state['unread']
+    if unread is not None and (type(unread) is not int or unread < 0):
+        raise ValueError('未读数无效')
+    if published > MORNING_LIMIT:
+        raise ValueError('晨报超出篇数上限')
+    if published == MORNING_LIMIT:
+        action = 'full'
+    elif counts['未判']:
+        action = 'review'
+    elif unread is None or packet.get('recoveryPlan') or packet.get('offlineRecovery'):
+        action = 'unknown'
+    elif unread:
+        action = 'extend' if state['canExtend'] else 'verify'
+    elif counts['待补']:
+        action = 'pending'
+    elif not published:
+        action = 'missing'
+    else:
+        action = 'exhausted'
+    return dict(printed=published, seats=MORNING_LIMIT-published, action=action,
+                complete=action in ('full','exhausted'))
 
 
 def account_for_candidates(packet, edition, decisions):
@@ -230,6 +258,9 @@ def account_for_candidates(packet, edition, decisions):
     result['nextLimit'] = next_limit(packet,open_reviews=counts['未判'],
                                     on_target=bool(front) and not any(result['gap'].values()))
     result['canExtend'] = result['nextLimit'] is not None
+    if (packet['date'] >= MORNING_START and not packet.get('fromDaily')
+            and not packet.get('fromFeatured')):
+        result['morning'] = morning_progress(packet, result, len(front))
     if 'dailyIndex' in packet:
         coverage = daily_coverage(packet, status)
         result['dailyCoverage'] = coverage
@@ -309,6 +340,8 @@ if __name__ == '__main__':
     cli.add_argument('folder',type=Path)
     result = reconcile(cli.parse_args().folder,DATA)
     print({k:v for k,v in result.items() if k not in ('todo','batch','dailyCoverage')})
+    if 'morning' in result:
+        raise SystemExit(0 if result['morning']['complete'] else 2)
     if result['counts']['未判']:
         print('尚有未判稿件，按 open-review.json 补齐。本命令不影响已核稿独立发布。')
         raise SystemExit(2)

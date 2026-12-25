@@ -740,6 +740,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         state = reconcile(folder, DATA)
         print(f"全批清点：未判 {state['counts']['未判']}，其中有图 {state['openPictures']}，另有待补有图 {state['pendingPictures']}。"
               "按 open-review.json 核分栏和快讯。")
+        if 'morning' in state:
+            print('晨报采编', state['morning'], '接续执行 python3 scripts/morning_review.py --advance')
     print(f"本轮远程取文 {stats['remote']} 次，命中本地原稿 {stats['cacheHits']} 次，"
           f"跳过受限来源 {stats['skipped']} 次。")
     print(f"{len(usable)} 篇候选，本次新增 {len(lines)-start} 篇，{len(results)-len(usable)} 个缺口，"
@@ -825,6 +827,8 @@ def next_pass(folder, cutoff, data=DATA):
             or not moment(packet.get('cutoff')) or moment(packet['cutoff'])!=cutoff):
         raise ValueError('只能续读对应原始截点的普通批')
     state = reconcile(folder, data)
+    if packet.get('recoveryPlan') or packet.get('offlineRecovery'):
+        raise ValueError('离线恢复批不得续采')
     if not state['nextLimit']:
         raise ValueError('未到续采条件，先核 open-review.json 的未判数、未读数及刊物差额')
     return state['nextLimit']
