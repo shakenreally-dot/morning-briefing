@@ -19,11 +19,11 @@ from broker_mornings import BROKERS, existing_rows
 from check_publication import selection_files, verify_market_snapshot
 from cloud_media import photos
 from edition_quality import check_public_morning, check_updates, image_file
-from selected_sync import identity
-from workbench_features import BEIJING, ROOT, atomic_json, moment
+from selected_sync import identity, reader_content
+from workbench_features import BEIJING, ROOT, atomic_json, moment, stable_json
 from workbench_run import verified_pointer
 
-GROUPS = ('selected', 'market', 'daily', '1500', '2100', 'candidates')
+GROUPS = ('selected', 'readers', 'market', 'daily', '1500', '2100', 'candidates')
 DATA = Path('public/data')
 DESK = DATA/'workbench'
 SELECTED = DESK/'selected'
@@ -86,6 +86,31 @@ def keep_market(current, old):
         raise ValueError('漏掉暂缺行情时已刊的新闻')
 
 
+def reader_additions(root, old, current, before):
+    """Only resolve pending IDs. A reader repair never advances a listing clock."""
+    if not old:
+        raise ValueError('没有原清单，不能单独补详情')
+    files = {MANIFEST}
+    for group in ('hotEvents', 'events'):
+        for prior, card in zip(old[group], current[group], strict=True):
+            section, key = identity(card)
+            path = SELECTED/section/(key+'.json')
+            if prior.get('hasReaderFile') is False and card['hasReaderFile']:
+                if before(path) is not None:
+                    raise ValueError('不能覆盖原有详情')
+                packet = read(root/path)
+                field = 'storyDetail' if section == 'story' else 'aihotPage'
+                if set(packet) != {'id', field, 'readerSourceVersion'} or not reader_content(packet, section):
+                    raise ValueError('补发详情为空或含额外字段')
+                prior.update(hasReaderFile=True, readerSourceVersion=card['readerSourceVersion'])
+                files.add(path)
+            elif card['hasReaderFile'] and before(path) != regular(root, path):
+                raise ValueError('不得重写已刊详情')
+    if len(files) == 1 or stable_json(old) != stable_json(current):
+        raise ValueError('仅允许待补变为已核，保留原榜、时间轴、时间及已有详情')
+    return files
+
+
 def approved_paths(root, group, day, before):
     """Return an allowlist derived from the published products, not the staging area."""
     target = date.fromisoformat(day)
@@ -98,7 +123,7 @@ def approved_paths(root, group, day, before):
         raw = before(p)
         return json.loads(raw) if raw is not None else fallback
 
-    if group == 'selected':
+    if group in ('selected', 'readers'):
         current = read(root/MANIFEST)
         if set(current) - {'checkedAt','hotCheckedAt','timelineCheckedAt','hotEvents','events',
                            'timelineComplete','timelineVerifiedCount'}:
@@ -110,6 +135,10 @@ def approved_paths(root, group, day, before):
         files = {p.relative_to(root) for p in selection_files(root/DESK)}
         old = prior(MANIFEST,{})
         at = moment(current['checkedAt'])
+        if group == 'readers':
+            if at.astimezone(BEIJING).date() > target:
+                raise ValueError('补发日期早于原清单')
+            return reader_additions(root, old, current, before)
         if (at.astimezone(BEIJING).date() != target
                 or old and at < moment(old['checkedAt'])
                 or len(current['hotEvents']) < len(old.get('hotEvents',[]))):

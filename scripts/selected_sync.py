@@ -230,18 +230,26 @@ def identity(card):
     return folder, key
 
 
+def reader_content(packet, folder):
+    if folder == 'story':
+        story = packet['storyDetail']
+        return any(plain(story.get(k)) for k in ('digest','summary','excerpt')) or any(
+            isinstance(row, dict) and row for k in ('developments','timeline') for row in (story.get(k) or []))
+    page = packet['aihotPage']
+    return any(s.get('blocks') and s.get('kind') in ('guide','body','quoted-post','reason')
+               for s in page.get('sections',[]))
+
+
 def reader(raw, folder, key):
     if folder == 'story':
         story = linked_story(raw, key)
-        if not (story.get('digest') or story.get('summary') or story.get('excerpt')
-                or story.get('developments') or story.get('timeline')):
+        if not reader_content(dict(storyDetail=story), folder):
             raise ValueError('事件为空')
         return dict(storyDetail=story)
     detail = published_detail(raw)
     page = detail.get('aihotPage') or {}
     if (detail.get('detailUrl') != AIHOT+'/items/'+key or not plain(page.get('title'))
-            or not any(s.get('blocks') and s.get('kind') in ('guide','body','quoted-post','reason')
-                       for s in page.get('sections',[]))):
+            or not reader_content(dict(aihotPage=page), folder)):
         raise ValueError('条目不符或详情为空')
     return dict(aihotPage=page)
 
