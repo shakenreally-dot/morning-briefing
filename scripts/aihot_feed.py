@@ -104,7 +104,7 @@ def allowed_text(raw):
 
 ITEM_PATH = re.compile(r"/items/([A-Za-z0-9_-]{1,80})/?")
 AIHOT = "https://aihot.news"
-ITEM_DETAIL_VERSION = 6
+ITEM_DETAIL_VERSION = 7
 PROGRESS_HEADING = re.compile(r"([1-9]\d*)\s*条进展")
 GROUP_HEADING = re.compile(r"(?:另外\s*\d+\s*家也报道了|\d+\s*篇报道)")
 PUBLIC_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
@@ -285,6 +285,55 @@ def picture_blocks(node, canonical, original, publisher):
         yield block
 
 
+def gallery_visible(node):
+    style = re.sub(r"/\*.*?\*/", "", node.attrs.get("style") or "", flags=re.S)
+    concealed = re.search(r"(?:^|;)\s*(?:display\s*:\s*none|(?:content-)?visibility\s*:\s*(?:hidden|collapse))"
+                          r"\s*(?:!\s*important\s*)?(?:;|$)", style, re.I)
+    return (not concealed and (node.attrs.get("aria-hidden") or "").strip().lower() != "true"
+            and "hidden" not in node.attrs and "inert" not in node.attrs
+            and "hidden" not in (node.attrs.get("class") or "").split())
+
+
+def gallery_media(grid, *, ordinary=False):
+    """Only the visible photo inside a zoom control belongs to the article."""
+    def cleaned(node):
+        return Element(node.tag, node.attrs, [
+            child if isinstance(child,str) else cleaned(child) for child in node.children
+            if isinstance(child,str) or (child.tag not in HIDDEN_TAGS and gallery_visible(child))])
+    children = []
+    if gallery_visible(grid):
+        for child in grid.elements():
+            if not gallery_visible(child):
+                continue
+            if child.tag == "button" and "cursor-zoom-in" in (child.attrs.get("class") or "").split():
+                children.extend(p for p in child.elements() if p.tag == "img" and gallery_visible(p))
+            elif ordinary and child.tag not in HIDDEN_TAGS:
+                children.append(cleaned(child))
+    return Element("div", children=children)
+
+
+def trailing_photos(section, body, canonical, original, publisher):
+    """A grid immediately after prose, inside the section, stays in the body."""
+
+    def siblings(parent):
+        if not gallery_visible(parent):
+            return
+        children = list(parent.elements())
+        for index, child in enumerate(children):
+            if child is body:
+                yield from children[index+1:]
+                return
+            if child.tag not in HIDDEN_TAGS and child.tag != "section":
+                yield from siblings(child)
+
+    if not gallery_visible(body):
+        return
+    for grid in siblings(section):
+        if grid.tag != "div" or "grid" not in (grid.attrs.get("class") or "").split():
+            break
+        yield from picture_blocks(gallery_media(grid), canonical, original, publisher)
+
+
 def table_block(table, canonical):
     headers, rows, formatted = [], [], []
     groups = ((section.tag, row) for section in table.elements()
@@ -435,7 +484,7 @@ def prose_blocks(container, canonical, original, publisher):
 
 
 def current_item_schema(detail):
-    # Earlier versions may omit non-media figures or the pre-body progress panel.
+    # Older extractions may lack progress, editorial figures or trailing zoom photos.
     return detail.get("parserVersion", 0) >= ITEM_DETAIL_VERSION
 
 
@@ -606,7 +655,8 @@ def published_detail(raw: bytes) -> dict:
                                     for node in metadata_node.elements() if node.text().strip()]
     result = {"detailUrl": canonical, "originalUrl": original, "sourceName": publisher, "bodyBlocks": [],
               "parserVersion": ITEM_DETAIL_VERSION, "aihotPage": page}
-    for section in markup.root.elements():
+    gallery_at = None
+    for index, section in enumerate(markup.root.elements()):
         if section.tag == "p":
             blocks = list(prose_blocks(Element("div", children=[section]), canonical, original, publisher))
             text = section.text().lstrip()
@@ -646,7 +696,16 @@ def published_detail(raw: bytes) -> dict:
                 panels[id(report_button)] = panel
             if panels:
                 page["sections"].extend(panels[id(node)] for node in section.walk() if id(node) in panels)
-            elif section.tag == "div" and any(name.startswith("grid-cols-") for name in (section.attrs.get("class") or "").split()):
+            elif (section.tag == "div" and index == gallery_at
+                  and "grid" in (section.attrs.get("class") or "").split()):
+                # A separate gallery is rendered after the body, before the source.
+                gallery_at = index + 1
+                ordinary = any(name.startswith("grid-cols-") for name in section.attrs["class"].split())
+                media = gallery_media(section, ordinary=ordinary)
+                if photos := list(picture_blocks(media, canonical, original, publisher)):
+                    page["sections"].append({"kind": "gallery", "blocks": photos})
+            elif (section.tag == "div" and gallery_visible(section)
+                  and any(name.startswith("grid-cols-") for name in (section.attrs.get("class") or "").split())):
                 if photos := list(picture_blocks(section, canonical, original, publisher)):
                     page["sections"].append({"kind": "gallery", "blocks": photos})
             elif any(node.tag == "a" and "chip" in (node.attrs.get("class") or "").split() for node in section.elements()):
@@ -692,6 +751,7 @@ def published_detail(raw: bytes) -> dict:
         if body is None:
             continue
         result["bodyBlocks"] = list(prose_blocks(body, canonical, original, publisher))
+        result["bodyBlocks"].extend(trailing_photos(section, body, canonical, original, publisher))
         navigation = next((node for node in section.walk() if node.attrs.get("aria-label") == "正文语言"), None)
         variants = [{"text": anchor.text().strip(), "url": url, "current": anchor.attrs.get("aria-current") == "page"}
                     for anchor in navigation.walk() if anchor.tag == "a"
@@ -700,6 +760,8 @@ def published_detail(raw: bytes) -> dict:
         if notices := [node for node in section.elements() if node.tag == "p"]:
             body_panel["notices"] = list(prose_blocks(Element("div", children=notices), canonical, original, publisher))
         page["sections"].append(body_panel)
+        if gallery_visible(section):
+            gallery_at = index + 1
         translated = "翻译" in body_label
         result.update(bodyLanguage="zh" if translated or re.search(r"[\u3400-\u9fff]", body.text()) else "original",
                       readingKind="aihot-translation" if translated else "aihot-original",
