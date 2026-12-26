@@ -1,0 +1,131 @@
+{
+  "asOfDate": "2026-12-25",
+  "editionDate": "2026-12-26",
+  "generatedAt": "2026-12-26T09:35:39.358645+08:00",
+  "markets": [
+    {
+      "english": "A-SHARES",
+      "indices": [
+        {
+          "change": "-25.98",
+          "close": "3,557.74",
+          "name": "上证指数",
+          "pct": -0.72,
+          "previousClose": 3583.72,
+          "previousDate": "2026-12-24",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sh000001 · day · 2026-12-25 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,2026-12-11,2026-12-25,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,2026-12-11,2026-12-25,15,",
+          "symbol": "000001.SH",
+          "tradingDate": "2026-12-25"
+        },
+        {
+          "change": "-168.01",
+          "close": "10,310.05",
+          "name": "深证成指",
+          "pct": -1.6,
+          "previousClose": 10478.06,
+          "previousDate": "2026-12-24",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sz399001 · day · 2026-12-25 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399001,day,2026-12-11,2026-12-25,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399001,day,2026-12-11,2026-12-25,15,",
+          "symbol": "399001.SZ",
+          "tradingDate": "2026-12-25"
+        },
+        {
+          "change": "-48.71",
+          "close": "2,189.33",
+          "name": "创业板指",
+          "pct": -2.18,
+          "previousClose": 2238.04,
+          "previousDate": "2026-12-24",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sz399006 · day · 2026-12-25 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,2026-12-11,2026-12-25,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399006,day,2026-12-11,2026-12-25,15,",
+          "symbol": "399006.SZ",
+          "tradingDate": "2026-12-25"
+        },
+        {
+          "change": "-28.44",
+          "close": "1,234.62",
+          "name": "科创 50",
+          "pct": -2.25,
+          "previousClose": 1263.06,
+          "previousDate": "2026-12-24",
+          "reference": {
+            "label": "腾讯证券日线",
+            "locator": "sh000688 · day · 2026-12-25 · 收盘",
+            "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000688,day,2026-12-11,2026-12-25,15,"
+          },
+          "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000688,day,2026-12-11,2026-12-25,15,",
+          "symbol": "000688.SH",
+          "tradingDate": "2026-12-25"
+        }
+      ],
+      "key": "cn",
+      "label": "A股",
+      "news": [
+        {
+          "locator": "上证指数下跌0.42%，报3568.51点",
+          "publishedAt": "2026-12-25T12:02:00+08:00",
+          "sourceLabel": "21世纪经济报道（东方财富刊载）",
+          "sourceUrl": "https://finance.eastmoney.com/a/202612253964250094.html",
+          "summary": "12月25日午盘，沪指跌0.42%，深证成指跌1.14%，创业板指跌1.52%，两市成交额0.78万亿元。",
+          "tag": "午评",
+          "title": "A股午评：创业板指下跌1.52%，银行板块涨幅居前，26股涨停"
+        },
+        {
+          "locator": "深证成指跌1.60%，报收10310.05点",
+          "publishedAt": "2026-12-25T17:17:00+08:00",
+          "sourceLabel": "金融投资报（东方财富刊载）",
+          "sourceUrl": "https://finance.eastmoney.com/a/202612253964392430.html",
+          "summary": "12月25日A股三大指数集体收跌，沪指跌0.72%，深证成指跌1.60%，创业板指跌2.18%，稀土板块逆市上涨。",
+          "tag": "收评",
+          "title": "A股三大指数集体收跌！跨年行情如何演绎？"
+        },
+        {
+          "locator": "水产板块大幅调整， 好当家 跌停",
+          "publishedAt": "2026-12-25T14:37:00+08:00",
+          "sourceLabel": "东方财富Choice数据（东方财富刊载）",
+          "sourceUrl": "https://finance.eastmoney.com/a/202612253964298872.html",
+          "summary": "盘中水产板块大幅调整，好当家跌停，东方海洋、獐子岛等跟跌。",
+          "tag": "板块异动",
+          "title": "水产板块大幅调整 好当家跌停"
+        }
+      ],
+      "sectors": [],
+      "sessionNote": "收盘数据",
+      "sourceNote": "腾讯证券 · 未复权指数日线",
+      "status": "open",
+      "tradingDate": "2026-12-25"
+    },
+    {
+      "closedReason": "2026-12-25 交易所假期休市",
+      "english": "HONG KONG",
+      "indices": [],
+      "key": "hk",
+      "label": "港股",
+      "news": [],
+      "sectors": [],
+      "sessionNote": "2026-12-25 交易所假期休市",
+      "sessionNoteSource": {
+        "label": "港交所",
+        "locator": "CT/075/25 第1页 · Public Holidays",
+        "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/ce_SEHK_CT_075_2025.pdf#page=1"
+      },
+      "sourceNote": "2026-12-25 交易所假期休市",
+      "status": "closed",
+      "tradingDate": "2026-12-25"
+    }
+  ],
+  "missingMarkets": []
+}
