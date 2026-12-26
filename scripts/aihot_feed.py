@@ -104,7 +104,7 @@ def allowed_text(raw):
 
 ITEM_PATH = re.compile(r"/items/([A-Za-z0-9_-]{1,80})/?")
 AIHOT = "https://aihot.news"
-ITEM_DETAIL_VERSION = 6
+ITEM_DETAIL_VERSION = 7
 PROGRESS_HEADING = re.compile(r"([1-9]\d*)\s*条进展")
 GROUP_HEADING = re.compile(r"(?:另外\s*\d+\s*家也报道了|\d+\s*篇报道)")
 PUBLIC_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
@@ -285,6 +285,37 @@ def picture_blocks(node, canonical, original, publisher):
         yield block
 
 
+def trailing_photos(section, body, canonical, original, publisher):
+    """AIHOT can put zoomable photos immediately after prose, before attribution."""
+    def visible(node):
+        return (node.attrs.get("aria-hidden") != "true" and "hidden" not in node.attrs
+                and "inert" not in node.attrs and "hidden" not in (node.attrs.get("class") or "").split())
+
+    def siblings(parent):
+        if not visible(parent):
+            return
+        children = list(parent.elements())
+        for index, child in enumerate(children):
+            if child is body:
+                yield from children[index+1:]
+                return
+            if child.tag not in HIDDEN_TAGS and child.tag != "section":
+                yield from siblings(child)
+
+    if not visible(body):
+        return
+    for grid in siblings(section):
+        if grid.tag != "div" or "grid" not in (grid.attrs.get("class") or "").split() or not visible(grid):
+            break
+        for button in grid.elements():
+            if (button.tag != "button" or not visible(button)
+                    or "cursor-zoom-in" not in (button.attrs.get("class") or "").split()):
+                continue
+            for photo in button.elements():
+                if photo.tag == "img" and visible(photo):
+                    yield from picture_blocks(photo,canonical,original,publisher)
+
+
 def table_block(table, canonical):
     headers, rows, formatted = [], [], []
     groups = ((section.tag, row) for section in table.elements()
@@ -435,7 +466,7 @@ def prose_blocks(container, canonical, original, publisher):
 
 
 def current_item_schema(detail):
-    # Earlier versions may omit non-media figures or the pre-body progress panel.
+    # Older extractions may lack progress, editorial figures or trailing zoom photos.
     return detail.get("parserVersion", 0) >= ITEM_DETAIL_VERSION
 
 
@@ -692,6 +723,7 @@ def published_detail(raw: bytes) -> dict:
         if body is None:
             continue
         result["bodyBlocks"] = list(prose_blocks(body, canonical, original, publisher))
+        result["bodyBlocks"].extend(trailing_photos(section, body, canonical, original, publisher))
         navigation = next((node for node in section.walk() if node.attrs.get("aria-label") == "正文语言"), None)
         variants = [{"text": anchor.text().strip(), "url": url, "current": anchor.attrs.get("aria-current") == "page"}
                     for anchor in navigation.walk() if anchor.tag == "a"

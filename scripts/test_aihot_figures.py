@@ -180,6 +180,36 @@ class EditorialFigureTest(unittest.TestCase):
         self.assertEqual(detail_block_text(result[0]), '说明')
         self.assertNotIn('javascript', json.dumps(result))
 
+    def test_trailing_zoom_photos_stay_inside_the_body_in_source_order(self):
+        gallery = ('<div class="grid gap-3 grid-cols-2">'
+                   '<button class="cursor-zoom-in rounded"><img src="/api/img-proxy?u=https%3A%2F%2Fstatic.example%2F1.png" '
+                   'alt="图一" width="1280" height="960" data-credit="署名"></button>'
+                   '<button class="cursor-zoom-in"><img data-src="/2.png" alt="图二"></button></div>')
+        raw = article('<p>末段</p>').replace(b'</section>', (gallery+'</section><p>来源：原文</p>').encode())
+        detail = published_detail(raw)
+        body, source = detail['aihotPage']['sections']
+        self.assertEqual([body['kind'],source['kind']],['body','source'])
+        self.assertEqual(body['blocks'],detail['bodyBlocks'])
+        self.assertEqual([b['kind'] for b in body['blocks']], ['paragraph','image','image'])
+        first, second = [b['photo'] for b in body['blocks'][1:]]
+        self.assertEqual((first['src'],first['alt'],first['credit'],first['width'],first['height']),
+                         ('https://static.example/1.png','图一','署名',1280,960))
+        self.assertEqual(second['src'],'https://aihot.news/2.png')
+        self.assertEqual(second['rightsUrl'],'https://aihot.news/items/i')
+        self.assertFalse(current_item_schema({'parserVersion':6}))
+
+    def test_trailing_gallery_does_not_capture_controls_or_unrelated_sections(self):
+        button = '<button class="cursor-zoom-in"><img src="/sample.png"></button>'
+        for snippet in ['<div class="grid"><button><img src="/icon.png"></button></div>',
+                        '<div class="grid">'+button.replace('<img','<img hidden')+'</div>',
+                        '<div class="grid" aria-hidden="true">'+button+'</div>',
+                        '<div class="grid">'+button.replace('<button','<button hidden')+'</div>',
+                        '<div class="grid">'+button.replace('/sample.png','javascript:bad()')+'</div>',
+                        '<div class="grid">'+button.replace('/sample.png','https://user:pwd@invalid.example/')+'</div>',
+                        '<nav>'+button+'</nav>','<span>来源</span><div class="grid">'+button+'</div>']:
+            raw = article('<p>末段</p>').replace(b'</section>', snippet.encode()+b'</section>')
+            self.assertEqual([b['kind'] for b in published_detail(raw)['bodyBlocks']], ['paragraph'])
+
     def test_shared_parser_refresh_cannot_end_a_failure_backoff(self):
         now = datetime(2026, 12, 25, 8, tzinfo=timezone.utc)
         url = 'https://aihot.news/items/i'
