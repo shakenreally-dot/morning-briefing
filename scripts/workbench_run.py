@@ -79,6 +79,11 @@ def request_scope(cmd, folder, now):
         urls = [s['url'] for s in listing_specs(finance=True)]
         urls = [url for url in urls if not matching_domain(urlsplit(url).hostname, limits)]
         purpose = '中美财经公开列表及当班原文核对'
+        if '--listings-only' in cmd:
+            from finance_stage import check_new
+            check_new(ROOT/cmd[cmd.index('--export-review')+1])
+            purpose = '仅核财经公开列表，保存本班候选地址'
+            follow = '不预读文章、不跟随跳转。按本批准确地址另行申请原件'
     elif task == 'selected_sync.py':
         from selected_sync import Fetch, check_new_batch
         check_new_batch('--listings-only' in cmd)
@@ -122,9 +127,16 @@ def collection_evidence(folder, slot, group, script, at, now):
             return 'held'
         if result['exit'] != 0:
             return 'error'
-        if (result.get('listingsOnly') is True and set(result) == {'script','exit','listingsOnly'}
-                and script=='selected_sync.py'):
-            return 'listings_only'
+        if result.get('listingsOnly') is True and set(result)=={'script','exit','listingsOnly'}:
+            if script=='selected_sync.py':
+                return 'listings_only'
+            if script=='intraday.py' and group=='finance':
+                from finance_stage import load
+                batch = load(folder/f'finance-{slot}.listings.json')
+                if (batch['listingsOnly'] is True and moment(batch['asOf'])==at
+                        and start<=moment(batch['savedAt'])<=end and batch['coverage']['ok']
+                        and not batch['coverage']['remaining']):
+                    return 'listings_only'
         if set(result) != {'script', 'exit'}:
             return 'unverified'
         return 'exit_zero'
@@ -303,9 +315,27 @@ def main():
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--plan', action='store_true')
     parser.add_argument('--check-receipts', action='store_true', help='离线核当班采集回执，午晚班同时核两组')
-    parser.add_argument('--listings-only', action='store_true', help='仅核精选首页和独立榜页，保留详情申请清单')
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument('--listings-only', action='store_true', help='仅核本组列表，保留本批原件申请清单')
+    stage.add_argument('--plan-originals',action='store_true',help='离线列出本班财经原件入口')
+    stage.add_argument('--original-ids',nargs='+',help='仅取本批逐址获准的财经原件')
+    stage.add_argument('--finish-originals',action='store_true',help='离线生成财经待核批次')
     args = parser.parse_args()
     now = datetime.now(BEIJING)
+    if args.plan_originals or args.original_ids or args.finish_originals:
+        if (args.slot not in ('1500','2100') or args.group!='finance' or args.first_page or args.replay
+                or args.input or args.apply or args.plan or args.check_receipts):
+            parser.error('续取仅限实时午晚班 --group finance，不混用预检、回放或其他步骤')
+        at,cmds = plan(args.slot,now)
+        child, = [cmd for cmd in cmds if cmd[0]==INCREMENT_GROUPS['finance']]
+        extra = (('--plan-originals',) if args.plan_originals else ('--finish-originals',)
+                 if args.finish_originals else ('--original-ids',*args.original_ids))
+        # Keep the original listing process receipt intact across every follow-up.
+        result = execute(child+extra,at.date())
+        if result['exit']:
+            print('财经续件未完成，请核对私有材料，不重复取列表',file=sys.stderr)
+            return 2
+        return 0
     if args.check_receipts:
         if (args.slot not in ('daily','selected','1500','2100') or args.group or args.replay
                 or args.first_page or args.plan or args.input or args.apply or args.listings_only):
@@ -316,8 +346,8 @@ def main():
             parser.error(str(exc))
         return check_receipts(args.slot, at, now)
     if args.listings_only and (args.replay or not (
-            args.slot=='selected' or (args.slot in ('1500','2100') and args.group=='selected'))):
-        parser.error('仅限实时精选单组采榜页，不能与回放并用')
+            args.slot=='selected' or (args.slot in ('1500','2100') and args.group in INCREMENT_GROUPS))):
+        parser.error('仅限实时精选或午晚独立分组，不与回放并用')
     if args.group in MARKET_GROUPS and args.slot != 'market':
         parser.error('closes 和 brokers 仅用于 market')
     if args.group in INCREMENT_GROUPS and (args.slot not in ('1500','2100') or args.replay):
@@ -339,7 +369,7 @@ def main():
     elif args.group in INCREMENT_GROUPS:
         cmds = [cmd for cmd in cmds if cmd[0] == INCREMENT_GROUPS[args.group]]
     if args.listings_only:
-        cmds = [(cmd[0],'--listings-only') for cmd in cmds]
+        cmds = [tuple(arg for arg in cmd if arg!='--first-page')+('--listings-only',) for cmd in cmds]
     skipped = []
     folder = ROOT/'logs/newsroom'/str(at.date())
     reason = None

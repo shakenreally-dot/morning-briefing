@@ -685,7 +685,7 @@ def read_changelog_source(source: dict, raw: str) -> list[dict]:
     return out
 
 
-def read_html_source(source: dict, raw: str, earliest: datetime, *, fetch=None) -> tuple[list[dict], int]:
+def html_candidates(source: dict, raw: str, earliest: datetime):
     doc = PageMarkup(raw)
     pattern = re.compile(source["pattern"])
     exclude = re.compile(source.get("exclude", r"(?!)"))
@@ -710,6 +710,11 @@ def read_html_source(source: dict, raw: str, earliest: datetime, *, fetch=None) 
             if st and st.date() < (earliest.date() - timedelta(days=1)):
                 continue
         candidates[url] = title
+    return candidates, matched
+
+
+def read_html_source(source: dict, raw: str, earliest: datetime, *, fetch=None) -> tuple[list[dict], int]:
+    candidates, matched = html_candidates(source,raw,earliest)
 
     def enrich(entry: tuple[str, str]) -> dict | None:
         url, title = entry
@@ -783,9 +788,9 @@ def in_window(item: dict, earliest: datetime, cutoff: datetime) -> bool:
 
 
 def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None, *,
-                 only_urls: set[str] | None = None) -> tuple[list[dict], dict]:
+                 only_urls: set[str] | None = None, listing_only=False) -> tuple[list[dict], dict]:
     state = {k: source[k] for k in ("id", "name", "section", "url")}
-    limits = reads if source.get("morningRetry") and getattr(reads,"scope_links",False) else None
+    limits = reads if (source.get("morningRetry") or listing_only) and getattr(reads,"scope_links",False) else None
     failures = Counter()
     control = Lock()
 
@@ -801,6 +806,9 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
 
     try:
         kind = source["kind"]
+        if listing_only and (kind not in ('html','rss','sec_filings','listed_filings','sina_api')
+                             or source.get("morningRetry") or source.get("morningList")):
+            raise ValueError("该来源尚未验证可独立读取单一列表")
         if kind in ("aihot_originals", "aihot_daily"):
             from workbench_features import AihotCache
             from aihot_daily_source import CACHE, collect
@@ -825,6 +833,15 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
             inspected = state["listing"]["inspected"]
         else:
             raw = listing_get(source, source["url"], reads=limits, ua_mode=source.get("userAgent", "web"), timeout=10)
+            if kind == "html" and listing_only:
+                links, _ = html_candidates(source,raw,earliest)
+                if only_urls is not None:
+                    links = {url:title for url,title in links.items() if url in only_urls}
+                # Discovery only. Never invent a timestamp to satisfy in_window.
+                leads = [dict(title=title,url=url,source=source["name"],source_id=source["id"],
+                              section_name=source["section"],topic=source["topic"],region=source["region"],
+                              exact_time=False,weight=source.get("weight",2)) for url,title in list(links.items())[:8]]
+                return leads,dict(state,status="正常" if leads else "栏目待核对")
             if kind == "kimi_news":
                 rows = kimi_news(source, raw, earliest, cutoff, preview, PageMarkup, parse_datetime,
                                  only_urls=only_urls)
@@ -860,7 +877,7 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
             (not item.get("exact_time") and item["published"][:10] == cutoff.date().isoformat())
             or (publisher(item["url"]) and MODEL.search(item["title"]) and LAUNCH.search(item["title"])
                 and item["newsJudgment"]["kind"] == "model-release" and kind in ("rss", "html")))]
-        if pending:
+        if pending and not listing_only:
             with ThreadPoolExecutor(max_workers=3) as pool:
                 list(pool.map(lambda row: fetch_article_detail(row, reads=reads), pending))
         outside = [r for r in items if not in_window(r, earliest, cutoff)]

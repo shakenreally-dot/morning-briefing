@@ -77,9 +77,11 @@ def intraday_holds(base, extra=(), *, today=None, preview=False):
     # Load the same URL restrictions as the morning reader in every process.
     # Never turn a single held URL into a domain hold or export it in a receipt.
     from morning_store import apply_access, morning_work
+    from finance_limits import apply_finance_limits
     hosts = ['wsj.com', *CLOUD_HOLDS, *extra]
     historical = today and base.name != today
     for desk in ([base, base.parent/today] if historical else [base]):
+        apply_finance_limits(desk)
         hosts.extend(day_holds(desk))
         hosts.extend(apply_access(desk/'daily'))
         marker = desk/'morning-store.json'

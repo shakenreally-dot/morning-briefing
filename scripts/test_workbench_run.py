@@ -166,10 +166,45 @@ class ScheduledWork(TestCase):
                 self.assertEqual(self.invoke(*args),0)
             self.evidence(slot,{'selected':'listings_only',**({} if slot=='selected' else {'finance':'missing'})})
         with patch('sys.stderr'),patch.object(run,'execute') as child:
-            for invalid in [('daily',),('1500',),('2100','--group','finance'),('market',),
+            for invalid in [('daily',),('1500',),('2100','--group','finance','--first-page'),('market',),
                             ('2100','--group','selected','--replay'),('selected','--check-receipts')]:
                 with self.assertRaises(SystemExit):
                     self.invoke(*invalid,'--listings-only')
+            child.assert_not_called()
+
+    def test_finance_stage_keeps_original_cutoff_and_listing_receipt(self):
+        import finance_stage
+        self.now = self.now.replace(hour=21)
+        for slot in ('1500','2100'):
+            prefix=[slot,'--group','finance']
+            first=prefix+['--listings-only']
+            status, report = self.preview(*first)
+            self.assertEqual(status,0)
+            self.assertIn('不预读',report['requests'][0]['followUp'])
+            child, = report['commands']
+            self.assertEqual(child[:2],['intraday.py','--finance'])
+            self.assertEqual(child[-1],'--listings-only')
+            end = child[child.index('--as-of')+1]
+            self.assertEqual(end[11:16],slot[:2]+':00')
+            self.assertEqual(child[-2],f'logs/newsroom/{self.folder.name}/finance-{slot}.json')
+            with patch('subprocess.run',return_value=Mock(returncode=0)) as proc:
+                self.assertEqual(self.invoke(*first),0)
+                self.assertEqual(proc.call_args.args[0][2:],child[1:])
+                path = self.folder/f'collect-{slot}-finance.json'
+                before = path.read_bytes()
+                self.evidence(slot,dict(selected='missing',finance='unverified'))
+                finance_stage.seal(self.folder/f'finance-{slot}.listings.json',
+                    dict(asOf=end,listingsOnly=True,savedAt=self.now.isoformat(),coverage=dict(ok=['one'],remaining=[])))
+                self.evidence(slot,dict(selected='missing',finance='listings_only'))
+                self.assertEqual(self.preview(*first)[0],2)
+                for extra in (['--plan-originals'],['--original-ids','a','b'],['--finish-originals']):
+                    self.assertEqual(self.invoke(*prefix,*extra),0)
+                    self.assertEqual(proc.call_args.args[0][2:],child[1:-1]+extra)
+                    self.assertEqual(path.read_bytes(),before)
+        with patch('sys.stderr'),patch.object(run,'execute') as child:
+            for prefix in [('daily',),('2100',),('2100','--group','selected'),('1500','--group','finance','--plan')]:
+                with self.assertRaises(SystemExit):
+                    self.invoke(*prefix,'--plan-originals')
             child.assert_not_called()
 
     def test_claim_precedes_worker_and_never_overwrites_a_running_or_finished_receipt(self):
@@ -367,6 +402,23 @@ class ScheduledWork(TestCase):
         self.assertEqual(page.read_bytes(), b'<p>original</p>')
         self.assertFalse((self.root/'logs/article-sources').exists())
         self.assertEqual(self.preview('daily')[0], 2)
+
+    def test_preview_obeys_persisted_intraday_rate_limit_without_extending_it(self):
+        from finance_limits import FinanceReads
+        from urllib.error import HTTPError
+        self.now = self.now.replace(hour=21)
+        url = 'https://www.news.cn/fortune/index.htm'
+        with patch.object(network,'HELD_HOSTS',network.HELD_HOSTS):
+            FinanceReads(self.folder).refusal(url,HTTPError(url,429,'limit',{'Retry-After':'7200'},None))
+        marker, = (self.folder/'intraday/finance-limits').glob('*.json')
+        before = marker.read_bytes()
+        rc,report = self.preview('2100','--group','finance','--listings-only')
+        self.assertEqual(rc,0)
+        scope, = report['requests']
+        self.assertNotIn('www.news.cn',scope['listingHosts'])
+        self.assertIn('www.pbc.gov.cn',scope['listingHosts'])
+        self.assertEqual(before,marker.read_bytes())
+        self.assertFalse((self.folder/'intraday/holds.json').exists())
 
     def test_finance_respects_exact_listing_and_original_holds_in_preview_and_workers(self):
         listing = next(s for s in intraday.listing_specs(True) if 'feed.mix.sina.com.cn' in s['url'])

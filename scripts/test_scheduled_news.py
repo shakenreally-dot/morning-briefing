@@ -169,7 +169,7 @@ class ScheduledNews(TestCase):
             return ([dict(self.record)] if spec['id']=='pbc' else []),dict(status='正常')
         doc = dict(self.doc,published=self.cut.isoformat())
         with patch.object(intraday,'PUBLIC_DATA',self.data),patch.object(intraday,'CONFIG_PATH',config), \
-                patch.object(intraday,'fetch_source',listing),patch('source_articles.fetch',return_value=b'test'), \
+                patch.object(intraday,'fetch_source',listing),patch('source_articles._fetch_once',return_value=b'test'), \
                 patch.object(desk,'publisher_row',return_value=doc):
             intraday.scan(now,self.root/'seen.json',export_path=export,**inputs)
             packet = intraday_packet.load(export)
@@ -198,7 +198,8 @@ class ScheduledNews(TestCase):
             return [],dict(status='正常')
         with patch.object(intraday,'PUBLIC_DATA',self.data),patch.object(intraday,'CONFIG_PATH',config), \
                 patch.object(intraday,'fetch_source',empty):
-            intraday.scan(evening,self.root/'seen.json',export_path=export,**inputs)
+            intraday.scan(evening,self.root/'seen.json',export_path=self.work/'finance-2100.json',**inputs)
+        self.assertEqual(intraday_packet.load(export)['batch'],packet['batch'])
         self.assertEqual(windows['pbc'],now)
         self.assertLess(windows['fed'],self.cut)
         self.assertEqual(intraday_articles(self.data,[])[0]['canonical']['date'],self.day)

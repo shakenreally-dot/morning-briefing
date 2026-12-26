@@ -229,7 +229,29 @@ scan="$dir/finance-$slot.json"
 at=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["asOf"])' "$scan")
 ```
 
-先对照本轮回执、导出时间和批号，拒绝沿用旧文件。按上文分别应用已核实的精选变更。核对财经导出的 coverage、候选和已刊事实。用 `python3 scripts/intraday_packet.py "$scan" --ids 0` 等读取所选编号的原件，按导出要求两轮核实。把 asOf 和 batch 原样保留，votes 按原文网址填写 first 和 second，写入 `$dir/votes-$slot.json`。
+### 财经列表和正文分开审批
+
+若本班只能先获准读取公开列表，**从一开始使用分组入口**，精选按前文独立执行。财经按下列步骤替代上面的整班命令。已跑过的整班或分组不能重开。以下用当班的 `slot` 和私有目录 `dir`，均在原工作目录执行。
+
+```sh
+python3 scripts/workbench_run.py "$slot" --group finance --listings-only --plan
+python3 scripts/workbench_run.py "$slot" --group finance --listings-only
+python3 scripts/workbench_run.py "$slot" --group finance --plan-originals
+python3 scripts/workbench_run.py "$slot" --group finance --original-ids "$id1" "$id2"
+python3 scripts/workbench_run.py "$slot" --group finance --finish-originals
+scan="$dir/finance-$slot.json"
+at=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["asOf"])' "$scan")
+```
+
+第一和第三步只读本地材料，不提交审批。第一步核对入口和限制后按本班实际目的申报，获准再执行第二步，只读允许的列表，禁止预读正文。立即核对 `finance-$slot.listings.json` 的栏目、时窗、覆盖和进度。从第三步的逐项地址申报本班原文 GET，空请求体、不跟随跳转。第四步仅传已获准的完整编号，可分批。每次先核有效限制、在途记录与 `finance-$slot.originals.json`，不重复已尝试的编号。不能从文件缺失推断未取件，`in_progress`、未完成组或交接不明均先核实。跨日不续取旧批。整组与分步采集共用同一份清单，`listingsOnly` 为假时只核对已有线索，不能改走分步续件。
+
+第五步只在本地生成待核导出。区分 `not_attempted`、停采、网络错误与未取得确切时间，逐渠道保留缺口。仅取列表未核可用正文不能报零。原件地址、清单和未刊内容保留在私有目录，公开回执只写规定状态和实际时间。
+
+途中有新限制先记录再继续。保留同一私有目录下 `intraday/finance-limits/` 的范围、响应码、观察时间和最早恢复时间。同源进程共用私有目录下的锁，每次请求前重读限制。遇 429 或 Retry-After 时同源暂停，跨日仍遵守有效等待期。恢复时间未知的限流跨日保留，须核实有效恢复依据并私下归档原记录与复核证据，不能以换班、新建目录或重新审批代替解除限制。单篇 403 无整站限制证据时只停该址。取件、复查、回源及换目录前均核交接。到时只重新核准仍未尝试的地址，不自动重试已拒项。单篇响应中途截断单独记缺，继续其他获准原件。
+
+### 财经核稿和交付
+
+先对照本轮回执、导出时间和批号，拒绝沿用旧文件。按上文分别应用已核实的精选变更。核对财经导出的 coverage、候选和已刊事实。用 `python3 scripts/intraday_packet.py "$scan" --ids 0` 等读取所选编号的原件，按导出要求两轮核实。把 asOf 和 batch 原样保留，votes 按原文网址填写 first 和 second，写入 `$dir/votes-$slot.json`。仅在独立复验所需的栏目和原文地址获准后执行下列命令，逐篇比对原件、来源、正文校验值和发布时间。任何未完成的取件、审批或核稿缺口照实交接。
 
 ```sh
 python3 scripts/intraday.py --finance --as-of "$at" --from-export "$scan" --review "$dir/votes-$slot.json"
