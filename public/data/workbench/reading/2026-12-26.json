@@ -3870,6 +3870,894 @@
         }
       ],
       "translationByline": "ChatGPT（AI 翻译）"
+    },
+    "413d2e0689f5b579": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+      "originalUrl": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+      "byline": "新华社记者谢希瑶",
+      "publishedAt": "2026-12-25T19:29:49+08:00",
+      "licenseName": "用户确认的既有采集来源原文及其随文图刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+      "licenseEvidenceLocator": "2799.3亿元",
+      "rightsReviewed": true,
+      "guide": "商务部公布，前11个月高技术产业实际使用外资2799.3亿元，同比增长26.5%，占全国实际使用外资的42.3%，同比提高10.4个百分点。同期全国实际使用外资6616.3亿元，同比下降4.6%。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+          "locator": "2799.3亿元"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月25日电（记者谢希瑶）商务部25日发布数据显示，2026年1至11月，我国高技术产业实际使用外资同比增长26.5%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "1至11月，我国高技术产业实际使用外资2799.3亿元，占全国实际使用外资的42.3%，较去年同期提升10.4个百分点。其中，航空航天器及设备制造业、计算机及办公设备制造业、科技成果转化服务、电子及通信设备制造业实际使用外资同比分别增长137.3%、69.4%、58.3%、38.1%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "从行业看，我国制造业实际使用外资1538.3亿元，服务业实际使用外资4932.3亿元。从来源地看，加拿大、法国、美国实际对华投资同比分别增长202.7%、53.1%、19.3%（含通过自由港投资数据）。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "1至11月，全国新设立外商投资企业59851家，同比下降2.2%；实际使用外资金额6616.3亿元，同比下降4.6%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "【图片未能展示，新华网正文末尾随文图片未通过原图文件核验，原页未标图注或署名。】查看原文",
+          "mediaGap": "image",
+          "inline": [
+            {
+              "text": "【图片未能展示，新华网正文末尾随文图片未通过原图文件核验，原页未标图注或署名。】"
+            },
+            {
+              "tag": "a",
+              "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+              "text": "查看原文"
+            }
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社北京12月25日电（记者谢希瑶）商务部25日发布数据显示，2026年1至11月，我国高技术产业实际使用外资同比增长26.5%。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+              "locator": "2799.3亿元"
+            }
+          ]
+        },
+        {
+          "text": "1至11月，我国高技术产业实际使用外资2799.3亿元，占全国实际使用外资的42.3%，较去年同期提升10.4个百分点。其中，航空航天器及设备制造业、计算机及办公设备制造业、科技成果转化服务、电子及通信设备制造业实际使用外资同比分别增长137.3%、69.4%、58.3%、38.1%。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+              "locator": "2799.3亿元"
+            }
+          ]
+        },
+        {
+          "text": "从行业看，我国制造业实际使用外资1538.3亿元，服务业实际使用外资4932.3亿元。从来源地看，加拿大、法国、美国实际对华投资同比分别增长202.7%、53.1%、19.3%（含通过自由港投资数据）。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+              "locator": "2799.3亿元"
+            }
+          ]
+        },
+        {
+          "text": "1至11月，全国新设立外商投资企业59851家，同比下降2.2%；实际使用外资金额6616.3亿元，同比下降4.6%。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+              "locator": "2799.3亿元"
+            }
+          ]
+        },
+        {
+          "text": "【图片未能展示，新华网正文末尾随文图片未通过原图文件核验，原页未标图注或署名。】查看原文",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+              "locator": "2799.3亿元"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+        "locator": "2799.3亿元",
+        "lastText": "851家，同比下降2.2%；实际使用外资金额6616.3亿元，同比下降4.6%。",
+        "sourceDigest": "4af480ee50aa5ce8488e079e0926a7f5db94bcfb66b18837ea741a25c8f1153f",
+        "publishedDigest": "4af480ee50aa5ce8488e079e0926a7f5db94bcfb66b18837ea741a25c8f1153f"
+      }
+    },
+    "26c47db4b164e588": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+      "originalUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+      "byline": "新华社北京电",
+      "publishedAt": "2026-12-25T19:01:44+08:00",
+      "licenseName": "用户确认的既有采集来源原文及其随文图刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+      "licenseEvidenceLocator": "开展批评和自我批评",
+      "rightsReviewed": true,
+      "guide": "中共中央政治局12月24日至25日召开民主生活会，听取相关工作报告，开展批评和自我批评。习近平主持会议并发表重要讲话，强调推进全面从严治党。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+          "locator": "开展批评和自我批评"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "中共中央政治局召开民主生活会强调"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "中共中央政治局召开民主生活会强调"
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "持之以恒推进全面从严治党"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "持之以恒推进全面从严治党"
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "以实际行动迎接党的二十一大胜利召开"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "以实际行动迎接党的二十一大胜利召开"
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "中共中央总书记习近平主持会议并发表重要讲话"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "中共中央总书记习近平主持会议并发表重要讲话"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/4efd2b7aaba0eda93977bfce.jpg",
+            "imageUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/Wrc4eDibv3X8mjMx.jpg",
+            "sourceUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+            "sourceLocator": "正文第5块原图及其下一块原注",
+            "caption": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。",
+            "alt": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。",
+            "credit": "新华社记者燕雁摄",
+            "width": 900,
+            "height": 682,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+            "rightsLocator": "正文第5块原图及其下一块原注",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "text": "  "
+            },
+            {
+              "text": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。新华社记者 燕雁 摄"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。新华社记者 燕雁 摄"
+        },
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月25日电 中共中央政治局于12月24日至25日召开民主生活会，全面贯彻习近平新时代中国特色社会主义思想，深入学习贯彻习近平党建思想，贯彻落实党的二十届五中全会精神，围绕巩固拓展树立和践行正确政绩观学习教育成果，持之以恒推进全面从严治党，坚持锤炼坚强党性，结合思想和工作实际进行自我检视、党性分析，开展批评和自我批评。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "中共中央总书记习近平主持会议并发表重要讲话。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/d8a064001c3a4719710651e5.jpg",
+            "imageUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/vwAiTTgTP2IWYgHM.jpg",
+            "sourceUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+            "sourceLocator": "正文第9块原图及其下一块原注",
+            "caption": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。",
+            "alt": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。",
+            "credit": "新华社记者燕雁摄",
+            "width": 900,
+            "height": 521,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+            "rightsLocator": "正文第9块原图及其下一块原注",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 1,
+              "placement": "small",
+              "reason": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "text": "  "
+            },
+            {
+              "text": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。新华社记者 燕雁 摄"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。新华社记者 燕雁 摄"
+        },
+        {
+          "kind": "paragraph",
+          "text": "会前，有关方面作了认真准备。中央政治局同志同有关负责同志谈心谈话，听取意见建议，撰写发言提纲。会议听取关于2026年中央政治局贯彻执行中央八项规定情况的报告和关于2026年整治形式主义为基层减负工作情况的报告。中央政治局的同志逐个发言，围绕会议主题，对照《中共中央政治局关于加强和维护党中央集中统一领导的若干规定》、《中共中央政治局贯彻落实中央八项规定实施细则》，主动查摆、深刻剖析，开诚布公、坦诚相待，气氛严肃认真，收到预期效果。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "中央政治局同志的发言，聚焦5个重点。一是带头强化对党忠诚、坚持党中央集中统一领导，二是带头加强党性修养、保持政治本色，三是带头贯彻执行民主集中制、规范履职用权，四是带头树立和践行正确政绩观、积极担当实干，五是带头落实管党治党政治责任、从严管理监督。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "会议强调，今年以来，面对国内外形势带来的严峻挑战，以习近平同志为核心的党中央团结带领全党全国各族人民锐意进取、攻坚克难，推动党和国家事业取得新进展新成效，实现“十五五”良好开局。我国经济稳健前行，动能向新、结构向优态势更趋明显，新质生产力引领带动作用增强，改革开放不断深化，民生保障力度加大，安全屏障持续筑牢，社会大局保持稳定。成绩来之不易，值得倍加珍惜。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "中央政治局的同志一致认为，党和国家事业取得新的重大成就，根本在于以习近平同志为核心的党中央领航掌舵，在于习近平新时代中国特色社会主义思想科学指引。全党必须深刻领悟“两个确立”的决定性意义，增强“四个意识”、坚定“四个自信”、做到“两个维护”。明年是党和国家政治生活中的重要一年，要完整准确全面贯彻新发展理念，加快构建新发展格局，着力推动高质量发展，推动经济持续向新向优向好发展，保持社会和谐稳定，持之以恒推进全面从严治党，以实际行动迎接党的二十一大胜利召开。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "习近平对中央政治局各位同志的对照检查发言一一点评、逐一提出要求，并进行了总结。他指出，这次民主生活会开得很有成效，增强了中央政治局的凝聚力、战斗力、向心力，对于坚定必胜信心、保持战略定力，以中国式现代化全面推进强国建设、民族复兴伟业，具有重要作用。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "习近平强调，党的十八大以来，我们从中央政治局做起，从作风建设入手，着力纠治“四风”，久久为功，成效显著。今年在全党开展树立和践行正确政绩观学习教育，深入查改政绩观偏差问题，以作风建设新成效不断赢得人民群众信任和拥护。要把中央八项规定作为铁规矩、硬杠杠，不断推进作风建设常态化长效化。中央政治局的同志要在贯彻落实党的二十届五中全会部署、巩固拓展树立和践行正确政绩观学习教育成果上继续发挥示范带头作用。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "习近平指出，要修好“心学”强党性。领导干部要铸牢忠诚，坚定理想信念，切实做到爱党、忧党、护党、兴党。要守好公心，全心全意为人民服务，自觉保持政治本色。要保持敬畏心，加强自我省察，慎初慎微慎独，廉以修身、廉以持家，时时处处抵住“围猎”和侵蚀。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "习近平强调，要注重增强战略思维。领导干部要打牢理论功底、提高马克思主义水平，不断增强娴熟运用理论解决实际问题的本领。要胸怀大局、把握全局，坚持正确方向，抢抓历史机遇，牢牢掌握战略主导权和主动权。要善于登高望远、审时度势，提高准确判断战略时机、作出战略决断的能力。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "习近平指出，要模范贯彻执行民主集中制。领导干部特别是高级干部要善于营造畅所欲言、团结和谐的民主氛围，通过广开言路、广纳善言凝聚智慧和力量；在坚持原则基础上善于把不同意见统一起来，为科学决策提供依据。要加强对各级党组织贯彻执行民主集中制情况的监督，对违反民主集中制的错误行为严肃批评、坚决纠正。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "习近平强调，要带头真抓实干。领导干部要取信于民，就得察实情、出实招、求实效，身先士卒、靠前指挥，干出实实在在的业绩，力戒形式主义和官僚主义。要及时补充新知识、掌握新技能，在破解难题的实践中积累经验、增长本事。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "习近平指出，明年将召开党的二十一大，这是党和国家政治生活中的一件大事。中央政治局的同志要以强烈的政治责任感和历史使命感，履职尽责、担当作为，认真做好各项工作，力争交出高质量的答卷。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "中共中央政治局召开民主生活会强调",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "持之以恒推进全面从严治党",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "以实际行动迎接党的二十一大胜利召开",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "中共中央总书记习近平主持会议并发表重要讲话",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。新华社记者 燕雁 摄",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "新华社北京12月25日电 中共中央政治局于12月24日至25日召开民主生活会，全面贯彻习近平新时代中国特色社会主义思想，深入学习贯彻习近平党建思想，贯彻落实党的二十届五中全会精神，围绕巩固拓展树立和践行正确政绩观学习教育成果，持之以恒推进全面从严治党，坚持锤炼坚强党性，结合思想和工作实际进行自我检视、党性分析，开展批评和自我批评。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "中共中央总书记习近平主持会议并发表重要讲话。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。新华社记者 燕雁 摄",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "会前，有关方面作了认真准备。中央政治局同志同有关负责同志谈心谈话，听取意见建议，撰写发言提纲。会议听取关于2026年中央政治局贯彻执行中央八项规定情况的报告和关于2026年整治形式主义为基层减负工作情况的报告。中央政治局的同志逐个发言，围绕会议主题，对照《中共中央政治局关于加强和维护党中央集中统一领导的若干规定》、《中共中央政治局贯彻落实中央八项规定实施细则》，主动查摆、深刻剖析，开诚布公、坦诚相待，气氛严肃认真，收到预期效果。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "中央政治局同志的发言，聚焦5个重点。一是带头强化对党忠诚、坚持党中央集中统一领导，二是带头加强党性修养、保持政治本色，三是带头贯彻执行民主集中制、规范履职用权，四是带头树立和践行正确政绩观、积极担当实干，五是带头落实管党治党政治责任、从严管理监督。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "会议强调，今年以来，面对国内外形势带来的严峻挑战，以习近平同志为核心的党中央团结带领全党全国各族人民锐意进取、攻坚克难，推动党和国家事业取得新进展新成效，实现“十五五”良好开局。我国经济稳健前行，动能向新、结构向优态势更趋明显，新质生产力引领带动作用增强，改革开放不断深化，民生保障力度加大，安全屏障持续筑牢，社会大局保持稳定。成绩来之不易，值得倍加珍惜。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "中央政治局的同志一致认为，党和国家事业取得新的重大成就，根本在于以习近平同志为核心的党中央领航掌舵，在于习近平新时代中国特色社会主义思想科学指引。全党必须深刻领悟“两个确立”的决定性意义，增强“四个意识”、坚定“四个自信”、做到“两个维护”。明年是党和国家政治生活中的重要一年，要完整准确全面贯彻新发展理念，加快构建新发展格局，着力推动高质量发展，推动经济持续向新向优向好发展，保持社会和谐稳定，持之以恒推进全面从严治党，以实际行动迎接党的二十一大胜利召开。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "习近平对中央政治局各位同志的对照检查发言一一点评、逐一提出要求，并进行了总结。他指出，这次民主生活会开得很有成效，增强了中央政治局的凝聚力、战斗力、向心力，对于坚定必胜信心、保持战略定力，以中国式现代化全面推进强国建设、民族复兴伟业，具有重要作用。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "习近平强调，党的十八大以来，我们从中央政治局做起，从作风建设入手，着力纠治“四风”，久久为功，成效显著。今年在全党开展树立和践行正确政绩观学习教育，深入查改政绩观偏差问题，以作风建设新成效不断赢得人民群众信任和拥护。要把中央八项规定作为铁规矩、硬杠杠，不断推进作风建设常态化长效化。中央政治局的同志要在贯彻落实党的二十届五中全会部署、巩固拓展树立和践行正确政绩观学习教育成果上继续发挥示范带头作用。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "习近平指出，要修好“心学”强党性。领导干部要铸牢忠诚，坚定理想信念，切实做到爱党、忧党、护党、兴党。要守好公心，全心全意为人民服务，自觉保持政治本色。要保持敬畏心，加强自我省察，慎初慎微慎独，廉以修身、廉以持家，时时处处抵住“围猎”和侵蚀。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "习近平强调，要注重增强战略思维。领导干部要打牢理论功底、提高马克思主义水平，不断增强娴熟运用理论解决实际问题的本领。要胸怀大局、把握全局，坚持正确方向，抢抓历史机遇，牢牢掌握战略主导权和主动权。要善于登高望远、审时度势，提高准确判断战略时机、作出战略决断的能力。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "习近平指出，要模范贯彻执行民主集中制。领导干部特别是高级干部要善于营造畅所欲言、团结和谐的民主氛围，通过广开言路、广纳善言凝聚智慧和力量；在坚持原则基础上善于把不同意见统一起来，为科学决策提供依据。要加强对各级党组织贯彻执行民主集中制情况的监督，对违反民主集中制的错误行为严肃批评、坚决纠正。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "习近平强调，要带头真抓实干。领导干部要取信于民，就得察实情、出实招、求实效，身先士卒、靠前指挥，干出实实在在的业绩，力戒形式主义和官僚主义。要及时补充新知识、掌握新技能，在破解难题的实践中积累经验、增长本事。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        },
+        {
+          "text": "习近平指出，明年将召开党的二十一大，这是党和国家政治生活中的一件大事。中央政治局的同志要以强烈的政治责任感和历史使命感，履职尽责、担当作为，认真做好各项工作，力争交出高质量的答卷。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+              "locator": "开展批评和自我批评"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+        "locator": "开展批评和自我批评",
+        "lastText": "责任感和历史使命感，履职尽责、担当作为，认真做好各项工作，力争交出高质量的答卷。",
+        "sourceDigest": "acba960a5f630d1cf05d840ad9d217b3dc5213470094de295aeb6ce0f6290149",
+        "publishedDigest": "acba960a5f630d1cf05d840ad9d217b3dc5213470094de295aeb6ce0f6290149"
+      },
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/4efd2b7aaba0eda93977bfce.jpg",
+        "imageUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/Wrc4eDibv3X8mjMx.jpg",
+        "sourceUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+        "sourceLocator": "正文第5块原图及其下一块原注",
+        "caption": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。",
+        "alt": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。",
+        "credit": "新华社记者燕雁摄",
+        "width": 900,
+        "height": 682,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+        "rightsLocator": "正文第5块原图及其下一块原注",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。"
+        }
+      }
+    },
+    "f872b2bde6735676": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+      "originalUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+      "byline": "新华社记者孙楠、王立彬",
+      "publishedAt": "2026-12-25T19:11:19+08:00",
+      "licenseName": "用户确认的既有采集来源原文及其随文图刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+      "licenseEvidenceLocator": "从深圳起航",
+      "rightsReviewed": true,
+      "guide": "自然资源部组织的中国大洋101航次12月25日从深圳起航。“深海一号”搭载“蛟龙”号等装备，计划调查中印度洋热液区、海山和断裂带等典型生境，“蛟龙”号计划下潜约10次。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+          "locator": "从深圳起航"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "inline": [
+            {
+              "text": "  新华社深圳12月25日电 "
+            },
+            {
+              "children": [
+                {
+                  "text": "题：探索印度洋“生命迁徙十字路口”：中国大洋101航次起航"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "新华社深圳12月25日电 题：探索印度洋“生命迁徙十字路口”：中国大洋101航次起航"
+        },
+        {
+          "kind": "paragraph",
+          "text": "新华社记者孙楠、王立彬"
+        },
+        {
+          "kind": "paragraph",
+          "text": "瀚海扬帆，探秘深蓝。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "12月25日，由自然资源部组织的中国大洋101航次暨中印度洋深海典型生境和生态环境综合调查国际航次从深圳起航，开启为期约50天的探索之旅。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "航次以“探索印度洋‘生命迁徙十字路口’”为主题，“深海一号”船携“蛟龙”号载人潜水器等装备将在中印度洋海区围绕热液区、海山和断裂带等典型生境采集环境数据、水体和底质样品及高清影像资料。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/9a3696e69ad0e4b9a8d879ca.jpg",
+            "imageUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/20261225dce729d0da4c49438ea492f47967fa79_608a7a8ee7454a22955a77a6f8c49bd6.jpg",
+            "sourceUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+            "sourceLocator": "正文第6块随文海报，图内标注“新华社权威快报”",
+            "caption": "12月25日，中国大洋101航次起航，开启为期约50天的探索之旅。",
+            "alt": "12月25日，中国大洋101航次起航，开启为期约50天的探索之旅。",
+            "credit": "新华社权威快报",
+            "width": 687,
+            "height": 1024,
+            "captionReviewed": true,
+            "aspect": "portrait",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+            "rightsLocator": "正文第6块随文海报，图内标注“新华社权威快报”",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 1,
+              "information": 1,
+              "placement": "small",
+              "reason": "12月25日，中国大洋101航次起航，开启为期约50天的探索之旅。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "text": "调查内容实现“三个延伸”——"
+        },
+        {
+          "kind": "paragraph",
+          "text": "中印度洋中脊一带是生物地理交汇区，但此前的工作主要集中在个别热液区，热液区外生境数据近乎空白。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "“本航次把调查重心放到这一数据缺乏区，并由单一热液生境扩展到热液、海山、断裂带等多类生境，有助于系统认识海底不同生境的生物多样性效应。”本航次首席科学家周亚东说。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "据介绍，与以往航次相比，本航次在调查内容上有“三个延伸”：由海底底栖生物延伸到水体浮游生物、鱼卵仔鱼和大型动物；由物种名录延伸到种群遗传、生物连通性和食物网；由本底记录延伸到生境制图、生态溢出评估和保护价值等。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "采用多手段立体协同——"
+        },
+        {
+          "kind": "paragraph",
+          "text": "航次以“蛟龙”号近底精细观测和精准采样为核心，同时通过温盐深仪（CTD）水体调查、浮游生物拖网作业、大体积颗粒物过滤器作业等方式，形成“海底—水体—海面—走航”一体的调查观测体系。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "航次期间，“蛟龙”号计划下潜约10个潜次。周亚东说，经过新一轮迭代升级的“蛟龙”号，将在依托中国大洋100航次在太平洋进行的深潜后，在印度洋继续其探索之旅。经过升级，“蛟龙”号提升了能源、动力等方面效能，作业效率得到极大提高。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "航次还计划搭载实施“基于载人潜水器的深海多模态三维成像检测系统研发与应用”国家重点研发计划项目，并结合“蛟龙号关键作业技术能力提升及科学应用”项目开展现场试验，推动深潜作业由高清视像记录向三维精细成像、智能化观测和技术能力提升延伸。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "携手多国科研人员开放共享——"
+        },
+        {
+          "kind": "paragraph",
+          "text": "作为“数字化深海典型生境”大科学计划下的第二个国际合作航次，本航次将有来自7个国家和地区的约20位科学家参加，并建立了数据分级共享等一整套制度化安排。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "周亚东说，航次把帮助印度洋沿岸和发展中国家提升深海调查能力作为重要内容：通过共同设计、共同下潜、联合采样和实验室分析，为这些国家科研人员提供深海实操和合作研究机会。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "“从填补区域深海数据空白，到形成公海治理相关科学方案，中国大洋101航次将以严谨务实的国际合作、开放共享，续写践行海洋命运共同体理念的新篇章。”周亚东说。（记者孙楠、王立彬）"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社深圳12月25日电 题：探索印度洋“生命迁徙十字路口”：中国大洋101航次起航",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "新华社记者孙楠、王立彬",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "瀚海扬帆，探秘深蓝。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "12月25日，由自然资源部组织的中国大洋101航次暨中印度洋深海典型生境和生态环境综合调查国际航次从深圳起航，开启为期约50天的探索之旅。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "航次以“探索印度洋‘生命迁徙十字路口’”为主题，“深海一号”船携“蛟龙”号载人潜水器等装备将在中印度洋海区围绕热液区、海山和断裂带等典型生境采集环境数据、水体和底质样品及高清影像资料。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "调查内容实现“三个延伸”——",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "中印度洋中脊一带是生物地理交汇区，但此前的工作主要集中在个别热液区，热液区外生境数据近乎空白。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "“本航次把调查重心放到这一数据缺乏区，并由单一热液生境扩展到热液、海山、断裂带等多类生境，有助于系统认识海底不同生境的生物多样性效应。”本航次首席科学家周亚东说。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "据介绍，与以往航次相比，本航次在调查内容上有“三个延伸”：由海底底栖生物延伸到水体浮游生物、鱼卵仔鱼和大型动物；由物种名录延伸到种群遗传、生物连通性和食物网；由本底记录延伸到生境制图、生态溢出评估和保护价值等。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "采用多手段立体协同——",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "航次以“蛟龙”号近底精细观测和精准采样为核心，同时通过温盐深仪（CTD）水体调查、浮游生物拖网作业、大体积颗粒物过滤器作业等方式，形成“海底—水体—海面—走航”一体的调查观测体系。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "航次期间，“蛟龙”号计划下潜约10个潜次。周亚东说，经过新一轮迭代升级的“蛟龙”号，将在依托中国大洋100航次在太平洋进行的深潜后，在印度洋继续其探索之旅。经过升级，“蛟龙”号提升了能源、动力等方面效能，作业效率得到极大提高。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "航次还计划搭载实施“基于载人潜水器的深海多模态三维成像检测系统研发与应用”国家重点研发计划项目，并结合“蛟龙号关键作业技术能力提升及科学应用”项目开展现场试验，推动深潜作业由高清视像记录向三维精细成像、智能化观测和技术能力提升延伸。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "携手多国科研人员开放共享——",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "作为“数字化深海典型生境”大科学计划下的第二个国际合作航次，本航次将有来自7个国家和地区的约20位科学家参加，并建立了数据分级共享等一整套制度化安排。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "周亚东说，航次把帮助印度洋沿岸和发展中国家提升深海调查能力作为重要内容：通过共同设计、共同下潜、联合采样和实验室分析，为这些国家科研人员提供深海实操和合作研究机会。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        },
+        {
+          "text": "“从填补区域深海数据空白，到形成公海治理相关科学方案，中国大洋101航次将以严谨务实的国际合作、开放共享，续写践行海洋命运共同体理念的新篇章。”周亚东说。（记者孙楠、王立彬）",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+              "locator": "从深圳起航"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+        "locator": "从深圳起航",
+        "lastText": "、开放共享，续写践行海洋命运共同体理念的新篇章。”周亚东说。（记者孙楠、王立彬）",
+        "sourceDigest": "c11058ef16e5f0192cd57eb9a2bdc245d995ed6ea62320e9b6eed5afacabd61f",
+        "publishedDigest": "c11058ef16e5f0192cd57eb9a2bdc245d995ed6ea62320e9b6eed5afacabd61f"
+      },
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/9a3696e69ad0e4b9a8d879ca.jpg",
+        "imageUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/20261225dce729d0da4c49438ea492f47967fa79_608a7a8ee7454a22955a77a6f8c49bd6.jpg",
+        "sourceUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+        "sourceLocator": "正文第6块随文海报，图内标注“新华社权威快报”",
+        "caption": "12月25日，中国大洋101航次起航，开启为期约50天的探索之旅。",
+        "alt": "12月25日，中国大洋101航次起航，开启为期约50天的探索之旅。",
+        "credit": "新华社权威快报",
+        "width": 687,
+        "height": 1024,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+        "rightsLocator": "正文第6块随文海报，图内标注“新华社权威快报”",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 1,
+          "placement": "small",
+          "reason": "12月25日，中国大洋101航次起航，开启为期约50天的探索之旅。"
+        }
+      }
     }
   }
 }
