@@ -56,11 +56,11 @@ def markup(raw):
     return list(parser.root.walk())
 
 
-def xinhua(section, since, cutoff, *, only_urls=None):
+def xinhua(section, since, cutoff, *, only_urls=None, fetcher=None):
     from source_articles import fetch
     url = 'https://www.news.cn/' + section
     rows = {}
-    for n in markup(fetch(url)):
+    for n in markup((fetcher or fetch)(url)):
         if n.tag != 'a' or len(plain(n.text())) < 9:
             continue
         href = urljoin(url, n.attrs.get('href',''))

@@ -1,0 +1,218 @@
+"""Real desk entry points and publisher parsers, using only synthetic offline sources."""
+from datetime import datetime, timedelta
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+import finance_stage as stage
+import intraday
+import intraday_packet
+import newsroom_network as network
+from workbench_features import atomic_json
+
+
+class FinanceHandoff(TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(TemporaryDirectory())).resolve()
+        self.export = self.root/'private/finance-2100.json'
+        self.lists = self.export.with_suffix('.listings.json')
+        self.originals = self.export.with_suffix('.originals.json')
+        self.at = datetime.fromisoformat('2026-12-26T21:00:00+08:00')
+        self.clock = self.enterContext(patch.object(stage,'datetime',wraps=datetime))
+        self.clock.now.return_value = self.at+timedelta(hours=1)
+        self.enterContext(patch.object(intraday,'PUBLIC_DATA',self.root/'public/data'))
+        self.enterContext(patch.object(network,'HELD_HOSTS',network.HELD_HOSTS))
+        self.enterContext(patch.object(network,'HELD_LINKS',frozenset()))
+        self.enterContext(patch('socket.create_connection',side_effect=AssertionError('network')))
+        self.enterContext(patch.object(intraday,'detect_llm_config',side_effect=AssertionError('model')))
+        self.enterContext(patch.object(intraday,'call_llm_json',side_effect=AssertionError('model')))
+        self.spec = dict(id='xinhua-fortune',url='https://www.news.cn/fortune/index.htm',
+                         section='fortune/index.htm',kind='xinhua-desk')
+        self.catalog = self.enterContext(patch.object(intraday,'listing_specs',return_value=[self.spec]))
+        self.urls = [f'https://www.news.cn/fortune/20261226/{i:032x}/c.html' for i in range(15)]
+        self.fetched = []
+        self.read = self.enterContext(patch('source_articles._fetch_once',side_effect=self.fetch))
+        self.raw = self.enterContext(patch('cloud_desk.extract',return_value=[
+            {'kind':'paragraph','text':'原媒体的可核实正文材料和公开来源。'*20}]))
+
+    def fetch(self,url):
+        network.check_destination(url)
+        with self.assertRaises(PermissionError):
+            network.check_destination('https://other.example/unapproved')
+        self.fetched.append(url)
+        if url == self.spec['url']:
+            return ''.join(f'<a href="{u}">测试用的原始财经报道标题{i}</a>' for i,u in enumerate(self.urls)).encode()
+        i = self.urls.index(url)
+        if i==3:
+            raise HTTPError(url,403,'forbidden',{},None)
+        if i==4:
+            raise TimeoutError('never log a private reason')
+        time = ['09:30:00','21:00:00','21:00:01'][i] if i<3 else '14:04:52'
+        return (f'<title>公开原件标题{i}-新华网</title><div class="header-time">2026 12/26 {time}</div>'
+                '<span class="source">来源：新华社</span>').encode()
+
+    def scan(self, **options):
+        with patch('builtins.print') as log:
+            intraday.scan(self.at,self.root/'cache.json',finance=True,work=self.root/'work',
+                          export_path=self.export,**options)
+        return log.call_args.args[0]
+
+    def discover(self):
+        self.scan(listings_only=True)
+        self.assertEqual(self.fetched,[self.spec['url']])
+        self.assertFalse(self.export.exists())
+        self.assertFalse(self.originals.exists())
+        self.assertEqual(self.lists.stat().st_mode & 0o777,0o600)
+        before = {p:p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
+        plan = json.loads(self.scan(followup='plan'))
+        self.assertEqual(before,{p:p.read_bytes() for p in self.root.rglob('*') if p.is_file()})
+        self.assertEqual(len(plan['remaining']),15)
+        self.assertIsNone(plan['requestBody'])
+        self.assertTrue(all(item['channel']=='xinhua-fortune' for item in plan['remaining'].values()))
+        ids = {item['url']:key for key,item in plan['remaining'].items()}
+        return [ids[url] for url in self.urls]
+
+    def test_fifteen_exact_addresses_survive_restart_and_only_selected_pages_are_opened(self):
+        ids = self.discover()
+        with self.assertRaises(ValueError):
+            self.scan(listings_only=True)
+        with self.assertRaises(ValueError):
+            self.scan(followup='finish')
+        for invalid in (['unknown'],[ids[0],ids[0]], [ids[0],'unknown']):
+            with self.assertRaises(ValueError):
+                self.scan(followup=invalid)
+        self.assertEqual(self.fetched,[self.spec['url']])
+        self.scan(followup=ids[:2])
+        self.assertEqual(self.originals.stat().st_mode & 0o777,0o600)
+        with self.assertRaises(ValueError):
+            self.scan(followup=[ids[0]])
+        self.scan(followup=ids[2:5])
+        self.assertEqual(len(json.loads(self.scan(followup='plan'))['remaining']),10)
+        self.scan(followup='finish')
+        self.assertEqual(self.fetched,[self.spec['url'],*self.urls[:5]])
+        self.assertFalse((self.root/'public').exists())
+        packet = intraday_packet.load(self.export)
+        self.assertEqual(packet['asOf'],self.at.isoformat())
+        self.assertEqual([r['url'] for r in packet['candidates']],self.urls[:2])
+        self.assertTrue(all(r.get('sourceDigest') and r['source']=='新华社' for r in packet['candidates']))
+        self.assertEqual(packet['coverage']['originals']['xinhua-fortune'],
+                         {'HTTP 403':1,'TimeoutError':1,'not_attempted':10})
+        self.assertNotIn('never log',str(packet))
+        with self.assertRaises(ValueError):
+            self.scan(followup=[ids[-1]])
+
+    def test_single_batch_claim_survives_first_list_interruption(self):
+        self.read.side_effect = KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self.scan(listings_only=True)
+        self.assertTrue(stage.load(self.lists)['coverage']['remaining'])
+        for action in (dict(listings_only=True),dict(followup='plan'),dict(followup='finish')):
+            with self.assertRaises(ValueError):
+                self.scan(**action)
+        self.read.assert_called_once()
+
+    def test_in_progress_survives_interruption_and_cannot_launch_or_close_twice(self):
+        ids = self.discover()
+        def interrupt(url):
+            self.assertEqual(stage.load(self.originals)['attempts'][ids[0]]['status'],'in_progress')
+            for action in ([ids[0]],'finish'):
+                with self.assertRaises(BlockingIOError):
+                    self.scan(followup=action)
+            raise KeyboardInterrupt
+        self.read.side_effect = interrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self.scan(followup=ids[:2])
+        self.read.side_effect = self.fetch
+        for action in ([ids[0]],'finish'):
+            with self.assertRaises(ValueError):
+                self.scan(followup=action)
+        self.assertEqual(self.read.call_count,2)
+        self.assertFalse(self.export.exists())
+        self.assertIn(ids[1],json.loads(self.scan(followup='plan'))['remaining'])
+
+    def test_finance_reverification_only_reads_reviewed_original_and_rejects_body_drift(self):
+        ids = self.discover()
+        self.scan(followup=[ids[1],ids[5]])
+        self.scan(followup='finish')
+        packet = intraday_packet.load(self.export)
+        skip = dict(relation='skip')
+        def review():
+            intraday.scan(self.at,self.root/'cache.json',finance=True,work=self.root/'work',
+                          from_export=self.export,batch_id=packet['batch'],
+                          cloud_votes={self.urls[5]:dict(first=skip,second=skip)})
+        body = self.raw.return_value
+        self.raw.return_value = [dict(kind='paragraph',text='复核时原文已经被修订。'*20)]
+        with self.assertRaises(ValueError):
+            review()
+        self.assertFalse((self.root/'public').exists())
+        self.raw.return_value = body
+        review()
+        self.assertEqual(self.fetched,[self.spec['url'],self.urls[1],self.urls[5]]
+                         + [self.spec['url'],self.urls[5]]*2)
+        result = json.loads((self.root/'public/data/updates/2026-12-26.json').read_bytes())
+        self.assertEqual(result['financeGaps'],['xinhua-fortune'])
+        self.assertFalse(result['events'])
+
+    def test_late_holds_apply_to_unread_and_previously_received_pages(self):
+        ids = self.discover()
+        self.scan(followup=[ids[0]])
+        network.add_link_holds(self.urls[:2])
+        with self.assertRaises(ValueError):
+            self.scan(followup=[ids[1]])
+        self.scan(followup=[ids[5]])
+        self.scan(followup='finish')
+        packet = intraday_packet.load(self.export)
+        self.assertEqual([r['url'] for r in packet['candidates']],[self.urls[5]])
+        self.assertEqual(packet['coverage']['originals']['xinhua-fortune']['held'],2)
+        self.assertEqual(self.fetched,[self.spec['url'],self.urls[0],self.urls[5]])
+
+    def test_wrong_day_altered_catalog_ledger_or_links_fail_before_get(self):
+        ids = self.discover()
+        with patch.object(self.clock,'now',return_value=self.at+timedelta(hours=4)):
+            with self.assertRaises(ValueError):
+                self.scan(followup=[ids[0]])
+        self.catalog.return_value = [dict(self.spec,url='https://www.news.cn/changed')]
+        with self.assertRaises(ValueError):
+            self.scan(followup=[ids[0]])
+        self.catalog.return_value = [self.spec]
+        batch = stage.load(self.lists)
+        batch['links'][ids[0]]['url']='https://other.example/changed'
+        atomic_json(self.lists,batch)
+        with self.assertRaises(ValueError):
+            self.scan(followup=[ids[0]])
+        stage.seal(self.lists,batch)
+        with self.assertRaises(ValueError):
+            self.scan(followup=[ids[0]])
+        self.assertEqual(self.fetched,[self.spec['url']])
+
+    def test_html_discovery_never_previews_an_article_or_invents_a_time(self):
+        self.catalog.return_value = [dict(id='pbc',name='银行',kind='html',topic='金融',region='国内',
+            url='https://www.pbc.gov.cn/',pattern='/bulletin/',section='财经')]
+        url = 'https://www.pbc.gov.cn/bulletin/id.html'
+        with patch('daily_pipeline.http_get',return_value=f'<a href="{url}">公告和权威解读</a>') as request:
+            self.scan(listings_only=True)
+            request.assert_called_once()
+            self.read.assert_not_called()
+        row, = stage.load(self.lists)['links'].values()
+        self.assertEqual(row['url'],url)
+        self.assertFalse(row['exact_time'])
+        self.assertNotIn('published',row)
+
+    def test_full_mode_leaves_a_ledger_even_if_an_original_interrupts_collection(self):
+        with network.exact_sources([self.spec['url']]):
+            page = self.fetch(self.spec['url'])
+        with patch('source_articles.fetch',return_value=page), \
+             patch.object(intraday,'original_item',side_effect=RuntimeError('interrupted')):
+            with self.assertRaises(RuntimeError):
+                self.scan()
+        self.assertEqual(len(stage.load(self.lists)['links']),15)
+        self.assertIs(stage.load(self.lists)['listingsOnly'],False)
+        before = self.lists.read_bytes()
+        for command in (dict(listings_only=True),{},dict(followup='plan')):
+            with self.assertRaises(ValueError):
+                self.scan(**command)
+        self.assertEqual(self.lists.read_bytes(),before)
+        self.read.assert_not_called()

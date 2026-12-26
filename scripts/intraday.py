@@ -14,7 +14,7 @@ from daily_pipeline import (
 )
 from event_editor import match_story, merge_stories
 from news_desk import confirm_release_times, evidence_timeline, judgment
-from newsroom_network import add_process_holds, held_source
+from newsroom_network import add_process_holds, exact_sources, held_source
 from newsroom_handoff import intraday_holds
 import intraday_packet
 from edition_quality import digest
@@ -440,7 +440,7 @@ def reason_code(error):
     return f'HTTP {code}' if isinstance(code, int) else type(error).__name__
 
 
-def original_item(item):
+def original_item(item, *, fetcher=None):
     if not item.get('_finance') and item['_deskChannel'] not in ('xinhua-fortune','xinhua-finance'):
         return fetch_article_detail(item)
     from cloud_desk import publisher_row, visible_text
@@ -448,12 +448,15 @@ def original_item(item):
     try:
         # The category page only supplies a date. Read header-time and the actual
         # publisher on the article page, just as the morning edition does.
-        doc = publisher_row(dict(item,_publisherOnly=bool(item.get('_finance'))), fetch(item['url']))
+        doc = publisher_row(dict(item,_publisherOnly=bool(item.get('_finance'))), (fetcher or fetch)(item['url']))
         if item.get('_finance'):
+            text = visible_text(doc['blocks'])[:2400]
+            if not text.strip() or not doc.get('source') or doc.get('exact_time') is not True:
+                raise ValueError('未取得可核对的正文、来源或发布时间')
             return dict(item,source=doc['source'],title=doc['title'],role='报道',
                         section_name=item.get('section_name') or '新华网'+item['topic'],
                         weight=item.get('weight',3),published=doc['published'],exact_time=True,
-                        _sourceDigest=digest(doc['blocks']),snippet=visible_text(doc['blocks'])[:2400])
+                        _sourceDigest=digest(doc['blocks']),snippet=text)
         return dict(item, source=doc['source'], title=doc['title'], role='报道',
                     section_name='新华网'+item['topic'], weight=3, published=doc['published'],
                     exact_time=doc['exact_time'], snippet=visible_text(doc['blocks'])[:2400])
@@ -472,7 +475,11 @@ def listing_specs(finance):
     return catalogs
 
 
-def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, replay=()):
+def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, replay=(),
+            listings_only=False, record_links=None):
+    from finance_stage import checked_url
+    if listings_only and (not finance or focus is not None or record_links is None):
+        raise ValueError('仅财经发现阶段可单独取列表，须保留可复核的地址')
     catalogs = listing_specs(finance)
     coverage = dict(ok=[], failed={}, originals={}, held=[s['id'] for s in catalogs if held_source(s.get('url',''))],
                     withheldLinks=0, remaining=[])
@@ -489,6 +496,17 @@ def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, rep
         spec = {**s, "maxPerIssue": max(24, s.get("maxPerIssue", 0))}
         try:
             wanted = None if focus is None else {url for url,row in focus.items() if row['channel']==s['id']}
+            # Each worker needs its own URL guard. A child-thread HTML preview
+            # must not read a single article under a listing-only authorization.
+            if listings_only or (finance and focus is not None and s.get('url')):
+                with exact_sources([s['url']],follow_redirects=False):
+                    if s.get('kind')=='xinhua-desk':
+                        from cloud_desk import xinhua
+                        from source_articles import _fetch_once
+                        rows, state = xinhua(s['section'],start+timedelta(microseconds=1),end,
+                                             only_urls=wanted,fetcher=_fetch_once)
+                        return rows,dict(status='正常' if state['count'] else '栏目待核对')
+                    return fetch_source(spec,start,end,only_urls=wanted,listing_only=True)
             if s.get('kind')=='xinhua-desk':
                 from cloud_desk import xinhua
                 rows, state = xinhua(s['section'], start+timedelta(microseconds=1), end, only_urls=wanted)
@@ -513,6 +531,12 @@ def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, rep
 
     if checkpoint:
         checkpoint([], coverage)
+    def read_original(row):
+        if finance and focus is not None:
+            from source_articles import _fetch_once
+            with exact_sources([row['url']],follow_redirects=False):
+                return original_item(row,fetcher=_fetch_once)
+        return original_item(row)
     for name, group in groups.items():
         if not group:
             continue
@@ -525,17 +549,26 @@ def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, rep
                 coverage['ok'].append(spec['id'])
                 for item in articles:
                     url = item['url']
+                    if finance and not checked_url(url):
+                        gaps = coverage['originals'].setdefault(spec['id'],{})
+                        gaps['invalid_url'] = gaps.get('invalid_url',0)+1
+                        continue
                     if held_source(url):
                         coverage['withheldLinks'] += 1
+                        if finance:
+                            gaps = coverage['originals'].setdefault(spec['id'],{})
+                            gaps['held'] = gaps.get('held',0)+1
                         continue
                     if focus is not None and focus.get(url,{}).get('channel') != spec['id']:
                         continue
-                    if finance and (item['topic'] not in ('财经','金融') or not url.startswith('https://')):
+                    if finance and item['topic'] not in ('财经','金融'):
                         continue
                     if url not in discovered and item['topic'] != '研报':
                         by_url.setdefault(url, dict(item, _deskChannel=spec['id'], _finance=finance))
             discovered.update(by_url)
-            for item in pool.map(original_item, by_url.values()):
+            if record_links:
+                record_links(by_url,coverage)
+            for item in pool.map(read_original, () if listings_only else by_url.values()):
                 if reason := item.get('_missingOriginal'):
                     errors = coverage['originals'].setdefault(item['_deskChannel'], {})
                     errors[reason] = errors.get(reason,0) + 1
@@ -598,7 +631,10 @@ def finance_window(now, feed):
 
 
 def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=None, batch_id=None, hold_domains=(),
-         finance=False, work=None):
+         finance=False, work=None, listings_only=False, followup=None):
+    if (listings_only or followup is not None) and (not finance or not export_path or cloud_votes is not None
+                                                   or listings_only and followup is not None):
+        raise ValueError('分步取件仅限财经原批导出，不直接用于投票或写稿')
     day = now.date().isoformat()
     morning_path = PUBLIC_DATA / "issues" / (day + ".json")
     raw = read_json(morning_path)
@@ -666,15 +702,37 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
         by_url = {item['url']:item for item in fresh}
         candidates = [by_url[url] for url in expected if url in cloud_votes]
     elif export_path is not None:
+        inventory = None
+        if finance:
+            from finance_stage import Inventory
+            inventory = Inventory(export_path,now,scope,known_records,listing_specs(True),hold_domains)
+            if followup is not None:
+                def finish(rows,coverage):
+                    opening = datetime.combine(now.date(),time(9,30),SHANGHAI)-timedelta(microseconds=1)
+                    candidates = [r for r in confirmed_window(rows,opening,end) if r['_deskChannel'] in replay
+                                  or datetime.fromisoformat(r['published'])>first]
+                    intraday_packet.write(export_path,now,known_records,review_evidence(candidates),
+                                          SYSTEM,REVIEW_SYSTEM,coverage=coverage)
+                    print(f'已从原列表导出 {len(candidates)} 条待核候选，仍须双审和回源复验')
+                return inventory.resume(followup,original_item,finish)
+            inventory.start(listings_only)
         def save_group(rows, coverage):
             if finance:
                 coverage = dict(coverage,window=scope)
             if hold_domains:
                 coverage = dict(coverage, holdDomains=list(hold_domains))
+            if inventory is not None:
+                inventory.capture({},coverage)
+            if listings_only:
+                return
             intraday_packet.write(export_path, now, known_records, review_evidence(rows),
                                   SYSTEM, REVIEW_SYSTEM, coverage=coverage)
         candidates = collect(first, end, known_urls | checked, checkpoint=save_group, finance=finance,
-                             replay=replay if finance else ())
+                             replay=replay if finance else (),listings_only=listings_only,
+                             record_links=inventory.capture if inventory is not None else None)
+        if listings_only:
+            print(f'仅完成列表阶段，保存 {len(inventory.links)} 个地址，需逐址核准。请先运行 --plan-originals')
+            return
         print(f"已导出 {len(candidates)} 条待核候选，初筛请读 {export_path.with_suffix('.brief.txt')}")
         return
     else:
@@ -754,6 +812,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
             # A failed source or an undecided row forces the next run to replay the interval.
             feed['financeThrough'] = now.isoformat()
             feed['financeGaps'] = sorted(set(coverage.get('failed',{})) | set(coverage.get('originals',{}))
+                                         | set(coverage.get('held',[]))
                                          | {r['channel'] for r in packet['candidates'] if r['url'] not in cloud_votes})
             feed['updatedAt'] = added_at
             feed['events'].sort(key=lambda s:s['published'], reverse=True)
@@ -775,6 +834,11 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--finance", action="store_true", help="独立中美财经自采，原批双审、全文核验后发布")
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument('--listings-only',action='store_true',help='仅取得列表和保留私有地址')
+    stage.add_argument('--plan-originals',action='store_true',help='离线列出原批正文入口，不请求或批准访问')
+    stage.add_argument('--original-ids',nargs='+',help='仅取本批逐址获准的编号，禁止重取列表')
+    stage.add_argument('--finish-originals',action='store_true',help='离线导出本批已核原件及未完成覆盖')
     parser.add_argument("--hold-domain", action="append", default=[], help="沿用盘中停采域名，可重复")
     parser.add_argument("--as-of", help="ISO timestamp with time zone, for a delayed cloud trigger")
     parser.add_argument("--cache", type=Path, default=Path("logs/intraday-seen.json"))
@@ -783,6 +847,10 @@ if __name__ == "__main__":
     mode.add_argument("--export-review", type=Path, help="导出只读巡查材料给云端 GPT 编辑")
     mode.add_argument("--review", type=Path, help="重查实际来源并导入同一时点的云端初审及复核结果")
     args = parser.parse_args()
+    followup = 'plan' if args.plan_originals else 'finish' if args.finish_originals else args.original_ids
+    if (args.listings_only or followup is not None) and (not args.finance or not args.export_review
+                                                         or args.review or args.from_export):
+        parser.error('分步取件须用 --finance --as-of 和 --export-review 指定同一原批')
     if args.from_export and not args.review:
         parser.error('--from-export 须配合 --review')
     if not args.finance:
@@ -806,7 +874,9 @@ if __name__ == "__main__":
         if previous['batch'] != packet.get('batch') or previous['asOf'] != moment.astimezone(SHANGHAI).isoformat():
             parser.error('盘中复核稿与原导出批次或时点不同')
         args.hold_domain.extend(previous.get('coverage', {}).get('holdDomains', []))
-    holds = intraday_holds(base, args.hold_domain, today=datetime.now(SHANGHAI).date().isoformat())
+    holds = intraday_holds(base, args.hold_domain, today=datetime.now(SHANGHAI).date().isoformat(),
+                           preview=args.plan_originals)
     add_process_holds(holds)
     scan(moment.astimezone(SHANGHAI), args.cache, export_path=args.export_review, cloud_votes=votes, hold_domains=holds,
-         from_export=args.from_export,finance=args.finance,batch_id=packet.get('batch') if args.from_export else None)
+         from_export=args.from_export,finance=args.finance,batch_id=packet.get('batch') if args.from_export else None,
+         listings_only=args.listings_only,followup=followup)

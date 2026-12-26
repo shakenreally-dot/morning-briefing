@@ -1,0 +1,173 @@
+"""Private handoff between approved finance lists and their separately approved originals."""
+from __future__ import annotations
+
+from copy import deepcopy
+from datetime import datetime
+import fcntl
+import ipaddress
+import json
+from urllib.parse import urlsplit
+
+from edition_quality import digest
+from morning_store import claim_private, private_json
+from newsroom_network import add_process_holds, check_destination, exact_sources, held_source
+from workbench_features import BEIJING, atomic_json, moment
+
+
+def checked_url(url):
+    try:
+        parsed = urlsplit(url)
+        if not isinstance(url,str) or not parsed.hostname:
+            return False
+        try:
+            if not ipaddress.ip_address(parsed.hostname).is_global:
+                return False
+        except ValueError:
+            if parsed.hostname.rstrip('.').endswith(('.localhost','.local','.internal')):
+                return False
+        return bool(parsed.scheme=='https' and parsed.hostname and '.' in parsed.hostname
+                    and parsed.username is None and parsed.password is None
+                    and parsed.port in (None,443) and '%' not in parsed.hostname
+                    and not any(c.isspace() for c in url))
+    except (TypeError,ValueError):
+        return False
+
+
+def check_new(export):
+    for path in (export, export.with_suffix('.listings.json'), export.with_suffix('.originals.json'),
+                 export.with_suffix('.brief.txt')):
+        if path.exists() or path.is_symlink():
+            raise ValueError('已有财经原批或未归批取件，先核在途和交接，不覆盖')
+
+
+def seal(path,data):
+    atomic_json(path,dict(data,checksum=digest(data)),mode=0o600,compact=True)
+
+
+def load(path):
+    record = private_json(path)
+    checksum = record.pop('checksum',None) if isinstance(record,dict) else None
+    if not checksum or checksum!=digest(record):
+        raise ValueError('财经私有记录已发生变化')
+    return record
+
+
+def request_id(meta,row):
+    return digest([meta,row['_deskChannel'],row['url']])[:16]
+
+
+class Inventory:
+    def __init__(self,export,at,scope,known,specs,holds):
+        self.export = export
+        self.path = export.with_suffix('.listings.json')
+        self.progress = export.with_suffix('.originals.json')
+        self.meta = dict(asOf=at.isoformat(),window=scope,known=digest(known),catalog=digest(specs))
+        self.specs = {s['id']:s for s in specs}
+        self.holds = list(holds)
+        self.links = {}
+        self.at = at
+
+    def start(self,separate):
+        self.separate = separate
+        if separate:
+            now = datetime.now(BEIJING)
+            if self.at>now or self.at.date()!=now.date():
+                raise ValueError('分步采集仅限已到达的当日班次')
+        # Full and staged CLI runs share one reservation, even before the first GET.
+        check_new(self.export)
+        claim_private(self.path,asOf=self.meta['asOf'],started=datetime.now(BEIJING).isoformat(),
+                      listingsOnly=separate)
+
+    def capture(self,rows,coverage):
+        for url,row in rows.items():
+            if not checked_url(url):
+                raise ValueError('不能保留非公开或含凭据的地址')
+            brief = {k:row[k] for k in ('url','title','published','exact_time','source','source_id','topic',
+                                        'region','role','section_name','weight','_deskChannel','_finance') if k in row}
+            self.links[request_id(self.meta,brief)] = brief
+        seal(self.path,dict(**self.meta,listingsOnly=self.separate,links=self.links,coverage=coverage,
+                            holds=self.holds,savedAt=datetime.now(BEIJING).isoformat()))
+
+    def resume(self,action,read,finish):
+        """The batch checksum detects drift, never authorizes a request."""
+        if (self.path.parent.is_symlink() or self.path.is_symlink() or not self.path.is_file()
+                or self.export.exists() or self.export.is_symlink() or self.progress.is_symlink()):
+            raise ValueError('须核实原始列表、已有导出和进度')
+        with self.path.open('rb') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            if self.export.exists() or self.export.is_symlink() or self.export.with_suffix('.brief.txt').exists():
+                raise ValueError('已导出或存在未归批材料，请核对原批')
+            batch = load(self.path)
+            now = datetime.now(BEIJING)
+            at = moment(batch.get('savedAt'))
+            if (any(batch.get(k)!=v for k,v in self.meta.items()) or batch.get('listingsOnly') is not True
+                    or not at or not self.at <= at <= now or self.at.date()!=now.date()
+                    or batch['coverage'].get('window')!=self.meta['window']
+                    or batch['coverage'].get('remaining') or not batch['coverage'].get('ok')):
+                raise ValueError('时点、栏目或原批进度不符，先核对私有材料，不重采')
+            add_process_holds(self.holds+batch['holds'])
+            progress = (load(self.progress) if self.progress.exists()
+                        else dict(base=digest(batch),attempts={}))
+            attempts = progress['attempts']
+            if progress.get('base')!=digest(batch) or not attempts.keys()<=batch['links'].keys():
+                raise ValueError('正文进度与列表不匹配')
+            coverage = deepcopy(batch['coverage'])
+            coverage['holdDomains'] = sorted(set(self.holds+batch['holds']))
+            available, verified = {}, []
+            for uid,row in batch['links'].items():
+                channel, url = row['_deskChannel'], row['url']
+                if (request_id(self.meta,row)!=uid or channel not in self.specs or channel not in coverage['ok']
+                        or not checked_url(url) or row.get('_finance') is not True or row['topic'] not in ('财经','金融')):
+                    raise ValueError('原文地址未匹配已核栏目')
+                attempt = attempts.get(uid)
+                if held_source(url) or held_source(self.specs[channel]['url']):
+                    status = 'held'
+                elif attempt is None:
+                    available[uid] = dict(channel=channel,url=url)
+                    status = 'not_attempted'
+                else:
+                    status = attempt['status']
+                    if status=='verified':
+                        item = attempt['item']
+                        if (item['url']!=url or item['_deskChannel']!=channel or not item.get('_sourceDigest')
+                                or item.get('exact_time') is not True or not moment(item.get('published'))
+                                or not item.get('snippet') or not item.get('source')):
+                            raise ValueError('原件与已核地址、栏目或发布时间不符')
+                        verified.append(item)
+                        continue
+                errors = coverage['originals'].setdefault(channel,{})
+                errors[status] = errors.get(status,0)+1
+            if action=='plan':
+                print(json.dumps(dict(asOf=self.meta['asOf'],method='GET',requestBody=None,
+                                      remaining=available,results={k:r['status'] for k,r in attempts.items()}),
+                                 ensure_ascii=False))
+                return
+            if action=='finish':
+                if (available and not attempts) or any(a['status']=='in_progress' for a in attempts.values()):
+                    raise ValueError('只有列表或有未完成的正文取件，不能当作已核无新闻')
+                progress['closed'] = True
+                seal(self.progress,progress)
+                # Write the review packet under the same lock, never race a late reader.
+                finish(verified,coverage)
+                return
+            if progress.get('closed') or not action or len(set(action))!=len(action) or not set(action)<=available.keys():
+                raise ValueError('仅可按原批明确获准的编号读取尚未取过的原件')
+            from source_articles import _fetch_once
+            for uid in action:
+                if self.at.date()!=datetime.now(BEIJING).date():
+                    raise ValueError('跨日须重核停采范围')
+                row = batch['links'][uid]
+                attempts[uid] = dict(status='in_progress',started=datetime.now(BEIJING).isoformat())
+                seal(self.progress,progress)
+                with exact_sources([row['url']],follow_redirects=False):
+                    check_destination(row['url'])
+                    item = read(row.copy(),fetcher=_fetch_once)
+                record = attempts[uid]
+                if item.get('_missingOriginal'):
+                    record['status'] = item['_missingOriginal']
+                else:
+                    record.update(status='verified',item=item)
+                record['ended'] = datetime.now(BEIJING).isoformat()
+                seal(self.progress,progress)
+            print(json.dumps(dict(requested=len(action),results={k:attempts[k]['status'] for k in action}),
+                             ensure_ascii=False))
