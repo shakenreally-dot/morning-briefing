@@ -198,7 +198,8 @@ def source_name(article, original, canonical) -> str:
 INLINE_TAGS = {"a", "strong", "b", "em", "i", "code", "mark", "sub", "sup", "del", "s", "u", "kbd", "small", "q"}
 BLOCK_KINDS = {"p": "paragraph", "blockquote": "quote", "pre": "code",
                **dict.fromkeys(("h1", "h2", "h3", "h4", "h5", "h6"), "heading")}
-MEDIA_TAGS = {"img", "video", "iframe", "audio"}
+PLAYERS = {"video", "iframe", "audio"}
+MEDIA_TAGS = PLAYERS | {"img"}
 
 
 def inline_content(node, canonical, pictures=None):
@@ -231,11 +232,18 @@ def inline_of(node, canonical, pictures=None):
     return list(inline_content(node, canonical, pictures))
 
 
+def visible_descendants(node):
+    for child in node.elements():
+        if child.tag not in HIDDEN_TAGS and child.attrs.get("aria-hidden") != "true":
+            yield child
+            yield from visible_descendants(child)
+
+
 def picture_blocks(node, canonical, original, publisher):
-    figure_caption = next((item for item in node.walk() if item.tag == "figcaption"), None)
+    figure_caption = next((item for item in visible_descendants(node) if item.tag == "figcaption"), None)
     caption = clean_detail_text(figure_caption.text()) if figure_caption else ""
-    for image in (item for item in (node, *node.walk()) if item.tag in MEDIA_TAGS):
-        if image.tag in {"video","iframe","audio"}:
+    for image in (item for item in (node, *visible_descendants(node)) if item.tag in MEDIA_TAGS):
+        if image.tag in PLAYERS:
             source = image.attrs.get("src") or image.attrs.get("data-src") or next(
                 (child.attrs.get("src") for child in image.elements() if child.tag=="source" and child.attrs.get("src")), "")
             if url := detail_url(source,canonical):
@@ -330,6 +338,10 @@ def nested_blocks(container, canonical, original, publisher):
                 *BLOCK_KINDS, *MEDIA_TAGS, "hr", "div", "figure", "figcaption", "table", "ol", "ul"}:
             flush_inline()
             blocks.extend(prose_blocks(Element("div", children=[child]), canonical, original, publisher))
+        elif isinstance(child, Element) and any(el.tag in PLAYERS for el in visible_descendants(child)):
+            # Unwrap a player inside an inline container before grouping text.
+            flush_inline()
+            blocks.extend(nested_blocks(child, canonical, original, publisher))
         else:
             pending.append(child)
     flush_inline()
@@ -391,14 +403,20 @@ def prose_blocks(container, canonical, original, publisher):
         if node.tag == "hr":
             yield {"kind": "separator"}
             continue
+        if node.tag == "p" and any(child.tag in PLAYERS for child in visible_descendants(node)):
+            # A player cannot be represented by a text-only inline token.
+            yield from nested_blocks(node, canonical, original, publisher)
+            continue
         if node.tag in BLOCK_KINDS:
-            images = {id(image): block for image in node.walk() if node.tag == "p" and image.tag == "img"
+            images = {id(image): block for image in visible_descendants(node) if node.tag == "p" and image.tag == "img"
                       for block in picture_blocks(image, canonical, original, publisher)}
             text = node.text() if node.tag == "pre" else clean_detail_text(node.text())
-            if text:
+            # A quotation may consist solely of a photo or a player.
+            quoted = nested_blocks(node, canonical, original, publisher) if node.tag == "blockquote" else None
+            if quoted or (quoted is None and text):
                 block = {"kind": BLOCK_KINDS[node.tag], "text": text}
-                if node.tag == "blockquote":
-                    block["blocks"] = nested_blocks(node, canonical, original, publisher)
+                if quoted:
+                    block["blocks"] = quoted
                 elif node.tag != "pre":
                     block["inline"] = inline_of(node, canonical, {key: value["photo"] for key, value in images.items()})
                 if block["kind"] == "heading":

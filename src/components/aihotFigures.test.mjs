@@ -36,6 +36,17 @@ test('AIHOT figure text, quotes, lists and merged cells render once in source or
     assert.match(html, /<td rowSpan="2">丙<\/td>/i);
     assert.equal((html.match(/<figcaption>/g) || []).length, 2);
     assert.doesNotMatch(html, /<audio|<video|<img|<iframe/);
+    const media = renderToStaticMarkup(createElement(OrderedBodyBlocks, { blocks: [
+      { kind: 'figure', blocks: [
+        note('图前注'),
+        { kind: 'quote', blocks: [{ kind: 'image', photo: { src: 'https://aihot.news/one.png' } }] },
+        { kind: 'quote', blocks: [{ kind: 'audio', url: 'https://aihot.news/sample.wav' }] },
+        { kind: 'paragraph', text: '尾段' },
+      ] },
+    ] }));
+    assert.match(media, /图前注.*<blockquote>.*<img .*one\.png.*<\/blockquote>.*<blockquote>.*<audio .*sample\.wav.*<\/blockquote>.*尾段/s);
+    assert.equal((media.match(/<audio /g) || []).length, 1);
+    assert.equal((media.match(/<img /g) || []).length, 1);
   } finally {
     await server.close();
   }

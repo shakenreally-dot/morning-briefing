@@ -76,6 +76,42 @@ class EditorialFigureTest(unittest.TestCase):
         self.assertEqual(audio['captionBlocks'][0]['text'], '音频说明')
         self.assertEqual([x['kind'] for x in group['blocks']], ['figcaption', 'image'])
 
+    def quoted_media(self, markup):
+        raw = article('<figure><figcaption>图前注</figcaption><blockquote>' + markup
+                      + '</blockquote><p>尾段</p></figure>')
+        page = sync.reader(raw, 'items', 'i')['aihotPage']
+        group, = next(section['blocks'] for section in page['sections'] if section['kind'] == 'body')
+        self.assertEqual([b['kind'] for b in group['blocks']], ['figcaption', 'quote', 'paragraph'])
+        quote = group['blocks'][1]
+        self.assertTrue(sync.visible_block(quote))
+        return quote['blocks']
+
+    def test_quoted_photo_without_text_is_still_visible(self):
+        for image in ('<img src="/one.png">', '<p><img src="/one.png"></p>'):
+            with self.subTest(image=image):
+                photo, = self.quoted_media(image)
+                self.assertEqual(photo['photo']['src'], 'https://aihot.news/one.png')
+
+    def test_quoted_player_needs_no_text_and_keeps_its_position(self):
+        sample = '<audio controls><source src="/sample.wav"></audio>'
+        for player in (sample, '<p>' + sample + '</p>', '<p><span>' + sample + '</span></p>'):
+            with self.subTest(player=player):
+                audio, = self.quoted_media(player)
+                self.assertEqual((audio['kind'], audio['url']), ('audio', 'https://aihot.news/sample.wav'))
+        blocks = self.quoted_media('<p>开始' + sample + '结束</p>')
+        self.assertEqual([b['kind'] for b in blocks], ['paragraph', 'audio', 'paragraph'])
+        self.assertEqual([b['text'] for b in blocks[::2]], ['开始', '结束'])
+        video, = self.quoted_media('<p><span><video src="/clip.mp4"></video></span></p>')
+        self.assertEqual((video['kind'], video['url']), ('video', 'https://aihot.news/clip.mp4'))
+
+    def test_hidden_media_in_empty_quotes_is_not_content(self):
+        for hidden in ('<img aria-hidden="true" src="/private.png">',
+                       '<p><span aria-hidden="true"><img src="/private.png"></span></p>',
+                       '<figure><img aria-hidden="true" src="/private.png"></figure>',
+                       '<audio src="javascript:bad()"></audio>'):
+            with self.subTest(hidden=hidden), self.assertRaises(ValueError):
+                sync.reader(article('<figure><blockquote>' + hidden + '</blockquote></figure>'), 'items', 'i')
+
     def test_empty_hidden_and_unsafe_markup_do_not_create_a_reader(self):
         raw = article(
             '<figure><script>secret</script><figcaption aria-hidden="true">hidden</figcaption>'
