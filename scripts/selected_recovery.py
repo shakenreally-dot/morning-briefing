@@ -22,6 +22,11 @@ def collect(manifest, ids, fetch, now):
     pending = missing(manifest)
     if not ids or not set(ids) <= pending.keys():
         raise ValueError('只能选择清单中的待补编号')
+    return dict(base=digest(manifest), **read_pages(pending, ids, fetch, now))
+
+
+def read_pages(pending, ids, fetch, now):
+    """Decode only previously identified cards. Do not query either listing."""
     details, failures = {}, {}
     for uid in dict.fromkeys(ids):
         card = pending[uid]
@@ -48,7 +53,7 @@ def collect(manifest, ids, fetch, now):
             details[uid] = dict(packet=packet, observedAt=stamp(observed))
         else:
             failures[uid] = 'invalid_detail'
-    return dict(base=digest(manifest), details=details, failures=failures)
+    return dict(details=details, failures=failures)
 
 
 def apply(output, preview, approved, fetch, now):
