@@ -537,21 +537,30 @@ def item_progress(section, canonical):
                 for row in (sibling, *visible_descendants(sibling)):
                     if row.tag != "li":
                         continue
-                    nodes = list(visible_descendants(row))
-                    link = next((n for n in nodes if n.tag == "a"), None)
-                    clock = next((n for n in nodes if n.tag == "time"), None)
-                    source = next((clean_detail_text(n.text()) for n in nodes
-                                   if n.tag == "span" and n.text().strip()), "")
-                    url = detail_url(link.attrs.get("href"), canonical) if link else ""
-                    title = clean_detail_text(link.text()) if link else ""
+                    # Time, title and publisher are siblings. Text wrapped inside
+                    # the time or title cannot stand in for a missing publisher.
+                    nodes = [n for n in row.elements() if n.tag not in HIDDEN_TAGS
+                             and n.attrs.get("aria-hidden") != "true"]
+                    anchors = [i for i, n in enumerate(nodes) if n.tag == "a"]
+                    clocks = [n for n in nodes if n.tag == "time"]
+                    if len(anchors) != 1 or len(clocks) != 1:
+                        raise ValueError("AIHOT 进展缺少唯一的时间或条目")
+                    link, clock = nodes[anchors[0]], clocks[0]
+                    sources = [clean_detail_text(n.text()) for n in nodes[anchors[0]+1:]
+                               if n.tag == "span" and n.text().strip()
+                               and not any(el.tag in {"a", "time"} for el in n.walk())]
+                    if len(sources) != 1:
+                        raise ValueError("AIHOT 进展来源不明确")
+                    url = detail_url(link.attrs.get("href"), canonical)
+                    title = clean_detail_text(link.text())
                     path = aihot_item_path(url)
-                    if not path or not title or clock is None or not clock.text().strip() or not source:
+                    if not path or not title or not clock.text().strip():
                         raise ValueError("AIHOT 进展条目不完整")
-                    reports.append(dict(id=path.rsplit("/", 1)[-1], title=title, url=url, sourceName=source,
+                    reports.append(dict(id=path.rsplit("/", 1)[-1], title=title, url=url, sourceName=sources[0],
                                         timelineAt=clock.attrs.get("datetime", ""), timeText=clock.text().strip()))
             if len(reports) != int(match[1]) or len({r["id"] for r in reports}) != len(reports):
                 raise ValueError("AIHOT 进展条数与原页不符")
-            return dict(kind="item-progress", heading=heading, reports=reports)
+            return button, dict(kind="item-progress", heading=heading, reports=reports)
     return None
 
 
@@ -623,16 +632,20 @@ def published_detail(raw: bytes) -> dict:
                 page["sections"].append(panel)
             continue
         if section.tag != "section":
+            panels = {}
             if id(section) in progress:
-                page["sections"].append(progress[id(section)])
-            report_label = next((node.text().strip() for node in section.walk() if node.tag == "button"
-                                 and GROUP_HEADING.fullmatch(node.text().strip())), "")
-            if report_label:
+                control, panel = progress[id(section)]
+                panels[id(control)] = panel
+            report_button = next((n for n in section.walk() if n.tag == "button"
+                                  and GROUP_HEADING.fullmatch(n.text().strip())), None)
+            if report_button:
                 item_id = aihot_item_path(canonical).rsplit("/", 1)[-1]
-                section = {"kind": "related-reports", "heading": report_label, "fallbackUrl": canonical}
+                panel = {"kind": "related-reports", "heading": report_button.text().strip(), "fallbackUrl": canonical}
                 if fact_id := item_group_id(document, item_id):
-                    section["factId"] = fact_id
-                page["sections"].append(section)
+                    panel["factId"] = fact_id
+                panels[id(report_button)] = panel
+            if panels:
+                page["sections"].extend(panels[id(node)] for node in section.walk() if id(node) in panels)
             elif section.tag == "div" and any(name.startswith("grid-cols-") for name in (section.attrs.get("class") or "").split()):
                 if photos := list(picture_blocks(section, canonical, original, publisher)):
                     page["sections"].append({"kind": "gallery", "blocks": photos})

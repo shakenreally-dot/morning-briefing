@@ -49,6 +49,26 @@ class EditorialFigureTest(unittest.TestCase):
             self.assertEqual(later['links'][0]['text'], '文末事件')
         self.assertFalse(current_item_schema({'parserVersion': 5}))
 
+    def test_item_progress_source_must_be_separate_from_title_and_clock(self):
+        raw = self.updates().replace('>另一篇报道</a>'.encode(), '><span>另一篇报道</span></a>'.encode())
+        raw = raw.replace(b'>16:30</time>', b'><span>16:30</span></time>')
+        raw = raw.replace(b'<li>', b'<li><span>01</span>')
+        source = '<span>媒体甲</span>'.encode()
+        group = sync.reader(raw, 'items', 'i')['aihotPage']['sections'][0]
+        self.assertEqual(group['reports'][0]['sourceName'], '媒体甲')
+        for missing in (b'', b'<span aria-hidden="true">hidden</span>',
+                        b'<span><a href="/items/c">title</a></span>', b'<span>one</span><span>two</span>'):
+            with self.subTest(missing=missing), self.assertRaises(ValueError):
+                sync.reader(raw.replace(source, missing), 'items', 'i')
+
+    def test_report_group_can_precede_progress(self):
+        button = '<button>另外 1 家也报道了</button>'.encode()
+        raw = self.updates().replace(button, b'').replace(b'<button aria-expanded', button+b'<button aria-expanded')
+        page = sync.reader(raw, 'items', 'i')['aihotPage']
+        self.assertEqual([s['kind'] for s in page['sections']],
+                         ['related-reports', 'item-progress', 'body', 'related-reports'])
+        self.assertEqual(page['sections'][1]['reports'][0]['sourceName'], '媒体甲')
+
     def test_incomplete_or_offsite_progress_cannot_pass_as_a_complete_copy(self):
         for raw in (self.updates(3), self.updates(link='https://example.org/items/b'),
                     self.updates(link='javascript:bad'), self.updates(2).replace(b'/items/c', b'/items/b')):
