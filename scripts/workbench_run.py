@@ -388,8 +388,20 @@ def main():
     return collect_slot(args,folder,at,cmds,groups,skipped,now)
 
 
-def collect_slot(args,folder,at,cmds,groups,skipped,now):
+def collect_slot(args,folder,at,cmds,groups,skipped,now,*,combined=None):
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
+    increment = args.slot in ('1500','2100') and not args.replay
+    if increment:
+        # Older releases could leave only the shared receipt or finance export.
+        prior = [folder/f'collect-{args.slot}.json']
+        if args.group != 'selected':
+            prior.extend(folder/f'finance-{args.slot}{ext}' for ext in
+                         ('.json','.brief.txt','.listings.json','.originals.json'))
+        if not args.group:
+            prior.extend(folder/f'collect-{args.slot}-{g}.json' for g in INCREMENT_GROUPS)
+        if any(p.exists() or p.is_symlink() for p in prior):
+            print('已有本班取件记录或导出，请在原目录核对进度，未重开')
+            return 2
     suffix = '-replay' if args.replay else ''
     if args.group in INCREMENT_GROUPS:
         suffix = '-'+args.group
@@ -401,7 +413,17 @@ def collect_slot(args,folder,at,cmds,groups,skipped,now):
         except (OSError,ValueError):
             print('本班已有取件记录或不能安全认领，先核实原目录和在途状态')
             return 2
-    if args.slot == 'market':
+    if increment and not args.group:
+        # Both entry points must claim and seal the same per-group receipt.
+        # Claim only as each child starts, so a crash leaves its peer available.
+        results = []
+        for count,(group,script) in enumerate(INCREMENT_GROUPS.items(),start=1):
+            sub = argparse.Namespace(**{**vars(args),'group':group})
+            collect_slot(sub,folder,at,[c for c in cmds if c[0]==script],groups,
+                         [r for r in skipped if r['script']==script],datetime.now(BEIJING),combined=results)
+            if len(results)!=count:
+                return 2
+    elif args.slot == 'market':
         if args.group:
             return 2 if collection_failed(market_job(args.group, at, folder)) else 0
         with ThreadPoolExecutor(max_workers=2) as pool:
@@ -420,6 +442,8 @@ def collect_slot(args,folder,at,cmds,groups,skipped,now):
     if args.group in INCREMENT_GROUPS:
         record['group'] = args.group
     atomic_json(receipt,record,mode=0o600)
+    if combined is not None:
+        combined.extend(results)
     print(json.dumps(record,ensure_ascii=False))
     return 2 if any(collection_failed(result) for result in results) else 0
 

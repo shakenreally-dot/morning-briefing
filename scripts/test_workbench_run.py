@@ -93,7 +93,7 @@ class ScheduledWork(TestCase):
         self.assertNotIn('private note', str(data))
         self.assertNotIn(str(self.root), str(data))
 
-    def test_previews_and_unsplit_receipts_cannot_prove_both_groups_ran(self):
+    def test_combined_launch_seals_each_group_once_and_never_replays_them(self):
         self.now = self.now.replace(hour=21)
         for slot in ('1500','2100'):
             status, report = self.preview(slot, '--group','selected','--first-page')
@@ -101,13 +101,55 @@ class ScheduledWork(TestCase):
             self.assertIs(report['approvalSubmittedByPlan'], False)
             self.assertEqual(report['requests'][0]['listingCount'], 2)
             self.evidence(slot, dict(selected='missing', finance='missing'))
-            with patch('subprocess.run', return_value=Mock(returncode=0)):
+            with patch('subprocess.run', return_value=Mock(returncode=0)) as child:
                 self.assertEqual(self.invoke(slot), 0)
-                self.evidence(slot, dict(selected='missing', finance='missing'))
-                self.assertEqual(self.invoke(slot, '--group', 'finance'), 0)
-                self.evidence(slot, dict(selected='missing', finance='exit_zero'))
-                self.assertEqual(self.invoke(slot, '--group', 'selected','--first-page'), 0)
+                self.assertEqual(self.invoke(slot), 2)
+                self.assertEqual(self.invoke(slot, '--group', 'finance'), 2)
+                self.assertEqual(self.invoke(slot, '--group', 'selected','--first-page'), 2)
+                self.assertEqual(child.call_count,2)
                 self.evidence(slot, dict(selected='exit_zero', finance='exit_zero'))
+
+    def test_group_or_old_export_blocks_combined_relaunch_and_preserves_peer(self):
+        self.now = self.now.replace(hour=21)
+        for slot in ('1500','2100'):
+            export = self.folder/f'finance-{slot}.json'
+            with patch('subprocess.run',return_value=Mock(returncode=0)) as child:
+                self.assertEqual(self.invoke(slot,'--group','finance'),0)
+                ledger = self.folder/f'collect-{slot}-finance.json'
+                before = ledger.read_bytes()
+                self.assertEqual(self.invoke(slot),2)
+                run.atomic_json(export,{'original':True})
+                self.assertEqual(self.invoke(slot),2)
+                child.assert_called_once()
+                self.assertEqual(ledger.read_bytes(),before)
+                self.assertEqual(self.invoke(slot,'--group','selected'),0)
+                self.assertEqual(child.call_count,2)
+                self.assertTrue(run.private_json(export)['original'])
+
+    def test_interrupted_combined_collection_only_claims_the_started_group(self):
+        self.now = self.now.replace(hour=21)
+        with patch.object(run,'execute',side_effect=KeyboardInterrupt) as child:
+            with self.assertRaises(KeyboardInterrupt):
+                self.invoke('2100')
+            self.assertEqual(self.invoke('2100'),2)
+            self.assertEqual(self.invoke('2100','--group','selected'),2)
+            child.assert_called_once()
+        self.evidence('2100',dict(selected='unverified',finance='missing'))
+        with patch('subprocess.run',return_value=Mock(returncode=0)) as child:
+            self.assertEqual(self.invoke('2100','--group','finance'),0)
+            child.assert_called_once()
+        self.evidence('2100',dict(selected='unverified',finance='exit_zero'))
+
+    def test_legacy_receipt_and_orphan_export_do_not_authorize_a_new_launch(self):
+        self.now = self.now.replace(hour=21)
+        run.atomic_json(self.folder/'collect-1500.json',{'collection':[{'script':'intraday.py','exit':0}]})
+        run.atomic_json(self.folder/'finance-2100.json',{'original':True})
+        with patch.object(run,'execute') as child:
+            for slot in ('1500','2100'):
+                self.evidence(slot,dict(selected='missing',finance='missing'))
+                self.assertEqual(self.invoke(slot),2)
+                self.assertEqual(self.invoke(slot,'--group','finance'),2)
+            child.assert_not_called()
 
     def test_split_selected_approval_covers_only_home_and_chart(self):
         self.now = self.now.replace(hour=21)
@@ -543,7 +585,7 @@ class ScheduledWork(TestCase):
     def test_increment_approvals_never_start_or_overwrite_the_other_section(self):
         self.now = self.now.replace(hour=21)
         for slot in ('1500', '2100'):
-            receipt = self.folder/f'collect-{slot}.json'
+            receipt = self.folder/f'collect-{slot}-replay.json'
             run.atomic_json(receipt, {'kept': True})
             for group in ('selected', 'finance'):
                 argv = [slot, '--group', group]
