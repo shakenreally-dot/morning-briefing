@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 import newsroom_network as network
 import selected_sync as sync
@@ -299,6 +299,27 @@ class SelectedSyncTest(unittest.TestCase):
                     sync.current_preview({},restarted)
                 restarted.save()
             request.assert_called_once()
+
+    def test_wrapped_denial_stops_real_urllib_and_cannot_reuse_a_previous_reader(self):
+        with patch.object(sync, 'HTTP_STATE', self.out/'cache.json'), patch(
+                'http.client.HTTPSConnection.request', side_effect=PermissionError('unknown')) as request:
+            fetch = sync.Fetch(self.now)
+            fetch.cache.entries['/items/a'] = dict(payload={'previous': True}, verified=fetch.cache.now-120)
+            with self.assertRaises(PermissionError):
+                sync.probe(fetch, '/items/a', lambda raw: raw, required=False)
+            self.assertNotIn('payload', fetch.cache.entries['/items/a'])
+            with self.assertRaises(PermissionError):
+                sync.probe(fetch, '/items/b', None, required=False)
+            fetch.save()
+            with self.assertRaises(PermissionError):
+                sync.Fetch(self.now+timedelta(days=1)).check()
+            request.assert_called_once()
+
+    def test_wrapped_permission_denial_is_not_a_transient_timeout(self):
+        for error in (URLError(PermissionError('stop')), URLError(URLError(PermissionError('stop')))):
+            with self.assertRaises(PermissionError):
+                sync.probe(Mock(side_effect=error), '/items/a', None, required=False)
+        self.assertIsNone(sync.probe(Mock(side_effect=URLError(TimeoutError())), '/items/a', None, required=False))
 
     def test_reopen_preview_without_loading_blocked_copies_or_refreshing_time(self):
         self.responses['/items/a'] = self.item

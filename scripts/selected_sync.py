@@ -9,7 +9,7 @@ from http.client import IncompleteRead
 import json
 import re
 from urllib.parse import quote
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from time import sleep
 
 from aihot_feed import homepage_marks, published_detail
@@ -87,6 +87,17 @@ def current_preview(snapshot, fetch):
                 diagnostics=dict(diagnostics,readers=readers))
 
 
+def check_url_denial(error):
+    """urllib wraps an OSError raised by the connection in URLError.reason."""
+    reason = error
+    seen = set()
+    while isinstance(reason, URLError) and not isinstance(reason, HTTPError) and id(reason) not in seen:
+        seen.add(id(reason))
+        reason = reason.reason
+    if isinstance(reason, PermissionError):
+        raise PermissionError('AIHOT 连接被拒，范围待核') from error
+
+
 def probe(fetch, route, decode, *, required=True):
     """Isolate a known detail hold. Listing, site and unscoped stops still propagate."""
     if not required and detail_blocked(fetch,route):
@@ -104,6 +115,8 @@ def probe(fetch, route, decode, *, required=True):
             raise PermissionError('AIHOT 暂停访问') from exc
         if exc.code in (404,410):
             return None if required else {}  # No fallback to a withdrawn detail.
+    except URLError as exc:
+        check_url_denial(exc)
     except BAD_DATA + (OSError, EOFError, IncompleteRead):
         pass
     return None
@@ -547,7 +560,8 @@ class Fetch:
         # The cache records a transport-level PermissionError and returns None.
         # Unlike a confirmed per-page HTTP denial, its scope is unknown.
         return self.cache.state.get('unscopedDenial') or any(
-            row.get('error')=='PermissionError' for row in self.cache.network_log)
+            row.get('error') in ('PermissionError', 'URLError: PermissionError')
+            for row in self.cache.network_log)
 
     def check(self):
         if self.unscoped_denial():
@@ -565,6 +579,10 @@ class Fetch:
             if retry or exc.code == 406:
                 self.cache.state['pauseUntil'] = max(self.cache.state.get('pauseUntil',0),
                                                      self.cache.now+self.cache._retry_age(retry or ''))
+            raise
+        except URLError as exc:
+            # Normalize before the cache can retry or reuse a previous response.
+            check_url_denial(exc)
             raise
 
     def revoked(self, route):
