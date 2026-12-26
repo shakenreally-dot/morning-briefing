@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time, timedelta
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -460,7 +461,7 @@ def original_item(item, *, fetcher=None):
         return dict(item, source=doc['source'], title=doc['title'], role='报道',
                     section_name='新华网'+item['topic'], weight=3, published=doc['published'],
                     exact_time=doc['exact_time'], snippet=visible_text(doc['blocks'])[:2400])
-    except (OSError, ValueError, KeyError, TypeError, OverflowError) as exc:
+    except (OSError, EOFError, HTTPException, ValueError, KeyError, TypeError, OverflowError) as exc:
         return dict(item,_missingOriginal=reason_code(exc))
 
 
@@ -514,7 +515,7 @@ def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, rep
             if focus is not None:
                 return fetch_source(spec, start, end, only_urls=wanted)
             return fetch_source(spec, start, end)
-        except (OSError, ValueError, KeyError, TypeError, RuntimeError, OverflowError) as error:
+        except (OSError, EOFError, HTTPException, ValueError, KeyError, TypeError, RuntimeError, OverflowError) as error:
             return [], dict(status='采集失败', reason=reason_code(error))
 
     # Finish each independent desk before touching the next one. A later interrupted

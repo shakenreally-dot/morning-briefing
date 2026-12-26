@@ -16,6 +16,7 @@ from newsroom_edition import merge_readers, prepare
 from newsroom_handoff import intraday_holds
 from newsroom_network import add_process_holds, check_destination
 from desk_reads import ArticleReads
+from finance_limits import FinanceReads
 from workbench_features import BEIJING, DATA, atomic_json, moment, read_json
 
 
@@ -40,6 +41,7 @@ def current(data, day, work=WORK):
 def template(day, *, data=DATA, work=WORK):
     add_process_holds(intraday_holds(work/day, today=datetime.now(BEIJING).date().isoformat()))
     reads = ArticleReads()
+    finance = FinanceReads(work/day)
     sheet,_,active = current(data,day,work)
     folder = work/day/'updates'
     inputs = {}
@@ -60,7 +62,8 @@ def template(day, *, data=DATA, work=WORK):
         check_destination(url)
         doc = candidate(dict(title=story['title'], source=ref['label'], published=story['published'],
                              exact_time=True,url=url,topic=story['topic'],region=story['region'],
-                             _publisherOnly=bool(story.get('financeSourceDigest'))), read=reads.read)
+                             _publisherOnly=bool(story.get('financeSourceDigest'))),
+                        read=finance.read if story.get('financeSourceDigest') else reads.read)
         if story.get('financeSourceDigest') and (story['financeSourceDigest'] != digest(doc['blocks'])
                                                 or when != moment(doc.get('published'))):
             raise ValueError(f'{sid} 自采原文或首发时刻已变化，须重新双审')

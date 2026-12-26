@@ -161,11 +161,19 @@ class Inventory:
                 if held_source(row['url']) or held_source(self.specs[row['_deskChannel']]['url']):
                     results[uid] = 'held'
                     continue
-                attempts[uid] = dict(status='in_progress',started=datetime.now(BEIJING).isoformat())
-                seal(self.progress,progress)
+                def start():
+                    if self.at.date()!=datetime.now(BEIJING).date() or held_source(self.specs[row['_deskChannel']]['url']):
+                        raise PermissionError('等待来源期间访问范围已变，请重新核对')
+                    attempts[uid] = dict(status='in_progress',started=datetime.now(BEIJING).isoformat())
+                    seal(self.progress,progress)
                 with exact_sources([row['url']],follow_redirects=False):
                     check_destination(row['url'])
-                    item = read(row.copy(),fetcher=access.fetch_once)
+                    item = read(row.copy(),fetcher=lambda url:access.fetch_once(url,before=start))
+                if uid not in attempts:
+                    if held_source(row['url']) or held_source(self.specs[row['_deskChannel']]['url']):
+                        results[uid] = 'held'
+                        continue
+                    raise ValueError('取件未启动，请核实来源、目录和班次')
                 record = attempts[uid]
                 if item.get('_missingOriginal'):
                     record['status'] = item['_missingOriginal']

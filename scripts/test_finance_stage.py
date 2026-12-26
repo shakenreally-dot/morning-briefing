@@ -1,8 +1,11 @@
 """Real desk entry points and publisher parsers, using only synthetic offline sources."""
 from datetime import datetime, timedelta
 from email.utils import format_datetime
+from http.client import IncompleteRead
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
@@ -159,6 +162,25 @@ class FinanceHandoff(TestCase):
         self.assertEqual(result['financeGaps'],['xinhua-fortune'])
         self.assertFalse(result['events'])
 
+    def test_truncated_reply_records_the_gap_but_does_not_abort_other_approved_items(self):
+        ids = self.discover()
+        def interrupted(url):
+            if url==self.urls[0]:
+                raise IncompleteRead(b'private fragment',501)
+            if url==self.urls[1]:
+                raise EOFError
+            return self.fetch(url)
+        self.read.side_effect = interrupted
+        outcome = json.loads(self.scan(followup=[ids[0],ids[1],ids[5]]))
+        self.assertEqual(outcome['results'],{ids[0]:'IncompleteRead',ids[1]:'EOFError',ids[5]:'verified'})
+        self.assertEqual(self.read.call_count,4)
+        self.assertNotIn(b'private fragment',self.originals.read_bytes())
+        self.scan(followup='finish')
+        packet = intraday_packet.load(self.export)
+        self.assertEqual([c['url'] for c in packet['candidates']],[self.urls[5]])
+        self.assertEqual(packet['coverage']['originals']['xinhua-fortune'],
+                         {'IncompleteRead':1,'EOFError':1,'not_attempted':12})
+
     def test_rate_limit_precedes_next_get_and_survives_reentry_and_reverification(self):
         ids = self.discover()
         hosts = network.HELD_HOSTS
@@ -208,6 +230,45 @@ class FinanceHandoff(TestCase):
                           cloud_votes={self.urls[0]:dict(first=vote,second=vote)})
         self.assertFalse((self.root/'public').exists())
         self.assertEqual(self.read.call_count,2)
+
+    def test_running_reader_sees_late_pause_from_another_process_before_any_new_request(self):
+        access = limits.FinanceReads(self.export.parent)
+        writer = """
+import sys
+from pathlib import Path
+from urllib.error import HTTPError
+sys.path.insert(0,sys.argv[1])
+from finance_limits import FinanceReads
+url = sys.argv[3]
+def limited():
+    raise HTTPError(url,429,'limit',{},None)
+try:
+    FinanceReads(Path(sys.argv[2])).listing(url,limited)
+except HTTPError:
+    pass
+"""
+        subprocess.run([sys.executable,'-B','-c',writer,str(Path(stage.__file__).parent),str(self.export.parent),
+                        self.urls[0]],timeout=20,check=True)
+        self.assertFalse(network.held_source(self.urls[0]))
+        with self.assertRaises(PermissionError):
+            access.fetch_once(self.urls[1])
+        self.read.assert_not_called()
+        self.assertEqual(access.listing('https://other.example/independent',lambda:1),1)
+
+    def test_no_deadline_429_needs_evidence_even_after_midnight(self):
+        today = self.root/'2026-12-26'
+        tomorrow = self.root/'2026-12-27'
+        self.clock.now.return_value = self.at.replace(hour=23,minute=59)
+        hosts = network.HELD_HOSTS
+        with patch.object(network,'HELD_HOSTS',hosts):
+            access = limits.FinanceReads(today)
+            self.read.side_effect = HTTPError(self.urls[0],429,'limited',{},None)
+            with self.assertRaises(HTTPError):
+                access.fetch_once(self.urls[0])
+        self.clock.now.return_value += timedelta(minutes=2)
+        with self.assertRaises(PermissionError):
+            limits.FinanceReads(tomorrow).fetch_once(self.urls[1])
+        self.assertEqual(self.read.call_count,1)
 
     def test_rate_limit_on_list_stops_other_list_and_carries_across_midnight(self):
         with patch.object(network,'HELD_HOSTS',network.HELD_HOSTS):
