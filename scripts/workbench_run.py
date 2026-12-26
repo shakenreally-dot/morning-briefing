@@ -12,7 +12,7 @@ import sys
 from urllib.parse import urlsplit
 
 from newsroom_handoff import day_holds
-from morning_store import collecting, morning_work, require_fresh_morning
+from morning_store import claim_private, collecting, morning_work, private_json, require_fresh_morning
 from newsroom_network import AIHOT_GUIDE, CLOUD_HOLDS, held_source, matching_domain
 from workbench_features import BEIJING, ROOT, atomic_json, moment
 
@@ -80,19 +80,77 @@ def request_scope(cmd, folder, now):
         urls = [url for url in urls if not matching_domain(urlsplit(url).hostname, limits)]
         purpose = '中美财经公开列表及当班原文核对'
     elif task == 'selected_sync.py':
-        from selected_sync import Fetch
+        from selected_sync import Fetch, check_new_batch
+        check_new_batch('--listings-only' in cmd)
         Fetch(now).check()
         urls = ['https://aihot.news/', 'https://aihot.news/hot']
         follow = '仅同站获准的专题和条目，不访问外站原文'
         follow += '，禁止翻页' if '--first-page' in cmd else '，按许可核对后续页'
         purpose = '核对 AIHOT 精选、完整热榜和详情'
+        if '--listings-only' in cmd:
+            purpose = '仅核 AIHOT 首页与独立榜页'
+            follow = '不翻页、不请求详情。取得卡片后另核每个详情地址并单独申请'
     else:
         raise ValueError('未知采集任务')
-    hosts = sorted({urlsplit(url).hostname for url in urls if not held_source(url)})
+    entries = {url for url in urls if not held_source(url)}
+    hosts = sorted({urlsplit(url).hostname for url in entries})
     if not hosts or not all(hosts):
         raise ValueError('没有可列出的入口')
     return dict(script=task, purpose=purpose, method='GET', requestBody=None,
-                listingHosts=hosts, followUp=follow)
+                listingHosts=hosts, listingCount=len(entries), followUp=follow)
+
+
+def collection_evidence(folder, slot, group, script, at, now):
+    """Read a private child receipt. This cannot attest to approval, content or publication."""
+    suffix = f'-{group}' if group else ''
+    path = folder/f'collect-{slot}{suffix}.json'
+    try:
+        if folder.is_symlink() or path.is_symlink():
+            return 'unverified'
+        if not path.exists():
+            return 'missing'
+        record = private_json(path)
+        start, end = moment(record['started']), moment(record['ended'])
+        if (record['slot'] != slot or record.get('group') != group or record['replay'] is not False
+                or 'previewOnly' in record or moment(record['cutoff']) != at
+                or not start or not end or not at <= start <= end <= now):
+            return 'unverified'
+        result, = record['collection']
+        if result['script'] != script or type(result['exit']) is not int:
+            return 'unverified'
+        if result.get('status') == 'held' and result['exit'] == 2:
+            return 'held'
+        if result['exit'] != 0:
+            return 'error'
+        if (result.get('listingsOnly') is True and set(result) == {'script','exit','listingsOnly'}
+                and script=='selected_sync.py'):
+            return 'listings_only'
+        if set(result) != {'script', 'exit'}:
+            return 'unverified'
+        return 'exit_zero'
+    except (OSError, KeyError, TypeError, ValueError, AttributeError, OverflowError, RecursionError):
+        return 'unverified'
+
+
+def check_receipts(slot, at, now):
+    """No network, no writes. A combined or replay result cannot stand in for either group."""
+    folder = ROOT/'logs/newsroom'/str(at.date())
+    if slot in ('1500', '2100'):
+        evidence = {group: collection_evidence(folder, slot, group, script, at, now)
+                    for group, script in INCREMENT_GROUPS.items()}
+    else:
+        script = 'cloud_desk.py' if slot == 'daily' else 'selected_sync.py'
+        try:
+            if slot == 'daily':
+                work = morning_work(folder.name, folder.parent)
+                folder = work/folder.name
+            evidence = {slot: collection_evidence(folder, slot, None, script, at, now)}
+        except (OSError, ValueError, TypeError, AttributeError, KeyError):
+            evidence = {slot: 'unverified'}
+    print(json.dumps(dict(slot=slot, cutoff=at.isoformat(), collectionEvidence=evidence,
+                          note='只核当班进程回执。缺项先查在途、审批与原件，不能据此重跑。退出 0 仍须验原件、覆盖和上线。'),
+                     ensure_ascii=False))
+    return 0 if all(value == 'exit_zero' for value in evidence.values()) else 2
 
 
 def verified_pointer(item, day, now):
@@ -244,8 +302,22 @@ def main():
     parser.add_argument('--input', type=Path)
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--plan', action='store_true')
+    parser.add_argument('--check-receipts', action='store_true', help='离线核当班采集回执，午晚班同时核两组')
+    parser.add_argument('--listings-only', action='store_true', help='仅核精选首页和独立榜页，保留详情申请清单')
     args = parser.parse_args()
     now = datetime.now(BEIJING)
+    if args.check_receipts:
+        if (args.slot not in ('daily','selected','1500','2100') or args.group or args.replay
+                or args.first_page or args.plan or args.input or args.apply or args.listings_only):
+            parser.error('回执核对只接受 daily、selected、1500 或 2100，不带其他选项')
+        try:
+            at, _ = plan(args.slot, now)
+        except ValueError as exc:
+            parser.error(str(exc))
+        return check_receipts(args.slot, at, now)
+    if args.listings_only and (args.replay or not (
+            args.slot=='selected' or (args.slot in ('1500','2100') and args.group=='selected'))):
+        parser.error('仅限实时精选单组采榜页，不能与回放并用')
     if args.group in MARKET_GROUPS and args.slot != 'market':
         parser.error('closes 和 brokers 仅用于 market')
     if args.group in INCREMENT_GROUPS and (args.slot not in ('1500','2100') or args.replay):
@@ -266,6 +338,8 @@ def main():
         cmds = [(MARKET_GROUPS[args.group], 'collect')]
     elif args.group in INCREMENT_GROUPS:
         cmds = [cmd for cmd in cmds if cmd[0] == INCREMENT_GROUPS[args.group]]
+    if args.listings_only:
+        cmds = [(cmd[0],'--listings-only') for cmd in cmds]
     skipped = []
     folder = ROOT/'logs/newsroom'/str(at.date())
     reason = None
@@ -284,7 +358,9 @@ def main():
     if args.group in INCREMENT_GROUPS:
         report['group'] = args.group
     if args.plan and args.slot != 'market':
-        report.update(previewOnly=True, requests=[], commands=[])
+        report.update(previewOnly=True, requests=[], commands=[], approvalSubmittedByPlan=False,
+                      note='预检不提交审批、不取件。核准限制范围和在途后，未申报的适用分项按本班独立申报。'
+                           '网址相同不能单独证明跨班停采。保留有效限制，范围不明先核实，被拒操作不重试。')
         for cmd in cmds:
             try:
                 report['requests'].append(request_scope(cmd,folder,now))
@@ -312,27 +388,62 @@ def main():
     return collect_slot(args,folder,at,cmds,groups,skipped,now)
 
 
-def collect_slot(args,folder,at,cmds,groups,skipped,now):
+def collect_slot(args,folder,at,cmds,groups,skipped,now,*,combined=None):
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
-    if args.slot == 'market':
+    increment = args.slot in ('1500','2100') and not args.replay
+    if increment:
+        # Older releases could leave only the shared receipt or finance export.
+        prior = [folder/f'collect-{args.slot}.json']
+        if args.group != 'selected':
+            prior.extend(folder/f'finance-{args.slot}{ext}' for ext in
+                         ('.json','.brief.txt','.listings.json','.originals.json'))
+        if not args.group:
+            prior.extend(folder/f'collect-{args.slot}-{g}.json' for g in INCREMENT_GROUPS)
+        if any(p.exists() or p.is_symlink() for p in prior):
+            print('已有本班取件记录或导出，请在原目录核对进度，未重开')
+            return 2
+    suffix = '-replay' if args.replay else ''
+    if args.group in INCREMENT_GROUPS:
+        suffix = '-'+args.group
+    receipt = folder/('collect-'+args.slot+suffix+'.json')
+    if args.slot=='selected' or args.group in INCREMENT_GROUPS:
+        try:
+            claim_private(receipt,slot=args.slot,group=args.group,started=now.isoformat(),
+                          cutoff=at.isoformat(),listingsOnly=args.listings_only)
+        except (OSError,ValueError):
+            print('本班已有取件记录或不能安全认领，先核实原目录和在途状态')
+            return 2
+    if increment and not args.group:
+        # Both entry points must claim and seal the same per-group receipt.
+        # Claim only as each child starts, so a crash leaves its peer available.
+        results = []
+        for count,(group,script) in enumerate(INCREMENT_GROUPS.items(),start=1):
+            sub = argparse.Namespace(**{**vars(args),'group':group})
+            collect_slot(sub,folder,at,[c for c in cmds if c[0]==script],groups,
+                         [r for r in skipped if r['script']==script],datetime.now(BEIJING),combined=results)
+            if len(results)!=count:
+                return 2
+    elif args.slot == 'market':
         if args.group:
             return 2 if collection_failed(market_job(args.group, at, folder)) else 0
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(lambda group: market_job(group, at, folder), groups))
     else:
         results = skipped + [execute(cmd,at.date()) for cmd in cmds]
+        if args.listings_only:
+            for result in results[len(skipped):]:
+                result['listingsOnly'] = True
     record = dict(slot=args.slot,cutoff=at.isoformat(),started=now.isoformat(),
                   ended=datetime.now(BEIJING).isoformat(),replay=args.replay,collection=results)
     if args.slot != 'market' and not args.replay:
         record['aihotGuide'] = AIHOT_GUIDE
         if any(r['exit'] and r['script'] in ('selected_sync.py','cloud_desk.py') for r in results):
             print(f'AIHOT 异常先查 {AIHOT_GUIDE}，遵守当前停采和限流，继续独立栏目。')
-    suffix = '-replay' if args.replay else ''
     if args.group in INCREMENT_GROUPS:
         record['group'] = args.group
-        suffix = '-'+args.group
-    receipt = folder/('collect-'+args.slot+suffix+'.json')
     atomic_json(receipt,record,mode=0o600)
+    if combined is not None:
+        combined.extend(results)
     print(json.dumps(record,ensure_ascii=False))
     return 2 if any(collection_failed(result) for result in results) else 0
 

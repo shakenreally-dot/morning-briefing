@@ -76,6 +76,171 @@ class ScheduledWork(TestCase):
             connect.assert_not_called()
             return status, json.loads(output.call_args.args[0])
 
+    def evidence(self, slot, expected):
+        before = {p:p.read_bytes() if p.is_file() else None for p in self.root.rglob('*')}
+        with patch.object(run, 'ROOT', self.root), patch('sys.argv', ['workbench_run.py', slot, '--check-receipts']), \
+                patch.object(run, 'datetime', wraps=datetime) as clock, patch('builtins.print') as output, \
+                patch('subprocess.run') as launch, patch('socket.create_connection') as connect:
+            clock.now.return_value = self.now
+            status = run.main()
+            launch.assert_not_called()
+            connect.assert_not_called()
+        self.assertEqual(before,{p:p.read_bytes() if p.is_file() else None for p in self.root.rglob('*')})
+        data = json.loads(output.call_args.args[0])
+        self.assertEqual(data['slot'], slot)
+        self.assertEqual(data['collectionEvidence'], expected)
+        self.assertEqual(status,0 if set(expected.values()) == {'exit_zero'} else 2)
+        self.assertNotIn('private note', str(data))
+        self.assertNotIn(str(self.root), str(data))
+
+    def test_combined_launch_seals_each_group_once_and_never_replays_them(self):
+        self.now = self.now.replace(hour=21)
+        for slot in ('1500','2100'):
+            status, report = self.preview(slot, '--group','selected','--first-page')
+            self.assertEqual(status, 0)
+            self.assertIs(report['approvalSubmittedByPlan'], False)
+            self.assertEqual(report['requests'][0]['listingCount'], 2)
+            self.evidence(slot, dict(selected='missing', finance='missing'))
+            with patch('subprocess.run', return_value=Mock(returncode=0)) as child:
+                self.assertEqual(self.invoke(slot), 0)
+                self.assertEqual(self.invoke(slot), 2)
+                self.assertEqual(self.invoke(slot, '--group', 'finance'), 2)
+                self.assertEqual(self.invoke(slot, '--group', 'selected','--first-page'), 2)
+                self.assertEqual(child.call_count,2)
+                self.evidence(slot, dict(selected='exit_zero', finance='exit_zero'))
+
+    def test_group_or_old_export_blocks_combined_relaunch_and_preserves_peer(self):
+        self.now = self.now.replace(hour=21)
+        for slot in ('1500','2100'):
+            export = self.folder/f'finance-{slot}.json'
+            with patch('subprocess.run',return_value=Mock(returncode=0)) as child:
+                self.assertEqual(self.invoke(slot,'--group','finance'),0)
+                ledger = self.folder/f'collect-{slot}-finance.json'
+                before = ledger.read_bytes()
+                self.assertEqual(self.invoke(slot),2)
+                run.atomic_json(export,{'original':True})
+                self.assertEqual(self.invoke(slot),2)
+                child.assert_called_once()
+                self.assertEqual(ledger.read_bytes(),before)
+                self.assertEqual(self.invoke(slot,'--group','selected'),0)
+                self.assertEqual(child.call_count,2)
+                self.assertTrue(run.private_json(export)['original'])
+
+    def test_interrupted_combined_collection_only_claims_the_started_group(self):
+        self.now = self.now.replace(hour=21)
+        with patch.object(run,'execute',side_effect=KeyboardInterrupt) as child:
+            with self.assertRaises(KeyboardInterrupt):
+                self.invoke('2100')
+            self.assertEqual(self.invoke('2100'),2)
+            self.assertEqual(self.invoke('2100','--group','selected'),2)
+            child.assert_called_once()
+        self.evidence('2100',dict(selected='unverified',finance='missing'))
+        with patch('subprocess.run',return_value=Mock(returncode=0)) as child:
+            self.assertEqual(self.invoke('2100','--group','finance'),0)
+            child.assert_called_once()
+        self.evidence('2100',dict(selected='unverified',finance='exit_zero'))
+
+    def test_legacy_receipt_and_orphan_export_do_not_authorize_a_new_launch(self):
+        self.now = self.now.replace(hour=21)
+        run.atomic_json(self.folder/'collect-1500.json',{'collection':[{'script':'intraday.py','exit':0}]})
+        run.atomic_json(self.folder/'finance-2100.json',{'original':True})
+        with patch.object(run,'execute') as child:
+            for slot in ('1500','2100'):
+                self.evidence(slot,dict(selected='missing',finance='missing'))
+                self.assertEqual(self.invoke(slot),2)
+                self.assertEqual(self.invoke(slot,'--group','finance'),2)
+            child.assert_not_called()
+
+    def test_split_selected_approval_covers_only_home_and_chart(self):
+        self.now = self.now.replace(hour=21)
+        for slot, extra in [('selected',[]),('1500',['--group','selected']),('2100',['--group','selected'])]:
+            args = [slot,*extra,'--listings-only']
+            status, report = self.preview(*args)
+            self.assertEqual(status,0)
+            self.assertEqual(report['commands'],[['selected_sync.py','--listings-only']])
+            scope, = report['requests']
+            self.assertEqual(scope['listingCount'],2)
+            self.assertIn('不请求详情',scope['followUp'])
+            self.assertEqual(self.preview(*args,'--first-page')[1]['commands'],report['commands'])
+            with patch('subprocess.run',return_value=Mock(returncode=0)):
+                self.assertEqual(self.invoke(*args),0)
+            self.evidence(slot,{'selected':'listings_only',**({} if slot=='selected' else {'finance':'missing'})})
+        with patch('sys.stderr'),patch.object(run,'execute') as child:
+            for invalid in [('daily',),('1500',),('2100','--group','finance'),('market',),
+                            ('2100','--group','selected','--replay'),('selected','--check-receipts')]:
+                with self.assertRaises(SystemExit):
+                    self.invoke(*invalid,'--listings-only')
+            child.assert_not_called()
+
+    def test_claim_precedes_worker_and_never_overwrites_a_running_or_finished_receipt(self):
+        self.now = self.now.replace(hour=21)
+        for slot in ('1500','2100'):
+            args = [slot,'--group','selected']
+            path = self.folder/f'collect-{slot}-selected.json'
+            def launch(*_):
+                self.assertEqual(run.private_json(path)['status'],'in_progress')
+                if slot=='1500':
+                    raise KeyboardInterrupt
+                return dict(script='selected_sync.py',exit=0)
+            with patch.object(run,'execute',side_effect=launch) as child:
+                if slot=='1500':
+                    with self.assertRaises(KeyboardInterrupt):
+                        self.invoke(*args,'--listings-only')
+                else:
+                    self.assertEqual(self.invoke(*args,'--listings-only'),0)
+                before = path.read_bytes()
+                self.assertEqual(self.invoke(*args,'--listings-only'),2)
+                self.assertEqual(self.invoke(*args),2)
+                child.assert_called_once()
+                self.assertEqual(before,path.read_bytes())
+            self.evidence(slot,dict(selected='unverified' if slot=='1500' else 'listings_only',finance='missing'))
+
+    def test_receipt_inspection_rejects_wrong_or_ambiguous_evidence(self):
+        self.now = self.now.replace(hour=21)
+        path = self.folder/'collect-2100-finance.json'
+        with patch('subprocess.run', return_value=Mock(returncode=0)):
+            self.assertEqual(self.invoke('2100','--group','finance'), 0)
+        data = json.loads(path.read_bytes())
+        result, = data['collection']
+        for change in (dict(slot='1500'),dict(group='selected'),dict(replay=True),dict(previewOnly=False),
+                       dict(cutoff='2026-12-22T21:00:00+08:00'),dict(started='2026-12-23T20:59:59+08:00'),
+                       dict(ended='2026-12-23T22:59:59+08:00'),dict(ended=None),dict(collection=None),
+                       dict(collection=[dict(result,script='selected_sync.py')]),dict(collection=[result,result]),
+                       dict(collection=[dict(result,exit=False)]),dict(collection=[dict(result,error='private note')]),
+                       dict(collection=[dict(result,listingsOnly=True)])):
+            run.atomic_json(path,{**data, **change})
+            self.evidence('2100',dict(selected='missing',finance='unverified'))
+        for state,actual in [('held', dict(result,exit=2,status='held',reason='private note')),
+                             ('error',dict(result,exit=2,error='private note'))]:
+            run.atomic_json(path,dict(data, collection=[actual]))
+            self.evidence('2100',dict(selected='missing',finance=state))
+        path.write_text('{')
+        self.evidence('2100',dict(selected='missing',finance='unverified'))
+        other = path.with_suffix('.other')
+        run.atomic_json(other,data)
+        path.unlink()
+        path.symlink_to(other)
+        self.evidence('2100',dict(selected='missing',finance='unverified'))
+
+    def test_single_desk_evidence_uses_bound_morning_store(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        with patch.dict(os.environ, NEWSROOM_MORNING_STORE=str(store)), \
+                patch('subprocess.run', return_value=Mock(returncode=0)):
+            for slot in ('selected','daily'):
+                self.evidence(slot, {slot:'missing'})
+                self.assertEqual(self.invoke(slot),0)
+                self.evidence(slot, {slot:'exit_zero'})
+            self.assertTrue((store/self.folder.name/'collect-daily.json').exists())
+            os.environ.pop('NEWSROOM_MORNING_STORE')
+            self.evidence('daily',dict(daily='unverified'))
+        with patch('sys.stderr'), patch.object(run,'execute') as launch:
+            for args in [('market',), ('candidates',),('1500',),('daily','--plan'),('selected','--apply'),
+                         ('selected','--first-page'),('1500','--group','finance'),('2100','--replay')]:
+                with self.assertRaises(SystemExit):
+                    self.invoke(*args,'--check-receipts')
+            launch.assert_not_called()
+
     def test_daily_preview_checks_private_holds_without_writing_or_disclosing_them(self):
         store = self.root/'private'
         store.mkdir(mode=0o700)
@@ -420,7 +585,7 @@ class ScheduledWork(TestCase):
     def test_increment_approvals_never_start_or_overwrite_the_other_section(self):
         self.now = self.now.replace(hour=21)
         for slot in ('1500', '2100'):
-            receipt = self.folder/f'collect-{slot}.json'
+            receipt = self.folder/f'collect-{slot}-replay.json'
             run.atomic_json(receipt, {'kept': True})
             for group in ('selected', 'finance'):
                 argv = [slot, '--group', group]

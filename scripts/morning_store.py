@@ -15,6 +15,18 @@ from newsroom_network import add_link_holds, add_process_holds, checked_holds
 from workbench_features import BEIJING, ROOT, atomic_json, moment
 
 
+def claim_private(path, **meta):
+    """Leave an exclusive, durable claim even if the worker dies before its first result."""
+    if path.parent.is_symlink():
+        raise ValueError('取件目录不能使用链接')
+    path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+    fd = os.open(path,os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,0o600)
+    with os.fdopen(fd,'w',encoding='utf-8') as marker:
+        json.dump(dict(meta,status='in_progress'),marker)
+        marker.flush()
+        os.fsync(marker.fileno())
+
+
 def private_json(path):
     if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
         raise ValueError('交接材料须为独立文件')

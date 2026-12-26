@@ -1,12 +1,16 @@
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
+from threading import Barrier
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import json
 import unittest
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError, URLError
 
 import newsroom_network as network
 import selected_sync as sync
+import selected_stage as stage
 
 
 class SelectedSyncTest(unittest.TestCase):
@@ -127,6 +131,7 @@ class SelectedSyncTest(unittest.TestCase):
         packet = {'diagnostics': {'hot': {'status':'retained'},'timeline': {'status':'retained'}}}
         with patch('sys.argv',['selected_sync.py']), patch.object(sync,'activate_holds'), \
                 patch.object(sync,'Fetch'), patch.object(sync,'atomic_json'), \
+                patch.object(sync,'protect_readers',return_value=packet), \
                 patch.object(sync,'collect',return_value=packet), \
                 patch.object(sync,'publish',return_value={'changed':False}), patch('builtins.print') as out:
             with self.assertRaises(SystemExit) as status:
@@ -181,6 +186,312 @@ class SelectedSyncTest(unittest.TestCase):
         path.write_bytes(path.read_bytes().replace(b'First.',b'Wrong.'))
         packet = sync.collect(self.fetch,self.now,self.out)
         self.assertFalse(packet['manifest']['events'][0]['hasReaderFile'])
+
+    def test_changed_older_card_preserves_whole_tail_and_allows_pending_new_card(self):
+        self.responses['/items/b'] = self.item.replace(b'/items/a',b'/items/b')
+        previous = self.saved()
+        path = self.out/'items/b.json'
+        raw = path.read_bytes()
+        self.responses['/items/b'] = None
+        self.home['cards'].insert(0,self.card('new',0))
+        self.responses[self.cursor]['cards'][0]['item']['summary']='新推荐'
+        packet = sync.collect(self.fetch,self.now,self.out)
+        self.assertEqual(packet['diagnostics']['readers']['conflicts'],['aihot-item-b'])
+        with self.assertRaisesRegex(ValueError,'撤下依据'):
+            sync.publish(packet,self.out,self.now,apply=True)
+        self.assertEqual(path.read_bytes(),raw)
+        resolved = sync.protect_readers(packet,self.out,self.fetch)
+        data = resolved['manifest']
+        self.assertEqual([r['id'] for r in data['events']],['aihot-item-new','aihot-item-a','aihot-item-b'])
+        self.assertFalse(data['events'][0]['hasReaderFile'])
+        self.assertEqual(data['events'][-1],dict(previous['events'][-1],feedOrder=2))
+        self.assertEqual(data['timelineVerifiedCount'],2)
+        self.assertFalse(data['timelineComplete'])
+        info = resolved['diagnostics']['readers']
+        self.assertEqual((info['removed'],info['preserved']),([],['aihot-item-b']))
+        self.assertEqual(resolved['diagnostics']['timeline']['addedCount'],1)
+        self.assertTrue(sync.publish(resolved,self.out,self.now,apply=True)['applied'])
+        self.assertEqual(path.read_bytes(),raw)
+
+    def test_absent_seam_or_reordered_tail_keeps_original_timeline_and_new_chart(self):
+        self.responses['/items/a'] = self.item
+        old = self.saved()
+        self.responses['/items/a'] = {}
+        self.home['cards'][0]['item']['reason']='改写'
+        self.home['cards'].insert(0,self.card('different',0))
+        self.responses['/hot'][0]['heat'] += 1
+        packet = sync.collect(self.fetch,self.now,self.out)
+        self.assertNotIn('aihot-item-a',packet['diagnostics']['readers']['blocked'])
+        resolved = sync.protect_readers(packet,self.out,self.fetch)
+        for field in ('events','timelineCheckedAt','timelineVerifiedCount','timelineComplete'):
+            self.assertEqual(resolved['manifest'][field],old[field])
+        self.assertNotEqual(resolved['manifest']['hotEvents'],old['hotEvents'])
+        self.assertNotIn('observedAt',resolved['diagnostics']['timeline'])
+        self.assertTrue(sync.publish(resolved,self.out,self.now,apply=True)['applied'])
+        cutoff = self.now-timedelta(days=7)
+        prior = old['events']
+        for suffix in ([dict(prior[1],timelineAt=prior[0]['timelineAt'])],
+                       [prior[1],dict(prior[1],id='extra')]):
+            self.assertFalse(sync.timeline_prefix([prior[0],*suffix],prior,2,{'aihot-item-b'},cutoff))
+
+    def test_chart_conflict_preserves_full_chart_and_still_withdraws_a_held_reader(self):
+        for i in ('s1','s2'):
+            self.responses['/story/'+i] = dict(storyDetail=dict(publicId=i,title=i,digest='正文'))
+        old = self.saved()
+        self.responses['/hot'][0].update(title='改题',heat=400)
+        self.responses['/story/s1'] = None
+        self.home['cards'].insert(0,self.card('new',0))
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([sync.AIHOT+'/story/s2'])
+            result = sync.protect_readers(sync.collect(self.fetch,self.now,self.out),self.out,self.fetch)
+            data = result['manifest']
+            self.assertEqual(data['hotEvents'][0],old['hotEvents'][0])
+            self.assertEqual(data['hotEvents'][2:],old['hotEvents'][2:])
+            self.assertEqual(data['hotCheckedAt'],old['hotCheckedAt'])
+            self.assertEqual(data['events'][0]['id'],'aihot-item-new')
+            self.assertFalse(data['hotEvents'][1]['hasReaderFile'])
+            self.assertNotIn('aihot-s2',result['details'])
+            self.assertTrue(sync.publish(result,self.out,self.now,apply=True)['applied'])
+            self.assertTrue((self.out/'story/s1.json').exists())
+            self.assertFalse((self.out/'story/s2.json').exists())
+
+    def stage(self):
+        self.enterContext(patch.object(sync,'HTTP_STATE',self.out/'cache.json'))
+        self.enterContext(patch.object(stage,'LISTINGS',self.out/'private/selected-listings.json'))
+        get = Mock(side_effect=self.fetch)
+        snapshot = sync.collect(get,self.now,self.out,listings_only=True)
+        self.assertEqual([r.args[0] for r in get.call_args_list],['/','/hot'])
+        self.assertNotIn('aihot-item-b',snapshot['requests'])
+        with self.assertRaisesRegex(ValueError,'直接应用'):
+            sync.publish(snapshot,self.out,self.now,apply=True)
+        return snapshot,dict(attempts={}),sync.Fetch(self.now+timedelta(seconds=10))
+
+    def test_staged_read_uses_one_original_no_repeat_and_offline_exact_review(self):
+        snap, progress, fetch = self.stage()
+        uid = 'aihot-item-a'
+        now = self.now+timedelta(minutes=1)
+        with patch.object(sync,'open_news') as request:
+            response = request.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = self.item
+            states = []
+            stage.take(snap,progress,[uid],fetch,self.out,
+                       lambda p:states.append(p['attempts'][uid]['status']),lambda:now)
+            self.assertEqual(states,['in_progress','review'])
+            version = progress['attempts'][uid]['packet']['readerSourceVersion']
+            votes = {uid:version}
+            for ids in ([uid], ['aihot-item-b'], ['aihot-s1','outside'], ['aihot-s1','aihot-s1']):
+                with self.assertRaises(ValueError):
+                    stage.take(snap,progress,ids,fetch,self.out,Mock(),lambda:now)
+            for bad in ({uid:'wrong'},{'absent':version}):
+                with self.assertRaises(ValueError):
+                    stage.prepare(snap,progress,bad,self.out,now,fetch)
+            with self.assertRaises(ValueError):
+                stage.prepare(snap,progress,votes,self.out,self.now+timedelta(minutes=31),fetch)
+            packet = stage.prepare(snap,progress,votes,self.out,now,fetch)
+            self.assertFalse(snap['manifest']['events'][0]['hasReaderFile'])
+            self.assertEqual(packet['diagnostics']['readers']['review'],votes)
+            self.assertEqual(packet['manifest']['timelineCheckedAt'],sync.stamp(self.now))
+            self.assertEqual(packet['manifest']['checkedAt'],snap['manifest']['checkedAt'])
+            self.assertEqual(packet['manifest']['hotEvents'],snap['manifest']['hotEvents'])
+            path = stage.LISTINGS.parent/'selected-originals/items/a.html'
+            self.assertEqual(path.stat().st_mode & 0o777,0o600)
+            self.assertEqual(path.read_bytes(),self.item)
+            path.write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                stage.prepare(snap,progress,votes,self.out,now,fetch)
+            with self.assertRaises(ValueError):
+                sync.publish(packet,self.out,now,apply=True)
+            path.write_bytes(self.item)
+            self.assertTrue(sync.publish(packet,self.out,now,apply=True)['applied'])
+            with self.assertRaisesRegex(ValueError,'基准'):
+                stage.take(snap,progress,['aihot-s1'],fetch,self.out,Mock(),lambda:now)
+            request.assert_called_once()
+            self.assertEqual(request.call_args.args[0].full_url,sync.AIHOT+'/items/a')
+
+    def listing_cli(self):
+        self.now = self.now.replace(hour=15,minute=58)
+        listing = self.out/'private/selected-listings.json'
+        preview = listing.with_name('selected-preview.json')
+        progress = listing.with_name('selected-pages.json')
+        for module in (sync,stage):
+            for key,value in [('LISTINGS',listing),('OUT',self.out),('PREVIEW',preview)]:
+                self.enterContext(patch.object(module,key,value))
+            self.enterContext(patch.object(module,'activate_holds'))
+            clock = self.enterContext(patch.object(module,'datetime',wraps=datetime))
+            clock.now.return_value = self.now
+        self.enterContext(patch.object(stage,'PROGRESS',progress))
+        self.enterContext(patch.object(sync,'HTTP_STATE',self.out/'cache.json'))
+        self.enterContext(patch.object(sync,'homepage',return_value=self.home))
+        self.enterContext(patch.object(sync,'full_chart',return_value=self.responses['/hot']))
+        return listing,preview,progress
+
+    def test_concurrent_listing_claim_after_both_preflights_makes_only_one_request_pair(self):
+        listing,preview,progress = self.listing_cli()
+        barrier = Barrier(2,timeout=5)
+        preflight = sync.check_new_batch
+        def check(flag):
+            preflight(flag)
+            barrier.wait()
+        def launch():
+            try:
+                sync.main()
+            except SystemExit as exc:
+                return exc.code
+            return 0
+        with patch('sys.argv',['collect','--listings-only']),patch('sys.stderr'),patch('builtins.print'), \
+                patch.object(sync,'check_new_batch',check),patch.object(sync,'open_news') as request:
+            response = request.return_value.__enter__.return_value
+            response.headers={}
+            response.read.return_value=b'listing'
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                runs = [pool.submit(launch) for _ in range(2)]
+                self.assertEqual(sorted(f.result() for f in runs),[0,2])
+            self.assertCountEqual([c.args[0].full_url for c in request.call_args_list],
+                                  [sync.AIHOT+'/',sync.AIHOT+'/hot'])
+        self.assertIn('snapshot',sync.read_json(listing))
+        self.assertFalse(preview.exists() or progress.exists())
+
+    def test_interrupted_listing_claim_survives_and_blocks_restart_and_detail_plan(self):
+        listing,_,_ = self.listing_cli()
+        def stop(*args,**kwargs):
+            self.assertEqual(sync.read_json(listing)['status'],'in_progress')
+            raise KeyboardInterrupt
+        with patch.object(sync,'open_news',side_effect=stop) as request,patch('sys.stderr'):
+            with patch('sys.argv',['collect','--listings-only']),self.assertRaises(KeyboardInterrupt):
+                sync.main()
+            marker = listing.read_bytes()
+            self.assertEqual(listing.stat().st_mode & 0o777,0o600)
+            for module,flag in [(sync,'--listings-only'),(sync,'--first-page'),(stage,'--plan')]:
+                with patch('sys.argv',['collect',flag]),self.assertRaises(SystemExit):
+                    module.main()
+            request.assert_called_once()
+            self.assertEqual(marker,listing.read_bytes())
+
+    def test_cli_listing_to_review_and_apply_never_reopens_listing(self):
+        listing,preview,progress = self.listing_cli()
+        votes = listing.with_name('votes.json')
+        def invoke(module,*args):
+            with patch('sys.argv',['program',*args]),patch('builtins.print') as stdout:
+                module.main()
+            return json.loads(stdout.call_args.args[0])
+        with patch.object(sync,'open_news') as request:
+            response = request.return_value.__enter__.return_value
+            response.headers={}
+            response.read.return_value=b'listing'
+            self.assertTrue(invoke(sync,'--listings-only')['listingsOnly'])
+            batch = listing.read_bytes()
+            self.assertFalse(preview.exists())
+            with patch('sys.stderr'),self.assertRaises(SystemExit):
+                invoke(sync,'--listings-only')
+            plan = invoke(stage,'--plan')
+            self.assertFalse(progress.exists())
+            self.assertEqual(len(plan['remaining']),11)
+            self.assertEqual(request.call_count,2)
+            response.read.return_value=self.item
+            r = invoke(stage,'--ids','aihot-item-a')
+            self.assertEqual(list(r['review']),['aihot-item-a'])
+            self.assertFalse((self.out/'manifest.json').exists())
+            sync.atomic_json(votes,r['review'])
+            self.assertFalse(invoke(stage,'--approved',str(votes))['applied'])
+            self.assertEqual(listing.read_bytes(),batch)
+            before = preview.read_bytes()
+            changed = sync.read_json(preview)
+            changed['manifest']['events'][0]['title'] = '核稿后被替换'
+            sync.atomic_json(preview,changed)
+            with patch('sys.stderr'),self.assertRaises(SystemExit):
+                invoke(sync,'--from-preview','--apply')
+            self.assertFalse((self.out/'manifest.json').exists())
+            preview.write_bytes(before)
+            sync.datetime.now.return_value = self.now+timedelta(minutes=4)
+            with self.assertRaisesRegex(ValueError,'跨日'):
+                invoke(sync,'--from-preview','--apply')
+            sync.datetime.now.return_value = self.now+timedelta(seconds=40)
+            original = listing.parent/'selected-originals/items/a.html'
+            original.write_bytes(self.item+b' ')
+            with self.assertRaisesRegex(ValueError,'原页'):
+                invoke(sync,'--from-preview','--apply')
+            self.assertFalse((self.out/'manifest.json').exists())
+            original.write_bytes(self.item)
+            applied = invoke(sync,'--from-preview','--apply')
+            self.assertTrue(applied['applied'])
+            self.assertEqual(applied['readers'],1)
+            self.assertEqual(request.call_count,3)
+            self.assertTrue((self.out/'items/a.json').exists())
+            self.assertFalse((self.out/'items/b.json').exists())
+            self.assertNotIn('requests',sync.read_json(self.out/'manifest.json'))
+
+    def test_staged_denials_recheck_limits_and_never_cache_no_store(self):
+        snap,progress,fetch = self.stage()
+        now = self.now+timedelta(minutes=1)
+        uid = 'aihot-item-a'
+        with patch.object(network,'HELD_LINKS',frozenset()),patch.object(sync,'open_news') as request:
+            network.add_link_holds([sync.AIHOT+'/story/s1'])
+            for invalid in (dict(snap,requests={uid:sync.AIHOT+'/items/z'}),
+                            dict(snap,requests={'aihot-item-b':sync.AIHOT+'/items/b'})):
+                with self.assertRaises(ValueError):
+                    stage.validate(invalid,self.out,now,fetch)
+            for ids,clock in ((['aihot-s1'],now),([uid],now+timedelta(minutes=30))):
+                with self.assertRaises(ValueError):
+                    stage.take(snap,progress,ids,fetch,self.out,Mock(),lambda:clock)
+            request.assert_not_called()
+            response = request.return_value.__enter__.return_value
+            response.headers = {'Cache-Control':'no-store'}
+            response.read.return_value = self.item
+            stage.take(snap,progress,[uid],fetch,self.out,Mock(),lambda:now)
+            self.assertEqual(progress['attempts'][uid]['status'],'no_new_storable_original')
+            self.assertNotIn('packet',progress['attempts'][uid])
+            self.assertFalse((stage.LISTINGS.parent/'selected-originals').exists())
+            self.assertNotIn('/items/a',fetch.cache.entries)
+            request.assert_called_once()
+
+    def test_single_request_does_not_follow_even_same_url_redirects(self):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.request import HTTPSHandler, build_opener
+        from urllib.response import addinfourl
+        calls = []
+        class Redirect(HTTPSHandler):
+            def https_open(self,req):
+                calls.append(req.full_url)
+                headers = Message()
+                headers['Location'] = req.full_url
+                response = addinfourl(BytesIO(),headers,req.full_url,302)
+                response.msg = 'Found'
+                return response
+        with patch.object(network,'build_opener',side_effect=lambda handler:build_opener(Redirect(),handler)), \
+                patch.object(sync,'HTTP_STATE',self.out/'cache.json'), \
+                patch('socket.create_connection',side_effect=AssertionError('unexpected network')):
+            fetch = sync.Fetch(self.now)
+            fetch.cache.retry_delays = ()
+            fetch.single_request = True
+            for route in ('/','/hot','/items/a'):
+                self.assertIsNone(fetch(route,lambda raw:None,required=route!='/items/a'))
+            self.assertEqual(calls,[sync.AIHOT+r for r in ('/','/hot','/items/a')])
+            self.assertFalse(fetch.unscoped_denial())
+            self.assertFalse(fetch.revoked('/items/a'))
+
+    def test_later_timeout_does_not_erase_existing_body_or_retry_and_hold_wins(self):
+        self.responses['/items/a']=self.item
+        original = self.saved()
+        snap,progress,fetch = self.stage()
+        now = self.now+timedelta(minutes=1)
+        uid = 'aihot-item-a'
+        with patch.object(sync,'open_news',side_effect=URLError(TimeoutError())) as request:
+            stage.take(snap,progress,[uid],fetch,self.out,Mock(),lambda:now)
+            request.assert_called_once()
+            self.assertEqual(progress['attempts'][uid]['status'],'URLError: TimeoutError')
+            packet = stage.prepare(snap,progress,{},self.out,now,fetch)
+            self.assertEqual(packet['manifest']['events'][0],original['events'][0])
+            self.assertEqual(packet['diagnostics']['readers']['removed'],[])
+            self.assertEqual(packet['diagnostics']['readers']['unapproved'],[uid])
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([sync.AIHOT+'/items/a'])
+            packet = stage.prepare(snap,progress,{},self.out,now,fetch)
+            self.assertFalse(packet['manifest']['events'][0]['hasReaderFile'])
+            self.assertEqual(packet['diagnostics']['readers']['blocked'],[uid])
+            self.assertEqual(packet['diagnostics']['readers']['removed'],[uid])
+            self.assertTrue(sync.publish(packet,self.out,now,apply=True)['applied'])
 
     def test_holds_pauses_and_restrictions_are_never_local_failures(self):
         get = Mock()

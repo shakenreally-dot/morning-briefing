@@ -18,11 +18,12 @@ from cloud_features import chart_heat
 from event_topics import linked_story
 from newsroom_handoff import activate_holds
 from newsroom_network import AIHOT_GUIDE, add_link_holds, exact_sources, held_source, open_news
-from workbench_features import (AIHOT, DATA, ROOT, AihotCache, atomic_json, moment,
+from workbench_features import (AIHOT, BEIJING, DATA, ROOT, AihotCache, atomic_json, moment,
                                 plain, read_json, stable_json, stamp)
 
 OUT = DATA / 'workbench/selected'
 PREVIEW = ROOT / 'logs/selected-preview.json'
+LISTINGS = ROOT / 'logs/selected-listings.json'
 KEY = re.compile(r'[A-Za-z0-9_-]{1,80}')
 CATEGORIES = {'ai-models':'模型', 'ai-products':'产品', 'industry':'产业',
               'paper':'论文', 'opinion':'观点', 'tip':'教程'}
@@ -31,6 +32,17 @@ CATEGORIES = {'ai-models':'模型', 'ai-products':'产品', 'industry':'产业',
 BAD_DATA = (ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError)
 WINDOW = timedelta(minutes=30)
 HTTP_STATE = ROOT/'logs/selected-http-v2.json'
+_WITHDRAWN = {}  # Identity matters. An unrelated empty response is not withdrawal evidence.
+
+
+def check_new_batch(listings_only):
+    if LISTINGS.resolve()!=LISTINGS:
+        raise ValueError('分步取件目录不能使用链接')
+    if LISTINGS.exists() or LISTINGS.is_symlink():
+        raise ValueError('已存在分步取件材料，先核实本批进度，禁止覆盖')
+    if listings_only and any(p.exists() or p.is_symlink() for p in
+                             (PREVIEW,LISTINGS.with_name('selected-pages.json'),LISTINGS.with_name('selected-originals'))):
+        raise ValueError('已有预览或取件材料，先核实进度')
 
 
 def load_detail_holds(path):
@@ -101,7 +113,7 @@ def check_url_denial(error):
 def probe(fetch, route, decode, *, required=True):
     """Isolate a known detail hold. Listing, site and unscoped stops still propagate."""
     if not required and detail_blocked(fetch,route):
-        return {}  # Like a single 403. None would permit reuse of the old page.
+        return _WITHDRAWN  # Like a single 403. None would permit reuse of the old page.
     if held_source(AIHOT + route):
         raise PermissionError('AIHOT 已停采')
     try:
@@ -110,11 +122,11 @@ def probe(fetch, route, decode, *, required=True):
         raise
     except HTTPError as exc:
         if exc.code in (401,403,451) and route != '/' and not (exc.headers or {}).get('Retry-After'):
-            return None if required else {}
+            return None if required else _WITHDRAWN
         if exc.code in (401,403,406,429,451,503,566,567) or (exc.headers or {}).get('Retry-After'):
             raise PermissionError('AIHOT 暂停访问') from exc
         if exc.code in (404,410):
-            return None if required else {}  # No fallback to a withdrawn detail.
+            return None if required else _WITHDRAWN  # No fallback to a withdrawn detail.
     except URLError as exc:
         check_url_denial(exc)
     except BAD_DATA + (OSError, EOFError, IncompleteRead):
@@ -375,9 +387,10 @@ def valid_packet(card, packet):
             and digest(fields) == packet.get('readerSourceVersion') == card.get('readerSourceVersion'))
 
 
-def collect(fetch, now, output, *, first_page=False):
+def collect(fetch, now, output, *, first_page=False, listings_only=False):
     if held_source(AIHOT):
         raise PermissionError('AIHOT 已停采')
+    first_page = first_page or listings_only
     old = read_json(output/'manifest.json', {})
     home = probe(fetch, '/', homepage)
     if not isinstance(home,dict):
@@ -408,41 +421,64 @@ def collect(fetch, now, output, *, first_page=False):
         folder, key = identity(card)
         path = f'/{folder}/{key}'
         data = None
-        if card['id'] in fresh:
+        if card['id'] in fresh and not listings_only:
             data = probe(fetch,path,lambda raw: reader(raw,folder,key),required=False)
-        if detail_blocked(fetch,path):
-            return None, False
+        if data is _WITHDRAWN or detail_blocked(fetch,path):
+            return None, False, True
         field = 'storyDetail' if folder=='story' else 'aihotPage'
         if isinstance(data,dict) and field in data:
             payload = {'id':card['id'],field:data[field]}
             version = digest(payload)
             packet = dict(**payload,readerSourceVersion=version)
             if valid_packet(dict(card,readerSourceVersion=version),packet):
-                return packet, False
+                return packet, False, False
         before = prior.get(card['id'])
         if (data is None and before and before.get('hasReaderFile')
                 and all(before.get(k)==card.get(k) for k in ('title','summary','reason','sourceName'))):
             cached = read_json(output/(path[1:]+'.json'))
-            if valid_packet(before,cached):
-                return cached, True
-        return None, False
+            if valid_packet(before,cached) and reader_content(cached,folder):
+                return cached, True, False
+        return None, False, False
 
-    details, reused = {}, []
+    details, reused, blocked = {}, [], []
     cards = hot + rows
     cards.sort(key=lambda c: prior.get(c['id'],{}).get('hasReaderFile') is not False)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for card, (packet, cached) in zip(cards, pool.map(load,cards)):
+        for card, (packet, cached, revoked) in zip(cards, pool.map(load,cards)):
             card['hasReaderFile'] = bool(packet)
             card.pop('readerSourceVersion',None)
+            if revoked:
+                blocked.append(card['id'])
             if packet:
                 card['readerSourceVersion'] = packet['readerSourceVersion']
                 details[card['id']] = packet
                 if cached and card['id'] in fresh:
                     reused.append(card['id'])
+    snapshot = dict(manifest=manifest, details=details, base=digest(old),
+                    diagnostics=dict(hot=chart_info,timeline=feed_info,
+                                     readers=dict(reused=reused,blocked=blocked)))
+    if listings_only:
+        snapshot['listingsOnly'] = True
+        snapshot['requests'] = {c['id']:c['sourceUrl'] for c in cards
+                                if c['id'] in fresh and c['id'] not in blocked}
+    return describe(snapshot,old)
+
+
+def describe(snapshot,old):
+    """Report only versions actually proposed, using the original listing clocks."""
+    manifest, details = snapshot['manifest'], snapshot['details']
+    diagnostics = snapshot['diagnostics']
+    chart_info, feed_info = diagnostics['hot'], diagnostics['timeline']
+    prior = {r['id']:r for r in old.get('events',[]) + old.get('hotEvents',[])}
+    cards = manifest['hotEvents'] + manifest['events']
+    def before_withdrawal(card):
+        if not card['hasReaderFile'] and prior.get(card['id'],{}).get('hasReaderFile'):
+            return dict(card,hasReaderFile=True,readerSourceVersion=prior[card['id']]['readerSourceVersion'])
+        return card
     for key,field,info in [('hotCheckedAt','hotEvents',chart_info),('timelineCheckedAt','events',feed_info)]:
-        changed = manifest[field] != old.get(field) or (field=='events' and
-                  (complete != old.get('timelineComplete') or
-                   manifest.get('timelineVerifiedCount') != old.get('timelineVerifiedCount',len(rows))))
+        changed = [before_withdrawal(c) for c in manifest[field]] != old.get(field) or (field=='events' and
+                  (manifest['timelineComplete'] != old.get('timelineComplete') or
+                   manifest.get('timelineVerifiedCount') != old.get('timelineVerifiedCount',len(manifest['events']))))
         if changed and info.get('observedAt'):
             manifest[key] = info['observedAt']
         elif old.get(field):
@@ -451,18 +487,103 @@ def collect(fetch, now, output, *, first_page=False):
     # A card-only review never clears a changed reader. Keep each version visible to the desk.
     review = {uid:packet['readerSourceVersion'] for uid,packet in details.items()
               if prior.get(uid,{}).get('readerSourceVersion') != packet['readerSourceVersion']}
-    blocked = [card['id'] for card in cards if not card['hasReaderFile']
-               and detail_blocked(fetch,card['sourceUrl'].removeprefix(AIHOT))]
-    return dict(manifest=manifest, details=details,
-                diagnostics=dict(hot=chart_info,timeline=feed_info,
-                                 readers=dict(reused=reused,removed=removed,review=review,blocked=blocked)))
+    info = diagnostics['readers']
+    info.update(removed=removed, review=review,
+                conflicts=sorted(set(removed)-set(info['blocked'])))
+    return snapshot
+
+
+def timeline_prefix(cards, previous, count, conflicts, cutoff):
+    """An unchanged overlap must connect the confirmed prefix to the complete old tail."""
+    cut = next(i for i,card in enumerate(cards) if card['id'] in conflicts)
+    if not 0 < cut < count:
+        return []
+    def anchors(rows):
+        return [(row['id'],moment(row['timelineAt'])) for row in rows]
+    prefix = cards[:cut]
+    older = [dict(row) for row in previous if moment(row['timelineAt'])>=cutoff]
+    old_anchors = anchors(older)
+    seam = anchors(prefix)[-1]
+    if old_anchors.count(seam)!=1:
+        return []
+    # Do not skip an intervening new card, reintroduce an absent card, or
+    # replace a retimed item with an older copy of that same ID.
+    if anchors(cards[cut:]) != old_anchors[old_anchors.index(seam)+1:]:
+        return []
+    merged = list(prefix)
+    append_tail(merged,older,cutoff)
+    return merged if anchors(merged)==anchors(cards) else []
+
+
+def protect_readers(snapshot,output,fetch):
+    """Keep a coherent old card and body together when a changed body was not obtained."""
+    from copy import deepcopy
+    old = read_json(output/'manifest.json',{})
+    original = current_preview(snapshot,fetch)
+    if original.get('base') != digest(old) or original.get('listingsOnly'):
+        raise ValueError('精选基准已变或仅完成榜页，不能生成交付预览')
+    proposed = describe(deepcopy(original),old)
+    diag, manifest = proposed['diagnostics'], proposed['manifest']
+    info = diag['readers']
+    blocked, conflicts = set(info['blocked']), set(info['conflicts'])
+    if not conflicts:
+        return proposed
+    info['preserved'] = sorted(conflicts)
+    for group,field in [('hot','hotEvents'),('timeline','events')]:
+        cards, previous = manifest[field], old.get(field,[])
+        if not any(c['id'] in conflicts for c in cards):
+            continue
+        obs = diag[group]
+        retained = []
+        if field=='events':
+            retained = timeline_prefix(cards, previous, obs['verifiedCount'], conflicts,
+                                       moment(manifest['checkedAt'])-timedelta(days=7))
+        if retained:
+            cut = next(i for i,c in enumerate(cards) if c['id'] in conflicts)
+            manifest.update(timelineComplete=False,timelineVerifiedCount=cut)
+            known = {r['id'] for r in previous}
+            obs.update(verifiedCount=cut,retainedCount=len(retained)-cut,status='partial',
+                       addedCount=sum(r['id'] not in known for r in retained[:cut]))
+        else:
+            cut, retained = 0, [dict(r) for r in previous]
+            obs.clear()
+            obs['status']='retained'
+            if field=='events':
+                manifest['timelineComplete'] = old['timelineComplete']
+                manifest.pop('timelineVerifiedCount',None)
+                if 'timelineVerifiedCount' in old:
+                    manifest['timelineVerifiedCount'] = old['timelineVerifiedCount']
+                obs.update(verifiedCount=0,retainedCount=len(retained),addedCount=0)
+        obs['reason']='部分旧稿缺少撤下依据，已保留原卡和原文'
+        manifest[field] = retained
+        for card in retained[cut:]:
+            folder,key = identity(card)
+            uid = card['id']
+            if uid in blocked or detail_blocked(fetch,f'/{folder}/{key}'):
+                blocked.add(uid)
+                card['hasReaderFile'] = False
+                card.pop('readerSourceVersion',None)
+            elif card['hasReaderFile']:
+                packet = read_json(output/folder/(key+'.json'))
+                if not valid_packet(card,packet) or not reader_content(packet,folder):
+                    raise ValueError('沿用的旧稿无法核验，保留原档')
+                proposed['details'][uid] = packet
+    readable = {c['id'] for c in manifest['hotEvents']+manifest['events'] if c['hasReaderFile']}
+    proposed['details'] = {k:v for k,v in proposed['details'].items() if k in readable}
+    info['reused'] = [k for k in info['reused'] if k in readable]
+    info['blocked'] = sorted(blocked)
+    return describe(proposed,old)
 
 
 def publish(snapshot, output, now, *, apply):
     manifest, details = snapshot['manifest'], snapshot['details']
     old = read_json(output/'manifest.json', {})
     diagnostics = snapshot.get('diagnostics',{})
+    if apply and snapshot.get('listingsOnly'):
+        raise ValueError('仅完成榜页，不能直接应用')
     at = moment(manifest['checkedAt'])
+    if at and 'listingDigest' in snapshot and at.astimezone(BEIJING).date()!=now.astimezone(BEIJING).date():
+        raise ValueError('跨日须重核停采范围')
     if (not at or not timedelta() <= now-at <= WINDOW
             or old and at < moment(old['checkedAt']) or held_source(AIHOT)):
         raise ValueError('精选快照过期、倒退或来源暂停')
@@ -496,6 +617,8 @@ def publish(snapshot, output, now, *, apply):
         if not card['hasReaderFile']:
             pending.append(card['sourceUrl'])
             if dest.is_file():
+                if apply and card['id'] not in diagnostics.get('readers',{}).get('blocked',[]):
+                    raise ValueError('旧稿缺少撤下依据，保留原件并核对冲突分项')
                 revoked.append(dest)
             continue
         packet = details[card['id']]
@@ -505,6 +628,8 @@ def publish(snapshot, output, now, *, apply):
             raise ValueError('精选详情版本不符')
         if read_json(dest) != packet:
             writes.append((dest,packet))
+    if 'base' in snapshot and snapshot['base'] != digest(old):
+        raise ValueError('精选基准已变，须重核预览')
     changed = changed or bool(writes or revoked)
     product = manifest if changed else old
     if (old and revoked and not writes and all(
@@ -518,6 +643,9 @@ def publish(snapshot, output, now, *, apply):
             else:
                 product.pop(clock,None)
     if changed and apply:
+        if 'listingDigest' in snapshot:
+            from selected_stage import verify_proofs
+            verify_proofs(snapshot,now)
         for dest,packet in writes:
             atomic_json(dest,packet,compact=True)
         atomic_json(output/'manifest.json',product,compact=True)
@@ -547,6 +675,9 @@ class Fetch:
         load_detail_holds(HTTP_STATE.with_name('selected-access.json'))
         self.cache = AihotCache(HTTP_STATE, now=now, opener=self.open)
         self.cache.retry_delays = (1,)
+        self.single_request = False
+        self.keep_original = False
+        self.original = None
         # A conditional 304 cannot repair a lossy extraction. Keep all access/backoff
         # records and wait for the next permitted observation of the actual page.
         if self.cache.state.get('selectedItemVersion') != ITEM_DETAIL_VERSION:
@@ -583,6 +714,8 @@ class Fetch:
     def open(self, request, *, timeout):
         self.check()
         try:
+            if self.single_request:
+                return open_news(request,timeout=timeout)
             return get_page(request,timeout=timeout)
         except HTTPError as exc:
             retry = (exc.headers or {}).get('Retry-After')
@@ -600,17 +733,25 @@ class Fetch:
         return entry.get('gone') or entry.get('restricted')
 
     def __call__(self, route, decode=None, *, required=True):
+        self.original = None
         self.check()
         if self.cache.entries.get(route,{}).get('restricted'):
             return None
-        with exact_sources([AIHOT+route]):
-            result = self.cache.fetch(route, decode=decode, required=required,
+        decoded = []
+        def capture(raw):
+            value = decode(raw)
+            decoded.append(raw)
+            return value
+        with exact_sources([AIHOT+route],follow_redirects=not self.single_request):
+            result = self.cache.fetch(route, decode=capture if self.keep_original and decode else decode, required=required,
                 accept='application/json' if decode in (None,json.loads) else 'text/html')
         self.check()
         entry = self.cache.entries.get(route,{})
         if (entry.get('failures') or self.revoked(route)
                 or not 0 <= self.cache.now-entry.get('verified',self.cache.now) <= WINDOW.total_seconds()):
             return None
+        if decoded and entry.get('payload') is not None and route in self.cache.fresh_reads:
+            self.original = decoded[0]  # no-store responses have no cache entry.
         return result
 
 
@@ -620,20 +761,59 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--from-preview',action='store_true')
     mode.add_argument('--first-page',action='store_true',help='仅核对首页时间轴、独立榜页和相应详情，禁止补页')
+    mode.add_argument('--listings-only',action='store_true',help='仅首页和独立榜页，后续用 selected_stage.py 分项核实')
     args = parser.parse_args()
+    if args.listings_only and args.apply:
+        parser.error('仅采榜页不能直接应用')
+    if not args.from_preview:
+        try:
+            check_new_batch(args.listings_only)
+        except ValueError as exc:
+            parser.error(str(exc))
     activate_holds()
     now = datetime.now(timezone.utc)
     if args.from_preview:
         fetch = Fetch(now)
-        snapshot = current_preview(json.loads(PREVIEW.read_bytes()),fetch)
+        saved = json.loads(PREVIEW.read_bytes())
+        if LISTINGS.exists() or LISTINGS.is_symlink() or 'listingDigest' in saved:
+            from morning_store import private_json
+            from selected_stage import validate
+            if LISTINGS.resolve()!=LISTINGS or not LISTINGS.is_file():
+                parser.error('缺少原始榜页')
+            batch = private_json(LISTINGS)
+            if batch.get('status')=='in_progress':
+                parser.error('榜页取件在途或中断，请核实原批状态')
+            progress = private_json(LISTINGS.with_name('selected-pages.json'))
+            if (not saved.get('listingDigest')==batch['checksum']==digest(batch['snapshot'])==progress['base']
+                    or digest(saved)!=progress.get('previewDigest')):
+                parser.error('本批预览或核稿进度已变，禁止混用')
+            cards = validate(batch['snapshot'],OUT,now,fetch)
+            if not saved['originalProofs'].keys()<=cards.keys():
+                parser.error('原页不属于本批')
+        snapshot = current_preview(saved,fetch)
     else:
         fetch = Fetch(now)
+        if args.listings_only:
+            from morning_store import claim_private
+            try:
+                claim_private(LISTINGS,started=now.isoformat())
+            except FileExistsError:
+                parser.error('已有榜页取件记录，先核实原批状态')
         try:
-            snapshot = collect(fetch, now, OUT, first_page=args.first_page)
-            atomic_json(PREVIEW,snapshot,mode=0o600,compact=True)
+            if args.listings_only:
+                fetch.single_request = True
+                fetch.cache.retry_delays = ()
+            snapshot = collect(fetch, now, OUT, first_page=args.first_page, listings_only=args.listings_only)
+            if args.listings_only:
+                atomic_json(LISTINGS,dict(snapshot=snapshot,checksum=digest(snapshot)),mode=0o600,compact=True)
+            else:
+                snapshot = protect_readers(snapshot,OUT,fetch)
+                atomic_json(PREVIEW,snapshot,mode=0o600,compact=True)
         finally:
             fetch.save()
     receipt = publish(snapshot, OUT, datetime.now(timezone.utc), apply=args.apply)
+    if args.listings_only:
+        receipt.update(listingsOnly=True,detailCount=len(snapshot['requests']),next='selected_stage.py --plan')
     receipt['aihotGuide'] = AIHOT_GUIDE
     print(json.dumps(receipt,ensure_ascii=False))
     if not args.from_preview:
