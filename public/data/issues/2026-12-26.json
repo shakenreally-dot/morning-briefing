@@ -1,0 +1,620 @@
+{
+  "id": "2026-12-26",
+  "date": "2026-12-26",
+  "preview": false,
+  "since": "2026-12-25T09:30:00+08:00",
+  "cutoff": "2026-12-26T09:30:00+08:00",
+  "publish": "2026-12-26T09:30:00+08:00",
+  "issueNumber": "第 027 期",
+  "storyCount": 6,
+  "events": [
+    {
+      "id": "ff344964c5e19f7a",
+      "eventId": "ff344964c5e19f7a",
+      "title": "全国财政工作会议部署2027年十方面重点工作，扩大内需列首位",
+      "summary": "12月24日至25日召开的全国财政工作会议把扩大内需、畅通循环列为明年重点工作首项，提出扩大财政支出规模、优化以旧换新支持范围和补贴标准，并继续推进地方政府隐性债务化解。会议报道未给出预算金额或新的补贴标准。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-25T17:06:20+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "全国财政工作会议正式部署，详稿补足同题快讯没有的支出方向与十项安排，不将来年措施写成已经实施。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/fortune/20261225/91836593af3f40e989a8eb85e882c730/c.html",
+        "keyword": "十方面重点工作",
+        "publishedAt": "2026-12-25T17:06:20+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261225/91836593af3f40e989a8eb85e882c730/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/fortune/20261225/91836593af3f40e989a8eb85e882c730/c.html",
+          "keyword": "十方面重点工作",
+          "publishedAt": "2026-12-25T17:06:20+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-26",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-25T17:06:20+08:00",
+        "reason": "全国财政工作会议正式部署，详稿补足同题快讯没有的支出方向与十项安排，不将来年措施写成已经实施。",
+        "score": 91
+      },
+      "importance": 4,
+      "score": 4.55,
+      "frontPageRank": 1
+    },
+    {
+      "id": "f476f764e01d95c7",
+      "eventId": "f476f764e01d95c7",
+      "title": "央行公布第四季度例会内容，提出推动货币政策操作框架改革完善",
+      "summary": "中国人民银行12月25日公布第四季度例会内容，提出继续实施适度宽松的货币政策，综合运用多种工具保持流动性充裕，并推动货币政策操作框架改革完善。例会于12月19日召开，通稿未宣布具体降准或降息。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-25T18:10:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "中国人民银行直接发布下阶段政策思路，涉及流动性、融资成本及汇率，不把政策取向当成政策工具已落地。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122518032163180/index.html",
+        "keyword": "推动货币政策操作框架改革完善",
+        "publishedAt": "2026-12-25T18:10:00+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122518032163180/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122518032163180/index.html",
+          "keyword": "推动货币政策操作框架改革完善",
+          "publishedAt": "2026-12-25T18:10:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-26",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-25T18:10:00+08:00",
+        "reason": "中国人民银行直接发布下阶段政策思路，涉及流动性、融资成本及汇率，不把政策取向当成政策工具已落地。",
+        "score": 90
+      },
+      "importance": 4,
+      "score": 4.5,
+      "frontPageRank": 2
+    },
+    {
+      "id": "7d4644c712649912",
+      "eventId": "7d4644c712649912",
+      "title": "央行解读多用途预付卡新规，明确免费查询和紧急挂失要求",
+      "summary": "新规要求相关机构免费提供特约商户名录、卡内余额及交易明细查询服务，并为记名多用途预付卡提供紧急挂失服务。央行还明确了线上展业的条件和用户信息保护要求。",
+      "summaryEdited": true,
+      "topic": "金融",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-25T17:23:19+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "主管机构原发的四问四答，对跨商户使用的预付卡消费者权益有具体影响。紧急挂失限于记名卡，不将解读刊发日误写为生效日。"
+      },
+      "authority": {
+        "label": "中国人民银行",
+        "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122516115374145/index.html",
+        "keyword": "完善查询和挂失服务",
+        "publishedAt": "2026-12-25T17:23:19+08:00"
+      },
+      "primarySourceUrl": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122516115374145/index.html",
+      "sources": [
+        {
+          "label": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122516115374145/index.html",
+          "keyword": "完善查询和挂失服务",
+          "publishedAt": "2026-12-25T17:23:19+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-26",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-25T17:23:19+08:00",
+        "reason": "主管机构原发的四问四答，对跨商户使用的预付卡消费者权益有具体影响。紧急挂失限于记名卡，不将解读刊发日误写为生效日。",
+        "score": 88
+      },
+      "importance": 4,
+      "score": 4.4,
+      "frontPageRank": 3
+    },
+    {
+      "id": "bd056d4470f05a74",
+      "eventId": "bd056d4470f05a74",
+      "title": "2026年全国棉花产量658.4万吨，同比下降0.9%",
+      "summary": "国家统计局公布，棉花总产量较上年减少5.7万吨。全国播种面积增长1.3%至3018.7千公顷，单位面积产量下降2.2%至每公顷2181公斤。原文附分地区表格和抽样方法。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "机构发布",
+      "published": "2026-12-25T15:00:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "全国年度产量由主管统计机构首次发布，同源正文、地区表格、调查说明均完整，保留面积、单产和总量三个口径。"
+      },
+      "authority": {
+        "label": "国家统计局",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html",
+        "keyword": "全国棉花总产量658.4万吨",
+        "publishedAt": "2026-12-25T15:00:00+08:00"
+      },
+      "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html",
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html",
+          "keyword": "全国棉花总产量658.4万吨",
+          "publishedAt": "2026-12-25T15:00:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-26",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-25T15:00:00+08:00",
+        "reason": "全国年度产量由主管统计机构首次发布，同源正文、地区表格、调查说明均完整，保留面积、单产和总量三个口径。",
+        "score": 79
+      },
+      "importance": 4,
+      "score": 3.95,
+      "frontPageRank": 4
+    },
+    {
+      "id": "9391bfe7edb198a7",
+      "eventId": "9391bfe7edb198a7",
+      "title": "北塞支持统一的政党达成组阁协议，新政府将支持联邦方案",
+      "summary": "土耳其共和党在北塞议会50席中赢得25席，另一政党的3名议员将参与组阁。新政府上台后，总统和总理将自2019年以来首次共同支持以联邦制实现统一。报道未称正式谈判已经重启。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-26T07:50:58+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "候任总理宣布组阁安排，支持联邦制的阵营取得议会多数。新政府对统一方案的立场与上届不同，可能影响联合国主持的谈判。报道只证实组阁协议。"
+      },
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/news/2026/12/25/pro-unification-parties-agree-to-form-northern-cyprus-government?traffic_source=rss",
+        "keyword": "three lawmakers from another party",
+        "publishedAt": "2026-12-26T07:50:58+08:00"
+      },
+      "primarySourceUrl": "https://www.aljazeera.com/news/2026/12/25/pro-unification-parties-agree-to-form-northern-cyprus-government?traffic_source=rss",
+      "sources": [
+        {
+          "label": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/25/pro-unification-parties-agree-to-form-northern-cyprus-government?traffic_source=rss",
+          "keyword": "three lawmakers from another party",
+          "publishedAt": "2026-12-26T07:50:58+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-26",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 3,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-26T07:50:58+08:00",
+        "reason": "候任总理宣布组阁安排，支持联邦制的阵营取得议会多数。新政府对统一方案的立场与上届不同，可能影响联合国主持的谈判。报道只证实组阁协议。",
+        "score": 69
+      },
+      "importance": 3,
+      "score": 3.45,
+      "frontPageRank": 5
+    },
+    {
+      "id": "1252d095ba2865e9",
+      "eventId": "1252d095ba2865e9",
+      "title": "证监会就证券评级业务备案规定征求意见，拟建立退出机制",
+      "summary": "证监会公开征求意见的备案规定拟增加评级机构退出机制，规范首次和重大事项备案，并衔接日常监管。现阶段是征求意见，相关措施尚未生效。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-25T21:22:35+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "新增的是启动征求意见，所列四项规则针对证券评级机构及备案程序，与已经执行有明确区别。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/fortune/20261225/6981ba5dc2c54fe3b30836b9df837bc4/c.html",
+        "keyword": "建立评级机构退出机制",
+        "publishedAt": "2026-12-25T21:22:35+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261225/6981ba5dc2c54fe3b30836b9df837bc4/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/fortune/20261225/6981ba5dc2c54fe3b30836b9df837bc4/c.html",
+          "keyword": "建立评级机构退出机制",
+          "publishedAt": "2026-12-25T21:22:35+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-26",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-25T21:22:35+08:00",
+        "reason": "新增的是启动征求意见，所列四项规则针对证券评级机构及备案程序，与已经执行有明确区别。",
+        "score": 68
+      },
+      "importance": 3,
+      "score": 3.4,
+      "frontPageRank": 6
+    }
+  ],
+  "sources": [
+    {
+      "count": 0,
+      "id": "aihot-daily",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "csrc",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "wsj-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-markets",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "sina-finance",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "openai",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "anthropic",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "qwen",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-tech",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-us-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "politico-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "npr-politics",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "ft-world",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "bbc-middle-east",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "aihot-originals",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "cn-company-filings",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "meta-ai",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "mistral-news",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "kimi-official",
+      "reason": "交接停采，未请求",
+      "status": "停采"
+    },
+    {
+      "count": 2,
+      "id": "pbc",
+      "inWindow": 2,
+      "inspected": 59,
+      "reason": "预读失败 1，受限跳过 0",
+      "status": "部分预读未核实"
+    },
+    {
+      "count": 1,
+      "id": "nbs",
+      "inWindow": 1,
+      "inspected": 9,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "fed",
+      "inWindow": 0,
+      "inspected": 15,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "ecb",
+      "inWindow": 0,
+      "inspected": 15,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "sec",
+      "inWindow": 0,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "google-ai",
+      "inWindow": 0,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "deepmind",
+      "inWindow": 0,
+      "inspected": 100,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "nvidia",
+      "inWindow": 0,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "techcrunch-ai",
+      "inWindow": 1,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "aljazeera-world",
+      "inWindow": 14,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 1,
+      "id": "mfa",
+      "inWindow": 1,
+      "inspected": 8,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "xinhua",
+      "inWindow": 8,
+      "inspected": 23,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "ithome",
+      "inWindow": 0,
+      "inspected": 60,
+      "status": "正常"
+    },
+    {
+      "count": 31,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 2,
+      "id": "finance/"
+    },
+    {
+      "count": 8,
+      "id": "tech/"
+    },
+    {
+      "count": 2,
+      "id": "politics/"
+    },
+    {
+      "count": 41,
+      "id": "xinhua-home"
+    },
+    {
+      "count": 1,
+      "id": "workbench-candidates"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122518032163180/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122516115374145/index.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261225/91836593af3f40e989a8eb85e882c730/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261225/6981ba5dc2c54fe3b30836b9df837bc4/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.aljazeera.com/news/2026/12/25/pro-unification-parties-agree-to-form-northern-cyprus-government?traffic_source=rss"
+    }
+  ],
+  "frontPageIds": [
+    "ff344964c5e19f7a",
+    "f476f764e01d95c7",
+    "7d4644c712649912",
+    "bd056d4470f05a74",
+    "9391bfe7edb198a7",
+    "1252d095ba2865e9"
+  ]
+}
