@@ -170,6 +170,8 @@ def main():
     with LISTINGS.open('rb') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
         batch = private_json(LISTINGS)
+        if batch.get('status')=='in_progress':
+            parser.error('榜页取件在途或中断，请核实原批状态')
         snapshot = batch['snapshot']
         token = digest(snapshot)
         if batch['checksum']!=token:

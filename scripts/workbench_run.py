@@ -12,7 +12,7 @@ import sys
 from urllib.parse import urlsplit
 
 from newsroom_handoff import day_holds
-from morning_store import collecting, morning_work, private_json, require_fresh_morning
+from morning_store import claim_private, collecting, morning_work, private_json, require_fresh_morning
 from newsroom_network import AIHOT_GUIDE, CLOUD_HOLDS, held_source, matching_domain
 from workbench_features import BEIJING, ROOT, atomic_json, moment
 
@@ -390,6 +390,17 @@ def main():
 
 def collect_slot(args,folder,at,cmds,groups,skipped,now):
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
+    suffix = '-replay' if args.replay else ''
+    if args.group in INCREMENT_GROUPS:
+        suffix = '-'+args.group
+    receipt = folder/('collect-'+args.slot+suffix+'.json')
+    if args.slot=='selected' or args.group in INCREMENT_GROUPS:
+        try:
+            claim_private(receipt,slot=args.slot,group=args.group,started=now.isoformat(),
+                          cutoff=at.isoformat(),listingsOnly=args.listings_only)
+        except (OSError,ValueError):
+            print('本班已有取件记录或不能安全认领，先核实原目录和在途状态')
+            return 2
     if args.slot == 'market':
         if args.group:
             return 2 if collection_failed(market_job(args.group, at, folder)) else 0
@@ -406,11 +417,8 @@ def collect_slot(args,folder,at,cmds,groups,skipped,now):
         record['aihotGuide'] = AIHOT_GUIDE
         if any(r['exit'] and r['script'] in ('selected_sync.py','cloud_desk.py') for r in results):
             print(f'AIHOT 异常先查 {AIHOT_GUIDE}，遵守当前停采和限流，继续独立栏目。')
-    suffix = '-replay' if args.replay else ''
     if args.group in INCREMENT_GROUPS:
         record['group'] = args.group
-        suffix = '-'+args.group
-    receipt = folder/('collect-'+args.slot+suffix+'.json')
     atomic_json(receipt,record,mode=0o600)
     print(json.dumps(record,ensure_ascii=False))
     return 2 if any(collection_failed(result) for result in results) else 0

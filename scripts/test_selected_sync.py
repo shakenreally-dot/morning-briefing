@@ -1,4 +1,6 @@
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
+from threading import Barrier
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -307,12 +309,11 @@ class SelectedSyncTest(unittest.TestCase):
             request.assert_called_once()
             self.assertEqual(request.call_args.args[0].full_url,sync.AIHOT+'/items/a')
 
-    def test_cli_listing_to_review_and_apply_never_reopens_listing(self):
+    def listing_cli(self):
         self.now = self.now.replace(hour=15,minute=58)
         listing = self.out/'private/selected-listings.json'
         preview = listing.with_name('selected-preview.json')
         progress = listing.with_name('selected-pages.json')
-        votes = listing.with_name('votes.json')
         for module in (sync,stage):
             for key,value in [('LISTINGS',listing),('OUT',self.out),('PREVIEW',preview)]:
                 self.enterContext(patch.object(module,key,value))
@@ -323,6 +324,53 @@ class SelectedSyncTest(unittest.TestCase):
         self.enterContext(patch.object(sync,'HTTP_STATE',self.out/'cache.json'))
         self.enterContext(patch.object(sync,'homepage',return_value=self.home))
         self.enterContext(patch.object(sync,'full_chart',return_value=self.responses['/hot']))
+        return listing,preview,progress
+
+    def test_concurrent_listing_claim_after_both_preflights_makes_only_one_request_pair(self):
+        listing,preview,progress = self.listing_cli()
+        barrier = Barrier(2,timeout=5)
+        preflight = sync.check_new_batch
+        def check(flag):
+            preflight(flag)
+            barrier.wait()
+        def launch():
+            try:
+                sync.main()
+            except SystemExit as exc:
+                return exc.code
+            return 0
+        with patch('sys.argv',['collect','--listings-only']),patch('sys.stderr'),patch('builtins.print'), \
+                patch.object(sync,'check_new_batch',check),patch.object(sync,'open_news') as request:
+            response = request.return_value.__enter__.return_value
+            response.headers={}
+            response.read.return_value=b'listing'
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                runs = [pool.submit(launch) for _ in range(2)]
+                self.assertEqual(sorted(f.result() for f in runs),[0,2])
+            self.assertCountEqual([c.args[0].full_url for c in request.call_args_list],
+                                  [sync.AIHOT+'/',sync.AIHOT+'/hot'])
+        self.assertIn('snapshot',sync.read_json(listing))
+        self.assertFalse(preview.exists() or progress.exists())
+
+    def test_interrupted_listing_claim_survives_and_blocks_restart_and_detail_plan(self):
+        listing,_,_ = self.listing_cli()
+        def stop(*args,**kwargs):
+            self.assertEqual(sync.read_json(listing)['status'],'in_progress')
+            raise KeyboardInterrupt
+        with patch.object(sync,'open_news',side_effect=stop) as request,patch('sys.stderr'):
+            with patch('sys.argv',['collect','--listings-only']),self.assertRaises(KeyboardInterrupt):
+                sync.main()
+            marker = listing.read_bytes()
+            self.assertEqual(listing.stat().st_mode & 0o777,0o600)
+            for module,flag in [(sync,'--listings-only'),(sync,'--first-page'),(stage,'--plan')]:
+                with patch('sys.argv',['collect',flag]),self.assertRaises(SystemExit):
+                    module.main()
+            request.assert_called_once()
+            self.assertEqual(marker,listing.read_bytes())
+
+    def test_cli_listing_to_review_and_apply_never_reopens_listing(self):
+        listing,preview,progress = self.listing_cli()
+        votes = listing.with_name('votes.json')
         def invoke(module,*args):
             with patch('sys.argv',['program',*args]),patch('builtins.print') as stdout:
                 module.main()

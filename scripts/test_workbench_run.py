@@ -130,6 +130,29 @@ class ScheduledWork(TestCase):
                     self.invoke(*invalid,'--listings-only')
             child.assert_not_called()
 
+    def test_claim_precedes_worker_and_never_overwrites_a_running_or_finished_receipt(self):
+        self.now = self.now.replace(hour=21)
+        for slot in ('1500','2100'):
+            args = [slot,'--group','selected']
+            path = self.folder/f'collect-{slot}-selected.json'
+            def launch(*_):
+                self.assertEqual(run.private_json(path)['status'],'in_progress')
+                if slot=='1500':
+                    raise KeyboardInterrupt
+                return dict(script='selected_sync.py',exit=0)
+            with patch.object(run,'execute',side_effect=launch) as child:
+                if slot=='1500':
+                    with self.assertRaises(KeyboardInterrupt):
+                        self.invoke(*args,'--listings-only')
+                else:
+                    self.assertEqual(self.invoke(*args,'--listings-only'),0)
+                before = path.read_bytes()
+                self.assertEqual(self.invoke(*args,'--listings-only'),2)
+                self.assertEqual(self.invoke(*args),2)
+                child.assert_called_once()
+                self.assertEqual(before,path.read_bytes())
+            self.evidence(slot,dict(selected='unverified' if slot=='1500' else 'listings_only',finance='missing'))
+
     def test_receipt_inspection_rejects_wrong_or_ambiguous_evidence(self):
         self.now = self.now.replace(hour=21)
         path = self.folder/'collect-2100-finance.json'

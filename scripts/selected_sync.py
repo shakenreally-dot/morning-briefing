@@ -36,6 +36,8 @@ _WITHDRAWN = {}  # Identity matters. An unrelated empty response is not withdraw
 
 
 def check_new_batch(listings_only):
+    if LISTINGS.resolve()!=LISTINGS:
+        raise ValueError('分步取件目录不能使用链接')
     if LISTINGS.exists() or LISTINGS.is_symlink():
         raise ValueError('已存在分步取件材料，先核实本批进度，禁止覆盖')
     if listings_only and any(p.exists() or p.is_symlink() for p in
@@ -779,6 +781,8 @@ def main():
             if LISTINGS.resolve()!=LISTINGS or not LISTINGS.is_file():
                 parser.error('缺少原始榜页')
             batch = private_json(LISTINGS)
+            if batch.get('status')=='in_progress':
+                parser.error('榜页取件在途或中断，请核实原批状态')
             progress = private_json(LISTINGS.with_name('selected-pages.json'))
             if (not saved.get('listingDigest')==batch['checksum']==digest(batch['snapshot'])==progress['base']
                     or digest(saved)!=progress.get('previewDigest')):
@@ -789,6 +793,12 @@ def main():
         snapshot = current_preview(saved,fetch)
     else:
         fetch = Fetch(now)
+        if args.listings_only:
+            from morning_store import claim_private
+            try:
+                claim_private(LISTINGS,started=now.isoformat())
+            except FileExistsError:
+                parser.error('已有榜页取件记录，先核实原批状态')
         try:
             if args.listings_only:
                 fetch.single_request = True

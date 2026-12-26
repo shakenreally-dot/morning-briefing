@@ -68,7 +68,9 @@ python3 scripts/selected_stage.py --ids "$id1" "$id2"
 python3 scripts/selected_stage.py --approved logs/approved-readers.json
 ```
 
-第一步和第三步均为离线核对。取得榜页立刻读 `logs/selected-listings.json`，按第三步列出的准确地址逐项核当前授权、在途和实际申请记录，申报尚未申报的同站 GET，空请求体，不追跳转。优先核有降级风险的 `conflicts`、新增、改变和待补项。第四步只传逐址获准的完整 ID，可分组，不重复取已尝试的 ID。检查 `logs/selected-pages.json` 和私有 `logs/selected-originals/` 中的可留存原件。中断项先核实际状态，私有记录不清不能重开。无可核新原页不换旧稿。未获准或未核完的内容如实交接，保持本批原始半小时时限。
+第一步和第三步均为离线核对。精选及午晚班独立分组在启动前独占认领当班分组回执，分步取榜还会在首次请求前认领 `logs/selected-listings.json`。任一处为 `in_progress` 表示在途或中断，先查实际取件和交接，不能清除记录重开或改走整组重取。
+
+取得榜页立刻读 `logs/selected-listings.json`，按第三步列出的准确地址逐项核当前授权、在途和实际申请记录，申报尚未申报的同站 GET，空请求体，不追跳转。优先核有降级风险的 `conflicts`、新增、改变和待补项。第四步只传逐址获准的完整 ID，可分组，不重复取已尝试的 ID。检查 `logs/selected-pages.json` 和私有 `logs/selected-originals/` 中的可留存原件。中断项先核实际状态，私有记录不清不能重开。无可核新原页不换旧稿。未获准或未核完的内容如实交接，保持本批原始半小时时限。
 
 独立核稿后按下节的 ID 与版本映射提供通过项。第五步本地复核原页与版本，生成 `logs/selected-preview.json`，不发布。只有卡片通过时可传空对象并交接详情缺口。检查 `unattempted`、`unapproved`、`preserved` 和最终卡片、正文、撤下清单，按原流程核稿后再执行 `python3 scripts/selected_sync.py --from-preview --apply`。列表和进度文件须与本批一起保留。原批或基准变化、超时、全站限制及尚不明确的拒绝均不可据旧审批继续。
 
