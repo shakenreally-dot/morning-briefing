@@ -6,8 +6,63 @@
   "cutoff": "2026-12-26T09:30:00+08:00",
   "publish": "2026-12-26T09:30:00+08:00",
   "issueNumber": "第 027 期",
-  "storyCount": 6,
+  "storyCount": 9,
   "events": [
+    {
+      "id": "413d2e0689f5b579",
+      "eventId": "413d2e0689f5b579",
+      "title": "前11个月我国高技术产业实际使用外资同比增长26.5%",
+      "summary": "商务部公布，前11个月高技术产业实际使用外资2799.3亿元，同比增长26.5%，占全国实际使用外资的42.3%，同比提高10.4个百分点。同期全国实际使用外资6616.3亿元，同比下降4.6%。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-25T19:29:49+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "商务部当日新数据，全国实际使用外资下降与高技术产业增长并存，两个同比和分母分开表述。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+        "keyword": "2799.3亿元",
+        "publishedAt": "2026-12-25T19:29:49+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html",
+          "keyword": "2799.3亿元",
+          "publishedAt": "2026-12-25T19:29:49+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-26",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-25T19:29:49+08:00",
+        "reason": "商务部当日新数据，全国实际使用外资下降与高技术产业增长并存，两个同比和分母分开表述。",
+        "score": 95
+      },
+      "importance": 5,
+      "score": 4.75,
+      "frontPageRank": 1
+    },
     {
       "id": "ff344964c5e19f7a",
       "eventId": "ff344964c5e19f7a",
@@ -61,7 +116,7 @@
       },
       "importance": 4,
       "score": 4.55,
-      "frontPageRank": 1
+      "frontPageRank": 2
     },
     {
       "id": "f476f764e01d95c7",
@@ -116,7 +171,7 @@
       },
       "importance": 4,
       "score": 4.5,
-      "frontPageRank": 2
+      "frontPageRank": 3
     },
     {
       "id": "7d4644c712649912",
@@ -171,7 +226,7 @@
       },
       "importance": 4,
       "score": 4.4,
-      "frontPageRank": 3
+      "frontPageRank": 4
     },
     {
       "id": "bd056d4470f05a74",
@@ -226,7 +281,165 @@
       },
       "importance": 4,
       "score": 3.95,
-      "frontPageRank": 4
+      "frontPageRank": 5
+    },
+    {
+      "id": "26c47db4b164e588",
+      "eventId": "26c47db4b164e588",
+      "title": "中共中央政治局召开民主生活会，习近平主持并讲话",
+      "summary": "中共中央政治局12月24日至25日召开民主生活会，听取相关工作报告，开展批评和自我批评。习近平主持会议并发表重要讲话，强调推进全面从严治党。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-25T19:01:44+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "会议有新华社原发通稿及两张具名现场原图；与本期其他稿件无同题，不将讲话要求写成已出台新规。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+        "keyword": "开展批评和自我批评",
+        "publishedAt": "2026-12-25T19:01:44+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+          "keyword": "开展批评和自我批评",
+          "publishedAt": "2026-12-25T19:01:44+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-26",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/4efd2b7aaba0eda93977bfce.jpg",
+        "imageUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/Wrc4eDibv3X8mjMx.jpg",
+        "sourceUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+        "sourceLocator": "正文第5块原图及其下一块原注",
+        "caption": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。",
+        "alt": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。",
+        "credit": "新华社记者燕雁摄",
+        "width": 900,
+        "height": 682,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html",
+        "rightsLocator": "正文第5块原图及其下一块原注",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "12月24日至25日，中共中央政治局召开民主生活会，中共中央总书记习近平主持会议并发表重要讲话。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 2,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-25T19:01:44+08:00",
+        "reason": "会议有新华社原发通稿及两张具名现场原图；与本期其他稿件无同题，不将讲话要求写成已出台新规。",
+        "score": 77
+      },
+      "importance": 3,
+      "score": 3.85,
+      "frontPageRank": 6
+    },
+    {
+      "id": "f872b2bde6735676",
+      "eventId": "f872b2bde6735676",
+      "title": "中国大洋101航次从深圳起航，计划开展约50天中印度洋调查",
+      "summary": "自然资源部组织的中国大洋101航次12月25日从深圳起航。“深海一号”搭载“蛟龙”号等装备，计划调查中印度洋热液区、海山和断裂带等典型生境，“蛟龙”号计划下潜约10次。",
+      "summaryEdited": true,
+      "topic": "国际",
+      "section": "B1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-25T19:11:19+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "出航是已发生的独立事件，调查和下潜仍是计划，不写成已取得成果。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+        "keyword": "从深圳起航",
+        "publishedAt": "2026-12-25T19:11:19+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+          "keyword": "从深圳起航",
+          "publishedAt": "2026-12-25T19:11:19+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-26",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/9a3696e69ad0e4b9a8d879ca.jpg",
+        "imageUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/20261225dce729d0da4c49438ea492f47967fa79_608a7a8ee7454a22955a77a6f8c49bd6.jpg",
+        "sourceUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+        "sourceLocator": "正文第6块随文海报，图内标注“新华社权威快报”",
+        "caption": "12月25日，中国大洋101航次起航，开启为期约50天的探索之旅。",
+        "alt": "12月25日，中国大洋101航次起航，开启为期约50天的探索之旅。",
+        "credit": "新华社权威快报",
+        "width": 687,
+        "height": 1024,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html",
+        "rightsLocator": "正文第6块随文海报，图内标注“新华社权威快报”",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 1,
+          "placement": "small",
+          "reason": "12月25日，中国大洋101航次起航，开启为期约50天的探索之旅。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 3,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-25",
+        "sourcePublished": "2026-12-25T19:11:19+08:00",
+        "reason": "出航是已发生的独立事件，调查和下潜仍是计划，不写成已取得成果。",
+        "score": 73
+      },
+      "importance": 3,
+      "score": 3.65,
+      "frontPageRank": 7
     },
     {
       "id": "9391bfe7edb198a7",
@@ -281,7 +494,7 @@
       },
       "importance": 3,
       "score": 3.45,
-      "frontPageRank": 5
+      "frontPageRank": 8
     },
     {
       "id": "1252d095ba2865e9",
@@ -336,7 +549,7 @@
       },
       "importance": 3,
       "score": 3.4,
-      "frontPageRank": 6
+      "frontPageRank": 9
     }
   ],
   "sources": [
@@ -586,6 +799,22 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261225/daa75ae60e3942c0b1fbaad5e87ca217/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/leaders/20261225/b9e95b36360b4559a3a1a9a7b1be0e56/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261225/967697d3f12b4cf4aaf97a1fef5a0e8d/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261225/91836593af3f40e989a8eb85e882c730/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122518032163180/index.html"
     },
     {
@@ -594,26 +823,25 @@
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://www.news.cn/fortune/20261225/91836593af3f40e989a8eb85e882c730/c.html"
-    },
-    {
-      "stage": "editor-reviewed",
       "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html"
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://www.news.cn/fortune/20261225/6981ba5dc2c54fe3b30836b9df837bc4/c.html"
+      "url": "https://www.aljazeera.com/news/2026/12/25/pro-unification-parties-agree-to-form-northern-cyprus-government?traffic_source=rss"
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://www.aljazeera.com/news/2026/12/25/pro-unification-parties-agree-to-form-northern-cyprus-government?traffic_source=rss"
+      "url": "https://www.news.cn/fortune/20261225/6981ba5dc2c54fe3b30836b9df837bc4/c.html"
     }
   ],
   "frontPageIds": [
+    "413d2e0689f5b579",
     "ff344964c5e19f7a",
     "f476f764e01d95c7",
     "7d4644c712649912",
     "bd056d4470f05a74",
+    "26c47db4b164e588",
+    "f872b2bde6735676",
     "9391bfe7edb198a7",
     "1252d095ba2865e9"
   ]
