@@ -198,6 +198,45 @@ class EditorialFigureTest(unittest.TestCase):
         self.assertEqual(second['rightsUrl'],'https://aihot.news/items/i')
         self.assertFalse(current_item_schema({'parserVersion':6}))
 
+    def test_zoom_grid_after_whole_body_section_is_a_separate_gallery(self):
+        from cloud_desk import article_and_gallery
+        grid = ('<div class="mt-4 grid grid-cols-1 gap-2">'
+                '<button class="block cursor-zoom-in"><img src="/photo.png" width="1280" height="960" '
+                'alt="架构图" data-author="供图方"></button>'
+                '<button><img src="/icon.png"></button><button class="cursor-zoom-in" hidden>'
+                '<img src="/hidden.png"></button></div>')
+        base = article('<p>正文末段</p>').decode()
+        markup = base.replace('</section>', '</section>'+grid+'<p>来源：某媒体</p>')
+        detail = published_detail(markup.encode())
+        self.assertEqual([p['kind'] for p in detail['aihotPage']['sections']],['body','gallery','source'])
+        self.assertEqual(len(detail['bodyBlocks']),1)
+        text,picture = article_and_gallery(detail)
+        self.assertEqual(text['text'],'正文末段')
+        self.assertEqual(picture['photo']['src'],'https://aihot.news/photo.png')
+        self.assertEqual(picture['photo']['credit'],'供图方')
+        self.assertEqual(picture['photo']['width'],1280)
+        self.assertEqual(picture['photo']['height'],960)
+        for hidden in [grid.replace('<div','<div aria-hidden="true"'),grid.replace('<div','<div inert'),
+                       grid.replace('<div','<div hidden'),'<p>来源：某媒体</p>'+grid]:
+            other = published_detail(base.replace('</article>',hidden+'</article>').encode())
+            self.assertEqual(len(article_and_gallery(other)),1)
+
+    def test_hidden_zoom_grids_do_not_mask_following_visible_photos(self):
+        zoom = '<div class="grid"><button class="cursor-zoom-in"><img src="/single.png"></button></div>'
+        invisible = [zoom.replace('<div','<div style="display:none"'),
+                     zoom.replace('<button','<button style="color:red; display: None !important;"'),
+                     zoom.replace('<img','<img style="visibility:hidden"'),
+                     zoom.replace('<img','<img style="VISIBILITY: hidden /**/ !important"'),
+                     zoom.replace('<button','<button aria-hidden="TRUE"'),
+                     zoom.replace('<div','<div hidden')]
+        base = article('<p>原文</p>').decode()
+        for ending in ('</section>','</article>'):
+            for hidden in invisible:
+                raw = base.replace(ending,hidden+zoom.replace('/single','/visible')+ending)
+                page = published_detail(raw.encode())['aihotPage']
+                images = [b['photo']['src'] for s in page['sections'] for b in s.get('blocks',[]) if b['kind']=='image']
+                self.assertEqual(images,['https://aihot.news/visible.png'])
+
     def test_trailing_gallery_does_not_capture_controls_or_unrelated_sections(self):
         button = '<button class="cursor-zoom-in"><img src="/sample.png"></button>'
         for snippet in ['<div class="grid"><button><img src="/icon.png"></button></div>',
