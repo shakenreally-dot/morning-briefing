@@ -18,6 +18,7 @@ from workbench_features import BEIJING, ROOT, atomic_json, moment
 
 
 MARKET_GROUPS = {'brokers': 'broker_desk.py', 'closes': 'market_shift.py'}
+INCREMENT_GROUPS = {'selected': 'selected_sync.py', 'finance': 'intraday.py'}
 CLOCKS = {'selected': (9, 30), 'market': (9, 30), 'daily': (9, 30), '1500': (15, 0), '2100': (21, 0)}
 LEAD_HOSTS = {'cls.cn', 'sina.com.cn', 'zhitongcaijing.com', 'stcn.com', 'yicai.com', 'thepaper.cn',
               'eastmoney.com', 'news.cn', 'cnbc.com', 'federalreserve.gov', 'sec.gov', 'pbc.gov.cn',
@@ -52,6 +53,47 @@ def plan(slot, now, replay=False, *, first_page=False):
         commands = ([] if replay else [selection]) + [
             ('intraday.py','--finance','--as-of',when,'--export-review',path)]
     return at, commands
+
+
+def request_scope(cmd, folder, now):
+    """Describe the proposed public reads without fetching, persisting or granting access."""
+    from newsroom_network import add_process_holds
+
+    task = cmd[0]
+    follow = '仅在获准范围内跟进公开原文和重定向，实际域名随候选变化，逐项核实'
+    if task == 'cloud_desk.py':
+        from cloud_desk import listing_specs, listing_endpoint
+        from morning_store import require_access_copy
+        work = morning_work(folder.name, folder.parent)
+        saved = work/folder.name
+        if saved != folder:
+            require_access_copy(folder, saved)
+        if any((saved/'daily'/name).exists() for name in ('batch.json', 'sources')):
+            raise ValueError('请先核实原批')
+        add_process_holds(CLOUD_HOLDS)
+        urls = [listing_endpoint(spec) for spec in listing_specs('daily')] + ['https://aihot.news/']
+        purpose = '晨报原时窗的公开新闻列表和原文核对'
+    elif task == 'intraday.py':
+        from intraday import listing_specs
+        from newsroom_handoff import intraday_holds
+        limits = intraday_holds(folder, today=now.date().isoformat(), preview=True)
+        urls = [s['url'] for s in listing_specs(finance=True)]
+        urls = [url for url in urls if not matching_domain(urlsplit(url).hostname, limits)]
+        purpose = '中美财经公开列表及当班原文核对'
+    elif task == 'selected_sync.py':
+        from selected_sync import Fetch
+        Fetch(now).check()
+        urls = ['https://aihot.news/', 'https://aihot.news/hot']
+        follow = '仅同站获准的专题和条目，不访问外站原文'
+        follow += '，禁止翻页' if '--first-page' in cmd else '，按许可核对后续页'
+        purpose = '核对 AIHOT 精选、完整热榜和详情'
+    else:
+        raise ValueError('未知采集任务')
+    hosts = sorted({urlsplit(url).hostname for url in urls if not held_source(url)})
+    if not hosts or not all(hosts):
+        raise ValueError('没有可列出的入口')
+    return dict(script=task, purpose=purpose, method='GET', requestBody=None,
+                listingHosts=hosts, followUp=follow)
 
 
 def verified_pointer(item, day, now):
@@ -196,7 +238,8 @@ def market_job(group, at, folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('slot', choices=[*CLOCKS,'candidates'])
-    parser.add_argument('--group', choices=MARKET_GROUPS, help='仅 market，可逐组独立启动与留存回执')
+    parser.add_argument('--group', choices=[*MARKET_GROUPS, *INCREMENT_GROUPS],
+                        help='股市或实时午晚班分组独立预览、采集与留存回执')
     parser.add_argument('--replay', action='store_true')
     parser.add_argument('--first-page', action='store_true',help='已知分页受限时仅核首页时间轴和独立榜页')
     parser.add_argument('--input', type=Path)
@@ -204,8 +247,12 @@ def main():
     parser.add_argument('--plan', action='store_true')
     args = parser.parse_args()
     now = datetime.now(BEIJING)
-    if args.group and args.slot != 'market':
-        parser.error('--group 仅用于 market')
+    if args.group in MARKET_GROUPS and args.slot != 'market':
+        parser.error('closes 和 brokers 仅用于 market')
+    if args.group in INCREMENT_GROUPS and (args.slot not in ('1500','2100') or args.replay):
+        parser.error('selected 和 finance 分组仅用于实时午晚班')
+    if args.group == 'finance' and args.first_page:
+        parser.error('财经分组不访问精选，请去掉 --first-page')
     if args.slot == 'candidates':
         if not args.input or args.plan or args.replay or args.first_page:
             parser.error('使用 candidates --input 文件 [--apply]')
@@ -216,8 +263,10 @@ def main():
         parser.error('班次入口只采集，审稿和写入使用分项命令')
     at, cmds = plan(args.slot,now,args.replay,first_page=args.first_page)
     groups = [args.group] if args.group else list(MARKET_GROUPS)
-    if args.group:
+    if args.group in MARKET_GROUPS:
         cmds = [(MARKET_GROUPS[args.group], 'collect')]
+    elif args.group in INCREMENT_GROUPS:
+        cmds = [cmd for cmd in cmds if cmd[0] == INCREMENT_GROUPS[args.group]]
     skipped = []
     folder = ROOT/'logs/newsroom'/str(at.date())
     reason = None
@@ -232,10 +281,21 @@ def main():
         skipped = [dict(script=c[0], status='held', exit=2, reason=reason, guide=AIHOT_GUIDE)
                    for c in cmds if c[0] == 'selected_sync.py']
         cmds = [c for c in cmds if c[0] != 'selected_sync.py']
-    print(json.dumps(dict(slot=args.slot,cutoff=at.isoformat(),commands=cmds,skipped=skipped,replay=args.replay),
-                     ensure_ascii=False),flush=True)
+    report = dict(slot=args.slot,cutoff=at.isoformat(),commands=cmds,skipped=skipped,replay=args.replay)
+    if args.group in INCREMENT_GROUPS:
+        report['group'] = args.group
+    if args.plan and args.slot != 'market':
+        report.update(previewOnly=True, requests=[], commands=[])
+        for cmd in cmds:
+            try:
+                report['requests'].append(request_scope(cmd,folder,now))
+                report['commands'].append(cmd)
+            except (ValueError, TypeError, KeyError, OSError, AttributeError):
+                skipped.append(dict(script=cmd[0], status='review', exit=2,
+                                    reason='未取件，请先核实原批、入口和访问限制'))
+    print(json.dumps(report,ensure_ascii=False),flush=True)
     if args.plan:
-        return 0
+        return 2 if skipped else 0
     if args.slot == 'daily':
         try:
             work = morning_work(str(at.date()),ROOT/'logs/newsroom',writable=True)
@@ -266,7 +326,11 @@ def collect_slot(args,folder,at,cmds,groups,skipped,now):
         record['aihotGuide'] = AIHOT_GUIDE
         if any(r['exit'] and r['script'] in ('selected_sync.py','cloud_desk.py') for r in results):
             print(f'AIHOT 异常先查 {AIHOT_GUIDE}，遵守当前停采和限流，继续独立栏目。')
-    receipt = folder/('collect-'+args.slot+('-replay' if args.replay else '')+'.json')
+    suffix = '-replay' if args.replay else ''
+    if args.group in INCREMENT_GROUPS:
+        record['group'] = args.group
+        suffix = '-'+args.group
+    receipt = folder/('collect-'+args.slot+suffix+'.json')
     atomic_json(receipt,record,mode=0o600)
     print(json.dumps(record,ensure_ascii=False))
     return 2 if any(collection_failed(result) for result in results) else 0

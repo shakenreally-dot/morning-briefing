@@ -113,10 +113,21 @@ def check_selected(start, head, version):
         live = json.loads(fetch(PAGES, SELECTION.removeprefix("public/")))
         if live != json.loads(git("show", f"{head}:{SELECTION}")):
             return {"status": "manifest_mismatch"}
+        complete = live.get("timelineComplete")
+        total = len(live["events"])
+        count = live.get("timelineVerifiedCount", total if complete else None)
+        if (not total or not live["hotEvents"] or type(complete) is not bool
+                or "timelineVerifiedCount" in live and (
+                    type(count) is not int or not 0 <= count <= total or complete and count != total)
+                or any(type(c["hasReaderFile"]) is not bool for field in ("hotEvents", "events")
+                       for c in live[field])):
+            return {"status": "unverified"}
         pending = missing(live)
         hot = sum(card["format"] == "event" for card in pending.values())
-        result = {"status": "pending" if pending else "complete", "hot": hot,
-                  "timeline": len(pending)-hot}
+        # Having local readers for the retained tail is not proof of a complete listing.
+        status = "complete" if complete else "timeline_incomplete"
+        result = {"status": "pending" if pending else status, "hot": hot, "timeline": len(pending)-hot,
+                  "timelineComplete": complete, "timelineVerifiedCount": count, "timelineTotal": total}
         if pending:
             # A repeated ID is a lead. Private handoffs determine actual eligible shifts.
             before = git("rev-list", "-1", "--first-parent", "--before=" +

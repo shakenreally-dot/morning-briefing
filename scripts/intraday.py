@@ -461,7 +461,7 @@ def original_item(item):
         return dict(item,_missingOriginal=reason_code(exc))
 
 
-def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, replay=()):
+def listing_specs(finance):
     catalogs = [s for s in read_json(CONFIG_PATH) if s.get("topic") != "研报" and not s.get("researchKind")]
     if any(s['id']=='xinhua' for s in catalogs):
         catalogs += [dict(id='xinhua-fortune', url='https://www.news.cn/fortune/index.htm', section='fortune/index.htm', kind='xinhua-desk'),
@@ -469,6 +469,11 @@ def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, rep
     if finance:
         catalogs = [s for s in catalogs if s.get('kind')=='xinhua-desk'
                     or (s.get('topic') in ('财经','金融') and s.get('id') != 'ecb')]
+    return catalogs
+
+
+def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, replay=()):
+    catalogs = listing_specs(finance)
     coverage = dict(ok=[], failed={}, originals={}, held=[s['id'] for s in catalogs if held_source(s.get('url',''))],
                     withheldLinks=0, remaining=[])
     catalogs = [s for s in catalogs if s['id'] not in coverage['held']]

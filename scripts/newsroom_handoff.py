@@ -72,14 +72,14 @@ def activate_holds(work=ROOT/'logs/newsroom', *, extra=()):
     add_process_holds([*CLOUD_HOLDS, *hosts])
 
 
-def intraday_holds(base, extra=(), *, today=None):
+def intraday_holds(base, extra=(), *, today=None, preview=False):
     """Keep intraday holds through a failed start or an explicitly authorized retry."""
     # Keep the existing intraday baseline, including in a fresh checkout.
     hosts = ['wsj.com', *CLOUD_HOLDS, *day_holds(base), *extra]
     if today and base.name != today:
         # Historical exports must also respect live stops, without changing the old desk.
         return checked_holds([*hosts, *day_holds(base.parent/today)])
-    return save_holds(base/'intraday', hosts)
+    return checked_holds(hosts) if preview else save_holds(base/'intraday', hosts)
 
 
 def paused(row, hosts):

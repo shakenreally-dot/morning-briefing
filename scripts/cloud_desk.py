@@ -364,16 +364,23 @@ def carried_leads(since, cutoff, *, data=DATA, root=ROOT):
     return rows
 
 
+def listing_specs(mode):
+    sources = [s for s in read_json(ROOT/'config/sources.json') if s['id'] in SOURCES]
+    return [*sources, *XINHUA] + ([''] if mode == 'daily' else [])
+
+
+def listing_endpoint(spec):
+    return 'https://www.news.cn/'+spec if isinstance(spec,str) else spec['url']
+
+
 def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
     scoped = bool(reads and reads.scope_links)
-    def endpoint(spec):
-        return 'https://www.news.cn/'+spec if isinstance(spec,str) else spec['url']
 
     def pull(spec):
         try:
             if isinstance(spec,str):
                 if scoped:
-                    rows,state = reads.listing(endpoint(spec), lambda: xinhua(spec,since,cutoff))
+                    rows,state = reads.listing(listing_endpoint(spec), lambda: xinhua(spec,since,cutoff))
                     if not rows:
                         state.update(status='列表未覆盖有效窗口稿件',reason='未见当期日期线索')
                     return rows,state
@@ -385,7 +392,7 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
                 request['morningList'] = True
             rows, state = fetch_source(request, since,cutoff,reads)
             if not scoped and str(state.get('reason','')) in {str(code) for code in ArticleReads.STOP}:
-                state['stopHost'] = urlsplit(endpoint(spec)).hostname
+                state['stopHost'] = urlsplit(listing_endpoint(spec)).hostname
             return rows, state
         except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError) as exc:
             source_id = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
@@ -393,17 +400,13 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
             if scoped and isinstance(exc,PermissionError):
                 state = dict(id=source_id,status='停采',count=0,reason='本批访问限制')
             elif not scoped and getattr(exc,'code',None) in ArticleReads.STOP:
-                state.update(stopHost=urlsplit(endpoint(spec)).hostname,reason=str(exc.code))
+                state.update(stopHost=urlsplit(listing_endpoint(spec)).hostname,reason=str(exc.code))
             return [], state
-    sources = [s for s in read_json(ROOT/'config/sources.json') if s['id'] in SOURCES]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        desks = [*sources, *XINHUA]
-        if mode == 'daily':
-            desks.append('')
         # Skip a paused listing before scheduling work, even if the feed lives on another host.
         skipped, jobs = [], []
-        for spec in desks:
-            if held_source(endpoint(spec)):
+        for spec in listing_specs(mode):
+            if held_source(listing_endpoint(spec)):
                 name = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
                 skipped.append(dict(id=name,status='停采',count=0,reason='交接停采，未请求'))
             else:

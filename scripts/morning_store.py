@@ -95,8 +95,12 @@ def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
                 or work.is_relative_to(ROOT.resolve()) or ROOT.resolve().is_relative_to(work)
                 or work.stat().st_uid != os.getuid() or work.stat().st_mode & 0o077):
             raise ValueError('晨报私有目录须已存在、在仓库外、仅本人可用且为绝对路径')
-        if (local/day/'daily/batch.json').exists():
-            raise ValueError('本地另有原批，须先核清交接，禁止切换后覆盖')
+        # An interruption can leave originals in this checkout before the
+        # batch header is written. Do not start a new batch in another store.
+        for name in ('batch.json', 'sources'):
+            item = local/day/'daily'/name
+            if item.exists() or item.is_symlink():
+                raise ValueError('本地另有原批或未归批原件，须先核清交接，禁止切换后覆盖')
         identity = dict(day=day,store=digest(str(work)))
         if marker.exists() or marker.is_symlink():
             if private_json(marker)!=identity:
