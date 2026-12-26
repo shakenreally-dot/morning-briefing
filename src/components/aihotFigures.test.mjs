@@ -51,3 +51,29 @@ test('AIHOT figure text, quotes, lists and merged cells render once in source or
     await server.close();
   }
 });
+
+test('AIHOT item progress is a separate disclosure before the article and its later events', async () => {
+  const server = await createServer({
+    server: { middlewareMode: true, hmr: false, ws: false },
+    appType: 'custom', optimizeDeps: { noDiscovery: true },
+  });
+  try {
+    const { AihotPageReader } = await server.ssrLoadModule('/src/components/AihotPageReader.tsx');
+    const entry = { id: 'b', title: '进展标题', sourceName: '媒体甲', url: 'https://aihot.news/items/b',
+      timelineAt: '2026-12-24T08:30:12Z', timeText: '16:30' };
+    const page = { title: '样稿', sections: [
+      { kind: 'item-progress', heading: '1 条进展', reports: [entry] },
+      { kind: 'related-reports', heading: '另外 1 家也报道了', fallbackUrl: 'https://aihot.news/items/a' },
+      { kind: 'body', blocks: [{ kind: 'paragraph', text: '文章主文' }] },
+      { kind: 'related-reports', heading: '事件后续 · 1', blocks: [{ kind: 'paragraph', text: '后续报道' }] },
+    ] };
+    const html = renderToStaticMarkup(createElement(AihotPageReader, {
+      page, allEvents: [], fullTextStatus: 'aihot-page', onOpenFeature: () => {},
+    }));
+    assert.match(html, /<details[^>]*><summary>1 条进展<\/summary>.*<time dateTime="2026-12-24T08:30:12Z">16:30<\/time>.*href="https:\/\/aihot\.news\/items\/b".*进展标题.*媒体甲.*<\/details>.*另外 1 家也报道了.*文章主文.*事件后续.*后续报道/is);
+    assert.equal((html.match(/进展标题/g) || []).length, 1);
+    assert.doesNotMatch(html, /<details[^>]* open/);
+  } finally {
+    await server.close();
+  }
+});

@@ -488,6 +488,7 @@ export interface AihotRelatedReport {
   url?: string;
   originalUrl?: string;
   timelineAt?: string;
+  timeText?: string;
 }
 
 export interface AihotBodyVariant {
@@ -507,6 +508,7 @@ export interface AihotSection {
     | 'guide'
     | 'reason'
     | 'same-event'
+    | 'item-progress'
     | 'related-reports'
     | 'body'
     | 'gallery'

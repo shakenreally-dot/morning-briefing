@@ -1480,6 +1480,30 @@ export function AihotPageReader({
               );
             }
 
+            if (section.kind === 'item-progress' && section.heading && section.reports?.length) {
+              return (
+                <details key={skey} className="aihot-related-reports aihot-progress">
+                  <summary>{section.heading}</summary>
+                  <ul className="aihot-reports-list">
+                    {section.reports.map((row) => {
+                      const href = safeHttpsLink(row.url);
+                      return (
+                        <li key={row.id || row.url} className="aihot-report-row">
+                          <time dateTime={row.timelineAt || undefined}>{row.timeText}</time>
+                          {href ? (
+                            <a href={href} className="aihot-report-title" target="_blank" rel="noopener noreferrer">
+                              {row.title}
+                            </a>
+                          ) : <span className="aihot-report-title">{row.title}</span>}
+                          <span className="aihot-report-source">{row.sourceName}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+              );
+            }
+
             if (section.kind === 'related-reports') {
               return (
                 <RelatedReportsSection
