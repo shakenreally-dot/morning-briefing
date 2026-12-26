@@ -1,7 +1,8 @@
 from datetime import datetime,timedelta,timezone
 from unittest import TestCase
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
+import newsroom_network as network
 from selected_extend import eligible, extend
 from selected_sync import AIHOT, stamp
 
@@ -21,6 +22,7 @@ class ExtendSelected(TestCase):
         def ok(row,**options):
             return eligible(self.preview['manifest'],dict(entries={'/api/site/timeline?cursor=page2':row},**options),self.now)
         self.assertTrue(ok(record))
+        self.assertFalse(ok(record,unscopedDenial=True))
         self.assertFalse(ok(dict(record,restricted=True)))
         self.assertFalse(ok(dict(record,lastError='HTTP 429')))
         self.assertFalse(ok(record,pauseUntil=self.now.timestamp()+1))
@@ -51,6 +53,44 @@ class ExtendSelected(TestCase):
             with self.assertRaises(ValueError):
                 extend(self.preview,dict(self.proof,**bad),self.now,read)
         read.assert_not_called()
+
+    def test_single_page_hold_does_not_cancel_other_visible_details(self):
+        c = dict(self.b,id='aihot-item-c',title='新条目')
+        get = Mock(return_value=dict(aihotPage=dict(title='原页标题')))
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([AIHOT+'/items/b'])
+            packet = extend(self.preview,dict(self.proof,events=[self.a,self.b,c]),self.now,get)
+        self.assertEqual([call.args[0] for call in get.call_args_list],['/items/c'])
+        self.assertEqual(list(packet['details']),['aihot-item-c'])
+        info = packet['diagnostics']['readers']
+        self.assertEqual(info['blocked'],['aihot-item-b'])
+        self.assertEqual(list(info['review']),['aihot-item-c'])
+
+    def test_new_holds_clear_previous_prefix_tail_and_chart_without_losing_new_detail(self):
+        prefix = dict(self.a,format='article',sourceUrl=AIHOT+'/items/a',
+                      hasReaderFile=True,readerSourceVersion='old')
+        tail = dict(prefix,id='aihot-item-tail',sourceUrl=AIHOT+'/items/tail',
+                    timelineAt=stamp(self.now-timedelta(hours=4)))
+        hot = dict(id='aihot-hot',sourceUrl=AIHOT+'/story/hot',format='event',
+                   hasReaderFile=True,readerSourceVersion='old')
+        self.preview['manifest'].update(events=[prefix,tail],hotEvents=[hot],timelineVerifiedCount=1)
+        old_ids = [row['id'] for row in [hot,prefix,tail]]
+        self.preview['details'] = {uid:{'id':uid} for uid in old_ids}
+        self.preview['diagnostics'] = dict(readers=dict(review=dict.fromkeys(old_ids,'old'),reused=old_ids))
+        get = Mock(return_value=dict(aihotPage=dict(title='本次获准页')))
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([c['sourceUrl'] for c in [prefix,tail,hot]])
+            packet = extend(self.preview,self.proof,self.now,get)
+        self.assertEqual([call.args[0] for call in get.call_args_list],['/items/b'])
+        self.assertEqual(list(packet['details']),['aihot-item-b'])
+        self.assertEqual(set(packet['diagnostics']['readers']['blocked']),set(old_ids))
+        self.assertFalse(packet['diagnostics']['readers']['reused'])
+        self.assertEqual(list(packet['diagnostics']['readers']['review']),['aihot-item-b'])
+        self.assertTrue(all(row['hasReaderFile'] for row in [prefix,tail,hot]))
+        for row in packet['manifest']['hotEvents']+packet['manifest']['events']:
+            if row['id'] in old_ids:
+                self.assertFalse(row['hasReaderFile'])
+                self.assertNotIn('readerSourceVersion',row)
 
     def test_full_window_requires_seven_days_or_real_end(self):
         self.b['timelineAt']=stamp(self.now-timedelta(days=8))

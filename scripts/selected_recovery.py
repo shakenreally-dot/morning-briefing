@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from selected_sync import (AIHOT, OUT, ROOT, WINDOW, Fetch, activate_holds, atomic_json, digest,
-                           held_source, identity, moment, probe, reader, reader_content, stamp,
+                           detail_blocked, held_source, identity, moment, probe, reader, reader_content, stamp,
                            valid_packet)
 
 PREVIEW = ROOT/'logs/selected-recovery.json'
@@ -27,13 +27,14 @@ def collect(manifest, ids, fetch, now):
         card = pending[uid]
         folder, key = identity(card)
         route = f'/{folder}/{key}'
-        if fetch.revoked(route):
+        if detail_blocked(fetch,route):
             failures[uid] = 'withdrawn_or_restricted'
             continue
         result = probe(fetch, route, lambda raw: reader(raw, folder, key), required=False)
-        if not result or fetch.revoked(route):
+        blocked = detail_blocked(fetch,route)
+        if not result or blocked:
             entry = fetch.cache.entries.get(route, {})
-            failures[uid] = ('withdrawn_or_restricted' if fetch.revoked(route)
+            failures[uid] = ('withdrawn_or_restricted' if blocked
                              else entry.get('lastError') or 'no_verified_page')
             continue
         payload = dict(id=uid, **result)
@@ -57,10 +58,13 @@ def apply(output, preview, approved, fetch, now):
     if (held_source(AIHOT) or digest(manifest) != preview['base'] or not isinstance(approved, dict)
             or not approved or not approved.keys() <= pending.keys() & preview['details'].keys()):
         raise ValueError('清单已变、停采或没有匹配的核稿记录')
-    writes = {}
+    writes, blocked = {}, []
     for uid, version in approved.items():
         card = pending[uid]
         folder, key = identity(card)
+        if detail_blocked(fetch,f'/{folder}/{key}'):
+            blocked.append(uid)
+            continue
         dest = output/folder/(key+'.json')
         candidate = preview['details'][uid]
         packet, at = candidate['packet'], moment(candidate['observedAt'])
@@ -74,8 +78,10 @@ def apply(output, preview, approved, fetch, now):
         writes[dest] = packet
     for dest, packet in writes.items():
         atomic_json(dest, packet, compact=True)
-    atomic_json(output/'manifest.json', manifest, compact=True)
-    return dict(added=list(approved), pending=list(missing(manifest)))
+    if writes:
+        atomic_json(output/'manifest.json', manifest, compact=True)
+    return dict(added=[packet['id'] for packet in writes.values()],blocked=blocked,
+                pending=list(missing(manifest)))
 
 
 def main():

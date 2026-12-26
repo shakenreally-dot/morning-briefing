@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 import selected_recovery as repair
+import newsroom_network as network
 import shift_delivery as d
 import shift_watch as watch
 
@@ -83,13 +84,57 @@ class RecoveryTest(unittest.TestCase):
         review = repair.collect(self.source,[self.story,self.item],self.fetch,self.now)
         self.assertEqual(review['failures'],{self.story:'withdrawn_or_restricted'})
         self.assertEqual(self.fetch.call_count,1)
-        with self.assertRaises(ValueError):
-            self.apply()
+        held = self.apply({self.story:self.review[self.story]})
+        self.assertEqual(held['blocked'],[self.story])
+        self.assertFalse(held['added'])
+        self.assertFalse((self.out/'story/s.json').exists())
+        self.assertEqual((self.root/d.MANIFEST).read_bytes(),self.old[d.MANIFEST])
         with self.assertRaises(ValueError):
             repair.collect(self.source,['unknown'],self.fetch,self.now)
         with patch.object(repair,'held_source',return_value=True),self.assertRaises(ValueError):
             self.apply()
         self.assertFalse((self.out/'items/i.json').exists())
+
+    def test_single_handoff_stop_does_not_cancel_recovery_or_publish_cached_copy(self):
+        self.fetch.reset_mock()
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds(['https://aihot.news/story/s'])
+            result = repair.collect(self.source,[self.story,self.item],self.fetch,self.now)
+            self.assertEqual([c.args[0] for c in self.fetch.call_args_list],['/items/i'])
+            self.assertEqual(result['failures'],{self.story:'withdrawn_or_restricted'})
+            self.assertEqual(list(result['details']),[self.item])
+            # The old approval predates the stop. Apply only the still-authorized item.
+            applied = self.apply()
+            self.assertEqual(applied['blocked'],[self.story])
+            self.assertEqual(applied['added'],[self.item])
+            self.assertEqual(applied['pending'],[self.story])
+            receipt = d.package(self.root,'readers','2026-12-25',self.delta())
+            self.assertTrue(receipt['needsReaderReview'])
+            self.assertEqual(receipt['pendingReaders'],[self.story])
+            self.assertFalse((self.out/'story/s.json').exists())
+
+    def test_completed_recovery_reports_no_unresolved_pages(self):
+        self.apply()
+        receipt = d.package(self.root,'readers','2026-12-25',self.delta())
+        self.assertFalse(receipt['needsReaderReview'])
+        self.assertEqual(receipt['pendingReaders'],[])
+        self.assertTrue((self.out/'items/i.json').exists())
+
+    def test_unchanged_reader_archive_reports_pending_and_still_rejects_reformatting(self):
+        original = self.root/'original'
+        (original/d.MANIFEST).parent.mkdir(parents=True)
+        (original/d.DATA/'issues.json').write_text('[]')
+        (original/d.MANIFEST).write_bytes(self.old[d.MANIFEST])
+        before = d.original(self.root,folder=original)
+        diff = d.delta(self.root,'readers','2026-12-25',before)
+        receipt = d.package(self.root,'readers','2026-12-25',diff)
+        self.assertFalse(receipt['changed'])
+        self.assertTrue(receipt['needsReaderReview'])
+        self.assertEqual(receipt['pendingReaders'],[self.story,self.item])
+        self.assertFalse((self.root/'logs/delivery').exists())
+        (self.root/d.MANIFEST).write_bytes(self.old[d.MANIFEST]+b'\n')
+        with self.assertRaises(ValueError):
+            d.delta(self.root,'readers','2026-12-25',before)
 
     def test_reject_empty_or_overwritten_page(self):
         self.apply()

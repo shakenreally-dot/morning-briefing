@@ -7,7 +7,8 @@ import json
 import subprocess
 
 from selected_sync import (AIHOT, KEY, PREVIEW, ROOT, OUT, Fetch, activate_holds, atomic_json, digest,
-                           append_tail, held_source, identity, moment, plain, probe, publish, reader, valid_packet)
+                           append_tail, current_preview, detail_blocked, held_source, identity, moment, plain, probe, publish,
+                           reader, valid_packet)
 
 
 VISIBLE = ROOT/'logs/selected-visible.json'
@@ -21,7 +22,7 @@ def eligible(manifest, state, now, observation=None):
     start = moment(manifest.get('checkedAt'))
     if (not start or held_source(AIHOT) or manifest.get('timelineComplete') is not False
             or not timedelta() <= now-start <= timedelta(minutes=30)
-            or state.get('pauseUntil',0)>now.timestamp()
+            or state.get('unscopedDenial') or state.get('pauseUntil',0)>now.timestamp()
             or state.get('entries',{}).get('/',{}).get('restricted')):
         return False
     if observation:
@@ -37,6 +38,7 @@ def eligible(manifest, state, now, observation=None):
 
 
 def extend(snapshot, proof, now, fetch):
+    snapshot = current_preview(snapshot,fetch)
     src = snapshot['manifest']
     old = src['events']
     info = snapshot.get('diagnostics',{}).get('timeline',{})
@@ -114,8 +116,20 @@ def extend(snapshot, proof, now, fetch):
     if complete:
         timeline.pop('reason',None)
         timeline.pop('failedRoute',None)
+    diagnostic = snapshot.get('diagnostics',{}).get('readers',{})
+    review = {uid:v for uid,v in diagnostic.get('review',{}).items() if uid in active}
+    blocked = set(diagnostic.get('blocked',[]))
+    for card in cards[verified:count]:
+        uid = card['id']
+        if card['hasReaderFile']:
+            if tail.get(uid,{}).get('readerSourceVersion') != card['readerSourceVersion']:
+                review[uid] = card['readerSourceVersion']
+        elif detail_blocked(fetch,card['sourceUrl'].removeprefix(AIHOT)):
+            blocked.add(uid)
+    pending = {c['id'] for c in cards+src.get('hotEvents',[]) if not c.get('hasReaderFile')}
+    readers = dict(diagnostic,review=review,blocked=sorted(blocked & pending))
     return dict(manifest=manifest,details={k:v for k,v in details.items() if k in active},
-                diagnostics=dict(snapshot.get('diagnostics',{}),timeline=timeline))
+                diagnostics=dict(snapshot.get('diagnostics',{}),timeline=timeline,readers=readers))
 
 
 def main():
@@ -126,6 +140,7 @@ def main():
     now = datetime.now(timezone.utc)
     packet = json.loads(PREVIEW.read_bytes())
     fetch = Fetch(now)
+    fetch.check()
     if not eligible(packet['manifest'],fetch.cache.state,now,packet.get('diagnostics',{}).get('timeline')):
         raise ValueError('仅可在本批官网分页超时且未受限时补核，保留已有预览')
     if not args.from_visible:

@@ -3,8 +3,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
+import newsroom_network as network
 import selected_sync as sync
 
 
@@ -201,6 +202,154 @@ class SelectedSyncTest(unittest.TestCase):
     def test_story_identity(self):
         with patch.object(sync,'linked_story',return_value=dict(publicId='one',digest='综述')):
             self.assertEqual(sync.reader(b'', 'story','one')['storyDetail']['digest'],'综述')
+
+    def test_known_single_page_refusal_keeps_other_readers_in_review(self):
+        self.responses['/items/a'] = self.item
+        self.responses['/story/s6'] = dict(storyDetail=dict(publicId='s6',title='热点事件6',digest='正文'))
+        get = Mock(side_effect=self.fetch)
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([sync.AIHOT+'/story/s5'])
+            result = sync.collect(get,self.now,self.out,first_page=True)
+        self.assertNotIn('/story/s5',[call.args[0] for call in get.call_args_list])
+        self.assertNotIn(self.cursor,[call.args[0] for call in get.call_args_list])
+        hot = result['manifest']['hotEvents']
+        self.assertFalse(hot[4]['hasReaderFile'])
+        self.assertEqual([c['hotRank'] for c in hot],list(range(1,11)))
+        self.assertTrue(hot[5]['hasReaderFile'])
+        info = result['diagnostics']['readers']
+        self.assertEqual(info['blocked'],['aihot-s5'])
+        self.assertEqual(set(info['review']),{'aihot-item-a','aihot-s6'})
+        for uid,version in info['review'].items():
+            self.assertEqual(version,result['details'][uid]['readerSourceVersion'])
+
+    def test_new_hold_rejects_previously_read_page_and_preserves_retained_tail_without_body(self):
+        self.responses['/items/a'] = self.item
+        self.responses['/items/b'] = self.item.replace(b'/items/a',b'/items/b')
+        first = sync.collect(self.fetch,self.now,self.out)
+        sync.publish(first,self.out,self.now,apply=True)
+        self.assertTrue((self.out/'items/b.json').is_file())
+        get = Mock(side_effect=self.fetch)
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([sync.AIHOT+'/items/b'])
+            with self.assertRaisesRegex(ValueError,'停采'):
+                sync.publish(first,self.out,self.now,apply=True)
+            update = sync.collect(get,self.now,self.out,first_page=True)
+            info = update['diagnostics']['readers']
+            self.assertEqual(info['blocked'],['aihot-item-b'])
+            self.assertEqual(info['removed'],['aihot-item-b'])
+            self.assertEqual(info['review'],{})
+            self.assertNotIn('aihot-item-b',update['details'])
+            self.assertNotIn('/items/b',[call.args[0] for call in get.call_args_list])
+            sync.publish(update,self.out,self.now,apply=True)
+            self.assertTrue((self.out/'items/a.json').is_file())
+            self.assertFalse((self.out/'items/b.json').exists())
+
+    def test_private_access_file_accepts_only_exact_detail_pages_before_any_requests(self):
+        path = self.out/'selected-access.json'
+        with patch.object(sync,'HTTP_STATE',self.out/'cache.json'), patch.object(
+                network,'HELD_LINKS',frozenset()), patch.object(sync,'open_news') as request:
+            for record in ({},['https://other.test/items/a'],[sync.AIHOT+'/'],
+                           [sync.AIHOT+'/items/a?secret=1'],[sync.AIHOT+'/story/s/extra'],[0]):
+                sync.atomic_json(path,record)
+                with self.assertRaises(ValueError):
+                    sync.Fetch(self.now)
+            sync.atomic_json(path,[sync.AIHOT+'/items/a',sync.AIHOT+'/story/b'])
+            fetch = sync.Fetch(self.now)
+            for route in ('/items/a','/story/b'):
+                self.assertEqual(sync.probe(fetch,route,None,required=False),{})
+            self.assertFalse(network.held_source(sync.AIHOT+'/story/bb'))
+            self.assertFalse(network.held_source(sync.AIHOT))
+            request.assert_not_called()
+
+    def test_unknown_denial_and_site_backoff_still_stop(self):
+        for error in (PermissionError('unscoped'), HTTPError('/',429,'rate',{},None),
+                      HTTPError('/',403,'stop',{'Retry-After':'300'},None)):
+            with self.assertRaises(PermissionError):
+                sync.probe(Mock(side_effect=error),'/items/a',None,required=False)
+        with patch.object(network,'HELD_HOSTS',{'aihot.news'}), self.assertRaises(PermissionError):
+            sync.probe(Mock(),'/items/a',None,required=False)
+
+    def test_real_cache_propagates_unscoped_permission_but_isolates_http_403(self):
+        with patch.object(sync,'HTTP_STATE',self.out/'cache.json'),patch.object(
+                sync,'open_news',side_effect=PermissionError('unknown')) as request:
+            fetch = sync.Fetch(self.now)
+            for route in ('/items/a','/items/b'):
+                with self.assertRaises(PermissionError):
+                    sync.probe(fetch,route,lambda raw:raw,required=False)
+            request.assert_called_once()
+            request.reset_mock()
+            request.side_effect = [HTTPError('/',403,'no',{},None) for _ in range(2)]
+            fetch = sync.Fetch(self.now)
+            for route in ('/items/a','/items/b'):
+                self.assertIsNone(sync.probe(fetch,route,lambda raw:raw,required=False))
+            self.assertEqual(request.call_count,2)
+
+    def test_unscoped_stop_survives_process_restart_and_payload_expiry(self):
+        with patch.object(sync,'HTTP_STATE',self.out/'cache.json'), patch.object(
+                sync,'open_news',side_effect=PermissionError('unknown')) as request:
+            fetch = sync.Fetch(self.now)
+            with self.assertRaises(PermissionError):
+                sync.probe(fetch,'/items/a',None,required=False)
+            fetch.save()
+            for days in (1,2):
+                restarted = sync.Fetch(self.now+timedelta(days=days))
+                with self.assertRaises(PermissionError):
+                    restarted.check()
+                with self.assertRaises(PermissionError):
+                    sync.current_preview({},restarted)
+                restarted.save()
+            request.assert_called_once()
+
+    def test_wrapped_denial_stops_real_urllib_and_cannot_reuse_a_previous_reader(self):
+        with patch.object(sync, 'HTTP_STATE', self.out/'cache.json'), patch(
+                'http.client.HTTPSConnection.request', side_effect=PermissionError('unknown')) as request:
+            fetch = sync.Fetch(self.now)
+            fetch.cache.entries['/items/a'] = dict(payload={'previous': True}, verified=fetch.cache.now-120)
+            with self.assertRaises(PermissionError):
+                sync.probe(fetch, '/items/a', lambda raw: raw, required=False)
+            self.assertNotIn('payload', fetch.cache.entries['/items/a'])
+            with self.assertRaises(PermissionError):
+                sync.probe(fetch, '/items/b', None, required=False)
+            fetch.save()
+            with self.assertRaises(PermissionError):
+                sync.Fetch(self.now+timedelta(days=1)).check()
+            request.assert_called_once()
+
+    def test_wrapped_permission_denial_is_not_a_transient_timeout(self):
+        for error in (URLError(PermissionError('stop')), URLError(URLError(PermissionError('stop')))):
+            with self.assertRaises(PermissionError):
+                sync.probe(Mock(side_effect=error), '/items/a', None, required=False)
+        self.assertIsNone(sync.probe(Mock(side_effect=URLError(TimeoutError())), '/items/a', None, required=False))
+
+    def test_reopen_preview_without_loading_blocked_copies_or_refreshing_time(self):
+        self.responses['/items/a'] = self.item
+        self.responses['/items/b'] = self.item.replace(b'/items/a',b'/items/b')
+        original = sync.collect(self.fetch,self.now,self.out)
+        fetch = Mock()
+        fetch.revoked.side_effect = lambda route:route=='/items/a'
+        clean = sync.current_preview(original,fetch)
+        fetch.assert_not_called()
+        self.assertEqual(clean['manifest']['checkedAt'],original['manifest']['checkedAt'])
+        self.assertEqual(list(clean['details']),['aihot-item-b'])
+        self.assertTrue(original['manifest']['events'][0]['hasReaderFile'])
+        self.assertTrue(sync.publish(clean,self.out,self.now,apply=True)['applied'])
+        self.assertFalse((self.out/'items/a.json').exists())
+        self.assertTrue((self.out/'items/b.json').is_file())
+
+    def test_withdrawing_from_retained_listing_keeps_last_real_observation(self):
+        self.responses['/items/a'] = self.item
+        old = self.saved()
+        self.responses.clear()
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([sync.AIHOT+'/items/a'])
+            result = sync.collect(self.fetch,self.now,self.out)
+            sync.publish(result,self.out,self.now,apply=True)
+        public = sync.read_json(self.out/'manifest.json')
+        self.assertFalse(public['events'][0]['hasReaderFile'])
+        self.assertNotIn('readerSourceVersion',public['events'][0])
+        for key in ('checkedAt','hotCheckedAt','timelineCheckedAt','timelineComplete','timelineVerifiedCount'):
+            self.assertEqual(old[key],public[key])
+        self.assertFalse((self.out/'items/a.json').exists())
 
     def test_first_page_mode_does_not_touch_cursors_or_retained_tail(self):
         self.saved()

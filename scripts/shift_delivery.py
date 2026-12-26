@@ -106,9 +106,30 @@ def reader_additions(root, old, current, before):
                 files.add(path)
             elif card['hasReaderFile'] and before(path) != regular(root, path):
                 raise ValueError('不得重写已刊详情')
+    if len(files) == 1 and before(MANIFEST) == regular(root,MANIFEST):
+        return set()  # No new approvals: report outstanding IDs without creating an empty PR.
     if len(files) == 1 or stable_json(old) != stable_json(current):
         raise ValueError('仅允许待补变为已核，保留原榜、时间轴、时间及已有详情')
     return files
+
+
+def only_reader_removals(root, previous, current, before):
+    """Do not invent a fresh listing observation when withdrawing a reader."""
+    if len(previous)!=len(current):
+        return False
+    for prior, card in zip(previous,current):
+        section,key = identity(card)
+        path = SELECTED/section/(key+'.json')
+        if stable_json(prior) == stable_json(card):
+            if before(path) != (regular(root,path) if card['hasReaderFile'] else None):
+                return False
+            continue
+        expected = dict(prior,hasReaderFile=False)
+        version = expected.pop('readerSourceVersion',None)
+        if (prior.get('hasReaderFile') is not True or not version
+                or stable_json(card)!=stable_json(expected) or before(path) is None):
+            return False
+    return True
 
 
 def approved_paths(root, group, day, before):
@@ -139,16 +160,29 @@ def approved_paths(root, group, day, before):
             if at.astimezone(BEIJING).date() > target:
                 raise ValueError('补发日期早于原清单')
             return reader_additions(root, old, current, before)
-        if (at.astimezone(BEIJING).date() != target
-                or old and at < moment(old['checkedAt'])
+        if (at.astimezone(BEIJING).date() > target or old and at < moment(old['checkedAt'])
                 or len(current['hotEvents']) < len(old.get('hotEvents',[]))):
             raise ValueError('精选不是该日新批次或会覆盖完整榜')
+        unchanged_clocks = 0
         for key, field in [('hotCheckedAt','hotEvents'), ('timelineCheckedAt','events')]:
             previous = old.get(key,old.get('checkedAt'))
             if previous and moment(current.get(key,current['checkedAt'])) < moment(previous):
                 raise ValueError('不能回退分项同步时间')
-            if previous and current[field] != old[field] and current.get(key,current['checkedAt']) == previous:
-                raise ValueError('变更的分项仍使用旧时间，请复核')
+            if previous and moment(current.get(key,current['checkedAt'])) == moment(previous):
+                unchanged_clocks += 1
+                coverage_changed = field=='events' and any(
+                    current.get(k)!=old.get(k) for k in ('timelineComplete','timelineVerifiedCount'))
+                if (coverage_changed or current.get(key,current['checkedAt']) != previous
+                        or not only_reader_removals(root,old[field],current[field],before)):
+                    raise ValueError('变更的分项仍使用旧时间，请复核')
+        if unchanged_clocks == 2:
+            # A removal never retimes the archive, even for a cross-day handoff.
+            if stable_json(dict(old,events=current['events'],hotEvents=current['hotEvents']))!=stable_json(current):
+                raise ValueError('旧时间只允许撤下详情，不能改动时间或核对范围')
+            if old == current and before(MANIFEST) != regular(root,MANIFEST):
+                raise ValueError('旧时间不重写原清单')
+        elif at.astimezone(BEIJING).date() != target:
+            raise ValueError('精选不是该日新批次')
         for card in current['hotEvents']+current['events']:
             if not card['hasReaderFile']:
                 section,key = identity(card)
@@ -267,8 +301,16 @@ def delta(root, group, day, before):
 
 
 def package(root, group, day, changes):
+    # Include unresolved readers in the private receipt, even for a fallback built from
+    # listings alone. No separate recovery files or approvals enter the upload.
+    followup = {}
+    if group in ('selected','readers'):
+        current = json.loads(changes[MANIFEST]) if MANIFEST in changes else read(root/MANIFEST)
+        pending = [card['id'] for field in ('hotEvents','events')
+                   for card in current[field] if not card['hasReaderFile']]
+        followup = dict(pendingReaders=pending,needsReaderReview=bool(pending))
     if not changes:
-        return {'changed':False}
+        return dict(changed=False,**followup)
     directory = root/'logs/delivery'
     if directory.resolve() != directory:
         raise ValueError('交付工作目录不能是符号链接')
@@ -284,7 +326,7 @@ def package(root, group, day, changes):
         dest.write_bytes(raw)
         groups[str(path.parent)].append(dict(name=path.name,bytes=len(raw),sha256=sha256(raw).hexdigest()))
     receipt = dict(changed=True,branch=f'newsroom/{day}/{group}-{batch.name.removeprefix(f"{day}-{group}-")}',
-                   directory=str(batch.relative_to(root)),uploadByFolder=groups,remove=removed)
+                   directory=str(batch.relative_to(root)),uploadByFolder=groups,remove=removed,**followup)
     atomic_json(batch/'receipt.json',receipt,mode=0o600)
     return receipt
 
