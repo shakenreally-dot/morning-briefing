@@ -12,7 +12,7 @@ from urllib.parse import quote
 from urllib.error import HTTPError, URLError
 from time import sleep
 
-from aihot_feed import homepage_marks, published_detail
+from aihot_feed import ITEM_DETAIL_VERSION, homepage_marks, published_detail
 from aihot_route_data import published_route_data
 from cloud_features import chart_heat
 from event_topics import linked_story
@@ -310,7 +310,7 @@ def visible_block(block):
         return any(map(plain,block.get('items',[]))) or any(
             visible_block(child) for entry in block.get('entries',[]) if isinstance(entry,dict)
             for child in entry.get('blocks',[]))
-    if kind == 'quote':
+    if kind in ('quote','figure','figcaption'):
         return any(map(visible_block,block.get('blocks',[])))
     if kind == 'table':
         return any(map(plain,block.get('headers',[]))) or any(
@@ -318,7 +318,7 @@ def visible_block(block):
     if kind == 'image':
         photo = block.get('photo') or {}
         return bool(plain(photo.get('src')) or plain(photo.get('url')))
-    return kind == 'video' and bool(plain(block.get('url')))
+    return kind in ('video','audio') and bool(plain(block.get('url')))
 
 
 def reader_content(packet, folder):
@@ -480,7 +480,8 @@ def publish(snapshot, output, now, *, apply):
     if old and manifest['hotEvents'] and len(manifest['hotEvents']) < len(old.get('hotEvents',[])):
         raise ValueError('拒绝用不完整榜单覆盖已核榜单')
     if not manifest['hotEvents'] or not manifest['events']:
-        return dict(checkedAt=manifest['checkedAt'], changed=False, applied=False,
+        return dict(checkedAt=old.get('checkedAt'), previewAt=manifest['checkedAt'], processedAt=stamp(now),
+                    changed=False, applied=False,
                     hot=len(manifest['hotEvents']), selected=len(manifest['events']),
                     complete=manifest['timelineComplete'], readers=len(details),
                     pending=[c['sourceUrl'] for c in manifest['hotEvents']+manifest['events']
@@ -505,24 +506,25 @@ def publish(snapshot, output, now, *, apply):
         if read_json(dest) != packet:
             writes.append((dest,packet))
     changed = changed or bool(writes or revoked)
+    product = manifest if changed else old
+    if (old and revoked and not writes and all(
+            moment(manifest.get(clock,manifest['checkedAt'])) == moment(old.get(clock,old['checkedAt']))
+            for clock in ('hotCheckedAt','timelineCheckedAt'))):
+        # Both the preview receipt and the published withdrawal retain the original clocks.
+        product = dict(manifest,checkedAt=old['checkedAt'])
+        for clock in ('hotCheckedAt','timelineCheckedAt'):
+            if clock in old:
+                product[clock] = old[clock]
+            else:
+                product.pop(clock,None)
     if changed and apply:
         for dest,packet in writes:
             atomic_json(dest,packet,compact=True)
-        product = manifest
-        if (old and revoked and not writes and all(
-                moment(manifest.get(clock,manifest['checkedAt'])) == moment(old.get(clock,old['checkedAt']))
-                for clock in ('hotCheckedAt','timelineCheckedAt'))):
-            # Retain the publication's clocks, not the time the withdrawal was processed.
-            product = dict(manifest,checkedAt=old['checkedAt'])
-            for clock in ('hotCheckedAt','timelineCheckedAt'):
-                if clock in old:
-                    product[clock] = old[clock]
-                else:
-                    product.pop(clock,None)
         atomic_json(output/'manifest.json',product,compact=True)
         for path in revoked:
             path.unlink(missing_ok=True)
-    return dict(checkedAt=manifest['checkedAt'], changed=changed, applied=changed and apply,
+    return dict(checkedAt=product['checkedAt'], previewAt=manifest['checkedAt'], processedAt=stamp(now),
+                changed=changed, applied=changed and apply,
                 hot=len(manifest['hotEvents']), selected=len(manifest['events']),
                 complete=manifest['timelineComplete'], readers=len(details), pending=pending,
                 diagnostics=diagnostics)
@@ -545,6 +547,14 @@ class Fetch:
         load_detail_holds(HTTP_STATE.with_name('selected-access.json'))
         self.cache = AihotCache(HTTP_STATE, now=now, opener=self.open)
         self.cache.retry_delays = (1,)
+        # A conditional 304 cannot repair a lossy extraction. Keep all access/backoff
+        # records and wait for the next permitted observation of the actual page.
+        if self.cache.state.get('selectedItemVersion') != ITEM_DETAIL_VERSION:
+            for route,entry in self.cache.entries.items():
+                if route.startswith('/items/'):
+                    entry.pop('payload',None)
+                    entry.pop('etag',None)
+            self.cache.state['selectedItemVersion'] = ITEM_DETAIL_VERSION
         for route in self.cache.state.get('restrictedRoutes',[]):
             self.cache.entries[route] = dict(restricted=True)
 

@@ -104,7 +104,7 @@ def allowed_text(raw):
 
 ITEM_PATH = re.compile(r"/items/([A-Za-z0-9_-]{1,80})/?")
 AIHOT = "https://aihot.news"
-ITEM_DETAIL_VERSION = 4
+ITEM_DETAIL_VERSION = 5
 GROUP_HEADING = re.compile(r"(?:另外\s*\d+\s*家也报道了|\d+\s*篇报道)")
 PUBLIC_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
@@ -198,6 +198,8 @@ def source_name(article, original, canonical) -> str:
 INLINE_TAGS = {"a", "strong", "b", "em", "i", "code", "mark", "sub", "sup", "del", "s", "u", "kbd", "small", "q"}
 BLOCK_KINDS = {"p": "paragraph", "blockquote": "quote", "pre": "code",
                **dict.fromkeys(("h1", "h2", "h3", "h4", "h5", "h6"), "heading")}
+PLAYERS = {"video", "iframe", "audio"}
+MEDIA_TAGS = PLAYERS | {"img"}
 
 
 def inline_content(node, canonical, pictures=None):
@@ -230,18 +232,34 @@ def inline_of(node, canonical, pictures=None):
     return list(inline_content(node, canonical, pictures))
 
 
+def visible_descendants(node):
+    for child in node.elements():
+        if child.tag not in HIDDEN_TAGS and child.attrs.get("aria-hidden") != "true":
+            yield child
+            yield from visible_descendants(child)
+
+
 def picture_blocks(node, canonical, original, publisher):
-    figure_caption = next((item for item in node.walk() if item.tag == "figcaption"), None)
+    figure_caption = next((item for item in visible_descendants(node) if item.tag == "figcaption"), None)
     caption = clean_detail_text(figure_caption.text()) if figure_caption else ""
-    for image in (item for item in (node, *node.walk()) if item.tag in {"img","video","iframe"}):
-        if image.tag in {"video","iframe"}:
+    for image in (item for item in (node, *visible_descendants(node)) if item.tag in MEDIA_TAGS):
+        if image.tag in PLAYERS:
             source = image.attrs.get("src") or image.attrs.get("data-src") or next(
                 (child.attrs.get("src") for child in image.elements() if child.tag=="source" and child.attrs.get("src")), "")
             if url := detail_url(source,canonical):
+                if image.tag == "audio":
+                    audio = {"kind":"audio","url":url,"sourceUrl":original or canonical,
+                             "text":caption or image.attrs.get("title","")}
+                    if figure_caption:
+                        audio["captionBlocks"] = nested_blocks(figure_caption, canonical, original, publisher)
+                    yield audio
+                    continue
                 video = {"kind":"video","url":url,"sourceUrl":original or canonical,
                          "embed":image.tag=="iframe","text":caption or image.attrs.get("title","")}
                 if poster := detail_url(image.attrs.get("poster"),canonical):
                     video["poster"] = poster
+                if figure_caption:
+                    video["captionBlocks"] = nested_blocks(figure_caption, canonical, original, publisher)
                 yield video
             continue
         src = detail_url(image.attrs.get("src") or image.attrs.get("data-src"), canonical)
@@ -305,25 +323,62 @@ def table_block(table, canonical):
 def nested_blocks(container, canonical, original, publisher):
     blocks = []
     pending = []
+
+    def flush_inline():
+        if pending:
+            # An inline link or picture may have an image but no text.
+            paragraph = Element("p", children=pending)
+            blocks.extend(prose_blocks(Element("div", children=[paragraph]), canonical, original, publisher))
+            pending.clear()
+
     for child in container.children:
-        if isinstance(child, Element) and child.tag in {*BLOCK_KINDS, "hr", "div", "figure", "img", "video", "iframe", "table", "ol", "ul"}:
-            if pending and (text := clean_detail_text(Element("span", children=pending).text())):
-                blocks.append({"kind": "paragraph", "text": text, "inline": inline_of(Element("span", children=pending), canonical)})
-            pending = []
+        if isinstance(child, Element) and (child.tag in HIDDEN_TAGS or child.attrs.get("aria-hidden") == "true"):
+            continue
+        if isinstance(child, Element) and child.tag in {
+                *BLOCK_KINDS, *MEDIA_TAGS, "hr", "div", "figure", "figcaption", "table", "ol", "ul"}:
+            flush_inline()
             blocks.extend(prose_blocks(Element("div", children=[child]), canonical, original, publisher))
+        elif isinstance(child, Element) and any(el.tag in PLAYERS for el in visible_descendants(child)):
+            # Unwrap a player inside an inline container before grouping text.
+            flush_inline()
+            blocks.extend(nested_blocks(child, canonical, original, publisher))
         else:
             pending.append(child)
-    if pending and (text := clean_detail_text(Element("span", children=pending).text())):
-        blocks.append({"kind": "paragraph", "text": text, "inline": inline_of(Element("span", children=pending), canonical)})
+    flush_inline()
     return blocks
+
+
+def media_figure(node):
+    """Keep the existing image/caption representation only for a simple media figure."""
+    content = [child for child in node.elements() if child.tag not in HIDDEN_TAGS]
+    if len(content) == 2 and content[-1].tag == "figcaption":
+        content.pop()
+    if (len(content) != 1 or any(isinstance(c, str) and c.strip() for c in node.children)
+            or sum(el.tag in MEDIA_TAGS for el in node.walk()) != 1):
+        return False
+    child = content[0]
+    return child.tag in MEDIA_TAGS or (
+        child.tag in {"a", "p", "div", "picture", "span"} and not child.text().strip())
 
 
 def prose_blocks(container, canonical, original, publisher):
     for node in container.elements():
-        if node.tag in HIDDEN_TAGS:
+        if node.tag in HIDDEN_TAGS or node.attrs.get("aria-hidden") == "true":
             continue
-        if node.tag in {"figure", "img", "video", "iframe"}:
+        if node.tag in MEDIA_TAGS:
             yield from picture_blocks(node, canonical, original, publisher)
+            continue
+        if node.tag in {"figure", "figcaption"}:
+            if node.tag == "figure" and media_figure(node):
+                media = list(picture_blocks(node, canonical, original, publisher))
+                if media:
+                    yield from media
+                    continue
+            # AIHOT also groups transcripts, examples and tables in a figure.
+            # Captions can precede the quotation or follow the result.
+            blocks = nested_blocks(node, canonical, original, publisher)
+            if blocks:
+                yield {"kind": node.tag, "blocks": blocks}
             continue
         if node.tag == "table":
             yield table_block(node, canonical)
@@ -348,14 +403,20 @@ def prose_blocks(container, canonical, original, publisher):
         if node.tag == "hr":
             yield {"kind": "separator"}
             continue
+        if node.tag == "p" and any(child.tag in PLAYERS for child in visible_descendants(node)):
+            # A player cannot be represented by a text-only inline token.
+            yield from nested_blocks(node, canonical, original, publisher)
+            continue
         if node.tag in BLOCK_KINDS:
-            images = {id(image): block for image in node.walk() if node.tag == "p" and image.tag == "img"
+            images = {id(image): block for image in visible_descendants(node) if node.tag == "p" and image.tag == "img"
                       for block in picture_blocks(image, canonical, original, publisher)}
             text = node.text() if node.tag == "pre" else clean_detail_text(node.text())
-            if text:
+            # A quotation may consist solely of a photo or a player.
+            quoted = nested_blocks(node, canonical, original, publisher) if node.tag == "blockquote" else None
+            if quoted or (quoted is None and text):
                 block = {"kind": BLOCK_KINDS[node.tag], "text": text}
-                if node.tag == "blockquote":
-                    block["blocks"] = nested_blocks(node, canonical, original, publisher)
+                if quoted:
+                    block["blocks"] = quoted
                 elif node.tag != "pre":
                     block["inline"] = inline_of(node, canonical, {key: value["photo"] for key, value in images.items()})
                 if block["kind"] == "heading":
@@ -373,12 +434,8 @@ def prose_blocks(container, canonical, original, publisher):
 
 
 def current_item_schema(detail):
-    version = detail.get("parserVersion", 0)
-    if version >= ITEM_DETAIL_VERSION:
-        return True
-    sections = (detail.get("aihotPage") or {}).get("sections", [])
-    return version == 3 and not any(section["kind"] == "related-reports"
-                                    and GROUP_HEADING.fullmatch(section.get("heading", "")) for section in sections)
+    # A pre-v5 result cannot tell us whether a non-media figure was discarded.
+    return detail.get("parserVersion", 0) >= ITEM_DETAIL_VERSION
 
 
 def item_group_id(document, item_id):
@@ -664,6 +721,8 @@ def attributed_details(detail, original_name="") -> dict:
 
 
 def detail_block_text(block: dict) -> str:
+    if block["kind"] in {"figure", "figcaption"}:
+        return "\n".join(value for child in block.get("blocks", []) if (value := detail_block_text(child)))
     if block["kind"] == "table":
         return "\n".join(" ｜ ".join(row) for row in [block["headers"], *block["rows"]] if row)
     if block["kind"] == "list":

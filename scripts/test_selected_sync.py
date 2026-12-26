@@ -343,13 +343,28 @@ class SelectedSyncTest(unittest.TestCase):
         with patch.object(network,'HELD_LINKS',frozenset()):
             network.add_link_holds([sync.AIHOT+'/items/a'])
             result = sync.collect(self.fetch,self.now,self.out)
-            sync.publish(result,self.out,self.now,apply=True)
+            preview = sync.publish(result,self.out,self.now,apply=False)
+            receipt = sync.publish(result,self.out,self.now+timedelta(minutes=1),apply=True)
         public = sync.read_json(self.out/'manifest.json')
+        for report in (preview, receipt):
+            self.assertEqual(report['checkedAt'], public['checkedAt'])
+            self.assertEqual(report['previewAt'], result['manifest']['checkedAt'])
+        self.assertEqual(receipt['processedAt'], sync.stamp(self.now+timedelta(minutes=1)))
+        self.assertTrue({'previewAt','processedAt'}.isdisjoint(public))
         self.assertFalse(public['events'][0]['hasReaderFile'])
         self.assertNotIn('readerSourceVersion',public['events'][0])
         for key in ('checkedAt','hotCheckedAt','timelineCheckedAt','timelineComplete','timelineVerifiedCount'):
             self.assertEqual(old[key],public[key])
         self.assertFalse((self.out/'items/a.json').exists())
+
+    def test_unchanged_receipt_preserves_public_time_and_separate_preview_time(self):
+        previous = self.saved()
+        current = sync.collect(self.fetch,self.now,self.out)
+        receipt = sync.publish(current,self.out,self.now,apply=True)
+        self.assertFalse(receipt['changed'])
+        self.assertEqual(receipt['checkedAt'], previous['checkedAt'])
+        self.assertEqual(receipt['previewAt'], current['manifest']['checkedAt'])
+        self.assertEqual(receipt['processedAt'], sync.stamp(self.now))
 
     def test_first_page_mode_does_not_touch_cursors_or_retained_tail(self):
         self.saved()

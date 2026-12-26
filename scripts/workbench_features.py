@@ -847,7 +847,10 @@ def read_published_item(cache, url, original_name="") -> dict:
     if observed and not current_item_schema(observed) and record.get("parserRefresh") != ITEM_DETAIL_VERSION:
         # A 304 can only reuse an observation parsed with the same schema.
         record.pop("etag", None)
-        record.update(checkAfter=0, parserRefresh=ITEM_DETAIL_VERSION)
+        record["parserRefresh"] = ITEM_DETAIL_VERSION
+        # Expire a successful read, never a retry delay or an access restriction.
+        if not any(record.get(key) for key in ("failures", "lastError", "gone", "restricted")):
+            record["checkAfter"] = 0
     detail = cache.fetch(route, accept="text/html", decode=published_detail, required=False)
     if not detail or detail.get("detailUrl") != AIHOT + route or not current_item_schema(detail):
         return {}

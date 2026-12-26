@@ -426,6 +426,9 @@ export interface AihotLinkRef {
 
 export interface AihotTableCell {
   tag?: 'th' | 'td' | string;
+  colspan?: number;
+  rowspan?: number;
+  scope?: string;
   inline?: AihotInlineNode[];
   text?: string;
 }
@@ -446,6 +449,8 @@ export interface AihotBlock {
     | 'paragraph'
     | 'heading'
     | 'quote'
+    | 'figure'
+    | 'figcaption'
     | 'list'
     | 'image'
     | 'video'
@@ -473,6 +478,7 @@ export interface AihotBlock {
   headers?: string[];
   rows?: string[][];
   tableRows?: AihotTableRow[];
+  captionInline?: AihotInlineNode[];
 }
 
 export interface AihotRelatedReport {
