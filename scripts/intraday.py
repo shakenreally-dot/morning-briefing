@@ -476,7 +476,7 @@ def listing_specs(finance):
 
 
 def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, replay=(),
-            listings_only=False, record_links=None):
+            listings_only=False, record_links=None, access=None):
     from finance_stage import checked_url
     if listings_only and (not finance or focus is not None or record_links is None):
         raise ValueError('仅财经发现阶段可单独取列表，须保留可复核的地址')
@@ -498,15 +498,15 @@ def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, rep
             wanted = None if focus is None else {url for url,row in focus.items() if row['channel']==s['id']}
             # Each worker needs its own URL guard. A child-thread HTML preview
             # must not read a single article under a listing-only authorization.
-            if listings_only or (finance and focus is not None and s.get('url')):
+            if listings_only or (finance and (access or focus is not None) and s.get('url')):
                 with exact_sources([s['url']],follow_redirects=False):
                     if s.get('kind')=='xinhua-desk':
                         from cloud_desk import xinhua
                         from source_articles import _fetch_once
                         rows, state = xinhua(s['section'],start+timedelta(microseconds=1),end,
-                                             only_urls=wanted,fetcher=_fetch_once)
+                                             only_urls=wanted,fetcher=access.fetch_once if access else _fetch_once)
                         return rows,dict(status='正常' if state['count'] else '栏目待核对')
-                    return fetch_source(spec,start,end,only_urls=wanted,listing_only=True)
+                    return fetch_source(spec,start,end,reads=access,only_urls=wanted,listing_only=True)
             if s.get('kind')=='xinhua-desk':
                 from cloud_desk import xinhua
                 rows, state = xinhua(s['section'], start+timedelta(microseconds=1), end, only_urls=wanted)
@@ -532,10 +532,10 @@ def collect(first, end, seen, *, focus=None, checkpoint=None, finance=False, rep
     if checkpoint:
         checkpoint([], coverage)
     def read_original(row):
-        if finance and focus is not None:
+        if finance and (access or focus is not None):
             from source_articles import _fetch_once
             with exact_sources([row['url']],follow_redirects=False):
-                return original_item(row,fetcher=_fetch_once)
+                return original_item(row,fetcher=access.fetch_once if access else _fetch_once)
         return original_item(row)
     for name, group in groups.items():
         if not group:
@@ -694,8 +694,10 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
             raise ValueError('财经自采导出不可用于其他盘中任务')
         expected = intraday_packet.plan(packet,batch_id,now,known_records,
                                         set(cloud_votes).difference(known_urls,checked))
+        from finance_limits import FinanceReads
         fresh = collect(first,end,known_urls | checked,focus=expected,finance=finance,
-                        replay=replay if finance else ()) if expected else []
+                        replay=replay if finance else (),
+                        access=FinanceReads(from_export.parent) if finance else None) if expected else []
         intraday_packet.verify(expected,review_evidence(fresh))
         # A corroborating report can establish publication time without being
         # selected for publication. Preserve the originally reviewed order.
@@ -703,8 +705,11 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
         candidates = [by_url[url] for url in expected if url in cloud_votes]
     elif export_path is not None:
         inventory = None
+        access = None
         if finance:
+            from finance_limits import FinanceReads
             from finance_stage import Inventory
+            access = FinanceReads(export_path.parent)
             inventory = Inventory(export_path,now,scope,known_records,listing_specs(True),hold_domains)
             if followup is not None:
                 def finish(rows,coverage):
@@ -714,7 +719,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
                     intraday_packet.write(export_path,now,known_records,review_evidence(candidates),
                                           SYSTEM,REVIEW_SYSTEM,coverage=coverage)
                     print(f'已从原列表导出 {len(candidates)} 条待核候选，仍须双审和回源复验')
-                return inventory.resume(followup,original_item,finish)
+                return inventory.resume(followup,original_item,finish,access)
             inventory.start(listings_only)
         def save_group(rows, coverage):
             if finance:
@@ -729,7 +734,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
                                   SYSTEM, REVIEW_SYSTEM, coverage=coverage)
         candidates = collect(first, end, known_urls | checked, checkpoint=save_group, finance=finance,
                              replay=replay if finance else (),listings_only=listings_only,
-                             record_links=inventory.capture if inventory is not None else None)
+                             record_links=inventory.capture if inventory is not None else None,access=access)
         if listings_only:
             print(f'仅完成列表阶段，保存 {len(inventory.links)} 个地址，需逐址核准。请先运行 --plan-originals')
             return

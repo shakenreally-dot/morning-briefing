@@ -790,7 +790,7 @@ def in_window(item: dict, earliest: datetime, cutoff: datetime) -> bool:
 def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None, *,
                  only_urls: set[str] | None = None, listing_only=False) -> tuple[list[dict], dict]:
     state = {k: source[k] for k in ("id", "name", "section", "url")}
-    limits = reads if source.get("morningRetry") and getattr(reads,"scope_links",False) else None
+    limits = reads if (source.get("morningRetry") or listing_only) and getattr(reads,"scope_links",False) else None
     failures = Counter()
     control = Lock()
 

@@ -403,6 +403,23 @@ class ScheduledWork(TestCase):
         self.assertFalse((self.root/'logs/article-sources').exists())
         self.assertEqual(self.preview('daily')[0], 2)
 
+    def test_preview_obeys_persisted_intraday_rate_limit_without_extending_it(self):
+        from finance_limits import FinanceReads
+        from urllib.error import HTTPError
+        self.now = self.now.replace(hour=21)
+        url = 'https://www.news.cn/fortune/index.htm'
+        with patch.object(network,'HELD_HOSTS',network.HELD_HOSTS):
+            FinanceReads(self.folder).refusal(url,HTTPError(url,429,'limit',{'Retry-After':'7200'},None))
+        marker, = (self.folder/'intraday/finance-limits').glob('*.json')
+        before = marker.read_bytes()
+        rc,report = self.preview('2100','--group','finance','--listings-only')
+        self.assertEqual(rc,0)
+        scope, = report['requests']
+        self.assertNotIn('www.news.cn',scope['listingHosts'])
+        self.assertIn('www.pbc.gov.cn',scope['listingHosts'])
+        self.assertEqual(before,marker.read_bytes())
+        self.assertFalse((self.folder/'intraday/holds.json').exists())
+
     def test_finance_respects_exact_listing_and_original_holds_in_preview_and_workers(self):
         listing = next(s for s in intraday.listing_specs(True) if 'feed.mix.sina.com.cn' in s['url'])
         url = listing['url']

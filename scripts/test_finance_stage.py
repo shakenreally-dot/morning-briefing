@@ -1,5 +1,6 @@
 """Real desk entry points and publisher parsers, using only synthetic offline sources."""
 from datetime import datetime, timedelta
+from email.utils import format_datetime
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,6 +9,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 import finance_stage as stage
+import finance_limits as limits
 import intraday
 import intraday_packet
 import newsroom_network as network
@@ -23,6 +25,7 @@ class FinanceHandoff(TestCase):
         self.at = datetime.fromisoformat('2026-12-26T21:00:00+08:00')
         self.clock = self.enterContext(patch.object(stage,'datetime',wraps=datetime))
         self.clock.now.return_value = self.at+timedelta(hours=1)
+        self.enterContext(patch.object(limits,'datetime',self.clock))
         self.enterContext(patch.object(intraday,'PUBLIC_DATA',self.root/'public/data'))
         self.enterContext(patch.object(network,'HELD_HOSTS',network.HELD_HOSTS))
         self.enterContext(patch.object(network,'HELD_LINKS',frozenset()))
@@ -156,6 +159,85 @@ class FinanceHandoff(TestCase):
         self.assertEqual(result['financeGaps'],['xinhua-fortune'])
         self.assertFalse(result['events'])
 
+    def test_rate_limit_precedes_next_get_and_survives_reentry_and_reverification(self):
+        ids = self.discover()
+        hosts = network.HELD_HOSTS
+        self.scan(followup=[ids[5]])
+        self.read.side_effect = HTTPError(self.urls[0],429,'limited',{'Retry-After':'3600'},None)
+        result = json.loads(self.scan(followup=ids[:2]))
+        self.assertEqual(result['requested'],1)
+        self.assertEqual(result['results'],{ids[0]:'HTTP 429',ids[1]:'held'})
+        self.assertNotIn(ids[1],stage.load(self.originals)['attempts'])
+        marker, = (self.export.parent/'intraday/finance-limits').glob('*.json')
+        record = json.loads(marker.read_bytes())
+        self.assertEqual(record['target'],'www.news.cn')
+        self.assertEqual(record['until'],'2026-12-26T23:00:00+08:00')
+        self.assertEqual(marker.stat().st_mode & 0o777,0o600)
+        for operation in ('plan',[ids[2]]):
+            with patch.object(network,'HELD_HOSTS',hosts):
+                if operation=='plan':
+                    self.assertFalse(json.loads(self.scan(followup=operation))['remaining'])
+                else:
+                    with self.assertRaises(ValueError):
+                        self.scan(followup=operation)
+        self.assertEqual(self.read.call_count,3)
+        with patch.object(network,'HELD_HOSTS',hosts):
+            access = limits.FinanceReads(self.export.parent)
+            with self.assertRaises(PermissionError):
+                access.fetch_once(self.urls[1])
+            self.assertEqual(access.listing('https://other.example/independent',lambda:1),1)
+        with patch.object(network,'HELD_HOSTS',hosts):
+            self.clock.now.return_value = self.at+timedelta(hours=2,seconds=1)
+            remaining = json.loads(self.scan(followup='plan'))['remaining']
+            self.assertIn(ids[1],remaining)
+            self.assertNotIn(ids[0],remaining)
+        self.assertEqual(self.read.call_count,3)
+
+    def test_limit_after_export_blocks_reverification_before_network_or_publication(self):
+        ids = self.discover()
+        self.scan(followup=ids[:1])
+        self.scan(followup='finish')
+        packet = intraday_packet.load(self.export)
+        with patch.object(network,'HELD_HOSTS',network.HELD_HOSTS):
+            limits.FinanceReads(self.export.parent).refusal(
+                self.urls[5],HTTPError(self.urls[5],429,'limited',{'Retry-After':'3600'},None))
+        vote = dict(relation='skip')
+        with self.assertRaises(ValueError):
+            intraday.scan(self.at,self.root/'cache.json',finance=True,work=self.root/'work',
+                          from_export=self.export,batch_id=packet['batch'],
+                          cloud_votes={self.urls[0]:dict(first=vote,second=vote)})
+        self.assertFalse((self.root/'public').exists())
+        self.assertEqual(self.read.call_count,2)
+
+    def test_rate_limit_on_list_stops_other_list_and_carries_across_midnight(self):
+        with patch.object(network,'HELD_HOSTS',network.HELD_HOSTS):
+            end = self.at+timedelta(hours=5)
+            folder = self.root/'2026-12-26'
+            access = limits.FinanceReads(folder)
+            self.read.side_effect = HTTPError(self.spec['url'],503,'wait',{'Retry-After':format_datetime(end)},None)
+            with self.assertRaises(HTTPError):
+                access.fetch_once(self.spec['url'])
+            with self.assertRaises(PermissionError):
+                access.fetch_once('https://www.news.cn/finance/')
+            self.read.assert_called_once()
+        with patch.object(network,'HELD_HOSTS',network.HELD_HOSTS):
+            self.clock.now.return_value = end-timedelta(seconds=1)
+            limits.apply_finance_limits(self.root/'2026-12-27')
+            self.assertTrue(network.held_source(self.spec['url']))
+        self.clock.now.return_value = end+timedelta(seconds=1)
+        limits.apply_finance_limits(self.root/'2026-12-27')
+        self.assertFalse(network.held_source(self.spec['url']))
+
+    def test_refused_item_stays_local_to_its_url_and_is_loaded_before_another_export(self):
+        ids = self.discover()
+        hosts,links = network.HELD_HOSTS,network.HELD_LINKS
+        self.scan(followup=ids[3:4])
+        with patch.object(network,'HELD_LINKS',links), patch.object(network,'HELD_HOSTS',hosts):
+            limits.apply_finance_limits(self.export.parent)
+            self.assertTrue(network.held_source(self.urls[3]))
+            self.assertFalse(network.held_source(self.urls[4]))
+            self.assertFalse(network.held_source(self.spec['url']))
+
     def test_late_holds_apply_to_unread_and_previously_received_pages(self):
         ids = self.discover()
         self.scan(followup=[ids[0]])
@@ -202,10 +284,7 @@ class FinanceHandoff(TestCase):
         self.assertNotIn('published',row)
 
     def test_full_mode_leaves_a_ledger_even_if_an_original_interrupts_collection(self):
-        with network.exact_sources([self.spec['url']]):
-            page = self.fetch(self.spec['url'])
-        with patch('source_articles.fetch',return_value=page), \
-             patch.object(intraday,'original_item',side_effect=RuntimeError('interrupted')):
+        with patch.object(intraday,'original_item',side_effect=RuntimeError('interrupted')):
             with self.assertRaises(RuntimeError):
                 self.scan()
         self.assertEqual(len(stage.load(self.lists)['links']),15)
@@ -215,4 +294,4 @@ class FinanceHandoff(TestCase):
             with self.assertRaises(ValueError):
                 self.scan(**command)
         self.assertEqual(self.lists.read_bytes(),before)
-        self.read.assert_not_called()
+        self.read.assert_called_once_with(self.spec['url'])

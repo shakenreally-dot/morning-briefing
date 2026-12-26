@@ -88,7 +88,7 @@ class Inventory:
         seal(self.path,dict(**self.meta,listingsOnly=self.separate,links=self.links,coverage=coverage,
                             holds=self.holds,savedAt=datetime.now(BEIJING).isoformat()))
 
-    def resume(self,action,read,finish):
+    def resume(self,action,read,finish,access):
         """The batch checksum detects drift, never authorizes a request."""
         if (self.path.parent.is_symlink() or self.path.is_symlink() or not self.path.is_file()
                 or self.export.exists() or self.export.is_symlink() or self.progress.is_symlink()):
@@ -121,7 +121,7 @@ class Inventory:
                     raise ValueError('原文地址未匹配已核栏目')
                 attempt = attempts.get(uid)
                 if held_source(url) or held_source(self.specs[channel]['url']):
-                    status = 'held'
+                    status = (attempt['status'] if attempt and attempt['status']!='verified' else 'held')
                 elif attempt is None:
                     available[uid] = dict(channel=channel,url=url)
                     status = 'not_attempted'
@@ -150,18 +150,22 @@ class Inventory:
                 # Write the review packet under the same lock, never race a late reader.
                 finish(verified,coverage)
                 return
-            if progress.get('closed') or not action or len(set(action))!=len(action) or not set(action)<=available.keys():
+            if (progress.get('closed') or not action or len(set(action))!=len(action)
+                    or not set(action)<=batch['links'].keys()-attempts.keys() or not set(action)&available.keys()):
                 raise ValueError('仅可按原批明确获准的编号读取尚未取过的原件')
-            from source_articles import _fetch_once
+            results = {}
             for uid in action:
                 if self.at.date()!=datetime.now(BEIJING).date():
                     raise ValueError('跨日须重核停采范围')
                 row = batch['links'][uid]
+                if held_source(row['url']) or held_source(self.specs[row['_deskChannel']]['url']):
+                    results[uid] = 'held'
+                    continue
                 attempts[uid] = dict(status='in_progress',started=datetime.now(BEIJING).isoformat())
                 seal(self.progress,progress)
                 with exact_sources([row['url']],follow_redirects=False):
                     check_destination(row['url'])
-                    item = read(row.copy(),fetcher=_fetch_once)
+                    item = read(row.copy(),fetcher=access.fetch_once)
                 record = attempts[uid]
                 if item.get('_missingOriginal'):
                     record['status'] = item['_missingOriginal']
@@ -169,5 +173,5 @@ class Inventory:
                     record.update(status='verified',item=item)
                 record['ended'] = datetime.now(BEIJING).isoformat()
                 seal(self.progress,progress)
-            print(json.dumps(dict(requested=len(action),results={k:attempts[k]['status'] for k in action}),
-                             ensure_ascii=False))
+                results[uid] = record['status']
+            print(json.dumps(dict(requested=sum(k in attempts for k in action),results=results),ensure_ascii=False))
