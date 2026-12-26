@@ -148,11 +148,14 @@ def eligible(repo, event, ref, elapsed, head, first, second, remote, ancestor):
             and SHA.fullmatch(first) is not None and ancestor)
 
 
-def assess(status, site):
+def assess(status, site, *, elapsed=0):
+    # At the scheduled desk review a start receipt is no longer a sufficient
+    # progress signal. It still cannot tell us whether another worker is active.
+    verify = sorted(job for job, state in status.items() if state == "running" and elapsed >= 60)
     if all(state == "missing" for state in status.values()):
         progress = "no_receipt_check_private_runs"
-    elif any(state in ("invalid", "unavailable", "missing", "partial", "failed")
-             for state in status.values()):
+    elif verify or any(state in ("invalid", "unavailable", "missing", "partial", "failed")
+                       for state in status.values()):
         progress = "follow_up"
     elif "running" in status.values():
         progress = "in_progress"
@@ -164,7 +167,7 @@ def assess(status, site):
                                    or site.get("dailyCount") != MORNING_LIMIT)
     if review and progress == "reported":
         progress = "follow_up"
-    return {"progress": progress, "check_home": not site["home"],
+    return {"progress": progress, "runningToVerify": verify, "check_home": not site["home"],
             "check_daily_review": review, "check_daily": site["daily"] != "readable" or review}
 
 
@@ -225,9 +228,11 @@ def inspect(slot):
         except (subprocess.SubprocessError, IndexError):
             pass
     selected = check_selected(start, head, site["version"])
+    minutes = (now - start) // timedelta(minutes=1)
     return {"day": day, "slot": slot, "checked": now.isoformat(), "main": head,
             "selected": selected, "check_selected": selected["status"] != "complete",
-            "receipts": status, "site": site, **assess(status, site), "redeploy": retry}
+            "elapsedMinutes": minutes, "receipts": status, "site": site,
+            **assess(status, site, elapsed=minutes), "redeploy": retry}
 
 
 if __name__ == "__main__":
