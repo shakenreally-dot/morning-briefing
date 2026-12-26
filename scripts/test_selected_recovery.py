@@ -188,7 +188,31 @@ class RecoveryTest(unittest.TestCase):
         with patch.object(watch,'fetch',return_value=raw), patch.object(
                 watch,'git',side_effect=[raw,'b'*40,json.dumps(before)]):
             report = watch.check_selected(self.now,head,head)
-        self.assertEqual(report,dict(status='pending',hot=1,timeline=1,alsoPendingBeforeShift=1))
+        self.assertEqual(report,dict(status='pending',hot=1,timeline=1,alsoPendingBeforeShift=1,
+                                     timelineComplete=False,timelineVerifiedCount=0,timelineTotal=1))
         self.assertEqual(watch.check_selected(self.now,head,'unknown')['status'],'version_unconfirmed')
         with patch.object(watch,'fetch',return_value=raw),patch.object(watch,'git',return_value='{}'):
             self.assertEqual(watch.check_selected(self.now,head,head)['status'],'manifest_mismatch')
+
+    def test_all_readers_are_not_proof_of_a_complete_timeline(self):
+        live = json.loads(json.dumps(self.source))
+        for card in live['events'] + live['hotEvents']:
+            card['hasReaderFile'] = True
+        def observe():
+            raw = json.dumps(live)
+            with patch.object(watch,'fetch',return_value=raw), patch.object(watch,'git',return_value=raw):
+                return watch.check_selected(self.now,'a'*40,'a'*40)
+        for count in (0, 1):
+            live['timelineVerifiedCount'] = count
+            self.assertEqual(observe(), dict(status='timeline_incomplete', hot=0, timeline=0,
+                                             timelineComplete=False, timelineVerifiedCount=count, timelineTotal=1))
+        del live['timelineVerifiedCount']
+        self.assertIsNone(observe()['timelineVerifiedCount'])
+        live['timelineComplete'] = True
+        self.assertEqual(observe()['status'], 'complete')
+        for count in (0, 2, -1, True, None):
+            live['timelineVerifiedCount'] = count
+            self.assertEqual(observe()['status'], 'unverified')
+        live['timelineVerifiedCount'] = 1
+        live['events'][0]['hasReaderFile'] = 'true'
+        self.assertEqual(observe()['status'], 'unverified')

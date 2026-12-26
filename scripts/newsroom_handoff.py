@@ -72,14 +72,21 @@ def activate_holds(work=ROOT/'logs/newsroom', *, extra=()):
     add_process_holds([*CLOUD_HOLDS, *hosts])
 
 
-def intraday_holds(base, extra=(), *, today=None):
+def intraday_holds(base, extra=(), *, today=None, preview=False):
     """Keep intraday holds through a failed start or an explicitly authorized retry."""
-    # Keep the existing intraday baseline, including in a fresh checkout.
-    hosts = ['wsj.com', *CLOUD_HOLDS, *day_holds(base), *extra]
-    if today and base.name != today:
-        # Historical exports must also respect live stops, without changing the old desk.
-        return checked_holds([*hosts, *day_holds(base.parent/today)])
-    return save_holds(base/'intraday', hosts)
+    # Load the same URL restrictions as the morning reader in every process.
+    # Never turn a single held URL into a domain hold or export it in a receipt.
+    from morning_store import apply_access, morning_work
+    hosts = ['wsj.com', *CLOUD_HOLDS, *extra]
+    historical = today and base.name != today
+    for desk in ([base, base.parent/today] if historical else [base]):
+        hosts.extend(day_holds(desk))
+        hosts.extend(apply_access(desk/'daily'))
+        marker = desk/'morning-store.json'
+        if 'NEWSROOM_MORNING_STORE' in os.environ or marker.exists() or marker.is_symlink():
+            work = morning_work(desk.name, desk.parent)
+            hosts.extend(day_holds(work/desk.name))
+    return checked_holds(hosts) if preview or historical else save_holds(base/'intraday', hosts)
 
 
 def paused(row, hosts):

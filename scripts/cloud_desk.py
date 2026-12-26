@@ -22,7 +22,7 @@ from edition_quality import MORNING_START, MORNING_TIME, MIN_STORIES, digest, vi
 from desk_reads import ArticleReads
 from desk_brief import brief, carry_outcomes, enough, reconcile, text_key
 from newsroom_handoff import activate_holds, holds_for, intraday_holds, paused, save_holds, saved_holds
-from morning_store import access_limits, collecting, morning_work
+from morning_store import access_limits, collecting, morning_work, require_fresh_morning
 from newsroom_network import add_link_holds, add_process_holds, checked_holds, check_destination, held_source
 from review_media import private_text, review_copy
 from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
@@ -364,16 +364,23 @@ def carried_leads(since, cutoff, *, data=DATA, root=ROOT):
     return rows
 
 
+def listing_specs(mode):
+    sources = [s for s in read_json(ROOT/'config/sources.json') if s['id'] in SOURCES]
+    return [*sources, *XINHUA] + ([''] if mode == 'daily' else [])
+
+
+def listing_endpoint(spec):
+    return 'https://www.news.cn/'+spec if isinstance(spec,str) else spec['url']
+
+
 def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
     scoped = bool(reads and reads.scope_links)
-    def endpoint(spec):
-        return 'https://www.news.cn/'+spec if isinstance(spec,str) else spec['url']
 
     def pull(spec):
         try:
             if isinstance(spec,str):
                 if scoped:
-                    rows,state = reads.listing(endpoint(spec), lambda: xinhua(spec,since,cutoff))
+                    rows,state = reads.listing(listing_endpoint(spec), lambda: xinhua(spec,since,cutoff))
                     if not rows:
                         state.update(status='列表未覆盖有效窗口稿件',reason='未见当期日期线索')
                     return rows,state
@@ -385,7 +392,7 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
                 request['morningList'] = True
             rows, state = fetch_source(request, since,cutoff,reads)
             if not scoped and str(state.get('reason','')) in {str(code) for code in ArticleReads.STOP}:
-                state['stopHost'] = urlsplit(endpoint(spec)).hostname
+                state['stopHost'] = urlsplit(listing_endpoint(spec)).hostname
             return rows, state
         except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError) as exc:
             source_id = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
@@ -393,17 +400,13 @@ def load_sources(since, cutoff, mode, reads=None, *, catalog=None, work=WORK):
             if scoped and isinstance(exc,PermissionError):
                 state = dict(id=source_id,status='停采',count=0,reason='本批访问限制')
             elif not scoped and getattr(exc,'code',None) in ArticleReads.STOP:
-                state.update(stopHost=urlsplit(endpoint(spec)).hostname,reason=str(exc.code))
+                state.update(stopHost=urlsplit(listing_endpoint(spec)).hostname,reason=str(exc.code))
             return [], state
-    sources = [s for s in read_json(ROOT/'config/sources.json') if s['id'] in SOURCES]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        desks = [*sources, *XINHUA]
-        if mode == 'daily':
-            desks.append('')
         # Skip a paused listing before scheduling work, even if the feed lives on another host.
         skipped, jobs = [], []
-        for spec in desks:
-            if held_source(endpoint(spec)):
+        for spec in listing_specs(mode):
+            if held_source(listing_endpoint(spec)):
                 name = (spec or 'xinhua-home') if isinstance(spec,str) else spec['id']
                 skipped.append(dict(id=name,status='停采',count=0,reason='交接停采，未请求'))
             else:
@@ -540,10 +543,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         since = cutoff - timedelta(days=1)
     targeted = daily_items is not None
     ordinary = mode=='daily' and not from_featured and not targeted
-    if strict and ordinary and not extend and (work/day.isoformat()/'daily/batch.json').exists():
-        raise ValueError('已有原批，禁止覆盖。先核 morning_review.py 的未判和未读队列')
-    if strict and ordinary and not extend and (work/day.isoformat()/'daily/sources').exists():
-        raise ValueError('已有未归批的原件，先核中断记录，禁止覆盖')
+    if strict and ordinary and not extend:
+        require_fresh_morning(work/day.isoformat())
     if recovery is not None:
         if (not ordinary or extend or extra is not None or prioritize or not isinstance(recovery,dict)
                 or not isinstance(recovery.get('holds'),list)):
@@ -922,9 +923,6 @@ def main():
     work = WORK
     if args.mode in ('daily','template'):
         work = morning_work(datetime.now(BEIJING).date().isoformat(),WORK,writable=True)
-        if work != WORK:
-            import source_articles
-            source_articles.CACHE = work/str(datetime.now(BEIJING).date())/'article-sources'
     if args.mode in ('featured','developments') or (args.mode=='check' and (args.watch_feed or args.hold_domain)):
         activate_holds(WORK,extra=args.hold_domain)
     elif args.mode in ('daily','intraday','template'):
@@ -959,6 +957,8 @@ def main():
     cutoff = (args.cutoff or now).astimezone(BEIJING)
     if args.mode in ('daily','template'):
         cutoff = issue_cutoff(args.cutoff,now)
+        import source_articles
+        source_articles.CACHE = work/cutoff.date().isoformat()/'article-sources'
     holds = set(args.hold_domain)
     if args.mode=='intraday':
         holds.update(intraday_holds(WORK/cutoff.date().isoformat(), args.hold_domain, today=now.date().isoformat()))

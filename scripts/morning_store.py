@@ -5,14 +5,14 @@ from contextlib import contextmanager
 from hashlib import sha256
 import json
 import os
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 import re
 
-from edition_quality import digest
+from edition_quality import MORNING_TIME, digest
 from newsroom_handoff import day_holds, save_holds
 from newsroom_network import add_link_holds, add_process_holds, checked_holds
-from workbench_features import ROOT, atomic_json, moment
+from workbench_features import BEIJING, ROOT, atomic_json, moment
 
 
 def private_json(path):
@@ -78,6 +78,41 @@ def require_access_copy(current, saved):
         raise ValueError('当前另有停采域或单链接限制，请先核对最新依据')
 
 
+def legacy_article_cache(base):
+    """Only a checkout had a shared fallback. Never look beside a private store."""
+    if base.parent.name == 'newsroom' and base.parent.parent.name == 'logs':
+        return base.parent.parent/'article-sources'
+    return None
+
+
+def require_fresh_morning(base, *, check_legacy=True):
+    """A worker may save raw pages before either sources or the batch header."""
+    batch = base/'daily/batch.json'
+    if batch.exists() or batch.is_symlink():
+        raise ValueError('已有原批，禁止覆盖。先核 morning_review.py 的未判和未读队列')
+    sources, raw = base/'daily/sources', base/'article-sources'
+    if (sources.exists() or sources.is_symlink() or raw.is_symlink()
+            or (raw.exists() and (not raw.is_dir() or any(raw.iterdir())))):
+        raise ValueError('已有未归批的原件或中断记录，先核交接，禁止覆盖')
+    legacy = legacy_article_cache(base) if check_legacy else None
+    if legacy is None:
+        return
+    if legacy.is_symlink() or (legacy.exists() and not legacy.is_dir()):
+        raise ValueError('旧版原件目录无法核实')
+    if legacy.is_dir():
+        day = date.fromisoformat(base.name)
+        for page in legacy.iterdir():
+            if page.suffix != '.html':
+                continue
+            if page.is_symlink() or not page.is_file():
+                raise ValueError('旧版原件无法核实')
+            # A shared cache timestamp suggests a possible interruption, not
+            # evidence that the page belongs to this batch or can be published.
+            saved = datetime.fromtimestamp(page.stat().st_mtime, BEIJING)
+            if saved.date() == day and saved.time() >= MORNING_TIME:
+                raise ValueError('旧目录有可能属于当班的未归批网页，请先离线核对')
+
+
 def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
     """A missing mount must not silently start a fresh batch. Never export the path."""
     if date.fromisoformat(day).isoformat() != day:
@@ -95,8 +130,9 @@ def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
                 or work.is_relative_to(ROOT.resolve()) or ROOT.resolve().is_relative_to(work)
                 or work.stat().st_uid != os.getuid() or work.stat().st_mode & 0o077):
             raise ValueError('晨报私有目录须已存在、在仓库外、仅本人可用且为绝对路径')
-        if (local/day/'daily/batch.json').exists():
-            raise ValueError('本地另有原批，须先核清交接，禁止切换后覆盖')
+        # An interruption can leave originals in this checkout before the
+        # batch header is written. Do not start a new batch in another store.
+        require_fresh_morning(local/day, check_legacy=not (work/day/'daily/batch.json').exists())
         identity = dict(day=day,store=digest(str(work)))
         if marker.exists() or marker.is_symlink():
             if private_json(marker)!=identity:

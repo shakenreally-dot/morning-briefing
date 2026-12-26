@@ -1,12 +1,19 @@
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch, Mock
 from threading import Event
 import subprocess
+import cloud_desk
+import intraday
+import source_articles
+from newsroom_handoff import intraday_holds
 import workbench_run as run
+import newsroom_network as network
+import selected_sync
 from broker_mornings import BROKERS
 
 from check_publication import selection_files, PublicationError, verify_market_snapshot
@@ -51,6 +58,230 @@ class ScheduledWork(TestCase):
             collect.assert_not_called()
         self.assertEqual(json.loads(path.read_bytes()),{'unread':45})
         self.assertFalse((self.folder/'collect-daily.json').exists())
+
+    def preview(self, *argv, store=None):
+        with patch.object(run, 'ROOT', self.root), patch('sys.argv', ['workbench_run.py', *argv, '--plan']), \
+                patch.object(run, 'datetime', wraps=datetime) as clock, patch('builtins.print') as output, \
+                patch.object(network, 'HELD_HOSTS', network.HELD_HOSTS), \
+                patch.object(network, 'HELD_LINKS', frozenset()), patch.dict(os.environ), \
+                patch.object(selected_sync, 'HTTP_STATE', self.root/'logs/selected-http-v2.json'), \
+                patch.object(run, 'execute') as launch, patch('socket.create_connection') as connect:
+            clock.now.return_value = self.now
+            if store:
+                os.environ['NEWSROOM_MORNING_STORE'] = str(store)
+            else:
+                os.environ.pop('NEWSROOM_MORNING_STORE', None)
+            status = run.main()
+            launch.assert_not_called()
+            connect.assert_not_called()
+            return status, json.loads(output.call_args.args[0])
+
+    def test_daily_preview_checks_private_holds_without_writing_or_disclosing_them(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        folder = store/self.folder.name/'daily'
+        access = dict(date=self.folder.name, limits=[
+            dict(scope='domain', target='www.anthropic.com', reason='平台限制', evidence='private note'),
+            dict(scope='url', target='https://www.news.cn/example', reason='拒绝', evidence='private note')])
+        run.atomic_json(folder/'access.json', access, mode=0o600)
+        before = list(store.rglob('*'))
+        status, report = self.preview('daily', store=store)
+        self.assertEqual(status, 0)
+        self.assertTrue(report['previewOnly'])
+        scope, = report['requests']
+        self.assertEqual((scope['method'], scope['requestBody']), ('GET', None))
+        self.assertNotIn('www.anthropic.com', scope['listingHosts'])
+        self.assertNotIn('www.kimi.com', scope['listingHosts'])
+        self.assertIn('www.news.cn', scope['listingHosts'])
+        for private in ('private note', '/example', str(store), 'pageid='):
+            self.assertNotIn(private, str(report))
+        self.assertEqual(before, list(store.rglob('*')))
+        self.assertFalse(self.folder.exists())
+        run.atomic_json(folder/'batch.json', dict(date=self.folder.name))
+        status, report = self.preview('daily', store=store)
+        self.assertEqual((status, report['commands'], report['requests']), (2, [], []))
+
+    def test_missing_access_copy_and_unverified_morning_stop_the_preview(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        run.atomic_json(self.folder/'daily/access.json', dict(date=self.folder.name, limits=[
+            dict(scope='domain', target='news.cn', reason='拒绝', evidence='private note')]))
+        status, report = self.preview('daily', store=store)
+        self.assertEqual((status, report['commands']), (2, []))
+        self.assertNotIn('private note', str(report))
+        run.atomic_json(self.folder/'daily/handoff-unverified.json', {'pending': True})
+        self.assertEqual(self.preview('daily')[0], 2)
+
+    def test_interrupted_checkout_cannot_be_hidden_by_switching_to_an_empty_store(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        source = self.folder/'daily/sources/one.json'
+        run.atomic_json(source, dict(original='local'), mode=0o600)
+        before = source.read_bytes()
+        status, report = self.preview('daily', store=store)
+        self.assertEqual((status, report['commands'], report['requests']), (2, [], []))
+        with patch.dict(os.environ, NEWSROOM_MORNING_STORE=str(store)):
+            with self.assertRaisesRegex(ValueError, '未归批'):
+                run.morning_work(self.folder.name, self.folder.parent, writable=True)
+        self.assertEqual(source.read_bytes(), before)
+        self.assertFalse(list(store.iterdir()))
+        self.assertFalse((self.folder/'morning-store.json').exists())
+
+    def test_held_selection_preview_never_claims_success_and_keeps_finance_visible(self):
+        run.atomic_json(self.folder/'daily/holds.json', ['aihot.news'])
+        status, report = self.preview('selected', '--first-page')
+        self.assertEqual((status, report['commands'], report['requests']), (2, [], []))
+        self.assertEqual(report['skipped'][0]['status'], 'held')
+        self.now = self.now.replace(hour=15)
+        status, report = self.preview('1500', '--first-page')
+        self.assertEqual(status, 2)
+        self.assertEqual([r['script'] for r in report['requests']], ['intraday.py'])
+        self.assertEqual([c[0] for c in report['commands']], ['intraday.py'])
+        self.assertFalse((self.folder/'intraday').exists())
+
+    def test_raw_pages_before_the_batch_block_preview_switch_and_both_collection_entries(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        for base in (self.folder, store/self.folder.name):
+            with self.subTest(source=base), patch.dict(os.environ, NEWSROOM_MORNING_STORE=str(store)), \
+                    patch.object(run,'execute') as launch, patch.object(cloud_desk,'load_sources') as read:
+                page = base/'article-sources/one.html'
+                page.parent.mkdir(parents=True)
+                page.write_bytes(b'<p>original</p>')
+                status, report = self.preview('daily', store=store)
+                self.assertEqual((status, report['commands'], report['requests']), (2, [], []))
+                self.assertEqual(self.invoke('daily'), 2)
+                launch.assert_not_called()
+                if base == self.folder:
+                    self.assertFalse((self.folder/'morning-store.json').exists())
+                    self.assertFalse(list(store.iterdir()))
+                    self.assertEqual(self.preview('daily')[0], 2)
+                with self.assertRaisesRegex(ValueError, '未归批'):
+                    cloud_desk.collect(self.now.replace(minute=30), work=base.parent)
+                read.assert_not_called()
+                self.assertEqual(page.read_bytes(), b'<p>original</p>')
+                self.assertFalse((base/'collect-daily.json').exists())
+                page.unlink()
+
+    def test_shared_cache_from_old_writer_requires_review_only_for_a_possible_same_day_run(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        shared = self.root/'logs/article-sources'
+        with patch.object(source_articles, 'CACHE', shared):
+            source_articles.cached('https://example.org/original', fetcher=lambda _: b'<p>original</p>')
+        page, = shared.glob('*.html')
+        for delta in (-86400, -1, 0, 3600, 86400):
+            stamp = self.now.replace(minute=30).timestamp()+delta
+            os.utime(page, (stamp,stamp))
+            expected = 2 if 0 <= delta < 86400 else 0
+            with self.subTest(delta=delta):
+                self.assertEqual(self.preview('daily')[0], expected)
+                self.assertEqual(self.preview('daily',store=store)[0], expected)
+                if expected:
+                    with patch.dict(os.environ,NEWSROOM_MORNING_STORE=str(store)), patch.object(run,'execute') as start:
+                        with self.assertRaisesRegex(ValueError,'未归批'):
+                            run.morning_work(self.folder.name, self.folder.parent, writable=True)
+                        self.assertEqual(self.invoke('daily'), 2)
+                        start.assert_not_called()
+        self.assertEqual(page.read_bytes(), b'<p>original</p>')
+        self.assertFalse(list(store.iterdir()))
+        self.assertFalse((self.folder/'morning-store.json').exists())
+
+    def test_unbound_morning_cli_writes_cache_inside_the_day(self):
+        def write(*args, **kwargs):
+            source_articles.cached('https://example.org/original', fetcher=lambda _: b'<p>original</p>')
+        with patch.dict(os.environ), patch.object(cloud_desk, 'WORK', self.folder.parent), \
+                patch.object(cloud_desk, 'datetime', wraps=datetime) as clock, \
+                patch.object(cloud_desk, 'issue_cutoff', return_value=self.now.replace(minute=30)), \
+                patch.object(cloud_desk, 'collect', side_effect=write), patch.object(source_articles,'CACHE',None), \
+                patch.object(network, 'HELD_HOSTS', network.HELD_HOSTS), patch('sys.argv',['cloud_desk.py','daily']):
+            os.environ.pop('NEWSROOM_MORNING_STORE',None)
+            clock.now.return_value = self.now
+            cloud_desk.main()
+        page, = (self.folder/'article-sources').glob('*.html')
+        self.assertEqual(page.read_bytes(), b'<p>original</p>')
+        self.assertFalse((self.root/'logs/article-sources').exists())
+        self.assertEqual(self.preview('daily')[0], 2)
+
+    def test_finance_respects_exact_listing_and_original_holds_in_preview_and_workers(self):
+        listing = next(s for s in intraday.listing_specs(True) if 'feed.mix.sina.com.cn' in s['url'])
+        url = listing['url']
+        original = 'https://www.news.cn/finance/held.html'
+        run.atomic_json(self.folder/'daily/access.json', dict(date=self.folder.name, limits=[
+            dict(scope='url', target=url, reason='拒绝', evidence='private note')]))
+        run.atomic_json(self.folder/'daily/batch.json', dict(date=self.folder.name, readLinkStops={original:403}))
+        self.now = self.now.replace(hour=21)
+        for slot in ('1500', '2100'):
+            status, report = self.preview(slot, '--group', 'finance')
+            self.assertEqual(status, 0)
+            scope, = report['requests']
+            self.assertNotIn('feed.mix.sina.com.cn', scope['listingHosts'])
+            self.assertIn('www.news.cn', scope['listingHosts'])
+            self.assertNotIn('private note', str(report))
+        self.assertFalse((self.folder/'intraday').exists())
+        with patch.object(network, 'HELD_LINKS', frozenset()), patch.object(network, 'HELD_HOSTS', network.HELD_HOSTS), \
+                patch.object(intraday, 'listing_specs', return_value=[listing, dict(listing,id='other',url=url+'2')]), \
+                patch.object(intraday, 'fetch_source', return_value=([dict(url=original)],dict(status='正常'))) as read, \
+                patch.object(intraday, 'original_item') as article:
+            network.add_process_holds(intraday_holds(self.folder, today=self.folder.name))
+            intraday.collect(self.now, self.now, set(), finance=True)
+            self.assertEqual([call.args[0]['url'] for call in read.call_args_list], [url+'2'])
+            article.assert_not_called()
+            with self.assertRaises(PermissionError):
+                network.check_destination(original+'#top')
+            network.check_destination('https://www.news.cn/finance/other.html')
+        self.assertNotIn(url, (self.folder/'intraday/holds.json').read_text())
+
+    def test_finance_replay_uses_both_days_and_does_not_change_either_desk(self):
+        old = self.folder.parent/'2026-12-22'
+        listing = next(s['url'] for s in intraday.listing_specs(True) if 'feed.mix.sina.com.cn' in s['url'])
+        previous = 'https://www.news.cn/finance/earlier.html'
+        for desk, url in ((old,previous), (self.folder,listing)):
+            run.atomic_json(desk/'daily/access.json', dict(date=desk.name, limits=[
+                dict(scope='url', target=url, reason='拒绝', evidence='private note')]))
+        status, report = self.preview('2100', '--replay')
+        self.assertEqual(status, 0)
+        self.assertNotIn('feed.mix.sina.com.cn', report['requests'][0]['listingHosts'])
+        with patch.object(network, 'HELD_LINKS', frozenset()), patch.object(network, 'HELD_HOSTS', network.HELD_HOSTS):
+            network.add_process_holds(intraday_holds(old, today=self.folder.name))
+            self.assertTrue(all(network.held_source(url) for url in (listing, previous)))
+            self.assertFalse(network.held_source(previous+'?edition=2'))
+        for desk in (old,self.folder):
+            self.assertFalse((desk/'intraday').exists())
+
+    def test_finance_inherits_mounted_morning_store_without_silently_losing_a_binding(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        listing = next(s['url'] for s in intraday.listing_specs(True) if 'feed.mix.sina.com.cn' in s['url'])
+        run.atomic_json(store/self.folder.name/'daily/access.json', dict(date=self.folder.name, limits=[
+            dict(scope='url', target=listing, reason='拒绝', evidence='private note')]))
+        self.now = self.now.replace(hour=15)
+        with patch.dict(os.environ, NEWSROOM_MORNING_STORE=str(store)), patch.object(network, 'HELD_LINKS', frozenset()):
+            run.morning_work(self.folder.name, self.folder.parent, writable=True)
+        status, report = self.preview('1500', '--group', 'finance', store=store)
+        self.assertEqual(status, 0)
+        self.assertNotIn('feed.mix.sina.com.cn', report['requests'][0]['listingHosts'])
+        self.assertEqual(self.preview('1500', '--group', 'finance')[0], 2)
+
+    def test_separate_increment_plans_hide_held_sources_and_respect_a_cache_pause(self):
+        self.now = self.now.replace(hour=21)
+        run.atomic_json(self.folder/'intraday/holds.json', ['sina.com.cn'])
+        status, report = self.preview('2100', '--first-page')
+        self.assertEqual(status, 0)
+        selected, finance = report['requests']
+        self.assertEqual(selected['listingHosts'], ['aihot.news'])
+        self.assertIn('禁止翻页', selected['followUp'])
+        self.assertIn('www.news.cn', finance['listingHosts'])
+        self.assertNotIn('feed.mix.sina.com.cn', finance['listingHosts'])
+        self.assertNotIn('feeds.content.dowjones.io', finance['listingHosts'])
+        cache = self.root/'logs/selected-http-v2.json'
+        run.atomic_json(cache, dict(unscopedDenial=True))
+        status, blocked = self.preview('2100', '--first-page')
+        self.assertEqual((status, blocked['requests']), (2, [finance]))
+        self.assertEqual([c[0] for c in blocked['commands']], ['intraday.py'])
+        self.assertEqual(json.loads(cache.read_bytes()), dict(unscopedDenial=True))
+        self.assertEqual(json.loads((self.folder/'intraday/holds.json').read_bytes()), ['sina.com.cn'])
+        self.assertFalse((self.folder/'collect-2100.json').exists())
 
     def test_group_receipts_survive_either_peer_being_killed(self):
         folder = self.root / 'logs/newsroom/2026-12-23'
@@ -185,6 +416,52 @@ class ScheduledWork(TestCase):
             self.assertEqual(Path(child.call_args.args[0][1]).name, 'intraday.py')
         record = json.loads((self.root / 'logs/newsroom/2026-12-23/collect-2100.json').read_bytes())
         self.assertEqual(record['collection'][0]['status'], 'held')
+
+    def test_increment_approvals_never_start_or_overwrite_the_other_section(self):
+        self.now = self.now.replace(hour=21)
+        for slot in ('1500', '2100'):
+            receipt = self.folder/f'collect-{slot}.json'
+            run.atomic_json(receipt, {'kept': True})
+            for group in ('selected', 'finance'):
+                argv = [slot, '--group', group]
+                if group == 'selected':
+                    argv.append('--first-page')
+                status, preview = self.preview(*argv)
+                self.assertEqual((status, preview['group']), (0, group))
+                command, = preview['commands']
+                request, = preview['requests']
+                self.assertEqual(request['script'], command[0])
+                self.assertEqual('--first-page' in command, group == 'selected')
+                self.assertEqual('aihot.news' in request['listingHosts'], group == 'selected')
+                rc = 2 if group == 'selected' else 0
+                with patch('subprocess.run', return_value=Mock(returncode=rc)) as child:
+                    self.assertEqual(self.invoke(*argv), rc)
+                    child.assert_called_once()
+                    program = child.call_args.args[0]
+                    self.assertEqual([Path(program[1]).name, *program[2:]], command)
+            self.assertEqual(json.loads(receipt.read_bytes()), {'kept': True})
+            for group, rc in [('selected', 2), ('finance', 0)]:
+                record = json.loads((self.folder/f'collect-{slot}-{group}.json').read_bytes())
+                self.assertEqual(record['group'], group)
+                self.assertEqual(record['collection'], [{'script': run.INCREMENT_GROUPS[group], 'exit': rc}])
+                self.assertEqual(record['cutoff'][11:16], slot[:2]+':00')
+
+    def test_group_selection_honors_holds_and_rejects_wrong_slots(self):
+        run.atomic_json(self.folder/'daily/holds.json', ['aihot.news'])
+        self.now = self.now.replace(hour=15)
+        with patch('subprocess.run', return_value=Mock(returncode=0)) as child:
+            self.assertEqual(self.invoke('1500', '--group', 'selected', '--first-page'), 2)
+            child.assert_not_called()
+            self.assertEqual(self.invoke('1500', '--group', 'finance'), 0)
+            child.assert_called_once()
+            self.assertEqual(Path(child.call_args.args[0][1]).name, 'intraday.py')
+        with patch.object(run, 'execute') as launch, patch('sys.stderr'):
+            for slot, group, *extra in [('daily','finance'), ('selected','selected'), ('market','finance'),
+                                        ('2100','brokers'), ('1500','selected','--replay'),
+                                        ('1500','finance','--first-page')]:
+                with self.subTest(slot=slot, group=group), self.assertRaises(SystemExit):
+                    self.invoke(slot,'--group',group,*extra)
+            launch.assert_not_called()
 
     def test_unapproved_model_endpoint_is_never_an_article_source(self):
         from newsroom_network import check_destination

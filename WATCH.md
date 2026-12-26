@@ -30,6 +30,8 @@
 
 每次检查报告的 `selected` 与 `check_selected`。热榜和时间轴分别计数，`alsoPendingBeforeShift` 是和本班开工前清单按 ID 求交的数量，空值表示没有可比历史。版本或清单不符、无数据时另行核对，不能记作零缺项。这些信号只用于追补，不触发 Pages 重部署或新增聊天告警。
 
+把详情缺口和时间轴核对范围分别交接。`hot`、`timeline` 是缺详情的条数。`timelineVerifiedCount` 是清单标明已核的前缀条数，空值表示未知，`timelineTotal` 是保留的总条数。即使详情齐全，`timelineComplete` 为假时仍报 `timeline_incomplete`，按实际许可复核分页缺口。禁翻页期间只记交接，不请求后续页。
+
 小噜复查与到期时，对照最新主线、正式站及前次私有交接，按[逐条核稿与追补](NEWSROOM.md#逐条核稿与追补)核对每个未补 ID 和成功补入的版本。同一 ID 连续两个适用采编班未补，主动检查取件、解析、核稿范围和发布记录。排除在途任务后定向补齐获准项，遇实际限制按条件等待。保留逐项证据，不能把退榜、未查、只有标题或仅有成功构建计作已补。跨班次数按真实采编记录核算，不能把同班两次检查计为两班。
 
 1. 读[Pages 工作流](https://github.com/shakenreally-dot/morning-briefing/actions/workflows/deploy-pages.yml)当班 schedule 的 watch 摘要或日志，核对 day、slot、main、receipts 和 site。GitHub 仅用只读任务检查回执、线上版本、首页及当日正刊目录及合并修订后的逐篇阅读正文、文末和校验摘要。两次读到相同旧版本、确认为当前主线祖先且主线未变时，仅开工后 20 至 60 分钟内可走一次原 Pages 发布流程，沿用串行队列、既有权限、构建检查与重试上限。进入发布步骤前按原班日期复核时限、最新主线和线上旧版，只接受同班首次调度的首次运行。重复运行或无法确认时不补发，留小噜复查。手动选择班号只读，publish 才会发布。GitHub 不写稿、不发自定义告警。
