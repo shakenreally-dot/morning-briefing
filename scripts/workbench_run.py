@@ -123,7 +123,7 @@ def collection_evidence(folder, slot, group, script, at, now):
         if result['exit'] != 0:
             return 'error'
         if (result.get('listingsOnly') is True and set(result) == {'script','exit','listingsOnly'}
-                and script in INCREMENT_GROUPS.values()):
+                and script=='selected_sync.py'):
             return 'listings_only'
         if set(result) != {'script', 'exit'}:
             return 'unverified'

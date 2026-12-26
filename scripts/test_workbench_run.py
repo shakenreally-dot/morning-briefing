@@ -141,7 +141,8 @@ class ScheduledWork(TestCase):
                        dict(cutoff='2026-12-22T21:00:00+08:00'),dict(started='2026-12-23T20:59:59+08:00'),
                        dict(ended='2026-12-23T22:59:59+08:00'),dict(ended=None),dict(collection=None),
                        dict(collection=[dict(result,script='selected_sync.py')]),dict(collection=[result,result]),
-                       dict(collection=[dict(result,exit=False)]),dict(collection=[dict(result,error='private note')])):
+                       dict(collection=[dict(result,exit=False)]),dict(collection=[dict(result,error='private note')]),
+                       dict(collection=[dict(result,listingsOnly=True)])):
             run.atomic_json(path,{**data, **change})
             self.evidence('2100',dict(selected='missing',finance='unverified'))
         for state,actual in [('held', dict(result,exit=2,status='held',reason='private note')),

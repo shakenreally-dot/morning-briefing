@@ -18,7 +18,7 @@ from cloud_features import chart_heat
 from event_topics import linked_story
 from newsroom_handoff import activate_holds
 from newsroom_network import AIHOT_GUIDE, add_link_holds, exact_sources, held_source, open_news
-from workbench_features import (AIHOT, DATA, ROOT, AihotCache, atomic_json, moment,
+from workbench_features import (AIHOT, BEIJING, DATA, ROOT, AihotCache, atomic_json, moment,
                                 plain, read_json, stable_json, stamp)
 
 OUT = DATA / 'workbench/selected'
@@ -580,6 +580,8 @@ def publish(snapshot, output, now, *, apply):
     if apply and snapshot.get('listingsOnly'):
         raise ValueError('仅完成榜页，不能直接应用')
     at = moment(manifest['checkedAt'])
+    if at and 'listingDigest' in snapshot and at.astimezone(BEIJING).date()!=now.astimezone(BEIJING).date():
+        raise ValueError('跨日须重核停采范围')
     if (not at or not timedelta() <= now-at <= WINDOW
             or old and at < moment(old['checkedAt']) or held_source(AIHOT)):
         raise ValueError('精选快照过期、倒退或来源暂停')
@@ -639,6 +641,9 @@ def publish(snapshot, output, now, *, apply):
             else:
                 product.pop(clock,None)
     if changed and apply:
+        if 'listingDigest' in snapshot:
+            from selected_stage import verify_proofs
+            verify_proofs(snapshot,now)
         for dest,packet in writes:
             atomic_json(dest,packet,compact=True)
         atomic_json(output/'manifest.json',product,compact=True)
@@ -735,7 +740,7 @@ class Fetch:
             value = decode(raw)
             decoded.append(raw)
             return value
-        with exact_sources([AIHOT+route]):
+        with exact_sources([AIHOT+route],follow_redirects=not self.single_request):
             result = self.cache.fetch(route, decode=capture if self.keep_original and decode else decode, required=required,
                 accept='application/json' if decode in (None,json.loads) else 'text/html')
         self.check()
@@ -770,6 +775,7 @@ def main():
         saved = json.loads(PREVIEW.read_bytes())
         if LISTINGS.exists() or LISTINGS.is_symlink() or 'listingDigest' in saved:
             from morning_store import private_json
+            from selected_stage import validate
             if LISTINGS.resolve()!=LISTINGS or not LISTINGS.is_file():
                 parser.error('缺少原始榜页')
             batch = private_json(LISTINGS)
@@ -777,6 +783,9 @@ def main():
             if (not saved.get('listingDigest')==batch['checksum']==digest(batch['snapshot'])==progress['base']
                     or digest(saved)!=progress.get('previewDigest')):
                 parser.error('本批预览或核稿进度已变，禁止混用')
+            cards = validate(batch['snapshot'],OUT,now,fetch)
+            if not saved['originalProofs'].keys()<=cards.keys():
+                parser.error('原页不属于本批')
         snapshot = current_preview(saved,fetch)
     else:
         fetch = Fetch(now)

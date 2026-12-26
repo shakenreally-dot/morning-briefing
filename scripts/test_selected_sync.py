@@ -298,6 +298,9 @@ class SelectedSyncTest(unittest.TestCase):
             path.write_bytes(b'changed')
             with self.assertRaises(ValueError):
                 stage.prepare(snap,progress,votes,self.out,now,fetch)
+            with self.assertRaises(ValueError):
+                sync.publish(packet,self.out,now,apply=True)
+            path.write_bytes(self.item)
             self.assertTrue(sync.publish(packet,self.out,now,apply=True)['applied'])
             with self.assertRaisesRegex(ValueError,'基准'):
                 stage.take(snap,progress,['aihot-s1'],fetch,self.out,Mock(),lambda:now)
@@ -305,6 +308,7 @@ class SelectedSyncTest(unittest.TestCase):
             self.assertEqual(request.call_args.args[0].full_url,sync.AIHOT+'/items/a')
 
     def test_cli_listing_to_review_and_apply_never_reopens_listing(self):
+        self.now = self.now.replace(hour=15,minute=58)
         listing = self.out/'private/selected-listings.json'
         preview = listing.with_name('selected-preview.json')
         progress = listing.with_name('selected-pages.json')
@@ -351,6 +355,16 @@ class SelectedSyncTest(unittest.TestCase):
                 invoke(sync,'--from-preview','--apply')
             self.assertFalse((self.out/'manifest.json').exists())
             preview.write_bytes(before)
+            sync.datetime.now.return_value = self.now+timedelta(minutes=4)
+            with self.assertRaisesRegex(ValueError,'跨日'):
+                invoke(sync,'--from-preview','--apply')
+            sync.datetime.now.return_value = self.now+timedelta(seconds=40)
+            original = listing.parent/'selected-originals/items/a.html'
+            original.write_bytes(self.item+b' ')
+            with self.assertRaisesRegex(ValueError,'原页'):
+                invoke(sync,'--from-preview','--apply')
+            self.assertFalse((self.out/'manifest.json').exists())
+            original.write_bytes(self.item)
             applied = invoke(sync,'--from-preview','--apply')
             self.assertTrue(applied['applied'])
             self.assertEqual(applied['readers'],1)
@@ -382,6 +396,32 @@ class SelectedSyncTest(unittest.TestCase):
             self.assertFalse((stage.LISTINGS.parent/'selected-originals').exists())
             self.assertNotIn('/items/a',fetch.cache.entries)
             request.assert_called_once()
+
+    def test_single_request_does_not_follow_even_same_url_redirects(self):
+        from email.message import Message
+        from io import BytesIO
+        from urllib.request import HTTPSHandler, build_opener
+        from urllib.response import addinfourl
+        calls = []
+        class Redirect(HTTPSHandler):
+            def https_open(self,req):
+                calls.append(req.full_url)
+                headers = Message()
+                headers['Location'] = req.full_url
+                response = addinfourl(BytesIO(),headers,req.full_url,302)
+                response.msg = 'Found'
+                return response
+        with patch.object(network,'build_opener',side_effect=lambda handler:build_opener(Redirect(),handler)), \
+                patch.object(sync,'HTTP_STATE',self.out/'cache.json'), \
+                patch('socket.create_connection',side_effect=AssertionError('unexpected network')):
+            fetch = sync.Fetch(self.now)
+            fetch.cache.retry_delays = ()
+            fetch.single_request = True
+            for route in ('/','/hot','/items/a'):
+                self.assertIsNone(fetch(route,lambda raw:None,required=route!='/items/a'))
+            self.assertEqual(calls,[sync.AIHOT+r for r in ('/','/hot','/items/a')])
+            self.assertFalse(fetch.unscoped_denial())
+            self.assertFalse(fetch.revoked('/items/a'))
 
     def test_later_timeout_does_not_erase_existing_body_or_retry_and_hold_wins(self):
         self.responses['/items/a']=self.item

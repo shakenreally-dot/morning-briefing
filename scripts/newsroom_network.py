@@ -106,15 +106,18 @@ def batch_guard(check):
 
 
 _exact_sources = ContextVar('exact_sources', default=None)
+_no_redirects = ContextVar('no_redirects', default=False)
 
 
 @contextmanager
-def exact_sources(urls):
+def exact_sources(urls, *, follow_redirects=True):
     """A recovered article may not redirect to another article or source."""
     token = _exact_sources.set(frozenset(u for u in urls if u))
+    redirects = _no_redirects.set(_no_redirects.get() or not follow_redirects)
     try:
         yield
     finally:
+        _no_redirects.reset(redirects)
         _exact_sources.reset(token)
 
 
@@ -132,6 +135,9 @@ def check_destination(url):
 
 class NewsRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # A redirect back to this same URL is another request, even with retries disabled.
+        if _no_redirects.get():
+            return None
         check_destination(newurl)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 

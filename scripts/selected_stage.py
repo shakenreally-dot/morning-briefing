@@ -96,6 +96,31 @@ def take(snapshot,progress,ids,fetch,output,save,clock):
         save(progress)
 
 
+def check_original(card,packet,proof,now):
+    folder,key = identity(card)
+    at = moment(proof.get('observedAt'))
+    path = LISTINGS.parent/'selected-originals'/folder/(key+'.html')
+    if (proof.get('status')!='review' or not at or not timedelta() <= now-at <= WINDOW
+            or path.resolve()!=path or not path.is_file() or path.stat().st_nlink!=1
+            or not valid_packet(card,packet) or not reader_content(packet,folder)):
+        raise ValueError('原页、观察时间或详情核稿版本不符')
+    raw = path.read_bytes()
+    if (sha256(raw).hexdigest()!=proof['original']
+            or digest(dict(id=card['id'],**reader(raw,folder,key)))!=card['readerSourceVersion']):
+        raise ValueError('原页复验与核稿版本不符')
+
+
+def verify_proofs(preview,now):
+    """Verify the frozen evidence for every approved reader that is still eligible."""
+    proofs = preview['originalProofs']
+    if not preview['diagnostics']['readers']['review'].keys()<=proofs.keys():
+        raise ValueError('新增详情缺少本批原件证据')
+    for card in preview['manifest']['hotEvents']+preview['manifest']['events']:
+        uid = card['id']
+        if uid in proofs and card['hasReaderFile']:
+            check_original(card,preview['details'][uid],proofs[uid],now)
+
+
 def prepare(snapshot,progress,approved,output,now,fetch):
     """Apply votes only to their exact packets, never to a re-fetched page."""
     cards = validate(snapshot,output,now,fetch)
@@ -116,20 +141,17 @@ def prepare(snapshot,progress,approved,output,now,fetch):
         folder,key = identity(card)
         if detail_blocked(fetch,f'/{folder}/{key}'):
             continue
-        at,packet = moment(row.get('observedAt')),row.get('packet')
         card.update(hasReaderFile=True,readerSourceVersion=approved[uid])
-        path = LISTINGS.parent/'selected-originals'/folder/(key+'.html')
-        if (row['status']!='review' or not at or not timedelta() <= now-at <= WINDOW
-                or path.resolve()!=path or not path.is_file() or path.stat().st_nlink!=1
-                or sha256(raw:=path.read_bytes()).hexdigest()!=row['original']
-                or not valid_packet(card,packet) or not reader_content(packet,folder)):
-            raise ValueError('原页、观察时间或详情核稿版本不符')
-        if digest(dict(id=uid,**reader(raw,folder,key)))!=approved[uid]:
-            raise ValueError('原页复验与核稿版本不符')
-        preview['details'][uid] = packet
+        check_original(card,row.get('packet'),row,now)
+        preview['details'][uid] = row['packet']
     info['reused'] = [uid for uid in info['reused'] if uid not in approved]
     preview['listingDigest'] = digest(snapshot)
-    return protect_readers(preview,output,fetch)
+    safe = protect_readers(preview,output,fetch)
+    safe['originalProofs'] = {
+        uid:{k:attempts[uid][k] for k in ('status','observedAt','original')}
+        for uid,version in approved.items()
+        if uid in safe['details'] and safe['details'][uid]['readerSourceVersion']==version}
+    return safe
 
 
 def main():
