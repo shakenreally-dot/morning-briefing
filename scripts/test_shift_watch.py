@@ -38,6 +38,41 @@ class WatchTest(unittest.TestCase):
             self.assertEqual(info["progress"], result)
             self.assertFalse(info["check_daily"])
 
+    def test_start_receipt_requires_liveness_check_at_review_even_for_a_late_start(self):
+        site = dict(home=True, daily="readable", dailyCount=10)
+        for elapsed in (20, 59, 60, 90, 476):
+            with self.subTest(elapsed=elapsed):
+                now = START + timedelta(minutes=elapsed)
+                raw = json.dumps(dict(state="running", at=(now-timedelta(minutes=1)).isoformat()))
+                state = watch.receipt(raw, START, now)
+                report = watch.assess(dict(daily="published", market=state, selected="unchanged"),
+                                      site, elapsed=elapsed)
+                self.assertEqual(report["progress"], "follow_up" if elapsed >= 60 else "in_progress")
+                self.assertEqual(report["runningToVerify"], ["market"] if elapsed >= 60 else [])
+                self.assertFalse(report["check_daily_review"])
+        report = watch.assess(dict(daily="running", market="failed", selected="running"), site, elapsed=90)
+        self.assertEqual(report["runningToVerify"], ["daily", "selected"])
+        self.assertTrue(report["check_daily_review"])
+        for state in ("published","unchanged","missing","unavailable","partial","failed","invalid"):
+            self.assertEqual(watch.assess(dict(increment=state), site, elapsed=90)["runningToVerify"], [])
+
+    def test_late_schedule_preserves_start_receipt_without_inferring_a_dead_worker_or_deploying(self):
+        status = {"increment": "running"}
+        site = dict(version=HEAD, home=True, daily="readable")
+        with patch.object(watch, "datetime", wraps=datetime) as clock, \
+                patch.object(watch, "git", return_value=HEAD), patch.object(watch, "read_status", return_value=status), \
+                patch.object(watch, "probe", return_value=site), \
+                patch.object(watch, "check_selected", return_value={"status": "complete"}):
+            for slot, stamp, minutes in (("1500", "2026-12-24T22:56:07+08:00", 476),
+                                         ("2100", "2026-12-25T03:35:41+08:00", 395)):
+                clock.now.return_value = datetime.fromisoformat(stamp)
+                report = watch.inspect(slot)
+                self.assertEqual((report["day"], report["elapsedMinutes"]), ("2026-12-24", minutes))
+                self.assertEqual(report["receipts"], {"increment": "running"})
+                self.assertEqual(report["runningToVerify"], ["increment"])
+                self.assertEqual(report["progress"], "follow_up")
+                self.assertFalse(report["redeploy"])
+
     def test_deploy_gate(self):
         args = dict(repo=watch.REPO, event="schedule", ref="refs/heads/main", elapsed=21,
                     head=HEAD, first=OLD, second=OLD, remote=HEAD, ancestor=True)
