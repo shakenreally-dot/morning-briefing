@@ -600,6 +600,9 @@ export function renderInlineNodes(
     if (tag === 'u') {
       return <u key={key}>{children}</u>;
     }
+    if (tag === 'mark') {
+      return <mark key={key}>{children}</mark>;
+    }
     if (tag === 'code') {
       return <code key={key}>{children}</code>;
     }
@@ -729,6 +732,22 @@ export function OrderedBodyBlocks({
           return renderHeadingTag(block.level, block.id, content, key);
         }
 
+        if (kind === 'figure' || kind === 'figcaption') {
+          if (!block.blocks?.length) return null;
+          const Container = kind === 'figure' ? 'figure' : 'figcaption';
+          return (
+            <Container key={key} className={kind === 'figure' ? 'aihot-rich-figure' : undefined}>
+              <OrderedBodyBlocks
+                blocks={block.blocks}
+                keyPrefix={key + '-f'}
+                allEvents={allEvents}
+                onOpenFeature={onOpenFeature}
+                showImageCredit={showImageCredit}
+              />
+            </Container>
+          );
+        }
+
         if (kind === 'quote') {
           if (block.blocks?.length) {
             return (
@@ -852,13 +871,21 @@ export function OrderedBodyBlocks({
                   const cellContent = cell.inline?.length
                     ? renderInlineNodes(cell.inline, `${prefix}-${rIdx}-${cIdx}`, inlineOpts)
                     : cell.text ?? '';
-                  return <CellTag key={`${prefix}-${rIdx}-${cIdx}`}>{cellContent}</CellTag>;
+                  return (
+                    <CellTag key={`${prefix}-${rIdx}-${cIdx}`}
+                      colSpan={cell.colspan} rowSpan={cell.rowspan} scope={cell.scope}>
+                      {cellContent}
+                    </CellTag>
+                  );
                 })}
               </tr>
             );
             return (
               <div key={key} className="aihot-table-wrap">
                 <table>
+                  {!!block.captionInline?.length && (
+                    <caption>{renderInlineNodes(block.captionInline, key + '-caption', inlineOpts)}</caption>
+                  )}
                   {theadRows.length > 0 && (
                     <thead>{theadRows.map((r, i) => renderRow(r, i, `${key}-th`))}</thead>
                   )}

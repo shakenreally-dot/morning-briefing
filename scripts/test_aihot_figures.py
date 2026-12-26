@@ -1,0 +1,132 @@
+"""Offline fixtures for editorial figures and parser-version changes."""
+import json
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import selected_sync as sync
+from aihot_feed import ITEM_DETAIL_VERSION, current_item_schema, detail_block_text, published_detail
+from workbench_features import AihotCache, read_published_item
+
+
+def article(body):
+    return (
+        '<script type="application/ld+json">{"@type":"NewsArticle","url":"https://aihot.news/items/i"}</script>'
+        '<article><h1>样例</h1><section><span>正文 · AI 翻译</span><p>部分内容保留原文。</p>'
+        '<div class="prose">' + body + '</div></section></article>'
+    ).encode()
+
+
+class EditorialFigureTest(unittest.TestCase):
+    def test_leading_caption_nested_transcript_and_table_in_order(self):
+        raw = article(
+            '<figure><figcaption>片段 <code>copy.wav</code></figcaption>'
+            '<blockquote><p>先说 <mark>甲</mark></p><p>再说乙</p></blockquote>'
+            '<figure><table><caption>计数</caption><thead><tr><th scope="col" colspan="2">总数</th></tr></thead>'
+            '<tbody><tr><td rowspan="2">丙</td><td>1</td></tr><tr><td>2</td></tr></tbody></table>'
+            '<figcaption>表注</figcaption></figure><p>结束</p></figure>'
+        )
+        page = sync.reader(raw, 'items', 'i')['aihotPage']
+        body = next(section for section in page['sections'] if section['kind'] == 'body')
+        self.assertEqual(body['notices'][0]['text'], '部分内容保留原文。')
+        group, = body['blocks']
+        self.assertEqual(group['kind'], 'figure')
+        self.assertTrue(sync.visible_block(group))
+        self.assertEqual([b['kind'] for b in group['blocks']], ['figcaption', 'quote', 'figure', 'paragraph'])
+        caption, quote, nested, _ = group['blocks']
+        self.assertEqual(caption['blocks'][0]['text'], '片段 copy.wav')
+        self.assertEqual([p['text'] for p in quote['blocks']], ['先说 甲', '再说乙'])
+        self.assertEqual(quote['blocks'][0]['inline'][1]['tag'], 'mark')
+        table, note = nested['blocks']
+        self.assertEqual(table['captionInline'], [{'text': '计数'}])
+        header = table['tableRows'][0]['cells'][0]
+        self.assertEqual((header['scope'], header['colspan']), ('col', 2))
+        self.assertEqual(table['tableRows'][1]['cells'][0]['rowspan'], 2)
+        self.assertEqual((note['kind'], detail_block_text(note)), ('figcaption', '表注'))
+        self.assertIn('丙 ｜ 1', detail_block_text(group))
+        self.assertNotIn('"audio"', json.dumps(group))
+
+    def test_examples_keep_links_images_lists_and_caption_without_a_photo(self):
+        raw = article(
+            '<figure>导语<a href="/items/abc">出处</a><p>例子 1</p>'
+            '<ol><li>例子 2</li><li><strong>例子 3</strong></li></ol>'
+            '<figcaption><em>说明</em></figcaption></figure>'
+            '<figure><a href="/items/x"><img src="/one.png"></a><p>中间段</p>'
+            '<img src="/two.png"><figcaption>组图</figcaption></figure>'
+        )
+        a, b = published_detail(raw)['bodyBlocks']
+        self.assertEqual([x['kind'] for x in a['blocks']], ['paragraph', 'paragraph', 'list', 'figcaption'])
+        self.assertEqual(a['blocks'][0]['inline'][1]['url'], 'https://aihot.news/items/abc')
+        self.assertEqual(a['blocks'][2]['items'], ['例子 2', '例子 3'])
+        self.assertEqual([x['kind'] for x in b['blocks']], ['image', 'paragraph', 'image', 'figcaption'])
+        self.assertEqual([i['photo']['src'] for i in b['blocks'] if i['kind'] == 'image'],
+                         ['https://aihot.news/one.png', 'https://aihot.news/two.png'])
+
+    def test_simple_photo_and_real_media_stay_compatible(self):
+        raw = article(
+            '<figure><picture><img src="/one.png" alt="图"></picture><figcaption>图注</figcaption></figure>'
+            '<figure><audio><source src="/sample.wav"></audio><figcaption>音频说明</figcaption></figure>'
+            '<figure><figcaption>图前注</figcaption><img src="/two.png"></figure>'
+        )
+        photo, audio, group = published_detail(raw)['bodyBlocks']
+        self.assertEqual((photo['kind'], photo['photo']['caption']), ('image', '图注'))
+        self.assertEqual((audio['kind'], audio['url']), ('audio', 'https://aihot.news/sample.wav'))
+        self.assertEqual(audio['captionBlocks'][0]['text'], '音频说明')
+        self.assertEqual([x['kind'] for x in group['blocks']], ['figcaption', 'image'])
+
+    def test_empty_hidden_and_unsafe_markup_do_not_create_a_reader(self):
+        raw = article(
+            '<figure><script>secret</script><figcaption aria-hidden="true">hidden</figcaption>'
+            '<audio src="javascript:bad()"></audio><hr><img src="https://user:pwd@invalid.example/"></figure>'
+        )
+        with self.assertRaises(ValueError):
+            sync.reader(raw, 'items', 'i')
+        result = published_detail(article(
+            '<figure><img src="javascript:bad()"><figcaption><a href="javascript:bad()">说明</a></figcaption></figure>'
+        ))['bodyBlocks']
+        self.assertEqual(detail_block_text(result[0]), '说明')
+        self.assertNotIn('javascript', json.dumps(result))
+
+    def test_shared_parser_refresh_cannot_end_a_failure_backoff(self):
+        now = datetime(2026, 12, 25, 8, tzinfo=timezone.utc)
+        url = 'https://aihot.news/items/i'
+        with TemporaryDirectory(dir=sync.ROOT) as directory:
+            def unexpected(*args, **kwargs):
+                self.fail('parser update issued a request during backoff')
+            cache = AihotCache(Path(directory) / 'http.json', now=now, opener=unexpected)
+            until = cache.now + 300
+            cache.entries['/items/i'] = dict(payload=dict(detailUrl=url, parserVersion=4),
+                                              verified=cache.now-60, checkAfter=until, failures=1, etag='v4')
+            self.assertEqual(read_published_item(cache, url), {})
+            self.assertEqual(cache.entries['/items/i']['checkAfter'], until)
+            self.assertFalse(cache.entries['/items/i'].get('etag'))
+
+    def test_cache_upgrade_preserves_stops_and_does_not_refresh_other_routes(self):
+        self.assertFalse(current_item_schema({'parserVersion': 4}))
+        self.assertTrue(current_item_schema(published_detail(article('<p>示例</p>'))))
+        now = datetime(2026, 12, 25, 8, tzinfo=timezone.utc)
+        later = now.timestamp() + 1800
+        with TemporaryDirectory(dir=sync.ROOT) as directory, patch.object(sync, 'open_news') as request:
+            path = Path(directory) / 'cache.json'
+            old = dict(payload={'partial': True}, etag='old', verified=now.timestamp(), checkAfter=later)
+            sync.atomic_json(path, dict(entries={'/items/i': old, '/story/s': old, '/': old,
+                                                 '/items/g': dict(gone=True, checkAfter=later)},
+                                        restrictedRoutes=['/items/held'], pauseUntil=later, unscopedDenial=True))
+            with patch.object(sync, 'HTTP_STATE', path):
+                fetch = sync.Fetch(now)
+                self.assertEqual(fetch.cache.entries['/items/i'], dict(verified=now.timestamp(), checkAfter=later))
+                for path_key in ('/', '/story/s'):
+                    self.assertEqual(fetch.cache.entries[path_key], old)
+                self.assertTrue(fetch.revoked('/items/held'))
+                self.assertTrue(fetch.revoked('/items/g'))
+                self.assertEqual(fetch.cache.state['pauseUntil'], later)
+                self.assertTrue(fetch.cache.state['unscopedDenial'])
+                fetch.cache.entries['/items/i'].update(payload={'new': True}, etag='new')
+                fetch.save()
+                restored = sync.Fetch(now)
+                self.assertEqual(restored.cache.state['selectedItemVersion'], ITEM_DETAIL_VERSION)
+                self.assertEqual(restored.cache.entries['/items/i']['etag'], 'new')
+                self.assertEqual(restored.cache.entries['/items/i']['payload'], {'new': True})
+                request.assert_not_called()
