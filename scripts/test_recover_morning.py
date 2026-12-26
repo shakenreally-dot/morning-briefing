@@ -61,6 +61,21 @@ class InterruptedMorning(TestCase):
         return recover(self.day,work=self.work,data=self.data,cache=self.cache,
                        now=self.end+timedelta(seconds=1),**opts)
 
+    def test_default_recovery_reads_legacy_or_dated_originals_without_mixing(self):
+        def recovered():
+            packet = recover(self.day,work=self.work,data=self.data,now=self.end+timedelta(seconds=1))
+            return [r['id'] for r in packet['candidates']]
+        self.assertEqual(recovered(),[self.path.stem])
+        dated = self.base/'article-sources'
+        self.cache.rename(dated)
+        self.assertEqual(recovered(),[self.path.stem])
+        self.cache.mkdir()
+        (dated/self.original.name).rename(self.original)
+        self.assertEqual(recovered(),[])
+        with self.assertRaisesRegex(ValueError,'没有可恢复'):
+            recover(self.day,work=self.work,data=self.data,now=self.end+timedelta(seconds=1),apply=True)
+        self.assertFalse((self.folder/'batch.json').exists())
+
     def test_dry_run_and_exclusive_first_apply_no_approvals(self):
         raw = self.path.read_bytes()
         packet = self.replay()

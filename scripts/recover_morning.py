@@ -18,10 +18,9 @@ from desk_brief import account_for_candidates, text_key
 from edition_quality import MORNING_START, MORNING_TIME, digest, incomplete_body, visible_text
 from news_desk import publisher
 from newsroom_handoff import day_holds, paused
-from morning_store import morning_work
+from morning_store import legacy_article_cache, morning_work
 from newsroom_network import checked_holds, held_source, matching_domain
 from review_media import private_text
-from source_articles import CACHE
 from workbench_features import BEIJING, DATA, ROOT, atomic_json, maps, moment, plain, url_key
 
 ALIASES = {'sina-finance':('sina.com.cn',), 'npr-politics':('npr.org',),
@@ -182,12 +181,16 @@ def inspect(path, cache, start, end, cutoff, holds, leads, daily, seen):
 
 
 def recover(day, *, started=None, ended=None, through_last_file=False, hold_domains=(), apply=False,
-            work=WORK, data=DATA, cache=CACHE, now=None):
+            work=WORK, data=DATA, cache=None, now=None):
     now = now or datetime.now(BEIJING)
     cutoff = datetime.combine(date.fromisoformat(day),MORNING_TIME,BEIJING)
     if day!=cutoff.date().isoformat() or day<MORNING_START or cutoff>now:
         raise ValueError('仅恢复已到达 09:30 的新制刊期')
     base = work/day
+    if cache is None:
+        cache = base/'article-sources'
+        if not cache.exists() and not cache.is_symlink():
+            cache = legacy_article_cache(base) or cache
     folder = base/'daily'
     source = folder/'sources'
     if any(p.is_symlink() or not p.is_dir() for p in (work,base,folder,source,cache)):
@@ -246,8 +249,7 @@ def main():
             raise PermissionError('恢复命令禁止联网')
     sys.addaudithook(deny_network)
     work = morning_work(date.fromisoformat(args.date).isoformat(),writable=args.apply)
-    cache = CACHE if work == WORK else work/args.date/'article-sources'
-    packet = recover(args.date,work=work,cache=cache,started=args.started,ended=args.ended,
+    packet = recover(args.date,work=work,started=args.started,ended=args.ended,
                      through_last_file=args.through_last_file,hold_domains=args.hold_domain,apply=args.apply)
     print(json.dumps(dict(date=args.date,applied=args.apply,awaitingReview=len(packet['candidates']),
                           excluded=packet['failed'],coverage='未核实，未读数未知'),ensure_ascii=False))

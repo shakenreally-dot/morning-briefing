@@ -923,9 +923,6 @@ def main():
     work = WORK
     if args.mode in ('daily','template'):
         work = morning_work(datetime.now(BEIJING).date().isoformat(),WORK,writable=True)
-        if work != WORK:
-            import source_articles
-            source_articles.CACHE = work/str(datetime.now(BEIJING).date())/'article-sources'
     if args.mode in ('featured','developments') or (args.mode=='check' and (args.watch_feed or args.hold_domain)):
         activate_holds(WORK,extra=args.hold_domain)
     elif args.mode in ('daily','intraday','template'):
@@ -960,6 +957,8 @@ def main():
     cutoff = (args.cutoff or now).astimezone(BEIJING)
     if args.mode in ('daily','template'):
         cutoff = issue_cutoff(args.cutoff,now)
+        import source_articles
+        source_articles.CACHE = work/cutoff.date().isoformat()/'article-sources'
     holds = set(args.hold_domain)
     if args.mode=='intraday':
         holds.update(intraday_holds(WORK/cutoff.date().isoformat(), args.hold_domain, today=now.date().isoformat()))

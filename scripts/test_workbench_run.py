@@ -9,6 +9,7 @@ from threading import Event
 import subprocess
 import cloud_desk
 import intraday
+import source_articles
 from newsroom_handoff import intraday_holds
 import workbench_run as run
 import newsroom_network as network
@@ -161,6 +162,46 @@ class ScheduledWork(TestCase):
                 self.assertEqual(page.read_bytes(), b'<p>original</p>')
                 self.assertFalse((base/'collect-daily.json').exists())
                 page.unlink()
+
+    def test_shared_cache_from_old_writer_requires_review_only_for_a_possible_same_day_run(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        shared = self.root/'logs/article-sources'
+        with patch.object(source_articles, 'CACHE', shared):
+            source_articles.cached('https://example.org/original', fetcher=lambda _: b'<p>original</p>')
+        page, = shared.glob('*.html')
+        for delta in (-86400, -1, 0, 3600, 86400):
+            stamp = self.now.replace(minute=30).timestamp()+delta
+            os.utime(page, (stamp,stamp))
+            expected = 2 if 0 <= delta < 86400 else 0
+            with self.subTest(delta=delta):
+                self.assertEqual(self.preview('daily')[0], expected)
+                self.assertEqual(self.preview('daily',store=store)[0], expected)
+                if expected:
+                    with patch.dict(os.environ,NEWSROOM_MORNING_STORE=str(store)), patch.object(run,'execute') as start:
+                        with self.assertRaisesRegex(ValueError,'未归批'):
+                            run.morning_work(self.folder.name, self.folder.parent, writable=True)
+                        self.assertEqual(self.invoke('daily'), 2)
+                        start.assert_not_called()
+        self.assertEqual(page.read_bytes(), b'<p>original</p>')
+        self.assertFalse(list(store.iterdir()))
+        self.assertFalse((self.folder/'morning-store.json').exists())
+
+    def test_unbound_morning_cli_writes_cache_inside_the_day(self):
+        def write(*args, **kwargs):
+            source_articles.cached('https://example.org/original', fetcher=lambda _: b'<p>original</p>')
+        with patch.dict(os.environ), patch.object(cloud_desk, 'WORK', self.folder.parent), \
+                patch.object(cloud_desk, 'datetime', wraps=datetime) as clock, \
+                patch.object(cloud_desk, 'issue_cutoff', return_value=self.now.replace(minute=30)), \
+                patch.object(cloud_desk, 'collect', side_effect=write), patch.object(source_articles,'CACHE',None), \
+                patch.object(network, 'HELD_HOSTS', network.HELD_HOSTS), patch('sys.argv',['cloud_desk.py','daily']):
+            os.environ.pop('NEWSROOM_MORNING_STORE',None)
+            clock.now.return_value = self.now
+            cloud_desk.main()
+        page, = (self.folder/'article-sources').glob('*.html')
+        self.assertEqual(page.read_bytes(), b'<p>original</p>')
+        self.assertFalse((self.root/'logs/article-sources').exists())
+        self.assertEqual(self.preview('daily')[0], 2)
 
     def test_finance_respects_exact_listing_and_original_holds_in_preview_and_workers(self):
         listing = next(s for s in intraday.listing_specs(True) if 'feed.mix.sina.com.cn' in s['url'])
