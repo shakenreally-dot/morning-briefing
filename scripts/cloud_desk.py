@@ -22,7 +22,7 @@ from edition_quality import MORNING_START, MORNING_TIME, MIN_STORIES, digest, vi
 from desk_reads import ArticleReads
 from desk_brief import brief, carry_outcomes, enough, reconcile, text_key
 from newsroom_handoff import activate_holds, holds_for, intraday_holds, paused, save_holds, saved_holds
-from morning_store import access_limits, collecting, morning_work
+from morning_store import access_limits, collecting, morning_work, require_fresh_morning
 from newsroom_network import add_link_holds, add_process_holds, checked_holds, check_destination, held_source
 from review_media import private_text, review_copy
 from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
@@ -543,10 +543,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         since = cutoff - timedelta(days=1)
     targeted = daily_items is not None
     ordinary = mode=='daily' and not from_featured and not targeted
-    if strict and ordinary and not extend and (work/day.isoformat()/'daily/batch.json').exists():
-        raise ValueError('已有原批，禁止覆盖。先核 morning_review.py 的未判和未读队列')
-    if strict and ordinary and not extend and (work/day.isoformat()/'daily/sources').exists():
-        raise ValueError('已有未归批的原件，先核中断记录，禁止覆盖')
+    if strict and ordinary and not extend:
+        require_fresh_morning(work/day.isoformat())
     if recovery is not None:
         if (not ordinary or extend or extra is not None or prioritize or not isinstance(recovery,dict)
                 or not isinstance(recovery.get('holds'),list)):

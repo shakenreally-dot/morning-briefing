@@ -7,6 +7,9 @@ from unittest import TestCase
 from unittest.mock import patch, Mock
 from threading import Event
 import subprocess
+import cloud_desk
+import intraday
+from newsroom_handoff import intraday_holds
 import workbench_run as run
 import newsroom_network as network
 import selected_sync
@@ -134,6 +137,90 @@ class ScheduledWork(TestCase):
         self.assertEqual([r['script'] for r in report['requests']], ['intraday.py'])
         self.assertEqual([c[0] for c in report['commands']], ['intraday.py'])
         self.assertFalse((self.folder/'intraday').exists())
+
+    def test_raw_pages_before_the_batch_block_preview_switch_and_both_collection_entries(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        for base in (self.folder, store/self.folder.name):
+            with self.subTest(source=base), patch.dict(os.environ, NEWSROOM_MORNING_STORE=str(store)), \
+                    patch.object(run,'execute') as launch, patch.object(cloud_desk,'load_sources') as read:
+                page = base/'article-sources/one.html'
+                page.parent.mkdir(parents=True)
+                page.write_bytes(b'<p>original</p>')
+                status, report = self.preview('daily', store=store)
+                self.assertEqual((status, report['commands'], report['requests']), (2, [], []))
+                self.assertEqual(self.invoke('daily'), 2)
+                launch.assert_not_called()
+                if base == self.folder:
+                    self.assertFalse((self.folder/'morning-store.json').exists())
+                    self.assertFalse(list(store.iterdir()))
+                    self.assertEqual(self.preview('daily')[0], 2)
+                with self.assertRaisesRegex(ValueError, '未归批'):
+                    cloud_desk.collect(self.now.replace(minute=30), work=base.parent)
+                read.assert_not_called()
+                self.assertEqual(page.read_bytes(), b'<p>original</p>')
+                self.assertFalse((base/'collect-daily.json').exists())
+                page.unlink()
+
+    def test_finance_respects_exact_listing_and_original_holds_in_preview_and_workers(self):
+        listing = next(s for s in intraday.listing_specs(True) if 'feed.mix.sina.com.cn' in s['url'])
+        url = listing['url']
+        original = 'https://www.news.cn/finance/held.html'
+        run.atomic_json(self.folder/'daily/access.json', dict(date=self.folder.name, limits=[
+            dict(scope='url', target=url, reason='拒绝', evidence='private note')]))
+        run.atomic_json(self.folder/'daily/batch.json', dict(date=self.folder.name, readLinkStops={original:403}))
+        self.now = self.now.replace(hour=21)
+        for slot in ('1500', '2100'):
+            status, report = self.preview(slot, '--group', 'finance')
+            self.assertEqual(status, 0)
+            scope, = report['requests']
+            self.assertNotIn('feed.mix.sina.com.cn', scope['listingHosts'])
+            self.assertIn('www.news.cn', scope['listingHosts'])
+            self.assertNotIn('private note', str(report))
+        self.assertFalse((self.folder/'intraday').exists())
+        with patch.object(network, 'HELD_LINKS', frozenset()), patch.object(network, 'HELD_HOSTS', network.HELD_HOSTS), \
+                patch.object(intraday, 'listing_specs', return_value=[listing, dict(listing,id='other',url=url+'2')]), \
+                patch.object(intraday, 'fetch_source', return_value=([dict(url=original)],dict(status='正常'))) as read, \
+                patch.object(intraday, 'original_item') as article:
+            network.add_process_holds(intraday_holds(self.folder, today=self.folder.name))
+            intraday.collect(self.now, self.now, set(), finance=True)
+            self.assertEqual([call.args[0]['url'] for call in read.call_args_list], [url+'2'])
+            article.assert_not_called()
+            with self.assertRaises(PermissionError):
+                network.check_destination(original+'#top')
+            network.check_destination('https://www.news.cn/finance/other.html')
+        self.assertNotIn(url, (self.folder/'intraday/holds.json').read_text())
+
+    def test_finance_replay_uses_both_days_and_does_not_change_either_desk(self):
+        old = self.folder.parent/'2026-12-22'
+        listing = next(s['url'] for s in intraday.listing_specs(True) if 'feed.mix.sina.com.cn' in s['url'])
+        previous = 'https://www.news.cn/finance/earlier.html'
+        for desk, url in ((old,previous), (self.folder,listing)):
+            run.atomic_json(desk/'daily/access.json', dict(date=desk.name, limits=[
+                dict(scope='url', target=url, reason='拒绝', evidence='private note')]))
+        status, report = self.preview('2100', '--replay')
+        self.assertEqual(status, 0)
+        self.assertNotIn('feed.mix.sina.com.cn', report['requests'][0]['listingHosts'])
+        with patch.object(network, 'HELD_LINKS', frozenset()), patch.object(network, 'HELD_HOSTS', network.HELD_HOSTS):
+            network.add_process_holds(intraday_holds(old, today=self.folder.name))
+            self.assertTrue(all(network.held_source(url) for url in (listing, previous)))
+            self.assertFalse(network.held_source(previous+'?edition=2'))
+        for desk in (old,self.folder):
+            self.assertFalse((desk/'intraday').exists())
+
+    def test_finance_inherits_mounted_morning_store_without_silently_losing_a_binding(self):
+        store = self.root/'private'
+        store.mkdir(mode=0o700)
+        listing = next(s['url'] for s in intraday.listing_specs(True) if 'feed.mix.sina.com.cn' in s['url'])
+        run.atomic_json(store/self.folder.name/'daily/access.json', dict(date=self.folder.name, limits=[
+            dict(scope='url', target=listing, reason='拒绝', evidence='private note')]))
+        self.now = self.now.replace(hour=15)
+        with patch.dict(os.environ, NEWSROOM_MORNING_STORE=str(store)), patch.object(network, 'HELD_LINKS', frozenset()):
+            run.morning_work(self.folder.name, self.folder.parent, writable=True)
+        status, report = self.preview('1500', '--group', 'finance', store=store)
+        self.assertEqual(status, 0)
+        self.assertNotIn('feed.mix.sina.com.cn', report['requests'][0]['listingHosts'])
+        self.assertEqual(self.preview('1500', '--group', 'finance')[0], 2)
 
     def test_separate_increment_plans_hide_held_sources_and_respect_a_cache_pause(self):
         self.now = self.now.replace(hour=21)

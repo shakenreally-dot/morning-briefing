@@ -12,7 +12,7 @@ import sys
 from urllib.parse import urlsplit
 
 from newsroom_handoff import day_holds
-from morning_store import collecting, morning_work
+from morning_store import collecting, morning_work, require_fresh_morning
 from newsroom_network import AIHOT_GUIDE, CLOUD_HOLDS, held_source, matching_domain
 from workbench_features import BEIJING, ROOT, atomic_json, moment
 
@@ -68,8 +68,7 @@ def request_scope(cmd, folder, now):
         saved = work/folder.name
         if saved != folder:
             require_access_copy(folder, saved)
-        if any((saved/'daily'/name).exists() for name in ('batch.json', 'sources')):
-            raise ValueError('请先核实原批')
+        require_fresh_morning(saved)
         add_process_holds(CLOUD_HOLDS)
         urls = [listing_endpoint(spec) for spec in listing_specs('daily')] + ['https://aihot.news/']
         purpose = '晨报原时窗的公开新闻列表和原文核对'
@@ -304,8 +303,10 @@ def main():
             return 2
         folder = work/str(at.date())
         with collecting(folder):
-            if (folder/'daily/batch.json').exists():
-                print('已存在今早原批，保留原件与未读队列。请运行 python3 scripts/morning_review.py --advance')
+            try:
+                require_fresh_morning(folder)
+            except (ValueError, OSError):
+                print('请先核实原批、未归批原件和中断记录，保留未读队列。已有原批请用 morning_review.py --advance')
                 return 2
             return collect_slot(args,folder,at,cmds,groups,skipped,now)
     return collect_slot(args,folder,at,cmds,groups,skipped,now)

@@ -78,6 +78,17 @@ def require_access_copy(current, saved):
         raise ValueError('当前另有停采域或单链接限制，请先核对最新依据')
 
 
+def require_fresh_morning(base):
+    """A worker may save raw pages before either sources or the batch header."""
+    batch = base/'daily/batch.json'
+    if batch.exists() or batch.is_symlink():
+        raise ValueError('已有原批，禁止覆盖。先核 morning_review.py 的未判和未读队列')
+    sources, raw = base/'daily/sources', base/'article-sources'
+    if (sources.exists() or sources.is_symlink() or raw.is_symlink()
+            or (raw.exists() and (not raw.is_dir() or any(raw.iterdir())))):
+        raise ValueError('已有未归批的原件或中断记录，先核交接，禁止覆盖')
+
+
 def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
     """A missing mount must not silently start a fresh batch. Never export the path."""
     if date.fromisoformat(day).isoformat() != day:
@@ -97,10 +108,7 @@ def morning_work(day, local=ROOT/'logs/newsroom', *, writable=False):
             raise ValueError('晨报私有目录须已存在、在仓库外、仅本人可用且为绝对路径')
         # An interruption can leave originals in this checkout before the
         # batch header is written. Do not start a new batch in another store.
-        for name in ('batch.json', 'sources'):
-            item = local/day/'daily'/name
-            if item.exists() or item.is_symlink():
-                raise ValueError('本地另有原批或未归批原件，须先核清交接，禁止切换后覆盖')
+        require_fresh_morning(local/day)
         identity = dict(day=day,store=digest(str(work)))
         if marker.exists() or marker.is_symlink():
             if private_json(marker)!=identity:
