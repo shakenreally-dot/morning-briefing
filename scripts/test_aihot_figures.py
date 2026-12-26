@@ -20,6 +20,61 @@ def article(body):
 
 
 class EditorialFigureTest(unittest.TestCase):
+    @staticmethod
+    def updates(count=1, link="/items/b"):
+        rows = (f'<li><time dateTime="2026-12-24T08:30:12Z">16:30</time>'
+                f'<a href="{link}">另一篇报道</a><span>媒体甲</span></li>')
+        if count == 2:
+            rows += '<li><time datetime="2026-12-24T08:40:12Z">16:40</time><a href="/items/c">后续</a><span>媒体乙</span></li>'
+        header = (f'<div><div><button aria-expanded="false">{count} 条进展</button>'
+                  f'<div inert=""><ul>{rows}</ul></div><button>另外 1 家也报道了</button></div>'
+                  f'<button aria-haspopup="dialog">{count} 条进展 · 另外 1 家也报道了</button></div>')
+        tail = ('<section><h2>事件后续 · 1</h2><ul><li><a href="/items/d">文末事件</a></li></ul></section>')
+        return article('<p>正文</p>').replace(b'</h1>', b'</h1>' + header.encode()).replace(
+            b'</article>', tail.encode() + b'</article>')
+
+    def test_inline_progress_is_independent_of_reports_and_later_events(self):
+        for count in (1, 2):
+            page = sync.reader(self.updates(count), 'items', 'i')['aihotPage']
+            self.assertFalse(page.get('publishedAt'))
+            group, other, body, later = page['sections']
+            self.assertEqual([s['kind'] for s in page['sections']],
+                             ['item-progress', 'related-reports', 'body', 'related-reports'])
+            self.assertEqual(group['heading'], f'{count} 条进展')
+            self.assertEqual([r['id'] for r in group['reports']], ['b', 'c'][:count])
+            self.assertEqual(group['reports'][0], dict(id='b', title='另一篇报道', sourceName='媒体甲',
+                timeText='16:30', timelineAt='2026-12-24T08:30:12Z', url='https://aihot.news/items/b'))
+            self.assertEqual(other['heading'], '另外 1 家也报道了')
+            self.assertEqual(body['blocks'][0]['text'], '正文')
+            self.assertEqual(later['links'][0]['text'], '文末事件')
+        self.assertFalse(current_item_schema({'parserVersion': 5}))
+
+    def test_item_progress_source_must_be_separate_from_title_and_clock(self):
+        raw = self.updates().replace('>另一篇报道</a>'.encode(), '><span>另一篇报道</span></a>'.encode())
+        raw = raw.replace(b'>16:30</time>', b'><span>16:30</span></time>')
+        raw = raw.replace(b'<li>', b'<li><span>01</span>')
+        source = '<span>媒体甲</span>'.encode()
+        group = sync.reader(raw, 'items', 'i')['aihotPage']['sections'][0]
+        self.assertEqual(group['reports'][0]['sourceName'], '媒体甲')
+        for missing in (b'', b'<span aria-hidden="true">hidden</span>',
+                        b'<span><a href="/items/c">title</a></span>', b'<span>one</span><span>two</span>'):
+            with self.subTest(missing=missing), self.assertRaises(ValueError):
+                sync.reader(raw.replace(source, missing), 'items', 'i')
+
+    def test_report_group_can_precede_progress(self):
+        button = '<button>另外 1 家也报道了</button>'.encode()
+        raw = self.updates().replace(button, b'').replace(b'<button aria-expanded', button+b'<button aria-expanded')
+        page = sync.reader(raw, 'items', 'i')['aihotPage']
+        self.assertEqual([s['kind'] for s in page['sections']],
+                         ['related-reports', 'item-progress', 'body', 'related-reports'])
+        self.assertEqual(page['sections'][1]['reports'][0]['sourceName'], '媒体甲')
+
+    def test_incomplete_or_offsite_progress_cannot_pass_as_a_complete_copy(self):
+        for raw in (self.updates(3), self.updates(link='https://example.org/items/b'),
+                    self.updates(link='javascript:bad'), self.updates(2).replace(b'/items/c', b'/items/b')):
+            with self.assertRaises(ValueError):
+                sync.reader(raw, 'items', 'i')
+
     def test_leading_caption_nested_transcript_and_table_in_order(self):
         raw = article(
             '<figure><figcaption>片段 <code>copy.wav</code></figcaption>'

@@ -369,6 +369,22 @@
   margin-top: 20px;
 }
 
+.aihot-progress summary {
+  cursor: pointer;
+  color: var(--aihot-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.aihot-progress time {
+  color: var(--aihot-ink-4);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.aihot-progress .aihot-report-title { flex: 1 1 190px; }
+.aihot-progress .aihot-report-source { white-space: normal; overflow-wrap: anywhere; }
+
 .aihot-reports-toggle {
   display: inline-flex;
   align-items: center;

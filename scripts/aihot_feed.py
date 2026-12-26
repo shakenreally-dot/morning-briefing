@@ -104,7 +104,8 @@ def allowed_text(raw):
 
 ITEM_PATH = re.compile(r"/items/([A-Za-z0-9_-]{1,80})/?")
 AIHOT = "https://aihot.news"
-ITEM_DETAIL_VERSION = 5
+ITEM_DETAIL_VERSION = 6
+PROGRESS_HEADING = re.compile(r"([1-9]\d*)\s*条进展")
 GROUP_HEADING = re.compile(r"(?:另外\s*\d+\s*家也报道了|\d+\s*篇报道)")
 PUBLIC_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
@@ -434,7 +435,7 @@ def prose_blocks(container, canonical, original, publisher):
 
 
 def current_item_schema(detail):
-    # A pre-v5 result cannot tell us whether a non-media figure was discarded.
+    # Earlier versions may omit non-media figures or the pre-body progress panel.
     return detail.get("parserVersion", 0) >= ITEM_DETAIL_VERSION
 
 
@@ -516,6 +517,53 @@ def stable_publication_metadata(detail: dict) -> dict:
     return {**detail, "aihotPage": {**page, "publicationParts": stable_parts}}
 
 
+def item_progress(section, canonical):
+    """Read a collapsed list from the item itself. Never follow its links."""
+    for parent in (section, *visible_descendants(section)):
+        children = list(parent.elements())
+        for index, button in enumerate(children):
+            if (button.tag != "button" or button.attrs.get("aria-haspopup") == "dialog"
+                    or button.attrs.get("aria-hidden") == "true"):
+                continue
+            heading = clean_detail_text(button.text())
+            if not (match := PROGRESS_HEADING.fullmatch(heading)):
+                continue
+            reports = []
+            for sibling in children[index+1:]:
+                if sibling.tag == "button":
+                    break
+                if sibling.tag in HIDDEN_TAGS or sibling.attrs.get("aria-hidden") == "true":
+                    continue
+                for row in (sibling, *visible_descendants(sibling)):
+                    if row.tag != "li":
+                        continue
+                    # Time, title and publisher are siblings. Text wrapped inside
+                    # the time or title cannot stand in for a missing publisher.
+                    nodes = [n for n in row.elements() if n.tag not in HIDDEN_TAGS
+                             and n.attrs.get("aria-hidden") != "true"]
+                    anchors = [i for i, n in enumerate(nodes) if n.tag == "a"]
+                    clocks = [n for n in nodes if n.tag == "time"]
+                    if len(anchors) != 1 or len(clocks) != 1:
+                        raise ValueError("AIHOT 进展缺少唯一的时间或条目")
+                    link, clock = nodes[anchors[0]], clocks[0]
+                    sources = [clean_detail_text(n.text()) for n in nodes[anchors[0]+1:]
+                               if n.tag == "span" and n.text().strip()
+                               and not any(el.tag in {"a", "time"} for el in n.walk())]
+                    if len(sources) != 1:
+                        raise ValueError("AIHOT 进展来源不明确")
+                    url = detail_url(link.attrs.get("href"), canonical)
+                    title = clean_detail_text(link.text())
+                    path = aihot_item_path(url)
+                    if not path or not title or not clock.text().strip():
+                        raise ValueError("AIHOT 进展条目不完整")
+                    reports.append(dict(id=path.rsplit("/", 1)[-1], title=title, url=url, sourceName=sources[0],
+                                        timelineAt=clock.attrs.get("datetime", ""), timeText=clock.text().strip()))
+            if len(reports) != int(match[1]) or len({r["id"] for r in reports}) != len(reports):
+                raise ValueError("AIHOT 进展条数与原页不符")
+            return button, dict(kind="item-progress", heading=heading, reports=reports)
+    return None
+
+
 def published_detail(raw: bytes) -> dict:
     """Read the AIHOT detail page's marked editor panels and visible publisher body."""
     document = raw.decode("utf-8")
@@ -542,7 +590,10 @@ def published_detail(raw: bytes) -> dict:
     markup.feed(part[1])
     publisher = source_name(markup.root, original, canonical)
     headline = next((node for node in markup.root.elements() if node.tag == "h1"), None)
-    time_node = next((node for node in markup.root.walk() if node.tag == "time" and node.attrs.get("datetime")), None)
+    progress = {id(node): panel for node in markup.root.elements() if node.tag == "div"
+                and (panel := item_progress(node, canonical))}
+    time_node = next((node for part in markup.root.elements() if id(part) not in progress
+                      for node in (part, *part.walk()) if node.tag == "time" and node.attrs.get("datetime")), None)
     metadata_node = next((node for node in markup.root.elements() if time_node and time_node in node.walk()), None)
     author = next((node.text().strip() for node in metadata_node.elements() if node.tag == "span" and node.text().strip()), "") if metadata_node else ""
     page = {"title": headline.text().strip() if headline else metadata.get("headline", ""),
@@ -581,14 +632,20 @@ def published_detail(raw: bytes) -> dict:
                 page["sections"].append(panel)
             continue
         if section.tag != "section":
-            report_label = next((node.text().strip() for node in section.walk() if node.tag == "button"
-                                 and GROUP_HEADING.fullmatch(node.text().strip())), "")
-            if report_label:
+            panels = {}
+            if id(section) in progress:
+                control, panel = progress[id(section)]
+                panels[id(control)] = panel
+            report_button = next((n for n in section.walk() if n.tag == "button"
+                                  and GROUP_HEADING.fullmatch(n.text().strip())), None)
+            if report_button:
                 item_id = aihot_item_path(canonical).rsplit("/", 1)[-1]
-                section = {"kind": "related-reports", "heading": report_label, "fallbackUrl": canonical}
+                panel = {"kind": "related-reports", "heading": report_button.text().strip(), "fallbackUrl": canonical}
                 if fact_id := item_group_id(document, item_id):
-                    section["factId"] = fact_id
-                page["sections"].append(section)
+                    panel["factId"] = fact_id
+                panels[id(report_button)] = panel
+            if panels:
+                page["sections"].extend(panels[id(node)] for node in section.walk() if id(node) in panels)
             elif section.tag == "div" and any(name.startswith("grid-cols-") for name in (section.attrs.get("class") or "").split()):
                 if photos := list(picture_blocks(section, canonical, original, publisher)):
                     page["sections"].append({"kind": "gallery", "blocks": photos})
