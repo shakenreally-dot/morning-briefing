@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -72,9 +73,156 @@ class TransferTests(TestCase):
         self.copy = self.new/self.info['file']
         self.copy.write_bytes((self.old/self.info['file']).read_bytes())
         self.sha = self.info['sha256']
+        self.index = self.new/'independent.json'
+        self.index.write_bytes(transfer.registration(read_json(self.old/self.info['receipt']),
+                                                    'file_test12345','a'*40))
 
     def import_copy(self):
-        return transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,local=self.local)
+        return transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,local=self.local,
+                                index=self.index,file_id='file_test12345',commit='a'*40)
+
+    def register_args(self):
+        path = self.old/'downloaded.json'
+        path.write_bytes(self.copy.read_bytes())
+        return SimpleNamespace(date=self.day,input=path,sha256=self.sha,checkpoint=self.expected,
+                               file_id='file_test12345',commit='a'*40,registration=None,legacy_v1=False)
+
+    def register(self,args):
+        return transfer.save(self.now,self.old,self.data,self.expected,register=args)
+
+    def test_full_digests_survive_in_an_independent_record_and_verify_in_an_empty_store(self):
+        note = self.old/self.info['receipt']
+        self.assertEqual(note.stat().st_mode & 0o777,0o600)
+        saved = read_json(note)
+        self.assertEqual(saved['sha256'],self.sha)
+        self.assertEqual(saved['checkpoint'],self.expected)
+        self.assertEqual((saved['originals'],saved['unread'],saved['counts']['待补']),(9,3,1))
+        self.assertNotIn('files',saved)
+        self.assertNotIn('example.org',note.read_text())
+        args = self.register_args()
+        info = self.register(args)
+        self.assertFalse(info['registrationReadBack'])
+        index = self.old/info['registration']
+        self.assertEqual(index.stat().st_mode & 0o777,0o600)
+        self.assertNotIn(str(self.old),index.read_text())
+        self.assertNotIn('example.org',index.read_text())
+        args.registration = self.old/'returned-record.json'
+        args.registration.write_bytes(index.read_bytes())
+        self.assertTrue(self.register(args)['registrationReadBack'])
+        other = self.new/'registration.json'
+        other.write_bytes(args.registration.read_bytes())
+        self.old.rename(self.tmp/'disconnected')
+        record = read_json(other)
+        self.assertEqual((record['fileId'],record['commit']),(args.file_id,args.commit))
+        restored = transfer.restore(self.now,self.new,self.data,record['checkpoint'],self.copy,record['sha256'],
+                                    index=other,file_id=args.file_id,commit=args.commit,local=self.local)
+        self.assertTrue(restored['restored'])
+        self.assertEqual(transfer.check(self.now,self.new,self.data,record['checkpoint'])['unread'],3)
+
+    def test_new_snapshot_cannot_restore_or_audit_using_the_old_arguments(self):
+        self.assertEqual(read_json(self.copy)['v'],2)
+        args = self.register_args()
+        args.input = self.copy
+        for mode in (False,True):
+            args.legacy_v1 = mode
+            with self.assertRaises(ValueError):
+                transfer.audit(self.now+timedelta(days=1),self.new,self.data,args,local=self.local)
+            with self.assertRaises(ValueError):
+                transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,local=self.local,
+                                 file_id=args.file_id,commit=args.commit,legacy_v1=mode)
+        for missing in ('index','file_id','commit'):
+            values = dict(file_id=args.file_id,commit=args.commit,index=self.index)
+            values.pop(missing)
+            with self.assertRaises(ValueError):
+                transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,local=self.local,
+                                 **values)
+        self.assertFalse((self.new/self.day).exists())
+
+    def test_legacy_snapshot_requires_explicit_mode_and_complete_independent_inputs(self):
+        old = read_json(self.old/self.info['file'])
+        old['v'] = 1
+        raw = json.dumps(old,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()
+        sha = sha256(raw).hexdigest()
+        self.copy.write_bytes(raw)
+        args = self.register_args()
+        args.input,args.sha256 = self.copy,sha
+        with self.assertRaisesRegex(ValueError,'版本'):
+            transfer.restore(self.now,self.new,self.data,self.expected,self.copy,sha,local=self.local,
+                             index=self.index,file_id=args.file_id,commit=args.commit)
+        with self.assertRaises(ValueError):
+            transfer.restore(self.now,self.new,self.data,self.expected,self.copy,sha,local=self.local,
+                             legacy_v1=True)
+        args.legacy_v1 = True
+        result = transfer.audit(self.now+timedelta(days=1),self.new,self.data,args,local=self.local)
+        self.assertTrue(result['audited'])
+        self.assertFalse((self.new/self.day).exists())
+        self.assertTrue(transfer.restore(self.now,self.new,self.data,self.expected,self.copy,sha,
+                        local=self.local,legacy_v1=True,file_id=args.file_id,commit=args.commit)['restored'])
+
+    def test_registration_requires_both_original_receipt_and_distinct_returned_bytes(self):
+        args = self.register_args()
+        for change in (dict(input=self.old/self.info['file']),dict(file_id='https://example.org/private'),
+                       dict(commit='4754246'),dict(sha256=self.sha[:20]),dict(sha256='f'*64)):
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                self.register(SimpleNamespace(**{**vars(args),**change}))
+        args.input.write_bytes(b'{}')
+        with self.assertRaises(ValueError):
+            self.register(args)
+        args = self.register_args()
+        note = self.old/self.info['receipt']
+        note.rename(self.tmp/'missing')
+        with self.assertRaises(ValueError):
+            self.register(args)
+        self.assertFalse(note.exists())
+        self.assertFalse(list(self.old.glob('morning-register-*')))
+
+    def test_bad_readback_cannot_replace_a_record_or_authorize_a_different_edition(self):
+        args = self.register_args()
+        index = self.old/self.register(args)['registration']
+        raw = index.read_bytes()
+        args.registration = index
+        with self.assertRaises(ValueError):
+            self.register(args)
+        args.registration = self.old/'returned-record.json'
+        args.registration.write_bytes(raw+b' ')
+        with self.assertRaises(ValueError):
+            self.register(args)
+        other = self.new/'registration.json'
+        other.write_bytes(raw)
+        for file_id,commit in [('file_other123',args.commit),(args.file_id,'b'*40)]:
+            with self.assertRaises(ValueError):
+                transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,
+                                 local=self.local,index=other,file_id=file_id,commit=commit)
+            self.assertFalse((self.new/self.day).exists())
+        self.assertEqual(index.read_bytes(),raw)
+
+    def test_historical_audit_verifies_in_scratch_and_never_reopens_a_past_shift(self):
+        args = self.register_args()
+        index = self.old/self.register(args)['registration']
+        args.registration = self.new/'receipt.json'
+        args.registration.write_bytes(index.read_bytes())
+        args.input = self.copy
+        later = self.now+timedelta(days=1)
+        before = {p:p.read_bytes() for p in self.new.iterdir()}
+        result = transfer.audit(later,self.new,self.data,args,local=self.local)
+        self.assertEqual(result,dict(audited=True,day=self.day,originals=9,missing=0,unread=3,printed=0))
+        with self.assertRaises(ValueError):
+            transfer.audit(self.now,self.new,self.data,args,local=self.local)
+        args.sha256 = self.sha[:20]
+        with self.assertRaises(ValueError):
+            transfer.audit(later,self.new,self.data,args,local=self.local)
+        self.assertEqual(before,{p:p.read_bytes() for p in self.new.iterdir()})
+
+    def test_returned_receipt_is_required_even_when_the_origin_has_the_download(self):
+        args = self.register_args()
+        shadow = self.old/self.info['receipt']
+        shadow.write_text('{}')
+        with self.assertRaises(ValueError):
+            self.register(args)
+        with self.assertRaises(ValueError):
+            transfer.save(self.now,self.old,self.data,self.expected)
+        self.assertEqual(shadow.read_text(),'{}')
+        self.assertFalse(list(self.old.glob('morning-register-*')))
 
     def modify(self, edit):
         payload = read_json(self.copy)
