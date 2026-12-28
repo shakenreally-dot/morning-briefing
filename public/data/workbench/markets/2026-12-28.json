@@ -1,0 +1,44 @@
+{
+  "asOfDate": "2026-12-27",
+  "editionDate": "2026-12-28",
+  "generatedAt": "2026-12-28T09:30:16.224326+08:00",
+  "markets": [
+    {
+      "closedReason": "2026-12-27 周末休市",
+      "english": "A-SHARES",
+      "indices": [],
+      "key": "cn",
+      "label": "A股",
+      "news": [],
+      "sectors": [],
+      "sessionNote": "2026-12-27 周末休市",
+      "sessionNoteSource": {
+        "label": "上交所",
+        "locator": "上证公告〔2025〕45号 · 一、休市安排",
+        "url": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+      },
+      "sourceNote": "2026-12-27 周末休市",
+      "status": "closed",
+      "tradingDate": "2026-12-27"
+    },
+    {
+      "closedReason": "2026-12-27 周末休市",
+      "english": "HONG KONG",
+      "indices": [],
+      "key": "hk",
+      "label": "港股",
+      "news": [],
+      "sectors": [],
+      "sessionNote": "2026-12-27 周末休市",
+      "sessionNoteSource": {
+        "label": "港交所",
+        "locator": "CT/075/25 第1页 · Public Holidays",
+        "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/ce_SEHK_CT_075_2025.pdf#page=1"
+      },
+      "sourceNote": "2026-12-27 周末休市",
+      "status": "closed",
+      "tradingDate": "2026-12-27"
+    }
+  ],
+  "missingMarkets": []
+}
