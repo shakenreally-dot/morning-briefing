@@ -22,6 +22,9 @@ def collect(manifest, ids, fetch, now):
     pending = missing(manifest)
     if not ids or not set(ids) <= pending.keys():
         raise ValueError('只能选择清单中的待补编号')
+    # Each approval covers one exact URL. Respect previous restrictions and cache timers.
+    fetch.single_request = True
+    fetch.cache.retry_delays = ()
     return dict(base=digest(manifest), **read_pages(pending, ids, fetch, now))
 
 

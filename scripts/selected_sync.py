@@ -31,6 +31,8 @@ CATEGORIES = {'ai-models':'模型', 'ai-products':'产品', 'industry':'产业',
 
 BAD_DATA = (ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError)
 WINDOW = timedelta(minutes=30)
+# One explicitly approved detail GET may wait longer than a speculative lookup.
+DETAIL_TIMEOUT = 25
 HTTP_STATE = ROOT/'logs/selected-http-v2.json'
 _WITHDRAWN = {}  # Identity matters. An unrelated empty response is not withdrawal evidence.
 
@@ -715,6 +717,8 @@ class Fetch:
         self.check()
         try:
             if self.single_request:
+                if request.full_url.startswith((AIHOT+'/story/',AIHOT+'/items/')):
+                    timeout = DETAIL_TIMEOUT
                 return open_news(request,timeout=timeout)
             return get_page(request,timeout=timeout)
         except HTTPError as exc:
