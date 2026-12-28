@@ -99,6 +99,9 @@ def legacy_article_cache(base):
 
 def require_fresh_morning(base, *, check_legacy=True):
     """A worker may save raw pages before either sources or the batch header."""
+    marker = base/'collect-daily.json'
+    if marker.exists() or marker.is_symlink():
+        raise ValueError('已有晨报采集或中断记录，须核在途与原批')
     batch = base/'daily/batch.json'
     if batch.exists() or batch.is_symlink():
         raise ValueError('已有原批，禁止覆盖。先核 morning_review.py 的未判和未读队列')

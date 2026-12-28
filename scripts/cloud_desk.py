@@ -533,7 +533,8 @@ def recovery_sources(plan, since, cutoff, work, holds, limit):
 
 
 def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK, extend=False,
-            from_featured=False, daily_items=None, held_domains=(), prioritize=(), recovery=None):
+            from_featured=False, daily_items=None, held_domains=(), prioritize=(), recovery=None,
+            listing_ids=None, original_ids=None):
     day = cutoff.date()
     since = datetime.combine(day if mode == 'intraday' else day - timedelta(days=1),time.min,BEIJING)
     strict = mode == 'daily' and day.isoformat() >= MORNING_START
@@ -543,6 +544,10 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         since = cutoff - timedelta(days=1)
     targeted = daily_items is not None
     ordinary = mode=='daily' and not from_featured and not targeted
+    staged = listing_ids is not None or original_ids is not None
+    if staged and (not strict or not ordinary or extend != (original_ids is not None)
+                   or extend == (listing_ids is not None) or extra is not None or prioritize or recovery is not None):
+        raise ValueError('晨报分步采集仅限原始普通批，列表和原件不得混用')
     if strict and ordinary and not extend:
         require_fresh_morning(work/day.isoformat())
     if recovery is not None:
@@ -581,7 +586,11 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         prior.update(url_key(e['authority']['url']) for e in old['events'])
     prior_hash = digest(sorted(prior))
     carried = []
-    reads = ArticleReads(scope_links=strict)
+    if staged:
+        from morning_stage import StageReads, load_listings, select_originals
+        reads = StageReads(folder.parent,cutoff)
+    else:
+        reads = ArticleReads(scope_links=strict)
     if from_featured or targeted:
         from check_publication import PublicationFeatureCache
         cache = PublicationFeatureCache(work/'aihot.json')
@@ -602,6 +611,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     elif extend:
         batch = read_json(folder/'batch.json',{}) or {}
         rest = read_json(folder/'remaining.json',{}) or {}
+        if batch.get('staged',False) is not staged:
+            raise ValueError('早班分步原批只接受当批逐址核准的编号，禁止直接 --next 或 --extend')
         if (extra is not None or rest.get('batch') != digest(batch) or rest.get('prior') != prior_hash
                 or batch.get('remainingDigest') != digest(rest.get('rows'))
                 or batch.get('date') != day.isoformat() or batch.get('mode') != mode
@@ -618,6 +629,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             raise ValueError('请将 --limit 调高至超过本轮已读数量')
         if strict and limit > next_pass(folder, cutoff, DATA):
             raise ValueError('不得超过本轮续采上限')
+    elif staged:
+        rows, audit = load_listings(since,cutoff,folder,reads,listing_ids,catalog)
     else:
         rows, audit = load_sources(since,cutoff,mode,reads if ordinary else None,
                                    catalog=catalog if ordinary else None,work=work)
@@ -703,12 +716,15 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
             results.append(dict(url=row['url'],error='停采，未入队'))
         else:
             todo.append(row)
+    if staged and extend:
+        todo = select_originals(folder, batch, todo, original_ids, cutoff)
+        reads.approved = {row['url'] for row in todo[:len(original_ids)]}
     archive = archive_load() if any(s.get('detailUrl') for s in todo) else {}
     start_count = len(results)
     if focus:
         todo.sort(key=lambda row:key(row['url']) not in focus)
         priority.update(focus)
-    budget = min(len(todo),limit-len(carried))
+    budget = (len(original_ids or ()) if staged else min(len(todo),limit-len(carried)))
     with ThreadPoolExecutor(max_workers=6) as pool:
         for i in range(0,budget,14):
             results.extend(pool.map(prepare,todo[i:min(i+14,budget)]))
@@ -722,6 +738,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
               'mode':mode, 'sources':audit, 'candidates':usable,
               'failed':[r for r in results if 'error' in r], 'unread':len(remaining),
               'remainingDigest':digest(remaining)}
+    if staged:
+        packet['staged'] = True
     if recovery is not None:
         packet['recoveryPlan']=digest(recovery)
     if strict and ordinary:
@@ -781,7 +799,7 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
           f"{packet['unread']} 条未读。{folder}/brief.txt")
     # A valid --next can consume only failed links. The parent reopens the
     # checkpoint and continues until a candidate arrives or the queue is empty.
-    if strict and ordinary and extend:
+    if strict and ordinary and (extend or staged):
         return packet
     if mode=='daily' and ((not from_featured and not targeted and len(usable)<MIN_STORIES)
                           or ((targeted or from_featured) and not audit[0].get('generatedAt'))):

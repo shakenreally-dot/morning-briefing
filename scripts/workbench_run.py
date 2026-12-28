@@ -128,6 +128,11 @@ def collection_evidence(folder, slot, group, script, at, now):
         if result['exit'] != 0:
             return 'error'
         if result.get('listingsOnly') is True and set(result)=={'script','exit','listingsOnly'}:
+            if script=='cloud_desk.py' and slot=='daily':
+                batch = private_json(folder/'daily/batch.json')
+                if (batch.get('staged') is True and batch['date']==str(at.date())
+                        and moment(batch['cutoff'])==at and batch.get('sources')):
+                    return 'listings_only'
             if script=='selected_sync.py':
                 return 'listings_only'
             if script=='intraday.py' and group=='finance':
@@ -315,13 +320,27 @@ def main():
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--plan', action='store_true')
     parser.add_argument('--check-receipts', action='store_true', help='离线核当班采集回执，午晚班同时核两组')
+    parser.add_argument('--listing-ids',nargs='+',help='晨报仅取清单中逐址获准的列表')
     stage = parser.add_mutually_exclusive_group()
     stage.add_argument('--listings-only', action='store_true', help='仅核本组列表，保留本批原件申请清单')
-    stage.add_argument('--plan-originals',action='store_true',help='离线列出本班财经原件入口')
-    stage.add_argument('--original-ids',nargs='+',help='仅取本批逐址获准的财经原件')
+    stage.add_argument('--plan-originals',action='store_true',help='离线列出本班晨报或财经原件入口')
+    stage.add_argument('--original-ids',nargs='+',help='仅取本批逐址获准的晨报或财经原件')
     stage.add_argument('--finish-originals',action='store_true',help='离线生成财经待核批次')
     args = parser.parse_args()
     now = datetime.now(BEIJING)
+    if args.listing_ids and not (args.slot=='daily' and args.listings_only and not args.plan):
+        parser.error('--listing-ids 只配合 daily --listings-only 实取')
+    if args.slot=='daily' and (args.listings_only or args.plan_originals or args.original_ids):
+        if (args.group or args.replay or args.first_page or args.input or args.apply or args.check_receipts
+                or (args.plan and not args.listings_only) or (args.listings_only and not args.plan and not args.listing_ids)):
+            parser.error('早班仅按本班逐址获准清单取件，先 daily --listings-only --plan')
+        from morning_stage import run
+        try:
+            at, _ = plan('daily', now)
+            return run(args,at,ROOT/'logs/newsroom')
+        except (OSError,ValueError,KeyError,TypeError,AttributeError,IndexError,OverflowError) as exc:
+            print('晨报分步操作未完成，先核对私有原批、进度、在途与停采，勿重复启动。',type(exc).__name__,file=sys.stderr)
+            return 2
     if args.plan_originals or args.original_ids or args.finish_originals:
         if (args.slot not in ('1500','2100') or args.group!='finance' or args.first_page or args.replay
                 or args.input or args.apply or args.plan or args.check_receipts):
