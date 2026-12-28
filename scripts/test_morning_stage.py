@@ -236,6 +236,57 @@ class MorningStages(TestCase):
                 self.assertIn(LIST,[r['url'] for r in plan['requests'].values()])
         self.assertEqual(self.requests,[LIST,url])
 
+    def test_same_day_expiry_opens_only_unattempted_originals_after_renewed_approval(self):
+        self.start()
+        ids = self.originals()
+        url = ORIG+'0'
+        self.failures[url] = HTTPError(url,429,'pause',{'Retry-After':'30'},None)
+        result = self.call('--original-ids',ids[url])
+        self.assertEqual((result['unread'],result['failed']),(3,1))
+        self.assertEqual(self.requests,[LIST,url])
+        replacement = self.transfer()
+        for root in (self.work,replacement):
+            with patch.dict(os.environ,NEWSROOM_MORNING_STORE=str(root)),patch.object(run,'ROOT',self.root/root.name):
+                for seconds in (29,31):
+                    net.HELD_HOSTS,net.HELD_LINKS = frozenset(),frozenset()
+                    for module in (stage,run,finance_limits,newsroom_handoff):
+                        module.datetime.now.return_value = self.now+timedelta(seconds=seconds)
+                    if seconds<30:
+                        self.call('--plan-originals',expected=2)
+                    else:
+                        new = self.originals()
+                        self.assertEqual(new.keys(),ids.keys()-{url})
+                        self.call('--original-ids',ids[ORIG+'1'],expected=2)
+        self.assertEqual(self.requests,[LIST,url])
+        self.call('--original-ids',new[ORIG+'1'])
+        self.assertEqual(self.requests,[LIST,url,ORIG+'1'])
+
+    def test_rate_limit_during_a_group_keeps_unsent_siblings_unread(self):
+        self.start()
+        ids = self.originals()
+        for url in ids:
+            self.failures[url] = HTTPError(url,429,'pause',{'Retry-After':'30'},None)
+        result = self.call('--original-ids',*ids.values())
+        self.assertEqual((result['unread'],result['failed']),(3,1))
+        self.assertEqual(len(self.requests),2)
+        net.HELD_HOSTS,net.HELD_LINKS = frozenset(),frozenset()
+        for module in (stage,run,finance_limits,newsroom_handoff):
+            module.datetime.now.return_value = self.now+timedelta(seconds=31)
+        self.assertEqual(self.originals().keys(),ids.keys()-{self.requests[1]})
+
+    def test_prior_limit_on_another_outlet_does_not_drop_unread_links(self):
+        from finance_limits import FinanceReads
+        url = ORIG+'0'
+        FinanceReads(self.local/DAY).refusal(url,HTTPError(url,503,'paused',{'Retry-After':'30'},None))
+        result = self.start()
+        self.assertEqual((result['unread'],result['failed']),(4,0))
+        self.call('--plan-originals',expected=2)
+        for module in (stage,run,finance_limits,newsroom_handoff):
+            module.datetime.now.return_value = self.now+timedelta(seconds=31)
+        net.HELD_HOSTS,net.HELD_LINKS = frozenset(),frozenset()
+        self.assertEqual(len(self.originals()),4)
+        self.assertEqual(self.requests,[LIST])
+
     def test_previous_day_and_checkout_limits_remain_scoped_after_transfer(self):
         from finance_limits import FinanceReads, apply_finance_limits
         prior = self.work/str((self.at-timedelta(days=1)).date())

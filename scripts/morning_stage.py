@@ -72,10 +72,13 @@ class StageReads(FinanceReads):
         super().__init__(base)
         self.cutoff = cutoff
         self.approved = set()
+        self.sent = set()
 
     def download(self,url):
         # Keep the private raw cache, but never retry an approved address implicitly.
         from source_articles import _fetch_once
+        with self.control:
+            self.sent.add(url)
         try:
             return _fetch_once(url)
         except (EOFError,IncompleteRead) as exc:
@@ -146,7 +149,8 @@ def load_listings(since,cutoff,folder,reads,ids,catalog):
                 if isinstance(spec,str):
                     rows,state = desk.xinhua(spec,since,cutoff,fetcher=reads.fetch_once)
                 else:
-                    rows,state = desk.fetch_source(dict(spec,maxPerIssue=7),since,cutoff,reads,listing_only=True)
+                    rows,state = desk.fetch_source(dict(spec,maxPerIssue=7),since,cutoff,reads,
+                                                   listing_only=True,defer_paused=True)
                 status = {k:state[k] for k in ('id','status','reason','inspected','inWindow') if k in state}
                 status.update(count=len(rows))
                 if not rows and status.get('status') in (None,'正常'):

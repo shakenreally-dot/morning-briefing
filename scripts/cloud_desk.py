@@ -709,11 +709,14 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
         except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as err:
             return {'url':row['url'],'error':str(err)[:120],**handoff}
     results = list(carried)
-    todo = []
+    todo, deferred = [], []
     for row in included.values():
         if paused(row, restricted) or row['url'] in reads.refused_links:
             reads.note('skipped')
-            results.append(dict(url=row['url'],error='停采，未入队'))
+            if staged:
+                deferred.append(row)
+            else:
+                results.append(dict(url=row['url'],error='停采，未入队'))
         else:
             todo.append(row)
     if staged and extend:
@@ -732,8 +735,18 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
                     and not any(key(r['url']) in priority for r in todo[i+14:])
                     and i+14 >= len(extra or [])):
                 break
-    usable = [r for r in results if 'id' in r]
     remaining = todo[len(results)-start_count:]
+    if staged:
+        # A sibling can be paused while waiting for its outlet lock. It never went on the wire.
+        saved = results[:start_count]
+        for row,outcome in zip(todo[:budget],results[start_count:],strict=True):
+            if 'error' in outcome and row['url'] not in reads.sent and paused(row,restricted):
+                deferred.append(row)
+            else:
+                saved.append(outcome)
+        results = saved
+        remaining.extend(deferred)
+    usable = [r for r in results if 'id' in r]
     packet = {'date':day.isoformat(), 'cutoff':cutoff.isoformat(), 'since':since.isoformat(),
               'mode':mode, 'sources':audit, 'candidates':usable,
               'failed':[r for r in results if 'error' in r], 'unread':len(remaining),
@@ -762,10 +775,12 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
     if targeted:
         packet['fromDaily'] = True
         packet['dailyItems'] = {i:r['url'] for i,r in zip(daily_items,rows)}
-    if reads.stopped:
-        packet['readStops'] = dict(sorted(reads.stopped.items()))
+    permanent = {host:code for host,code in reads.stopped.items()
+                 if not staged or reads.timed_stops.get(host)!=code}
+    if permanent:
+        packet['readStops'] = dict(sorted(permanent.items()))
         if mode=='daily' or (mode=='intraday' and day==datetime.now(BEIJING).date()):
-            save_holds(work/day.isoformat()/mode,reads.stopped)
+            save_holds(work/day.isoformat()/mode,permanent)
     if strict and reads.refused_links:
         packet['readLinkStops'] = dict(reads.refused_links)
     forwarded = carry_outcomes(folder,batch,packet) if ordinary and extend else None

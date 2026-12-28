@@ -103,6 +103,7 @@ class FinanceReads(ArticleReads):
     def __init__(self,base):
         super().__init__(scope_links=True)
         self.base = base
+        self.timed_stops = {}
         apply_finance_limits(base)
 
     @contextmanager
@@ -149,6 +150,10 @@ class FinanceReads(ArticleReads):
                    observed=now.isoformat(),until=until.isoformat() if until else None,
                    unknownRetry=bool(wait and not until))
         apply_limit(row)
+        if until and not single:
+            # The file, not an unbounded daily domain hold, controls when the pause expires.
+            with self.control:
+                self.timed_stops[target] = error.code
         path = self.base/'intraday'/'finance-limits'
         if path.parent.is_symlink() or path.is_symlink():
             raise ValueError('财经限流目录不能使用链接')
