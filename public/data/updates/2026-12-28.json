@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-28",
+  "events": [
+    {
+      "addedAt": "2026-12-28T15:00+08:00",
+      "authority": {
+        "keyword": "国家统计局关于2025年国内生产总值最终核实的公告",
+        "label": "国家统计局 · 数据发布",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html"
+      },
+      "eventId": "f8aa5d1f0d641855",
+      "exact_time": true,
+      "financeSourceDigest": "7e7d051fd1d648f5a38657d715e4d3aafbe69f2efa45c366d7ea6ed4b69b2c88",
+      "id": "f8aa5d1f0d641855",
+      "importance": 5,
+      "issueDate": "2026-12-28",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-28T09:30:00+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.5,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "国家统计局最终核实2025年GDP，现价总量下修1306亿元，增速保持5.0%",
+          "label": "国家统计局 · 数据发布",
+          "publishedAt": "2026-12-28T09:30:00+08:00",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html"
+        }
+      ],
+      "summary": "国家统计局12月28日公告，2025年国内生产总值现价总量最终核实为1400573亿元，较初步核算数减少1306亿元。按不变价格计算，全年GDP增长5.0%，与初步核算结果一致。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "国家统计局最终核实2025年GDP，现价总量下修1306亿元，增速保持5.0%",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 5,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T09:30:00+08:00",
+        "reason": "国家统计局正式核实2025年GDP，现价总量较初步核算减少1306亿元，不变价增速维持5.0%，涉及全国核心宏观指标，官方原文及附表完整可核。",
+        "score": 90
+      }
+    }
+  ],
+  "financeGaps": [
+    "cnbc-markets",
+    "csrc",
+    "ft-markets",
+    "nbs",
+    "pbc",
+    "sina-finance",
+    "wsj-markets",
+    "xinhua-finance",
+    "xinhua-fortune"
+  ],
+  "financeThrough": "2026-12-28T15:00:00+08:00",
+  "sourceAdditions": {},
+  "updatedAt": "2026-12-28T15:00+08:00"
+}
