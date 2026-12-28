@@ -32,10 +32,16 @@ class RecoveryTest(unittest.TestCase):
         self.fetch = Mock()
         self.fetch.cache.entries = {}
         self.fetch.revoked.return_value = False
-        self.fetch.side_effect = lambda route, *args, **kwargs: {
+        self.enterContext(patch.object(repair,'PREVIEW',self.root/'logs/selected-recovery.json'))
+        originals = {
             '/story/s':dict(storyDetail=dict(title='事件',publicId='s',timeline=[{'title':'进展'}])),
             '/items/i':dict(aihotPage=dict(title='旧卡',sections=[dict(kind='guide',blocks=[{'text':'正文'}])]))
-        }[route]
+        }
+        def take(route, *args, **kwargs):
+            self.fetch.original = json.dumps(originals[route]).encode()
+            return originals[route]
+        self.fetch.side_effect = take
+        self.enterContext(patch.object(repair,'reader',lambda raw,*args:json.loads(raw)))
         self.preview = repair.collect(self.source,[self.item,self.story],self.fetch,self.now)
         self.review = {uid:r['packet']['readerSourceVersion'] for uid,r in self.preview['details'].items()}
 
@@ -119,6 +125,133 @@ class RecoveryTest(unittest.TestCase):
             with self.assertRaises(PermissionError):
                 repair.collect(self.source,[self.story],fetch,self.now)
             self.assertEqual(request.call_count,2)
+
+    def test_targeted_no_store_cache_hit_and_304_do_not_create_review_material(self):
+        from urllib.error import HTTPError
+        import selected_sync as sync
+        route = '/items/i'
+        raw = json.dumps({'aihotPage':{'title':'独立新页','sections':[{'blocks':[{'text':'正文'}]}]}}).encode()
+        with patch.object(sync,'HTTP_STATE',self.root/'cache.json'),patch.object(sync,'open_news') as request:
+            response = request.return_value.__enter__.return_value
+            response.read.return_value = raw
+            response.headers = {'Cache-Control':'no-store'}
+            fetch = sync.Fetch(self.now)
+            files = set(self.root.rglob('*.html'))
+            def gap():
+                report = repair.collect(self.source,[self.item],fetch,self.now)
+                self.assertFalse(report['details'])
+                self.assertEqual(report['failures'][self.item],'no_new_storable_original')
+                self.assertEqual(set(self.root.rglob('*.html')),files)
+            gap()
+            self.assertNotIn(route,fetch.cache.entries)
+            response.headers = {'ETag':'v1'}
+            good = repair.collect(self.source,[self.item,self.item],fetch,self.now)
+            self.assertEqual(list(good['details']),[self.item])
+            files = set(self.root.rglob('*.html'))
+            self.assertTrue(any(p.read_bytes()==raw for p in files))
+            gap()  # Cached parsed result is insufficient, no network.
+            self.assertEqual(request.call_count,2)
+            fetch.cache.entries[route]['checkAfter'] = 0
+            request.side_effect = HTTPError(sync.AIHOT+route,304,'unchanged',{},None)
+            gap()
+            self.assertEqual(request.call_count,3)
+
+    def test_cli_collect_and_apply_reparse_private_original_without_network_or_duplication(self):
+        import fcntl
+        import selected_sync as sync
+        raw = ('<script type="application/ld+json">{"@type":"NewsArticle","url":"https://aihot.news/items/i"}'
+               '</script><article><h1>Example</h1><section><h2>AI 导读</h2><p>First.</p></section></article>').encode()
+        self.enterContext(patch.object(repair,'OUT',self.out))
+        self.enterContext(patch.object(repair,'reader',sync.reader))
+        self.enterContext(patch.object(sync,'HTTP_STATE',self.root/'cache.json'))
+        self.enterContext(patch.object(repair,'activate_holds'))
+        self.enterContext(patch('builtins.print'))
+        request = self.enterContext(patch.object(sync,'open_news'))
+        response = request.return_value.__enter__.return_value
+        response.headers = {}
+        response.read.return_value = raw
+        with patch('sys.argv',['selected_recovery.py','--ids',self.item]):
+            with (self.out/'manifest.json').open('rb') as lock, self.assertRaises(BlockingIOError):
+                fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                repair.main()
+            repair.atomic_json(repair.PREVIEW,dict(inProgress=self.item),mode=0o600)
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                repair.main()
+            request.assert_not_called()
+            repair.PREVIEW.unlink()
+            repair.main()
+        overview = json.loads(repair.PREVIEW.read_bytes())
+        candidate = overview['details'][self.item]
+        self.assertEqual(repair.original(candidate['original']),raw)
+        self.assertFalse(repair.PREVIEW.stat().st_mode & 0o077)
+        approval = self.root/'approved.json'
+        repair.atomic_json(approval,{self.item:candidate['packet']['readerSourceVersion']},mode=0o600)
+        with patch('sys.argv',['selected_recovery.py','--approved',str(approval)]):
+            repair.main()
+        self.assertEqual(request.call_count,1)
+        self.assertEqual(json.loads((self.out/'items/i.json').read_bytes()),candidate['packet'])
+        self.assertNotIn(candidate['original'],(self.out/'manifest.json').read_text())
+
+    def test_later_stop_keeps_first_original_and_separates_unfinished_address(self):
+        from urllib.error import HTTPError
+        import selected_sync as sync
+        from io import BytesIO
+        capture = []
+        second = self.now+timedelta(seconds=19)
+        checklist = iter((self.now,second))
+        with patch.object(sync,'HTTP_STATE',self.root/'cache.json'),patch.object(sync,'open_news') as get:
+            reply = BytesIO(json.dumps({'storyDetail':{'title':'事件','publicId':'s',
+                            'timeline':[{'title':'进展'}]}}).encode())
+            reply.headers = {}
+            get.side_effect = [reply,HTTPError(sync.AIHOT+'/items/i',429,'pause',{'Retry-After':'90'},None)]
+            fetch = sync.Fetch(self.now)
+            with self.assertRaises(PermissionError):
+                repair.collect(self.source,[self.story,self.item],fetch,self.now,
+                    clock=lambda:next(checklist),save=lambda state:capture.append(json.loads(json.dumps(state))))
+            self.assertEqual(get.call_count,2)
+            self.assertEqual(capture[0]['inProgress'],self.story)
+            self.assertEqual(capture[-2]['inProgress'],self.item)
+            self.assertNotIn('inProgress',capture[-1])
+            self.assertEqual(capture[-1]['failures'],{self.item:'access_paused'})
+            self.assertEqual(list(capture[-1]['details']),[self.story])
+            first = capture[-1]['details'][self.story]
+            self.assertEqual(first['observedAt'],sync.stamp(self.now))
+            self.assertIn('storyDetail',json.loads(repair.original(first['original'])))
+            self.assertGreaterEqual(fetch.cache.state['pauseUntil'],second.timestamp()+90)
+            with self.assertRaises(PermissionError):
+                repair.apply(self.out,capture[-1],{self.story:first['packet']['readerSourceVersion']},fetch,second)
+            self.assertFalse((self.out/'story/s.json').exists())
+
+    def test_missing_modified_or_inconsistent_original_stops_before_writes(self):
+        from hashlib import sha256
+        entry = self.preview['details'][self.item]
+        original = entry.pop('original',None)
+        with self.assertRaises(ValueError):
+            self.apply()
+        entry['original'] = original
+        path = repair.PREVIEW.parent/'selected-recovery-originals'/(original+'.html')
+        self.assertFalse(path.stat().st_mode & 0o077)
+        raw = path.read_bytes()
+        self.assertEqual(sha256(raw).hexdigest(),original)
+        path.unlink()
+        with self.assertRaises(ValueError):
+            self.apply()
+        path.write_bytes(raw+b' ')
+        path.chmod(0o600)
+        with self.assertRaises(ValueError):
+            self.apply()
+        changed = json.loads(raw)
+        changed['aihotPage']['title'] = '改动'
+        raw = json.dumps(changed).encode()
+        entry['original'] = sha256(raw).hexdigest()
+        path = path.with_name(entry['original']+'.html')
+        path.write_bytes(raw)
+        path.chmod(0o600)
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.assertFalse((self.out/'story/s.json').exists())
+        self.assertFalse((self.out/'items/i.json').exists())
+        self.assertEqual((self.root/d.MANIFEST).read_bytes(),self.old[d.MANIFEST])
 
     def test_access_decisions_and_no_accidental_retry(self):
         self.fetch.reset_mock()
