@@ -287,6 +287,31 @@ class MorningStages(TestCase):
         self.assertEqual(len(self.originals()),4)
         self.assertEqual(self.requests,[LIST])
 
+    def test_failed_rate_limit_write_does_not_commit_a_resumable_batch(self):
+        self.start()
+        ids = self.originals()
+        url = ORIG+'0'
+        self.failures[url] = HTTPError(url,429,'pause',{'Retry-After':'30'},None)
+        before = (self.folder/'batch.json').read_bytes()
+        with patch.object(finance_limits,'atomic_json',side_effect=OSError('storage unavailable')):
+            self.call('--original-ids',ids[url],expected=2)
+        self.assertEqual((self.folder/'batch.json').read_bytes(),before)
+        self.assertTrue((self.folder/'taking.json').is_file())
+        net.HELD_HOSTS,net.HELD_LINKS = frozenset(),frozenset()
+        self.call('--plan-originals',expected=2)
+        self.call('--original-ids',ids[ORIG+'1'],expected=2)
+        self.assertEqual(self.requests,[LIST,url])
+
+    def test_silent_limit_write_loss_cannot_complete_listings(self):
+        self.failures[LIST] = HTTPError(LIST,429,'pause',{},None)
+        plan = self.call('--listings-only','--plan')
+        with patch.object(finance_limits,'atomic_json',return_value=None):
+            self.call('--listings-only','--listing-ids',*plan['requests'].keys(),expected=2)
+        self.assertFalse((self.folder/'batch.json').exists())
+        self.assertTrue((self.folder.parent/'collect-daily.json').is_file())
+        self.call('--listings-only','--plan',expected=2)
+        self.call('--plan-originals',expected=2)
+
     def test_previous_day_and_checkout_limits_remain_scoped_after_transfer(self):
         from finance_limits import FinanceReads, apply_finance_limits
         prior = self.work/str((self.at-timedelta(days=1)).date())

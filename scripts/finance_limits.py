@@ -79,6 +79,17 @@ def apply_finance_limits(base):
         apply_limit(row)
 
 
+def persist_limit(base,row):
+    uid = digest(row)
+    path = base/'intraday'/'finance-limits'
+    if path.parent.is_symlink() or path.is_symlink():
+        raise ValueError('财经限流目录不能使用链接')
+    file = path/(uid+'.json')
+    atomic_json(file,row,mode=0o600)
+    if digest(private_json(file))!=uid:
+        raise ValueError('无法回读限流记录，保留原批及取件标记')
+
+
 def retain_limits(base,local):
     """Preserve live inherited and checkout limits with their original timing, never prolong them."""
     existing = dict(limit_files(base))
@@ -86,7 +97,7 @@ def retain_limits(base,local):
         for uid,row in dict(active_limits(root)).items():
             apply_limit(row)
             if uid not in existing:
-                atomic_json(base/'intraday/finance-limits'/(uid+'.json'),row,mode=0o600)
+                persist_limit(base,row)
                 existing[uid] = row
 
 
@@ -104,6 +115,8 @@ class FinanceReads(ArticleReads):
         super().__init__(scope_links=True)
         self.base = base
         self.timed_stops = {}
+        self.required_limits = set()
+        self.unconfirmed = set()
         apply_finance_limits(base)
 
     @contextmanager
@@ -149,15 +162,24 @@ class FinanceReads(ArticleReads):
         row = dict(scope='url' if single else 'domain',target=target,code=error.code,
                    observed=now.isoformat(),until=until.isoformat() if until else None,
                    unknownRetry=bool(wait and not until))
+        uid = digest(row)
+        with self.control:
+            self.required_limits.add(uid)
+            self.unconfirmed.add(uid)
         apply_limit(row)
-        if until and not single:
-            # The file, not an unbounded daily domain hold, controls when the pause expires.
-            with self.control:
+        persist_limit(self.base,row)
+        with self.control:
+            self.unconfirmed.discard(uid)
+            if until and not single:
                 self.timed_stops[target] = error.code
-        path = self.base/'intraday'/'finance-limits'
-        if path.parent.is_symlink() or path.is_symlink():
-            raise ValueError('财经限流目录不能使用链接')
-        atomic_json(path/(digest(row)+'.json'),row,mode=0o600)
+
+    def confirmed_limits(self):
+        # Per-source collectors report transport errors locally. Never let a swallowed
+        # storage failure convert a temporary pause into permission for the next worker.
+        stored = dict(limit_files(self.base))
+        if self.unconfirmed or not self.required_limits<=stored.keys():
+            raise ValueError('限流记录未落盘或无法核实，保留中断标记')
+        return sorted(stored)
 
     def fetch_once(self,url,*,before=None):
         from source_articles import _fetch_once

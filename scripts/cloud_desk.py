@@ -752,9 +752,8 @@ def collect(cutoff, mode='daily', limit=DEFAULT_LIMIT, extra=None, *, work=WORK,
               'failed':[r for r in results if 'error' in r], 'unread':len(remaining),
               'remainingDigest':digest(remaining)}
     if staged:
-        from finance_limits import limit_files
         packet['staged'] = True
-        packet['stageLimitIds'] = sorted(dict(limit_files(folder.parent)))
+        packet['stageLimitIds'] = reads.confirmed_limits()
     if recovery is not None:
         packet['recoveryPlan']=digest(recovery)
     if strict and ordinary:
