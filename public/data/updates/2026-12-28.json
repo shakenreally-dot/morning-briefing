@@ -2,6 +2,116 @@
   "date": "2026-12-28",
   "events": [
     {
+      "addedAt": "2026-12-28T21:00+08:00",
+      "authority": {
+        "keyword": "我国拟修订中小企业划型标准",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261228/6374cbdcd02441d4be1d4e9f8d3e3d5a/c.html"
+      },
+      "eventId": "2b65044518704094",
+      "exact_time": true,
+      "financeSourceDigest": "42fe68f44426ae4c764ef645b320b99d92d279e664d58fb60c54b36f6e0e2749",
+      "id": "2b65044518704094",
+      "importance": 5,
+      "issueDate": "2026-12-28",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-28T19:26:18+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 5.0,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "工信部就中小企业划型标准修订公开征求意见，拟删除从业人员指标",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-28T19:26:18+08:00",
+          "url": "https://www.news.cn/fortune/20261228/6374cbdcd02441d4be1d4e9f8d3e3d5a/c.html"
+        }
+      ],
+      "summary": "工业和信息化部12月28日就中小企业划型标准修订公开征求意见。草案拟删除从业人员指标，要求企业同时满足营业收入和资产总额两项指标阈值方可划为中小企业，相关调整尚未正式实施。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "工信部就中小企业划型标准修订公开征求意见，拟删除从业人员指标",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T19:26:18+08:00",
+        "reason": "涉及全国中小企业划型及政策资格，工信部当日正式公开征求意见，属于独立重大新行动。与已刊证券评级业务备案征求意见涉及不同机构及制度。标题与导语准确保留拟议阶段。",
+        "score": 100
+      }
+    },
+    {
+      "addedAt": "2026-12-28T21:00+08:00",
+      "authority": {
+        "keyword": "明年起我国将调整部分商品关税税率税目 ",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261228/b8770e6befd04987b78c020d2ee20292/c.html"
+      },
+      "eventId": "0c51928b7a1b5c91",
+      "exact_time": true,
+      "financeSourceDigest": "4ebd7102288dd88441f484c03b024b54763ab8ec5c6430186b29b4e728b5865f",
+      "id": "0c51928b7a1b5c91",
+      "importance": 5,
+      "issueDate": "2026-12-28",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-28T18:05:46+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 5.0,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "我国公布2027年关税调整方案，936项商品将实施进口暂定税率",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-28T18:05:46+08:00",
+          "url": "https://www.news.cn/fortune/20261228/b8770e6befd04987b78c020d2ee20292/c.html"
+        }
+      ],
+      "summary": "国务院关税税则委员会12月28日发布公告，自2027年1月1日起调整部分商品的进口关税税率和税目。根据调整方案，936项商品将实施低于最惠国税率的进口暂定税率。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "我国公布2027年关税调整方案，936项商品将实施进口暂定税率",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T18:05:46+08:00",
+        "reason": "国务院关税税则委员会正式公布年度调整方案，涉及制造业、矿产资源、医疗产品和生产原料等多个领域。与此前财政会议及对美贸易壁垒调查均为独立事件。标题与导语保留公告日和实施日的区别。",
+        "score": 100
+      }
+    },
+    {
       "addedAt": "2026-12-28T15:00+08:00",
       "authority": {
         "keyword": "国家统计局关于2025年国内生产总值最终核实的公告",
@@ -13,6 +123,19 @@
       "financeSourceDigest": "7e7d051fd1d648f5a38657d715e4d3aafbe69f2efa45c366d7ea6ed4b69b2c88",
       "id": "f8aa5d1f0d641855",
       "importance": 5,
+      "intradayReview": {
+        "eventDate": "2026-12-28",
+        "factors": {
+          "change": 3,
+          "evidence": 5,
+          "reach": 5,
+          "relevance": 5
+        },
+        "reason": "国家统计局正式核实2025年GDP，现价总量较初步核算减少1306亿元，不变价增速维持5.0%，涉及全国核心宏观指标，官方原文及附表完整可核。",
+        "role": "intraday",
+        "score": 90,
+        "sourcePublished": "2026-12-28T09:30:00+08:00"
+      },
       "issueDate": "2026-12-28",
       "newsJudgment": {
         "impact": 2,
@@ -41,20 +164,7 @@
       "title": "国家统计局最终核实2025年GDP，现价总量下修1306亿元，增速保持5.0%",
       "topic": "财经",
       "updateKind": "breaking",
-      "useEditionReader": true,
-      "intradayReview": {
-        "role": "intraday",
-        "factors": {
-          "reach": 5,
-          "change": 3,
-          "relevance": 5,
-          "evidence": 5
-        },
-        "eventDate": "2026-12-28",
-        "sourcePublished": "2026-12-28T09:30:00+08:00",
-        "reason": "国家统计局正式核实2025年GDP，现价总量较初步核算减少1306亿元，不变价增速维持5.0%，涉及全国核心宏观指标，官方原文及附表完整可核。",
-        "score": 90
-      }
+      "useEditionReader": true
     }
   ],
   "financeGaps": [
@@ -68,7 +178,7 @@
     "xinhua-finance",
     "xinhua-fortune"
   ],
-  "financeThrough": "2026-12-28T15:00:00+08:00",
+  "financeThrough": "2026-12-28T21:00:00+08:00",
   "sourceAdditions": {},
-  "updatedAt": "2026-12-28T15:00+08:00"
+  "updatedAt": "2026-12-28T21:00+08:00"
 }
