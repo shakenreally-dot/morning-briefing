@@ -7,6 +7,59 @@ from unittest.mock import patch
 import shift_delivery as d
 
 
+class MergeReceipt(TestCase):
+    def test_cloud_snippet_offline(self):
+        """Exercise the exact copyable function without a GitHub connection or tool call."""
+        import subprocess
+        from shutil import which
+        if not which('node'):
+            self.skipTest('Node.js is required for the cloud JavaScript fixture')
+        manual = (Path(__file__).resolve().parents[1]/'NEWSROOM.md').read_text(encoding='utf-8')
+        prefix = '```js\nfunction mergeReceipt('
+        self.assertEqual(manual.count(prefix),1)
+        helper = 'function mergeReceipt('+manual.split(prefix)[1].split('\n```')[0]
+        checks = """
+const sha = 'a'.repeat(40)
+const secret = 'fixture-secret'
+const ok = { merged: true, sha, message: secret }
+const text = value => ({content: [{type: 'text', text: value}]})
+function check(reply, expected, options, http=null) {
+  const saved = JSON.stringify(mergeReceipt(reply,options))
+  if (!saved || saved.includes(secret)) throw new Error('missing or unsafe receipt')
+  const got = JSON.parse(saved)
+  if (got.result !== expected || got.http !== http ||
+      got.sha !== (expected === 'reported_merged' ? sha : null)) throw new Error(saved)
+}
+check({structuredContent:ok}, 'reported_merged')
+check(text(JSON.stringify(ok)), 'reported_merged')
+check(ok, 'reported_merged')
+check(undefined, 'unconfirmed')
+check(null, 'unconfirmed')
+check(text('Action completed.'), 'unconfirmed')
+check(text(secret), 'unconfirmed')
+check({isError:true, structuredContent:ok}, 'tool_error')
+check({status:403, error:secret}, 'tool_error', {}, 403)
+check({status:403, error:secret}, 'denied', {denied:true}, 403)
+check(new Error(secret), 'exception', {thrown:true})
+check({structuredContent:{merged:false}}, 'not_merged')
+check({merged:true,sha:secret}, 'unconfirmed')
+check({...text(JSON.stringify(ok)),structuredContent:{merged:false}}, 'unconfirmed')
+check({...text(JSON.stringify(ok)),structuredContent:{...ok,sha:'b'.repeat(40)}}, 'unconfirmed')
+const circular = {headers:{Authorization:secret}}
+circular.self = circular
+check(circular, 'unconfirmed')
+check({get structuredContent(){throw new Error(secret)}}, 'unconfirmed')
+"""
+        runner = """
+const vm = require('node:vm')
+const source = require('node:fs').readFileSync(0, 'utf8')
+vm.runInNewContext(source, {}, {timeout:2000,contextCodeGeneration:{strings:false,wasm:false}})
+"""
+        result = subprocess.run(['node','-e',runner],input=helper+'\n'+checks,text=True,
+                                capture_output=True,timeout=15)
+        self.assertEqual(result.returncode,0,result.stderr)
+
+
 class Delivery(TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory())).resolve()
