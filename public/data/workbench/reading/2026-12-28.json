@@ -9723,6 +9723,839 @@
           "reason": "扎希德12月21日在吉隆坡的资料照片。"
         }
       }
+    },
+    "c1a37b658c6a1ff4": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+      "originalUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+      "byline": "王辰阳、叶昊鸣",
+      "publishedAt": "2026-12-28T09:21:15+08:00",
+      "licenseName": "项目已确认对应原文及随文配图刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+      "licenseEvidenceLocator": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品",
+      "rightsReviewed": true,
+      "guide": "12月28日9时20分，G14次和G3次列车分别从上海虹桥站、北京南站始发。新华社报道，这是京沪高铁首次开行一站直达列车，全程1318公里，计划运行4小时8分。",
+      "guideSources": [
+        {
+          "name": "新华社",
+          "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+          "locator": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/54647028ef7dc99b4c5fcfec.jpg",
+            "imageUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/20261228c44cdf628da44b4a88bc788abcd93807_8236b5b47d0142dba13a0f6782152e3c.jpg",
+            "sourceUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+            "sourceLocator": "原文第1块随文图片及原页署名",
+            "caption": "京沪高铁首次开行一站直达列车，新华社权威快报海报。",
+            "alt": "京沪高铁首次开行一站直达列车，新华社权威快报海报。",
+            "credit": "海报制作：苗夏阳",
+            "width": 605,
+            "height": 1024,
+            "captionReviewed": true,
+            "aspect": "portrait",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+            "rightsLocator": "原文第1块随文图片及原页署名",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 1,
+              "information": 2,
+              "placement": "large",
+              "reason": "京沪高铁首次开行一站直达列车，新华社权威快报海报。"
+            }
+          }
+        },
+        {
+          "kind": "paragraph",
+          "text": "京沪之间，高铁飞驰，一站直达。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "12月28日9时20分，G14次列车自上海虹桥站站台始发开往北京南站；同一时间，G3次列车自北京南站站台始发开往上海虹桥站。京沪高铁首次开行一站直达列车，1318公里仅需4小时8分。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "作为全国最繁忙的高铁干线之一，京沪高铁如同一条“黄金通道”，串联京津冀与长三角两大城市群，加速了人才、资源、信息的流动，促进了区域间的经济交流与合作。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "记者：王辰阳、叶昊鸣"
+        },
+        {
+          "kind": "paragraph",
+          "text": "海报制作：苗夏阳"
+        },
+        {
+          "kind": "paragraph",
+          "text": "新华社国内部、新华社上海分社联合出品"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "京沪之间，高铁飞驰，一站直达。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+              "locator": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品"
+            }
+          ]
+        },
+        {
+          "text": "12月28日9时20分，G14次列车自上海虹桥站站台始发开往北京南站；同一时间，G3次列车自北京南站站台始发开往上海虹桥站。京沪高铁首次开行一站直达列车，1318公里仅需4小时8分。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+              "locator": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品"
+            }
+          ]
+        },
+        {
+          "text": "作为全国最繁忙的高铁干线之一，京沪高铁如同一条“黄金通道”，串联京津冀与长三角两大城市群，加速了人才、资源、信息的流动，促进了区域间的经济交流与合作。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+              "locator": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品"
+            }
+          ]
+        },
+        {
+          "text": "记者：王辰阳、叶昊鸣",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+              "locator": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品"
+            }
+          ]
+        },
+        {
+          "text": "海报制作：苗夏阳",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+              "locator": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品"
+            }
+          ]
+        },
+        {
+          "text": "新华社国内部、新华社上海分社联合出品",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+              "locator": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+        "locator": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品",
+        "lastText": "与合作。记者：王辰阳、叶昊鸣海报制作：苗夏阳新华社国内部、新华社上海分社联合出品",
+        "sourceDigest": "1a01a2a6207d983872d219b0e17306bda0af8ef2f1743a8791d675e565d727fe",
+        "publishedDigest": "1a01a2a6207d983872d219b0e17306bda0af8ef2f1743a8791d675e565d727fe"
+      },
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/54647028ef7dc99b4c5fcfec.jpg",
+        "imageUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/20261228c44cdf628da44b4a88bc788abcd93807_8236b5b47d0142dba13a0f6782152e3c.jpg",
+        "sourceUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+        "sourceLocator": "原文第1块随文图片及原页署名",
+        "caption": "京沪高铁首次开行一站直达列车，新华社权威快报海报。",
+        "alt": "京沪高铁首次开行一站直达列车，新华社权威快报海报。",
+        "credit": "海报制作：苗夏阳",
+        "width": 605,
+        "height": 1024,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+        "rightsLocator": "原文第1块随文图片及原页署名",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 2,
+          "placement": "large",
+          "reason": "京沪高铁首次开行一站直达列车，新华社权威快报海报。"
+        }
+      }
+    },
+    "43331a0cdf35f421": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+      "originalUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+      "byline": "蒋彪",
+      "publishedAt": "2026-12-28T05:20:43+08:00",
+      "licenseName": "项目已确认对应原文及随文配图刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+      "licenseEvidenceLocator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景",
+      "rightsReviewed": true,
+      "guide": "据新华社报道，迪亚斯-卡内尔12月27日表示，古巴将捍卫自身主权，也愿在相互尊重、互利和互不干涉内政的基础上与美国建立关系。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+          "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/9f72f635c5d670ec74afbec0.png",
+            "imageUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/32ba530149a345159c336095159ae29f.jpg",
+            "sourceUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+            "sourceLocator": "原文第1块随文图片及原页署名",
+            "caption": "12月27日，在哈瓦那，行人从街边橱窗的古巴国旗旁走过。",
+            "alt": "12月27日，在哈瓦那，行人从街边橱窗的古巴国旗旁走过。",
+            "credit": "新华社发（华金·埃尔南德斯摄）",
+            "width": 1024,
+            "height": 683,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+            "rightsLocator": "原文第1块随文图片及原页署名",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "12月27日，在哈瓦那，行人从街边橱窗的古巴国旗旁走过。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "text": "  12月27日，在古巴首都哈瓦那，行人从街边橱窗悬挂的古巴国旗旁走过。新华社发（华金·埃尔南德斯摄）"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "12月27日，在古巴首都哈瓦那，行人从街边橱窗悬挂的古巴国旗旁走过。新华社发（华金·埃尔南德斯摄）"
+        },
+        {
+          "kind": "paragraph",
+          "text": "新华社哈瓦那12月27日电（记者蒋彪）古巴国家主席迪亚斯-卡内尔27日表示，古巴不希望但也不惧怕发生战争，将不惜一切代价捍卫自身主权。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/13dd20b1aac81f7b831f3f40.png",
+            "imageUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/2cc19af0270a4e538d61400260e2d51d.jpg",
+            "sourceUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+            "sourceLocator": "原文第4块随文图片及原页署名",
+            "caption": "12月27日，在哈瓦那，三轮车夫从古巴国旗的宣传墙画旁经过。",
+            "alt": "12月27日，在哈瓦那，三轮车夫从古巴国旗的宣传墙画旁经过。",
+            "credit": "新华社发（华金·埃尔南德斯摄）",
+            "width": 1024,
+            "height": 682,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+            "rightsLocator": "原文第4块随文图片及原页署名",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "12月27日，在哈瓦那，三轮车夫从古巴国旗的宣传墙画旁经过。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "text": "  12月27日，在古巴首都哈瓦那，三轮车夫从古巴国旗的宣传墙画旁经过。新华社发（华金·埃尔南德斯摄）"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "12月27日，在古巴首都哈瓦那，三轮车夫从古巴国旗的宣传墙画旁经过。新华社发（华金·埃尔南德斯摄）"
+        },
+        {
+          "kind": "paragraph",
+          "text": "迪亚斯-卡内尔在社交媒体上发文表示，古巴感谢来自包括美国在内世界各地对古表达的声援。这些声援反对美国日益加剧的军事侵略威胁、经济战争，以及对古巴人民实施的集体惩罚。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/dbc81c86e8717a41065c5ada.png",
+            "imageUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/304d08c309b84439b1d9cc6196e403e0.jpg",
+            "sourceUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+            "sourceLocator": "原文第7块随文图片及原页署名",
+            "caption": "12月27日，在哈瓦那，两名男子在路边修车。",
+            "alt": "12月27日，在哈瓦那，两名男子在路边修车。",
+            "credit": "新华社发（华金·埃尔南德斯摄）",
+            "width": 1024,
+            "height": 673,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+            "rightsLocator": "原文第7块随文图片及原页署名",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "12月27日，在哈瓦那，两名男子在路边修车。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "text": "  12月27日，在古巴首都哈瓦那，两名男子在路边修车。新华社发（华金·埃尔南德斯摄）"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "12月27日，在古巴首都哈瓦那，两名男子在路边修车。新华社发（华金·埃尔南德斯摄）"
+        },
+        {
+          "kind": "paragraph",
+          "text": "迪亚斯-卡内尔说，美国对古巴的军事侵略不可能有任何正当理由，也缺乏合法性与正当性。古巴并非也永远不会成为美国的威胁。60多年来，古巴始终坚持愿意与美国在互尊互利、互不干涉彼此内政的基础上建立关系。近几十年来已经证明，这种关系确实是可能的。"
+        },
+        {
+          "kind": "image",
+          "photo": {
+            "kind": "photo",
+            "src": "./media/news/faecd2f34bf9d85d58c90317.png",
+            "imageUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/86f6cdff41ff4b91a28a909dbf4f4fe1.jpg",
+            "sourceUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+            "sourceLocator": "原文第10块随文图片及原页署名",
+            "caption": "12月27日，在哈瓦那，车辆从革命宣传标语下驶过。",
+            "alt": "12月27日，在哈瓦那，车辆从革命宣传标语下驶过。",
+            "credit": "新华社发（华金·埃尔南德斯摄）",
+            "width": 1024,
+            "height": 728,
+            "captionReviewed": true,
+            "aspect": "landscape",
+            "rightsLabel": "来源配图",
+            "rightsUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+            "rightsLocator": "原文第10块随文图片及原页署名",
+            "editorialValue": {
+              "relevance": 2,
+              "quality": 2,
+              "information": 2,
+              "placement": "large",
+              "reason": "12月27日，在哈瓦那，车辆从革命宣传标语下驶过。"
+            }
+          }
+        },
+        {
+          "inline": [
+            {
+              "text": "  12月27日，在古巴首都哈瓦那，车辆从革命宣传标语下驶过。新华社发（华金·埃尔南德斯摄）"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "12月27日，在古巴首都哈瓦那，车辆从革命宣传标语下驶过。新华社发（华金·埃尔南德斯摄）"
+        },
+        {
+          "kind": "paragraph",
+          "text": "美国长期对古巴实施经济、金融封锁和贸易禁运。继今年早些时候对委内瑞拉、伊朗相继发动军事行动后，美国又对古巴发出威胁，并进一步加大对古巴施压，实施石油封锁。据美国媒体近日披露，美国政府正加紧谋划对古巴实施军事打击或秘密袭击。当地时间24日，有目击者拍摄到一艘美军军舰出现在古巴近海海域。今日俄罗斯通讯社26日援引公开飞行数据报道称，当天大约20架美国空军飞机从美国多座军事基地抵达佛罗里达州。该州与古巴的最近距离约150公里。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "12月27日，在古巴首都哈瓦那，行人从街边橱窗悬挂的古巴国旗旁走过。新华社发（华金·埃尔南德斯摄）",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+              "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景"
+            }
+          ]
+        },
+        {
+          "text": "新华社哈瓦那12月27日电（记者蒋彪）古巴国家主席迪亚斯-卡内尔27日表示，古巴不希望但也不惧怕发生战争，将不惜一切代价捍卫自身主权。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+              "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景"
+            }
+          ]
+        },
+        {
+          "text": "12月27日，在古巴首都哈瓦那，三轮车夫从古巴国旗的宣传墙画旁经过。新华社发（华金·埃尔南德斯摄）",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+              "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景"
+            }
+          ]
+        },
+        {
+          "text": "迪亚斯-卡内尔在社交媒体上发文表示，古巴感谢来自包括美国在内世界各地对古表达的声援。这些声援反对美国日益加剧的军事侵略威胁、经济战争，以及对古巴人民实施的集体惩罚。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+              "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景"
+            }
+          ]
+        },
+        {
+          "text": "12月27日，在古巴首都哈瓦那，两名男子在路边修车。新华社发（华金·埃尔南德斯摄）",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+              "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景"
+            }
+          ]
+        },
+        {
+          "text": "迪亚斯-卡内尔说，美国对古巴的军事侵略不可能有任何正当理由，也缺乏合法性与正当性。古巴并非也永远不会成为美国的威胁。60多年来，古巴始终坚持愿意与美国在互尊互利、互不干涉彼此内政的基础上建立关系。近几十年来已经证明，这种关系确实是可能的。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+              "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景"
+            }
+          ]
+        },
+        {
+          "text": "12月27日，在古巴首都哈瓦那，车辆从革命宣传标语下驶过。新华社发（华金·埃尔南德斯摄）",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+              "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景"
+            }
+          ]
+        },
+        {
+          "text": "美国长期对古巴实施经济、金融封锁和贸易禁运。继今年早些时候对委内瑞拉、伊朗相继发动军事行动后，美国又对古巴发出威胁，并进一步加大对古巴施压，实施石油封锁。据美国媒体近日披露，美国政府正加紧谋划对古巴实施军事打击或秘密袭击。当地时间24日，有目击者拍摄到一艘美军军舰出现在古巴近海海域。今日俄罗斯通讯社26日援引公开飞行数据报道称，当天大约20架美国空军飞机从美国多座军事基地抵达佛罗里达州。该州与古巴的最近距离约150公里。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+              "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+        "locator": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景",
+        "lastText": "美国空军飞机从美国多座军事基地抵达佛罗里达州。该州与古巴的最近距离约150公里。",
+        "sourceDigest": "7103b86d28ec9333db95664700591751982dc0abb3e30419a9f002a71ee7fbd4",
+        "publishedDigest": "7103b86d28ec9333db95664700591751982dc0abb3e30419a9f002a71ee7fbd4"
+      },
+      "primaryMedia": {
+        "kind": "photo",
+        "src": "./media/news/9f72f635c5d670ec74afbec0.png",
+        "imageUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/32ba530149a345159c336095159ae29f.jpg",
+        "sourceUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+        "sourceLocator": "原文第1块随文图片及原页署名",
+        "caption": "12月27日，在哈瓦那，行人从街边橱窗的古巴国旗旁走过。",
+        "alt": "12月27日，在哈瓦那，行人从街边橱窗的古巴国旗旁走过。",
+        "credit": "新华社发（华金·埃尔南德斯摄）",
+        "width": 1024,
+        "height": 683,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+        "rightsLocator": "原文第1块随文图片及原页署名",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "12月27日，在哈瓦那，行人从街边橱窗的古巴国旗旁走过。"
+        }
+      }
+    },
+    "83447a067bad8dcc": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+      "originalUrl": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+      "byline": "孙鹏程",
+      "publishedAt": "2026-12-27T14:37:19+08:00",
+      "licenseName": "项目已确认对应原文刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+      "licenseEvidenceLocator": "新华社北京12月27日电；第280号指导性案例裁判结果",
+      "rightsReviewed": true,
+      "guide": "最高人民法院12月27日发布第50批指导性案例，共6件，涉及商标侵权中的混淆认定、驰名商标跨类保护、在先权利范围和注册商标显著特征等问题。",
+      "guideSources": [
+        {
+          "name": "新华社",
+          "url": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+          "locator": "新华社北京12月27日电；第280号指导性案例裁判结果"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月27日电（记者孙鹏程）最高人民法院12月27日发布第50批指导性案例。本批指导性案例以商标注册与保护为主题，旨在解决涉商标案件审判实践中的争议问题，明确类案裁判规则，统一法律适用，引导形成良好的商标注册、使用秩序。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "商标作为知识产权的重要组成部分，不仅承载着企业的独特设计理念，更是其经营商誉、创新成果的印记。近年来，涉商标纠纷案件数量呈快速增长态势，2016年至2025年人民法院一审新收商标权权属、侵权案件从2.6万件增长至14万件，年均增长20.8%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "本次发布的6件指导性案例，回应了商标侵权中“容易导致混淆”的认定、驰名商标跨类保护规则的认定、商标法中“在先权利”范围的认定、注册商标显著特征的认定等司法实践中的重要问题。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "例如，商标的核心功能是识别商品或者服务来源，是否“容易导致混淆”是判断是否构成商标侵权的关键之一。在指导性案例280号中，万某堂公司系案涉商标的权利人，其发现五某婆火锅店在其店面招牌上使用了“青花椒鱼火锅”字样，遂以五某婆火锅店侵害其注册商标专用权为由向法院提起诉讼。这一指导性案例明确，行为人虽然使用了他人注册商标中含有的直接表示商品或者服务特点的文字，但是系以行业惯常方式描述自己所提供商品或者服务的特点，未使用他人注册商标的独特表现方式，不存在攀附注册商标商誉意图，相关公众将该文字理解为商品或者服务特点的，属于正当使用。法院最终判决驳回万某堂公司的全部诉讼请求。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社北京12月27日电（记者孙鹏程）最高人民法院12月27日发布第50批指导性案例。本批指导性案例以商标注册与保护为主题，旨在解决涉商标案件审判实践中的争议问题，明确类案裁判规则，统一法律适用，引导形成良好的商标注册、使用秩序。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+              "locator": "新华社北京12月27日电；第280号指导性案例裁判结果"
+            }
+          ]
+        },
+        {
+          "text": "商标作为知识产权的重要组成部分，不仅承载着企业的独特设计理念，更是其经营商誉、创新成果的印记。近年来，涉商标纠纷案件数量呈快速增长态势，2016年至2025年人民法院一审新收商标权权属、侵权案件从2.6万件增长至14万件，年均增长20.8%。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+              "locator": "新华社北京12月27日电；第280号指导性案例裁判结果"
+            }
+          ]
+        },
+        {
+          "text": "本次发布的6件指导性案例，回应了商标侵权中“容易导致混淆”的认定、驰名商标跨类保护规则的认定、商标法中“在先权利”范围的认定、注册商标显著特征的认定等司法实践中的重要问题。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+              "locator": "新华社北京12月27日电；第280号指导性案例裁判结果"
+            }
+          ]
+        },
+        {
+          "text": "例如，商标的核心功能是识别商品或者服务来源，是否“容易导致混淆”是判断是否构成商标侵权的关键之一。在指导性案例280号中，万某堂公司系案涉商标的权利人，其发现五某婆火锅店在其店面招牌上使用了“青花椒鱼火锅”字样，遂以五某婆火锅店侵害其注册商标专用权为由向法院提起诉讼。这一指导性案例明确，行为人虽然使用了他人注册商标中含有的直接表示商品或者服务特点的文字，但是系以行业惯常方式描述自己所提供商品或者服务的特点，未使用他人注册商标的独特表现方式，不存在攀附注册商标商誉意图，相关公众将该文字理解为商品或者服务特点的，属于正当使用。法院最终判决驳回万某堂公司的全部诉讼请求。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+              "locator": "新华社北京12月27日电；第280号指导性案例裁判结果"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+        "locator": "新华社北京12月27日电；第280号指导性案例裁判结果",
+        "lastText": "解为商品或者服务特点的，属于正当使用。法院最终判决驳回万某堂公司的全部诉讼请求。",
+        "sourceDigest": "6e29624db2a02dae88ea3a1816072800de5765a239e7e274cc0e5f6e5c0a0cbd",
+        "publishedDigest": "6e29624db2a02dae88ea3a1816072800de5765a239e7e274cc0e5f6e5c0a0cbd"
+      }
+    },
+    "246e7355cd7c9784": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+      "originalUrl": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+      "byline": "黄耀滕、高敬",
+      "publishedAt": "2026-12-27T18:20:31+08:00",
+      "licenseName": "项目已确认对应原文刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+      "licenseEvidenceLocator": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景",
+      "rightsReviewed": true,
+      "guide": "中国生态文明研究与促进会12月27日发布报告称，2025年我国海滩垃圾和近岸海底垃圾平均数量密度较“十三五”平均值分别下降50.9%和67.8%。",
+      "guideSources": [
+        {
+          "name": "新华社",
+          "url": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+          "locator": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社南宁12月27日电（记者黄耀滕、高敬）12月27日在广西贺州市发布的《中国海洋垃圾状况研究报告（2025）》显示，在全球海洋垃圾污染形势持续严峻的背景下，我国海洋垃圾污染态势得到有效遏制，海滩垃圾、海漂垃圾和海底垃圾整体稳步减少，重点海湾清洁程度稳中向好。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "报告显示，2025年，我国海滩垃圾平均数量密度较“十三五”平均值下降了50.9%，海滩清洁程度位居全球前列；近岸海域海漂垃圾平均数量密度改善至十年来最好水平；近岸海底垃圾大幅减少，平均数量密度较“十三五”平均值下降了67.8%；海湾整体清洁程度达到“良”等级，略优于全球样本平均水平，超七成海湾清洁指数达“优”“良”等级。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "报告认为，我国坚持陆海统筹、依法治理，协同推进源头减量、专项行动、智慧监管、循环利用、立体监测、技术攻关，健全多元共治、全民行动体系，治理路径科学，实践成效显著。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "报告建议，海洋垃圾治理任重道远，各部门、沿海各地应坚持精准治污、科学治污、依法治污，坚持陆海统筹、河海联动，坚持依法治理、稳中求进，坚持属地管理、常态治理，坚持全民参与、共治共享，持续巩固来之不易的治理成效，推动海洋垃圾治理从总体改善迈向全域稳定改善，从年度明显改善转为长期稳定向好。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "12月26日至27日，2026年生态文明论坛在广西贺州市举行，中国生态文明研究与促进会发布了该项报告。主题论坛上，生态环境部对获得第四届中国生态文明奖的36个先进集体、60名先进个人进行了表彰。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社南宁12月27日电（记者黄耀滕、高敬）12月27日在广西贺州市发布的《中国海洋垃圾状况研究报告（2025）》显示，在全球海洋垃圾污染形势持续严峻的背景下，我国海洋垃圾污染态势得到有效遏制，海滩垃圾、海漂垃圾和海底垃圾整体稳步减少，重点海湾清洁程度稳中向好。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+              "locator": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景"
+            }
+          ]
+        },
+        {
+          "text": "报告显示，2025年，我国海滩垃圾平均数量密度较“十三五”平均值下降了50.9%，海滩清洁程度位居全球前列；近岸海域海漂垃圾平均数量密度改善至十年来最好水平；近岸海底垃圾大幅减少，平均数量密度较“十三五”平均值下降了67.8%；海湾整体清洁程度达到“良”等级，略优于全球样本平均水平，超七成海湾清洁指数达“优”“良”等级。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+              "locator": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景"
+            }
+          ]
+        },
+        {
+          "text": "报告认为，我国坚持陆海统筹、依法治理，协同推进源头减量、专项行动、智慧监管、循环利用、立体监测、技术攻关，健全多元共治、全民行动体系，治理路径科学，实践成效显著。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+              "locator": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景"
+            }
+          ]
+        },
+        {
+          "text": "报告建议，海洋垃圾治理任重道远，各部门、沿海各地应坚持精准治污、科学治污、依法治污，坚持陆海统筹、河海联动，坚持依法治理、稳中求进，坚持属地管理、常态治理，坚持全民参与、共治共享，持续巩固来之不易的治理成效，推动海洋垃圾治理从总体改善迈向全域稳定改善，从年度明显改善转为长期稳定向好。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+              "locator": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景"
+            }
+          ]
+        },
+        {
+          "text": "12月26日至27日，2026年生态文明论坛在广西贺州市举行，中国生态文明研究与促进会发布了该项报告。主题论坛上，生态环境部对获得第四届中国生态文明奖的36个先进集体、60名先进个人进行了表彰。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+              "locator": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+        "locator": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景",
+        "lastText": "生态环境部对获得第四届中国生态文明奖的36个先进集体、60名先进个人进行了表彰。",
+        "sourceDigest": "356329bec1a03912cf0216ae8538ddd21435346ee8a68b4b164e74090ef488f3",
+        "publishedDigest": "356329bec1a03912cf0216ae8538ddd21435346ee8a68b4b164e74090ef488f3"
+      }
+    },
+    "ac9e6b16345d1e95": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+      "originalUrl": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+      "byline": "张猛",
+      "publishedAt": "2026-12-28T06:51:41+08:00",
+      "licenseName": "项目已确认对应原文刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+      "licenseEvidenceLocator": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应",
+      "rightsReviewed": true,
+      "guide": "据新华社报道，苏丹外长12月27日宣布召回驻埃塞俄比亚大使。苏丹国防部长指责埃方参与边境袭击；埃塞外交部此前否认与苏丹快速支援部队有关联。",
+      "guideSources": [
+        {
+          "name": "新华社",
+          "url": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+          "locator": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社开罗12月27日电（记者张猛）喀土穆消息：苏丹国防部长哈桑·卡布伦27日宣布埃塞俄比亚为“侵略国”，称苏方已掌握充分证据，证明埃塞空军参与针对苏丹东部加达里夫州边境地区的袭击。同日，苏丹外交部长穆希丁·萨利姆宣布召回苏丹驻埃塞俄比亚大使。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "苏丹安全和国防委员会当天在首都喀土穆举行会议，讨论加达里夫州苏埃边境口岸加拉巴特附近25日发生的的大规模袭击事件。会后，卡布伦在一份声明中说，苏丹将采取一切必要措施维护国家主权、领土完整和人民安全，并呼吁国际社会对埃塞俄比亚的“侵略行径”作出回应。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "联合国负责苏丹地区人道主义事务协调的官员丹尼斯·布朗27日发表声明说，加达里夫州冲突明显升级，过去几天已有数千名平民为躲避战火逃离，持续冲突正威胁当地5.5万多名难民和15万名流离失所者的安全。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "苏丹武装部队25日称苏丹准军事组织快速支援部队自埃塞境内大规模袭击加拉巴特附近军事据点。苏丹外交部随后发表声明，指责埃塞俄比亚向快速支援部队提供军事和后勤支持。萨利姆26日表示，埃塞俄比亚利用快速支援部队袭击苏丹领土是“对苏丹宣战”。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "埃塞俄比亚外交部26日发表声明，否认同快速支援部队存在关联，表示不会允许任何一方利用埃塞领土袭击苏丹。声明说，苏丹东部战事升级已影响埃塞西部边境地区安全，呼吁苏丹冲突双方立即停火、通过谈判解决争端，并要求苏丹武装部队停止支持反埃塞武装团体。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社开罗12月27日电（记者张猛）喀土穆消息：苏丹国防部长哈桑·卡布伦27日宣布埃塞俄比亚为“侵略国”，称苏方已掌握充分证据，证明埃塞空军参与针对苏丹东部加达里夫州边境地区的袭击。同日，苏丹外交部长穆希丁·萨利姆宣布召回苏丹驻埃塞俄比亚大使。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+              "locator": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应"
+            }
+          ]
+        },
+        {
+          "text": "苏丹安全和国防委员会当天在首都喀土穆举行会议，讨论加达里夫州苏埃边境口岸加拉巴特附近25日发生的的大规模袭击事件。会后，卡布伦在一份声明中说，苏丹将采取一切必要措施维护国家主权、领土完整和人民安全，并呼吁国际社会对埃塞俄比亚的“侵略行径”作出回应。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+              "locator": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应"
+            }
+          ]
+        },
+        {
+          "text": "联合国负责苏丹地区人道主义事务协调的官员丹尼斯·布朗27日发表声明说，加达里夫州冲突明显升级，过去几天已有数千名平民为躲避战火逃离，持续冲突正威胁当地5.5万多名难民和15万名流离失所者的安全。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+              "locator": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应"
+            }
+          ]
+        },
+        {
+          "text": "苏丹武装部队25日称苏丹准军事组织快速支援部队自埃塞境内大规模袭击加拉巴特附近军事据点。苏丹外交部随后发表声明，指责埃塞俄比亚向快速支援部队提供军事和后勤支持。萨利姆26日表示，埃塞俄比亚利用快速支援部队袭击苏丹领土是“对苏丹宣战”。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+              "locator": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应"
+            }
+          ]
+        },
+        {
+          "text": "埃塞俄比亚外交部26日发表声明，否认同快速支援部队存在关联，表示不会允许任何一方利用埃塞领土袭击苏丹。声明说，苏丹东部战事升级已影响埃塞西部边境地区安全，呼吁苏丹冲突双方立即停火、通过谈判解决争端，并要求苏丹武装部队停止支持反埃塞武装团体。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+              "locator": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+        "locator": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应",
+        "lastText": "丹冲突双方立即停火、通过谈判解决争端，并要求苏丹武装部队停止支持反埃塞武装团体。",
+        "sourceDigest": "51aac03ee3cf4e0feb4fd141ee9ac963a223ac208aee2051f65df6bf2a15d37a",
+        "publishedDigest": "51aac03ee3cf4e0feb4fd141ee9ac963a223ac208aee2051f65df6bf2a15d37a"
+      }
+    },
+    "7ea4a257758fb639": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+      "originalUrl": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+      "byline": "谢希瑶",
+      "publishedAt": "2026-12-27T19:10:29+08:00",
+      "licenseName": "项目已确认对应原文刊登授权",
+      "licenseEvidenceUrl": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+      "licenseEvidenceLocator": "新华社北京12月27日电；第二段立案及延期期限",
+      "rightsReviewed": true,
+      "guide": "据新华社报道，商务部新闻发言人12月27日表示，针对美国的两起贸易壁垒调查已如期完成，商务部已依法得出最终调查结论，将适时公布。",
+      "guideSources": [
+        {
+          "name": "新华社",
+          "url": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+          "locator": "新华社北京12月27日电；第二段立案及延期期限"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社北京12月27日电（记者谢希瑶）今年3月27日商务部对美国“破坏全球产供链”和“阻碍绿色产品贸易”发起两起贸易壁垒调查，商务部新闻发言人12月27日回应目前两案调查情况时表示，立案后，商务部依照有关法律规定，公平、公正、公开地开展调查。截至目前，两案调查已如期完成，商务部已依法得出最终调查结论，将适时公布。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "发言人介绍，依据《中华人民共和国对外贸易法》和《对外贸易壁垒调查规则》有关规定，针对美相关对华两起301调查，商务部于今年3月27日宣布对等发起两起贸易壁垒调查，并于9月27日延期3个月至12月27日。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社北京12月27日电（记者谢希瑶）今年3月27日商务部对美国“破坏全球产供链”和“阻碍绿色产品贸易”发起两起贸易壁垒调查，商务部新闻发言人12月27日回应目前两案调查情况时表示，立案后，商务部依照有关法律规定，公平、公正、公开地开展调查。截至目前，两案调查已如期完成，商务部已依法得出最终调查结论，将适时公布。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+              "locator": "新华社北京12月27日电；第二段立案及延期期限"
+            }
+          ]
+        },
+        {
+          "text": "发言人介绍，依据《中华人民共和国对外贸易法》和《对外贸易壁垒调查规则》有关规定，针对美相关对华两起301调查，商务部于今年3月27日宣布对等发起两起贸易壁垒调查，并于9月27日延期3个月至12月27日。",
+          "sources": [
+            {
+              "name": "新华社",
+              "url": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+              "locator": "新华社北京12月27日电；第二段立案及延期期限"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+        "locator": "新华社北京12月27日电；第二段立案及延期期限",
+        "lastText": "3月27日宣布对等发起两起贸易壁垒调查，并于9月27日延期3个月至12月27日。",
+        "sourceDigest": "e8fb5ffcbf3ce6ea18ee627c5e2c0bdbd285c75627efd2d3236cb05b96365fa8",
+        "publishedDigest": "e8fb5ffcbf3ce6ea18ee627c5e2c0bdbd285c75627efd2d3236cb05b96365fa8"
+      }
     }
   }
 }
