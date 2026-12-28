@@ -41,7 +41,25 @@ def apply_limit(row):
 DAY = re.compile(r'\d{4}-\d{2}-\d{2}')
 
 
-def apply_finance_limits(base):
+def limit_files(folder):
+    path = folder/'intraday'/'finance-limits'
+    if folder.is_symlink() or path.parent.is_symlink() or path.is_symlink():
+        raise ValueError('限流交接不能使用链接')
+    if not path.exists():
+        return
+    if not path.is_dir():
+        raise ValueError('财经限制目录有误')
+    for file in path.glob('*.json'):
+        row = private_json(file)
+        if (digest(row)!=file.stem or not moment(row.get('observed'))
+                or row.get('scope') not in ('domain','url') or not isinstance(row.get('target'),str)
+                or type(row.get('code')) is not int or type(row.get('unknownRetry')) is not bool
+                or 'until' not in row or (row['until'] is not None and not moment(row['until']))):
+            raise ValueError('财经限制记录有变，先核实交接')
+        yield file.stem,row
+
+
+def active_limits(base):
     now = datetime.now(BEIJING)
     folders = [base]
     if DAY.fullmatch(base.name):
@@ -49,23 +67,36 @@ def apply_finance_limits(base):
         folders.extend(p for p in base.parent.glob('????-??-??') if p!=base
                        and DAY.fullmatch(p.name) and p.name<=now.date().isoformat())
     for folder in folders:
-        path = folder/'intraday'/'finance-limits'
-        if folder.is_symlink() or path.parent.is_symlink() or path.is_symlink():
-            raise ValueError('限流交接不能使用链接')
-        if not path.exists():
-            continue
-        if not path.is_dir():
-            raise ValueError('财经限制目录有误')
-        for file in path.glob('*.json'):
-            row = private_json(file)
-            if digest(row)!=file.stem or not moment(row.get('observed')):
-                raise ValueError('财经限制记录有变，先核实交接')
-            until = moment(row.get('until'))
-            if row.get('until') and not until:
-                raise ValueError('财经限制时间不明确')
+        for uid,row in limit_files(folder):
+            until = moment(row['until'])
             indefinite = row.get('code')==429 or row.get('unknownRetry') is True
             if (until and now<until) or (not until and (folder==base or indefinite)):
-                apply_limit(row)
+                yield uid,row
+
+
+def apply_finance_limits(base):
+    for _,row in active_limits(base):
+        apply_limit(row)
+
+
+def retain_limits(base,local):
+    """Preserve live inherited and checkout limits with their original timing, never prolong them."""
+    existing = dict(limit_files(base))
+    for root in {base,local}:
+        for uid,row in dict(active_limits(root)).items():
+            apply_limit(row)
+            if uid not in existing:
+                atomic_json(base/'intraday/finance-limits'/(uid+'.json'),row,mode=0o600)
+                existing[uid] = row
+
+
+def verify_limits(base,batch,*others):
+    if not batch.get('staged'):
+        return
+    recorded = batch['stageLimitIds']
+    if (recorded!=sorted(dict(limit_files(base)))
+            or any(not dict(active_limits(root)).keys()<=set(recorded) for root in (base,*others))):
+        raise ValueError('限流依据与原批不一致，请核对最新交接')
 
 
 class FinanceReads(ArticleReads):

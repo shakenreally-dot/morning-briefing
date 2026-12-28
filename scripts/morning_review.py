@@ -52,6 +52,10 @@ def snapshot(folder, data, cutoff, *, persist=True):
     if claim.exists() or claim.is_symlink():
         raise ValueError('仍有在途或未确认的原件取件，先核私有记录')
     batch = private_json(folder/'batch.json')
+    if batch.get('staged'):
+        from finance_limits import limit_files
+        if not set(batch['stageLimitIds']) <= dict(limit_files(folder.parent)).keys():
+            raise ValueError('分步批缺少限流记录，不可确认交接或续取')
     day = cutoff.date().isoformat()
     if (day < MORNING_START or folder.parent.name != day or batch.get('date') != day
             or batch.get('fromDaily') or batch.get('fromFeatured') or batch.get('mode') != 'daily'

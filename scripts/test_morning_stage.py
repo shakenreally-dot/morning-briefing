@@ -187,11 +187,10 @@ class MorningStages(TestCase):
         self.assertFalse(self.requests)
         self.assertFalse((self.work/DAY/'collect-daily.json').exists())
 
-    def test_cross_checkout_and_same_day_backup_can_resume_without_a_relist(self):
+    def transfer(self):
         from morning_transfer import save,restore
         from shutil import copyfile
         from argparse import Namespace
-        self.start()
         saved = self.advance()
         info = save(self.now,self.work,self.data,saved['checkpoint'])
         previous = self.work/info['file']
@@ -207,12 +206,73 @@ class MorningStages(TestCase):
         copyfile(self.work/result['registration'],index)
         restore(self.now,replacement,self.data,saved['checkpoint'],bundle,info['sha256'],
                 index=index,file_id=args.file_id,commit=args.commit,local=self.root/'new/logs/newsroom')
-        self.work = replacement
+        return replacement
+
+    def test_cross_checkout_and_same_day_backup_can_resume_without_a_relist(self):
+        self.start()
+        self.work = replacement = self.transfer()
         with patch.dict(os.environ,NEWSROOM_MORNING_STORE=str(replacement)),patch.object(run,'ROOT',self.root/'new'):
             self.call('--listings-only','--plan',expected=2)
             ids = self.originals()
             self.call('--original-ids',ids[ORIG+'2'])
         self.assertEqual(self.requests,[LIST,ORIG+'2'])
+
+    def test_cross_day_limits_survive_independent_registration_and_empty_store(self):
+        self.start()
+        url = ORIG+'0'
+        ids = self.originals()
+        self.failures[url] = HTTPError(url,429,'slow',{},None)
+        self.call('--original-ids',ids[url])
+        replacement = self.transfer()
+        next_day = self.now+timedelta(days=1)
+        for root in (self.work,replacement):
+            net.HELD_HOSTS,net.HELD_LINKS = frozenset(),frozenset()
+            for module in (stage,run,finance_limits,newsroom_handoff):
+                module.datetime.now.return_value = next_day
+            with patch.dict(os.environ,NEWSROOM_MORNING_STORE=str(root),NEWSROOM_SHIFT_DAY=str(next_day.date())), \
+                    patch.object(run,'ROOT',self.root/'again'):
+                plan = self.call('--listings-only','--plan')
+                self.assertNotIn(HTML['url'],[r['url'] for r in plan['requests'].values()])
+                self.assertIn(LIST,[r['url'] for r in plan['requests'].values()])
+        self.assertEqual(self.requests,[LIST,url])
+
+    def test_previous_day_and_checkout_limits_remain_scoped_after_transfer(self):
+        from finance_limits import FinanceReads, apply_finance_limits
+        prior = self.work/str((self.at-timedelta(days=1)).date())
+        for root,url,code,header in [(prior,'https://held.test/x',429,{}),
+                (prior,'https://expired.test/x',403,{}),
+                (self.local/DAY,'https://current.test/x',403,{}),
+                (self.local/DAY,'https://timed.test/x',429,{'Retry-After':'86400'}),
+                (self.local/DAY,'https://later.test/x',503,{'Retry-After':'invalid'})]:
+            FinanceReads(root).refusal(url,HTTPError(url,code,'limit',header,None))
+        net.HELD_HOSTS,net.HELD_LINKS = frozenset(),frozenset()
+        self.start()
+        replacement = self.transfer()
+        self.assertEqual(len(list((replacement/DAY/'intraday/finance-limits').glob('*.json'))),4)
+        for offset in (0,1):
+            net.HELD_HOSTS,net.HELD_LINKS = frozenset(),frozenset()
+            when = self.now+timedelta(days=offset)
+            finance_limits.datetime.now.return_value = when
+            apply_finance_limits(replacement/str(when.date()))
+            for url in ('https://held.test/a','https://later.test/x'):
+                self.assertTrue(net.held_source(url))
+            for url in ('https://current.test/a','https://expired.test/x'):
+                self.assertFalse(net.held_source(url))
+            for url in ('https://current.test/x','https://timed.test/a'):
+                self.assertEqual(net.held_source(url),not offset)
+
+    def test_missing_limit_denies_handoff_and_original_plan(self):
+        self.start()
+        one = ORIG+'0'
+        ids = self.originals()
+        self.failures[one] = HTTPError(one,403,'held',{},None)
+        self.call('--original-ids',ids[one])
+        marker, = (self.folder.parent/'intraday/finance-limits').glob('*.json')
+        marker.unlink()
+        self.call('--plan-originals',expected=2)
+        with self.assertRaises(ValueError):
+            self.transfer()
+        self.assertEqual(self.requests,[LIST,one])
 
     def test_timeout_and_incomplete_responses_never_trigger_a_second_request(self):
         from http.client import IncompleteRead

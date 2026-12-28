@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 import cloud_desk as desk
 from daily_pipeline import SINA_LIST, SINA_PAGE_LIMIT, sina_morning_rows
 from edition_quality import digest, MORNING_TIME
-from finance_limits import FinanceReads, apply_finance_limits
+from finance_limits import FinanceReads, apply_finance_limits, retain_limits
 from finance_stage import checked_url
 from morning_review import snapshot
 from morning_store import (claim_private, collecting, morning_work, private_json, require_access_copy,
@@ -234,6 +234,7 @@ def run(args,at,local):
     source_articles.CACHE = base/'article-sources'
     with collecting(base),collecting(folder):
         current(at)
+        retain_limits(base,local/day)
         if args.listings_only:
             batch = desk.collect(at,work=work,listing_ids=args.listing_ids,held_domains=day_holds(base))
             receipt = base/'collect-daily.json'
