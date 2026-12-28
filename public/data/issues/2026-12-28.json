@@ -1,0 +1,558 @@
+{
+  "id": "2026-12-28",
+  "date": "2026-12-28",
+  "preview": false,
+  "since": "2026-12-27T09:30:00+08:00",
+  "cutoff": "2026-12-28T09:30:00+08:00",
+  "publish": "2026-12-28T09:30:00+08:00",
+  "issueNumber": "第 028 期",
+  "storyCount": 4,
+  "events": [
+    {
+      "id": "1e5aaf5e9a5eac4f",
+      "eventId": "1e5aaf5e9a5eac4f",
+      "title": "塞尔维亚一公民团体宣布萨伊契奇胜选，官方计票仍在进行",
+      "summary": "据新华社报道，塞尔维亚“学生再次获胜”公民团体当地时间27日晚宣布，其推举的萨伊契奇赢得总统选举。选举委员会公布的部分计票结果显示他领先，最终结果尚未公布。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-28T07:12:44+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "窗口内独立选举进展，明确区分公民团体宣布与官方部分计票，未将其表述为正式当选。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/world/20261228/823fa48333c445eaa8a1ec001a7c5c8d/c.html",
+        "keyword": "首段为公民团体宣布，后附选委会部分计票及末段第二轮规则",
+        "publishedAt": "2026-12-28T07:12:44+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261228/823fa48333c445eaa8a1ec001a7c5c8d/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/world/20261228/823fa48333c445eaa8a1ec001a7c5c8d/c.html",
+          "keyword": "首段为公民团体宣布，后附选委会部分计票及末段第二轮规则",
+          "publishedAt": "2026-12-28T07:12:44+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/4695c9ed0fc5c95d5fbbbfff.png",
+        "imageUrl": "https://www.news.cn/world/20261228/823fa48333c445eaa8a1ec001a7c5c8d/c6407425fbca453fb842636f4097fb46.jpg",
+        "sourceUrl": "https://www.news.cn/world/20261228/823fa48333c445eaa8a1ec001a7c5c8d/c.html",
+        "sourceLocator": "首段后竞选总部照片及紧随其后的原图注",
+        "caption": "当地时间12月27日，萨伊契奇在贝尔格莱德竞选总部讲话。",
+        "alt": "当地时间12月27日，萨伊契奇在贝尔格莱德竞选总部讲话。",
+        "credit": "新华社发（普雷德拉格·米洛萨夫列维奇摄）",
+        "width": 1024,
+        "height": 656,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/world/20261228/823fa48333c445eaa8a1ec001a7c5c8d/c.html",
+        "rightsLocator": "首段后竞选总部照片及紧随其后的原图注",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "当地时间12月27日，萨伊契奇在贝尔格莱德竞选总部讲话。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T07:12:44+08:00",
+        "reason": "窗口内独立选举进展，明确区分公民团体宣布与官方部分计票，未将其表述为正式当选。",
+        "score": 96
+      },
+      "importance": 5,
+      "score": 4.8,
+      "frontPageRank": 1
+    },
+    {
+      "id": "20b4a8a4dd788b49",
+      "eventId": "20b4a8a4dd788b49",
+      "title": "特朗普称不会签署对华芯片出口管制法案，也不阻止其成法",
+      "summary": "半岛电视台报道，美国国会通过收紧对华先进芯片出口管制的法案后，特朗普表示不会签署，但也不会阻止它成为法律。该报道预计，法案可能于2027年1月初自动成法。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-28T08:09:28+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "总统立场变化直接关系对华先进芯片出口规则。报道区分表态、国会通过和正式成法，未将其写成否决。"
+      },
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
+        "keyword": "两处小标题和文末关于1月初可能自动成法的判断",
+        "publishedAt": "2026-12-28T08:09:28+08:00"
+      },
+      "primarySourceUrl": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
+      "sources": [
+        {
+          "label": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
+          "keyword": "两处小标题和文末关于1月初可能自动成法的判断",
+          "publishedAt": "2026-12-28T08:09:28+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/e3f34834d9dec767d08fd4ad.jpg",
+        "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b31a491234fd-1798415505.jpg?resize=770%2C513&quality=80",
+        "sourceUrl": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
+        "sourceLocator": "正文第2块原图及原图摄影署名",
+        "caption": "特朗普12月24日资料照片。",
+        "alt": "特朗普12月24日资料照片。",
+        "credit": "Jacquelyn Martin/AP Photo",
+        "width": 770,
+        "height": 513,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
+        "rightsLocator": "正文第2块原图及原图摄影署名",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 2,
+          "placement": "large",
+          "reason": "特朗普12月24日资料照片。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T08:09:28+08:00",
+        "reason": "总统立场变化直接关系对华先进芯片出口规则。报道区分表态、国会通过和正式成法，未将其写成否决。",
+        "score": 96
+      },
+      "importance": 5,
+      "score": 4.8,
+      "frontPageRank": 2
+    },
+    {
+      "id": "d1e52a9417b6085c",
+      "eventId": "d1e52a9417b6085c",
+      "title": "前11个月全国规模以上工业企业利润增长14.8%",
+      "summary": "国家统计局公布，2026年前11个月全国规模以上工业企业实现利润总额74548.5亿元，按可比口径同比增长14.8%。11月当月利润同比增长4.9%。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-27T09:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "全国工业利润是重要宏观指标。首发恰在窗口起点，核对三张表和全部附注，累计与单月分开。"
+      },
+      "authority": {
+        "label": "国家统计局",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
+        "keyword": "全国规模以上工业企业利润合计、表1至表3及附注第五项",
+        "publishedAt": "2026-12-27T09:30:00+08:00"
+      },
+      "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
+          "keyword": "全国规模以上工业企业利润合计、表1至表3及附注第五项",
+          "publishedAt": "2026-12-27T09:30:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-27",
+        "sourcePublished": "2026-12-27T09:30:00+08:00",
+        "reason": "全国工业利润是重要宏观指标。首发恰在窗口起点，核对三张表和全部附注，累计与单月分开。",
+        "score": 95
+      },
+      "importance": 5,
+      "score": 4.75,
+      "frontPageRank": 3
+    },
+    {
+      "id": "ce4cad6fe973a01b",
+      "eventId": "ce4cad6fe973a01b",
+      "title": "马来西亚国阵同意遵从最高元首谕令，部长及副部长留任",
+      "summary": "马来西亚国民阵线宣布退出联合政府不到一周后，国阵主席扎希德表示将遵从最高元首谕令，国阵所属部长及副部长继续履职。安瓦尔表示将觐见最高元首，提前大选仍未确定。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-28T08:52:59+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "联盟成员去留出现实际变化。保留觐见与提前大选尚未落实的限定，不将留任扩大为恢复原职位。"
+      },
+      "authority": {
+        "label": "半岛电视台",
+        "url": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss",
+        "keyword": "内阁改组段，末段为马来西亚君主立宪与任命首相的背景",
+        "publishedAt": "2026-12-28T08:52:59+08:00"
+      },
+      "primarySourceUrl": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss",
+      "sources": [
+        {
+          "label": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss",
+          "keyword": "内阁改组段，末段为马来西亚君主立宪与任命首相的背景",
+          "publishedAt": "2026-12-28T08:52:59+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/24e0a234ac1af408964bc6cd.jpg",
+        "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-21T160508Z_1642718020_RC2FCPA1YLMX_RTRMADP_3_MALAYSIA-POLITICS-1798409446.jpg?resize=770%2C513&quality=80",
+        "sourceUrl": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss",
+        "sourceLocator": "正文第2块原图及原图摄影署名",
+        "caption": "扎希德12月21日在吉隆坡的资料照片。",
+        "alt": "扎希德12月21日在吉隆坡的资料照片。",
+        "credit": "Hasnoor Hussain/Reuters",
+        "width": 770,
+        "height": 513,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss",
+        "rightsLocator": "正文第2块原图及原图摄影署名",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 2,
+          "placement": "large",
+          "reason": "扎希德12月21日在吉隆坡的资料照片。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 3,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T08:52:59+08:00",
+        "reason": "联盟成员去留出现实际变化。保留觐见与提前大选尚未落实的限定，不将留任扩大为恢复原职位。",
+        "score": 76
+      },
+      "importance": 3,
+      "score": 3.8,
+      "frontPageRank": 4
+    }
+  ],
+  "sources": [
+    {
+      "count": 2,
+      "id": "pbc",
+      "status": "正常"
+    },
+    {
+      "count": 3,
+      "id": "nbs",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "csrc",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "fed",
+      "inWindow": 0,
+      "inspected": 15,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 0,
+      "id": "ecb",
+      "inWindow": 0,
+      "inspected": 15,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 0,
+      "id": "sec",
+      "inWindow": 0,
+      "inspected": 25,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-markets",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "wsj-markets",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "ft-markets",
+      "status": "停采"
+    },
+    {
+      "count": 1,
+      "id": "sina-finance",
+      "inWindow": 1,
+      "listing": {
+        "inspected": 36,
+        "latest": "2026-12-28T10:16:12+08:00",
+        "oldest": "2026-12-28T09:22:24+08:00",
+        "pages": 2,
+        "stop": "已取到窗口内样本"
+      },
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "openai",
+      "inWindow": 0,
+      "inspected": 1492,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 0,
+      "id": "anthropic",
+      "status": "停采"
+    },
+    {
+      "count": 0,
+      "id": "google-ai",
+      "reason": "301",
+      "status": "采集失败"
+    },
+    {
+      "count": 1,
+      "id": "deepmind",
+      "inWindow": 1,
+      "inspected": 100,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "nvidia",
+      "inWindow": 0,
+      "inspected": 20,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 0,
+      "id": "qwen",
+      "inWindow": 0,
+      "inspected": 44,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 3,
+      "id": "techcrunch-ai",
+      "inWindow": 3,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-tech",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "ft-us-politics",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-politics",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "politico-politics",
+      "status": "停采"
+    },
+    {
+      "count": 7,
+      "id": "npr-politics",
+      "inWindow": 8,
+      "inspected": 10,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "ft-world",
+      "status": "未核准"
+    },
+    {
+      "count": 3,
+      "id": "bbc-middle-east",
+      "inWindow": 3,
+      "inspected": 29,
+      "status": "正常"
+    },
+    {
+      "count": 7,
+      "id": "aljazeera-world",
+      "inWindow": 22,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "mfa",
+      "status": "栏目待核对"
+    },
+    {
+      "count": 8,
+      "id": "xinhua",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "aihot-originals",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "cn-company-filings",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "ithome",
+      "inWindow": 0,
+      "inspected": 60,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 0,
+      "id": "meta-ai",
+      "status": "停采"
+    },
+    {
+      "count": 8,
+      "id": "mistral-news",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "kimi-official",
+      "status": "停采"
+    },
+    {
+      "count": 15,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 0,
+      "id": "finance/",
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 5,
+      "id": "tech/"
+    },
+    {
+      "count": 15,
+      "id": "politics/"
+    },
+    {
+      "count": 15,
+      "id": "xinhua-home"
+    },
+    {
+      "count": 5,
+      "generatedAt": "2026-12-28T00:00:00.373Z",
+      "id": "aihot-daily"
+    },
+    {
+      "count": 0,
+      "id": "workbench-candidates"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261228/823fa48333c445eaa8a1ec001a7c5c8d/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html"
+    }
+  ],
+  "frontPageIds": [
+    "1e5aaf5e9a5eac4f",
+    "20b4a8a4dd788b49",
+    "d1e52a9417b6085c",
+    "ce4cad6fe973a01b"
+  ]
+}
