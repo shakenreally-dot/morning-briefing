@@ -6,8 +6,87 @@
   "cutoff": "2026-12-28T09:30:00+08:00",
   "publish": "2026-12-28T09:30:00+08:00",
   "issueNumber": "第 028 期",
-  "storyCount": 4,
+  "storyCount": 10,
   "events": [
+    {
+      "id": "c1a37b658c6a1ff4",
+      "eventId": "c1a37b658c6a1ff4",
+      "title": "京沪高铁首次开行一站直达列车",
+      "summary": "12月28日9时20分，G14次和G3次列车分别从上海虹桥站、北京南站始发。新华社报道，这是京沪高铁首次开行一站直达列车，全程1318公里，计划运行4小时8分。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-28T09:21:15+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "新华社原创快报证实双向列车已始发，是全国调图预告后的具体新事实；运行时间不当作实际到达。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+        "keyword": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品",
+        "publishedAt": "2026-12-28T09:21:15+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+          "keyword": "正文第三块的两列车始发时间、车次及计划运行时长；文末两家联合出品",
+          "publishedAt": "2026-12-28T09:21:15+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/54647028ef7dc99b4c5fcfec.jpg",
+        "imageUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/20261228c44cdf628da44b4a88bc788abcd93807_8236b5b47d0142dba13a0f6782152e3c.jpg",
+        "sourceUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+        "sourceLocator": "原文第1块随文图片及原页署名",
+        "caption": "京沪高铁首次开行一站直达列车，新华社权威快报海报。",
+        "alt": "京沪高铁首次开行一站直达列车，新华社权威快报海报。",
+        "credit": "海报制作：苗夏阳",
+        "width": 605,
+        "height": 1024,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html",
+        "rightsLocator": "原文第1块随文图片及原页署名",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 2,
+          "placement": "large",
+          "reason": "京沪高铁首次开行一站直达列车，新华社权威快报海报。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T09:21:15+08:00",
+        "reason": "新华社原创快报证实双向列车已始发，是全国调图预告后的具体新事实；运行时间不当作实际到达。",
+        "score": 100
+      },
+      "importance": 5,
+      "score": 5.0,
+      "frontPageRank": 1
+    },
     {
       "id": "1e5aaf5e9a5eac4f",
       "eventId": "1e5aaf5e9a5eac4f",
@@ -85,7 +164,7 @@
       },
       "importance": 5,
       "score": 4.8,
-      "frontPageRank": 1
+      "frontPageRank": 2
     },
     {
       "id": "20b4a8a4dd788b49",
@@ -164,7 +243,62 @@
       },
       "importance": 5,
       "score": 4.8,
-      "frontPageRank": 2
+      "frontPageRank": 3
+    },
+    {
+      "id": "7ea4a257758fb639",
+      "eventId": "7ea4a257758fb639",
+      "title": "商务部称对美两起贸易壁垒调查已完成，结论将适时公布",
+      "summary": "据新华社报道，商务部新闻发言人12月27日表示，针对美国的两起贸易壁垒调查已如期完成，商务部已依法得出最终调查结论，将适时公布。",
+      "summaryEdited": true,
+      "topic": "国际",
+      "section": "A2",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-27T19:10:29+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "窗口内有独立署名的新华社原创报道。调查已完成、结论内容未公布，不将公布预告当作正式认定。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+        "keyword": "新华社北京12月27日电；第二段立案及延期期限",
+        "publishedAt": "2026-12-27T19:10:29+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html",
+          "keyword": "新华社北京12月27日电；第二段立案及延期期限",
+          "publishedAt": "2026-12-27T19:10:29+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-27",
+        "sourcePublished": "2026-12-27T19:10:29+08:00",
+        "reason": "窗口内有独立署名的新华社原创报道。调查已完成、结论内容未公布，不将公布预告当作正式认定。",
+        "score": 96
+      },
+      "importance": 5,
+      "score": 4.8,
+      "frontPageRank": 4
     },
     {
       "id": "d1e52a9417b6085c",
@@ -219,7 +353,117 @@
       },
       "importance": 5,
       "score": 4.75,
-      "frontPageRank": 3
+      "frontPageRank": 5
+    },
+    {
+      "id": "ac9e6b16345d1e95",
+      "eventId": "ac9e6b16345d1e95",
+      "title": "苏丹宣布召回驻埃塞俄比亚大使",
+      "summary": "据新华社报道，苏丹外长12月27日宣布召回驻埃塞俄比亚大使。苏丹国防部长指责埃方参与边境袭击；埃塞外交部此前否认与苏丹快速支援部队有关联。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-28T06:51:41+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "新增外交行动明确；空袭与军事支持均归于苏方指称，埃方此前否认的范围保留，不称正式宣战。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+        "keyword": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应",
+        "publishedAt": "2026-12-28T06:51:41+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html",
+          "keyword": "新华社开罗12月27日电；苏方召回宣告和末段埃塞外交部回应",
+          "publishedAt": "2026-12-28T06:51:41+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T06:51:41+08:00",
+        "reason": "新增外交行动明确；空袭与军事支持均归于苏方指称，埃方此前否认的范围保留，不称正式宣战。",
+        "score": 92
+      },
+      "importance": 5,
+      "score": 4.6,
+      "frontPageRank": 6
+    },
+    {
+      "id": "83447a067bad8dcc",
+      "eventId": "83447a067bad8dcc",
+      "title": "最高法发布6件商标注册与保护指导性案例",
+      "summary": "最高人民法院12月27日发布第50批指导性案例，共6件，涉及商标侵权中的混淆认定、驰名商标跨类保护、在先权利范围和注册商标显著特征等问题。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-27T14:37:19+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "全国性司法实践新动态；只写本批案例的发布，不指称商标法修改或旧案当日新裁判。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+        "keyword": "新华社北京12月27日电；第280号指导性案例裁判结果",
+        "publishedAt": "2026-12-27T14:37:19+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html",
+          "keyword": "新华社北京12月27日电；第280号指导性案例裁判结果",
+          "publishedAt": "2026-12-27T14:37:19+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-27",
+        "sourcePublished": "2026-12-27T14:37:19+08:00",
+        "reason": "全国性司法实践新动态；只写本批案例的发布，不指称商标法修改或旧案当日新裁判。",
+        "score": 84
+      },
+      "importance": 4,
+      "score": 4.2,
+      "frontPageRank": 7
     },
     {
       "id": "ce4cad6fe973a01b",
@@ -298,7 +542,141 @@
       },
       "importance": 3,
       "score": 3.8,
-      "frontPageRank": 4
+      "frontPageRank": 8
+    },
+    {
+      "id": "246e7355cd7c9784",
+      "eventId": "246e7355cd7c9784",
+      "title": "报告：我国海滩和近岸海底垃圾平均数量密度下降",
+      "summary": "中国生态文明研究与促进会12月27日发布报告称，2025年我国海滩垃圾和近岸海底垃圾平均数量密度较“十三五”平均值分别下降50.9%和67.8%。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-27T18:20:31+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "窗口内新发布的全国性研究结果。统计年度为2025年，比较基准是“十三五”平均值，不写成同比。"
+      },
+      "authority": {
+        "label": "新华社",
+        "url": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+        "keyword": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景",
+        "publishedAt": "2026-12-27T18:20:31+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+      "sources": [
+        {
+          "label": "新华社",
+          "url": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html",
+          "keyword": "新华社南宁12月27日电；海滩和近岸海底垃圾数据段及末段表彰背景",
+          "publishedAt": "2026-12-27T18:20:31+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-27",
+        "sourcePublished": "2026-12-27T18:20:31+08:00",
+        "reason": "窗口内新发布的全国性研究结果。统计年度为2025年，比较基准是“十三五”平均值，不写成同比。",
+        "score": 75
+      },
+      "importance": 3,
+      "score": 3.75,
+      "frontPageRank": 9
+    },
+    {
+      "id": "43331a0cdf35f421",
+      "eventId": "43331a0cdf35f421",
+      "title": "古巴国家主席表示不希望也不惧怕战争",
+      "summary": "据新华社报道，迪亚斯-卡内尔12月27日表示，古巴将捍卫自身主权，也愿在相互尊重、互利和互不干涉内政的基础上与美国建立关系。",
+      "summaryEdited": true,
+      "topic": "国际",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-28T05:20:43+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "窗口内新华社原创电稿，古巴国家主席公开表态构成外交新进展；保留消息归属，不把文中转述当作已实施军事行动。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+        "keyword": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景",
+        "publishedAt": "2026-12-28T05:20:43+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+          "keyword": "新华社哈瓦那12月27日电、四处哈瓦那照片及末段背景",
+          "publishedAt": "2026-12-28T05:20:43+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-28",
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/9f72f635c5d670ec74afbec0.png",
+        "imageUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/32ba530149a345159c336095159ae29f.jpg",
+        "sourceUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+        "sourceLocator": "原文第1块随文图片及原页署名",
+        "caption": "12月27日，在哈瓦那，行人从街边橱窗的古巴国旗旁走过。",
+        "alt": "12月27日，在哈瓦那，行人从街边橱窗的古巴国旗旁走过。",
+        "credit": "新华社发（华金·埃尔南德斯摄）",
+        "width": 1024,
+        "height": 683,
+        "captionReviewed": true,
+        "aspect": "landscape",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html",
+        "rightsLocator": "原文第1块随文图片及原页署名",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 2,
+          "information": 2,
+          "placement": "large",
+          "reason": "12月27日，在哈瓦那，行人从街边橱窗的古巴国旗旁走过。"
+        }
+      },
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T05:20:43+08:00",
+        "reason": "窗口内新华社原创电稿，古巴国家主席公开表态构成外交新进展；保留消息归属，不把文中转述当作已实施军事行动。",
+        "score": 75
+      },
+      "importance": 3,
+      "score": 3.75,
+      "frontPageRank": 10
     }
   ],
   "sources": [
@@ -534,11 +912,23 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
-      "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss"
+      "url": "https://www.news.cn/legal/20261227/5e4d1a56925d4b17be30201d7c0e1eff/c.html"
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss"
+      "url": "https://www.news.cn/local/20261227/c562388e87494b708d4f9f784ada17ec/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261228/38848b76d60a47cc84d9726ff7328d88/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261227/a60b3eeb6a484d21bce391fcc14504a9/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261228/c44cdf628da44b4a88bc788abcd93807/c.html"
     },
     {
       "stage": "editor-reviewed",
@@ -546,13 +936,31 @@
     },
     {
       "stage": "editor-reviewed",
+      "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261228/c21fa8df0f354bbe9492f529f2f0682f/c.html"
     }
   ],
   "frontPageIds": [
+    "c1a37b658c6a1ff4",
     "1e5aaf5e9a5eac4f",
     "20b4a8a4dd788b49",
+    "7ea4a257758fb639",
     "d1e52a9417b6085c",
-    "ce4cad6fe973a01b"
+    "ac9e6b16345d1e95",
+    "83447a067bad8dcc",
+    "ce4cad6fe973a01b",
+    "246e7355cd7c9784",
+    "43331a0cdf35f421"
   ]
 }
