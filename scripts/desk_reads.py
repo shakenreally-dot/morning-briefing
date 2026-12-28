@@ -93,6 +93,9 @@ class ArticleReads:
         # Check each HTTP attempt, even if the feed cache handles the error internally.
         return self.listing(request.full_url,lambda: open_news(request,**kwargs))
 
+    def download(self,url):
+        return fetch(url)
+
     def read(self, url, *, preflight=None):
         # Serialize the feed and its publisher, while unrelated outlets still run in parallel.
         with self._lock(url), batch_guard(self._check):
@@ -110,7 +113,7 @@ class ArticleReads:
                 nonlocal requested
                 requested = True
                 self.note('remote')
-                return preflight(source) if preflight is not None else fetch(source)
+                return preflight(source) if preflight is not None else self.download(source)
 
             try:
                 # Timestamp checks retain their original single GET and byte limit.

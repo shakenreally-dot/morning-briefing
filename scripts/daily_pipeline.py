@@ -788,7 +788,7 @@ def in_window(item: dict, earliest: datetime, cutoff: datetime) -> bool:
 
 
 def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None, *,
-                 only_urls: set[str] | None = None, listing_only=False) -> tuple[list[dict], dict]:
+                 only_urls: set[str] | None = None, listing_only=False, defer_paused=False) -> tuple[list[dict], dict]:
     state = {k: source[k] for k in ("id", "name", "section", "url")}
     limits = reads if (source.get("morningRetry") or listing_only) and getattr(reads,"scope_links",False) else None
     failures = Counter()
@@ -868,7 +868,10 @@ def fetch_source(source: dict, earliest: datetime, cutoff: datetime, reads=None,
             rows = [r for r in rows if MODEL.search(r["title"])]
         # Filter syndicated links before even the publication-time preview queue.
         from newsroom_handoff import paused
-        items = [r for r in rows if not paused(r, ()) and in_window(r, earliest, cutoff)]
+        # Only the split morning queue may retain a locator while its outlet is paused.
+        # No article preflight in this path. The later plan and the actual GET recheck holds.
+        items = [r for r in rows if ((listing_only and defer_paused) or not paused(r, ()))
+                 and in_window(r, earliest, cutoff)]
         window_count = len(items)
         for item in items:
             item["newsJudgment"] = judgment(item)

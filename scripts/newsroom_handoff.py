@@ -87,6 +87,8 @@ def intraday_holds(base, extra=(), *, today=None, preview=False):
         marker = desk/'morning-store.json'
         if 'NEWSROOM_MORNING_STORE' in os.environ or marker.exists() or marker.is_symlink():
             work = morning_work(desk.name, desk.parent)
+            if work!=desk.parent:
+                apply_finance_limits(work/desk.name)
             hosts.extend(day_holds(work/desk.name))
     return checked_holds(hosts) if preview or historical else save_holds(base/'intraday', hosts)
 

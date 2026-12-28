@@ -78,7 +78,11 @@ def members(batch):
     ids = [row['id'] for row in batch['candidates']]
     if len(set(ids)) != len(ids) or any(not re.fullmatch('[a-f0-9]{16}',sid) for sid in ids):
         raise ValueError('原件编号与批次不符')
-    return REQUIRED | OPTIONAL | {f'daily/sources/{sid}.json' for sid in ids}
+    limits = batch['stageLimitIds'] if batch.get('staged') else []
+    if not isinstance(limits,list) or any(not HEX.fullmatch(uid) for uid in limits):
+        raise ValueError('限流文件编号无效')
+    return (REQUIRED | OPTIONAL | {f'daily/sources/{sid}.json' for sid in ids}
+            | {f'intraday/finance-limits/{uid}.json' for uid in limits})
 
 
 def read_bytes(path):
@@ -145,7 +149,9 @@ def save(now, work, data, expected, *, register=None):
         raise ValueError('找不到原批，不能生成替代交接')
     with collecting(base/'daily'):
         state = check(now,work,data,expected)
+        from finance_limits import verify_limits
         batch = private_json(base/'daily/batch.json')
+        verify_limits(base,batch)
         files = {}
         size = 0
         for name in sorted(members(batch)):
@@ -160,6 +166,7 @@ def save(now, work, data, expected, *, register=None):
                 raise ValueError('交接材料过大，请保留本班原批')
             checked_content(raw)
             files[name] = raw.decode('utf-8')
+        verify_limits(base,batch)
         if state != check(now,work,data,expected):
             raise ValueError('打包时原批变化')
         value = dict(v=2,day=day,checkpoint=expected,readers=readers(day,data),files=files)
@@ -219,6 +226,8 @@ def restore(now, work, data, expected, path, checksum, *, local=ROOT/'logs/newsr
                 raise ValueError('交接数据类型不符')
             checked_content(content)
             atomic_bytes(stage/day/name,content.encode(),mode=0o600)
+        from finance_limits import verify_limits
+        verify_limits(stage/day,private_json(stage/day/'daily/batch.json'),work/day,local/day)
         apply_access(stage/day/'daily')
         require_access_copy(local/day,stage/day)
         if not set(day_holds(local/day)) <= set(day_holds(stage/day)):

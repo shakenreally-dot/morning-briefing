@@ -148,7 +148,10 @@ def brief(packet, lines, start=0, failed_start=0):
         if not daily.get('generatedAt'):
             out.append('当日 AIHOT 日报未核实，继续审核其他独立来源。')
         if packet['date'] >= MORNING_START:
-            out.append('核稿先交原件。仍有未读且有空位时按清点结果用 --next 续采，未经清点不得收班。')
+            if packet.get('staged'):
+                out.append('先审未判。仍有空位和未读时用 daily --plan-originals 逐址申报，未清点不得收班。')
+            else:
+                out.append('核稿先交原件。仍有未读且有空位时按清点结果用 --next 续采，未经清点不得收班。')
         elif total < MIN_STORIES or photo_options(rows) < COVER_TARGET:
             out.append('有合格版先发，题图差额留给补查。' +
                        ('无合格稿时按清点结果用 --next 续采未读来源。' if packet['unread'] else '无合格稿时另补已核实来源。'))

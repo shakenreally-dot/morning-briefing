@@ -202,7 +202,7 @@ class ScheduledWork(TestCase):
                     self.assertEqual(proc.call_args.args[0][2:],child[1:-1]+extra)
                     self.assertEqual(path.read_bytes(),before)
         with patch('sys.stderr'),patch.object(run,'execute') as child:
-            for prefix in [('daily',),('2100',),('2100','--group','selected'),('1500','--group','finance','--plan')]:
+            for prefix in [('daily','--group','finance'),('2100',),('2100','--group','selected'),('1500','--group','finance','--plan')]:
                 with self.assertRaises(SystemExit):
                     self.invoke(*prefix,'--plan-originals')
             child.assert_not_called()

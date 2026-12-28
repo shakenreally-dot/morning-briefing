@@ -48,7 +48,14 @@ def packet_for_review(folder, batch, state, ids):
 
 
 def snapshot(folder, data, cutoff, *, persist=True):
+    claim = folder/'taking.json'
+    if claim.exists() or claim.is_symlink():
+        raise ValueError('仍有在途或未确认的原件取件，先核私有记录')
     batch = private_json(folder/'batch.json')
+    if batch.get('staged'):
+        from finance_limits import limit_files
+        if not set(batch['stageLimitIds']) <= dict(limit_files(folder.parent)).keys():
+            raise ValueError('分步批缺少限流记录，不可确认交接或续取')
     day = cutoff.date().isoformat()
     if (day < MORNING_START or folder.parent.name != day or batch.get('date') != day
             or batch.get('fromDaily') or batch.get('fromFeatured') or batch.get('mode') != 'daily'
@@ -88,7 +95,7 @@ def review(now, *, work=WORK, data=DATA, advance=False, ids=(), expected=None):
     batch, state = snapshot(folder, data, cutoff, persist=expected is None)
     # Each pass must consume the original queue. Return to the editor immediately
     # on any new candidate. A run of inaccessible sources cannot spin forever.
-    while advance and not ids and state['morning']['action'] == 'extend':
+    while advance and not ids and not batch.get('staged') and state['morning']['action'] == 'extend':
         unread = state['unread']
         advance_queue(cutoff)
         batch, state = snapshot(folder, data, cutoff)
@@ -107,6 +114,8 @@ def review(now, *, work=WORK, data=DATA, advance=False, ids=(), expected=None):
             raise ValueError('本期已满或本批已审完')
         chosen = ids or [r['id'] for r in state['todo'] if r['status']=='未判'][:6]
         summary['packet'] = packet_for_review(folder, batch, state, chosen)
+    if batch.get('staged') and state['morning']['action']=='extend':
+        summary['next'] = 'python3 scripts/workbench_run.py daily --plan-originals'
     summary['checkedAt'] = datetime.now(BEIJING).isoformat()
     atomic_json(folder/'morning-progress.json', summary, mode=0o600)
     return summary
