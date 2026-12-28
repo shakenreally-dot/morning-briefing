@@ -480,6 +480,7 @@ class SelectedSyncTest(unittest.TestCase):
         with patch.object(sync,'open_news',side_effect=URLError(TimeoutError())) as request:
             stage.take(snap,progress,[uid],fetch,self.out,Mock(),lambda:now)
             request.assert_called_once()
+            self.assertEqual(request.call_args.kwargs['timeout'],25)
             self.assertEqual(progress['attempts'][uid]['status'],'URLError: TimeoutError')
             packet = stage.prepare(snap,progress,{},self.out,now,fetch)
             self.assertEqual(packet['manifest']['events'][0],original['events'][0])

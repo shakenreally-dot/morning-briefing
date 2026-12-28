@@ -78,6 +78,48 @@ class RecoveryTest(unittest.TestCase):
         self.assertFalse((self.out/'items/i.json').exists())
         self.assertEqual((self.root/d.MANIFEST).read_bytes(),self.old[d.MANIFEST])
 
+    def test_one_approved_request_waits_for_slow_page_without_retry_or_redirect(self):
+        from urllib.error import URLError
+        import selected_sync as sync
+        calls = []
+        def get(request, *, timeout):
+            calls.append((request.full_url,timeout,network._no_redirects.get()))
+            if timeout<12 or request.full_url.endswith('/i'):
+                raise URLError(TimeoutError())
+            stream = Mock()
+            stream.__enter__ = lambda self:self
+            stream.__exit__ = lambda *args:False
+            stream.headers = {}
+            stream.read.return_value = b'checked'
+            return stream
+        def decode(raw,folder,key):
+            self.assertEqual((raw,folder,key),(b'checked','story','s'))
+            return dict(storyDetail=dict(title='事件',publicId='s',timeline=[{'title':'进展'}]))
+        with patch.object(sync,'HTTP_STATE',self.root/'cache.json'),patch.object(sync,'open_news',side_effect=get), \
+                patch.object(repair,'reader',side_effect=decode),patch.object(network,'sleep'):
+            fetch = sync.Fetch(self.now)
+            result = repair.collect(self.source,[self.story,self.item],fetch,self.now)
+            self.assertEqual(calls,[(sync.AIHOT+'/story/s',25,True),(sync.AIHOT+'/items/i',25,True)])
+            self.assertEqual(list(result['details']),[self.story])
+            self.assertEqual(result['failures'],{self.item:'URLError: TimeoutError'})
+
+    def test_no_second_attempt_after_522_or_late_retry_after(self):
+        from urllib.error import HTTPError
+        import selected_sync as sync
+        with patch.object(sync,'HTTP_STATE',self.root/'cache.json'),patch.object(sync,'sleep'), \
+                patch.object(sync,'open_news') as request:
+            request.side_effect = [HTTPError(sync.AIHOT+'/story/s',522,'delayed',{},None),
+                                   HTTPError(sync.AIHOT+'/items/i',429,'pause',{'Retry-After':'60'},None)]
+            fetch = sync.Fetch(self.now)
+            with self.assertRaises(PermissionError):
+                repair.collect(self.source,[self.story,self.item],fetch,self.now)
+            self.assertEqual([c.args[0].full_url for c in request.call_args_list],
+                             [sync.AIHOT+'/story/s',sync.AIHOT+'/items/i'])
+            self.assertGreater(fetch.cache.state['pauseUntil'],self.now.timestamp())
+            with self.assertRaises(PermissionError):
+                repair.collect(self.source,[self.story],fetch,self.now)
+            self.assertEqual(request.call_count,2)
+
     def test_access_decisions_and_no_accidental_retry(self):
         self.fetch.reset_mock()
         self.fetch.revoked.side_effect = lambda path:path=='/story/s'
