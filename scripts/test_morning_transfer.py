@@ -73,15 +73,19 @@ class TransferTests(TestCase):
         self.copy = self.new/self.info['file']
         self.copy.write_bytes((self.old/self.info['file']).read_bytes())
         self.sha = self.info['sha256']
+        self.index = self.new/'independent.json'
+        self.index.write_bytes(transfer.registration(read_json(self.old/self.info['receipt']),
+                                                    'file_test12345','a'*40))
 
     def import_copy(self):
-        return transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,local=self.local)
+        return transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,local=self.local,
+                                index=self.index,file_id='file_test12345',commit='a'*40)
 
     def register_args(self):
         path = self.old/'downloaded.json'
         path.write_bytes(self.copy.read_bytes())
         return SimpleNamespace(date=self.day,input=path,sha256=self.sha,checkpoint=self.expected,
-                               file_id='file_test12345',commit='a'*40,registration=None)
+                               file_id='file_test12345',commit='a'*40,registration=None,legacy_v1=False)
 
     def register(self,args):
         return transfer.save(self.now,self.old,self.data,self.expected,register=args)
@@ -114,6 +118,46 @@ class TransferTests(TestCase):
                                     index=other,file_id=args.file_id,commit=args.commit,local=self.local)
         self.assertTrue(restored['restored'])
         self.assertEqual(transfer.check(self.now,self.new,self.data,record['checkpoint'])['unread'],3)
+
+    def test_new_snapshot_cannot_restore_or_audit_using_the_old_arguments(self):
+        self.assertEqual(read_json(self.copy)['v'],2)
+        args = self.register_args()
+        args.input = self.copy
+        for mode in (False,True):
+            args.legacy_v1 = mode
+            with self.assertRaises(ValueError):
+                transfer.audit(self.now+timedelta(days=1),self.new,self.data,args,local=self.local)
+            with self.assertRaises(ValueError):
+                transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,local=self.local,
+                                 file_id=args.file_id,commit=args.commit,legacy_v1=mode)
+        for missing in ('index','file_id','commit'):
+            values = dict(file_id=args.file_id,commit=args.commit,index=self.index)
+            values.pop(missing)
+            with self.assertRaises(ValueError):
+                transfer.restore(self.now,self.new,self.data,self.expected,self.copy,self.sha,local=self.local,
+                                 **values)
+        self.assertFalse((self.new/self.day).exists())
+
+    def test_legacy_snapshot_requires_explicit_mode_and_complete_independent_inputs(self):
+        old = read_json(self.old/self.info['file'])
+        old['v'] = 1
+        raw = json.dumps(old,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()
+        sha = sha256(raw).hexdigest()
+        self.copy.write_bytes(raw)
+        args = self.register_args()
+        args.input,args.sha256 = self.copy,sha
+        with self.assertRaisesRegex(ValueError,'版本'):
+            transfer.restore(self.now,self.new,self.data,self.expected,self.copy,sha,local=self.local,
+                             index=self.index,file_id=args.file_id,commit=args.commit)
+        with self.assertRaises(ValueError):
+            transfer.restore(self.now,self.new,self.data,self.expected,self.copy,sha,local=self.local,
+                             legacy_v1=True)
+        args.legacy_v1 = True
+        result = transfer.audit(self.now+timedelta(days=1),self.new,self.data,args,local=self.local)
+        self.assertTrue(result['audited'])
+        self.assertFalse((self.new/self.day).exists())
+        self.assertTrue(transfer.restore(self.now,self.new,self.data,self.expected,self.copy,sha,
+                        local=self.local,legacy_v1=True,file_id=args.file_id,commit=args.commit)['restored'])
 
     def test_registration_requires_both_original_receipt_and_distinct_returned_bytes(self):
         args = self.register_args()

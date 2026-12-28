@@ -109,7 +109,7 @@ def readers(day, data):
 
 def receipt(day, state, checksum, size, reading):
     """Only verified identifiers and counts. Never serialize the full progress or a local path."""
-    return dict(v=1,day=day,slot='0930-daily',sha256=checksum,bytes=size,readers=reading,**state)
+    return dict(v=2,day=day,slot='0930-daily',sha256=checksum,bytes=size,readers=reading,**state)
 
 
 def preserve(path, raw, *, existing=False):
@@ -127,10 +127,14 @@ def returned(work,path,raw,original=None):
         raise ValueError('须提供独立回读且逐字节匹配的私有文件')
 
 
-def registration(source, file_id, commit):
+def require_reference(file_id, commit):
     if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{5,199}',file_id or '')
             or not re.fullmatch(r'[a-f0-9]{40}',commit or '')):
         raise ValueError('须提供原件的私有文件编号及完整的对应刊物版本')
+
+
+def registration(source, file_id, commit):
+    require_reference(file_id,commit)
     return stable_json(dict(source,kind='morning-registration',fileId=file_id,commit=commit))
 
 
@@ -158,7 +162,7 @@ def save(now, work, data, expected, *, register=None):
             files[name] = raw.decode('utf-8')
         if state != check(now,work,data,expected):
             raise ValueError('打包时原批变化')
-        value = dict(v=1,day=day,checkpoint=expected,readers=readers(day,data),files=files)
+        value = dict(v=2,day=day,checkpoint=expected,readers=readers(day,data),files=files)
         raw = json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()
         if len(raw) > LIMIT:
             raise ValueError('交接文件过大，请保留本班原批')
@@ -186,7 +190,7 @@ def save(now, work, data, expected, *, register=None):
 
 
 def restore(now, work, data, expected, path, checksum, *, local=ROOT/'logs/newsroom',
-            index=None, file_id=None, commit=None):
+            index=None, file_id=None, commit=None, legacy_v1=False):
     day = now.astimezone(BEIJING).date().isoformat()
     # The ID, checksum and checkpoint must come independently from the private
     # shift record, never from the downloaded file or its suggested filename.
@@ -197,9 +201,12 @@ def restore(now, work, data, expected, path, checksum, *, local=ROOT/'logs/newsr
         raise ValueError('交接文件与私有记录的校验值不符')
     value = json.loads(raw)
     if (not isinstance(value,dict) or set(value)!={'v','day','checkpoint','readers','files'}
-            or value['v']!=1 or value['day']!=day
+            or type(value['v']) is not int or value['v']!=(1 if legacy_v1 else 2) or value['day']!=day
             or value['checkpoint']!=expected or not isinstance(value['files'],dict)):
         raise ValueError('交接日期、版本或旧 checkpoint 不符')
+    if (index is None) != legacy_v1:
+        raise ValueError('新版原件须提供独立登记，仅旧版可显式使用兼容模式')
+    require_reference(file_id,commit)
     files = value['files']
     if not REQUIRED <= files.keys() <= members(json.loads(files['daily/batch.json'])):
         raise ValueError('交接文件清单与原批不符')
@@ -219,9 +226,7 @@ def restore(now, work, data, expected, path, checksum, *, local=ROOT/'logs/newsr
         state = check(now,stage,data,expected)
         if value['readers']!=readers(day,data):
             raise ValueError('阅读稿与交接时版本不符')
-        if index is not None or file_id or commit:
-            if index is None:
-                raise ValueError('缺少独立交接登记')
+        if not legacy_v1:
             source = receipt(day,state,checksum,len(raw),value['readers'])
             returned(work,index,registration(source,file_id,commit),path)
         # Only the fully rechecked day becomes visible. A failed restore leaves
@@ -247,7 +252,7 @@ def audit(now, work, data, args, *, local=ROOT/'logs/newsroom'):
             return scratch/name
         index = copy(args.registration,'registration.json') if args.registration else None
         restore(then,scratch,data,args.checkpoint,copy(args.input,'copy.json'),args.sha256,
-                local=local,index=index,file_id=args.file_id,commit=args.commit)
+                local=local,index=index,file_id=args.file_id,commit=args.commit,legacy_v1=args.legacy_v1)
         state = check(then,scratch,data,args.checkpoint)
         return dict(audited=True,day=args.date,originals=state['originals'],missing=state['missing'],
                     unread=state['unread'],printed=state['morning']['printed'])
@@ -263,6 +268,7 @@ def main():
     cli.add_argument('--commit',help='与本次交接对应的 main 或待审稿版本')
     cli.add_argument('--registration',type=Path,help='从私有库独立取回的登记文件')
     cli.add_argument('--date',help='仅用于历史批次隔离验收')
+    cli.add_argument('--legacy-v1',action='store_true',help='仅限已有独立完整记录的旧 v1 包')
     args = cli.parse_args()
     if args.action!='save' and not (args.input and args.sha256 and HEX.fullmatch(args.sha256)):
         cli.error('须提供 --input 和原登记的完整 --sha256')
@@ -270,9 +276,12 @@ def main():
         cli.error('仅 audit 须提供 --date')
     if args.action=='save' and any((args.input,args.sha256,args.registration,args.file_id,args.commit)):
         cli.error('保存不接受下载文件')
-    if args.action=='register' or any((args.registration,args.file_id,args.commit)):
-        if not (args.file_id and args.commit and (args.action=='register' or args.registration)):
-            cli.error('请核实私有编号、刊物版本和独立登记')
+    if args.legacy_v1 and (args.action not in ('restore','audit') or args.registration):
+        cli.error('旧版模式只供旧包恢复或隔离验收，不能混用')
+    if args.action!='save' and not (args.file_id and args.commit):
+        cli.error('请核实私有编号和完整刊物版本')
+    if args.action in ('restore','audit') and not (args.registration or args.legacy_v1):
+        cli.error('新版交接须提供 --registration，旧包单独核验')
     if not os.environ.get('NEWSROOM_MORNING_STORE'):
         cli.error('须使用已核实的仓库外私有目录')
     try:
@@ -287,7 +296,7 @@ def main():
             info = audit(now,work,DATA,args)
         else:
             info = restore(now,work,DATA,args.checkpoint,args.input,args.sha256,
-                           index=args.registration,file_id=args.file_id,commit=args.commit)
+                           index=args.registration,file_id=args.file_id,commit=args.commit,legacy_v1=args.legacy_v1)
             morning_work(day,writable=True)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError) as exc:
         print('晨报交接未通过，请保留原记录，勿重新采集或收班。',type(exc).__name__,file=sys.stderr)
