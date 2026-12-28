@@ -110,7 +110,13 @@ def read_pages(pending, ids, fetch, now):
     return dict(details=details, failures=failures)
 
 
+def require_finished(preview):
+    if not isinstance(preview,dict) or 'inProgress' in preview:
+        raise ValueError('上次定向取件未交接，先核对取件状态、已有原件和限制，不覆盖或发布')
+
+
 def apply(output, preview, approved, fetch, now):
+    require_finished(preview)
     fetch.check()
     manifest = json.loads((output/'manifest.json').read_bytes())
     pending = missing(manifest)
@@ -168,10 +174,16 @@ def run(args,manifest):
     fetch = Fetch(now)
     fetch.check()
     if args.ids:
-        if PREVIEW.exists() and private_json(PREVIEW).get('inProgress'):
-            raise ValueError('上次定向取件未交接，先核对取件状态、已有原件和限制，不覆盖原记录')
+        if PREVIEW.exists():
+            require_finished(private_json(PREVIEW))
         def save(state):
+            # Clear the durable claim only after access restrictions are read back.
+            if ('inProgress' not in state and
+                    digest(private_json(fetch.cache.path))!=digest(fetch.cache.state)):
+                raise ValueError('限制记录回读不符，保留在途状态')
             atomic_json(PREVIEW,state,mode=0o600,compact=True)
+            if digest(private_json(PREVIEW))!=digest(state):
+                raise ValueError('取件进度回读不符，请核对交接')
         try:
             result = collect(manifest,args.ids,fetch,now,clock=lambda:datetime.now(timezone.utc),save=save)
         finally:

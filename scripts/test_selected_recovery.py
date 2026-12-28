@@ -192,6 +192,65 @@ class RecoveryTest(unittest.TestCase):
         self.assertEqual(json.loads((self.out/'items/i.json').read_bytes()),candidate['packet'])
         self.assertNotIn(candidate['original'],(self.out/'manifest.json').read_text())
 
+    def test_incomplete_claim_blocks_apply_before_any_public_write(self):
+        for marker in (self.story, '', None):
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                repair.apply(self.out,dict(self.preview,inProgress=marker),self.review,self.fetch,self.now)
+        self.assertFalse((self.out/'story/s.json').exists())
+        self.assertFalse((self.out/'items/i.json').exists())
+        self.assertEqual((self.root/d.MANIFEST).read_bytes(),self.old[d.MANIFEST])
+
+    def test_failed_limit_write_keeps_claim_and_blocks_new_process(self):
+        from io import BytesIO
+        from urllib.error import HTTPError
+        import selected_sync as sync
+        save = sync.AihotCache.save
+        self.enterContext(patch.object(repair,'OUT',self.out))
+        self.enterContext(patch.object(repair,'activate_holds'))
+        self.enterContext(patch('builtins.print'))
+        for mode in ('exception','silent'):
+            root = self.root/mode
+            page = root/'preview.json'
+            state = root/'http.json'
+            def fail(cache):
+                if not cache.state.get('pauseUntil'):
+                    return save(cache)
+                if mode=='exception':
+                    raise OSError('disk')
+                return False
+            with self.subTest(mode=mode),patch.object(sync,'HTTP_STATE',state), \
+                    patch.object(repair,'PREVIEW',page),patch.object(sync.AihotCache,'save',fail), \
+                    patch.object(sync,'open_news') as get:
+                reply = BytesIO(json.dumps({'storyDetail':{'title':'事件','publicId':'s',
+                                'timeline':[{'title':'进展'}]}}).encode())
+                reply.headers = {}
+                get.side_effect = [reply,HTTPError(sync.AIHOT+'/items/i',429,'pause',{'Retry-After':'90'},None)]
+                with patch('sys.argv',['recovery','--ids',self.story,self.item]),self.assertRaises((OSError,ValueError)):
+                    repair.main()
+                saved = json.loads(page.read_bytes())
+                self.assertEqual(saved['inProgress'],self.item)
+                self.assertNotIn('pauseUntil',json.loads(state.read_bytes()))
+                first = saved['details'][self.story]
+                self.assertTrue(repair.original(first['original']))
+                approval = root/'approved.json'
+                repair.atomic_json(approval,{self.story:first['packet']['readerSourceVersion']},mode=0o600)
+                for args in (['--ids',self.item],['--approved',str(approval)]):
+                    with patch('sys.argv',['recovery',*args]),self.assertRaisesRegex(ValueError,'未交接'):
+                        repair.main()
+                self.assertEqual(get.call_count,2)
+                self.assertEqual(saved,json.loads(page.read_bytes()))
+                self.assertFalse((self.out/'story/s.json').exists())
+                self.assertEqual((self.root/d.MANIFEST).read_bytes(),self.old[d.MANIFEST])
+
+    def test_unconfirmed_progress_record_stops_before_request(self):
+        import selected_sync as sync
+        with patch.object(repair,'OUT',self.out),patch.object(sync,'HTTP_STATE',self.root/'cache.json'), \
+                patch.object(repair,'activate_holds'),patch.object(repair,'atomic_json',return_value=False), \
+                patch.object(sync,'open_news') as get,patch('sys.argv',['recovery','--ids',self.story]), \
+                self.assertRaises(ValueError):
+            repair.main()
+        get.assert_not_called()
+
     def test_later_stop_keeps_first_original_and_separates_unfinished_address(self):
         from urllib.error import HTTPError
         import selected_sync as sync
