@@ -55,14 +55,14 @@ class EvidenceLocatorTest(unittest.TestCase):
         self.assertIn('原刊的明确标题',_profile(record).headline)
 
     def test_only_legacy_records_may_supply_the_headline_via_keyword(self):
-        from event_editor import _source_headline
+        from event_editor import source_headline
         legacy = dict(title='译题',issueDate='2026-12-21',authority=dict(keyword='Original headline'))
-        self.assertEqual(_source_headline(legacy),'Original headline')
+        self.assertEqual(source_headline(legacy),'Original headline')
         for row in (dict(legacy,issueDate='2026-12-22'),dict(legacy,issueDate=''),
                     dict(legacy,useEditionReader=True),dict(legacy,editionReview=dict(role='front')),
                     dict(legacy,authority=dict(legacy['authority'],publishedAt=self.a['published']))):
             with self.subTest(row=row):
-                self.assertEqual(_source_headline(row),'')
+                self.assertEqual(source_headline(row),'')
 
     def test_same_source_id_or_title_still_prevents_duplicate(self):
         from news_desk import front_page_ids

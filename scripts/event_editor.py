@@ -193,7 +193,7 @@ class _Profile:
     is_roundup: bool = False
 
 
-def _source_headline(story: dict) -> str:
+def source_headline(story: dict) -> str:
     # Current editions store a citation locator in authority.keyword. Datelines
     # and paragraph labels are not evidence of a shared occurrence.
     headline = _text((story.get("_articleEvidence") or {}).get("headline"))
@@ -210,7 +210,7 @@ def _source_headline(story: dict) -> str:
 
 def _profile(story: dict) -> _Profile:
     title = _text(story.get("title"))
-    original = _source_headline(story)
+    original = source_headline(story)
     summary = _text(story.get("summary") or story.get("deck"))
     lead = next(iter(SENTENCE.findall(summary)), "")
     headline = f"{title} {original}" if original and original != title else title
@@ -400,7 +400,7 @@ def _article_record(story: dict) -> dict:
         "date": _date(story),
         "published": _published(story),
         "title": _text(story.get("title")),
-        "originalHeadline": _source_headline(story)[:180],
+        "originalHeadline": source_headline(story)[:180],
         "summary": _text(story.get("summary"))[:440],
         "excerpt": _text(original.get("excerpt"))[:750],
         "sources": [{"label": ref["label"], "url": ref["url"]} for ref in story_sources(story)][:5],
