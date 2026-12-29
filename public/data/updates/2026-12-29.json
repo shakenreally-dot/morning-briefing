@@ -2,6 +2,250 @@
   "date": "2026-12-29",
   "events": [
     {
+      "addedAt": "2026-12-29T21:00+08:00",
+      "authority": {
+        "keyword": "国家发展改革委有关负责人就2027年“两新”政策答记者问",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261229/e7ed730e5a274f02b72e780fef001a85/c.html"
+      },
+      "eventId": "3e31843dd64d1d1c",
+      "exact_time": true,
+      "financeSourceDigest": "f7fc9be13d5cec33187d9c90b615e3571332380f06db22f139f2c9dced906433",
+      "id": "3e31843dd64d1d1c",
+      "importance": 5,
+      "issueDate": "2026-12-29",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-29T20:48:37+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.75,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "2027年“两新”政策明确三类消费品支持范围，家庭清洁机器人纳入支持",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-29T20:48:37+08:00",
+          "url": "https://www.news.cn/fortune/20261229/e7ed730e5a274f02b72e780fef001a85/c.html"
+        }
+      ],
+      "summary": "国家发展改革委有关负责人12月29日介绍，2027年消费品以旧换新政策支持乘用车新能源替代、家庭安全节能适老更新改造和家庭清洁机器人购置，以及北方地区清洁取暖“煤改气”壁挂炉换新。设备更新政策也将进一步优化。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "2027年“两新”政策明确三类消费品支持范围，家庭清洁机器人纳入支持",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-29",
+        "sourcePublished": "2026-12-29T20:48:37+08:00",
+        "reason": "发改委答问明确支持范围和设备更新方向，与同批两则快报同题，留完整问答。",
+        "score": 95
+      }
+    },
+    {
+      "addedAt": "2026-12-29T21:00+08:00",
+      "authority": {
+        "keyword": "41家机构入围第三批基金投顾业务试点",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261229/92edcbc27a6a42fdbeabc5a13efef42b/c.html"
+      },
+      "eventId": "710148cc8d55aabf",
+      "exact_time": true,
+      "financeSourceDigest": "b7656c8f2079ba958577453bdf238e9fe7a38d9ff26bb7ed3eab99c992b6227d",
+      "id": "710148cc8d55aabf",
+      "importance": 5,
+      "issueDate": "2026-12-29",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-29T20:27:56+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.2,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "41家机构入围第三批基金投顾业务试点",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-29T20:27:56+08:00",
+          "url": "https://www.news.cn/fortune/20261229/92edcbc27a6a42fdbeabc5a13efef42b/c.html"
+        }
+      ],
+      "summary": "新华社记者12月29日从中国证监会获悉，第三批基金投顾业务试点入围机构包括24家证券公司、15家基金公司和2家独立基金销售机构。相关机构须经地方证监局验收合格后方可开展业务。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "41家机构入围第三批基金投顾业务试点",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 4,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-29",
+        "sourcePublished": "2026-12-29T20:27:56+08:00",
+        "reason": "新增全国基金投顾试点入围名单，保留仍需验收的限定。",
+        "score": 84
+      }
+    },
+    {
+      "addedAt": "2026-12-29T21:00+08:00",
+      "authority": {
+        "keyword": "明年起财政金融协同促内需政策延续并优化",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261229/3de3f43e11664e658c6b130e7129e042/c.html"
+      },
+      "eventId": "7d80d93ab482d85c",
+      "exact_time": true,
+      "financeSourceDigest": "4a3f0e29e834469b2b8d41898c5e68a45e79dc22706c7ca98b40f075c6513b2a",
+      "id": "7d80d93ab482d85c",
+      "importance": 5,
+      "issueDate": "2026-12-29",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-29T20:26:54+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.75,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "四类贷款贴息政策延至2027年底，中央财政明确向国家融资担保基金增加注资100亿元",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-29T20:26:54+08:00",
+          "url": "https://www.news.cn/fortune/20261229/3de3f43e11664e658c6b130e7129e042/c.html"
+        }
+      ],
+      "summary": "财政部、国家发展改革委等六部门12月29日发布通知，自2027年1月1日起延续并优化财政金融协同促内需政策。中小微企业、设备更新、服务业经营主体和个人消费四类贷款贴息政策延续至2027年12月31日。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "四类贷款贴息政策延至2027年底，中央财政明确向国家融资担保基金增加注资100亿元",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-29",
+        "sourcePublished": "2026-12-29T20:26:54+08:00",
+        "reason": "六部门通知延续四类贴息，注资为政策安排并非已到账，与“两新”通知不重复。",
+        "score": 95
+      },
+      "media": {
+        "kind": "photo",
+        "src": "./media/news/261999806b494deb0d394630.jpg",
+        "imageUrl": "https://www.news.cn/fortune/20261229/3de3f43e11664e658c6b130e7129e042/KmiMTtKuh2HsEeic.jpeg",
+        "sourceUrl": "https://www.news.cn/fortune/20261229/3de3f43e11664e658c6b130e7129e042/c.html",
+        "sourceLocator": "原文开头、新华社北京电之前的唯一配图",
+        "caption": "新华社权威快报图解：四项贷款贴息政策延续实施至2027年底。",
+        "alt": "新华社权威快报图解：四项贷款贴息政策延续实施至2027年底。",
+        "credit": "新华社权威快报（原图署名）",
+        "width": 620,
+        "height": 1021,
+        "captionReviewed": true,
+        "aspect": "portrait",
+        "rightsLabel": "来源配图",
+        "rightsUrl": "https://www.news.cn/fortune/20261229/3de3f43e11664e658c6b130e7129e042/c.html",
+        "rightsLocator": "原文开头、新华社北京电之前的唯一配图",
+        "editorialValue": {
+          "relevance": 2,
+          "quality": 1,
+          "information": 1,
+          "placement": "small",
+          "reason": "新华社权威快报图解：四项贷款贴息政策延续实施至2027年底。"
+        }
+      }
+    },
+    {
+      "addedAt": "2026-12-29T21:00+08:00",
+      "authority": {
+        "keyword": "国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问",
+        "label": "新华网 · 新华网财经",
+        "url": "https://www.news.cn/fortune/20261229/beafd3fe84cf4267b09b79a26c82242e/c.html"
+      },
+      "eventId": "ee6b2bc45f72626c",
+      "exact_time": true,
+      "financeSourceDigest": "a31f198e52244a202cda809395e9000f8b5853d87e9d73adc5badda26876cd62",
+      "id": "ee6b2bc45f72626c",
+      "importance": 5,
+      "issueDate": "2026-12-29",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-29T18:29:42+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.75,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "国资委明确央企常态化稳市安排，将强化回购增持考核激励",
+          "label": "新华网 · 新华网财经",
+          "publishedAt": "2026-12-29T18:29:42+08:00",
+          "url": "https://www.news.cn/fortune/20261229/beafd3fe84cf4267b09b79a26c82242e/c.html"
+        }
+      ],
+      "summary": "国务院国资委有关负责同志12月29日表示，将指导中央企业提前筹划回购增持预案，用好股票回购增持贷款。对稳市工作取得积极成效的，将在中央企业负责人经营业绩考核中给予加分奖励。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "国资委明确央企常态化稳市安排，将强化回购增持考核激励",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-29",
+        "sourcePublished": "2026-12-29T18:29:42+08:00",
+        "reason": "国资委明确五方面常态化安排，历史回购数据不作新增。",
+        "score": 95
+      }
+    },
+    {
       "addedAt": "2026-12-29T15:00+08:00",
       "authority": {
         "keyword": "2025年全国数字经济核心产业增加值占GDP比重为11.0%",
@@ -13,6 +257,19 @@
       "financeSourceDigest": "111ce86ea67cb9d5b4595c85cb66d97fe31e2168f478e93cb60f008fa2d27609",
       "id": "7056e65488836b6b",
       "importance": 5,
+      "intradayReview": {
+        "eventDate": "2026-12-29",
+        "factors": {
+          "change": 3,
+          "evidence": 5,
+          "reach": 4,
+          "relevance": 5
+        },
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "role": "intraday",
+        "score": 83,
+        "sourcePublished": "2026-12-29T15:00:00+08:00"
+      },
       "issueDate": "2026-12-29",
       "newsJudgment": {
         "impact": 2,
@@ -41,20 +298,7 @@
       "title": "2025年全国数字经济核心产业增加值占GDP比重为11.0%",
       "topic": "财经",
       "updateKind": "breaking",
-      "useEditionReader": true,
-      "intradayReview": {
-        "role": "intraday",
-        "factors": {
-          "reach": 4,
-          "change": 3,
-          "relevance": 5,
-          "evidence": 5
-        },
-        "eventDate": "2026-12-29",
-        "sourcePublished": "2026-12-29T15:00:00+08:00",
-        "reason": "按编审确认的影响、新进展和来源排序。",
-        "score": 83
-      }
+      "useEditionReader": true
     },
     {
       "addedAt": "2026-12-29T15:00+08:00",
@@ -68,6 +312,19 @@
       "financeSourceDigest": "0b97712009741bac4d0c9b35423638855352b1f381eb689609fce1af8315a618",
       "id": "deda1f12af246222",
       "importance": 5,
+      "intradayReview": {
+        "eventDate": "2026-12-29",
+        "factors": {
+          "change": 3,
+          "evidence": 5,
+          "reach": 4,
+          "relevance": 4
+        },
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "role": "intraday",
+        "score": 79,
+        "sourcePublished": "2026-12-29T15:00:00+08:00"
+      },
       "issueDate": "2026-12-29",
       "newsJudgment": {
         "impact": 2,
@@ -96,20 +353,7 @@
       "title": "2025年全国农业及相关产业增加值占GDP比重为14.98%",
       "topic": "财经",
       "updateKind": "breaking",
-      "useEditionReader": true,
-      "intradayReview": {
-        "role": "intraday",
-        "factors": {
-          "reach": 4,
-          "change": 3,
-          "relevance": 4,
-          "evidence": 5
-        },
-        "eventDate": "2026-12-29",
-        "sourcePublished": "2026-12-29T15:00:00+08:00",
-        "reason": "按编审确认的影响、新进展和来源排序。",
-        "score": 79
-      }
+      "useEditionReader": true
     },
     {
       "addedAt": "2026-12-29T15:00+08:00",
@@ -123,6 +367,19 @@
       "financeSourceDigest": "d7280c0f7f9230fcdc5c35b8136e885e9a6049895df0b675dd80c32b4691c4ea",
       "id": "fde79f1897c5e2fd",
       "importance": 5,
+      "intradayReview": {
+        "eventDate": "2026-12-29",
+        "factors": {
+          "change": 3,
+          "evidence": 5,
+          "reach": 4,
+          "relevance": 4
+        },
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "role": "intraday",
+        "score": 79,
+        "sourcePublished": "2026-12-29T15:00:00+08:00"
+      },
       "issueDate": "2026-12-29",
       "newsJudgment": {
         "impact": 2,
@@ -151,20 +408,7 @@
       "title": "2025年全国旅游及相关产业增加值占GDP比重为4.48%",
       "topic": "财经",
       "updateKind": "breaking",
-      "useEditionReader": true,
-      "intradayReview": {
-        "role": "intraday",
-        "factors": {
-          "reach": 4,
-          "change": 3,
-          "relevance": 4,
-          "evidence": 5
-        },
-        "eventDate": "2026-12-29",
-        "sourcePublished": "2026-12-29T15:00:00+08:00",
-        "reason": "按编审确认的影响、新进展和来源排序。",
-        "score": 79
-      }
+      "useEditionReader": true
     },
     {
       "addedAt": "2026-12-29T15:00+08:00",
@@ -178,6 +422,19 @@
       "financeSourceDigest": "d3c8afbc75a862b1e69ab0cbe23892f76a02fe267e2d5d1b9de1c9fcd988fb26",
       "id": "b1a8a06f2e6cd907",
       "importance": 5,
+      "intradayReview": {
+        "eventDate": "2026-12-29",
+        "factors": {
+          "change": 3,
+          "evidence": 5,
+          "reach": 4,
+          "relevance": 4
+        },
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "role": "intraday",
+        "score": 79,
+        "sourcePublished": "2026-12-29T15:00:00+08:00"
+      },
       "issueDate": "2026-12-29",
       "newsJudgment": {
         "impact": 2,
@@ -206,20 +463,7 @@
       "title": "2025年全国文化及相关产业增加值占GDP比重为4.75%",
       "topic": "财经",
       "updateKind": "breaking",
-      "useEditionReader": true,
-      "intradayReview": {
-        "role": "intraday",
-        "factors": {
-          "reach": 4,
-          "change": 3,
-          "relevance": 4,
-          "evidence": 5
-        },
-        "eventDate": "2026-12-29",
-        "sourcePublished": "2026-12-29T15:00:00+08:00",
-        "reason": "按编审确认的影响、新进展和来源排序。",
-        "score": 79
-      }
+      "useEditionReader": true
     }
   ],
   "financeGaps": [
@@ -232,7 +476,7 @@
     "xinhua-finance",
     "xinhua-fortune"
   ],
-  "financeThrough": "2026-12-29T15:00:00+08:00",
+  "financeThrough": "2026-12-29T21:00:00+08:00",
   "sourceAdditions": {},
-  "updatedAt": "2026-12-29T15:00+08:00"
+  "updatedAt": "2026-12-29T21:00+08:00"
 }
