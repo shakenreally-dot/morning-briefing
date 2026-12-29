@@ -603,6 +603,22 @@ def protect_readers(snapshot,output,fetch):
     return describe(proposed,old)
 
 
+def review_window(snapshot,now,*,prepared=False):
+    """Display the existing staged deadline only. No clock or vote is saved here."""
+    diag = snapshot['diagnostics']
+    observed = [moment(diag[key]['observedAt']) for key in ('hot','timeline') if diag[key].get('observedAt')]
+    if not observed:
+        return None
+    checked = moment(snapshot['manifest']['checkedAt']).astimezone(BEIJING)
+    # A new group, approval or preview never restarts the earliest clock.
+    deadline = min(min(checked,*observed)+WINDOW,
+                   checked.replace(hour=23,minute=59,second=59,microsecond=0))
+    return dict(applyBy=deadline.astimezone(BEIJING).isoformat(),
+                secondsLeft=max(0,int((deadline-now).total_seconds())),
+                note=('已有预览，核对本批独立核稿和最终差异后及时应用，超时留交接。' if prepared else
+                      '立即核对独立核稿接单和在途，按组送审原页。review 只列待核版本，不代表通过。'))
+
+
 def publish(snapshot, output, now, *, apply):
     manifest, details = snapshot['manifest'], snapshot['details']
     old = read_json(output/'manifest.json', {})
@@ -1027,7 +1043,8 @@ def run(args,parser):
         check_private_handoff(HTTP_STATE.parent)
     receipt = publish(snapshot, OUT, datetime.now(timezone.utc), apply=args.apply)
     if args.listings_only:
-        receipt.update(listingsOnly=True,detailCount=len(snapshot['requests']),next='selected_stage.py --plan')
+        receipt.update(listingsOnly=True,detailCount=len(snapshot['requests']),next='selected_stage.py --plan',
+                       reviewWindow=review_window(snapshot,datetime.now(timezone.utc)))
     receipt['aihotGuide'] = AIHOT_GUIDE
     print(json.dumps(receipt,ensure_ascii=False))
     if not args.from_preview:

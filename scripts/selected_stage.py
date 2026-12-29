@@ -13,7 +13,7 @@ from morning_store import private_json
 from selected_recovery import read_pages
 from selected_sync import (AIHOT, LISTINGS, OUT, PREVIEW, WINDOW, Fetch, activate_holds, atomic_json,
                            detail_blocked, digest, identity, moment, protect_readers, publish, read_json,
-                           reader, reader_content, require_finished_pages, selection_session, stamp,
+                           reader, reader_content, require_finished_pages, review_window, selection_session, stamp,
                            store_preview, valid_packet, page_key, page_limits, read_page_progress)
 from workbench_features import BEIJING, atomic_bytes
 
@@ -216,6 +216,7 @@ def run(args,parser):
             progress['previewDigest'] = digest(candidate)
             save_progress(progress)
             store_preview(PREVIEW,candidate)
+            receipt['reviewWindow'] = review_window(snapshot,clock(),prepared=True)
             print(json.dumps(receipt,ensure_ascii=False))
             return
         remaining = eligible(cards,progress,fetch)
@@ -229,6 +230,7 @@ def run(args,parser):
         print(json.dumps(dict(checkedAt=snapshot['manifest']['checkedAt'],method='GET',requestBody=None,
                          remaining={uid:remaining[uid] for uid in priority} | remaining,
                          conflicts=conflicts,priority=priority,articleTimes=times,
+                         reviewWindow=review_window(snapshot,clock(),prepared=PREVIEW.exists()),
                          results={k:r['status'] for k,r in progress['attempts'].items()},
                          review={k:r['packet']['readerSourceVersion'] for k,r in progress['attempts'].items()
                                  if r['status']=='review'}),ensure_ascii=False))
