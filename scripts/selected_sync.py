@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+import fcntl
+import os
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from http.client import IncompleteRead
@@ -672,6 +675,47 @@ def get_page(request, *, timeout):
     return open_news(request, timeout=timeout)
 
 
+@contextmanager
+def selection_session(parser):
+    """Lock the stable private directory, never a file replaced by atomic_json."""
+    folder = HTTP_STATE.parent
+    if folder.resolve()!=folder:
+        raise ValueError('精选工作目录不能使用链接')
+    folder.mkdir(parents=True,mode=0o700,exist_ok=True)
+    fd = os.open(folder,os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        try:
+            fcntl.flock(fd,fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.error('已有精选任务在处理同一批材料，先核对交接')
+        yield
+    finally:
+        os.close(fd)
+
+
+@contextmanager
+def observing(now,kind):
+    # The transient lock cannot tell a later process about a killed request.
+    # Release the durable claim only after the response state and preview are saved.
+    from morning_store import claim_private, private_json
+    path = HTTP_STATE.with_name('selected-observation.json')
+    claim_private(path,started=now.isoformat(),kind=kind)
+    claim = private_json(path)
+    if claim.get('status')!='in_progress' or claim.get('kind')!=kind:
+        raise ValueError('精选取件认领回读不符')
+    yield
+    if private_json(path)!=claim:
+        raise ValueError('精选取件认领已变，先核实交接')
+    path.unlink()
+
+
+def store_preview(path,snapshot):
+    from morning_store import private_json
+    atomic_json(path,snapshot,mode=0o600,compact=True)
+    if digest(private_json(path))!=digest(snapshot):
+        raise ValueError('精选预览回读不符，保留在途状态')
+
+
 def require_finished_pages(progress):
     attempts = progress.get('attempts') if isinstance(progress,dict) else None
     if not isinstance(attempts,dict) or any(
@@ -684,7 +728,7 @@ def check_private_handoff(folder):
     # Both detail commands share the same AIHOT access state. An interrupted
     # request can leave an older, apparently clear HTTP state on disk.
     from morning_store import private_json
-    for name in ('selected-pages','selected-recovery','selected-listings'):
+    for name in ('selected-observation','selected-pages','selected-recovery','selected-listings'):
         path = folder/(name+'.json')
         if path.exists() or path.is_symlink():
             data = private_json(path)
@@ -803,6 +847,11 @@ def main():
             check_new_batch(args.listings_only)
         except ValueError as exc:
             parser.error(str(exc))
+    with selection_session(parser):
+        run(args,parser)
+
+
+def run(args,parser):
     activate_holds()
     now = datetime.now(timezone.utc)
     if args.from_preview:
@@ -833,18 +882,26 @@ def main():
                 claim_private(LISTINGS,started=now.isoformat())
             except FileExistsError:
                 parser.error('已有榜页取件记录，先核实原批状态')
-        try:
-            if args.listings_only:
-                fetch.single_request = True
-                fetch.cache.retry_delays = ()
-            snapshot = collect(fetch, now, OUT, first_page=args.first_page, listings_only=args.listings_only)
-        finally:
-            fetch.save_verified()
-        if args.listings_only:
-            atomic_json(LISTINGS,dict(snapshot=snapshot,checksum=digest(snapshot)),mode=0o600,compact=True)
+            fetch.single_request = True
+            fetch.cache.retry_delays = ()
+            try:
+                snapshot = collect(fetch,now,OUT,listings_only=True)
+            finally:
+                fetch.save_verified()
+            store_preview(LISTINGS,dict(snapshot=snapshot,checksum=digest(snapshot)))
         else:
-            snapshot = protect_readers(snapshot,OUT,fetch)
-            atomic_json(PREVIEW,snapshot,mode=0o600,compact=True)
+            if LISTINGS.exists() or LISTINGS.is_symlink():
+                parser.error('已存在分步取件材料，先核实进度')
+            fetch.check()
+            with observing(now,'collect'):
+                try:
+                    snapshot = collect(fetch,now,OUT,first_page=args.first_page)
+                finally:
+                    fetch.save_verified()
+                snapshot = protect_readers(snapshot,OUT,fetch)
+                store_preview(PREVIEW,snapshot)
+    if args.apply:
+        check_private_handoff(HTTP_STATE.parent)
     receipt = publish(snapshot, OUT, datetime.now(timezone.utc), apply=args.apply)
     if args.listings_only:
         receipt.update(listingsOnly=True,detailCount=len(snapshot['requests']),next='selected_stage.py --plan')

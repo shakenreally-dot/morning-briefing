@@ -13,7 +13,8 @@ from morning_store import private_json
 from selected_recovery import read_pages
 from selected_sync import (AIHOT, LISTINGS, OUT, PREVIEW, WINDOW, Fetch, activate_holds, atomic_json,
                            detail_blocked, digest, identity, moment, protect_readers, publish, read_json,
-                           reader, reader_content, require_finished_pages, stamp, valid_packet)
+                           reader, reader_content, require_finished_pages, selection_session, stamp,
+                           store_preview, valid_packet)
 from workbench_features import BEIJING, atomic_bytes
 
 PROGRESS = LISTINGS.with_name('selected-pages.json')
@@ -174,6 +175,11 @@ def main():
     cmd.add_argument('--ids',nargs='+',help='仅填写本批逐址明确获准的完整编号')
     cmd.add_argument('--approved',type=Path,help='本批独立核稿通过的 ID 到 readerSourceVersion 的映射')
     args = parser.parse_args()
+    with selection_session(parser):
+        run(args,parser)
+
+
+def run(args,parser):
     activate_holds()
     def clock():
         return datetime.now(timezone.utc)
@@ -207,7 +213,7 @@ def main():
             receipt = publish(candidate,OUT,clock(),apply=False)
             progress['previewDigest'] = digest(candidate)
             save_progress(progress)
-            atomic_json(PREVIEW,candidate,mode=0o600,compact=True)
+            store_preview(PREVIEW,candidate)
             print(json.dumps(receipt,ensure_ascii=False))
             return
         print(json.dumps(dict(checkedAt=snapshot['manifest']['checkedAt'],method='GET',requestBody=None,
