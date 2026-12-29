@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-29",
+  "events": [
+    {
+      "addedAt": "2026-12-29T15:00+08:00",
+      "authority": {
+        "keyword": "2025年全国数字经济核心产业增加值占GDP比重为11.0%",
+        "label": "国家统计局 · 数据发布",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966197.html"
+      },
+      "eventId": "7056e65488836b6b",
+      "exact_time": true,
+      "financeSourceDigest": "111ce86ea67cb9d5b4595c85cb66d97fe31e2168f478e93cb60f008fa2d27609",
+      "id": "7056e65488836b6b",
+      "importance": 5,
+      "issueDate": "2026-12-29",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-29T15:00:00+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 4.15,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "2025年全国数字经济核心产业增加值占GDP比重为11.0%",
+          "label": "国家统计局 · 数据发布",
+          "publishedAt": "2026-12-29T15:00:00+08:00",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966197.html"
+        }
+      ],
+      "summary": "经核算，2025年全国数字经济核心产业增加值为153423亿元，占国内生产总值（GDP）的比重为11.0%。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "2025年全国数字经济核心产业增加值占GDP比重为11.0%",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-29",
+        "sourcePublished": "2026-12-29T15:00:00+08:00",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "score": 83
+      }
+    },
+    {
+      "addedAt": "2026-12-29T15:00+08:00",
+      "authority": {
+        "keyword": "2025年全国农业及相关产业增加值占GDP比重为14.98%",
+        "label": "国家统计局 · 数据发布",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966200.html"
+      },
+      "eventId": "deda1f12af246222",
+      "exact_time": true,
+      "financeSourceDigest": "0b97712009741bac4d0c9b35423638855352b1f381eb689609fce1af8315a618",
+      "id": "deda1f12af246222",
+      "importance": 5,
+      "issueDate": "2026-12-29",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-29T15:00:00+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 3.95,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "2025年全国农业及相关产业增加值占GDP比重为14.98%",
+          "label": "国家统计局 · 数据发布",
+          "publishedAt": "2026-12-29T15:00:00+08:00",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966200.html"
+        }
+      ],
+      "summary": "经核算，2025年全国农业及相关产业增加值为209870亿元，占国内生产总值（GDP）的比重为14.98%。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "2025年全国农业及相关产业增加值占GDP比重为14.98%",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-29",
+        "sourcePublished": "2026-12-29T15:00:00+08:00",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "score": 79
+      }
+    },
+    {
+      "addedAt": "2026-12-29T15:00+08:00",
+      "authority": {
+        "keyword": "2025年全国旅游及相关产业增加值占GDP比重为4.48%",
+        "label": "国家统计局 · 数据发布",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966199.html"
+      },
+      "eventId": "fde79f1897c5e2fd",
+      "exact_time": true,
+      "financeSourceDigest": "d7280c0f7f9230fcdc5c35b8136e885e9a6049895df0b675dd80c32b4691c4ea",
+      "id": "fde79f1897c5e2fd",
+      "importance": 5,
+      "issueDate": "2026-12-29",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-29T15:00:00+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 3.95,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "2025年全国旅游及相关产业增加值占GDP比重为4.48%",
+          "label": "国家统计局 · 数据发布",
+          "publishedAt": "2026-12-29T15:00:00+08:00",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966199.html"
+        }
+      ],
+      "summary": "经核算，2025年全国旅游及相关产业增加值为62714亿元，占国内生产总值（GDP）的比重为4.48%，比上年提高0.13个百分点。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "2025年全国旅游及相关产业增加值占GDP比重为4.48%",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-29",
+        "sourcePublished": "2026-12-29T15:00:00+08:00",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "score": 79
+      }
+    },
+    {
+      "addedAt": "2026-12-29T15:00+08:00",
+      "authority": {
+        "keyword": "2025年全国文化及相关产业增加值占GDP比重为4.75%",
+        "label": "国家统计局 · 数据发布",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966198.html"
+      },
+      "eventId": "b1a8a06f2e6cd907",
+      "exact_time": true,
+      "financeSourceDigest": "d3c8afbc75a862b1e69ab0cbe23892f76a02fe267e2d5d1b9de1c9fcd988fb26",
+      "id": "b1a8a06f2e6cd907",
+      "importance": 5,
+      "issueDate": "2026-12-29",
+      "newsJudgment": {
+        "impact": 2,
+        "kind": "news",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "required": false
+      },
+      "priority": 0,
+      "published": "2026-12-29T15:00:00+08:00",
+      "region": "国内",
+      "relatedEvents": [],
+      "role": "报道",
+      "score": 3.95,
+      "section": "A2",
+      "sources": [
+        {
+          "angle": "2025年全国文化及相关产业增加值占GDP比重为4.75%",
+          "label": "国家统计局 · 数据发布",
+          "publishedAt": "2026-12-29T15:00:00+08:00",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261229_1966198.html"
+        }
+      ],
+      "summary": "经核算，2025年全国文化及相关产业增加值为66494亿元，占国内生产总值（GDP）的比重为4.75%，比上年提高0.14个百分点。",
+      "summaryEdited": true,
+      "timeline": [],
+      "title": "2025年全国文化及相关产业增加值占GDP比重为4.75%",
+      "topic": "财经",
+      "updateKind": "breaking",
+      "useEditionReader": true,
+      "intradayReview": {
+        "role": "intraday",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-29",
+        "sourcePublished": "2026-12-29T15:00:00+08:00",
+        "reason": "按编审确认的影响、新进展和来源排序。",
+        "score": 79
+      }
+    }
+  ],
+  "financeGaps": [
+    "cnbc-markets",
+    "csrc",
+    "ft-markets",
+    "pbc",
+    "sina-finance",
+    "wsj-markets",
+    "xinhua-finance",
+    "xinhua-fortune"
+  ],
+  "financeThrough": "2026-12-29T15:00:00+08:00",
+  "sourceAdditions": {},
+  "updatedAt": "2026-12-29T15:00+08:00"
+}
