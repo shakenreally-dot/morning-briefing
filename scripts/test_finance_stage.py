@@ -143,6 +143,52 @@ class FinanceHandoff(TestCase):
             review_pages(self.export,selection)
         self.assertEqual(self.read.call_count,3)
 
+    def test_failure_stages_use_observed_http_status_without_private_messages_or_retries(self):
+        import source_articles
+        ids = self.discover()
+        self.raw.side_effect=source_articles.extract
+        with patch.object(source_articles,'open_news') as opener:
+            response=opener.return_value.__enter__.return_value
+            response.status = 200
+            response.headers = {'X-Private-Test':'private header'}
+            self.read.side_effect=self.lowlevel
+            cases = [(0,b'<body>private body</body>','publication_time'),
+                     (1,b'<div class="header-time">2026 12/26 15:00:00</div><body></body>','body'),
+                     (2,b'<div class="header-time">2026 12/26 15:00:00</div><body>'
+                        b'<div id="detailContent"><table><tr><td>example</td></tr></table></div></body>','table')]
+            with patch.object(source_articles,'table_block',side_effect=ValueError('private error')):
+                for i,raw,phase in cases:
+                    response.read.return_value=raw
+                    self.scan(followup=[ids[i]])
+                    fail=json.loads(self.scan(followup='plan'))['failures'][ids[i]]
+                    self.assertEqual(fail,dict(stage=phase,httpStatus=200))
+            response.read.side_effect=IncompleteRead(b'private partial',42)
+            self.scan(followup=ids[5:6])
+            response.read.side_effect=None
+        self.read.side_effect=self.fetch
+        self.scan(followup=[ids[3],ids[4],ids[6]])
+        failures=json.loads(self.scan(followup='plan'))['failures']
+        self.assertEqual(failures[ids[5]],dict(stage='response',httpStatus=200))
+        self.assertEqual(failures[ids[3]],dict(stage='request',httpStatus=403))
+        self.assertEqual(failures[ids[4]],dict(stage='request'))
+        self.assertEqual(failures[ids[6]],dict(stage='body'))
+        self.assertEqual(len(failures),7)
+        self.assertNotIn('private',self.originals.read_text())
+        self.assertFalse(self.export.with_suffix('.pages').exists())
+        self.assertEqual(self.read.call_count,8)
+
+    def test_nested_trace_restores_caller_even_after_interruption(self):
+        from source_articles import article_stage, trace_article
+        with trace_article() as outer:
+            article_stage('response',200)
+            with self.assertRaises(KeyboardInterrupt), trace_article() as inner:
+                article_stage('table')
+                raise KeyboardInterrupt
+            article_stage('body')
+        article_stage('metadata')
+        self.assertEqual(inner,dict(stage='table'))
+        self.assertEqual(outer,dict(stage='body',httpStatus=200))
+
     def test_storage_prohibition_and_failed_parse_never_archive_pages(self):
         from finance_pages import review_pages
         from email.message import Message

@@ -25,7 +25,7 @@ from newsroom_handoff import activate_holds, holds_for, intraday_holds, paused, 
 from morning_store import access_limits, collecting, morning_work, require_fresh_morning
 from newsroom_network import add_link_holds, add_process_holds, checked_holds, check_destination, held_source
 from review_media import private_text, review_copy
-from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, cached, extract,
+from source_articles import (GOOGLE_PUBLICATIONS, PublisherEvidenceError, article_stage, cached, extract,
                              source_author, archive_load)
 from workbench_features import (AihotCache, DATA, ROOT, BEIJING, atomic_json, read_json,
                                 moment, plain, url_key, hyperlink, maps)
@@ -146,6 +146,7 @@ def google_publication_time(nodes, row):
 
 def publisher_row(row, raw):
     # The listing, handoff file and AIHOT are discovery only. Never inherit their clock.
+    article_stage('metadata')
     strict = row.pop('_publisherOnly', False)
     if strict:
         row.update(exact_time=False)
@@ -157,6 +158,7 @@ def publisher_row(row, raw):
     text = lambda cls: next((plain(n.text()) for n in nodes if cls in (n.attrs.get('class') or '').split()
                              and plain(n.text())), '')
     byline = source_author(raw) or attrs.get('author')
+    article_stage('publication_time')
     if host == 'www.news.cn':
         if byline and byline.isdigit():
             byline = ''
@@ -182,9 +184,12 @@ def publisher_row(row, raw):
         row.update(published=at.astimezone(BEIJING).isoformat(), exact_time=True)
     if strict and not row.get('exact_time'):
         raise ValueError('原媒体页面未能核实首次公开时刻')
-    return dict(row, byline=byline or '', preview=hyperlink(attrs.get('og:image')),
-                credit=text('wp-block-post-featured-image__caption').removeprefix('Image Credits:'),
-                sourcePage=url, blocks=extract(raw,url))
+    article_stage('body')
+    doc = dict(row, byline=byline or '', preview=hyperlink(attrs.get('og:image')),
+               credit=text('wp-block-post-featured-image__caption').removeprefix('Image Credits:'),
+               sourcePage=url, blocks=extract(raw,url))
+    article_stage('evidence')
+    return doc
 
 
 def aihot_rows(cache, day, cutoff, *, catalog=None):

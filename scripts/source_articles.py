@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from contextvars import ContextVar
 from copy import deepcopy
 import gzip
 import hashlib
@@ -38,11 +40,34 @@ def fetch(url):
     return public_get(lambda: _fetch_once(url))
 
 
+_article_trace = ContextVar('article_trace',default=None)
+
+
+@contextmanager
+def trace_article():
+    """Only the active private reader sees the last parser step and numeric HTTP status."""
+    state = dict(stage='request')
+    token = _article_trace.set(state)
+    try:
+        yield state
+    finally:
+        _article_trace.reset(token)
+
+
+def article_stage(stage,status=None):
+    state = _article_trace.get()
+    if state is not None:
+        state['stage'] = stage
+        if type(status) is int and 100<=status<=599:
+            state['httpStatus'] = status
+
+
 def _fetch_once(url, *, retain=None):
     request = Request(url, headers={'User-Agent': 'MorningBriefing/1.0 (public article reader)',
                                     'Accept': 'text/html,application/json,application/xml;q=0.9,*/*;q=0.7'})
     request.add_header('Accept-Encoding', 'gzip')
     with open_news(request, timeout=15) as response:
+        article_stage('response',getattr(response,'status',None))
         stream = gzip.GzipFile(fileobj=response) if response.headers.get('Content-Encoding') == 'gzip' else response
         raw = stream.read(16_000_001)
         if len(raw) > 16_000_000:
@@ -206,6 +231,7 @@ def blocks_for(node, url):
             yield block
         return
     if tag == 'table':
+        article_stage('table')
         b = table_block(node,url)
         rows = [row for section in node.elements() for row in
                 ([section] if section.tag=='tr' else section.elements()) if row.tag=='tr']
@@ -214,6 +240,7 @@ def blocks_for(node, url):
             for cell,formatted_cell in zip(cells,formatted['cells']):
                 pictures = {id(n):img['photo'] for n in cell.walk() if n.tag=='img' for img in blocks_for(n,url)}
                 formatted_cell['inline'] = inline_of(cell,url,pictures)
+        article_stage('body')
         if b['rows'] or b['headers']:
             yield b
         return

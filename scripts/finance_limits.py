@@ -152,6 +152,9 @@ class FinanceReads(ArticleReads):
         super().refusal(url,error)
         if not isinstance(error,HTTPError):
             return
+        # A refused GET can fail before the low-level reader receives a body.
+        from source_articles import article_stage
+        article_stage('request',error.code)
         wait = (error.headers or {}).get('Retry-After')
         if error.code not in self.STOP | {402} and not wait:
             return

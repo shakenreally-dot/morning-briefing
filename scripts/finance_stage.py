@@ -139,6 +139,7 @@ class Inventory:
             if progress.get('base')!=digest(batch) or not attempts.keys()<=batch['links'].keys():
                 raise ValueError('正文进度与列表不匹配')
             from finance_pages import check_folder, preserve
+            from source_articles import trace_article
             check_folder(self.export,attempts)
             required = set(batch.get('limitIds',[])) | set(progress.get('limitIds',[]))
             def confirm_limits():
@@ -189,6 +190,7 @@ class Inventory:
                 print(json.dumps(dict(asOf=self.meta['asOf'],method='GET',requestBody=None,
                                       queue=queue,next=next_step,remainingCount=len(available),inProgress=unfinished,
                                       pages={k:r['page']['status'] for k,r in attempts.items() if 'page' in r},
+                                      failures={k:r['failure'] for k,r in attempts.items() if 'failure' in r},
                                       remaining=available,results={k:r['status'] for k,r in attempts.items()}),
                                  ensure_ascii=False))
                 return
@@ -234,7 +236,7 @@ class Inventory:
                     seal(self.progress,progress)
                     started = True
                 pages = []
-                with exact_sources([row['url']],follow_redirects=False):
+                with exact_sources([row['url']],follow_redirects=False), trace_article() as trace:
                     check_destination(row['url'])
                     item = read(row.copy(),fetcher=lambda url:access.fetch_once(url,before=start,retain=pages.append))
                 if uid not in attempts:
@@ -248,6 +250,7 @@ class Inventory:
                 record = attempts[uid]
                 if item.get('_missingOriginal'):
                     record['status'] = item['_missingOriginal']
+                    record['failure'] = trace
                 else:
                     record.update(status='verified',item=item)
                     record['page'] = preserve(self.export,uid,pages)
