@@ -33,6 +33,77 @@ class EditorialFigureTest(unittest.TestCase):
         return article('<p>正文</p>').replace(b'</h1>', b'</h1>' + header.encode()).replace(
             b'</article>', tail.encode() + b'</article>')
 
+    @staticmethod
+    def counted_tail(story=True):
+        header = '<a href="/story/demo-event">查看完整事件</a>' if story else ''
+        panel = ('<div><a class="chip" href="/topics/demo">话题</a></div>'
+                 '<section class="mt-10 border-t border-line pt-5">'
+                 '<div class="mb-2 flex items-center justify-between">'
+                 '<h2 class="text-ui-body-sm font-semibold text-ink">相关报道'
+                 '<span class="num font-normal text-ink-4"> · 1</span></h2>' + header + '</div>'
+                 '<ul class="divide-y divide-line-soft">'
+                 '<li><a class="group flex" href="/items/demo-item">'
+                 '<span class="min-w-0 flex-1">虚构标题</span>'
+                 '<span class="shrink-0 text-ui-caption text-ink-4">虚构媒体 · 2026-01-01</span>'
+                 '</a></li></ul></section>')
+        return article('<p>正文</p>').replace(
+            b'</h1>', '</h1><div><button>另外 1 家也报道了</button></div>'.encode()
+        ).replace(b'</article>', panel.encode()+b'</article>')
+
+    def test_numbered_related_reports_follow_topics_without_counting_the_story_link(self):
+        raw = self.counted_tail()
+        detail = published_detail(raw)
+        page = sync.reader(raw, 'items', 'i')['aihotPage']
+        self.assertEqual([s['kind'] for s in page['sections']], ['related-reports', 'body', 'topics', 'related-reports'])
+        self.assertEqual(page['sections'][0]['heading'], '另外 1 家也报道了')
+        panel = page['sections'][-1]
+        self.assertEqual(panel['heading'], '相关报道 · 1')
+        story, item = panel['links']
+        self.assertEqual(story, dict(text='查看完整事件', url='https://aihot.news/story/demo-event'))
+        self.assertEqual(item, dict(text='虚构标题', url='https://aihot.news/items/demo-item'))
+        self.assertEqual(detail['relatedReports'], [dict(title=item['text'], url=item['url'])])
+        self.assertFalse(page['publishedAt'])
+        listing, = panel['blocks']
+        self.assertEqual(listing['items'], ['虚构标题\n虚构媒体 · 2026-01-01'])
+        entry, = listing['entries']
+        link, = entry['blocks'][0]['inline']
+        self.assertEqual(link, dict(tag='a', url=item['url'], children=[
+            dict(text='虚构标题'), dict(tag='br'), dict(text='虚构媒体 · 2026-01-01')]))
+        self.assertNotIn('timelineAt', json.dumps(panel))
+        self.assertFalse(current_item_schema(dict(parserVersion=7)))
+
+    def test_report_list_without_a_counter_still_separates_the_story_link(self):
+        raw = self.counted_tail().replace('<span class="num font-normal text-ink-4"> · 1</span>'.encode(), b'')
+        detail = published_detail(raw)
+        self.assertEqual(detail['relatedReports'], [dict(title='虚构标题', url='https://aihot.news/items/demo-item')])
+        self.assertEqual(detail['aihotPage']['sections'][-1]['heading'], '相关报道')
+
+    def test_numbered_reports_keep_multiple_rows_without_faking_an_event_link(self):
+        raw = self.counted_tail(False).decode()
+        second = ('<li><a href="/items/demo-other"><span>第二篇</span>'
+                  '<span>乙报 · 2026-01-02</span></a></li>')
+        result = published_detail(raw.replace(' · 1', '·2').replace('</ul>', second+'</ul>').encode())
+        self.assertEqual([r['title'] for r in result['relatedReports']], ['虚构标题', '第二篇'])
+        tail = result['aihotPage']['sections'][-1]
+        self.assertFalse(tail.get('links'))
+        rows = tail['blocks'][0]['entries']
+        self.assertEqual([r['blocks'][0]['inline'][0]['url'] for r in rows],
+                         ['https://aihot.news/items/demo-item', 'https://aihot.news/items/demo-other'])
+
+    def test_incomplete_numbered_reports_cannot_silently_pass_as_complete(self):
+        raw = self.counted_tail().decode()
+        wrong = [raw.replace(' · 1', ' · 2'), raw.replace('/story/', 'https://example.org/story/'),
+                 raw.replace('/items/demo-item', 'https://example.org/items/some'),
+                 raw.replace('虚构媒体 · 2026-01-01', ''), raw.replace('虚构标题', ''),
+                 raw.replace('虚构标题', '<span hidden>隐藏文字</span>'),
+                 raw.replace('/items/demo-item', '/items/i'), raw.replace(' · 1', ' · ?'),
+                 raw.replace('/items/demo-item', '/items/demo-item?query=other'),
+                 raw.replace('<li>', '<li hidden>'), raw.replace('<ul ', '<ul aria-hidden="true" '),
+                 raw.replace(' · 1', ' · 2').replace('</ul>', raw[raw.index('<li>'):raw.index('</ul>')]+'</ul>')]
+        for i, candidate in enumerate(wrong):
+            with self.subTest(index=i), self.assertRaises(ValueError):
+                sync.reader(candidate.encode(), 'items', 'i')
+
     def test_inline_progress_is_independent_of_reports_and_later_events(self):
         for count in (1, 2):
             page = sync.reader(self.updates(count), 'items', 'i')['aihotPage']

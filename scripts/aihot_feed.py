@@ -104,7 +104,7 @@ def allowed_text(raw):
 
 ITEM_PATH = re.compile(r"/items/([A-Za-z0-9_-]{1,80})/?")
 AIHOT = "https://aihot.news"
-ITEM_DETAIL_VERSION = 7
+ITEM_DETAIL_VERSION = 8
 PROGRESS_HEADING = re.compile(r"([1-9]\d*)\s*条进展")
 GROUP_HEADING = re.compile(r"(?:另外\s*\d+\s*家也报道了|\d+\s*篇报道)")
 PUBLIC_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
@@ -613,6 +613,64 @@ def item_progress(section, canonical):
     return None
 
 
+def counted_reports(section, canonical, heading, count):
+    """Keep the event shortcut separate from the numbered item list at the end of an article."""
+    def children(node):
+        return [n for n in node.elements() if n.tag not in HIDDEN_TAGS and gallery_visible(n)]
+
+    def label_text(node):
+        # Do not copy hidden text or flatten another link into a title.
+        if any(n.tag == "a" or n.tag in HIDDEN_TAGS or not gallery_visible(n) for n in node.walk()):
+            raise ValueError("AIHOT 相关报道标签需复核")
+        return clean_detail_text(node.text())
+
+    header, *rest = children(section)
+    if len(rest) != 1 or rest[0].tag != "ul":
+        raise ValueError("AIHOT 相关报道列表不完整")
+    head = [header] if header.tag == "h2" else children(header)
+    if not head or head[0].tag != "h2" or len(head) > 2:
+        raise ValueError("AIHOT 相关报道标题不明确")
+    links = []
+    if len(head) == 2:
+        event = head[1]
+        url = detail_url(event.attrs.get("href"), canonical)
+        label = label_text(event)
+        if (event.tag != "a" or not label or not re.fullmatch(r"https://aihot\.news/story/[A-Za-z0-9_-]{1,80}/?", url)):
+            raise ValueError("AIHOT 相关报道事件入口不完整")
+        links.append(dict(text=label, url=url))
+
+    reports, entries, items = [], [], []
+    seen = set()
+    for row in children(rest[0]):
+        anchors = children(row)
+        if row.tag != "li" or len(anchors) != 1 or anchors[0].tag != "a":
+            raise ValueError("AIHOT 相关报道缺少唯一条目")
+        anchor = anchors[0]
+        url = detail_url(anchor.attrs.get("href"), canonical)
+        path = aihot_item_path(url)
+        parts = children(anchor)
+        if (not path or url.rstrip("/") != AIHOT + path or path in seen or path == aihot_item_path(canonical)
+                or len(parts) != 2 or any(n.tag != "span" for n in parts)):
+            raise ValueError("AIHOT 相关报道条目或来源不明确")
+        title, credit = [label_text(n) for n in parts]
+        if not title or not credit:
+            raise ValueError("AIHOT 相关报道标题或来源缺失")
+        seen.add(path)
+        reports.append(dict(title=title, url=url))
+        # The second span is a display label. It is not a publication timestamp.
+        text = title + "\n" + credit
+        items.append(text)
+        inline = [dict(tag="a", url=url, children=[dict(text=title), dict(tag="br"), dict(text=credit)])]
+        entries.append(dict(blocks=[dict(kind="paragraph", text=text, inline=inline)]))
+    if not reports or (count is not None and len(reports) != count):
+        raise ValueError("AIHOT 相关报道条数与原页不符")
+    # RelatedReportsSection uses links[0] for the event, not for the first report.
+    if links:
+        links.extend(dict(text=r["title"], url=r["url"]) for r in reports)
+    listing = dict(kind="list", ordered=False, items=items, entries=entries)
+    return dict(kind="related-reports", heading=heading, links=links, blocks=[listing]), reports
+
+
 def published_detail(raw: bytes) -> dict:
     """Read the AIHOT detail page's marked editor panels and visible publisher body."""
     document = raw.decode("utf-8")
@@ -725,6 +783,19 @@ def published_detail(raw: bytes) -> dict:
             continue
         heading = next((item.text().strip() for item in (first, *(first.elements() if first else ()))
                         if item and item.tag == "h2"), "")
+        numbered = re.match(r"相关报道\s*·", heading)
+        structured = (heading == "相关报道" and first.tag == "div"
+                      and any(n.tag == "a" for n in first.elements())
+                      and any(n.tag == "ul" for n in section.elements()))
+        if numbered or structured:
+            match = re.fullmatch(r"相关报道\s*·\s*([0-9]+)", heading)
+            if numbered and not match:
+                raise ValueError("AIHOT 相关报道计数不明确")
+            if gallery_visible(section):
+                panel, reports = counted_reports(section, canonical, heading, int(match[1]) if match else None)
+                page["sections"].append(panel)
+                result.setdefault("relatedReports", []).extend(reports)
+            continue
         if heading in {"所属事件", "相关报道", "更多报道", "其他报道", "相关事件"} or heading.startswith("事件后续 "):
             related = visible_links(section, canonical)
             if heading == "所属事件":
