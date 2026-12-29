@@ -239,7 +239,7 @@ def verify_market_research(directory: Path) -> None:
 
 def selection_files(desk: Path) -> set[Path]:
     """Verify the exact two types of AIHOT pages, independent of the publisher archive."""
-    from selected_sync import identity, digest, moment
+    from selected_sync import identity, digest, moment, valid_item_time
     folder = desk/'selected'
     path = folder/'manifest.json'
     if not path.is_file():
@@ -271,6 +271,9 @@ def selection_files(desk: Path) -> set[Path]:
                     raise PublicationError('热榜名次或热度与采集数量不符')
             elif not moment(card.get('timelineAt')) or not card.get('sourceName') or not card.get('category'):
                 raise PublicationError('时间轴缺少时间、来源或分类')
+            if 'itemTimelineAt' in card and (kind!='article' or
+                    not valid_item_time(card['itemTimelineAt'],moment(data['checkedAt']))):
+                raise PublicationError('单篇收录时间无效或晚于快照')
             detail = folder/section/(key+'.json')
             if not card['hasReaderFile']:
                 if detail.exists():

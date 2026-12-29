@@ -372,7 +372,7 @@ export function FeatureDetail({
   const publishedLabel = formatFlexibleTime(
     event.exactTime === false ? event.publishedAt?.slice(0, 10) : event.publishedAt,
   );
-  const timelineBasisText =
+  const timelineBasisText = event.selectedPage && article ? 'AIHOT 列表时间' :
     event.timeBasis === 'timeline' || event.timeBasis === 'discovered' ? '收录' : '发表';
   const mainPhoto = selectEditorialPhoto(event.media, 'detail');
   const reason = event.reason?.trim();
@@ -509,7 +509,10 @@ export function FeatureDetail({
                 {timelineBasisText} {timelineLabel}
               </time>
             )}
-            {publishedLabel && publishedLabel !== timelineLabel && (
+            {event.selectedPage && article && event.itemTimelineAt && (
+              <time dateTime={event.itemTimelineAt}>单篇收录 {formatFlexibleTime(event.itemTimelineAt)}</time>
+            )}
+            {publishedLabel && (publishedLabel !== timelineLabel || (event.selectedPage && article)) && (
               <time dateTime={event.publishedAt}>
                 {article ? '原文发表' : '首报'} {publishedLabel}
               </time>

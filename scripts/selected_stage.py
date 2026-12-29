@@ -216,8 +216,17 @@ def run(args,parser):
             store_preview(PREVIEW,candidate)
             print(json.dumps(receipt,ensure_ascii=False))
             return
+        remaining = eligible(cards,progress,fetch)
+        conflicts = snapshot['diagnostics']['readers']['conflicts']
+        priority = [uid for uid in remaining if uid in conflicts]
+        # Keep held and already attempted IDs out of the request list. A group
+        # anchor is useful to verify order, never to check a single item's time.
+        times = {uid:dict(anchorAt=c['timelineAt'],itemTimelineAt=c.get('itemTimelineAt'),
+                          publishedAt=c.get('publishedAt'))
+                 for uid,c in cards.items() if c['format']=='article'}
         print(json.dumps(dict(checkedAt=snapshot['manifest']['checkedAt'],method='GET',requestBody=None,
-                         remaining=eligible(cards,progress,fetch), conflicts=snapshot['diagnostics']['readers']['conflicts'],
+                         remaining={uid:remaining[uid] for uid in priority} | remaining,
+                         conflicts=conflicts,priority=priority,articleTimes=times,
                          results={k:r['status'] for k,r in progress['attempts'].items()},
                          review={k:r['packet']['readerSourceVersion'] for k,r in progress['attempts'].items()
                                  if r['status']=='review'}),ensure_ascii=False))

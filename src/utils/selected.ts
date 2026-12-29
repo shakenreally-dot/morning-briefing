@@ -25,6 +25,9 @@ export function validSelection(value: unknown): value is Manifest {
       card.format !== (story ? 'event' : 'article') || card.origin !== 'aihot' ||
       typeof card.title !== 'string' || !card.title.trim() || typeof card.hasReaderFile !== 'boolean' ||
       (card.hasReaderFile && !/^[a-f0-9]{64}$/.test(card.readerSourceVersion || ''))) return false;
+    if (card.itemTimelineAt !== undefined && (story || !validTimestamp(card.itemTimelineAt) ||
+        !/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(card.itemTimelineAt) ||
+        Date.parse(card.itemTimelineAt) > Date.parse(data.checkedAt))) return false;
     seen.add(card.id);
     const key = card.id.slice(prefix.length);
     return /^[a-zA-Z0-9_-]{1,80}$/.test(key) &&

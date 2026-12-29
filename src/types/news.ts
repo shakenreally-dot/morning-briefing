@@ -616,6 +616,8 @@ export interface WorkbenchFeatureEvent {
   intraday?: boolean;
   feedOrder?: number;
   timelineAt?: string;
+  // On AIHOT selected cards timelineAt is the group anchor. Only this field dates the item.
+  itemTimelineAt?: string;
   timeBasis?: 'timeline' | 'discovered' | 'published' | string;
   publishedAt?: string;
   exactTime?: boolean;

@@ -753,6 +753,13 @@ class ScheduledWork(TestCase):
         baseline = dict(original, hotCheckedAt=self.now.isoformat(), timelineVerifiedCount=1)
         path.write_text(json.dumps(baseline))
         self.assertEqual(selection_files(self.root),{path})
+        timed = dict(entry,itemTimelineAt=self.now.isoformat())
+        path.write_text(json.dumps(dict(baseline,events=[timed])))
+        self.assertEqual(selection_files(self.root),{path})
+        for invalid_time in (None,'bad','2026-12-22T01:00:00','2026-12-24T00:00:00Z'):
+            path.write_text(json.dumps(dict(baseline,events=[dict(entry,itemTimelineAt=invalid_time)])))
+            with self.subTest(itemTimelineAt=invalid_time), self.assertRaises(PublicationError):
+                selection_files(self.root)
         for invalid in ({'timelineVerifiedCount':True},{'timelineVerifiedCount':2},
                         {'timelineComplete':True,'timelineVerifiedCount':0},
                         {'timelineCheckedAt':'2026-12-24T00:00:00Z'},{'hotCheckedAt':'bad'}):

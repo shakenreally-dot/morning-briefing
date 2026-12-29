@@ -35,6 +35,24 @@ test('AIHOT source order, title links, pending details and mixed finance updates
     assert.match(html,/热榜同步于北京时间 2026-12-22 10:00/);
     assert.match(html,/精选时间轴 12\/22 10:00 同步/);
 
+    const cardAt = { ...article, timeBasis:'timeline', timelineAt:'2026-12-28T13:21:04.288Z',
+      publishedAt:'2026-12-28T14:19:09.000Z', itemTimelineAt:'2026-12-28T14:34:05.816Z' };
+    const above = { ...manifest.events[1], timeBasis:'timeline', timelineAt:'2026-12-28T13:38:00Z',
+      itemTimelineAt:'2026-12-28T13:38:00Z' };
+    const grouped = { ...manifest, checkedAt:'2026-12-29T01:31:00Z', events:[above,cardAt] };
+    assert.ok(validSelection(grouped));
+    const clocks = render(grouped);
+    assert.match(clocks,/21:38.*待补单篇.*单篇收录 21:38.*21:21.*列表.*模型，发布！.*原文发表 22:19 · 单篇收录 22:34/);
+    assert.doesNotMatch(clocks,/收录于北京时间 21:21|单篇收录 21:21/);
+    const prior = render({...grouped,events:[{...cardAt,itemTimelineAt:undefined}]});
+    assert.match(prior,/21:21.*列表.*原文发表 22:19/);
+    assert.doesNotMatch(prior,/单篇收录|收录于北京时间 21:21/);
+    const crossDay = render({...grouped,events:[{...cardAt,itemTimelineAt:'2026-12-28T16:34:00Z'}]});
+    assert.match(crossDay,/单篇收录 [^<]*29[^<]*00:34/);
+    for (const bad of ['not-a-date','2026-12-28','2026-12-28T14:34:00','2026-12-29T01:32:00Z',null]) {
+      assert.equal(validSelection({...grouped,events:[{...cardAt,itemTimelineAt:bad}]}),false);
+    }
+
     const newer = '2026-12-22T03:00:00Z';
     const hotOnly = {...manifest,checkedAt:newer,hotCheckedAt:newer,timelineCheckedAt:at,
       timelineComplete:false,timelineVerifiedCount:1};
