@@ -302,6 +302,41 @@ class Delivery(TestCase):
             d.package(self.root,'readers',self.day,changes)
         self.assertEqual(len(list((self.root/'logs/delivery').glob('*/receipt.json'))),1)
 
+    def test_escaped_preformatted_examples_survive_parsing_and_both_deliveries(self):
+        from html import escape
+        from selected_sync import reader
+        old = {d.MANIFEST:(self.root/d.MANIFEST).read_bytes()}
+        def raw(example):
+            return ('<script type="application/ld+json">{"@type":"NewsArticle","url":"https://aihot.news/items/xy"}'
+                    '</script><article><h1>报道</h1><section><h2>AI 导读</h2><pre><code>'+escape(example)+
+                    '</code></pre></section></article>').encode()
+        for example in ('<script setup>const n = 1;</script>', '<head>'):
+            packet = reader(raw(example),'items','xy')
+            block = packet['aihotPage']['sections'][0]['blocks'][0]
+            self.assertEqual(block,dict(kind='code',text=example))
+            path = self.publish_packet(packet)
+            for group in ('selected','readers'):
+                changes = self.changes(group,old if group=='readers' else None)
+                info = d.package(self.root,group,self.day,changes)
+                self.assertEqual((self.root/info['directory']/'upload'/path).read_bytes(),changes[path])
+            block.update(kind='paragraph')
+            self.publish_packet(packet)
+            with self.assertRaises(ValueError):
+                self.changes()
+        for private in ('<html><body>fixture</body></html>', 'Cookie: fixture_private',
+                        'data:text/html;base64,Zml4dHVyZQ==', 'logs/selected-review/fixture_private'):
+            with self.subTest(private=private),self.assertRaises(ValueError):
+                reader(raw(private),'items','xy')
+
+    def test_nullable_topic_fields_require_public_structure_when_present(self):
+        topic = dict(publicId='ab',title='事件',digest='正文',latestReport=None,digestInline=None,excerpt=None)
+        path = self.publish_packet(dict(storyDetail=topic))
+        self.assertIn(path,self.changes())
+        for extra in (dict(latestReport={'private':'x'}),dict(digestInline=[{'rawHtml':'x'}])):
+            self.publish_packet(dict(storyDetail=dict(topic,**extra)))
+            with self.assertRaisesRegex(ValueError,'未核准'):
+                self.changes()
+
     def test_unfamiliar_detail_isolated_before_review(self):
         from datetime import datetime
         from selected_recovery import read_pages

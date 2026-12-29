@@ -75,21 +75,24 @@ SHAPES = {
 # Do not treat ordinary table headers, a signed public media poster or an
 # inline discussion of <script> in a code example as a private response.
 PRIVATE = re.compile(
-    r'<!doctype\s+html|<\s*(?:html|body|head|article)\b|</script\s*>'
+    r'<!doctype\s+html|<\s*(?:html|body|article)\b'
     r'|["\x27](?:rawHtml|rawHeaders|reviewEvidence|privateNotes|[a-z_]*cookie)["\x27]\s*:'
     r'|file://|/Users/|/var/folders/|/mnt/data/|(?:^|[\s/"\x27(=])logs/(?:selected|delivery|newsroom|daily|intraday)'
     r'|https?://[^/\s?#]*@|(?:authorization|cookie)\s*:\s*\S|\bbearer\s+[\w.~-]{8,}'
     r'|[?&#;](?:(?:access|refresh|id|auth)?[_-]?token|api[_-]?key|password|session(?:id)?|client[_-]?secret)\s*='
     r'|-----BEGIN [A-Z ]*PRIVATE KEY-----|[a-z0-9+/]{512,}={0,2}', re.I)
-PAYLOAD = re.compile(r'<\s*script\b|data:(?:[^\s,]*;base64,|text/html[,;])', re.I)
+MARKUP = re.compile(r'<\s*/?\s*(?:head|script)\b', re.I)
+PAYLOAD = re.compile(r'data:(?:[^\s,]*;base64,|text/html[,;])', re.I)
 
 
 def check(value, shape, *, code=False):
     if shape is None:
         if isinstance(value, str):
             text = unquote(unescape(value))
+            # A preformatted example can start with a complete script snippet.
+            # No exception for a full document, credentials or a standalone data URL.
             if (PRIVATE.search(text) or PAYLOAD.match(text.lstrip())
-                    or not code and PAYLOAD.search(text)):
+                    or not code and (MARKUP.search(text) or PAYLOAD.search(text))):
                 raise ValueError('精选成品疑含原页、访问凭据或私有内容')
             value.encode('utf-8')  # Reject unpaired surrogate escapes.
         elif value is not None and (type(value) not in (int, float, bool)
@@ -110,6 +113,8 @@ def check(value, shape, *, code=False):
     if shape in ('items','story') and value.keys() != allowed.keys():
         raise ValueError('精选详情公开字段不全')
     for key, item in value.items():
+        if shape == 'topic' and key in ('digestInline','latestReport') and item is None:
+            continue
         if key in ('src','href','url','sourceUrl','originalUrl','poster','fallbackUrl','rightsUrl'):
             if isinstance(item, str) and re.match(r'\s*(?:javascript|data|file):',item,re.I):
                 raise ValueError('精选链接含非公开内容')
