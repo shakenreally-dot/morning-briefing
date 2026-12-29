@@ -19,6 +19,7 @@ from broker_mornings import BROKERS, existing_rows
 from check_publication import selection_files, verify_market_snapshot
 from cloud_media import photos
 from edition_quality import check_public_morning, check_updates, image_file
+from selected_public import validate_selected
 from selected_sync import identity, reader_content
 from workbench_features import BEIJING, ROOT, atomic_json, moment, stable_json
 from workbench_run import verified_pointer
@@ -145,10 +146,7 @@ def approved_paths(root, group, day, before):
         return json.loads(raw) if raw is not None else fallback
 
     if group in ('selected', 'readers'):
-        current = read(root/MANIFEST)
-        if set(current) - {'checkedAt','hotCheckedAt','timelineCheckedAt','hotEvents','events',
-                           'timelineComplete','timelineVerifiedCount'}:
-            raise ValueError('精选清单含非公开字段')
+        current = validate_selected(MANIFEST.relative_to(SELECTED), regular(root,MANIFEST))
         for card in current['hotEvents']+current['events']:
             section,key = identity(card)
             if (root/SELECTED/section/(key+'.json')).is_symlink():
@@ -296,6 +294,8 @@ def delta(root, group, day, before):
             continue
         if new is None and path.parent not in (SELECTED/'items',SELECTED/'story'):
             raise ValueError('仅可撤下明确标为待补的精选详情')
+        if group in ('selected','readers') and new is not None:
+            validate_selected(path.relative_to(SELECTED), new)
         changes[path] = new
     return changes
 
@@ -305,6 +305,11 @@ def package(root, group, day, changes):
     # listings alone. No separate recovery files or approvals enter the upload.
     followup = {}
     if group in ('selected','readers'):
+        # Check the exact byte strings to be copied. A receipt is never a substitute
+        # for the scope, identity and version checks in delta().
+        for path, raw in changes.items():
+            if raw is not None:
+                validate_selected(path.relative_to(SELECTED), raw)
         current = json.loads(changes[MANIFEST]) if MANIFEST in changes else read(root/MANIFEST)
         pending = [card['id'] for field in ('hotEvents','events')
                    for card in current[field] if not card['hasReaderFile']]
@@ -324,9 +329,13 @@ def package(root, group, day, changes):
         dest = batch/'upload'/path
         dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_bytes(raw)
+        if group in ('selected','readers') and regular(batch/'upload',path) != raw:
+            raise ValueError('精选交付副本与核准内容不符，停止交付')
         groups[str(path.parent)].append(dict(name=path.name,bytes=len(raw),sha256=sha256(raw).hexdigest()))
     receipt = dict(changed=True,branch=f'newsroom/{day}/{group}-{batch.name.removeprefix(f"{day}-{group}-")}',
                    directory=str(batch.relative_to(root)),uploadByFolder=groups,remove=removed,**followup)
+    if group in ('selected','readers'):
+        receipt['checkedSelectedJson'] = sum(len(rows) for rows in groups.values())
     atomic_json(batch/'receipt.json',receipt,mode=0o600)
     return receipt
 
