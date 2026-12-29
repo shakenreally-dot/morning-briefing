@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-29",
+  "updatedAt": "2026-12-29T09:37:16+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "judgment": "中信证券看好硅片需求增长，认为市场高估了人工智能资本开支增速放缓的影响。",
+      "reason": "晶圆厂扩产及产能利用率改善有望继续支撑硅片需求。",
+      "publishedAt": "2026-12-29T08:54+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2575060",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：Harness释放机械潜力，WAM优势初显",
+      "sourceSection": "看好全球硅片需求量保持10%以上增速",
+      "judgmentLocator": "市场过分高估了AI CAPEX降速对半导体硅片需求的影响",
+      "reasonLocator": "预计中性情形下",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "市场过分高估了AI CAPEX降速对半导体硅片需求的影响，在“AI CAPEX→晶圆厂稼动率提高+扩产→硅片需求”的传导链条上，即使未来几年AI CAPEX增速放缓乃至下滑，晶圆的产量即硅片的需求也大概率保持增长，全球晶圆厂资本开支预期仍保持高增速，同时由于硅片占晶圆成本比例低，硅片涨价基本不会影响需求，芯片降价基本也不会影响硅片涨价。预计中性情形下2026-2030年全球/中国大陆12英寸半导体硅片需求CAGR分别为12.7%/20.3%，中国大陆需求占比由25.6%提升至33.3%，看好未来数年半导体硅片需求尤其是中国大陆需求增长的确定性。"
+      ],
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "verified",
+      "judgment": "中金公司认为入境消费增长与本土品牌出海有望相互促进。",
+      "reason": "从品牌力、产品力和渠道力观察企业竞争力，并关注入境客流对酒店与餐饮的带动。",
+      "publishedAt": "2026-12-29T08:33+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103510713.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "入境消费扩容与本土龙头出海有望形成长期共振",
+      "judgmentLocator": "入境消费扩容与本土龙头出海有望形成长期共振",
+      "reasonLocator": "建议把握三条主线",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "中金公司研报指出，近期，“China Haul”（中国购物开箱）在海外社媒走红，从潮玩、美妆服饰到智能硬件，中国品牌正成为全球消费者的主动选择。全球对华认知正由“世界工厂”转向创新产品与生活方式输出地，中国消费产业迈入品牌全球化新阶段，入境消费扩容与本土龙头出海有望形成长期共振。建议把握三条主线：1、品牌力驱动，输出新品类与全球品牌；2、产品力驱动，以技术创新提升份额；3、渠道力驱动，深化全球网络与本地经营；同时建议关注受益入境客流的酒店、餐饮等行业，未来亦有望涌现更多优质代表企业。"
+      ],
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "中信建投证券研究"
+    },
+    {
+      "name": "华泰证券",
+      "status": "verified",
+      "judgment": "华泰证券认为，统一机器人交互接口有助于释放通用大模型的具身能力。",
+      "reason": "机构列举了连接模型推理、运动控制和结果验证的机制及仿真评测。",
+      "publishedAt": "2026-12-29T08:54+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2575060",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：Harness释放机械潜力，WAM优势初显",
+      "sourceSection": "Harness释放机械潜力 WAM优势初显",
+      "judgmentLocator": "统一交互接口亦有助于降低跨本体适配成本",
+      "reasonLocator": "在RoboDojo仿真评测中的成功率达69.3%",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "Harness优化仍有望进一步释放通用大模型的具身潜力，统一交互接口亦有助于降低跨本体适配成本。12月16日，自变量机器人发布XR-Harness，通过统一机器人交互接口，使大模型能够自主识别不同本体的可用能力及物理约束，并通过异步执行机制协调大模型推理、连续运动控制及执行结果验证。搭载GPT-6 Astra后在RoboDojo仿真评测中的成功率达69.3%，显著高于官方Agent的20.4%，进一步搭载GPT-6.3 Astra后成功率达92.2%。"
+      ],
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "国泰海通证券研究"
+    }
+  ]
+}
