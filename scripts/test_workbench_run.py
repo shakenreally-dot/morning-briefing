@@ -197,7 +197,7 @@ class ScheduledWork(TestCase):
                     dict(asOf=end,listingsOnly=True,savedAt=self.now.isoformat(),coverage=dict(ok=['one'],remaining=[])))
                 self.evidence(slot,dict(selected='missing',finance='listings_only'))
                 self.assertEqual(self.preview(*first)[0],2)
-                for extra in (['--plan-originals'],['--original-ids','a','b'],['--finish-originals']):
+                for extra in (['--plan-originals'],['--original-ids','a','b'],['--finish-originals'],['--handoff-originals']):
                     self.assertEqual(self.invoke(*prefix,*extra),0)
                     self.assertEqual(proc.call_args.args[0][2:],child[1:-1]+extra)
                     self.assertEqual(path.read_bytes(),before)

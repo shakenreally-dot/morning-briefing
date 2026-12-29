@@ -728,7 +728,7 @@ def scan(now, cache_path, *, export_path=None, cloud_votes=None, from_export=Non
             if hold_domains:
                 coverage = dict(coverage, holdDomains=list(hold_domains))
             if inventory is not None:
-                inventory.capture({},coverage)
+                inventory.capture({},coverage,limit_ids=access.confirmed_limits())
             if listings_only:
                 return
             intraday_packet.write(export_path, now, known_records, review_evidence(rows),
@@ -844,7 +844,8 @@ if __name__ == "__main__":
     stage.add_argument('--listings-only',action='store_true',help='仅取得列表和保留私有地址')
     stage.add_argument('--plan-originals',action='store_true',help='离线列出原批正文入口，不请求或批准访问')
     stage.add_argument('--original-ids',nargs='+',help='仅取本批逐址获准的编号，禁止重取列表')
-    stage.add_argument('--finish-originals',action='store_true',help='离线导出本批已核原件及未完成覆盖')
+    stage.add_argument('--finish-originals',action='store_true',help='本批未读处理完后离线导出待核原件')
+    stage.add_argument('--handoff-originals',action='store_true',help='按原批逐项交接未读取件，离线导出待核原件')
     parser.add_argument("--hold-domain", action="append", default=[], help="沿用盘中停采域名，可重复")
     parser.add_argument("--as-of", help="ISO timestamp with time zone, for a delayed cloud trigger")
     parser.add_argument("--cache", type=Path, default=Path("logs/intraday-seen.json"))
@@ -853,7 +854,8 @@ if __name__ == "__main__":
     mode.add_argument("--export-review", type=Path, help="导出只读巡查材料给云端 GPT 编辑")
     mode.add_argument("--review", type=Path, help="重查实际来源并导入同一时点的云端初审及复核结果")
     args = parser.parse_args()
-    followup = 'plan' if args.plan_originals else 'finish' if args.finish_originals else args.original_ids
+    followup = ('plan' if args.plan_originals else 'finish' if args.finish_originals else
+                'handoff' if args.handoff_originals else args.original_ids)
     if (args.listings_only or followup is not None) and (not args.finance or not args.export_review
                                                          or args.review or args.from_export):
         parser.error('分步取件须用 --finance --as-of 和 --export-review 指定同一原批')

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timedelta
 import fcntl
 import ipaddress
 import json
@@ -35,13 +35,15 @@ def checked_url(url):
 
 def check_new(export):
     for path in (export, export.with_suffix('.listings.json'), export.with_suffix('.originals.json'),
-                 export.with_suffix('.brief.txt')):
+                 export.with_suffix('.brief.txt'),export.with_suffix('.handoff.json')):
         if path.exists() or path.is_symlink():
             raise ValueError('已有财经原批或未归批取件，先核在途和交接，不覆盖')
 
 
 def seal(path,data):
     atomic_json(path,dict(data,checksum=digest(data)),mode=0o600,compact=True)
+    if digest(load(path))!=digest(data):
+        raise ValueError('财经进度回读不符，保留本批等待核对')
 
 
 def load(path):
@@ -54,6 +56,24 @@ def load(path):
 
 def request_id(meta,row):
     return digest([meta,row['_deskChannel'],row['url']])[:16]
+
+
+def handoff_record(export, token, available, at, now):
+    """A partial export accounts for every open request without granting access."""
+    record = private_json(export.with_suffix('.handoff.json'))
+    if not isinstance(record,dict) or set(record)!={'queue','items'} or record['queue']!=token:
+        raise ValueError('交接与本班最新原件清单不一致')
+    items = record['items']
+    if not available or not isinstance(items,dict) or items.keys()!=available.keys():
+        raise ValueError('逐条核对本批未读编号，不能遗漏或混入已尝试项')
+    for row in items.values():
+        if (not isinstance(row,dict) or set(row)!={'reason','evidence'}
+                or row['reason'] not in ('denied','approval_pending','scope_unconfirmed','deadline')
+                or not isinstance(row['evidence'],str) or not row['evidence'].strip()):
+            raise ValueError('未读交接须逐项记录实际阻碍和证据')
+        if row['reason']=='deadline' and now < at+timedelta(minutes=90):
+            raise ValueError('未到本班到期复验时间，不能因时间不足封存未读')
+    return record
 
 
 class Inventory:
@@ -78,15 +98,21 @@ class Inventory:
         claim_private(self.path,asOf=self.meta['asOf'],started=datetime.now(BEIJING).isoformat(),
                       listingsOnly=separate)
 
-    def capture(self,rows,coverage):
+    def capture(self,rows,coverage,*,limit_ids=()):
         for url,row in rows.items():
             if not checked_url(url):
                 raise ValueError('不能保留非公开或含凭据的地址')
             brief = {k:row[k] for k in ('url','title','published','exact_time','source','source_id','topic',
                                         'region','role','section_name','weight','_deskChannel','_finance') if k in row}
             self.links[request_id(self.meta,brief)] = brief
-        seal(self.path,dict(**self.meta,listingsOnly=self.separate,links=self.links,coverage=coverage,
-                            holds=self.holds,savedAt=datetime.now(BEIJING).isoformat()))
+        batch = dict(**self.meta,listingsOnly=self.separate,links=self.links,coverage=coverage,
+                     holds=self.holds,limitIds=list(limit_ids),savedAt=datetime.now(BEIJING).isoformat())
+        if self.separate and coverage.get('ok') and not coverage['remaining'] and 'window' in coverage:
+            # Missing progress is not evidence of zero requests. Confirm the
+            # empty ledger before making the completed listing resumable.
+            claim_private(self.progress,asOf=self.meta['asOf'])
+            seal(self.progress,dict(base=digest(batch),attempts={}))
+        seal(self.path,batch)
 
     def resume(self,action,read,finish,access):
         """The batch checksum detects drift, never authorizes a request."""
@@ -106,11 +132,15 @@ class Inventory:
                     or batch['coverage'].get('remaining') or not batch['coverage'].get('ok')):
                 raise ValueError('时点、栏目或原批进度不符，先核对私有材料，不重采')
             add_process_holds(self.holds+batch['holds'])
-            progress = (load(self.progress) if self.progress.exists()
-                        else dict(base=digest(batch),attempts={}))
+            if not self.progress.exists():
+                raise ValueError('财经原件登记缺失，先恢复并核对原批，不能从零开始')
+            progress = load(self.progress)
             attempts = progress['attempts']
             if progress.get('base')!=digest(batch) or not attempts.keys()<=batch['links'].keys():
                 raise ValueError('正文进度与列表不匹配')
+            required = set(batch.get('limitIds',[])) | set(progress.get('limitIds',[]))
+            if not required<=set(access.confirmed_limits()):
+                raise ValueError('本批已记录的限制缺失，核实前不能续取或导出')
             coverage = deepcopy(batch['coverage'])
             coverage['holdDomains'] = sorted(set(self.holds+batch['holds']))
             available, verified = {}, []
@@ -137,15 +167,38 @@ class Inventory:
                         continue
                 errors = coverage['originals'].setdefault(channel,{})
                 errors[status] = errors.get(status,0)+1
+            unfinished = [uid for uid,row in attempts.items()
+                          if row.get('status')=='in_progress' or not row.get('ended')]
+            queue = digest([progress['base'],attempts,coverage,sorted(available)])
+            only_list = bool(batch['links']) and not attempts
+            handoff = self.export.with_suffix('.handoff.json')
+            has_handoff = handoff.exists() or handoff.is_symlink()
             if action=='plan':
+                next_step = ('reconcile' if unfinished or has_handoff or progress.get('closed') or
+                             (only_list and not available)
+                             else 'request_originals' if available else 'finish')
                 print(json.dumps(dict(asOf=self.meta['asOf'],method='GET',requestBody=None,
+                                      queue=queue,next=next_step,remainingCount=len(available),inProgress=unfinished,
                                       remaining=available,results={k:r['status'] for k,r in attempts.items()}),
                                  ensure_ascii=False))
                 return
-            if action=='finish':
-                if (available and not attempts) or any(a['status']=='in_progress' for a in attempts.values()):
-                    raise ValueError('只有列表或有未完成的正文取件，不能当作已核无新闻')
-                progress['closed'] = True
+            if unfinished:
+                raise ValueError('有在途或中断的原件，先核实交接和访问限制')
+            if has_handoff and action!='handoff':
+                raise ValueError('已有未读交接，先核对实际审批与本批进度')
+            if action in ('finish','handoff'):
+                if only_list:
+                    raise ValueError('仅有列表，不能把未读或暂停当作已核无新闻')
+                if available and action!='handoff':
+                    raise ValueError(f'仍有 {len(available)} 条未读，先按 --plan-originals 续取，不封存')
+                record = handoff_record(self.export,queue,available,self.at,now) if action=='handoff' else None
+                # A failed export may be completed locally only for the exact
+                # same queue and decisions. Never reopen it for more requests.
+                if progress.get('closed') and (progress.get('closingQueue')!=queue or progress.get('handoff')!=record):
+                    raise ValueError('导出中断后原批或交接有变，先核实进度')
+                if record:
+                    progress['handoff'] = record
+                progress.update(closed=True,closingQueue=queue)
                 seal(self.progress,progress)
                 # Write the review packet under the same lock, never race a late reader.
                 finish(verified,coverage)
@@ -161,11 +214,14 @@ class Inventory:
                 if held_source(row['url']) or held_source(self.specs[row['_deskChannel']]['url']):
                     results[uid] = 'held'
                     continue
+                started = False
                 def start():
+                    nonlocal started
                     if self.at.date()!=datetime.now(BEIJING).date() or held_source(self.specs[row['_deskChannel']]['url']):
                         raise PermissionError('等待来源期间访问范围已变，请重新核对')
                     attempts[uid] = dict(status='in_progress',started=datetime.now(BEIJING).isoformat())
                     seal(self.progress,progress)
+                    started = True
                 with exact_sources([row['url']],follow_redirects=False):
                     check_destination(row['url'])
                     item = read(row.copy(),fetcher=lambda url:access.fetch_once(url,before=start))
@@ -174,6 +230,9 @@ class Inventory:
                         results[uid] = 'held'
                         continue
                     raise ValueError('取件未启动，请核实来源、目录和班次')
+                if not started:
+                    raise ValueError('原件取件认领没有读回，先核对原批')
+                progress['limitIds'] = access.confirmed_limits()
                 record = attempts[uid]
                 if item.get('_missingOriginal'):
                     record['status'] = item['_missingOriginal']
@@ -182,4 +241,8 @@ class Inventory:
                 record['ended'] = datetime.now(BEIJING).isoformat()
                 seal(self.progress,progress)
                 results[uid] = record['status']
-            print(json.dumps(dict(requested=sum(k in attempts for k in action),results=results),ensure_ascii=False))
+            left = sum(uid not in attempts and not held_source(row['url']) and
+                       not held_source(self.specs[row['channel']]['url']) for uid,row in available.items())
+            print(json.dumps(dict(requested=sum(k in attempts for k in action),results=results,
+                                  remainingCount=left,next='request_originals' if left else 'finish'),
+                             ensure_ascii=False))
