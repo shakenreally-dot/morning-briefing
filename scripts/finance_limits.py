@@ -152,6 +152,9 @@ class FinanceReads(ArticleReads):
         super().refusal(url,error)
         if not isinstance(error,HTTPError):
             return
+        # A refused GET can fail before the low-level reader receives a body.
+        from source_articles import article_stage
+        article_stage('request',error.code)
         wait = (error.headers or {}).get('Retry-After')
         if error.code not in self.STOP | {402} and not wait:
             return
@@ -181,10 +184,10 @@ class FinanceReads(ArticleReads):
             raise ValueError('限流记录未落盘或无法核实，保留中断标记')
         return sorted(stored)
 
-    def fetch_once(self,url,*,before=None):
+    def fetch_once(self,url,*,before=None,retain=None):
         from source_articles import _fetch_once
         def fetch():
             if before:
                 before()
-            return _fetch_once(url)
+            return _fetch_once(url,retain=retain) if retain is not None else _fetch_once(url)
         return self.listing(url,fetch)

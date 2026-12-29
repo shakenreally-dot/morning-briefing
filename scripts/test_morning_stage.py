@@ -93,6 +93,7 @@ class MorningStages(TestCase):
             raw = f'<html><meta property="article:published_time" content="{stamp.isoformat()}"></html>'
         body = BytesIO(raw.encode())
         body.headers = Message()
+        body.status = 200
         return body
 
     def call(self,*args,expected=0):
@@ -357,6 +358,22 @@ class MorningStages(TestCase):
         self.failures[ORIG+'1'] = IncompleteRead(b'a')
         self.failures[ORIG+'2'] = TimeoutError()
         result = self.call('--original-ids',ids[ORIG+'1'],ids[ORIG+'2'],ids[ORIG+'0'])
+        self.assertEqual((result['candidates'],result['unread'],result['failed']),(1,1,2))
+        self.assertCountEqual(self.requests,[LIST,ORIG+'0',ORIG+'1',ORIG+'2'])
+
+    def test_silent_short_body_and_partial_content_do_not_end_morning_batch(self):
+        self.start()
+        ids = self.originals()
+        def partial(request,**kwargs):
+            response = self.get(request,**kwargs)
+            if request.full_url==ORIG+'1':
+                response.headers['Content-Length'] = str(len(response.getvalue())+250)
+            if request.full_url==ORIG+'2':
+                response.status = 206
+            return response
+        with patch.object(net,'build_opener') as opener:
+            opener.return_value.open.side_effect = partial
+            result = self.call('--original-ids',ids[ORIG+'1'],ids[ORIG+'2'],ids[ORIG+'0'])
         self.assertEqual((result['candidates'],result['unread'],result['failed']),(1,1,2))
         self.assertCountEqual(self.requests,[LIST,ORIG+'0',ORIG+'1',ORIG+'2'])
 

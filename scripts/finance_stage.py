@@ -35,7 +35,7 @@ def checked_url(url):
 
 def check_new(export):
     for path in (export, export.with_suffix('.listings.json'), export.with_suffix('.originals.json'),
-                 export.with_suffix('.brief.txt'),export.with_suffix('.handoff.json')):
+                 export.with_suffix('.brief.txt'),export.with_suffix('.handoff.json'),export.with_suffix('.pages')):
         if path.exists() or path.is_symlink():
             raise ValueError('已有财经原批或未归批取件，先核在途和交接，不覆盖')
 
@@ -138,6 +138,9 @@ class Inventory:
             attempts = progress['attempts']
             if progress.get('base')!=digest(batch) or not attempts.keys()<=batch['links'].keys():
                 raise ValueError('正文进度与列表不匹配')
+            from finance_pages import check_folder, preserve
+            from source_articles import trace_article
+            check_folder(self.export,attempts)
             required = set(batch.get('limitIds',[])) | set(progress.get('limitIds',[]))
             def confirm_limits():
                 # A second source must never erase a prior source's restriction
@@ -186,6 +189,8 @@ class Inventory:
                              else 'request_originals' if available else 'finish')
                 print(json.dumps(dict(asOf=self.meta['asOf'],method='GET',requestBody=None,
                                       queue=queue,next=next_step,remainingCount=len(available),inProgress=unfinished,
+                                      pages={k:r['page']['status'] for k,r in attempts.items() if 'page' in r},
+                                      failures={k:r['failure'] for k,r in attempts.items() if 'failure' in r},
                                       remaining=available,results={k:r['status'] for k,r in attempts.items()}),
                                  ensure_ascii=False))
                 return
@@ -230,9 +235,10 @@ class Inventory:
                     attempts[uid] = dict(status='in_progress',started=datetime.now(BEIJING).isoformat())
                     seal(self.progress,progress)
                     started = True
-                with exact_sources([row['url']],follow_redirects=False):
+                pages = []
+                with exact_sources([row['url']],follow_redirects=False), trace_article() as trace:
                     check_destination(row['url'])
-                    item = read(row.copy(),fetcher=lambda url:access.fetch_once(url,before=start))
+                    item = read(row.copy(),fetcher=lambda url:access.fetch_once(url,before=start,retain=pages.append))
                 if uid not in attempts:
                     if held_source(row['url']) or held_source(self.specs[row['_deskChannel']]['url']):
                         results[uid] = 'held'
@@ -244,13 +250,16 @@ class Inventory:
                 record = attempts[uid]
                 if item.get('_missingOriginal'):
                     record['status'] = item['_missingOriginal']
+                    record['failure'] = trace
                 else:
                     record.update(status='verified',item=item)
+                    record['page'] = preserve(self.export,uid,pages)
                 record['ended'] = datetime.now(BEIJING).isoformat()
                 seal(self.progress,progress)
                 results[uid] = record['status']
             left = sum(uid not in attempts and not held_source(row['url']) and
                        not held_source(self.specs[row['channel']]['url']) for uid,row in available.items())
             print(json.dumps(dict(requested=sum(k in attempts for k in action),results=results,
+                                  pages={k:attempts[k]['page']['status'] for k in results if 'page' in attempts.get(k,{})},
                                   remainingCount=left,next='request_originals' if left else 'finish'),
                              ensure_ascii=False))

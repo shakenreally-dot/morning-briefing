@@ -3,14 +3,19 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from contextvars import ContextVar
 from copy import deepcopy
 import gzip
 import hashlib
+from html.parser import HTMLParser
+from io import BytesIO
 import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+import zlib
 
 from newsroom_network import check_destination, open_news, public_get
 from aihot_feed import (
@@ -38,15 +43,163 @@ def fetch(url):
     return public_get(lambda: _fetch_once(url))
 
 
-def _fetch_once(url):
+_article_trace = ContextVar('article_trace',default=None)
+
+
+@contextmanager
+def trace_article():
+    """Only the active private reader sees the last parser step and numeric HTTP status."""
+    state = dict(stage='request')
+    token = _article_trace.set(state)
+    try:
+        yield state
+    finally:
+        _article_trace.reset(token)
+
+
+def article_stage(stage,status=None):
+    state = _article_trace.get()
+    if state is not None:
+        state['stage'] = stage
+        if type(status) is int and 100<=status<=599:
+            state['httpStatus'] = status
+
+
+_NO_STORAGE = re.compile(r'no-store|private|noarchive|nosnippet',re.I)
+
+
+class MemoryOnlyPage(bytes):
+    """A response that can be parsed in memory but must not enter a raw page cache."""
+
+
+class ArchivePolicy(HTMLParser):
+    """Inspect decoded HTML attributes, including quoted '>' and character references."""
+    blocked = False
+
+    def handle_starttag(self,tag,attrs):
+        if tag=='meta' and any(_NO_STORAGE.search(value or '') for _,value in attrs):
+            self.blocked = True
+
+
+def storable_page(raw,headers):
+    if any(_NO_STORAGE.search(value) for name,value in headers
+           if name in ('cache-control','x-robots-tag','pragma')):
+        return False
+    if raw.startswith(b'%PDF-'):
+        return True
+    policy = ArchivePolicy()
+    try:
+        try:
+            html = raw.decode('utf-8-sig')
+        except UnicodeDecodeError:
+            html = raw.decode('gb18030')
+        policy.feed(html)
+        policy.close()
+    except (UnicodeError,ValueError,AssertionError,OverflowError):
+        return False
+    return not policy.blocked
+
+
+class ChunkBoundary:
+    """Validate framing for this response only. The stdlib still decodes the data."""
+    def __init__(self,stream,headers):
+        self.stream = stream
+        self.headers = headers
+        self.trailers = False
+        self.complete = False
+        self.remaining = None
+
+    def __getattr__(self,name):
+        return getattr(self.stream,name)
+
+    def read(self,size):
+        part = self.stream.read(size)
+        if self.remaining==0:
+            if part!=b'\r\n':
+                raise ValueError('原页分块间的分隔不完整')
+            self.remaining = None
+        elif self.remaining is not None:
+            self.remaining -= len(part)
+        return part
+
+    def readline(self,*args):
+        # HTTPResponse normally tolerates EOF in place of the last empty line.
+        line = self.stream.readline(*args)
+        if not line.endswith(b'\r\n'):
+            raise ValueError('分块原页的结束标记不完整')
+        if not self.trailers:
+            size = line[:-2].split(b';',1)[0].rstrip()
+            if not re.fullmatch(rb'[0-9a-fA-F]+',size):
+                raise ValueError('原页分块大小无效')
+            self.remaining = int(size,16)
+            self.trailers = self.remaining==0
+        elif line==b'\r\n':
+            self.complete = True
+        else:
+            key,sep,value = line[:-2].partition(b':')
+            if not sep or not key or key!=key.strip():
+                raise ValueError('原页尾部字段不完整')
+            field = key.decode('ascii').lower()
+            if field in ('content-length','transfer-encoding','content-range','content-encoding'):
+                raise ValueError('原页尾部与响应头冲突')
+            if field in ('cache-control','x-robots-tag','pragma'):
+                self.headers.append((field,value.decode('latin-1').strip()))
+        return line
+
+
+def complete_response(response,headers):
+    # A sized HTTPResponse.read() can return fewer bytes than declared without raising.
+    # Content-Length is the length before decompression, not the decoded page size.
+    if getattr(response,'status',None)!=200 or any(name=='content-range' for name,_ in headers):
+        raise ValueError('原页请求未返回完整响应')
+    lengths = [s.strip() for k,v in headers if k=='content-length' for s in v.split(',')]
+    transfers = [v.lower() for k,v in headers if k=='transfer-encoding']
+    encodings = [v.lower() for k,v in headers if k=='content-encoding']
+    if (transfers and (lengths or transfers!=['chunked'])
+            or encodings not in ([],['identity'],['gzip'])):
+        raise ValueError('原页传输或内容编码不符')
+    limit = 16_000_000
+    if transfers:
+        if getattr(response,'chunked',None) is not True or getattr(response,'fp',None) is None:
+            raise ValueError('无法核对原页分块传输')
+        framing = ChunkBoundary(response.fp,headers)
+        response.fp = framing
+        try:
+            wire = response.read(limit+1)
+        finally:
+            if response.fp is framing:
+                response.fp = framing.stream
+        if not framing.complete:
+            raise ValueError('分块响应未完整结束')
+    else:
+        wire = response.read(limit+1)
+    if len(wire)>limit:
+        raise ValueError('来源超过单篇读取上限')
+    if any(not re.fullmatch('[0-9]+',s) or (s.lstrip('0') or '0')!=str(len(wire)) for s in lengths):
+        raise ValueError('原页传输长度与声明不符')
+    if encodings==['gzip']:
+        try:
+            with gzip.GzipFile(fileobj=BytesIO(wire)) as stream:
+                wire = stream.read(limit+1)
+        except (EOFError,OSError,zlib.error) as exc:
+            raise ValueError('原页压缩内容不完整或无效') from exc
+    if not wire or len(wire)>limit:
+        raise ValueError('原页为空或超过单篇读取上限')
+    return wire
+
+
+def _fetch_once(url, *, retain=None):
     request = Request(url, headers={'User-Agent': 'MorningBriefing/1.0 (public article reader)',
                                     'Accept': 'text/html,application/json,application/xml;q=0.9,*/*;q=0.7'})
     request.add_header('Accept-Encoding', 'gzip')
     with open_news(request, timeout=15) as response:
-        stream = gzip.GzipFile(fileobj=response) if response.headers.get('Content-Encoding') == 'gzip' else response
-        raw = stream.read(16_000_001)
-        if len(raw) > 16_000_000:
-            raise ValueError('来源超过单篇读取上限')
+        article_stage('response',getattr(response,'status',None))
+        headers = [(k.lower(),v.strip()) for k,v in response.headers.items()]
+        raw = complete_response(response,headers)
+        if not storable_page(raw,headers):
+            return MemoryOnlyPage(raw)
+        if retain is not None:
+            retain(raw)
         return raw
 
 
@@ -81,6 +234,8 @@ def cached(url, *, fetcher=None, strict=False):
             if strict or not path.exists() or status in blocked:
                 raise
         else:
+            if isinstance(raw,MemoryOnlyPage):
+                return raw
             with NamedTemporaryFile(dir=folder,delete=False) as out:
                 out.write(raw)
                 temp = Path(out.name)
@@ -199,6 +354,7 @@ def blocks_for(node, url):
             yield block
         return
     if tag == 'table':
+        article_stage('table')
         b = table_block(node,url)
         rows = [row for section in node.elements() for row in
                 ([section] if section.tag=='tr' else section.elements()) if row.tag=='tr']
@@ -207,6 +363,7 @@ def blocks_for(node, url):
             for cell,formatted_cell in zip(cells,formatted['cells']):
                 pictures = {id(n):img['photo'] for n in cell.walk() if n.tag=='img' for img in blocks_for(n,url)}
                 formatted_cell['inline'] = inline_of(cell,url,pictures)
+        article_stage('body')
         if b['rows'] or b['headers']:
             yield b
         return
@@ -967,8 +1124,9 @@ def main():
         try:
             raw = fetch('https://aihot.news/feed/full.xml')
             rss = rss_bodies(raw)
-            CACHE.mkdir(parents=True,exist_ok=True)
-            xml.write_bytes(raw)
+            if not isinstance(raw,MemoryOnlyPage):
+                CACHE.mkdir(parents=True,exist_ok=True)
+                xml.write_bytes(raw)
         except (OSError,ValueError):
             rss = {}
     else:
