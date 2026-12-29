@@ -212,6 +212,7 @@ def run(args,parser):
         if args.approved:
             candidate = prepare(snapshot,progress,private_json(args.approved),OUT,clock(),fetch)
             receipt = publish(candidate,OUT,clock(),apply=False)
+            progress['limits'] = fetch.limits
             progress['previewDigest'] = digest(candidate)
             save_progress(progress)
             store_preview(PREVIEW,candidate)
