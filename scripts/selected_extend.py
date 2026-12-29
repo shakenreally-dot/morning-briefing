@@ -148,7 +148,7 @@ def run(args):
     fetch.check()
     if not eligible(packet['manifest'],fetch.cache.state,now,packet.get('diagnostics',{}).get('timeline')):
         raise ValueError('仅可在本批官网分页超时且未受限时补核，保留已有预览')
-    with observing(now,'extend'):
+    with observing(now,'extend',fetch):
         try:
             if not args.from_visible:
                 result = subprocess.run(['node','scripts/selected_visible.mjs'],cwd=ROOT,timeout=160)

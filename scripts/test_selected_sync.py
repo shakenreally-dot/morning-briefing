@@ -328,13 +328,13 @@ class SelectedSyncTest(unittest.TestCase):
         self.enterContext(patch.object(sync,'full_chart',return_value=self.responses['/hot']))
         return listing,preview,progress
 
-    def test_concurrent_listing_claim_after_both_preflights_makes_only_one_request_pair(self):
+    def test_concurrent_listings_at_lock_make_only_one_request_pair(self):
         listing,preview,progress = self.listing_cli()
         barrier = Barrier(2,timeout=5)
-        preflight = sync.check_new_batch
-        def check(flag):
-            preflight(flag)
+        session = sync.selection_session
+        def race(parser):
             barrier.wait()
+            return session(parser)
         def launch():
             try:
                 sync.main()
@@ -342,7 +342,7 @@ class SelectedSyncTest(unittest.TestCase):
                 return exc.code
             return 0
         with patch('sys.argv',['collect','--listings-only']),patch('sys.stderr'),patch('builtins.print'), \
-                patch.object(sync,'check_new_batch',check),patch.object(sync,'open_news') as request:
+                patch.object(sync,'selection_session',race),patch.object(sync,'open_news') as request:
             response = request.return_value.__enter__.return_value
             response.headers={}
             response.read.return_value=b'listing'
@@ -487,6 +487,46 @@ class SelectedSyncTest(unittest.TestCase):
             sync.atomic_json(self.out/'selected-recovery.json',dict(inProgress='aihot-s1'),mode=0o600)
             with self.assertRaisesRegex(ValueError,'未交接'):
                 self.staged_cli(stage,'--plan')
+
+    def test_late_ordinary_preview_blocks_staged_listing_after_lock(self):
+        listing,preview,progress = self.listing_cli()
+        other = sync.collect(self.fetch,self.now,self.out,first_page=True)
+        session = sync.selection_session
+        def concurrent_preview(parser):
+            sync.store_preview(preview,other)
+            return session(parser)
+        with patch.object(sync,'selection_session',concurrent_preview),patch.object(sync,'open_news') as request, \
+                patch('sys.stderr'),self.assertRaises(SystemExit) as conflict:
+            self.staged_cli(sync,'--listings-only')
+        self.assertEqual(conflict.exception.code,2)
+        request.assert_not_called()
+        self.assertFalse(listing.exists() or progress.exists())
+        self.assertEqual(sync.read_json(preview),other)
+
+    def test_written_ordinary_limit_ends_claim_but_pause_remains(self):
+        _,preview,_ = self.listing_cli()
+        with patch.object(sync,'open_news') as get:
+            get.side_effect = HTTPError(sync.AIHOT+'/',429,'pause',{'Retry-After':'90'},None)
+            with self.assertRaises(PermissionError):
+                self.staged_cli(sync,'--first-page')
+            self.assertEqual(sync.read_json(sync.HTTP_STATE)['pauseUntil'],self.now.timestamp()+90)
+            self.assertFalse(preview.exists())
+            self.assertFalse(sync.HTTP_STATE.with_name('selected-observation.json').exists())
+            sync.datetime.now.return_value = self.now+timedelta(seconds=89)
+            with self.assertRaises(PermissionError):
+                self.staged_cli(sync,'--first-page')
+            sync.Fetch(self.now+timedelta(seconds=91)).check()
+            get.assert_called_once()
+
+    def test_unknown_ordinary_denial_cannot_age_out_as_a_timed_pause(self):
+        self.listing_cli()
+        with patch.object(sync,'open_news',side_effect=PermissionError('unknown')) as get:
+            with self.assertRaises(PermissionError):
+                self.staged_cli(sync,'--first-page')
+            self.assertTrue(sync.read_json(sync.HTTP_STATE)['unscopedDenial'])
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                sync.Fetch(self.now+timedelta(hours=25))
+            get.assert_called_once()
 
     def test_lost_rate_limit_in_ordinary_run_blocks_older_preview(self):
         _,preview,_ = self.listing_cli()

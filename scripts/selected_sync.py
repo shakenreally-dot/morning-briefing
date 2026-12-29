@@ -693,8 +693,12 @@ def selection_session(parser):
         os.close(fd)
 
 
+class _TimedPause(PermissionError):
+    """A bounded wait recorded by this fetch, distinct from an unknown denial."""
+
+
 @contextmanager
-def observing(now,kind):
+def observing(now,kind,fetch):
     # The transient lock cannot tell a later process about a killed request.
     # Release the durable claim only after the response state and preview are saved.
     from morning_store import claim_private, private_json
@@ -703,10 +707,22 @@ def observing(now,kind):
     claim = private_json(path)
     if claim.get('status')!='in_progress' or claim.get('kind')!=kind:
         raise ValueError('精选取件认领回读不符')
-    yield
-    if private_json(path)!=claim:
-        raise ValueError('精选取件认领已变，先核实交接')
-    path.unlink()
+    def finish():
+        if private_json(path)!=claim:
+            raise ValueError('精选取件认领已变，先核实交接')
+        path.unlink()
+
+    try:
+        yield
+    except _TimedPause:
+        # The request sequence has ended and its finally block saved access
+        # state. Recheck the actual deadline on disk before releasing the claim.
+        if fetch.unscoped_denial() or fetch.cache.state.get('pauseUntil',0)<=fetch.cache.now:
+            raise
+        fetch.verify_saved()
+        finish()
+        raise
+    finish()
 
 
 def store_preview(path,snapshot):
@@ -767,8 +783,11 @@ class Fetch:
         self.cache.save()
 
     def save_verified(self):
-        from morning_store import private_json
         self.save()
+        self.verify_saved()
+
+    def verify_saved(self):
+        from morning_store import private_json
         if digest(private_json(self.cache.path))!=digest(self.cache.state):
             raise ValueError('限制记录回读不符，保留在途状态')
 
@@ -782,9 +801,10 @@ class Fetch:
     def check(self):
         if self.unscoped_denial():
             raise PermissionError('AIHOT 拒绝范围不明，须先核实交接和恢复条件')
-        if (held_source(AIHOT) or self.cache.entries.get('/',{}).get('restricted')
-                or self.cache.state.get('pauseUntil',0) > self.cache.now):
-            raise PermissionError('AIHOT 已停采或处于限流等待期')
+        if held_source(AIHOT) or self.cache.entries.get('/',{}).get('restricted'):
+            raise PermissionError('AIHOT 已停采')
+        if self.cache.state.get('pauseUntil',0) > self.cache.now:
+            raise _TimedPause('AIHOT 处于限流等待期')
 
     def open(self, request, *, timeout):
         self.check()
@@ -842,12 +862,12 @@ def main():
     args = parser.parse_args()
     if args.listings_only and args.apply:
         parser.error('仅采榜页不能直接应用')
-    if not args.from_preview:
-        try:
-            check_new_batch(args.listings_only)
-        except ValueError as exc:
-            parser.error(str(exc))
     with selection_session(parser):
+        if not args.from_preview:
+            try:
+                check_new_batch(args.listings_only)
+            except ValueError as exc:
+                parser.error(str(exc))
         run(args,parser)
 
 
@@ -893,7 +913,7 @@ def run(args,parser):
             if LISTINGS.exists() or LISTINGS.is_symlink():
                 parser.error('已存在分步取件材料，先核实进度')
             fetch.check()
-            with observing(now,'collect'):
+            with observing(now,'collect',fetch):
                 try:
                     snapshot = collect(fetch,now,OUT,first_page=args.first_page)
                 finally:
