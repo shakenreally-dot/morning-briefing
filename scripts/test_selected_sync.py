@@ -58,11 +58,22 @@ class SelectedSyncTest(unittest.TestCase):
 
     def test_bad_optional_clock_does_not_invent_an_item_time_or_skip_the_page(self):
         item = self.home['cards'][0]['item']
-        for value in ('bad','2026-12-21T13:00:00','2026-12-23T13:00:00Z',42):
+        for value in ('bad','2026-12-21T13:00:00','2026-12-23T13:00:00Z',42,
+                      '2026-02-30T00:01Z','2026-12-20T24:00Z','2026-12-21T13:00:00+00:60',
+                      '2026-12-21T01:00:00-25:00','2026-12-21T01:00:00.1234567Z',
+                      '2026-12-22T02:30:00.000001Z'):
             item.update(timelineAt=value)
             observed = sync.collect(self.fetch,self.now,self.out,first_page=True)
             self.assertNotIn('itemTimelineAt',observed['manifest']['events'][0])
             self.assertEqual(observed['diagnostics']['timeline']['invalidItemTimes'],['aihot-item-a'])
+
+    def test_item_zone_and_calendar_limits_are_strict(self):
+        for value in ('2024-02-29T23:59:59.999999-07:00','2026-12-22T10:30+08:00',
+                      '2026-12-22T02:30:00Z'):
+            self.assertTrue(sync.valid_item_time(value,self.now))
+        for bad in ('0000-01-01T00:00Z','0001-01-01T00:00+03:00','2026-12-21T10:30:00+00:60',
+                    '2026-12-21T12:00:00Z\n','2026-12-21T11:59:60Z'):
+            self.assertFalse(sync.valid_item_time(bad,self.now))
 
     def test_plan_prioritizes_current_conflicts_and_shows_distinct_clocks(self):
         self.responses['/story/s6'] = dict(storyDetail=dict(publicId='s6',title='旧标题',digest='正文'))

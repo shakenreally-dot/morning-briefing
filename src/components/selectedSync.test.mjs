@@ -49,8 +49,15 @@ test('AIHOT source order, title links, pending details and mixed finance updates
     assert.doesNotMatch(prior,/单篇收录|收录于北京时间 21:21/);
     const crossDay = render({...grouped,events:[{...cardAt,itemTimelineAt:'2026-12-28T16:34:00Z'}]});
     assert.match(crossDay,/单篇收录 [^<]*29[^<]*00:34/);
-    for (const bad of ['not-a-date','2026-12-28','2026-12-28T14:34:00','2026-12-29T01:32:00Z',null]) {
-      assert.equal(validSelection({...grouped,events:[{...cardAt,itemTimelineAt:bad}]}),false);
+    for (const good of ['2024-02-29T23:59:59.999999-07:00','2026-12-29T09:31+08:00',
+      '2026-12-29T01:31:00Z']) {
+      assert.equal(validSelection({...grouped,events:[{...cardAt,itemTimelineAt:good}]}),true,good);
+    }
+    for (const bad of ['not-a-date','2026-12-28','2026-12-28T14:34:00','2026-12-29T01:32:00Z',null,
+      '0000-01-01T00:00Z','0001-01-01T00:00+03:00','2026-02-30T00:01Z','2026-12-20T24:00Z',
+      '2026-12-27T18:00:00+00:60','2026-12-21T01:00:00-25:00','2026-12-21T12:00:00Z\n',
+      '2026-12-21T11:59:60Z','2026-12-21T01:00:00.1234567Z','2026-12-29T01:31:00.000001Z']) {
+      assert.equal(validSelection({...grouped,events:[{...cardAt,itemTimelineAt:bad}]}),false,String(bad));
     }
 
     const newer = '2026-12-22T03:00:00Z';

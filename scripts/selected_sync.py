@@ -227,7 +227,8 @@ def ranking(fetch, home, previous=(), *, report=None):
 def valid_item_time(value, as_of):
     """Only a zoned time from the item itself can date its inclusion."""
     if not isinstance(value,str) or not re.fullmatch(
-            r'[0-9]{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)',value):
+            r'\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,6})?)?'
+            r'(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)',value,re.ASCII):
         return False
     try:
         at = moment(value)

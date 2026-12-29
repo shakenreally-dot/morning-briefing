@@ -756,7 +756,8 @@ class ScheduledWork(TestCase):
         timed = dict(entry,itemTimelineAt=self.now.isoformat())
         path.write_text(json.dumps(dict(baseline,events=[timed])))
         self.assertEqual(selection_files(self.root),{path})
-        for invalid_time in (None,'bad','2026-12-22T01:00:00','2026-12-24T00:00:00Z'):
+        for invalid_time in (None,'bad','2026-12-22T01:00:00','2026-12-24T00:00:00Z',
+                             '2026-12-21T03:40:01+00:60','2026-02-30T00:01:00Z','2026-12-21T24:00Z'):
             path.write_text(json.dumps(dict(baseline,events=[dict(entry,itemTimelineAt=invalid_time)])))
             with self.subTest(itemTimelineAt=invalid_time), self.assertRaises(PublicationError):
                 selection_files(self.root)
