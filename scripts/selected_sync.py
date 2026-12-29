@@ -672,8 +672,31 @@ def get_page(request, *, timeout):
     return open_news(request, timeout=timeout)
 
 
+def require_finished_pages(progress):
+    attempts = progress.get('attempts') if isinstance(progress,dict) else None
+    if not isinstance(attempts,dict) or any(
+            not isinstance(row,dict) or not row.get('status') or row['status']=='in_progress'
+            or not row.get('ended') for row in attempts.values()):
+        raise ValueError('精选详情取件未交接，先核对原件、在途和访问限制')
+
+
+def check_private_handoff(folder):
+    # Both detail commands share the same AIHOT access state. An interrupted
+    # request can leave an older, apparently clear HTTP state on disk.
+    from morning_store import private_json
+    for name in ('selected-pages','selected-recovery','selected-listings'):
+        path = folder/(name+'.json')
+        if path.exists() or path.is_symlink():
+            data = private_json(path)
+            if not isinstance(data,dict) or 'inProgress' in data or data.get('status')=='in_progress':
+                raise ValueError('精选取件未交接，先核对在途和访问限制')
+            if name=='selected-pages':
+                require_finished_pages(data)
+
+
 class Fetch:
     def __init__(self, now):
+        check_private_handoff(HTTP_STATE.parent)
         load_detail_holds(HTTP_STATE.with_name('selected-access.json'))
         self.cache = AihotCache(HTTP_STATE, now=now, opener=self.open)
         self.cache.retry_delays = (1,)
@@ -698,6 +721,12 @@ class Fetch:
         self.cache.state['restrictedRoutes'] = sorted(
             route for route,entry in self.cache.entries.items() if entry.get('restricted'))
         self.cache.save()
+
+    def save_verified(self):
+        from morning_store import private_json
+        self.save()
+        if digest(private_json(self.cache.path))!=digest(self.cache.state):
+            raise ValueError('限制记录回读不符，保留在途状态')
 
     def unscoped_denial(self):
         # The cache records a transport-level PermissionError and returns None.
@@ -788,6 +817,7 @@ def main():
             if batch.get('status')=='in_progress':
                 parser.error('榜页取件在途或中断，请核实原批状态')
             progress = private_json(LISTINGS.with_name('selected-pages.json'))
+            require_finished_pages(progress)
             if (not saved.get('listingDigest')==batch['checksum']==digest(batch['snapshot'])==progress['base']
                     or digest(saved)!=progress.get('previewDigest')):
                 parser.error('本批预览或核稿进度已变，禁止混用')
@@ -808,13 +838,13 @@ def main():
                 fetch.single_request = True
                 fetch.cache.retry_delays = ()
             snapshot = collect(fetch, now, OUT, first_page=args.first_page, listings_only=args.listings_only)
-            if args.listings_only:
-                atomic_json(LISTINGS,dict(snapshot=snapshot,checksum=digest(snapshot)),mode=0o600,compact=True)
-            else:
-                snapshot = protect_readers(snapshot,OUT,fetch)
-                atomic_json(PREVIEW,snapshot,mode=0o600,compact=True)
         finally:
-            fetch.save()
+            fetch.save_verified()
+        if args.listings_only:
+            atomic_json(LISTINGS,dict(snapshot=snapshot,checksum=digest(snapshot)),mode=0o600,compact=True)
+        else:
+            snapshot = protect_readers(snapshot,OUT,fetch)
+            atomic_json(PREVIEW,snapshot,mode=0o600,compact=True)
     receipt = publish(snapshot, OUT, datetime.now(timezone.utc), apply=args.apply)
     if args.listings_only:
         receipt.update(listingsOnly=True,detailCount=len(snapshot['requests']),next='selected_stage.py --plan')

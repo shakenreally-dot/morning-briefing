@@ -13,7 +13,7 @@ from morning_store import private_json
 from selected_recovery import read_pages
 from selected_sync import (AIHOT, LISTINGS, OUT, PREVIEW, WINDOW, Fetch, activate_holds, atomic_json,
                            detail_blocked, digest, identity, moment, protect_readers, publish, read_json,
-                           reader, reader_content, stamp, valid_packet)
+                           reader, reader_content, require_finished_pages, stamp, valid_packet)
 from workbench_features import BEIJING, atomic_bytes
 
 PROGRESS = LISTINGS.with_name('selected-pages.json')
@@ -56,7 +56,14 @@ def validate(snapshot, output, now, fetch):
     return {uid:cards[uid] for uid in snapshot['requests']}
 
 
+def save_progress(progress):
+    atomic_json(PROGRESS,progress,mode=0o600,compact=True)
+    if digest(private_json(PROGRESS))!=digest(progress):
+        raise ValueError('取件进度回读不符，请核对交接')
+
+
 def eligible(cards, progress, fetch):
+    require_finished_pages(progress)
     return {uid:card['sourceUrl'] for uid,card in cards.items() if uid not in progress['attempts']
             and not detail_blocked(fetch,card['sourceUrl'].removeprefix(AIHOT))}
 
@@ -74,7 +81,14 @@ def take(snapshot,progress,ids,fetch,output,save,clock):
         progress['attempts'][uid] = dict(started=stamp(now),status='in_progress')
         save(progress)
         fetch.cache.now = now.timestamp()
-        result = read_pages(cards,[uid],fetch,now)
+        try:
+            result = read_pages(cards,[uid],fetch,now)
+        except PermissionError:
+            fetch.save_verified()
+            progress['attempts'][uid].update(status='access_paused',ended=stamp(clock()))
+            save(progress)
+            raise
+        fetch.save_verified()
         attempt = progress['attempts'][uid]
         if uid in result['details']:
             entry = result['details'][uid]
@@ -92,7 +106,6 @@ def take(snapshot,progress,ids,fetch,output,save,clock):
         else:
             attempt.update(status=result['failures'][uid])
         attempt['ended'] = stamp(clock())
-        fetch.save()
         save(progress)
 
 
@@ -164,7 +177,6 @@ def main():
     activate_holds()
     def clock():
         return datetime.now(timezone.utc)
-    fetch = Fetch(clock())
     if LISTINGS.resolve()!=LISTINGS or PROGRESS.is_symlink() or PREVIEW.is_symlink():
         parser.error('私有取件材料不能使用链接')
     with LISTINGS.open('rb') as lock:
@@ -177,23 +189,24 @@ def main():
         if batch['checksum']!=token:
             parser.error('请核对原始榜页校验值')
         progress = private_json(PROGRESS) if PROGRESS.exists() else dict(base=token,attempts={})
+        require_finished_pages(progress)
         if progress['base']!=token:
             parser.error('已有另一批详情，不覆盖')
+        fetch = Fetch(clock())
         cards = validate(snapshot,OUT,clock(),fetch)
         if args.ids or args.approved:
             if PREVIEW.exists():
                 parser.error('已有待应用预览，先核实本班交接')
         if args.ids:
             try:
-                take(snapshot,progress,args.ids,fetch,OUT,
-                     lambda data:atomic_json(PROGRESS,data,mode=0o600,compact=True),clock)
+                take(snapshot,progress,args.ids,fetch,OUT,save_progress,clock)
             finally:
                 fetch.save()
         if args.approved:
             candidate = prepare(snapshot,progress,private_json(args.approved),OUT,clock(),fetch)
             receipt = publish(candidate,OUT,clock(),apply=False)
             progress['previewDigest'] = digest(candidate)
-            atomic_json(PROGRESS,progress,mode=0o600,compact=True)
+            save_progress(progress)
             atomic_json(PREVIEW,candidate,mode=0o600,compact=True)
             print(json.dumps(receipt,ensure_ascii=False))
             return

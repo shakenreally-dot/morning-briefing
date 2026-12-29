@@ -368,6 +368,124 @@ class SelectedSyncTest(unittest.TestCase):
             request.assert_called_once()
             self.assertEqual(marker,listing.read_bytes())
 
+    def staged_cli(self, module, *args):
+        with patch('sys.argv',['collect',*args]),patch('builtins.print') as stdout:
+            module.main()
+            return json.loads(stdout.call_args.args[0])
+
+    def test_listing_claim_outlives_failed_limit_save(self):
+        listing,preview,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get,patch.object(sync.AihotCache,'save',return_value=False):
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            with self.assertRaises((ValueError,OSError)):
+                self.staged_cli(sync,'--listings-only')
+            self.assertEqual(sync.read_json(listing)['status'],'in_progress')
+            self.assertFalse(preview.exists() or progress.exists())
+            self.assertEqual(get.call_count,2)
+
+    def test_unconfirmed_detail_claim_never_requests_a_page(self):
+        listing,_,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get:
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            response.read.return_value = self.item
+            with patch.object(stage,'atomic_json',return_value=False),self.assertRaises((ValueError,OSError)):
+                self.staged_cli(stage,'--ids','aihot-item-a')
+            self.assertFalse(progress.exists())
+            self.assertEqual(get.call_count,2)
+
+    def test_unsaved_pause_blocks_followup_and_preview_after_restart(self):
+        listing,preview,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get:
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            response.read.return_value = self.item
+            vote = self.staged_cli(stage,'--ids','aihot-item-a')['review']
+            proof = listing.parent/'selected-originals/items/a.html'
+            approved = listing.with_name('votes.json')
+            sync.atomic_json(approved,vote)
+            get.side_effect = HTTPError(sync.AIHOT+'/story/s1',429,'pause',{'Retry-After':'90'},None)
+            with patch.object(sync.AihotCache,'save',side_effect=OSError('disk')),self.assertRaises(OSError):
+                self.staged_cli(stage,'--ids','aihot-s1')
+            saved = sync.read_json(progress)
+            self.assertEqual(saved['attempts']['aihot-s1']['status'],'in_progress')
+            self.assertNotIn('pauseUntil',sync.read_json(sync.HTTP_STATE))
+            for args in (['--plan'],['--ids','aihot-s2'],['--approved',str(approved)]):
+                with self.subTest(args=args),self.assertRaisesRegex(ValueError,'未交接'):
+                    self.staged_cli(stage,*args)
+            self.assertEqual(get.call_count,4)
+            self.assertEqual(saved,sync.read_json(progress))
+            self.assertEqual(proof.read_bytes(),self.item)
+            self.assertFalse(preview.exists() or (self.out/'manifest.json').exists())
+
+    def test_interrupted_detail_prevents_applying_an_existing_preview(self):
+        listing,preview,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get:
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            votes = listing.with_name('votes.json')
+            sync.atomic_json(votes,{})
+            self.staged_cli(stage,'--approved',str(votes))
+            saved = sync.read_json(progress)
+            saved['attempts']['aihot-s1'] = dict(status='in_progress',started=sync.stamp(self.now))
+            sync.atomic_json(progress,saved,mode=0o600)
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                self.staged_cli(sync,'--from-preview','--apply')
+            self.assertTrue(preview.exists())
+            self.assertFalse((self.out/'manifest.json').exists())
+            self.assertEqual(get.call_count,2)
+
+    def test_paused_page_is_closed_only_after_access_readback(self):
+        listing,_,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get,patch.object(sync,'HTTP_STATE',listing.with_name('selected-http-v2.json')):
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            get.side_effect = HTTPError(sync.AIHOT+'/story/s1',429,'pause',{'Retry-After':'40'},None)
+            with self.assertRaises(PermissionError):
+                self.staged_cli(stage,'--ids','aihot-s1','aihot-s2')
+            saved = sync.read_json(progress)['attempts']
+            self.assertEqual(set(saved),{'aihot-s1'})
+            self.assertEqual(saved['aihot-s1']['status'],'access_paused')
+            with self.assertRaises(PermissionError):
+                self.staged_cli(stage,'--ids','aihot-s2')
+            stage.datetime.now.return_value = self.now+timedelta(seconds=45)
+            with self.assertRaises(PermissionError):
+                self.staged_cli(stage,'--plan')
+            stage.datetime.now.return_value = self.now+timedelta(seconds=61)
+            plan = self.staged_cli(stage,'--plan')
+            self.assertIn('aihot-s2',plan['remaining'])
+            self.assertNotIn('aihot-s1',plan['remaining'])
+            self.assertEqual(get.call_count,3)
+
+    def test_silent_limit_loss_blocks_sibling_entry_points(self):
+        listing,_,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get,patch.object(sync,'HTTP_STATE',listing.with_name('selected-http-v2.json')):
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            get.side_effect = HTTPError(sync.AIHOT+'/story/s1',429,'pause',{'Retry-After':'50'},None)
+            with patch.object(sync.AihotCache,'save',return_value=False),self.assertRaisesRegex(ValueError,'回读'):
+                self.staged_cli(stage,'--ids','aihot-s1')
+            self.assertEqual(sync.read_json(progress)['attempts']['aihot-s1']['status'],'in_progress')
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                sync.Fetch(self.now)
+            self.assertEqual(get.call_count,3)
+        with patch.object(sync,'HTTP_STATE',self.out/'cache.json'):
+            sync.atomic_json(self.out/'selected-recovery.json',dict(inProgress='aihot-s1'),mode=0o600)
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                self.staged_cli(stage,'--plan')
+
     def test_cli_listing_to_review_and_apply_never_reopens_listing(self):
         listing,preview,progress = self.listing_cli()
         votes = listing.with_name('votes.json')
