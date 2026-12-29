@@ -35,6 +35,70 @@ class SelectedSyncTest(unittest.TestCase):
         value = self.responses.get(route)
         return decode(value) if isinstance(value,bytes) else value
 
+    def test_group_anchor_orders_articles_independently_of_item_clock(self):
+        self.now = datetime(2026,12,29,1,31,tzinfo=timezone.utc)
+        first,middle,last = [self.card(x,1) for x in ('top','a','b')]
+        first.update(anchorAt='2026-12-28T13:38:00Z')
+        middle.update(anchorAt='2026-12-28T13:21:04.288Z')
+        middle['item'].update(timelineAt='2026-12-28T14:34:05.816Z',publishedAt='2026-12-28T14:19:09.000Z')
+        last.update(anchorAt='2026-12-28T12:30:00Z')
+        self.home.update(cards=[first,middle,last],nextCursor=None)
+        snapshot = sync.collect(self.fetch,self.now,self.out,first_page=True)
+        rows = snapshot['manifest']['events']
+        self.assertEqual([row['id'] for row in rows],['aihot-item-top','aihot-item-a','aihot-item-b'])
+        self.assertEqual(rows[1]['timelineAt'],middle['anchorAt'])
+        self.assertEqual(rows[1]['itemTimelineAt'],middle['item']['timelineAt'])
+        self.assertEqual(rows[1]['publishedAt'],middle['item']['publishedAt'])
+        self.assertNotIn('itemTimelineAt',rows[0])
+        self.assertTrue(sync.publish(snapshot,self.out,self.now,apply=True)['applied'])
+        self.assertEqual(sync.read_json(self.out/'manifest.json')['events'],rows)
+        rows[1]['itemTimelineAt'] = '2026-12-30T14:34:05.816Z'
+        with self.assertRaises(ValueError):
+            sync.publish(snapshot,self.out,self.now,apply=True)
+
+    def test_bad_optional_clock_does_not_invent_an_item_time_or_skip_the_page(self):
+        item = self.home['cards'][0]['item']
+        for value in ('bad','2026-12-21T13:00:00','2026-12-23T13:00:00Z',42,
+                      '2026-02-30T00:01Z','2026-12-20T24:00Z','2026-12-21T13:00:00+00:60',
+                      '2026-12-21T01:00:00-25:00','2026-12-21T01:00:00.1234567Z',
+                      '2026-12-22T02:30:00.000001Z'):
+            item.update(timelineAt=value)
+            observed = sync.collect(self.fetch,self.now,self.out,first_page=True)
+            self.assertNotIn('itemTimelineAt',observed['manifest']['events'][0])
+            self.assertEqual(observed['diagnostics']['timeline']['invalidItemTimes'],['aihot-item-a'])
+
+    def test_item_zone_and_calendar_limits_are_strict(self):
+        for value in ('2024-02-29T23:59:59.999999-07:00','2026-12-22T10:30+08:00',
+                      '2026-12-22T02:30:00Z'):
+            self.assertTrue(sync.valid_item_time(value,self.now))
+        for bad in ('0000-01-01T00:00Z','0001-01-01T00:00+03:00','2026-12-21T10:30:00+00:60',
+                    '2026-12-21T12:00:00Z\n','2026-12-21T11:59:60Z'):
+            self.assertFalse(sync.valid_item_time(bad,self.now))
+
+    def test_plan_prioritizes_current_conflicts_and_shows_distinct_clocks(self):
+        self.responses['/story/s6'] = dict(storyDetail=dict(publicId='s6',title='旧标题',digest='正文'))
+        self.saved()
+        self.responses['/hot'][5]['title'] = '新标题'
+        self.home['cards'][0]['item'].update(timelineAt='2026-12-21T09:01:00Z',publishedAt='2026-12-21T09:00:00Z')
+        self.listing_cli()
+        with patch.object(sync,'open_news') as get:
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            plan = self.staged_cli(stage,'--plan')
+            self.assertEqual(plan['priority'],['aihot-s6'])
+            self.assertEqual(next(iter(plan['remaining'])),'aihot-s6')
+            self.assertEqual(plan['articleTimes']['aihot-item-a'],dict(
+                anchorAt=self.home['cards'][0]['anchorAt'],itemTimelineAt='2026-12-21T09:01:00Z',
+                publishedAt='2026-12-21T09:00:00Z'))
+            self.assertEqual(get.call_count,2)
+            with patch.object(stage,'detail_blocked',side_effect=lambda _,route:route=='/story/s6'):
+                held = self.staged_cli(stage,'--plan')
+                self.assertEqual(held['priority'],[])
+                self.assertNotIn('aihot-s6',held['remaining'])
+                self.assertEqual(get.call_count,2)
+
     def test_pagination_pending_and_next_run(self):
         first = sync.collect(self.fetch,self.now,self.out)
         self.assertEqual([r['id'] for r in first['manifest']['events']],['aihot-item-a','aihot-item-b'])

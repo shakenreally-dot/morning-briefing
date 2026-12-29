@@ -224,6 +224,19 @@ def ranking(fetch, home, previous=(), *, report=None):
     return [row.copy() for row in previous]
 
 
+def valid_item_time(value, as_of):
+    """Only a zoned time from the item itself can date its inclusion."""
+    if not isinstance(value,str) or not re.fullmatch(
+            r'\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,6})?)?'
+            r'(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)',value,re.ASCII):
+        return False
+    try:
+        at = moment(value)
+    except OverflowError:
+        return False
+    return at is not None and at <= as_of
+
+
 def article(card):
     row = card['item']
     key, at = row['id'], card['anchorAt']
@@ -270,6 +283,14 @@ def timeline(fetch, home, now, previous, *, report=None, first_page=False):
                 if at < cutoff:
                     complete = True
                     break
+                # The group can predate publication of the article now representing it.
+                # Its anchor alone determines ordering, cutoff, pagination and overlap.
+                item_time = card['item'].get('timelineAt')
+                if item_time is not None:
+                    if valid_item_time(item_time,now.replace(microsecond=0)):
+                        row['itemTimelineAt'] = item_time
+                    else:
+                        info.setdefault('invalidItemTimes',[]).append(row['id'])
                 last = at
                 seen.add(row['id'])
                 batch.append(dict(row, feedOrder=len(rows)+len(batch)))
@@ -618,6 +639,8 @@ def publish(snapshot, output, now, *, apply):
     pending, writes, revoked = [], [], []
     for card in manifest['hotEvents'] + manifest['events']:
         folder,key = identity(card)
+        if 'itemTimelineAt' in card and (folder!='items' or not valid_item_time(card['itemTimelineAt'],at)):
+            raise ValueError('单篇收录时间无效或晚于快照')
         dest = output/folder/(key+'.json')
         if not card['hasReaderFile']:
             pending.append(card['sourceUrl'])

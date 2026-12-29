@@ -89,10 +89,35 @@ function feedTimeIsExact(event: WorkbenchFeatureEvent): boolean | undefined {
   return event.exactTime;
 }
 
+function selectedArticleTimes(event: WorkbenchFeatureEvent): string {
+  const label = (time?: string) => {
+    if (!time || !Number.isFinite(Date.parse(time))) return '';
+    const clock = formatBeijingClock(time);
+    return clock && extractBeijingDay(time) === extractBeijingDay(event.timelineAt)
+      ? clock : formatFlexibleTime(time);
+  };
+  const published = label(event.exactTime === false ? event.publishedAt?.slice(0, 10) : event.publishedAt);
+  const collected = label(event.itemTimelineAt);
+  return [published && `原文发表 ${published}`, collected && `单篇收录 ${collected}`].filter(Boolean).join(' · ');
+}
+
 function timeBasisPrefix(basis?: string): string {
   if (basis === 'timeline' || basis === 'discovered') return '收录';
   if (basis === 'published') return '发表';
   return '';
+}
+
+function folioMeta(event: WorkbenchFeatureEvent, sourceCount: number): string {
+  if (event.intraday) return '日间更新';
+  if (event.selectedPage && event.format === 'article') return selectedArticleTimes(event) || 'AIHOT 精选';
+  const basis = timeBasisPrefix(event.timeBasis);
+  if (basis === '收录' && event.timelineAt && event.publishedAt && event.timelineAt !== event.publishedAt) {
+    const time = formatFlexibleTime(event.exactTime === false ? event.publishedAt.slice(0, 10) : event.publishedAt);
+    if (time) return `${basis} · 原文发表 ${time}`;
+  }
+  if (typeof event.reportCount === 'number' && event.reportCount > 1) return `${event.reportCount} 篇报道`;
+  if (sourceCount > 1) return `${sourceCount} 个来源`;
+  return basis ? `${isAihotFeature(event) ? 'AIHOT ' : ''}${basis}` : '精选';
 }
 
 function eventSearchBlob(event: WorkbenchFeatureEvent): string {
@@ -315,8 +340,8 @@ export function WorkbenchHome({
       for (const event of entries) {
         const raw = feedTime(event);
         const clock = formatBeijingClock(raw, feedTimeIsExact(event));
-        const slotKey = clock || 'date-only';
-        const basisLabel = timeBasisPrefix(event.timeBasis);
+        const basisLabel = event.selectedPage && event.format === 'article' ? '列表' : timeBasisPrefix(event.timeBasis);
+        const slotKey = `${clock || 'date-only'}-${basisLabel}`;
         const previous = slots[slots.length - 1];
         if (previous && previous.slotKey === slotKey) {
           previous.items.push(event);
@@ -570,9 +595,11 @@ export function WorkbenchHome({
                                   dateTime={slot.rawTime}
                                   className="wb-tl-time"
                                   title={
-                                    slot.timeBasisLabel
-                                      ? `${slot.timeBasisLabel}于北京时间 ${slot.timeLabel}`
-                                      : `北京时间 ${slot.timeLabel}`
+                                    slot.timeBasisLabel === '列表'
+                                      ? `AIHOT 列表时间（北京时间 ${slot.timeLabel}）`
+                                      : slot.timeBasisLabel
+                                        ? `${slot.timeBasisLabel}于北京时间 ${slot.timeLabel}`
+                                        : `北京时间 ${slot.timeLabel}`
                                   }
                                 >
                                   {slot.timeLabel}
@@ -614,17 +641,6 @@ export function WorkbenchHome({
                                 maxChars: 175,
                                 maxSentences: 3,
                               });
-                              const basisLabel = timeBasisPrefix(event.timeBasis);
-                              const publishedDiffers =
-                                Boolean(event.timelineAt && event.publishedAt && event.timelineAt !== event.publishedAt) &&
-                                (event.timeBasis === 'timeline' || event.timeBasis === 'discovered');
-                              const publishedLabel = publishedDiffers
-                                ? formatFlexibleTime(
-                                    event.exactTime === false
-                                      ? event.publishedAt?.slice(0, 10)
-                                      : event.publishedAt,
-                                  )
-                                : '';
 
                               return (
                                 <article
@@ -713,17 +729,7 @@ export function WorkbenchHome({
 
                                   <footer className="wb-folio-foot">
                                     <span className="wb-folio-foot-meta">
-                                      {event.intraday
-                                        ? '日间更新'
-                                        : publishedLabel
-                                          ? `${basisLabel || '收录'} · 原文发表 ${publishedLabel}`
-                                          : typeof event.reportCount === 'number' && event.reportCount > 1
-                                            ? `${event.reportCount} 篇报道`
-                                            : sources.length > 1
-                                              ? `${sources.length} 个来源`
-                                              : basisLabel
-                                                ? `${isAihotFeature(event) ? 'AIHOT ' : ''}${basisLabel}`
-                                                : '精选'}
+                                      {folioMeta(event, sources.length)}
                                     </span>
                                     <span className="wb-folio-open" aria-hidden="true">
                                       {pending ? '详情待补 · AIHOT ↗' : <>阅读 <ArrowRight size={13} /></>}

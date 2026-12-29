@@ -9,6 +9,22 @@ function validTimestamp(value: unknown): boolean {
   return typeof value === 'string' && Number.isFinite(Date.parse(value));
 }
 
+function validItemTime(value: unknown, checkedAt: string): boolean {
+  if (typeof value !== 'string') return false;
+  // Keep this profile in sync with selected_sync.valid_item_time. Date.parse
+  // alone normalizes February 30 and 24:00, and drops sub-millisecond digits.
+  const iso = /^(\d{4}-\d\d-\d\d)T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,6})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/;
+  const match = iso.exec(value);
+  if (!match || value.startsWith('0000-')) return false;
+  const date = new Date(match[1] + 'T00:00:00Z');
+  if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== match[1]) return false;
+  const instant = new Date(value);
+  if (!Number.isFinite(instant.valueOf()) || instant.getUTCFullYear() < 1 || instant.getUTCFullYear() > 9999) return false;
+  const limit = Date.parse(checkedAt);
+  const micros = (s: string) => (s.match(/\.(\d+)/)?.[1] || '').padEnd(6, '0').slice(3, 6);
+  return instant.valueOf() < limit || (instant.valueOf() === limit && micros(value) <= micros(checkedAt));
+}
+
 export function validSelection(value: unknown): value is Manifest {
   const data = value as Manifest;
   if (!data || !validTimestamp(data.checkedAt) || typeof data.timelineComplete !== 'boolean' ||
@@ -25,6 +41,7 @@ export function validSelection(value: unknown): value is Manifest {
       card.format !== (story ? 'event' : 'article') || card.origin !== 'aihot' ||
       typeof card.title !== 'string' || !card.title.trim() || typeof card.hasReaderFile !== 'boolean' ||
       (card.hasReaderFile && !/^[a-f0-9]{64}$/.test(card.readerSourceVersion || ''))) return false;
+    if (card.itemTimelineAt !== undefined && (story || !validItemTime(card.itemTimelineAt, data.checkedAt))) return false;
     seen.add(card.id);
     const key = card.id.slice(prefix.length);
     return /^[a-zA-Z0-9_-]{1,80}$/.test(key) &&
