@@ -55,13 +55,15 @@ def load_detail_holds(path):
     if path.resolve() != path:
         raise ValueError('精选停采记录不能使用链接')
     if not path.exists():
-        return
-    urls = json.loads(path.read_bytes())
+        return []
+    from morning_store import private_json
+    urls = private_json(path)
     if not isinstance(urls,list) or any(
             not isinstance(url,str) or not re.fullmatch(
                 re.escape(AIHOT)+r'/(?:story|items)/'+KEY.pattern, url) for url in urls):
         raise ValueError('精选单页停采须逐条提供对应的专题或条目网址')
     add_link_holds(urls)
+    return sorted({digest(url) for url in urls})
 
 
 def detail_blocked(fetch, route):
@@ -763,25 +765,90 @@ def require_finished_pages(progress):
         raise ValueError('精选详情取件未交接，先核对原件、在途和访问限制')
 
 
+def page_key(progress):
+    # Bind the cache to the exact listing and set of attempts, not its payloads.
+    return digest([progress['base'],sorted(progress['attempts'])])
+
+
+def page_limits(state):
+    # Keep manual stops independent of transport errors. Only compare their
+    # identities, never add a page to the approval list from this record.
+    return dict(pauseUntil=state.get('pauseUntil',0),unscopedDenial=bool(state.get('unscopedDenial')),
+                restrictedRoutes=sorted(state.get('restrictedRoutes',[])),
+                exactHolds=load_detail_holds(HTTP_STATE.with_name('selected-access.json')))
+
+
+def compare_limits(current,required):
+    if (not current['pauseUntil'] >= required['pauseUntil']
+            or (required['unscopedDenial'] and not current['unscopedDenial'])
+            or not set(required['restrictedRoutes'])<=set(current['restrictedRoutes'])
+            or not set(required['exactHolds'])<=set(current['exactHolds'])):
+        raise ValueError('精选访问限制未交接，记录缺失或已回退，先核对原批')
+
+
+def confirm_limits(state,prior=None,*,save=False):
+    # Ordinary and targeted collection do not always have a staged ledger.
+    # Keep their actual access constraints independently of cache retention.
+    from morning_store import private_json
+    current = page_limits(state)
+    if prior is not None:
+        compare_limits(current,prior)
+    path = HTTP_STATE.with_name('selected-limits.json')
+    known = None
+    if path.exists() or path.is_symlink():
+        record = private_json(path)
+        if not isinstance(record,dict) or record.get('checksum')!=digest(record.get('limits')):
+            raise ValueError('精选限制记录回读不符，先核对交接')
+        known = record['limits']
+        compare_limits(current,known)
+    if save and current!=known and any(current.values()):
+        store_preview(path,dict(limits=current,checksum=digest(current)))
+    return current
+
+
+def read_page_progress(path,token):
+    from morning_store import private_json
+    if not path.is_file():
+        raise ValueError('精选详情登记缺失，先核对原批，不能从零开始')
+    progress = private_json(path)
+    require_finished_pages(progress)
+    checksum = progress.pop('checksum',None)
+    if progress.get('base')!=token or digest(progress)!=checksum:
+        raise ValueError('精选原榜与详情登记不符，先核对本批')
+    if not HTTP_STATE.is_file():
+        raise ValueError('精选限制记录缺失，先恢复并核对原批')
+    state = private_json(HTTP_STATE)
+    confirm_limits(state,progress['limits'])
+    if state.get('selectedPages')!=page_key(progress):
+        raise ValueError('精选取件进度或限制缺失，先核实原批和交接')
+    return progress
+
+
 def check_private_handoff(folder):
     # Both detail commands share the same AIHOT access state. An interrupted
     # request can leave an older, apparently clear HTTP state on disk.
     from morning_store import private_json
-    for name in ('selected-observation','selected-pages','selected-recovery','selected-listings'):
+    pages = folder/'selected-pages.json'
+    listings = folder/'selected-listings.json'
+    for name in ('selected-observation','selected-recovery','selected-listings'):
         path = folder/(name+'.json')
         if path.exists() or path.is_symlink():
             data = private_json(path)
             if not isinstance(data,dict) or 'inProgress' in data or data.get('status')=='in_progress':
                 raise ValueError('精选取件未交接，先核对在途和访问限制')
-            if name=='selected-pages':
-                require_finished_pages(data)
+            if name=='selected-listings':
+                if not data.get('checksum') or data['checksum']!=digest(data.get('snapshot')):
+                    raise ValueError('请核对原始榜页校验值')
+                read_page_progress(pages,data['checksum'])
+    if (pages.exists() or pages.is_symlink()) and not listings.exists():
+        raise ValueError('精选取件未交接，缺少原始榜页')
 
 
 class Fetch:
     def __init__(self, now):
         check_private_handoff(HTTP_STATE.parent)
-        load_detail_holds(HTTP_STATE.with_name('selected-access.json'))
         self.cache = AihotCache(HTTP_STATE, now=now, opener=self.open)
+        self.limits = confirm_limits(self.cache.state)
         self.cache.retry_delays = (1,)
         self.single_request = False
         self.keep_original = False
@@ -803,6 +870,7 @@ class Fetch:
             self.cache.state['unscopedDenial'] = True
         self.cache.state['restrictedRoutes'] = sorted(
             route for route,entry in self.cache.entries.items() if entry.get('restricted'))
+        self.limits = confirm_limits(self.cache.state,self.limits,save=True)
         self.cache.save()
 
     def save_verified(self):
@@ -828,6 +896,11 @@ class Fetch:
             raise PermissionError('AIHOT 已停采')
         if self.cache.state.get('pauseUntil',0) > self.cache.now:
             raise _TimedPause('AIHOT 处于限流等待期')
+        try:
+            self.limits = confirm_limits(self.cache.state,self.limits)
+        except (OSError,ValueError) as exc:
+            # A local handoff failure is neither a malformed page nor a refusal.
+            raise RuntimeError('精选访问记录已变，先核实原批和交接') from exc
 
     def open(self, request, *, timeout):
         self.check()
@@ -908,8 +981,7 @@ def run(args,parser):
             batch = private_json(LISTINGS)
             if batch.get('status')=='in_progress':
                 parser.error('榜页取件在途或中断，请核实原批状态')
-            progress = private_json(LISTINGS.with_name('selected-pages.json'))
-            require_finished_pages(progress)
+            progress = read_page_progress(LISTINGS.with_name('selected-pages.json'),batch['checksum'])
             if (not saved.get('listingDigest')==batch['checksum']==digest(batch['snapshot'])==progress['base']
                     or digest(saved)!=progress.get('previewDigest')):
                 parser.error('本批预览或核稿进度已变，禁止混用')
@@ -929,9 +1001,17 @@ def run(args,parser):
             fetch.cache.retry_delays = ()
             try:
                 snapshot = collect(fetch,now,OUT,listings_only=True)
+                progress = dict(base=digest(snapshot),attempts={})
+                fetch.cache.state['selectedPages'] = page_key(progress)
             finally:
                 fetch.save_verified()
-            store_preview(LISTINGS,dict(snapshot=snapshot,checksum=digest(snapshot)))
+            # A missing ledger cannot prove that no details were attempted.
+            pages = LISTINGS.with_name('selected-pages.json')
+            claim_private(pages,started=now.isoformat())
+            progress['limits'] = page_limits(fetch.cache.state)
+            store_preview(pages,dict(progress,checksum=digest(progress)))
+            read_page_progress(pages,progress['base'])
+            store_preview(LISTINGS,dict(snapshot=snapshot,checksum=progress['base']))
         else:
             if LISTINGS.exists() or LISTINGS.is_symlink():
                 parser.error('已存在分步取件材料，先核实进度')

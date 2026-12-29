@@ -14,7 +14,7 @@ from selected_recovery import read_pages
 from selected_sync import (AIHOT, LISTINGS, OUT, PREVIEW, WINDOW, Fetch, activate_holds, atomic_json,
                            detail_blocked, digest, identity, moment, protect_readers, publish, read_json,
                            reader, reader_content, require_finished_pages, selection_session, stamp,
-                           store_preview, valid_packet)
+                           store_preview, valid_packet, page_key, page_limits, read_page_progress)
 from workbench_features import BEIJING, atomic_bytes
 
 PROGRESS = LISTINGS.with_name('selected-pages.json')
@@ -58,8 +58,9 @@ def validate(snapshot, output, now, fetch):
 
 
 def save_progress(progress):
-    atomic_json(PROGRESS,progress,mode=0o600,compact=True)
-    if digest(private_json(PROGRESS))!=digest(progress):
+    record = dict(progress,checksum=digest(progress))
+    atomic_json(PROGRESS,record,mode=0o600,compact=True)
+    if digest(private_json(PROGRESS))!=digest(record):
         raise ValueError('取件进度回读不符，请核对交接')
 
 
@@ -81,15 +82,18 @@ def take(snapshot,progress,ids,fetch,output,save,clock):
         validate(snapshot,output,now,fetch)
         progress['attempts'][uid] = dict(started=stamp(now),status='in_progress')
         save(progress)
+        fetch.cache.state['selectedPages'] = page_key(progress)
         fetch.cache.now = now.timestamp()
         try:
             result = read_pages(cards,[uid],fetch,now)
         except PermissionError:
             fetch.save_verified()
+            progress['limits'] = page_limits(fetch.cache.state)
             progress['attempts'][uid].update(status='access_paused',ended=stamp(clock()))
             save(progress)
             raise
         fetch.save_verified()
+        progress['limits'] = page_limits(fetch.cache.state)
         attempt = progress['attempts'][uid]
         if uid in result['details']:
             entry = result['details'][uid]
@@ -194,10 +198,7 @@ def run(args,parser):
         token = digest(snapshot)
         if batch['checksum']!=token:
             parser.error('请核对原始榜页校验值')
-        progress = private_json(PROGRESS) if PROGRESS.exists() else dict(base=token,attempts={})
-        require_finished_pages(progress)
-        if progress['base']!=token:
-            parser.error('已有另一批详情，不覆盖')
+        progress = read_page_progress(PROGRESS,token)
         fetch = Fetch(clock())
         cards = validate(snapshot,OUT,clock(),fetch)
         if args.ids or args.approved:
@@ -211,6 +212,7 @@ def run(args,parser):
         if args.approved:
             candidate = prepare(snapshot,progress,private_json(args.approved),OUT,clock(),fetch)
             receipt = publish(candidate,OUT,clock(),apply=False)
+            progress['limits'] = fetch.limits
             progress['previewDigest'] = digest(candidate)
             save_progress(progress)
             store_preview(PREVIEW,candidate)

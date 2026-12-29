@@ -330,7 +330,7 @@ class SelectedSyncTest(unittest.TestCase):
         self.assertNotIn('aihot-item-b',snapshot['requests'])
         with self.assertRaisesRegex(ValueError,'直接应用'):
             sync.publish(snapshot,self.out,self.now,apply=True)
-        return snapshot,dict(attempts={}),sync.Fetch(self.now+timedelta(seconds=10))
+        return snapshot,dict(base=sync.digest(snapshot),attempts={}),sync.Fetch(self.now+timedelta(seconds=10))
 
     def test_staged_read_uses_one_original_no_repeat_and_offline_exact_review(self):
         snap, progress, fetch = self.stage()
@@ -416,7 +416,217 @@ class SelectedSyncTest(unittest.TestCase):
             self.assertCountEqual([c.args[0].full_url for c in request.call_args_list],
                                   [sync.AIHOT+'/',sync.AIHOT+'/hot'])
         self.assertIn('snapshot',sync.read_json(listing))
-        self.assertFalse(preview.exists() or progress.exists())
+        self.assertFalse(preview.exists())
+        self.assertEqual(sync.read_json(progress)['attempts'],{})
+
+    def paired_files(self):
+        listing, preview, progress = self.listing_cli()
+        cache = listing.with_name('selected-http-v2.json')
+        self.enterContext(patch.object(sync,'HTTP_STATE',cache))
+        get = self.enterContext(patch.object(sync,'open_news'))
+        response = get.return_value.__enter__.return_value
+        response.headers = {}
+        response.read.return_value = b'listing'
+        self.staged_cli(sync,'--listings-only')
+        return listing,preview,progress,cache,get
+
+    def test_missing_or_older_progress_never_reopens_a_detail(self):
+        listing,preview,progress,cache,get = self.paired_files()
+        empty = progress.read_bytes()
+        self.assertEqual(progress.stat().st_mode & 0o777,0o600)
+        get.return_value.__enter__.return_value.read.return_value = self.item
+        report = self.staged_cli(stage,'--ids','aihot-item-a')
+        votes = listing.with_name('votes.json')
+        sync.atomic_json(votes,report['review'])
+        ledger = progress.read_bytes()
+        original = cache.read_bytes()
+        progress.rename(self.out/'missing.json')
+        for kind in ('missing','old','altered'):
+            if kind=='old':
+                progress.write_bytes(empty)
+            if kind=='altered':
+                data = json.loads(ledger)
+                data['attempts']['aihot-item-a']['status'] = 'other'
+                sync.atomic_json(progress,data)
+            with self.subTest(kind=kind):
+                for args in (['--plan'],['--ids','aihot-item-a'],['--approved',str(votes)]):
+                    with self.assertRaises(ValueError):
+                        self.staged_cli(stage,*args)
+                with self.assertRaises(ValueError):
+                    sync.Fetch(self.now)
+                self.assertEqual(get.call_count,3)
+                self.assertEqual(cache.read_bytes(),original)
+                self.assertFalse(preview.exists())
+        progress.write_bytes(ledger)
+        resumed = self.staged_cli(stage,'--plan')
+        self.assertNotIn('aihot-item-a',resumed['remaining'])
+        self.assertEqual(resumed['review'],report['review'])
+        self.assertEqual(get.call_count,3)
+
+    def test_lost_or_older_access_state_blocks_plan_and_other_pages(self):
+        listing,preview,progress,cache,get = self.paired_files()
+        original = cache.read_bytes()
+        get.side_effect = HTTPError(sync.AIHOT+'/story/s1',429,'pause',{'Retry-After':'90'},None)
+        with self.assertRaises(PermissionError):
+            self.staged_cli(stage,'--ids','aihot-s1')
+        ledger = progress.read_bytes()
+        active = cache.read_bytes()
+        cache.rename(self.out/'relocated.json')
+        for kind in ('missing','old','shortened'):
+            if kind=='old':
+                cache.write_bytes(original)
+            if kind=='shortened':
+                state = json.loads(active)
+                state['pauseUntil'] = self.now.timestamp()
+                sync.atomic_json(cache,state)
+            with self.subTest(kind=kind):
+                for args in (['--plan'],['--ids','aihot-s2']):
+                    with self.assertRaises(ValueError):
+                        self.staged_cli(stage,*args)
+                with self.assertRaises(ValueError):
+                    sync.Fetch(self.now)
+                self.assertEqual(get.call_count,3)
+                self.assertEqual(progress.read_bytes(),ledger)
+                self.assertFalse(preview.exists())
+        cache.write_bytes(active)
+        stage.datetime.now.return_value = self.now+timedelta(seconds=89)
+        with self.assertRaises(PermissionError):
+            self.staged_cli(stage,'--plan')
+        stage.datetime.now.return_value = self.now+timedelta(seconds=90)
+        resumed = self.staged_cli(stage,'--plan')
+        self.assertNotIn('aihot-s1',resumed['remaining'])
+        self.assertIn('aihot-s2',resumed['remaining'])
+        self.assertEqual(get.call_count,3)
+
+    def test_access_floor_retains_single_page_stops_and_accepts_later_ones(self):
+        listing,preview,progress,cache,get = self.paired_files()
+        get.side_effect = HTTPError(sync.AIHOT+'/story/s1',403,'forbidden',{},None)
+        self.staged_cli(stage,'--ids','aihot-s1')
+        held = sync.read_json(cache)
+        self.assertIn('/story/s1',held['restrictedRoutes'])
+        sync.atomic_json(cache,dict(held,restrictedRoutes=[]))
+        with self.assertRaises(ValueError):
+            self.staged_cli(stage,'--plan')
+        sync.atomic_json(cache,dict(held,restrictedRoutes=['/story/s1','/story/s2']))
+        remaining = self.staged_cli(stage,'--plan')['remaining']
+        self.assertNotIn('aihot-s1',remaining)
+        self.assertNotIn('aihot-s2',remaining)
+        self.assertIn('aihot-s3',remaining)
+        self.assertEqual(get.call_count,3)
+
+    def test_manual_exact_holds_survive_unrelated_page_and_lost_handoff(self):
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            listing,preview,progress,cache,get = self.paired_files()
+            manual = listing.with_name('selected-access.json')
+            held = [sync.AIHOT+'/story/s1',sync.AIHOT+'/story/s2']
+            sync.atomic_json(manual,held)
+            self.assertNotIn('aihot-s1',self.staged_cli(stage,'--plan')['remaining'])
+            get.return_value.__enter__.return_value.read.return_value = self.item
+            decision = self.staged_cli(stage,'--ids','aihot-item-a')
+            self.assertIn('aihot-item-a',decision['review'])
+            ledger = progress.read_bytes()
+            manual.rename(self.out/'lost.json')
+            for kind in ('missing','shorter','different'):
+                with self.subTest(kind=kind),patch.object(network,'HELD_LINKS',frozenset()):
+                    if kind!='missing':
+                        sync.atomic_json(manual,held[1:] if kind=='shorter' else [*held[1:],sync.AIHOT+'/story/s3'])
+                    with self.assertRaisesRegex(ValueError,'未交接'):
+                        self.staged_cli(stage,'--plan')
+                    with self.assertRaises(ValueError):
+                        self.staged_cli(stage,'--ids','aihot-s4')
+                    self.assertEqual(progress.read_bytes(),ledger)
+                    self.assertEqual(get.call_count,3)
+            with patch.object(network,'HELD_LINKS',frozenset()):
+                sync.atomic_json(manual,[*reversed(held),sync.AIHOT+'/story/s3'])
+                remaining = self.staged_cli(stage,'--plan')['remaining']
+                self.assertFalse(set(remaining)&{'aihot-s1','aihot-s2','aihot-s3','aihot-item-a'})
+                self.assertIn('aihot-s4',remaining)
+                self.assertEqual(get.call_count,3)
+
+    def test_precise_holds_added_at_review_cannot_disappear_before_apply(self):
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            listing,preview,progress,cache,get = self.paired_files()
+            manual = listing.with_name('selected-access.json')
+            sync.atomic_json(manual,[sync.AIHOT+'/story/s1'])
+            votes = listing.with_name('votes.json')
+            sync.atomic_json(votes,{})
+            self.staged_cli(stage,'--approved',str(votes))
+            manual.rename(self.out/'missing.json')
+            with patch.object(network,'HELD_LINKS',frozenset()),self.assertRaises(ValueError):
+                self.staged_cli(sync,'--from-preview','--apply')
+            self.assertFalse((self.out/'manifest.json').exists())
+            self.assertEqual(get.call_count,2)
+
+    def test_standalone_access_limits_survive_a_lost_cache(self):
+        import selected_recovery as recovery
+        for mode in ('recovery','ordinary'):
+            folder = self.out/mode
+            folder.mkdir()
+            state = folder/'selected-http-v2.json'
+            clock = self.enterContext(patch.object(recovery,'datetime',wraps=datetime))
+            clock.now.return_value = self.now
+            self.enterContext(patch.object(recovery,'activate_holds'))
+            self.enterContext(patch.object(recovery,'OUT',folder))
+            self.enterContext(patch.object(recovery,'PREVIEW',folder/'selected-recovery.json'))
+            path = folder/'manifest.json'
+            sync.atomic_json(path,dict(events=[],hotEvents=[
+                dict(id='aihot-s1',format='event',hasReaderFile=False,sourceUrl=sync.AIHOT+'/story/s1')]))
+            with self.subTest(mode=mode),patch.object(sync,'HTTP_STATE',state), \
+                    patch.object(sync,'open_news') as get:
+                error = HTTPError(sync.AIHOT+('/story/s1' if mode=='recovery' else '/'),429,'wait',{'Retry-After':'90'},None)
+                get.side_effect = error
+                if mode=='recovery':
+                    with self.assertRaises(PermissionError):
+                        self.staged_cli(recovery,'--ids','aihot-s1')
+                else:
+                    fetch = sync.Fetch(self.now)
+                    with self.assertRaises(PermissionError),sync.observing(self.now,'collect',fetch):
+                        try:
+                            fetch('/')
+                        finally:
+                            fetch.save_verified()
+                proof = folder/'selected-limits.json'
+                self.assertEqual(proof.stat().st_mode & 0o777,0o600)
+                self.assertNotIn('payload',proof.read_text())
+                moved = folder/'moved.json'
+                state.rename(moved)
+                with self.assertRaisesRegex(ValueError,'未交接'):
+                    sync.Fetch(self.now+timedelta(seconds=10))
+                moved.rename(state)
+                with self.assertRaises(PermissionError):
+                    sync.Fetch(self.now+timedelta(seconds=89)).check()
+                sync.Fetch(self.now+timedelta(seconds=90)).check()
+                self.assertEqual(get.call_count,1)
+
+    def test_initial_ledger_must_be_saved_before_completed_listings(self):
+        listing,preview,progress = self.listing_cli()
+        def drop_ledger(path,*args,**kwargs):
+            if path!=progress:
+                return write(path,*args,**kwargs)
+        write = sync.atomic_json
+        with patch.object(sync,'open_news') as get,patch.object(sync,'atomic_json',side_effect=drop_ledger):
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            with self.assertRaises(ValueError):
+                self.staged_cli(sync,'--listings-only')
+            self.assertEqual(sync.read_json(listing)['status'],'in_progress')
+            with patch('sys.stderr'),self.assertRaises(SystemExit):
+                self.staged_cli(stage,'--plan')
+            self.assertFalse(preview.exists())
+            self.assertEqual(get.call_count,2)
+
+    def test_lost_ledger_blocks_an_already_prepared_preview(self):
+        listing,preview,progress,cache,get = self.paired_files()
+        votes = listing.with_name('votes.json')
+        sync.atomic_json(votes,{})
+        self.staged_cli(stage,'--approved',str(votes))
+        self.assertTrue(preview.is_file())
+        progress.rename(self.out/'missing.json')
+        with self.assertRaises(ValueError):
+            self.staged_cli(sync,'--from-preview','--apply')
+        self.assertFalse((self.out/'manifest.json').exists())
+        self.assertEqual(get.call_count,2)
 
     def test_interrupted_listing_claim_survives_and_blocks_restart_and_detail_plan(self):
         listing,_,_ = self.listing_cli()
@@ -461,7 +671,7 @@ class SelectedSyncTest(unittest.TestCase):
             response.read.return_value = self.item
             with patch.object(stage,'atomic_json',return_value=False),self.assertRaises((ValueError,OSError)):
                 self.staged_cli(stage,'--ids','aihot-item-a')
-            self.assertFalse(progress.exists())
+            self.assertEqual(sync.read_json(progress)['attempts'],{})
             self.assertEqual(get.call_count,2)
 
     def test_unsaved_pause_blocks_followup_and_preview_after_restart(self):
@@ -680,8 +890,10 @@ class SelectedSyncTest(unittest.TestCase):
             self.assertFalse(preview.exists())
             with patch('sys.stderr'),self.assertRaises(SystemExit):
                 invoke(sync,'--listings-only')
+            ledger = progress.read_bytes()
             plan = invoke(stage,'--plan')
-            self.assertFalse(progress.exists())
+            self.assertEqual(progress.read_bytes(),ledger)
+            self.assertEqual(sync.read_json(progress)['attempts'],{})
             self.assertEqual(len(plan['remaining']),11)
             self.assertEqual(request.call_count,2)
             response.read.return_value=self.item
