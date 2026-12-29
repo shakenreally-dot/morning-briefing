@@ -246,8 +246,10 @@ class HarvesterTests(unittest.TestCase):
             self.assertIn('原件28',handoff)
             self.assertNotIn(first['candidates'][0]['id'],handoff)
             self.assertEqual((folder/'brief.txt').stat().st_mode&0o777,0o600)
-            self.assertEqual(len({args.args[0]['url'] for args in read.call_args_list}),96)
-            self.assertEqual(read.call_count,96)
+            # Workers finish out of order. The shared mock counter can lose an
+            # increment, and a count alone cannot distinguish repeats from gaps.
+            self.assertCountEqual([c.args[0]['url'] for c in read.call_args_list],
+                                  [f'https://example.org/{i}' for i in range(96)])
             load.assert_called_once()
             with self.assertRaisesRegex(ValueError,'调高'):
                 cloud_desk.collect(cutoff,limit=96,extend=True,work=Path(tmp))
@@ -277,7 +279,9 @@ class HarvesterTests(unittest.TestCase):
                 patch.object(cloud_desk,'candidate',side_effect=lambda row,_,**kw:dict(row)) as get:
             folder = Path(tmp)/'2026-12-14/daily'
             batch = cloud_desk.collect(cutoff,work=Path(tmp))
-            self.assertEqual(len(batch['candidates']),42)
+            self.assertEqual((len(batch['candidates']),batch['unread']),(42,28))
+            self.assertCountEqual([c.args[0]['url'] for c in get.call_args_list],
+                                  [f'https://example.org/{i}' for i in range(42)])
             states = read_json(folder/'open-review.json')
             self.assertEqual([x['status'] for x in states['dailyCoverage']],['未判','未读','近期已有记录'])
             self.assertEqual(states['openPictures'],42)
@@ -289,7 +293,9 @@ class HarvesterTests(unittest.TestCase):
             changed = cloud_desk.collect(cutoff,work=Path(tmp),extend=True,limit=56)
             self.assertEqual(read_json(folder/'outcomes.json'),dict(batch=digest(changed),outcomes=decisions))
             self.assertEqual(read_json(folder/'open-review.json')['counts']['未判'],55)
-            self.assertEqual(get.call_count,56)
+            self.assertEqual((len(changed['candidates']),changed['unread']),(56,14))
+            self.assertCountEqual([c.args[0]['url'] for c in get.call_args_list],
+                                  [f'https://example.org/{i}' for i in range(56)])
             sources.assert_called_once()
             original = folder/'sources'/(batch['candidates'][1]['id']+'.json')
             original.write_text(json.dumps(dict(read_json(original),byline='署名已变')))
@@ -355,8 +361,8 @@ class HarvesterTests(unittest.TestCase):
                 path.write_text(json.dumps(dict(batch=digest(batch),outcomes=answers)))
             self.assertIsNone(reconcile(folder,root)['nextLimit'])
             self.assertEqual((folder/'review.json').read_text(),'原审稿结果')
-            self.assertEqual(len({x.args[0]['url'] for x in read.call_args_list}),140)
-            self.assertEqual(read.call_count,140)
+            self.assertCountEqual([c.args[0]['url'] for c in read.call_args_list],
+                                  [f'https://example.org/{i}' for i in range(140)])
             directory.assert_called_once()
 
     def test_transferred_holds_block_domains_subdomains_and_redirect_destinations(self):
