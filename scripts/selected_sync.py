@@ -763,18 +763,56 @@ def require_finished_pages(progress):
         raise ValueError('精选详情取件未交接，先核对原件、在途和访问限制')
 
 
+def page_key(progress):
+    # Bind the cache to the exact listing and set of attempts, not its payloads.
+    return digest([progress['base'],sorted(progress['attempts'])])
+
+
+def page_limits(state):
+    return dict(pauseUntil=state.get('pauseUntil',0),unscopedDenial=bool(state.get('unscopedDenial')),
+                restrictedRoutes=sorted(state.get('restrictedRoutes',[])))
+
+
+def read_page_progress(path,token):
+    from morning_store import private_json
+    if not path.is_file():
+        raise ValueError('精选详情登记缺失，先核对原批，不能从零开始')
+    progress = private_json(path)
+    require_finished_pages(progress)
+    checksum = progress.pop('checksum',None)
+    if progress.get('base')!=token or digest(progress)!=checksum:
+        raise ValueError('精选原榜与详情登记不符，先核对本批')
+    if not HTTP_STATE.is_file():
+        raise ValueError('精选限制记录缺失，先恢复并核对原批')
+    state = private_json(HTTP_STATE)
+    limits = progress['limits']
+    current = page_limits(state)
+    if (state.get('selectedPages')!=page_key(progress)
+            or current['pauseUntil'] < limits['pauseUntil']
+            or (limits['unscopedDenial'] and not current['unscopedDenial'])
+            or not set(limits['restrictedRoutes'])<=set(current['restrictedRoutes'])):
+        raise ValueError('精选取件进度或限制缺失，先核实原批和交接')
+    return progress
+
+
 def check_private_handoff(folder):
     # Both detail commands share the same AIHOT access state. An interrupted
     # request can leave an older, apparently clear HTTP state on disk.
     from morning_store import private_json
-    for name in ('selected-observation','selected-pages','selected-recovery','selected-listings'):
+    pages = folder/'selected-pages.json'
+    listings = folder/'selected-listings.json'
+    for name in ('selected-observation','selected-recovery','selected-listings'):
         path = folder/(name+'.json')
         if path.exists() or path.is_symlink():
             data = private_json(path)
             if not isinstance(data,dict) or 'inProgress' in data or data.get('status')=='in_progress':
                 raise ValueError('精选取件未交接，先核对在途和访问限制')
-            if name=='selected-pages':
-                require_finished_pages(data)
+            if name=='selected-listings':
+                if not data.get('checksum') or data['checksum']!=digest(data.get('snapshot')):
+                    raise ValueError('请核对原始榜页校验值')
+                read_page_progress(pages,data['checksum'])
+    if (pages.exists() or pages.is_symlink()) and not listings.exists():
+        raise ValueError('精选取件未交接，缺少原始榜页')
 
 
 class Fetch:
@@ -908,8 +946,7 @@ def run(args,parser):
             batch = private_json(LISTINGS)
             if batch.get('status')=='in_progress':
                 parser.error('榜页取件在途或中断，请核实原批状态')
-            progress = private_json(LISTINGS.with_name('selected-pages.json'))
-            require_finished_pages(progress)
+            progress = read_page_progress(LISTINGS.with_name('selected-pages.json'),batch['checksum'])
             if (not saved.get('listingDigest')==batch['checksum']==digest(batch['snapshot'])==progress['base']
                     or digest(saved)!=progress.get('previewDigest')):
                 parser.error('本批预览或核稿进度已变，禁止混用')
@@ -929,9 +966,17 @@ def run(args,parser):
             fetch.cache.retry_delays = ()
             try:
                 snapshot = collect(fetch,now,OUT,listings_only=True)
+                progress = dict(base=digest(snapshot),attempts={})
+                fetch.cache.state['selectedPages'] = page_key(progress)
             finally:
                 fetch.save_verified()
-            store_preview(LISTINGS,dict(snapshot=snapshot,checksum=digest(snapshot)))
+            # A missing ledger cannot prove that no details were attempted.
+            pages = LISTINGS.with_name('selected-pages.json')
+            claim_private(pages,started=now.isoformat())
+            progress['limits'] = page_limits(fetch.cache.state)
+            store_preview(pages,dict(progress,checksum=digest(progress)))
+            read_page_progress(pages,progress['base'])
+            store_preview(LISTINGS,dict(snapshot=snapshot,checksum=progress['base']))
         else:
             if LISTINGS.exists() or LISTINGS.is_symlink():
                 parser.error('已存在分步取件材料，先核实进度')
