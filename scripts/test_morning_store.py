@@ -88,7 +88,9 @@ class PrivateMorning(TestCase):
             with self.assertRaisesRegex(ValueError,'候选不足'):
                 desk.collect(cut,work=self.store)
             result = morning.review(cut,work=self.store,data=desk.DATA,advance=True)
-        self.assertEqual((sub.call_count,fetch.call_count),(2,98))
+        self.assertEqual(sub.call_count,2)
+        self.assertCountEqual([c.args[0]['url'] for c in fetch.call_args_list],
+                              [f'https://example.org/{i}' for i in range(98)])
         self.assertEqual((result['unread'],result['unresolved']),(0,96))
         self.assertEqual(len(result['packet']['included']),2)
 
