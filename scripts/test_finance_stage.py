@@ -281,7 +281,10 @@ class FinanceHandoff(TestCase):
                     response.read.return_value=raw
                     self.scan(followup=[ids[i]])
                     fail=json.loads(self.scan(followup='plan'))['failures'][ids[i]]
-                    self.assertEqual(fail,dict(stage=phase,httpStatus=200))
+                    expected = dict(stage=phase,httpStatus=200)
+                    if phase == 'body':
+                        expected['bodyReason'] = 'missing_scope'
+                    self.assertEqual(fail,expected)
             response.read.side_effect=IncompleteRead(b'private partial',42)
             self.scan(followup=ids[5:6])
             response.read.side_effect=None
@@ -291,11 +294,86 @@ class FinanceHandoff(TestCase):
         self.assertEqual(failures[ids[5]],dict(stage='response',httpStatus=200))
         self.assertEqual(failures[ids[3]],dict(stage='request',httpStatus=403))
         self.assertEqual(failures[ids[4]],dict(stage='request'))
-        self.assertEqual(failures[ids[6]],dict(stage='body'))
+        self.assertEqual(failures[ids[6]],dict(stage='body',bodyReason='not_article_html'))
         self.assertEqual(len(failures),7)
         self.assertNotIn('private',self.originals.read_text())
         self.assertFalse(self.export.with_suffix('.pages').exists())
         self.assertEqual(self.read.call_count,8)
+
+    def test_rejected_bodies_keep_only_the_decision_and_bounded_counts(self):
+        import source_articles as source
+        host = 'https://www.news.cn/item'
+        pbc = 'https://www.pbc.gov.cn/item'
+        def notice(text):
+            return ('<body><div id="zoom"><p>'+text+'</p><table><tr><td>内容</td></tr></table>'
+                    '<p>中国人民银行公开市场业务操作室</p></div></body>')
+        short = notice('示例')
+        cases = [
+            ('<div>private</div>', 'not_article_html'),
+            ('<body><title>Access Denied</title>private</body>', 'access_or_error_title'),
+            ('<body><script>{"isAccessibleForFree": false}</script></body>', 'subscription_metadata'),
+            ('<body><aside>private</aside></body>', 'missing_scope'),
+            ('<body><div id="detailContent" class="paywall">private</div></body>', 'access_marker'),
+            ('<body><div id="detailContent"><p>订阅后可阅读</p></div></body>', 'access_prompt'),
+        ]
+        for raw,reason in cases:
+            with self.subTest(reason=reason),source.trace_article() as failure:
+                source.article_stage('body')
+                with self.assertRaises(ValueError):
+                    source.extract(raw.encode(),host)
+                self.assertEqual(failure,dict(stage='body',bodyReason=reason))
+        with source.trace_article() as failure:
+            source.article_stage('body',200)
+            with self.assertRaises(ValueError):
+                source.extract(short.encode(),pbc)
+            stats = failure['bodyStats']
+            self.assertEqual(failure['bodyReason'],'insufficient_text')
+            self.assertEqual(stats,dict(length=len('示例  中国人民银行公开市场业务操作室'),
+                                        minimum=40,tableBlocks=1,imageBlocks=0))
+            # Count the same characters as the original parser, including separators.
+            padding = 40 - stats['length']
+            with self.assertRaises(ValueError):
+                source.extract(notice('示例'+'字'*(padding-1)).encode(),pbc)
+            self.assertEqual(failure['bodyStats']['length'],39)
+            with self.assertRaises(ValueError):
+                source.extract(b'<body></body>',pbc)
+            self.assertEqual(failure,dict(stage='body',httpStatus=200,bodyReason='missing_scope'))
+            source.article_stage('body')
+            self.assertTrue(source.extract(notice('示例'+'字'*padding).encode(),pbc))
+            self.assertEqual(failure,dict(stage='body',httpStatus=200))
+
+    def test_failed_bodies_stay_private_and_next_original_still_runs(self):
+        import source_articles as source
+        ids = self.discover()
+        self.raw.side_effect=source.extract
+        def article(body):
+            return ('<body><div class="header-time">2026 12/26 15:00:00</div>'
+                    '<div id="detailContent">'+body+'</div></body>').encode()
+        with patch.object(source,'open_news') as opener:
+            response = opener.return_value.__enter__.return_value
+            response.status = 200
+            response.headers = {'X-Example':'private header'}
+            response.read.side_effect = [article(''),article('<img src="/private.jpg"><p>一则短讯。</p>'),
+                                         article('<p>登录后可阅读全文 private</p>'),article('<p>'+'字'*100+'</p>')]
+            self.read.side_effect = self.lowlevel
+            self.scan(followup=ids[:4])
+            self.assertEqual(opener.call_count,4)
+        info = json.loads(self.scan(followup='plan'))
+        failures = info['failures']
+        self.assertEqual(set(failures),set(ids[:3]))
+        self.assertEqual(failures[ids[0]],dict(stage='body',httpStatus=200,bodyReason='empty_text',
+                         bodyStats=dict(length=0,minimum=100,tableBlocks=0,imageBlocks=0)))
+        self.assertEqual(failures[ids[1]],dict(stage='body',httpStatus=200,bodyReason='insufficient_text',
+                         bodyStats=dict(length=len(' 一则短讯。'),minimum=100,tableBlocks=0,imageBlocks=1)))
+        self.assertEqual(failures[ids[2]],dict(stage='body',httpStatus=200,bodyReason='access_prompt'))
+        self.assertEqual({p.stem for p in self.export.with_suffix('.pages').glob('*.bin')},{ids[3]})
+        self.assertEqual(set(info['remaining']),set(ids[4:]))
+        self.assertNotIn('private',self.originals.read_text())
+        self.assertNotIn('一则短讯',self.originals.read_text())
+        self.partial()
+        self.assertNotIn('bodyReason',self.export.read_text())
+        self.assertNotIn('bodyStats',self.export.read_text())
+        self.assertEqual(self.read.call_count,5)
 
     def test_nested_trace_restores_caller_even_after_interruption(self):
         from source_articles import article_stage, trace_article

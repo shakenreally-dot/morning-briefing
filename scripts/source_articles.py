@@ -48,7 +48,7 @@ _article_trace = ContextVar('article_trace',default=None)
 
 @contextmanager
 def trace_article():
-    """Only the active private reader sees the last parser step and numeric HTTP status."""
+    """Keep stage, observed status and bounded parser diagnostics private to this read."""
     state = dict(stage='request')
     token = _article_trace.set(state)
     try:
@@ -60,6 +60,8 @@ def trace_article():
 def article_stage(stage,status=None):
     state = _article_trace.get()
     if state is not None:
+        state.pop('bodyReason', None)
+        state.pop('bodyStats', None)
         state['stage'] = stage
         if type(status) is int and 100<=status<=599:
             state['httpStatus'] = status
@@ -486,6 +488,20 @@ def google_hero(nodes, url):
     return [block]
 
 
+def body_error(reason, message, *, text=None, threshold=None, blocks=()):
+    """Record only fixed decisions and counts. Never store the message, body or URL."""
+    state = _article_trace.get()
+    if state is not None and state['stage'] == 'body':
+        state['bodyReason'] = reason
+        state.pop('bodyStats', None)
+        if text is not None:
+            # These are the parser's exact threshold inputs, not a word count.
+            state['bodyStats'] = dict(length=len(text), minimum=threshold,
+                                      tableBlocks=sum(b.get('kind')=='table' for b in blocks),
+                                      imageBlocks=sum(b.get('kind')=='image' for b in blocks))
+    return ValueError(message)
+
+
 def extract(raw, url):
     if raw.startswith(b'%PDF-'):
         from source_pdf import extract_pdf
@@ -500,12 +516,12 @@ def extract(raw, url):
     # Xinhua's published template omits the optional HTML <body> tag.
     if not any(n.tag == 'body' for n in nodes) and not (
             urlsplit(url).hostname == 'www.news.cn' and any(n.attrs.get('id') == 'detailContent' for n in nodes)):
-        raise ValueError('来源未返回文章 HTML')
+        raise body_error('not_article_html', '来源未返回文章 HTML')
     title = next((plain(n.text()) for n in nodes if n.tag == 'title'), '')
     if re.search(r'access denied|just a moment|request rate threshold|captcha|页面不存在|访问验证|403 forbidden|page not found|verify you are human', title, re.I):
-        raise ValueError('来源返回访问限制或错误页面')
+        raise body_error('access_or_error_title', '来源返回访问限制或错误页面')
     if re.search(rb'"isAccessibleForFree"\s*:\s*"?false',raw,re.I):
-        raise ValueError('出版方标记为订阅内容，未取得完整公开正文')
+        raise body_error('subscription_metadata', '出版方标记为订阅内容，未取得完整公开正文')
     def matches(n, name):
         return name in (n.attrs.get('class') or '').split() or name == n.attrs.get('id')
     host = urlsplit(url).hostname
@@ -524,7 +540,7 @@ def extract(raw, url):
     if host == 'www.channelnewsasia.com':
         parts = [n for n in nodes if matches(n, 'text-long') and plain(n.text())]
         if not parts:
-            raise ValueError('未找到 CNA 正文章节')
+            raise body_error('missing_scope', '未找到 CNA 正文章节')
         for part in parts:
             for node in [part, *part.walk()]:
                 node.children = [child for child in node.children
@@ -533,7 +549,7 @@ def extract(raw, url):
     if host == 'the-decoder.com':
         specialized = next((n for n in nodes if matches(n, 'content-wrapper')), None)
         if not specialized:
-            raise ValueError('未找到 The Decoder 文章范围')
+            raise body_error('missing_scope', '未找到 The Decoder 文章范围')
     scope = specialized
     for name in ('detailContent', 'js_content', 'field--name-body','articleBody', *BODY_CLASSES):
         if scope is not None:
@@ -548,7 +564,7 @@ def extract(raw, url):
     if not scope and len(articles) == 1:
         scope = articles[0]
     if not scope:
-        raise ValueError('未能识别独立文章正文范围')
+        raise body_error('missing_scope', '未能识别独立文章正文范围')
     # Check access gates before discarding presentation controls. A long lead
     # is common on metered pages and is never proof of a complete article.
     gate_text = re.compile(r'subscribe (?:now )?(?:to |for )(?:continue|keep|read|unlock|the rest|full access)|'
@@ -557,9 +573,9 @@ def extract(raw, url):
         flag = ' '.join((asset(n,'class'),asset(n,'id'),asset(n,'data-testid')))
         gate = re.search(r'(?:^|[\s_-])(?:paywall|metered-content|regwall|subscriber-only)(?:$|[\s_-])',flag,re.I)
         if n.tag not in {'script','style','template'} and gate and plain(n.text()):
-            raise ValueError('出版方页面出现订阅或访问限制，未能核实完整正文')
+            raise body_error('access_marker', '出版方页面出现订阅或访问限制，未能核实完整正文')
         if n.tag in {'button','p','div','span','aside'} and not list(n.elements()) and gate_text.search(plain(n.text())):
-            raise ValueError('出版方页面要求订阅或登录后继续阅读')
+            raise body_error('access_prompt', '出版方页面要求订阅或登录后继续阅读')
     out = list(blocks_for(scope,url))
     if host == 'the-decoder.com':
         out = [b for b in out if b.get('text') != 'Ad']
@@ -588,8 +604,12 @@ def extract(raw, url):
             out = list(blocks_for(notice,url))
             text = ' '.join(b.get('text','') for b in out)
             threshold = 1
-    if len(text)<threshold or re.search(r'subscribe to (keep|continue) reading|subscribe to unlock|登录后可阅读全文|订阅后可阅读',text,re.I):
-        raise ValueError('仅能核实摘要、订阅提示或空正文')
+    message = '仅能核实摘要、订阅提示或空正文'
+    if re.search(r'subscribe to (keep|continue) reading|subscribe to unlock|登录后可阅读全文|订阅后可阅读',text,re.I):
+        raise body_error('access_prompt', message)
+    if len(text)<threshold:
+        raise body_error('insufficient_text' if text.strip() else 'empty_text', message,
+                         text=text, threshold=threshold, blocks=out)
     return out
 
 
