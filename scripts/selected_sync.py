@@ -20,6 +20,7 @@ from aihot_route_data import published_route_data
 from cloud_features import chart_heat
 from event_topics import linked_story
 from newsroom_handoff import activate_holds
+from selected_public import check as check_public_fields
 from newsroom_network import AIHOT_GUIDE, add_link_holds, exact_sources, held_source, open_news
 from workbench_features import (AIHOT, BEIJING, DATA, ROOT, AihotCache, atomic_json, moment,
                                 plain, read_json, stable_json, stamp)
@@ -381,11 +382,13 @@ def reader_content(packet, folder):
 def reader(raw, folder, key):
     if folder == 'story':
         story = linked_story(raw, key)
+        check_public_fields(story, 'topic')
         if not reader_content(dict(storyDetail=story), folder):
             raise ValueError('事件为空')
         return dict(storyDetail=story)
     detail = published_detail(raw)
     page = detail.get('aihotPage') or {}
+    check_public_fields(page, 'page')
     if (detail.get('detailUrl') != AIHOT+'/items/'+key or not plain(page.get('title'))
             or not reader_content(dict(aihotPage=page), folder)):
         raise ValueError('条目不符或详情为空')

@@ -226,6 +226,100 @@ class Delivery(TestCase):
         with self.assertRaises(ValueError):
             self.changes()
 
+    def test_selected_checks_card_values_and_duplicate_fields_before_packaging(self):
+        for extra in (dict(privateNotes='fixture_private'),dict(summary={'text':'fixture_private'}),
+                      dict(reason='<html>fixture_private</html>'), dict(summary='Cookie: fixture_private'),
+                      dict(reason='logs/selected-review/fixture_private'),
+                      dict(summary='https://example.org/item?%74oken=fixture_private')):
+            self.put(d.MANIFEST,dict(self.manifest,events=[dict(self.item,**extra)]))
+            with self.subTest(fields=list(extra)), self.assertRaises(ValueError) as outcome:
+                self.changes()
+            self.assertNotIn('fixture_private',str(outcome.exception))
+        raw = self.put(d.MANIFEST,self.manifest)
+        (self.root/d.MANIFEST).write_bytes(raw.replace(b'"title":',br'"tit\u006ce":"fixture_private","title":',1))
+        with self.assertRaisesRegex(ValueError,'重复字段'):
+            self.changes()
+        self.assertFalse((self.root/'logs').exists())
+
+    def publish_packet(self, packet):
+        from selected_sync import digest, identity
+        card = self.item if 'aihotPage' in packet else self.hot
+        part, key = identity(card)
+        packet = dict(packet,id=card['id'])
+        packet['readerSourceVersion'] = digest(packet)
+        card.update(hasReaderFile=True,readerSourceVersion=packet['readerSourceVersion'])
+        self.put(d.MANIFEST,self.manifest)
+        path = d.SELECTED/part/(key+'.json')
+        self.put(path,packet)
+        return path
+
+    def test_matching_version_cannot_authorize_private_data_in_readers(self):
+        old = {d.MANIFEST:(self.root/d.MANIFEST).read_bytes()}
+        def page(block):
+            return dict(aihotPage=dict(title='报道',sections=[dict(kind='guide',blocks=[block])]))
+        block = dict(kind='paragraph',text='可见导读')
+        for packet in (dict(page(block),rawHtml='fixture_private'),
+                       page(dict(block,inline=[dict(children=[dict(reviewEvidence='fixture_private')])])),
+                       page(dict(block,text='<!DOCTYPE html><body>fixture_private</body>')),
+                       page(dict(block,text='data:text/html;base64,Zml4dHVyZQ==')),
+                       page(dict(block,photo=dict(alt=dict(raw='fixture_private'))))):
+            self.publish_packet(packet)
+            for group in ('selected','readers'):
+                with self.subTest(group=group), self.assertRaises(ValueError) as outcome:
+                    self.changes(group,old if group=='readers' else None)
+                self.assertNotIn('fixture_private',str(outcome.exception))
+        path = self.publish_packet(page(block))
+        dest = self.root/path
+        dest.write_bytes(dest.read_bytes().replace(b'"text":',b'"text":"fixture_private","text":',1))
+        with self.assertRaisesRegex(ValueError,'重复字段'):
+            self.changes()
+        self.publish_packet(page(block))
+        self.publish_packet(dict(storyDetail=dict(publicId='ab',title='事件',digest='内容',
+                                 developments=[dict(representative=dict(source=dict(cookie='fixture_private')))])))
+        for group in ('selected','readers'):
+            with self.assertRaisesRegex(ValueError,'未核准'):
+                self.changes(group,old if group=='readers' else None)
+
+    def test_preserves_public_examples_lists_tables_and_media_and_checks_upload_copy(self):
+        old = {d.MANIFEST:(self.root/d.MANIFEST).read_bytes()}
+        blocks = [dict(kind='code',text='示例中有 <script 和 data:image/png;base64, 占位'),
+                  dict(kind='list',ordered=True,start=3,reversed=True,
+                       entries=[dict(value=2,blocks=[dict(text='正文')])]),
+                  dict(kind='table',headers=['列名'],rows=[['表格']],columns=[dict(span=1)],
+                       tableRows=[dict(group='tbody',cells=[dict(tag='th',scope='row',align='left',
+                                       inline=[dict(text='行名')])])]),
+                  dict(kind='video',url='https://example.org/media',
+                       poster='https://aihot.news/api/img-proxy?u=https%3A%2F%2Fexample.org%2Fimg&sig=example')]
+        path = self.publish_packet(dict(aihotPage=dict(title='报道',sections=[dict(kind='body',blocks=blocks)])))
+        changes = self.changes('readers',old)
+        info = d.package(self.root,'readers',self.day,changes)
+        self.assertEqual(info['checkedSelectedJson'],2)
+        self.assertEqual((self.root/info['directory']/'upload'/path).read_bytes(),changes[path])
+        tampered = {**changes,path:b'{"rawHtml":"fixture_private"}'}
+        with self.assertRaises(ValueError):
+            d.package(self.root,'readers',self.day,tampered)
+        with patch.object(Path,'write_bytes',return_value=0),self.assertRaises(ValueError):
+            d.package(self.root,'readers',self.day,changes)
+        self.assertEqual(len(list((self.root/'logs/delivery').glob('*/receipt.json'))),1)
+
+    def test_unfamiliar_detail_isolated_before_review(self):
+        from datetime import datetime
+        from selected_recovery import read_pages
+        from unittest.mock import Mock
+        fetch = Mock(side_effect=lambda route,decode,**kwargs:decode(b'fixture'))
+        fetch.cache.entries = {}
+        fetch.revoked.return_value = False
+        pending = {r['id']:r for r in (self.hot,self.item)}
+        story = dict(publicId='ab',title='事件',digest='正文',latestReport=dict(id='x',privateNotes='fixture_private'))
+        item = dict(detailUrl=self.item['sourceUrl'],aihotPage=dict(title='报道',
+                    sections=[dict(kind='guide',blocks=[dict(text='有效正文')])]))
+        with patch('selected_sync.linked_story',return_value=story),patch('selected_sync.published_detail',return_value=item):
+            result = read_pages(pending,list(pending),fetch,datetime.fromisoformat(self.at))
+        self.assertEqual(set(result['details']),{self.item['id']})
+        self.assertEqual(set(result['failures']),{self.hot['id']})
+        self.assertNotIn('fixture_private',repr(result))
+        self.assertEqual(fetch.call_count,2)
+
     def test_no_write_to_linked_delivery_folder(self):
         (self.root/'logs').symlink_to(self.root)
         with self.assertRaises(ValueError):
