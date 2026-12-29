@@ -21,6 +21,57 @@ def mentions_id(event, article_id):
     )
 
 
+class EvidenceLocatorTest(unittest.TestCase):
+    def setUp(self):
+        def item(sid,title,locator,stamp):
+            return dict(id=sid,eventId=sid,useEditionReader=True,title=title,summary='',section='A2',
+                        published='2026-12-28T'+stamp+'+08:00',issueDate='2026-12-29',
+                        authority=dict(label='示例社',url='https://example.org/'+sid,
+                                       keyword='正文首段「某报社北京电 '+locator+'」'))
+        self.a = item('rates','部分进口商品关税税率调整','部门发布关税调整公告','18:05:46')
+        self.b = item('motor','机动车强制性国家标准出台','监管机构发布车辆标准','12:13:33')
+        self.c = item('size','拟修订中小企业划型办法','省厅发布征求意见稿','19:26:18')
+
+    def test_source_locator_cannot_join_unrelated_policies(self):
+        from itertools import permutations
+        from editorial_archive import rank_reviewed_edition
+        stories = [self.a,self.b,self.c]
+        for left,right in permutations(stories,2):
+            self.assertEqual(match_story(left,[right])['relation'],'independent')
+        edition = dict(id='offline',date='2026-12-29',cutoff='2026-12-29T09:30:00+08:00')
+        review = {x['id']:dict(role='front',factors=dict(reach=4,change=4,relevance=4,evidence=4),
+                  reason='示例',eventDate='2026-12-28',sourcePublished=x['published']) for x in stories}
+        locators = {r['id']:r['authority']['keyword'] for r in stories}
+        ranked = rank_reviewed_edition(edition,stories,review)
+        self.assertEqual(len(ranked),3)
+        self.assertEqual(locators,{r['id']:r['authority']['keyword'] for r in ranked})
+
+    def test_citation_does_not_become_a_reported_headline(self):
+        from event_editor import _article_record, _profile
+        self.assertNotIn('正文首段',_profile(self.a).headline)
+        self.assertEqual(_article_record(self.a)['originalHeadline'],'')
+        record = dict(self.a,_articleEvidence=dict(headline='原刊的明确标题',excerpt='原刊正文'))
+        self.assertEqual(_article_record(record)['originalHeadline'],'原刊的明确标题')
+        self.assertIn('原刊的明确标题',_profile(record).headline)
+
+    def test_only_legacy_records_may_supply_the_headline_via_keyword(self):
+        from event_editor import source_headline
+        legacy = dict(title='译题',issueDate='2026-12-21',authority=dict(keyword='Original headline'))
+        self.assertEqual(source_headline(legacy),'Original headline')
+        for row in (dict(legacy,issueDate='2026-12-22'),dict(legacy,issueDate=''),
+                    dict(legacy,useEditionReader=True),dict(legacy,editionReview=dict(role='front')),
+                    dict(legacy,authority=dict(legacy['authority'],publishedAt=self.a['published']))):
+            with self.subTest(row=row):
+                self.assertEqual(source_headline(row),'')
+
+    def test_same_source_id_or_title_still_prevents_duplicate(self):
+        from news_desk import front_page_ids
+        for repeated in (dict(self.b,eventId=self.a['eventId']),dict(self.b,title=self.a['title']),
+                         dict(self.b,authority=dict(self.b['authority'],url=self.a['authority']['url']))):
+            self.assertEqual(match_story(repeated,[self.a])['relation'],'same')
+            self.assertEqual(len(front_page_ids([self.a,repeated])),1)
+
+
 class ArchiveReplayTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

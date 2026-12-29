@@ -193,12 +193,27 @@ class _Profile:
     is_roundup: bool = False
 
 
+def source_headline(story: dict) -> str:
+    # Current editions store a citation locator in authority.keyword. Datelines
+    # and paragraph labels are not evidence of a shared occurrence.
+    headline = _text((story.get("_articleEvidence") or {}).get("headline"))
+    if headline or story.get("useEditionReader") or _authority(story).get("publishedAt"):
+        return headline
+    # The old, unedited archive used keyword for the original (often foreign)
+    # headline. Preserve that evidence only when replaying its dated format.
+    from edition_quality import MORNING_START
+    day = _date(story)
+    if _timestamp(day) and day < MORNING_START and not story.get("editionReview"):
+        return _text(_authority(story).get("keyword"))
+    return ""
+
+
 def _profile(story: dict) -> _Profile:
     title = _text(story.get("title"))
-    original = _text(_authority(story).get("keyword"))
+    original = source_headline(story)
     summary = _text(story.get("summary") or story.get("deck"))
     lead = next(iter(SENTENCE.findall(summary)), "")
-    headline = f"{title} {original}"
+    headline = f"{title} {original}" if original and original != title else title
     context = f"{headline} {summary}"
     profile = _Profile("", "", title, headline, summary, is_roundup=_is_roundup(title, _text(_authority(story).get("url"))))
     if _is_research(story):
@@ -385,7 +400,7 @@ def _article_record(story: dict) -> dict:
         "date": _date(story),
         "published": _published(story),
         "title": _text(story.get("title")),
-        "originalHeadline": _text(original.get("headline") or _authority(story).get("keyword"))[:180],
+        "originalHeadline": source_headline(story)[:180],
         "summary": _text(story.get("summary"))[:440],
         "excerpt": _text(original.get("excerpt"))[:750],
         "sources": [{"label": ref["label"], "url": ref["url"]} for ref in story_sources(story)][:5],

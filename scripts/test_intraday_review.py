@@ -113,6 +113,16 @@ class IntradayReviewTest(unittest.TestCase):
         self.assertNotIn("初审结论", model.call_args_list[1].args[2])
         return result
 
+    def test_locator_alone_cannot_link_a_vote_to_a_previous_article(self):
+        from intraday import _known_record, _verified_vote_result
+        story = dict(id='prior',title='内阁将接受投票表决',summary='议会将就组建新政府投票',
+                     issueDate='2026-12-29',useEditionReader=True,authority=dict(keyword='第二段 Eisenkot 原文定位'))
+        prior = _known_record(story)
+        self.assertFalse(_verified_vote_result(vote_audit(),VOTE_RESULT,prior))
+        self.assertEqual(prior['sourceHeadline'],'')
+        story['_articleEvidence'] = dict(headline='Eisenkot presents a new cabinet')
+        self.assertTrue(_verified_vote_result(vote_audit(),VOTE_RESULT,_known_record(story)))
+
     def test_actual_explainer_downgrades_and_synthetic_vote_is_progress(self):
         gold_mislink = row(
             1, "same", "ahead of the Fed’s decision and inflation data", FED_PREVIEW_ID,

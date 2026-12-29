@@ -13,7 +13,7 @@ from daily_pipeline import (
     APP_ROOT, CONFIG_PATH, PUBLIC_DATA, SHANGHAI, _build_base_story, call_llm_json,
     detect_llm_config, fetch_article_detail, fetch_source, load_dotenv, parse_datetime,
 )
-from event_editor import match_story, merge_stories
+from event_editor import match_story, merge_stories, source_headline
 from news_desk import confirm_release_times, evidence_timeline, judgment
 from newsroom_network import add_process_holds, exact_sources, held_source
 from newsroom_handoff import intraday_holds
@@ -200,7 +200,7 @@ def _evidence(item, i):
 
 def _known_record(story):
     return {"id": story["id"], "title": _text(story.get("title")), "abstract": _text(story.get("summary"))[:440],
-            "sourceHeadline": _text((story.get("authority") or {}).get("keyword"))}
+            "sourceHeadline": source_headline(story)}
 
 
 def _model_rows(config, system, payload, requested):
