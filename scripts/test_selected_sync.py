@@ -129,8 +129,10 @@ class SelectedSyncTest(unittest.TestCase):
 
     def test_cli_no_live_observations_reports_failure_and_guide(self):
         packet = {'diagnostics': {'hot': {'status':'retained'},'timeline': {'status':'retained'}}}
+        self.enterContext(patch.object(sync,'HTTP_STATE',self.out/'cache.json'))
+        self.enterContext(patch.object(sync,'PREVIEW',self.out/'preview.json'))
         with patch('sys.argv',['selected_sync.py']), patch.object(sync,'activate_holds'), \
-                patch.object(sync,'Fetch'), patch.object(sync,'atomic_json'), \
+                patch.object(sync,'Fetch'), \
                 patch.object(sync,'protect_readers',return_value=packet), \
                 patch.object(sync,'collect',return_value=packet), \
                 patch.object(sync,'publish',return_value={'changed':False}), patch('builtins.print') as out:
@@ -326,13 +328,13 @@ class SelectedSyncTest(unittest.TestCase):
         self.enterContext(patch.object(sync,'full_chart',return_value=self.responses['/hot']))
         return listing,preview,progress
 
-    def test_concurrent_listing_claim_after_both_preflights_makes_only_one_request_pair(self):
+    def test_concurrent_listings_at_lock_make_only_one_request_pair(self):
         listing,preview,progress = self.listing_cli()
         barrier = Barrier(2,timeout=5)
-        preflight = sync.check_new_batch
-        def check(flag):
-            preflight(flag)
+        session = sync.selection_session
+        def race(parser):
             barrier.wait()
+            return session(parser)
         def launch():
             try:
                 sync.main()
@@ -340,7 +342,7 @@ class SelectedSyncTest(unittest.TestCase):
                 return exc.code
             return 0
         with patch('sys.argv',['collect','--listings-only']),patch('sys.stderr'),patch('builtins.print'), \
-                patch.object(sync,'check_new_batch',check),patch.object(sync,'open_news') as request:
+                patch.object(sync,'selection_session',race),patch.object(sync,'open_news') as request:
             response = request.return_value.__enter__.return_value
             response.headers={}
             response.read.return_value=b'listing'
@@ -367,6 +369,236 @@ class SelectedSyncTest(unittest.TestCase):
                     module.main()
             request.assert_called_once()
             self.assertEqual(marker,listing.read_bytes())
+
+    def staged_cli(self, module, *args):
+        with patch('sys.argv',['collect',*args]),patch('builtins.print') as stdout:
+            module.main()
+            return json.loads(stdout.call_args.args[0])
+
+    def test_listing_claim_outlives_failed_limit_save(self):
+        listing,preview,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get,patch.object(sync.AihotCache,'save',return_value=False):
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            with self.assertRaises((ValueError,OSError)):
+                self.staged_cli(sync,'--listings-only')
+            self.assertEqual(sync.read_json(listing)['status'],'in_progress')
+            self.assertFalse(preview.exists() or progress.exists())
+            self.assertEqual(get.call_count,2)
+
+    def test_unconfirmed_detail_claim_never_requests_a_page(self):
+        listing,_,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get:
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            response.read.return_value = self.item
+            with patch.object(stage,'atomic_json',return_value=False),self.assertRaises((ValueError,OSError)):
+                self.staged_cli(stage,'--ids','aihot-item-a')
+            self.assertFalse(progress.exists())
+            self.assertEqual(get.call_count,2)
+
+    def test_unsaved_pause_blocks_followup_and_preview_after_restart(self):
+        listing,preview,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get:
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            response.read.return_value = self.item
+            vote = self.staged_cli(stage,'--ids','aihot-item-a')['review']
+            proof = listing.parent/'selected-originals/items/a.html'
+            approved = listing.with_name('votes.json')
+            sync.atomic_json(approved,vote)
+            get.side_effect = HTTPError(sync.AIHOT+'/story/s1',429,'pause',{'Retry-After':'90'},None)
+            with patch.object(sync.AihotCache,'save',side_effect=OSError('disk')),self.assertRaises(OSError):
+                self.staged_cli(stage,'--ids','aihot-s1')
+            saved = sync.read_json(progress)
+            self.assertEqual(saved['attempts']['aihot-s1']['status'],'in_progress')
+            self.assertNotIn('pauseUntil',sync.read_json(sync.HTTP_STATE))
+            for args in (['--plan'],['--ids','aihot-s2'],['--approved',str(approved)]):
+                with self.subTest(args=args),self.assertRaisesRegex(ValueError,'未交接'):
+                    self.staged_cli(stage,*args)
+            self.assertEqual(get.call_count,4)
+            self.assertEqual(saved,sync.read_json(progress))
+            self.assertEqual(proof.read_bytes(),self.item)
+            self.assertFalse(preview.exists() or (self.out/'manifest.json').exists())
+
+    def test_interrupted_detail_prevents_applying_an_existing_preview(self):
+        listing,preview,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get:
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            votes = listing.with_name('votes.json')
+            sync.atomic_json(votes,{})
+            self.staged_cli(stage,'--approved',str(votes))
+            saved = sync.read_json(progress)
+            saved['attempts']['aihot-s1'] = dict(status='in_progress',started=sync.stamp(self.now))
+            sync.atomic_json(progress,saved,mode=0o600)
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                self.staged_cli(sync,'--from-preview','--apply')
+            self.assertTrue(preview.exists())
+            self.assertFalse((self.out/'manifest.json').exists())
+            self.assertEqual(get.call_count,2)
+
+    def test_paused_page_is_closed_only_after_access_readback(self):
+        listing,_,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get,patch.object(sync,'HTTP_STATE',listing.with_name('selected-http-v2.json')):
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            get.side_effect = HTTPError(sync.AIHOT+'/story/s1',429,'pause',{'Retry-After':'40'},None)
+            with self.assertRaises(PermissionError):
+                self.staged_cli(stage,'--ids','aihot-s1','aihot-s2')
+            saved = sync.read_json(progress)['attempts']
+            self.assertEqual(set(saved),{'aihot-s1'})
+            self.assertEqual(saved['aihot-s1']['status'],'access_paused')
+            with self.assertRaises(PermissionError):
+                self.staged_cli(stage,'--ids','aihot-s2')
+            stage.datetime.now.return_value = self.now+timedelta(seconds=45)
+            with self.assertRaises(PermissionError):
+                self.staged_cli(stage,'--plan')
+            stage.datetime.now.return_value = self.now+timedelta(seconds=61)
+            plan = self.staged_cli(stage,'--plan')
+            self.assertIn('aihot-s2',plan['remaining'])
+            self.assertNotIn('aihot-s1',plan['remaining'])
+            self.assertEqual(get.call_count,3)
+
+    def test_silent_limit_loss_blocks_sibling_entry_points(self):
+        listing,_,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as get,patch.object(sync,'HTTP_STATE',listing.with_name('selected-http-v2.json')):
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            get.side_effect = HTTPError(sync.AIHOT+'/story/s1',429,'pause',{'Retry-After':'50'},None)
+            with patch.object(sync.AihotCache,'save',return_value=False),self.assertRaisesRegex(ValueError,'回读'):
+                self.staged_cli(stage,'--ids','aihot-s1')
+            self.assertEqual(sync.read_json(progress)['attempts']['aihot-s1']['status'],'in_progress')
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                sync.Fetch(self.now)
+            self.assertEqual(get.call_count,3)
+        with patch.object(sync,'HTTP_STATE',self.out/'cache.json'):
+            sync.atomic_json(self.out/'selected-recovery.json',dict(inProgress='aihot-s1'),mode=0o600)
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                self.staged_cli(stage,'--plan')
+
+    def test_late_ordinary_preview_blocks_staged_listing_after_lock(self):
+        listing,preview,progress = self.listing_cli()
+        other = sync.collect(self.fetch,self.now,self.out,first_page=True)
+        session = sync.selection_session
+        def concurrent_preview(parser):
+            sync.store_preview(preview,other)
+            return session(parser)
+        with patch.object(sync,'selection_session',concurrent_preview),patch.object(sync,'open_news') as request, \
+                patch('sys.stderr'),self.assertRaises(SystemExit) as conflict:
+            self.staged_cli(sync,'--listings-only')
+        self.assertEqual(conflict.exception.code,2)
+        request.assert_not_called()
+        self.assertFalse(listing.exists() or progress.exists())
+        self.assertEqual(sync.read_json(preview),other)
+
+    def test_written_ordinary_limit_ends_claim_but_pause_remains(self):
+        _,preview,_ = self.listing_cli()
+        with patch.object(sync,'open_news') as get:
+            get.side_effect = HTTPError(sync.AIHOT+'/',429,'pause',{'Retry-After':'90'},None)
+            with self.assertRaises(PermissionError):
+                self.staged_cli(sync,'--first-page')
+            self.assertEqual(sync.read_json(sync.HTTP_STATE)['pauseUntil'],self.now.timestamp()+90)
+            self.assertFalse(preview.exists())
+            self.assertFalse(sync.HTTP_STATE.with_name('selected-observation.json').exists())
+            sync.datetime.now.return_value = self.now+timedelta(seconds=89)
+            with self.assertRaises(PermissionError):
+                self.staged_cli(sync,'--first-page')
+            sync.Fetch(self.now+timedelta(seconds=91)).check()
+            get.assert_called_once()
+
+    def test_unknown_ordinary_denial_cannot_age_out_as_a_timed_pause(self):
+        self.listing_cli()
+        with patch.object(sync,'open_news',side_effect=PermissionError('unknown')) as get:
+            with self.assertRaises(PermissionError):
+                self.staged_cli(sync,'--first-page')
+            self.assertTrue(sync.read_json(sync.HTTP_STATE)['unscopedDenial'])
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                sync.Fetch(self.now+timedelta(hours=25))
+            get.assert_called_once()
+
+    def test_lost_rate_limit_in_ordinary_run_blocks_older_preview(self):
+        _,preview,_ = self.listing_cli()
+        previous = sync.collect(self.fetch,self.now,self.out,first_page=True)
+        sync.atomic_json(preview,previous,mode=0o600)
+        with patch.object(sync,'open_news') as get:
+            get.side_effect = HTTPError(sync.AIHOT+'/',429,'pause',{'Retry-After':'90'},None)
+            with patch.object(sync.AihotCache,'save',side_effect=OSError('disk')),self.assertRaises(OSError):
+                self.staged_cli(sync,'--first-page')
+            self.assertEqual(sync.read_json(preview),previous)
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                self.staged_cli(sync,'--from-preview','--apply')
+            self.assertFalse((self.out/'manifest.json').exists())
+            get.assert_called_once()
+
+    def test_unfinished_recovery_after_first_check_stops_preview_apply(self):
+        _,preview,_ = self.listing_cli()
+        previous = sync.collect(self.fetch,self.now,self.out,first_page=True)
+        sync.atomic_json(preview,previous,mode=0o600)
+        checked = sync.current_preview
+        def interrupt(snapshot,fetch):
+            result = checked(snapshot,fetch)
+            sync.atomic_json(sync.HTTP_STATE.with_name('selected-recovery.json'),
+                             dict(inProgress='aihot-s1'),mode=0o600)
+            return result
+        with patch.object(sync,'current_preview',interrupt),self.assertRaisesRegex(ValueError,'未交接'):
+            self.staged_cli(sync,'--from-preview','--apply')
+        self.assertFalse((self.out/'manifest.json').exists())
+
+    def test_all_commands_share_one_non_replaceable_lock(self):
+        import selected_extend as extension
+        import selected_recovery as repair
+        listing,preview,_ = self.listing_cli()
+        with patch('sys.stderr'),patch.object(sync,'open_news') as request, \
+                patch.object(extension,'subprocess') as browser, sync.selection_session(None):
+            for path in (listing,preview,self.out/'manifest.json',sync.HTTP_STATE):
+                sync.atomic_json(path,{'version':1})
+                sync.atomic_json(path,{'version':2})
+            for module,args in ((sync,['--from-preview','--apply']), (stage,['--ids','aihot-s1']),
+                                (extension,[]),(repair,['--ids','aihot-s1']),(repair,['--approved','x'])):
+                with self.subTest(args=args),self.assertRaises(SystemExit) as conflict:
+                    self.staged_cli(module,*args)
+                self.assertEqual(conflict.exception.code,2)
+            request.assert_not_called()
+            browser.run.assert_not_called()
+        with sync.selection_session(None):
+            self.assertEqual(sync.read_json(preview),{'version':2})
+
+    def test_interrupted_ordinary_get_leaves_claim_until_reconciled(self):
+        _,preview,_ = self.listing_cli()
+        marker = sync.HTTP_STATE.with_name('selected-observation.json')
+        def stop(*args,**kwargs):
+            self.assertEqual(sync.read_json(marker)['status'],'in_progress')
+            raise KeyboardInterrupt
+        with patch.object(sync,'open_news',side_effect=stop) as request:
+            with self.assertRaises(KeyboardInterrupt):
+                self.staged_cli(sync,'--first-page')
+            with self.assertRaisesRegex(ValueError,'未交接'):
+                self.staged_cli(sync,'--first-page')
+            request.assert_called_once()
+        self.assertTrue(marker.is_file())
+        self.assertFalse(preview.exists())
+
+    def test_successful_ordinary_run_allows_review_without_more_requests(self):
+        _,preview,_ = self.listing_cli()
+        snapshot = sync.collect(self.fetch,self.now,self.out,first_page=True)
+        with patch.object(sync,'collect',return_value=snapshot),patch.object(sync,'open_news') as get:
+            self.assertFalse(self.staged_cli(sync,'--first-page')['applied'])
+            self.assertTrue(preview.is_file())
+            self.assertTrue(self.staged_cli(sync,'--from-preview','--apply')['applied'])
+            get.assert_not_called()
+        self.assertFalse(sync.HTTP_STATE.with_name('selected-observation.json').exists())
 
     def test_cli_listing_to_review_and_apply_never_reopens_listing(self):
         listing,preview,progress = self.listing_cli()

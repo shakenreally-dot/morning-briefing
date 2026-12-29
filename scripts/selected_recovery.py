@@ -13,7 +13,7 @@ from morning_store import private_json
 from workbench_features import MAX_RESPONSE, atomic_bytes
 from selected_sync import (AIHOT, OUT, ROOT, WINDOW, Fetch, activate_holds, atomic_json, digest,
                            detail_blocked, held_source, identity, moment, probe, reader, reader_content, stamp,
-                           valid_packet)
+                           check_private_handoff, selection_session, valid_packet)
 
 PREVIEW = ROOT/'logs/selected-recovery.json'
 
@@ -158,10 +158,11 @@ def main():
     mode.add_argument('--ids', nargs='+', help='本次获准补查的完整待补编号')
     mode.add_argument('--approved', type=Path, help='独立审核通过的编号到 readerSourceVersion 的映射')
     args = parser.parse_args()
-    with (OUT/'manifest.json').open('rb') as lock:
-        if not (args.ids or args.approved):
-            print(json.dumps({uid:row['sourceUrl'] for uid,row in missing(json.load(lock)).items()},indent=2))
-            return
+    if not (args.ids or args.approved):
+        manifest = json.loads((OUT/'manifest.json').read_bytes())
+        print(json.dumps({uid:row['sourceUrl'] for uid,row in missing(manifest).items()},indent=2))
+        return
+    with selection_session(parser), (OUT/'manifest.json').open('rb') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
         if PREVIEW.resolve()!=PREVIEW or PREVIEW.is_symlink():
             parser.error('私有补件材料不能使用链接')
@@ -190,6 +191,7 @@ def run(args,manifest):
             fetch.save()
         print(json.dumps(dict(review=list(result['details']), failures=result['failures']),ensure_ascii=False))
     else:
+        check_private_handoff(fetch.cache.path.parent)
         result = apply(OUT,private_json(PREVIEW),private_json(args.approved),fetch,now)
         print(json.dumps(result))
 

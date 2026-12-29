@@ -6,9 +6,9 @@ from datetime import datetime, timedelta, timezone
 import json
 import subprocess
 
-from selected_sync import (AIHOT, KEY, PREVIEW, ROOT, OUT, Fetch, activate_holds, atomic_json, digest,
+from selected_sync import (AIHOT, KEY, PREVIEW, ROOT, OUT, Fetch, activate_holds, digest, observing,
                            append_tail, current_preview, detail_blocked, held_source, identity, moment, plain, probe, publish,
-                           reader, valid_packet)
+                           reader, selection_session, store_preview, valid_packet)
 
 
 VISIBLE = ROOT/'logs/selected-visible.json'
@@ -136,6 +136,11 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--from-visible',action='store_true',help='使用本班已有的云端浏览器记录，不再次打开首页')
     args = cli.parse_args()
+    with selection_session(cli):
+        run(args)
+
+
+def run(args):
     activate_holds()
     now = datetime.now(timezone.utc)
     packet = json.loads(PREVIEW.read_bytes())
@@ -143,20 +148,21 @@ def main():
     fetch.check()
     if not eligible(packet['manifest'],fetch.cache.state,now,packet.get('diagnostics',{}).get('timeline')):
         raise ValueError('仅可在本批官网分页超时且未受限时补核，保留已有预览')
-    if not args.from_visible:
-        result = subprocess.run(['node','scripts/selected_visible.mjs'],cwd=ROOT,timeout=160)
-        if result.returncode not in (0,2):
-            raise ValueError('浏览器未取得更多可核对内容，保留本班原预览')
-    proof = json.loads(VISIBLE.read_bytes())
-    try:
-        extra = extend(packet,proof,datetime.now(timezone.utc),fetch)
+    with observing(now,'extend',fetch):
+        try:
+            if not args.from_visible:
+                result = subprocess.run(['node','scripts/selected_visible.mjs'],cwd=ROOT,timeout=160)
+                if result.returncode not in (0,2):
+                    raise ValueError('浏览器未取得更多可核对内容，保留本班原预览')
+            proof = json.loads(VISIBLE.read_bytes())
+            extra = extend(packet,proof,datetime.now(timezone.utc),fetch)
+        finally:
+            fetch.save_verified()
         receipt = publish(extra,OUT,datetime.now(timezone.utc),apply=False)
         if json.loads(PREVIEW.read_bytes())!=packet:
             raise ValueError('采集期间预览已变')
-        atomic_json(PREVIEW,extra,mode=0o600,compact=True)
-        print(json.dumps(receipt,ensure_ascii=False))
-    finally:
-        fetch.save()
+        store_preview(PREVIEW,extra)
+    print(json.dumps(receipt,ensure_ascii=False))
 
 
 if __name__=='__main__':
