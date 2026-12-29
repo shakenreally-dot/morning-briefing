@@ -68,6 +68,10 @@ def article_stage(stage,status=None):
 _NO_STORAGE = re.compile(r'no-store|private|noarchive|nosnippet',re.I)
 
 
+class MemoryOnlyPage(bytes):
+    """A response that can be parsed in memory but must not enter a raw page cache."""
+
+
 class ArchivePolicy(HTMLParser):
     """Inspect decoded HTML attributes, including quoted '>' and character references."""
     blocked = False
@@ -96,6 +100,53 @@ def storable_page(raw,headers):
     return not policy.blocked
 
 
+class ChunkBoundary:
+    """Validate framing for this response only. The stdlib still decodes the data."""
+    def __init__(self,stream,headers):
+        self.stream = stream
+        self.headers = headers
+        self.trailers = False
+        self.complete = False
+        self.remaining = None
+
+    def __getattr__(self,name):
+        return getattr(self.stream,name)
+
+    def read(self,size):
+        part = self.stream.read(size)
+        if self.remaining==0:
+            if part!=b'\r\n':
+                raise ValueError('原页分块间的分隔不完整')
+            self.remaining = None
+        elif self.remaining is not None:
+            self.remaining -= len(part)
+        return part
+
+    def readline(self,*args):
+        # HTTPResponse normally tolerates EOF in place of the last empty line.
+        line = self.stream.readline(*args)
+        if not line.endswith(b'\r\n'):
+            raise ValueError('分块原页的结束标记不完整')
+        if not self.trailers:
+            size = line[:-2].split(b';',1)[0].rstrip()
+            if not re.fullmatch(rb'[0-9a-fA-F]+',size):
+                raise ValueError('原页分块大小无效')
+            self.remaining = int(size,16)
+            self.trailers = self.remaining==0
+        elif line==b'\r\n':
+            self.complete = True
+        else:
+            key,sep,value = line[:-2].partition(b':')
+            if not sep or not key or key!=key.strip():
+                raise ValueError('原页尾部字段不完整')
+            field = key.decode('ascii').lower()
+            if field in ('content-length','transfer-encoding','content-range','content-encoding'):
+                raise ValueError('原页尾部与响应头冲突')
+            if field in ('cache-control','x-robots-tag','pragma'):
+                self.headers.append((field,value.decode('latin-1').strip()))
+        return line
+
+
 def complete_response(response,headers):
     # A sized HTTPResponse.read() can return fewer bytes than declared without raising.
     # Content-Length is the length before decompression, not the decoded page size.
@@ -108,7 +159,20 @@ def complete_response(response,headers):
             or encodings not in ([],['identity'],['gzip'])):
         raise ValueError('原页传输或内容编码不符')
     limit = 16_000_000
-    wire = response.read(limit+1)
+    if transfers:
+        if getattr(response,'chunked',None) is not True or getattr(response,'fp',None) is None:
+            raise ValueError('无法核对原页分块传输')
+        framing = ChunkBoundary(response.fp,headers)
+        response.fp = framing
+        try:
+            wire = response.read(limit+1)
+        finally:
+            if response.fp is framing:
+                response.fp = framing.stream
+        if not framing.complete:
+            raise ValueError('分块响应未完整结束')
+    else:
+        wire = response.read(limit+1)
     if len(wire)>limit:
         raise ValueError('来源超过单篇读取上限')
     if any(not re.fullmatch('[0-9]+',s) or (s.lstrip('0') or '0')!=str(len(wire)) for s in lengths):
@@ -132,7 +196,9 @@ def _fetch_once(url, *, retain=None):
         article_stage('response',getattr(response,'status',None))
         headers = [(k.lower(),v.strip()) for k,v in response.headers.items()]
         raw = complete_response(response,headers)
-        if retain is not None and storable_page(raw,headers):
+        if not storable_page(raw,headers):
+            return MemoryOnlyPage(raw)
+        if retain is not None:
             retain(raw)
         return raw
 
@@ -168,6 +234,8 @@ def cached(url, *, fetcher=None, strict=False):
             if strict or not path.exists() or status in blocked:
                 raise
         else:
+            if isinstance(raw,MemoryOnlyPage):
+                return raw
             with NamedTemporaryFile(dir=folder,delete=False) as out:
                 out.write(raw)
                 temp = Path(out.name)
@@ -1056,8 +1124,9 @@ def main():
         try:
             raw = fetch('https://aihot.news/feed/full.xml')
             rss = rss_bodies(raw)
-            CACHE.mkdir(parents=True,exist_ok=True)
-            xml.write_bytes(raw)
+            if not isinstance(raw,MemoryOnlyPage):
+                CACHE.mkdir(parents=True,exist_ok=True)
+                xml.write_bytes(raw)
         except (OSError,ValueError):
             rss = {}
     else:

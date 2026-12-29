@@ -149,7 +149,8 @@ class FinanceHandoff(TestCase):
         from io import BytesIO
         class Socket:
             def makefile(self,mode):
-                return BytesIO(f'HTTP/1.1 {status} response\r\n{headers}\r\n\r\n'.encode()+payload)
+                fields = headers+'\r\n' if headers else ''
+                return BytesIO(f'HTTP/1.1 {status} response\r\n{fields}\r\n'.encode()+payload)
         response = HTTPResponse(Socket())
         response.begin()
         return response
@@ -193,6 +194,59 @@ class FinanceHandoff(TestCase):
         self.assertEqual(set(result['results'].values()),{'verified'})
         self.assertEqual(result['pages'],dict.fromkeys(ids[:4],'not_retained'))
         self.assertFalse(self.export.with_suffix('.pages').exists())
+
+    def test_archive_prohibitions_propagate_to_both_desk_raw_caches(self):
+        import source_articles
+        from morning_stage import StageReads
+        self.read.side_effect=self.lowlevel
+        self.enterContext(patch('morning_stage.datetime',self.clock))
+        early = StageReads(self.export.parent,self.at.replace(hour=9,minute=30))
+        early.approved = set(self.urls[:3])
+        for reader in (limits.FinanceReads(self.export.parent),early):
+            for i,(policy,body) in enumerate([
+                    ('Cache-Control: no-store',b'example'),
+                    ('',b'<meta name="robots" content="no&#97;rchive">sample'),
+                    ('Cache-Control: public',b'permitted')]):
+                cache = self.root/type(reader).__name__/str(i)
+                reply = self.response(body,policy)
+                with patch.object(source_articles,'CACHE',cache), \
+                        patch('source_articles.open_news',return_value=reply) as get:
+                    self.assertEqual(reader.read(self.urls[i]),body)
+                get.assert_called_once()
+                self.assertEqual([p.read_bytes() for p in cache.glob('*.html')],[body] if i==2 else [])
+
+    def test_chunked_stream_must_end_and_cannot_also_claim_content_length(self):
+        page = self.synthetic_page()
+        chunks = f'{len(page):x}\r\n'.encode()+page+b'\r\n0\r\n\r\n'
+        head = 'Transfer-Encoding: chunked'
+        kept = []
+        with patch('source_articles.open_news',return_value=self.response(chunks,head)):
+            self.assertEqual(self.lowlevel(self.urls[0],retain=kept.append),page)
+        for payload,headers in [(chunks[:-5],head),(chunks[:30],head),(chunks[:-2],head),
+                                (chunks[:-7]+b'xx'+chunks[-5:],head),
+                                (chunks[:-2]+b'Example: data\r\n',head),
+                                (chunks,head+'\r\nContent-Length: '+str(len(page)))]:
+            with patch('source_articles.open_news',return_value=self.response(payload,headers)):
+                with self.assertRaises((ValueError,IncompleteRead)):
+                    self.lowlevel(self.urls[0],retain=kept.append)
+        self.assertEqual(kept,[page])
+
+    def test_chunk_end_required_before_any_archive_and_trailers_respect_storage(self):
+        ids = self.discover()
+        page = self.synthetic_page()
+        parts = (page[:2],page[2:])
+        wire = b''.join(f'{len(p):x};ext=one\r\n'.encode()+p+b'\r\n' for p in parts)+b'0\r\n'
+        head = 'Transfer-Encoding: chunked'
+        self.read.side_effect=self.lowlevel
+        replies=[self.response(wire+suffix,head) for suffix in
+                 (b'',b'Cache-Control: no-store\r\n\r\n',b'Example: value\r\n\r\n')]
+        with patch('source_articles.open_news',side_effect=replies) as get:
+            self.scan(followup=ids[:3])
+            self.assertEqual(get.call_count,3)
+        plan = json.loads(self.scan(followup='plan'))
+        self.assertEqual(plan['failures'],{ids[0]:dict(stage='response',httpStatus=200)})
+        self.assertEqual(plan['pages'],{ids[1]:'not_retained',ids[2]:'saved'})
+        self.assertEqual(plan['remainingCount'],12)
 
     def test_length_is_checked_on_compressed_bytes_and_eof_before_retention(self):
         import gzip
