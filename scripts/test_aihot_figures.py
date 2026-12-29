@@ -78,6 +78,22 @@ class EditorialFigureTest(unittest.TestCase):
         self.assertEqual(detail['relatedReports'], [dict(title='虚构标题', url='https://aihot.news/items/demo-item')])
         self.assertEqual(detail['aihotPage']['sections'][-1]['heading'], '相关报道')
 
+    def test_event_shortcut_allows_only_a_textless_decorative_arrow(self):
+        arrow = '<svg aria-hidden="true"><path d="M0 1"></path></svg>'
+        raw = self.counted_tail().decode().replace('查看完整事件</a>', '查看完整事件'+arrow+'</a>')
+        raw = raw.replace('虚构标题', '<strong>虚构</strong>标题')
+        panel = sync.reader(raw.encode(), 'items', 'i')['aihotPage']['sections'][-1]
+        self.assertEqual([r['text'] for r in panel['links']], ['查看完整事件', '虚构标题'])
+        self.assertEqual(panel['blocks'][0]['items'], ['虚构标题\n虚构媒体 · 2026-01-01'])
+        wrong = [raw.replace('查看完整事件', ''), raw.replace('aria-hidden="true"', ''),
+                 raw.replace('</svg>', '<text>别的标题</text></svg>'),
+                 raw.replace('</path>', '隐藏文字</path>'),
+                 raw.replace('虚构媒体', '虚构媒体<span hidden>隐藏文字</span>'),
+                 raw.replace('<strong>', '<a href="/items/b">').replace('</strong>', '</a>')]
+        for i, candidate in enumerate(wrong):
+            with self.subTest(index=i), self.assertRaises(ValueError):
+                sync.reader(candidate.encode(), 'items', 'i')
+
     def test_numbered_reports_keep_multiple_rows_without_faking_an_event_link(self):
         raw = self.counted_tail(False).decode()
         second = ('<li><a href="/items/demo-other"><span>第二篇</span>'

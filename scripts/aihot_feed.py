@@ -619,9 +619,17 @@ def counted_reports(section, canonical, heading, count):
         return [n for n in node.elements() if n.tag not in HIDDEN_TAGS and gallery_visible(n)]
 
     def label_text(node):
-        # Do not copy hidden text or flatten another link into a title.
-        if any(n.tag == "a" or n.tag in HIDDEN_TAGS or not gallery_visible(n) for n in node.walk()):
-            raise ValueError("AIHOT 相关报道标签需复核")
+        # The event shortcut includes a non-text arrow. SVG text is suppressed by
+        # Element.text(), so check its actual child nodes before ignoring it.
+        for child in node.elements():
+            if child.tag == "svg" and node.tag == "a" and child.attrs.get("aria-hidden") == "true":
+                shapes = [child, *child.walk()]
+                if (all(n.tag in {"svg", "g", "path", "line", "polyline", "circle"} for n in shapes)
+                        and not any(s.strip() for n in shapes for s in n.children if isinstance(s, str))):
+                    continue
+            if child.tag == "a" or child.tag in HIDDEN_TAGS or not gallery_visible(child):
+                raise ValueError("AIHOT 相关报道标签需复核")
+            label_text(child)
         return clean_detail_text(node.text())
 
     header, *rest = children(section)
