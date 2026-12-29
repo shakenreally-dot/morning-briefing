@@ -325,7 +325,8 @@ def main():
     stage.add_argument('--listings-only', action='store_true', help='仅核本组列表，保留本批原件申请清单')
     stage.add_argument('--plan-originals',action='store_true',help='离线列出本班晨报或财经原件入口')
     stage.add_argument('--original-ids',nargs='+',help='仅取本批逐址获准的晨报或财经原件')
-    stage.add_argument('--finish-originals',action='store_true',help='离线生成财经待核批次')
+    stage.add_argument('--finish-originals',action='store_true',help='未读清单已处理后离线导出财经待核批次')
+    stage.add_argument('--handoff-originals',action='store_true',help='凭本批逐项未读交接离线导出已有财经原件')
     args = parser.parse_args()
     now = datetime.now(BEIJING)
     if args.listing_ids and not (args.slot=='daily' and args.listings_only and not args.plan):
@@ -341,14 +342,15 @@ def main():
         except (OSError,ValueError,KeyError,TypeError,AttributeError,IndexError,OverflowError) as exc:
             print('晨报分步操作未完成，先核对私有原批、进度、在途与停采，勿重复启动。',type(exc).__name__,file=sys.stderr)
             return 2
-    if args.plan_originals or args.original_ids or args.finish_originals:
+    if args.plan_originals or args.original_ids or args.finish_originals or args.handoff_originals:
         if (args.slot not in ('1500','2100') or args.group!='finance' or args.first_page or args.replay
                 or args.input or args.apply or args.plan or args.check_receipts):
             parser.error('续取仅限实时午晚班 --group finance，不混用预检、回放或其他步骤')
         at,cmds = plan(args.slot,now)
         child, = [cmd for cmd in cmds if cmd[0]==INCREMENT_GROUPS['finance']]
-        extra = (('--plan-originals',) if args.plan_originals else ('--finish-originals',)
-                 if args.finish_originals else ('--original-ids',*args.original_ids))
+        extra = (('--plan-originals',) if args.plan_originals else
+                 ('--finish-originals',) if args.finish_originals else
+                 ('--handoff-originals',) if args.handoff_originals else ('--original-ids',*args.original_ids))
         # Keep the original listing process receipt intact across every follow-up.
         result = execute(child+extra,at.date())
         if result['exit']:
@@ -445,7 +447,7 @@ def collect_slot(args,folder,at,cmds,groups,skipped,now,*,combined=None):
         prior = [folder/f'collect-{args.slot}.json']
         if args.group != 'selected':
             prior.extend(folder/f'finance-{args.slot}{ext}' for ext in
-                         ('.json','.brief.txt','.listings.json','.originals.json'))
+                         ('.json','.brief.txt','.listings.json','.originals.json','.handoff.json'))
         if not args.group:
             prior.extend(folder/f'collect-{args.slot}-{g}.json' for g in INCREMENT_GROUPS)
         if any(p.exists() or p.is_symlink() for p in prior):

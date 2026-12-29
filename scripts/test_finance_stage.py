@@ -19,6 +19,19 @@ import newsroom_network as network
 from workbench_features import atomic_json
 
 
+def three_channels(case):
+    case.urls.extend(f'https://www.news.cn/fortune/20261226/{i:032x}/c.html' for i in range(15,37))
+    specs = [dict(case.spec,id='fixture-'+str(i),section=str(i),url='https://www.news.cn/'+str(i))
+             for i in range(3)]
+    case.catalog.return_value=specs
+    def listing(section,*args,**kwargs):
+        start=int(section)*15
+        rows=[dict(url=url,title='示例原始财经稿件',source='新华网',topic='财经',region='国内',
+                   published='2026-12-26',exact_time=False) for url in case.urls[start:start+15]]
+        return rows,dict(count=len(rows))
+    return case.enterContext(patch('cloud_desk.xinhua',side_effect=listing))
+
+
 class FinanceHandoff(TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory())).resolve()
@@ -70,7 +83,7 @@ class FinanceHandoff(TestCase):
         self.scan(listings_only=True)
         self.assertEqual(self.fetched,[self.spec['url']])
         self.assertFalse(self.export.exists())
-        self.assertFalse(self.originals.exists())
+        self.assertEqual(stage.load(self.originals)['attempts'],{})
         self.assertEqual(self.lists.stat().st_mode & 0o777,0o600)
         before = {p:p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
         plan = json.loads(self.scan(followup='plan'))
@@ -80,6 +93,219 @@ class FinanceHandoff(TestCase):
         self.assertTrue(all(item['channel']=='xinhua-fortune' for item in plan['remaining'].values()))
         ids = {item['url']:key for key,item in plan['remaining'].items()}
         return [ids[url] for url in self.urls]
+
+    def test_six_of_thirty_seven_cannot_close_or_lose_the_other_thirty_one(self):
+        listings = three_channels(self)
+        self.scan(listings_only=True)
+        plan = json.loads(self.scan(followup='plan'))
+        ids = {r['url']:uid for uid,r in plan['remaining'].items()}
+        self.assertEqual(len(ids),37)
+        first = [ids[self.urls[i]] for i in (0,1,4,5,6,7)]
+        summary = json.loads(self.scan(followup=first))
+        before = self.originals.read_bytes()
+        with self.assertRaisesRegex(ValueError,'31'):
+            self.scan(followup='finish')
+        self.assertEqual(self.originals.read_bytes(),before)
+        self.assertFalse(self.export.exists() or self.export.with_suffix('.brief.txt').exists())
+        self.assertEqual((summary['next'],summary['remainingCount']),('request_originals',31))
+        rest = json.loads(self.scan(followup='plan'))['remaining']
+        self.assertEqual(set(rest),set(ids.values())-set(first))
+        with self.assertRaises(ValueError):
+            self.scan(followup=first)
+        keys = list(rest)
+        for i in range(0,len(rest),6):
+            latest = json.loads(self.scan(followup=keys[i:i+6]))
+            self.assertEqual(latest['remainingCount'],max(0,len(rest)-i-6))
+        self.assertEqual(latest['next'],'finish')
+        self.scan(followup='finish')
+        self.assertEqual(listings.call_count,3)
+        self.assertCountEqual(self.fetched,self.urls)
+        self.assertTrue(stage.load(self.originals)['closed'])
+        packet = intraday_packet.load(self.export)
+        self.assertEqual(len(packet['candidates']),34)  # two unavailable, one outside the window
+        self.assertNotIn('not_attempted',str(packet['coverage']))
+        self.assertFalse((self.root/'public').exists())
+
+    def two_lists(self):
+        other=dict(id='sina-finance',topic='财经',url='https://other.example/list')
+        self.catalog.return_value=[self.spec,other]
+        row=dict(url='https://other.example/item',title='另一栏目报道',source='示例媒体',
+                 topic='财经',published='2026-12-26',exact_time=False)
+        self.enterContext(patch.object(intraday,'fetch_source',return_value=([row],dict(status='正常'))))
+        self.read.side_effect=HTTPError(self.spec['url'],429,'paused',{'Retry-After':'90'},None)
+
+    def test_list_limit_persistence_failure_cannot_look_like_a_complete_batch(self):
+        self.two_lists()
+        with patch.object(limits,'persist_limit',side_effect=OSError('disk')), self.assertRaises(ValueError):
+            self.scan(listings_only=True)
+        with self.assertRaises(ValueError):
+            self.scan(followup='plan')
+        self.read.assert_called_once()
+        self.assertFalse(self.export.exists())
+
+    def test_missing_confirmed_list_limit_stops_before_fetch(self):
+        self.two_lists()
+        self.scan(listings_only=True)
+        plan=json.loads(self.scan(followup='plan'))
+        uid,=plan['remaining']
+        self.assertEqual(plan['remaining'][uid]['url'],'https://other.example/item')
+        marker,=(self.export.parent/'intraday/finance-limits').glob('*.json')
+        marker.rename(self.root/'missing.json')
+        for action in ('plan',[uid]):
+            with self.assertRaises(ValueError):
+                self.scan(followup=action)
+        self.read.assert_called_once()
+
+    def test_lost_prior_limit_during_another_source_never_erases_its_reference(self):
+        self.two_lists()
+        self.read.side_effect = self.fetch
+        self.scan(listings_only=True)
+        plan = json.loads(self.scan(followup='plan'))
+        by_url = {row['url']:uid for uid,row in plan['remaining'].items()}
+        first = by_url[self.urls[0]]
+        other = by_url['https://other.example/item']
+        hosts = network.HELD_HOSTS
+        self.read.side_effect = HTTPError(self.urls[0],429,'limited',{'Retry-After':'90'},None)
+        self.scan(followup=[first])
+        marker, = (self.export.parent/'intraday/finance-limits').glob('*.json')
+        missing = self.root/'missing.json'
+
+        def lose_prior_limit(url):
+            self.assertEqual(url,'https://other.example/item')
+            marker.rename(missing)
+            raise TimeoutError
+
+        self.read.side_effect = lose_prior_limit
+        with self.assertRaisesRegex(ValueError,'限制缺失'):
+            self.scan(followup=[other])
+        progress = stage.load(self.originals)
+        self.assertEqual(progress['limitIds'],[marker.stem])
+        self.assertEqual(progress['attempts'][other]['status'],'in_progress')
+        with patch.object(network,'HELD_HOSTS',hosts):
+            for action in ('plan','finish','handoff',[by_url[self.urls[1]]]):
+                with self.assertRaisesRegex(ValueError,'限制缺失'):
+                    self.scan(followup=action)
+            missing.rename(marker)
+            after = json.loads(self.scan(followup='plan'))
+            self.assertEqual(after['next'],'reconcile')
+            self.assertNotIn(by_url[self.urls[1]],after['remaining'])
+            self.assertEqual(after['inProgress'],[other])
+        self.assertEqual(self.read.call_count,3)
+        self.assertFalse(self.export.exists())
+
+    def test_lost_finance_limit_keeps_original_in_flight_after_reconnect(self):
+        ids=self.discover()
+        self.read.side_effect = HTTPError(self.urls[0],429,'limited',{'Retry-After':'90'},None)
+        with patch.object(limits,'persist_limit',side_effect=OSError('disk')), self.assertRaises(ValueError):
+            self.scan(followup=ids[:2])
+        self.assertEqual(stage.load(self.originals)['attempts'][ids[0]]['status'],'in_progress')
+        with patch.object(network,'HELD_HOSTS',frozenset()):
+            self.assertEqual(json.loads(self.scan(followup='plan'))['next'],'reconcile')
+            for action in ([ids[1]],'finish','handoff'):
+                with self.assertRaises(ValueError):
+                    self.scan(followup=action)
+        self.assertEqual(self.read.call_count,2)
+        self.assertFalse(self.export.exists())
+
+    def test_missing_progress_after_six_does_not_restore_previously_attempted_ids(self):
+        ids=self.discover()
+        self.scan(followup=ids[:6])
+        saved=self.root/'saved.json'
+        self.originals.rename(saved)
+        for action in ('plan',ids[:6],ids[6:8],'finish','handoff'):
+            with self.assertRaises((ValueError,OSError)):
+                self.scan(followup=action)
+        self.assertFalse(self.originals.exists() or self.export.exists())
+        saved.rename(self.originals)
+        self.assertEqual(set(json.loads(self.scan(followup='plan'))['remaining']),set(ids[6:]))
+        self.assertEqual(self.read.call_count,7)
+
+    def test_silent_lost_claim_never_opens_a_finance_article(self):
+        ids=self.discover()
+        with patch.object(stage,'atomic_json',return_value=False), self.assertRaises((ValueError,OSError)):
+            self.scan(followup=ids[:1])
+        self.assertEqual(self.fetched,[self.spec['url']])
+
+    def deferrals(self,reason='approval_pending'):
+        plan = json.loads(self.scan(followup='plan'))
+        return dict(queue=plan['queue'],items={uid:dict(reason=reason,evidence='仅测试的申报单 '+uid)
+                                              for uid in plan['remaining']})
+
+    def partial(self):
+        data = self.deferrals()
+        atomic_json(self.export.with_suffix('.handoff.json'),data,mode=0o600)
+        self.scan(followup='handoff')
+        self.assertEqual(stage.load(self.originals)['handoff'],data)
+        self.assertNotIn('仅测试的申报单',self.export.read_text())
+
+    def test_partial_requires_exact_current_unread_ids_and_evidence(self):
+        ids=self.discover()
+        path=self.export.with_suffix('.handoff.json')
+        stale=self.deferrals()
+        self.scan(followup=ids[:2])
+        before=self.originals.read_bytes()
+        known=self.deferrals()
+        incomplete=dict(known,items=dict(known['items']))
+        incomplete['items'].pop(ids[2])
+        extra=dict(known,items={**known['items'],ids[0]:known['items'][ids[2]]})
+        empty=self.deferrals()
+        empty['items'][ids[5]]['evidence']='  '
+        for data in (stale,dict(known,queue=stale['queue']),incomplete,extra,empty,
+                     self.deferrals('not_attempted'),self.deferrals('deadline')):
+            atomic_json(path,data,mode=0o600)
+            for action in ('handoff','finish',[ids[2]]):
+                with self.assertRaises(ValueError):
+                    self.scan(followup=action)
+            self.assertEqual(self.originals.read_bytes(),before)
+            self.assertFalse(self.export.exists())
+        self.assertEqual(self.fetched,[self.spec['url'],*self.urls[:2]])
+        self.clock.now.return_value=self.at+timedelta(minutes=90)
+        self.scan(followup='handoff')
+        self.assertEqual(len(stage.load(self.originals)['handoff']['items']),13)
+        packet=intraday_packet.load(self.export)
+        self.assertEqual(len(packet['candidates']),2)
+        self.assertEqual(packet['coverage']['originals']['xinhua-fortune']['not_attempted'],13)
+        self.assertEqual(self.read.call_count,3)
+        self.assertFalse((self.root/'public').exists())
+
+    def test_failed_partial_export_can_finish_same_handoff_locally_only(self):
+        ids=self.discover()
+        self.scan(followup=ids[:2])
+        record=self.deferrals()
+        path=self.export.with_suffix('.handoff.json')
+        atomic_json(path,record,mode=0o600)
+        with patch.object(intraday_packet,'write',side_effect=OSError('disk')), self.assertRaises(OSError):
+            self.scan(followup='handoff')
+        self.assertFalse(self.export.exists())
+        with self.assertRaises(ValueError):
+            self.scan(followup=ids[3:4])
+        saved=stage.load(self.originals)['handoff']
+        record['items'][ids[5]]['evidence']='更新过的交接材料'
+        atomic_json(path,record,mode=0o600)
+        with self.assertRaises(ValueError):
+            self.scan(followup='handoff')
+        atomic_json(path,saved,mode=0o600)
+        self.scan(followup='handoff')
+        self.assertEqual(len(intraday_packet.load(self.export)['candidates']),2)
+        self.assertEqual(self.read.call_count,3)
+
+    def test_held_list_alone_never_marks_complete(self):
+        self.discover()
+        network.add_link_holds(self.urls)
+        plan=json.loads(self.scan(followup='plan'))
+        self.assertEqual((plan['next'],plan['remainingCount']),('reconcile',0))
+        with self.assertRaises(ValueError):
+            self.scan(followup='finish')
+        self.assertFalse(self.export.exists())
+
+    def test_all_unattempted_cannot_be_exported_as_no_news(self):
+        self.discover()
+        atomic_json(self.export.with_suffix('.handoff.json'),self.deferrals('denied'),mode=0o600)
+        with self.assertRaises(ValueError):
+            self.scan(followup='handoff')
+        self.assertEqual(stage.load(self.originals)['attempts'],{})
+        self.assertFalse(self.export.exists())
+        self.assertEqual(self.fetched,[self.spec['url']])
 
     def test_fifteen_exact_addresses_survive_restart_and_only_selected_pages_are_opened(self):
         ids = self.discover()
@@ -97,7 +323,7 @@ class FinanceHandoff(TestCase):
             self.scan(followup=[ids[0]])
         self.scan(followup=ids[2:5])
         self.assertEqual(len(json.loads(self.scan(followup='plan'))['remaining']),10)
-        self.scan(followup='finish')
+        self.partial()
         self.assertEqual(self.fetched,[self.spec['url'],*self.urls[:5]])
         self.assertFalse((self.root/'public').exists())
         packet = intraday_packet.load(self.export)
@@ -142,7 +368,7 @@ class FinanceHandoff(TestCase):
     def test_finance_reverification_only_reads_reviewed_original_and_rejects_body_drift(self):
         ids = self.discover()
         self.scan(followup=[ids[1],ids[5]])
-        self.scan(followup='finish')
+        self.partial()
         packet = intraday_packet.load(self.export)
         skip = dict(relation='skip')
         def review():
@@ -175,7 +401,7 @@ class FinanceHandoff(TestCase):
         self.assertEqual(outcome['results'],{ids[0]:'IncompleteRead',ids[1]:'EOFError',ids[5]:'verified'})
         self.assertEqual(self.read.call_count,4)
         self.assertNotIn(b'private fragment',self.originals.read_bytes())
-        self.scan(followup='finish')
+        self.partial()
         packet = intraday_packet.load(self.export)
         self.assertEqual([c['url'] for c in packet['candidates']],[self.urls[5]])
         self.assertEqual(packet['coverage']['originals']['xinhua-fortune'],
@@ -218,7 +444,7 @@ class FinanceHandoff(TestCase):
     def test_limit_after_export_blocks_reverification_before_network_or_publication(self):
         ids = self.discover()
         self.scan(followup=ids[:1])
-        self.scan(followup='finish')
+        self.partial()
         packet = intraday_packet.load(self.export)
         with patch.object(network,'HELD_HOSTS',network.HELD_HOSTS):
             limits.FinanceReads(self.export.parent).refusal(
@@ -306,7 +532,7 @@ except HTTPError:
         with self.assertRaises(ValueError):
             self.scan(followup=[ids[1]])
         self.scan(followup=[ids[5]])
-        self.scan(followup='finish')
+        self.partial()
         packet = intraday_packet.load(self.export)
         self.assertEqual([r['url'] for r in packet['candidates']],[self.urls[5]])
         self.assertEqual(packet['coverage']['originals']['xinhua-fortune']['held'],2)
