@@ -151,6 +151,15 @@ class ScheduledWork(TestCase):
                 self.assertEqual(self.invoke(slot,'--group','finance'),2)
             child.assert_not_called()
 
+    def test_unmatched_finance_handoff_blocks_restarting_both_desks(self):
+        self.now=self.now.replace(hour=21)
+        run.atomic_json(self.folder/'finance-2100.handoff.json',{'queue':'unmatched'})
+        with patch.object(run,'execute',side_effect=AssertionError('unexpected launch')) as child:
+            self.assertEqual(self.invoke('2100','--group','finance','--listings-only'),2)
+            self.assertEqual(self.invoke('2100'),2)
+            child.assert_not_called()
+            self.assertFalse((self.folder/'collect-2100-finance.json').exists())
+
     def test_split_selected_approval_covers_only_home_and_chart(self):
         self.now = self.now.replace(hour=21)
         for slot, extra in [('selected',[]),('1500',['--group','selected']),('2100',['--group','selected'])]:

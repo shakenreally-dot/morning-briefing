@@ -447,7 +447,7 @@ def collect_slot(args,folder,at,cmds,groups,skipped,now,*,combined=None):
         prior = [folder/f'collect-{args.slot}.json']
         if args.group != 'selected':
             prior.extend(folder/f'finance-{args.slot}{ext}' for ext in
-                         ('.json','.brief.txt','.listings.json','.originals.json'))
+                         ('.json','.brief.txt','.listings.json','.originals.json','.handoff.json'))
         if not args.group:
             prior.extend(folder/f'collect-{args.slot}-{g}.json' for g in INCREMENT_GROUPS)
         if any(p.exists() or p.is_symlink() for p in prior):
