@@ -1,0 +1,465 @@
+{
+  "id": "2026-12-29",
+  "date": "2026-12-29",
+  "preview": false,
+  "since": "2026-12-28T09:30:00+08:00",
+  "cutoff": "2026-12-29T09:30:00+08:00",
+  "publish": "2026-12-29T09:30:00+08:00",
+  "issueNumber": "第 029 期",
+  "storyCount": 4,
+  "events": [
+    {
+      "id": "0c51928b7a1b5c91",
+      "eventId": "0c51928b7a1b5c91",
+      "title": "明年起我国将调整部分商品关税税率税目 ",
+      "summary": "国务院关税税则委员会公布2027年关税调整方案，自2027年1月1日起实施，对936项商品实施进口暂定税率。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-28T18:05:46+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "年度关税方案正式公布，跨行业影响明确。2027年1月1日起实施，936项为适用暂定税率的商品数量，不能概括为全部新增降税。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/fortune/20261228/b8770e6befd04987b78c020d2ee20292/c.html",
+        "keyword": "正文首段「新华社北京12月28日电（记者申铖）国务院关税税则委员会12月28日对外发布公告，2027年1月」",
+        "publishedAt": "2026-12-28T18:05:46+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261228/b8770e6befd04987b78c020d2ee20292/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/fortune/20261228/b8770e6befd04987b78c020d2ee20292/c.html",
+          "keyword": "正文首段「新华社北京12月28日电（记者申铖）国务院关税税则委员会12月28日对外发布公告，2027年1月」",
+          "publishedAt": "2026-12-28T18:05:46+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-29",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T18:05:46+08:00",
+        "reason": "年度关税方案正式公布，跨行业影响明确。2027年1月1日起实施，936项为适用暂定税率的商品数量，不能概括为全部新增降税。",
+        "score": 100
+      },
+      "importance": 5,
+      "score": 5.0,
+      "frontPageRank": 1
+    },
+    {
+      "id": "7db87e1c1a9b60cc",
+      "eventId": "7db87e1c1a9b60cc",
+      "title": "综合消息丨安理会将讨论古巴局势 国际社会呼吁维护国际法",
+      "summary": "据新华社报道，联合国安理会定于美东时间29日上午就古巴局势举行紧急会议，多国政府发表声明。截稿时会议尚未举行。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-29T09:13:04+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "较此前古巴总统表态出现重大实质变化，安理会已有明确紧急会议安排。军事行动须保留新华社报道归属，会议定于美东29日10时举行，截稿时尚未召开。各方国际法判断分别归属发言方。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/world/20261229/96c7bc2382c041218daac7705983c796/c.html",
+        "keyword": "正文首段「新华社墨西哥城12月28日电 综合新华社驻外记者报道：美国28日军事打击古巴后，联合国安理会定于」",
+        "publishedAt": "2026-12-29T09:13:04+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261229/96c7bc2382c041218daac7705983c796/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/world/20261229/96c7bc2382c041218daac7705983c796/c.html",
+          "keyword": "正文首段「新华社墨西哥城12月28日电 综合新华社驻外记者报道：美国28日军事打击古巴后，联合国安理会定于」",
+          "publishedAt": "2026-12-29T09:13:04+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-29",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-29",
+        "sourcePublished": "2026-12-29T09:13:04+08:00",
+        "reason": "较此前古巴总统表态出现重大实质变化，安理会已有明确紧急会议安排。军事行动须保留新华社报道归属，会议定于美东29日10时举行，截稿时尚未召开。各方国际法判断分别归属发言方。",
+        "score": 96
+      },
+      "importance": 5,
+      "score": 4.8,
+      "frontPageRank": 2
+    },
+    {
+      "id": "2b65044518704094",
+      "eventId": "2b65044518704094",
+      "title": "我国拟修订中小企业划型标准",
+      "summary": "工信部就修订中小企业划型标准公开征求意见，拟删除从业人员指标，并调整营业收入和资产总额的划型条件。主管部门表示将预留过渡期，新标准尚未实施。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-28T19:26:18+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "全国中小企业政策适用基础拟调整。公开征求意见已经启动，删除从业人员指标及收入、资产同时达标仍属拟议措施。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/fortune/20261228/6374cbdcd02441d4be1d4e9f8d3e3d5a/c.html",
+        "keyword": "正文首段「新华社北京12月28日电（记者周圆）工业和信息化部28日发布通知，公开征求《中小企业划型标准规定」",
+        "publishedAt": "2026-12-28T19:26:18+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261228/6374cbdcd02441d4be1d4e9f8d3e3d5a/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/fortune/20261228/6374cbdcd02441d4be1d4e9f8d3e3d5a/c.html",
+          "keyword": "正文首段「新华社北京12月28日电（记者周圆）工业和信息化部28日发布通知，公开征求《中小企业划型标准规定」",
+          "publishedAt": "2026-12-28T19:26:18+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-29",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T19:26:18+08:00",
+        "reason": "全国中小企业政策适用基础拟调整。公开征求意见已经启动，删除从业人员指标及收入、资产同时达标仍属拟议措施。",
+        "score": 95
+      },
+      "importance": 5,
+      "score": 4.75,
+      "frontPageRank": 3
+    },
+    {
+      "id": "f8aa5d1f0d641855",
+      "eventId": "f8aa5d1f0d641855",
+      "title": "国家统计局最终核实2025年GDP，现价总量下修1306亿元，增速保持5.0%",
+      "summary": "国家统计局发布2025年GDP最终核实结果：现价总量1400573亿元，较初步核算减少1306亿元，不变价增速仍为5.0%。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-28T09:30:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "全国GDP现价总量最终核实为1400573亿元，较初核减少1306亿元，不变价增速保持5.0%。三次产业现价合计与总量一致。"
+      },
+      "authority": {
+        "label": "国家统计局 · 数据发布",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html",
+        "keyword": "正文首段「按照我国国内生产总值（GDP）核算和数据发布制度规定，年度GDP核算包括初步核算和最终核实两个步」",
+        "publishedAt": "2026-12-28T09:30:00+08:00"
+      },
+      "primarySourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html",
+      "sources": [
+        {
+          "label": "国家统计局 · 数据发布",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html",
+          "keyword": "正文首段「按照我国国内生产总值（GDP）核算和数据发布制度规定，年度GDP核算包括初步核算和最终核实两个步」",
+          "publishedAt": "2026-12-28T09:30:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-29",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 3,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-28",
+        "sourcePublished": "2026-12-28T09:30:00+08:00",
+        "reason": "全国GDP现价总量最终核实为1400573亿元，较初核减少1306亿元，不变价增速保持5.0%。三次产业现价合计与总量一致。",
+        "score": 90
+      },
+      "importance": 4,
+      "score": 4.5,
+      "frontPageRank": 4
+    }
+  ],
+  "sources": [
+    {
+      "count": 0,
+      "id": "pbc",
+      "status": "未核准"
+    },
+    {
+      "count": 3,
+      "id": "nbs",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "csrc",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "fed",
+      "inWindow": 0,
+      "inspected": 15,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 0,
+      "id": "ecb",
+      "inWindow": 0,
+      "inspected": 15,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 0,
+      "id": "sec",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-markets",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "wsj-markets",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "ft-markets",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "sina-finance",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "openai",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "anthropic",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "google-ai",
+      "reason": "301",
+      "status": "采集失败"
+    },
+    {
+      "count": 0,
+      "id": "deepmind",
+      "inWindow": 0,
+      "inspected": 100,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 0,
+      "id": "nvidia",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "qwen",
+      "status": "未核准"
+    },
+    {
+      "count": 3,
+      "id": "techcrunch-ai",
+      "inWindow": 3,
+      "inspected": 20,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-tech",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "ft-us-politics",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "cnbc-politics",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "politico-politics",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "npr-politics",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "ft-world",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "bbc-middle-east",
+      "inWindow": 0,
+      "inspected": 29,
+      "status": "列表未覆盖有效窗口稿件"
+    },
+    {
+      "count": 7,
+      "id": "aljazeera-world",
+      "inWindow": 25,
+      "inspected": 25,
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "mfa",
+      "status": "未核准"
+    },
+    {
+      "count": 8,
+      "id": "xinhua",
+      "status": "正常"
+    },
+    {
+      "count": 0,
+      "id": "aihot-originals",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "cn-company-filings",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "ithome",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "meta-ai",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "mistral-news",
+      "status": "未核准"
+    },
+    {
+      "count": 0,
+      "id": "kimi-official",
+      "status": "停采"
+    },
+    {
+      "count": 15,
+      "id": "fortune/index.htm"
+    },
+    {
+      "count": 4,
+      "id": "finance/"
+    },
+    {
+      "count": 7,
+      "id": "tech/"
+    },
+    {
+      "count": 15,
+      "id": "politics/"
+    },
+    {
+      "count": 15,
+      "id": "xinhua-home"
+    },
+    {
+      "count": 0,
+      "id": "aihot-daily",
+      "status": "未核准"
+    },
+    {
+      "count": 3,
+      "id": "workbench-candidates"
+    }
+  ],
+  "selectionAudit": [
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261229/96c7bc2382c041218daac7705983c796/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261228/b8770e6befd04987b78c020d2ee20292/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261228/6374cbdcd02441d4be1d4e9f8d3e3d5a/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html"
+    }
+  ],
+  "frontPageIds": [
+    "0c51928b7a1b5c91",
+    "7db87e1c1a9b60cc",
+    "2b65044518704094",
+    "f8aa5d1f0d641855"
+  ]
+}
