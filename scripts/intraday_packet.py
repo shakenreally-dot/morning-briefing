@@ -32,6 +32,8 @@ def write(path, now, known, candidates, first, second, *, coverage=None):
         lines.append(f"已读栏目 {len(coverage['ok'])}，暂停 {len(coverage['held'])}，"
                      f"异常 {len(coverage['failed'])}，缺原件 {missing}，未完成组 {len(coverage['remaining'])}。"
                      "缺口见 coverage，勿把未覆盖栏目记为无新稿。")
+    if (coverage or {}).get('window',{}).get('desk')=='finance' and path.with_suffix('.originals.json').is_file():
+        lines.append('text 仅供初筛。分步财经稿先用 --ids 序号 --with-originals 在私有目录离线核原页、全文与表格，仍须双审和回源。')
     for row in candidates:
         lines.append(f"{row['i']} {row['published'][11:16]} {one_line(row['source'])} {one_line(row['title'])}")
     lines.append(f'近三期已有 {len(known)} 条，核对同一事项与新进展')
@@ -93,5 +95,13 @@ if __name__ == '__main__':
     cli.add_argument('export',type=Path)
     cli.add_argument('--ids',nargs='+',type=int,required=True,help='候选序号，从 0 开始')
     cli.add_argument('--known',nargs='+',default=[],help='需要比较的已刊新闻编号')
+    cli.add_argument('--with-originals',action='store_true',help='离线核对分步财经原页并附已解析的完整内容，仅私有核稿')
     args = cli.parse_args()
-    print(json.dumps(select(load(args.export),args.ids,args.known),ensure_ascii=False,separators=(',',':')))
+    if args.with_originals and (args.export.absolute()!=args.export.resolve() or not args.export.is_file()
+                                or args.export.stat().st_nlink!=1 or args.export.stat().st_mode & 0o077):
+        cli.error('分步财经核稿须指定原有独立私有导出文件')
+    selection = select(load(args.export),args.ids,args.known)
+    if args.with_originals:
+        from finance_pages import review_pages
+        selection['originals'] = review_pages(args.export,selection)
+    print(json.dumps(selection,ensure_ascii=False,separators=(',',':')))

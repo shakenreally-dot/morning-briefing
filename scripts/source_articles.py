@@ -38,7 +38,7 @@ def fetch(url):
     return public_get(lambda: _fetch_once(url))
 
 
-def _fetch_once(url):
+def _fetch_once(url, *, retain=None):
     request = Request(url, headers={'User-Agent': 'MorningBriefing/1.0 (public article reader)',
                                     'Accept': 'text/html,application/json,application/xml;q=0.9,*/*;q=0.7'})
     request.add_header('Accept-Encoding', 'gzip')
@@ -47,6 +47,13 @@ def _fetch_once(url):
         raw = stream.read(16_000_001)
         if len(raw) > 16_000_000:
             raise ValueError('来源超过单篇读取上限')
+        if retain is not None:
+            # Only the response body may be kept. Honour repeated cache and archive directives.
+            policy = ' '.join(value.lower() for key,value in response.headers.items()
+                              if key.lower() in ('cache-control','x-robots-tag','pragma'))
+            if (not any(token in policy for token in ('no-store','private','noarchive','nosnippet'))
+                    and not re.search(rb'<meta\b[^>]*(?:no-store|noarchive|nosnippet|private)',raw,re.I)):
+                retain(raw)
         return raw
 
 
