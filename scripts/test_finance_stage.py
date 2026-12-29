@@ -143,6 +143,72 @@ class FinanceHandoff(TestCase):
             review_pages(self.export,selection)
         self.assertEqual(self.read.call_count,3)
 
+    @staticmethod
+    def response(payload,headers='',status=200):
+        from http.client import HTTPResponse
+        from io import BytesIO
+        class Socket:
+            def makefile(self,mode):
+                return BytesIO(f'HTTP/1.1 {status} response\r\n{headers}\r\n\r\n'.encode()+payload)
+        response = HTTPResponse(Socket())
+        response.begin()
+        return response
+
+    def synthetic_page(self):
+        with network.exact_sources([self.urls[0]],follow_redirects=False):
+            return self.fetch(self.urls[0])
+
+    def test_partial_transport_is_never_a_verified_page(self):
+        ids = self.discover()
+        raw = self.synthetic_page()
+        replies = [self.response(raw,'Content-Length: '+str(len(raw)+250)),
+                   self.response(raw,'Content-Range: bytes 0-129/400',206),
+                   self.response(raw,'Content-Range: bytes 0-129/400'),
+                   self.response(raw,'Content-Length: '+str(len(raw))+'\r\nContent-Length: 9999'),
+                   self.response(raw,'',206)]
+        self.read.side_effect=self.lowlevel
+        with patch('source_articles.open_news',side_effect=replies) as opener:
+            self.scan(followup=ids[:5])
+            self.assertEqual(opener.call_count,5)
+        info = json.loads(self.scan(followup='plan'))
+        self.assertNotIn('verified',info['results'].values())
+        self.assertEqual(info['pages'],{})
+        for uid,reply in zip(ids,replies):
+            self.assertEqual(info['failures'][uid],dict(stage='response',httpStatus=reply.status))
+        self.assertFalse(self.export.with_suffix('.pages').exists())
+
+    def test_archive_directives_are_read_as_html_attributes_without_contacting_the_page(self):
+        ids = self.discover()
+        raw = self.synthetic_page()
+        bodies=[prefix+raw for prefix in (
+            b'<meta name="robots" content="no&#97;rchive">',
+            b'<meta content="index, NO&#x53;NIPPET" name="robots">',
+            b'<META HTTP-EQUIV="cache-control" content="no&#45;store" />',
+            b'<meta data-test="a>b" name=robots content=noarchive>')]
+        self.read.side_effect=self.lowlevel
+        replies=[self.response(b) for b in bodies]
+        with patch('source_articles.open_news',side_effect=replies) as opener:
+            result = json.loads(self.scan(followup=ids[:4]))
+            self.assertEqual(opener.call_count,4)
+        self.assertEqual(set(result['results'].values()),{'verified'})
+        self.assertEqual(result['pages'],dict.fromkeys(ids[:4],'not_retained'))
+        self.assertFalse(self.export.with_suffix('.pages').exists())
+
+    def test_length_is_checked_on_compressed_bytes_and_eof_before_retention(self):
+        import gzip
+        page = self.synthetic_page()*10
+        wire = gzip.compress(page)
+        head = f'Content-Encoding: gzip\r\nContent-Length: {len(wire)}'
+        saved = []
+        with patch('source_articles.open_news',return_value=self.response(wire,head)):
+            self.assertEqual(self.lowlevel(self.urls[0],retain=saved.append),page)
+        for body,headers in [(wire,head+'0'),(wire[:-7],head.split('\r\n')[0]),
+                             (wire,'Content-Encoding: br'),(wire,'Content-Length: invalid')]:
+            with patch('source_articles.open_news',return_value=self.response(body,headers)):
+                with self.assertRaises((ValueError,OSError,EOFError)):
+                    self.lowlevel(self.urls[0],retain=saved.append)
+        self.assertEqual(saved,[page])
+
     def test_failure_stages_use_observed_http_status_without_private_messages_or_retries(self):
         import source_articles
         ids = self.discover()
@@ -203,6 +269,7 @@ class FinanceHandoff(TestCase):
                                  ([],b'<meta name="robots" content="noarchive">'),
                                  ([],b'article')]:
                 response = opener.return_value.__enter__.return_value
+                response.status = 200
                 response.headers = Message()
                 for k,v in headers:
                     response.headers[k]=v

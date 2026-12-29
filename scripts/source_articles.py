@@ -8,11 +8,14 @@ from contextvars import ContextVar
 from copy import deepcopy
 import gzip
 import hashlib
+from html.parser import HTMLParser
+from io import BytesIO
 import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+import zlib
 
 from newsroom_network import check_destination, open_news, public_get
 from aihot_feed import (
@@ -62,23 +65,75 @@ def article_stage(stage,status=None):
             state['httpStatus'] = status
 
 
+_NO_STORAGE = re.compile(r'no-store|private|noarchive|nosnippet',re.I)
+
+
+class ArchivePolicy(HTMLParser):
+    """Inspect decoded HTML attributes, including quoted '>' and character references."""
+    blocked = False
+
+    def handle_starttag(self,tag,attrs):
+        if tag=='meta' and any(_NO_STORAGE.search(value or '') for _,value in attrs):
+            self.blocked = True
+
+
+def storable_page(raw,headers):
+    if any(_NO_STORAGE.search(value) for name,value in headers
+           if name in ('cache-control','x-robots-tag','pragma')):
+        return False
+    if raw.startswith(b'%PDF-'):
+        return True
+    policy = ArchivePolicy()
+    try:
+        try:
+            html = raw.decode('utf-8-sig')
+        except UnicodeDecodeError:
+            html = raw.decode('gb18030')
+        policy.feed(html)
+        policy.close()
+    except (UnicodeError,ValueError,AssertionError,OverflowError):
+        return False
+    return not policy.blocked
+
+
+def complete_response(response,headers):
+    # A sized HTTPResponse.read() can return fewer bytes than declared without raising.
+    # Content-Length is the length before decompression, not the decoded page size.
+    if getattr(response,'status',None)!=200 or any(name=='content-range' for name,_ in headers):
+        raise ValueError('原页请求未返回完整响应')
+    lengths = [s.strip() for k,v in headers if k=='content-length' for s in v.split(',')]
+    transfers = [v.lower() for k,v in headers if k=='transfer-encoding']
+    encodings = [v.lower() for k,v in headers if k=='content-encoding']
+    if (transfers and (lengths or transfers!=['chunked'])
+            or encodings not in ([],['identity'],['gzip'])):
+        raise ValueError('原页传输或内容编码不符')
+    limit = 16_000_000
+    wire = response.read(limit+1)
+    if len(wire)>limit:
+        raise ValueError('来源超过单篇读取上限')
+    if any(not re.fullmatch('[0-9]+',s) or (s.lstrip('0') or '0')!=str(len(wire)) for s in lengths):
+        raise ValueError('原页传输长度与声明不符')
+    if encodings==['gzip']:
+        try:
+            with gzip.GzipFile(fileobj=BytesIO(wire)) as stream:
+                wire = stream.read(limit+1)
+        except (EOFError,OSError,zlib.error) as exc:
+            raise ValueError('原页压缩内容不完整或无效') from exc
+    if not wire or len(wire)>limit:
+        raise ValueError('原页为空或超过单篇读取上限')
+    return wire
+
+
 def _fetch_once(url, *, retain=None):
     request = Request(url, headers={'User-Agent': 'MorningBriefing/1.0 (public article reader)',
                                     'Accept': 'text/html,application/json,application/xml;q=0.9,*/*;q=0.7'})
     request.add_header('Accept-Encoding', 'gzip')
     with open_news(request, timeout=15) as response:
         article_stage('response',getattr(response,'status',None))
-        stream = gzip.GzipFile(fileobj=response) if response.headers.get('Content-Encoding') == 'gzip' else response
-        raw = stream.read(16_000_001)
-        if len(raw) > 16_000_000:
-            raise ValueError('来源超过单篇读取上限')
-        if retain is not None:
-            # Only the response body may be kept. Honour repeated cache and archive directives.
-            policy = ' '.join(value.lower() for key,value in response.headers.items()
-                              if key.lower() in ('cache-control','x-robots-tag','pragma'))
-            if (not any(token in policy for token in ('no-store','private','noarchive','nosnippet'))
-                    and not re.search(rb'<meta\b[^>]*(?:no-store|noarchive|nosnippet|private)',raw,re.I)):
-                retain(raw)
+        headers = [(k.lower(),v.strip()) for k,v in response.headers.items()]
+        raw = complete_response(response,headers)
+        if retain is not None and storable_page(raw,headers):
+            retain(raw)
         return raw
 
 

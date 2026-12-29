@@ -23,6 +23,7 @@ RSS = b'''<rss><channel><item><title>Private example headline</title>
 def response(raw):
     stream = BytesIO(raw)
     stream.headers = Message()
+    stream.status = 200
     return stream
 
 
