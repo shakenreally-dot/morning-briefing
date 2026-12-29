@@ -156,6 +156,43 @@ class FinanceHandoff(TestCase):
                 self.scan(followup=action)
         self.read.assert_called_once()
 
+    def test_lost_prior_limit_during_another_source_never_erases_its_reference(self):
+        self.two_lists()
+        self.read.side_effect = self.fetch
+        self.scan(listings_only=True)
+        plan = json.loads(self.scan(followup='plan'))
+        by_url = {row['url']:uid for uid,row in plan['remaining'].items()}
+        first = by_url[self.urls[0]]
+        other = by_url['https://other.example/item']
+        hosts = network.HELD_HOSTS
+        self.read.side_effect = HTTPError(self.urls[0],429,'limited',{'Retry-After':'90'},None)
+        self.scan(followup=[first])
+        marker, = (self.export.parent/'intraday/finance-limits').glob('*.json')
+        missing = self.root/'missing.json'
+
+        def lose_prior_limit(url):
+            self.assertEqual(url,'https://other.example/item')
+            marker.rename(missing)
+            raise TimeoutError
+
+        self.read.side_effect = lose_prior_limit
+        with self.assertRaisesRegex(ValueError,'限制缺失'):
+            self.scan(followup=[other])
+        progress = stage.load(self.originals)
+        self.assertEqual(progress['limitIds'],[marker.stem])
+        self.assertEqual(progress['attempts'][other]['status'],'in_progress')
+        with patch.object(network,'HELD_HOSTS',hosts):
+            for action in ('plan','finish','handoff',[by_url[self.urls[1]]]):
+                with self.assertRaisesRegex(ValueError,'限制缺失'):
+                    self.scan(followup=action)
+            missing.rename(marker)
+            after = json.loads(self.scan(followup='plan'))
+            self.assertEqual(after['next'],'reconcile')
+            self.assertNotIn(by_url[self.urls[1]],after['remaining'])
+            self.assertEqual(after['inProgress'],[other])
+        self.assertEqual(self.read.call_count,3)
+        self.assertFalse(self.export.exists())
+
     def test_lost_finance_limit_keeps_original_in_flight_after_reconnect(self):
         ids=self.discover()
         self.read.side_effect = HTTPError(self.urls[0],429,'limited',{'Retry-After':'90'},None)

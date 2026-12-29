@@ -139,8 +139,15 @@ class Inventory:
             if progress.get('base')!=digest(batch) or not attempts.keys()<=batch['links'].keys():
                 raise ValueError('正文进度与列表不匹配')
             required = set(batch.get('limitIds',[])) | set(progress.get('limitIds',[]))
-            if not required<=set(access.confirmed_limits()):
-                raise ValueError('本批已记录的限制缺失，核实前不能续取或导出')
+            def confirm_limits():
+                # A second source must never erase a prior source's restriction
+                # when the file is lost between the plan and settlement.
+                current = set(access.confirmed_limits())
+                if not required <= current:
+                    raise ValueError('本批已记录的限制缺失，核实前不能续取或导出')
+                required.update(current)
+                return sorted(required)
+            confirm_limits()
             coverage = deepcopy(batch['coverage'])
             coverage['holdDomains'] = sorted(set(self.holds+batch['holds']))
             available, verified = {}, []
@@ -198,7 +205,7 @@ class Inventory:
                     raise ValueError('导出中断后原批或交接有变，先核实进度')
                 if record:
                     progress['handoff'] = record
-                progress.update(closed=True,closingQueue=queue)
+                progress.update(closed=True,closingQueue=queue,limitIds=confirm_limits())
                 seal(self.progress,progress)
                 # Write the review packet under the same lock, never race a late reader.
                 finish(verified,coverage)
@@ -219,6 +226,7 @@ class Inventory:
                     nonlocal started
                     if self.at.date()!=datetime.now(BEIJING).date() or held_source(self.specs[row['_deskChannel']]['url']):
                         raise PermissionError('等待来源期间访问范围已变，请重新核对')
+                    progress['limitIds'] = confirm_limits()
                     attempts[uid] = dict(status='in_progress',started=datetime.now(BEIJING).isoformat())
                     seal(self.progress,progress)
                     started = True
@@ -232,7 +240,7 @@ class Inventory:
                     raise ValueError('取件未启动，请核实来源、目录和班次')
                 if not started:
                     raise ValueError('原件取件认领没有读回，先核对原批')
-                progress['limitIds'] = access.confirmed_limits()
+                progress['limitIds'] = confirm_limits()
                 record = attempts[uid]
                 if item.get('_missingOriginal'):
                     record['status'] = item['_missingOriginal']
