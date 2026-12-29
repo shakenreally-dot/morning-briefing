@@ -874,6 +874,55 @@ class SelectedSyncTest(unittest.TestCase):
             get.assert_not_called()
         self.assertFalse(sync.HTTP_STATE.with_name('selected-observation.json').exists())
 
+    def test_review_clock_follows_first_observation_and_never_extends(self):
+        self.now = datetime.fromisoformat('2026-12-29T15:02:13+08:00')
+        snapshot = sync.collect(self.fetch,self.now,self.out,first_page=True,listings_only=True)
+        snapshot['diagnostics']['timeline']['observedAt'] = '2026-12-29T07:01:49Z'
+        snapshot['manifest']['timelineCheckedAt'] = '2026-12-28T22:00:00+08:00'
+        initial = sync.digest(snapshot)
+        clock = sync.review_window(snapshot,self.now)
+        self.assertEqual(clock['applyBy'],'2026-12-29T15:31:49+08:00')
+        self.assertEqual(clock['secondsLeft'],1776)
+        self.assertEqual(sync.review_window(snapshot,self.now+timedelta(seconds=1776))['secondsLeft'],0)
+        self.assertEqual(sync.digest(snapshot),initial)
+        with self.assertRaisesRegex(ValueError,'分项采集已过期'):
+            sync.publish(snapshot,self.out,self.now+timedelta(seconds=1777),apply=False)
+        for group in ('hot','timeline'):
+            snapshot['diagnostics'][group].pop('observedAt',None)
+        self.assertIsNone(sync.review_window(snapshot,self.now))
+
+    def test_review_clock_reports_pending_work_without_marking_approval(self):
+        listing,preview,progress = self.listing_cli()
+        with patch.object(sync,'open_news') as request:
+            response = request.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            opening = self.staged_cli(sync,'--listings-only')['reviewWindow']
+            self.assertEqual(opening['applyBy'],'2026-12-22T23:59:59+08:00')
+            self.assertEqual(opening['secondsLeft'],119)
+            stage.datetime.now.return_value = self.now+timedelta(seconds=13)
+            planned = self.staged_cli(stage,'--plan')
+            self.assertEqual(planned['reviewWindow']['secondsLeft'],106)
+            self.assertEqual(planned['review'],{})
+            response.read.return_value = self.item
+            result = self.staged_cli(stage,'--ids','aihot-item-a')
+            self.assertEqual(result['reviewWindow'],planned['reviewWindow'])
+            self.assertEqual(list(result['review']),['aihot-item-a'])
+            self.assertIn('独立核稿',result['reviewWindow']['note'])
+            self.assertFalse(preview.exists())
+            self.assertFalse((self.out/'manifest.json').exists())
+            votes = listing.with_name('votes.json')
+            sync.atomic_json(votes,result['review'])
+            stage.datetime.now.return_value = self.now+timedelta(seconds=20)
+            prepared = self.staged_cli(stage,'--approved',str(votes))
+            self.assertEqual(prepared['reviewWindow']['secondsLeft'],99)
+            self.assertFalse(prepared['applied'])
+            self.assertEqual(request.call_count,3)
+            stage.datetime.now.return_value = self.now+timedelta(seconds=120)
+            with self.assertRaisesRegex(ValueError,'跨日'):
+                self.staged_cli(stage,'--plan')
+            self.assertEqual(request.call_count,3)
+
     def test_cli_listing_to_review_and_apply_never_reopens_listing(self):
         listing,preview,progress = self.listing_cli()
         votes = listing.with_name('votes.json')
