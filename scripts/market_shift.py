@@ -7,7 +7,7 @@ from html import unescape
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 from uuid import uuid4
 
 from broker_mornings import (
@@ -156,22 +156,72 @@ def leads(target, folder):
             continue
 
 
+DIRECTORY_PAGES = {406: 2, 407: 8}
+
+
+def directory_url(column, page):
+    if (type(column) is not int or type(page) is not int
+            or not 1 <= page <= DIRECTORY_PAGES.get(column,0)):
+        raise ValueError("盘评栏目或页码不符")
+    return ("https://np-listapi.eastmoney.com/comm/web/getNewsByColumns?"
+            f"client=web&biz=web_news_col&column={column}&order=1&needInteractData=0"
+            f"&page_index={page}&page_size=50&req_trace={uuid4()}"
+            "&fields=code,showTime,title,mediaName,summary,image,url,uniqueUrl,Np_dst&types=1,20")
+
+
+def check_directory(url):
+    # A new trace does not turn a held page into a different resource.
+    import newsroom_network as net
+    check_destination(url)
+    host,path,query = net.link_key(url)
+    def resource(params):
+        return sorted((k,v) for k,v in parse_qsl(params,keep_blank_values=True) if k != 'req_trace')
+    for domain,route,held in net.HELD_LINKS:
+        if (host,path) == (domain,route) and resource(held) == resource(query):
+            raise PermissionError("该盘评目录暂不采集")
+
+
+def apply_market_limits(day, work):
+    # Preview and the real worker run in separate processes.
+    from newsroom_handoff import intraday_holds
+    from newsroom_network import add_process_holds
+    add_process_holds(intraday_holds(work/str(day),today=str(day),preview=True))
+
+
+def plan_directory(now, column, *, work=WORK):
+    """Prepare one exact first-page address, without a request or approval."""
+    target = target_date(now)
+    day = target + timedelta(days=1)
+    calendar = CALENDARS.get(('cn',target.year))
+    if target.weekday() >= 5 or (calendar and target.strftime('%m%d') in calendar[0].split()):
+        raise ValueError("昨日 A 股休市")
+    apply_market_limits(day,work)
+    url = directory_url(column,1)
+    check_directory(url)
+    return dict(previewOnly=True, approvalSubmittedByPlan=False, method="GET", requestBody=None,
+                target=str(target), column=column, page=1, url=url,
+                purpose="核对昨日 A 股午评、收评及板块异动的栏目线索",
+                note="仅供未尝试、无在途且允许申报的首屏。按完整地址逐项核准，不替换参数、不重试。"
+                     "核实昨日开市后才取件，正文、翻页、跳转须另核。")
+
+
 def directory_leads(target, get, errors):
     """Eastmoney 股市直播 (406) and 大盘分析 (407). The list is discovery only."""
     choices = {tag: [] for tag in TAGS}
     stopped = False
-    for column, limit in [(406, 2), (407, 8)]:
+    for column, limit in DIRECTORY_PAGES.items():
         if stopped or all(choices.values()):
             break
         for page in range(1, limit + 1):
-            url = ("https://np-listapi.eastmoney.com/comm/web/getNewsByColumns?"
-                   f"client=web&biz=web_news_col&column={column}&order=1&needInteractData=0"
-                   f"&page_index={page}&page_size=50&req_trace={uuid4()}"
-                   "&fields=code,showTime,title,mediaName,summary,image,url,uniqueUrl,Np_dst&types=1,20")
+            url = directory_url(column,page)
             try:
-                check_destination(url)
-                rows = json.loads(get(url, timeout=6))["data"]["list"]
-                if not isinstance(rows, list) or not rows:
+                check_directory(url)
+                response = json.loads(get(url, timeout=6))
+                rows = response["data"]["list"]
+                if (not isinstance(rows,list) or response.get("success") is False
+                        or response.get("rc",0) not in (0,"0")):
+                    raise ValueError("盘评目录未返回有效列表")
+                if not rows:
                     break
                 cutoff = f"{target} 09:30"
                 for row in rows:
@@ -370,17 +420,33 @@ def review(now, decisions, *, work=WORK, data=DATA, apply=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("collect", "review"))
+    parser.add_argument("mode", choices=("collect", "review", "plan-directory"))
+    parser.add_argument("--column", type=int, choices=tuple(DIRECTORY_PAGES))
     parser.add_argument("--news-source", nargs=2, action="append", default=[], metavar=("TAG", "URL"))
     parser.add_argument("--input", type=Path)
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
+    if args.mode == "plan-directory":
+        if args.column is None or args.news_source or args.input or args.apply:
+            parser.error("仅接受 plan-directory --column 406 或 407")
+        try:
+            plan = plan_directory(datetime.now(SHANGHAI),args.column,work=WORK)
+        except (OSError, ValueError, AttributeError, KeyError, TypeError, OverflowError, RecursionError):
+            parser.error("未生成盘评地址，请核对时窗、开市、原批和来源限制")
+        print(json.dumps(plan, ensure_ascii=False))
+        return
+    if args.column is not None:
+        parser.error("--column 仅用于盘评首屏地址预览")
     from newsroom_handoff import activate_holds
     activate_holds()
     now = datetime.now(SHANGHAI)
     if args.mode == "collect":
         if args.apply or args.input or any(t not in TAGS for t, _ in args.news_source):
             parser.error("采集只接受 --news-source 午评/收评/板块异动 URL")
+        try:
+            apply_market_limits(now.date(),WORK)
+        except (OSError, ValueError, AttributeError, KeyError, TypeError, OverflowError, RecursionError):
+            parser.error("无法核实行情来源限制，未开始取件")
         result = collect(now, sources=args.news_source)
     else:
         if args.news_source:
