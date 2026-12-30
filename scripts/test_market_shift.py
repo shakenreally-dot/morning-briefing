@@ -1,14 +1,16 @@
 from datetime import date, datetime, timedelta
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from urllib.request import Request
 from newsroom_network import NewsRedirects
 
 import market_shift as shift
+import newsroom_network as net
 from workbench_features import atomic_json, read_json
 
 
@@ -36,6 +38,11 @@ def reader(url):
 
 class MarketShiftTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.object(net,'HELD_LINKS',frozenset()))
+        self.enterContext(patch.object(net,'HELD_HOSTS',net.HELD_HOSTS))
+        self.enterContext(patch.dict(os.environ))
+        os.environ.pop('NEWSROOM_MORNING_STORE',None)
+        os.environ.pop('NEWSROOM_SHIFT_DAY',None)
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
@@ -99,6 +106,133 @@ class MarketShiftTests(unittest.TestCase):
         articles = trial["markets"][0]["news"]
         self.assertTrue(articles[0]["sourceUrl"].endswith("3.html"))
         self.assertEqual(articles[0]["sourceLabel"], "测试报社（东方财富刊载）")
+
+    def test_directory_preview_has_exact_parameters_and_never_fetches(self):
+        from urllib.parse import parse_qs, urlsplit
+        from uuid import UUID
+        with patch('socket.create_connection') as connect,patch('market_shift.fetch_text') as send:
+            for column in (406,407):
+                with patch('market_shift.uuid4',return_value=UUID('ed0811a8-bc97-4ce6-bd1a-802736ea2bf9')):
+                    plan = shift.plan_directory(NOW,column,work=self.opts['work'])
+                    self.assertTrue(plan['previewOnly'])
+                    self.assertFalse(plan['approvalSubmittedByPlan'])
+                    self.assertEqual((plan['method'],plan['requestBody']),('GET',None))
+                    self.assertEqual((plan['target'],plan['page']),(str(TARGET),1))
+                    url = plan['url']
+                    self.assertEqual(url,shift.directory_url(column,1))
+                    parts = urlsplit(url)
+                    query = parse_qs(parts.query)
+                    self.assertEqual((parts.scheme,parts.netloc,parts.path),
+                        ('https','np-listapi.eastmoney.com','/comm/web/getNewsByColumns'))
+                    self.assertEqual(query['column'],[str(column)])
+                    self.assertEqual(query['page_index'],['1'])
+                    self.assertEqual(query['page_size'],['50'])
+                    self.assertEqual(query['req_trace'],['ed0811a8-bc97-4ce6-bd1a-802736ea2bf9'])
+                    directory = Mock(return_value=json.dumps({'data':{'list':[]}}))
+                    errors = []
+                    shift.directory_leads(TARGET,directory,errors)
+                    self.assertFalse(errors)
+                    self.assertEqual(directory.call_args_list[column-406].args[0],url)
+            connect.assert_not_called()
+            send.assert_not_called()
+        self.assertFalse(self.opts['work'].exists())
+
+    def test_directory_cli_separates_preview_from_review_and_capture(self):
+        with patch.object(shift,'datetime',wraps=datetime) as clock, patch.object(shift,'collect') as capture, \
+                patch.object(shift,'review') as review, patch('socket.create_connection') as connect, \
+                patch('builtins.print') as output, patch('sys.stderr'), patch.object(shift,'WORK',self.opts['work']):
+            clock.now.return_value = NOW
+            for args in (['plan-directory'],['plan-directory','--column','400'],
+                         ['plan-directory','--column','406','--apply'],
+                         ['plan-directory','--column','407','--input','private'],
+                         ['plan-directory','--column','406','--news-source','午评','private'],
+                         ['collect','--column','406'],['review','--column','407']):
+                with patch('sys.argv',['market_shift.py',*args]),self.assertRaises(SystemExit):
+                    shift.main()
+            output.assert_not_called()
+            with patch('sys.argv',['market_shift.py','plan-directory','--column','406']):
+                shift.main()
+            item = json.loads(output.call_args.args[0])
+            self.assertEqual(item['column'],406)
+            self.assertIn('&req_trace=',item['url'])
+            output.reset_mock()
+            atomic_json(self.opts['work']/str(DAY)/'daily/handoff-unverified.json',{})
+            with patch('sys.argv',['market_shift.py','plan-directory','--column','407']),self.assertRaises(SystemExit):
+                shift.main()
+            with patch('sys.argv',['market_shift.py','collect']),self.assertRaises(SystemExit):
+                shift.main()
+            output.assert_not_called()
+            capture.assert_not_called()
+            review.assert_not_called()
+            connect.assert_not_called()
+            self.assertFalse(self.folder.exists())
+
+    def test_directory_preview_stops_on_wrong_slot_closure_or_current_hold(self):
+        for column, page in [(405,1),(407,0),(406,3),(407,9)]:
+            with self.assertRaises(ValueError):
+                shift.directory_url(column,page)
+        for now in (NOW-timedelta(seconds=1),NOW-timedelta(days=1),NOW.replace(month=10,day=2)):
+            with self.assertRaises(ValueError):
+                shift.plan_directory(now,406,work=self.opts['work'])
+        with self.subTest(scope='link and domain'):
+            held = shift.directory_url(406,1)
+            limits = [dict(scope='url',target=held,reason='明确停采',evidence='private')]
+            path = self.opts['work']/str(DAY)/'daily/access.json'
+            atomic_json(path,dict(date=str(DAY),limits=limits))
+            with self.assertRaises(PermissionError):
+                shift.plan_directory(NOW,406,work=self.opts['work'])
+            self.assertNotIn('private',str(shift.plan_directory(NOW,407,work=self.opts['work'])))
+            self.assertEqual(json.loads(path.read_bytes())['limits'],limits)
+            # Simulate a fresh worker without any preview state in memory.
+            net.HELD_LINKS = frozenset()
+            shift.apply_market_limits(DAY,self.opts['work'])
+            send = Mock()
+            errors = []
+            shift.directory_leads(TARGET,send,errors)
+            send.assert_not_called()
+            self.assertTrue(errors)
+            net.add_process_holds(['eastmoney.com'])
+            with self.assertRaises(PermissionError):
+                shift.plan_directory(NOW,407,work=self.opts['work'])
+
+    def test_directory_preflight_and_worker_reject_a_different_shift_day(self):
+        with patch.dict(os.environ,NEWSROOM_SHIFT_DAY=str(TARGET)), patch.object(shift,'uuid4') as trace:
+            with self.assertRaises(ValueError):
+                shift.plan_directory(NOW,406,work=self.opts['work'])
+            with self.assertRaises(ValueError):
+                shift.apply_market_limits(DAY,self.opts['work'])
+            trace.assert_not_called()
+
+    def test_no_directory_redirect_to_a_held_page_with_a_new_trace(self):
+        net.add_link_holds([shift.directory_url(407,1)])
+        destination = shift.directory_url(407,1)
+        def bounce(url,**kwargs):
+            self.assertIsNone(NewsRedirects().redirect_request(Request(url),None,302,'Found',{},destination))
+            raise HTTPError(url,302,'Found',{},None)
+        errors = []
+        get = Mock(side_effect=bounce)
+        self.assertEqual(shift.directory_leads(TARGET,get,errors),[])
+        get.assert_called_once()
+        self.assertEqual(len(errors),1)
+        self.assertNotIn('req_trace',errors[0])
+
+    def test_directory_does_not_report_a_failed_response_as_an_empty_list(self):
+        for code in (0,'0',200,'200'):
+            valid = Mock(return_value=json.dumps({'data':{'list':[]},'code':code,'rc':0,'success':True}))
+            errors = []
+            self.assertEqual(shift.directory_leads(TARGET,valid,errors),[])
+            self.assertFalse(errors)
+            self.assertEqual(valid.call_count,2)
+        for broken in ({'data':{'list':[]},'code':400},{'data':{'list':[]},'code':'403'},
+                       {'data':{'list':[]},'rc':False},{'data':{'list':[]},'code':False},
+                       {'data':{'list':{}}},{'data':None,'message':'private req_trace'},
+                       {'data':{'list':[]},'rc':-1},{'data':{'list':[]},'success':False}):
+            directory = Mock(return_value=json.dumps(broken))
+            errors = []
+            self.assertEqual(shift.directory_leads(TARGET,directory,errors),[])
+            directory.assert_called_once()
+            self.assertEqual(len(errors),1)
+            self.assertNotIn('private',str(errors))
 
     def test_directory_failure_retains_manually_supplied_sources(self):
         directory = Mock(side_effect=PermissionError())
