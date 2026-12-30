@@ -337,6 +337,66 @@ class Delivery(TestCase):
             with self.assertRaisesRegex(ValueError,'未核准'):
                 self.changes()
 
+    def test_history_survives_real_story_decode_and_both_deliveries(self):
+        from selected_sync import reader
+        from test_workbench_features import published_story, story_document
+        old = {d.MANIFEST:(self.root/d.MANIFEST).read_bytes()}
+        topic = dict(published_story(),publicId='ab',title='事件')
+        row = dict(hour='2026-12-22T01:00:00.000Z',heat=12.5,participants=2)
+        for extra in ({},dict(heatHistory=[]),dict(heatHistory=[row,dict(row,heat=1,reconstructed=True,sampled=True),
+                       dict(row,hour='2026-12-22T03:00:00Z',reconstructed=False,sampled=False)])):
+            expected = dict(topic,**extra)
+            packet = reader(story_document(expected),'story','ab')
+            self.assertEqual(packet['storyDetail'],expected)
+            path = self.publish_packet(packet)
+            for group in ('selected','readers'):
+                changes = self.changes(group,old if group=='readers' else None)
+                published = d.package(self.root,group,self.day,changes)
+                self.assertEqual((self.root/published['directory']/'upload'/path).read_bytes(),changes[path])
+                self.assertEqual(json.loads(changes[path])['storyDetail'],expected)
+                self.assertEqual(changes[path],(self.root/path).read_bytes())
+
+    def test_history_is_bounded_even_with_matching_version(self):
+        from selected_sync import reader
+        from test_workbench_features import published_story, story_document
+        old = {d.MANIFEST:(self.root/d.MANIFEST).read_bytes()}
+        row = dict(hour=self.at,heat=1.5,participants=2)
+        for invalid in (None,{},[None],[{}],[dict(row,rawHtml='fixture_private')],
+                        [dict(row,heat={'private':'fixture_private'})],[dict(row,heat=True)],
+                        [dict(row,heat=float('inf'))],[dict(row,heat='1')],[dict(row,participants=False)],
+                        [dict(row,participants=-1)],[dict(row,hour='2026-02-30T00:00:00Z')],
+                        [dict(row,hour='fixture_private')],[dict(row,reconstructed=1)],
+                        [dict(row,sampled=1)],[dict(row,sampled={'raw':'fixture_private'})]):
+            topic = dict(published_story(),publicId='ab',title='事件',heatHistory=invalid)
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                reader(story_document(topic),'story','ab')
+            self.publish_packet(dict(storyDetail=topic))
+            for group in ('selected','readers'):
+                with self.assertRaises(ValueError) as outcome:
+                    self.changes(group,old if group=='readers' else None)
+                self.assertNotIn('fixture_private',str(outcome.exception))
+
+    def test_bad_field_location_survives_private_cache_without_page_or_field_name(self):
+        from datetime import datetime
+        from selected_recovery import read_pages
+        from test_workbench_features import Response, published_story, story_document
+        import selected_sync as sync
+        now = datetime.fromisoformat(self.at)
+        row = dict(hour=self.at,heat=1,participants=2,fixture_secret='fixture_private')
+        raw = story_document(dict(published_story(),publicId='ab',heatHistory=[row]))
+        with patch.object(sync,'HTTP_STATE',self.root/'logs/selected-http-v2.json'):
+            fetch = sync.Fetch(now)
+            fetch.keep_original = True
+            fetch.cache.opener = lambda *a,**kw:Response(raw,'test',60)
+            key = self.hot['id']
+            result = read_pages({key:self.hot},[key],fetch,now)
+            attempt = result['failures'][key]
+            self.assertRegex(attempt,r'未核准.*topic\.heatHistory\[0\]#[0-9a-f]{12}$')
+            self.assertFalse(result['details'])
+            self.assertIsNone(fetch.original)
+            self.assertNotIn('fixture_',repr((result,fetch.cache.entries)))
+            self.assertNotIn('payload',fetch.cache.entries['/story/ab'])
+
     def test_unfamiliar_detail_isolated_before_review(self):
         from datetime import datetime
         from selected_recovery import read_pages
@@ -352,6 +412,7 @@ class Delivery(TestCase):
             result = read_pages(pending,list(pending),fetch,datetime.fromisoformat(self.at))
         self.assertEqual(set(result['details']),{self.item['id']})
         self.assertEqual(set(result['failures']),{self.hot['id']})
+        self.assertNotIn('privateNotes',repr(result))
         self.assertNotIn('fixture_private',repr(result))
         self.assertEqual(fetch.call_count,2)
 

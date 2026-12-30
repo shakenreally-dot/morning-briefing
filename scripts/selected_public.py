@@ -5,6 +5,8 @@ the original or publication rights. Never strip unfamiliar data to make it pass.
 """
 from __future__ import annotations
 
+from datetime import datetime
+from hashlib import sha256
 from html import unescape
 import json
 from math import isfinite
@@ -57,7 +59,8 @@ SHAPES = {
     'topic': fields('publicId title digest digestPublishedAt digestUpdatedAt enIndexable status summary '
                     'reportCount sourceCount firstReportAt latest latestAt',
                     digestInline=['inline'], excerpt='excerpt', developments=['development'],
-                    heat=['heat'], latestReport='latestReport', mentions=['mention'],
+                    heat=['heat'], heatHistory=['historicalHeat'],
+                    latestReport='latestReport', mentions=['mention'],
                     officialReports=['article'], related=['related'], timeline=['article'],
                     topics=['keyword'], whyHot='whyHot'),
     'excerpt': fields('itemId sourceId sourceName text'),
@@ -65,6 +68,7 @@ SHAPES = {
     'article': fields('id publishedAt selected summary title', source='source'),
     'source': fields('id name firstParty'),
     'heat': fields('heat hour participants'),
+    'historicalHeat': fields('heat hour participants reconstructed sampled'),
     'latestReport': fields('id'),
     'mention': fields('href', names=[None]),
     'related': fields('publicId relation title'),
@@ -85,7 +89,32 @@ MARKUP = re.compile(r'<\s*/?\s*(?:head|script)\b', re.I)
 PAYLOAD = re.compile(r'data:(?:[^\s,]*;base64,|text/html[,;])', re.I)
 
 
-def check(value, shape, *, code=False):
+def check_history_point(row, path):
+    # Only the sampling and reconstruction flags may be absent.
+    # Keep the longer series separate from the display chart.
+    hour = row.get('hour')
+    try:
+        if not isinstance(hour,str) or not re.fullmatch(
+                r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?Z',hour):
+            raise ValueError
+        datetime.fromisoformat(hour[:-1]+'+00:00')
+    except ValueError:
+        raise ValueError(f'精选热度历史时间异常 {path}.hour') from None
+    heat = row.get('heat')
+    if type(heat) not in (int,float) or type(heat) is float and not isfinite(heat):
+        raise ValueError(f'精选热度历史数值异常 {path}.heat')
+    if type(row.get('participants')) is not int or row['participants'] < 0:
+        raise ValueError(f'精选热度历史参与数异常 {path}.participants')
+    for flag in ('reconstructed','sampled'):
+        if type(row.get(flag,False)) is not bool:
+            raise ValueError(f'精选热度历史标记异常 {path}.{flag}')
+
+
+def check(value, shape, *, code=False, path=None):
+    # The private fetch receipt keeps ValueError text. Only report approved
+    # field names and positions, never an untrusted key, value or response.
+    if path is None:
+        path = shape if isinstance(shape,str) else 'selected'
     if shape is None:
         if isinstance(value, str):
             text = unquote(unescape(value))
@@ -93,23 +122,29 @@ def check(value, shape, *, code=False):
             # No exception for a full document, credentials or a standalone data URL.
             if (PRIVATE.search(text) or PAYLOAD.match(text.lstrip())
                     or not code and (MARKUP.search(text) or PAYLOAD.search(text))):
-                raise ValueError('精选成品疑含原页、访问凭据或私有内容')
+                raise ValueError(f'精选成品疑含原页、访问凭据或私有内容 {path}')
             value.encode('utf-8')  # Reject unpaired surrogate escapes.
         elif value is not None and (type(value) not in (int, float, bool)
                                     or type(value) is float and not isfinite(value)):
-            raise ValueError('精选标量字段格式异常')
+            raise ValueError(f'精选标量字段格式异常 {path}')
         return
     if isinstance(shape, list):
         if not isinstance(value, list):
-            raise ValueError('精选列表字段格式异常')
-        for item in value:
-            check(item, shape[0])
+            raise ValueError(f'精选列表字段格式异常 {path}')
+        for index, item in enumerate(value):
+            check(item, shape[0], path=f'{path}[{index}]')
         return
     if shape == 'excerpt' and (value is None or isinstance(value, str)):
-        return check(value, None)
+        return check(value, None, path=path)
     allowed = SHAPES[shape]
-    if not isinstance(value, dict) or value.keys() - allowed.keys():
-        raise ValueError('精选成品含未核准字段或结构')
+    if not isinstance(value, dict) or not all(isinstance(k,str) for k in value):
+        raise ValueError(f'精选成品含未核准字段或结构 {path}')
+    unknown = value.keys() - allowed.keys()
+    if unknown:
+        fingerprint = sha256(min(unknown).encode('utf-8','surrogatepass')).hexdigest()[:12]
+        raise ValueError(f'精选成品含未核准字段或结构 {path}#{fingerprint}')
+    if shape == 'historicalHeat':
+        check_history_point(value, path)
     if shape in ('items','story') and value.keys() != allowed.keys():
         raise ValueError('精选详情公开字段不全')
     for key, item in value.items():
@@ -117,8 +152,9 @@ def check(value, shape, *, code=False):
             continue
         if key in ('src','href','url','sourceUrl','originalUrl','poster','fallbackUrl','rightsUrl'):
             if isinstance(item, str) and re.match(r'\s*(?:javascript|data|file):',item,re.I):
-                raise ValueError('精选链接含非公开内容')
-        check(item, allowed[key], code=(shape == 'block' and key == 'text' and value.get('kind') == 'code'))
+                raise ValueError(f'精选链接含非公开内容 {path}.{key}')
+        check(item, allowed[key], path=f'{path}.{key}',
+              code=(shape == 'block' and key == 'text' and value.get('kind') == 'code'))
 
 
 def unique(pairs):
