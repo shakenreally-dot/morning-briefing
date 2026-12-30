@@ -29,6 +29,7 @@ npm ci --no-audit --no-fund
 
 - 已接单或响应不明时，查原记录和回稿，继续跟进原单，不重复派。收到裁决立即核对原件、编号与版本，先处理已核准的独立分项。
 - 工具明确不支持指定型号就停止该调用。确认未接单且没有审批、权限或政策阻断时，当班即核对已获授权的既有原生独立会话能否承接。不能显式选档时仍须确认具备相应能力，注明指定型号、强度和实际可核实范围。不得降档、自审代独审或向外部模型转交私有原件。
+- 服务明确报告用量上限时，私下记录原单、是否已结束、是否回稿、受影响范围及原提示的恢复时间和时区。时区缺失要注明，套餐页余额不能证明该服务恢复。未核实恢复前不重复派单或另换途径。保全并回读原批、未判和未读队列，其他仍获准的独立步骤继续。下一班先查原记录，过期原批不延时使用。
 - 遇平台拒绝或限制，停止对应动作，保留原因和范围，不改途径重试。能力或授权不明就保留该项。采集和其他已核部分继续，未审部分私下交接编号、公开原件链接、当前进度与恢复条件。
 
 ### 开工前核对访问范围
@@ -41,7 +42,7 @@ npm ci --no-audit --no-fund
 
 预检结果中的 `approvalSubmittedByPlan: false` 只说明这条命令没有申报。逐项查平台操作记录及私有交接，分开记录未申报、已申报待决、实际拒绝、已获准未启动、在途、已完成和来源限制。记录班次、动作、时点与依据。上一班的单次操作受阻、网址相同或本地没有发出请求，都不能单独证明本班被拒。保持明确有效的限制，范围不明先核实。无原批、在途或限制的独立分项要按本班目的正常提交审批，获准后继续。不能把预检或批到列表当作取到正文。
 
-在相应的私有工作目录中运行 `python3 scripts/workbench_run.py 2100 --check-receipts`，按班替换成 1500、selected 或 daily。只读核对本次截点、起止、脚本和进程退出记录。午晚分组分别核对，分属不同目录时逐组到原目录查验。整班入口逐组认领和保存同一套分组回执，旧的汇总回执和回放不能代替分组记录。返回 `missing` 或 `unverified` 时查原任务，不据此重采或报零。遇 `held` 或 `error` 按实际依据查未完成范围。`listings_only` 表示仅有列表阶段成功退出，须继续核对续件记录。即使 `exit_zero` 也要核原件、覆盖、审稿和上线。
+在相应的私有工作目录中运行 `python3 scripts/workbench_run.py 2100 --check-receipts`，按班替换成 1500、selected、market 或 daily。只读核对本次截点、起止、脚本和进程退出记录。午晚分组分别核对，分属不同目录时逐组到原目录查验。整班入口逐组认领和保存同一套分组回执，旧的汇总回执和回放不能代替分组记录。返回 `missing` 或 `unverified` 时查原任务，不据此重采或报零。遇 `held` 或 `error` 按实际依据查未完成范围。`listings_only` 表示仅有列表阶段成功退出，须继续核对续件记录。即使 `exit_zero` 也要核原件、覆盖、审稿和上线。
 
 ## AIHOT 接入与排查
 
@@ -141,7 +142,11 @@ python3 scripts/selected_sync.py --from-preview --apply
 
 ## 股市和五家晨会
 
-09:30 在同一项任务中分两次独立调用，分别运行 `python3 scripts/workbench_run.py market --group closes` 和 `python3 scripts/workbench_run.py market --group brokers`。看 `$dir/collect-market-closes.json`、`$dir/collect-market-brokers.json` 里的 `coverage` 和本次原件。单组失败不影响另一组。completed 只说明采集完成，covered 表示此前已有覆盖，partial 仍须核稿并注明缺口。empty、missing、stale、invalid 表示空、缺失、旧件或格式不符，不能当作已更新。
+两组分别先加 `--plan` 离线核对。按 `groups` 和 `collectionEvidence` 查原任务、现有原件、停采和实际审批。预检成功不代表已申报。尚未申报且可继续的组按原班独立申报。若只能逐址核准，先列明固定的行情或目录 GET 地址、用途和空请求体，获准后只读对应地址。由此发现的正文、翻页和跳转另行核准。不能限定后续地址时不启动批量命令，保留获准的单项成果并继续其他独立步骤。
+
+在原目录用 `python3 scripts/workbench_run.py market --check-receipts` 同时核两组进程回执和本次材料的时间、采集计数。两组都为 completed 或 covered 才返回 0。running 只说明有开工记录，需核是否仍在途。missing、unverified 或 error 均需回查，不能直接重采。逐址采集的私有材料另验，不能据脚本回执缺失抹去。这项检查不能代替逐份核稿和上线验收。
+
+09:30 在同一项任务中，整组操作已获准时分别运行 `python3 scripts/workbench_run.py market --group closes` 和 `python3 scripts/workbench_run.py market --group brokers`。看 `$dir/collect-market-closes.json`、`$dir/collect-market-brokers.json` 里的 `coverage` 和本次原件。单组失败不影响另一组。completed 只说明采集完成，covered 表示此前已有覆盖，partial 仍须核稿并注明缺口。empty、missing、stale、invalid 表示空、缺失、旧件或格式不符，不能当作已更新。
 
 前一自然日按上交所与港交所日历分别核对。收盘用带交易日期的指数日线，休市给出依据，取数失败单列。A 股另查午评、收评和有事实依据的板块异动。已查过的机构和行情不要另起定时任务。缺稿可在本次核实过的栏目按 `market_shift.py collect --news-source 午评 原文网址` 等补入，重新取件须遵守当班停采要求。独立晨会原件的附加入口用 `broker_desk.py collect --source 原文网址`。保留已核稿，不把盘中价、旧稿、单篇研报或机构目录充作答案。
 

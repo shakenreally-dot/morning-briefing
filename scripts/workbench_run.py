@@ -149,10 +149,54 @@ def collection_evidence(folder, slot, group, script, at, now):
         return 'unverified'
 
 
+def market_evidence(folder, group, at, now):
+    """Market workers write one flat receipt per group. Never infer approval from a plan."""
+    path = folder/f'collect-market-{group}.json'
+    packet = folder/('brokers' if group == 'brokers' else 'markets')/'packet.json'
+    notice = packet.parent/'receipt.json'
+    try:
+        paths = [folder.parent.parent, folder.parent, folder, path, packet.parent, packet]
+        if group == 'brokers':
+            paths.append(notice)
+        if any(p.is_symlink() for p in paths):
+            return 'unverified'
+        if not path.exists():
+            return 'unverified' if packet.parent.exists() else 'missing'
+        record = private_json(path)
+        start = moment(record['started'])
+        if (record['slot'] != 'market' or record['group'] != group or record['script'] != MARKET_GROUPS[group]
+                or moment(record['cutoff']) != at or not start or not at <= start <= now
+                or {'replay','previewOnly','collection'} & record.keys()):
+            return 'unverified'
+        fields = {'slot','group','script','cutoff','started','status'}
+        if record['status'] == 'running':
+            return 'running' if set(record) == fields else 'unverified'
+        end = moment(record['ended'])
+        if not end or not start <= end <= now or type(record['exit']) is not int:
+            return 'unverified'
+        if record['exit'] != 0:
+            return 'error'
+        if (record['status'] not in ('completed','covered','partial','empty')
+                or set(record) != fields | {'ended','exit','coverage'}):
+            return 'unverified'
+        if not packet.is_file() or packet.stat().st_nlink != 1 or (group == 'brokers' and (
+                not notice.is_file() or notice.stat().st_nlink != 1)):
+            return 'unverified'
+        actual = market_coverage(group,packet,None,start,end)
+        if (actual['status'] != record['status'] or
+                json.dumps(actual,sort_keys=True) != json.dumps(record['coverage'],sort_keys=True)):
+            return 'unverified'
+        return actual['status']
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError, ImportError):
+        return 'unverified'
+
+
 def check_receipts(slot, at, now):
     """No network, no writes. A combined or replay result cannot stand in for either group."""
     folder = ROOT/'logs/newsroom'/str(at.date())
-    if slot in ('1500', '2100'):
+    if slot == 'market':
+        evidence = {group:market_evidence(folder,group,at,now) for group in MARKET_GROUPS}
+    elif slot in ('1500', '2100'):
         evidence = {group: collection_evidence(folder, slot, group, script, at, now)
                     for group, script in INCREMENT_GROUPS.items()}
     else:
@@ -164,10 +208,13 @@ def check_receipts(slot, at, now):
             evidence = {slot: collection_evidence(folder, slot, None, script, at, now)}
         except (OSError, ValueError, TypeError, AttributeError, KeyError):
             evidence = {slot: 'unverified'}
-    print(json.dumps(dict(slot=slot, cutoff=at.isoformat(), collectionEvidence=evidence,
-                          note='只核当班进程回执。缺项先查在途、审批与原件，不能据此重跑。退出 0 仍须验原件、覆盖和上线。'),
+    note = ('股市仅核当班进程回执与采集计数。先查在途、审批与原件，不能据此重跑或认定已核稿、已上线。'
+            if slot == 'market' else
+            '只核当班进程回执。缺项先查在途、审批与原件，不能据此重跑。退出 0 仍须验原件、覆盖和上线。')
+    print(json.dumps(dict(slot=slot, cutoff=at.isoformat(), collectionEvidence=evidence, note=note),
                      ensure_ascii=False))
-    return 0 if all(value == 'exit_zero' for value in evidence.values()) else 2
+    success = {'completed','covered'} if slot == 'market' else {'exit_zero'}
+    return 0 if all(value in success for value in evidence.values()) else 2
 
 
 def verified_pointer(item, day, now):
@@ -319,7 +366,8 @@ def main():
     parser.add_argument('--input', type=Path)
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--plan', action='store_true')
-    parser.add_argument('--check-receipts', action='store_true', help='离线核当班采集回执，午晚班同时核两组')
+    parser.add_argument('--start-receipt', action='store_true', help='到点开工时仅输出当班 running 回执，不联网、不写入')
+    parser.add_argument('--check-receipts', action='store_true', help='离线核当班采集回执，股市或午晚班同时核两组')
     parser.add_argument('--listing-ids',nargs='+',help='晨报仅取清单中逐址获准的列表')
     stage = parser.add_mutually_exclusive_group()
     stage.add_argument('--listings-only', action='store_true', help='仅核本组列表，保留本批原件申请清单')
@@ -329,6 +377,15 @@ def main():
     stage.add_argument('--handoff-originals',action='store_true',help='凭本批逐项未读交接离线导出已有财经原件')
     args = parser.parse_args()
     now = datetime.now(BEIJING)
+    if args.start_receipt:
+        if args.slot not in CLOCKS or any(v for k,v in vars(args).items() if k not in ('slot','start_receipt')):
+            parser.error('开工回执只接受当班任务，不带其他选项')
+        try:
+            plan(args.slot,now)  # Check today's actual cutoff. Never fall back to yesterday.
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(dict(at=now.isoformat(),state='running')))
+        return 0
     if args.listing_ids and not (args.slot=='daily' and args.listings_only and not args.plan):
         parser.error('--listing-ids 只配合 daily --listings-only 实取')
     if args.slot=='daily' and (args.listings_only or args.plan_originals or args.original_ids):
@@ -358,9 +415,9 @@ def main():
             return 2
         return 0
     if args.check_receipts:
-        if (args.slot not in ('daily','selected','1500','2100') or args.group or args.replay
+        if (args.slot not in CLOCKS or args.group or args.replay
                 or args.first_page or args.plan or args.input or args.apply or args.listings_only):
-            parser.error('回执核对只接受 daily、selected、1500 或 2100，不带其他选项')
+            parser.error('回执核对只接受 daily、selected、market、1500 或 2100，不带其他选项')
         try:
             at, _ = plan(args.slot, now)
         except ValueError as exc:
@@ -408,7 +465,12 @@ def main():
     report = dict(slot=args.slot,cutoff=at.isoformat(),commands=cmds,skipped=skipped,replay=args.replay)
     if args.group in INCREMENT_GROUPS:
         report['group'] = args.group
-    if args.plan and args.slot != 'market':
+    if args.plan and args.slot == 'market':
+        report.update(previewOnly=True,approvalSubmittedByPlan=False,groups=groups,
+                      collectionEvidence={group:market_evidence(folder,group,at,now) for group in groups},
+                      note='仅预览，未申报或取件。两组分别查在途、已有原件、限制和实际审批。'
+                           '无原批且未申报的适用组按本班独立申报，获准后继续。回执缺失不能据此重跑。')
+    elif args.plan:
         report.update(previewOnly=True, requests=[], commands=[], approvalSubmittedByPlan=False,
                       note='预检不提交审批、不取件。核准限制范围和在途后，未申报的适用分项按本班独立申报。'
                            '网址相同不能单独证明跨班停采。保留有效限制，范围不明先核实，被拒操作不重试。')
