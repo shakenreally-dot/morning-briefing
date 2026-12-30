@@ -105,7 +105,7 @@ def request_scope(cmd, folder, now):
                 listingHosts=hosts, listingCount=len(entries), followUp=follow)
 
 
-def collection_evidence(folder, slot, group, script, at, now):
+def collection_evidence(folder, slot, group, script, at, now, *, detail=None):
     """Read a private child receipt. This cannot attest to approval, content or publication."""
     suffix = f'-{group}' if group else ''
     path = folder/f'collect-{slot}{suffix}.json'
@@ -134,6 +134,9 @@ def collection_evidence(folder, slot, group, script, at, now):
                         and moment(batch['cutoff'])==at and batch.get('sources')):
                     return 'listings_only'
             if script=='selected_sync.py':
+                if detail is not None:
+                    from selected_stage import check_detail_work
+                    detail['detailWork'] = check_detail_work(folder.parent.parent,start,end,now)
                 return 'listings_only'
             if script=='intraday.py' and group=='finance':
                 from finance_stage import load
@@ -194,10 +197,11 @@ def market_evidence(folder, group, at, now):
 def check_receipts(slot, at, now):
     """No network, no writes. A combined or replay result cannot stand in for either group."""
     folder = ROOT/'logs/newsroom'/str(at.date())
+    detail = {}
     if slot == 'market':
         evidence = {group:market_evidence(folder,group,at,now) for group in MARKET_GROUPS}
     elif slot in ('1500', '2100'):
-        evidence = {group: collection_evidence(folder, slot, group, script, at, now)
+        evidence = {group: collection_evidence(folder, slot, group, script, at, now, detail=detail)
                     for group, script in INCREMENT_GROUPS.items()}
     else:
         script = 'cloud_desk.py' if slot == 'daily' else 'selected_sync.py'
@@ -205,13 +209,13 @@ def check_receipts(slot, at, now):
             if slot == 'daily':
                 work = morning_work(folder.name, folder.parent)
                 folder = work/folder.name
-            evidence = {slot: collection_evidence(folder, slot, None, script, at, now)}
+            evidence = {slot: collection_evidence(folder, slot, None, script, at, now, detail=detail)}
         except (OSError, ValueError, TypeError, AttributeError, KeyError):
             evidence = {slot: 'unverified'}
     note = ('股市仅核当班进程回执与采集计数。先查在途、审批与原件，不能据此重跑或认定已核稿、已上线。'
             if slot == 'market' else
             '只核当班进程回执。缺项先查在途、审批与原件，不能据此重跑。退出 0 仍须验原件、覆盖和上线。')
-    print(json.dumps(dict(slot=slot, cutoff=at.isoformat(), collectionEvidence=evidence, note=note),
+    print(json.dumps(dict(slot=slot, cutoff=at.isoformat(), **detail, collectionEvidence=evidence, note=note),
                      ensure_ascii=False))
     success = {'completed','covered'} if slot == 'market' else {'exit_zero'}
     return 0 if all(value in success for value in evidence.values()) else 2
