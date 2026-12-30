@@ -89,7 +89,8 @@ class ScheduledWork(TestCase):
         data = json.loads(output.call_args.args[0])
         self.assertEqual(data['slot'], slot)
         self.assertEqual(data['collectionEvidence'], expected)
-        self.assertEqual(status,0 if set(expected.values()) == {'exit_zero'} else 2)
+        success = {'completed','covered'} if slot == 'market' else {'exit_zero'}
+        self.assertEqual(status,0 if set(expected.values()) <= success else 2)
         self.assertNotIn('private note', str(data))
         self.assertNotIn(str(self.root), str(data))
 
@@ -279,7 +280,7 @@ class ScheduledWork(TestCase):
             os.environ.pop('NEWSROOM_MORNING_STORE')
             self.evidence('daily',dict(daily='unverified'))
         with patch('sys.stderr'), patch.object(run,'execute') as launch:
-            for args in [('market',), ('candidates',),('1500',),('daily','--plan'),('selected','--apply'),
+            for args in [('market','--group','brokers'), ('candidates',),('1500',),('daily','--plan'),('selected','--apply'),
                          ('selected','--first-page'),('1500','--group','finance'),('2100','--replay')]:
                 with self.assertRaises(SystemExit):
                     self.invoke(*args,'--check-receipts')
@@ -509,6 +510,105 @@ class ScheduledWork(TestCase):
         self.assertEqual(json.loads((self.folder/'intraday/holds.json').read_bytes()), ['sina.com.cn'])
         self.assertFalse((self.folder/'collect-2100.json').exists())
 
+    def test_running_receipt_only_for_an_actual_current_shift_after_its_start(self):
+        from datetime import timedelta
+        from shift_watch import receipt
+        with patch.object(run,'ROOT',self.root), patch.object(run,'datetime',wraps=datetime) as clock, \
+                patch.object(run,'execute') as launch, patch('socket.create_connection') as connect, \
+                patch('sys.stderr'), patch('builtins.print') as output:
+            for slot,(hour,minute) in run.CLOCKS.items():
+                at = self.now.replace(hour=hour,minute=minute)
+                with patch('sys.argv',['workbench_run.py',slot,'--start-receipt']):
+                    clock.now.return_value = at-timedelta(seconds=1)
+                    output.reset_mock()
+                    with self.assertRaises(SystemExit):
+                        run.main()
+                    output.assert_not_called()
+                    for now in (at,at+timedelta(minutes=11,seconds=12)):
+                        clock.now.return_value = now
+                        output.reset_mock()
+                        self.assertEqual(run.main(),0)
+                        raw, = output.call_args.args
+                        self.assertEqual(json.loads(raw),dict(state='running',at=now.isoformat()))
+                        self.assertEqual(receipt(raw,at,now),'running')
+                        self.assertLessEqual(len(raw.encode()),256)
+            for args in [('candidates',),('market','--group','closes'),('daily','--plan'),
+                         ('selected','--check-receipts'),('1500','--replay'),('daily','--listings-only')]:
+                with patch('sys.argv',['workbench_run.py',*args,'--start-receipt']), self.assertRaises(SystemExit):
+                    run.main()
+            launch.assert_not_called()
+            connect.assert_not_called()
+        self.assertFalse(self.folder.exists())
+
+    def test_market_plans_report_only_the_requested_group_without_starting_it(self):
+        for group in run.MARKET_GROUPS:
+            status, data = self.preview('market','--group',group)
+            self.assertEqual(status,0)
+            self.assertIs(data['previewOnly'],True)
+            self.assertIs(data['approvalSubmittedByPlan'],False)
+            self.assertEqual(data['groups'],[group])
+            self.assertEqual(data['commands'],[[run.MARKET_GROUPS[group],'collect']])
+            self.assertEqual(data['collectionEvidence'],{group:'missing'})
+        self.assertFalse(self.folder.exists())
+        self.evidence('market',dict(closes='missing',brokers='missing'))
+        (self.folder/'brokers/pages').mkdir(parents=True)
+        self.evidence('market',dict(closes='missing',brokers='unverified'))
+
+    def test_market_readback_uses_both_worker_receipts_and_their_own_packets(self):
+        def child(argv, **kwargs):
+            group, = [g for g,script in run.MARKET_GROUPS.items() if script == Path(argv[1]).name]
+            self.capture(group, count=0 if group=='brokers' else 2, covered=list(BROKERS))
+            return Mock(returncode=0)
+        run.atomic_json(self.folder/'collect-market.json',dict(status='completed',collection=['private note']))
+        self.evidence('market',dict(closes='missing',brokers='missing'))
+        with patch('subprocess.run',side_effect=child):
+            self.assertEqual(self.invoke('market','--group','closes'),0)
+        self.evidence('market',dict(closes='completed',brokers='missing'))
+        status, data = self.preview('market')
+        self.assertEqual(status,0)
+        self.assertEqual(data['collectionEvidence'],dict(closes='completed',brokers='missing'))
+        self.assertNotIn('private',str(data))
+        with patch('subprocess.run',side_effect=child):
+            self.assertEqual(self.invoke('market','--group','brokers'),0)
+        self.evidence('market',dict(closes='completed',brokers='covered'))
+        self.capture('brokers',count=1)
+        self.evidence('market',dict(closes='completed',brokers='unverified'))
+        (self.folder/'brokers/receipt.json').unlink()
+        self.evidence('market',dict(closes='completed',brokers='unverified'))
+
+    def test_market_readback_distinguishes_incomplete_interrupted_and_unproven(self):
+        path = self.folder/'collect-market-closes.json'
+        self.capture('closes')
+        self.evidence('market',dict(closes='unverified',brokers='missing'))
+        record = dict(slot='market',group='closes',script=run.MARKET_GROUPS['closes'],
+                      started=self.now.isoformat(),cutoff=self.now.replace(minute=30).isoformat(),status='running')
+        run.atomic_json(path,record)
+        self.evidence('market',dict(closes='running',brokers='missing'))
+        for invalid in (dict(started=self.now.replace(minute=25).isoformat()),dict(group='brokers'),
+                        dict(script=run.MARKET_GROUPS['brokers']),dict(ended=self.now.isoformat()),
+                        dict(replay=True),dict(previewOnly=True),dict(collection=[]),dict(exit=0)):
+            run.atomic_json(path,dict(record,**invalid))
+            self.evidence('market',dict(closes='unverified',brokers='missing'))
+        with patch('subprocess.run',side_effect=subprocess.TimeoutExpired([],1)):
+            self.assertEqual(self.invoke('market','--group','closes'),2)
+        self.evidence('market',dict(closes='error',brokers='missing'))
+        def child(*args,**kwargs):
+            self.capture('closes',count=1)
+            return Mock(returncode=0)
+        with patch('subprocess.run',side_effect=child):
+            self.assertEqual(self.invoke('market','--group','closes'),0)
+        self.evidence('market',dict(closes='partial',brokers='missing'))
+        good = self.receipt('closes')
+        for invalid in (dict(status='completed'),dict(exit=False),dict(coverage=dict(good['coverage'],collected=True)),
+                        dict(ended=self.now.replace(minute=33).isoformat()),dict(previewOnly=False),dict(error='private note')):
+            run.atomic_json(path,dict(good,**invalid))
+            self.evidence('market',dict(closes='unverified',brokers='missing'))
+        run.atomic_json(path,good)
+        packet = self.folder/'markets/packet.json'
+        target = packet.rename(self.folder/'private.json')
+        packet.symlink_to(target)
+        self.evidence('market',dict(closes='unverified',brokers='missing'))
+
     def test_group_receipts_survive_either_peer_being_killed(self):
         folder = self.root / 'logs/newsroom/2026-12-23'
         for lost, other in [('brokers','closes'), ('closes','brokers')]:
@@ -562,6 +662,7 @@ class ScheduledWork(TestCase):
         with patch('subprocess.run', side_effect=child):
             self.assertEqual(self.invoke('market'), 2)
         a,b = self.receipt('closes'), self.receipt('brokers')
+        self.evidence('market',dict(closes='empty',brokers='partial'))
         self.assertEqual((a['status'], a['coverage']['collected']), ('empty',0))
         self.assertEqual(a['coverage']['missingMarkets'], ['cn','hk'])
         self.assertEqual((b['status'], b['coverage']['toReview']), ('partial',2))
