@@ -42,6 +42,7 @@ class MarketShiftTests(unittest.TestCase):
         self.enterContext(patch.object(net,'HELD_HOSTS',net.HELD_HOSTS))
         self.enterContext(patch.dict(os.environ))
         os.environ.pop('NEWSROOM_MORNING_STORE',None)
+        os.environ.pop('NEWSROOM_SHIFT_DAY',None)
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
@@ -194,8 +195,37 @@ class MarketShiftTests(unittest.TestCase):
             with self.assertRaises(PermissionError):
                 shift.plan_directory(NOW,407,work=self.opts['work'])
 
+    def test_directory_preflight_and_worker_reject_a_different_shift_day(self):
+        with patch.dict(os.environ,NEWSROOM_SHIFT_DAY=str(TARGET)), patch.object(shift,'uuid4') as trace:
+            with self.assertRaises(ValueError):
+                shift.plan_directory(NOW,406,work=self.opts['work'])
+            with self.assertRaises(ValueError):
+                shift.apply_market_limits(DAY,self.opts['work'])
+            trace.assert_not_called()
+
+    def test_no_directory_redirect_to_a_held_page_with_a_new_trace(self):
+        net.add_link_holds([shift.directory_url(407,1)])
+        destination = shift.directory_url(407,1)
+        def bounce(url,**kwargs):
+            self.assertIsNone(NewsRedirects().redirect_request(Request(url),None,302,'Found',{},destination))
+            raise HTTPError(url,302,'Found',{},None)
+        errors = []
+        get = Mock(side_effect=bounce)
+        self.assertEqual(shift.directory_leads(TARGET,get,errors),[])
+        get.assert_called_once()
+        self.assertEqual(len(errors),1)
+        self.assertNotIn('req_trace',errors[0])
+
     def test_directory_does_not_report_a_failed_response_as_an_empty_list(self):
-        for broken in ({'data':{'list':{}}},{'data':None,'message':'private req_trace'},
+        for code in (0,'0',200,'200'):
+            valid = Mock(return_value=json.dumps({'data':{'list':[]},'code':code,'rc':0,'success':True}))
+            errors = []
+            self.assertEqual(shift.directory_leads(TARGET,valid,errors),[])
+            self.assertFalse(errors)
+            self.assertEqual(valid.call_count,2)
+        for broken in ({'data':{'list':[]},'code':400},{'data':{'list':[]},'code':'403'},
+                       {'data':{'list':[]},'rc':False},{'data':{'list':[]},'code':False},
+                       {'data':{'list':{}}},{'data':None,'message':'private req_trace'},
                        {'data':{'list':[]},'rc':-1},{'data':{'list':[]},'success':False}):
             directory = Mock(return_value=json.dumps(broken))
             errors = []

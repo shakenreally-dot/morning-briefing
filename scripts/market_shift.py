@@ -5,6 +5,7 @@ import argparse
 from datetime import date, datetime, time, timedelta
 from html import unescape
 import json
+import os
 from pathlib import Path
 import re
 from urllib.parse import parse_qsl, urlsplit
@@ -18,7 +19,7 @@ from check_publication import verify_market_snapshot
 from edition_quality import digest
 from fetch_market_and_arena import SHANGHAI, fetch_text, index_history, make_index
 from market_closes import SPECS, WORK, archive
-from newsroom_network import batch_guard, check_destination, held_source, matching_domain
+from newsroom_network import batch_guard, check_destination, exact_sources, held_source, matching_domain
 from research_editor import NUMBER, compact
 from workbench_features import DATA, ROOT, atomic_json, read_json
 
@@ -185,6 +186,8 @@ def apply_market_limits(day, work):
     # Preview and the real worker run in separate processes.
     from newsroom_handoff import intraday_holds
     from newsroom_network import add_process_holds
+    if os.environ.get('NEWSROOM_SHIFT_DAY',str(day)) != str(day):
+        raise ValueError("班次已跨日，须核对停采范围")
     add_process_holds(intraday_holds(work/str(day),today=str(day),preview=True))
 
 
@@ -216,10 +219,12 @@ def directory_leads(target, get, errors):
             url = directory_url(column,page)
             try:
                 check_directory(url)
-                response = json.loads(get(url, timeout=6))
+                with exact_sources([url],follow_redirects=False):
+                    response = json.loads(get(url, timeout=6))
                 rows = response["data"]["list"]
-                if (not isinstance(rows,list) or response.get("success") is False
-                        or response.get("rc",0) not in (0,"0")):
+                if (not isinstance(rows,list) or response.get("success",True) is not True
+                        or str(response.get("rc",0)) != "0"
+                        or str(response.get("code",0)) not in ("0","200")):
                     raise ValueError("盘评目录未返回有效列表")
                 if not rows:
                     break
