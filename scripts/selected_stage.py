@@ -104,7 +104,26 @@ def handoff_state(folder, queue, missing, earliest, deadline, now):
         return 'invalid',{}
 
 
-def detail_work(snapshot, progress, now, *, prepared):
+def page_results(cards,progress):
+    """Recheck the saved bytes without changing the ledger or admitting a new request."""
+    results = {}
+    for uid,row in progress['attempts'].items():
+        status = row['status']
+        if status=='review':
+            try:
+                packet = row['packet']
+                card = dict(cards[uid],readerSourceVersion=packet['readerSourceVersion'])
+                if not moment(row['started']) <= moment(row['observedAt']) <= moment(row['ended']):
+                    raise ValueError('原件时间与取件不符')
+                verify_recording(card,packet,row)
+            except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError,RecursionError,
+                    IndexError,RuntimeError):
+                status = 'original_unverified'
+        results[uid] = status
+    return results
+
+
+def detail_work(snapshot, progress, now, *, prepared, results):
     """Count both queues before printing any long lists. A failed group cannot finish its peer."""
     requests, attempts = snapshot['requests'], progress['attempts']
     if not attempts.keys() <= requests.keys():
@@ -115,11 +134,12 @@ def detail_work(snapshot, progress, now, *, prepared):
     ended = [moment(row['ended']) for row in attempts.values()]
     if any(not when or not checked <= when <= now for when in ended):
         raise ValueError('详情取件时间与原批不符')
-    groups = {key:dict(unattempted=0,extracted=0,failed=0) for key in ('hot','timeline')}
+    groups = {key:dict(unattempted=0,extracted=0,failed=0,originalUnverified=0) for key in ('hot','timeline')}
     for uid,url in requests.items():
         group = 'hot' if url.startswith(AIHOT+'/story/') else 'timeline'
         key = ('unattempted' if uid not in attempts else
-               'extracted' if attempts[uid]['status']=='review' else 'failed')
+               'extracted' if results[uid]=='review' else
+               'originalUnverified' if results[uid]=='original_unverified' else 'failed')
         groups[group][key] += 1
     missing = requests.keys()-attempts.keys()
     token = page_key(progress)
@@ -135,6 +155,8 @@ def detail_work(snapshot, progress, now, *, prepared):
                 '单独核榜单和时间轴卡片，详情失败不挡已核内容。')
     else:
         step, note = 'check_review','本批清单已尝试，逐项核对失败和独审结果，不代表已核准或上线。'
+    if 'original_unverified' in results.values():
+        note += ' 原件待核项先查私有交接，不重取、不送审，其他已核项单独处理。'
     return dict(next=step,unattempted=len(missing),**groups,applyBy=window['applyBy'],
                 secondsLeft=window['secondsLeft'],handoff=handoff,reasonCounts=reasons,queue=token,note=note)
 
@@ -159,10 +181,11 @@ def check_detail_work(logs, start, end, now):
                 or not start.replace(microsecond=0) <= moment(snapshot['manifest']['checkedAt']) <= end):
             raise ValueError('原始榜页与进程不符')
         progress = read_page_progress(PROGRESS,batch['checksum'])
-        _, times = listing_scope(snapshot)
+        cards, times = listing_scope(snapshot)
         if any(moment(t)>end for t in times):
             raise ValueError('原始观察晚于进程结束')
-        return detail_work(snapshot,progress,now,prepared=preview_prepared(progress))
+        return detail_work(snapshot,progress,now,prepared=preview_prepared(progress),
+                           results=page_results(cards,progress))
     except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError,RecursionError):
         return dict(next='unverified',note='先核原批、读写进度、预览和在途。不能据此认定余量为零或重开。')
 
@@ -212,11 +235,16 @@ def take(snapshot,progress,ids,fetch,output,save,clock):
 
 
 def check_original(card,packet,proof,now):
-    folder,key = identity(card)
     at = moment(proof.get('observedAt'))
+    if not at or not timedelta() <= now-at <= WINDOW:
+        raise ValueError('原页、观察时间或详情核稿版本不符')
+    verify_recording(card,packet,proof)
+
+
+def verify_recording(card,packet,proof):
+    folder,key = identity(card)
     path = LISTINGS.parent/'selected-originals'/folder/(key+'.html')
-    if (proof.get('status')!='review' or not at or not timedelta() <= now-at <= WINDOW
-            or path.resolve()!=path or not path.is_file() or path.stat().st_nlink!=1
+    if (proof.get('status')!='review' or path.resolve()!=path or not path.is_file() or path.stat().st_nlink!=1
             or not valid_packet(card,packet) or not reader_content(packet,folder)):
         raise ValueError('原页、观察时间或详情核稿版本不符')
     raw = path.read_bytes()
@@ -313,13 +341,15 @@ def run(args,parser):
             progress['previewDigest'] = digest(candidate)
             save_progress(progress)
             store_preview(PREVIEW,candidate)
+            results = page_results(cards,progress)
             now = clock()
             receipt['reviewWindow'] = review_window(snapshot,now,prepared=True)
-            work = detail_work(snapshot,progress,now,prepared=True)
+            work = detail_work(snapshot,progress,now,prepared=True,results=results)
             print(json.dumps(dict(detailWork=work,**receipt),ensure_ascii=False))
             return
+        results = page_results(cards,progress)
         now = clock()
-        work = detail_work(snapshot,progress,now,prepared=prepared)
+        work = detail_work(snapshot,progress,now,prepared=prepared,results=results)
         remaining = eligible(cards,progress,fetch) if work['next']=='check_remaining' else {}
         conflicts = snapshot['diagnostics']['readers']['conflicts']
         priority = [uid for uid in remaining if uid in conflicts]
@@ -328,14 +358,21 @@ def run(args,parser):
         times = {uid:dict(anchorAt=c['timelineAt'],itemTimelineAt=c.get('itemTimelineAt'),
                           publishedAt=c.get('publishedAt'))
                  for uid,c in cards.items() if c['format']=='article'}
+        review = {}
+        if work['next'] in ('check_remaining','check_review'):
+            for uid,status in results.items():
+                if status!='review':
+                    continue
+                if detail_blocked(fetch,cards[uid]['sourceUrl'].removeprefix(AIHOT)):
+                    results[uid] = 'withdrawn_or_restricted'
+                    continue
+                review[uid] = progress['attempts'][uid]['packet']['readerSourceVersion']
         print(json.dumps(dict(detailWork=work,checkedAt=snapshot['manifest']['checkedAt'],
                          method='GET',requestBody=None,
                          remaining={uid:remaining[uid] for uid in priority} | remaining,
                          conflicts=conflicts,priority=priority,articleTimes=times,
                          reviewWindow=review_window(snapshot,now,prepared=prepared),
-                         results={k:r['status'] for k,r in progress['attempts'].items()},
-                         review={k:r['packet']['readerSourceVersion'] for k,r in progress['attempts'].items()
-                                 if r['status']=='review'}),ensure_ascii=False))
+                         results=results,review=review),ensure_ascii=False))
 
 
 if __name__=='__main__':

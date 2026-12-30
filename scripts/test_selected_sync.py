@@ -914,8 +914,8 @@ class SelectedSyncTest(unittest.TestCase):
             self.assertEqual(next(iter(taken)),'detailWork')
             work = taken['detailWork']
             self.assertEqual((work['next'],work['unattempted'],work['secondsLeft']),('check_remaining',21,1580))
-            self.assertEqual(work['hot'],dict(unattempted=1,extracted=0,failed=9))
-            self.assertEqual(work['timeline'],dict(unattempted=20,extracted=0,failed=0))
+            self.assertEqual(work['hot'],dict(unattempted=1,extracted=0,failed=9,originalUnverified=0))
+            self.assertEqual(work['timeline'],dict(unattempted=20,extracted=0,failed=0,originalUnverified=0))
             self.assertEqual(self.staged_cli(stage,'--plan')['detailWork'],work)
             self.assertFalse(preview.exists())
             self.assertNotIn('private_failure',repr(taken))
@@ -980,7 +980,7 @@ class SelectedSyncTest(unittest.TestCase):
             response.read.return_value = self.item
             item = self.staged_cli(stage,'--ids','aihot-item-a')
             self.assertIn('aihot-item-a',item['review'])
-            self.assertEqual(item['detailWork']['timeline'],dict(unattempted=19,extracted=1,failed=0))
+            self.assertEqual(item['detailWork']['timeline'],dict(unattempted=19,extracted=1,failed=0,originalUnverified=0))
             self.assertNotEqual(item['detailWork']['queue'],work['queue'])
             self.assertEqual(get.call_count,12)
 
@@ -1038,6 +1038,72 @@ class SelectedSyncTest(unittest.TestCase):
             stage.PREVIEW.write_bytes(before)
             self.assertEqual(get.call_count,2)
 
+    def test_missing_or_changed_original_is_neither_ready_nor_requestable(self):
+        from test_workbench_features import published_story, story_document
+        self.home['cards'].append(self.card('b',1))
+        listing,preview,progress,cache,get = self.paired_files()
+        response = get.return_value.__enter__.return_value
+        response.read.side_effect = [self.item,self.item.replace(b'items/a',b'items/b'),
+                                     story_document(dict(published_story(),publicId='s1'))]
+        a,b,c = 'aihot-item-a','aihot-item-b','aihot-s1'
+        first = self.staged_cli(stage,'--ids',a,b,c)
+        self.assertEqual(set(first['review']),{a,b,c})
+        with patch.object(network,'HELD_LINKS',frozenset()):
+            network.add_link_holds([sync.AIHOT+'/items/b'])
+            held = self.staged_cli(stage,'--plan')
+            self.assertNotIn(b,held['review'])
+            self.assertEqual(held['results'][b],'withdrawn_or_restricted')
+            self.assertNotIn(b,held['remaining'])
+        before = (progress.read_bytes(),cache.read_bytes())
+        item = listing.parent/'selected-originals/items/a.html'
+        story = listing.parent/'selected-originals/story/s1.html'
+        saved = story.read_bytes()
+        story.write_bytes(saved+b' ')
+        item.unlink()
+        def check():
+            report = self.staged_cli(stage,'--plan')
+            self.assertEqual(report['review'],{b:first['review'][b]})
+            self.assertEqual(report['results'],{a:'original_unverified',b:'review',c:'original_unverified'})
+            self.assertFalse({a,b,c} & report['remaining'].keys())
+            self.assertEqual(report['detailWork']['hot']['originalUnverified'],1)
+            self.assertEqual(report['detailWork']['timeline']['originalUnverified'],1)
+            self.assertEqual(report['detailWork']['timeline']['extracted'],1)
+            self.assertEqual(report['detailWork']['unattempted'],9)
+            logs = listing.parent
+            status = stage.check_detail_work(logs,self.now,self.now,self.now+timedelta(hours=1))
+            self.assertEqual(status['next'],'handoff')
+            for group in ('timeline','hot'):
+                self.assertEqual(status[group],report['detailWork'][group])
+            self.assertEqual((progress.read_bytes(),cache.read_bytes()),before)
+            self.assertEqual(get.call_count,5)
+            return report
+        check()
+        with self.assertRaises(ValueError):
+            self.staged_cli(stage,'--ids',a)
+        votes = listing.with_name('votes.json')
+        sync.atomic_json(votes,first['review'])
+        with self.assertRaisesRegex(ValueError,'原页'):
+            self.staged_cli(stage,'--approved',str(votes))
+        self.assertFalse(preview.exists())
+        # Only a byte-exact recovery can rejoin the review list. A link cannot.
+        alternate = listing.with_name('original-copy.html')
+        alternate.write_bytes(self.item)
+        item.symlink_to(alternate)
+        check()
+        item.unlink()
+        item.write_bytes(self.item)
+        self.assertEqual(set(self.staged_cli(stage,'--plan')['review']),{a,b})
+        item.unlink()
+        fresh = check()
+        sync.atomic_json(votes,fresh['review'])
+        self.staged_cli(stage,'--approved',str(votes))
+        applied = self.staged_cli(sync,'--from-preview','--apply')
+        self.assertEqual(applied['readers'],1)
+        self.assertTrue((self.out/'items/b.json').is_file())
+        self.assertFalse((self.out/'items/a.json').exists())
+        self.assertFalse((self.out/'story/s1.json').exists())
+        self.assertEqual(get.call_count,5)
+
     def test_review_clock_reports_pending_work_without_marking_approval(self):
         listing,preview,progress = self.listing_cli()
         with patch.object(sync,'open_news') as request:
@@ -1068,6 +1134,7 @@ class SelectedSyncTest(unittest.TestCase):
             frozen = self.staged_cli(stage,'--plan')
             self.assertEqual(frozen['detailWork'],prepared['detailWork'])
             self.assertEqual(frozen['remaining'],{})
+            self.assertEqual(frozen['review'],{})
             self.assertFalse(prepared['applied'])
             self.assertEqual(request.call_count,3)
             stage.datetime.now.return_value = self.now+timedelta(seconds=120)
