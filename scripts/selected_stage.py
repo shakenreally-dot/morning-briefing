@@ -20,29 +20,23 @@ from workbench_features import BEIJING, atomic_bytes
 PROGRESS = LISTINGS.with_name('selected-pages.json')
 
 
-def validate(snapshot, output, now, fetch):
-    """Check the original coverage and observation times before even one follow-up request."""
-    fetch.check()
-    if snapshot.get('listingsOnly') is not True:
-        raise ValueError('缺少本批独立榜页')
+def listing_scope(snapshot):
+    """Bind each request to the fresh, unblocked portion of this particular listing."""
     diag, manifest = snapshot['diagnostics'], snapshot['manifest']
-    if (not diag['timeline'].get('firstPageOnly')
-            or snapshot['base'] != digest(read_json(output/'manifest.json',{}))):
-        raise ValueError('精选基准或取件范围已变')
+    if snapshot.get('listingsOnly') is not True or not diag['timeline'].get('firstPageOnly'):
+        raise ValueError('缺少本批独立榜页')
     count = diag['timeline']['verifiedCount']
     if type(count) is not int or not 0 <= count <= len(manifest['events']):
         raise ValueError('首页范围不符')
     fresh = manifest['events'][:count]
+    times = [manifest['checkedAt']]
     if diag['hot']['status'] in ('full','home'):
         fresh = manifest['hotEvents'] + fresh
-    times = [manifest['checkedAt']]
-    for group in ('hot','timeline'):
-        if (group=='hot' and diag[group]['status'] in ('full','home')) or (group=='timeline' and count):
-            times.append(diag[group].get('observedAt'))
-    if not fresh or any(not moment(t) or not timedelta() <= now-moment(t) <= WINDOW for t in times):
+        times.append(diag['hot'].get('observedAt'))
+    if count:
+        times.append(diag['timeline'].get('observedAt'))
+    if not fresh or not all(map(moment,times)):
         raise ValueError('原始观察时间无效或过期，不能续取或应用')
-    if moment(times[0]).astimezone(BEIJING).date()!=now.astimezone(BEIJING).date():
-        raise ValueError('跨日须重核停采范围')
     cards = {}
     for card in fresh:
         identity(card)
@@ -50,11 +44,23 @@ def validate(snapshot, output, now, fetch):
         if uid in cards:
             raise ValueError('重复的详情编号')
         cards[uid] = card
-    for uid,url in snapshot['requests'].items():
-        if (uid not in cards or url!=cards[uid]['sourceUrl']
-                or uid in diag['readers']['blocked']):
-            raise ValueError('申请地址超出本批')
-    return {uid:cards[uid] for uid in snapshot['requests']}
+    expected = {uid:c['sourceUrl'] for uid,c in cards.items() if uid not in diag['readers']['blocked']}
+    if snapshot['requests'] != expected:
+        raise ValueError('申请地址与本批不符')
+    return {uid:cards[uid] for uid in snapshot['requests']}, times
+
+
+def validate(snapshot, output, now, fetch):
+    """Check the original coverage and observation times before even one follow-up request."""
+    fetch.check()
+    if snapshot['base'] != digest(read_json(output/'manifest.json',{})):
+        raise ValueError('精选基准或取件范围已变')
+    cards, times = listing_scope(snapshot)
+    if any(not timedelta() <= now-moment(t) <= WINDOW for t in times):
+        raise ValueError('原始观察时间无效或过期，不能续取或应用')
+    if moment(times[0]).astimezone(BEIJING).date()!=now.astimezone(BEIJING).date():
+        raise ValueError('跨日须重核停采范围')
+    return cards
 
 
 def save_progress(progress):
@@ -68,6 +74,97 @@ def eligible(cards, progress, fetch):
     require_finished_pages(progress)
     return {uid:card['sourceUrl'] for uid,card in cards.items() if uid not in progress['attempts']
             and not detail_blocked(fetch,card['sourceUrl'].removeprefix(AIHOT))}
+
+
+def handoff_state(folder, queue, missing, earliest, deadline, now):
+    """Read only the reasons, never echo evidence or use it as an access decision."""
+    path = folder/'selected-unattempted.json'
+    if not missing:
+        return 'not_needed',{}
+    try:
+        if not path.exists() and not path.is_symlink():
+            return 'missing',{}
+        record = private_json(path)
+        rows = record['items']
+        at = moment(record['at'])
+        if (record['queue'] != queue or not isinstance(rows,dict) or rows.keys() != missing
+                or not at or not earliest <= at <= now):
+            return 'invalid',{}
+        counts = {}
+        for row in rows.values():
+            if (not isinstance(row,dict) or set(row) != {'reason','evidence'}
+                    or row['reason'] not in ('unsubmitted','approval_pending','denied','in_progress',
+                                             'scope_unconfirmed','source_hold','editorial_hold','deadline')
+                    or not isinstance(row['evidence'],str) or not row['evidence'].strip()
+                    or row['reason']=='deadline' and at <= deadline):
+                return 'invalid',{}
+            counts[row['reason']] = counts.get(row['reason'],0) + 1
+        return 'recorded',counts
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError,RecursionError):
+        return 'invalid',{}
+
+
+def detail_work(snapshot, progress, now, *, prepared):
+    """Count both queues before printing any long lists. A failed group cannot finish its peer."""
+    requests, attempts = snapshot['requests'], progress['attempts']
+    if not attempts.keys() <= requests.keys():
+        raise ValueError('详情尝试不属于本批')
+    window = review_window(snapshot,now,prepared=prepared)
+    deadline = moment(window['applyBy'])
+    checked = moment(snapshot['manifest']['checkedAt'])
+    ended = [moment(row['ended']) for row in attempts.values()]
+    if any(not when or not checked <= when <= now for when in ended):
+        raise ValueError('详情取件时间与原批不符')
+    groups = {key:dict(unattempted=0,extracted=0,failed=0) for key in ('hot','timeline')}
+    for uid,url in requests.items():
+        group = 'hot' if url.startswith(AIHOT+'/story/') else 'timeline'
+        key = ('unattempted' if uid not in attempts else
+               'extracted' if attempts[uid]['status']=='review' else 'failed')
+        groups[group][key] += 1
+    missing = requests.keys()-attempts.keys()
+    token = page_key(progress)
+    handoff, reasons = handoff_state(LISTINGS.parent,token,missing,max([checked,*ended]),deadline,now)
+    if now > deadline:
+        step, note = 'handoff','本批已过期，只核交接，不续取、不重放。'
+    elif prepared:
+        step, note = 'check_preview','本批已有预览，不能再取件。核对独审和应用结果，保留缺项。'
+    elif missing:
+        step = 'check_remaining'
+        note = ('分开核对专题和时间线。优先项或待审为空不代表取完。先核限制、实际审批和在途，'
+                '按 --plan 逐项申报未申报的适用项，获准才取。其他栏目受限不代表本组被拒。'
+                '单独核榜单和时间轴卡片，详情失败不挡已核内容。')
+    else:
+        step, note = 'check_review','本批清单已尝试，逐项核对失败和独审结果，不代表已核准或上线。'
+    return dict(next=step,unattempted=len(missing),**groups,applyBy=window['applyBy'],
+                secondsLeft=window['secondsLeft'],handoff=handoff,reasonCounts=reasons,queue=token,note=note)
+
+
+def preview_prepared(progress):
+    prepared = 'previewDigest' in progress
+    if (prepared != (PREVIEW.exists() or PREVIEW.is_symlink())
+            or prepared and digest(private_json(PREVIEW))!=progress['previewDigest']):
+        raise ValueError('预览记录与取件登记不符')
+    return prepared
+
+
+def check_detail_work(logs, start, end, now):
+    """Offline receipt check, also valid after expiry or application. No links or body text."""
+    try:
+        if logs.resolve()!=logs or LISTINGS.parent!=logs:
+            raise ValueError('请到本班原目录核对')
+        batch = private_json(LISTINGS)
+        snapshot = batch['snapshot']
+        if (batch.get('status')=='in_progress' or batch['checksum']!=digest(snapshot)
+                or snapshot.get('listingsOnly') is not True
+                or not start.replace(microsecond=0) <= moment(snapshot['manifest']['checkedAt']) <= end):
+            raise ValueError('原始榜页与进程不符')
+        progress = read_page_progress(PROGRESS,batch['checksum'])
+        _, times = listing_scope(snapshot)
+        if any(moment(t)>end for t in times):
+            raise ValueError('原始观察晚于进程结束')
+        return detail_work(snapshot,progress,now,prepared=preview_prepared(progress))
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError,RecursionError):
+        return dict(next='unverified',note='先核原批、读写进度、预览和在途。不能据此认定余量为零或重开。')
 
 
 def take(snapshot,progress,ids,fetch,output,save,clock):
@@ -201,9 +298,9 @@ def run(args,parser):
         progress = read_page_progress(PROGRESS,token)
         fetch = Fetch(clock())
         cards = validate(snapshot,OUT,clock(),fetch)
-        if args.ids or args.approved:
-            if PREVIEW.exists():
-                parser.error('已有待应用预览，先核实本班交接')
+        prepared = preview_prepared(progress)
+        if prepared and (args.ids or args.approved):
+            parser.error('已有待应用预览，先核实本班交接')
         if args.ids:
             try:
                 take(snapshot,progress,args.ids,fetch,OUT,save_progress,clock)
@@ -216,10 +313,14 @@ def run(args,parser):
             progress['previewDigest'] = digest(candidate)
             save_progress(progress)
             store_preview(PREVIEW,candidate)
-            receipt['reviewWindow'] = review_window(snapshot,clock(),prepared=True)
-            print(json.dumps(receipt,ensure_ascii=False))
+            now = clock()
+            receipt['reviewWindow'] = review_window(snapshot,now,prepared=True)
+            work = detail_work(snapshot,progress,now,prepared=True)
+            print(json.dumps(dict(detailWork=work,**receipt),ensure_ascii=False))
             return
-        remaining = eligible(cards,progress,fetch)
+        now = clock()
+        work = detail_work(snapshot,progress,now,prepared=prepared)
+        remaining = eligible(cards,progress,fetch) if work['next']=='check_remaining' else {}
         conflicts = snapshot['diagnostics']['readers']['conflicts']
         priority = [uid for uid in remaining if uid in conflicts]
         # Keep held and already attempted IDs out of the request list. A group
@@ -227,10 +328,11 @@ def run(args,parser):
         times = {uid:dict(anchorAt=c['timelineAt'],itemTimelineAt=c.get('itemTimelineAt'),
                           publishedAt=c.get('publishedAt'))
                  for uid,c in cards.items() if c['format']=='article'}
-        print(json.dumps(dict(checkedAt=snapshot['manifest']['checkedAt'],method='GET',requestBody=None,
+        print(json.dumps(dict(detailWork=work,checkedAt=snapshot['manifest']['checkedAt'],
+                         method='GET',requestBody=None,
                          remaining={uid:remaining[uid] for uid in priority} | remaining,
                          conflicts=conflicts,priority=priority,articleTimes=times,
-                         reviewWindow=review_window(snapshot,clock(),prepared=PREVIEW.exists()),
+                         reviewWindow=review_window(snapshot,now,prepared=prepared),
                          results={k:r['status'] for k,r in progress['attempts'].items()},
                          review={k:r['packet']['readerSourceVersion'] for k,r in progress['attempts'].items()
                                  if r['status']=='review'}),ensure_ascii=False))

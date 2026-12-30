@@ -891,6 +891,153 @@ class SelectedSyncTest(unittest.TestCase):
             snapshot['diagnostics'][group].pop('observedAt',None)
         self.assertIsNone(sync.review_window(snapshot,self.now))
 
+    def test_failed_first_nine_topics_leave_other_details_visible_and_actionable(self):
+        import workbench_run as runner
+        from test_workbench_features import published_story
+        listing,preview,progress = self.listing_cli()
+        self.now = datetime(2026,12,30,1,31,51,tzinfo=timezone.utc)
+        self.home['cards'] = [self.card(chr(ord('a')+i),1) for i in range(20)]
+        sync.datetime.now.return_value = stage.datetime.now.return_value = self.now
+        first = ['aihot-s'+str(n) for n in range(1,10)]
+        def bad(raw,key):
+            return dict(published_story(),publicId=key,privateNote='private_failure')
+        with patch.object(sync,'open_news') as get, patch.object(sync,'linked_story',side_effect=bad):
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            stage.datetime.now.return_value = now = self.now+timedelta(seconds=220)
+            taken = self.staged_cli(stage,'--ids',*first)
+            self.assertEqual(get.call_count,11)
+            self.assertFalse(taken['priority'] or taken['review'])
+            self.assertEqual(len(taken['remaining']),21)
+            self.assertEqual(next(iter(taken)),'detailWork')
+            work = taken['detailWork']
+            self.assertEqual((work['next'],work['unattempted'],work['secondsLeft']),('check_remaining',21,1580))
+            self.assertEqual(work['hot'],dict(unattempted=1,extracted=0,failed=9))
+            self.assertEqual(work['timeline'],dict(unattempted=20,extracted=0,failed=0))
+            self.assertEqual(self.staged_cli(stage,'--plan')['detailWork'],work)
+            self.assertFalse(preview.exists())
+            self.assertNotIn('private_failure',repr(taken))
+
+            # The receipts command needs the original private directory and
+            # exact worker time. A second copy cannot infer zero work from missing files.
+            root = self.out/'original'
+            folder = root/'logs/newsroom/2026-12-30'
+            at = self.now.astimezone(sync.BEIJING).replace(minute=30,second=0)
+            job = dict(slot='selected',cutoff=at.isoformat(),replay=False,
+                       started=(self.now+timedelta(microseconds=500)).isoformat(),
+                       ended=(self.now+timedelta(seconds=2)).isoformat(),
+                       collection=[dict(script='selected_sync.py',exit=0,listingsOnly=True)])
+            record = folder/'collect-selected.json'
+            sync.atomic_json(record,job)
+            def inspect():
+                with patch.object(runner,'ROOT',root),patch('builtins.print') as out:
+                    self.assertEqual(runner.check_receipts('selected',at,now),2)
+                result = json.loads(out.call_args.args[0])
+                for private in ('private_failure','aihot-s','private note','https://',str(self.out)):
+                    self.assertNotIn(private,repr(result))
+                return result['detailWork']
+            self.assertEqual(inspect()['next'],'unverified')
+            with patch.object(stage,'LISTINGS',root/'logs/selected-listings.json'), \
+                    patch.object(stage,'PROGRESS',root/'logs/selected-pages.json'), \
+                    patch.object(stage,'PREVIEW',root/'logs/selected-preview.json'), \
+                    patch.object(sync,'HTTP_STATE',root/'logs/selected-http-v2.json'):
+                stage.LISTINGS.write_bytes(listing.read_bytes())
+                stage.PROGRESS.write_bytes(progress.read_bytes())
+                sync.HTTP_STATE.write_bytes((self.out/'cache.json').read_bytes())
+                held = stage.LISTINGS.with_name('selected-unattempted.json')
+                before = {p:p.read_bytes() for p in root.rglob('*') if p.is_file()}
+                self.assertEqual(inspect(),work)
+                self.assertEqual(before,{p:p.read_bytes() for p in root.rglob('*') if p.is_file()})
+                items = {uid:dict(reason='unsubmitted',evidence='private note') for uid in taken['remaining']}
+                def handoff(rows=items,queue=work['queue']):
+                    sync.atomic_json(held,dict(queue=queue,at=now.isoformat(),items=rows),mode=0o600)
+                    return inspect()
+                self.assertEqual(work['handoff'],'missing')
+                self.assertEqual(handoff()['handoff'],'recorded')
+                self.assertEqual(inspect()['reasonCounts'],{'unsubmitted':21})
+                self.assertEqual(inspect()['next'],'check_remaining')
+                self.assertEqual(handoff(queue='old')['handoff'],'invalid')
+                self.assertEqual(handoff(dict(list(items.items())[1:]))['handoff'],'invalid')
+                self.assertEqual(handoff({**items,first[0]:next(iter(items.values()))})['handoff'],'invalid')
+                items['aihot-s10']['reason']='private note'
+                self.assertEqual(handoff()['handoff'],'invalid')
+                self.assertFalse(inspect()['reasonCounts'])
+                items['aihot-s10']['reason']='deadline'
+                self.assertEqual(handoff()['handoff'],'invalid')
+                now += timedelta(minutes=28)
+                self.assertEqual(inspect()['next'],'handoff')
+                self.assertEqual(inspect()['unattempted'],21)
+                self.assertEqual(inspect()['handoff'],'invalid')
+                self.assertEqual(handoff()['handoff'],'recorded')
+                sync.atomic_json(record,dict(job,started=(self.now+timedelta(seconds=1)).isoformat()))
+                self.assertEqual(inspect()['next'],'unverified')
+                sync.atomic_json(record,job)
+                stage.PROGRESS.unlink()
+                self.assertEqual(inspect()['next'],'unverified')
+            self.assertEqual(get.call_count,11)
+            response.read.return_value = self.item
+            item = self.staged_cli(stage,'--ids','aihot-item-a')
+            self.assertIn('aihot-item-a',item['review'])
+            self.assertEqual(item['detailWork']['timeline'],dict(unattempted=19,extracted=1,failed=0))
+            self.assertNotEqual(item['detailWork']['queue'],work['queue'])
+            self.assertEqual(get.call_count,12)
+
+    def test_increment_receipts_do_not_confuse_missing_finance_or_a_preview_with_zero_remaining(self):
+        import workbench_run as runner
+        listing,preview,progress = self.listing_cli()
+        root = self.out
+        logs = root/'logs'
+        folder = logs/'newsroom'/str(self.now.date())
+        with patch.object(runner,'ROOT',root),patch.object(sync,'open_news') as get:
+            for module in (sync,stage):
+                module.LISTINGS = logs/listing.name
+                module.PREVIEW = logs/preview.name
+            stage.PROGRESS = logs/progress.name
+            sync.HTTP_STATE = logs/'selected-http-v2.json'
+            response = get.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'listing'
+            self.staged_cli(sync,'--listings-only')
+            now = self.now+timedelta(seconds=10)
+            def inspect(slot):
+                at,_ = runner.plan(slot,now)
+                job = dict(slot=slot,group='selected',cutoff=at.isoformat(),replay=False,
+                           started=self.now.isoformat(),ended=(now-timedelta(seconds=2)).isoformat(),
+                           collection=[dict(script='selected_sync.py',exit=0,listingsOnly=True)])
+                sync.atomic_json(folder/f'collect-{slot}-selected.json',job)
+                with patch('builtins.print') as out:
+                    self.assertEqual(runner.check_receipts(slot,at,now),2)
+                result = json.loads(out.call_args.args[0])
+                self.assertEqual(result['collectionEvidence'],dict(selected='listings_only',finance='missing'))
+                return result['detailWork']
+            for slot in ('1500','2100'):
+                self.assertEqual(inspect(slot)['next'],'check_remaining')
+                self.assertEqual(inspect(slot)['unattempted'],11)
+            # Locally held after listing. Still unattempted but not eligible for requests.
+            with patch.object(network,'HELD_LINKS',frozenset()):
+                network.add_link_holds([sync.AIHOT+'/story/s1'])
+                result = self.staged_cli(stage,'--plan')
+                self.assertNotIn('aihot-s1',result['remaining'])
+                self.assertEqual(result['detailWork']['unattempted'],11)
+            votes = logs/'votes.json'
+            sync.atomic_json(votes,{})
+            self.staged_cli(stage,'--approved',str(votes))
+            self.assertEqual(inspect('2100')['next'],'check_preview')
+            before = stage.PREVIEW.read_bytes()
+            for mutation in (b'{}',None):
+                if mutation:
+                    stage.PREVIEW.write_bytes(mutation)
+                else:
+                    stage.PREVIEW.unlink()
+                self.assertEqual(inspect('2100')['next'],'unverified')
+                for args in (['--plan'],['--ids','aihot-s1']):
+                    with self.assertRaisesRegex(ValueError,'预览记录'):
+                        self.staged_cli(stage,*args)
+            stage.PREVIEW.write_bytes(before)
+            self.assertEqual(get.call_count,2)
+
     def test_review_clock_reports_pending_work_without_marking_approval(self):
         listing,preview,progress = self.listing_cli()
         with patch.object(sync,'open_news') as request:
@@ -916,6 +1063,11 @@ class SelectedSyncTest(unittest.TestCase):
             stage.datetime.now.return_value = self.now+timedelta(seconds=20)
             prepared = self.staged_cli(stage,'--approved',str(votes))
             self.assertEqual(prepared['reviewWindow']['secondsLeft'],99)
+            self.assertEqual(prepared['detailWork']['next'],'check_preview')
+            self.assertEqual(prepared['detailWork']['unattempted'],10)
+            frozen = self.staged_cli(stage,'--plan')
+            self.assertEqual(frozen['detailWork'],prepared['detailWork'])
+            self.assertEqual(frozen['remaining'],{})
             self.assertFalse(prepared['applied'])
             self.assertEqual(request.call_count,3)
             stage.datetime.now.return_value = self.now+timedelta(seconds=120)
@@ -984,7 +1136,7 @@ class SelectedSyncTest(unittest.TestCase):
         uid = 'aihot-item-a'
         with patch.object(network,'HELD_LINKS',frozenset()),patch.object(sync,'open_news') as request:
             network.add_link_holds([sync.AIHOT+'/story/s1'])
-            for invalid in (dict(snap,requests={uid:sync.AIHOT+'/items/z'}),
+            for invalid in (dict(snap,requests={}),dict(snap,requests={uid:sync.AIHOT+'/items/z'}),
                             dict(snap,requests={'aihot-item-b':sync.AIHOT+'/items/b'})):
                 with self.assertRaises(ValueError):
                     stage.validate(invalid,self.out,now,fetch)
