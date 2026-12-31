@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-31",
+  "updatedAt": "2026-12-31T09:34:09+08:00",
+  "brokers": [
+    {
+      "name": "中信证券",
+      "status": "verified",
+      "theme": "端侧芯片需求增长",
+      "judgment": "OpenAI首款消费级硬件的战略价值可能高于短期财务贡献，建议关注端侧芯片需求增长。",
+      "reason": "若实时多模态交互和智能体主动服务能吸引更多用户，OpenAI有望加强对消费端硬件入口的掌控，减少对第三方平台的依赖。",
+      "publishedAt": "2026-12-31T08:42+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103514571.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "建议关注AI硬件创新带动的端侧芯片需求增长",
+      "judgmentLocator": "“甜甜圈”对OpenAI的战略价值高于短期财务贡献",
+      "reasonLocator": "降低对第三方平台的依赖",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "中信证券研报指出，近期，OpenAI的首款消费级硬件产品“甜甜圈”持续被曝光，引起市场高度关注。根据彭博社，预计“甜甜圈”将于2027年发布并上市。“甜甜圈”对OpenAI的战略价值高于短期财务贡献。若凭借实时多模态交互及智能体主动服务能力实现破圈，OpenAI有望提升C端硬件入口掌控力，降低对第三方平台的依赖，同时验证其庞大用户群体的商业化潜力，为后续硬件产品扩张及IPO融资提供支撑。投资层面，建议关注AI硬件创新带动的端侧芯片需求增长，以及OpenAI融资压力缓解后相关云厂商的估值修复机会。"
+      ],
+      "wechatAccount": "中信证券研究",
+      "accountEntryUrl": "https://www.citics.com/newsite/business/research/research_yjbg/"
+    },
+    {
+      "name": "中金公司",
+      "status": "verified",
+      "theme": "全球储能市场",
+      "judgment": "预计2027年海外大型储能和工商业储能需求快速增长，国内大型储能维持稳健增长。",
+      "reason": "政策支持和项目经济性共同推动装机，欧洲及亚非拉是主要增量地区，大电芯量产还有望降低系统成本。",
+      "publishedAt": "2026-12-31T08:42+08:00",
+      "sourceName": "第一财经",
+      "sourceUrl": "https://www.yicai.com/news/103514571.html",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会观点速递",
+      "sourceSection": "看好海外大储、工商储需求高增 国内大储维持稳健增长",
+      "judgmentLocator": "看好海外大储、工商储需求高增，国内大储维持稳健增长",
+      "reasonLocator": "政策及经济性共同驱动装机",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "中金公司研报称，展望2027年全球储能市场，看好海外大储、工商储需求高增，国内大储维持稳健增长。全球储能需求延续高增长，政策及经济性共同驱动装机。预计2026年、2027年全球储能装机量分别达515GWh、695GWh，分别同比增长45%、35%，2026—2030年大储、工商储、户储的装机CAGR分别有望达24%、49%、16%。欧洲及亚非拉为主要增量地区，大储及分布式齐增长。大电芯、钠电加速渗透，集成企业或受益于原材料降价。目前电池企业大电芯逐步投产爬坡，良率持续提升，预计2027年大电芯出货量占比或超30%，带动系统成本进一步下探。钠电方面，预计2027年出货量将持续增长，或率先应用于AIDC/低温等场景。同时，碳酸锂价格的下行带动电芯价格下降，储能集成企业或享受成本下探带来的超额收益。全球储能需求高增背景下，建议重点关注海外市场高增长带来的投资机会。"
+      ],
+      "wechatAccount": "中金点睛",
+      "accountEntryUrl": "https://www.cicc.com/insights"
+    },
+    {
+      "name": "中信建投",
+      "status": "verified",
+      "theme": "网络安全周期轮动分化",
+      "judgment": "网络安全硬件换机需求已冲高回落，大型平台和核心细分领域的业绩有望在26Q4–27H1继续上行，建议重点关注大型全栈平台。",
+      "reason": "强制合规要求支撑基础需求，AI攻防提速促使企业增加安全预算，行业份额进一步向全栈平台集中。",
+      "publishedAt": "2026-12-31T08:02+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2577869",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：网络安全周期轮动分化，AI重塑运行时控制点价值",
+      "sourceSection": "网络安全周期轮动分化，AI重塑运行时控制点价值",
+      "judgmentLocator": "建议以大型全栈平台为主线",
+      "reasonLocator": "AI攻防提速推动82%企业CIO增加安全预算",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "政策强制合规（EO14028与SEC四日披露新规）托住行业需求底线，AI攻防提速推动82%企业CIO增加安全预算，带动3Q26渠道增速回升至13%–16%。行业格局正加速向全栈寡头集中（CRWD拟439亿美元收购ZS、PANW整合CyberArk与AppliedCompute、谷歌交割Wiz），定价锚全面转向真实所有者自由现金流（FCF扣除SBC）与运行时控制点壁垒。当前硬件换机率先冲高回落，但大平台与核心细分仍在26Q4–27H1业绩上行窗口；建议以大型全栈平台为主线（中期重点关注PANW，跟踪CRWD兑现），硬件端关注FTNT库存消化节奏，细分赛道跟踪SAIL与NET。"
+      ],
+      "wechatAccount": "中信建投证券研究"
+    },
+    {
+      "name": "华泰证券",
+      "status": "verified",
+      "theme": "白酒行业",
+      "judgment": "白酒行业或已进入调整底部区间，2027年有望逐步修复，但各家企业的恢复节奏可能明显分化。",
+      "reason": "大众消费支撑基本需求，部分企业收入和利润已同步恢复增长，渠道改善开始反映在财报中。",
+      "publishedAt": "2026-12-31T08:02+08:00",
+      "sourceName": "财联社",
+      "sourceUrl": "https://www.cls.cn/detail/2577869",
+      "sourceType": "媒体转述",
+      "meetingTitle": "券商晨会精华：网络安全周期轮动分化，AI重塑运行时控制点价值",
+      "sourceSection": "白酒行业或已进入本轮调整的底部区间",
+      "judgmentLocator": "判断2027年行业有望逐步修复",
+      "reasonLocator": "部分企业收入与利润同步转正",
+      "fullTextVerified": true,
+      "paragraphs": [
+        "白酒行业或已进入本轮调整的底部区间，渠道改善正逐步向报表传导。当前筹码、需求与经营端出现更多相互印证的信号，本轮行业调整时间与幅度均较上轮更大，机构配置和估值已处低位，大众需求支撑基本盘，部分企业收入与利润同步转正。判断2027年行业有望逐步修复，企业间的兑现节奏将明显分化。当前配置宜兼顾价值龙头的现金回报与优质区域酒企的盈利弹性。"
+      ],
+      "wechatAccount": "华泰睿思",
+      "accountEntryUrl": "https://inst.htsc.com/research"
+    },
+    {
+      "name": "国泰海通",
+      "status": "pending",
+      "pendingReason": "暂缺当日可核验晨会材料",
+      "wechatAccount": "国泰海通证券研究"
+    }
+  ]
+}
