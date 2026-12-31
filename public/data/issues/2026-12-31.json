@@ -6,7 +6,7 @@
   "cutoff": "2026-12-31T09:30:00+08:00",
   "publish": "2026-12-31T09:30:00+08:00",
   "issueNumber": "第 030 期",
-  "storyCount": 9,
+  "storyCount": 10,
   "events": [
     {
       "id": "84b11ccc1559e491",
@@ -284,6 +284,61 @@
       "frontPageRank": 5
     },
     {
+      "id": "37f7ceccafa9a7b6",
+      "eventId": "37f7ceccafa9a7b6",
+      "title": "两部门提出到2030年八成妇幼保健机构设置中医临床科室",
+      "summary": "新华社12月30日报道，两部门近日联合印发通知，提出到2030年，各级妇幼保健机构设置中医临床科室的比例达80%，并推动制定不少于30个相关诊疗和干预方案。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-30T11:40:06+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "本窗权威报道明确披露全国性量化服务目标；12月30日是报道披露日，不作通知印发日。不同于往期儿科派驻报道。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/politics/20261230/e52ea8c6993c486f80e8ce54510bbb71/c.html",
+        "keyword": "正文首段「新华社北京12月30日电（记者李恒、田晓航）到2030年，各级妇幼保健机构设置中医临床科室的比例」",
+        "publishedAt": "2026-12-30T11:40:06+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261230/e52ea8c6993c486f80e8ce54510bbb71/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/politics/20261230/e52ea8c6993c486f80e8ce54510bbb71/c.html",
+          "keyword": "正文首段「新华社北京12月30日电（记者李恒、田晓航）到2030年，各级妇幼保健机构设置中医临床科室的比例」",
+          "publishedAt": "2026-12-30T11:40:06+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-31",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-30",
+        "sourcePublished": "2026-12-30T11:40:06+08:00",
+        "reason": "本窗权威报道明确披露全国性量化服务目标；12月30日是报道披露日，不作通知印发日。不同于往期儿科派驻报道。",
+        "score": 86
+      },
+      "importance": 4,
+      "score": 4.3,
+      "frontPageRank": 6
+    },
+    {
       "id": "304fc6d2ad407b79",
       "eventId": "304fc6d2ad407b79",
       "title": "古巴副外长称古美保持沟通，目前没有进行谈判",
@@ -336,7 +391,7 @@
       },
       "importance": 4,
       "score": 4.0,
-      "frontPageRank": 6
+      "frontPageRank": 7
     },
     {
       "id": "c4ed8151f1f7adc1",
@@ -391,7 +446,7 @@
       },
       "importance": 4,
       "score": 3.9,
-      "frontPageRank": 7
+      "frontPageRank": 8
     },
     {
       "id": "0b247d8343ac7d57",
@@ -446,7 +501,7 @@
       },
       "importance": 3,
       "score": 3.75,
-      "frontPageRank": 8
+      "frontPageRank": 9
     },
     {
       "id": "e53bd3e236a0cc43",
@@ -501,7 +556,7 @@
       },
       "importance": 3,
       "score": 3.5,
-      "frontPageRank": 9
+      "frontPageRank": 10
     }
   ],
   "sources": [
@@ -726,6 +781,10 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261230/e52ea8c6993c486f80e8ce54510bbb71/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.news.cn/politics/20261230/8344efdb651f401ba702b5eb68a1a1ab/c.html"
     },
     {
@@ -742,10 +801,6 @@
     },
     {
       "stage": "editor-reviewed",
-      "url": "https://www.news.cn/politics/20261230/68e858b1523d4ebd900bfdc7aff782b9/c.html"
-    },
-    {
-      "stage": "editor-reviewed",
       "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html"
     },
     {
@@ -758,6 +813,10 @@
     },
     {
       "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261230/68e858b1523d4ebd900bfdc7aff782b9/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html"
     }
   ],
@@ -767,6 +826,7 @@
     "20f306070cacc1f5",
     "5746e04b9abd0c43",
     "7b051a14464a167a",
+    "37f7ceccafa9a7b6",
     "304fc6d2ad407b79",
     "c4ed8151f1f7adc1",
     "0b247d8343ac7d57",
