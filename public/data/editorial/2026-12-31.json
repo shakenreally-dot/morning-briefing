@@ -6,7 +6,7 @@
   "cutoff": "2026-12-31T09:30:00+08:00",
   "publish": "2026-12-31T09:30:00+08:00",
   "issueNumber": "第 030 期",
-  "storyCount": 3,
+  "storyCount": 4,
   "events": [
     {
       "id": "7b051a14464a167a",
@@ -119,6 +119,61 @@
       "frontPageRank": 2
     },
     {
+      "id": "c4ed8151f1f7adc1",
+      "eventId": "c4ed8151f1f7adc1",
+      "title": "古特雷斯告别联合国总部，波拉德将代理秘书长",
+      "summary": "古特雷斯12月30日告别纽约联合国总部，将在里斯本完成任期最后一天。联大已任命波拉德于2027年1月1日至2月28日代理秘书长。",
+      "summaryEdited": true,
+      "topic": "政治",
+      "section": "C1",
+      "region": "海外",
+      "role": "报道",
+      "published": "2026-12-31T07:56:19+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "联合国领导层实际交接具有国际治理意义；不把代理任命写作当天新决定。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/world/20261231/d39ad815c4d1422181414d0246bf251d/c.html",
+        "keyword": "正文首段「新华社联合国12月30日电（记者尚绪谦）即将于12月31日卸任的联合国秘书长古特雷斯30日在纽约」",
+        "publishedAt": "2026-12-31T07:56:19+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/world/20261231/d39ad815c4d1422181414d0246bf251d/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/world/20261231/d39ad815c4d1422181414d0246bf251d/c.html",
+          "keyword": "正文首段「新华社联合国12月30日电（记者尚绪谦）即将于12月31日卸任的联合国秘书长古特雷斯30日在纽约」",
+          "publishedAt": "2026-12-31T07:56:19+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-31",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 3,
+          "relevance": 3,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-30",
+        "sourcePublished": "2026-12-31T07:56:19+08:00",
+        "reason": "联合国领导层实际交接具有国际治理意义；不把代理任命写作当天新决定。",
+        "score": 78
+      },
+      "importance": 4,
+      "score": 3.9,
+      "frontPageRank": 3
+    },
+    {
       "id": "e53bd3e236a0cc43",
       "eventId": "e53bd3e236a0cc43",
       "title": "纽约股市三大股指收跌，标普500指数十一大板块全线下跌",
@@ -171,7 +226,7 @@
       },
       "importance": 3,
       "score": 3.5,
-      "frontPageRank": 3
+      "frontPageRank": 4
     }
   ],
   "sources": [
@@ -396,6 +451,10 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261231/d39ad815c4d1422181414d0246bf251d/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html"
     },
     {
@@ -410,6 +469,7 @@
   "frontPageIds": [
     "7b051a14464a167a",
     "304fc6d2ad407b79",
+    "c4ed8151f1f7adc1",
     "e53bd3e236a0cc43"
   ]
 }
