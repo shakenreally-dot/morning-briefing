@@ -6,8 +6,228 @@
   "cutoff": "2026-12-31T09:30:00+08:00",
   "publish": "2026-12-31T09:30:00+08:00",
   "issueNumber": "第 030 期",
-  "storyCount": 4,
+  "storyCount": 9,
   "events": [
+    {
+      "id": "84b11ccc1559e491",
+      "eventId": "84b11ccc1559e491",
+      "title": "平台经济首个强制性国标发布，要求核验商家实际经营地址",
+      "summary": "市场监管总局发布网络交易平台资质审核公示国家标准，要求核验经营者身份、实际经营地址和许可信息，动态核查证照并公示资质。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-30T11:11:45+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 5,
+        "reason": "资质核查涉及平台准入及消费者识别，原文未列生效日，不写已实施。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/politics/20261230/8344efdb651f401ba702b5eb68a1a1ab/c.html",
+        "keyword": "正文首段「新华社北京12月30日电（记者赵怡宁）为进一步压实网络交易平台在平台内经营者资质审核与公示等方面」",
+        "publishedAt": "2026-12-30T11:11:45+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261230/8344efdb651f401ba702b5eb68a1a1ab/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/politics/20261230/8344efdb651f401ba702b5eb68a1a1ab/c.html",
+          "keyword": "正文首段「新华社北京12月30日电（记者赵怡宁）为进一步压实网络交易平台在平台内经营者资质审核与公示等方面」",
+          "publishedAt": "2026-12-30T11:11:45+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-31",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 5,
+          "relevance": 5,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-30",
+        "sourcePublished": "2026-12-30T11:11:45+08:00",
+        "reason": "资质核查涉及平台准入及消费者识别，原文未列生效日，不写已实施。",
+        "score": 100
+      },
+      "importance": 5,
+      "score": 5.0,
+      "frontPageRank": 1
+    },
+    {
+      "id": "0629cd1e365cf843",
+      "eventId": "0629cd1e365cf843",
+      "title": "中国诚通和中国国新表示将继续用好回购增持再贷款",
+      "summary": "中国诚通称已累计用再贷款资金增持上市公司股票超600亿元；中国国新称，2025年4月以来相关主体使用专项再贷款及自有资金累计增持近700亿元。",
+      "summaryEdited": true,
+      "topic": "财经",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-30T21:38:33+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "两家公布的增持数据是新增信息，口径不同，不合计为当日增持。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/fortune/20261230/e64f4516dfaa433f9c0c3a64e747528b/c.html",
+        "keyword": "正文首段「新华社北京12月30日电（记者赵怡宁）中国诚通和中国国新30日宣布，坚定看好中国资本市场发展前景」",
+        "publishedAt": "2026-12-30T21:38:33+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/fortune/20261230/e64f4516dfaa433f9c0c3a64e747528b/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/fortune/20261230/e64f4516dfaa433f9c0c3a64e747528b/c.html",
+          "keyword": "正文首段「新华社北京12月30日电（记者赵怡宁）中国诚通和中国国新30日宣布，坚定看好中国资本市场发展前景」",
+          "publishedAt": "2026-12-30T21:38:33+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-31",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 5,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-30",
+        "sourcePublished": "2026-12-30T21:38:33+08:00",
+        "reason": "两家公布的增持数据是新增信息，口径不同，不合计为当日增持。",
+        "score": 91
+      },
+      "importance": 4,
+      "score": 4.55,
+      "frontPageRank": 2
+    },
+    {
+      "id": "20f306070cacc1f5",
+      "eventId": "20f306070cacc1f5",
+      "title": "反间谍法实施条例全文公布，2027年2月1日起施行",
+      "summary": "新华社受权发布《中华人民共和国反间谍法实施条例》全文。条例共六章四十六条，原实施细则届时同时废止。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-30T19:33:06+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "以现行完整授权发布为当窗新增，不把公开日写成审议或签署日。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/politics/20261230/9acbff0b20f9464098f3694f47556f42/c.html",
+        "keyword": "正文首段「新华社北京12月30日电」",
+        "publishedAt": "2026-12-30T19:33:06+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261230/9acbff0b20f9464098f3694f47556f42/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/politics/20261230/9acbff0b20f9464098f3694f47556f42/c.html",
+          "keyword": "正文首段「新华社北京12月30日电」",
+          "publishedAt": "2026-12-30T19:33:06+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-31",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-30",
+        "sourcePublished": "2026-12-30T19:33:06+08:00",
+        "reason": "以现行完整授权发布为当窗新增，不把公开日写成审议或签署日。",
+        "score": 91
+      },
+      "importance": 4,
+      "score": 4.55,
+      "frontPageRank": 3
+    },
+    {
+      "id": "5746e04b9abd0c43",
+      "eventId": "5746e04b9abd0c43",
+      "title": "国家能源局提出2030年抽水蓄能装机力争达到约1.6亿千瓦",
+      "summary": "国家能源局发布指导意见，新布局项目储能时长一般不低于6小时，有条件地区优先发展8小时以上项目。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "A2",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-30T19:02:00+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 4,
+        "reason": "明确区分规划目标、建设要求和实际装机，原文有正式发布日期。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/politics/20261230/8c82ece60f2744c497245afe3c577170/c.html",
+        "keyword": "正文首段「新华社北京12月30日电 国家能源局12月30日对外发布《关于进一步推动抽水蓄能高质量发展的指导」",
+        "publishedAt": "2026-12-30T19:02:00+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261230/8c82ece60f2744c497245afe3c577170/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/politics/20261230/8c82ece60f2744c497245afe3c577170/c.html",
+          "keyword": "正文首段「新华社北京12月30日电 国家能源局12月30日对外发布《关于进一步推动抽水蓄能高质量发展的指导」",
+          "publishedAt": "2026-12-30T19:02:00+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-31",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 5,
+          "change": 4,
+          "relevance": 4,
+          "evidence": 5
+        },
+        "eventDate": "2026-12-30",
+        "sourcePublished": "2026-12-30T19:02:00+08:00",
+        "reason": "明确区分规划目标、建设要求和实际装机，原文有正式发布日期。",
+        "score": 91
+      },
+      "importance": 4,
+      "score": 4.55,
+      "frontPageRank": 4
+    },
     {
       "id": "7b051a14464a167a",
       "eventId": "7b051a14464a167a",
@@ -61,7 +281,7 @@
       },
       "importance": 4,
       "score": 4.5,
-      "frontPageRank": 1
+      "frontPageRank": 5
     },
     {
       "id": "304fc6d2ad407b79",
@@ -116,7 +336,7 @@
       },
       "importance": 4,
       "score": 4.0,
-      "frontPageRank": 2
+      "frontPageRank": 6
     },
     {
       "id": "c4ed8151f1f7adc1",
@@ -171,7 +391,62 @@
       },
       "importance": 4,
       "score": 3.9,
-      "frontPageRank": 3
+      "frontPageRank": 7
+    },
+    {
+      "id": "0b247d8343ac7d57",
+      "eventId": "0b247d8343ac7d57",
+      "title": "人社部门部署2027年就业工作，将建立就业影响评估机制",
+      "summary": "全国人力资源和社会保障工作会议部署2027年工作，提出加强人工智能对就业影响的监测评估，加力支持高校毕业生等重点群体就业。",
+      "summaryEdited": true,
+      "topic": "时政",
+      "section": "C1",
+      "region": "国内",
+      "role": "报道",
+      "published": "2026-12-30T22:23:51+08:00",
+      "exact_time": true,
+      "priority": 0,
+      "newsJudgment": {
+        "kind": "news",
+        "required": false,
+        "impact": 3,
+        "reason": "采用会议收官日，保留会议完整会期；区分工作部署与已经实施。"
+      },
+      "authority": {
+        "label": "新华网",
+        "url": "https://www.news.cn/politics/20261230/68e858b1523d4ebd900bfdc7aff782b9/c.html",
+        "keyword": "正文首段「新华社北京12月30日电（记者张晓洁）2027年，人社部门将落细落实就业优先政策，积极构建“大就」",
+        "publishedAt": "2026-12-30T22:23:51+08:00"
+      },
+      "primarySourceUrl": "https://www.news.cn/politics/20261230/68e858b1523d4ebd900bfdc7aff782b9/c.html",
+      "sources": [
+        {
+          "label": "新华网",
+          "url": "https://www.news.cn/politics/20261230/68e858b1523d4ebd900bfdc7aff782b9/c.html",
+          "keyword": "正文首段「新华社北京12月30日电（记者张晓洁）2027年，人社部门将落细落实就业优先政策，积极构建“大就」",
+          "publishedAt": "2026-12-30T22:23:51+08:00"
+        }
+      ],
+      "timeline": [],
+      "relatedEvents": [],
+      "useEditionReader": true,
+      "issueDate": "2026-12-31",
+      "editionReview": {
+        "role": "front",
+        "factors": {
+          "reach": 4,
+          "change": 3,
+          "relevance": 4,
+          "evidence": 4
+        },
+        "eventDate": "2026-12-30",
+        "sourcePublished": "2026-12-30T22:23:51+08:00",
+        "reason": "采用会议收官日，保留会议完整会期；区分工作部署与已经实施。",
+        "score": 75
+      },
+      "importance": 3,
+      "score": 3.75,
+      "frontPageRank": 8
     },
     {
       "id": "e53bd3e236a0cc43",
@@ -226,7 +501,7 @@
       },
       "importance": 3,
       "score": 3.5,
-      "frontPageRank": 4
+      "frontPageRank": 9
     }
   ],
   "sources": [
@@ -451,7 +726,23 @@
   "selectionAudit": [
     {
       "stage": "editor-reviewed",
-      "url": "https://www.news.cn/world/20261231/d39ad815c4d1422181414d0246bf251d/c.html"
+      "url": "https://www.news.cn/politics/20261230/8344efdb651f401ba702b5eb68a1a1ab/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/fortune/20261230/e64f4516dfaa433f9c0c3a64e747528b/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261230/9acbff0b20f9464098f3694f47556f42/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261230/8c82ece60f2744c497245afe3c577170/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
+      "url": "https://www.news.cn/politics/20261230/68e858b1523d4ebd900bfdc7aff782b9/c.html"
     },
     {
       "stage": "editor-reviewed",
@@ -463,13 +754,22 @@
     },
     {
       "stage": "editor-reviewed",
+      "url": "https://www.news.cn/world/20261231/d39ad815c4d1422181414d0246bf251d/c.html"
+    },
+    {
+      "stage": "editor-reviewed",
       "url": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html"
     }
   ],
   "frontPageIds": [
+    "84b11ccc1559e491",
+    "0629cd1e365cf843",
+    "20f306070cacc1f5",
+    "5746e04b9abd0c43",
     "7b051a14464a167a",
     "304fc6d2ad407b79",
     "c4ed8151f1f7adc1",
+    "0b247d8343ac7d57",
     "e53bd3e236a0cc43"
   ]
 }
