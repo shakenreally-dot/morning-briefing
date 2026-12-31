@@ -1,0 +1,432 @@
+{
+  "date": "2026-12-31",
+  "articles": {
+    "7b051a14464a167a": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "中国人民银行",
+      "sourceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+      "originalUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+      "byline": "刘婕",
+      "publishedAt": "2026-12-31T09:20:30+08:00",
+      "licenseName": "工作台既有原文刊登授权；核对首次刊发原页及正文出处",
+      "licenseEvidenceUrl": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+      "licenseEvidenceLocator": "正文首段「2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额」",
+      "rightsReviewed": true,
+      "guide": "人民银行以固定利率、数量招标方式开展9935亿元隔夜逆回购，投标量和中标量相同，操作利率为1.25%。",
+      "guideSources": [
+        {
+          "name": "中国人民银行",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+          "locator": "正文首段「2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "inline": [
+            {
+              "text": "2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下："
+            }
+          ],
+          "kind": "paragraph",
+          "text": "2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下："
+        },
+        {
+          "inline": [
+            {
+              "children": [
+                {
+                  "text": "隔夜逆回购操作情况"
+                }
+              ],
+              "tag": "strong"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "隔夜逆回购操作情况"
+        },
+        {
+          "headers": [],
+          "kind": "table",
+          "rows": [
+            [
+              "期限",
+              "操作利率",
+              "投标量",
+              "中标量"
+            ],
+            [
+              "隔夜",
+              "1.25%",
+              "9935亿元",
+              "9935亿元"
+            ]
+          ],
+          "tableRows": [
+            {
+              "cells": [
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "期限"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "操作"
+                    },
+                    {
+                      "text": "利率"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "投标量"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "中标量"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                }
+              ],
+              "group": "tbody"
+            },
+            {
+              "cells": [
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "隔夜"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "1."
+                    },
+                    {
+                      "text": "25"
+                    },
+                    {
+                      "text": "%"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "9935"
+                    },
+                    {
+                      "text": "亿元"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                },
+                {
+                  "inline": [
+                    {
+                      "text": " "
+                    },
+                    {
+                      "text": "9935"
+                    },
+                    {
+                      "text": "亿元"
+                    },
+                    {
+                      "text": " "
+                    }
+                  ],
+                  "tag": "td"
+                }
+              ],
+              "group": "tbody"
+            }
+          ]
+        },
+        {
+          "inline": [
+            {
+              "text": "中国人民银行公开市场业务操作室"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "中国人民银行公开市场业务操作室"
+        },
+        {
+          "inline": [
+            {
+              "text": "二〇二六年十二月三十一日"
+            }
+          ],
+          "kind": "paragraph",
+          "text": "二〇二六年十二月三十一日"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额满足了一级交易商需求。具体情况如下：",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+              "locator": "正文首段「2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额」"
+            }
+          ]
+        },
+        {
+          "text": "隔夜逆回购操作情况",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+              "locator": "正文首段「2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额」"
+            }
+          ]
+        },
+        {
+          "text": "中国人民银行公开市场业务操作室",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+              "locator": "正文首段「2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额」"
+            }
+          ]
+        },
+        {
+          "text": "二〇二六年十二月三十一日",
+          "sources": [
+            {
+              "name": "中国人民银行",
+              "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+              "locator": "正文首段「2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html",
+        "locator": "正文首段「2026年12月31日中国人民银行以固定利率、数量招标方式开展了9935亿元隔夜逆回购操作，全额」",
+        "lastText": "况如下：隔夜逆回购操作情况中国人民银行公开市场业务操作室二〇二六年十二月三十一日",
+        "sourceDigest": "66014f4c64fb066c435f553a948bab4c16804a95b3170f836da5b328ee5eb4ef",
+        "publishedDigest": "66014f4c64fb066c435f553a948bab4c16804a95b3170f836da5b328ee5eb4ef"
+      }
+    },
+    "304fc6d2ad407b79": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/world/20261231/eac1c6331dee470ebfb5bf916025d7a1/c.html",
+      "originalUrl": "https://www.news.cn/world/20261231/eac1c6331dee470ebfb5bf916025d7a1/c.html",
+      "byline": "蒋彪、李佳旭",
+      "publishedAt": "2026-12-31T08:32:05+08:00",
+      "licenseName": "工作台既有原文刊登授权；核对首次刊发原页及正文出处",
+      "licenseEvidenceUrl": "https://www.news.cn/world/20261231/eac1c6331dee470ebfb5bf916025d7a1/c.html",
+      "licenseEvidenceLocator": "正文首段「新华社哈瓦那12月30日电（记者蒋彪 李佳旭）古巴副外长德科西奥12月30日表示，目前古巴和美国」",
+      "rightsReviewed": true,
+      "guide": "古巴副外长德科西奥称，古巴和美国保持沟通，但双方目前没有进行谈判，也没有结构化的对话进程。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/world/20261231/eac1c6331dee470ebfb5bf916025d7a1/c.html",
+          "locator": "正文首段「新华社哈瓦那12月30日电（记者蒋彪 李佳旭）古巴副外长德科西奥12月30日表示，目前古巴和美国」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社哈瓦那12月30日电（记者蒋彪 李佳旭）古巴副外长德科西奥12月30日表示，目前古巴和美国之间没有进行谈判，也没有结构化的对话进程。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "德科西奥在社交媒体上表示，古美双方有过沟通，这种沟通一直存在，也很自然，因为古巴愿意通过对话解决分歧。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "美军28日凌晨对古巴发动空袭。古巴国家主席迪亚斯-卡内尔同日表示，美国声称古巴对其国家安全构成威胁的说法纯属捏造。美国总统特朗普29日称，美国国务卿鲁比奥正与古巴代表谈判，进展“非常顺利”。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社哈瓦那12月30日电（记者蒋彪 李佳旭）古巴副外长德科西奥12月30日表示，目前古巴和美国之间没有进行谈判，也没有结构化的对话进程。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261231/eac1c6331dee470ebfb5bf916025d7a1/c.html",
+              "locator": "正文首段「新华社哈瓦那12月30日电（记者蒋彪 李佳旭）古巴副外长德科西奥12月30日表示，目前古巴和美国」"
+            }
+          ]
+        },
+        {
+          "text": "德科西奥在社交媒体上表示，古美双方有过沟通，这种沟通一直存在，也很自然，因为古巴愿意通过对话解决分歧。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261231/eac1c6331dee470ebfb5bf916025d7a1/c.html",
+              "locator": "正文首段「新华社哈瓦那12月30日电（记者蒋彪 李佳旭）古巴副外长德科西奥12月30日表示，目前古巴和美国」"
+            }
+          ]
+        },
+        {
+          "text": "美军28日凌晨对古巴发动空袭。古巴国家主席迪亚斯-卡内尔同日表示，美国声称古巴对其国家安全构成威胁的说法纯属捏造。美国总统特朗普29日称，美国国务卿鲁比奥正与古巴代表谈判，进展“非常顺利”。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/world/20261231/eac1c6331dee470ebfb5bf916025d7a1/c.html",
+              "locator": "正文首段「新华社哈瓦那12月30日电（记者蒋彪 李佳旭）古巴副外长德科西奥12月30日表示，目前古巴和美国」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/world/20261231/eac1c6331dee470ebfb5bf916025d7a1/c.html",
+        "locator": "正文首段「新华社哈瓦那12月30日电（记者蒋彪 李佳旭）古巴副外长德科西奥12月30日表示，目前古巴和美国」",
+        "lastText": "造。美国总统特朗普29日称，美国国务卿鲁比奥正与古巴代表谈判，进展“非常顺利”。",
+        "sourceDigest": "2c30923171ce5370289534baa29995fbd30d4d9b3f5c6a35d67982c249ddde34",
+        "publishedDigest": "2c30923171ce5370289534baa29995fbd30d4d9b3f5c6a35d67982c249ddde34"
+      }
+    },
+    "e53bd3e236a0cc43": {
+      "editionLocalBody": true,
+      "bodyType": "licensed",
+      "bodyLanguage": "zh",
+      "method": "editor-reviewed",
+      "sourceName": "新华网",
+      "sourceUrl": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html",
+      "originalUrl": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html",
+      "byline": "新华社",
+      "publishedAt": "2026-12-31T05:33:57+08:00",
+      "licenseName": "工作台既有原文刊登授权；核对首次刊发原页及正文出处",
+      "licenseEvidenceUrl": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html",
+      "licenseEvidenceLocator": "正文首段「新华社纽约12月30日电 纽约股市三大股指30日下跌。」",
+      "rightsReviewed": true,
+      "guide": "纽约股市三大股指12月30日分别收跌0.98%、0.84%和0.83%，标普500指数十一大板块全线下跌。",
+      "guideSources": [
+        {
+          "name": "新华网",
+          "url": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html",
+          "locator": "正文首段「新华社纽约12月30日电 纽约股市三大股指30日下跌。」"
+        }
+      ],
+      "fullTextStatus": "complete",
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "新华社纽约12月30日电 纽约股市三大股指30日下跌。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "截至当天收盘，道琼斯工业平均指数比前一交易日下跌493.43点，收于49962.51点，跌幅为0.98%；标准普尔500种股票指数下跌61.96点，收于7331.44点，跌幅为0.84%；纳斯达克综合指数下跌206.51点，收于24729.82点，跌幅为0.83%。"
+        },
+        {
+          "kind": "paragraph",
+          "text": "板块方面，标普500指数十一大板块全线下跌。材料板块和通信服务板块分别以1.53%和1.40%的跌幅领跌，医疗板块跌幅最小，为0.57%。"
+        }
+      ],
+      "paragraphs": [
+        {
+          "text": "新华社纽约12月30日电 纽约股市三大股指30日下跌。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html",
+              "locator": "正文首段「新华社纽约12月30日电 纽约股市三大股指30日下跌。」"
+            }
+          ]
+        },
+        {
+          "text": "截至当天收盘，道琼斯工业平均指数比前一交易日下跌493.43点，收于49962.51点，跌幅为0.98%；标准普尔500种股票指数下跌61.96点，收于7331.44点，跌幅为0.84%；纳斯达克综合指数下跌206.51点，收于24729.82点，跌幅为0.83%。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html",
+              "locator": "正文首段「新华社纽约12月30日电 纽约股市三大股指30日下跌。」"
+            }
+          ]
+        },
+        {
+          "text": "板块方面，标普500指数十一大板块全线下跌。材料板块和通信服务板块分别以1.53%和1.40%的跌幅领跌，医疗板块跌幅最小，为0.57%。",
+          "sources": [
+            {
+              "name": "新华网",
+              "url": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html",
+              "locator": "正文首段「新华社纽约12月30日电 纽约股市三大股指30日下跌。」"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "sourcePage": "https://www.news.cn/fortune/20261231/53f4d6bf91124cf78b984f25216dda7e/c.html",
+        "locator": "正文首段「新华社纽约12月30日电 纽约股市三大股指30日下跌。」",
+        "lastText": "服务板块分别以1.53%和1.40%的跌幅领跌，医疗板块跌幅最小，为0.57%。",
+        "sourceDigest": "f36277dce23ef5d3a6b71b5f70bf919a246dec5e08c808a5fdd445bc77897848",
+        "publishedDigest": "f36277dce23ef5d3a6b71b5f70bf919a246dec5e08c808a5fdd445bc77897848"
+      }
+    }
+  }
+}
